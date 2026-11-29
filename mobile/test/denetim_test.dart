@@ -34,7 +34,7 @@ void _ayarla(WidgetTester t, {required double yazi, required bool koyu, bool har
 class _Toplayici {
   final List<String> bulgular = [];
   String nerede = '';
-  FlutterExceptionHandler? _eski;
+  void Function(FlutterErrorDetails)? _eski;
   void baslat() {
     _eski = FlutterError.onError;
     FlutterError.onError = (d) {

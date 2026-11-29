@@ -360,6 +360,7 @@ void main() {
       await t.pumpAndSettle();
     }
 
+    final sorunlar = <String>[];
     for (final tema in ['acik', 'koyu']) {
       // 1) 20 cevabın altında: rota yok, ne yapılacağı yazılı
       var s = _premiumSunucu()..rotaYaniti = {'rota': null, 'yeterli': false, 'cevap': 12, 'farkliSoru': 9, 'gerekenCevap': 20, 'gerekenFarkli': 15};
@@ -401,7 +402,12 @@ void main() {
         await Future<void>.delayed(const Duration(milliseconds: 100));
         await t.pump(const Duration(milliseconds: 100));
       }
-      expect(find.text('Devam et'), findsWidgets);
+      if (find.text('Devam et').evaluate().isEmpty) {
+        sorunlar.add('rotaya dönüşte "Devam et" yok ($g, $tema)');
+        await binding.takeScreenshot('$g-HATA-rota-donus-$tema');
+        // ignore: avoid_print
+        print('TANI rota-donus istekler=${s.premiumIstekleri} metinler=${find.byType(Text).evaluate().map((e) => (e.widget as Text).data ?? (e.widget as Text).textSpan?.toPlainText()).whereType<String>().take(40).toList()}');
+      }
       await ek('85-premium-rota-ilerleyen-gorev-$tema');
       await t.scrollUntilVisible(find.byKey(const ValueKey('rota-gorev-g6-1')), 300, scrollable: find.byType(Scrollable).last);
       await ek('86-premium-rota-alt-$tema');
@@ -432,6 +438,7 @@ void main() {
       expect(find.byKey(const ValueKey('rota-ozet')), findsOneWidget);
     }
     expect(t.takeException(), isNull);
+    expect(sorunlar, isEmpty, reason: sorunlar.join('; '));
   });
 }
 

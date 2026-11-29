@@ -27,7 +27,23 @@ Etkin bir **mağaza** aboneliği varken ikinci ürünü satın alma da kapalıd�
 Sayılar sunucudaki mevcut ayarlardır (`limitler()`, `ucretsizLimit()`; ortam değişkeniyle değişir). Paketler ekranındaki hak rakamları SABİT değildir: `GET /api/hesap/magaza` yanıtındaki `haklar` alanından yazılır; sunucu göndermezse ekran rakam yazmaz.
 Mobil AI ekranı bu turda yalnız hızlı sohbet çağrısını kullanır; gelişmiş çözüm seçicisi henüz yok. Paketler ekranı bu hakkı satın alma vaadi olarak göstermez.
 
-**İlk satış: yalnız Atılım.** Premium varsayılan olarak SATIŞA KAPALI. Sunucu `GET /api/hesap/magaza`'da Premium ürünleri listelemez, kullanıcı başlatımlı doğrulama/geri yüklemede Premium ürünü `urun_kapali` ile reddeder (mağaza bildirimleri mevcut satırları etkilemeye devam eder); Paketler ekranı Premium kartını yalnız sunucu listelediyse gösterir. Premium'u açmak için Preview/Production ortamına `AKE_MAGAZA_PREMIUM=acik` konur; bu karar (mobilde gelişmiş çözüm anahtarı dahil) ayrıca verilecek. Mağazada Premium ürünlerini AÇMA.
+**İlk satış: Atılım (Premium satışa kapalı).** Premium varsayılan olarak SATIŞA KAPALI; ücretsiz ve Atılım hakları aynen sürer, hiçbiri azaltılmadı. Sunucu `GET /api/hesap/magaza`'da Premium ürünleri listelemez, kullanıcı başlatımlı doğrulama/geri yüklemede Premium ürünü `urun_kapali` ile reddeder (mağaza bildirimleri mevcut satırları etkilemeye devam eder); Paketler ekranı Premium kartını yalnız sunucu listelediyse gösterir. Premium'u açmak için Preview/Production ortamına `AKE_MAGAZA_PREMIUM=acik` konur; bu karar (mobilde gelişmiş çözüm anahtarı dahil) ayrıca verilecek. Mağazada Premium ürünlerini AÇMA.
+
+### Premium'da gerçekten çalışan ek faydalar (kodda ve testte doğrulanmış)
+
+İkisi de sunucuda hesaplanır, **ücretli AI çağrısı yapmaz** (kayıtlı cevaplardan kural tabanlı hesap); her uç Premium hesabı ister (aksi `403 premium_gerekli`), her kullanıcı yalnız kendi verisini görür, hesap silinince rota da silinir.
+
+- **7 günlük kişisel rota** (`GET /api/soru/rota`, `POST /api/soru/rota-yenile`): zayıf konulardan günlük görev üretir, her görevin NEDENİNİ yazar; görev tamamlanması çözülen sorulardan KENDİLİĞİNDEN hesaplanır (rota oluşturulduktan sonraki cevaplar). Yeterli veri yoksa (en az 20 cevap ve bir zayıf konu) rota uydurulmaz. Ücretsiz manuel Plan yerinde kalır.
+- **Ayrıntılı analiz** (`GET /api/soru/analiz`): tekrar eden zayıf konular, ders bazında haftalık değişim (az veride karşılaştırma yazılmaz), son denemelerde ders ve en çok yanlış yapılan konular, nereden devam edileceği; "bu konudan soru çöz" ilgili soruya götürür. Temel sonuçlar (Gelişim, deneme sonucu) tüm paketlerde kalır.
+- Mobilde Menü'de bu iki giriş yalnız sunucu hesabı Premium dediğinde görünür; Paketler ekranı satış kapalıyken Premium'u hiç göstermez.
+
+### Derin Çözüm Koçu — bilerek eklenmedi
+
+Sunucuda güçlü çözüm hakkı vardır (Atılım 20 / Premium 60 aylık). Mobilde bu sürümde yalnız hızlı sohbet vardır; güçlü çözüm seçicisi YOKTUR ve Preview'da gerçek AI anahtarı (`ANTHROPIC_API_KEY`) tanımlı olmadığı için gerçek yanıt doğrulanamadı. Doğrulanmamış AI özelliği satış vaadi yapılmaz; Atılım'ın mevcut hakkı değişmedi. Anahtar ve sınırlı bir Preview denemesi sonrasında ayrıca değerlendirilir.
+
+### 199 TL / 399 TL (yalnız taslak) — öğrenciye farkın somut değeri
+
+Premium farkı: AI sohbet hakkı 200 yerine 500 (+300 mesaj/ay), güçlü çözüm 20 yerine 60, kişisel 7 günlük rota ve ayrıntılı analiz. Bu rakamlar sunucu ayarından gelir; "yüzde şu kadar başarı artışı" gibi ölçülmemiş vaat YAZILMAZ. Fiyat kararı gerçek kullanım verisi olmadan kesinleşmez.
 
 ## 2) Ürünler (iki mağazada AYNI kimlik)
 

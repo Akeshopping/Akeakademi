@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 import { kur, tohumla } from "./yardim/soru-v2.mjs";
-import { analizHesapla, rotaUret, rotaDurumu, MAKS_SATIR, MIN_CEVAP } from "../lib/premium.js";
+import { analizHesapla, tzGecerli, rotaUret, rotaDurumu, MAKS_SATIR, MIN_CEVAP } from "../lib/premium.js";
 
 const KOK = "https://akeakademi.com";
 const T = await kur();
@@ -214,4 +214,9 @@ test("13) GEÇİŞ: havuz bilgisi olmayan eski rota okunurken hedef havuza göre
   assert.equal(d.toplam, 2, "yeterli soru yok görevi toplama girmez (deneme + dar konu)"); assert.equal(d.tamam, 1);
   const havuzsuz = rotaDurumu(eski, satirlar, d0 + 5000, tz);   // havuz bilinmiyorsa eski davranış: hedef 14, ama FARKLI soru sayılır
   assert.equal(havuzsuz.gorevler[0].yapilan, 5);
+});
+
+test("14) saat dilimi varsayılanı: tz yoksa/boşsa/geçersizse 180 (İstanbul); geçerli değer korunur — gece 00:00–03:00'te rota 'dünden' başlamasın", () => {
+  assert.equal(tzGecerli(null), 180); assert.equal(tzGecerli(undefined), 180); assert.equal(tzGecerli(""), 180); assert.equal(tzGecerli("abc"), 180);
+  assert.equal(tzGecerli("0"), 0); assert.equal(tzGecerli("180"), 180); assert.equal(tzGecerli("-300"), -300); assert.equal(tzGecerli("99999"), 180);
 });

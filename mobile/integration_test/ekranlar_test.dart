@@ -424,6 +424,8 @@ void main() {
       s = _premiumSunucu()..rotaYaniti = {'rota': _rotaJ(yetersiz: true)};
       await ac(s, tema);
       await menudenGit('rota');
+      await t.scrollUntilVisible(find.byKey(const ValueKey('rota-yetersiz-g0-0')), 200, scrollable: find.byType(Scrollable).last);
+      await t.pumpAndSettle();
       expect(find.byKey(const ValueKey('rota-yetersiz-g0-0')), findsOneWidget);
       await ek('89-premium-yeterli-soru-yok-$tema');
 

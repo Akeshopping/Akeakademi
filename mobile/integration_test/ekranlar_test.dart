@@ -302,6 +302,9 @@ void main() {
     }
 
     await yuru('acik');
+    if (find.byKey(const ValueKey('menu-ayarlar')).evaluate().isEmpty) {
+      await t.scrollUntilVisible(find.byKey(const ValueKey('menu-ayarlar')), 200, scrollable: find.byType(Scrollable).last);
+    }
     await t.ensureVisible(find.byKey(const ValueKey('menu-ayarlar')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('menu-ayarlar')));

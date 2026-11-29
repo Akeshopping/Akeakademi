@@ -24,7 +24,9 @@ class SoruEkrani extends StatefulWidget {
   final String? ara;
   /// Rota/analizden açıldıysa sonuç ekranında başa dönen düğmenin etiketi (örn. "Rotaya dön"); null ise yoktur.
   final String? donusEtiketi;
-  const SoruEkrani({super.key, required this.model, this.ders, this.konu, this.adet = 10, this.zorluk, this.ara, this.donusEtiketi});
+  /// Sonuç ekranı kapanınca (düğme ya da geri hareketi) çağrılır: rota/analiz güncel cevaplardan yeniden okunur.
+  final VoidCallback? donusBildir;
+  const SoruEkrani({super.key, required this.model, this.ders, this.konu, this.adet = 10, this.zorluk, this.ara, this.donusEtiketi, this.donusBildir});
   @override
   State<SoruEkrani> createState() => _SoruEkraniState();
 }
@@ -130,7 +132,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
     try {
       final s = await _api.bitir(o.oturum);
       if (!mounted) return;
-      await Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => SonucEkrani(model: widget.model, sonuc: s, ders: widget.ders, konu: widget.konu, zorluk: widget.zorluk, ara: widget.ara, donusEtiketi: widget.donusEtiketi)));
+      await Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => SonucEkrani(model: widget.model, sonuc: s, ders: widget.ders, konu: widget.konu, zorluk: widget.zorluk, ara: widget.ara, donusEtiketi: widget.donusEtiketi, donusBildir: widget.donusBildir)));
     } catch (e) {
       if (mounted) setState(() => _cevapHatasi = e);
     } finally {
@@ -444,14 +446,15 @@ class SonucEkrani extends StatelessWidget {
   final String? konu;
   final int? zorluk;
   final String? donusEtiketi;
-  const SonucEkrani({super.key, required this.model, required this.sonuc, this.ders, this.konu, this.zorluk, this.ara, this.donusEtiketi});
+  final VoidCallback? donusBildir;
+  const SonucEkrani({super.key, required this.model, required this.sonuc, this.ders, this.konu, this.zorluk, this.ara, this.donusEtiketi, this.donusBildir});
 
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
     final toplam = sonuc.dogru + sonuc.yanlis;
     final oran = toplam == 0 ? 0.0 : sonuc.dogru / toplam;
-    return AkeSayfa(
+    final sayfa = AkeSayfa(
       baslik: 'Sonuç',
       geriGoster: false,
       govde: ListView(padding: const EdgeInsets.fromLTRB(16, 18, 16, 24), children: [
@@ -506,7 +509,7 @@ class SonucEkrani extends StatelessWidget {
           AkeDugme(donusEtiketi!, key: const ValueKey('sonuc-don'), simge: Icons.arrow_back_rounded, basinca: () => Navigator.of(context).pop()),
           const SizedBox(height: 12),
         ],
-        AkeDugme('Yeni 10 soru', tur: donusEtiketi != null ? DugmeTuru.cizgili : DugmeTuru.dolu, basinca: () => Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: model, ders: ders, konu: konu, zorluk: zorluk, ara: ara, donusEtiketi: donusEtiketi))), simge: Icons.refresh_rounded),
+        AkeDugme('Yeni 10 soru', tur: donusEtiketi != null ? DugmeTuru.cizgili : DugmeTuru.dolu, basinca: () => Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: model, ders: ders, konu: konu, zorluk: zorluk, ara: ara, donusEtiketi: donusEtiketi, donusBildir: donusBildir))), simge: Icons.refresh_rounded),
         const SizedBox(height: 12),
         AkeDugme('Gelişimimi gör', tur: DugmeTuru.cizgili, basinca: () {
           Navigator.of(context).popUntil((r) => r.isFirst);
@@ -519,5 +522,7 @@ class SonucEkrani extends StatelessWidget {
         }),
       ]),
     );
+    if (donusBildir == null) return sayfa;
+    return PopScope(onPopInvokedWithResult: (didPop, _) { if (didPop) donusBildir!(); }, child: sayfa);
   }
 }

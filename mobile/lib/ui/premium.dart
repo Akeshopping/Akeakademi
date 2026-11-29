@@ -100,7 +100,7 @@ class _RotaSayfasiState extends State<RotaSayfasi> {
       m.sekmeGit(2);
       return;
     }
-    await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: m, ders: g.ders, konu: g.konu, adet: (g.adet - g.yapilan).clamp(1, 50).toInt(), donusEtiketi: 'Rotaya dön')));
+    await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: m, ders: g.ders, konu: g.konu, adet: (g.adet - g.yapilan).clamp(1, 50).toInt(), donusEtiketi: 'Rotaya dön', donusBildir: () { if (mounted) _yukle(sessiz: true); })));
     if (mounted) _yukle(sessiz: true); // dönüşte tamamlanma cevaplardan yeniden okunur
   }
 
@@ -347,7 +347,7 @@ class _AnalizSayfasiState extends State<AnalizSayfasi> {
   }
 
   Future<void> _konuyaDon(KonuAnalizi k) async {
-    await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: m, ders: k.ders, konu: k.konu, donusEtiketi: 'Analize dön')));
+    await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: m, ders: k.ders, konu: k.konu, donusEtiketi: 'Analize dön', donusBildir: () { if (mounted) _yukle(sessiz: true); })));
     if (mounted) _yukle(sessiz: true);
   }
 
@@ -397,13 +397,13 @@ class _AnalizSayfasiState extends State<AnalizSayfasi> {
 
   Widget _ozet(AkeTok t, Analiz a) {
     final oran = a.cevap == 0 ? 0 : (a.dogru * 100 / a.cevap).round();
-    return Row(children: [
+    return IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Expanded(child: _Kutu(deger: '${a.cevap}', ad: 'analiz edilen cevap')),
       const SizedBox(width: 10),
       Expanded(child: _Kutu(deger: '%$oran', ad: 'doğru oranı')),
       const SizedBox(width: 10),
       Expanded(child: _Kutu(deger: '${a.yanlis}', ad: 'yanlış')),
-    ]);
+    ]));
   }
 
   Widget _devam(AkeTok t, KonuAnalizi k) => KartKutu(
@@ -453,11 +453,15 @@ class _AnalizSayfasiState extends State<AnalizSayfasi> {
                 Expanded(child: Text('${Katalog.dersAdi(d.ders)} · ${d.cozulen} soru', style: const TextStyle(height: 1.3))),
                 const SizedBox(width: 8),
                 Flexible(
-                    child: Text(
-                  d.degisim == null ? '%${d.yuzde} (karşılaştırma için az veri)' : (d.degisim! >= 0 ? '+${d.degisim} puan' : '${d.degisim} puan'),
-                  textAlign: TextAlign.right,
-                  style: TextStyle(color: d.degisim == null ? t.murekkep3 : (d.degisim! >= 0 ? t.dogru : t.yanlis), fontWeight: FontWeight.w600, fontSize: 13.5),
-                )),
+                  child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
+                    Text(
+                      d.degisim == null ? '%${d.yuzde}' : (d.degisim! >= 0 ? '+${d.degisim} puan' : '${d.degisim} puan'),
+                      textAlign: TextAlign.right,
+                      style: TextStyle(color: d.degisim == null ? t.murekkep : (d.degisim! >= 0 ? t.dogru : t.yanlis), fontWeight: FontWeight.w700, fontSize: 14.5),
+                    ),
+                    if (d.degisim == null) Text('karşılaştırma için az veri', textAlign: TextAlign.right, style: TextStyle(color: t.murekkep3, fontSize: 12, height: 1.25)),
+                  ]),
+                ),
               ]),
             ),
         ]),

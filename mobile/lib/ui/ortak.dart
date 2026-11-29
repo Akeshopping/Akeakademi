@@ -100,6 +100,7 @@ String hataMetni(Object e) {
     case HataTuru.gecersiz:
       if (e.kod == 'kod_yanlis' || e.kod == 'kod_gecersiz') return 'Kod hatalı ya da süresi dolmuş. Yeni kod iste.';
       if (e.kod == 'eposta_gecersiz') return 'E-posta adresi geçerli görünmüyor.';
+      if (e.kod == 'premium_gerekli') return 'Bu özellik Premium pakete dahildir.';
       return e.mesaj.isNotEmpty ? e.mesaj : 'İstek kabul edilmedi.';
     case HataTuru.sunucu:
       return 'Sunucuda geçici bir sorun var. Biraz sonra tekrar dene.';

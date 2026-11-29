@@ -5,6 +5,7 @@ import 'ayarlar.dart';
 import 'gelisim.dart';
 import 'paket.dart';
 import 'plan.dart';
+import 'premium.dart';
 import 'tema.dart';
 
 /// Sitedeki "Menü": Gelişim, Plan, Ayarlar ve hesap buradan açılır. Alt sayfa açıkken üstte "Menü" geri satırı görünür.
@@ -24,6 +25,8 @@ class MenuSekmesi extends StatelessWidget {
           MenuSayfasi.plan => ('Plan', PlanSekmesi(model: model)),
           MenuSayfasi.paket => ('Paketler', PaketSekmesi(model: model)),
           MenuSayfasi.ayarlar => ('Ayarlar ve hesap', AyarlarSekmesi(model: model)),
+          MenuSayfasi.rota => ('7 günlük rota', RotaSayfasi(model: model)),
+          MenuSayfasi.analiz => ('Ayrıntılı analiz', AnalizSayfasi(model: model)),
         };
         final t = context.ake;
         return Column(children: [
@@ -116,7 +119,11 @@ class _Liste extends StatelessWidget {
         const SizedBox(height: 14),
         satir('gelisim', Icons.show_chart_rounded, 'Gelişim', 'Çözülen soru, doğruluk, konu başarısı', MenuSayfasi.gelisim),
         satir('plan', Icons.event_note_rounded, 'Plan', 'Haftalık görevlerini ekle, işaretle, düzenle', MenuSayfasi.plan),
-        satir('paket', Icons.workspace_premium_rounded, 'Paketler', 'Atılım ve Premium · aylık ya da yıllık', MenuSayfasi.paket),
+        if (model.premiumMu) ...[
+          satir('rota', Icons.route_rounded, '7 günlük rota', 'Zayıf konularından kişisel çalışma rotası', MenuSayfasi.rota),
+          satir('analiz', Icons.analytics_outlined, 'Ayrıntılı analiz', 'Deneme, yanlış ve zayıf konu analizi', MenuSayfasi.analiz),
+        ],
+        satir('paket', Icons.workspace_premium_rounded, 'Paketler', 'Aylık ya da yıllık abonelik', MenuSayfasi.paket),
         satir('ayarlar', Icons.tune_rounded, 'Ayarlar ve hesap', 'Profil, hedef, görünüm, paket, hesabı sil', MenuSayfasi.ayarlar),
         const SizedBox(height: 8),
         Text('Mobilde henüz olmayanlar: bildirimler, arkadaş ligi ve Sınıfım, canlı deneme, yanlış defteri, kartlar. Paket satın alma yalnızca Google Play ve App Store üzerinden yapılır.', style: TextStyle(color: t.murekkep3, fontSize: 12.5, height: 1.4)),

@@ -54,6 +54,15 @@ class SahteSunucu {
   bool magazaGetAgYok = false; // yalnız mağaza durumu GET'i ağ hatasıyla düşer
   bool magazaGetTut = false; // true iken GET yanıtı İSTEK ANINDAKİ durumla hazırlanır ama [magazaTutulan] bırakılana dek gecikir
   final List<Completer<void>> magazaTutulan = [];
+  /// Premium uçları (sözleşme: lib/premium.js). Premium değilse sunucu 403 premium_gerekli döner.
+  Map<String, dynamic>? analizYaniti;
+  Map<String, dynamic>? rotaYaniti; // GET /rota gövdesi; null → {rota:null, yeterli: rotaYeterli}
+  Map<String, dynamic>? rotaYenileYaniti; // POST /rota-yenile {rota:{…}}; null → 422 veri_yetersiz
+  bool rotaYeterli = false;
+  int premiumHatasi = 0; // ilk N premium isteği 503 dönsün
+  bool premiumTut = false; // true iken yanıt istek anındaki gövdeyle hazırlanır ama [premiumTutulan] bırakılana dek gecikir
+  final List<Completer<void>> premiumTutulan = [];
+  final List<String> premiumIstekleri = []; // "GET /analiz?tz=180" gibi
   bool magazaPremiumKapali = false; // true: sunucu Premium ürünleri listelemez (ilk satış yalnız Atılım)
   bool benTut = false; // true iken /hesap/ben yanıtı İSTEK ANINDAKİ durumla hazırlanır ama [benTutulan] bırakılana dek gecikir (geç gelen eski yanıt)
   final List<Completer<void>> benTutulan = [];
@@ -194,6 +203,29 @@ class SahteSunucu {
       return _y(200, {'ok': true, 'u': b + 1});
     }
     if (yol.startsWith('/api/hesap/veri/')) return _y(500, {'error': 'mobil_veri_yazmamali'});
+    if (yol == '/api/soru/analiz' || yol == '/api/soru/rota' || yol == '/api/soru/rota-yenile') {
+      premiumIstekleri.add('${r.method} ${yol.substring(9)}?tz=${r.url.queryParameters['tz']}');
+      if (!paketli && !magazaPremiumAcik) return _y(403, {'error': 'premium_gerekli', 'message': 'Bu özellik Premium pakete dahildir.'});
+      if (premiumHatasi > 0) {
+        premiumHatasi--;
+        return _y(503, {'error': 'gecici', 'message': ''});
+      }
+      final http.Response yanit;
+      if (yol == '/api/soru/analiz') {
+        yanit = _y(200, analizYaniti ?? {'cevap': 0, 'dogru': 0, 'yanlis': 0, 'pencereGun': 60, 'yeterli': false, 'dersler': [], 'zayifKonular': [], 'devam': null, 'denemeler': [], 'denemeDegisim': null});
+      } else if (yol == '/api/soru/rota') {
+        yanit = _y(200, rotaYaniti ?? {'rota': null, 'yeterli': rotaYeterli, 'gerekenCevap': 20});
+      } else {
+        yanit = rotaYenileYaniti == null ? _y(422, {'error': 'veri_yetersiz', 'message': 'Rota için en az 20 cevap ve en az bir zayıf konu gerekir.'}) : _y(200, {'rota': rotaYenileYaniti});
+        if (rotaYenileYaniti != null) rotaYaniti = {'rota': rotaYenileYaniti};
+      }
+      if (premiumTut) {
+        final c = Completer<void>();
+        premiumTutulan.add(c);
+        await c.future;
+      }
+      return yanit;
+    }
     if (yol.startsWith('/api/soru/')) {
       if (!soruServisiAcik) return _y(404, {'error': 'yok', 'message': ''});
       if (yol == '/api/soru/ozet') {

@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 
 import 'modeller.dart';
 import 'oturum_deposu.dart';
+import 'premium_modeller.dart';
 
 /// Hata türleri ekranlarda ayrı durumlara bağlanır.
 enum HataTuru {
@@ -228,6 +229,17 @@ class AkeApi {
     _anahtar = null;
     _hesapId = null;
     await _depo.sil();
+  }
+
+  // ---------- Premium: analiz ve 7 günlük rota (sunucu yalnız Premium'a verir; yoksa 403 premium_gerekli) ----------
+  Future<Analiz> premiumAnaliz({required int tzDk, String? beklenenHesap}) async => Analiz.fromJson(await _istek('GET', '/api/soru/analiz?tz=$tzDk', beklenenHesap: beklenenHesap));
+
+  Future<RotaYaniti> rotaOku({required int tzDk, String? beklenenHesap}) async => RotaYaniti.fromJson(await _istek('GET', '/api/soru/rota?tz=$tzDk', beklenenHesap: beklenenHesap));
+
+  /// Rotayı güncel veriden yeniden hesaplatır. Veri yetersizse 422 `veri_yetersiz` (mesaj sunucudan).
+  Future<Rota> rotaYenile({required int tzDk, String? beklenenHesap}) async {
+    final y = await _istek('POST', '/api/soru/rota-yenile?tz=$tzDk', govde: const {}, beklenenHesap: beklenenHesap);
+    return Rota.fromJson(Map<String, dynamic>.from(y['rota'] as Map));
   }
 
   // ---------- ilerleme ----------

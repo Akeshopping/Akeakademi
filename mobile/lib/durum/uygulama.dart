@@ -16,7 +16,7 @@ import 'package:flutter/material.dart' show ThemeMode;
 enum Faz { yukleniyor, ag, giris, oturumBitti, ana }
 
 /// Menü sekmesinin alt sayfaları (sitedeki Menü bölümü): null = menü listesi.
-enum MenuSayfasi { gelisim, plan, paket, ayarlar }
+enum MenuSayfasi { gelisim, plan, paket, ayarlar, rota, analiz }
 
 /// Uygulamanın kök durumu: oturum var mı, süresi doldu mu, ağ var mı.
 class UygulamaModeli extends ChangeNotifier {
@@ -47,7 +47,33 @@ class UygulamaModeli extends ChangeNotifier {
   void sekmeGit(int i) {
     if (sekme == i) return;
     sekme = i;
+    if (i == 4 && menuSayfasi == null) unawaited(planiTazele()); // Menü listesi açılırken Premium girişleri sunucudaki plana göre belirlenir
     notifyListeners();
+  }
+
+  /// Sunucunun söylediği paket (yalnız Menü'deki Premium girişlerini göstermek için; erişimi yine sunucu yetkilendirir).
+  HesapDurumu? hesapDurumu;
+  bool get premiumMu => hesapDurumu?.plan == 'premium';
+  int _planNesil = 0; // yalnız en son okuma uygulanır; hesap değiştiyse eski yanıt atılır
+
+  Future<void> planiTazele() async {
+    final id = kullanici?.id;
+    if (id == null) return;
+    final n = ++_planNesil;
+    try {
+      final d = await api.hesapDurumu(beklenenHesap: id);
+      if (n == _planNesil && kullanici?.id == id) {
+        hesapDurumu = d;
+        notifyListeners();
+      }
+    } catch (_) {
+      // okunamazsa önceki bilgi kalır; Premium girişleri yeni bir hesapta asla önceki hesaptan miras alınmaz (aşağıda sıfırlanır)
+    }
+  }
+
+  void _planiSifirla() {
+    hesapDurumu = null;
+    _planNesil++;
   }
 
   /// Menü sekmesinde açık alt sayfa (Gelişim, Plan, Ayarlar); null ise menü listesi.
@@ -55,6 +81,7 @@ class UygulamaModeli extends ChangeNotifier {
   void menuyeGit(MenuSayfasi? s) {
     sekme = 4;
     menuSayfasi = s;
+    if (s == null) unawaited(planiTazele());
     notifyListeners();
   }
 
@@ -75,6 +102,7 @@ class UygulamaModeli extends ChangeNotifier {
   Future<void> hesapSil() async {
     await api.hesapSil();
     _odemeyiKapat();
+    _planiSifirla();
     senkron.temizle();
     kullanici = null;
     odak = null;
@@ -89,6 +117,9 @@ class UygulamaModeli extends ChangeNotifier {
         saat = saat ?? DateTime.now {
     api.oturumBittiDinleyici = () {
       _odemeyiKapat();
+      _planiSifirla();
+      sekme = 0;
+      menuSayfasi = null;
       kullanici = null;
       odak = null;
       senkron.oturumBitti();
@@ -168,6 +199,8 @@ class UygulamaModeli extends ChangeNotifier {
   /// Aktif hesap bu kimliktir: başka hesabın bekleyen kayıtları silinir; bu hesabın işlenmemiş cevapları sunucudan toparlanır.
   void _hesabaGec(String id) {
     _odemeyiKapat();
+    _planiSifirla();
+    menuSayfasi = null;
     if (magaza != null) {
       odeme = OdemeModeli(api, magaza!, hesapId: id);
       unawaited(odeme!.baslat());
@@ -186,6 +219,7 @@ class UygulamaModeli extends ChangeNotifier {
 
   Future<void> cikis() async {
     _odemeyiKapat();
+    _planiSifirla();
     await api.cikis();
     senkron.temizle();
     kullanici = null;

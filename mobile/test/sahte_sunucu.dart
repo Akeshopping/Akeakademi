@@ -205,7 +205,7 @@ class SahteSunucu {
     if (yol.startsWith('/api/hesap/veri/')) return _y(500, {'error': 'mobil_veri_yazmamali'});
     if (yol == '/api/soru/analiz' || yol == '/api/soru/rota' || yol == '/api/soru/rota-yenile') {
       premiumIstekleri.add('${r.method} ${yol.substring(9)}?tz=${r.url.queryParameters['tz']}');
-      if (!paketli && !magazaPremiumAcik) return _y(403, {'error': 'premium_gerekli', 'message': 'Bu özellik Premium pakete dahildir.'});
+      if (!paketli && !magazaPaketAcik) return _y(403, {'error': 'premium_gerekli', 'message': 'Bu özellik Premium pakete dahildir.'});
       if (premiumHatasi > 0) {
         premiumHatasi--;
         return _y(503, {'error': 'gecici', 'message': ''});

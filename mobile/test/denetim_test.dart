@@ -30,7 +30,26 @@ void _ayarla(WidgetTester t, {required double yazi, required bool koyu, bool har
   addTearDown(t.platformDispatcher.clearAllTestValues);
 }
 
-String _metin(Object e) => '$e'.split('\n').first;
+/// Çizim hatalarını (taşma dahil) tek tek ve hangi widget'ın yol açtığıyla toplar; test ilk hatada durmaz.
+class _Toplayici {
+  final List<String> bulgular = [];
+  String nerede = '';
+  FlutterExceptionHandler? _eski;
+  void baslat() {
+    _eski = FlutterError.onError;
+    FlutterError.onError = (d) {
+      final satirlar = d.toString().split('\n');
+      final ilk = satirlar.firstWhere((e) => e.trim().isNotEmpty, orElse: () => '');
+      final i = satirlar.indexWhere((e) => e.contains('relevant error-causing widget'));
+      final kim = i >= 0 && i + 1 < satirlar.length ? satirlar[i + 1].trim() : '';
+      final dosya = RegExp(r'lib/[a-z_/]+\.dart:\d+').firstMatch(d.toString())?.group(0) ?? '';
+      final kayit = '[$nerede] ${ilk.replaceAll(RegExp(r'^[═╞╡ ]+'), '').trim()} | $kim $dosya';
+      if (!bulgular.contains(kayit)) bulgular.add(kayit);
+    };
+  }
+
+  void bitir() => FlutterError.onError = _eski;
+}
 
 void main() {
   for (final g in [320.0, 390.0]) {
@@ -40,10 +59,12 @@ void main() {
         testWidgets('DENETİM giriş akışı taşmadan çizilir ($et)', (t) async {
           _ekran(t, g, 640);
           _ayarla(t, yazi: yazi, koyu: koyu);
-          final bul = <String>[];
+          final top = _Toplayici()..baslat();
+          addTearDown(top.bitir);
+          final bul = top.bulgular;
           void kontrol(String nerede) {
-            final e = t.takeException();
-            if (e != null) bul.add('$nerede: ${_metin(e)}');
+            t.takeException();
+            top.nerede = nerede;
           }
 
           final s = SahteSunucu(), m = _model(s);
@@ -77,11 +98,13 @@ void main() {
         testWidgets('DENETİM uygulama ekranları taşmadan çizilir ($et)', (t) async {
           _ekran(t, g, 780);
           _ayarla(t, yazi: yazi, koyu: koyu);
-          final bul = <String>[];
+          final top = _Toplayici()..baslat();
+          addTearDown(top.bitir);
+          final bul = top.bulgular;
           Future<void> kontrol(String nerede) async {
+            top.nerede = nerede;
             await t.pumpAndSettle();
-            final e = t.takeException();
-            if (e != null) bul.add('$nerede: ${_metin(e)}');
+            t.takeException();
           }
 
           final s = SahteSunucu()..ilerlemeler['u1'] = {'mat|Sayılar': [7, 3, 0], 'fiz|Optik': [2, 8, 0]};

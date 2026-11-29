@@ -323,14 +323,14 @@ class _Gorev extends StatelessWidget {
           ),
         ),
         ),
-        Semantics(
+        MergeSemantics(child: Semantics(
           button: true,
           label: 'Görevi sil: ${g.metin}',
           child: AkeDokun(
             basinca: mesgul ? null : () => sil(g.id),
             child: SizedBox(key: ValueKey('gorev-sil-${g.id}'), width: 48, height: 48, child: Icon(Icons.delete_outline_rounded, color: t.murekkep3, size: 22)),
           ),
-        ),
+        )),
       ]),
     );
   }

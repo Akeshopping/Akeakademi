@@ -134,14 +134,14 @@ class AkeSayfa extends StatelessWidget {
               decoration: BoxDecoration(border: Border(bottom: BorderSide(color: Colors.white.withValues(alpha: 0.08)))),
               child: Row(children: [
                 if (geriGoster)
-                  Semantics(
+                  MergeSemantics(child: Semantics(
                     button: true,
                     label: 'Geri',
                     child: AkeDokun(
                       basinca: () => Navigator.of(context).maybePop(),
                       child: const SizedBox(width: 48, height: 48, child: Icon(Icons.arrow_back_rounded, color: AkeTok.porselen)),
                     ),
-                  ),
+                  )),
                 Expanded(child: Text(baslik, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: AkeTok.porselen, fontSize: 17, fontWeight: FontWeight.w700))),
                 if (sag != null) sag!,
               ]),

@@ -124,7 +124,7 @@ class _UstCubuk extends StatelessWidget {
           const AmblemKutu(boyut: 32),
           const SizedBox(width: 10),
           Expanded(child: Align(alignment: Alignment.centerLeft, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: AkeYaziMarka(renk: t.ustMetin, akademiGoster: false)))),
-          Semantics(
+          MergeSemantics(child: Semantics(
             button: true,
             label: 'Temayı değiştir',
             child: AkeDokun(
@@ -136,8 +136,8 @@ class _UstCubuk extends StatelessWidget {
                 child: Icon(Theme.of(context).brightness == Brightness.dark ? Icons.light_mode_outlined : Icons.dark_mode_outlined, color: t.ustMetin, size: 22),
               ),
             ),
-          ),
-          Semantics(
+          )),
+          MergeSemantics(child: Semantics(
             button: true,
             label: 'Hesabım ve ayarlar',
             child: AkeDokun(
@@ -156,7 +156,7 @@ class _UstCubuk extends StatelessWidget {
                 ),
               ),
             ),
-          ),
+          )),
           if (kalanGun != null)
             Semantics(
               label: 'YKS 2027 sınavına $kalanGun gün kaldı',

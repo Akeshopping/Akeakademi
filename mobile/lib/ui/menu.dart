@@ -30,7 +30,7 @@ class MenuSekmesi extends StatelessWidget {
         };
         final t = context.ake;
         return Column(children: [
-          Semantics(
+          MergeSemantics(child: Semantics(
             button: true,
             label: 'Menüye dön',
             child: AkeDokun(
@@ -49,7 +49,7 @@ class MenuSekmesi extends StatelessWidget {
                 ]),
               ),
             ),
-          ),
+          )),
           Expanded(child: icerik),
         ]);
       },

@@ -270,14 +270,14 @@ class _AiSekmesiState extends State<AiSekmesi> {
             ),
           ),
           const SizedBox(width: 8),
-          Semantics(
+          MergeSemantics(child: Semantics(
             button: true,
             label: 'Gönder',
             child: AkeDokun(
               basinca: _bekliyor ? null : () => _gonder(),
               child: Container(key: const ValueKey('ai-gonder'), width: 52, height: 52, decoration: BoxDecoration(color: _bekliyor ? t.girinti : t.mercan, borderRadius: BorderRadius.circular(14)), child: Icon(Icons.arrow_upward_rounded, color: _bekliyor ? t.murekkep3 : t.mercanUstu)),
             ),
-          ),
+          )),
           ]),
           if (d.aiMesajLimit > 0)
             Padding(

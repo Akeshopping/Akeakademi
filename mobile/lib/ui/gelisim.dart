@@ -154,7 +154,7 @@ class _SonGunler extends StatelessWidget {
               for (final g in gunler)
                 Expanded(
                   child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
-                    Text(g.soru == 0 ? '' : '${g.soru}', style: rakamStili(t.murekkep2, 11, agirlik: FontWeight.w500)),
+                    Text(g.soru == 0 ? '' : '${g.soru}', textScaler: TextScaler.noScaling, style: rakamStili(t.murekkep2, 11, agirlik: FontWeight.w500)),
                     const SizedBox(height: 3),
                     AnimatedContainer(
                       duration: const Duration(milliseconds: 360),
@@ -164,7 +164,7 @@ class _SonGunler extends StatelessWidget {
                       decoration: BoxDecoration(color: g.soru == 0 ? t.cizgi : t.mercanDeko, borderRadius: BorderRadius.circular(6)),
                     ),
                     const SizedBox(height: 6),
-                    Text(_kisa[DateTime.parse(g.gun).weekday - 1], style: TextStyle(color: t.murekkep3, fontSize: 11)),
+                    Text(_kisa[DateTime.parse(g.gun).weekday - 1], textScaler: TextScaler.noScaling, style: TextStyle(color: t.murekkep3, fontSize: 11)),
                   ]),
                 ),
             ]),

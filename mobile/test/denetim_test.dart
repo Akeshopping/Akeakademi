@@ -30,6 +30,13 @@ void _ayarla(WidgetTester t, {required double yazi, required bool koyu, bool har
   addTearDown(t.platformDispatcher.clearAllTestValues);
 }
 
+/// pumpAndSettle sonsuz animasyonda (yükleme çubuğu vb.) asla bitmez ve testi 10 dk asar; sınırlı sürede ilerletir.
+Future<void> _bekle(WidgetTester t) async {
+  for (var i = 0; i < 14; i++) {
+    await t.pump(const Duration(milliseconds: 150));
+  }
+}
+
 /// Çizim hatalarını (taşma dahil) tek tek ve hangi widget'ın yol açtığıyla toplar; test ilk hatada durmaz.
 class _Toplayici {
   final List<String> bulgular = [];
@@ -60,7 +67,6 @@ void main() {
           _ekran(t, g, 640);
           _ayarla(t, yazi: yazi, koyu: koyu);
           final top = _Toplayici()..baslat();
-          addTearDown(top.bitir);
           final bul = top.bulgular;
           void kontrol(String nerede) {
             t.takeException();
@@ -70,28 +76,29 @@ void main() {
           final s = SahteSunucu(), m = _model(s);
           await m.baslat();
           await t.pumpWidget(AkeUygulamasi(model: m));
-          await t.pumpAndSettle();
+          await _bekle(t);
           kontrol('karşılama');
           await t.tap(find.text('Ücretsiz başla'));
-          await t.pumpAndSettle();
+          await _bekle(t);
           kontrol('e-posta formu');
           await t.enterText(find.byType(TextField), 'ogrenci@ornek.com');
           t.view.viewInsets = const FakeViewPadding(bottom: 300); // klavye açık
           addTearDown(t.view.resetViewInsets);
-          await t.pumpAndSettle();
+          await _bekle(t);
           kontrol('e-posta formu + klavye');
           t.view.resetViewInsets();
           await t.tap(find.text('Giriş kodu gönder'));
-          await t.pumpAndSettle();
+          await _bekle(t);
           kontrol('kod formu');
           t.view.viewInsets = const FakeViewPadding(bottom: 300);
-          await t.pumpAndSettle();
+          await _bekle(t);
           kontrol('kod formu + klavye');
           t.view.resetViewInsets();
           await t.enterText(find.byType(TextField), '00000000');
           await t.tap(find.text('Giriş yap'));
-          await t.pumpAndSettle();
+          await _bekle(t);
           kontrol('yanlış kod hatası');
+          top.bitir(); // çerçeve, testin sonunda onError'ın eski hâline döndüğünü ister
           expect(bul, isEmpty, reason: bul.join('\n'));
         });
 
@@ -99,11 +106,10 @@ void main() {
           _ekran(t, g, 780);
           _ayarla(t, yazi: yazi, koyu: koyu);
           final top = _Toplayici()..baslat();
-          addTearDown(top.bitir);
           final bul = top.bulgular;
           Future<void> kontrol(String nerede) async {
             top.nerede = nerede;
-            await t.pumpAndSettle();
+            await _bekle(t);
             t.takeException();
           }
 
@@ -125,6 +131,7 @@ void main() {
           await kontrol('AI sohbeti');
           m.menuyeGit(MenuSayfasi.paket);
           await kontrol('paketler (paketli)');
+          top.bitir(); // çerçeve, testin sonunda onError'ın eski hâline döndüğünü ister
           expect(bul, isEmpty, reason: bul.join('\n'));
         });
       }
@@ -138,10 +145,10 @@ void main() {
     final m = _model(s, anahtar: SahteSunucu.anahtar);
     await m.baslat();
     await t.pumpWidget(AkeUygulamasi(model: m));
-    await t.pumpAndSettle();
+    await _bekle(t);
     for (var i = 0; i < 5; i++) {
       m.sekmeGit(i);
-      await t.pumpAndSettle();
+      await _bekle(t);
     }
     expect(t.takeException(), isNull);
   });

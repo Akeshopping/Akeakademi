@@ -408,11 +408,12 @@ class _AnalizSayfasiState extends State<AnalizSayfasi> {
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Expanded(child: Text('${Katalog.dersAdi(d.ders)} · ${d.cozulen} soru', style: const TextStyle(height: 1.3))),
                 const SizedBox(width: 8),
-                Text(
+                Flexible(
+                    child: Text(
                   d.degisim == null ? '%${d.yuzde} (karşılaştırma için az veri)' : (d.degisim! >= 0 ? '+${d.degisim} puan' : '${d.degisim} puan'),
                   textAlign: TextAlign.right,
                   style: TextStyle(color: d.degisim == null ? t.murekkep3 : (d.degisim! >= 0 ? t.dogru : t.yanlis), fontWeight: FontWeight.w600, fontSize: 13.5),
-                ),
+                )),
               ]),
             ),
         ]),

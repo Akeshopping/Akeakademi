@@ -86,9 +86,9 @@ class _RotaSayfasiState extends State<RotaSayfasi> {
     final n = ++_nesil;
     try {
       final r = await m.api.rotaYenile(tzDk: _tz, beklenenHesap: _hesap);
-      if (n == _nesil && mounted) setState(() { _y = RotaYaniti(r, true, _y?.gerekenCevap ?? 20); _hata = null; });
+      if (n == _nesil && mounted) setState(() { _y = RotaYaniti(r, true, _y?.gerekenCevap ?? 20, _y?.gerekenFarkli ?? 15); _hata = null; });
     } catch (e) {
-      if (mounted) setState(() => _uyari = e is ApiHata && e.kod == 'veri_yetersiz' && e.mesaj.isNotEmpty ? e.mesaj : hataMetni(e));
+      if (mounted) setState(() => _uyari = e is ApiHata && (e.kod == 'veri_yetersiz' || e.kod == 'havuz_yetersiz') && e.mesaj.isNotEmpty ? e.mesaj : hataMetni(e));
     } finally {
       if (mounted) setState(() => _mesgul = false);
     }
@@ -150,7 +150,7 @@ class _RotaSayfasiState extends State<RotaSayfasi> {
             Text(
               y.yeterli
                   ? 'Cevaplarından zayıf konuların bulundu. Rota; her görevin neden seçildiğini yazar ve 7 gün sürer.'
-                  : 'Rota gerçek cevaplarından hesaplanır; en az ${y.gerekenCevap} cevap ve en az bir zayıf konu gerekir. Bir konudan soru çözdükçe burası hazırlanır.',
+                  : 'Rota gerçek cevaplarından hesaplanır; en az ${y.gerekenCevap} cevap (en az ${y.gerekenFarkli}'i farklı soru) ve en az bir zayıf konu gerekir. Aynı soruları tekrar çözmek sayıyı artırmaz. Bir konudan soru çözdükçe burası hazırlanır.',
               style: TextStyle(color: t.murekkep2, height: 1.4),
             ),
             const SizedBox(height: 14),
@@ -223,7 +223,7 @@ class _GorevKarti extends StatelessWidget {
     final t = context.ake;
     final g = gorev;
     final baslik = g.tur == 'deneme' ? 'Mini deneme çöz' : '${g.tur == 'tekrar' ? 'Tekrar · ' : ''}${_konuAdi(g.ders, g.konu)}';
-    final ilerleme = g.tur == 'deneme' ? (g.bitti ? 'Deneme çözüldü' : '1 deneme') : '${g.yapilan} / ${g.adet} soru';
+    final ilerleme = g.tur == 'deneme' ? (g.bitti ? 'Deneme çözüldü' : '1 deneme') : g.yeterliSoruYok ? 'Bu konuda yeterli soru yok' : '${g.yapilan} / ${g.adet} farklı soru';
     return KartKutu(
       key: ValueKey('rota-gorev-${g.id}'),
       padding: const EdgeInsets.all(14),
@@ -238,7 +238,9 @@ class _GorevKarti extends StatelessWidget {
         const SizedBox(height: 6),
         Text('Neden: ${g.neden}', style: TextStyle(color: t.murekkep2, fontSize: 13.5, height: 1.4)),
         const SizedBox(height: 10),
-        if (g.bitti)
+        if (g.yeterliSoruYok)
+          Hap('Yeterli soru yok', key: ValueKey('rota-yetersiz-${g.id}'), zemin: t.girinti, yazi: t.murekkep3)
+        else if (g.bitti)
           Hap('Tamamlandı', zemin: t.dogruZemin, yazi: t.dogru)
         else if (gecmis)
           Hap('Bu gün geçti', zemin: t.girinti, yazi: t.murekkep3)

@@ -80,7 +80,9 @@ class RotaGorevi {
   final String id, tur, ders, konu, neden, tarih;
   final int gun, adet, yapilan;
   final bool bugun, bitti;
-  const RotaGorevi({required this.id, required this.tur, required this.ders, required this.konu, required this.neden, required this.tarih, required this.gun, required this.adet, required this.yapilan, required this.bugun, required this.bitti});
+  /// Sunucu: bu konuda bankada yeterli farklı soru yok; görev sayıma girmez, Başla gösterilmez.
+  final bool yeterliSoruYok;
+  const RotaGorevi({required this.id, required this.tur, required this.ders, required this.konu, required this.neden, required this.tarih, required this.gun, required this.adet, required this.yapilan, required this.bugun, required this.bitti, this.yeterliSoruYok = false});
   factory RotaGorevi.fromJson(Map<String, dynamic> j) => RotaGorevi(
         id: '${j['id'] ?? ''}',
         tur: '${j['tur'] ?? ''}',
@@ -93,6 +95,7 @@ class RotaGorevi {
         yapilan: _i(j['yapilan']),
         bugun: j['bugun'] == true,
         bitti: j['bitti'] == true,
+        yeterliSoruYok: j['yeterliSoruYok'] == true,
       );
 }
 
@@ -121,7 +124,7 @@ class Rota {
 class RotaYaniti {
   final Rota? rota;
   final bool yeterli;
-  final int gerekenCevap;
-  const RotaYaniti(this.rota, this.yeterli, this.gerekenCevap);
-  factory RotaYaniti.fromJson(Map<String, dynamic> j) => RotaYaniti(j['rota'] is Map ? Rota.fromJson(_m(j['rota'])) : null, j['yeterli'] == true, _i(j['gerekenCevap']) == 0 ? 20 : _i(j['gerekenCevap']));
+  final int gerekenCevap, gerekenFarkli;
+  const RotaYaniti(this.rota, this.yeterli, this.gerekenCevap, [this.gerekenFarkli = 15]);
+  factory RotaYaniti.fromJson(Map<String, dynamic> j) => RotaYaniti(j['rota'] is Map ? Rota.fromJson(_m(j['rota'])) : null, j['yeterli'] == true, _i(j['gerekenCevap']) == 0 ? 20 : _i(j['gerekenCevap']), _i(j['gerekenFarkli']) == 0 ? 15 : _i(j['gerekenFarkli']));
 }

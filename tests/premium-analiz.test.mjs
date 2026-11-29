@@ -31,6 +31,7 @@ async function coz(c, konu, n, yanlisN) {
     const a = dogruSik(s.id), secim = i < yanlisN ? (a + 1) % 5 : a;
     assert.equal((await api("cevap", { cookie: c.cookie, govde: { oturum: o.j.oturum, soru: s.id, secim } })).s, 200);
   }
+  await api("bitir", { cookie: c.cookie, govde: { oturum: o.j.oturum } });   // açık oturum sınırı (MAKS_ACIK) dolmasın
   return o.j.oturum;
 }
 
@@ -137,4 +138,80 @@ test("8) hesap silinince rota ve oturum verisi de silinir", async () => {
   assert.equal(r.status, 200);
   assert.equal(DB.db.prepare("SELECT COUNT(*) n FROM premium_rota WHERE kid = ?").get(c.kid).n, 0);
   assert.equal(DB.db.prepare("SELECT COUNT(*) n FROM soru_oturum WHERE kid = ?").get(c.kid).n, 0);
+});
+
+/* ====== Soru havuzu ve FARKLI soru sayımı (ücretli ürün: tekrarla ilerleme şişirilemez) ====== */
+tohumla(DB, 5, { onek: "dar", s: "mat", konular: ["Dar"], zorluklar: [1, 2, 3] });     // 5 uygun soru: gerçek Preview'daki mat/Sayılar durumu
+tohumla(DB, 3, { onek: "cok", s: "mat", konular: ["Çok dar"], zorluklar: [1, 2, 3] }); // 3 uygun soru: rota için yetersiz
+const gorevOku = async c => (await uc("rota", c)).j.rota;
+
+test("9) DAR HAVUZ: 5 farklı soruluk konuda aynı sorular tekrar çözülerek 14/14 görev TAMAMLANAMAZ; hedef havuzu aşmaz", async () => {
+  const c = await kullanici("pa9@ornek.com", "premium");
+  await coz(c, "Dar", 5, 5);                       // 5 farklı soru, hepsi yanlış → zayıf
+  await coz(c, "Fonksiyonlar", 20, 0);             // 20 farklı soru, hepsi doğru → toplam 25 cevap, 25 farklı soru
+  const y = await uc("rota-yenile", c, { m: "POST" }); assert.equal(y.s, 200, JSON.stringify(y.j));
+  const g0 = y.j.rota.gorevler.find(g => g.gun === 0);
+  assert.equal(g0.konu, "Dar");
+  assert.ok(g0.adet <= 5, `hedef konudaki çözülebilir farklı soru sayısını (5) aşmamalı; adet=${g0.adet}`);
+  for (let i = 0; i < 3; i++) await coz(c, "Dar", 5, 0);   // AYNI 5 soru, aynı gün, üç kez
+  const g = (await gorevOku(c)).gorevler.find(x => x.id === g0.id);
+  assert.ok(g.yapilan <= 5, `aynı soru aynı gün tek sayılır; yapilan=${g.yapilan}`);
+  assert.equal(g.bitti, g.yapilan >= g.adet);
+  assert.ok(g.adet <= 5);
+});
+
+test("10) EŞİK: 20 cevap yalnız 3 soruyu tekrar ederek toplanırsa rota AÇILMAZ (en az 15 farklı soru)", async () => {
+  const c = await kullanici("pa10@ornek.com", "premium");
+  for (let i = 0; i < 7; i++) await coz(c, "Çok dar", 3, 3);   // 21 cevap, 3 farklı soru
+  const a = (await uc("analiz", c)).j;
+  assert.equal(a.cevap, 21); assert.equal(a.farkliSoru, 3);
+  assert.equal(a.yeterli, false, "21 cevap ama 3 farklı soru: kişisel rota için güvenilir değil");
+  const y = await uc("rota-yenile", c, { m: "POST" }); assert.equal(y.s, 422); assert.equal(y.j.error, "veri_yetersiz");
+  assert.equal(y.j.gerekenFarkli, 15);
+  assert.equal((await uc("rota", c)).j.gerekenFarkli, 15);
+});
+
+test("11) ÇOK DAR HAVUZ: tek zayıf konu 5'ten az soruluksa açık 'yeterli soru yok' (422 havuz_yetersiz); geniş konu varsa o konu rotadan çıkar", async () => {
+  const c = await kullanici("pa11@ornek.com", "premium");
+  await coz(c, "Çok dar", 3, 3); await coz(c, "Çok dar", 3, 3);          // 6 cevap, 3 farklı: zayıf konu ama havuz 3
+  await coz(c, "Fonksiyonlar", 20, 0);                                    // 26 cevap, 23 farklı
+  const a = (await uc("analiz", c)).j; assert.equal(a.yeterli, true); assert.ok(a.zayifKonular.some(k => k.konu === "Çok dar"));
+  const y = await uc("rota-yenile", c, { m: "POST" });
+  assert.equal(y.s, 422); assert.equal(y.j.error, "havuz_yetersiz"); assert.match(y.j.message, /yeterli farklı soru/);
+  await coz(c, "Limit", 8, 8);                                            // geniş havuzlu ikinci zayıf konu
+  const y2 = await uc("rota-yenile", c, { m: "POST" }); assert.equal(y2.s, 200, JSON.stringify(y2.j));
+  assert.ok(y2.j.rota.gorevler.filter(g => g.tur !== "deneme").every(g => g.konu !== "Çok dar"), "havuzu yetmeyen konu rotaya girmez");
+});
+
+test("12) SAYIM KURALI (saf): aynı gün aynı soru bir kez; başka günün bilinçli tekrarı O GÜNÜN görevinde bir kez sayılır", () => {
+  const tz = 180, d0 = Date.UTC(2026, 10, 29, 9), gun = n => d0 + n * 86400000;
+  const rota = { baslangic: "2026-11-29", olusturma: d0 - 1000, gorevler: [
+    { id: "g0-0", gun: 0, tur: "soru", ders: "mat", konu: "Dar", adet: 5, neden: "x" },
+    { id: "g1-0", gun: 1, tur: "soru", ders: "mat", konu: "Dar", adet: 5, neden: "x" }] };
+  const sat = (id, g) => ({ id, ders: "mat", konu: "Dar", secim: 0, dogru: 0, zaman: gun(g) + 1000, mod: "practice", oturum: "o" + g, durum: "bitti", bitis: gun(g) });
+  const satirlar = [];
+  for (let k = 0; k < 4; k++) for (const id of ["q1", "q2", "q3"]) satirlar.push(sat(id, 0));    // gün 0: 12 satır, 3 farklı soru
+  for (const id of ["q1", "q2"]) satirlar.push(sat(id, 1));                                        // gün 1: aynı soruları bilinçli tekrar
+  const d = rotaDurumu(rota, satirlar, gun(1) + 5000, tz);
+  assert.equal(d.gorevler[0].yapilan, 3, "gün 0: 12 cevap ama 3 farklı soru");
+  assert.equal(d.gorevler[1].yapilan, 2, "gün 1: dünkü soruların bilinçli tekrarı bugünün görevinde (1 kez) sayılır");
+  assert.equal(d.gorevler[0].bitti, false);
+});
+
+test("13) GEÇİŞ: havuz bilgisi olmayan eski rota okunurken hedef havuza göre sınırlanır; havuzu 5'ten az olan görev 'yeterli soru yok' diye ayrılır", () => {
+  const tz = 180, d0 = Date.UTC(2026, 10, 29, 9);
+  const eski = { surum: 1, baslangic: "2026-11-29", olusturma: d0 - 1000, gorevler: [
+    { id: "g0-0", gun: 0, tur: "soru", ders: "mat", konu: "Dar", adet: 14, neden: "x" },
+    { id: "g1-0", gun: 1, tur: "soru", ders: "mat", konu: "Çok dar", adet: 14, neden: "x" },
+    { id: "g6-1", gun: 6, tur: "deneme", ders: "", konu: "", adet: 1, neden: "x" }] };
+  const sat = id => ({ id, ders: "mat", konu: "Dar", secim: 0, dogru: 0, zaman: d0 + 1000, mod: "practice", oturum: "o", durum: "bitti", bitis: d0 });
+  const satirlar = ["q1", "q2", "q3", "q4", "q5", "q1", "q2", "q3", "q4", "q5", "q1", "q2", "q3", "q4", "q5"].map(sat);   // 15 satır, 5 farklı soru
+  const havuz = new Map([["mat|Dar", 5], ["mat|Çok dar", 3]]);
+  const d = rotaDurumu(eski, satirlar, d0 + 5000, tz, havuz);
+  const g0 = d.gorevler.find(g => g.id === "g0-0"), g1 = d.gorevler.find(g => g.id === "g1-0");
+  assert.equal(g0.adet, 5); assert.equal(g0.yapilan, 5); assert.equal(g0.bitti, true, "5 farklı sorunun hepsi çözüldü");
+  assert.equal(g1.yeterliSoruYok, true); assert.equal(g1.bitti, false);
+  assert.equal(d.toplam, 2, "yeterli soru yok görevi toplama girmez (deneme + dar konu)"); assert.equal(d.tamam, 1);
+  const havuzsuz = rotaDurumu(eski, satirlar, d0 + 5000, tz);   // havuz bilinmiyorsa eski davranış: hedef 14, ama FARKLI soru sayılır
+  assert.equal(havuzsuz.gorevler[0].yapilan, 5);
 });

@@ -254,4 +254,19 @@ void main() {
     expect(m.premiumMu, isFalse);
     expect(m.hesapDurumu, isNull);
   });
+
+  testWidgets('P13) Rota: havuzu yetmeyen konu "Yeterli soru yok" görünür, Başla çıkmaz; ilerleme "farklı soru" olarak yazılır', (t) async {
+    final r = _rota();
+    final g = (r['gorevler'] as List)[0] as Map<String, dynamic>;
+    g['yeterliSoruYok'] = true;
+    g['adet'] = 5;
+    final s = SahteSunucu()..paketli = true..rotaYaniti = {'rota': r};
+    final m = await _ac(t, s);
+    await _menu(t, m, MenuSayfasi.rota);
+    expect(find.byKey(const ValueKey('rota-yetersiz-g0-0')), findsOneWidget);
+    expect(find.text('Yeterli soru yok'), findsOneWidget);
+    expect(find.text('Bu konuda yeterli soru yok'), findsOneWidget);
+    expect(find.byKey(const ValueKey('rota-basla-g0-0')), findsNothing, reason: 'çözülecek soru olmayan göreve Başla verilmez');
+    expect(find.textContaining('0 / 10 farklı soru'), findsOneWidget);
+  });
 }

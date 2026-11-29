@@ -55,3 +55,10 @@ Her satırda: ✅ geçti / ❌ kaldı + ekran görüntüsü. Kalan satırın ne 
 
 ## Bu listenin kanıtladığı / kanıtlamadığı
 Bu listeyi cihazda geçmek "sandbox satın alma doğrulandı" demenin koşuludur. CI testleri sahte mağaza ve sahte sunucuyla çalışır; gerçek Google/Apple yanıtı kullanmaz.
+
+
+## Premium (satış kapalı; yalnız Premium erişimli test hesabıyla)
+- [ ] Gerçek telefonda Menü → "7 günlük rota": veri yokken boş durum, 20+ cevap ve zayıf konuyla rota oluşur, sorular çözülünce görev tamamlanır.
+- [ ] "Ayrıntılı analiz" ve "Bu konudan soru çöz" dönüşü.
+- [ ] Ücretsiz/Atılım hesapta Menü'de bu iki giriş YOK; Paketler'de Premium yalnız tanıtım (fiyat/düğme yok).
+- [ ] Etkin Atılım aboneliğiyle Paketler: ikinci abonelik başlatılamıyor.

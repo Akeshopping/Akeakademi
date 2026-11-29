@@ -105,6 +105,8 @@ class _PaketSekmesiState extends State<PaketSekmesi> with WidgetsBindingObserver
         ),
         // Premium kartı yalnız sunucu Premium ürünleri listelediyse görünür (ilk satış: yalnız Atılım).
         for (final plan in ['orta', if (_o.paketler.any((p) => p.plan == 'premium')) 'premium']) ...[const SizedBox(height: 14), _planKarti(t, plan, mesgul || _o.satinAlmaEngelli)],
+        // Satışa kapalıyken Premium yalnız TANITILIR: fiyat ve satın alma düğmesi yok; ne sağladığı ve hangi veriye ihtiyaç duyduğu yazılır.
+        if (!_o.paketler.any((p) => p.plan == 'premium')) ...[const SizedBox(height: 14), _premiumTanitim(t, h?.plan == 'premium')],
         const SizedBox(height: 14),
         AkeDugme(_o.islemdeUrun == null && !mesgul ? 'Satın almalarımı geri yükle' : 'İşlem sürüyor…', key: const ValueKey('paket-geri-yukle'), tur: DugmeTuru.cizgili, simge: Icons.restore_rounded, basinca: mesgul ? null : _o.geriYukle),
         const SizedBox(height: 14),
@@ -152,6 +154,43 @@ class _PaketSekmesiState extends State<PaketSekmesi> with WidgetsBindingObserver
     );
   }
 
+  static const _premiumOzellikleri = [
+    ('7 günlük kişisel rota', 'Cevaplarından zayıf konularını bulur, her gün için görev önerir ve her görevin NEDEN seçildiğini yazar. Tamamlanma, çözdüğün sorulardan kendiliğinden izlenir; istediğinde yeniden hesaplanır.'),
+    ('Ayrıntılı analiz', 'Tekrar eden zayıf konular, ders bazında haftalık değişim, denemeler arası fark ve "buradan devam et" önerisi; ilgili konunun sorularına tek dokunuşla dönersin.'),
+  ];
+
+  Widget _premiumTanitim(AkeTok t, bool zatenPremium) {
+    return KartKutu(
+      key: const ValueKey('paket-premium-tanitim'),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
+          const Text('Premium', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+          if (!zatenPremium) Hap('Şu an satışa açık değil', zemin: t.girinti, yazi: t.murekkep2),
+        ]),
+        const SizedBox(height: 6),
+        Text(
+          zatenPremium
+              ? 'Menü\'deki "7 günlük rota" ve "Ayrıntılı analiz" ekranları paketine dahildir.'
+              : 'Atılım\'daki her şeye ek olarak, çözdüğün sorulara göre kişisel çalışma desteği verir. Atılım ve ücretsiz paketteki hakların değişmez.',
+          key: const ValueKey('paket-premium-ozet'),
+          style: TextStyle(color: t.murekkep2, height: 1.4),
+        ),
+        for (final o in _premiumOzellikleri) ...[
+          const SizedBox(height: 10),
+          Text(o.$1, style: const TextStyle(fontWeight: FontWeight.w700)),
+          const SizedBox(height: 2),
+          Text(o.$2, style: TextStyle(color: t.murekkep2, fontSize: 13.5, height: 1.4)),
+        ],
+        const SizedBox(height: 10),
+        Text('Kişisel sonuçlar en az 20 cevap ve en az bir zayıf konu olduktan sonra oluşur; o zamana kadar bu ekranlar boş görünür. Ölçülmemiş bir başarı artışı vaat edilmez.', key: const ValueKey('paket-premium-sart'), style: TextStyle(color: t.murekkep3, fontSize: 13, height: 1.4)),
+        if (!zatenPremium && _o.aktifMagazaAboneligi) ...[
+          const SizedBox(height: 8),
+          Text('Etkin bir Atılım aboneliğin varken Premium\'a geçiş henüz kurulmadı; ikinci bir abonelik başlatılmaz.', key: const ValueKey('paket-premium-gecis'), style: TextStyle(color: t.murekkep2, fontSize: 13, height: 1.4)),
+        ],
+      ]),
+    );
+  }
+
   Widget _planKarti(AkeTok t, String plan, bool mesgul) {
     final satirlar = _o.paketler.where((p) => p.plan == plan).toList();
     final ad = plan == 'premium' ? 'Premium' : 'Atılım';
@@ -162,6 +201,10 @@ class _PaketSekmesiState extends State<PaketSekmesi> with WidgetsBindingObserver
         Text(ad, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
         const SizedBox(height: 4),
         Text(aciklama, style: TextStyle(color: t.murekkep2, height: 1.4)),
+        if (plan == 'premium') ...[
+          const SizedBox(height: 8),
+          Text('Ek olarak: 7 günlük kişisel rota ve ayrıntılı analiz (en az 20 cevap ve bir zayıf konu sonrası oluşur).', key: const ValueKey('paket-premium-ek'), style: TextStyle(color: t.murekkep2, height: 1.4)),
+        ],
         for (final s in satirlar) ...[
           const SizedBox(height: 10),
           AkeDugme(

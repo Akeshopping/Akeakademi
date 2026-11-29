@@ -35,7 +35,8 @@ Mobil AI ekranı bu turda yalnız hızlı sohbet çağrısını kullanır; geli�
 
 - **7 günlük kişisel rota** (`GET /api/soru/rota`, `POST /api/soru/rota-yenile`): zayıf konulardan günlük görev üretir, her görevin NEDENİNİ yazar; görev tamamlanması çözülen sorulardan KENDİLİĞİNDEN hesaplanır (rota oluşturulduktan sonraki cevaplar). Yeterli veri yoksa (en az 20 cevap ve bir zayıf konu) rota uydurulmaz. Ücretsiz manuel Plan yerinde kalır.
 - **Ayrıntılı analiz** (`GET /api/soru/analiz`): tekrar eden zayıf konular, ders bazında haftalık değişim (az veride karşılaştırma yazılmaz), son denemelerde ders ve en çok yanlış yapılan konular, nereden devam edileceği; "bu konudan soru çöz" ilgili soruya götürür. Temel sonuçlar (Gelişim, deneme sonucu) tüm paketlerde kalır.
-- Mobilde Menü'de bu iki giriş yalnız sunucu hesabı Premium dediğinde görünür; Paketler ekranı satış kapalıyken Premium'u hiç göstermez.
+- Mobilde Menü'de bu iki giriş yalnız sunucu hesabı Premium dediğinde görünür. Paketler ekranı satış kapalıyken Premium'u **yalnız tanıtır**: "Şu an satışa açık değil" rozeti, iki özelliğin ne sağladığı ve "en az 20 cevap ve bir zayıf konu sonrası oluşur" şartı; **fiyat ve satın alma düğmesi yok**. Etkin bir Atılım mağaza aboneliği varken kartta "Premium'a geçiş henüz kurulmadı; ikinci abonelik başlatılmaz" yazar (mevcut `satinAlmaEngelli` kuralı ikinci aboneliği zaten engeller). Premium'a YÜKSELTME akışı bilerek yoktur.
+- Gerçek Preview kanıtı ve ortam ayrımı: `docs/mobil-denetim-matrisi.md`.
 
 ### Derin Çözüm Koçu — bilerek eklenmedi
 

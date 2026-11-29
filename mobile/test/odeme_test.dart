@@ -777,7 +777,53 @@ void main() {
     expect(find.byKey(const ValueKey('paket-satin-atilim_yillik')), findsOneWidget);
     expect(find.byKey(const ValueKey('paket-satin-premium_aylik')), findsNothing);
     expect(find.byKey(const ValueKey('paket-satin-premium_yillik')), findsNothing);
-    expect(find.text('Premium'), findsNothing);
+    // Satış kapalıyken Premium yalnız TANITILIR: fiyat ve satın alma düğmesi yok.
+    expect(find.byKey(const ValueKey('paket-premium-tanitim')), findsOneWidget);
+    expect(find.text('Şu an satışa açık değil'), findsOneWidget);
+    expect(find.text('7 günlük kişisel rota'), findsOneWidget);
+    expect(find.text('Ayrıntılı analiz'), findsOneWidget);
+    expect(find.textContaining('en az 20 cevap'), findsWidgets);
+    expect(find.textContaining('399'), findsNothing);
+    expect(find.textContaining('premium_'), findsNothing);
+    expect(find.byKey(const ValueKey('paket-premium-gecis')), findsNothing, reason: 'etkin mağaza aboneliği yokken geçiş notu çıkmaz');
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('34) Etkin Atılım mağaza aboneliği varken: Premium tanıtımı geçişin henüz kurulmadığını söyler, satın alma yolu yok', (t) async {
+    t.view.physicalSize = const Size(390, 3000);
+    t.view.devicePixelRatio = 1.0;
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
+    final s = SahteSunucu()..magazaPremiumKapali = true, api = _api(s), k = SahteMagaza();
+    final m = UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali'}))..magaza = k;
+    await m.baslat();
+    s.atilimAbonelikli = true;
+    await t.pumpWidget(AkeUygulamasi(model: m));
+    await t.pumpAndSettle();
+    m.menuyeGit(MenuSayfasi.paket);
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('paket-engel')), findsOneWidget);
+    expect(find.byKey(const ValueKey('paket-premium-gecis')), findsOneWidget);
+    expect(find.byKey(const ValueKey('paket-premium-tanitim')), findsOneWidget);
+    expect(find.byKey(const ValueKey('paket-satin-premium_aylik')), findsNothing);
+    expect(k.satinAlmalar, isEmpty, reason: 'ikinci abonelik başlatılmadı');
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('35) Premium hesapta (satış kapalı): tanıtım "paketine dahildir" der; satış rozeti yok', (t) async {
+    t.view.physicalSize = const Size(390, 2600);
+    t.view.devicePixelRatio = 1.0;
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
+    final s = SahteSunucu()..magazaPremiumKapali = true..paketli = true, api = _api(s), k = SahteMagaza();
+    final m = UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali'}))..magaza = k;
+    await m.baslat();
+    await t.pumpWidget(AkeUygulamasi(model: m));
+    await t.pumpAndSettle();
+    m.menuyeGit(MenuSayfasi.paket);
+    await t.pumpAndSettle();
+    expect(find.textContaining('paketine dahildir'), findsOneWidget);
+    expect(find.text('Şu an satışa açık değil'), findsNothing);
     expect(t.takeException(), isNull);
   });
 }

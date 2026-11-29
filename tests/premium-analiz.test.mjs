@@ -71,11 +71,14 @@ test("3) gerçek cevaplardan zayıf konu + gerekçe; rota üretilir, aynı veriy
   const gun0 = r.gorevler.find(g => g.gun === 0); assert.equal(gun0.konu, "Sayılar"); assert.equal(gun0.bitti, false, "rotadan ÖNCE çözülen sorular görevi tamamlamış saymaz"); assert.equal(gun0.yapilan, 0);
   const y2 = (await uc("rota-yenile", c, { m: "POST" })).j.rota;
   assert.deepEqual(y2.gorevler.map(g => [g.id, g.tur, g.ders, g.konu, g.adet]), r.gorevler.map(g => [g.id, g.tur, g.ders, g.konu, g.adet]), "aynı veri → aynı rota");
-  assert.equal(y2.onceki.tamam, 0); assert.equal(y2.onceki.toplam, r.toplam);
+  assert.equal(y2.onceki ?? null, null, "aynı gün, ilerlemesiz yenileme önceki rota geçmişi oluşturmaz");
   /* bugünkü görevi tamamla: hedef kadar Sayılar sorusu çöz → görev bitti işaretlenir (elle işaret yok) */
   await coz(c, "Sayılar", gun0.adet, 0);
   const g = (await uc("rota", c)).j.rota; const t0 = g.gorevler.find(x => x.id === gun0.id);
   assert.equal(t0.bitti, true); assert.equal(t0.yapilan, gun0.adet); assert.ok(g.tamam >= 1);
+  /* ilerleme olduktan sonra yenilemek, o rotanın gerçek sonucunu "önceki rota" olarak saklar; hemen bir yenileme daha onu silmez */
+  const y3 = (await uc("rota-yenile", c, { m: "POST" })).j.rota; assert.ok(y3.onceki.tamam >= 1); const sakli = y3.onceki.tamam;
+  const y4 = (await uc("rota-yenile", c, { m: "POST" })).j.rota; assert.equal(y4.onceki.tamam, sakli, "art arda yenileme gerçek geçmişi silmez");
   assert.equal(aiCagri, 0, "ücretli AI çağrısı yapılmadı");
 });
 

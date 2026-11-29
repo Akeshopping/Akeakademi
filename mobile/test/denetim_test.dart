@@ -68,6 +68,7 @@ void main() {
           _ayarla(t, yazi: yazi, koyu: koyu);
           final top = _Toplayici()..baslat();
           final bul = top.bulgular;
+          try {
           void kontrol(String nerede) {
             t.takeException();
             top.nerede = nerede;
@@ -98,7 +99,11 @@ void main() {
           await t.tap(find.text('Giriş yap'));
           await _bekle(t);
           kontrol('yanlış kod hatası');
-          top.bitir(); // çerçeve, testin sonunda onError'ın eski hâline döndüğünü ister
+          } catch (e) {
+            bul.add('[${top.nerede}] TEST İSTİSNASI (akış ilerlemedi): ${e.toString().split('\n').first}');
+          } finally {
+            top.bitir(); // çerçeve, testin sonunda onError'ın eski hâline döndüğünü ister
+          }
           expect(bul, isEmpty, reason: bul.join('\n'));
         });
 
@@ -107,6 +112,7 @@ void main() {
           _ayarla(t, yazi: yazi, koyu: koyu);
           final top = _Toplayici()..baslat();
           final bul = top.bulgular;
+          try {
           Future<void> kontrol(String nerede) async {
             top.nerede = nerede;
             await _bekle(t);
@@ -131,7 +137,11 @@ void main() {
           await kontrol('AI sohbeti');
           m.menuyeGit(MenuSayfasi.paket);
           await kontrol('paketler (paketli)');
-          top.bitir(); // çerçeve, testin sonunda onError'ın eski hâline döndüğünü ister
+          } catch (e) {
+            bul.add('[${top.nerede}] TEST İSTİSNASI (akış ilerlemedi): ${e.toString().split('\n').first}');
+          } finally {
+            top.bitir(); // çerçeve, testin sonunda onError'ın eski hâline döndüğünü ister
+          }
           expect(bul, isEmpty, reason: bul.join('\n'));
         });
       }

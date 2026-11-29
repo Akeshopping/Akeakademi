@@ -281,6 +281,12 @@ void main() {
       await ek('64-plan-gorev-eklendi-$tema');
       await t.tap(find.byKey(const ValueKey('menu-geri')));
       await t.pumpAndSettle();
+      // Premium hesapta menüye iki giriş eklenir; dar ekranda Ayarlar kıvrımın altında kalabilir.
+      if (find.byKey(const ValueKey('menu-ayarlar')).evaluate().isEmpty) {
+        await t.scrollUntilVisible(find.byKey(const ValueKey('menu-ayarlar')), 200, scrollable: find.byType(Scrollable).last);
+      }
+      await t.ensureVisible(find.byKey(const ValueKey('menu-ayarlar')));
+      await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('menu-ayarlar')));
       await ek('70-ayarlar-$tema');
       if (find.byKey(const ValueKey('hesap-sil')).evaluate().isEmpty) {
@@ -296,6 +302,8 @@ void main() {
     }
 
     await yuru('acik');
+    await t.ensureVisible(find.byKey(const ValueKey('menu-ayarlar')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('menu-ayarlar')));
     await t.pumpAndSettle();
     await dokun('Koyu');

@@ -100,7 +100,7 @@ class _RotaSayfasiState extends State<RotaSayfasi> {
       m.sekmeGit(2);
       return;
     }
-    await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: m, ders: g.ders, konu: g.konu, adet: (g.adet - g.yapilan).clamp(1, 50).toInt())));
+    await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: m, ders: g.ders, konu: g.konu, adet: (g.adet - g.yapilan).clamp(1, 50).toInt(), donusEtiketi: 'Rotaya dön')));
     if (mounted) _yukle(sessiz: true); // dönüşte tamamlanma cevaplardan yeniden okunur
   }
 
@@ -168,6 +168,7 @@ class _RotaSayfasiState extends State<RotaSayfasi> {
       gunler.putIfAbsent(g.gun, () => []).add(g);
     }
     return [
+      if (!r.suresiDoldu) ...[_siradaki(t, r), const SizedBox(height: 12)],
       KartKutu(
         key: const ValueKey('rota-ozet'),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -192,6 +193,40 @@ class _RotaSayfasiState extends State<RotaSayfasi> {
         for (final g in e.value) ...[const SizedBox(height: 8), _GorevKarti(gorev: g, basinca: () => _baslat(g), gecmis: !g.bugun && !g.bitti && _gecti(g, r))],
       ],
     ];
+  }
+
+  /// İlk bakışta "şimdi ne yapacağım": bugünün ilk bitmemiş, çözülebilir görevi ya da neden görev kalmadığı.
+  Widget _siradaki(AkeTok t, Rota r) {
+    final bugun = r.gorevler.where((g) => g.bugun).toList();
+    final aday = bugun.where((g) => !g.bitti && !g.yeterliSoruYok).toList();
+    if (aday.isEmpty) {
+      return KartKutu(
+        key: const ValueKey('rota-siradaki'),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('Sıradaki adım', style: TextStyle(color: t.murekkep3, fontWeight: FontWeight.w700, fontSize: 13)),
+          const SizedBox(height: 4),
+          Text(bugun.isEmpty ? 'Bugün için görev yok.' : (bugun.every((g) => g.bitti) ? 'Bugünkü görevlerin tamam.' : 'Bugün çözülebilecek görev yok.'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 4),
+          Text(bugun.any((g) => g.yeterliSoruYok) ? 'Bugünkü görevde yeterli farklı soru yok. Soru çöz sekmesinden başka bir konuda serbest çalışabilirsin.' : 'Sıradaki görevlerin günü gelince açılır. İstersen Soru çöz sekmesinden serbest çalışabilirsin.', style: TextStyle(color: t.murekkep2, height: 1.4)),
+        ]),
+      );
+    }
+    final g = aday.first;
+    final deneme = g.tur == 'deneme';
+    final kalan = (g.adet - g.yapilan).clamp(1, 99).toInt();
+    return KartKutu(
+      key: const ValueKey('rota-siradaki'),
+      renk: t.mercanYumusak,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('Sıradaki adım', style: TextStyle(color: t.mercan, fontWeight: FontWeight.w700, fontSize: 13)),
+        const SizedBox(height: 4),
+        Text(deneme ? 'Mini deneme çöz' : _konuAdi(g.ders, g.konu), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, height: 1.2)),
+        const SizedBox(height: 4),
+        Text(deneme ? 'Bugünün görevi: 1 deneme.' : (g.yapilan > 0 ? 'Bugün ${g.yapilan} / ${g.adet} farklı soru çözdün; $kalan soru kaldı.' : 'Bugün ${g.adet} farklı soru çözmen yeterli.'), style: TextStyle(color: t.murekkep2, height: 1.4)),
+        const SizedBox(height: 12),
+        AkeDugme(deneme ? 'Denemeye git' : (g.yapilan > 0 ? 'Devam et' : 'Başla'), key: const ValueKey('rota-siradaki-basla'), simge: Icons.play_arrow_rounded, basinca: () => _baslat(g)),
+      ]),
+    );
   }
 
   bool _gecti(RotaGorevi g, Rota r) => g.gun + 1 < r.gunNo || (r.suresiDoldu && !g.bugun);
@@ -229,7 +264,7 @@ class _GorevKarti extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(g.bitti ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded, color: g.bitti ? t.dogru : t.murekkep3, size: 22),
+          Icon(g.bitti ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded, color: g.bitti ? t.dogru : t.murekkep3, size: 22, semanticLabel: g.bitti ? 'Tamamlandı' : 'Tamamlanmadı'),
           const SizedBox(width: 10),
           Expanded(child: Text(baslik, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, height: 1.25))),
         ]),
@@ -238,14 +273,17 @@ class _GorevKarti extends StatelessWidget {
         const SizedBox(height: 6),
         Text('Neden: ${g.neden}', style: TextStyle(color: t.murekkep2, fontSize: 13.5, height: 1.4)),
         const SizedBox(height: 10),
-        if (g.yeterliSoruYok)
-          Hap('Yeterli soru yok', key: ValueKey('rota-yetersiz-${g.id}'), zemin: t.girinti, yazi: t.murekkep3)
+        if (g.yeterliSoruYok) ...[
+          Hap('Yeterli soru yok', key: ValueKey('rota-yetersiz-${g.id}'), zemin: t.girinti, yazi: t.murekkep3),
+          const SizedBox(height: 6),
+          Text('Bankada bu konu için yeterli farklı soru yok; bu görev sayılmaz. Soru eklendikçe açılır, şimdilik diğer görevlerle devam et.', key: ValueKey('rota-yetersiz-aciklama-${g.id}'), style: TextStyle(color: t.murekkep3, fontSize: 12.5, height: 1.35)),
+        ]
         else if (g.bitti)
           Hap('Tamamlandı', zemin: t.dogruZemin, yazi: t.dogru)
         else if (gecmis)
           Hap('Bu gün geçti', zemin: t.girinti, yazi: t.murekkep3)
         else if (g.bugun)
-          AkeDugme(g.tur == 'deneme' ? 'Denemeye git' : 'Başla', key: ValueKey('rota-basla-${g.id}'), kompakt: true, genis: false, basinca: basinca)
+          AkeDugme(g.tur == 'deneme' ? 'Denemeye git' : (g.yapilan > 0 ? 'Devam et' : 'Başla'), key: ValueKey('rota-basla-${g.id}'), kompakt: true, genis: false, basinca: basinca)
         else
           Text('Günü gelince açılır.', style: TextStyle(color: t.murekkep3, fontSize: 13)),
       ]),
@@ -305,7 +343,7 @@ class _AnalizSayfasiState extends State<AnalizSayfasi> {
   }
 
   Future<void> _konuyaDon(KonuAnalizi k) async {
-    await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: m, ders: k.ders, konu: k.konu)));
+    await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: m, ders: k.ders, konu: k.konu, donusEtiketi: 'Analize dön')));
     if (mounted) _yukle(sessiz: true);
   }
 

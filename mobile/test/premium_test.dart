@@ -269,4 +269,76 @@ void main() {
     expect(find.byKey(const ValueKey('rota-basla-g0-0')), findsNothing, reason: 'çözülecek soru olmayan göreve Başla verilmez');
     expect(find.textContaining('0 / 10 farklı soru'), findsOneWidget);
   });
+
+  testWidgets('P14) Sıradaki adım: bugünün görevi ilk kartta; ilerleme varsa "Devam et" ve kalan soru sayısı yazılır', (t) async {
+    final r = _rota();
+    final s = SahteSunucu()..paketli = true..rotaYaniti = {'rota': r};
+    final m = await _ac(t, s);
+    await _menu(t, m, MenuSayfasi.rota);
+    expect(find.byKey(const ValueKey('rota-siradaki')), findsOneWidget);
+    expect(find.text('Sıradaki adım'), findsOneWidget);
+    expect(find.text('Bugün 14 farklı soru çözmen yeterli.'), findsOneWidget);
+    expect(find.text('Başla'), findsWidgets);
+    (r['gorevler'] as List)[0]['yapilan'] = 3;
+    m.sekmeGit(0);
+    m.sekmeGit(4);
+    await t.pumpAndSettle();
+    expect(find.text('Bugün 3 / 14 farklı soru çözdün; 11 soru kaldı.'), findsOneWidget);
+    expect(find.text('Devam et'), findsWidgets);
+    expect(find.byKey(const ValueKey('rota-siradaki-basla')), findsOneWidget);
+  });
+
+  testWidgets('P15) Havuzu yetmeyen bugünkü görev: sıradaki adım "çözülebilecek görev yok" der, düğme çıkarmaz', (t) async {
+    final r = _rota();
+    final g0 = (r['gorevler'] as List)[0] as Map<String, dynamic>;
+    g0['yeterliSoruYok'] = true;
+    g0['adet'] = 5;
+    final s = SahteSunucu()..paketli = true..rotaYaniti = {'rota': r};
+    final m = await _ac(t, s);
+    await _menu(t, m, MenuSayfasi.rota);
+    expect(find.text('Bugün çözülebilecek görev yok.'), findsOneWidget);
+    expect(find.byKey(const ValueKey('rota-siradaki-basla')), findsNothing);
+    expect(find.byKey(const ValueKey('rota-yetersiz-aciklama-g0-0')), findsOneWidget);
+  });
+
+  for (final (genislik, tema) in [(320.0, 'acik'), (320.0, 'koyu'), (390.0, 'acik'), (390.0, 'koyu')]) {
+    testWidgets('P16) Erişilebilirlik ($genislik dp, $tema): dokunma hedefi, etiket ve metin karşıtlığı — rota, rota yok, analiz', (t) async {
+      final handle = t.ensureSemantics();
+      Future<UygulamaModeli> ac(SahteSunucu s) async {
+        t.view.physicalSize = Size(genislik, 2400);
+        t.view.devicePixelRatio = 1.0;
+        await t.pumpWidget(const SizedBox());
+        final api = _api(s);
+        final m = UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali', 'tema': tema}))..magaza = SahteMagaza();
+        await m.baslat();
+        await t.pumpWidget(AkeUygulamasi(model: m));
+        await t.pumpAndSettle();
+        return m;
+      }
+      addTearDown(t.view.resetPhysicalSize);
+      addTearDown(t.view.resetDevicePixelRatio);
+      final sorunlar = <String>[];
+      Future<void> denetle(String ad) async {
+        for (final k in [androidTapTargetGuideline, labeledTapTargetGuideline, textContrastGuideline]) {
+          final e = await k.evaluate(t);
+          if (!e.passed) sorunlar.add('[$ad] ${k.description}: ${e.reason}');
+        }
+      }
+
+      var s = SahteSunucu()..paketli = true..rotaYaniti = {'rota': _rota()};
+      var m = await ac(s);
+      await _menu(t, m, MenuSayfasi.rota);
+      await denetle('rota');
+      s = SahteSunucu()..paketli = true;
+      m = await ac(s);
+      await _menu(t, m, MenuSayfasi.rota);
+      await denetle('rota-yok');
+      s = SahteSunucu()..paketli = true..analizYaniti = _analiz();
+      m = await ac(s);
+      await _menu(t, m, MenuSayfasi.analiz);
+      await denetle('analiz');
+      handle.dispose();
+      expect(sorunlar, isEmpty, reason: sorunlar.join('\n'));
+    });
+  }
 }

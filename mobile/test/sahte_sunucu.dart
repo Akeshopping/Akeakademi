@@ -61,6 +61,7 @@ class SahteSunucu {
   Map<String, dynamic>? rotaYenileYaniti; // POST /rota-yenile {rota:{…}}; null → 422 veri_yetersiz
   bool rotaYeterli = false;
   int premiumHatasi = 0; // ilk N premium isteği 503 dönsün
+  int premiumAgHatasi = 0; // ilk N premium isteği bağlantı hatasıyla (ClientException) düşsün
   bool premiumTut = false; // true iken yanıt istek anındaki gövdeyle hazırlanır ama [premiumTutulan] bırakılana dek gecikir
   final List<Completer<void>> premiumTutulan = [];
   final List<String> premiumIstekleri = []; // "GET /analiz?tz=180" gibi
@@ -209,6 +210,10 @@ class SahteSunucu {
     if (yol == '/api/soru/analiz' || yol == '/api/soru/rota' || yol == '/api/soru/rota-yenile') {
       premiumIstekleri.add('${r.method} ${yol.substring(9)}?tz=${r.url.queryParameters['tz']}');
       if (!paketli && !magazaPaketAcik) return _y(403, {'error': 'premium_gerekli', 'message': 'Bu özellik Premium pakete dahildir.'});
+      if (premiumAgHatasi > 0) {
+        premiumAgHatasi--;
+        throw http.ClientException('bağlantı yok');
+      }
       if (premiumHatasi > 0) {
         premiumHatasi--;
         return _y(503, {'error': 'gecici', 'message': ''});

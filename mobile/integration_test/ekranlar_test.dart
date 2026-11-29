@@ -362,7 +362,7 @@ void main() {
 
     for (final tema in ['acik', 'koyu']) {
       // 1) 20 cevabın altında: rota yok, ne yapılacağı yazılı
-      var s = _premiumSunucu()..rotaYaniti = {'rota': null, 'yeterli': false, 'gerekenCevap': 20, 'gerekenFarkli': 15};
+      var s = _premiumSunucu()..rotaYaniti = {'rota': null, 'yeterli': false, 'cevap': 12, 'farkliSoru': 9, 'gerekenCevap': 20, 'gerekenFarkli': 15};
       await ac(s, tema);
       await menudenGit('rota');
       expect(find.byKey(const ValueKey('rota-yok')), findsOneWidget);
@@ -396,6 +396,11 @@ void main() {
       s.rotaYaniti = {'rota': _rotaJ(yapilan: 2)}; // sunucu iki farklı soruyu görevde sayar (Preview'da gözlenen davranış)
       await t.tap(find.byKey(const ValueKey('sonuc-don')));
       await t.pumpAndSettle();
+      // dönüşte rota sessizce yeniden okunur (dönen çarkı yok): gerçek zamanda yanıtı bekle
+      for (var i = 0; i < 50 && find.text('Devam et').evaluate().isEmpty; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        await t.pump(const Duration(milliseconds: 100));
+      }
       expect(find.text('Devam et'), findsWidgets);
       await ek('85-premium-rota-ilerleyen-gorev-$tema');
       await t.scrollUntilVisible(find.byKey(const ValueKey('rota-gorev-g6-1')), 300, scrollable: find.byType(Scrollable).last);

@@ -150,9 +150,13 @@ class _RotaSayfasiState extends State<RotaSayfasi> {
             Text(
               y.yeterli
                   ? 'Cevaplarından zayıf konuların bulundu. Rota; her görevin neden seçildiğini yazar ve 7 gün sürer.'
-                  : 'Rota gerçek cevaplarından hesaplanır; en az ${y.gerekenCevap} cevap (en az ${y.gerekenFarkli} farklı soru) ve en az bir zayıf konu gerekir. Aynı soruları tekrar çözmek sayıyı artırmaz. Bir konudan soru çözdükçe burası hazırlanır.',
+                  : 'Rota, çözdüğün sorulardan hesaplanır: en az ${y.gerekenCevap} cevap (en az ${y.gerekenFarkli} farklı soru) ve en az bir zayıf konu gerekir. Aynı soruları tekrar çözmek sayıyı artırmaz.',
               style: TextStyle(color: t.murekkep2, height: 1.4),
             ),
+            if (!y.yeterli && y.cevap != null) ...[
+              const SizedBox(height: 8),
+              Text('Şu an: ${y.cevap} cevap, ${y.farkliSoru ?? 0} farklı soru.', key: const ValueKey('rota-yok-durum'), style: const TextStyle(fontWeight: FontWeight.w700, height: 1.35)),
+            ],
             const SizedBox(height: 14),
             if (y.yeterli)
               AkeDugme(_mesgul ? 'Hesaplanıyor…' : 'Rotamı oluştur', key: const ValueKey('rota-olustur'), simge: Icons.route_rounded, basinca: _mesgul ? null : _hesapla)

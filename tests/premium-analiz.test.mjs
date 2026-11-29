@@ -168,7 +168,7 @@ test("10) EŞİK: 20 cevap yalnız 3 soruyu tekrar ederek toplanırsa rota AÇIL
   assert.equal(a.yeterli, false, "21 cevap ama 3 farklı soru: kişisel rota için güvenilir değil");
   const y = await uc("rota-yenile", c, { m: "POST" }); assert.equal(y.s, 422); assert.equal(y.j.error, "veri_yetersiz");
   assert.equal(y.j.gerekenFarkli, 15);
-  assert.equal((await uc("rota", c)).j.gerekenFarkli, 15);
+  const r0 = (await uc("rota", c)).j; assert.equal(r0.gerekenFarkli, 15); assert.equal(r0.cevap, 21); assert.equal(r0.farkliSoru, 3, "öğrenci ne kadar ilerlediğini görebilsin");
 });
 
 test("11) ÇOK DAR HAVUZ: tek zayıf konu 5'ten az soruluksa açık 'yeterli soru yok' (422 havuz_yetersiz); geniş konu varsa o konu rotadan çıkar", async () => {

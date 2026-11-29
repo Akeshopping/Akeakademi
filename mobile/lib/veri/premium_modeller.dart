@@ -125,6 +125,9 @@ class RotaYaniti {
   final Rota? rota;
   final bool yeterli;
   final int gerekenCevap, gerekenFarkli;
-  const RotaYaniti(this.rota, this.yeterli, this.gerekenCevap, [this.gerekenFarkli = 15]);
-  factory RotaYaniti.fromJson(Map<String, dynamic> j) => RotaYaniti(j['rota'] is Map ? Rota.fromJson(_m(j['rota'])) : null, j['yeterli'] == true, _i(j['gerekenCevap']) == 0 ? 20 : _i(j['gerekenCevap']), _i(j['gerekenFarkli']) == 0 ? 15 : _i(j['gerekenFarkli']));
+  /// Rota yokken öğrencinin şu anki durumu (sunucu söylerse): çözülmüş cevap ve farklı soru sayısı; bilinmiyorsa null.
+  final int? cevap, farkliSoru;
+  const RotaYaniti(this.rota, this.yeterli, this.gerekenCevap, [this.gerekenFarkli = 15, this.cevap, this.farkliSoru]);
+  factory RotaYaniti.fromJson(Map<String, dynamic> j) => RotaYaniti(j['rota'] is Map ? Rota.fromJson(_m(j['rota'])) : null, j['yeterli'] == true, _i(j['gerekenCevap']) == 0 ? 20 : _i(j['gerekenCevap']), _i(j['gerekenFarkli']) == 0 ? 15 : _i(j['gerekenFarkli']),
+      j['cevap'] is num ? _i(j['cevap']) : null, j['farkliSoru'] is num ? _i(j['farkliSoru']) : null);
 }

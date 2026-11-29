@@ -301,6 +301,15 @@ void main() {
     expect(find.byKey(const ValueKey('rota-yetersiz-aciklama-g0-0')), findsOneWidget);
   });
 
+  testWidgets('P17) Rota yokken öğrenci nerede olduğunu görür: "Şu an: 12 cevap, 9 farklı soru."', (t) async {
+    final s = SahteSunucu()..paketli = true..rotaYaniti = {'rota': null, 'yeterli': false, 'cevap': 12, 'farkliSoru': 9, 'gerekenCevap': 20, 'gerekenFarkli': 15};
+    final m = await _ac(t, s);
+    await _menu(t, m, MenuSayfasi.rota);
+    expect(find.text('Şu an: 12 cevap, 9 farklı soru.'), findsOneWidget);
+    expect(find.textContaining('en az 20 cevap (en az 15 farklı soru)'), findsOneWidget);
+    expect(find.byKey(const ValueKey('rota-soru-coz')), findsOneWidget);
+  });
+
   for (final (genislik, tema) in [(320.0, 'acik'), (320.0, 'koyu'), (390.0, 'acik'), (390.0, 'koyu')]) {
     testWidgets('P16) Erişilebilirlik ($genislik dp, $tema): dokunma hedefi, etiket ve metin karşıtlığı — rota, rota yok, analiz', (t) async {
       final handle = t.ensureSemantics();

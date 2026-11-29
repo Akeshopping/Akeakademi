@@ -150,7 +150,7 @@ class _RotaSayfasiState extends State<RotaSayfasi> {
             Text(
               y.yeterli
                   ? 'Cevaplarından zayıf konuların bulundu. Rota; her görevin neden seçildiğini yazar ve 7 gün sürer.'
-                  : 'Rota gerçek cevaplarından hesaplanır; en az ${y.gerekenCevap} cevap (en az ${y.gerekenFarkli}'i farklı soru) ve en az bir zayıf konu gerekir. Aynı soruları tekrar çözmek sayıyı artırmaz. Bir konudan soru çözdükçe burası hazırlanır.',
+                  : 'Rota gerçek cevaplarından hesaplanır; en az ${y.gerekenCevap} cevap (en az ${y.gerekenFarkli} farklı soru) ve en az bir zayıf konu gerekir. Aynı soruları tekrar çözmek sayıyı artırmaz. Bir konudan soru çözdükçe burası hazırlanır.',
               style: TextStyle(color: t.murekkep2, height: 1.4),
             ),
             const SizedBox(height: 14),

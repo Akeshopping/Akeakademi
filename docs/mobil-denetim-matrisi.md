@@ -63,8 +63,34 @@ Temizlik: yalnız `zz-p0-` önekli satırlar silindi (kullanıcı, oturum, kod, 
 
 ### Bu turda bulunan kusurlar
 - **P2 (düzeltildi):** Art arda yenileme, gerçek önceki rotanın sonucunu "0/8"le eziyordu; artık aynı gün ilerlemesiz rota geçmiş sayılmaz (`lib/premium.js`, Node testi 3).
-- **P2 (açık):** Konuda az uygun soru varsa (Preview: 5) 14 soruluk görev aynı soruları tekrar çözdürerek tamamlanır. Gerçek soru bankası bu sınırı kaldırır; rotada görev adedi konunun soru sayısına göre sınırlanmadı.
+- **P1 (ücretli ürün, düzeltildi): Tekrarla ilerleme şişirme.** Önce Preview'da görüldü: 5 uygun soruluk konuda (mat/Sayılar) aynı soruları 5+5+4 kez çözmek 14/14 görevi tamamladı. Düzeltmeden önce başarısız Node testi yazıldı (test 9–13: kırmızı görüldü), sonra `lib/premium.js` düzeltildi. Kurallar aşağıda.
 - **Tasarım notu:** Deneme görevi, görevin GÜNÜNDE biten deneme ister (bugün biten deneme gün-7 görevini tamamlamaz).
+
+### Premium rota sayım kuralları (sunucu, `lib/premium.js`)
+- **Aynı gün, aynı görev, aynı soru = 1 kez.** Sayım "gün + ders + konu" başına FARKLI soru kimliğidir; kaç kez cevaplandığı önemsizdir.
+- **Başka günün bilinçli tekrarı:** O günün görevinde yeniden 1 kez sayılır (dünkü soruyu bugün yeniden çözmek bugünün görevine yazılır, dünün sayısını değiştirmez). Böylece aralıklı tekrar mümkün, ama aynı gün tekrarla şişirme yok.
+- **Hedef havuzu aşmaz:** Hedef = min(görev adedi, bankada o konuda çözülebilir farklı soru). Havuz 5'ten küçük konu rotaya hiç girmez; yeni rotada hiç konu kalmazsa `422 havuz_yetersiz` ("henüz yeterli farklı soru yok").
+- **Rota eşiği:** 20 cevap ve bunların en az **15'i farklı soru**; konunun "zayıf" sayılması için en az 4 cevap ve **3 farklı soru**. Gerekçe: 20 cevabın en çok 5'i tekrar olabilir; 3-4 soruyu döndürerek rota açılamaz. 1-2 soruya bakıp konu hakkında karar verilmez. Değerler `MIN_FARKLI`, `MIN_KONU_FARKLI`, `MIN_HAVUZ` sabitleridir.
+- **Geçiş:** Eski kayıtlı rotalar silinmez/yeniden yazılmaz; okunurken hedef havuza göre sınırlanır, havuzu yetmeyen görev `yeterliSoruYok` olur ve toplama girmez. Mobil: "Yeterli soru yok" etiketi, Başla yok.
+
+### Preview kanıtı (P) · tekrar sayımı düzeltmesi (sentetik `zz-q1`, `zz-q2`, yalnız test D1)
+Doğrudan API çağrısıdır; mobil uygulama çalıştırılmadı.
+
+| Durum | API yanıtı | D1 |
+|---|---|---|
+| 5 soruluk zayıf konu + geniş konular (27 cevap/27 farklı) → rota | 7 soru görevi, hepsi hedef 5 (14 değil) | `premium_rota` ilk görev adet 5 |
+| Aynı 5 soruyu aynı gün 3 kez daha çözme (15 cevap) | g0-0: 5/5; toplam 1/8 (yalnız bu görev) | 42 satır, 27 farklı |
+| 21 cevap yalnız 3 soru (Fonksiyonlar) | `yeterli:false`, `farkliSoru:3`; yenile 422 `veri_yetersiz`, gerekenFarkli 15 | 21 satır / 3 farklı, rota satırı yok |
+| 43 cevap/25 farklı ama tek zayıf konu 3 soruluk | yenile 422 `havuz_yetersiz` | — |
+| Eski biçim kayıtlı rota (adet 14) okuma | Sayılar adet 5; Fonksiyonlar `yeterliSoruYok`; toplam 2, tamam 1 | satır değişmedi |
+
+Temizlik: yalnız `zz-q1`/`zz-q2` satırları silindi. Sonrası: kullanıcı 7, oturum 30, soru oturumu 17, `premium_rota` 0, yetim cevap 0 (başlangıçla aynı).
+
+### Android emülatöründe gerçek Preview API'si ile Premium yürüyüşü: YAPILAMADI (teknik engel)
+- Flutter bu çalışma ortamında kurulu değil; uygulama yalnız CI'da (GitHub Actions) derlenir/çalışır.
+- CI emülatör işi uygulamayı uygulama içi SAHTE verilerle yürütür; gerçek Preview'a bağlanmaz. Bağlamak için Preview'da giriş anahtarı gerekir; gerçek hesap kullanılmaz, sentetik anahtarı CI'a gizli bilgi olarak koymak da test D1'ine CI'dan erişim açmak demektir (onay gerektirir).
+- Bu çalışma ortamının kabuğu Preview'a ulaşamaz; yalnız yerleşik tarayıcıdan `fetch` ile erişilir. Bu bir mobil uçtan uca test DEĞİLDİR.
+- Bunun yerine: sunucu Node testleri + Preview API kanıtı (yukarıda) + mobil widget testi P13 (havuz yetersiz durumu). Menü → Premium rota → soru çöz → analiz yürüyüşü yalnız sahte veriyle emülatörde gösterilir.
 
 ### Gerçek ortam gerektiren, yapılmayanlar
 Gerçek telefon; gerçek AI anahtarı; Play/App Store hesabı ve sandbox işlemi; Resend ile gerçek e-posta kodu; mobil uygulamanın Preview'a karşı çalıştırılması.

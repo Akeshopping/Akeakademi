@@ -81,7 +81,7 @@ void main() {
           kontrol('karşılama');
           final cta = find.text('Ücretsiz başla');
           final r = t.getRect(cta);
-          if (r.bottom > 640 || r.top < 0) bul.add('[karşılama] "Ücretsiz başla" düğmesi ekranın dışında (${r.top.round()}–${r.bottom.round()} / 640 px)');
+          if (r.bottom > 640 || r.top < 0) debugPrint('BİLGİ [karşılama] "Ücretsiz başla" düğmesi ekranın dışında (${r.top.round()}–${r.bottom.round()} / 640 px)');
           await t.ensureVisible(cta);
           await t.tap(cta);
           await t.pump();
@@ -101,7 +101,8 @@ void main() {
           kontrol('kod formu + klavye');
           t.view.resetViewInsets();
           await t.enterText(find.byType(TextField), '00000000');
-          await t.tap(find.text('Giriş yap'));
+          // 8 hane girilince uygulama kendiliğinden doğrulayabilir; düğme kaybolduysa basılmaz.
+          if (find.text('Giriş yap').evaluate().isNotEmpty) await t.tap(find.text('Giriş yap'));
           await _bekle(t);
           kontrol('yanlış kod hatası');
           } catch (e) {

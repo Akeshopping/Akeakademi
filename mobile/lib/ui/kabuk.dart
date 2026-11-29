@@ -197,7 +197,7 @@ class _AltGezinme extends StatelessWidget {
                 child: AkeDokun(
                   basinca: () => secince(i),
                   child: SizedBox(
-                    height: 52,
+                    height: 58,
                     child: Column(mainAxisAlignment: MainAxisAlignment.start, children: [
                       // Sitedeki gibi: etkin sekmede üstte mercan çizgi, simge mercan; pasifte ince çizgili gri simge.
                       AnimatedContainer(duration: const Duration(milliseconds: 200), curve: Curves.easeOut, width: i == secili ? 32 : 0, height: 2.5, decoration: BoxDecoration(color: AkeTok.acik.mercanAcik, borderRadius: BorderRadius.circular(2))),

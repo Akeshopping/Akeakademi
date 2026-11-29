@@ -79,7 +79,11 @@ void main() {
           await t.pumpWidget(AkeUygulamasi(model: m));
           await _bekle(t);
           kontrol('karşılama');
-          await t.tap(find.text('Ücretsiz başla'));
+          final cta = find.text('Ücretsiz başla');
+          final r = t.getRect(cta);
+          if (r.bottom > 640 || r.top < 0) bul.add('[karşılama] "Ücretsiz başla" düğmesi ekranın dışında (${r.top.round()}–${r.bottom.round()} / 640 px)');
+          await t.ensureVisible(cta);
+          await t.tap(cta);
           await t.pump();
           await t.pump(const Duration(milliseconds: 300));
           kontrol('e-posta formu');

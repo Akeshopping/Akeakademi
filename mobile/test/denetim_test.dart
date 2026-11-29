@@ -80,7 +80,8 @@ void main() {
           await _bekle(t);
           kontrol('karşılama');
           await t.tap(find.text('Ücretsiz başla'));
-          await _bekle(t);
+          await t.pump();
+          await t.pump(const Duration(milliseconds: 300));
           kontrol('e-posta formu');
           await t.enterText(find.byType(TextField), 'ogrenci@ornek.com');
           t.view.viewInsets = const FakeViewPadding(bottom: 300); // klavye açık
@@ -100,7 +101,7 @@ void main() {
           await _bekle(t);
           kontrol('yanlış kod hatası');
           } catch (e) {
-            bul.add('[${top.nerede}] TEST İSTİSNASI (akış ilerlemedi): ${e.toString().split('\n').first}');
+            bul.add('[${top.nerede}] TEST İSTİSNASI (akış ilerlemedi; alan sayısı: ${find.byType(TextField).evaluate().length}): ${e.toString().split('\n').first}');
           } finally {
             top.bitir(); // çerçeve, testin sonunda onError'ın eski hâline döndüğünü ister
           }

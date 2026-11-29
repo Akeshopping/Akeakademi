@@ -211,7 +211,7 @@ class _AiSekmesiState extends State<AiSekmesi> {
           children: [
             Row(children: [
               const Expanded(child: Text('AI öğretmen', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15))),
-              if (d.aiMesajLimit > 0) Hap('${kalan < 0 ? 0 : kalan} mesaj hakkı'),
+              if (d.aiMesajLimit > 0) ...[const SizedBox(width: 8), Flexible(child: Hap('${kalan < 0 ? 0 : kalan} mesaj hakkı'))],
             ]),
             const SizedBox(height: 12),
             if (_mesajlar.isEmpty) ...[

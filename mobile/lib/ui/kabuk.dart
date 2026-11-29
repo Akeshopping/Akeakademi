@@ -204,7 +204,7 @@ class _AltGezinme extends StatelessWidget {
                       const SizedBox(height: 7),
                       Icon(_sekmeler[i].simge, size: 22, color: i == secili ? AkeTok.acik.mercanAcik : AkeTok.uzerindeKoyu3),
                       const SizedBox(height: 3),
-                      Text(_sekmeler[i].ad, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11, fontWeight: i == secili ? FontWeight.w700 : FontWeight.w600, color: i == secili ? AkeTok.porselen : AkeTok.uzerindeKoyu3)),
+                      Text(_sekmeler[i].ad, maxLines: 1, overflow: TextOverflow.ellipsis, textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.2), style: TextStyle(fontSize: 11, fontWeight: i == secili ? FontWeight.w700 : FontWeight.w600, color: i == secili ? AkeTok.porselen : AkeTok.uzerindeKoyu3)),
                     ]),
                   ),
                 ),

@@ -449,19 +449,17 @@ class _AnalizSayfasiState extends State<AnalizSayfasi> {
           for (final d in a.dersler)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
-              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Expanded(child: Text('${Katalog.dersAdi(d.ders)} · ${d.cozulen} soru', style: const TextStyle(height: 1.3))),
-                const SizedBox(width: 8),
-                Flexible(
-                  child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
-                    Text(
-                      d.degisim == null ? '%${d.yuzde}' : (d.degisim! >= 0 ? '+${d.degisim} puan' : '${d.degisim} puan'),
-                      textAlign: TextAlign.right,
-                      style: TextStyle(color: d.degisim == null ? t.murekkep : (d.degisim! >= 0 ? t.dogru : t.yanlis), fontWeight: FontWeight.w700, fontSize: 14.5),
-                    ),
-                    if (d.degisim == null) Text('karşılaştırma için az veri', textAlign: TextAlign.right, style: TextStyle(color: t.murekkep3, fontSize: 12, height: 1.25)),
-                  ]),
-                ),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Expanded(child: Text('${Katalog.dersAdi(d.ders)} · ${d.cozulen} soru', style: const TextStyle(height: 1.3))),
+                  const SizedBox(width: 8),
+                  Text(
+                    d.degisim == null ? '%${d.yuzde}' : (d.degisim! >= 0 ? '+${d.degisim} puan' : '${d.degisim} puan'),
+                    textAlign: TextAlign.right,
+                    style: TextStyle(color: d.degisim == null ? t.murekkep : (d.degisim! >= 0 ? t.dogru : t.yanlis), fontWeight: FontWeight.w700, fontSize: 14.5),
+                  ),
+                ]),
+                if (d.degisim == null) Padding(padding: const EdgeInsets.only(top: 2), child: Text('Karşılaştırma için az veri', style: TextStyle(color: t.murekkep3, fontSize: 12, height: 1.25))),
               ]),
             ),
         ]),

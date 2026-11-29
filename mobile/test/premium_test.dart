@@ -210,7 +210,7 @@ void main() {
     expect(find.byKey(const ValueKey('analiz-zayif')), findsOneWidget);
     expect(find.text('Fizik · Optik'), findsOneWidget);
     expect(find.text('+26 puan'), findsOneWidget);
-    expect(find.textContaining('karşılaştırma için az veri'), findsOneWidget, reason: 'yetersiz veride değişim uydurulmaz');
+    expect(find.textContaining('Karşılaştırma için az veri'), findsOneWidget, reason: 'yetersiz veride değişim uydurulmaz');
     expect(find.textContaining('+3,75 net'), findsOneWidget);
     expect(find.textContaining('En çok yanlış: Limit (4)'), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('analiz-devam-coz')));

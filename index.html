@@ -8324,7 +8324,6 @@ function vHome() {
     </section>
   ${uyelikKart()}
   ${veriUyari()}
-  ${nkKart(null)}
   <div class="${ng ? "grid2" : ""}">${ng}
     <section class="card"><div class="card-h"><h2>Zayıf konuların</h2><a class="btn sm ghost" href="#gelisim">Gelişimim</a></div>
       ${weak.length ? `<div class="list">${weak.map(w => `<div class="li"><div class="grow"><div class="t">${esc(w.t)}</div><div class="s">${esc(SUBJ[w.s].n)} · ${w.n} soru</div><div class="wbar ${w.acc < 50 ? "bad" : "warn"}" aria-hidden="true"><i style="width:${Math.max(4, Math.min(100, w.acc))}%"></i></div></div><span class="pill ${w.acc < 50 ? "bad" : "warn"}">%${w.acc}</span><button class="btn sm" data-a="topicStart" data-s="${w.s}" data-t="${esc(w.t)}">Çöz</button></div>`).join("")}</div>` : `<div class="empty">Her konuda en az 3 soru çözdükçe en çok zorlandığın konular burada listelenir.</div>`}</section>
@@ -8413,15 +8412,12 @@ function reviewItem(q, i) {
 }
 
 /* ===== AKE Net Kurtarma (site) =====
-   Kural tabanlı; yeni ücretli AI çağrısı YOK, öğrenci başına soru üretimi YOK. Mobil uygulama ve sunucu (lib/net-kurtarma.js) ile aynı kurallar ve metinler:
-   zayıf konu = en az 4 cevap, en az 3 farklı soru, %70 altı. Veri: bu cihazdaki kendi cevapların (S.ans, S.topic, S.daily, S.exams).
-   Paket: Ücretsiz = oturum sonrası en zor konu + neden; Atılım = yanlış nedeni, 15 dk adım, tekrar sırası; Premium = ek olarak öncelik sırası, deneme karşılaştırma, haftalık "ne değişti?". */
-const NK_NEDEN = { bilmiyorum: "Konuyu bilmiyorum", islem: "İşlem hatası", dikkat: "Dikkat", sure: "Süre yetmedi" };
-const NK_ADET = 8, NK_MIN_YENI = 3, NK_MIN_HAVUZ = 5;
-const nkSeviye = () => { const pk = HESAP && HESAP.paket; return !pk ? 0 : pk.plan === "premium" ? 2 : 1; };
+   SİTEDE YALNIZ ÜCRETSİZ TEMEL ÖNERİ: oturum sonrası en çok zorlanılan konu + nedeni. Kural tabanlı; ücretli AI çağrısı YOK, öğrenci başına soru üretimi YOK.
+   Atılım/Premium'a özel parçalar (yanlış nedeni işaretleme, 15 dk adım, tekrar sırası, öncelik sırası, deneme karşılaştırma, haftalık) SİTEDE YOK:
+   site cevapları yalnız bu cihazda (S.ans, S.topic, S.daily) durur ve paket yetkisi sunucuda doğrulanamaz. Bu parçalar yalnız mobil uygulamada (sunucu doğrulamalı) çalışır.
+   Kurallar mobil uygulama ve sunucu (lib/net-kurtarma.js) ile aynı: zayıf konu = en az 4 cevap, en az 3 farklı soru, %70 altı. */
 const nkOku = (k, v) => { try { const o = JSON.parse(LS.get(k) || "null"); return o == null ? v : o; } catch (e) { return v; } };
 const nkDurum = (n, f, y) => n < 4 || f < 3 ? "veri_az" : y < 70 ? "zayif" : "iyi";
-const NK_DURUM_AD = { zayif: "zayıf", iyi: "iyi", veri_az: "veri az" };
 function nkKonuSoru(s, t) { return allQ().filter(q => q.s === s && q.t === t && !q.gen); }
 function nkKonuToplam(s, t) {
   const ids = nkKonuSoru(s, t).filter(q => S.ans[q.id]); let n = 0, d = 0;
@@ -8443,68 +8439,18 @@ function nkNedenMetni(z) {
   const a = `Bu oturumda ${z.c} sorudan ${z.y} yanlışın var (%${z.yuzde} doğru).`;
   return a + (d === "zayif" ? ` Bu cihazdaki tüm çalışmalarında bu konuda ${g.n} cevabın %${g.y} doğru.` : d === "veri_az" ? ` Bu konuda toplam yalnız ${g.n} cevabın (${g.f} farklı soru) var; öneri kesin değildir.` : ` Genel olarak bu konuda %${g.y} doğrusun; bu oturumdaki yanlışlar tek seferlik olabilir.`);
 }
-function nkAdimBilgi(s, t) {
-  const hepsi = nkKonuSoru(s, t), yeni = hepsi.filter(q => !S.ans[q.id]);
-  if (yeni.length >= NK_MIN_HAVUZ) return { durum: "hazir", adet: Math.min(NK_ADET, yeni.length), yeni: yeni.length, toplam: hepsi.length, mesaj: `Bu konuda çözmediğin ${yeni.length} farklı soru var; ${Math.min(NK_ADET, yeni.length)} tanesiyle yaklaşık 15 dakikalık bir adım yapabilirsin.` };
-  if (hepsi.length) return { durum: "az_yeni", adet: 0, yeni: yeni.length, toplam: hepsi.length, mesaj: `Bu konuda çözmediğin yalnızca ${yeni.length} soru kaldı (bankada ${hepsi.length} soru var). Aynı soruları tekrar çözmek farklı soru ilerlemesi sayılmaz; yanlış defterinden tekrar yapabilirsin.` };
-  return { durum: "yok", adet: 0, yeni: 0, toplam: 0, mesaj: "Bu konuda bankada henüz hazır soru yok." };
-}
-function nkGorevSonuc(g) {
-  const once = new Set(g.once || []), simdi = nkKonuToplam(g.s, g.t); let yeni = 0, tekrar = 0;
-  simdi.ids.forEach(id => { const a = S.ans[id]; if (!once.has(id)) { if (a[3] >= g.bas) yeni++; } else if (a[3] >= g.bas) tekrar++; });
-  const od = nkDurum(g.n0, once.size, pct(g.d0, g.n0)), sd = nkDurum(simdi.n, simdi.f, simdi.y);
-  const mesaj = !yeni && !tekrar ? "Henüz bu konuda yeni cevap yok."
-    : yeni < NK_MIN_YENI ? `Henüz ${yeni} yeni farklı soru çözdün; konu durumunun değişip değişmediğini söylemek için en az ${NK_MIN_YENI} yeni farklı soru gerekir.`
-    : od === sd ? `Konu durumu aynı kaldı (${NK_DURUM_AD[sd]}).` : `Konu durumu değişti: ${NK_DURUM_AD[od]} → ${NK_DURUM_AD[sd]}.`;
-  return { yeni, tekrar, od, sd, degisti: yeni >= NK_MIN_YENI && od !== sd, mesaj };
-}
-function nkAdimBaslat(s, t) {
-  if (nkSeviye() < 1) { toast("Kısa adım Atılım ve Premium paketlerine dahildir."); return; }
-  const b = nkAdimBilgi(s, t); if (b.durum !== "hazir") { toast(b.mesaj); return; }
-  const yeni = shuffle(nkKonuSoru(s, t).filter(q => !S.ans[q.id])).slice(0, b.adet), k = nkKonuToplam(s, t);
-  const g = { s, t, gun: dayKey(), bas: Date.now(), n0: k.n, d0: k.d, once: k.ids };
-  LS.set("ake.nkgorev", JSON.stringify([g, ...nkOku("ake.nkgorev", []).slice(0, 9)]));
-  startRun({ kind: "practice", title: "Net Kurtarma · " + t, mode: "study", qs: yeni });
-}
-function nkHaftalik() {
-  const gun = n => { const d = new Date(); d.setDate(d.getDate() - n); return S.daily[dayKey(d)] || { q: 0, c: 0 }; };
-  const topla = (a, b) => { let q = 0, c = 0; for (let i = a; i < b; i++) { const x = gun(i); q += x.q || 0; c += x.c || 0; } return { q, c, y: pct(c, q) }; };
-  return { bu: topla(0, 7), once: topla(7, 14) };
-}
 function nkKart(R) {
-  const lv = nkSeviye(), oz = R ? nkOturumZor(R) : { toplam: 0, yanlis: 0, konu: null };
-  if (!R && !nkOku("ake.nkgorev", []).length && !weakTopics(1).some(w => nkDurum(w.n, nkKonuToplam(w.s, w.t).f, w.acc) === "zayif")) return "";   // ana sayfada yalnız anlamlıysa görünür
+  if (!R) return "";
+  const oz = nkOturumZor(R);
   const k = oz.konu ? oz.konu : (() => { const w = weakTopics(1)[0]; return w && nkDurum(w.n, nkKonuToplam(w.s, w.t).f, w.acc) === "zayif" ? { s: w.s, t: w.t, c: w.n, y: 0, yuzde: w.acc, genel: true } : null; })();
   const ad = k ? (SUBJ[k.s] ? SUBJ[k.s].n : k.s) : "";
-  let h = `<div class="card stack" data-nk="1"><div class="card-h" style="margin:0"><h2>AKE Net Kurtarma</h2><span class="pill form">${lv === 0 ? "Ücretsiz" : lv === 1 ? "Atılım" : "Premium"}</span></div>`;
-  if (!k) h += `<p class="small muted" style="margin:0">${R && oz.toplam && !oz.yanlis ? "Bu oturumda yanlışın yok; zorlanılan konu önerilmedi." : "Öneri için yeterli veri yok: bir konuda en az 4 cevap, 3 farklı soru ve %70 altı başarı gerekir."}</p>`;
+  let h = `<div class="card stack" data-nk="1"><div class="card-h" style="margin:0"><h2>AKE Net Kurtarma</h2><span class="pill form">Temel öneri</span></div>`;
+  if (!k) h += `<p class="small muted" style="margin:0">${oz.toplam && !oz.yanlis ? "Bu oturumda yanlışın yok; zorlanılan konu önerilmedi." : "Öneri için yeterli veri yok: bir konuda en az 4 cevap, 3 farklı soru ve %70 altı başarı gerekir."}</p>`;
   else {
     h += `<div class="li"><div class="grow"><div class="t">${esc(k.t)}</div><div class="s">${esc(ad)}</div></div></div>`;
     h += `<p class="small" style="margin:0">${k.genel ? `Bu konuda ${k.c} cevabın %${k.yuzde} doğru.` : esc(nkNedenMetni(k))}</p>`;
-    if (lv < 1) h += `<p class="small muted" style="margin:0">Yanlış nedenini işaretleme, 15 dakikalık kısa adım ve tekrar sırası Atılım ve Premium paketlerindedir. <a href="#premium">Paketlere bak</a></p>`;
-    else {
-      const sec = R ? nkOku("ake.nkneden", {})[R.id + "|" + k.s + "|" + k.t] : null;
-      if (R && oz.konu) h += `<div><div class="small muted" style="margin-bottom:6px">Bu yanlışlar neden oldu? (isteğe bağlı)</div><div class="row" style="gap:8px;flex-wrap:wrap">${Object.entries(NK_NEDEN).map(([kod, et]) => `<button class="btn sm${sec === kod ? " pri" : ""}" data-a="nkNeden" data-r="${esc(R.id)}" data-s="${esc(k.s)}" data-t="${esc(k.t)}" data-k="${kod}" aria-pressed="${sec === kod}">${et}</button>`).join("")}</div>${sec ? `<p class="xs faint" style="margin:6px 0 0">Seçimin bu cihazda saklanır.</p>` : ""}</div>`;
-      const b = nkAdimBilgi(k.s, k.t);
-      h += `<div><b>Bugün 15 dakikalık adım</b><p class="small muted" style="margin:4px 0 8px">${esc(b.mesaj)}</p>${b.durum === "hazir" ? `<button class="btn pri" data-a="nkAdim" data-s="${esc(k.s)}" data-t="${esc(k.t)}">${b.adet} yeni soruyla başla</button>` : `<button class="btn" data-a="go" data-h="yanlislar">Yanlış defterinden tekrar</button>`}</div>`;
-    }
   }
-  if (lv >= 1) {
-    const gl = nkOku("ake.nkgorev", []);
-    if (gl[0]) { const g = gl[0], r = nkGorevSonuc(g), ga = (SUBJ[g.s] ? SUBJ[g.s].n : g.s);
-      h += `<div class="banner"><div class="grow"><b>Son adımın · ${esc(g.t)}</b> <span class="small muted">(${esc(ga)}, ${esc(g.gun)})</span><p class="small" style="margin:4px 0 0">Yeni farklı soru: <b>${r.yeni}</b> · Tekrar çözülen: <b>${r.tekrar}</b>${r.tekrar ? " (farklı soru sayılmaz)" : ""}. ${esc(r.mesaj)}</p></div></div>`; }
-    const bugun = dayKey(), tk = []; const goruldu = new Set();
-    gl.forEach(g => { const f = Math.round((new Date(bugun) - new Date(g.gun)) / 864e5), kk = g.s + "|" + g.t; if (f < 1 || f > 14 || goruldu.has(kk)) return; goruldu.add(kk); const v = [1, 3, 7].some(x => f >= x && f < x + 2), t2 = nkKonuToplam(g.s, g.t); tk.push({ g, f, v, y: t2.y }); });
-    tk.sort((a, b) => Number(b.v) - Number(a.v) || a.y - b.y); tk.splice(3);
-    if (tk.length) h += `<div><b>Tekrar sırası</b><div class="list">${tk.map(x => { const b = nkAdimBilgi(x.g.s, x.g.t); return `<div class="li"><div class="grow"><div class="t">${esc(x.g.t)}</div><div class="s">${x.f} gün önce · ${x.v ? "Kısa kontrol zamanı: 5 yeni soru; yeni soru yoksa yanlış defterinden tekrar (farklı soru sayılmaz)." : "Henüz sırası gelmedi."}</div></div>${x.v && b.durum === "hazir" ? `<button class="btn sm" data-a="nkAdim" data-s="${esc(x.g.s)}" data-t="${esc(x.g.t)}">Kontrol et</button>` : ""}</div>`; }).join("")}</div></div>`;
-  }
-  if (lv >= 2) {
-    const w = weakTopics(5).filter(x => { const t3 = nkKonuToplam(x.s, x.t); return nkDurum(x.n, t3.f, x.acc) === "zayif"; }), hf = nkHaftalik(), ex = S.exams.filter(e => typeof e.net === "number").slice(-2);
-    h += `<div><b>Öncelik sırası</b>${w.length ? `<ol class="small" style="margin:6px 0 0;padding-left:20px">${w.map(x => `<li>${esc(x.t)} · ${esc(SUBJ[x.s] ? SUBJ[x.s].n : x.s)} · %${x.acc} doğru (${x.n} cevap)</li>`).join("")}</ol>` : `<p class="small muted" style="margin:4px 0 0">Zayıf sayılan konu yok.</p>`}</div>`;
-    h += `<div><b>Denemeler arası karşılaştırma</b><p class="small muted" style="margin:4px 0 0">${ex.length === 2 ? `Son deneme ${nfx(ex[1].net)} net, öncekinden ${nfx(ex[1].net - ex[0].net)} net ${ex[1].net >= ex[0].net ? "fazla" : "az"}.` : "Karşılaştırma için en az 2 deneme gerekir."}</p></div>`;
-    h += `<div><b>Bu hafta ne değişti?</b><p class="small muted" style="margin:4px 0 0">${hf.bu.q && hf.once.q ? `Bu hafta ${hf.bu.q} soru, %${hf.bu.y} doğru; önceki hafta ${hf.once.q} soru, %${hf.once.y} doğru.` : "İki hafta için de cevap olmadığından karşılaştırma yapılamıyor."}</p></div>`;
-  }
-  return h + `<p class="xs faint" style="margin:0">Kural tabanlıdır; yeni soru üretilmez ve kesin bir net artışı vaat edilmez. Hesaplar bu cihazdaki cevaplarına dayanır.</p></div>`;
+  return h + `<p class="xs faint" style="margin:0">Kural tabanlıdır; yeni soru üretilmez ve kesin bir net artışı vaat edilmez. Hesaplar bu cihazdaki cevaplarına dayanır. Kısa adım ve tekrar planı sitede yoktur; mobil uygulamada ayrı sunulur.</p></div>`;
 }
 
 /* ---------- Soru bankası ---------- */
@@ -9994,10 +9940,6 @@ function vKisa() {
   </div>`;
 }
 
-Object.assign(OZ_ACT, {
-  nkNeden(d) { const o = nkOku("ake.nkneden", {}); o[d.r + "|" + d.s + "|" + d.t] = d.k; LS.set("ake.nkneden", JSON.stringify(o)); render(); },
-  nkAdim(d) { nkAdimBaslat(d.s, d.t); }
-});
 /* ===== Konu özeti (Soru çöz bölümünün sekmesi). Öğrenci başına AI soru üretimi kaldırıldı. ===== */
 function vUret() {
   const s = UI.studio.s || alanDersleri()[0] || "mat";

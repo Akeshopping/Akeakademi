@@ -409,8 +409,17 @@ void main() {
         print('TANI rota-donus istekler=${s.premiumIstekleri} metinler=${find.byType(Text).evaluate().map((e) => (e.widget as Text).data ?? (e.widget as Text).textSpan?.toPlainText()).whereType<String>().take(40).toList()}');
       }
       await ek('85-premium-rota-ilerleyen-gorev-$tema');
-      await t.scrollUntilVisible(find.byKey(const ValueKey('rota-gorev-g6-1')), 300, scrollable: find.byType(Scrollable).last);
-      await ek('86-premium-rota-alt-$tema');
+      await t.scrollUntilVisible(find.byKey(const ValueKey('rota-yenile')), 300, scrollable: find.byType(Scrollable).last);
+      await t.ensureVisible(find.byKey(const ValueKey('rota-yenile')));
+      await t.pumpAndSettle();
+      await ek('86-premium-rota-alt-$tema'); // "Rotayı yeniden hesapla" görev listesinin sonunda, ikincil eylem
+      await t.tap(find.byKey(const ValueKey('rota-yenile')));
+      await t.pumpAndSettle();
+      expect(find.text('Rota yeniden hesaplansın mı?'), findsOneWidget);
+      await ek('86b-premium-yeniden-hesapla-onay-$tema');
+      await t.tap(find.text('Vazgeç'));
+      await t.pumpAndSettle();
+      expect(s.premiumIstekleri.where((e) => e.startsWith('POST /rota-yenile')), isEmpty, reason: 'vazgeçince istek yok');
       await t.tap(find.byKey(const ValueKey('menu-geri')));
       await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('menu-analiz')));
@@ -424,10 +433,13 @@ void main() {
       s = _premiumSunucu()..rotaYaniti = {'rota': _rotaJ(yetersiz: true)};
       await ac(s, tema);
       await menudenGit('rota');
+      expect(find.byKey(const ValueKey('rota-siradaki-serbest')), findsOneWidget, reason: 'neden ve bugünkü adım ilk görünen kartta');
+      await ek('89-premium-yeterli-soru-yok-$tema'); // ilk görünen alan
       await t.scrollUntilVisible(find.byKey(const ValueKey('rota-yetersiz-g0-0')), 200, scrollable: find.byType(Scrollable).last);
       await t.pumpAndSettle();
       expect(find.byKey(const ValueKey('rota-yetersiz-g0-0')), findsOneWidget);
-      await ek('89-premium-yeterli-soru-yok-$tema');
+      expect(find.byKey(const ValueKey('rota-basla-g1-0')), findsNothing, reason: 'yarının görevi erken açılmaz');
+      await ek('89b-premium-yeterli-soru-yok-gorev-$tema');
 
       // 5) bağlantı hatası: anlaşılır metin + Tekrar dene
       s = _premiumSunucu()..rotaYaniti = {'rota': _rotaJ()}..premiumAgHatasi = 1;

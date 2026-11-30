@@ -243,6 +243,12 @@ class AkeApi {
     return Rota.fromJson(Map<String, dynamic>.from(y['rota'] as Map));
   }
 
+  /// "Soruyu bildir": yalnız kayıt düşer; sunucu soruyu SİLMEZ/DÜZELTMEZ, karar yöneticidedir. Soru bu hesabın puanlanmış oturumunda olmalı (aksi 404).
+  Future<String> soruBildir({required String soru, required String neden, String? not, String? beklenenHesap}) async {
+    final y = await _istek('POST', '/api/soru/rapor', govde: {'soru': soru, 'neden': neden, if (not != null && not.trim().isNotEmpty) 'not': not.trim()}, beklenenHesap: beklenenHesap);
+    return '${y['mesaj'] ?? 'Bildirimin iletildi.'}';
+  }
+
   // ---------- AKE Net Kurtarma (kural tabanlı; AI yok; paket yetkisini SUNUCU uygular) ----------
   Future<Map<String, dynamic>> netKurtarma({required int tzDk, String? oturum, String? beklenenHesap}) =>
       _istek('GET', '/api/soru/net-kurtarma?tz=$tzDk${oturum != null ? '&oturum=$oturum' : ''}', beklenenHesap: beklenenHesap);

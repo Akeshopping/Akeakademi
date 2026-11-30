@@ -10,6 +10,7 @@
 //   Durum değiştiren (GET/HEAD/OPTIONS dışı) tüm istekler aynı kaynaktan (same-origin) gelmek zorundadır; aksi halde 403 "origin".
 //   POST soru-karar {id|[id], karar:"onay"|"red"}
 import { bayrakAcik, soruYazKanonik, soruOnayla } from "../../../lib/soru-yaz.js";
+import { raporListe, raporKarar } from "../../../lib/soru-rapor.js";
 import { kodKutusu, json, fail, sema, oturum, yoneticiMi, ayarOku, ayarYaz, siparisIsle, epostaGonder, epostaSablon, PAKETLER, claude, jsonAyikla, soruSema, rastgele, giderBugun, giderYaz, gunTR, pushToken } from "../../../lib/ortak.js";
 
 const LET = ["A", "B", "C", "D", "E"];
@@ -185,6 +186,8 @@ export async function onRequest({ request, env, params }) {
     const sayim = {}; ((await env.DB.prepare("SELECT s, t, COUNT(*) AS n FROM soru WHERE durum = 'onayli' GROUP BY s, t").all()).results || []).forEach(r => { sayim[r.s + "|" + r.t] = r.n; });
     return json(200, { bekleyen: (results || []).map(r => JSON.parse(r.json)), sayi: say || {}, onayliKonu: sayim });
   }
+  if (ad === "soru-rapor" && m === "GET") return raporListe(env, json);                       // öğrenci raporları (yalnız okuma)
+  if (ad === "soru-rapor-karar" && m === "POST") { let b = {}; try { b = await request.json(); } catch (e) { } return raporKarar(env, json, b); }   // yalnız rapor durumu; soruya dokunmaz
   if (ad === "soru-karar" && m === "POST") {
     await soruSema(env);
     let b = {}; try { b = await request.json(); } catch (e) { }

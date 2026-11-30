@@ -7,6 +7,7 @@ import '../veri/ilerleme.dart';
 import '../veri/katalog.dart';
 import '../veri/modeller.dart';
 import 'net_kurtarma.dart';
+import 'soru_bildir.dart';
 import 'ortak.dart';
 import 'tema.dart';
 
@@ -278,6 +279,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
         if (cevaplandi) ...[
           const SizedBox(height: 6),
           KeyedSubtree(key: _geriBildirimAnahtari, child: _GeriBildirim(sonuc: _sonuc!, secilen: _secili ?? -1)),
+          SoruBildirButonu(key: ValueKey('bildir-${o.sorular[_sira].id}'), model: widget.model, soruId: o.sorular[_sira].id),
         ],
         if (_cevapHatasi != null) ...[
           const SizedBox(height: 12),

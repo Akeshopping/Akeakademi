@@ -70,6 +70,8 @@ class SahteSunucu {
   Map<String, dynamic>? nkYaniti; // GET /net-kurtarma gövdesi
   Map<String, dynamic>? nkAdimYaniti; // POST /net-kurtarma-adim; null → 409 yeni_soru_az
   int nkAgHatasi = 0; // ilk N Net Kurtarma isteği bağlantı hatasıyla düşsün
+  final List<String> raporlar = []; // "POST rapor {…}" (soru bildirimi)
+  int raporGorulmemis = 0; // true benzeri: >0 ise ilk N bildirim 404 yok döner (soru bu hesapta puanlanmamış)
   final List<String> nkIstekleri = []; // "GET ?tz=180&oturum=o0…" · "POST neden {…}" · "POST adim {…}"
   bool magazaPremiumKapali = false; // true: sunucu Premium ürünleri listelemez (ilk satış yalnız Atılım)
   bool benTut = false; // true iken /hesap/ben yanıtı İSTEK ANINDAKİ durumla hazırlanır ama [benTutulan] bırakılana dek gecikir (geç gelen eski yanıt)
@@ -239,6 +241,14 @@ class SahteSunucu {
         await c.future;
       }
       return yanit;
+    }
+    if (yol == '/api/soru/rapor') {
+      raporlar.add(r.body);
+      if (raporGorulmemis > 0) {
+        raporGorulmemis--;
+        return _y(404, {'error': 'yok', 'message': 'Bu soruyu henüz çözmediğin için bildiremezsin.'});
+      }
+      return _y(200, {'ok': true, 'mesaj': 'Bildirimin iletildi, teşekkürler. İnceleyip kararı biz vereceğiz; bu soru sana tekrar gösterilmez.'});
     }
     if (yol.startsWith('/api/soru/net-kurtarma')) {
       if (nkAgHatasi > 0) {

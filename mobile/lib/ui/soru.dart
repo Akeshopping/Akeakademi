@@ -6,6 +6,8 @@ import '../veri/api.dart';
 import '../veri/ilerleme.dart';
 import '../veri/katalog.dart';
 import '../veri/modeller.dart';
+import 'net_kurtarma.dart';
+import 'soru_bildir.dart';
 import 'ortak.dart';
 import 'tema.dart';
 
@@ -26,7 +28,9 @@ class SoruEkrani extends StatefulWidget {
   final String? donusEtiketi;
   /// Sonuç ekranı kapanınca (düğme ya da geri hareketi) çağrılır: rota/analiz güncel cevaplardan yeniden okunur.
   final VoidCallback? donusBildir;
-  const SoruEkrani({super.key, required this.model, this.ders, this.konu, this.adet = 10, this.zorluk, this.ara, this.donusEtiketi, this.donusBildir});
+  /// Net Kurtarma adımı: yalnız çözülmemiş farklı sorular (sunucu seçer); sonuçta "Yeni 10 soru" yerine adım özeti gösterilir.
+  final bool yeni;
+  const SoruEkrani({super.key, required this.model, this.ders, this.konu, this.adet = 10, this.zorluk, this.ara, this.donusEtiketi, this.donusBildir, this.yeni = false});
   @override
   State<SoruEkrani> createState() => _SoruEkraniState();
 }
@@ -70,7 +74,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
       _hata = null;
     });
     try {
-      final o = await _api.oturumOlustur(istek: _istekKimligi, adet: widget.adet, ders: widget.ders, konu: widget.konu, zorluk: widget.zorluk, ara: widget.ara);
+      final o = await _api.oturumOlustur(istek: _istekKimligi, adet: widget.adet, ders: widget.ders, konu: widget.konu, zorluk: widget.zorluk, ara: widget.ara, yeni: widget.yeni);
       if (!mounted) return;
       setState(() {
         _oturum = o;
@@ -132,7 +136,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
     try {
       final s = await _api.bitir(o.oturum);
       if (!mounted) return;
-      await Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => SonucEkrani(model: widget.model, sonuc: s, ders: widget.ders, konu: widget.konu, zorluk: widget.zorluk, ara: widget.ara, donusEtiketi: widget.donusEtiketi, donusBildir: widget.donusBildir)));
+      await Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => SonucEkrani(model: widget.model, sonuc: s, oturum: o.oturum, yeni: widget.yeni, ders: widget.ders, konu: widget.konu, zorluk: widget.zorluk, ara: widget.ara, donusEtiketi: widget.donusEtiketi, donusBildir: widget.donusBildir)));
     } catch (e) {
       if (mounted) setState(() => _cevapHatasi = e);
     } finally {
@@ -275,6 +279,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
         if (cevaplandi) ...[
           const SizedBox(height: 6),
           KeyedSubtree(key: _geriBildirimAnahtari, child: _GeriBildirim(sonuc: _sonuc!, secilen: _secili ?? -1)),
+          SoruBildirButonu(key: ValueKey('bildir-${o.sorular[_sira].id}'), model: widget.model, soruId: o.sorular[_sira].id),
         ],
         if (_cevapHatasi != null) ...[
           const SizedBox(height: 12),
@@ -447,13 +452,16 @@ class SonucEkrani extends StatelessWidget {
   final int? zorluk;
   final String? donusEtiketi;
   final VoidCallback? donusBildir;
-  const SonucEkrani({super.key, required this.model, required this.sonuc, this.ders, this.konu, this.zorluk, this.ara, this.donusEtiketi, this.donusBildir});
+  final String? oturum;
+  final bool yeni;
+  const SonucEkrani({super.key, required this.model, required this.sonuc, this.oturum, this.yeni = false, this.ders, this.konu, this.zorluk, this.ara, this.donusEtiketi, this.donusBildir});
 
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
     final toplam = sonuc.dogru + sonuc.yanlis;
     final oran = toplam == 0 ? 0.0 : sonuc.dogru / toplam;
+    final halka = 132 * (MediaQuery.textScalerOf(context).scale(14) / 14).clamp(1.0, 2.0).toDouble(); // büyük yazıda halka içindeki sayı taşmasın
     final sayfa = AkeSayfa(
       baslik: 'Sonuç',
       geriGoster: false,
@@ -462,10 +470,10 @@ class SonucEkrani extends StatelessWidget {
           padding: const EdgeInsets.all(22),
           child: Column(children: [
             SizedBox(
-              width: 132,
-              height: 132,
+              width: halka,
+              height: halka,
               child: Stack(alignment: Alignment.center, children: [
-                SizedBox(width: 132, height: 132, child: CircularProgressIndicator(value: oran, strokeWidth: 9, strokeCap: StrokeCap.round, color: oran >= 0.5 ? t.dogru : t.mercan, backgroundColor: t.girinti)),
+                SizedBox(width: halka, height: halka, child: CircularProgressIndicator(value: oran, strokeWidth: 9, strokeCap: StrokeCap.round, color: oran >= 0.5 ? t.dogru : t.mercan, backgroundColor: t.girinti)),
                 Column(mainAxisSize: MainAxisSize.min, children: [
                   Text('${sonuc.dogru} / $toplam', style: rakamStili(t.murekkep, 30)),
                   Text('doğru', style: TextStyle(color: t.murekkep2, fontSize: 13)),
@@ -504,6 +512,7 @@ class SonucEkrani extends StatelessWidget {
             );
           },
         ),
+        if (oturum != null) ...[const SizedBox(height: 14), NetKurtarmaKarti(model: model, oturum: oturum!)],
         const SizedBox(height: 20),
         if (donusEtiketi != null) ...[
           AkeDugme(donusEtiketi!, key: const ValueKey('sonuc-don'), simge: Icons.arrow_back_rounded, basinca: () => Navigator.of(context).pop()),

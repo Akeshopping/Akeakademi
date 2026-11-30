@@ -395,6 +395,8 @@ void main() {
       await dokun('Bitir');
       await ek('84-premium-sonuc-rotaya-don-$tema');
       s.rotaYaniti = {'rota': _rotaJ(yapilan: 2)}; // sunucu iki farklı soruyu görevde sayar (Preview'da gözlenen davranış)
+      await t.ensureVisible(find.byKey(const ValueKey('sonuc-don'))); // sonuç ekranına Net Kurtarma kartı eklendi: düğme kaydırılarak bulunur
+      await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('sonuc-don')));
       await t.pumpAndSettle();
       // dönüşte rota sessizce yeniden okunur (dönen çarkı yok): gerçek zamanda yanıtı bekle

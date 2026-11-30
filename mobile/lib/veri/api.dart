@@ -171,8 +171,9 @@ class AkeApi {
   // ---------- soru bankası (sunucu tarafı oturum; cevap anahtarı yalnızca cevaptan sonra gelir) ----------
   Future<Ozet> ozet() async => Ozet.fromJson(await _istek('GET', '/api/soru/ozet'));
 
-  Future<OturumYaniti> oturumOlustur({required String istek, required int adet, String? ders, String? konu, int? zorluk, String? ara, bool sinav = false, List<Map<String, dynamic>>? bolumler, String? tur, String? uzunluk}) async {
+  Future<OturumYaniti> oturumOlustur({required String istek, required int adet, String? ders, String? konu, int? zorluk, String? ara, bool sinav = false, List<Map<String, dynamic>>? bolumler, String? tur, String? uzunluk, bool yeni = false}) async {
     final g = <String, dynamic>{'istek': istek, 'mod': sinav ? 'exam' : 'practice', 'adet': adet};
+    if (yeni) g['yeni'] = true; // Net Kurtarma adımı: yalnız bu hesabın daha önce çözmediği sorular (sunucu uygular)
     if (ara != null) g['ara'] = ara;
     if (ders != null) g['ders'] = ders;
     if (konu != null) g['konu'] = konu;
@@ -241,6 +242,18 @@ class AkeApi {
     final y = await _istek('POST', '/api/soru/rota-yenile?tz=$tzDk', govde: const {}, beklenenHesap: beklenenHesap);
     return Rota.fromJson(Map<String, dynamic>.from(y['rota'] as Map));
   }
+
+  // ---------- AKE Net Kurtarma (kural tabanlı; AI yok; paket yetkisini SUNUCU uygular) ----------
+  Future<Map<String, dynamic>> netKurtarma({required int tzDk, String? oturum, String? beklenenHesap}) =>
+      _istek('GET', '/api/soru/net-kurtarma?tz=$tzDk${oturum != null ? '&oturum=$oturum' : ''}', beklenenHesap: beklenenHesap);
+
+  Future<void> netKurtarmaNeden({required String oturum, required String ders, required String konu, required String neden, String? beklenenHesap}) async {
+    await _istek('POST', '/api/soru/net-kurtarma-neden', govde: {'oturum': oturum, 'ders': ders, 'konu': konu, 'neden': neden}, beklenenHesap: beklenenHesap);
+  }
+
+  /// 15 dakikalık adımı başlatır; sunucu yeterli yeni soru yoksa 409 `yeni_soru_az` döner (mesaj sunucudan).
+  Future<Map<String, dynamic>> netKurtarmaAdim({required int tzDk, required String ders, required String konu, String? beklenenHesap}) =>
+      _istek('POST', '/api/soru/net-kurtarma-adim?tz=$tzDk', govde: {'ders': ders, 'konu': konu}, beklenenHesap: beklenenHesap);
 
   // ---------- ilerleme ----------
   /// Hesap verisi (salt okuma): web ile aynı alanlar.

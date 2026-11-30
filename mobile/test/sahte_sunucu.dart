@@ -65,6 +65,12 @@ class SahteSunucu {
   bool premiumTut = false; // true iken yanıt istek anındaki gövdeyle hazırlanır ama [premiumTutulan] bırakılana dek gecikir
   final List<Completer<void>> premiumTutulan = [];
   final List<String> premiumIstekleri = []; // "GET /analiz?tz=180" gibi
+  /// AKE Net Kurtarma (sözleşme: lib/net-kurtarma.js). SAHTE sunucu: gövdeyi testler verir; paket yetkisi (403) gerçek sunucudaki gibi taklit edilir.
+  int nkSeviye = 0; // 0 ücretsiz · 1 Atılım · 2 Premium (yalnız POST uçlarındaki 403 için)
+  Map<String, dynamic>? nkYaniti; // GET /net-kurtarma gövdesi
+  Map<String, dynamic>? nkAdimYaniti; // POST /net-kurtarma-adim; null → 409 yeni_soru_az
+  int nkAgHatasi = 0; // ilk N Net Kurtarma isteği bağlantı hatasıyla düşsün
+  final List<String> nkIstekleri = []; // "GET ?tz=180&oturum=o0…" · "POST neden {…}" · "POST adim {…}"
   bool magazaPremiumKapali = false; // true: sunucu Premium ürünleri listelemez (ilk satış yalnız Atılım)
   bool benTut = false; // true iken /hesap/ben yanıtı İSTEK ANINDAKİ durumla hazırlanır ama [benTutulan] bırakılana dek gecikir (geç gelen eski yanıt)
   final List<Completer<void>> benTutulan = [];
@@ -233,6 +239,21 @@ class SahteSunucu {
         await c.future;
       }
       return yanit;
+    }
+    if (yol.startsWith('/api/soru/net-kurtarma')) {
+      if (nkAgHatasi > 0) {
+        nkAgHatasi--;
+        throw http.ClientException('bağlantı yok');
+      }
+      if (yol == '/api/soru/net-kurtarma') {
+        nkIstekleri.add('GET ?${r.url.query}');
+        return _y(200, nkYaniti ?? {'paket': 'ucretsiz', 'bugun': '2026-11-30', 'veri': {'cevap': 0, 'farkliSoru': 0}, 'oneri': null, 'mesaj': 'Bu oturumda puanlanmış cevap yok.'});
+      }
+      final gb = jsonDecode(r.body) as Map<String, dynamic>;
+      nkIstekleri.add('POST ${yol.substring('/api/soru/net-kurtarma-'.length)} ${jsonEncode(gb)}');
+      if (nkSeviye < 1) return _y(403, {'error': 'paket_gerekli', 'message': 'Bu özellik Atılım ve Premium paketlerine dahildir.'});
+      if (yol == '/api/soru/net-kurtarma-neden') return _y(200, {'neden': gb['neden'], 'etiket': gb['neden']});
+      return nkAdimYaniti == null ? _y(409, {'error': 'yeni_soru_az', 'message': 'Bu konuda çözmediğin yalnızca 2 soru kaldı (bankada 30 soru var). Aynı soruları tekrar çözmek farklı soru ilerlemesi sayılmaz; yanlış defterinden tekrar yapabilirsin.'}) : _y(200, nkAdimYaniti!);
     }
     if (yol.startsWith('/api/soru/')) {
       if (!soruServisiAcik) return _y(404, {'error': 'yok', 'message': ''});

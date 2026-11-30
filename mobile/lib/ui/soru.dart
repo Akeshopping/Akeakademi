@@ -6,6 +6,7 @@ import '../veri/api.dart';
 import '../veri/ilerleme.dart';
 import '../veri/katalog.dart';
 import '../veri/modeller.dart';
+import 'net_kurtarma.dart';
 import 'ortak.dart';
 import 'tema.dart';
 
@@ -26,7 +27,9 @@ class SoruEkrani extends StatefulWidget {
   final String? donusEtiketi;
   /// Sonuç ekranı kapanınca (düğme ya da geri hareketi) çağrılır: rota/analiz güncel cevaplardan yeniden okunur.
   final VoidCallback? donusBildir;
-  const SoruEkrani({super.key, required this.model, this.ders, this.konu, this.adet = 10, this.zorluk, this.ara, this.donusEtiketi, this.donusBildir});
+  /// Net Kurtarma adımı: yalnız çözülmemiş farklı sorular (sunucu seçer); sonuçta "Yeni 10 soru" yerine adım özeti gösterilir.
+  final bool yeni;
+  const SoruEkrani({super.key, required this.model, this.ders, this.konu, this.adet = 10, this.zorluk, this.ara, this.donusEtiketi, this.donusBildir, this.yeni = false});
   @override
   State<SoruEkrani> createState() => _SoruEkraniState();
 }
@@ -70,7 +73,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
       _hata = null;
     });
     try {
-      final o = await _api.oturumOlustur(istek: _istekKimligi, adet: widget.adet, ders: widget.ders, konu: widget.konu, zorluk: widget.zorluk, ara: widget.ara);
+      final o = await _api.oturumOlustur(istek: _istekKimligi, adet: widget.adet, ders: widget.ders, konu: widget.konu, zorluk: widget.zorluk, ara: widget.ara, yeni: widget.yeni);
       if (!mounted) return;
       setState(() {
         _oturum = o;
@@ -132,7 +135,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
     try {
       final s = await _api.bitir(o.oturum);
       if (!mounted) return;
-      await Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => SonucEkrani(model: widget.model, sonuc: s, ders: widget.ders, konu: widget.konu, zorluk: widget.zorluk, ara: widget.ara, donusEtiketi: widget.donusEtiketi, donusBildir: widget.donusBildir)));
+      await Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => SonucEkrani(model: widget.model, sonuc: s, oturum: o.oturum, yeni: widget.yeni, ders: widget.ders, konu: widget.konu, zorluk: widget.zorluk, ara: widget.ara, donusEtiketi: widget.donusEtiketi, donusBildir: widget.donusBildir)));
     } catch (e) {
       if (mounted) setState(() => _cevapHatasi = e);
     } finally {
@@ -447,7 +450,9 @@ class SonucEkrani extends StatelessWidget {
   final int? zorluk;
   final String? donusEtiketi;
   final VoidCallback? donusBildir;
-  const SonucEkrani({super.key, required this.model, required this.sonuc, this.ders, this.konu, this.zorluk, this.ara, this.donusEtiketi, this.donusBildir});
+  final String? oturum;
+  final bool yeni;
+  const SonucEkrani({super.key, required this.model, required this.sonuc, this.oturum, this.yeni = false, this.ders, this.konu, this.zorluk, this.ara, this.donusEtiketi, this.donusBildir});
 
   @override
   Widget build(BuildContext context) {
@@ -504,6 +509,7 @@ class SonucEkrani extends StatelessWidget {
             );
           },
         ),
+        if (oturum != null) ...[const SizedBox(height: 14), NetKurtarmaKarti(model: model, oturum: oturum!)],
         const SizedBox(height: 20),
         if (donusEtiketi != null) ...[
           AkeDugme(donusEtiketi!, key: const ValueKey('sonuc-don'), simge: Icons.arrow_back_rounded, basinca: () => Navigator.of(context).pop()),

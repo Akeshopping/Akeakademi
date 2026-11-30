@@ -25,4 +25,4 @@ if (Get-Command python -ErrorAction SilentlyContinue) { python tool\android_imza
 Remove-Item -Force -ErrorAction SilentlyContinue test\widget_test.dart   # flutter create şablon testi (bu uygulamaya ait değil)
 flutter pub get
 if ($LASTEXITCODE -ne 0) { throw 'flutter pub get başarısız' }
-Write-Host 'Hazır. Test: flutter test | Çalıştır: flutter run --dart-define=AKE_API=https://mobil-magaza-sandbox.akeakademi.pages.dev'
+Write-Host 'Hazır. Test: flutter test | Çalıştır: flutter run --dart-define=AKE_API=https://ozellik-net-kurtarma.akeakademi.pages.dev'

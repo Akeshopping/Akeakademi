@@ -44,8 +44,8 @@ class _AkeUygulamasiState extends State<AkeUygulamasi> {
         navigatorKey: _gezgin,
         title: 'AKE Akademi',
         debugShowCheckedModeBanner: false,
-        theme: akeTema(koyu: false),
-        darkTheme: akeTema(koyu: true),
+        theme: akeTema(koyu: false, palet: model.palet, ozel: model.ozelRenk),
+        darkTheme: akeTema(koyu: true, palet: model.palet, ozel: model.ozelRenk),
         themeMode: model.tema,
         // Her yeni çalıştırmada bir kez oynayan giriş animasyonu uygulamanın ÜSTÜNDE durur; altta uygulama aynı anda yüklenir.
         builder: (context, child) => Stack(children: [

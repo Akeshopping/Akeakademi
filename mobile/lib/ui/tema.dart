@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 
+import 'palet.dart';
+
 /// AKE Ritmi — site tasarım token'larının (docs/tasarim/tokens.css) mobil karşılığı. Açık ve koyu tema aynı adlarla.
 /// Renk değerleri tokens.css'den alınmıştır; her yüzey/metin çifti orada ölçülmüş kontrasta sahiptir.
 @immutable
@@ -169,8 +171,9 @@ class AkeYazi {
   static const rakam = 'AkeRakam';
 }
 
-ThemeData akeTema({required bool koyu}) {
-  final t = koyu ? AkeTok.koyuTema : AkeTok.acik;
+/// [palet] ve [ozel]: Ayarlar → Görünüm seçimi (bkz. palet.dart). Varsayılan Mercan, özel renk yok = eski görünüm.
+ThemeData akeTema({required bool koyu, String palet = 'mercan', Color? ozel}) {
+  final t = akeJetonu(koyu: koyu, palet: palet, ozel: ozel);
   final sema = ColorScheme(
     brightness: koyu ? Brightness.dark : Brightness.light,
     primary: t.mercan,

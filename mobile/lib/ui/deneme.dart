@@ -576,7 +576,7 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
                   key: const ValueKey('deneme-sure'),
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                   decoration: BoxDecoration(borderRadius: BorderRadius.circular(999), color: Colors.white.withValues(alpha: 0.08)),
-                  child: Text(sureMetni(_kalanSn), style: rakamStili(widget.plan.sureDk > 0 && _kalanSn < 300 ? AkeTok.acik.mercanAcik : AkeTok.porselen, 15, agirlik: FontWeight.w700)),
+                  child: Text(sureMetni(_kalanSn), style: rakamStili(widget.plan.sureDk > 0 && _kalanSn < 300 ? context.ake.mercanAcik : AkeTok.porselen, 15, agirlik: FontWeight.w700)),
                 ),
               ),
         govde: _yukleniyor

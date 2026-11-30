@@ -6,6 +6,7 @@ import '../veri/hesap_verisi.dart';
 import '../veri/modeller.dart';
 import '../yapilandirma.dart';
 import 'ortak.dart';
+import 'palet.dart';
 import 'tema.dart';
 
 /// Profil belgesini (web ile aynı `profile` alanı) sürümüyle okuyup KOŞULLU yazar; bilinmeyen alanlar korunur.
@@ -210,6 +211,8 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
                     const Text('Görünüm', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
                     const SizedBox(height: 12),
                     _TemaSecici(model: model),
+                    const SizedBox(height: 16),
+                    _PaletSecici(model: model),
                   ]),
                 ),
                 const SizedBox(height: 14),
@@ -396,6 +399,133 @@ class _TemaSecici extends StatelessWidget {
       secenek('Sistem', Icons.brightness_auto_rounded, ThemeMode.system),
       secenek('Açık', Icons.light_mode_outlined, ThemeMode.light),
       secenek('Koyu', Icons.dark_mode_outlined, ThemeMode.dark),
+    ]);
+  }
+}
+
+/// Sitedeki dört palet + isteğe bağlı özel vurgu rengi. Seçim bu cihazda saklanır; sitedeki seçimle otomatik eşlenmez.
+/// Doğru / yanlış / uyarı renkleri palete göre değişmez.
+class _PaletSecici extends StatefulWidget {
+  final UygulamaModeli model;
+  const _PaletSecici({required this.model});
+  @override
+  State<_PaletSecici> createState() => _PaletSeciciDurum();
+}
+
+class _PaletSeciciDurum extends State<_PaletSecici> {
+  late final TextEditingController _hex = TextEditingController(text: widget.model.ozelRenk == null ? '' : akeRenkMetni(widget.model.ozelRenk!));
+  String? _hata;
+
+  @override
+  void dispose() {
+    _hex.dispose();
+    super.dispose();
+  }
+
+  void _hexUygula() {
+    final r = akeRenkCoz(_hex.text);
+    if (r == null) {
+      setState(() => _hata = 'Renk #RRGGBB biçiminde olmalı (örn. #1D6FA5).');
+      return;
+    }
+    setState(() => _hata = null);
+    widget.model.ozelRenkAyarla(r);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.ake;
+    final m = widget.model;
+    final ozel = m.ozelRenk;
+    Widget palet(AkePalet p) {
+      final secili = m.palet == p.kod;
+      return Semantics(
+        selected: secili,
+        button: true,
+        label: 'Renk paleti: ${p.ad}. ${p.aciklama}${secili ? '. Seçili' : ''}',
+        child: ExcludeSemantics(
+          child: AkeDokun(
+            key: ValueKey('palet-${p.kod}'),
+            basinca: () => m.paletDegistir(p.kod),
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 52),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: BoxDecoration(
+                color: secili ? t.mercanYumusak : t.kart,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: secili ? t.mercan : t.cizgiGuclu, width: secili ? 2 : 1),
+              ),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Container(width: 22, height: 22, decoration: BoxDecoration(color: t.koyu ? p.koyuVurgu : p.acikVurgu, shape: BoxShape.circle, border: Border.all(color: t.cizgiGuclu))),
+                const SizedBox(width: 8),
+                Text(p.ad, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: secili ? t.mercan : t.murekkep)),
+                if (secili) ...[const SizedBox(width: 6), Icon(Icons.check_rounded, size: 18, color: t.mercan)],
+              ]),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const Text('Renk paleti', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+      const SizedBox(height: 8),
+      Wrap(spacing: 8, runSpacing: 8, children: [for (final p in akePaletleri) palet(p)]),
+      const SizedBox(height: 14),
+      const Text('Özel vurgu rengi (isteğe bağlı)', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+      const SizedBox(height: 4),
+      Text('Okunaklı kalması için renk gerekirse otomatik koyulaştırılır ya da açılır.', style: TextStyle(fontSize: 13, color: t.murekkep2)),
+      const SizedBox(height: 8),
+      Wrap(spacing: 8, runSpacing: 8, children: [
+        for (final (ad, renk) in akeOzelOneriler)
+          Semantics(
+            button: true,
+            selected: ozel != null && akeRenkMetni(ozel) == akeRenkMetni(renk),
+            label: 'Özel vurgu rengi: $ad${ozel != null && akeRenkMetni(ozel) == akeRenkMetni(renk) ? '. Seçili' : ''}',
+            child: ExcludeSemantics(
+              child: AkeDokun(
+                key: ValueKey('ozel-$ad'),
+                basinca: () {
+                  _hex.text = akeRenkMetni(renk);
+                  setState(() => _hata = null);
+                  m.ozelRenkAyarla(renk);
+                },
+                child: Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(color: renk, shape: BoxShape.circle, border: Border.all(color: ozel != null && akeRenkMetni(ozel) == akeRenkMetni(renk) ? t.murekkep : t.cizgiGuclu, width: ozel != null && akeRenkMetni(ozel) == akeRenkMetni(renk) ? 3 : 1)),
+                  child: ozel != null && akeRenkMetni(ozel) == akeRenkMetni(renk) ? const Icon(Icons.check_rounded, color: Colors.white) : null,
+                ),
+              ),
+            ),
+          ),
+      ]),
+      const SizedBox(height: 10),
+      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Expanded(
+          child: TextField(
+            key: const ValueKey('ozel-hex'),
+            controller: _hex,
+            maxLength: 7,
+            autocorrect: false,
+            textCapitalization: TextCapitalization.characters,
+            decoration: InputDecoration(labelText: 'Renk kodu', hintText: '#1D6FA5', counterText: '', errorText: _hata),
+            onSubmitted: (_) => _hexUygula(),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Padding(padding: const EdgeInsets.only(top: 4), child: AkeDugme('Uygula', key: const ValueKey('ozel-uygula'), tur: DugmeTuru.cizgili, genis: false, basinca: _hexUygula)),
+      ]),
+      if (ozel != null) ...[
+        const SizedBox(height: 8),
+        AkeDugme('Özel rengi kaldır', key: const ValueKey('ozel-kaldir'), tur: DugmeTuru.metin, genis: false, basinca: () {
+          _hex.clear();
+          setState(() => _hata = null);
+          m.ozelRenkAyarla(null);
+        }),
+      ],
+      const SizedBox(height: 10),
+      Text('Bu seçim yalnız bu cihazda saklanır; sitedeki seçimle otomatik eşlenmez. Doğru, yanlış ve uyarı renkleri paletten etkilenmez.', style: TextStyle(fontSize: 13, color: t.murekkep2)),
     ]);
   }
 }

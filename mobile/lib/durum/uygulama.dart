@@ -10,8 +10,9 @@ import '../veri/modeller.dart';
 import '../veri/oturum_deposu.dart';
 import '../odeme/magaza_koprusu.dart';
 import '../odeme/odeme.dart';
+import '../ui/palet.dart';
 import 'odak.dart';
-import 'package:flutter/material.dart' show ThemeMode;
+import 'package:flutter/material.dart' show Color, ThemeMode;
 
 enum Faz { yukleniyor, ag, giris, oturumBitti, ana }
 
@@ -34,6 +35,9 @@ class UygulamaModeli extends ChangeNotifier {
   Faz faz = Faz.yukleniyor;
   Kullanici? kullanici;
   ThemeMode tema = ThemeMode.system;
+  /// Renk paleti ve (varsa) özel vurgu rengi: yalnız BU cihazda saklanır; sitedeki seçimle otomatik eşlenmez.
+  String palet = 'mercan';
+  Color? ozelRenk;
 
   /// Her yeni uygulama çalıştırıldığında bir kez oynayan giriş animasyonu.
   bool acilisOynat = false;
@@ -135,6 +139,9 @@ class UygulamaModeli extends ChangeNotifier {
     try {
       final t = await ayar.oku('tema');
       tema = t == 'acik' ? ThemeMode.light : (t == 'koyu' ? ThemeMode.dark : ThemeMode.system);
+      final pk = await ayar.oku('palet');
+      palet = akePaletiBul(pk).kod;
+      ozelRenk = akeRenkCoz(await ayar.oku('ozelrenk'));
       // Eski sürümlerin '1' (görüldü) kaydı artık açılışı engellemez.
       acilisOynat = (await ayar.oku('acilis')) != 'kapali';
     } catch (_) {
@@ -153,6 +160,23 @@ class UygulamaModeli extends ChangeNotifier {
     notifyListeners();
     try {
       await ayar.yaz('tema', m == ThemeMode.light ? 'acik' : (m == ThemeMode.dark ? 'koyu' : 'sistem'));
+    } catch (_) {}
+  }
+
+  Future<void> paletDegistir(String kod) async {
+    palet = akePaletiBul(kod).kod;
+    notifyListeners();
+    try {
+      await ayar.yaz('palet', palet);
+    } catch (_) {}
+  }
+
+  /// [renk] null ise özel renk kaldırılır (seçili palet geçerli kalır).
+  Future<void> ozelRenkAyarla(Color? renk) async {
+    ozelRenk = renk;
+    notifyListeners();
+    try {
+      await ayar.yaz('ozelrenk', renk == null ? '' : akeRenkMetni(renk));
     } catch (_) {}
   }
 

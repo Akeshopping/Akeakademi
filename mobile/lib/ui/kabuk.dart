@@ -164,7 +164,7 @@ class _UstCubuk extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                   decoration: BoxDecoration(borderRadius: BorderRadius.circular(999), color: Colors.white.withValues(alpha: 0.06), border: Border.all(color: Colors.white.withValues(alpha: 0.16))),
-                  child: Text('$kalanGun', style: rakamStili(AkeTok.acik.mercanAcik, 15, agirlik: FontWeight.w700)),
+                  child: Text('$kalanGun', style: rakamStili(context.ake.mercanAcik, 15, agirlik: FontWeight.w700)),
                 ),
               ),
             ),
@@ -200,9 +200,9 @@ class _AltGezinme extends StatelessWidget {
                     height: 58,
                     child: Column(mainAxisAlignment: MainAxisAlignment.start, children: [
                       // Sitedeki gibi: etkin sekmede üstte mercan çizgi, simge mercan; pasifte ince çizgili gri simge.
-                      AnimatedContainer(duration: const Duration(milliseconds: 200), curve: Curves.easeOut, width: i == secili ? 32 : 0, height: 2.5, decoration: BoxDecoration(color: AkeTok.acik.mercanAcik, borderRadius: BorderRadius.circular(2))),
+                      AnimatedContainer(duration: const Duration(milliseconds: 200), curve: Curves.easeOut, width: i == secili ? 32 : 0, height: 2.5, decoration: BoxDecoration(color: context.ake.mercanAcik, borderRadius: BorderRadius.circular(2))),
                       const SizedBox(height: 7),
-                      Icon(_sekmeler[i].simge, size: 22, color: i == secili ? AkeTok.acik.mercanAcik : AkeTok.uzerindeKoyu3),
+                      Icon(_sekmeler[i].simge, size: 22, color: i == secili ? context.ake.mercanAcik : AkeTok.uzerindeKoyu3),
                       const SizedBox(height: 3),
                       Text(_sekmeler[i].ad, maxLines: 1, overflow: TextOverflow.ellipsis, textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.2), style: TextStyle(fontSize: 11, fontWeight: i == secili ? FontWeight.w700 : FontWeight.w600, color: i == secili ? AkeTok.porselen : AkeTok.uzerindeKoyu3)),
                     ]),

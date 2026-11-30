@@ -321,7 +321,7 @@ class _Karsilama extends StatelessWidget {
                   TextSpan(text: tarihMetni(simdi)),
                   if (kalan != null) ...[
                     const TextSpan(text: " · YKS 2027'ye "),
-                    TextSpan(text: '$kalan', style: rakamStili(AkeTok.acik.mercanAcik, 15)),
+                    TextSpan(text: '$kalan', style: rakamStili(context.ake.mercanAcik, 15)),
                     const TextSpan(text: ' gün'),
                   ],
                 ]),

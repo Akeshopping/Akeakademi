@@ -140,7 +140,7 @@ void main() {
       await t.pumpAndSettle();
       AkeTok jeton() => Theme.of(t.element(find.byType(Scaffold).first)).extension<AkeTok>()!;
       final once = jeton().mercan;
-      await t.ensureVisible(find.byKey(const ValueKey('palet-zumrut')));
+      await t.scrollUntilVisible(find.byKey(const ValueKey('palet-zumrut')), 300, scrollable: find.byType(Scrollable).first);
       await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('palet-zumrut')));
       await t.pumpAndSettle();

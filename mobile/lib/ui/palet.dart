@@ -80,7 +80,7 @@ AkeTok akeJetonu({required bool koyu, String palet = 'mercan', Color? ozel}) {
   Color mercan, mercanUstu, mercanDeko, mercanAcik, mercanYumusak;
   if (ozel == null) {
     mercan = koyu ? p.koyuVurgu : p.acikVurgu;
-    mercanUstu = koyu ? p.koyuZemin : beyaz;
+    mercanUstu = koyu ? p.koyuKart : beyaz;
     mercanDeko = koyu ? p.koyuVurgu : p.cizgiRengi;
     mercanAcik = p.koyuVurgu;
   } else {

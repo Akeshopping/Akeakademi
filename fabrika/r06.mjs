@@ -1,6 +1,6 @@
 // r06: r05 dosyaları DEĞİŞTİRİLMEZ. Girdi = r05-tum-sorular.json (116) + r05-zor.json (önceki zor kimlikleri) + bu partide yazılan z5 soruları.
 // Değişiklik 1: z4-turkce-006…010 ve z4-mat-003 zordan ORTA'ya indirildi (gerekçe rapor/r06-karar-tablosu.md).
-// Değişiklik 2: 5 yeni Problemler sorusu (z5-mat-001…005) eklendi.
+// Değişiklik 2: 4 yeni Problemler sorusu (z5-mat-001…005) eklendi.
 import fs from "node:fs";
 import { sifirla, tumu } from "./lib.mjs";
 const yol = n => new URL(`./cikti/${n}.json`, import.meta.url);
@@ -11,7 +11,9 @@ await import("./yazim/r06-yeni-prob.mjs");
 const z5 = tumu().map(e => e.soru);
 const INDIRILEN = new Set(["z4-turkce-006", "z4-turkce-007", "z4-turkce-008", "z4-turkce-009", "z4-turkce-010", "z4-mat-003"]);
 for (const id of INDIRILEN) if (!r05zor.has(id)) throw new Error("indirilecek soru r05'te zor değil: " + id);
-const ZOR = new Set([...[...r05zor].filter(id => !INDIRILEN.has(id)), ...z5.map(q => q.id)]);
+// 2. tur: z5-mat-003 (iki kurye) kullanıcı kararıyla orta bankaya taşındı (standart dizi toplamı + ikinci dereceden denklem).
+const YENI_ORTA = new Set(["z5-mat-003"]);
+const ZOR = new Set([...[...r05zor].filter(id => !INDIRILEN.has(id)), ...z5.map(q => q.id).filter(id => !YENI_ORTA.has(id))]);
 const hepsi = [...r05hepsi, ...z5];
 const sira = q => (q.s === "mat" ? (q.t === "Sayılar" ? 0 : 1) : 2);
 const sirala = L => L.sort((a, b) => sira(a) - sira(b) || a.id.localeCompare(b.id));

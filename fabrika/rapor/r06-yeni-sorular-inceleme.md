@@ -70,11 +70,11 @@ E) 825
 
 **Bağımsız çözüm:** Gün gün ilerlenir (Alp 12'den +3; Bora 4 gün sonra 20'den +5); toplamların ilk eşit olduğu günde toplam okunur → 495.
 
-**Neden zor (öğrenci hangi ek çıkarımı yapmadan çözemez):** İki aritmetik dizi toplamı ve kaydırılmış indis (m = n−4), ikinci dereceden denklemin geçerli kökü.
+**Neden zor (öğrenci hangi ek çıkarımı yapmadan çözemez):** (Orta'ya taşındığı için zor gerekçesi yok.) Kaydırılmış indisli iki dizi toplamı ve ikinci dereceden denklem; ek çıkarım gerekmez, standart araçlar.
 
 **Kurgu tekrarı:** Bankada aritmetik dizi/iş-hız artışı sorusu yok; en benzer: z2-mat-039 (Jaccard 0,10), kurgu farklı.
 
-**Karar:** SINIRDA: araçlar standart (dizi toplamı + ikinci dereceden denklem, kök kolay çarpanlanıyor); insan incelemesinde orta olabilir.
+**Karar:** ORTA'ya taşındı (2. tur): araçlar standart (dizi toplamı + ikinci dereceden denklem, kök kolay çarpanlanıyor). Soru, şıklar ve doğru şık değişmedi. r06-orta-banka.json içinde.
 
 ## z5-mat-004
 
@@ -88,7 +88,7 @@ E) 180
 
 **Doğru şık:** C) 140
 
-**Çözüm (açıklama metni):** İlk karşılaşmaya kadar iki araç birlikte AB = d yolunu tamamlar ve A'dan çıkan 60 km gider. Karşılıklı gelerek ikinci karşılaşmaya kadar iki araç birlikte toplam 3d yol alır, dolayısıyla A'dan çıkan 3·60 = 180 km gitmiştir. B'den çıkan hızlı olduğundan ilk karşılaşmada B'nin yolu d − 60 > 60 ⇒ d > 120 olmalıdır; d < 180 olduğundan A, B'ye varıp geri dönmüştür ve ikinci karşılaşma noktasının A'ya uzaklığı 2d − 180'dir. |(2d − 180) − 60| = 40 ⇒ 2d − 240 = ±40 ⇒ d = 140 veya d = 100. d = 100 için B'nin ilk yolu 40 < 60'tır (B yavaş kalır), koşula uymaz. d = 140: A 60, B 80 km gider (hız oranı 3 : 4), ikinci karşılaşma A'dan 100 km uzaktadır, 100 − 60 = 40 ✓.
+**Çözüm (açıklama metni):** İlk karşılaşmaya kadar iki araç birlikte AB = d yolunu tamamlar ve A'dan çıkan 60 km gider. Karşılıklı gelerek ikinci karşılaşmaya kadar iki araç birlikte toplam 3d yol alır, dolayısıyla A'dan çıkan 3·60 = 180 km gitmiştir. B'den çıkan hızlı olduğundan ilk karşılaşmada B'nin yolu d − 60 > 60 ⇒ d > 120 olmalıdır. A'nın 180 km'si iki durumda değerlendirilir. (i) d ≥ 180: A henüz B'ye varmamıştır (d = 180 ise tam B'dedir), ikinci karşılaşma A'dan 180 km uzaktadır ve ilk karşılaşma noktasına uzaklığı 180 − 60 = 120 km olur; bu 40 km olamayacağından durum elenir. (ii) 120 < d < 180: A, B'ye varıp geri dönmüştür ve ikinci karşılaşma noktasının A'ya uzaklığı 2d − 180'dir. |(2d − 180) − 60| = 40 ⇒ 2d − 240 = ±40 ⇒ d = 140 veya d = 100. d = 100 hem 120 < d koşuluna hem hız koşuluna uymaz (B'nin ilk yolu 40 < 60'tır). d = 140: A 60, B 80 km gider (hız oranı 3 : 4), ikinci karşılaşma A'dan 100 km uzaktadır, 100 − 60 = 40 ✓.
 
 **Çeldiricilerin kaynağı:** 100 — hız koşulu kullanılmadan |2d − 240| = 40'ın ikinci kökü alınmıştır (B yavaş); 80 — A'nın 180 km'sinin iki dönüş yaptığı durum (konum 180 − 2d = 20, B hızlı değil) alınmıştır, bu da hız koşuluna uymaz (B'nin ilk yolu 20 km); 160 — A'nın dönüşü hesaba katılmadan konum 180 − d alınıp |(180 − d) − 60| = 40 çözülmüştür; 180 — ikinci karşılaşmaya kadar A'nın aldığı toplam yol (3·60) mesafe sanılmıştır.
 
@@ -98,5 +98,5 @@ E) 180
 
 **Kurgu tekrarı:** z3-mat-018/019 aynı 'iki araç karşılaşma' ailesi ama mekanizma farklı (geri dönüş, 3d); Jaccard 0,19.
 
-**Karar:** Zor (bilinen '3 kat' hilesine dayandığı not edildi).
+**Karar:** Zor (bilinen '3 kat' hilesine dayandığı not edildi). 2. turda çözüme d ≥ 180 durumunun neden elendiği eklendi: A henüz B'ye varmadığından ikinci karşılaşma A'dan 180 km uzakta, ilk noktaya uzaklık hep 180 − 60 = 120 km (40 olamaz). Soru, şıklar ve doğru şık (140) değişmedi; yalnız açıklama metni genişledi.
 

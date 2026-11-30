@@ -1,0 +1,66 @@
+[
+ {
+  "id": "z6-mat-001",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 3,
+  "q": "Tahtaya 1, 2, 3, …, 10 sayıları yazılmıştır. Her adımda tahtadan herhangi iki sayı silinip yerine bu iki sayının farkının mutlak değeri yazılıyor. Tahtada tek bir sayı kalana kadar bu işlem sürdürülüyor. Tahtada son kalan sayı kaç farklı değer alabilir?",
+  "o": [
+   "4",
+   "5",
+   "9",
+   "10",
+   "11"
+  ],
+  "a": 1,
+  "x": "Her işlemde |a − b| ≤ en büyük(a, b) olduğundan tahtadaki en büyük sayı hiç artmaz; son sayı en çok 10 olabilir. Ayrıca |a − b| ile a + b aynı pariteli olduğundan tahtadaki sayıların toplamının paritesi hiç değişmez: 1 + 2 + … + 10 = 55 tek olduğundan son sayı tektir. Böylece son sayı 1, 3, 5, 7 ya da 9'dur (10 çift olduğundan olamaz). Beş değerin hepsi elde edilir; örneğin 9 için işlemler sırasıyla (1,2 → 1), (3,4 → 1), (5,7 → 2), (6,9 → 3), (8,1 → 7), (1,7 → 6), (2,6 → 4), (3,4 → 1), (10,1 → 9) biçimindedir; öteki dört değer için de işlem dizileri vardır (tüm olasılıklar kodla taranmıştır). Farklı değer sayısı 5. Çeldiriciler: 11 — yalnız \"en çok 10\" düşünülüp 0'dan 10'a her değer sayılmıştır; 10 — 0 elenmiş ama parite kullanılmadan 1'den 10'a her değer sayılmıştır; 9 — 1'den 9'a her değer sayılmıştır (10 elenmiş, parite yine unutulmuştur); 4 — 9'un elde edilemeyeceği sanılıp yalnız 1, 3, 5, 7 sayılmıştır."
+ },
+ {
+  "id": "z6-mat-002",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 3,
+  "q": "Toplamları 20 olan, birbirinden farklı pozitif tam sayıların çarpımı hesaplanıyor. Bu çarpımın alabileceği en büyük değer kaçtır?",
+  "o": [
+   "240",
+   "264",
+   "480",
+   "720",
+   "1458"
+  ],
+  "a": 3,
+  "x": "Çarpımı büyütmek için sayıların birbirine yakın olması gerekir; 1 çarpımı değiştirmediğinden kullanılmaz (1'i başka bir sayıya eklemek çarpımı artırır). Farklı sayılarla en yakın seçim ardışık sayılardır ve 2 + 3 + 4 + 5 + 6 = 20 toplamı tam yakalar: çarpım 2·3·4·5·6 = 720. 20'nin farklı pozitif sayılara tüm ayrılışları taranınca en büyük çarpımın yalnız bu ayrılışta elde edildiği görülür (7 parça için bile 1 + … + 7 = 28 > 20'dir). Çeldiriciler: 1458 — \"farklı\" koşulu unutulup 3'lerden oluşan ayrılış (3·3·3·3·3·3·2) alınmıştır; 240 — 1'den başlayıp kalan fazlalık en büyük sayıya eklenmiştir (1, 2, 3, 4, 10); 264 — dört sayı alınıp fazlalık en büyüğe eklenmiştir (2, 3, 4, 11); 480 — dört sayı birbirine yakın seçilmiştir (3, 4, 5, 8) ama beş sayı daha iyi sonuç verir."
+ },
+ {
+  "id": "z6-mat-003",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 3,
+  "q": "8/21 ile 13/34 kesirleri arasında bulunan (bu iki kesir dahil değil) bütün kesirler içinde paydası en küçük olanın pay ile paydasının toplamı kaçtır?",
+  "o": [
+   "29",
+   "47",
+   "76",
+   "123",
+   "1973"
+  ],
+  "a": 2,
+  "x": "8/21 < p/q < 13/34 olsun. 21p − 8q = m ve 13q − 34p = n pozitif tam sayılardır (m, n ≥ 1). Birinci eşitliği 34 ile, ikinciyi 21 ile çarpıp toplarsak q·(−272 + 273) = 34m + 21n ⇒ q = 34m + 21n ≥ 34 + 21 = 55 bulunur. m = n = 1 için q = 55 ve 21p = 8·55 + 1 = 441 ⇒ p = 21; 13·55 − 34·21 = 1 olduğundan n = 1 de sağlanır. Kesir 21/55 (yaklaşık 0,3810 < 0,3818 < 0,3824) ve pay + payda = 76. Çeldiriciler: 29 — açık aralık unutulup sol uç 8/21 seçilmiştir; 47 — sağ uç 13/34 seçilmiştir; 123 — 21/55 bulunduktan sonra aralık yeniden bölünüp 34/89 alınmıştır; 1973 — iki kesrin ortalaması alınmıştır (545/1428)."
+ },
+ {
+  "id": "z6-mat-004",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 3,
+  "q": "Bir pozitif gerçek sayının tam kısmı, o sayının ondalık yazılışında virgülden önceki kısımdır (örneğin 5,83 sayısının tam kısmı 5'tir). n = 1, 2, 3, …, 50 için √n sayılarının tam kısımlarının toplamı kaçtır?",
+  "o": [
+   "203",
+   "210",
+   "217",
+   "260",
+   "308"
+  ],
+  "a": 2,
+  "x": "√n'nin tam kısmı k olması için k² ≤ n ≤ k² + 2k, yani k değeri tam (2k + 1) tane n için alınır. n = 1…50 için: k = 1 için 3 sayı, k = 2 için 5, k = 3 için 7, k = 4 için 9, k = 5 için 11, k = 6 için 13 sayı (n = 36…48), k = 7 için yalnızca n = 49 ve 50 (2 sayı). Toplam = 1·3 + 2·5 + 3·7 + 4·9 + 5·11 + 6·13 + 7·2 = 3 + 10 + 21 + 36 + 55 + 78 + 14 = 217. Çeldiriciler: 308 — son grup eksik bırakılmayıp tam sayılmıştır (7·15 = 105); 203 — 49 ve 50 hiç toplanmamıştır; 210 — yalnız 50 atlanmıştır; 260 — tam kare olmayan her n için tam kısım yerine bir üst tam sayı alınmıştır."
+ }
+]

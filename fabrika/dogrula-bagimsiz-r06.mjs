@@ -1,7 +1,7 @@
 // Bağımsız sayısal doğrulama · r06'da yazılan z5-mat-001…004. Yazım dosyasından değer/işlev almaz; soru metnindeki sayılarla kaba kuvvetle ya da benzetimle yeniden çözer.
 import fs from "node:fs";
 const oku = n => JSON.parse(fs.readFileSync(new URL(`./cikti/${n}.json`, import.meta.url), "utf8"));
-const L = [...oku("r06-zor"), ...oku("r06-orta-banka")].filter(q => q.id.startsWith("z5-mat-")).sort((a, b) => a.id.localeCompare(b.id));
+const L = [...oku("r07-zor"), ...oku("r07-orta-banka")].filter(q => q.id.startsWith("z5-mat-")).sort((a, b) => a.id.localeCompare(b.id));
 const R = [];
 // 001 · saniye saniye ilerle: 12, 18, 30'un katı olan saniyelerde kaç zil çalıyor? Tam 2 olanları say (1…3600)
 { let c = 0; for (let t = 1; t <= 3600; t++) { const k = (t % 12 === 0) + (t % 18 === 0) + (t % 30 === 0); if (k === 2) c++; } R.push(c); }

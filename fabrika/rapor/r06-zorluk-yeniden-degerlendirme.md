@@ -12,11 +12,11 @@ Soru: **"Öğrenci hangi ek çıkarımı yapmadan doğru şıkkı bulamaz?"** So
 | z4-mat-003 | Hız oranı zinciri 0,9·0,9 = 0,81, sonra 100 − 81 | Standart iki adım. Klasik "ardışık yarış" kalıbı; çeldiriciler (20, 10) tipik tek adım hataları | Orta |
 
 ## Sayılara etkisi
-- Zor: 38 → 32 (bu altı soru) → yeni 4 soruyla **36**. Orta: 74 → 80. Toplam 116 → 120.
-- Paragraf zor: 14 → 9. Sayılar zor 15 değişmedi. Problemler zor: 9 → 8 → 12.
+- Zor: 38 → 32 (bu altı soru) → yeni 4 soruyla 36 → z5-mat-003 orta'ya taşınınca **35**. Orta: 74 → 80 → **81**. Toplam 116 → 120.
+- Paragraf zor: 14 → 9. Sayılar zor 15 değişmedi. Problemler zor: 9 → 8 → 12 → **11**.
 
 ## Tutarlılık uyarısı (etiketleri bu turda değiştirmedim)
 Aynı soruyu 001–005 için de sordum; iki soruda cevabım zayıf:
 - **z4-turkce-003** (ters nedensellik): orta saydığım z2-turkce-017 ile aynı korelasyon≠nedensellik ailesi, doğru şık eklenen cümlenin yansıması. İnsan incelemesinde orta olabilir.
 - **z4-turkce-005** (iki dönemin karşılaştırması): 006–008 türüne yakın tek adımlı yorum. İnsan incelemesinde orta olabilir.
-001 (çıkarılamayan yargı), 002 (anlatım bütünlüğü), 004 (iki koşulun birlikte aranması) ek çıkarım gerektiriyor; zor kaldı. İkisi de indirilirse zor paragraf 9 → 7 (toplam zor 36 → 34).
+001 (çıkarılamayan yargı), 002 (anlatım bütünlüğü), 004 (iki koşulun birlikte aranması) ek çıkarım gerektiriyor; zor kaldı. İkisi de indirilirse zor paragraf 9 → 7 (toplam zor 35 → 33).

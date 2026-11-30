@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
@@ -7,13 +8,15 @@ import '../veri/hesap_verisi.dart';
 import '../veri/ilerleme.dart';
 import '../veri/modeller.dart';
 import '../veri/oturum_deposu.dart';
+import '../odeme/magaza_koprusu.dart';
+import '../odeme/odeme.dart';
 import 'odak.dart';
 import 'package:flutter/material.dart' show ThemeMode;
 
 enum Faz { yukleniyor, ag, giris, oturumBitti, ana }
 
 /// Menü sekmesinin alt sayfaları (sitedeki Menü bölümü): null = menü listesi.
-enum MenuSayfasi { gelisim, plan, ayarlar }
+enum MenuSayfasi { gelisim, plan, paket, ayarlar, rota, analiz }
 
 /// Uygulamanın kök durumu: oturum var mı, süresi doldu mu, ağ var mı.
 class UygulamaModeli extends ChangeNotifier {
@@ -23,12 +26,18 @@ class UygulamaModeli extends ChangeNotifier {
   final DateTime Function() saat; // test için değiştirilebilir saat
   /// Odak odası sayacı (aktif hesaba bağlı; sekmeler arasında yaşar).
   OdakSayaci? odak;
+
+  /// Üretimde main() gerçek köprüyü verir; testler sahte köprü verebilir veya mağazayı hiç açmaz.
+  MagazaKoprusu? magaza;
+  /// Satın alma dinleyicisi ekranlar arasında yaşar, çıkışta ve hesap değişiminde kapanır.
+  OdemeModeli? odeme;
   Faz faz = Faz.yukleniyor;
   Kullanici? kullanici;
   ThemeMode tema = ThemeMode.system;
 
-  /// İlk açılışta bir kez oynayan giriş animasyonu. Görüldüğü cihazda saklanır; tekrar açılışta hiç gösterilmez.
+  /// Her yeni uygulama çalıştırıldığında bir kez oynayan giriş animasyonu.
   bool acilisOynat = false;
+  bool _acilisKararlastirildi = false;
 
   /// Alt gezinmedeki etkin sekme (0 Ana sayfa, 1 Soru çöz, 2 Deneme, 3 AI, 4 Menü). Ekranlar buradan sekme değiştirebilir.
   int sekme = 0;
@@ -38,7 +47,33 @@ class UygulamaModeli extends ChangeNotifier {
   void sekmeGit(int i) {
     if (sekme == i) return;
     sekme = i;
+    if (i == 4 && menuSayfasi == null) unawaited(planiTazele()); // Menü listesi açılırken Premium girişleri sunucudaki plana göre belirlenir
     notifyListeners();
+  }
+
+  /// Sunucunun söylediği paket (yalnız Menü'deki Premium girişlerini göstermek için; erişimi yine sunucu yetkilendirir).
+  HesapDurumu? hesapDurumu;
+  bool get premiumMu => hesapDurumu?.plan == 'premium';
+  int _planNesil = 0; // yalnız en son okuma uygulanır; hesap değiştiyse eski yanıt atılır
+
+  Future<void> planiTazele() async {
+    final id = kullanici?.id;
+    if (id == null) return;
+    final n = ++_planNesil;
+    try {
+      final d = await api.hesapDurumu(beklenenHesap: id);
+      if (n == _planNesil && kullanici?.id == id) {
+        hesapDurumu = d;
+        notifyListeners();
+      }
+    } catch (_) {
+      // okunamazsa önceki bilgi kalır; Premium girişleri yeni bir hesapta asla önceki hesaptan miras alınmaz (aşağıda sıfırlanır)
+    }
+  }
+
+  void _planiSifirla() {
+    hesapDurumu = null;
+    _planNesil++;
   }
 
   /// Menü sekmesinde açık alt sayfa (Gelişim, Plan, Ayarlar); null ise menü listesi.
@@ -46,6 +81,7 @@ class UygulamaModeli extends ChangeNotifier {
   void menuyeGit(MenuSayfasi? s) {
     sekme = 4;
     menuSayfasi = s;
+    if (s == null) unawaited(planiTazele());
     notifyListeners();
   }
 
@@ -65,6 +101,8 @@ class UygulamaModeli extends ChangeNotifier {
   /// Hesap silme: sunucu siler, yerel her şey temizlenir, giriş ekranına dönülür.
   Future<void> hesapSil() async {
     await api.hesapSil();
+    _odemeyiKapat();
+    _planiSifirla();
     senkron.temizle();
     kullanici = null;
     odak = null;
@@ -78,6 +116,10 @@ class UygulamaModeli extends ChangeNotifier {
       : ayar = ayar ?? BellekAyar(),
         saat = saat ?? DateTime.now {
     api.oturumBittiDinleyici = () {
+      _odemeyiKapat();
+      _planiSifirla();
+      sekme = 0;
+      menuSayfasi = null;
       kullanici = null;
       odak = null;
       senkron.oturumBitti();
@@ -87,12 +129,16 @@ class UygulamaModeli extends ChangeNotifier {
   }
 
   Future<void> ayarlariYukle() async {
+    if (_acilisKararlastirildi) return; // Aynı süreçte ağ nedeniyle yeniden başlatma animasyonu tekrarlamaz.
+    _acilisKararlastirildi = true;
+    acilisOynat = true;
     try {
       final t = await ayar.oku('tema');
       tema = t == 'acik' ? ThemeMode.light : (t == 'koyu' ? ThemeMode.dark : ThemeMode.system);
-      acilisOynat = (await ayar.oku('acilis')) != '1';
+      // Eski sürümlerin '1' (görüldü) kaydı artık açılışı engellemez.
+      acilisOynat = (await ayar.oku('acilis')) != 'kapali';
     } catch (_) {
-      acilisOynat = false; // depo okunamazsa kullanıcıyı bekletme
+      // Ayar deposu okunamazsa bile o süreçte açılışın gösterilmesine izin ver.
     }
   }
 
@@ -110,14 +156,11 @@ class UygulamaModeli extends ChangeNotifier {
     } catch (_) {}
   }
 
-  /// Açılış animasyonu bitti ya da geçildi: bir daha oynatılmaz.
-  Future<void> acilisBitti() async {
+  /// Açılış animasyonu bitti ya da geçildi: bu süreçte tekrar oynatılmaz.
+  void acilisBitti() {
     if (!acilisOynat) return;
     acilisOynat = false;
     notifyListeners();
-    try {
-      await ayar.yaz('acilis', '1');
-    } catch (_) {}
   }
 
   Future<void> baslat() async {
@@ -155,6 +198,13 @@ class UygulamaModeli extends ChangeNotifier {
 
   /// Aktif hesap bu kimliktir: başka hesabın bekleyen kayıtları silinir; bu hesabın işlenmemiş cevapları sunucudan toparlanır.
   void _hesabaGec(String id) {
+    _odemeyiKapat();
+    _planiSifirla();
+    menuSayfasi = null;
+    if (magaza != null) {
+      odeme = OdemeModeli(api, magaza!, hesapId: id);
+      unawaited(odeme!.baslat());
+    }
     odak = OdakSayaci(
       ayar: ayar,
       hesapId: id,
@@ -168,6 +218,8 @@ class UygulamaModeli extends ChangeNotifier {
   }
 
   Future<void> cikis() async {
+    _odemeyiKapat();
+    _planiSifirla();
     await api.cikis();
     senkron.temizle();
     kullanici = null;
@@ -181,6 +233,17 @@ class UygulamaModeli extends ChangeNotifier {
   void yenidenGirisYap() {
     faz = Faz.giris;
     notifyListeners();
+  }
+
+  void _odemeyiKapat() {
+    odeme?.dispose();
+    odeme = null;
+  }
+
+  @override
+  void dispose() {
+    _odemeyiKapat();
+    super.dispose();
   }
 
   /// Aynı istek tekrarlandığında sunucu aynı oturumu döner (kota ikinci kez düşmez). Her yeni oturum için yeni kimlik üretilir.

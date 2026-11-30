@@ -94,7 +94,7 @@ void _sunucuHazirla(SahteSunucu s, {required bool uzunAciklama}) {
 
 UygulamaModeli _model(SahteSunucu s) {
   final api = AkeApi(taban: 'https://test.ake', istemci: s.istemci, depo: BellekDeposu());
-  return UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': '1'})); // açılış animasyonunun kendi gerçek zamanlı kaydı var
+  return UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali'})); // açılış animasyonunun kendi gerçek zamanlı kaydı var
 }
 
 void main() {
@@ -281,6 +281,12 @@ void main() {
       await ek('64-plan-gorev-eklendi-$tema');
       await t.tap(find.byKey(const ValueKey('menu-geri')));
       await t.pumpAndSettle();
+      // Premium hesapta menüye iki giriş eklenir; dar ekranda Ayarlar kıvrımın altında kalabilir.
+      if (find.byKey(const ValueKey('menu-ayarlar')).evaluate().isEmpty) {
+        await t.scrollUntilVisible(find.byKey(const ValueKey('menu-ayarlar')), 200, scrollable: find.byType(Scrollable).last);
+      }
+      await t.ensureVisible(find.byKey(const ValueKey('menu-ayarlar')));
+      await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('menu-ayarlar')));
       await ek('70-ayarlar-$tema');
       if (find.byKey(const ValueKey('hesap-sil')).evaluate().isEmpty) {
@@ -296,6 +302,11 @@ void main() {
     }
 
     await yuru('acik');
+    if (find.byKey(const ValueKey('menu-ayarlar')).evaluate().isEmpty) {
+      await t.scrollUntilVisible(find.byKey(const ValueKey('menu-ayarlar')), 200, scrollable: find.byType(Scrollable).last);
+    }
+    await t.ensureVisible(find.byKey(const ValueKey('menu-ayarlar')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('menu-ayarlar')));
     await t.pumpAndSettle();
     await dokun('Koyu');
@@ -304,4 +315,209 @@ void main() {
     await yuru('koyu');
     expect(t.takeException(), isNull);
   });
+
+  testWidgets('Premium yürüyüşü: Menü → 7 günlük rota → konuya git → soru çöz → rotaya dön → ayrıntılı analiz; 6 durum, açık ve koyu (sahte servis)', (t) async {
+    await binding.convertFlutterSurfaceToImage();
+    final boyut = t.view.physicalSize / t.view.devicePixelRatio;
+    if (_beklenenGenislik > 0) expect(boyut.width, closeTo(_beklenenGenislik.toDouble(), 1.0), reason: 'emülatör beklenen mantıksal genişlikte değil');
+    final g = '${boyut.width.round()}';
+
+    Future<void> ek(String ad) async {
+      await t.pumpAndSettle();
+      await t.pump(const Duration(milliseconds: 600));
+      await t.pumpAndSettle();
+      expect(t.takeException(), isNull, reason: 'ekranda taşma/çizim hatası: $ad');
+      await binding.takeScreenshot('$g-$ad');
+    }
+
+    Future<UygulamaModeli> ac(SahteSunucu s, String tema) async {
+      await t.pumpWidget(const SizedBox());
+      final api = AkeApi(taban: 'https://test.ake', istemci: s.istemci, depo: BellekDeposu(SahteSunucu.anahtar));
+      final m = UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali', 'tema': tema}));
+      await m.baslat();
+      await t.pumpWidget(AkeUygulamasi(model: m));
+      await t.pumpAndSettle();
+      return m;
+    }
+
+    Future<void> menudenGit(String anahtar) async {
+      await t.tap(find.byKey(const ValueKey('sekme-4')));
+      await t.pumpAndSettle();
+      if (find.byKey(ValueKey('menu-$anahtar')).evaluate().isEmpty) await t.scrollUntilVisible(find.byKey(ValueKey('menu-$anahtar')), 200, scrollable: find.byType(Scrollable).last);
+      await t.ensureVisible(find.byKey(ValueKey('menu-$anahtar')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(ValueKey('menu-$anahtar')));
+      await t.pumpAndSettle();
+    }
+
+    Future<void> dokun(String metin) async {
+      final f = find.text(metin);
+      if (f.evaluate().isEmpty) await t.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).first);
+      expect(f, findsWidgets, reason: '"$metin" ekranda yok');
+      await t.ensureVisible(f.first);
+      await t.pumpAndSettle();
+      await t.tap(f.first);
+      await t.pumpAndSettle();
+    }
+
+    final sorunlar = <String>[];
+    for (final tema in ['acik', 'koyu']) {
+      // 1) 20 cevabın altında: rota yok, ne yapılacağı yazılı
+      var s = _premiumSunucu()..rotaYaniti = {'rota': null, 'yeterli': false, 'cevap': 12, 'farkliSoru': 9, 'gerekenCevap': 20, 'gerekenFarkli': 15};
+      await ac(s, tema);
+      await menudenGit('rota');
+      expect(find.byKey(const ValueKey('rota-yok')), findsOneWidget);
+      await ek('80-premium-20-alti-$tema');
+
+      // 2) yeterli veri, rota henüz oluşturulmamış → oluştur
+      s = _premiumSunucu()..rotaYeterli = true..rotaYenileYaniti = _rotaJ();
+      await ac(s, tema);
+      await menudenGit('rota');
+      await ek('81-premium-rota-olustur-$tema');
+      await t.tap(find.byKey(const ValueKey('rota-olustur')));
+      await t.pumpAndSettle();
+
+      // 3) rota oluşmuş → konuya git → soru çöz → rotaya dön (ilerleyen görev) → ayrıntılı analiz
+      s = _premiumSunucu()..rotaYaniti = {'rota': _rotaJ()}..analizYaniti = _analizJ();
+      await ac(s, tema);
+      await menudenGit('rota');
+      expect(find.byKey(const ValueKey('rota-siradaki')), findsOneWidget);
+      await ek('82-premium-rota-yeterli-veri-$tema');
+      await t.tap(find.byKey(const ValueKey('rota-siradaki-basla')));
+      await t.pumpAndSettle();
+      expect(s.sonOturumGovdesi, contains('"konu":"Sayılar"'), reason: 'rota görevi doğru konuyla soru oturumu açmalı');
+      await ek('83-premium-soru-$tema');
+      await dokun('|x − y| = 2');
+      await dokun('Cevapla');
+      await dokun('Sonraki soru');
+      await dokun('a − b = 1');
+      await dokun('Cevapla');
+      await dokun('Bitir');
+      await ek('84-premium-sonuc-rotaya-don-$tema');
+      s.rotaYaniti = {'rota': _rotaJ(yapilan: 2)}; // sunucu iki farklı soruyu görevde sayar (Preview'da gözlenen davranış)
+      await t.tap(find.byKey(const ValueKey('sonuc-don')));
+      await t.pumpAndSettle();
+      // dönüşte rota sessizce yeniden okunur (dönen çarkı yok): gerçek zamanda yanıtı bekle
+      for (var i = 0; i < 50 && find.text('Devam et').evaluate().isEmpty; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        await t.pump(const Duration(milliseconds: 100));
+      }
+      if (find.text('Devam et').evaluate().isEmpty) {
+        sorunlar.add('rotaya dönüşte "Devam et" yok ($g, $tema)');
+        await binding.takeScreenshot('$g-HATA-rota-donus-$tema');
+        // ignore: avoid_print
+        print('TANI rota-donus istekler=${s.premiumIstekleri} metinler=${find.byType(Text).evaluate().map((e) => (e.widget as Text).data ?? (e.widget as Text).textSpan?.toPlainText()).whereType<String>().take(40).toList()}');
+      }
+      await ek('85-premium-rota-ilerleyen-gorev-$tema');
+      await t.scrollUntilVisible(find.byKey(const ValueKey('rota-yenile')), 300, scrollable: find.byType(Scrollable).last);
+      await t.ensureVisible(find.byKey(const ValueKey('rota-yenile')));
+      await t.pumpAndSettle();
+      await ek('86-premium-rota-alt-$tema'); // "Rotayı yeniden hesapla" görev listesinin sonunda, ikincil eylem
+      await t.tap(find.byKey(const ValueKey('rota-yenile')));
+      await t.pumpAndSettle();
+      expect(find.text('Rota yeniden hesaplansın mı?'), findsOneWidget);
+      await ek('86b-premium-yeniden-hesapla-onay-$tema');
+      await t.tap(find.text('Vazgeç'));
+      await t.pumpAndSettle();
+      expect(s.premiumIstekleri.where((e) => e.startsWith('POST /rota-yenile')), isEmpty, reason: 'vazgeçince istek yok');
+      await t.tap(find.byKey(const ValueKey('menu-geri')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('menu-analiz')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('analiz-devam')), findsOneWidget);
+      await ek('87-premium-analiz-$tema');
+      await t.scrollUntilVisible(find.byKey(const ValueKey('analiz-denemeler')), 300, scrollable: find.byType(Scrollable).last);
+      await ek('88-premium-analiz-alt-$tema');
+
+      // 4) yeterli soru olmayan konu (bankada 3 soru): görev sayılmaz, açıklama var
+      s = _premiumSunucu()..rotaYaniti = {'rota': _rotaJ(yetersiz: true)};
+      await ac(s, tema);
+      await menudenGit('rota');
+      expect(find.byKey(const ValueKey('rota-siradaki-serbest')), findsOneWidget, reason: 'neden ve bugünkü adım ilk görünen kartta');
+      await ek('89-premium-yeterli-soru-yok-$tema'); // ilk görünen alan
+      await t.scrollUntilVisible(find.byKey(const ValueKey('rota-yetersiz-g0-0')), 200, scrollable: find.byType(Scrollable).last);
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('rota-yetersiz-g0-0')), findsOneWidget);
+      expect(find.byKey(const ValueKey('rota-basla-g1-0')), findsNothing, reason: 'yarının görevi erken açılmaz');
+      await ek('89b-premium-yeterli-soru-yok-gorev-$tema');
+
+      // 5) bağlantı hatası: anlaşılır metin + Tekrar dene
+      s = _premiumSunucu()..rotaYaniti = {'rota': _rotaJ()}..premiumAgHatasi = 1;
+      await ac(s, tema);
+      await menudenGit('rota');
+      expect(find.text('Rota getirilemedi'), findsOneWidget);
+      await ek('90-premium-baglanti-hatasi-$tema');
+      await t.tap(find.text('Tekrar dene'));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('rota-ozet')), findsOneWidget);
+    }
+    expect(t.takeException(), isNull);
+    expect(sorunlar, isEmpty, reason: sorunlar.join('; '));
+  });
 }
+
+/// Premium hesap + Premium soru sunucusu. Veri biçimi gerçek Preview yanıtlarından alındı (43 cevap, mat/Sayılar ve afizik/Atışlar zayıf;
+/// 5 soruluk konuda hedef 5); değerler KİŞİSEL VERİ İÇERMEYEN test verisidir.
+SahteSunucu _premiumSunucu() {
+  final s = SahteSunucu()..paketli = true;
+  s.sorular
+    ..clear()
+    ..addAll([
+      {'id': 'q2', 's': 'mat', 't': 'Sayılar', 'd': 2, 'q': 'x ve y pozitif tam sayılardır. x + y = 12 ve x · y = 35 ise |x − y| kaçtır?', 'o': ['|x − y| = 1', '|x − y| = 2', '|x − y| = 3', '|x − y| = 4', '|x − y| = 5']},
+      {'id': 'q3', 's': 'mat', 't': 'Sayılar', 'd': 2, 'q': 'a ve b pozitif tam sayılardır. a + b = 9 ve a · b = 20 ise |a − b| kaçtır?', 'o': ['a − b = 1', 'a − b = 2', 'a − b = 3', 'a − b = 4', 'a − b = 5']},
+    ]);
+  s.dogruSecenek
+    ..clear()
+    ..addAll({'q2': 1, 'q3': 0});
+  return s;
+}
+
+String _tarihJ(int gunFarki) {
+  final d = DateTime.now().add(Duration(days: gunFarki));
+  return '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+}
+
+Map<String, dynamic> _rotaJ({int yapilan = 0, bool yetersiz = false}) {
+  Map<String, dynamic> gorev(String id, int gun, String tur, String ders, String konu, int adet, String neden, {int yap = 0, bool yok = false, int? havuz}) => {
+        'id': id, 'gun': gun, 'tur': tur, 'ders': ders, 'konu': konu, 'adet': adet, 'neden': neden, 'tarih': _tarihJ(gun), 'bugun': gun == 0, 'yapilan': yok ? 0 : yap, 'bitti': !yok && tur != 'deneme' && yap >= adet,
+        if (havuz != null) 'havuz': havuz,
+        if (yok) 'yeterliSoruYok': true,
+      };
+  const nedenSayilar = '22 sorudan 13 yanlışın var (%41 doğru).';
+  const nedenAtislar = '11 sorudan 8 yanlışın var (%27 doğru); 2 soruyu birden fazla kez yanlış yaptın.';
+  final ilk = yetersiz
+      ? gorev('g0-0', 0, 'soru', 'mat', 'Fonksiyonlar', 14, '21 sorudan 21 yanlışın var (%0 doğru).', yok: true, havuz: 3)
+      : gorev('g0-0', 0, 'soru', 'mat', 'Sayılar', 5, nedenSayilar, yap: yapilan, havuz: 5);
+  final gorevler = <Map<String, dynamic>>[
+    ilk,
+    gorev('g1-0', 1, 'soru', 'afizik', 'Atışlar', 11, nedenAtislar, havuz: 11),
+    gorev('g2-0', 2, 'soru', 'mat', 'Sayılar', 5, nedenSayilar, havuz: 5),
+    gorev('g3-0', 3, 'soru', 'afizik', 'Atışlar', 11, nedenAtislar, havuz: 11),
+    gorev('g4-0', 4, 'soru', 'mat', 'Sayılar', 5, nedenSayilar, havuz: 5),
+    gorev('g5-0', 5, 'soru', 'afizik', 'Atışlar', 11, nedenAtislar, havuz: 11),
+    gorev('g6-0', 6, 'soru', 'mat', 'Sayılar', 5, nedenSayilar, havuz: 5),
+    gorev('g6-1', 6, 'deneme', '', '', 1, 'Hafta sonu ölçümü: çalıştığın konuların denemede nasıl yansıdığını gör.'),
+  ];
+  final sayilan = gorevler.where((x) => x['yeterliSoruYok'] != true).toList();
+  return {
+    'baslangic': _tarihJ(0), 'gunNo': 1, 'suresiDoldu': false, 'onceki': null, 'gorevler': gorevler,
+    'tamam': sayilan.where((x) => x['bitti'] == true).length, 'toplam': sayilan.length,
+  };
+}
+
+Map<String, dynamic> _analizJ() => {
+      'pencereGun': 60, 'cevap': 43, 'farkliSoru': 27, 'dogru': 20, 'yanlis': 23, 'yeterli': true,
+      'dersler': [
+        {'ders': 'mat', 'konu': '', 'dogru': 14, 'yanlis': 14, 'cozulen': 28, 'farkli': 22, 'yuzde': 50, 'buHafta': {'dogru': 14, 'yanlis': 14, 'yuzde': 50}, 'oncekiHafta': {'dogru': 0, 'yanlis': 0, 'yuzde': 0}, 'degisim': null},
+        {'ders': 'afizik', 'konu': '', 'dogru': 6, 'yanlis': 9, 'cozulen': 15, 'farkli': 11, 'yuzde': 40, 'buHafta': {'dogru': 6, 'yanlis': 9, 'yuzde': 40}, 'oncekiHafta': {'dogru': 0, 'yanlis': 0, 'yuzde': 0}, 'degisim': null},
+      ],
+      'zayifKonular': [
+        {'ders': 'mat', 'konu': 'Sayılar', 'dogru': 9, 'yanlis': 13, 'cozulen': 22, 'farkli': 5, 'yuzde': 41, 'tekrarYanlis': 0, 'degisim': null, 'buHafta': {'dogru': 9, 'yanlis': 13, 'yuzde': 41}, 'oncekiHafta': {'dogru': 0, 'yanlis': 0, 'yuzde': 0}, 'neden': '22 sorudan 13 yanlışın var (%41 doğru).'},
+        {'ders': 'afizik', 'konu': 'Atışlar', 'dogru': 3, 'yanlis': 8, 'cozulen': 11, 'farkli': 11, 'yuzde': 27, 'tekrarYanlis': 0, 'degisim': null, 'buHafta': {'dogru': 3, 'yanlis': 8, 'yuzde': 27}, 'oncekiHafta': {'dogru': 0, 'yanlis': 0, 'yuzde': 0}, 'neden': '11 sorudan 8 yanlışın var (%27 doğru).'},
+      ],
+      'devam': {'ders': 'mat', 'konu': 'Sayılar', 'neden': '22 sorudan 13 yanlışın var (%41 doğru).'},
+      'denemeler': [
+        {'tarih': _tarihJ(-1), 'dogru': 5, 'yanlis': 3, 'bos': 2, 'net': 4.25, 'dersler': [{'ders': 'mat', 'dogru': 5, 'yanlis': 3, 'bos': 2, 'net': 4.25}], 'enZayifKonular': [{'ders': 'mat', 'konu': 'Sayılar', 'yanlis': 3}]},
+      ],
+      'denemeDegisim': null,
+    };

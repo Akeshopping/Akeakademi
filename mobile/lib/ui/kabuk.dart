@@ -124,7 +124,7 @@ class _UstCubuk extends StatelessWidget {
           const AmblemKutu(boyut: 32),
           const SizedBox(width: 10),
           Expanded(child: Align(alignment: Alignment.centerLeft, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: AkeYaziMarka(renk: t.ustMetin, akademiGoster: false)))),
-          Semantics(
+          MergeSemantics(child: Semantics(
             button: true,
             label: 'Temayı değiştir',
             child: AkeDokun(
@@ -136,8 +136,8 @@ class _UstCubuk extends StatelessWidget {
                 child: Icon(Theme.of(context).brightness == Brightness.dark ? Icons.light_mode_outlined : Icons.dark_mode_outlined, color: t.ustMetin, size: 22),
               ),
             ),
-          ),
-          Semantics(
+          )),
+          MergeSemantics(child: Semantics(
             button: true,
             label: 'Hesabım ve ayarlar',
             child: AkeDokun(
@@ -156,7 +156,7 @@ class _UstCubuk extends StatelessWidget {
                 ),
               ),
             ),
-          ),
+          )),
           if (kalanGun != null)
             Semantics(
               label: 'YKS 2027 sınavına $kalanGun gün kaldı',
@@ -197,14 +197,14 @@ class _AltGezinme extends StatelessWidget {
                 child: AkeDokun(
                   basinca: () => secince(i),
                   child: SizedBox(
-                    height: 52,
+                    height: 58,
                     child: Column(mainAxisAlignment: MainAxisAlignment.start, children: [
                       // Sitedeki gibi: etkin sekmede üstte mercan çizgi, simge mercan; pasifte ince çizgili gri simge.
                       AnimatedContainer(duration: const Duration(milliseconds: 200), curve: Curves.easeOut, width: i == secili ? 32 : 0, height: 2.5, decoration: BoxDecoration(color: AkeTok.acik.mercanAcik, borderRadius: BorderRadius.circular(2))),
                       const SizedBox(height: 7),
                       Icon(_sekmeler[i].simge, size: 22, color: i == secili ? AkeTok.acik.mercanAcik : AkeTok.uzerindeKoyu3),
                       const SizedBox(height: 3),
-                      Text(_sekmeler[i].ad, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11, fontWeight: i == secili ? FontWeight.w700 : FontWeight.w600, color: i == secili ? AkeTok.porselen : AkeTok.uzerindeKoyu3)),
+                      Text(_sekmeler[i].ad, maxLines: 1, overflow: TextOverflow.ellipsis, textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.2), style: TextStyle(fontSize: 11, fontWeight: i == secili ? FontWeight.w700 : FontWeight.w600, color: i == secili ? AkeTok.porselen : AkeTok.uzerindeKoyu3)),
                     ]),
                   ),
                 ),

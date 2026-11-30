@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 
 import 'modeller.dart';
 import 'oturum_deposu.dart';
+import 'premium_modeller.dart';
 
 /// Hata türleri ekranlarda ayrı durumlara bağlanır.
 enum HataTuru {
@@ -199,12 +200,21 @@ class AkeApi {
 
   // ---------- hesap durumu, veri, AI, hesap silme ----------
   /// Paket, AI kullanımı, ücretsiz haklar (sunucudan).
-  Future<HesapDurumu> hesapDurumu() async => HesapDurumu.fromJson(await _istek('GET', '/api/hesap/ben'));
+  Future<HesapDurumu> hesapDurumu({String? beklenenHesap}) async => HesapDurumu.fromJson(await _istek('GET', '/api/hesap/ben', beklenenHesap: beklenenHesap));
 
   /// Erişim kodunu hesaba bağlar (sunucu doğrular). Yanlış/kullanılmış kod ayrı mesaj vermez.
   Future<HesapDurumu> kodBagla(String kod) async {
     await _istek('POST', '/api/hesap/kod-bagla', govde: {'kod': kod.trim()});
     return hesapDurumu();
+  }
+
+  // ---------- mağaza (Google Play / App Store) ----------
+  /// Mağaza durumu: ürün kimlikleri, bu hesap için takma adlar ve hesabın mağaza işlemleri. Kapalıysa ApiHata(kod: 'kapali').
+  Future<MagazaDurumu> magazaDurumu({String? beklenenHesap}) async => MagazaDurumu.fromJson(await _istek('GET', '/api/hesap/magaza', beklenenHesap: beklenenHesap));
+
+  /// Mağaza işlemini SUNUCUYA doğrulatır (kimlik yalnızca anahtardır). Başarılıysa paket açılmıştır; aksi hâlde ApiHata (govde.sonuc[0].hata).
+  Future<void> magazaDogrula(String platform, String kimlik, {String? beklenenHesap}) async {
+    await _istek('POST', '/api/hesap/magaza/dogrula', govde: {'platform': platform, 'kimlik': kimlik}, beklenenHesap: beklenenHesap);
   }
 
   /// AI öğretmen: sunucu hesabı, paketi ve kotayı denetler. JSON modu (akış yok). Anahtar ve model sunucudadır.
@@ -219,6 +229,17 @@ class AkeApi {
     _anahtar = null;
     _hesapId = null;
     await _depo.sil();
+  }
+
+  // ---------- Premium: analiz ve 7 günlük rota (sunucu yalnız Premium'a verir; yoksa 403 premium_gerekli) ----------
+  Future<Analiz> premiumAnaliz({required int tzDk, String? beklenenHesap}) async => Analiz.fromJson(await _istek('GET', '/api/soru/analiz?tz=$tzDk', beklenenHesap: beklenenHesap));
+
+  Future<RotaYaniti> rotaOku({required int tzDk, String? beklenenHesap}) async => RotaYaniti.fromJson(await _istek('GET', '/api/soru/rota?tz=$tzDk', beklenenHesap: beklenenHesap));
+
+  /// Rotayı güncel veriden yeniden hesaplatır. Veri yetersizse 422 `veri_yetersiz` (mesaj sunucudan).
+  Future<Rota> rotaYenile({required int tzDk, String? beklenenHesap}) async {
+    final y = await _istek('POST', '/api/soru/rota-yenile?tz=$tzDk', govde: const {}, beklenenHesap: beklenenHesap);
+    return Rota.fromJson(Map<String, dynamic>.from(y['rota'] as Map));
   }
 
   // ---------- ilerleme ----------

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
@@ -39,6 +40,34 @@ class SahteSunucu {
   bool aiKotaDoldu = false;
   final List<List<Map<String, dynamic>>> aiIstekleri = [];
   bool silindi = false;
+  // ---- mağaza (sunucu sözleşmesi: lib/magaza.js). magazaGercek = "mağazanın gerçekten var dediği" işlem kimlikleri; sunucu yalnız bunları kabul eder.
+  String magazaModu = 'sandbox'; // 'kapali' → 503
+  final Set<String> magazaGercek = {};
+  final List<Map<String, dynamic>> magazaDogrulamalari = []; // gelen her doğrulama isteği
+  String? magazaHata; // doluysa her doğrulama bu hata koduyla reddedilir (örn. hesap_eslesmedi)
+  int magazaAgHatasi = 0; // ilk N doğrulama isteğinde sunucu 502 magaza_ulasilamadi dönsün
+  bool magazaPaketAcik = false;
+  bool atilimAbonelikli = false; // etkin ATILIM mağaza aboneliği (Premium değil)
+  Map<String, dynamic>? magazaHaklar = {'ucretsiz': {'soru': 20, 'deneme': 1}, 'orta': {'mesaj': 200, 'guclu': 20}, 'premium': {'mesaj': 500, 'guclu': 60}}; // null: sunucu haklar göndermiyor
+  String magazaAktifDurum = 'aktif'; // etkin işlem satırının durumu (aktif | iptal: süre bitene dek erişim, yenilenmez)
+  String? magazaBitenDurum; // paket açık değilken işlem satırı bu durumla görünür (bitti | iade): erişim yok
+  int magazaGetSayisi = 0; // /hesap/magaza GET istekleri
+  bool magazaGetAgYok = false; // yalnız mağaza durumu GET'i ağ hatasıyla düşer
+  bool magazaGetTut = false; // true iken GET yanıtı İSTEK ANINDAKİ durumla hazırlanır ama [magazaTutulan] bırakılana dek gecikir
+  final List<Completer<void>> magazaTutulan = [];
+  /// Premium uçları (sözleşme: lib/premium.js). Premium değilse sunucu 403 premium_gerekli döner.
+  Map<String, dynamic>? analizYaniti;
+  Map<String, dynamic>? rotaYaniti; // GET /rota gövdesi; null → {rota:null, yeterli: rotaYeterli}
+  Map<String, dynamic>? rotaYenileYaniti; // POST /rota-yenile {rota:{…}}; null → 422 veri_yetersiz
+  bool rotaYeterli = false;
+  int premiumHatasi = 0; // ilk N premium isteği 503 dönsün
+  int premiumAgHatasi = 0; // ilk N premium isteği bağlantı hatasıyla (ClientException) düşsün
+  bool premiumTut = false; // true iken yanıt istek anındaki gövdeyle hazırlanır ama [premiumTutulan] bırakılana dek gecikir
+  final List<Completer<void>> premiumTutulan = [];
+  final List<String> premiumIstekleri = []; // "GET /analiz?tz=180" gibi
+  bool magazaPremiumKapali = false; // true: sunucu Premium ürünleri listelemez (ilk satış yalnız Atılım)
+  bool benTut = false; // true iken /hesap/ben yanıtı İSTEK ANINDAKİ durumla hazırlanır ama [benTutulan] bırakılana dek gecikir (geç gelen eski yanıt)
+  final List<Completer<void>> benTutulan = [];
   int _sur(String a) => surumler[a] ?? ((veriAlanlari?.containsKey(a) ?? false) ? 1 : 0);
   String? sonOturumGovdesi;
   // ---- odak odası ----
@@ -77,19 +106,68 @@ class SahteSunucu {
     if (!yetkili) return _y(401, {'error': 'giris'});
     if (silindi) return _y(401, {'error': 'giris'});
     if (yol == '/api/hesap/ben') {
-      return _y(200, {
+      final y = _y(200, {
         'kullanici': {'id': hesapId, 'eposta': 'ogrenci@ornek.com', 'ad': ''},
-        'paket': paketli ? {'plan': 'premium', 'bitis': '2027-06-30'} : null,
+        'paket': paketli || magazaPaketAcik ? {'plan': 'premium', 'bitis': '2027-06-30'} : null,
         'kullanim': {'mesaj': aiIstekleri.length, 'guclu': 0},
         'limit': paketli ? {'mesaj': 500, 'guclu': 60} : null,
         'ucretsiz': paketli ? {'sinirsiz': true} : {'sinirsiz': false, 'kalanSoru': 12, 'kalanDeneme': kalanDeneme},
       });
+      if (benTut) {
+        final c = Completer<void>();
+        benTutulan.add(c);
+        await c.future;
+      }
+      return y;
     }
     if (yol == '/api/hesap/kod-bagla') {
       final b = jsonDecode(r.body) as Map<String, dynamic>;
       if (b['kod'] != 'AKE-TEST-1234') return _y(400, {'error': 'kod_gecersiz'});
       paketli = true;
       return _y(200, {'paket': {'plan': 'premium', 'bitis': '2027-06-30'}});
+    }
+    if (yol.startsWith('/api/hesap/magaza')) {
+      if (magazaModu == 'kapali') return _y(503, {'error': 'kapali', 'message': ''});
+      if (yol == '/api/hesap/magaza' && r.method == 'GET') {
+        magazaGetSayisi++;
+        if (magazaGetAgYok) throw http.ClientException('ağ yok');
+        final y = _y(200, {
+          'mod': magazaModu,
+          'urunler': [
+            {'id': 'atilim_aylik', 'plan': 'orta', 'donem': 'ay'},
+            {'id': 'atilim_yillik', 'plan': 'orta', 'donem': 'yil'},
+            if (!magazaPremiumKapali) {'id': 'premium_aylik', 'plan': 'premium', 'donem': 'ay'},
+            if (!magazaPremiumKapali) {'id': 'premium_yillik', 'plan': 'premium', 'donem': 'yil'},
+          ],
+          'hesapKimligi': {'google': 'g-$hesapId', 'apple': '00000000-0000-4000-8000-000000000001'},
+          'islemler': magazaPaketAcik
+              ? [{'platform': 'google', 'urun': 'premium_aylik', 'plan': 'premium', 'durum': magazaAktifDurum, 'bitis': '2027-06-30', 'erisim': true, 'test': true}]
+              : atilimAbonelikli
+                  ? [{'platform': 'google', 'urun': 'atilim_aylik', 'plan': 'orta', 'durum': 'aktif', 'bitis': '2027-06-30', 'erisim': true, 'test': true}]
+                  : (magazaBitenDurum != null ? [{'platform': 'google', 'urun': 'premium_aylik', 'plan': 'premium', 'durum': magazaBitenDurum, 'bitis': '2026-11-01', 'erisim': false, 'test': true}] : []),
+          'paket': magazaPaketAcik || paketli ? {'plan': 'premium', 'bitis': '2027-06-30'} : (atilimAbonelikli ? {'plan': 'orta', 'bitis': '2027-06-30'} : null),
+          if (magazaHaklar != null) 'haklar': magazaHaklar,
+        });
+        if (magazaGetTut) {
+          final c = Completer<void>();
+          magazaTutulan.add(c);
+          await c.future;
+        }
+        return y;
+      }
+      if (yol == '/api/hesap/magaza/dogrula' && r.method == 'POST') {
+        final b = jsonDecode(r.body) as Map<String, dynamic>;
+        magazaDogrulamalari.add(b);
+        if (magazaAgHatasi > 0) {
+          magazaAgHatasi--;
+          return _y(502, {'sonuc': [{'ok': false, 'hata': 'magaza_ulasilamadi'}]});
+        }
+        if (magazaHata != null) return _y(409, {'sonuc': [{'ok': false, 'hata': magazaHata}]});
+        if (!magazaGercek.contains(b['kimlik'])) return _y(404, {'sonuc': [{'ok': false, 'hata': 'islem_bulunamadi'}]});
+        magazaPaketAcik = true; // yalnız sunucu mağazadan doğruladıktan sonra
+        return _y(200, {'sonuc': [{'ok': true}], 'paket': {'plan': 'premium', 'bitis': '2027-06-30'}});
+      }
+      return _y(404, {'error': 'yok'});
     }
     if (yol == '/api/hesap/sil' && r.method == 'POST') {
       silindi = true;
@@ -129,6 +207,33 @@ class SahteSunucu {
       return _y(200, {'ok': true, 'u': b + 1});
     }
     if (yol.startsWith('/api/hesap/veri/')) return _y(500, {'error': 'mobil_veri_yazmamali'});
+    if (yol == '/api/soru/analiz' || yol == '/api/soru/rota' || yol == '/api/soru/rota-yenile') {
+      premiumIstekleri.add('${r.method} ${yol.substring(9)}?tz=${r.url.queryParameters['tz']}');
+      if (!paketli && !magazaPaketAcik) return _y(403, {'error': 'premium_gerekli', 'message': 'Bu özellik Premium pakete dahildir.'});
+      if (premiumAgHatasi > 0) {
+        premiumAgHatasi--;
+        throw http.ClientException('bağlantı yok');
+      }
+      if (premiumHatasi > 0) {
+        premiumHatasi--;
+        return _y(503, {'error': 'gecici', 'message': ''});
+      }
+      final http.Response yanit;
+      if (yol == '/api/soru/analiz') {
+        yanit = _y(200, analizYaniti ?? {'cevap': 0, 'dogru': 0, 'yanlis': 0, 'pencereGun': 60, 'yeterli': false, 'dersler': [], 'zayifKonular': [], 'devam': null, 'denemeler': [], 'denemeDegisim': null});
+      } else if (yol == '/api/soru/rota') {
+        yanit = _y(200, rotaYaniti ?? {'rota': null, 'yeterli': rotaYeterli, 'gerekenCevap': 20});
+      } else {
+        yanit = rotaYenileYaniti == null ? _y(422, {'error': 'veri_yetersiz', 'message': 'Rota için en az 20 cevap ve en az bir zayıf konu gerekir.'}) : _y(200, {'rota': rotaYenileYaniti});
+        if (rotaYenileYaniti != null) rotaYaniti = {'rota': rotaYenileYaniti};
+      }
+      if (premiumTut) {
+        final c = Completer<void>();
+        premiumTutulan.add(c);
+        await c.future;
+      }
+      return yanit;
+    }
     if (yol.startsWith('/api/soru/')) {
       if (!soruServisiAcik) return _y(404, {'error': 'yok', 'message': ''});
       if (yol == '/api/soru/ozet') {

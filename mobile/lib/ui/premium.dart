@@ -94,6 +94,29 @@ class _RotaSayfasiState extends State<RotaSayfasi> {
     }
   }
 
+  /// Aktif rota yeniden hesaplanmadan önce: mevcut ilerlemenin ne olacağını söyler; vazgeçilirse istek gitmez.
+  Future<void> _yenidenSor(Rota r) async {
+    final onay = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('Rota yeniden hesaplansın mı?'),
+        content: SingleChildScrollView(
+          child: Text(
+            'Şu an ${r.tamam} / ${r.toplam} görev tamamlandı. Yeniden hesaplarsan bugünden başlayan yeni bir rota kurulur ve sayaç 0\'dan başlar; yeni rotada yalnız bundan sonra çözdüklerin sayılır.'
+            '${r.tamam > 0 ? ' Bu rotanın sonucu "önceki rota" olarak kayıtta kalır.' : ''}'
+            ' Çözdüğün sorular ve analizin silinmez.',
+            style: const TextStyle(height: 1.4),
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(c).pop(false), child: const Text('Vazgeç')),
+          TextButton(onPressed: () => Navigator.of(c).pop(true), child: const Text('Yeniden hesapla')),
+        ],
+      ),
+    );
+    if (onay == true && mounted) await _hesapla();
+  }
+
   Future<void> _baslat(RotaGorevi g) async {
     if (g.tur == 'deneme') {
       m.denemeOnAyar = 'mini';
@@ -131,7 +154,7 @@ class _RotaSayfasiState extends State<RotaSayfasi> {
             KartKutu(renk: t.uyariZemin, kenar: t.uyari, child: Text('Güncellenemedi: ${hataMetni(_hata!)} Eski bilgiyi görüyorsun.', key: const ValueKey('rota-eski'), style: TextStyle(color: t.uyari, height: 1.4))),
             const SizedBox(height: 12),
           ],
-          if (_uyari != null) ...[
+          if (_uyari != null && (r == null || r.suresiDoldu)) ...[
             KartKutu(renk: t.uyariZemin, kenar: t.uyari, child: Text(_uyari!, key: const ValueKey('rota-uyari'), style: TextStyle(color: t.uyari, height: 1.4))),
             const SizedBox(height: 12),
           ],
@@ -150,7 +173,7 @@ class _RotaSayfasiState extends State<RotaSayfasi> {
             Text(
               y.yeterli
                   ? 'Cevaplarından zayıf konuların bulundu. Rota; her görevin neden seçildiğini yazar ve 7 gün sürer.'
-                  : 'Rota, çözdüğün sorulardan hesaplanır: en az ${y.gerekenCevap} cevap (en az ${y.gerekenFarkli} farklı soru) ve en az bir zayıf konu gerekir. Aynı soruları tekrar çözmek sayıyı artırmaz.',
+                  : 'Rota, çözdüğün sorulardan hesaplanır: en az ${y.gerekenCevap} cevap (en az ${y.gerekenFarkli} farklı soru) ve en az bir zayıf konu gerekir. Tekrarlar farklı soru sayısını artırmaz.',
               style: TextStyle(color: t.murekkep2, height: 1.4),
             ),
             if (!y.yeterli && y.cevap != null) ...[
@@ -183,11 +206,9 @@ class _RotaSayfasiState extends State<RotaSayfasi> {
             const SizedBox(height: 4),
             Text('Önceki rotanda ${r.onceki!.tamam} / ${r.onceki!.toplam} görev tamamlanmıştı.', style: TextStyle(color: t.murekkep3, fontSize: 13)),
           ],
-          const SizedBox(height: 12),
-          AkeDugme(_mesgul ? 'Hesaplanıyor…' : (r.suresiDoldu ? 'Yeni rota oluştur' : 'Rotayı yeniden hesapla'), key: const ValueKey('rota-yenile'), tur: r.suresiDoldu ? DugmeTuru.dolu : DugmeTuru.cizgili, simge: Icons.refresh_rounded, basinca: _mesgul ? null : _hesapla),
-          if (!r.suresiDoldu) ...[
-            const SizedBox(height: 6),
-            Text('Yeniden hesaplamak, güncel cevaplarına göre bugünden başlayan yeni bir rota kurar.', style: TextStyle(color: t.murekkep3, fontSize: 12.5, height: 1.35)),
+          if (r.suresiDoldu) ...[
+            const SizedBox(height: 12),
+            AkeDugme(_mesgul ? 'Hesaplanıyor…' : 'Yeni rota oluştur', key: const ValueKey('rota-yenile'), simge: Icons.refresh_rounded, basinca: _mesgul ? null : _hesapla),
           ],
         ]),
       ),
@@ -195,6 +216,16 @@ class _RotaSayfasiState extends State<RotaSayfasi> {
         const SizedBox(height: 14),
         _GunBasligi(no: e.key + 1, tarih: _tarihKisa(e.value.first.tarih), bugun: e.value.first.bugun),
         for (final g in e.value) ...[const SizedBox(height: 8), _GorevKarti(gorev: g, basinca: () => _baslat(g), gecmis: !g.bugun && !g.bitti && _gecti(g, r))],
+      ],
+      if (!r.suresiDoldu) ...[
+        const SizedBox(height: 24),
+        if (_uyari != null) ...[
+          KartKutu(renk: t.uyariZemin, kenar: t.uyari, child: Text(_uyari!, key: const ValueKey('rota-uyari'), style: TextStyle(color: t.uyari, height: 1.4))),
+          const SizedBox(height: 12),
+        ],
+        AkeDugme(_mesgul ? 'Hesaplanıyor…' : 'Rotayı yeniden hesapla', key: const ValueKey('rota-yenile'), tur: DugmeTuru.metin, simge: Icons.refresh_rounded, basinca: _mesgul ? null : () => _yenidenSor(r)),
+        const SizedBox(height: 6),
+        Text('Güncel cevaplarına göre bugünden başlayan yeni bir rota kurar. Önce ne olacağını sorarız.', textAlign: TextAlign.center, style: TextStyle(color: t.murekkep3, fontSize: 12.5, height: 1.35)),
       ],
     ];
   }
@@ -204,14 +235,30 @@ class _RotaSayfasiState extends State<RotaSayfasi> {
     final bugun = r.gorevler.where((g) => g.bugun).toList();
     final aday = bugun.where((g) => !g.bitti && !g.yeterliSoruYok).toList();
     if (aday.isEmpty) {
+      final yetersiz = bugun.where((g) => g.yeterliSoruYok && !g.bitti).toList();
+      if (yetersiz.isNotEmpty) {
+        final g = yetersiz.first;
+        return KartKutu(
+          key: const ValueKey('rota-siradaki'),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Sıradaki adım', style: TextStyle(color: t.murekkep3, fontWeight: FontWeight.w700, fontSize: 13)),
+            const SizedBox(height: 4),
+            const Text('Bugünkü görev şimdilik açılamıyor', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, height: 1.2)),
+            const SizedBox(height: 4),
+            Text('${_konuAdi(g.ders, g.konu)} konusunda bankada yeterli farklı soru yok; bu görev sayılmaz. Bugün için: Soru çöz sekmesinden başka bir konuda serbest çalışabilirsin. Sonraki günlerin görevleri günü gelince açılır.', style: TextStyle(color: t.murekkep2, height: 1.4)),
+            const SizedBox(height: 12),
+            AkeDugme('Serbest soru çöz', key: const ValueKey('rota-siradaki-serbest'), simge: Icons.dns_outlined, basinca: () => m.sekmeGit(1)),
+          ]),
+        );
+      }
       return KartKutu(
         key: const ValueKey('rota-siradaki'),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('Sıradaki adım', style: TextStyle(color: t.murekkep3, fontWeight: FontWeight.w700, fontSize: 13)),
           const SizedBox(height: 4),
-          Text(bugun.isEmpty ? 'Bugün için görev yok.' : (bugun.every((g) => g.bitti) ? 'Bugünkü görevlerin tamam.' : 'Bugün çözülebilecek görev yok.'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+          Text(bugun.isEmpty ? 'Bugün için görev yok.' : 'Bugünkü görevlerin tamam.', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
-          Text(bugun.any((g) => g.yeterliSoruYok) ? 'Bugünkü görevde yeterli farklı soru yok. Soru çöz sekmesinden başka bir konuda serbest çalışabilirsin.' : 'Sıradaki görevlerin günü gelince açılır. İstersen Soru çöz sekmesinden serbest çalışabilirsin.', style: TextStyle(color: t.murekkep2, height: 1.4)),
+          Text('Sıradaki görevlerin günü gelince açılır. İstersen Soru çöz sekmesinden serbest çalışabilirsin.', style: TextStyle(color: t.murekkep2, height: 1.4)),
         ]),
       );
     }

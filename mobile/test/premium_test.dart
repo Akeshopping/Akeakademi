@@ -333,7 +333,8 @@ void main() {
     await t.tap(yenile);
     await t.pumpAndSettle();
     expect(find.text('Rota yeniden hesaplansın mı?'), findsOneWidget);
-    expect(find.textContaining('1 / 3 görev tamamlandı'), findsOneWidget, reason: 'mevcut ilerleme yazılır');
+    expect(find.descendant(of: find.byType(AlertDialog), matching: find.textContaining('1 / 3 görev tamamlandı')), findsOneWidget, reason: 'mevcut ilerleme yazılır');
+    expect(find.descendant(of: find.byType(AlertDialog), matching: find.textContaining('önceki rota')), findsOneWidget);
     expect(find.textContaining('sayaç 0'), findsOneWidget);
     expect(find.textContaining('silinmez'), findsOneWidget);
     await t.tap(find.text('Vazgeç'));

@@ -1,0 +1,706 @@
+[
+ {
+  "id": "z2-mat-002",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 2,
+  "q": "ABC ve CBA üç basamaklı, rakamları birbirinden farklı doğal sayılardır (A ≠ 0, C ≠ 0). ABC − CBA = 396 olduğuna ve ABC sayısı 6'ya tam bölündüğüne göre, bu koşulları sağlayan en büyük ABC ile en küçük ABC sayısının farkı kaçtır?",
+  "o": [
+   "282",
+   "292",
+   "474",
+   "484",
+   "612"
+  ],
+  "a": 0,
+  "x": "ABC − CBA = 99(A − C) = 396 ise A − C = 4. CBA de üç basamaklı olduğundan C ≠ 0'dır. 6'ya bölünme için C çift ve rakam toplamı 3'ün katı olmalı. C = 2, 4 için A = 6, 8; rakam toplamı koşuluyla sağlayanlar: 612, 642, 672, 804, 834, 864, 894. En büyük 894, en küçük 612; fark 282. Yalnız 3'e (474) ya da yalnız 2'ye (292) bölünmeyi aramak koşulu eksik uygular."
+ },
+ {
+  "id": "z2-mat-004",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 2,
+  "q": "a < b < c olacak biçimde a, b, c pozitif tam sayılar için 1/a + 1/b + 1/c = 1 eşitliği sağlanıyor. Buna göre a·b·c çarpımı kaçtır?",
+  "o": [
+   "11",
+   "24",
+   "27",
+   "32",
+   "36"
+  ],
+  "a": 4,
+  "x": "a en küçük olduğundan 1/a ≥ 1/3; a = 1 olamaz (toplam 1'i aşar), a = 3 ise b = c = 3 olur ve a < b < c bozulur. Bu yüzden a = 2, 1/b + 1/c = 1/2 olur: (b − 2)(c − 2) = 4 ⇒ (b, c) = (3, 6) (b < c). a·b·c = 36. Sıralama koşulunu unutup (3,3,3) ya da (2,4,4) almak 32, 27 verir."
+ },
+ {
+  "id": "z2-mat-006",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 2,
+  "q": "A ≠ B olmak üzere, ABBA biçiminde yazılan dört basamaklı sayılardan kaç tanesi 7 ile tam bölünür?",
+  "o": [
+   "8",
+   "17",
+   "18",
+   "20",
+   "81"
+  ],
+  "a": 1,
+  "x": "ABBA = 1001A + 110B ve 1001 = 7·143 olduğundan sayının 7'ye bölünmesi için 110B'nin 7'nin katı olması gerekir; 110 ile 7 aralarında asal olduğundan B ∈ {0, 7}. A, 1'den 9'a kadar seçilir ve A ≠ B olmalıdır: B = 0 için 9, B = 7 için 8 değer. Toplam 17. A ≠ B koşulunu atlamak 18 verir; hem A ≠ B'yi atlayıp hem A = 0'ı da saymak 20 sonucunu doğurur."
+ },
+ {
+  "id": "z2-mat-007",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 2,
+  "q": "n pozitif tam sayısının 6, 8, 10 ve 12 ile bölümünden kalanlar sırasıyla 5, 7, 9 ve 11'dir. Buna göre n'nin üç basamaklı kaç farklı değeri vardır?",
+  "o": [
+   "4",
+   "8",
+   "9",
+   "15",
+   "23"
+  ],
+  "a": 1,
+  "x": "Her kalan, bölenin 1 eksiğidir; yani n + 1 sayısı 6, 8, 10 ve 12'nin ortak katıdır. EKOK(6, 8, 10, 12) = 120 olduğundan n = 120k − 1. Üç basamaklı değerler 119, 239, …, 959 (k = 1, …, 8): 8 tane. EKOK'u 240 (4 değer) ya da 60 (15 değer) almak, 8 ile 10'un EKOK'unu (40) kullanmak 23 değer verir."
+ },
+ {
+  "id": "z2-mat-008",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 2,
+  "q": "(n² + 3n + 11) / (n + 2) ifadesinin değeri bir tam sayı olacak biçimde bütün n tam sayılarının toplamı kaçtır?",
+  "o": [
+   "−12",
+   "0",
+   "2",
+   "7",
+   "16"
+  ],
+  "a": 0,
+  "x": "n² + 3n + 11 = (n + 2)(n + 1) + 9 olduğundan ifade (n + 1) + 9/(n + 2) biçimindedir; n + 2, 9'un bir böleni olmalıdır: n + 2 ∈ {±1, ±3, ±9}. Buradan n ∈ {-11, -5, -3, -1, 1, 7} ve toplam -12. Yalnız pozitif bölenleri almak, 9 yerine 11'i (kalan hatası) ya da n − 2'yi bölen sanmak farklı toplamlar verir."
+ },
+ {
+  "id": "z2-mat-014",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 2,
+  "q": "1 ≤ n ≤ 100 olmak üzere 2ⁿ + 3ⁿ sayısının 5 ile tam bölünmesini sağlayan kaç n tam sayısı vardır?",
+  "o": [
+   "25",
+   "49",
+   "50",
+   "51",
+   "100"
+  ],
+  "a": 2,
+  "x": "3 ≡ −2 (mod 5) olduğundan 3ⁿ ≡ (−2)ⁿ olur ve 2ⁿ + 3ⁿ ≡ 2ⁿ + (−2)ⁿ (mod 5). n tek ise bu toplam 0, n çift ise 2·2ⁿ ≡ 2ⁿ⁺¹ olur ve 5'e bölünmez (2'nin kuvvetleri 5'in katı olamaz). Bu yüzden n'nin tek olması gerekir; 1'den 100'e kadar 50 tek sayı vardır. Örnek: n = 1 için 5, n = 3 için 35; n = 2 için 13, n = 4 için 97. 2ⁿ'in devrini (2, 4, 3, 1) yanlış okuyup yalnızca dördün katlarını (25 tane) ya da n = 2, 4, … çiftlerini almak, aranan koşulu kaçırmaktır."
+ },
+ {
+  "id": "z2-mat-015",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 2,
+  "q": "A ve B birer rakam olmak üzere 4A3B2 beş basamaklı sayısı 99'a tam bölünüyor. Buna göre A · B çarpımının alabileceği en büyük değer kaçtır?",
+  "o": [
+   "14",
+   "16",
+   "20",
+   "24",
+   "81"
+  ],
+  "a": 2,
+  "x": "99 = 9·11. 9'a bölünme: rakam toplamı 4 + A + 3 + B + 2 = 9 + A + B, 9'un katı olmalı ⇒ A + B ∈ {0, 9, 18}. 11'e bölünme: (4 + 3 + 2) − (A + B) = 9 − (A + B), 11'in katı olmalı ⇒ A + B = 9 (0 ve 18 için fark 9 ve −9, 11'in katı değil). A + B = 9 iken çarpım en çok 4·5 = 20. Yalnız 9 kuralını uygulamak A = B = 9 ile 81 verir; A + B = 8 ya da 10 alarak 16 ya da 24 bulmak 11 kuralını yanlış uygular."
+ },
+ {
+  "id": "z2-mat-016",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 2,
+  "q": "x ve y pozitif tam sayılar olmak üzere x² − y² = 72 eşitliğini sağlayan kaç farklı (x, y) sıralı çifti vardır?",
+  "o": [
+   "3",
+   "4",
+   "6",
+   "8",
+   "12"
+  ],
+  "a": 0,
+  "x": "(x − y)(x + y) = 72 ve x − y ile x + y aynı eşliğe (ikisi de çift ya da ikisi de tek) sahip olmalıdır; çarpımları çift olduğundan ikisi de çifttir. x − y < x + y olacak biçimde çift çarpan çiftleri: (2, 36), (4, 18), (6, 12). Buradan (x, y) = (19, 17), (11, 7), (9, 3): 3 çift. (1, 72), (3, 24), (8, 9) çiftlerinde sayıların eşliği farklı olduğundan x, y tam sayı çıkmaz. Bütün çarpan çiftlerini (6) saymak eşlik koşulunu unutmaktır."
+ },
+ {
+  "id": "z2-mat-017",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 2,
+  "q": "Sayının sonunda tam 6 tane sıfır bulunan n! (n pozitif tam sayı) sayısı için kaç farklı n değeri vardır?",
+  "o": [
+   "1",
+   "5",
+   "6",
+   "25",
+   "30"
+  ],
+  "a": 1,
+  "x": "n! sonundaki sıfır sayısı, 5 çarpanlarının sayısıdır: ⌊n/5⌋ + ⌊n/25⌋ + … 25! için 5 + 1 = 6 olur. 26!, 27!, 28!, 29! için de değer 6'da kalır; 30!'de ⌊30/5⌋ + ⌊30/25⌋ = 7'ye çıkar. n = 25, 26, 27, 28, 29 ⇒ 5 değer. Yalnız 25'i bulmak (1) ya da ⌊n/5⌋ = 6 diyerek n = 30 almak (30) hatalıdır."
+ },
+ {
+  "id": "z2-mat-018",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 2,
+  "q": "7²⁰²⁵ + 3²⁰²⁵ sayısının son iki basamağından oluşan sayı (onlar ve birler basamağı) kaçtır?",
+  "o": [
+   "0",
+   "10",
+   "36",
+   "50",
+   "92"
+  ],
+  "a": 3,
+  "x": "Son iki basamak için 100'e göre kalanlara bakılır. 7⁴ = 2401 ≡ 1 (mod 100) olduğundan 7'nin kuvvetleri 4 adımda tekrarlar: 2025 = 4·506 + 1 ⇒ 7²⁰²⁵ ≡ 07. 3'ün kuvvetleri 20 adımda tekrarlar (3²⁰ ≡ 1): 2025 = 20·101 + 5 ⇒ 3²⁰²⁵ ≡ 3⁵ = 243 ≡ 43. Toplam 07 + 43 = 50. 3 için de 4 adımlık devir kullanmak 10, 7'de devri bir basamak kaydırmak 92 verir; yalnız birler basamaklarını toplamak 0 verir."
+ },
+ {
+  "id": "z2-mat-019",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 2,
+  "q": "√(11 + 6√2) + √(11 − 6√2) işleminin sonucu kaçtır?",
+  "o": [
+   "6",
+   "11",
+   "12",
+   "22",
+   "36"
+  ],
+  "a": 0,
+  "x": "11 + 6√2 = (3 + √2)² ve 11 − 6√2 = (3 − √2)² olduğundan kökler 3 + √2 ve 3 − √2 olur (3 > √2 olduğundan ikincisi pozitiftir). Toplam 6. İkisinin toplamının karesi 22 + 2√(121 − 72) = 22 + 14 = 36 çıkar; karekök almayı unutup 36'yı ya da 22'yi yanıt sanmak, 11 + 11'i toplamak hatalıdır."
+ },
+ {
+  "id": "z2-mat-021",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 2,
+  "q": "Sabit hızla giden bir tren, 240 metre uzunluğundaki bir köprüyü (trenin başı köprüye girdiği andan sonu köprüden çıktığı ana kadar) 18 saniyede, 400 metre uzunluğundaki bir tüneli aynı biçimde 26 saniyede geçmektedir. Bu tren, 600 metre uzunluğundaki bir tüneli aynı biçimde kaç saniyede geçer?",
+  "o": [
+   "24",
+   "26",
+   "30",
+   "31",
+   "36"
+  ],
+  "a": 4,
+  "x": "Tünel ile köprü arasındaki 400 − 240 = 160 m'lik fark 26 − 18 = 8 saniyede alınır; hız 160/8 = 20 m/sn. Tren uzunluğu 20·18 − 240 = 120 m. 600 m'lik tüneli geçerken alınan yol 600 + 120 = 720 m, süre 720/20 = 36 sn. Tren boyunu unutup 600/20 = 30, boy yerine köprü uzunluğunu eklemek 42 sn verir."
+ },
+ {
+  "id": "z2-mat-022",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 2,
+  "q": "Ali sabit 6 km/sa hızla yürüyerek yola çıkıyor. 2 saat sonra Veli, aynı yoldan Ali'yi yakalamak için 10 km/sa hızla yola çıkıyor. Veli, hareketinin 1. saatinin sonunda 20 dakika mola veriyor ve sonra aynı hızla yoluna devam ediyor. Veli, Ali'yi yakaladığı ana kadar toplam kaç km yol gitmiştir?",
+  "o": [
+   "21",
+   "25",
+   "30",
+   "35",
+   "40"
+  ],
+  "a": 3,
+  "x": "Veli yola çıkarken Ali 12 km öndedir. İlk saatte fark 12 − (10 − 6) = 8 km'ye iner. 20 dakikalık molada Ali 6·(1/3) = 2 km gider, fark 10 km olur. Bundan sonra fark saatte 4 km kapanır: 10/4 = 2,5 saat. Veli toplam 1 + 2,5 = 3,5 saat hareket etmiştir: 10·3,5 = 35 km. Molayı hiç hesaba katmamak 30 km, molayı 40 dakika saymak 40 km sonucunu verir."
+ },
+ {
+  "id": "z2-mat-024",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 2,
+  "q": "Bir işi A ustası tek başına 12, B ustası 24, C ustası 8 günde bitirir. Üçü birlikte çalışmaya başlıyor; 2 gün sonra C ayrılıyor, 1 gün daha A ile B birlikte çalışıyor, sonra A da ayrılıyor ve kalan işi B tek başına bitiriyor. İş toplam kaç günde biter?",
+  "o": [
+   "6",
+   "9",
+   "10",
+   "11",
+   "12"
+  ],
+  "a": 4,
+  "x": "İş 24 birim sayılırsa günlük hızlar A = 2, B = 1, C = 3 birimdir. İlk 2 günde 2·6 = 12 birim, sonraki 1 günde A + B = 3 birim yapılır; 24 − 15 = 9 birim kalır. B günde 1 birim yaptığından 9 gün daha çalışır. Toplam 2 + 1 + 9 = 12 gün. Yalnız ilk aşamayı hesaba katmak 6'ya götürür; 9, yalnız B'nin son çalışma süresidir."
+ },
+ {
+  "id": "z2-mat-026",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 2,
+  "q": "Baba, anneden 4 yaş büyüktür. Anne ile babanın yaşları toplamı çocuğun yaşının 9 katıdır. 6 yıl sonra üçünün yaşları toplamı 98 olacağına göre annenin bugünkü yaşı kaçtır?",
+  "o": [
+   "32",
+   "34",
+   "36",
+   "38",
+   "40"
+  ],
+  "a": 1,
+  "x": "Çocuk c yaşında ise anne + baba = 9c, üçünün toplamı 10c olur. 6 yıl sonra her biri 6 artar: 10c + 18 = 98 ⇒ c = 8. Anne + baba = 72 ve baba anneden 4 büyük olduğundan anne (72 − 4)/2 = 34, baba 38'dir. 38 babanın yaşıdır; 36, anne ile babanın yaşlarının ortalamasıdır."
+ },
+ {
+  "id": "z2-mat-027",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 2,
+  "q": "Bir satıcı iki malı da 1200 TL'den satıyor. Birinde %20 kâr, diğerinde %20 zarar ediyor. Bu iki satışın toplamında kâr (+) ya da zarar (−) yüzdesi kaçtır?",
+  "o": [
+   "−4",
+   "−2",
+   "0",
+   "4",
+   "20"
+  ],
+  "a": 0,
+  "x": "Maliyetler farklıdır: %20 kârlı malın maliyeti 1200/1,2 = 1000, %20 zararlı malın maliyeti 1200/0,8 = 1500 TL'dir. Toplam maliyet 2500, toplam gelir 2400 TL; 100 TL zarar, 100/2500 = %4 zarardır (−4). Kâr ve zararı %20 − %20 = 0 diye birbirini götürmek, yüzdelerin farklı maliyetlerden hesaplandığını unutmaktır."
+ },
+ {
+  "id": "z2-mat-028",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 2,
+  "q": "Bir araç yolun ilk 1/3'ünü saatte 60 km hızla, kalan 2/3'ünü saatte x km hızla gidiyor. Bütün yolculuktaki ortalama hızı saatte 72 km olduğuna göre x kaçtır?",
+  "o": [
+   "72",
+   "78",
+   "80",
+   "84",
+   "90"
+  ],
+  "a": 2,
+  "x": "Yol D olsun. Süre: D/180 + 2D/(3x). Ortalama hız D / süre = 72 olduğundan 1/180 + 2/(3x) = 1/72 ⇒ 2/(3x) = 1/120 ⇒ x = 80. Hızların ağırlıklı aritmetik ortalamasını almak ((60 + 2x)/3 = 72 ⇒ x = 78) yanlıştır: ortalama hız, hızların değil sürelerin ağırlıklandığı bir değerdir."
+ },
+ {
+  "id": "z2-mat-029",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 2,
+  "q": "Bir havuzu A musluğu tek başına 6 saatte doldurur; B borusu dolu havuzu 12 saatte, C borusu 18 saatte boşaltır. Havuz boşken A ile B birlikte 4 saat açık kalıyor; sonra B kapatılıp C açılıyor (A açık kalıyor). Havuz toplam kaç saatte dolar?",
+  "o": [
+   "6",
+   "8",
+   "9",
+   "10",
+   "12"
+  ],
+  "a": 3,
+  "x": "Havuz 36 birim sayılırsa A saatte 6 doldurur, B 3, C 2 boşaltır. İlk 4 saatte (6 − 3)·4 = 12 birim dolar; 24 birim kalır. Sonra A ile C birlikte saatte 6 − 2 = 4 birim doldurur ve 24/4 = 6 saat gerekir. Toplam 4 + 6 = 10 saat. 12, A ile B'nin hiç değişmeden çalışması durumunda geçen süredir (36/3)."
+ },
+ {
+  "id": "z2-mat-031",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 2,
+  "q": "Bir kitabın ilk gün 1/4'ü, ikinci gün geriye kalanın 2/5'i okunuyor. Üçüncü gün 60 sayfa daha okununca 30 sayfa kalıyor. Kitap kaç sayfadır?",
+  "o": [
+   "150",
+   "200",
+   "240",
+   "250",
+   "300"
+  ],
+  "a": 1,
+  "x": "İlk günden sonra 3/4 kalır. İkinci gün bunun 2/5'i okunursa 3/5'i, yani toplamın 3/4 · 3/5 = 9/20'si kalır. Üçüncü gün 60 sayfa okunup 30 sayfa kaldığına göre 9/20 kısım 90 sayfadır ve kitap 90 · 20/9 = 200 sayfadır. 2/5'i okunan kısım yerine kalan kısmı işleme sokmak 300; ilk günü unutmak 150 sonucunu verir."
+ },
+ {
+  "id": "z2-mat-033",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 2,
+  "q": "Bir saat her gerçek saatte 1 dakika 30 saniye ileri gitmektedir. Doğru ayarlandıktan sonra bu saat tam 3 gün 10 saat (82 saat) gösterdiğinde gerçekte kaç saat geçmiştir?",
+  "o": [
+   "78",
+   "79",
+   "80",
+   "82",
+   "84"
+  ],
+  "a": 2,
+  "x": "Saat her gerçek saatte 3600 + 90 = 3690 saniye ilerler; oran 3690/3600 = 41/40. Gerçek geçen süre t ise saatin gösterdiği 41t/40 = 82 ⇒ t = 80 saat. Saatin gösterdiği süreyi gerçek süre sanmak 82 verir; 82'den 1,5 dakikayı ya da birkaç saati doğrudan çıkarmak, kaymanın gerçek süreyle orantılı biriktiğini gözden kaçırır."
+ },
+ {
+  "id": "z2-mat-034",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 2,
+  "q": "Bir miktar kalem öğrencilere 5'er verilirse 12 kalem artıyor. 7'şer verilirse son öğrenciye 3 kalem düşüyor ve kalem kalmıyor. Kaç kalem vardır?",
+  "o": [
+   "8",
+   "47",
+   "52",
+   "56",
+   "64"
+  ],
+  "a": 2,
+  "x": "Öğrenci sayısı n ise kalem sayısı 5n + 12'dir. 7'şer dağıtımda (n − 1) öğrenci 7'şer, son öğrenci 3 kalem alır: 7(n − 1) + 3 = 7n − 4. Eşitlik 5n + 12 = 7n − 4 ⇒ n = 8 ve kalem sayısı 5·8 + 12 = 52. 8 öğrenci sayısıdır; son öğrenciyi de 7'şer alan sayarsak denklem 5n + 12 = 7n + 3 olur ve tam sayı çözümü yoktur."
+ },
+ {
+  "id": "z2-mat-035",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 2,
+  "q": "400 metrelik dairesel bir pistte A ve B aynı noktadan aynı anda, aynı yönde koşmaya başlıyor. A'nın hızı 6 m/sn, B'nin hızı 4 m/sn'dir. A, B'yi 3. kez yakaladığında A kaç tur atmış olur?",
+  "o": [
+   "3",
+   "6",
+   "7",
+   "9",
+   "12"
+  ],
+  "a": 3,
+  "x": "A, B'yi her yakaladığında B'ye tam 1 tur (400 m) fark atmış olur. Hız farkı 2 m/sn olduğundan her yakalama 400/2 = 200 sn sürer; 3. yakalama 600. saniyededir. A bu sürede 6·600 = 3600 m, yani 3600/400 = 9 tur koşar (B 6 tur koşmuştur). 6, B'nin attığı turdur; 3 ise yakalama sayısını tur sayısı sanmaktır."
+ },
+ {
+  "id": "z2-mat-036",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 2,
+  "q": "Bir tekne, akıntı yönünde A limanından B limanına 4 saatte, B'den A'ya dönüşte 6 saatte gidiyor. Akıntının hızı saatte 5 km olduğuna göre A ile B arasındaki uzaklık kaç km'dir?",
+  "o": [
+   "60",
+   "80",
+   "90",
+   "100",
+   "120"
+  ],
+  "a": 4,
+  "x": "Gidişte hız D/4, dönüşte D/6'dır. Akıntı gidişte hıza 5 ekler, dönüşte 5 çıkarır; teknenin durgun sudaki hızı v ise D/4 = v + 5 ve D/6 = v − 5. Taraf tarafa çıkarılırsa D/4 − D/6 = 10 ⇒ D/12 = 10 ⇒ D = 120 km. (Kontrol: gidiş 30, dönüş 20 km/sa; v = 25.) 60, uzaklığın yarısıdır; yani yanıt, yolun bir bölümüne indirgenmiştir."
+ },
+ {
+  "id": "z2-mat-037",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 2,
+  "q": "Bir kumbarada 5 TL, 10 TL ve 20 TL'lik toplam 40 banknot ve 560 TL vardır. 5 TL'lik banknotların sayısı 10 TL'liklerin sayısının iki katıdır. Kumbarada kaç tane 20 TL'lik banknot vardır?",
+  "o": [
+   "6",
+   "12",
+   "16",
+   "18",
+   "22"
+  ],
+  "a": 4,
+  "x": "10 TL'likler x tane ise 5 TL'likler 2x, 20 TL'likler 40 − 3x tanedir. Para: 5·2x + 10x + 20(40 − 3x) = 800 − 40x = 560 ⇒ x = 6. 20 TL'lik sayısı 40 − 18 = 22. 6, 10 TL'liklerin sayısıdır (soruya değil ara adıma yanıt vermek); 12, 5 TL'liklerin sayısıdır."
+ },
+ {
+  "id": "z2-mat-038",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 2,
+  "q": "Bir mağaza etiket fiyatı üzerinden önce %20, sonra indirimli fiyat üzerinden %10 indirim yapıyor ve malı maliyetinin %8 fazlasına satmış oluyor. Etiket fiyatı, maliyetin yüzde kaç fazlasıdır?",
+  "o": [
+   "36",
+   "40",
+   "44",
+   "50",
+   "60"
+  ],
+  "a": 3,
+  "x": "Etiket 100 olsun. İlk indirimden sonra 80, ikinciden sonra 72 olur (toplam indirim %28, %30 değil). Satış fiyatı maliyetin 1,08 katı ise maliyet 72/1,08 = 200/3 ≈ 66,7'dir; etiket maliyetin 100 / (200/3) = 1,5 katı yani %50 fazlasıdır. %28 ile %8'i toplayıp %36 bulmak, yüzdeleri farklı tabanlara uygulamaktır."
+ },
+ {
+  "id": "z2-mat-039",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 2,
+  "q": "12 işçi günde 8 saat çalışarak bir işi 20 günde bitirebilir. Bu işçiler 5 gün çalıştıktan sonra ekip 10 işçiye iniyor ve işçiler günde 12 saat çalışmaya başlıyor. İş başlangıçtan itibaren toplam kaç günde biter?",
+  "o": [
+   "12",
+   "15",
+   "17",
+   "18",
+   "20"
+  ],
+  "a": 2,
+  "x": "İşin tamamı 12·8·20 = 1920 işçi-saattir. İlk 5 günde 12·8·5 = 480 işçi-saat yapılır, 1440 kalır. Yeni düzende günlük iş 10·12 = 120 işçi-saattir; 1440/120 = 12 gün gerekir. Toplam 5 + 12 = 17 gün. 12, yalnızca ikinci aşamanın süresidir; 20, planın değişmediğini varsaymaktır."
+ },
+ {
+  "id": "z2-mat-040",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 2,
+  "q": "A, B ve C ortakları bir işe sırasıyla 3000, 4000 ve 6000 TL sermaye koyuyor. A 8 ay, B 6 ay, C 3 ay işte kalıyor. Toplam kâr 11000 TL olduğuna göre C ortağın kârı kaç TL'dir?",
+  "o": [
+   "2750",
+   "3000",
+   "3300",
+   "4000",
+   "6000"
+  ],
+  "a": 1,
+  "x": "Kâr, sermaye ile kalma süresinin çarpımıyla orantılıdır: A = 3000·8 = 24000, B = 4000·6 = 24000, C = 6000·3 = 18000 ⇒ oran 4 : 4 : 3. C'nin payı 11000 · 3/11 = 3000 TL. 6000, C'nin sermayesidir; yalnız sermayeye bakmak C'ye en büyük payı verir, oysa C en kısa süre kalmıştır; 4000, A ile B'nin her birinin payıdır."
+ },
+ {
+  "id": "z2-turkce-001",
+  "s": "turkce",
+  "t": "Paragraf",
+  "d": 2,
+  "q": "Bu parçanın ana düşüncesi aşağıdakilerden hangisidir?",
+  "o": [
+   "Bir dildeki sözcük sayısı, o dili konuşan toplumun zekâsının ölçüsüdür.",
+   "Bir toplumun önem verdiği şeyler, dilinde adlandırdığı kavramlardan ibarettir.",
+   "Bir kavrama karşılık gelen sözcüğün olmaması, o toplumun yeteneksizliğini gösterir.",
+   "Dildeki adlandırma çeşitliliği, toplumun yaşam koşullarına ve gereksinimlerine göre biçimlenir.",
+   "Kar bölgelerinde yaşayan toplumların dili, çöl toplumlarının dilinden daha gelişmiştir."
+  ],
+  "a": 3,
+  "x": "Parça, adlandırma farkını yetenekle değil 'ihtiyaç duyma' ile açıklıyor (D). B yakın görünür ama metnin 'yalnızca ... değil, adlandırmadığı şeylerle de' vurgusunu yok sayar (öncelikler 'ibaret' değildir). A, C ve E metnin açıkça reddettiği yargılardır.",
+  "p": "Bir dilin sözcük dağarcığı yalnızca adlandırdığı şeylerle değil, adlandırmadığı şeylerle de bir toplumun nelere önem verdiğini gösterir. Kar için onlarca sözcüğü olan bir halk, karın çeşitliliğini gündelik hayatında ayırt etmek zorundadır; çölde yaşayan bir toplumun aynı ayrıntıyı atlaması ise yeteneksizliğinden değil, ihtiyaç duymamasından kaynaklanır."
+ },
+ {
+  "id": "z2-turkce-002",
+  "s": "turkce",
+  "t": "Paragraf",
+  "d": 2,
+  "q": "Bu parçaya göre aşağıdakilerden hangisi kesinlikle doğrudur?",
+  "o": [
+   "Aidatını ödemeyen hiçbir üye oy kullanamaz.",
+   "Üyeliği sekiz aylık olan bir yönetim kurulu üyesi oy kullanamaz.",
+   "Aidatını ödeyen her üye oy kullanabilir.",
+   "Yönetim kurulu üyeleri, üyelik süresine bakılmaksızın oy kullanabilir.",
+   "Üyeliği iki yıllık olup aidatını ödemeyen sıradan bir üye oy kullanabilir."
+  ],
+  "a": 1,
+  "x": "Her iki grup için de üyeliğin en az bir yıllık olması gerekir; yönetim kurulu üyeleri için yalnızca aidat koşulu kalkar. Sekiz aylık üyelik bu koşulu sağlamadığı için B kesinlikle doğrudur. A yönetim kurulu istisnasıyla, C üyelik süresi koşuluyla, D 'yalnızca üyeliklerinin bir yıldan eski olması yeterlidir' ile, E aidat koşuluyla çelişir.",
+  "p": "Dernek yönetmeliğine göre bir üyenin oy kullanabilmesi için üyeliğinin en az bir yıl önce başlamış olması ve o yılın aidatını ödemiş olması gerekir. Ancak yönetim kurulu üyeleri, aidat ödeyip ödemediklerine bakılmaksızın oy kullanabilir; bunun için yalnızca üyeliklerinin bir yıldan eski olması yeterlidir."
+ },
+ {
+  "id": "z2-turkce-003",
+  "s": "turkce",
+  "t": "Paragraf",
+  "d": 2,
+  "q": "Yazarın hızlı okuma savunucularına karşı tutumu aşağıdakilerden hangisinde en doğru biçimde belirtilmiştir?",
+  "o": [
+   "İddialarını deneysel bir veriye dayanmadığı için bütünüyle geçersiz sayıyor.",
+   "Okuma hızının hiçbir eğitimle artırılamayacağını ileri sürüyor.",
+   "Derin anlamanın ölçülemeyeceğini söyleyerek tartışmayı anlamsız buluyor.",
+   "Dayandıkları ölçütün sınırlı olduğunu göstererek iddialarını yetersiz buluyor.",
+   "Hızlı okumanın bütün okurlar için zararlı olduğunu savunuyor."
+  ],
+  "a": 3,
+  "x": "Yazar, iddianın 'yalnızca metnin konusunu söyleyebilme düzeyinde ölçen testlere' dayandığını, daha derin ölçütlerde ise başarının düştüğünü söyler; yani ölçütü sınırlı bularak iddiayı yetersiz görür (D). A'da 'veriye dayanmıyor' denmez, testlere dayandığı belirtilir. B, C ve E metinde yer almayan, aşırı genellemeli yargılardır.",
+  "p": "Hızlı okumanın yararını savunanlar, okuma hızını iki katına çıkaran eğitimlerin anlamayı etkilemediğini söyler. Oysa bu iddia, anlamayı çoğu zaman yalnızca metnin konusunu söyleyebilme düzeyinde ölçen testlere dayanır. Bir metnin gerekçelerini sıralamak, imalarını yakalamak ya da çelişkilerini fark etmek gibi daha derin ölçütlerde hızlı okuyanların başarısı belirgin biçimde düşmektedir."
+ },
+ {
+  "id": "z2-turkce-004",
+  "s": "turkce",
+  "t": "Paragraf",
+  "d": 2,
+  "q": "Bu parçaya göre ödev yapan ve yapmayan öğrencilerin karşılaştırılmasının güvenilmez olmasının nedeni aşağıdakilerden hangisidir?",
+  "o": [
+   "Ödev yapan öğrencilerin sayısının yapmayanlardan az olması",
+   "Ödevin, sınav başarısını ölçmek için uygun bir araç olmaması",
+   "Eğitimcilerin ödevi kaldırmaktan yana tutum almış olması",
+   "Özel ders alan öğrencilerin ödev yapma zorunluluğunun bulunması",
+   "Gruplardan birinin başarısını etkileyebilecek başka bir etkenin hesaba katılmamış olması"
+  ],
+  "a": 4,
+  "x": "Parça, ödev yapmayanların çoğunun zaten özel ders aldığını belirterek karşılaştırmada başarıyı etkileyen ikinci bir etkenin (özel ders) dışarıda bırakıldığını gösterir (E). A, B, C ve D metinde dayanağı olmayan ya da metindeki bilgiyle ilgisiz açıklamalardır.",
+  "p": "Bazı eğitimciler, ödevlerin kaldırılması gerektiğini; çünkü ödev yapan öğrencilerin sınav başarısının ödev yapmayanlardan yüksek olmadığını söylüyor. Ancak bu karşılaştırmada ödev yapmayan öğrencilerin büyük bölümü zaten özel ders alıyordu."
+ },
+ {
+  "id": "z2-turkce-005",
+  "s": "turkce",
+  "t": "Paragraf",
+  "d": 2,
+  "q": "Yazar, bu parçada aşağıdaki görüşlerden hangisine karşı çıkmaktadır?",
+  "o": [
+   "Şiirin güzelliği yalnızca yazıldığı dönemin beğenisine bağlıdır.",
+   "Yüzyıllardır okunan bütün şiirler güzeldir.",
+   "Beğeniler zaman içinde değişir.",
+   "Şiirin güzelliği hiçbir ölçüte bağlı değildir.",
+   "Eski şiirler günümüzde daha az okunmaktadır."
+  ],
+  "a": 0,
+  "x": "Yazar 'güzelliğin bütünüyle döneme bağlı olduğu söylenemez' diyerek A'daki görüşü reddeder. C'yi kabul eder ('beğeniler değiştiği hâlde'); B, D ve E'de ise metinde ne savunulan ne de reddedilen yargılar vardır.",
+  "p": "Çoğu kişi, bir şiirin güzelliğinin yazıldığı dönemin beğenisine bağlı olduğunu, beğeni değişince şiirlerin de değer kaybedeceğini düşünür. Oysa yüzyıllardır okunan şiirler, beğeniler değiştiği hâlde okunmaya devam etmiştir; bu yüzden şiirin güzelliğinin bütünüyle döneme bağlı olduğu söylenemez."
+ },
+ {
+  "id": "z2-turkce-006",
+  "s": "turkce",
+  "t": "Paragraf",
+  "d": 2,
+  "q": "Bu parçaya göre köy ile şehir arasındaki asıl fark aşağıdakilerden hangisidir?",
+  "o": [
+   "Köyde toprağın, şehirde işin daha değerli sayılması",
+   "Zamanın köyde doğaya, şehirde insan eliyle kurulmuş düzene göre işlemesi",
+   "Köy ile şehir arasındaki uzaklığın zamanla artması",
+   "Köyde yalnızca mevsimlere, şehirde yalnızca saate önem verilmesi",
+   "Göç edenlerin köyde bıraktıkları toprağı geç fark etmesi"
+  ],
+  "a": 1,
+  "x": "Metin asıl farkın 'zamanı kimin yönettiği' olduğunu söyler: köyde mevsim, şehirde saat-iş-takvim (B). D yakın görünür ama 'yalnızca' ifadesiyle aşırı genelleme yapar; metin önemden değil, yönetimden söz eder. A ve C metinde yoktur; E asıl fark değil, bir gözlemdir.",
+  "p": "Kırsaldan şehre göç edenlerin çoğu, köyde bıraktıklarının yalnızca toprak olmadığını, bir tür zaman anlayışı olduğunu geç fark eder. Tarlada mevsim ne söylerse o yapılırdı; şehirde ise saat, iş ve takvim ne söylerse. İki dünya arasındaki asıl fark mesafe değil, zamanı kimin yönettiğidir."
+ },
+ {
+  "id": "z2-turkce-007",
+  "s": "turkce",
+  "t": "Paragraf",
+  "d": 2,
+  "q": "Numaralanmış cümleler anlamlı bir bütün oluşturacak biçimde sıralandığında aşağıdakilerden hangisi doğru olur?",
+  "o": [
+   "II - I - IV - III",
+   "IV - II - I - III",
+   "I - II - IV - III",
+   "II - IV - III - I",
+   "II - IV - I - III"
+  ],
+  "a": 4,
+  "x": "II durumu anlatır (başlangıç). 'Oysa' ile başlayan IV, II'deki uygulamanın eksikliğini gösterir, bu yüzden II'den sonra gelir. 'Bu eksiklik' diyen I, ancak eksikliğin anlatıldığı IV'ten sonra gelebilir. 'Sonuçta' ile başlayan III en sona gelir. Doğru sıra II - IV - I - III; diğer sıralarda 'Oysa', 'Bu eksiklik' ya da 'Sonuçta' bağlandıkları cümleden önce gelir.",
+  "p": "(I) Bu eksiklik yüzünden denetçiler, hatasız örnekleri de kayda geçirmeye başladı. (II) Önceki yıllarda laboratuvar raporlarında yalnızca sorunlu bulunan ürünler yer alıyordu. (III) Sonuçta hata oranı, doğru payda ile hesaplanabilir hâle geldi. (IV) Oysa hatasız çıkan örneklerin sayısı bilinmeden hata oranını hesaplamak mümkün değildir."
+ },
+ {
+  "id": "z2-turkce-008",
+  "s": "turkce",
+  "t": "Paragraf",
+  "d": 2,
+  "q": "Bu parçadaki çırağın tutumu için aşağıdakilerden hangisi söylenebilir?",
+  "o": [
+   "Ustasının hatasını görmezden geldiği için işini kolaylaştırmaktadır.",
+   "Ustasını kırmadan hatayı dolaylı yoldan fark ettirmeyi amaçlamaktadır.",
+   "Hatayı kendi işinde de tekrarlayarak ustayı uyarmaya çalışmaktadır.",
+   "Ustasının onayını almadan iş yapmaktan kaçınmaktadır.",
+   "Düzeltmenin hiçbir zaman öğrenmeye katkı sağlamadığını düşünmektedir."
+  ],
+  "a": 1,
+  "x": "Çırak hatayı görür ('görse bile'), ama düzeltmeyi gurur kırıcı bulur; hatasız yaptığı işi ustanın görebileceği yere koyarak hatayı dolaylı biçimde fark ettirmeyi amaçlar (B). A'da hata görmezden gelinmez, görülür; C'de çırak hatayı değil hatasız biçimi yapar; D ve E metinde yoktur.",
+  "p": "Atölyede en usta çırak, ustasının yaptığı hatayı görse bile susmayı bilir; çünkü doğrudan bir düzeltmenin ustanın gururunu kıracağını düşünür. Bunun yerine aynı işi kendi tezgâhında, hatasız biçimde ve ustanın görebileceği bir yerde yapar."
+ },
+ {
+  "id": "z2-turkce-009",
+  "s": "turkce",
+  "t": "Paragraf",
+  "d": 2,
+  "q": "Bu parçadan aşağıdakilerden hangisi çıkarılamaz?",
+  "o": [
+   "Kaçakların bir bölümü eklem yerlerindeki basınç dalgalanmalarından kaynaklanır.",
+   "Kaçak oranı yüksek bir şebekede boruların eskiliği tek neden olmayabilir.",
+   "Kaçakların tamamı eklem yerlerindeki basınç dalgalanmalarından kaynaklanır.",
+   "Basınç denetimi yapılmadan boruların yenilenmesi, kaçak oranını beklenen ölçüde düşürmeyebilir.",
+   "Kaçak oranının yüksekliği, çoğu zaman eski boruların değiştirilmesi gerektiği biçiminde yorumlanır."
+  ],
+  "a": 2,
+  "x": "Metin yalnızca 'önemli bir bölümü'nün eklemlerdeki basınç dalgalanmasından kaynaklandığını söyler; 'tamamı' demez, boruların kendisinin de pay sahibi olmasını dışlamaz. Bu yüzden C çıkarılamaz. A 'önemli bir bölümü' ile, B 'boruların kendisinden değil' vurgusuyla, D 'beklendiği kadar düşürmez' ile, E 'çoğu zaman ... yorulur' ile doğrudan desteklenir.",
+  "p": "Bir kentin su şebekesinde kaçak oranının yüksek olması, çoğu zaman eski boruların değiştirilmesi gerektiğine yorulur. Oysa kaçakların önemli bir bölümü, boruların kendisinden değil, eklem yerlerindeki basınç dalgalanmalarından kaynaklanır. Bu nedenle boruları yenilemek, basınç denetimi yapılmadığında kaçak oranını beklendiği kadar düşürmez."
+ },
+ {
+  "id": "z2-turkce-011",
+  "s": "turkce",
+  "t": "Paragraf",
+  "d": 2,
+  "q": "Bu parçanın sonuna aşağıdakilerden hangisi getirilirse düşünce akışı bozulmaz?",
+  "o": [
+   "Bu nedenle iyi bir çeviri, sözcüklerin karşılığıyla birlikte metnin okurda bıraktığı etkiyi de gözetmek zorundadır.",
+   "Bu nedenle çeviride sözcüklerin karşılığını bulmanın hiçbir önemi yoktur.",
+   "Bu nedenle çevirmenler yalnızca kendi dillerindeki kalıpları kullanmalıdır.",
+   "Bu nedenle sözcük sözcük çeviri hiçbir metinde başarıyla uygulanamaz.",
+   "Bu nedenle okurlar çevirilere özgün metin kadar güvenmemelidir."
+  ],
+  "a": 0,
+  "x": "Parça, sözcük karşılığının tek başına yetmediğini, anlatım biçiminin de aktarılması gerektiğini söyler; sonuç cümlesi bu dengeyi korumalıdır (A). B parçanın 'sözcüklerin karşılığı bulunsa da' demesiyle çelişir. C, D ve E metinde olmayan aşırı yargılardır ('hiçbir metinde', 'yalnızca').",
+  "p": "Bir çevirmen için metni sözcük sözcük aktarmak çoğu zaman en güvenli yol gibi görünür. Oysa her dilin kendine özgü kalıpları vardır ve karşılığı bulunan sözcükler, anlatım biçimi aktarılmadığında okurda yazarın amaçladığı etkiyi uyandırmayabilir. (………)"
+ },
+ {
+  "id": "z2-turkce-013",
+  "s": "turkce",
+  "t": "Paragraf",
+  "d": 2,
+  "q": "Bu parçada 'kapalı kapı' benzetmesiyle anlatılmak istenen aşağıdakilerden hangisidir?",
+  "o": [
+   "Kütüphanelerin okurlara kapalı tutulması",
+   "Bir kitabın anlam kazanması için okurun ilgisine gereksinim duyması",
+   "Kitapların korunması için kilitli saklanması gerektiği",
+   "Kütüphanede sessizliğin önemi",
+   "Doğru okurun çok az bulunması"
+  ],
+  "a": 1,
+  "x": "Kapı kitabı, anahtar okurun merakını simgeler: kitap, merak edilip açılmadıkça kapalı kalır (B). A, benzetmeyi sözlük anlamıyla okur; C ve D parçada geçmez; E ise 'doğru okuru bulana kadar' ifadesinden çıkarılamaz, okurun azlığı söylenmemiştir.",
+  "p": "Kütüphane, kitapların sessizce beklediği bir depo değildir; her kitap, doğru okuru bulana kadar çevrilmeyi bekleyen kapalı bir kapıdır. O kapının anahtarı ise okurun merakıdır."
+ },
+ {
+  "id": "z2-turkce-014",
+  "s": "turkce",
+  "t": "Paragraf",
+  "d": 2,
+  "q": "Bu parçaya en uygun başlık aşağıdakilerden hangisidir?",
+  "o": [
+   "Ormanların Yangınla Yok Oluşu",
+   "Çam Kozalaklarının Yapısal Özellikleri",
+   "Yangının Bazı Ormanları Yenilemesi",
+   "Orman Yangınlarıyla Mücadele Yolları",
+   "Tohumların Rüzgârla Taşınması"
+  ],
+  "a": 2,
+  "x": "Parça, yaygın yargıyı ('yok olur') düzeltir ve bazı çamlarda yangının tohum salımıyla yenilenmeyi hızlandırdığını anlatır (C). A parçanın reddettiği görüştür; B tek bir ayrıntıyı (kozalak) başlık yapar, ana fikri karşılamaz; D ve E metinde işlenmez.",
+  "p": "Pek çok kişi, bir ormanın yangından sonra yok olduğunu sanır. Oysa bazı çam türlerinin kozalakları ancak yüksek ısıda açılır; yangın, tohumların toprağa düşmesini sağlar. Yanmış alan kısa sürede yeşerir ve ormanın yenilenmesi hızlanır."
+ },
+ {
+  "id": "z2-turkce-016",
+  "s": "turkce",
+  "t": "Paragraf",
+  "d": 2,
+  "q": "Aşağıdakilerden hangisi çıpalamaya örnektir?",
+  "o": [
+   "Hava durumu raporunda yağmur görüp yanına şemsiye alan kişinin ıslanmaktan kurtulması",
+   "Arkadaşının önerisi üzerine bir romanı okuyan kişinin kitabı beğenmesi",
+   "Bir ceketin etiketinde önce 900 TL yazılı olduğunu görüp sonra 600 TL'ye satıldığını öğrenen kişinin ceketi ucuz bulması",
+   "Sınav stresi yüzünden bildiği bir bilgiyi hatırlayamayan öğrencinin düşük not alması",
+   "Tanıdığı markaya güvendiği için yeni bir markayı denemeyen kişinin eski ürünü alması"
+  ],
+  "a": 2,
+  "x": "Örnekte ilk görülen sayı (900 TL), sonraki yargıyı (600 TL'nin ucuzluğu) belirler; tanımdaki 'ilk sayısal değerin sonraki yargıları kendine yaklaştırması' budur (C). A'da bir bilgiye dayalı akılcı karar, B'de öneri, D'de stres, E'de aşinalık vardır; hiçbirinde ilk karşılaşılan sayıya bağlı yargı yoktur.",
+  "p": "Çıpalama, bir karar verirken karşılaşılan ilk sayısal değerin, sonraki tahmin ve yargıları kendine yaklaştırmasıdır. Kişi, bu ilk değerin kararla gerçek bir ilgisi olmasa bile ona yakın bir sonuca varır."
+ },
+ {
+  "id": "z2-turkce-017",
+  "s": "turkce",
+  "t": "Paragraf",
+  "d": 2,
+  "q": "Bu sonucun yanlışlığını en iyi açıklayan ifade aşağıdakilerden hangisidir?",
+  "o": [
+   "Dondurma satışlarının kışın düşmesi",
+   "Dondurma satanların çoğunun denizde yüzme bilmemesi",
+   "Boğulma olaylarının daha çok gece yaşanması",
+   "İki olayın da yaz aylarındaki sıcak hava nedeniyle artıyor olması",
+   "Dondurma tüketimiyle boğulma arasında hiçbir ilişki bulunmadığının kanıtlanmış olması"
+  ],
+  "a": 3,
+  "x": "İki olayın birlikte artması, birinin diğerine yol açtığını göstermez; ikisini de artıran ortak bir neden (sıcak hava, deniz kalabalığı) olabilir (D). B tersine birlikteliği güçlendirir; C ve E açıklamaya katkı yapmaz; E ayrıca metindeki birlikte artışı yok sayar.",
+  "p": "Bir kentte dondurma satışlarıyla denizde boğulma olayları yaz aylarında birlikte artıyor. Bazı kişiler bu birlikteliğe bakarak dondurma tüketiminin boğulmaları artırdığı sonucuna varıyor."
+ },
+ {
+  "id": "z2-turkce-018",
+  "s": "turkce",
+  "t": "Paragraf",
+  "d": 2,
+  "q": "Parçadaki II numaralı cümlenin işlevi aşağıdakilerden hangisidir?",
+  "o": [
+   "I numaralı cümledeki yargının yanlışlığını kanıtlamak",
+   "III numaralı cümledeki gerekçeyi çürütmek",
+   "Konuyu çeviriden başka bir alana taşımak",
+   "I numaralı cümledeki olumlu durumun sınırını göstermek",
+   "I numaralı cümleye örnek vermek"
+  ],
+  "a": 3,
+  "x": "'Ancak' ile başlayan II, hızlanmanın doğru olduğunu kabul eder ama bunun niteliği kendiliğinden artırmadığını söyleyerek sınır çizer (D). A yanlıştır: I çürütülmez, kabul edilir. III, II'nin gerekçesidir ('Çünkü'), çürütülmez. II ne konuyu değiştirir ne de örnek verir.",
+  "p": "(I) Bilgisayar destekli çeviri araçları, çevirmenlerin işini hızlandırdı. (II) Ancak bu hız, çevirinin niteliğini kendiliğinden artırmaz. (III) Çünkü araç yalnızca sözcük karşılığı önerir; metnin amacını ve okurunu gözetmek hâlâ çevirmene düşer."
+ },
+ {
+  "id": "z2-turkce-019",
+  "s": "turkce",
+  "t": "Paragraf",
+  "d": 2,
+  "q": "İkinci kuru yılın sonunda hâlâ su veren bir kuyu için aşağıdakilerden hangisi kesinlikle söylenebilir?",
+  "o": [
+   "Orta derinlikte bir kuyudur.",
+   "Sığ bir kuyudur.",
+   "Üçüncü kuru yılın sonunda da su verecektir.",
+   "Yağış ilk yıl hiç azalmamıştır.",
+   "Derin bir kuyudur."
+  ],
+  "a": 4,
+  "x": "İkinci kuru yılın sonunda sığ kuyular (ilk yıl) ve orta kuyular (ikinci yıl) kurumuştur; su veren kuyu bunlardan biri olamaz, geriye derin kuyu kalır (E). B ve C elenir; D metinle çelişir (derin kuyu üçüncü kuru yılda kurur); yağışın ilk yıl azalıp azalmadığı da metinden bilinemez.",
+  "p": "Yağış azaldığında sığ kuyuların tamamı ilk kuru yılda kurur. Orta derinlikteki kuyular ikinci kuru yılda, derin kuyular ise ancak üçüncü kuru yılda kurur."
+ }
+]

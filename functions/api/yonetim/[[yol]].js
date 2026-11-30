@@ -3,7 +3,7 @@
 //   POST shopier-kur      Shopier'de sipariş bildirimini (webhook) kurar; SHOPIER_PAT gerekir
 //   POST deneme-siparis   Ödeme yapmadan sahte bir siparişle sistemi dener (kod e-postası yöneticiye gider)
 //   POST tekrar-gonder {id}  Bir siparişin kod e-postasını yeniden gönderir
-//   POST soru-uret {s,t,sn,e,d,n,ornek}  AI ile soru üretir, onaya koyar
+//   POST soru-uret {s,t,sn,e,d,n,ornek}  KAPALI (410); yalnız AKE_SORU_URET_ACIK=1 ile açılır
 //   GET  sorular          onay bekleyen sorular ve sayılar
 //   GET  aboneler         paketi süren aboneler
 //   POST abone-iptal {kid}  abonenin paketini iptal eder (hesabı silmez); kullanıcı/aktif paket yoksa 404
@@ -161,6 +161,11 @@ export async function onRequest({ request, env, params }) {
     const o = { id: "deneme-" + Date.now(), paymentStatus: "paid", billingInfo: { email: (typeof b.eposta === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.eposta.trim()) ? b.eposta.trim().toLowerCase() : u.eposta), firstName: "Deneme" }, lineItems: [{ productId: urun, title: "AKE Akademi deneme", quantity: 1 }], totals: { total: "0" } };
     const r = await siparisIsle(env, o, true);
     return json(200, r);
+  }
+  if (ad === "soru-uret" && env.AKE_SORU_URET_ACIK !== "1") {
+    /* AI ile soru üretimi VARSAYILAN KAPALI: ne öğrenci ne yönetim ekranı ücretli üretim başlatabilir; arayüzde düğme de yoktur.
+       Yalnız sunucu ortamında AKE_SORU_URET_ACIK=1 ayarlanırsa (Fabrika/içe aktarma denemeleri) uç çalışır. Bekleyenleri inceleme (soru-karar, sorular) açık kalır. */
+    return fail(410, "uretim_kapali", "AI ile soru üretimi kapatıldı. Hazır sorular kontrollü içe aktarma ile eklenir.");
   }
   if (ad === "soru-uret" && m === "POST") {
     if (!env.ANTHROPIC_API_KEY) return fail(500, "yapilandirma");

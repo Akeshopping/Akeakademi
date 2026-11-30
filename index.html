@@ -7479,8 +7479,6 @@ var KONU_ESLE = (function () {
   GENS.forEach(g => { g.t = KONU_ESLE((g.subs || [])[0], g.t); });
 })();
 
-/* Kalıpların ürettiği farklı soru sayısı: her kalıptan 20.000 örnek alınarak ölçülen alt sınır, aşağı yuvarlanmış */
-const QSTATS = { distinct: 280000 };
 /* ===== Şekil ve grafik çizimi (SVG) — renkler tema değişkenlerinden gelir ===== */
 const FX = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fv = { sub: (a, b) => [a[0] - b[0], a[1] - b[1]], add: (a, b) => [a[0] + b[0], a[1] + b[1]], mul: (a, k) => [a[0] * k, a[1] * k], len: a => Math.hypot(a[0], a[1]) || 1 };
@@ -8234,7 +8232,7 @@ const NAVG = [
 ];
 /* alt sayfalar hangi ana menüye ait */
 const NAVACT = { koc: "gelisim", banka: "studyo", paragraf: "studyo", osym: "studyo", uret: "studyo", kartlar: "yanlislar", kisa: "yanlislar", sonuc: "deneme", canli: "deneme" };
-const SORU_TABS = [["studyo", "Konular"], ["banka", "Soru ara"], ["osym", "ÖSYM tarzı"], ["paragraf", "Paragraf"], ["uret", "AI ile üret"]];
+const SORU_TABS = [["studyo", "Konular"], ["banka", "Soru ara"], ["osym", "ÖSYM tarzı"], ["paragraf", "Paragraf"], ["uret", "Konu özeti"]];
 const TEKRAR_TABS = [["yanlislar", "Yanlışlarım"], ["kartlar", "Kartlar"], ["kisa", "Kısa dersler"]];
 const subTabs = (tabs, cur) => `<nav class="subtabs" aria-label="Bölüm">${tabs.map(([k, l]) => `<a href="#${k}" class="${k === cur ? "on" : ""}"${k === cur ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>`;
 function navHTML(r) {
@@ -8430,7 +8428,7 @@ function vBank() {
   const B = UI.bank, tops = B.s ? topicsOf(B.s).filter(t => t.n) : [], list = bankFiltered();
   const ai = S.aiQs.length;
   return `<div class="view">
-  <div class="vhead"><span class="eyebrow">Açıklamalı sorular</span><h1>Soru bankası</h1><p>${BANK.length} özgün, çözümü yazılmış soru${ai ? ` ve senin ürettiğin ${ai} AI sorusu` : ""}. Denemelerde ve Çalışma stüdyosunda bunlara ek olarak her seferinde yeni sayılarla üretilen sorular da gelir; gördüğün soru tekrar karşına çıkmaz.</p></div>
+  <div class="vhead"><span class="eyebrow">Açıklamalı sorular</span><h1>Soru bankası</h1><p>${BANK.length} özgün, çözümü yazılmış soru${ai ? ` ve senin ürettiğin ${ai} AI sorusu` : ""}. Denemelerde ve Çalışma stüdyosunda bunlara ek olarak kodla türetilen kalıp soruları da gelebilir. Bir konuda hazır soru azsa aynı soru tekrar karşına çıkabilir.</p></div>
   ${subTabs(SORU_TABS, "banka")}
   <div class="card stack">
     <div class="fields">
@@ -8468,7 +8466,7 @@ function vStudio() {
   const dersBtn = `<div class="sc3-ders" role="group" aria-label="Ders">${dersler.map(k => { const on = k === s, bi = dersBilgi(k); return `<button type="button" id="sc3-s-${k}" data-a="stDers" data-s="${k}" data-g="${dg(k)}" class="sc3-d${on ? " on" : ""}" aria-pressed="${on}"><span class="sc3-d-t">${esc(SUBJ[k].n.replace(/^AYT /, ""))}</span><span class="sc3-d-s">${bi.konu} konu</span>${on ? SC_CHECK : ""}</button>`; }).join("")}</div>`;
   const konuSatir = (val, ad, alt, isi) => { const on = (val === t); return `<button type="button" id="sc3-t-${val ? "x" + tops.findIndex(x => x.t === val) : "tum"}" data-a="stT" data-t="${esc(val)}" class="sc3-k${on ? " on" : ""}" aria-pressed="${on}"><span class="heat ${isi}" aria-hidden="true"></span><span class="sc3-k-b"><span class="sc3-k-t">${esc(ad)}</span><span class="sc3-k-s">${alt}</span></span>${on ? SC_CHECK : ""}</button>`; };
   const konu = !s ? "" : !tops.length ? `<div class="empty">Bu ders için henüz konu bulunamadı. Başka bir ders seç.</div>`
-    : `<div class="sc3-kl" role="group" aria-label="Konu">${konuSatir("", "Tüm konular", `${tops.length} konudan karışık${ders.n ? ` · bu derste ${ders.n} soru çözdün, %${ders.acc} doğru` : ""}`, isiSinif(ders.acc))}${tops.map(x => { const k = konuOzet(s, x.t); return konuSatir(x.t, x.t, `${x.g ? "Sınırsız soru" : x.n + " soru"}${k.n ? ` · ${k.n} çözdün, %${k.acc} doğru` : " · henüz çözmedin"}`, isiSinif(k.acc)); }).join("")}</div><div class="hm-leg sc3-leg">${heatLegend()}</div>`;
+    : `<div class="sc3-kl" role="group" aria-label="Konu">${konuSatir("", "Tüm konular", `${tops.length} konudan karışık${ders.n ? ` · bu derste ${ders.n} soru çözdün, %${ders.acc} doğru` : ""}`, isiSinif(ders.acc))}${tops.map(x => { const k = konuOzet(s, x.t); return konuSatir(x.t, x.t, `${x.g ? "Kalıp sorular" : x.n + " soru"}${k.n ? ` · ${k.n} çözdün, %${k.acc} doğru` : " · henüz çözmedin"}`, isiSinif(k.acc)); }).join("")}</div><div class="hm-leg sc3-leg">${heatLegend()}</div>`;
   const zorluk = `<div class="sc3-opt" role="group" aria-label="Zorluk seviyesi">${SC_DIFF.map(([k, l]) => `<button type="button" id="sc3-d-${k}" data-a="stD" data-d="${k}" class="sc3-o${o.d === k ? " on" : ""}" aria-pressed="${o.d === k}">${l}</button>`).join("")}</div>`;
   const adet = `<div class="sc3-opt sc3-opt5" role="group" aria-label="Soru sayısı">${[10, 20, 30, 70, 80].map(n => `<button type="button" id="sc3-n-${n}" data-a="stN" data-n="${n}" class="sc3-o${o.n === n ? " on" : ""}" aria-pressed="${o.n === n}">${n}</button>`).join("")}</div>`;
   const zl = SC_DIFF.find(x => x[0] === o.d)[1];
@@ -8492,20 +8490,8 @@ function vStudio() {
     <div class="sc3-yap" role="region" aria-label="Teste başla"><span class="sc3-yap-o" aria-live="polite">${s ? esc(e + " · " + dn + (t ? " · " + t : "") + " · " + o.n + " soru") : "Önce bir ders seç"}</span><button type="button" class="btn pri" data-a="stBasla"${s ? "" : " disabled"}>Teste başla</button></div>
   </div>`;
 }
-function uretKartlari(s, gs, G2) {
-  return `  <div class="card stack"><div class="card-h" style="margin:0"><h2>AI ile soru üret</h2><span class="pill form">çift kontrol</span></div>
-    <p class="small muted">${IN_CLAUDE ? "Claude" : "AI"} istediğin konuda özgün sorular yazar, ardından her soruyu cevabını görmeden yeniden çözer. İki çözüm uyuşmazsa soru atılır; geçen sorular soru bankana eklenir.</p>
-    ${aiOn() ? `<div class="fields">
-      <label class="f">Ders<select class="in" data-c="genF" data-k="s">${subjOpts(gs)}</select></label>
-      <label class="f">Konu<input class="in" data-c="genF" data-k="t" list="genTopics" placeholder="Örn. Türev, Paragrafta çıkarım" value="${esc(G2.t)}"><datalist id="genTopics">${topicsOf(gs).map(t => `<option value="${esc(t.t)}">`).join("")}</datalist></label>
-      <label class="f">Seviye<select class="in" data-c="genF" data-k="d">${[1, 2, 3].map(d => `<option value="${d}"${G2.d === d ? " selected" : ""}>${DIFF[d]}</option>`).join("")}</select></label>
-      <label class="f">Adet<select class="in" data-c="genF" data-k="n">${[1, 2, 3, 4, 5].map(n => `<option${G2.n === n ? " selected" : ""}>${n}</option>`).join("")}</select></label></div>
-      <div class="row"><button class="btn pri" data-a="genRun" ${G2.busy ? "disabled" : ""}>${G2.busy ? "Çalışıyor…" : "Üret ve kontrol et"}</button>${G2.busy ? `<span class="thinking"><i></i><i></i><i></i> ${esc(G2.stage)}</span>` : ""}</div>
-      ${G2.err ? `<p class="small" style="color:var(--bad)">${esc(G2.err)}</p>` : ""}
-      ${G2.res ? `<div class="banner"><div class="grow">${G2.res.kept ? `<b>${G2.res.kept}/${G2.res.total} soru kontrolü geçti</b> ve soru bankana eklendi.` : `<b>Hiçbir soru kontrolü geçemedi.</b> Konuyu daha net yazıp tekrar dene.`}</div>${G2.res.kept ? `<button class="btn sm pri" data-a="genSolve">Şimdi çöz</button>` : ""}</div>` : ""}`
-      : premNote("Bu özellik Claude ile çalışır. Sayfayı Claude hesabınla açıp izin verdiğinde kullanılabilir.", "AI ile soru üretme", "note")}
-  </div>
-  <div class="card stack"><div class="card-h" style="margin:0"><h2>Konu özeti</h2></div>
+function uretKartlari(s) {
+  return `  <div class="card stack"><div class="card-h" style="margin:0"><h2>Konu özeti</h2></div>
     ${aiOn() ? `<form class="row" data-s="summary"><select class="in" name="s" style="max-width:200px">${subjOpts(s)}</select><input class="in" name="t" placeholder="Konu, örn. Logaritma" required style="flex:1;min-width:160px"><button class="btn">Özetle</button></form>${aiBox("sum")}`
       : premNote("Konu özetleri AI ile hazırlanır.", "AI konu özetleri", "note")}
   </div>
@@ -8522,7 +8508,7 @@ function vPara() {
   <div class="tiles">${tile(n, "paragraf sorusu")}${tile("%" + pct(S.para.c, n), "doğruluk")}${tile(avg ? avg + " sn" : "–", "ortalama süre")}${tile(P.length + PARA_N, "paragraf")}</div>
   <div class="card stack"><div class="card-h" style="margin:0"><h2>Antrenman</h2><button class="btn pri" data-a="paraStart">Paragraf antrenmanını başlat</button></div>
     <div class="list">${P.map(q => { const a = S.ans[q.id]; return `<div class="li"><div class="grow"><div class="t">${esc(q.p.slice(0, 110))}…</div><div class="s">${esc(q.t)}</div></div>${a ? `<span class="pill ${a[4] === 1 ? "ok" : "bad"}">${a[4] === 1 ? "Doğru" : "Yanlış"}</span>` : ""}<button class="btn sm" data-a="paraOne" data-id="${q.id}">Çöz</button></div>`; }).join("")}</div>
-    <p class="small muted">Antrenman, aşağıdaki özgün sorulara ek olarak ${PARA_N} paragraftan ana düşünce, başlık, çıkarım ve akışı bozan cümle soruları üretir.${aiOn() ? " Daha fazlası için Çalışma stüdyosunda AI ile yeni paragraf sorusu üretebilirsin." : ""}</p>
+    <p class="small muted">Antrenman, aşağıdaki özgün sorulara ek olarak ${PARA_N} paragraftan ana düşünce, başlık, çıkarım ve akışı bozan cümle soruları üretir.</p>
   </div></div>`;
 }
 
@@ -8681,7 +8667,7 @@ function vSettings() {
     ${UI.installEvt ? `<button class="btn pri" style="align-self:flex-start" data-a="installApp">Uygulamayı yükle</button>` : ""}
     ${IN_CLAUDE ? `<p class="small muted">Telefonunda Claude uygulaması varsa sayfayı Claude uygulamasının içinden de açabilirsin; AI öğretmen ve hesaba kayıt orada da çalışır.</p>` : ""}</div>
   <div class="card stack"><h2>Sorular hakkında</h2>
-    <p class="small muted">${BANK.length} özgün soru AKE Akademi için yazıldı; her sorunun adım adım çözümü vardır ve sorular otomatik tutarlılık kontrolünden geçer (5 farklı şık, geçerli cevap, çözüm metni). Soru sayısı kalite ölçüsü değildir; hatalı gördüğün soruyu bildirmen kaliteyi artırır. ${GENS.length} soru kalıbı, her seferinde farklı sayılar ve bilgilerle kuramsal olarak en az ${nfx(QSTATS.distinct)} farklı soru üretebilir; sayısal cevaplar kodla hesaplanır, sözel kalıplar kontrol edilmiş bilgi tablolarından üretilir. Daha önce gördüğün kalıp sorusu sana tekrar sorulmaz. AI ile ürettiğin sorular iki ayrı çözümle kontrol edilir. Hatalı bulduğun bir soruyu, soru ekranındaki <b>Bildir</b> düğmesiyle iletebilirsin; bildirdiğin soru denemelerinde bir daha karşına çıkmaz.</p>
+    <p class="small muted">${BANK.length} özgün soru AKE Akademi için yazıldı; her sorunun adım adım çözümü vardır ve sorular otomatik tutarlılık kontrolünden geçer (5 farklı şık, geçerli cevap, çözüm metni). Soru sayısı kalite ölçüsü değildir; hatalı gördüğün soruyu bildirmen kaliteyi artırır. Bunlara ek olarak ${GENS.length} soru kalıbı sayıları ve bilgileri değiştirerek kodla soru türetir; bu sorular bankadaki özgün sorular kadar çeşitli değildir ve bir konuda farklı soru sayısı sınırlıdır. Sayısal cevaplar kodla hesaplanır. Hatalı bulduğun bir soruyu, soru ekranındaki <b>Bildir</b> düğmesiyle iletebilirsin; bildirdiğin soru denemelerinde bir daha karşına çıkmaz.</p>
     <p class="small muted">Deneme bölümleri ÖSYM'nin 2026 YKS oturum yapısına göre hazırlandı. Ders içi dağılımlar (örneğin matematik–geometri) yaklaşıktır ve resmî bir sabit dağılım değildir.</p></div>
   </div>`;
 }
@@ -8735,7 +8721,7 @@ function startRun(cfg) {
 /* Ücretsiz pakette soru/deneme başlatmadan önce hak ayrılır. Giriş yalnızca bu işlemde istenir; gezmek, okumak serbesttir. */
 const KOTA_GIT = `<a class="btn pri" href="#premium" data-a="modalClose">Paketlere bak</a>`;
 function kotaLimitModal(exam) {
-  openModal(exam ? "Bu ayki ücretsiz denemen bitti" : "Bugünkü ücretsiz sorun bitti", `<p>${exam ? "Ücretsiz pakette ayda 1 deneme çözebilirsin." : "Ücretsiz pakette günde 20 soru çözebilirsin. Yarın yenilenir."} Sınırsız soru ve deneme için paketlere bakabilirsin.</p><div class="row">${KOTA_GIT}</div>`, [{ l: "Tamam", a: "modalClose" }]);
+  openModal(exam ? "Bu ayki ücretsiz denemen bitti" : "Bugünkü ücretsiz sorun bitti", `<p>${exam ? "Ücretsiz pakette ayda 1 deneme çözebilirsin." : "Ücretsiz pakette günde 20 soru çözebilirsin. Yarın yenilenir."} Günlük soru ve aylık deneme sınırı olmayan paketlere bakabilirsin.</p><div class="row">${KOTA_GIT}</div>`, [{ l: "Tamam", a: "modalClose" }]);
 }
 function kotaGirisModal() {
   openModal("Devam etmek için ücretsiz giriş yap", `<p>Ücretsiz hakların hesabına bağlıdır; böylece hakların her cihazda aynı kalır ve ilerlemen kaybolmaz. Giriş ücretsiz, e-posta ya da Google ile bir dakikada olur.</p><div class="row"><a class="btn pri" href="#hesap" data-a="modalClose">Giriş yap</a></div>`, [{ l: "Vazgeç", a: "modalClose" }]);
@@ -9659,12 +9645,8 @@ function benzerYerlestir(add) {
   toast(`${k} benzer soru sıraya eklendi.`);
   moveTo(at);
 }
-function benzerYok(q, yer) {
-  if (!aiOn()) { toast("Bu konuda başka hazır soru yok."); return; }
-  UI.benzerQ = { q: snap(q), yer };
-  openModal("AI ile benzer soru üretilsin mi?", `<p>"${esc(q.t)}" konusunda hazır benzer soru yok. AI bu sorunun mantığında 3 yeni soru yazsın, cevaplarını ikinci kez kontrol etsin.</p>${IN_CLAUDE ? "" : `<p class="small muted">Bu işlem 2 AI mesaj hakkı kullanır.</p>`}`,
-    [{ l: "Vazgeç", a: "modalClose" }, { l: "Üret", a: "benzerAIGo", k: "pri" }]);
-}
+/* Benzer hazır soru yoksa AI ile üretilmez: öğrenciye dürüstçe söylenir. */
+function benzerYok(q, yer) { toast("Bu konuda başka hazır soru yok."); }
 function benzerEkle() {
   const R = RUN; if (!R) return;
   const q = R.qs[R.cur], add = benzerSorular(q, 3).map(snap);
@@ -9676,51 +9658,6 @@ function benzerBaslat(q) {
   const qs = benzerSorular(q, 5);
   if (!qs.length) { benzerYok(q, "mist"); return; }
   startRun({ kind: "benzer", title: "Benzer sorular · " + q.t, mode: "study", qs });
-}
-async function benzerAI() {
-  const B = UI.benzerQ; UI.modal = null; if (!B || UI.benzerBusy) { render(); return; }
-  const q = B.q, s = q.s, en = s === "ingilizce", sj = SUBJ[s] || { n: s, e: "" };
-  UI.benzerBusy = true; render(); toast("AI benzer soruları hazırlıyor…");
-  try {
-    const prompt = `YKS ${sj.e} ${sj.n} dersi, "${q.t}" konusu. Aşağıdaki örnek soruyla aynı bilgiyi ya da beceriyi ölçen, aynı zorlukta 3 yeni ve özgün çoktan seçmeli soru yaz. Örneği kopyalama; sayıları, durumu ya da bağlamı değiştir.
-
-Örnek soru:
-${q.p ? plainQ(q.p) + "\n" : ""}${plainQ(q.q)}
-${q.o.map((x, j) => LET[j] + ") " + plainQ(x)).join("\n")}
-Doğru cevap: ${LET[q.a]}
-Çözüm: ${plainQ(q.x)}
-
-Kurallar:
-- Her soruda tam 5 seçenek ve yalnızca bir doğru cevap olsun; seçenekler birbirinden farklı olsun.
-- Sayısal sorularda sonucu iki kez hesapla.
-- ${en ? "Soru ve seçenekler İngilizce, açıklama Türkçe olsun." : "Soru, seçenekler ve açıklama Türkçe olsun."}
-- Paragraf sorusu yazıyorsan parçayı "p" alanına, soru kökünü "q" alanına koy; değilse "p" boş kalsın.
-- Matematik ifadelerini düz metinle yaz: x^2, √x, a/b.
-- Açıklama 2-4 cümle olsun ve çözümü göstersin.
-Yalnızca JSON dizisi döndür. Biçim örneği:
-[{"p":"","q":"Soru metni","o":["seçenek","seçenek","seçenek","seçenek","seçenek"],"a":2,"x":"Açıklama"}]
-"a", doğru seçeneğin 0-4 arası sırasıdır.`;
-    let arr = await AI.fn.json(prompt, { cache: false });
-    if (!Array.isArray(arr)) arr = [];
-    arr = arr.map(o => o && Object.assign({}, o, { a: Number(o.a) })).filter(o => o && typeof o.q === "string" && o.q.trim() && Array.isArray(o.o) && o.o.length === 5 && o.o.every(x => typeof x === "string" && x.trim()) && new Set(o.o.map(x => x.trim())).size === 5 && Number.isInteger(o.a) && o.a >= 0 && o.a <= 4).slice(0, 3);
-    if (!arr.length) throw { code: "invalid_json" };
-    const vp = `Aşağıdaki çoktan seçmeli soruları bağımsız olarak, dikkatle çöz. Her soru için doğru seçeneğin 0-4 arası sırasını ver (A=0 … E=4). Bir soruda birden fazla doğru seçenek varsa, hiç doğru seçenek yoksa ya da soru hatalıysa -1 yaz.
-
-${arr.map((o, i) => `Soru ${i + 1}:\n${o.p && o.p.trim() ? o.p.trim() + "\n" : ""}${o.q}\n${o.o.map((x, j) => LET[j] + ") " + x).join("\n")}`).join("\n\n")}
-
-Yalnızca ${arr.length} sayıdan oluşan bir JSON dizisi döndür. Örnek: [2,0,-1]`;
-    const ver = await AI.fn.json(vp, { cache: false });
-    const kept = arr.filter((o, i) => Array.isArray(ver) && Number(ver[i]) === o.a).map(o => {
-      const nq = { id: "ai-" + uid(), s, t: q.t, d: q.d || 2, q: o.q.trim(), o: o.o.map(x => x.trim()), a: o.a, x: String(o.x || "").trim() || "Açıklama eklenmedi.", src: "ai" };
-      if (typeof o.p === "string" && o.p.trim()) nq.p = o.p.trim();
-      return nq;
-    });
-    if (!kept.length) throw { code: "empty_completion" };
-    kept.forEach(x => S.aiQs.push(x)); touch("ai");
-    UI.benzerBusy = false; UI.benzerQ = null;
-    if (B.yer === "run" && RUN) benzerYerlestir(kept.map(snap));
-    else startRun({ kind: "benzer", title: "Benzer sorular · " + q.t, mode: "study", qs: kept });
-  } catch (e) { UI.benzerBusy = false; render(); toast(aiErr(e) || "Benzer soru üretilemedi. Tekrar dene."); }
 }
 
 /* ---------- 2 · Yanlış defteri: aralıklı tekrar (1, 3, 7 gün) ---------- */
@@ -9757,7 +9694,6 @@ const OZ_ACT = {
   sesChat(d) { const m = UI.chat[+d.n]; if (m) sesOku(m.content, "chat:" + d.n); },
   sesAI(d) { const st = UI.ai[d.k]; if (st && st.text) sesOku(st.text, "ai:" + d.k); },
   benzerEkle() { if (!UI.benzerBusy) benzerEkle(); },
-  benzerAIGo() { benzerAI(); },
   benzerMist(d) { const m = S.mistakes[d.id]; if (m) benzerBaslat(m.q); },
   mistDue() { const l = tekrarBekleyen().filter(([, m]) => !UI.mist.s || m.q.s === UI.mist.s).sort((a, b) => b[1].ts - a[1].ts).slice(0, 30); if (!l.length) { toast("Bugün tekrar zamanı gelen yanlış yok."); return; } startRun({ kind: "mistakes", title: "Bugünün yanlış tekrarı", mode: "study", qs: l.map(([, m]) => m.q) }); }
 };
@@ -9961,13 +9897,13 @@ function vKisa() {
   </div>`;
 }
 
-/* ===== AI ile soru üret (Soru çöz bölümünün sekmesi) ===== */
+/* ===== Konu özeti (Soru çöz bölümünün sekmesi). Öğrenci başına AI soru üretimi kaldırıldı. ===== */
 function vUret() {
-  const s = UI.studio.s || alanDersleri()[0] || "mat", G2 = UI.gen, gs = G2.s || s;
+  const s = UI.studio.s || alanDersleri()[0] || "mat";
   return `<div class="view">
-  <div class="vhead"><h1>AI ile soru üret</h1><p>İstediğin konuda yeni sorular ya da konu özeti iste. Üretilen sorular cevabı görülmeden ikinci kez çözülür; tutmayan soru atılır.</p></div>
+  <div class="vhead"><h1>Konu özeti</h1><p>İstediğin konunun kısa özetini iste. Soru bankasındaki sorular bu sayfadan üretilmez; hazır, kontrol edilmiş sorular Konular ve Soru ara bölümlerindedir.</p></div>
   ${subTabs(SORU_TABS, "uret")}
-  ${uretKartlari(s, gs, G2)}
+  ${uretKartlari(s)}
   </div>`;
 }
 
@@ -10213,8 +10149,8 @@ function maliyetKarti() {
   const asim = M.butceUsd && M.ayUsd >= M.butceUsd * 0.8;
   return `<div class="card stack"><h2>Yapay zekâ gideri</h2>
     <div class="tiles">${tile(d(M.bugunUsd), "bugün")}${tile(d(M.ayUsd), "bu ay")}${tile(M.ayCagri || 0, "bu ay AI çağrısı")}</div>
-    <p class="small muted">Bu ay ${t(M.ayUsd)} (kur ${tl} TL varsayıldı). Sohbet, çözüm ve soru üretimi dahil; gerçek token kullanımından hesaplanır, Anthropic panelindeki rakamla küçük farklar olabilir.</p>
-    <p class="small muted">AI ile soru üretme: bugün ${M.soruUretBugun || 0}/${M.soruUretLimit} (günlük sınır).${M.butceUsd ? ` Aylık bütçe: ${d(M.butceUsd)}.` : ""}</p>
+    <p class="small muted">Bu ay ${t(M.ayUsd)} (kur ${tl} TL varsayıldı). Sohbet ve çözüm dahil; gerçek token kullanımından hesaplanır, Anthropic panelindeki rakamla küçük farklar olabilir.</p>
+    <p class="small muted">AI ile soru üretimi kapalıdır; bu kalemde yeni gider oluşmaz.${M.butceUsd ? ` Aylık bütçe: ${d(M.butceUsd)}.` : ""}</p>
     ${asim ? `<p class="note">Aylık bütçenin %80'ine ulaşıldı.</p>` : ""}</div>`;
 }
 const YON_TABS = [["ozet", "Genel Bakış"], ["ogrenci", "Öğrenciler"], ["uye", "Üyelikler"], ["siparis", "Siparişler"], ["kod", "Erişim Kodları"], ["analitik", "Analitik"], ["veli", "Veli Raporları"]];
@@ -10368,7 +10304,7 @@ async function fabrikaYukle() {
 }
 fabrikaYukle();
 
-/* ===== Yönetim: AI ile soru üretimi ve onay ===== */
+/* ===== Yönetim: soru havuzu ve onay (üretim kapalı) ===== */
 const SORU = { veri: null, busy: {}, err: "", s: "" };
 async function soruYukle() {
   try { const r = await fetch("/api/yonetim/sorular", { credentials: "same-origin" }); const j = await r.json().catch(() => ({})); if (r.ok) SORU.veri = j; else SORU.err = j.message || "Sorular alınamadı."; } catch (e) { SORU.err = "Bağlantı kurulamadı."; }
@@ -10387,13 +10323,13 @@ function soruKart(q) {
     <div class="row"><button class="btn sm pri" data-a="soruOnay" data-id="${esc(q.id)}">Onayla</button><button class="btn sm ghost" data-a="soruRed" data-id="${esc(q.id)}">Reddet</button></div></div>`;
 }
 function soruBolumu() {
-  if (!SORU.veri && !SORU.err) { setTimeout(soruYukle, 0); return `<div class="card"><h2>Soru üretimi</h2><div class="empty">Yükleniyor…</div></div>`; }
+  if (!SORU.veri && !SORU.err) { setTimeout(soruYukle, 0); return `<div class="card"><h2>Soru havuzu</h2><div class="empty">Yükleniyor…</div></div>`; }
   const V = SORU.veri || { bekleyen: [], sayi: {} }, eks = eksikKonular();
-  return `<div class="card stack"><div class="card-h" style="margin:0"><h2>Soru üretimi</h2><span class="small muted">${V.sayi.onayli || 0} AI sorusu eklendi</span></div>
-    <p class="small muted">Hazır sorusu az olan konular aşağıda. "5 soru üret"e basınca AI soruları yazar; bozuk biçimli olanlar otomatik atılır, kalanlar onay beklemeden birkaç dakika içinde tüm öğrencilere gider. Bu düğme yalnızca yönetici hesabında görünür; günlük en fazla 20 üretim yapılır.</p>
+  return `<div class="card stack"><div class="card-h" style="margin:0"><h2>Soru havuzu</h2><span class="small muted">${V.sayi.onayli || 0} onaylı soru</span></div>
+    <p class="small muted">AI ile soru üretimi kapatıldı: yönetim ekranından ve öğrenci ekranından üretim başlatılamaz. Hazırlanmış sorular denetimden geçirilip kontrollü içe aktarma ile eklenir. Aşağıda hazır sorusu az olan konular salt okunur gösterilir.</p>
     ${SORU.err ? `<p class="small" style="color:var(--bad)">${esc(SORU.err)}</p>` : ""}
     <select class="in" data-c="soruDers" style="max-width:240px"><option value="">Tüm dersler</option>${Object.keys(SUBJ).map(k => `<option value="${k}"${SORU.s === k ? " selected" : ""}>${esc(SUBJ[k].n)}</option>`).join("")}</select>
-    <div class="list">${eks.length ? eks.map(x => { const k = x.s + "|" + x.t, b = SORU.busy[k]; return `<div class="li"><div class="grow"><div class="t">${esc(x.t)}</div><div class="s">${esc(SUBJ[x.s].n)} · ${x.n} hazır soru</div></div><button class="btn sm" data-a="soruUret" data-s="${x.s}" data-t="${esc(x.t)}"${b ? " disabled" : ""}>${b ? "Üretiliyor…" : "5 soru üret"}</button></div>`; }).join("") : `<div class="empty">Bu derste sorusu az olan konu kalmadı.</div>`}</div></div>`;
+    <div class="list">${eks.length ? eks.map(x => `<div class="li"><div class="grow"><div class="t">${esc(x.t)}</div><div class="s">${esc(SUBJ[x.s].n)} · ${x.n} hazır soru</div></div></div>`).join("") : `<div class="empty">Bu derste sorusu az olan konu kalmadı.</div>`}</div></div>`;
 }
 async function soruKarar(ids, karar) {
   const r = await fetch("/api/yonetim/soru-karar", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: ids, karar }) }).catch(() => null);
@@ -10403,16 +10339,6 @@ async function soruKarar(ids, karar) {
   if (karar === "onay") setTimeout(ekSorularYukle, 1500);
 }
 Object.assign(OZ_ACT, {
-  async soruUret(d) {
-    const k = d.s + "|" + d.t; if (SORU.busy[k]) return; SORU.busy[k] = true; SORU.err = ""; render();
-    const ornek = allQ().filter(q => q.s === d.s && q.t === d.t).slice(0, 2).map(q => (q.p ? q.p.slice(0, 200) + " " : "") + q.q + " | " + q.o.join(" / "));
-    try {
-      const r = await fetch("/api/yonetim/soru-uret", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ s: d.s, t: d.t, sn: SUBJ[d.s].n, e: SUBJ[d.s].e, d: 2, n: 5, ornek }) });
-      const j = await r.json().catch(() => ({}));
-      if (r.ok) { toast(`${j.gecen} soru üretildi ve siteye eklendi.`); setTimeout(ekSorularYukle, 1500); } else SORU.err = j.message || "Soru üretilemedi.";
-    } catch (e) { SORU.err = "Bağlantı kurulamadı."; }
-    delete SORU.busy[k]; await soruYukle();
-  },
   soruOnay(d) { soruKarar([d.id], "onay"); },
   soruRed(d) { soruKarar([d.id], "red"); },
   soruHepsi() { const ids = ((SORU.veri && SORU.veri.bekleyen) || []).slice(0, 30).map(q => q.id); if (ids.length) soruKarar(ids, "onay"); }
@@ -11101,7 +11027,7 @@ function vHakkimizda() {
       <div class="card sunk"><b class="num" style="font-size:28px">${fmtN(konu.size)}</b><div class="small muted">konu başlığı</div></div></div>
     <ul class="small" style="margin:0;padding-left:18px;line-height:1.7"><li>Her soru, ÖSYM'nin güncel sınav yapısına ve mevcut lise müfredatına göre yazılır; her birinin açıklamalı çözümü vardır.</li>
       <li>Sayısal soruların cevapları kodla bağımsız olarak yeniden hesaplanır; uyuşmayan soru siteye alınmaz.</li>
-      <li>Yapay zekâyla üretilen sorular otomatik biçim kontrolünden geçer (5 farklı şık, tek doğru cevap, çözüm metni); bu sorular öğretmen kontrolünden geçmemiş olabilir, hata görürsen Bildir düğmesiyle haber ver.</li>
+      <li>Bankada geçmişte yapay zekâ yardımıyla hazırlanmış sorular bulunabilir; bunlar otomatik biçim kontrolünden geçer (5 farklı şık, tek doğru cevap, çözüm metni) ama öğretmen kontrolünden geçmemiş olabilir. Hata görürsen Bildir düğmesiyle haber ver.</li>
       <li>Bazı konularda henüz az soru var ve bunları her hafta çoğaltıyoruz. Yanlış ya da hatalı bir soru görürsen soru ekranındaki <b>Bildir</b> düğmesi doğrudan bize ulaşır.</li></ul></div>
   <div class="card stack"><h2>Verilerin</h2><p class="small muted">Hesabın yokken çalışma verilerin (çözdüğün sorular, netlerin, yanlış defterin) yalnızca bu cihazın tarayıcısında durur; tarayıcı verisini silersen ya da telefonu değiştirirsen kaybolur. Hesap açarsan her cihazda seninle olur. Ayrıntılar için <a href="#kvkk">KVKK Aydınlatma Metni</a>.</p></div>
   <div class="card stack"><h2>İletişim</h2>
@@ -11404,10 +11330,10 @@ const HRK = (() => {
 /* ===== Sık sorulan sorular ve geri bildirim formu ===== */
 var SSS = [
   ["AKE Akademi nedir?", "YKS'ye hazırlanan öğrenciler için soru bankası, TYT-AYT denemeleri, her pazar canlı Türkiye denemesi, kişisel AI öğretmen, yanlış defteri ve çalışma planını tek yerde toplayan bağımsız bir çalışma sitesidir."],
-  ["Ücretsiz mi?", "Evet, ücretsiz başlarsın: ücretsiz pakette günde 20 soru ve ayda 1 deneme çözebilir, canlı denemelere katılabilir, yanlış defterini, tekrar kartlarını ve çalışma planını kullanabilirsin. Sınırsız soru ve deneme, AI öğretmen ve gelişmiş çözümler ücretli paketlerde (Atılım ve Premium) bulunur. Güncel fiyatlar <a href=\"#premium\">Paketler</a> sayfasındadır."],
+  ["Ücretsiz mi?", "Evet, ücretsiz başlarsın: ücretsiz pakette günde 20 soru ve ayda 1 deneme çözebilir, canlı denemelere katılabilir, yanlış defterini, tekrar kartlarını ve çalışma planını kullanabilirsin. Günlük soru ve aylık deneme sınırının kalkması, AI öğretmen ve gelişmiş çözümler ücretli paketlerde (Atılım ve Premium) bulunur. Güncel fiyatlar <a href=\"#premium\">Paketler</a> sayfasındadır."],
   ["Hesap açmam şart mı?", "Siteyi gezmek, konulara ve paketlere bakmak için hayır. Soru ya da deneme çözmek için ücretsiz giriş yapman gerekir, çünkü ücretsiz haklar (günde 20 soru, ayda 1 deneme) hesabına bağlıdır. Giriş e-postayla ya da Google ile bir dakikada olur; ilerlemen de cihazlar arasında (telefon, tablet, bilgisayar) eşitlenir."],
   ["İlerlemem silinir mi?", "Tarayıcı verilerini temizlersen hesapsız kullanımdaki kayıtlar silinir. Bunu önlemek için hesap aç ya da <a href=\"#ayarlar\">Hedefler ve ayarlar</a> bölümünden düzenli yedek al."],
-  ["Sorular nereden geliyor?", "Soru bankasındaki sorular bu site için özgün hazırlanır ve cevapları kontrol edilir. Yapay zekâ ile üretilen sorular da bankaya eklenebilir; hatalı bulduğun her soruyu aşağıdaki formdan bildirebilirsin. Gerçek ÖSYM soruları kullanılmaz, kullanıma uygun olmayan telif içerikleri alınmaz."],
+  ["Sorular nereden geliyor?", "Soru bankasındaki sorular bu site için özgün hazırlanır ve cevapları kontrol edilir. Geçmişte yapay zekâ yardımıyla hazırlanan sorular otomatik biçim kontrolünden geçer ama öğretmen kontrolünden geçmemiş olabilir; hatalı bulduğun her soruyu aşağıdaki formdan bildirebilirsin. Gerçek ÖSYM soruları kullanılmaz, kullanıma uygun olmayan telif içerikleri alınmaz."],
   ["Bir soruda hata gördüm, ne yapmalıyım?", "Aşağıdaki formdan \"Soru hatası\" seçip soruyu ve ne düşündüğünü yaz. Her bildirimi okuyoruz ve doğrulanan hataları hemen düzeltiyoruz."],
   ["AI öğretmen yanılabilir mi?", "Evet. AI öğretmen güçlü bir yardımcıdır ama her yapay zekâ gibi hata yapabilir. Özellikle hesaplamalı çözümleri kendin kontrol et; emin değilsen soruyu bir öğretmene danış."],
   ["Canlı deneme nasıl işliyor?", "Her pazar 20:00'de (Türkiye saati) herkes aynı denemeyi aynı anda çözer. Sınav bitince net ve Türkiye geneli sıralaman çıkar. Katılmak için hesap gerekir, sıralamada yalnızca seçtiğin görünen ad yer alır."],
@@ -11461,7 +11387,7 @@ function gsYeni() { GS_CUR = null; GS_A = null; render(); }
 function kartGunSorusu() {
   const q = gsSoru(); if (!q) return "";
   const bitti = GS_A != null, si = streakInfo(), kilit = !bitti && ucretsizMi() && ucretsizHak().kalanSoru < 1;
-  if (kilit) return `<section class="card stack"><div class="card-h" style="margin:0"><h2>Günün sorusu</h2></div><p style="margin:0">Bugünkü ücretsiz soru hakkın doldu. Yarın yenilenir. Sınırsız soru için paketlere bakabilirsin.</p><div class="row"><a class="btn pri" href="#premium">Paketlere bak</a></div></section>`;
+  if (kilit) return `<section class="card stack"><div class="card-h" style="margin:0"><h2>Günün sorusu</h2></div><p style="margin:0">Bugünkü ücretsiz soru hakkın doldu. Yarın yenilenir. Günlük sınırı olmayan paketlere bakabilirsin.</p><div class="row"><a class="btn pri" href="#premium">Paketlere bak</a></div></section>`;
   const opts = q.o.map((o, i) => {
     let cls = "";
     if (bitti) { if (i === q.a) cls = "right"; else if (i === GS_A) cls = "wrong"; }
@@ -12386,9 +12312,9 @@ function planlar() {
   return [
     { k: "ucretsiz", n: "Ücretsiz", tag: "her zaman", feats: ["Günde 20 soru, ayda 1 deneme", "Canlı denemeler ve Türkiye sıralaması", "Arkadaş ligi ve odak odası", "Yanlış defteri ve tekrar kartları", "AI öğretmen paketlerde"] },
     { k: "orta", n: "Atılım", tag: "yükseliş", ay: AYAR.fiyatOrta, yil: AYAR.yillikOrta, link: { ay: AYAR.linkOrtaAy, yil: AYAR.linkOrtaYil },
-      feats: ["Ücretsiz paketteki her şey", "Sınırsız soru ve deneme", `AI öğretmen (ayda ${tl(AYAR.aiOrta) || "sınırlı sayıda"} mesaj)`, ...(tl(AYAR.cozumOrta) ? [`Soru çözümünde gelişmiş model (ayda ${tl(AYAR.cozumOrta)} soru)`] : []), "Konuna özel AI ile yeni sorular", "AI konu özetleri"] },
+      feats: ["Ücretsiz paketteki her şey", "Günlük soru ve aylık deneme sınırı yok", `AI öğretmen (ayda ${tl(AYAR.aiOrta) || "sınırlı sayıda"} mesaj)`, ...(tl(AYAR.cozumOrta) ? [`Soru çözümünde gelişmiş model (ayda ${tl(AYAR.cozumOrta)} soru)`] : []), "Konuna özel AI ile yeni sorular", "AI konu özetleri"] },
     { k: "premium", n: "Premium", tag: "en kapsamlı", ay: AYAR.fiyatPremium, yil: AYAR.yillikPremium, link: { ay: AYAR.linkPremiumAy, yil: AYAR.linkPremiumYil },
-      feats: ["Atılım paketindeki her şey", "Sınırsız soru ve deneme", `AI öğretmen (ayda ${tl(AYAR.aiPremium) || "daha fazla"} mesaj)`, ...(tl(AYAR.cozumPremium) ? [`Soru çözümünde gelişmiş model (ayda ${tl(AYAR.cozumPremium)} soru)`] : []), "Deneme sonuçlarına AI yorumu", "AI ile kişisel haftalık çalışma planı"] }
+      feats: ["Atılım paketindeki her şey", "Günlük soru ve aylık deneme sınırı yok", `AI öğretmen (ayda ${tl(AYAR.aiPremium) || "daha fazla"} mesaj)`, ...(tl(AYAR.cozumPremium) ? [`Soru çözümünde gelişmiş model (ayda ${tl(AYAR.cozumPremium)} soru)`] : []), "Deneme sonuçlarına AI yorumu", "AI ile kişisel haftalık çalışma planı"] }
   ];
 }
 function uyelikOzet() {
@@ -12645,47 +12571,6 @@ async function sendChat(text) {
   UI.chatBusy = false; chatCtl = null; UI.scrollChat = chatScroll.follow;
   UI.chat = UI.chat.slice(-30); LS.set("ake.chat", JSON.stringify(UI.chat)); render(); sesliCevap();
 }
-async function genRun() {
-  const G2 = UI.gen, s = G2.s || UI.studio.s || "mat", t = (G2.t || "").trim();
-  if (!t) { G2.err = "Önce konuyu yaz."; render(); return; }
-  G2.busy = true; G2.err = ""; G2.res = null; G2.stage = "Sorular yazılıyor"; render();
-  try {
-    const en = s === "ingilizce";
-    const prompt = `YKS ${SUBJ[s].e} ${SUBJ[s].n} dersi için "${t}" konusunda ${G2.n} adet ${DIFF[G2.d].toLocaleLowerCase("tr")} seviyede özgün çoktan seçmeli soru yaz.
-Kurallar:
-- Her soruda tam 5 seçenek ve yalnızca bir doğru cevap olsun.
-- ÖSYM soru tarzına ve güncel YKS müfredatına uy; başka kaynaklardan soru kopyalama.
-- Sayısal sorularda sonucu iki kez hesapla; seçenekler birbirinden farklı olsun.
-- ${en ? "Soru ve seçenekler İngilizce, açıklama Türkçe olsun." : "Soru, seçenekler ve açıklama Türkçe olsun."}
-- Paragraf sorusu yazıyorsan parçayı "p" alanına, soru kökünü "q" alanına koy; değilse "p" boş kalsın.
-- Matematik ifadelerini düz metinle yaz: x^2, √x, a/b.
-- Açıklama 2-4 cümle olsun ve çözümü göstersin.
-Yalnızca JSON dizisi döndür. Biçim örneği:
-[{"p":"","q":"Soru metni","o":["seçenek","seçenek","seçenek","seçenek","seçenek"],"a":2,"x":"Açıklama"}]
-"a", doğru seçeneğin 0-4 arası sırasıdır.`;
-    let arr = await AI.fn.json(prompt, { cache: false });
-    if (!Array.isArray(arr)) arr = [];
-    arr = arr.map(o => o && Object.assign({}, o, { a: Number(o.a) })).filter(o => o && typeof o.q === "string" && o.q.trim() && Array.isArray(o.o) && o.o.length === 5 && o.o.every(x => typeof x === "string" && x.trim()) && new Set(o.o.map(x => x.trim())).size === 5 && Number.isInteger(o.a) && o.a >= 0 && o.a <= 4).slice(0, 5);
-    if (!arr.length) throw { code: "invalid_json" };
-    G2.stage = "Cevaplar ikinci kez çözülüyor"; render();
-    const vp = `Aşağıdaki çoktan seçmeli soruları bağımsız olarak, dikkatle çöz. Her soru için doğru seçeneğin 0-4 arası sırasını ver (A=0 … E=4). Bir soruda birden fazla doğru seçenek varsa, hiç doğru seçenek yoksa ya da soru hatalıysa o soru için -1 yaz.
-
-${arr.map((o, i) => `Soru ${i + 1}:\n${o.p && o.p.trim() ? o.p.trim() + "\n" : ""}${o.q}\n${o.o.map((x, j) => LET[j] + ") " + x).join("\n")}`).join("\n\n")}
-
-Yalnızca ${arr.length} sayıdan oluşan bir JSON dizisi döndür. Örnek: [2,0,-1]`;
-    const ver = await AI.fn.json(vp, { cache: false });
-    const kept = arr.filter((o, i) => Array.isArray(ver) && Number(ver[i]) === o.a);
-    const ids = kept.map(o => {
-      const q = { id: "ai-" + uid(), s, t: t.slice(0, 60), d: G2.d, q: o.q.trim(), o: o.o.map(x => x.trim()), a: o.a, x: String(o.x || "").trim() || "Açıklama eklenmedi.", src: "ai" };
-      if (typeof o.p === "string" && o.p.trim()) q.p = o.p.trim();
-      S.aiQs.push(q); return q.id;
-    });
-    if (ids.length) touch("ai");
-    G2.res = { kept: ids.length, total: arr.length, ids };
-    if (ids.length) memLog("uretim", `${SUBJ[s].n} · ${t.slice(0, 50)} · ${ids.length} soru`);
-  } catch (e) { G2.err = aiErr(e) || "Bir sorun oldu, tekrar dene."; }
-  G2.busy = false; G2.stage = ""; render();
-}
 async function planAI() {
   if (premOnly()) { toast("AI ile kişisel çalışma planı Premium pakette var."); return; }
   UI.planBusy = true; UI.planErr = ""; UI.modal = null; render();
@@ -12834,7 +12719,6 @@ Bu sonucu 6-10 satırda yorumla: güçlü yanı, en acil 3 konu ve gelecek hafta
   bankOne(d) { const list = bankFiltered(), i = Math.max(0, list.findIndex(q => q.id === d.id)); startRun({ kind: "practice", title: "Soru bankası", mode: "study", qs: list.slice(i, i + 30) }); },
   bankAll() { startRun({ kind: "practice", title: "Soru bankası", mode: "study", qs: bankFiltered().slice(0, 40) }); },
   bankMore() { UI.bank.lim += 40; const el = document.getElementById("bankList"); if (el) el.innerHTML = bankList(); },
-  genRun() { genRun(); },
   genSolve() { const ids = (UI.gen.res && UI.gen.res.ids) || []; startRun({ kind: "practice", title: "AI soruları", mode: "study", qs: ids.map(id => S.aiQs.find(q => q.id === id)).filter(Boolean) }); },
   paraStart() {
     const own = shuffle(allQ().filter(q => q.s === "turkce" && q.p && !S.reports[q.id] && !S.ans[q.id])).slice(0, 8), gens = GENS.filter(g => g.id.startsWith("paragraf-")), used = new Set(), qs = own.slice();
@@ -12935,7 +12819,6 @@ const CHG = {
   exUnsolved(el) { UI.exam.unsolved = el.checked; },
   bank(el) { const k = el.dataset.k; UI.bank[k] = k === "d" ? +el.value : el.value; if (k === "s") UI.bank.t = ""; UI.bank.lim = 40; render(); },
   studioS(el) { UI.studio.s = el.value; UI.gen.s = el.value; render(); },
-  genF(el) { const k = el.dataset.k; UI.gen[k] = (k === "d" || k === "n") ? +el.value : el.value; if (k === "s") render(); },
   mistS(el) { UI.mist.s = el.value; render(); },
   prof(el) { const k = el.dataset.k; S.profile[k] = k === "hedefPuan" ? Math.max(0, Math.min(500, Math.round(+el.value) || 0)) : k === "gunluk" ? Math.max(5, Math.min(500, Math.round(+el.value) || 40)) : (k === "examDate" ? (el.value || EXAM_DEFAULT) : el.value.trim()); S.profile.ok = true; touch("profile"); render(); },
   taskDone(el) { const t = S.plan.tasks.find(x => x.id === el.dataset.id); if (t) { t.done = el.checked; touch("plan"); render(); } },

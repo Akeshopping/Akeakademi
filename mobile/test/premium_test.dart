@@ -321,13 +321,15 @@ void main() {
 
   testWidgets('P18) "Rotayı yeniden hesapla" görev listesinin SONUNDA ikincil eylem; onay ilerlemeye etkisini açıklar, Vazgeç istek göndermez', (t) async {
     final r = _rota(tamam: 1);
-    final s = SahteSunucu()..paketli = true..rotaYaniti = {'rota': r}..rotaYenileYaniti = {'rota': _rota()};
+    final s = SahteSunucu()..paketli = true..rotaYaniti = {'rota': r}..rotaYenileYaniti = _rota();
     final m = await _ac(t, s);
     await _menu(t, m, MenuSayfasi.rota);
     final liste = find.byKey(const ValueKey('rota-liste'));
     final yenile = find.byKey(const ValueKey('rota-yenile'));
     expect(find.descendant(of: find.byKey(const ValueKey('rota-ozet')), matching: yenile), findsNothing, reason: 'özet kartında ikincil eylem yok');
     await t.dragUntilVisible(yenile, liste, const Offset(0, -300));
+    await t.ensureVisible(yenile);
+    await t.pumpAndSettle();
     final sonGorev = t.getTopLeft(find.byKey(const ValueKey('rota-gorev-g6-1'))).dy;
     expect(t.getTopLeft(yenile).dy, greaterThan(sonGorev), reason: 'son görevden sonra gelir');
     await t.tap(yenile);
@@ -369,7 +371,7 @@ void main() {
       addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
       final r = _rota(tamam: 1);
       ((r['gorevler'] as List)[1] as Map<String, dynamic>)['yeterliSoruYok'] = true;
-      final s = SahteSunucu()..paketli = true..rotaYaniti = {'rota': r}..rotaYenileYaniti = {'rota': _rota()};
+      final s = SahteSunucu()..paketli = true..rotaYaniti = {'rota': r}..rotaYenileYaniti = _rota();
       final api = _api(s);
       final m = UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali', 'tema': tema}))..magaza = SahteMagaza();
       await m.baslat();
@@ -386,6 +388,8 @@ void main() {
       await denetle('rota-ust');
       final yenile = find.byKey(const ValueKey('rota-yenile'));
       await t.dragUntilVisible(yenile, find.byKey(const ValueKey('rota-liste')), const Offset(0, -300));
+      await t.ensureVisible(yenile);
+      await t.pumpAndSettle();
       expect(t.getSemantics(yenile).label, contains('Rotayı yeniden hesapla'));
       await denetle('rota-son');
       await t.tap(yenile);

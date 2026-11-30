@@ -461,6 +461,7 @@ class SonucEkrani extends StatelessWidget {
     final t = context.ake;
     final toplam = sonuc.dogru + sonuc.yanlis;
     final oran = toplam == 0 ? 0.0 : sonuc.dogru / toplam;
+    final halka = 132 * (MediaQuery.textScalerOf(context).scale(14) / 14).clamp(1.0, 2.0).toDouble(); // büyük yazıda halka içindeki sayı taşmasın
     final sayfa = AkeSayfa(
       baslik: 'Sonuç',
       geriGoster: false,
@@ -469,10 +470,10 @@ class SonucEkrani extends StatelessWidget {
           padding: const EdgeInsets.all(22),
           child: Column(children: [
             SizedBox(
-              width: 132,
-              height: 132,
+              width: halka,
+              height: halka,
               child: Stack(alignment: Alignment.center, children: [
-                SizedBox(width: 132, height: 132, child: CircularProgressIndicator(value: oran, strokeWidth: 9, strokeCap: StrokeCap.round, color: oran >= 0.5 ? t.dogru : t.mercan, backgroundColor: t.girinti)),
+                SizedBox(width: halka, height: halka, child: CircularProgressIndicator(value: oran, strokeWidth: 9, strokeCap: StrokeCap.round, color: oran >= 0.5 ? t.dogru : t.mercan, backgroundColor: t.girinti)),
                 Column(mainAxisSize: MainAxisSize.min, children: [
                   Text('${sonuc.dogru} / $toplam', style: rakamStili(t.murekkep, 30)),
                   Text('doğru', style: TextStyle(color: t.murekkep2, fontSize: 13)),

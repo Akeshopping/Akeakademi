@@ -3,6 +3,7 @@
 import 'dart:convert';
 
 import 'package:ake_akademi/durum/uygulama.dart';
+import 'package:ake_akademi/ui/net_kurtarma.dart';
 import 'package:ake_akademi/ui/soru.dart';
 import 'package:ake_akademi/ui/tema.dart';
 import 'package:ake_akademi/veri/api.dart';
@@ -170,10 +171,23 @@ void main() {
 
   for (final koyu in [false, true]) {
     for (final w in [320.0, 390.0]) {
-      testWidgets('Premium kart ${w.toInt()} dp, ${koyu ? 'koyu' : 'açık'}, 2x yazı: taşma yok, başlıklar ekran okuyucuya başlık', (t) async {
+      testWidgets('Net Kurtarma kartı ${w.toInt()} dp, ${koyu ? 'koyu' : 'açık'}, 2x yazı: taşma yok, başlıklar ekran okuyucuya başlık', (t) async {
         final sem = t.ensureSemantics();
+        t.view.physicalSize = Size(w, 3600);
+        t.view.devicePixelRatio = 1.0;
+        addTearDown(t.view.resetPhysicalSize);
+        addTearDown(t.view.resetDevicePixelRatio);
         final s = SahteSunucu()..nkSeviye = 2..nkYaniti = _premium();
-        await _ac(t, s, genislik: w, olcek: 2.0, koyu: koyu);
+        final api = AkeApi(taban: 'https://test.ake', istemci: s.istemci, depo: BellekDeposu(SahteSunucu.anahtar));
+        final m = UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali'}));
+        await m.baslat();
+        // yalnız KART ayrı ölçülür: sonuç ekranının kendi yerleşimi ayrı testte (aşağıda)
+        await t.pumpWidget(MaterialApp(
+          theme: akeTema(koyu: koyu),
+          builder: (c, x) => MediaQuery(data: MediaQuery.of(c).copyWith(textScaler: const TextScaler.linear(2.0)), child: x!),
+          home: Scaffold(body: SingleChildScrollView(padding: const EdgeInsets.all(16), child: NetKurtarmaKarti(model: m, oturum: _oturum))),
+        ));
+        await t.pumpAndSettle();
         expect(t.takeException(), isNull);
         expect(find.byKey(const ValueKey('nk-kart')), findsOneWidget);
         expect(find.bySemanticsLabel('Öncelik sırası'), findsOneWidget);
@@ -183,4 +197,11 @@ void main() {
       });
     }
   }
+
+  testWidgets('sonuç ekranı 320 dp, 2x yazı: halka ve kart taşmaz', (t) async {
+    final s = SahteSunucu()..nkYaniti = _ucretsiz();
+    await _ac(t, s, genislik: 320, olcek: 2.0);
+    expect(t.takeException(), isNull);
+    expect(find.byKey(const ValueKey('nk-kart')), findsOneWidget);
+  });
 }

@@ -79,7 +79,8 @@ test("5) yönetici: açık raporlar soru başına özetlenir; karar yalnız rapo
   if (ob.j.sorular.some(q => q.id === id)) await uc("rapor", b.cookie, { soru: id, neden: "soru", not: "Seçenek D hatalı" });
   const l = await yonetimIstek(T, "soru-rapor", { m: "GET", cookie: yon.cookie });
   assert.equal(l.s, 200); const e = l.j.raporlar.find(x => x.soru === id);
-  assert.ok(e && e.adet >= 1 && e.nedenler.cevap === 1, JSON.stringify(e));
+  const bekle = DB.db.prepare("SELECT COUNT(*) n FROM soru_rapor WHERE soru_id = ? AND neden = 'cevap'").get(id).n;   // rastgele seçim aynı soruyu başka testte de vermiş olabilir: beklenen değer D1'den
+  assert.ok(e && e.adet >= 1 && e.nedenler.cevap === bekle && bekle >= 1, JSON.stringify(e));
   const once = DB.db.prepare("SELECT durum FROM soru WHERE id = ?").get(id).durum;
   const k = await yonetimIstek(T, "soru-rapor-karar", { cookie: yon.cookie, govde: { soru: id, karar: "incelendi" } });
   assert.equal(k.s, 200); assert.ok(k.j.guncellenen >= 1);

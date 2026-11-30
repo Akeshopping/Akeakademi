@@ -1,57 +1,41 @@
-// AI ile soru üretimi VARSAYILAN KAPALI: yönetici oturumu olsa da AI çağrılmaz, D1'e satır yazılmaz; öğrenci/oturumsuz istek de reddedilir.
-// Bekleyenleri inceleme uçları (sorular, soru-karar) açık kalır. Gerçek Anthropic çağrısı yok (fetch sahte).
+// Doğrudan AI soru üretimi KALDIRILDI (bayrakla kapatılmıyor): uç ve fonksiyon kodda yok; hiçbir ortamda ücretli çağrı yapılamaz.
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { kur, yonetimIstek, aiStub, sentetik } from "./yardim/soru-v2.mjs";
-import { soruSema } from "../lib/ortak.js";
 
-const T = await kur({ bayrak: null, kanonik: false, ekEnv: { AKE_YONETICI: "yonetici@ornek.com", ANTHROPIC_API_KEY: "test-anahtar-sahte", AKE_SORU_GUNLUK: "1000" } });
-const { DB, giris } = T;
-await T.hazirla(); await soruSema(T.env);
-const yonetici = await giris("yonetici@ornek.com");
-const ogrenci = await giris("ogrenci@ornek.com");
-const satir = () => DB.db.prepare("SELECT COUNT(*) n FROM soru").get().n;
-const govde = { s: "mat", t: "Sentetik Konu", d: 2, n: 3 };
+const T = await kur({ ekEnv: { AKE_YONETICI: "yonetici@ornek.com", ANTHROPIC_API_KEY: "test-sahte", AKE_SORU_GUNLUK: "1000" } });
+const yonetici = await T.giris("yonetici@ornek.com"), ogrenci = await T.giris("ogrenci@ornek.com");
+const sayim = () => T.DB.db.prepare("SELECT COUNT(*) AS n FROM soru").get().n;
+const govde = { s: "mat", t: "K", d: 2, n: 3 };
 
-test("yönetici oturumu: soru-uret 410 uretim_kapali, AI çağrılmaz, soru satırı eklenmez", async () => {
-  const once = satir(), st = aiStub([sentetik(1)]);
-  try {
-    const r = await yonetimIstek(T, "soru-uret", { cookie: yonetici.cookie, govde, uretKapali: true });
-    assert.equal(r.s, 410); assert.equal(r.j.error, "uretim_kapali");
-    assert.equal(st.cagri.n, 0, "Anthropic çağrısı yapılmamalı");
-  } finally { st.geriAl(); }
-  assert.equal(satir(), once);
-});
-
-test("öğrenci ve oturumsuz istek: soru-uret reddedilir (410 değil yetki hatası), AI çağrılmaz", async () => {
-  const st = aiStub([sentetik(1)]);
-  try {
-    for (const cookie of [ogrenci.cookie, undefined]) {
-      const r = await yonetimIstek(T, "soru-uret", { cookie, govde, uretKapali: true });
-      console.log("durum", cookie ? "ogrenci" : "oturumsuz", r.s, r.j && r.j.error);
-      assert.ok([401, 403, 404].includes(r.s), "durum: " + r.s);
-    }
-    assert.equal(st.cagri.n, 0);
-  } finally { st.geriAl(); }
-});
-
-test("GET ile de üretim başlamaz; bekleyenleri inceleme ucu çalışır", async () => {
-  const st = aiStub([sentetik(1)]);
-  try {
-    const r = await yonetimIstek(T, "soru-uret", { m: "GET", cookie: yonetici.cookie, uretKapali: true });
-    assert.notEqual(r.s, 200); assert.equal(st.cagri.n, 0);
-    const l = await yonetimIstek(T, "sorular", { m: "GET", cookie: yonetici.cookie, uretKapali: true });
-    assert.equal(l.s, 200);
-  } finally { st.geriAl(); }
-});
-
-test("AKE_SORU_URET_ACIK=1 olmayan her değer kapalı sayılır", async () => {
-  for (const v of ["", "0", "true", "yes", " 1"]) {
-    const st = aiStub([sentetik(1)]);
+test("soru-uret: yönetici dahil herkes ve her bayrak değeri için 404; AI çağrılmaz, soru eklenmez", async () => {
+  for (const bayrak of [undefined, "1", "0", "true"]) {
+    const once = sayim(), st = aiStub([sentetik(1), sentetik(2), sentetik(3)]);
     try {
-      const mod = await import("../functions/api/yonetim/[[yol]].js");
-      const r = await mod.onRequest({ request: new Request("https://akeakademi.com/api/yonetim/soru-uret", { method: "POST", headers: { "content-type": "application/json", origin: "https://akeakademi.com", cookie: yonetici.cookie }, body: JSON.stringify(govde) }), env: { ...T.env, AKE_SORU_URET_ACIK: v }, params: { yol: ["soru-uret"] } });
-      assert.equal(r.status, 410, "değer: " + JSON.stringify(v)); assert.equal(st.cagri.n, 0);
+      for (const [ad, cookie] of [["yönetici", yonetici.cookie], ["öğrenci", ogrenci.cookie], ["oturumsuz", undefined]]) {
+        for (const m of ["POST", "GET"]) {
+          const env = { ...T.env, ...(bayrak === undefined ? {} : { AKE_SORU_URET_ACIK: bayrak }) };
+          const r = await yonetimIstek({ ...T, env }, "soru-uret", { m, cookie, govde });
+          assert.ok(r.s === 404 || r.s === 403, `${ad} ${m} bayrak=${bayrak}: ${r.s}`);   // yönetici dışı 403 (yetki), yönetici 404 (uç yok)
+          if (ad === "yönetici") assert.equal(r.s, 404, `${m} bayrak=${bayrak}`);
+        }
+      }
+      assert.equal(st.cagri.n, 0, "ücretli AI çağrısı yapılmadı");
     } finally { st.geriAl(); }
+    assert.equal(sayim(), once);
   }
+});
+
+test("kaynakta üretim yolu yok: soruUret, Anthropic çağrısı, AKE_SORU_URET_ACIK ve soru-uret ucu bulunmaz", () => {
+  const src = readFileSync(new URL("../functions/api/yonetim/[[yol]].js", import.meta.url), "utf8");
+  assert.doesNotMatch(src, /soruUret\s*\(/); assert.doesNotMatch(src, /AKE_SORU_URET_ACIK|ANTHROPIC|claude\(|jsonAyikla/);
+  assert.doesNotMatch(src, /ad === "soru-uret"/);
+});
+
+test("korunanlar: bekleyen soru incelemesi (sorular + soru-karar) ve mevcut banka çalışır", async () => {
+  T.DB.db.prepare("INSERT INTO soru (id, s, t, d, json, durum, tarih, karar) VALUES ('ok-ince1', 'mat', 'K', 1, ?, 'bekliyor', 1, 0)").run(JSON.stringify({ id: "ok-ince1", s: "mat", t: "K", d: 1, ...sentetik(9) }));
+  const l = await yonetimIstek(T, "sorular", { m: "GET", cookie: yonetici.cookie }); assert.equal(l.s, 200); assert.ok(l.j.bekleyen.some(q => q.id === "ok-ince1"));
+  const k = await yonetimIstek(T, "soru-karar", { cookie: yonetici.cookie, govde: { id: "ok-ince1", karar: "onay" } }); assert.equal(k.s, 200);
+  assert.equal(T.DB.db.prepare("SELECT durum FROM soru WHERE id = 'ok-ince1'").get().durum, "onayli");
 });

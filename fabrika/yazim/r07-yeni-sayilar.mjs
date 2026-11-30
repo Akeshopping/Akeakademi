@@ -21,9 +21,14 @@ const Z = def => soru({ on: "z6", s: T, t: K, d: 3, uretme: false, ...def, yanli
   let tekrarli = 0; const g2 = (kal, min, carp) => { if (kal === 0) { tekrarli = Math.max(tekrarli, carp); return; } for (let v = min; v <= kal; v++) g2(kal - v, v, carp * v); }; g2(20, 1, 1);
   const h1 = 1 * 2 * 3 * 4 * 10, h2 = 2 * 3 * 4 * 11, h3 = 3 * 4 * 5 * 8;
   if (tekrarli !== 1458 || h1 !== 240 || h2 !== 264 || h3 !== 480) throw new Error("Y2 hata modelleri");
+  // ≤4 parça sınırı ve 5 parçada a=1 durumu için sayısal doğrulama (ispattaki değerler)
+  const k3 = Math.round((20 / 3) ** 3 * 10) / 10, k4 = 5 ** 4, k5a = Math.round((19 / 4) ** 4 * 10) / 10;
+  if (!(20 < en && 100 < en && k3 < en && k4 < en && k5a < en) || k4 !== 625 || k3 !== 296.3 || k5a !== 509.1 || 1 + 2 + 3 + 4 + 5 + 6 !== 21 || 2 + 3 + 4 + 5 + 6 !== 20) throw new Error("Y2 ispat sınırları " + [k3, k4, k5a]);
+  { let enAz = 0; const gz = (kal, min, adet, carp) => { if (kal === 0) { if (adet <= 4) enAz = Math.max(enAz, carp); return; } for (let v = min; v <= kal; v++) gz(kal - v, v + 1, adet + 1, carp * v); }; gz(20, 1, 0, 1); if (enAz > 625) throw new Error("Y2 ≤4 parça sınırı aşıldı " + enAz); }
   Z({ q: "Toplamları 20 olan, birbirinden farklı pozitif tam sayıların çarpımı hesaplanıyor. Bu çarpımın alabileceği en büyük değer kaçtır?",
     dogru: en, yanlis: [tekrarli, h1, h2, h3],
-    x: () => `Çarpımı büyütmek için sayıların birbirine yakın olması gerekir; 1 çarpımı değiştirmediğinden kullanılmaz (1'i başka bir sayıya eklemek çarpımı artırır). Farklı sayılarla en yakın seçim ardışık sayılardır ve 2 + 3 + 4 + 5 + 6 = 20 toplamı tam yakalar: çarpım 2·3·4·5·6 = ${en}. 20'nin farklı pozitif sayılara tüm ayrılışları taranınca en büyük çarpımın yalnız bu ayrılışta elde edildiği görülür (7 parça için bile 1 + … + 7 = 28 > 20'dir). ` +
+    x: () => `Çarpımı büyütmek için sayıların birbirine yakın olması gerekir; 1 çarpımı değiştirmediğinden kullanılmaz (1'i başka bir sayıya eklemek çarpımı artırır). Farklı sayılarla en yakın seçim ardışık sayılardır ve 2 + 3 + 4 + 5 + 6 = 20 toplamı tam yakalar: çarpım 2·3·4·5·6 = ${en}. ` +
+      `Başka ayrılışın bunu aşamadığının ispatı (k = sayı adedi): k ≥ 6 olamaz, çünkü birbirinden farklı 6 pozitif tam sayının toplamı en az 1 + 2 + 3 + 4 + 5 + 6 = 21 > 20'dir. k ≤ 4 için aritmetik-geometrik ortalama eşitsizliğinden çarpım ≤ (20/k)^k olur: k = 1 için 20, k = 2 için 100, k = 3 için (20/3)³ ≈ ${k3}, k = 4 için 5⁴ = ${k4}; hepsi ${en}'den küçüktür, yani dört veya daha az sayıyla çarpım ${en}'yi geçemez. k = 5 için sayılar a < b < c < d < e olsun. a = 1 ise çarpım b·c·d·e ve b + c + d + e = 19 olduğundan çarpım ≤ (19/4)⁴ ≈ ${k5a} < ${en} olur. a ≥ 2 ise b ≥ 3, c ≥ 4, d ≥ 5, e ≥ 6 olduğundan toplam en az 2 + 3 + 4 + 5 + 6 = 20'dir; toplam tam 20 olduğundan sayılar yalnız 2, 3, 4, 5, 6 olabilir ve çarpım ${en} bulunur. Böylece en büyük değer ${en}'dir (tüm ayrılışlar ayrıca kodla taranmıştır). ` +
       `Çeldiriciler: ${tekrarli} — "farklı" koşulu unutulup 3'lerden oluşan ayrılış (3·3·3·3·3·3·2) alınmıştır; ${h1} — 1'den başlayıp kalan fazlalık en büyük sayıya eklenmiştir (1, 2, 3, 4, 10); ${h2} — dört sayı alınıp fazlalık en büyüğe eklenmiştir (2, 3, 4, 11); ${h3} — dört sayı birbirine yakın seçilmiştir (3, 4, 5, 8) ama beş sayı daha iyi sonuç verir.` });
 }
 
@@ -46,7 +51,7 @@ const Z = def => soru({ on: "z6", s: T, t: K, d: 3, uretme: false, ...def, yanli
   const grup = [3, 5, 7, 9, 11, 13], hesap = grup.reduce((t, c, i) => t + (i + 1) * c, 0) + 7 * 2;
   const h1 = hesap - 14 + 7 * 15, h2 = hesap - 14, h3 = hesap - 7, h4 = yuk;
   if (s !== 217 || hesap !== 217 || sq !== 7 || h1 !== 308 || h2 !== 203 || h3 !== 210 || h4 !== 260) throw new Error("Y4 " + JSON.stringify([s, hesap, sq, h1, h2, h3, h4]));
-  Z({ q: "Bir pozitif gerçek sayının tam kısmı, o sayının ondalık yazılışında virgülden önceki kısımdır (örneğin 5,83 sayısının tam kısmı 5'tir). n = 1, 2, 3, …, 50 için √n sayılarının tam kısımlarının toplamı kaçtır?",
+  Z({ d: 2, q: "Bir pozitif gerçek sayının tam kısmı, o sayının ondalık yazılışında virgülden önceki kısımdır (örneğin 5,83 sayısının tam kısmı 5'tir). n = 1, 2, 3, …, 50 için √n sayılarının tam kısımlarının toplamı kaçtır?",
     dogru: s, yanlis: [h1, h2, h3, h4],
     x: () => `√n'nin tam kısmı k olması için k² ≤ n ≤ k² + 2k, yani k değeri tam (2k + 1) tane n için alınır. n = 1…50 için: k = 1 için 3 sayı, k = 2 için 5, k = 3 için 7, k = 4 için 9, k = 5 için 11, k = 6 için 13 sayı (n = 36…48), k = 7 için yalnızca n = 49 ve 50 (2 sayı). Toplam = 1·3 + 2·5 + 3·7 + 4·9 + 5·11 + 6·13 + 7·2 = 3 + 10 + 21 + 36 + 55 + 78 + 14 = ${s}. ` +
       `Çeldiriciler: ${h1} — son grup eksik bırakılmayıp tam sayılmıştır (7·15 = 105); ${h2} — 49 ve 50 hiç toplanmamıştır; ${h3} — yalnız 50 atlanmıştır; ${h4} — tam kare olmayan her n için tam kısım yerine bir üst tam sayı alınmıştır.` });

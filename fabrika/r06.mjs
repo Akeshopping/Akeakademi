@@ -14,13 +14,15 @@ for (const id of INDIRILEN) if (!r05zor.has(id)) throw new Error("indirilecek so
 // 2. tur: z5-mat-003 (iki kurye) kullanıcı kararıyla orta bankaya taşındı (standart dizi toplamı + ikinci dereceden denklem).
 const YENI_ORTA = new Set(["z5-mat-003"]);
 const ZOR = new Set([...[...r05zor].filter(id => !INDIRILEN.has(id)), ...z5.map(q => q.id).filter(id => !YENI_ORTA.has(id))]);
-const hepsi = [...r05hepsi, ...z5];
+// Ham ve son dosyadaki d etiketi tutarlı: zor=3, orta=2 (dışarıdakiler değişmez)
+const hamHepsi = [...r05hepsi, ...z5];
+const hepsi = hamHepsi.map(q => r05dis.has(q.id) ? q : { ...q, d: ZOR.has(q.id) ? 3 : 2 });
 const sira = q => (q.s === "mat" ? (q.t === "Sayılar" ? 0 : 1) : 2);
 const sirala = L => L.sort((a, b) => sira(a) - sira(b) || a.id.localeCompare(b.id));
-const zor = sirala(hepsi.filter(q => ZOR.has(q.id)).map(q => ({ ...q, d: 3 })));
-const orta = sirala(hepsi.filter(q => !ZOR.has(q.id) && !r05dis.has(q.id)).map(q => ({ ...q, d: 2 })));
+const zor = sirala(hepsi.filter(q => ZOR.has(q.id)));
+const orta = sirala(hepsi.filter(q => !ZOR.has(q.id) && !r05dis.has(q.id)));
 const disari = hepsi.filter(q => r05dis.has(q.id));
 const yaz = (n, L) => fs.writeFileSync(yol(n), JSON.stringify(L, null, 1));
-yaz("r06-zor", zor); yaz("r06-orta-banka", orta); yaz("r06-disarida", disari); yaz("r06-tum-sorular", hepsi); yaz("r06-yeni-z5", z5);
+yaz("r06-zor", zor); yaz("r06-orta-banka", orta); yaz("r06-disarida", disari); yaz("r06-tum-sorular", hepsi); yaz("r06-yeni-z5", hepsi.filter(q => z5.some(y => y.id === q.id)));
 const say = (L, f) => JSON.stringify(L.reduce((m, q) => (m[f(q)] = (m[f(q)] || 0) + 1, m), {}));
 console.log("ZOR", zor.length, say(zor, q => q.s === "mat" ? q.t : "Paragraf"), "\nORTA", orta.length, say(orta, q => q.s === "mat" ? q.t : "Paragraf"), "\nDIŞARIDA", disari.length, "\nTOPLAM", hepsi.length, "\nKONUM(zor)", say(zor, q => "ABCDE"[q.a]), "\nZ5 konum", say(z5, q => "ABCDE"[q.a]));

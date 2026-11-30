@@ -27,7 +27,7 @@
 | Paketler (Atılım aboneliği varken) | İkinci abonelik başlatılamaz; Premium geçişinin henüz kurulmadığı yazılı | Geçti | W | `odeme_test` 34 (mağaza çağrısı sayısı 0) | Premium'a yükseltme akışı bilerek YOK |
 | Mağaza doğrulama (sunucu) | Yalnız sunucu mağazadan doğrulayınca erişim; kapalı ürün `urun_kapali` | Geçti (sahte Google/Apple) | N | `tests/magaza-dogrulama.test.mjs` | **Gerçek Play/App Store sandbox işlemi yok** |
 | Preview mağaza durumu | `AKE_MAGAZA` kapalı → `503 kapali` | Gözlendi | **P** | `/api/hesap/magaza` ücretsiz ve Atılım hesaplarıyla 503 | — |
-| Premium rota ve analiz (mobil ekran) | Her durum: yükleniyor, veri yok, hata+tekrar dene, 403, eski yanıt, hesap ayrımı | Geçti | W | `premium_test` P1–P12 | Emülatör/iOS yürüyüşü Premium sayfalarını GEZMİYOR; ekranlar gerçek cihazda ve Preview'a karşı çalıştırılmadı |
+| Premium rota ve analiz (mobil ekran) | Her durum: yükleniyor, veri yok, hata+tekrar dene, 403, eski yanıt, hesap ayrımı | Geçti | W | `premium_test` P1–P12 | Ekranlar gerçek cihazda ve Preview'a karşı çalıştırılmadı (emülatör/iOS yürüyüşü sahte sunucuyla, aşağıdaki "Premium ekran yürüyüşü" bölümü) |
 | Premium rota ve analiz (sunucu) | Premium dışı 403; <20 cevap 422; zayıf konu → rota; sonradan çözülen sorular görevi tamamlar; hesap ayrımı | Geçti | N, **P** | Aşağıdaki "Preview kanıtı" | — |
 | Ayarlar | Profil/hedef yazılır, bilinmeyen alan korunur, tema | Geçti | W, A, I | `ozellik_test`, yürüyüş | Premium menüsü uzayınca Ayarlar kıvrım altında kalabiliyordu (emülatör yürüyüşü kırıldı) → yürüyüş kaydırır |
 | Çıkış | Ağ yoksa bile yerel oturum silinir; Premium girişi yeni hesaba miras kalmaz | Geçti | W | `api_test`, `premium_test` P12 | — |
@@ -86,11 +86,26 @@ Doğrudan API çağrısıdır; mobil uygulama çalıştırılmadı.
 
 Temizlik: yalnız `zz-q1`/`zz-q2` satırları silindi. Sonrası: kullanıcı 7, oturum 30, soru oturumu 17, `premium_rota` 0, yetim cevap 0 (başlangıçla aynı).
 
-### Android emülatöründe gerçek Preview API'si ile Premium yürüyüşü: YAPILAMADI (teknik engel)
+### Premium ekran yürüyüşü (A + I, SAHTE sunucu) · kanıt `322bec2`, CI run 46313523929 (5/5 yeşil)
+- **Ne yapıldı:** Menü → 7 günlük rota → konuya git → soru çöz → rotaya dön → ayrıntılı analiz. Android emülatör 320 ve 390 dp, iOS simülatör ~402 px; açık ve koyu tema. Altı durum görüntülendi: 20 cevabın altında, yeterli veriyle rota, ilerleyen görev, yeterli soru olmayan konu, analiz, bağlantı hatası (+ soru ve sonuç ekranları). Görüntüler kanıt dallarında: `kanit/pr43-322bec2` (emülatör), `kanit/pr43-ios-322bec2` (iOS).
+- **Ortam (karıştırılmaz):** veri uygulamanın içindeki `test/sahte_sunucu.dart`'tan gelir; yanıtlar Preview'da gözlenenlerle uyumlu, kişisel veri yok. **Gerçek Preview'a bağlanmaz.** Gerçek Preview API'si yukarıdaki **P** bölümlerinde, doğrudan HTTP + test D1 ile, ayrı sınandı. Bu ikisi birleştirilip "mobil uçtan uca" diye raporlanmaz. **T (gerçek telefon) yapılmadı.**
+- **Bulunup düzeltilenler:**
+
+| Kusur | Nasıl görüldü | Düzeltme | Doğrulama |
+|---|---|---|---|
+| Erişilebilirlik: 6 dokunma alanı ekran okuyucuya etiketsizdi | `labeledTapTargetGuideline` testi (P16) | `MergeSemantics` + etiket (kabuk, menü, ortak, plan, ai) | W: dokunma boyutu, etiket, kontrast kılavuzları geçti |
+| Geri dönüş: "Rotaya dön" sonrası rota 0/5 kalıyordu (`pushReplacement` ilk `push`'u erken tamamlıyor) | iOS yürüyüşü `Devam et` bulamadı | `SoruEkrani.donusBildir` + `PopScope`; dönüşte sessiz yeniden okuma | A + I yürüyüşü; W P17 |
+| Saat dilimi: `tz` yoksa sunucu UTC'ye düşüyordu; 00:00–03:00 (İstanbul) rota "dünden" başlıyordu | Node testi 3 gece yarısı CI'da düştü (21:03 UTC) | `tzGecerli`: yok/boş/geçersiz → 180 | N test 14; tüm paket 389 geçti. Uygulama `tz` gönderdiği için canlı etki yoktu |
+| Analiz: "karşılaştırma için az veri" 320 dp'de 3 satıra bölünüyor, üst kutular hizasız | 320 dp görüntüsü | Not satırın altında tam genişlik; kutular `IntrinsicHeight` | A 320/390 görüntüleri |
+| Öğrenci sıradaki adımı bulamıyordu | Rota ekranı incelemesi | "Sıradaki adım" kartı + "Başla / Devam et" | W P13–P17; A + I |
+
+- **Debug APK (322bec2 için):** artefakt `ake-akademi-android-debug-magaza-sandbox` (id 15330942758), run 46313523929; gömülü adres `https://mobil-magaza-sandbox.akeakademi.pages.dev`; sha256 `37f96b1313f945cb93721a5e25be8b291f4a0fd4fbb45fb1f455f910fccff45c`, 159 594 904 bayt. Derleme kaydındaki commit `7b8e8a9` PR birleşim referansıdır; PR başı `322bec2`. Bu belge commit'i yalnız dokümandır; kod değişmediği için APK `322bec2` için geçerli sayılır.
+
+### Android emülatöründe gerçek Preview API'si ile Premium yürüyüşü: YAPILAMADI (teknik engel; durum değişmedi)
 - Flutter bu çalışma ortamında kurulu değil; uygulama yalnız CI'da (GitHub Actions) derlenir/çalışır.
 - CI emülatör işi uygulamayı uygulama içi SAHTE verilerle yürütür; gerçek Preview'a bağlanmaz. Bağlamak için Preview'da giriş anahtarı gerekir; gerçek hesap kullanılmaz, sentetik anahtarı CI'a gizli bilgi olarak koymak da test D1'ine CI'dan erişim açmak demektir (onay gerektirir).
 - Bu çalışma ortamının kabuğu Preview'a ulaşamaz; yalnız yerleşik tarayıcıdan `fetch` ile erişilir. Bu bir mobil uçtan uca test DEĞİLDİR.
-- Bunun yerine: sunucu Node testleri + Preview API kanıtı (yukarıda) + mobil widget testi P13 (havuz yetersiz durumu). Menü → Premium rota → soru çöz → analiz yürüyüşü yalnız sahte veriyle emülatörde gösterilir.
+- Bunun yerine: sunucu Node testleri + Preview API kanıtı (yukarıda) + mobil widget testi P13 (havuz yetersiz durumu). Menü → Premium rota → soru çöz → analiz yürüyüşü yalnız sahte veriyle emülatörde ve iOS simülatöründe gösterilir (yukarıdaki bölüm).
 
 ### Gerçek ortam gerektiren, yapılmayanlar
 Gerçek telefon; gerçek AI anahtarı; Play/App Store hesabı ve sandbox işlemi; Resend ile gerçek e-posta kodu; mobil uygulamanın Preview'a karşı çalıştırılması.

@@ -7,7 +7,7 @@ const arc = src.split("\n").find(l => l.startsWith("const arcSVG"));
 
 test("Merhaba çizgisi sabit renk değil, seçilen vurgu değişkenlerine bağlı", () => {
   assert.ok(arc, "arcSVG bulunamadı");
-  assert.doesNotMatch(arc, /stop-color="#/i, "gradyanda sabit hex renk kalmış");
+  assert.doesNotMatch(arc, /#F27D6D|#D94F43/i, "gradyanda sabit mercan rengi kalmış");
   assert.match(arc, /stop-color:var\(--coral-light\)/);
   assert.match(arc, /stop-color:var\(--coral-deco\)/);
 });

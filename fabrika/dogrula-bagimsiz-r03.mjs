@@ -4,7 +4,7 @@
 import fs from "node:fs";
 const oku = n => JSON.parse(fs.readFileSync(new URL(`./cikti/${n}.json`, import.meta.url), "utf8"));
 // r05: z2 matematik soruları güncel zor ve orta dosyalarından okunur (r03-zor60.json özgün hâliyle kalır); id sırasıyla 001…040.
-const L = [...oku("r07-zor"), ...oku("r07-orta-banka")].filter(q => q.id.startsWith("z2-mat-")).sort((a, b) => a.id.localeCompare(b.id));
+const L = [...oku("r08-zor"), ...oku("r08-orta-banka")].filter(q => q.id.startsWith("z2-mat-")).sort((a, b) => a.id.localeCompare(b.id));
 if (L.length !== 40) { console.log("z2-mat sayısı 40 değil:", L.length); process.exit(1); }
 const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a), lcm = (a, b) => a / gcd(a, b) * b;
 const R = []; // mat-001 … mat-040 sırasıyla

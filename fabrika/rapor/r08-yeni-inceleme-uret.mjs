@@ -1,0 +1,19 @@
+// r08-yeni-sorular-inceleme.md: 3 yeni Problemler sorusunun soru bazlı inceleme dosyası (soru, şıklar, bağımsız çözüm, çeldirici kaynakları, zorluk, kurgu benzerliği: sözcük + elle).
+import fs from "node:fs";
+const Q = JSON.parse(fs.readFileSync(new URL("../cikti/r08-yeni-z7.json", import.meta.url), "utf8"));
+const bilgi = {
+ "z7-mat-001": { bag: "6 takım, 15 maç; her maç 3 olası sonuç (iki galibiyet, beraberlik): 3^15 = 14.348.907 sonucun tamamı taranır. Puanlar farklı olan 2.852.640 sonuçta son sıradaki en çok 4 puan alır.",
+   dizi: "Son sıra 4 puanlıyken puanların hepsi farklı olan bir sonuç tablosu vardır (kod bir örnek bulur ve çözümde yazar).",
+   zor: "Öğrenci 'toplam puan en çok 45' ve 'son sıra x ise toplam ≥ 6x + 15' sınırından x ≤ 5 çıkarır; x = 5'in neden olamayacağını (eşitlikte bütün maçlar galibiyet, puanlar 3'ün katı) görmeden 5'i işaretler. Ek çıkarım: toplamın tam 45 olmasının beraberliği dışladığı. Bu fikir bir kez görülünce kısa; bu yüzden sınırda sayılabilir. Çeldiricilerden 3 ve 2 küçük takım sayılarının sonuçları (5 ve 4 takım), 0 'en az' yanlış okumasıdır; ikisi zayıf çeldirici.",
+   kurgu: "Sözcük benzerliği en yüksek 0,07. Elle: bankada lig/puan tablosu/galibiyet-beraberlik kurgusu yok (taradım: 'takım', 'beraberlik', 'lig', 'turnuva', 'maç oyna' eşleşmesi 0; 'galibiyet' yalnız bağımsız olay olasılığı sorusunda geçiyor, ilgisiz).", karar: "Zor adayı (sınırda olabilir; öğretmen incelemesinde okunmalı)." },
+ "z7-mat-002": { bag: "Kol uzunlukları L ve R için 1…60 tam sayı oranları taranır; kavun solda m·L = 9·R, sağda 16·L = m·R koşulları birlikte yalnız m = 12 için sağlanır.",
+   zor: "(Orta'ya ayrıldı.) İki eşitlikten kol oranını yok etmek klasik kalıp; ek çıkarım gerekmiyor, tek kısa kalıp.",
+   kurgu: "Sözcük benzerliği en yüksek 0,05. Elle: bankada 'kolları eşit olmayan terazi' yok (taradım: 'terazi', 'kefe', 'kolları', 'kaldıraç' 0). 'Denge' sorularının hepsi fizik tipi çubuk/kalas torku; farklı kurgu.", karar: "ORTA (r08-orta-banka.json içinde)." },
+ "z7-mat-003": { bag: "Durum (13'lükteki, 8'likteki su) olarak katman katman tarama; 6 işlem türü; bir kapta tam 9 L bulunan ilk katman 18. işlem.",
+   zor: "(Orta'ya ayrıldı.) Tanıdık kova bulmacası; iki yönü sırayla simüle edip kısa olanı seçmek yeter, zor sayılmadı. 18 işlemin uzunluğu sıralı saymadır, yeni bir fikir istemez.",
+   kurgu: "Sözcük benzerliği en yüksek 0,09. Elle: bankada iki kapla ölçme bulmacası yok (taradım: 'litrelik', 'kova', 'damacana', 'aktar', 'en az kaç işlem'; eşleşenler karışım/seyreltme soruları, farklı kurgu).", karar: "ORTA (r08-orta-banka.json içinde)." },
+};
+let md = `# r08 · yeni Problemler soruları (z7-mat-001…003) · soru bazlı inceleme\n\nHer soru için: metin, şıklar, bağımsız çözüm, çeldiricilerin kaynağı, zorluk gerekçesi ve kurgu benzerliği. Kurgu benzerliği iki yoldan değerlendirildi: (1) sözcük benzerliği, 1.477 soruluk bankaya karşı \`kopya-denetimi-r08.mjs\` ile (eşik 0,5; en yüksek 0,09); (2) kavram taraması ve elle okuma (aşağıda her soruda). Sözcük benzerliği düşük olsa da aynı kurgunun başka sözcüklerle yazılmış hâlini kaçırabilir; bu yüzden elle okuma ayrıca yapıldı. Etiketler öğrenci verisine değil benim ölçütüme dayanır.\n\n`;
+for (const q of Q) { const b = bilgi[q.id]; const [cozum, celd] = q.x.split(" Çeldiriciler: ");
+  md += `## ${q.id}\n\n**Soru:** ${q.q}\n\n${q.o.map((o, i) => `${"ABCDE"[i]}) ${o}`).join("  \n")}\n\n**Doğru şık:** ${"ABCDE"[q.a]}) ${q.o[q.a]}\n\n**Çözüm (açıklama metni):** ${cozum}\n\n**Çeldiricilerin kaynağı:** ${celd}\n\n**Bağımsız çözüm:** ${b.bag}\n\n${b.dizi ? `**Yapıcı örnekler:** ${b.dizi}\n\n` : ""}**Neden zor / orta:** ${b.zor}\n\n**Kurgu benzerliği:** ${b.kurgu}\n\n**Karar:** ${b.karar}\n\n`; }
+fs.writeFileSync(new URL("./r08-yeni-sorular-inceleme.md", import.meta.url), md); console.log("yazıldı", Q.length);

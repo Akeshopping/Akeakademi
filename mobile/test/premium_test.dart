@@ -288,7 +288,7 @@ void main() {
     expect(find.byKey(const ValueKey('rota-siradaki-basla')), findsOneWidget);
   });
 
-  testWidgets('P15) Havuzu yetmeyen bugünkü görev: sıradaki adım "çözülebilecek görev yok" der, düğme çıkarmaz', (t) async {
+  testWidgets('P15) Havuzu yetmeyen bugünkü görev: ilk kartta NEDEN ve bugün yapılabilecek adım; yarının görevi açılmaz', (t) async {
     final r = _rota();
     final g0 = (r['gorevler'] as List)[0] as Map<String, dynamic>;
     g0['yeterliSoruYok'] = true;
@@ -296,9 +296,18 @@ void main() {
     final s = SahteSunucu()..paketli = true..rotaYaniti = {'rota': r};
     final m = await _ac(t, s);
     await _menu(t, m, MenuSayfasi.rota);
-    expect(find.text('Bugün çözülebilecek görev yok.'), findsOneWidget);
+    final kart = find.byKey(const ValueKey('rota-siradaki'));
+    expect(kart, findsOneWidget);
+    expect(find.descendant(of: kart, matching: find.textContaining('yeterli farklı soru yok')), findsOneWidget, reason: 'neden ilk görünen kartta');
+    expect(find.descendant(of: kart, matching: find.textContaining('Matematik')), findsOneWidget);
+    expect(find.descendant(of: kart, matching: find.textContaining('günü gelince açılır')), findsOneWidget, reason: 'sonraki günler erken açılmaz');
     expect(find.byKey(const ValueKey('rota-siradaki-basla')), findsNothing);
+    expect(find.byKey(const ValueKey('rota-basla-g1-0')), findsNothing, reason: 'yarının görevi erken açılmaz');
     expect(find.byKey(const ValueKey('rota-yetersiz-aciklama-g0-0')), findsOneWidget);
+    m.sekmeGit(4);
+    await t.tap(find.byKey(const ValueKey('rota-siradaki-serbest')));
+    await t.pumpAndSettle();
+    expect(m.sekme, 1, reason: 'bugünkü uygun adım: Soru çöz sekmesinde serbest çalışma');
   });
 
   testWidgets('P17) Rota yokken öğrenci nerede olduğunu görür: "Şu an: 12 cevap, 9 farklı soru."', (t) async {
@@ -309,6 +318,86 @@ void main() {
     expect(find.textContaining('en az 20 cevap (en az 15 farklı soru)'), findsOneWidget);
     expect(find.byKey(const ValueKey('rota-soru-coz')), findsOneWidget);
   });
+
+  testWidgets('P18) "Rotayı yeniden hesapla" görev listesinin SONUNDA ikincil eylem; onay ilerlemeye etkisini açıklar, Vazgeç istek göndermez', (t) async {
+    final r = _rota(tamam: 1);
+    final s = SahteSunucu()..paketli = true..rotaYaniti = {'rota': r}..rotaYenileYaniti = {'rota': _rota()};
+    final m = await _ac(t, s);
+    await _menu(t, m, MenuSayfasi.rota);
+    final liste = find.byKey(const ValueKey('rota-liste'));
+    final yenile = find.byKey(const ValueKey('rota-yenile'));
+    expect(find.descendant(of: find.byKey(const ValueKey('rota-ozet')), matching: yenile), findsNothing, reason: 'özet kartında ikincil eylem yok');
+    await t.dragUntilVisible(yenile, liste, const Offset(0, -300));
+    final sonGorev = t.getTopLeft(find.byKey(const ValueKey('rota-gorev-g6-1'))).dy;
+    expect(t.getTopLeft(yenile).dy, greaterThan(sonGorev), reason: 'son görevden sonra gelir');
+    await t.tap(yenile);
+    await t.pumpAndSettle();
+    expect(find.text('Rota yeniden hesaplansın mı?'), findsOneWidget);
+    expect(find.textContaining('1 / 3 görev tamamlandı'), findsOneWidget, reason: 'mevcut ilerleme yazılır');
+    expect(find.textContaining('sayaç 0'), findsOneWidget);
+    expect(find.textContaining('silinmez'), findsOneWidget);
+    await t.tap(find.text('Vazgeç'));
+    await t.pumpAndSettle();
+    expect(s.premiumIstekleri.where((e) => e.startsWith('POST /rota-yenile')), isEmpty, reason: 'vazgeçince istek yok');
+    await t.tap(yenile);
+    await t.pumpAndSettle();
+    await t.tap(find.text('Yeniden hesapla'));
+    await t.pumpAndSettle();
+    expect(s.premiumIstekleri.where((e) => e.startsWith('POST /rota-yenile')).length, 1);
+    await t.dragUntilVisible(find.byKey(const ValueKey('rota-sayac')), liste, const Offset(0, 300));
+    expect(find.text('0 / 3 görev tamamlandı'), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('P19) Rota yok açıklaması: "Tekrarlar farklı soru sayısını artırmaz."; eski cümle yok', (t) async {
+    final s = SahteSunucu()..paketli = true..rotaYaniti = {'rota': null, 'yeterli': false, 'cevap': 12, 'farkliSoru': 9, 'gerekenCevap': 20, 'gerekenFarkli': 15};
+    final m = await _ac(t, s);
+    await _menu(t, m, MenuSayfasi.rota);
+    expect(find.textContaining('Tekrarlar farklı soru sayısını artırmaz.'), findsOneWidget);
+    expect(find.textContaining('Aynı soruları tekrar çözmek'), findsNothing);
+  });
+
+  for (final (genislik, tema) in [(320.0, 'acik'), (320.0, 'koyu'), (390.0, 'acik'), (390.0, 'koyu')]) {
+    testWidgets('P20) Büyük yazı (2x) ve ekran okuyucu ($genislik dp, $tema): rota sonu, onay, yeterli soru yok kartı taşmaz; düğmeler etiketli', (t) async {
+      final handle = t.ensureSemantics();
+      t.view.physicalSize = Size(genislik, 2400);
+      t.view.devicePixelRatio = 1.0;
+      t.platformDispatcher.textScaleFactorTestValue = 2.0;
+      addTearDown(t.view.resetPhysicalSize);
+      addTearDown(t.view.resetDevicePixelRatio);
+      addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+      final r = _rota(tamam: 1);
+      ((r['gorevler'] as List)[1] as Map<String, dynamic>)['yeterliSoruYok'] = true;
+      final s = SahteSunucu()..paketli = true..rotaYaniti = {'rota': r}..rotaYenileYaniti = {'rota': _rota()};
+      final api = _api(s);
+      final m = UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali', 'tema': tema}))..magaza = SahteMagaza();
+      await m.baslat();
+      await t.pumpWidget(AkeUygulamasi(model: m));
+      await t.pumpAndSettle();
+      await _menu(t, m, MenuSayfasi.rota);
+      final sorunlar = <String>[];
+      Future<void> denetle(String ad) async {
+        for (final k in [androidTapTargetGuideline, labeledTapTargetGuideline, textContrastGuideline]) {
+          final e = await k.evaluate(t);
+          if (!e.passed) sorunlar.add('[$ad] ${k.description}: ${e.reason}');
+        }
+      }
+      await denetle('rota-ust');
+      final yenile = find.byKey(const ValueKey('rota-yenile'));
+      await t.dragUntilVisible(yenile, find.byKey(const ValueKey('rota-liste')), const Offset(0, -300));
+      expect(t.getSemantics(yenile).label, contains('Rotayı yeniden hesapla'));
+      await denetle('rota-son');
+      await t.tap(yenile);
+      await t.pumpAndSettle();
+      expect(find.text('Rota yeniden hesaplansın mı?'), findsOneWidget);
+      expect(t.getSemantics(find.text('Yeniden hesapla')).label, contains('Yeniden hesapla'));
+      expect(t.getSemantics(find.text('Vazgeç')).label, contains('Vazgeç'));
+      await denetle('onay');
+      expect(t.takeException(), isNull, reason: 'büyük yazıda taşma/hata yok');
+      handle.dispose();
+      expect(sorunlar, isEmpty, reason: sorunlar.join('\n'));
+    });
+  }
 
   for (final (genislik, tema) in [(320.0, 'acik'), (320.0, 'koyu'), (390.0, 'acik'), (390.0, 'koyu')]) {
     testWidgets('P16) Erişilebilirlik ($genislik dp, $tema): dokunma hedefi, etiket ve metin karşıtlığı — rota, rota yok, analiz', (t) async {

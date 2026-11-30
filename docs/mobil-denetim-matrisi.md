@@ -27,7 +27,7 @@
 | Paketler (Atılım aboneliği varken) | İkinci abonelik başlatılamaz; Premium geçişinin henüz kurulmadığı yazılı | Geçti | W | `odeme_test` 34 (mağaza çağrısı sayısı 0) | Premium'a yükseltme akışı bilerek YOK |
 | Mağaza doğrulama (sunucu) | Yalnız sunucu mağazadan doğrulayınca erişim; kapalı ürün `urun_kapali` | Geçti (sahte Google/Apple) | N | `tests/magaza-dogrulama.test.mjs` | **Gerçek Play/App Store sandbox işlemi yok** |
 | Preview mağaza durumu | `AKE_MAGAZA` kapalı → `503 kapali` | Gözlendi | **P** | `/api/hesap/magaza` ücretsiz ve Atılım hesaplarıyla 503 | — |
-| Premium rota ve analiz (mobil ekran) | Her durum: yükleniyor, veri yok, hata+tekrar dene, 403, eski yanıt, hesap ayrımı | Geçti | W | `premium_test` P1–P12 | Ekranlar gerçek cihazda ve Preview'a karşı çalıştırılmadı (emülatör/iOS yürüyüşü sahte sunucuyla, aşağıdaki "Premium ekran yürüyüşü" bölümü) |
+| Premium rota ve analiz (mobil ekran) | Her durum: yükleniyor, veri yok, hata+tekrar dene, 403, eski yanıt, hesap ayrımı | Geçti | W | `premium_test` P1–P20 | Ekranlar gerçek cihazda ve Preview'a karşı çalıştırılmadı (emülatör/iOS yürüyüşü sahte sunucuyla, aşağıdaki "Premium ekran yürüyüşü" bölümü) |
 | Premium rota ve analiz (sunucu) | Premium dışı 403; <20 cevap 422; zayıf konu → rota; sonradan çözülen sorular görevi tamamlar; hesap ayrımı | Geçti | N, **P** | Aşağıdaki "Preview kanıtı" | — |
 | Ayarlar | Profil/hedef yazılır, bilinmeyen alan korunur, tema | Geçti | W, A, I | `ozellik_test`, yürüyüş | Premium menüsü uzayınca Ayarlar kıvrım altında kalabiliyordu (emülatör yürüyüşü kırıldı) → yürüyüş kaydırır |
 | Çıkış | Ağ yoksa bile yerel oturum silinir; Premium girişi yeni hesaba miras kalmaz | Geçti | W | `api_test`, `premium_test` P12 | — |
@@ -101,6 +101,20 @@ Temizlik: yalnız `zz-q1`/`zz-q2` satırları silindi. Sonrası: kullanıcı 7, 
 
 - **Debug APK (322bec2 için):** artefakt `ake-akademi-android-debug-magaza-sandbox` (id 15330942758), run 46313523929; gömülü adres `https://mobil-magaza-sandbox.akeakademi.pages.dev`; sha256 `37f96b1313f945cb93721a5e25be8b291f4a0fd4fbb45fb1f455f910fccff45c`, 159 594 904 bayt. Derleme kaydındaki commit `7b8e8a9` PR birleşim referansıdır; PR başı `322bec2`. Bu belge commit'i yalnız dokümandır; kod değişmediği için APK `322bec2` için geçerli sayılır.
 
+### Premium arayüz düzeltmeleri (A + I + W, SAHTE sunucu) · kanıt `282d451`, CI run 46415193745 (5/5 yeşil)
+Sonuç: aşağıdaki üç düzeltme widget testlerinde (W), emülatörde 320/390 dp ve iOS simülatöründe (A, I; açık/koyu) doğrulandı. **Gerçek telefon (T) yapılmadı; bu satırlar "T geçti" anlamına gelmez.**
+
+| Düzeltme | Ne değişti | Doğrulama |
+|---|---|---|
+| "Rotayı yeniden hesapla" ikincil eylem | Görev listesinin SONUNDA metin düğmesi; basınca vazgeçilebilir onay: mevcut ilerleme (ör. 1 / 3), sayacın 0'dan başlayacağı, önceki rotanın sonucunun kayıtta kalacağı, soruların/analizin silinmeyeceği yazar; Vazgeç istek göndermez. Süresi dolan rotada "Yeni rota oluştur" özette kalır | W P18; A + I görüntüleri `86-…-alt`, `86b-…-onay` |
+| Metin | "Tekrarlar farklı soru sayısını artırmaz." (eski cümle kalktı) | W P19 |
+| "Yeterli soru yok" | Nedeni ve bugünkü uygun adım ("Serbest soru çöz") ilk görünen "Sıradaki adım" kartında; sonraki günlerin görevi erken açılmaz | W P15; A + I görüntüleri `89-…`, `89b-…` |
+| Büyük yazı ve ekran okuyucu | 320/390 dp × açık/koyu × yazı ×2: taşma yok; düğme/onay etiketleri okunur; dokunma hedefi ve kontrast kılavuzları geçti | W P20. **Gerçek TalkBack/VoiceOver denemesi yapılmadı** |
+
+- **Testler:** Flutter 183/183, Node 389/389. Yeni testler önce kırmızı koşuldu (P15, P18, P19 beklenen nedenle düştü), sonra yeşil.
+- **Görüntüler:** kanıt dalları `kanit/pr43-282d451` (emülatör), `kanit/pr43-ios-282d451` (iOS). Veri uygulama içi sahte sunucudandır; gerçek Preview'a bağlanmaz.
+- **GÜNCEL debug APK = `282d451`:** artefakt `ake-akademi-android-debug-magaza-sandbox` (id 15377330482), run 46415193745; gömülü adres `https://mobil-magaza-sandbox.akeakademi.pages.dev`; sha256 `6327ca80f4a024f91636b11026a05b01a17bfcb3f444d65171cb8e2e49d60bf9`, 159 595 460 bayt; derleme kaydındaki commit `8e2323b` PR birleşim referansıdır. **Bu belge commit'i yalnız dokümandır, kod değişmedi; `282d451` kaynaklı APK geçerli kalır ve belge için yeniden derleme beklenmedi.** (Önceki bölümdeki `322bec2` APK'si eskidir.)
+
 ### Android emülatöründe gerçek Preview API'si ile Premium yürüyüşü: YAPILAMADI (teknik engel; durum değişmedi)
 - Flutter bu çalışma ortamında kurulu değil; uygulama yalnız CI'da (GitHub Actions) derlenir/çalışır.
 - CI emülatör işi uygulamayı uygulama içi SAHTE verilerle yürütür; gerçek Preview'a bağlanmaz. Bağlamak için Preview'da giriş anahtarı gerekir; gerçek hesap kullanılmaz, sentetik anahtarı CI'a gizli bilgi olarak koymak da test D1'ine CI'dan erişim açmak demektir (onay gerektirir).
@@ -108,4 +122,4 @@ Temizlik: yalnız `zz-q1`/`zz-q2` satırları silindi. Sonrası: kullanıcı 7, 
 - Bunun yerine: sunucu Node testleri + Preview API kanıtı (yukarıda) + mobil widget testi P13 (havuz yetersiz durumu). Menü → Premium rota → soru çöz → analiz yürüyüşü yalnız sahte veriyle emülatörde ve iOS simülatöründe gösterilir (yukarıdaki bölüm).
 
 ### Gerçek ortam gerektiren, yapılmayanlar
-Gerçek telefon; gerçek AI anahtarı; Play/App Store hesabı ve sandbox işlemi; Resend ile gerçek e-posta kodu; mobil uygulamanın Preview'a karşı çalıştırılması.
+Gerçek telefon (hazırlık planı: `docs/mobil-gercek-android-testi-plani.md`; henüz YAPILMADI); gerçek AI anahtarı; Play/App Store hesabı ve sandbox işlemi; Resend ile gerçek e-posta kodu; mobil uygulamanın Preview'a karşı çalıştırılması.

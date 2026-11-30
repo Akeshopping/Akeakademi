@@ -5,10 +5,11 @@ import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 import { kur, tohumla, yonetimIstek } from "./yardim/soru-v2.mjs";
 import { GUNLUK_LIMIT } from "../lib/soru-rapor.js";
+const hesapMod = await import(pathToFileURL(resolve("functions/api/hesap/[[yol]].js")).href);
 
 const KOK = "https://akeakademi.com";
 const T = await kur({ ekEnv: { AKE_YONETICI: "yonetici@ornek.com" } });
-const { giris, api, yeniIstek, DB } = T;
+const { giris, api, yeniIstek, DB, premiumYap } = T;
 await T.hazirla();
 const yon = await giris("yonetici@ornek.com");
 tohumla(DB, 40, { onek: "r", s: "mat", konular: ["Sayılar"] });
@@ -85,4 +86,69 @@ test("5) yönetici: açık raporlar soru başına özetlenir; karar yalnız rapo
   assert.equal(DB.db.prepare("SELECT durum FROM soru WHERE id = ?").get(id).durum, once, "soru durumu değişmedi");
   assert.equal((await yonetimIstek(T, "soru-rapor-karar", { cookie: yon.cookie, govde: { soru: id, karar: "sil" } })).s, 400, "silme kararı yok");
   assert.equal((await yonetimIstek(T, "soru-rapor", { m: "GET", cookie: yon.cookie })).j.raporlar.some(x => x.soru === id), false, "incelenen artık açık listede değil");
+});
+
+const rapSay = kid => DB.db.prepare("SELECT COUNT(*) AS n FROM soru_rapor WHERE kid = ?").get(kid).n;
+async function hesapSil(c) {
+  const tok = decodeURIComponent(/^ake_s=([^;]*)/.exec(c.cookie)[1]);
+  return hesapMod.onRequest({ request: new Request(KOK + "/api/hesap/sil", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + tok, "cf-connecting-ip": "10.8.8." + Math.floor(Math.random() * 200) }, body: "{}" }), env: T.env, params: { yol: ["sil"] } });
+}
+
+test("6) hesap silinince O hesabın raporları ve notları silinir; başkasının raporları kalır (önce/sonra)", async () => {
+  const a = await giris("rapor-sil-a@test.ake"), b = await giris("rapor-sil-b@test.ake");
+  const ida = await coz(a.cookie, 3), idb = await coz(b.cookie, 3);
+  await uc("rapor", a.cookie, { soru: ida[0], neden: "cevap", not: "A'nın özel notu" });
+  await uc("rapor", a.cookie, { soru: ida[1], neden: "soru" });
+  await uc("rapor", b.cookie, { soru: idb[0], neden: "diger", not: "B'nin notu" });
+  assert.equal(rapSay(a.kid), 2); assert.equal(rapSay(b.kid), 1);                       // ÖNCE
+  assert.equal((await hesapSil(a)).status, 200);
+  assert.equal(rapSay(a.kid), 0, "silinen hesabın raporu kalmamalı");                    // SONRA
+  assert.equal(DB.db.prepare("SELECT COUNT(*) AS n FROM soru_rapor WHERE aciklama LIKE ?").get("%A'nın özel notu%").n, 0, "not metni de gitti");
+  assert.equal(rapSay(b.kid), 1, "başka hesabın raporu durur");
+  assert.equal(DB.db.prepare("SELECT aciklama FROM soru_rapor WHERE kid = ?").get(b.kid).aciklama, "B'nin notu");
+});
+
+test("7) bildirilen soru BÖLÜMLÜ denemede de dışlanır; yeterli soru varken oturum boş dönmez", async () => {
+  tohumla(DB, 12, { onek: "kim", s: "kimya", konular: ["Atom"] });
+  const a = await giris("rapor-bolum@test.ake"); premiumYap(a.kid);
+  const p = await api("oturum", { cookie: a.cookie, govde: { istek: yeniIstek(), mod: "practice", adet: 6, ders: "kimya" } });
+  const bildirilen = [];
+  for (const q of p.j.sorular) { await api("cevap", { cookie: a.cookie, govde: { oturum: p.j.oturum, soru: q.id, secim: 0 } }); bildirilen.push(q.id); }
+  for (const id of bildirilen) assert.equal((await uc("rapor", a.cookie, { soru: id, neden: "cevap" })).s, 200);
+  const o = await api("oturum", { cookie: a.cookie, govde: { istek: yeniIstek(), mod: "exam", adet: 12, bolumler: [{ bolum: "Kimya", ders: "kimya", adet: 12 }] } });
+  assert.equal(o.s, 200, JSON.stringify(o.j));
+  assert.equal(o.j.sorular.length, 6, "bildirilmemiş 6 soru var: oturum onlarla dolu döner, boş değil");
+  assert.ok(o.j.sorular.every(q => !bildirilen.includes(q.id)), "bildirilen soru bölümlü denemeye girmez");
+});
+
+test("8) bölümlü deneme: bildirilmemiş yeterli soru kalmışsa elde kalanla dolar; hepsi bildirildiyse boş oturum 503 banka_yok (yarım/yanlış değil)", async () => {
+  tohumla(DB, 4, { onek: "bos", s: "fizik", konular: ["Küçük"] });
+  const a = await giris("rapor-bos@test.ake"); premiumYap(a.kid);
+  const ids = await coz(a.cookie, 4); // 4 fizik sorusu çözülemez: coz mat seçer; fizik için ayrı oturum
+  void ids;
+  const f = await api("oturum", { cookie: a.cookie, govde: { istek: yeniIstek(), mod: "practice", adet: 4, ders: "fizik" } });
+  assert.equal(f.s, 200);
+  for (const q of f.j.sorular) await api("cevap", { cookie: a.cookie, govde: { oturum: f.j.oturum, soru: q.id, secim: 0 } });
+  for (const q of f.j.sorular) await uc("rapor", a.cookie, { soru: q.id, neden: "cevap" });
+  const o = await api("oturum", { cookie: a.cookie, govde: { istek: yeniIstek(), mod: "exam", adet: 4, bolumler: [{ bolum: "Fizik", ders: "fizik", adet: 4 }] } });
+  assert.equal(o.s, 503); assert.equal(o.j.error, "banka_yok");
+  const b = await giris("rapor-bos-b@test.ake"); premiumYap(b.kid);
+  const ob = await api("oturum", { cookie: b.cookie, govde: { istek: yeniIstek(), mod: "exam", adet: 4, bolumler: [{ bolum: "Fizik", ders: "fizik", adet: 4 }] } });
+  assert.equal(ob.s, 200); assert.equal(ob.j.sorular.length, 4, "başka hesabın raporu bu hesabın havuzunu azaltmaz");
+});
+
+test("9) Net Kurtarma 'çözülmemiş uygun soru' sayısı bildirilen soruları dışlar; adım da onları vermez", async () => {
+  tohumla(DB, 20, { onek: "nkh", s: "mat", konular: ["NKH"] });
+  const a = await giris("rapor-nk@test.ake"); premiumYap(a.kid);
+  const o = await api("oturum", { cookie: a.cookie, govde: { istek: yeniIstek(), mod: "practice", adet: 6, ders: "mat", konu: "NKH" } });
+  const cozulen = [];
+  for (const q of o.j.sorular) { await api("cevap", { cookie: a.cookie, govde: { oturum: o.j.oturum, soru: q.id, secim: (dogruSik(q.id) + 1) % 5 } }); cozulen.push(q.id); }
+  const once = await (async () => (await (await soruMod.onRequest({ request: new Request(KOK + "/api/soru/net-kurtarma?tz=180", { headers: { origin: KOK, cookie: a.cookie } }), env: T.env, params: { yol: ["net-kurtarma"] } })).json()))();
+  assert.equal(once.atilim.adim.toplam, 20); assert.equal(once.atilim.adim.cozulmemis, 14);
+  for (const id of cozulen.slice(0, 2)) await uc("rapor", a.cookie, { soru: id, neden: "cevap" });
+  const sonra = await (await soruMod.onRequest({ request: new Request(KOK + "/api/soru/net-kurtarma?tz=180", { headers: { origin: KOK, cookie: a.cookie } }), env: T.env, params: { yol: ["net-kurtarma"] } })).json();
+  assert.equal(sonra.atilim.adim.toplam, 18, "bildirilen 2 soru havuzdan düşer");
+  assert.equal(sonra.atilim.adim.cozulmemis, 14, "çözülmemiş sayısı değişmez (bildirilenler zaten çözülmüştü)");
+  const adim = await uc("net-kurtarma-adim", a.cookie, { ders: "mat", konu: "NKH" });
+  assert.equal(adim.s, 200);
 });

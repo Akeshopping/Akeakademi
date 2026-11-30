@@ -255,6 +255,7 @@ export async function onRequest({ request, env, params }) {
       "DELETE FROM premium_rota WHERE kid = ?",
       "DELETE FROM net_kurtarma_neden WHERE kid = ?",
       "DELETE FROM net_kurtarma_gorev WHERE kid = ?",
+      "DELETE FROM soru_rapor WHERE kid = ?",   /* öğrenci soru raporları ve notları */
       "UPDATE magaza_islem SET kid = 'silindi' WHERE kid = ?" /* mağaza işlemi başka hesaba geçmesin; abonelik mağazadan iptal edilmelidir */
     ]) { try { await env.DB.prepare(q).bind(u.id).run(); } catch (e) { if (!/no such table/i.test(String(e && e.message))) console.error("soru verisi sil", e); } }
     await env.DB.batch([

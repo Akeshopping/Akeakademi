@@ -138,7 +138,7 @@ E) 22
 
 ## Soru 14
 
-A ve B kentleri arasındaki yolu aynı sabit hızla giden otobüsler her iki kentten de 20 dakikada bir kalkıyor; bir otobüs bu yolu 3 saatte alıyor. İki kentten kalkışlar eş zamanlıdır: A'dan her otobüs kalktığında B'den de bir otobüs kalkıyor. A'dan hareket eden bir yolcu, yolculuğu boyunca B'den A'ya doğru gelen kaç otobüsle karşılaşır? (Kalkış ve varış kentlerindeki buluşmalar karşılaşma sayılmaz.)
+A ve B kentleri arasındaki yolu aynı sabit hızla giden otobüsler her iki kentten de 20 dakikada bir kalkıyor; bir otobüs bu yolu 3 saatte alıyor; seferler gün boyu kesintisiz sürüyor. İki kentten kalkışlar eş zamanlıdır: A'dan her otobüs kalktığında B'den de bir otobüs kalkıyor. A'dan hareket eden bir yolcu, yolculuğu boyunca B'den A'ya doğru gelen kaç otobüsle karşılaşır? (Kalkış ve varış kentlerindeki buluşmalar karşılaşma sayılmaz.)
 
 A) 9  
 B) 10  

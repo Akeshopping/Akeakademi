@@ -22,8 +22,8 @@ export const TASLAKLAR = [
     const yarim = Cp(Fr(3, 9), Fr(1, 2)), geri = Fr(ok, 81), sirasiz = Fr(ok, C(9, 2)), yalniz = Fr(3, 9), buyuk = Fr([3, 6, 9].reduce((s, k) => s + (9 - k), 0), top);
     return { dogru, yanlis: [[yarim, "İkinci kartın küçük olma olasılığını her zaman 1/2 sanmak (kartın sayısı değiştikçe seçenek sayısı da değişir)"], [geri, "Kartları geri koyarak çekilmiş gibi 9·9 = 81 sıralı çift almak"], [sirasiz, "Paydada sıralı çift yerine sırasız çift sayısı C(9,2) = 36 almak"], [yalniz, "İkinci koşulu unutup yalnız birinci kartın 3'ün katı olma olasılığını vermek"], [buyuk, "'Küçük' yerine 'büyük' koşulunu saymak"]],
       cozum: [`Sıralı çiftlerin sayısı 9·8 = ${top}.`, `Birinci kart 3 ise ikinci kart 1 ya da 2 olabilir: 2 durum; 6 ise 5 durum; 9 ise 8 durum.`, `İstenen durum sayısı 2 + 5 + 8 = ${ok}.`, `Olasılık = ${ok}/${top} = ${goster(dogru)}.`] }; } },
-{ k: "O2", t: "Olasılık", d: 3, beceri: "bağımsız olaylarda 'en az iki' için durum ayırma", kurgu: "üç cihaz farklı çalışma olasılıkları; en az ikisi çalışıyor",
-  zor: "Üç farklı olasılıkla 'tam iki' durumunun üç ayrı kolu ve 'üçü birden' durumu ayrı ayrı izlenmeli; tümleyene geçiş hata riskini artırır.",
+{ k: "O2", t: "Olasılık", d: 2, beceri: "bağımsız olaylarda 'en az iki' için durum ayırma", kurgu: "üç cihaz farklı çalışma olasılıkları; en az ikisi çalışıyor",
+  zor: "Üç bağımsız olayda dört durumun (tam iki için üç kol + üçü birden) çarpım toplamı; bilinen kalıp, içgörü gerekmez, yalnız dikkatli sayım. Orta. (İlk etiket zor adayıydı; ölçüte uymadığı için düşürüldü.)",
   ikinciYontem: "Python: 2³ = 8 çalışma/çalışmama sonucunun kesin kesirlerle tam taraması.",
   q: "Birbirinden bağımsız çalışan üç cihazdan birincisi 1/2, ikincisi 2/3, üçüncüsü 3/4 olasılıkla çalışmaktadır. Bu cihazlardan en az ikisinin çalışma olasılığı kaçtır?",
   hesap() { const p = [Fr(1, 2), Fr(2, 3), Fr(3, 4)], q = p.map(x => Cx(I(1), x));
@@ -40,31 +40,31 @@ export const TASLAKLAR = [
     return { dogru, yanlis: [[Fr(40 - (a + b), 40), "Ortak eleman 36'yı iki kez çıkarmak (kesişimi eklememek)"], [Fr(a + b - ab, 40), "Olasılık yerine 'en az birinin katı olma' olasılığını vermek"], [Fr(40 - a, 40), "Yalnız 4'ün katı olmama koşulunu dikkate almak"], [Fr(40 - b, 40), "Yalnız 9'un katı olmama koşulunu dikkate almak"], [Fr(a + b, 40), "Birleşimi sayarken kesişimi çıkarmamak"], [Fr(ab, 40), "Yalnız hem 4'ün hem 9'un katı olan kartın (36) olasılığını vermek"]],
       cozum: [`4'ün katları: ${a} tane; 9'un katları: ${b} tane; her ikisinin de katı (36'nın katı): ${ab} tane.`, `4'ün ya da 9'un katı olan: ${a} + ${b} − ${ab} = ${a + b - ab} tane.`, `İstenen: ${40 - (a + b - ab)} tane; olasılık ${goster(dogru)}.`] }; } },
 // ---------------- PERMÜTASYON VE KOMBİNASYON
-{ k: "P1", t: "Permütasyon ve Kombinasyon", d: 3, beceri: "bölünebilme koşuluyla rakam sayma", kurgu: "1–6 rakamlarıyla, rakamları farklı üç basamaklı sayılar; 4'e bölünebilme",
-  zor: "4'e bölünebilme son iki basamaktan denetlenir; geçerli son iki basamak çiftleri (rakamları farklı) önce bulunmalı, sonra ilk basamak seçilmelidir. Üç koşulun (farklı rakam, bölünebilme, rakam kümesi) birlikte izlenmesi gerekir.",
+{ k: "P1", t: "Permütasyon ve Kombinasyon", d: 2, beceri: "bölünebilme koşuluyla rakam sayma", kurgu: "1–6 rakamlarıyla, rakamları farklı üç basamaklı sayılar; 4'e bölünebilme",
+  zor: "4'e bölünebilme için son iki basamak çiftleri bulunup ilk basamak seçilir; bilinen tek kalıp, koşullar ardışık uygulanır. Kalıp bilindiğinde rutin olduğundan orta. (İlk yazımda zor adayı etiketliydi; ‘şablon dışı içgörü veya birbirini etkileyen koşul’ ölçütüne uymadığı için düşürüldü.)",
   ikinciYontem: "Python: 100–999 arası her sayının rakam kümesi, farklılık ve 4'e bölünebilme açısından taranması.",
   q: "Rakamları birbirinden farklı olan ve yalnızca 1, 2, 3, 4, 5, 6 rakamları kullanılarak yazılabilen üç basamaklı doğal sayılardan kaç tanesi 4 ile tam bölünebilir?",
   hesap() { const sonlar = []; for (const a of [1, 2, 3, 4, 5, 6]) for (const b of [1, 2, 3, 4, 5, 6]) if (a !== b && (10 * a + b) % 4 === 0) sonlar.push(10 * a + b);
     const dogru = I(sonlar.length * 4); const tekrarli = []; for (const a of [1, 2, 3, 4, 5, 6]) for (const b of [1, 2, 3, 4, 5, 6]) if ((10 * a + b) % 4 === 0) tekrarli.push(10 * a + b);
     return { dogru, yanlis: [[I(3 * 5 * 4), "4'e bölünmeyi 'çift sayı olma' ile karıştırmak: son rakam çift ise 3·5·4"], [I(sonlar.length * 5), "İlk basamağı seçerken yalnızca son basamaktaki rakamı dışlayıp ikinci basamaktakini unutmak (8·5)"], [I(sonlar.length * 6), "Rakamların farklı olması koşulunu ilk basamak için uygulamamak (8·6)"], [I(tekrarli.length * 4), "Son iki basamak olarak 44 gibi rakamı tekrarlı çifti de saymak"]],
       cozum: [`Bir sayı, son iki basamağından oluşan sayı 4'ün katıysa 4'e bölünür.`, `Rakamları farklı ve 1–6 rakamlarından oluşan 4'ün katı çiftler: ${sonlar.join(", ")} → ${sonlar.length} çift.`, `Her çift için yüzler basamağına kalan 4 rakamdan biri gelir: ${sonlar.length}·4 = ${deger(dogru)}.`] }; } },
-{ k: "P2", t: "Permütasyon ve Kombinasyon", d: 3, beceri: "aralarında sabit sayıda kişi bulunan sıralama", kurgu: "8 kişi bir sıra; Ayşe ile Burak arasında tam iki kişi",
-  zor: "Konum çiftlerini (aradaki boşluğa göre), iki kişinin kendi aralarındaki sırayı ve kalanların dizilişini birlikte izlemek gerekir.",
+{ k: "P2", t: "Permütasyon ve Kombinasyon", d: 2, beceri: "aralarında sabit sayıda kişi bulunan sıralama", kurgu: "8 kişi bir sıra; Ayşe ile Burak arasında tam iki kişi",
+  zor: "Aradaki kişi sayısı sabit sıralama için bilinen kalıp: konum çifti × yer değiştirme × kalanların sıralanışı. Orta. (İlk etiket zor adayıydı; düşürüldü.)",
   ikinciYontem: "Python: 8 kişinin 40.320 permütasyonunun tamamının taranması.",
   q: "Ayşe ve Burak'ın da aralarında bulunduğu 8 kişi bir sıraya diziliyor. Ayşe ile Burak'ın arasında tam olarak iki kişi bulunduğuna göre bu 8 kişi kaç farklı biçimde sıralanabilir?",
   hesap() { const konum = 8 - 3, dogru = I(konum * 2 * fak(6));
     return { dogru, yanlis: [[I(konum * fak(6)), "Ayşe ile Burak'ın kendi aralarındaki sırayı (2!) unutmak"], [I((8 - 2) * 2 * fak(6)), "'Arada iki kişi' yerine 'arada bir kişi' gibi konum çifti saymak (6 konum çifti)"], [I(2 * fak(7)), "Ayşe ile Burak'ı yan yana sayıp 2·7! almak"], [I(2 * konum * 2 * fak(6)), "Ayşe–Burak sırasını iki kez saymak"], [I(konum * 2 * fak(4)), "Kalan altı kişiyi 6! yerine 4! ile sıralamak"], [I(konum * 2), "Yalnız konum çiftini ve yer değiştirmeyi sayıp kalan altı kişinin sıralanışını unutmak"]],
       cozum: [`Ayşe ve Burak arasında 2 kişi varsa konumları arasındaki fark 3'tür: (1,4), (2,5), (3,6), (4,7), (5,8) → ${konum} konum çifti.`, `Her konum çiftinde Ayşe ile Burak 2 biçimde yer değiştirir.`, `Kalan 6 kişi kalan 6 yere 6! = ${fak(6)} biçimde sıralanır.`, `Toplam ${konum}·2·${fak(6)} = ${deger(dogru)}.`] }; } },
-{ k: "P3", t: "Permütasyon ve Kombinasyon", d: 2, beceri: "koşullu seçimde doğrusal noktaları dışlama", kurgu: "9 nokta, 4'ü doğrusal; oluşan üçgen sayısı",
-  zor: "Doğrusal noktalardan seçilen üçlülerin üçgen olmadığı görülmeli; tek çıkarma adımıyla çözüldüğünden orta.",
+{ k: "P3", t: "Permütasyon ve Kombinasyon", d: 1, beceri: "koşullu seçimde doğrusal noktaları dışlama", kurgu: "9 nokta, 4'ü doğrusal; oluşan üçgen sayısı",
+  zor: "Tek fikir: doğrusal üçlüler üçgen vermez, C(9,3) − C(4,3). Kolay. (İlk etiket orta; ölçüte göre kolay adayı.)",
   ikinciYontem: "Python: koordinatlı 9 nokta kurulup 84 üçlünün alanının tek tek hesaplanması (varlık denetimi dahil).",
   q: "Bir düzlemde 9 nokta verilmiştir. Bu noktalardan 4'ü aynı bir doğru üzerindedir ve bunun dışında hiçbir üç nokta doğrusal değildir. Köşeleri bu 9 noktadan seçilen kaç farklı üçgen çizilebilir?",
   hesap() { const dogru = I(C(9, 3) - C(4, 3)); const dis = 5;
     return { dogru, yanlis: [[I(C(9, 3)), "Doğrusal noktaları hiç dışlamadan C(9,3) almak"], [I(C(9, 3) - 1), "Doğrusal dörtlüyü tek bir 'bozuk' durum sayıp 1 çıkarmak"], [I(C(9, 3) - C(4, 2)), "Doğrusal dörtlüden C(4,3) yerine C(4,2) = 6 çıkarmak"], [I(C(dis, 3) + 4 * C(dis, 2)), "Üçgenleri durumlara ayırırken iki köşesi doğrusal noktalardan olanları unutmak: C(5,3) + 4·C(5,2)"], [I(C(dis, 2) * 4), "Yalnız iki köşesi doğrusal dışı, biri doğrusal noktalardan olan üçgenleri saymak: C(5,2)·4"], [I(C(dis, 2) * 4 + C(4, 2) * dis), "Üç köşesi de doğrusal dışı olan üçgenleri (C(5,3)) saymayı unutmak"]],
       cozum: [`9 noktadan 3 nokta seçmenin yolu C(9,3) = ${C(9, 3)}.`, `Aynı doğru üzerindeki 4 noktadan seçilen üçlüler üçgen oluşturmaz: C(4,3) = ${C(4, 3)}.`, `Üçgen sayısı ${C(9, 3)} − ${C(4, 3)} = ${deger(dogru)}.`, `(Doğrulama: C(5,3) + 4·C(5,2) + C(4,2)·5 = ${C(5, 3)} + ${4 * C(5, 2)} + ${C(4, 2) * 5} = ${C(5, 3) + 4 * C(5, 2) + C(4, 2) * 5}.)`] }; } },
 // ---------------- FONKSİYONLAR
-{ k: "F1", t: "Fonksiyonlar", d: 2, beceri: "özyinelemeli tanımı adım adım uygulamak", kurgu: "f(x+1)=2f(x)−3, f(1)=5; f(4)",
-  zor: "Üç ardışık adımın doğru işlenmesi gerekir; doğrusal sanma hatası cazip. Tek kurallı olduğundan orta.",
+{ k: "F1", t: "Fonksiyonlar", d: 1, beceri: "özyinelemeli tanımı adım adım uygulamak", kurgu: "f(x+1)=2f(x)−3, f(1)=5; f(4)",
+  zor: "Üç ardışık mekanik adım; kavramsal içgörü ve tuzak yok, yalnızca adım sayısı hatası olası. Kolay. (İlk etiket orta; ölçüte göre kolay adayı.)",
   ikinciYontem: "Python: özyinelemeyi döngüyle çalıştırma ve kapalı biçim f(n)=2^n+3 ile ayrı denetleme.",
   q: "Bir f fonksiyonu için f(x + 1) = 2·f(x) − 3 bağıntısı veriliyor. f(1) = 5 olduğuna göre f(4) kaçtır?",
   hesap() { const f = [null, 5]; for (let n = 1; n < 5; n++) f[n + 1] = 2 * f[n] - 3; const dogru = I(f[4]);
@@ -80,8 +80,8 @@ export const TASLAKLAR = [
     const dogru = T(x1, x2);
     return { dogru, yanlis: [[x1, "Yalnız alt kolu (x < 1) kullanmak: x + 8 = 7"], [x2, "Yalnız üst kolu (x ≥ 1) kullanmak: 9x − 8 = 7"], [Cp(x1, x2), "Toplam yerine çarpımı vermek"], [T(dogru, I(3)), "Ara değer y = 3'ü de x çözümlerine eklemek"]],
       cozum: [`f(y) = 7 için: y < 1 ise y + 4 = 7 → y = 3 (koşula uymaz); y ≥ 1 ise 3y − 2 = 7 → y = 3 (uyar). Yani f(x) = 3 olmalı.`, `f(x) = 3: x < 1 ise x + 4 = 3 → x = −1 (uyar); x ≥ 1 ise 3x − 2 = 3 → x = 5/3 (uyar).`, `Toplam: −1 + 5/3 = ${goster(dogru)}.`] }; } },
-{ k: "F3", t: "Fonksiyonlar", d: 3, beceri: "fonksiyonel denklemden denklem sistemi kurmak", kurgu: "f(x)+2f(1−x)=3x+1; f(0)",
-  zor: "x yerine hem 0 hem 1 yazarak iki bilinmeyenli sistem kurmak gerekir; tek yerine koymayla sonuç çıkmaz.",
+{ k: "F3", t: "Fonksiyonlar", d: 2, beceri: "fonksiyonel denklemden denklem sistemi kurmak", kurgu: "f(x)+2f(1−x)=3x+1; f(0)",
+  zor: "x yerine 1−x yazma hilesi tek bilinen kalıptır; iki denklemli sistem kurulur. Orta. (İlk etiket zor adayıydı; tek hile olduğu için düşürüldü.)",
   ikinciYontem: "Python: f(x) = 7/3 − 3x kapalı biçiminin birçok x değerinde denklemi sağladığının kesin kesirle denetlenmesi ve (f(0), f(1)) ikilisinin ızgara taraması.",
   q: "f: R → R fonksiyonu her x gerçek sayısı için f(x) + 2·f(1 − x) = 3x + 1 eşitliğini sağladığına göre f(0) kaçtır?",
   hesap() { // x=0: f0 + 2 f1 = 1 ; x=1: f1 + 2 f0 = 4
@@ -159,8 +159,8 @@ export const TASLAKLAR = [
     const dogru = I(en);
     return { dogru, yanlis: [[I(9), "d > 11 koşulunu unutup a = 9, b = 10 almak (d = 10 çıkar, medyandan küçük)"], [I(10), "a'yı yalnız c = 11'den küçük olacak şekilde 10 sanmak"], [I(7), "Ayrık ve geçerli bir çözümü (a = 7) en büyük sanmak"], [I(11), "a < c koşulunu a ≤ c gibi okuyup a = 11 almak"], [I(5), "Toplamı 5·12 yerine medyanla 5·11 = 55 almak (ortalama–medyan karışıklığı)"]],
       cozum: [`Toplam 5·12 = 60; c = 11, e = 20 → a + b + d = 29.`, `Kısıtlar: a < b < 11, 11 < d < 20 (tam sayı), hepsi pozitif.`, `a'yı büyütmek için b = a + 1 alınır: 2a + 1 + d = 29 → d = 28 − 2a ve d ≥ 12 → a ≤ 8. a = 8, b = 9, d = 12 sağlar (8 < 9 < 11 < 12 < 20).`, `a = 9 ise b = 10 olur, d = 10 çıkar ve d > 11 koşulu bozulur. En büyük a = ${deger(dogru)}.`] }; } },
-{ k: "V1", t: "Veri analizi", d: 2, beceri: "daire grafiğinin merkez açılarından sayıya geçmek", kurgu: "720 öğrenci; 9. sınıf 120°, 10. sınıf 90°; 11. sınıf 12. sınıfın 2 katı; 12. sınıf sayısı",
-  zor: "Kalan açının oranla paylaştırılması ve açıdan öğrenci sayısına geçiş birlikte yapılmalı; orta.",
+{ k: "V1", t: "Veri analizi", d: 1, beceri: "daire grafiğinin merkez açılarından sayıya geçmek", kurgu: "720 öğrenci; 9. sınıf 120°, 10. sınıf 90°; 11. sınıf 12. sınıfın 2 katı; 12. sınıf sayısı",
+  zor: "Açıdan öğrenci sayısına geçiş ve oranla paylaştırma; üç basit adım. Kolay. (İlk etiket orta; ölçüte göre kolay adayı.)",
   ikinciYontem: "Python: 12. sınıfın merkez açısının 0–150 tam sayı taraması.",
   q: "Bir okulda 720 öğrenci vardır. Öğrencilerin sınıflara göre dağılımı gösteren daire grafiğinde 9. sınıfın merkez açısı 120°, 10. sınıfın merkez açısı 90°'dir. 11. sınıfta bulunan öğrenci sayısı 12. sınıftakinin 2 katı olduğuna göre 12. sınıftaki öğrenci sayısı kaçtır?",
   hesap() { const kalan = 360 - 120 - 90, a12 = kalan / 3, dogru = I(720 * a12 / 360);
@@ -182,15 +182,15 @@ export const TASLAKLAR = [
     return { dogru, yanlis: [[I(n2), "Yalnız 2'nin üssünü dikkate almak (7,5 yukarı yuvarlanır → 8)"], [I(Math.floor(15 / 2)), "Yalnız 2'nin üssünü dikkate alıp 7,5'i aşağı yuvarlamak"], [I(15), "Üslerden en büyüğünü (15) doğrudan n sanmak"], [I(15 + 9), "İki üssü toplamak"]],
       cozum: [`20^n = (2²·5)^n = 2^(2n)·5^n.`, `2'nin üssü için 2n ≥ 15 → n ≥ 7,5 → n ≥ 8; 5'in üssü için n ≥ 9.`, `İki koşul birlikte sağlanmalı: n ≥ 9; en küçük n = ${deger(dogru)}.`] }; } },
 // ---------------- KÜMELER
-{ k: "K1", t: "Kümeler", d: 3, beceri: "üç kümede kapsama-dışlama ve yalnız-bir-kümede sayısı", kurgu: "s(A)=20, s(B)=18, s(C)=15; ikili ve üçlü kesişimler; yalnız bir kümede olanlar",
-  zor: "Yedi bölgenin (yalnız A, yalnız B, yalnız C, ikili kesişim dilimleri, üçlü kesişim) ayrı ayrı bulunması ve 'yalnız bir' ile 'birleşim' karıştırılmaması gerekir.",
+{ k: "K1", t: "Kümeler", d: 2, beceri: "üç kümede kapsama-dışlama ve yalnız-bir-kümede sayısı", kurgu: "s(A)=20, s(B)=18, s(C)=15; ikili ve üçlü kesişimler; yalnız bir kümede olanlar",
+  zor: "Üç kümede yedi bölgenin standart Venn çözümü; bilinen kalıp, işlem sayısı çok ama içgörü yok. Orta. (İlk etiket zor adayıydı; düşürüldü.)",
   ikinciYontem: "Python: yedi bölge büyüklüklerinin tam taraması (yalnız A, yalnız B, yalnız C, AB, BC, AC, ABC) ve verilen yedi sayıyla tutarlılık denetimi.",
   q: "A, B ve C kümeleri için s(A) = 20, s(B) = 18, s(C) = 15, s(A ∩ B) = 6, s(B ∩ C) = 5, s(A ∩ C) = 4 ve s(A ∩ B ∩ C) = 2'dir. Buna göre bu kümelerden yalnız birine ait olan eleman sayısı kaçtır?",
   hesap() { const aS = 20 - 6 - 4 + 2, bS = 18 - 6 - 5 + 2, cS = 15 - 5 - 4 + 2, dogru = I(aS + bS + cS); const birlesim = aS + bS + cS + (6 - 2) + (5 - 2) + (4 - 2) + 2;
     return { dogru, yanlis: [[I(birlesim), "Yalnız bir kümedekiler yerine A ∪ B ∪ C'nin eleman sayısını vermek"], [I(53 - 15), "Birleşim formülünde üçlü kesişimi eklemeyi unutup (53 − 15) bu sonucu 'yalnız bir kümede' sanmak"], [I(53 - 30), "İkili kesişimleri iki kez çıkarıp üçlü kesişimi eklememek"], [I((6 - 2) + (5 - 2) + (4 - 2)), "'Tam iki kümede olanları' sayıp yalnız birde olanlarla karıştırmak"], [I(aS + bS + cS + 2), "Üçlü kesişimi de yalnız bir kümedekilere eklemek"], [I(6 + 5 + 4), "İkili kesişimlerin toplamını (6 + 5 + 4) vermek"]],
       cozum: [`Yalnız A: 20 − 6 − 4 + 2 = ${aS}; yalnız B: 18 − 6 − 5 + 2 = ${bS}; yalnız C: 15 − 5 − 4 + 2 = ${cS}.`, `Toplam: ${aS} + ${bS} + ${cS} = ${deger(dogru)}.`, `(Doğrulama: tam iki kümede 4 + 3 + 2 = 9, üçünde 2; birleşim ${birlesim}.)`] }; } },
-{ k: "K2", t: "Kümeler", d: 2, beceri: "belirli elemanı içeren ve içermeyen alt kümeleri saymak", kurgu: "A={1,…,8}; 4 elemanlı alt kümelerden 1'i içeren, 8'i içermeyenler",
-  zor: "Bir elemanın içerilip diğerinin dışlanmasıyla kalan elemanların ve seçilecek sayının doğru belirlenmesi gerekir; tek adım, orta.",
+{ k: "K2", t: "Kümeler", d: 1, beceri: "belirli elemanı içeren ve içermeyen alt kümeleri saymak", kurgu: "A={1,…,8}; 4 elemanlı alt kümelerden 1'i içeren, 8'i içermeyenler",
+  zor: "Bir eleman içeride, biri dışarıda; kalan elemanlardan seçim tek adım. Kolay. (İlk etiket orta; ölçüte göre kolay adayı.)",
   ikinciYontem: "Python: 8 elemanlı kümenin 70 tane 4 elemanlı alt kümesinin tek tek incelenmesi.",
   q: "A = {1, 2, 3, 4, 5, 6, 7, 8} kümesinin 4 elemanlı alt kümelerinden kaç tanesi 1 elemanını içerir, 8 elemanını içermez?",
   hesap() { const dogru = I(C(6, 3)); return { dogru, yanlis: [[I(C(6, 4)), "Kalan 6 elemandan 3 yerine 4 eleman seçmek"], [I(C(7, 3)), "8'i dışlama koşulunu dikkate almadan kalan 7 elemandan 3 seçmek"], [I(C(8, 3)), "1'in içerilmesini sayıp kalan 8 elemandan 3 seçmek"], [I(C(8, 4)), "Koşulları hiç dikkate almadan tüm 4 elemanlı alt kümeleri saymak"], [I(C(5, 3)), "Kalan eleman sayısını 5 sanmak (2 eleman daha dışlamak)"]],
@@ -203,8 +203,8 @@ export const TASLAKLAR = [
   hesap() { const a = 3, b = 2; if (a * a + 2 * b * b !== 17 || 2 * a * b !== 12) throw new Error("R1"); const dogru = I(a * b);
     return { dogru, yanlis: [[I(a + b), "a·b yerine a + b değerini vermek"], [I(b), "Yalnız b'yi (√2'nin katsayısını) vermek"], [I(a * a + b * b), "a·b yerine a² + b² değerini vermek"], [I(12), "√2'li terimin katsayısını (2ab = 12) a·b sanmak"], [I(17), "Kök içindeki sabiti cevap sanmak"]],
       cozum: [`(a + b√2)² = a² + 2b² + 2ab√2 = 17 + 12√2 olmalı.`, `2ab = 12 → ab = 6; a² + 2b² = 17 sağlayan (a, b) = (3, 2): 9 + 8 = 17.`, `a·b = ${deger(dogru)}.`] }; } },
-{ k: "R2", t: "Köklü sayılar", d: 3, beceri: "eşlenikle sadeleştirilen terimlerin teleskopik toplamı", kurgu: "1/(√1+√2)+…+1/(√15+√16)",
-  zor: "Her terimin eşlenikle sadeleştirilip ardışık terimlerin yok olduğu örüntünün görülmesi gerekir; 15 terimin tek tek hesabı pratik değildir.",
+{ k: "R2", t: "Köklü sayılar", d: 2, beceri: "eşlenikle sadeleştirilen terimlerin teleskopik toplamı", kurgu: "1/(√1+√2)+…+1/(√15+√16)",
+  zor: "Eşlenikle sadeleştirip teleskopik toplama bağlama tek bilinen hile; hile görüldüğünde bir adımda çözülür. Orta. (İlk etiket zor adayıydı; tek şablon-hile olduğu için düşürüldü.)",
   ikinciYontem: "Python: 50 basamaklı ondalık aritmetikle 15 terimin sayısal toplamı ve kesin değerle karşılaştırma.",
   q: "1/(√1 + √2) + 1/(√2 + √3) + 1/(√3 + √4) + … + 1/(√15 + √16) toplamının değeri kaçtır?",
   hesap() { const dogru = I(Math.sqrt(16) - Math.sqrt(1));
@@ -243,7 +243,7 @@ export const TASLAKLAR = [
 { k: "H3", t: "Hareket Problemleri", d: 3, beceri: "periyodik kalkışlarda karşılaşma sayısını uç durumları dışlayarak saymak", kurgu: "A–B hattında her 20 dakikada kalkan otobüsler; 3 saatlik yolculukta karşıdan gelenlerle karşılaşma sayısı (terminaller hariç)",
   zor: "Karşılaşılan otobüslerin kalkış zamanı aralığı (−180, +180) dakika olarak kurulmalı, uç noktalar (terminalde buluşma) dışlanmalı ve aralıktaki 20'nin katları doğru sayılmalıdır; formül yok, uç durum denetimi gerekir.",
   ikinciYontem: "Python: kalkış zamanı 20k dakika olan otobüsler için karşılaşma anının kesin kesirle bulunup 0 < an < 180 ve otobüsün yolda olma koşulunun denetlenmesi (k = −100…100).",
-  q: "A ve B kentleri arasındaki yolu aynı sabit hızla giden otobüsler her iki kentten de 20 dakikada bir kalkıyor; bir otobüs bu yolu 3 saatte alıyor. İki kentten kalkışlar eş zamanlıdır: A'dan her otobüs kalktığında B'den de bir otobüs kalkıyor. A'dan hareket eden bir yolcu, yolculuğu boyunca B'den A'ya doğru gelen kaç otobüsle karşılaşır? (Kalkış ve varış kentlerindeki buluşmalar karşılaşma sayılmaz.)",
+  q: "A ve B kentleri arasındaki yolu aynı sabit hızla giden otobüsler her iki kentten de 20 dakikada bir kalkıyor; bir otobüs bu yolu 3 saatte alıyor; seferler gün boyu kesintisiz sürüyor. İki kentten kalkışlar eş zamanlıdır: A'dan her otobüs kalktığında B'den de bir otobüs kalkıyor. A'dan hareket eden bir yolcu, yolculuğu boyunca B'den A'ya doğru gelen kaç otobüsle karşılaşır? (Kalkış ve varış kentlerindeki buluşmalar karşılaşma sayılmaz.)",
   hesap() { let say = 0; for (let k = -100; k <= 100; k++) { const an = 90 + 10 * k; if (an > 0 && an < 180 && 20 * k < an && an < 20 * k + 180) say++; } const dogru = I(say);
     return { dogru, yanlis: [[I(180 / 20), "Yalnız yolculuk süresince kalkan otobüsleri sayıp (180 ÷ 20) yolda zaten bulunanları unutmak"], [I(2 * (180 / 20 - 1)), "İki yandaki 8'er otobüsü sayıp tam karşılaşma anında kalkan otobüsü unutmak"], [I(180 / 20 + 1), "Yolculuk süresince kalkan 9 otobüse kalkış anındakini ekleyip (10) yolda zaten bulunanları yine unutmak"], [I(say + 1), "Bir kentteki buluşmayı (terminalde) da karşılaşma saymak"], [I(say + 2), "Kalkış ve varış kentlerindeki iki buluşmayı da karşılaşma saymak"]],
       cozum: [`Yolculuk 180 dakika sürer. B'den kalkış anı 20k dakika (yolcunun kalkışı t = 0) olan otobüs, yolcuyla t = 90 + 10k dakikada karşılaşır (iki araç birlikte 180 dakikalık yolu kat eder).`, `Karşılaşma yolculuk sırasında (0 < t < 180) olmalı: −9 < k < 9 → k = −8, −7, …, 8. Bu aralıkta otobüs de yoldadır.`, `k = ±9 değerlerinde karşılaşma terminalde (kalkış veya varış kentinde) olur ve sayılmaz. Toplam 17 otobüs.`] }; } },

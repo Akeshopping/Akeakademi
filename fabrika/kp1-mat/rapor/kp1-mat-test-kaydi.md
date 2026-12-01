@@ -9,11 +9,12 @@
 | 0 | 01-yazim-taslak-uret | `node fabrika/kp1-mat/taslak-uret.mjs` | taslak sayısı: 33 |
 | 0 | 02-bagimsiz-dogrulama | `python3 -I fabrika/kp1-mat/bagimsiz.py` | Bağımsız doğrulama: 33 uyumlu, 0 sorunlu, toplam 33 |
 | 0 | 03-benzerlik | `python3 -I fabrika/kp1-mat/benzerlik.py` | eşik üstü (KABUL EDİLEN 25): [] |
-| 0 | 04-soru-dosyasi-uret | `node fabrika/kp1-mat/uret.mjs` | soru: 25 \| doğru konum A–E: 6,5,5,5,4 \| d2: 14 d3: 11 |
+| 0 | 04-soru-dosyasi-uret | `node fabrika/kp1-mat/uret.mjs` | soru: 25 \| doğru konum A–E: 6,5,5,5,4 \| d2: 16 d3: 5 |
 | 0 | 05-fabrika-dogrula | `node fabrika/dogrula.mjs fabrika/kp1-mat/cikti/kp1-mat-25.json` | HATA: 0 · UYARI: 0 |
 | 0 | 06-son-denetim | `python3 -I fabrika/kp1-mat/son-denetim.py` | son denetim: 25 soru, 0 hatalı |
 | 0 | 07-son-denetim-mutasyon | `python3 -I fabrika/kp1-mat/son-denetim.py --mutasyon` | mutasyon: 6/6 yakalandı |
-| 0 | 08-rapor-uret | `node fabrika/kp1-mat/rapor-uret.mjs` | üretildi: kp1-mat-anahtar.md, kp1-mat-cozumler.md, kp1-mat-dagilim-sonuc.md, kp1-mat-elenenler.md, kp1-mat-kor-inceleme.md, kp1-mat-rapor.md, kp1-mat-test-kaydi.md |
+| 0 | 08-rapor-uret | `node fabrika/kp1-mat/rapor-uret.mjs` | üretildi: kp1-mat-anahtar.md, kp1-mat-cozumler.md, kp1-mat-dagilim-sonuc.md, kp1-mat-elenenler.md, kp1-mat-kor-inceleme.md, kp1-mat-rapor.md, kp1-mat-revizyon-1.md, kp1-mat-test-kaydi.md, kp1-mat-yayin-oncesi-karar.md |
+| 0 | 08b-karar-uret | `node fabrika/kp1-mat/karar-uret.mjs` | karar dosyası üretildi; yayıma aday: 23 |
 | 0 | 09-kor-denetim | `python3 -I fabrika/kp1-mat/kor-denetim.py` | kör denetim: temiz |
 | 0 | 10-kor-denetim-mutasyon | `python3 -I fabrika/kp1-mat/kor-denetim.py --mutasyon` | mutasyon: 7/7 yakalandı |
 
@@ -39,7 +40,7 @@ Komut (depo kökünden): `node --test tests/*.test.mjs tests/panel/*.test.mjs`
 ```
 komut: git diff --cached --name-only origin/main | grep -vc '^fabrika/'
 fabrika dışı dosya sayısı: 0
-eklenen dosya sayısı: 42 (revizyon-1 dahil; fabrika dışı 0)
+eklenen dosya sayısı: 45 (yayın öncesi inceleme dahil; fabrika dışı 0)
 PR #47 dalı (soru/parti-2-r05-inceleme, yerel ref, 202 değişen dosya) ile ortak değişen dosya: 0
 ```
 
@@ -49,7 +50,7 @@ PR #47 dalı (soru/parti-2-r05-inceleme, yerel ref, 202 değişen dosya) ile ort
 
 | Dosya | SHA-256 |
 |---|---|
-| cikti/kp1-mat-25.json | a4a2ff2777d4530886c9bea134689c465277466b23a85f31eb2ac09986d30777 |
-| rapor/kp1-mat-kor-inceleme.md | 0302811b00d4f7c1f76c0e0e36532ef345e9d5147a343e056518bd5f464b7c23 |
+| cikti/kp1-mat-25.json | 4486984578011be9d3b463ac5d6fbb15afa1a44e0db30186bae5084ef9d87fb1 |
+| rapor/kp1-mat-kor-inceleme.md | 1e5f86d4e8d9ed789736bd1f0f309c4e33a84870441e874d296a7a1fea8f01b9 |
 | rapor/kp1-mat-anahtar.md | ef4576a4eb40e1d6f68e47d5d2f0dfd0687534d91e63c5a941c0d116f8286b04 |
-| rapor/kp1-mat-cozumler.md | 9a5a2eea85c2b86f4f56e3d6929c42872319d388178e498f01e9c3a19c934481 |
+| rapor/kp1-mat-cozumler.md | 9420a702da1ab7f084a16ac4f91aa25fbd99b8435d98b98342435b695c9904c0 |

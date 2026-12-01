@@ -18,7 +18,7 @@ def denetle(sorular, meta, bag):
         if v != sorted(v): e.append("şıklar artan değil")
         if v[a] != bs: e.append(f"işaretli {o[a]} ≠ bağımsız {bs}")
         if sum(1 for x in v if x == bs) != 1: e.append("bağımsız sonuca eşit şık sayısı 1 değil")
-        if q["d"] not in (2, 3): e.append("d geçersiz")
+        if q["d"] not in (1, 2, 3): e.append("d geçersiz")
         if any(re.search(r"hepsi|hiçbiri|yukarıdakilerin", x, re.I) for x in o): e.append("yasak şık")
         x = q["x"]
         if f"Doğru cevap {H[a]}) {o[a]}" not in x: e.append("açıklama işaretli şıkkı belirtmiyor")

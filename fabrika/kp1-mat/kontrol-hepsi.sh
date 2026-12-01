@@ -11,5 +11,6 @@ calistir 05-fabrika-dogrula              node fabrika/dogrula.mjs fabrika/kp1-ma
 calistir 06-son-denetim                  python3 -I fabrika/kp1-mat/son-denetim.py
 calistir 07-son-denetim-mutasyon         python3 -I fabrika/kp1-mat/son-denetim.py --mutasyon
 calistir 08-rapor-uret                   node fabrika/kp1-mat/rapor-uret.mjs
+calistir 08b-karar-uret                  node fabrika/kp1-mat/karar-uret.mjs
 calistir 09-kor-denetim                  python3 -I fabrika/kp1-mat/kor-denetim.py
 calistir 10-kor-denetim-mutasyon         python3 -I fabrika/kp1-mat/kor-denetim.py --mutasyon

@@ -1,6 +1,6 @@
 # kp1 · TYT Matematik · SORU BAZINDA RAPOR
 
-**Taslak · öğrenciye yayımlanmadı · D1'e aktarılmadı.** Zorluk: öğrenci verisi olmadığından d=3 “zor adayı”, d=2 “orta” olarak kaydedilmiştir (d=1 yok).
+**Taslak · öğrenciye yayımlanmadı · D1'e aktarılmadı.** Zorluk: öğrenci verisi olmadığından d=3 “zor adayı”, d=2 “orta”, d=1 “kolay adayı” olarak kaydedilmiştir; etiketler yazar değerlendirmesidir, öğretmen onayı bekler.
 
 Benzerlik: 3-gram Jaccard (ham metin), sayıları maskeleyen iskelet Jaccard'ı ve içerik kelimeleri Jaccard'ı; karşılaştırılan havuz: mevcut matematik bankası + PR #47 çıktıları (tekil 319 soru). Eşik: metin ya da iskelet ≥ 0,60 ise elenir. Ham benzerlik kavram kopyalarını tek başına yakalamaz (H2 örneği: ham 0,409 ile eşik altı kaldı); bu yüzden konu bazlı el ile kavram taraması da yapıldı.
 
@@ -25,7 +25,7 @@ Benzerlik: 3-gram Jaccard (ham metin), sayıları maskeleyen iskelet Jaccard'ı 
 - **Konu:** Permütasyon ve Kombinasyon
 - **Ölçülen beceri:** bölünebilme koşuluyla rakam sayma
 - **Kurgu:** 1–6 rakamlarıyla, rakamları farklı üç basamaklı sayılar; 4'e bölünebilme
-- **Zorluk:** d=3 (zor adayı) — 4'e bölünebilme son iki basamaktan denetlenir; geçerli son iki basamak çiftleri (rakamları farklı) önce bulunmalı, sonra ilk basamak seçilmelidir. Üç koşulun (farklı rakam, bölünebilme, rakam kümesi) birlikte izlenmesi gerekir.
+- **Zorluk:** d=2 (orta) — 4'e bölünebilme için son iki basamak çiftleri bulunup ilk basamak seçilir; bilinen tek kalıp, koşullar ardışık uygulanır. Kalıp bilindiğinde rutin olduğundan orta. (İlk yazımda zor adayı etiketliydi; ‘şablon dışı içgörü veya birbirini etkileyen koşul’ ölçütüne uymadığı için düşürüldü.)
 - **Doğru cevap (yazım):** A) 32
 - **İkinci çözüm yöntemi (yazımdan bağımsız):** Python: 100–999 arası her sayının rakam kümesi, farklılık ve 4'e bölünebilme açısından taranması.
   - Bağımsız sonuç: **32** → işaretli cevapla aynı
@@ -41,7 +41,7 @@ Benzerlik: 3-gram Jaccard (ham metin), sayıları maskeleyen iskelet Jaccard'ı 
 - **Konu:** Fonksiyonlar
 - **Ölçülen beceri:** özyinelemeli tanımı adım adım uygulamak
 - **Kurgu:** f(x+1)=2f(x)−3, f(1)=5; f(4)
-- **Zorluk:** d=2 (orta) — Üç ardışık adımın doğru işlenmesi gerekir; doğrusal sanma hatası cazip. Tek kurallı olduğundan orta.
+- **Zorluk:** d=1 (kolay adayı) — Üç ardışık mekanik adım; kavramsal içgörü ve tuzak yok, yalnızca adım sayısı hatası olası. Kolay. (İlk etiket orta; ölçüte göre kolay adayı.)
 - **Doğru cevap (yazım):** B) 19
 - **İkinci çözüm yöntemi (yazımdan bağımsız):** Python: özyinelemeyi döngüyle çalıştırma ve kapalı biçim f(n)=2^n+3 ile ayrı denetleme.
   - Bağımsız sonuç: **19** → işaretli cevapla aynı; not: kapalı biçim 2^4+3=19
@@ -121,7 +121,7 @@ Benzerlik: 3-gram Jaccard (ham metin), sayıları maskeleyen iskelet Jaccard'ı 
 - **Konu:** Kümeler
 - **Ölçülen beceri:** belirli elemanı içeren ve içermeyen alt kümeleri saymak
 - **Kurgu:** A={1,…,8}; 4 elemanlı alt kümelerden 1'i içeren, 8'i içermeyenler
-- **Zorluk:** d=2 (orta) — Bir elemanın içerilip diğerinin dışlanmasıyla kalan elemanların ve seçilecek sayının doğru belirlenmesi gerekir; tek adım, orta.
+- **Zorluk:** d=1 (kolay adayı) — Bir eleman içeride, biri dışarıda; kalan elemanlardan seçim tek adım. Kolay. (İlk etiket orta; ölçüte göre kolay adayı.)
 - **Doğru cevap (yazım):** C) 20
 - **İkinci çözüm yöntemi (yazımdan bağımsız):** Python: 8 elemanlı kümenin 70 tane 4 elemanlı alt kümesinin tek tek incelenmesi.
   - Bağımsız sonuç: **20** → işaretli cevapla aynı
@@ -137,7 +137,7 @@ Benzerlik: 3-gram Jaccard (ham metin), sayıları maskeleyen iskelet Jaccard'ı 
 - **Konu:** Olasılık
 - **Ölçülen beceri:** bağımsız olaylarda 'en az iki' için durum ayırma
 - **Kurgu:** üç cihaz farklı çalışma olasılıkları; en az ikisi çalışıyor
-- **Zorluk:** d=3 (zor adayı) — Üç farklı olasılıkla 'tam iki' durumunun üç ayrı kolu ve 'üçü birden' durumu ayrı ayrı izlenmeli; tümleyene geçiş hata riskini artırır.
+- **Zorluk:** d=2 (orta) — Üç bağımsız olayda dört durumun (tam iki için üç kol + üçü birden) çarpım toplamı; bilinen kalıp, içgörü gerekmez, yalnız dikkatli sayım. Orta. (İlk etiket zor adayıydı; ölçüte uymadığı için düşürüldü.)
 - **Doğru cevap (yazım):** D) 17/24
 - **İkinci çözüm yöntemi (yazımdan bağımsız):** Python: 2³ = 8 çalışma/çalışmama sonucunun kesin kesirlerle tam taraması.
   - Bağımsız sonuç: **17/24** → işaretli cevapla aynı
@@ -169,7 +169,7 @@ Benzerlik: 3-gram Jaccard (ham metin), sayıları maskeleyen iskelet Jaccard'ı 
 - **Konu:** Permütasyon ve Kombinasyon
 - **Ölçülen beceri:** koşullu seçimde doğrusal noktaları dışlama
 - **Kurgu:** 9 nokta, 4'ü doğrusal; oluşan üçgen sayısı
-- **Zorluk:** d=2 (orta) — Doğrusal noktalardan seçilen üçlülerin üçgen olmadığı görülmeli; tek çıkarma adımıyla çözüldüğünden orta.
+- **Zorluk:** d=1 (kolay adayı) — Tek fikir: doğrusal üçlüler üçgen vermez, C(9,3) − C(4,3). Kolay. (İlk etiket orta; ölçüte göre kolay adayı.)
 - **Doğru cevap (yazım):** E) 80
 - **İkinci çözüm yöntemi (yazımdan bağımsız):** Python: koordinatlı 9 nokta kurulup 84 üçlünün alanının tek tek hesaplanması (varlık denetimi dahil).
   - Bağımsız sonuç: **80** → işaretli cevapla aynı; not: doğrusal üçlü sayısı=4, yalnız ilk 4 noktadan=True
@@ -222,9 +222,9 @@ Benzerlik: 3-gram Jaccard (ham metin), sayıları maskeleyen iskelet Jaccard'ı 
 - **İkinci çözüm yöntemi (yazımdan bağımsız):** Python: kalkış zamanı 20k dakika olan otobüsler için karşılaşma anının kesin kesirle bulunup 0 < an < 180 ve otobüsün yolda olma koşulunun denetlenmesi (k = −100…100).
   - Bağımsız sonuç: **17** → işaretli cevapla aynı; not: karşılaşma sayısı=17
 - **Benzerlik denetimi (en yakın 3):**
-  - metin 0,324 · iskelet 0,332 · kelime 0,097 — banka:cikti/r06-tum-sorular.json:z5-mat-004
-  - metin 0,292 · iskelet 0,307 · kelime 0,064 — banka:cikti/r02-zor60.json:z1-mat-022
-  - metin 0,271 · iskelet 0,289 · kelime 0,062 — banka:cikti/r04-zor.json:z3-mat-019
+  - metin 0,306 · iskelet 0,313 · kelime 0,092 — banka:cikti/r06-tum-sorular.json:z5-mat-004
+  - metin 0,268 · iskelet 0,281 · kelime 0,059 — banka:cikti/r02-zor60.json:z1-mat-022
+  - metin 0,249 · iskelet 0,265 · kelime 0,103 — banka:pilot-100.json:AKE-YKS-PILOT-01-TYT-MAT-009
 - **Kavram taraması:** Bankada periyodik kalkışlı otobüsle karşılaşma sayımı yok; z5-mat-004 (A'dan karşılaşma noktası) farklı kavramdır.
 - **Çeldirici hata kaynakları:** A) 9; B) 10; C) 16; E) 18 (ayrıntı: çözüm dosyası)
 
@@ -249,7 +249,7 @@ Benzerlik: 3-gram Jaccard (ham metin), sayıları maskeleyen iskelet Jaccard'ı 
 - **Konu:** Veri analizi
 - **Ölçülen beceri:** daire grafiğinin merkez açılarından sayıya geçmek
 - **Kurgu:** 720 öğrenci; 9. sınıf 120°, 10. sınıf 90°; 11. sınıf 12. sınıfın 2 katı; 12. sınıf sayısı
-- **Zorluk:** d=2 (orta) — Kalan açının oranla paylaştırılması ve açıdan öğrenci sayısına geçiş birlikte yapılmalı; orta.
+- **Zorluk:** d=1 (kolay adayı) — Açıdan öğrenci sayısına geçiş ve oranla paylaştırma; üç basit adım. Kolay. (İlk etiket orta; ölçüte göre kolay adayı.)
 - **Doğru cevap (yazım):** A) 100
 - **İkinci çözüm yöntemi (yazımdan bağımsız):** Python: 12. sınıfın merkez açısının 0–150 tam sayı taraması.
   - Bağımsız sonuç: **100** → işaretli cevapla aynı; not: açı=[50]
@@ -265,7 +265,7 @@ Benzerlik: 3-gram Jaccard (ham metin), sayıları maskeleyen iskelet Jaccard'ı 
 - **Konu:** Kümeler
 - **Ölçülen beceri:** üç kümede kapsama-dışlama ve yalnız-bir-kümede sayısı
 - **Kurgu:** s(A)=20, s(B)=18, s(C)=15; ikili ve üçlü kesişimler; yalnız bir kümede olanlar
-- **Zorluk:** d=3 (zor adayı) — Yedi bölgenin (yalnız A, yalnız B, yalnız C, ikili kesişim dilimleri, üçlü kesişim) ayrı ayrı bulunması ve 'yalnız bir' ile 'birleşim' karıştırılmaması gerekir.
+- **Zorluk:** d=2 (orta) — Üç kümede yedi bölgenin standart Venn çözümü; bilinen kalıp, işlem sayısı çok ama içgörü yok. Orta. (İlk etiket zor adayıydı; düşürüldü.)
 - **Doğru cevap (yazım):** D) 29
 - **İkinci çözüm yöntemi (yazımdan bağımsız):** Python: yedi bölge büyüklüklerinin tam taraması (yalnız A, yalnız B, yalnız C, AB, BC, AC, ABC) ve verilen yedi sayıyla tutarlılık denetimi.
   - Bağımsız sonuç: **29** → işaretli cevapla aynı; not: çözüm sayısı=1: [(12, 9, 8, 4, 3, 2, 2)]
@@ -281,7 +281,7 @@ Benzerlik: 3-gram Jaccard (ham metin), sayıları maskeleyen iskelet Jaccard'ı 
 - **Konu:** Köklü sayılar
 - **Ölçülen beceri:** eşlenikle sadeleştirilen terimlerin teleskopik toplamı
 - **Kurgu:** 1/(√1+√2)+…+1/(√15+√16)
-- **Zorluk:** d=3 (zor adayı) — Her terimin eşlenikle sadeleştirilip ardışık terimlerin yok olduğu örüntünün görülmesi gerekir; 15 terimin tek tek hesabı pratik değildir.
+- **Zorluk:** d=2 (orta) — Eşlenikle sadeleştirip teleskopik toplama bağlama tek bilinen hile; hile görüldüğünde bir adımda çözülür. Orta. (İlk etiket zor adayıydı; tek şablon-hile olduğu için düşürüldü.)
 - **Doğru cevap (yazım):** A) 3
 - **İkinci çözüm yöntemi (yazımdan bağımsız):** Python: 50 basamaklı ondalık aritmetikle 15 terimin sayısal toplamı ve kesin değerle karşılaştırma.
   - Bağımsız sonuç: **3** → işaretli cevapla aynı; not: toplam=3.00000000000000000000000000000000000000000000000000000000000
@@ -313,7 +313,7 @@ Benzerlik: 3-gram Jaccard (ham metin), sayıları maskeleyen iskelet Jaccard'ı 
 - **Konu:** Permütasyon ve Kombinasyon
 - **Ölçülen beceri:** aralarında sabit sayıda kişi bulunan sıralama
 - **Kurgu:** 8 kişi bir sıra; Ayşe ile Burak arasında tam iki kişi
-- **Zorluk:** d=3 (zor adayı) — Konum çiftlerini (aradaki boşluğa göre), iki kişinin kendi aralarındaki sırayı ve kalanların dizilişini birlikte izlemek gerekir.
+- **Zorluk:** d=2 (orta) — Aradaki kişi sayısı sabit sıralama için bilinen kalıp: konum çifti × yer değiştirme × kalanların sıralanışı. Orta. (İlk etiket zor adayıydı; düşürüldü.)
 - **Doğru cevap (yazım):** D) 7200
 - **İkinci çözüm yöntemi (yazımdan bağımsız):** Python: 8 kişinin 40.320 permütasyonunun tamamının taranması.
   - Bağımsız sonuç: **7200** → işaretli cevapla aynı
@@ -329,7 +329,7 @@ Benzerlik: 3-gram Jaccard (ham metin), sayıları maskeleyen iskelet Jaccard'ı 
 - **Konu:** Fonksiyonlar
 - **Ölçülen beceri:** fonksiyonel denklemden denklem sistemi kurmak
 - **Kurgu:** f(x)+2f(1−x)=3x+1; f(0)
-- **Zorluk:** d=3 (zor adayı) — x yerine hem 0 hem 1 yazarak iki bilinmeyenli sistem kurmak gerekir; tek yerine koymayla sonuç çıkmaz.
+- **Zorluk:** d=2 (orta) — x yerine 1−x yazma hilesi tek bilinen kalıptır; iki denklemli sistem kurulur. Orta. (İlk etiket zor adayıydı; tek hile olduğu için düşürüldü.)
 - **Doğru cevap (yazım):** E) 7/3
 - **İkinci çözüm yöntemi (yazımdan bağımsız):** Python: f(x) = 7/3 − 3x kapalı biçiminin birçok x değerinde denklemi sağladığının kesin kesirle denetlenmesi ve (f(0), f(1)) ikilisinin ızgara taraması.
   - Bağımsız sonuç: **7/3** → işaretli cevapla aynı; not: fonksiyon her x için sağlıyor=True; ızgara çözümleri=[('7/3', '-2/3')]

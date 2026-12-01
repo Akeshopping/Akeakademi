@@ -1,0 +1,11 @@
+{
+  "hedef": 1000,
+  "durum": "TASLAK - hicbir soru yayina hazir degil",
+  "tarih": "2026-12-01",
+  "toplam": { "yazilan": 34, "elenen": 9, "kapilari_gecen": 25, "ogretmen_incelemesi_bekleyen": 25, "yayina_hazir": 0, "kalan": 975 },
+  "partiler": [
+    { "parti": "p001", "ders": "mat", "yazilan": 34, "elenen": 9, "gecen": 25, "dosya": "fabrika/k1000/partiler/p001.json", "rapor": "fabrika/rapor/k1000/p001-rapor.md", "kor_paket": "fabrika/rapor/k1000/p001-kor-inceleme.md", "anahtar": "fabrika/rapor/k1000/p001-cevap-anahtari.md" }
+  ],
+  "siradaki": "p002 (Turkce paragraf ve AYT Matematik oncelikli)",
+  "devam_komutu": "git fetch origin refs/pull/47/head:refs/remotes/origin/pr47 && node fabrika/k1000/referans.mjs && node fabrika/k1000/p002.mjs && node fabrika/k1000/kapilar.mjs 2"
+}

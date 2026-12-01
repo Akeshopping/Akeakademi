@@ -4,7 +4,7 @@
 import fs from "node:fs";
 const oku = n => JSON.parse(fs.readFileSync(new URL(`./cikti/${n}.json`, import.meta.url), "utf8"));
 // r05: z3 soruları zor ve orta dosyalara dağıldı; ikisi birleştirilip id sırasıyla doğrulanır.
-const L = [...oku("r09-zor"), ...oku("r09-orta-banka")].filter(q => q.id.startsWith("z3-mat-")).sort((a, b) => a.id.localeCompare(b.id));
+const L = [...oku("r10-zor"), ...oku("r10-orta-banka")].filter(q => q.id.startsWith("z3-mat-")).sort((a, b) => a.id.localeCompare(b.id));
 const R = [];
 // 001 · (x−n)(y−n)=n² sıralı çift sayısını doğrudan x taraması ile say
 { let n = 1; for (; ; n++) { let c = 0; for (let x = n + 1; x <= n * n + n; x++) if ((n * x) % (x - n) === 0) c++; if (c === 45) break; if (n > 400) { n = NaN; break; } } R.push(n); }

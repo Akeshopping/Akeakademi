@@ -1,7 +1,7 @@
 // Bağımsız sayısal doğrulama · r08'de yazılan z7-mat-001…003 (Problemler). Yazım dosyasından değer/işlev almaz; soru metnindeki sayılarla yeniden çözer.
 import fs from "node:fs";
 const oku = n => JSON.parse(fs.readFileSync(new URL(`./cikti/${n}.json`, import.meta.url), "utf8"));
-const L = [...oku("r09-zor"), ...oku("r09-orta-banka")].filter(q => q.id.startsWith("z7-mat-")).sort((a, b) => a.id.localeCompare(b.id));
+const L = [...oku("r10-zor"), ...oku("r10-orta-banka")].filter(q => q.id.startsWith("z7-mat-")).sort((a, b) => a.id.localeCompare(b.id));
 const R = [];
 // 001 · 6 takım, 15 maç, 3^15 sonucun tamamı taranır: bütün puanlar farklı olan sonuçlarda son sıradaki en çok kaç puan alır
 { const n = 6, ma = [], mb = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { ma.push(i); mb.push(j); }

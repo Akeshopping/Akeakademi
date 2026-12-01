@@ -4,9 +4,9 @@
 
 | K | Soru | Önerilen doğru şık | Doğru şık metni |
 |---|---|---|---|
-| K1 | z4-turkce-010 | E | Üç ilçede araç sayısı artarken trafik yoğunluğundaki artış, uygulama olmayan ilçelerdekinden düşük kalmıştır. |
+| K1 | z4-turkce-010 | E | Üç ilçede araç sahipliği artarken trafik yoğunluğu, uygulama olmayan ilçelerdekinden daha az artmıştır. |
 | K2 | z3-turkce-016 | C | Bu nedenle koruma çalışmaları yapının yanında yaşamı da gözetmelidir. |
-| K3 | z2-turkce-017 | E | Denize girmeden önce dondurma yiyenlerde kramp görülme oranının yemeyenlerden yüksek çıkması |
+| K3 | z2-turkce-017 | D | Sıcaklığı benzer günleri dondurma satışına göre ayırıp boğulma sayılarını karşılaştırmak |
 | K4 | z3-turkce-015 | D | Okuma gençler arasında sürmekte, değişen şey okunan ortamdır. |
 | K5 | z3-turkce-010 | A | Geçmişteki benzer gelişmelerin sonuçlarını örnek göstererek karşılık veriyor. |
 
@@ -18,7 +18,9 @@
 | B | Ücretsiz toplu ulaşım uygulanan ilçelerde araç sahipliği, uygulama olmayan ilçelere göre daha az artmıştır. | Karşılaştırılan değişkeni karıştırır: parçadaki karşılaştırma trafik yoğunluğundadır; araç sahipliği için uygulama olmayan ilçelerle bir karşılaştırma verilmemiştir (metinden çıkarılamaz). |
 | C | Ücretsiz toplu ulaşım uygulanan ilçelerde trafik yoğunluğu, uygulama olmayan ilçelere göre daha çok artmıştır. | Karşılaştırmanın yönünü ters çevirir (grup yer değiştirmiş): parça uygulama olan ilçelerde artışın daha az olduğunu söyler. |
 | D | Ücretsiz toplu ulaşım uygulanmayan ilçelerde trafik yoğunluğu son iki yılda değişmemiştir. | Karşılaştırma grubunun durumunu yanlış okur: parça uygulama olmayan ilçelerde yoğunluğun daha çok arttığını söyler, değişmediğini değil. |
-| E ✔ | Üç ilçede araç sayısı artarken trafik yoğunluğundaki artış, uygulama olmayan ilçelerdekinden düşük kalmıştır. | Doğru: sahiplik artışı + yoğunluktaki artışın karşılaştırma grubuna göre az olması birlikte okunur. Parçadaki iki ifadenin sözcük sözcük tekrarı değildir. |
+| E ✔ | Üç ilçede araç sahipliği artarken trafik yoğunluğu, uygulama olmayan ilçelerdekinden daha az artmıştır. | Doğru: sahiplik artışı + yoğunluktaki artışın karşılaştırma grubuna göre az olması birlikte okunur. Parçadaki iki ifadenin sözcük sözcük tekrarı değildir. |
+
+Ekip içi kör çözüm: kör çözüm kaydı (K1, cevap E) önceki sürüme aitti; öneri sonradan değişti, kayıt BU sürüm için geçersiz; yeni anahtarsız çözüm gerekir.
 
 İkinci cevap riski: **Düşük–orta.** Karşılaştırma şıklarının üçü de 'uygulama olan/olmayan ilçe' ve 'artış' sözcüklerini taşıdığı için dikkatsiz okumada karışabilir; parça karşılaştırmayı açık verdiği için doğru şık tek başına karşılanır. Şık 2 (sahiplik karşılaştırması) 'metinde yok' diye elenir; bazı öğrenciler bunu 'olabilir' diye bırakabilir, ama kök 'söylenebilir' dediği için çıkarılamayan şık doğru sayılmaz.
 
@@ -32,19 +34,23 @@
 | D | Bu nedenle tarihî dokunun korunmasını yalnızca uzmanlara bırakmak doğru olur. | Parça kimin koruyacağından söz etmez; koruma kapsamını genişletmeyi savunur, uzmanlarla sınırlamayı değil. |
 | E | Bu nedenle bayram pazarlarının tarihî alanın dışına taşınması dokuyu daha iyi korur. | Parça pazarların dokunun parçası olduğunu söyler; taşınmasını önermek parçanın düşüncesine ters düşer. |
 
+Ekip içi kör çözüm: ekip içi kör çözüm (1 Aralık 20:40, K2): cevap C, anahtarla uyuştu; çözülen sürüm bu sürümle birebir aynı. Bağımsız değil (çözücüler aynı parçaların eski sürümlerini görmüştü); öğretmen onayı ya da yayın uygunluğu değildir.
+
 İkinci cevap riski: **Orta.** Paragraf tamamlama kökünde ikinci cevap riski şıklara bağlıdır. 'Onarım hızlanmalı' (2. şık) ve 'uzmanlara bırakılmalı' (4. şık) parçaya doğrudan ters düşmez, yalnızca parçanın söylemediği şeyleri söyler; dikkatsiz öğrenci 'koruma' kavramına bakıp seçebilir. Doğru şık 'yaşam' sözcüğünü kullanır; parçadaki 'insanlar ve alışkanlıklar' ile 'canlı' benzetmesinin ortak adıdır, yani yeni bir yeniden ifadedir ama düşünceyi aynen sürdürür. Beğenilmezse öğretmen daha ileri bir sonuç cümlesi (ör. koruma ölçütünün değişmesi) isteyebilir.
 
-## K3 · z2-turkce-017 · doğru E
+## K3 · z2-turkce-017 · doğru D
 
 | Şık | Metin | Gerekçe |
 |---|---|---|
-| A | Dondurma satışlarının yaz aylarında kentin her bölgesinde aynı oranda artmış olması | Bölgeler arası dağılımı anlatır; dondurmayla boğulma arasında bir bağ kurmaz (konuyla ilgisiz). |
-| B | Sıcak havanın hem dondurma tüketimini hem de denize girme sıklığını artırmış olması | Çıkarımı güçlendirmez, zayıflatır: ortak bir neden (sıcak hava) iki olguyu birlikte açıklar. Güçlendirme sorusunda ters yönlü çeldiricidir. |
-| C | Dondurma satışlarının en çok arttığı ayların, boğulmaların en çok arttığı aylarla aynı olması | Parçada zaten verilen birlikte artışı yineler; yeni bir bilgi eklemez, bağın nedenselliğini desteklemez. |
-| D | Dondurma fiyatlarının yaz aylarında önceki yıllara göre aynı düzeyde kalmış olması | Fiyat, boğulmayla ilişkilendirilmemiştir (konuyla ilgisiz). |
-| E ✔ | Denize girmeden önce dondurma yiyenlerde kramp görülme oranının yemeyenlerden yüksek çıkması | Doğru: birlikte artıştan farklı olarak, dondurma yiyenlerle yemeyenlerin karşılaştırıldığı ve olası bir mekanizmanın (kramp) gösterildiği bilgidir; sıcak hava gibi ortak nedene bağlı değildir. |
+| A | Dondurma satışlarının en düşük olduğu kış aylarında boğulma sayılarının ne olduğuna bakmak | Kış ayları da düşük sıcaklıkla birlikte gelir; hem satış hem boğulma düşük olur ve bu, çıkarımı sınamak yerine aynı birlikte değişimi yineler (sıcaklık hâlâ karışık durur). |
+| B | Boğulma olaylarının yaşandığı yerlerdeki dondurma satış noktalarını haritada işaretlemek | Satış noktası ile boğulma yeri arasındaki yakınlık, kıyıda hem satış hem yüzme yoğun olduğundan bir birlikteliktir; dondurmanın boğulmaya yol açıp açmadığını ayırmaz. |
+| C | Yaz aylarında dondurma satan işletmelerin sayısının yıllara göre değişimini karşılaştırmak | İşletme sayısı satış hacmiyle ilgili bir göstergedir; boğulmayla ilişkisini sınamaz. |
+| D ✔ | Sıcaklığı benzer günleri dondurma satışına göre ayırıp boğulma sayılarını karşılaştırmak | Doğru: sıcaklık benzer tutulduğunda dondurma satışı ile boğulma arasında bir fark kalıp kalmadığı görülür; ortak neden (mevsim/sıcaklık) dışarıda bırakılarak çıkarım sınanır. Tıbbi bir varsayım gerekmez. |
+| E | Boğulanların yaş ve cinsiyet dağılımını dondurma satışlarının dağılımıyla karşılaştırmak | Yaş ve cinsiyet dağılımı kimlerin boğulduğunu gösterir; dondurma satışıyla nedensel bağı sınamaz. |
 
-İkinci cevap riski: **Orta.** Güçlendirme kökünde 'doğru olabilecek ikinci şık' riski artar. En çok şu şık: 'en çok arttığı aylar aynı' (3. şık) bazı öğrencilere çıkarımı destekler görünebilir; oysa parçadaki bilgiyi yineler. Kramp şıkkı gerçek dünyada yanlış bir inanışa dayansa da, kökte 'bilgi doğru kabul edilir' varsayımıyla güçlendiricidir. Nedensellik ailesi 5 soru olarak kalır: bu öneri aileden çıkarmaz, ailenin içinde becerisini değiştirir; öğretmen isterse bu soruyu aileden tamamen çıkarmak için başka bir beceriye çevirebilir.
+Ekip içi kör çözüm: kör çözüm kaydı (K3, cevap E) önceki sürüme aitti; öneri sonradan değişti, kayıt BU sürüm için geçersiz; yeni anahtarsız çözüm gerekir.
+
+İkinci cevap riski: **Orta.** Parça sıcaklıktan hiç söz etmez; çözücünün 'yaz = sıcak' çıkarımını kendisinin yapması gerekir. İlk şık (kış ayları) bazı öğrencilere doğal bir sınama gibi görünebilir (hem mevsimi hem satışı değiştirir); bunu elemek için sıcaklığın karışık durduğunu görmek gerekir. Soru yine nedensellik ailesindedir (5 soru): beceri 'zayıflatanı bul'dan 'sınama düzeni kur'a değişir, aileden çıkmaz. Parçada 'sıcak' sözcüğü yoktur; öğretmen isterse parçaya 'yaz aylarında' yerine 'sıcak yaz aylarında' ekleyerek bu yükü azaltabilir (parça değişirse eski kör çözümler geçersiz olur).
 
 ## K4 · z3-turkce-015 · doğru D
 
@@ -55,6 +61,8 @@
 | C | Gençler her gün saatlerce ekrandaki yazıları okumaktadır. | Parçada doğru bir ayrıntıdır (gençler saatlerce okuyor) ama ana düşünce değil, ana düşünceyi destekleyen bilgidir; parçanın vardığı sonuç ortamın değiştiğidir. |
 | D ✔ | Okuma gençler arasında sürmekte, değişen şey okunan ortamdır. | Ana düşünce: okuma sürüyor, değişen okunan ortam. Son cümlenin yeniden ifadesidir ama kopya değildir ('biçim' yerine 'ortam'). |
 | E | Okuma alışkanlığı gençler için eskisi kadar önemli görülmemektedir. | Parçanın karşı çıktığı görüşün başka sözcüklerle söylenişidir; yazar okumanın önemsenmediğini değil, azalmadığını söyler. |
+
+Ekip içi kör çözüm: ekip içi kör çözüm (1 Aralık 20:40, K4): cevap D, anahtarla uyuştu; çözülen sürüm bu sürümle birebir aynı. Bağımsız değil (çözücüler aynı parçaların eski sürümlerini görmüştü); öğretmen onayı ya da yayın uygunluğu değildir.
 
 İkinci cevap riski: **Orta.** 'Gençler her gün saatlerce ekrandaki yazıları okumaktadır' parçada açıkça doğrudur; kökte 'asıl vurgulamak' olduğu için ana düşünce değildir, ama aceleyle okuyan ya da 'ana düşünce = parçada geçen en belirgin bilgi' diye düşünen öğrenci bunu seçebilir. Bu şıkkı korumanın bedeli budur; kör çözümde özellikle bu şık izlenmeli.
 
@@ -67,5 +75,7 @@
 | C | Alanında söz sahibi kişilerin görüşlerini aktararak karşılık veriyor. | Parçada hiçbir uzman ya da kurum görüşü aktarılmaz (uzman görüşü yolu). |
 | D | İnsan ve yapay zekâ çevirilerini karşılaştıran bir deneye dayanarak karşılık veriyor. | Parçada bir deney ya da karşılaştırma anlatılmaz (deney yolu). |
 | E | Yapay zekâ çevirilerinin yaygınlaşmadığını göstermeye çalışarak karşılık veriyor. | Parça yaygınlaşmayı yadsımaz; yaygınlaşmaya bakıp karar verenleri eleştirir. Karşı görüşün öncülünü reddetmek ayrı bir yoldur ve parçada yoktur. |
+
+Ekip içi kör çözüm: ekip içi kör çözüm (1 Aralık 20:40, K5): cevap A, anahtarla uyuştu; çözülen sürüm bu sürümle birebir aynı. Bağımsız değil (çözücüler aynı parçaların eski sürümlerini görmüştü); öğretmen onayı ya da yayın uygunluğu değildir.
 
 İkinci cevap riski: **Düşük–orta.** Kök 'yola' diye sorduğu için çeldiriciler parçada bulunmayan yöntem adlarıdır; parçada dayanağı olan tek yöntem örnek göstermedir. Risk: son şık (öncülü reddetme) 'geçmişte benzer örnekler göz ardı ediliyor' ifadesiyle karıştırılabilir, ama parça yaygınlaşmayı reddetmez. Doğru şık parçadaki iki örneği ('daktilo', 'hesap makinesi') adıyla anmaz, 'benzer gelişmeler' diye genellediği için hafif bir soyutlama gerektirir; parçadaki iki örnek bu genellemenin kapsamına girer, metni aşmaz.

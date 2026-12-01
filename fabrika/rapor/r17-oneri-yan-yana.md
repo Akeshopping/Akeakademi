@@ -5,20 +5,21 @@
 **Durum:** öneridir. Kanonik soru dosyaları (`cikti/r16-*.json`), D1, yayın ve `main` DEĞİŞMEDİ; önerilen sürümler yalnız bu üç dosyada durur. Mevcut sorular topluca yeniden yazılmadı: yalnız envanterde ayrılan 5 aday.
 
 **Dürüst sınırlar:**
-- Önerilen sürümlerin hiçbiri **kör çözülmedi**. Mevcut sürümleri çözen ekip, önerilenlerde bağımsız çözücü sayılmaz (parçaları ve çoğu şıkkı gördü). Uygulanırsa yeni anahtarsız çözüm gerekir ve **mevcut sürümler için kayıtlı ekip içi kör çözüm kayıtları o sorular için geçersiz olur.**
+- Önerilen beş sürüm 1 Aralık 20:40'ta ekip içinde anahtarsız çözüldü (K1 E, K2 C, K3 E, K4 D, K5 A; 5/5 anahtarla eşleşti). Çözücüler aynı parçaların eski sürümlerini daha önce görmüştü: bu **bağımsız çözüm değildir, öğretmen onayı değildir, yayın uygunluğu değildir.** Sonradan değişen K1 (terim düzeltildi) ve K3 (öneri geri çekildi, yeni taslak) için kayıt **geçersizdir**; yeniden çözülmeleri gerekir. K2, K4, K5 değişmedi, kayıtları geçerli.
+- Hiçbir soru bu aşamada 'yayına hazır' değildir; K2 ve K5 öğretmen incelemesi için adaydır. Mevcut sürümler için kayıtlı ekip içi kör çözümler, önerilen sürümlerin uygulandığı sorularda o sorular için geçersiz olur.
 - Yüzey ölçümü (uzunluk, biçim, sözcük örtüşmesi) otomatiktir; anlam ipucunu ölçmez. Öneriyi yazan ve ölçen aynı modeldir. **Uzunluk eşitliği kalite kanıtı değildir:** bu önerilerde asıl hedef, her sorunun hangi okuma becerisini daha iyi ölçtüğü ve ikinci cevap riskidir.
 - 'd' etiketi hiçbirinde değişmedi (hepsi orta/2). Etiket yükseltilmedi; yeni sürümlerin zorluğu için kör çözüm ve öğrenci verisi gerekir.
 - Hepsi öğretmen kararıdır: kabul, kısmen kabul ya da reddedilebilir. Öğretmen onayı ya da yayın uygunluğu iddiası yoktur.
 
 ## Özet
 
-| Soru | Mevcut beceri | Önerilen beceri | İkinci cevap riski | Doğru şık (mevcut → önerilen) |
-|---|---|---|---|---|
-| z3-turkce-015 | Son cümleyi bulup sözcük eşleştirmek. | Ana düşünceyi, destekleyici bir ayrıntıdan, karşı çıkılan görüşten ve eklenen bir neden iddiasından ayırmak. | Orta | A → D |
-| z4-turkce-010 | İki ifadeyi birleştirip abartı/ters şıkları elemek. | Neyin neye göre karşılaştırıldığını izleyerek veriyi doğru okumak (değişken, grup, yön). | Düşük–orta | E → E |
-| z2-turkce-017 | Üçüncü bir etkenin iki olguyu birlikte açıkladığını görmek (z2-turkce-010 ve z2-turkce-004 ile aynı beceri). | Birlikte artışın ötesinde ne tür bilginin (karşılaştırma grubu, mekanizma) bir nedensellik çıkarımını güçlendirdiğini ayırt etmek; yalnız tekrar eden ya da ilgisiz bilgiyi elemek. | Orta | B → E |
-| z3-turkce-010 | Yazarın karşıt görüşü eksik bulduğunu seçmek (z2-turkce-003 ile aynı beceri ve kalıp). | Bir yazarın karşı görüşe yanıtını destekleyen kanıt türünü (örnek / veri / uzman / deney / öncülü reddetme) ayırt etmek. | Düşük–orta | E → A |
-| z3-turkce-016 | Parçada eleştirilen anlayışı bulup tarif etmek (z2-turkce-005 ile aynı beceri). | Parçanın düşüncesinden mantıksal sonucu çıkarmak (paragraf tamamlama): parçayla tutarlı ama onu yinelemeyen sonucu, ters ya da konu dışı sonuçlardan ayırmak. | Orta | A → C |
+| Soru | K | Karar | Mevcut beceri | Önerilen beceri | İkinci cevap riski | Doğru şık (mevcut → önerilen) | Ekip içi kör çözüm (öneri) |
+|---|---|---|---|---|---|---|---|
+| z3-turkce-015 | K4 | **mevcut sürümü koru** | Son cümleyi bulup sözcük eşleştirmek. | Ana düşünceyi, destekleyici bir ayrıntıdan, karşı çıkılan görüşten ve eklenen bir neden iddiasından ayırmak. | Orta | A → D | geçerli |
+| z4-turkce-010 | K1 | **uygula (öğretmen onayına bağlı aday)** | İki ifadeyi birleştirip abartı/ters şıkları elemek. | Neyin neye göre karşılaştırıldığını izleyerek veriyi doğru okumak (değişken, grup, yön). | Düşük–orta | E → E | geçersiz / yok |
+| z2-turkce-017 | K3 | **yeniden tasarla (mevcut sürüm kanonik kalır)** | Üçüncü bir etkenin iki olguyu birlikte açıkladığını görmek (z2-turkce-010 ve z2-turkce-004 ile aynı beceri). | Bir nedensellik çıkarımını sınamak için ortak nedeni (sıcaklık/mevsim) sabit tutan karşılaştırmayı seçmek; yalnız birlikte değişimi yineleyen karşılaştırmaları elemek. | Orta | B → D | geçersiz / yok |
+| z3-turkce-010 | K5 | **uygula (öğretmen onayına bağlı aday)** | Yazarın karşıt görüşü eksik bulduğunu seçmek (z2-turkce-003 ile aynı beceri ve kalıp). | Bir yazarın karşı görüşe yanıtını destekleyen kanıt türünü (örnek / veri / uzman / deney / öncülü reddetme) ayırt etmek. | Düşük–orta | E → A | geçerli |
+| z3-turkce-016 | K2 | **uygula (öğretmen onayına bağlı aday)** | Parçada eleştirilen anlayışı bulup tarif etmek (z2-turkce-005 ile aynı beceri). | Parçanın düşüncesinden mantıksal sonucu çıkarmak (paragraf tamamlama): parçayla tutarlı ama onu yinelemeyen sonucu, ters ya da konu dışı sonuçlardan ayırmak. | Orta | A → C | geçerli |
 
 ## z3-turkce-015 (ana düşünce, d=2)
 
@@ -39,6 +40,8 @@
 
 **Hangi beceri:** mevcut sürüm — Son cümleyi bulup sözcük eşleştirmek. Önerilen — Ana düşünceyi, destekleyici bir ayrıntıdan, karşı çıkılan görüşten ve eklenen bir neden iddiasından ayırmak.
 
+**Karar: mevcut sürümü koru.** Yeni doğru şık ('okuma sürmekte, değişen ortamdır') parçanın son cümlesinin ('okumanın azalması değil, biçim değiştirmesi') yeniden ifadesidir; sözcükler değişti, düşünce aynı. Ana düşünce sorusunda asıl kısayol bu: parça ana düşüncesini kendisi söylüyor. Kazanç yalnız çeldiricilerde (ayrıntı ve neden şıkkı; sözcük örtüşmesi en yüksek şık artık doğru şık değil), hedefte değil. Doğru şık hâlâ son cümleyi bulup eşleştirmeyle seçilebiliyor, yani becerisi gerçekten daha iyi ölçülmüyor. Gerçek çözüm parçanın yeniden tasarlanmasıdır (ana düşüncenin tek cümlede yazılmadığı, iki üç cümleden çıkarılması gereken bir parça); bu turda yapılmadı. Öneri, öğretmen isterse kullanabileceği bir ara iyileştirme olarak yedekte kalır.
+
 **Olası ikinci cevap riski (önerilen sürüm): Orta.** 'Gençler her gün saatlerce ekrandaki yazıları okumaktadır' parçada açıkça doğrudur; kökte 'asıl vurgulamak' olduğu için ana düşünce değildir, ama aceleyle okuyan ya da 'ana düşünce = parçada geçen en belirgin bilgi' diye düşünen öğrenci bunu seçebilir. Bu şıkkı korumanın bedeli budur; kör çözümde özellikle bu şık izlenmeli.
 
 **Aile etkisi:** Ana düşünce ailesi (4 soru) aynı kalır; bu soru 'son cümleyi bul'dan 'ana düşünce ↔ ayrıntı ↔ karşı görüş' ayrımına döner.
@@ -47,7 +50,7 @@
 - Mevcut: uzunluklar 58/58/58/67/65 · doğru A · doğru/ortalama 0.94 · tek başına en uzun hayır · biçim ipucu: yok · metinle sözcük örtüşmesi (A–E) 0.83/0.33/0.67/0.25/0.57 (en yüksek şık doğru mu: EVET)
 - Önerilen: uzunluklar 58/69/57/61/67 · doğru D · doğru/ortalama 0.97 · tek başına en uzun hayır · biçim ipucu: yok · metinle sözcük örtüşmesi (A–E) 0.33/0.67/1/0.43/0.25 (en yüksek şık doğru mu: hayır)
 
-**Kör çözüm durumu:** mevcut sürüm — r15 parti 4 kör çözüm (10 sorunun 10'u) uyuştu, belirgin ikinci cevap yok; çözülen sürüm güncel sürümle birebir aynı (kullanıcının anahtarsız çözümü; öğretmen onayı değildir). Önerilen sürüm — **kör çözüm yok**; yeni anahtarsız çözüm gerekir.
+**Kör çözüm durumu:** mevcut sürüm — r15 parti 4 kör çözüm (10 sorunun 10'u) uyuştu, belirgin ikinci cevap yok; çözülen sürüm güncel sürümle birebir aynı (kullanıcının anahtarsız çözümü; öğretmen onayı değildir). Önerilen sürüm — **kör çözüm:** ekip içi kör çözüm (1 Aralık 20:40, K4): cevap D, anahtarla uyuştu; çözülen sürüm bu sürümle birebir aynı. Bağımsız değil (çözücüler aynı parçaların eski sürümlerini görmüştü); öğretmen onayı ya da yayın uygunluğu değildir.
 
 ## z4-turkce-010 (veri yorumu, d=2)
 
@@ -61,12 +64,14 @@
 | B | Uygulama olmayan ilçelerde araç sahipliği son iki yılda daha az artmıştır. | Ücretsiz toplu ulaşım uygulanan ilçelerde araç sahipliği, uygulama olmayan ilçelere göre daha az artmıştır. |
 | C | Ücretsiz ulaşım uygulanan ilçelerde trafik yoğunluğu ortadan kalkmıştır. | Ücretsiz toplu ulaşım uygulanan ilçelerde trafik yoğunluğu, uygulama olmayan ilçelere göre daha çok artmıştır. |
 | D | Ücretsiz ulaşım uygulanan ilçelerde trafik yoğunluğu son iki yılda artmamıştır. | Ücretsiz toplu ulaşım uygulanmayan ilçelerde trafik yoğunluğu son iki yılda değişmemiştir. |
-| E | Araç sahipliği artmayı sürdürmüş olup yoğunluk diğer ilçelerden az artmıştır. ✔ | Üç ilçede araç sayısı artarken trafik yoğunluğundaki artış, uygulama olmayan ilçelerdekinden düşük kalmıştır. ✔ |
+| E | Araç sahipliği artmayı sürdürmüş olup yoğunluk diğer ilçelerden az artmıştır. ✔ | Üç ilçede araç sahipliği artarken trafik yoğunluğu, uygulama olmayan ilçelerdekinden daha az artmıştır. ✔ |
 | Doğru şık | E | E |
 
 **Ne değişti:** Doğru şık parçadaki sözcüklerden ('devam etti', 'daha az arttı') uzaklaştırıldı. 'Ortadan kalkmıştır' ve 'artmamıştır' çeldiricileri kaldırıldı; yerlerine karşılaştırma karışıklığı kuran üç çeldirici kondu (yanlış değişken, ters grup, karşılaştırma grubunun durumunu yanlış okuma). 'Azalmıştır' tutuldu. Nedensellik iddiası içeren şık eklenmedi (nedensellik ailesi zaten 5 soru).
 
 **Hangi beceri:** mevcut sürüm — İki ifadeyi birleştirip abartı/ters şıkları elemek. Önerilen — Neyin neye göre karşılaştırıldığını izleyerek veriyi doğru okumak (değişken, grup, yön).
+
+**Karar: uygula (öğretmen onayına bağlı aday).** 'Söylenebilir' kökünde doğru şıkkın parçadaki iki bilgiyi birleştirmesi biçimin doğasındadır; sorun doğru şıkta değil, yanlışlardaydı: üçü kolayca elenen ters/abartı şıklardı. Yeni çeldiriciler değişkeni (sahiplik ↔ yoğunluk), grubu (uygulama olan ↔ olmayan) ve karşılaştırma grubunun durumunu karıştırmayı gerektirdiğinden öğrencinin veriyi doğru okuması gerekir. 'Araç sayısı' ↔ 'araç sahipliği' ayrımı giderildi: doğru şık artık parçadaki terimi ('araç sahipliği') kullanır. Doğru şık hâlâ parçadaki iki bilginin birleşimidir; bunu açıkça kaydediyoruz. Terim düzeltildiği için önceki kör çözüm (E) bu düzeltilmiş sürüm için geçersizdir; yeniden çözüm gerekir.
 
 **Olası ikinci cevap riski (önerilen sürüm): Düşük–orta.** Karşılaştırma şıklarının üçü de 'uygulama olan/olmayan ilçe' ve 'artış' sözcüklerini taşıdığı için dikkatsiz okumada karışabilir; parça karşılaştırmayı açık verdiği için doğru şık tek başına karşılanır. Şık 2 (sahiplik karşılaştırması) 'metinde yok' diye elenir; bazı öğrenciler bunu 'olabilir' diye bırakabilir, ama kök 'söylenebilir' dediği için çıkarılamayan şık doğru sayılmaz.
 
@@ -74,9 +79,9 @@
 
 **Yüzey ölçümü (yalnız yüzey; kalite kanıtı değil):**
 - Mevcut: uzunluklar 76/74/72/79/77 · doğru E · doğru/ortalama 1.02 · tek başına en uzun hayır · biçim ipucu: yok · metinle sözcük örtüşmesi (A–E) 0.88/0.88/0.75/1/0.56 (en yüksek şık doğru mu: hayır)
-- Önerilen: uzunluklar 82/107/110/90/109 · doğru E · doğru/ortalama 1.12 · tek başına en uzun hayır · biçim ipucu: yok · metinle sözcük örtüşmesi (A–E) 0.89/0.91/0.91/0.89/0.58 (en yüksek şık doğru mu: hayır)
+- Önerilen: uzunluklar 82/107/110/90/103 · doğru E · doğru/ortalama 1.06 · tek başına en uzun hayır · biçim ipucu: yok · metinle sözcük örtüşmesi (A–E) 0.89/0.91/0.91/0.89/0.82 (en yüksek şık doğru mu: hayır)
 
-**Kör çözüm durumu:** mevcut sürüm — r16 parti 5 kör çözüm (10 sorunun 10'u) uyuştu, belirgin ikinci cevap yok; çözülen sürüm güncel sürümle birebir aynı (kullanıcının anahtarsız çözümü; öğretmen onayı değildir). Önerilen sürüm — **kör çözüm yok**; yeni anahtarsız çözüm gerekir.
+**Kör çözüm durumu:** mevcut sürüm — r16 parti 5 kör çözüm (10 sorunun 10'u) uyuştu, belirgin ikinci cevap yok; çözülen sürüm güncel sürümle birebir aynı (kullanıcının anahtarsız çözümü; öğretmen onayı değildir). Önerilen sürüm — **kör çözüm:** kör çözüm kaydı (K1, cevap E) önceki sürüme aitti; öneri sonradan değişti, kayıt BU sürüm için geçersiz; yeni anahtarsız çözüm gerekir.
 
 ## z2-turkce-017 (nedensellik, d=2)
 
@@ -85,27 +90,29 @@
 | | Mevcut (r16) | Önerilen |
 |---|---|---|
 | Parça | Bir kentte dondurma satışlarıyla denizde boğulma olayları yaz aylarında birlikte artıyor. Bazı kişiler bu birlikteliğe bakarak dondurma tüketiminin boğulmaları artırdığı sonucuna varıyor. | (aynı) |
-| Kök | Bu çıkarımı en çok zayıflatan ifade aşağıdakilerden hangisidir? | Bu çıkarımı en çok güçlendiren bilgi aşağıdakilerden hangisidir? |
-| A | Dondurma satışlarının yaz aylarında kentin her bölgesinde aynı oranda artması | Dondurma satışlarının yaz aylarında kentin her bölgesinde aynı oranda artmış olması |
-| B | Sıcak havanın hem dondurma tüketimini hem de denize girme sıklığını artırması ✔ | Sıcak havanın hem dondurma tüketimini hem de denize girme sıklığını artırmış olması |
-| C | Boğulma olaylarının çoğunun dondurma satış noktalarına yakın yerlerde yaşanması | Dondurma satışlarının en çok arttığı ayların, boğulmaların en çok arttığı aylarla aynı olması |
-| D | Dondurma fiyatlarının yaz aylarında önceki yıllara göre değişmemiş olması | Dondurma fiyatlarının yaz aylarında önceki yıllara göre aynı düzeyde kalmış olması |
-| E | Boğulanların büyük bölümünün o gün dondurma yemiş olduğunun saptanması | Denize girmeden önce dondurma yiyenlerde kramp görülme oranının yemeyenlerden yüksek çıkması ✔ |
-| Doğru şık | B | E |
+| Kök | Bu çıkarımı en çok zayıflatan ifade aşağıdakilerden hangisidir? | Bu çıkarımın doğru olup olmadığını sınamak için aşağıdakilerden hangisi yapılmalıdır? |
+| A | Dondurma satışlarının yaz aylarında kentin her bölgesinde aynı oranda artması | Dondurma satışlarının en düşük olduğu kış aylarında boğulma sayılarının ne olduğuna bakmak |
+| B | Sıcak havanın hem dondurma tüketimini hem de denize girme sıklığını artırması ✔ | Boğulma olaylarının yaşandığı yerlerdeki dondurma satış noktalarını haritada işaretlemek |
+| C | Boğulma olaylarının çoğunun dondurma satış noktalarına yakın yerlerde yaşanması | Yaz aylarında dondurma satan işletmelerin sayısının yıllara göre değişimini karşılaştırmak |
+| D | Dondurma fiyatlarının yaz aylarında önceki yıllara göre değişmemiş olması | Sıcaklığı benzer günleri dondurma satışına göre ayırıp boğulma sayılarını karşılaştırmak ✔ |
+| E | Boğulanların büyük bölümünün o gün dondurma yemiş olduğunun saptanması | Boğulanların yaş ve cinsiyet dağılımını dondurma satışlarının dağılımıyla karşılaştırmak |
+| Doğru şık | B | D |
 
-**Ne değişti:** Parça korundu; kök 'en çok zayıflatan' yerine 'en çok güçlendiren' yapıldı. Şıklar yeniden kuruldu: dondurma-boğulma arasında mekanizma gösteren ve karşılaştırma grubu içeren bir bilgi doğru; ortak neden şıkkı (eski doğru) artık ters yönlü çeldirici. Eski çeldiricilerden yakınlık ('satış noktalarına yakın') ve 'boğulanların çoğu dondurma yemiş' kaldırıldı: ikisi de güçlendirme kökünde ikinci cevap gibi okunabilirdi.
+**Ne değişti:** Önceki öneri (kök 'güçlendiren', doğru şık dondurma-kramp bilgisi) GERİ ÇEKİLDİ: kramp bilgisi boğulma verisi değildir ve tıbbi bir varsayım gerektirir; üstelik anahtar dayandığı dondurma-kramp fikrini yanlış inanış diye tanımlıyordu. Yeni taslak aynı parçayla tıbbi bir varsayım gerektirmeyen bir beceri ölçer: çıkarımı sınamak için hangi karşılaştırmanın yapılacağı (değişkeni sabit tutma).
 
-**Hangi beceri:** mevcut sürüm — Üçüncü bir etkenin iki olguyu birlikte açıkladığını görmek (z2-turkce-010 ve z2-turkce-004 ile aynı beceri). Önerilen — Birlikte artışın ötesinde ne tür bilginin (karşılaştırma grubu, mekanizma) bir nedensellik çıkarımını güçlendirdiğini ayırt etmek; yalnız tekrar eden ya da ilgisiz bilgiyi elemek.
+**Hangi beceri:** mevcut sürüm — Üçüncü bir etkenin iki olguyu birlikte açıkladığını görmek (z2-turkce-010 ve z2-turkce-004 ile aynı beceri). Önerilen — Bir nedensellik çıkarımını sınamak için ortak nedeni (sıcaklık/mevsim) sabit tutan karşılaştırmayı seçmek; yalnız birlikte değişimi yineleyen karşılaştırmaları elemek.
 
-**Olası ikinci cevap riski (önerilen sürüm): Orta.** Güçlendirme kökünde 'doğru olabilecek ikinci şık' riski artar. En çok şu şık: 'en çok arttığı aylar aynı' (3. şık) bazı öğrencilere çıkarımı destekler görünebilir; oysa parçadaki bilgiyi yineler. Kramp şıkkı gerçek dünyada yanlış bir inanışa dayansa da, kökte 'bilgi doğru kabul edilir' varsayımıyla güçlendiricidir. Nedensellik ailesi 5 soru olarak kalır: bu öneri aileden çıkarmaz, ailenin içinde becerisini değiştirir; öğretmen isterse bu soruyu aileden tamamen çıkarmak için başka bir beceriye çevirebilir.
+**Karar: yeniden tasarla (mevcut sürüm kanonik kalır).** 'Güçlendiren' önerisi geri çekildi: kramp bilgisi boğulma verisi değil ve tıbbi varsayım gerektiriyor, anahtar bu fikri yanlış inanış diye tanımlıyor, ve C'nin 'yeni bilgi eklemez' gerekçesi fazla güçlüydü (C ilişkiyi zayıf da olsa güçlendirir; ikinci cevap riski Yüksek idi). Yerine tıbbi varsayım gerektirmeyen 'çıkarımı sınama düzeni' taslağı kondu. Taslak da nedensellik ailesinde kalır; üçlü tekrarı tam çözmez, yalnız beceriyi değiştirir. Taslak kör çözülene ve öğretmen onaylayana kadar mevcut sürüm (kör çözümlü, 'en çok zayıflatan') korunur; öğretmen ailenin küçülmesini isterse bu soru yerine başka bir soru da değiştirilebilir.
+
+**Olası ikinci cevap riski (önerilen sürüm): Orta.** Parça sıcaklıktan hiç söz etmez; çözücünün 'yaz = sıcak' çıkarımını kendisinin yapması gerekir. İlk şık (kış ayları) bazı öğrencilere doğal bir sınama gibi görünebilir (hem mevsimi hem satışı değiştirir); bunu elemek için sıcaklığın karışık durduğunu görmek gerekir. Soru yine nedensellik ailesindedir (5 soru): beceri 'zayıflatanı bul'dan 'sınama düzeni kur'a değişir, aileden çıkmaz. Parçada 'sıcak' sözcüğü yoktur; öğretmen isterse parçaya 'yaz aylarında' yerine 'sıcak yaz aylarında' ekleyerek bu yükü azaltabilir (parça değişirse eski kör çözümler geçersiz olur).
 
 **Aile etkisi:** Nedensellik ailesi 5 soru olarak kalır (çıkmaz); ama z2-turkce-010 ve z2-turkce-004 ile aynı 'üçüncü etken' becerisinden ayrılır. Öğretmen aileyi küçültmek isterse bu soru yerine başka bir soruyu da değiştirebilir.
 
 **Yüzey ölçümü (yalnız yüzey; kalite kanıtı değil):**
 - Mevcut: uzunluklar 77/77/79/73/70 · doğru B · doğru/ortalama 1.03 · tek başına en uzun hayır · biçim ipucu: yok · metinle sözcük örtüşmesi (A–E) 0.38/0.5/0.44/0.25/0.29 (en yüksek şık doğru mu: EVET)
-- Önerilen: uzunluklar 83/83/93/82/92 · doğru E · doğru/ortalama 1.08 · tek başına en uzun hayır · biçim ipucu: yok · metinle sözcük örtüşmesi (A–E) 0.33/0.44/0.57/0.2/0.18 (en yüksek şık doğru mu: hayır)
+- Önerilen: uzunluklar 90/88/90/88/88 · doğru D · doğru/ortalama 0.99 · tek başına en uzun hayır · biçim ipucu: yok · metinle sözcük örtüşmesi (A–E) 0.5/0.44/0.22/0.3/0.5 (en yüksek şık doğru mu: hayır)
 
-**Kör çözüm durumu:** mevcut sürüm — r17 envanteri sonrası ekip içi kör çözüm (kullanıcı, 1 Aralık 19:00): cevap B, anahtarla uyuştu; çözülen sürüm güncel sürümle birebir aynı (sürüm özeti e9081e3c55c6eb56). Ekip içi kayıttır: öğretmen onayı ya da yayın uygunluğu değildir; soru değişirse bu kayıt geçersiz olur. Önceki sürümden sonra değişen: şık D. Önerilen sürüm — **kör çözüm yok**; yeni anahtarsız çözüm gerekir.
+**Kör çözüm durumu:** mevcut sürüm — r17 envanteri sonrası ekip içi kör çözüm (kullanıcı, 1 Aralık 19:00): cevap B, anahtarla uyuştu; çözülen sürüm güncel sürümle birebir aynı (sürüm özeti e9081e3c55c6eb56). Ekip içi kayıttır: öğretmen onayı ya da yayın uygunluğu değildir; soru değişirse bu kayıt geçersiz olur. Önceki sürümden sonra değişen: şık D. Önerilen sürüm — **kör çözüm:** kör çözüm kaydı (K3, cevap E) önceki sürüme aitti; öneri sonradan değişti, kayıt BU sürüm için geçersiz; yeni anahtarsız çözüm gerekir.
 
 ## z3-turkce-010 (yazarın tutumu, d=2)
 
@@ -126,6 +133,8 @@
 
 **Hangi beceri:** mevcut sürüm — Yazarın karşıt görüşü eksik bulduğunu seçmek (z2-turkce-003 ile aynı beceri ve kalıp). Önerilen — Bir yazarın karşı görüşe yanıtını destekleyen kanıt türünü (örnek / veri / uzman / deney / öncülü reddetme) ayırt etmek.
 
+**Karar: uygula (öğretmen onayına bağlı aday).** Tutum ailesindeki z2-turkce-003 kalıbından ayrılıp argüman yöntemini ölçer; doğru şık parçadaki iki örneği ('daktilo', 'hesap makinesi') genelleyerek adlandırır (parçayı yinelemez), çeldiriciler parçada olmayan kanıt türleridir. Kör çözümde A seçildi, ikinci cevap raporlanmadı (ekip içi, bağımsız değil).
+
 **Olası ikinci cevap riski (önerilen sürüm): Düşük–orta.** Kök 'yola' diye sorduğu için çeldiriciler parçada bulunmayan yöntem adlarıdır; parçada dayanağı olan tek yöntem örnek göstermedir. Risk: son şık (öncülü reddetme) 'geçmişte benzer örnekler göz ardı ediliyor' ifadesiyle karıştırılabilir, ama parça yaygınlaşmayı reddetmez. Doğru şık parçadaki iki örneği ('daktilo', 'hesap makinesi') adıyla anmaz, 'benzer gelişmeler' diye genellediği için hafif bir soyutlama gerektirir; parçadaki iki örnek bu genellemenin kapsamına girer, metni aşmaz.
 
 **Aile etkisi:** Yazarın tutumu ailesi 4 → 3 olur (z2-turkce-003 ile aynı kalıptan ayrılır); 'argüman yöntemi' becerisi bu aileye yeni bir ayrıntı katar.
@@ -134,7 +143,7 @@
 - Mevcut: uzunluklar 81/75/67/84/78 · doğru E · doğru/ortalama 1.02 · tek başına en uzun hayır · biçim ipucu: yok · metinle sözcük örtüşmesi (A–E) 0.29/0.38/0.43/0.75/0.22 (en yüksek şık doğru mu: hayır)
 - Önerilen: uzunluklar 77/73/69/85/81 · doğru A · doğru/ortalama 1 · tek başına en uzun hayır · biçim ipucu: yok · metinle sözcük örtüşmesi (A–E) 0.25/0.25/0.14/0.43/0.57 (en yüksek şık doğru mu: hayır)
 
-**Kör çözüm durumu:** mevcut sürüm — r17 envanteri sonrası ekip içi kör çözüm (kullanıcı, 1 Aralık 19:00): cevap E, anahtarla uyuştu; çözülen sürüm güncel sürümle birebir aynı (sürüm özeti 21cdcb277326a87f). Ekip içi kayıttır: öğretmen onayı ya da yayın uygunluğu değildir; soru değişirse bu kayıt geçersiz olur. Önceki sürümden sonra değişen: şık E. Önerilen sürüm — **kör çözüm yok**; yeni anahtarsız çözüm gerekir.
+**Kör çözüm durumu:** mevcut sürüm — r17 envanteri sonrası ekip içi kör çözüm (kullanıcı, 1 Aralık 19:00): cevap E, anahtarla uyuştu; çözülen sürüm güncel sürümle birebir aynı (sürüm özeti 21cdcb277326a87f). Ekip içi kayıttır: öğretmen onayı ya da yayın uygunluğu değildir; soru değişirse bu kayıt geçersiz olur. Önceki sürümden sonra değişen: şık E. Önerilen sürüm — **kör çözüm:** ekip içi kör çözüm (1 Aralık 20:40, K5): cevap A, anahtarla uyuştu; çözülen sürüm bu sürümle birebir aynı. Bağımsız değil (çözücüler aynı parçaların eski sürümlerini görmüştü); öğretmen onayı ya da yayın uygunluğu değildir.
 
 ## z3-turkce-016 (yazarın tutumu, d=2)
 
@@ -155,6 +164,8 @@
 
 **Hangi beceri:** mevcut sürüm — Parçada eleştirilen anlayışı bulup tarif etmek (z2-turkce-005 ile aynı beceri). Önerilen — Parçanın düşüncesinden mantıksal sonucu çıkarmak (paragraf tamamlama): parçayla tutarlı ama onu yinelemeyen sonucu, ters ya da konu dışı sonuçlardan ayırmak.
 
+**Karar: uygula (öğretmen onayına bağlı aday).** Eleştirilen anlayışı bulmaktan (z2-turkce-005 ile aynı) paragraf tamamlamaya geçer; ailede yalnız z2-turkce-011 var. Doğru şık parçanın düşüncesinin sonucudur ('yaşamı da gözetmelidir'), yeni bilgi eklemez ama sözcükleri parçadan ayrıdır. Kör çözümde C seçildi (ekip içi, bağımsız değil). 'Onarım hızlansın' ve 'uzmanlara bırakılsın' şıkları ikinci cevap açısından izlenmeli.
+
 **Olası ikinci cevap riski (önerilen sürüm): Orta.** Paragraf tamamlama kökünde ikinci cevap riski şıklara bağlıdır. 'Onarım hızlanmalı' (2. şık) ve 'uzmanlara bırakılmalı' (4. şık) parçaya doğrudan ters düşmez, yalnızca parçanın söylemediği şeyleri söyler; dikkatsiz öğrenci 'koruma' kavramına bakıp seçebilir. Doğru şık 'yaşam' sözcüğünü kullanır; parçadaki 'insanlar ve alışkanlıklar' ile 'canlı' benzetmesinin ortak adıdır, yani yeni bir yeniden ifadedir ama düşünceyi aynen sürdürür. Beğenilmezse öğretmen daha ileri bir sonuç cümlesi (ör. koruma ölçütünün değişmesi) isteyebilir.
 
 **Aile etkisi:** Yazarın tutumu ailesi 3 → 2 olur; paragraf tamamlama ailesi 1 → 2 olur (z2-turkce-011 ile).
@@ -163,7 +174,23 @@
 - Mevcut: uzunluklar 49/49/43/51/50 · doğru A · doğru/ortalama 1.02 · tek başına en uzun hayır · biçim ipucu: yok · metinle sözcük örtüşmesi (A–E) 0.4/0/0/0.5/0.14 (en yüksek şık doğru mu: hayır)
 - Önerilen: uzunluklar 77/64/69/77/84 · doğru C · doğru/ortalama 0.91 · tek başına en uzun hayır · biçim ipucu: yok · metinle sözcük örtüşmesi (A–E) 0.22/0.14/0.14/0.33/0.3 (en yüksek şık doğru mu: hayır)
 
-**Kör çözüm durumu:** mevcut sürüm — r15 parti 4 kör çözüm (10 sorunun 10'u) uyuştu, belirgin ikinci cevap yok; çözülen sürüm güncel sürümle birebir aynı (kullanıcının anahtarsız çözümü; öğretmen onayı değildir). Önerilen sürüm — **kör çözüm yok**; yeni anahtarsız çözüm gerekir.
+**Kör çözüm durumu:** mevcut sürüm — r15 parti 4 kör çözüm (10 sorunun 10'u) uyuştu, belirgin ikinci cevap yok; çözülen sürüm güncel sürümle birebir aynı (kullanıcının anahtarsız çözümü; öğretmen onayı değildir). Önerilen sürüm — **kör çözüm:** ekip içi kör çözüm (1 Aralık 20:40, K2): cevap C, anahtarla uyuştu; çözülen sürüm bu sürümle birebir aynı. Bağımsız değil (çözücüler aynı parçaların eski sürümlerini görmüştü); öğretmen onayı ya da yayın uygunluğu değildir.
+
+## Geri çekilen K3 önerisi (z2-turkce-017; kanonik değildir)
+
+Kök: Bu çıkarımı en çok güçlendiren bilgi aşağıdakilerden hangisidir?
+
+A) Dondurma satışlarının yaz aylarında kentin her bölgesinde aynı oranda artmış olması
+B) Sıcak havanın hem dondurma tüketimini hem de denize girme sıklığını artırmış olması
+C) Dondurma satışlarının en çok arttığı ayların, boğulmaların en çok arttığı aylarla aynı olması
+D) Dondurma fiyatlarının yaz aylarında önceki yıllara göre aynı düzeyde kalmış olması
+E) Denize girmeden önce dondurma yiyenlerde kramp görülme oranının yemeyenlerden yüksek çıkması ✔
+
+Ekip içi kör çözüm: E (anahtarla uyuştu), ama bu sürüm geri çekildi; kayıt hiçbir güncel sürüm için geçerli değil. Geri çekme gerekçeleri:
+
+- Doğru şık tıbbi bir varsayım gerektiriyordu: dondurma-kramp ilişkisi. Anahtarın kendisi bu fikri yanlış inanış diye tanımlıyordu; yanlış bir inanışı 'güçlendiren bilgi' diye doğru şık yapmak, öğrenciye bu inanışı doğru bilgi gibi sunar.
+- Kramp verisi boğulma verisi değildir: kramp geçirmek ile boğulmak arasında ayrı bir köprü (kramp → boğulma) gerekir; bu köprü parçada ve şıklarda yoktu. Yani doğru şık bile çıkarımı doğrudan güçlendirmiyordu.
+- C şıkkı için 'yeni bir bilgi eklemez' gerekçesi fazla güçlüydü: en yüksek aylar çakışıyorsa bu, parçadaki 'birlikte artıyor' bilgisinden daha ince bir zamansal uyumdur ve çıkarımı zayıf da olsa destekler. Doğrusu: C çıkarımı güçlendirir ama yalnız ilişkinin gücünü artırır, nedenselliği ve ortak nedeni ayırmaz. Güçlendirme kökünde C makul bir ikinci cevap olurdu; ikinci cevap riski 'Orta' değil 'Yüksek' sayılmalıydı.
 
 ## Ortak not
 İki öneri (z2-turkce-017, z3-turkce-016) doğru şıkta yine parçadaki fikri taşır; bu, 'sonuç' ve 'güçlendirme' kökünün doğası gereği. Şıkları ne kadar uzaklaştırırsak ikinci cevap riski o kadar artar; bu denge öğretmenin kararıdır.

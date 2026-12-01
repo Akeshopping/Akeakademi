@@ -22,7 +22,7 @@ export const ONERI = [
         "Ücretsiz toplu ulaşım uygulanan ilçelerde araç sahipliği, uygulama olmayan ilçelere göre daha az artmıştır.",
         "Ücretsiz toplu ulaşım uygulanan ilçelerde trafik yoğunluğu, uygulama olmayan ilçelere göre daha çok artmıştır.",
         "Ücretsiz toplu ulaşım uygulanmayan ilçelerde trafik yoğunluğu son iki yılda değişmemiştir.",
-        "Üç ilçede araç sayısı artarken trafik yoğunluğundaki artış, uygulama olmayan ilçelerdekinden düşük kalmıştır."], a: 4,
+        "Üç ilçede araç sahipliği artarken trafik yoğunluğu, uygulama olmayan ilçelerdekinden daha az artmıştır."], a: 4,
     g: ["Verinin yönünü ters okur: parça araç sahipliğinin artmaya devam ettiğini söyler.",
         "Karşılaştırılan değişkeni karıştırır: parçadaki karşılaştırma trafik yoğunluğundadır; araç sahipliği için uygulama olmayan ilçelerle bir karşılaştırma verilmemiştir (metinden çıkarılamaz).",
         "Karşılaştırmanın yönünü ters çevirir (grup yer değiştirmiş): parça uygulama olan ilçelerde artışın daha az olduğunu söyler.",
@@ -32,21 +32,21 @@ export const ONERI = [
     beceriMevcut: "İki ifadeyi birleştirip abartı/ters şıkları elemek.",
     beceriYeni: "Neyin neye göre karşılaştırıldığını izleyerek veriyi doğru okumak (değişken, grup, yön).",
     ikinci: "Düşük–orta", ikinciNot: "Karşılaştırma şıklarının üçü de 'uygulama olan/olmayan ilçe' ve 'artış' sözcüklerini taşıdığı için dikkatsiz okumada karışabilir; parça karşılaştırmayı açık verdiği için doğru şık tek başına karşılanır. Şık 2 (sahiplik karşılaştırması) 'metinde yok' diye elenir; bazı öğrenciler bunu 'olabilir' diye bırakabilir, ama kök 'söylenebilir' dediği için çıkarılamayan şık doğru sayılmaz." },
-  { id: "z2-turkce-017", parcaAyni: true, q: "Bu çıkarımı en çok güçlendiren bilgi aşağıdakilerden hangisidir?",
-    o: ["Dondurma satışlarının yaz aylarında kentin her bölgesinde aynı oranda artmış olması",
-        "Sıcak havanın hem dondurma tüketimini hem de denize girme sıklığını artırmış olması",
-        "Dondurma satışlarının en çok arttığı ayların, boğulmaların en çok arttığı aylarla aynı olması",
-        "Dondurma fiyatlarının yaz aylarında önceki yıllara göre aynı düzeyde kalmış olması",
-        "Denize girmeden önce dondurma yiyenlerde kramp görülme oranının yemeyenlerden yüksek çıkması"], a: 4,
-    g: ["Bölgeler arası dağılımı anlatır; dondurmayla boğulma arasında bir bağ kurmaz (konuyla ilgisiz).",
-        "Çıkarımı güçlendirmez, zayıflatır: ortak bir neden (sıcak hava) iki olguyu birlikte açıklar. Güçlendirme sorusunda ters yönlü çeldiricidir.",
-        "Parçada zaten verilen birlikte artışı yineler; yeni bir bilgi eklemez, bağın nedenselliğini desteklemez.",
-        "Fiyat, boğulmayla ilişkilendirilmemiştir (konuyla ilgisiz).",
-        "Doğru: birlikte artıştan farklı olarak, dondurma yiyenlerle yemeyenlerin karşılaştırıldığı ve olası bir mekanizmanın (kramp) gösterildiği bilgidir; sıcak hava gibi ortak nedene bağlı değildir."],
-    degisen: "Parça korundu; kök 'en çok zayıflatan' yerine 'en çok güçlendiren' yapıldı. Şıklar yeniden kuruldu: dondurma-boğulma arasında mekanizma gösteren ve karşılaştırma grubu içeren bir bilgi doğru; ortak neden şıkkı (eski doğru) artık ters yönlü çeldirici. Eski çeldiricilerden yakınlık ('satış noktalarına yakın') ve 'boğulanların çoğu dondurma yemiş' kaldırıldı: ikisi de güçlendirme kökünde ikinci cevap gibi okunabilirdi.",
+  { id: "z2-turkce-017", parcaAyni: true, q: "Bu çıkarımın doğru olup olmadığını sınamak için aşağıdakilerden hangisi yapılmalıdır?",
+    o: ["Dondurma satışlarının en düşük olduğu kış aylarında boğulma sayılarının ne olduğuna bakmak",
+        "Boğulma olaylarının yaşandığı yerlerdeki dondurma satış noktalarını haritada işaretlemek",
+        "Yaz aylarında dondurma satan işletmelerin sayısının yıllara göre değişimini karşılaştırmak",
+        "Sıcaklığı benzer günleri dondurma satışına göre ayırıp boğulma sayılarını karşılaştırmak",
+        "Boğulanların yaş ve cinsiyet dağılımını dondurma satışlarının dağılımıyla karşılaştırmak"], a: 3,
+    g: ["Kış ayları da düşük sıcaklıkla birlikte gelir; hem satış hem boğulma düşük olur ve bu, çıkarımı sınamak yerine aynı birlikte değişimi yineler (sıcaklık hâlâ karışık durur).",
+        "Satış noktası ile boğulma yeri arasındaki yakınlık, kıyıda hem satış hem yüzme yoğun olduğundan bir birlikteliktir; dondurmanın boğulmaya yol açıp açmadığını ayırmaz.",
+        "İşletme sayısı satış hacmiyle ilgili bir göstergedir; boğulmayla ilişkisini sınamaz.",
+        "Doğru: sıcaklık benzer tutulduğunda dondurma satışı ile boğulma arasında bir fark kalıp kalmadığı görülür; ortak neden (mevsim/sıcaklık) dışarıda bırakılarak çıkarım sınanır. Tıbbi bir varsayım gerekmez.",
+        "Yaş ve cinsiyet dağılımı kimlerin boğulduğunu gösterir; dondurma satışıyla nedensel bağı sınamaz."],
+    degisen: "Önceki öneri (kök 'güçlendiren', doğru şık dondurma-kramp bilgisi) GERİ ÇEKİLDİ: kramp bilgisi boğulma verisi değildir ve tıbbi bir varsayım gerektirir; üstelik anahtar dayandığı dondurma-kramp fikrini yanlış inanış diye tanımlıyordu. Yeni taslak aynı parçayla tıbbi bir varsayım gerektirmeyen bir beceri ölçer: çıkarımı sınamak için hangi karşılaştırmanın yapılacağı (değişkeni sabit tutma).",
     beceriMevcut: "Üçüncü bir etkenin iki olguyu birlikte açıkladığını görmek (z2-turkce-010 ve z2-turkce-004 ile aynı beceri).",
-    beceriYeni: "Birlikte artışın ötesinde ne tür bilginin (karşılaştırma grubu, mekanizma) bir nedensellik çıkarımını güçlendirdiğini ayırt etmek; yalnız tekrar eden ya da ilgisiz bilgiyi elemek.",
-    ikinci: "Orta", ikinciNot: "Güçlendirme kökünde 'doğru olabilecek ikinci şık' riski artar. En çok şu şık: 'en çok arttığı aylar aynı' (3. şık) bazı öğrencilere çıkarımı destekler görünebilir; oysa parçadaki bilgiyi yineler. Kramp şıkkı gerçek dünyada yanlış bir inanışa dayansa da, kökte 'bilgi doğru kabul edilir' varsayımıyla güçlendiricidir. Nedensellik ailesi 5 soru olarak kalır: bu öneri aileden çıkarmaz, ailenin içinde becerisini değiştirir; öğretmen isterse bu soruyu aileden tamamen çıkarmak için başka bir beceriye çevirebilir." },
+    beceriYeni: "Bir nedensellik çıkarımını sınamak için ortak nedeni (sıcaklık/mevsim) sabit tutan karşılaştırmayı seçmek; yalnız birlikte değişimi yineleyen karşılaştırmaları elemek.",
+    ikinci: "Orta", ikinciNot: "Parça sıcaklıktan hiç söz etmez; çözücünün 'yaz = sıcak' çıkarımını kendisinin yapması gerekir. İlk şık (kış ayları) bazı öğrencilere doğal bir sınama gibi görünebilir (hem mevsimi hem satışı değiştirir); bunu elemek için sıcaklığın karışık durduğunu görmek gerekir. Soru yine nedensellik ailesindedir (5 soru): beceri 'zayıflatanı bul'dan 'sınama düzeni kur'a değişir, aileden çıkmaz. Parçada 'sıcak' sözcüğü yoktur; öğretmen isterse parçaya 'yaz aylarında' yerine 'sıcak yaz aylarında' ekleyerek bu yükü azaltabilir (parça değişirse eski kör çözümler geçersiz olur)." },
   { id: "z3-turkce-010", parcaAyni: true, q: "Yazar, çevirmenlik mesleğinin biteceğini söyleyenlere karşı hangi yola başvurmaktadır?",
     o: ["Geçmişteki benzer gelişmelerin sonuçlarını örnek göstererek karşılık veriyor.",
         "Çevirmen sayısındaki artışı gösteren verilere dayanarak karşılık veriyor.",
@@ -79,3 +79,27 @@ export const ONERI = [
     ikinci: "Orta", ikinciNot: "Paragraf tamamlama kökünde ikinci cevap riski şıklara bağlıdır. 'Onarım hızlanmalı' (2. şık) ve 'uzmanlara bırakılmalı' (4. şık) parçaya doğrudan ters düşmez, yalnızca parçanın söylemediği şeyleri söyler; dikkatsiz öğrenci 'koruma' kavramına bakıp seçebilir. Doğru şık 'yaşam' sözcüğünü kullanır; parçadaki 'insanlar ve alışkanlıklar' ile 'canlı' benzetmesinin ortak adıdır, yani yeni bir yeniden ifadedir ama düşünceyi aynen sürdürür. Beğenilmezse öğretmen daha ileri bir sonuç cümlesi (ör. koruma ölçütünün değişmesi) isteyebilir." },
 ];
 export const KOR_SIRA = ["z4-turkce-010", "z3-turkce-016", "z2-turkce-017", "z3-turkce-015", "z3-turkce-010"]; // kör dosyadaki sıra (K1–K5), yazım sırasından farklı
+
+// Geri çekilen K3 önerisi (kaydı tutulur; kanonik değildir)
+export const GERI_CEKILEN = { id: "z2-turkce-017", q: "Bu çıkarımı en çok güçlendiren bilgi aşağıdakilerden hangisidir?",
+  o: ["Dondurma satışlarının yaz aylarında kentin her bölgesinde aynı oranda artmış olması", "Sıcak havanın hem dondurma tüketimini hem de denize girme sıklığını artırmış olması", "Dondurma satışlarının en çok arttığı ayların, boğulmaların en çok arttığı aylarla aynı olması", "Dondurma fiyatlarının yaz aylarında önceki yıllara göre aynı düzeyde kalmış olması", "Denize girmeden önce dondurma yiyenlerde kramp görülme oranının yemeyenlerden yüksek çıkması"], a: 4,
+  neden: [
+    "Doğru şık tıbbi bir varsayım gerektiriyordu: dondurma-kramp ilişkisi. Anahtarın kendisi bu fikri yanlış inanış diye tanımlıyordu; yanlış bir inanışı 'güçlendiren bilgi' diye doğru şık yapmak, öğrenciye bu inanışı doğru bilgi gibi sunar.",
+    "Kramp verisi boğulma verisi değildir: kramp geçirmek ile boğulmak arasında ayrı bir köprü (kramp → boğulma) gerekir; bu köprü parçada ve şıklarda yoktu. Yani doğru şık bile çıkarımı doğrudan güçlendirmiyordu.",
+    "C şıkkı için 'yeni bir bilgi eklemez' gerekçesi fazla güçlüydü: en yüksek aylar çakışıyorsa bu, parçadaki 'birlikte artıyor' bilgisinden daha ince bir zamansal uyumdur ve çıkarımı zayıf da olsa destekler. Doğrusu: C çıkarımı güçlendirir ama yalnız ilişkinin gücünü artırır, nedenselliği ve ortak nedeni ayırmaz. Güçlendirme kökünde C makul bir ikinci cevap olurdu; ikinci cevap riski 'Orta' değil 'Yüksek' sayılmalıydı."],
+  cevap: "E", kimlik: "K3 (eski)" };
+
+// Ekip içi kör çözüm kayıtları (1 Aralık 20:40): K sırasına göre cevap + çözülen sürümün özeti (id+kök+şıklar+doğru indeks)
+export const COZUM = {
+  "z4-turkce-010": { k: 1, cevap: "E", ozet: "6c9546c731606501" }, "z3-turkce-016": { k: 2, cevap: "C", ozet: "0e342dd9b00d78cf" },
+  "z2-turkce-017": { k: 3, cevap: "E", ozet: "6af5ffabd5c914b3" }, "z3-turkce-015": { k: 4, cevap: "D", ozet: "555bfc24ee6be9d6" },
+  "z3-turkce-010": { k: 5, cevap: "A", ozet: "47d090ad07a297c2" },
+};
+// Karar: uygula (öğretmen onayına bağlı aday) / mevcut sürümü koru / yeniden tasarla
+export const KARAR = {
+  "z3-turkce-015": { karar: "mevcut sürümü koru", neden: "Yeni doğru şık ('okuma sürmekte, değişen ortamdır') parçanın son cümlesinin ('okumanın azalması değil, biçim değiştirmesi') yeniden ifadesidir; sözcükler değişti, düşünce aynı. Ana düşünce sorusunda asıl kısayol bu: parça ana düşüncesini kendisi söylüyor. Kazanç yalnız çeldiricilerde (ayrıntı ve neden şıkkı; sözcük örtüşmesi en yüksek şık artık doğru şık değil), hedefte değil. Doğru şık hâlâ son cümleyi bulup eşleştirmeyle seçilebiliyor, yani becerisi gerçekten daha iyi ölçülmüyor. Gerçek çözüm parçanın yeniden tasarlanmasıdır (ana düşüncenin tek cümlede yazılmadığı, iki üç cümleden çıkarılması gereken bir parça); bu turda yapılmadı. Öneri, öğretmen isterse kullanabileceği bir ara iyileştirme olarak yedekte kalır." },
+  "z4-turkce-010": { karar: "uygula (öğretmen onayına bağlı aday)", neden: "'Söylenebilir' kökünde doğru şıkkın parçadaki iki bilgiyi birleştirmesi biçimin doğasındadır; sorun doğru şıkta değil, yanlışlardaydı: üçü kolayca elenen ters/abartı şıklardı. Yeni çeldiriciler değişkeni (sahiplik ↔ yoğunluk), grubu (uygulama olan ↔ olmayan) ve karşılaştırma grubunun durumunu karıştırmayı gerektirdiğinden öğrencinin veriyi doğru okuması gerekir. 'Araç sayısı' ↔ 'araç sahipliği' ayrımı giderildi: doğru şık artık parçadaki terimi ('araç sahipliği') kullanır. Doğru şık hâlâ parçadaki iki bilginin birleşimidir; bunu açıkça kaydediyoruz. Terim düzeltildiği için önceki kör çözüm (E) bu düzeltilmiş sürüm için geçersizdir; yeniden çözüm gerekir." },
+  "z2-turkce-017": { karar: "yeniden tasarla (mevcut sürüm kanonik kalır)", neden: "'Güçlendiren' önerisi geri çekildi: kramp bilgisi boğulma verisi değil ve tıbbi varsayım gerektiriyor, anahtar bu fikri yanlış inanış diye tanımlıyor, ve C'nin 'yeni bilgi eklemez' gerekçesi fazla güçlüydü (C ilişkiyi zayıf da olsa güçlendirir; ikinci cevap riski Yüksek idi). Yerine tıbbi varsayım gerektirmeyen 'çıkarımı sınama düzeni' taslağı kondu. Taslak da nedensellik ailesinde kalır; üçlü tekrarı tam çözmez, yalnız beceriyi değiştirir. Taslak kör çözülene ve öğretmen onaylayana kadar mevcut sürüm (kör çözümlü, 'en çok zayıflatan') korunur; öğretmen ailenin küçülmesini isterse bu soru yerine başka bir soru da değiştirilebilir." },
+  "z3-turkce-010": { karar: "uygula (öğretmen onayına bağlı aday)", neden: "Tutum ailesindeki z2-turkce-003 kalıbından ayrılıp argüman yöntemini ölçer; doğru şık parçadaki iki örneği ('daktilo', 'hesap makinesi') genelleyerek adlandırır (parçayı yinelemez), çeldiriciler parçada olmayan kanıt türleridir. Kör çözümde A seçildi, ikinci cevap raporlanmadı (ekip içi, bağımsız değil)." },
+  "z3-turkce-016": { karar: "uygula (öğretmen onayına bağlı aday)", neden: "Eleştirilen anlayışı bulmaktan (z2-turkce-005 ile aynı) paragraf tamamlamaya geçer; ailede yalnız z2-turkce-011 var. Doğru şık parçanın düşüncesinin sonucudur ('yaşamı da gözetmelidir'), yeni bilgi eklemez ama sözcükleri parçadan ayrıdır. Kör çözümde C seçildi (ekip içi, bağımsız değil). 'Onarım hızlansın' ve 'uzmanlara bırakılsın' şıkları ikinci cevap açısından izlenmeli." },
+};

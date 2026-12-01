@@ -1,6 +1,7 @@
 # AKE Akademi · sözel · önerilen beş yeni sürüm (kör inceleme)
 
 Bu dosyadaki beş soru **önerilen yeni sürümlerdir**; yayımlanmış ya da kanonik soru değildir. Daha önce aynı kimlikli soruyu çözmüş olsanız da buradaki metinler farklıdır; mümkünse önceki çözümü bırakıp bu sorunun metnine göre çözün.
+Bir önceki kör dosyaya göre: K1 ve K3 değişti (yeni metin); K2, K4 ve K5 aynıdır. Değişenleri baştan, yeni metne göre çözün.
 Lütfen anahtarsız çözün. Her soru için tek cevap yazın; ikinci bir şık da doğru olabilir diye düşünüyorsanız onu da yazın. Cevap, gerekçe ve anahtar başka dosyadadır; bu dosyada bulunmaz.
 
 ## K1 · z4-turkce-010
@@ -13,7 +14,7 @@ A) Ücretsiz toplu ulaşım uygulanan üç ilçede araç sahipliği son iki yıl
 B) Ücretsiz toplu ulaşım uygulanan ilçelerde araç sahipliği, uygulama olmayan ilçelere göre daha az artmıştır.
 C) Ücretsiz toplu ulaşım uygulanan ilçelerde trafik yoğunluğu, uygulama olmayan ilçelere göre daha çok artmıştır.
 D) Ücretsiz toplu ulaşım uygulanmayan ilçelerde trafik yoğunluğu son iki yılda değişmemiştir.
-E) Üç ilçede araç sayısı artarken trafik yoğunluğundaki artış, uygulama olmayan ilçelerdekinden düşük kalmıştır.
+E) Üç ilçede araç sahipliği artarken trafik yoğunluğu, uygulama olmayan ilçelerdekinden daha az artmıştır.
 
 Cevabınız: ____    İkinci olası cevap (varsa): ____    Not: ____
 
@@ -35,13 +36,13 @@ Cevabınız: ____    İkinci olası cevap (varsa): ____    Not: ____
 
 **Parça:** Bir kentte dondurma satışlarıyla denizde boğulma olayları yaz aylarında birlikte artıyor. Bazı kişiler bu birlikteliğe bakarak dondurma tüketiminin boğulmaları artırdığı sonucuna varıyor.
 
-**Soru:** Bu çıkarımı en çok güçlendiren bilgi aşağıdakilerden hangisidir?
+**Soru:** Bu çıkarımın doğru olup olmadığını sınamak için aşağıdakilerden hangisi yapılmalıdır?
 
-A) Dondurma satışlarının yaz aylarında kentin her bölgesinde aynı oranda artmış olması
-B) Sıcak havanın hem dondurma tüketimini hem de denize girme sıklığını artırmış olması
-C) Dondurma satışlarının en çok arttığı ayların, boğulmaların en çok arttığı aylarla aynı olması
-D) Dondurma fiyatlarının yaz aylarında önceki yıllara göre aynı düzeyde kalmış olması
-E) Denize girmeden önce dondurma yiyenlerde kramp görülme oranının yemeyenlerden yüksek çıkması
+A) Dondurma satışlarının en düşük olduğu kış aylarında boğulma sayılarının ne olduğuna bakmak
+B) Boğulma olaylarının yaşandığı yerlerdeki dondurma satış noktalarını haritada işaretlemek
+C) Yaz aylarında dondurma satan işletmelerin sayısının yıllara göre değişimini karşılaştırmak
+D) Sıcaklığı benzer günleri dondurma satışına göre ayırıp boğulma sayılarını karşılaştırmak
+E) Boğulanların yaş ve cinsiyet dağılımını dondurma satışlarının dağılımıyla karşılaştırmak
 
 Cevabınız: ____    İkinci olası cevap (varsa): ____    Not: ____
 

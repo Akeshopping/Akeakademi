@@ -1,7 +1,8 @@
 // r17 öneri denetimi. Kullanım: node r17-oneri-denetim.mjs  (R17_DIR=<klasör> ile rapor dosyaları başka klasörden okunabilir; mutasyon testi için)
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
-import { ONERI, KOR_SIRA } from "./yazim/r17-oneriler.mjs";
+import { ONERI, KOR_SIRA, KARAR, COZUM, GERI_CEKILEN } from "./yazim/r17-oneriler.mjs";
+import { ozetOneri, korDurum } from "./r17-oneri-uret.mjs";
 import { olc } from "./rapor/r11-sik-olcum.mjs";
 const H = "ABCDE";
 const dir = process.env.R17_DIR ? new URL(`file://${process.env.R17_DIR.replace(/\/$/, "")}/`) : new URL("./rapor/", import.meta.url);
@@ -39,7 +40,9 @@ for (const O of ONERI) {
   }
   if (!bolum.includes(`| Parça | ${c.p} | (aynı) |`)) H1(`${O.id}: yan yana parça mevcutla aynı değil`);
   if (!/\*\*Olası ikinci cevap riski/.test(bolum) || !/\*\*Hangi beceri:\*\*/.test(bolum) || !/\*\*Ne değişti:\*\*/.test(bolum)) H1(`${O.id}: gerekçe alanları eksik`);
-  if (!/Önerilen sürüm — \*\*kör çözüm yok\*\*/.test(bolum)) H1(`${O.id}: 'kör çözüm yok' ifadesi eksik`);
+  if (!/Önerilen sürüm — \*\*kör çözüm:\*\*/.test(bolum)) H1(`${O.id}: kör çözüm durumu satırı eksik`);
+  if (!bolum.includes(`**Karar: ${KARAR[O.id].karar}.**`)) H1(`${O.id}: karar satırı eksik`);
+  if (!/^(uygula|mevcut sürümü koru|yeniden tasarla)/.test(KARAR[O.id].karar) || KARAR[O.id].neden.length < 150) H1(`${O.id}: karar/gerekçe geçersiz`);
   if (!new RegExp(`\\| Doğru şık \\| ${H[c.a]} \\| ${H[O.a]} \\|`).test(bolum)) H1(`${O.id}: doğru şık satırı`);
   // anahtar
   const kn = KOR_SIRA.indexOf(O.id) + 1;
@@ -63,8 +66,31 @@ const kanonik = fs.readdirSync(new URL("./cikti/", import.meta.url)).filter(f =>
 for (const O of ONERI) { const s = JSON.stringify(O.o[O.a]).slice(1, -1); if (kanonik.includes(s)) H1(`${O.id}: önerilen doğru şık kanonik veride bulundu`); }
 if (!/Bu dosya cevap içerir/.test(yan) || !/kör çözüm için AÇMAYIN/.test(yan)) H1("yan yana uyarısı eksik");
 if (!/Kör çözümden önce AÇMAYIN/.test(anh)) H1("anahtar uyarısı eksik");
-if (!/mevcut sürümler için kayıtlı ekip içi kör çözüm kayıtları o sorular için geçersiz olur/.test(yan)) H1("geçersiz olma uyarısı yok");
+if (!/Mevcut sürümler için kayıtlı ekip içi kör çözümler, önerilen sürümlerin uygulandığı sorularda o sorular için geçersiz olur/.test(yan)) H1("geçersiz olma uyarısı yok");
 if (!/Öğretmen onayı ya da yayın uygunluğu iddiası yoktur/.test(yan)) H1("öğretmen onayı sınırı yok");
+// 1 Aralık 20:40 ekip içi kör çözüm: cevaplar anahtarla; yalnız aynı sürümde geçerli
+const BEKLENEN = { "z4-turkce-010": "E", "z3-turkce-016": "C", "z2-turkce-017": "E", "z3-turkce-015": "D", "z3-turkce-010": "A" };
+const GECERLI = { "z4-turkce-010": false, "z3-turkce-016": true, "z2-turkce-017": false, "z3-turkce-015": true, "z3-turkce-010": true };
+for (const O of ONERI) {
+  if (COZUM[O.id]?.cevap !== BEKLENEN[O.id]) H1(`${O.id}: kayıtlı cevap ${COZUM[O.id]?.cevap} ≠ kullanıcı cevabı ${BEKLENEN[O.id]}`);
+  if (COZUM[O.id]?.k !== KOR_SIRA.indexOf(O.id) + 1) H1(`${O.id}: K numarası kör sırayla uyuşmuyor`);
+  const g = korDurum(O).gecerli; if (g !== GECERLI[O.id]) H1(`${O.id}: kayıt geçerliliği ${g}, beklenen ${GECERLI[O.id]}`);
+  if (g && H[O.a] !== COZUM[O.id].cevap) H1(`${O.id}: geçerli kayıt anahtarla uyuşmuyor`);
+  if (g && !/[Bb]ağımsız değil/.test(korDurum(O).metin) || g && !/öğretmen onayı ya da yayın uygunluğu değildir/.test(korDurum(O).metin)) H1(`${O.id}: kayıt 'bağımsız değil / öğretmen onayı değil' ifadesini taşımıyor`);
+}
+if (KARAR["z2-turkce-017"].karar.indexOf("yeniden tasarla") !== 0 || KARAR["z3-turkce-015"].karar.indexOf("mevcut sürümü koru") !== 0) H1("K3 yeniden tasarla / K4 koru kararı değişmiş");
+if (!/son cümlesinin/.test(KARAR["z3-turkce-015"].neden) || !/yeniden ifadesidir/.test(KARAR["z3-turkce-015"].neden)) H1("K4: son cümlenin yeniden ifadesi kaydı eksik");
+if (!/hâlâ parçadaki iki bilginin birleşimidir/.test(KARAR["z4-turkce-010"].neden)) H1("K1: doğru şıkkın hâlâ parçanın birleşimi olduğu kaydı eksik");
+const k1 = ONERI.find(o => o.id === "z4-turkce-010");
+if (/araç sayısı/.test(JSON.stringify(k1))) H1("K1: 'araç sayısı' hâlâ var");
+if (!/araç sahipliği/.test(k1.o[k1.a])) H1("K1: doğru şık 'araç sahipliği' terimini kullanmıyor");
+if (/kramp/.test(JSON.stringify(ONERI.find(o => o.id === "z2-turkce-017").o))) H1("K3 taslağında hâlâ tıbbi (kramp) şık var");
+if (!/kramp/.test(JSON.stringify(GERI_CEKILEN.o)) || GERI_CEKILEN.neden.length !== 3 || !/'yeni bir bilgi eklemez' gerekçesi fazla güçlüydü/.test(GERI_CEKILEN.neden[2])) H1("geri çekilen K3 kaydı eksik");
+if (!/Geri çekilen K3 önerisi/.test(yan) || !/yanlış inanış/.test(yan)) H1("yan yana: geri çekilen K3 bölümü eksik");
+for (const re of [/geri çekil/i, /\bKarar\b/, /yeniden tasarla/i, /bağımsız/]) if (re.test(kor)) H1("kör dosyada karar/durum sızıntısı: " + re);
+if (/yayına hazır(?!'? değil)/.test(yan + anh)) H1("'yayına hazır' olumlu kullanılmış");
+if (!/bağımsız çözüm değildir, öğretmen onayı değildir, yayın uygunluğu değildir/.test(yan)) H1("bağımsız değil / onay değil uyarısı yok");
+if (!/K1 ve K3 değişti/.test(kor)) H1("kör dosyada K1/K3 değişti notu yok");
 console.log(`r17 öneri denetimi: ${ONERI.length} öneri · kör ${(kor.match(/^## K\d /gm) || []).length} soru · HATA ${hatalar.length}`);
 for (const h of hatalar) console.log("HATA:", h);
 process.exit(hatalar.length ? 1 : 0);

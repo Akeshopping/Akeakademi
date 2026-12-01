@@ -73,7 +73,7 @@ A) Dikilen fidanlar büyüdükçe kovukta yuva yapan türlerin önümüzdeki on 
 B) Kovukta yuva yapmayan türlerin de yuva sıkıntısı yaşayarak kentten ayrılması  
 C) Kentteki kuş türlerinin tamamının yuva bulmakta zorlanması  
 D) Kovukta yuva yapan kuş türlerinin kentte uygun yuva yeri bulmakta zorlanması  
-E) Kovukta yuva yapan türlerin yuvalarını yeni dikilen fidanların kovuklarına kurması
+E) Kovukta yuva yapan türlerin yuvalarını önümüzdeki on yıl içinde yeni dikilen fidanların kovuklarına kurması
 
 **Cevabınız:** ☐A ☐B ☐C ☐D ☐E   **Eminlik:** ☐düşük ☐orta ☐yüksek
 **Başka doğru olabilecek şık var mı (hangisi, neden):** ________

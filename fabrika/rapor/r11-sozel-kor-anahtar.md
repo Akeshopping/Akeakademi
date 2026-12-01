@@ -85,7 +85,7 @@
 - A) Fidanlar son yirmi yılda dikildi, yani en fazla yirmi yaşındadır; on yıl sonra en fazla otuz yaşında olurlar, kırk yaşa ulaşmazlar. Üç bilgiyi birlikte kullanınca elenir.
 - B) Metin kovukta yuva yapmayan türler hakkında bilgi vermez; onların yuva sıkıntısı yaşayacağı ya da kentten ayrılacağı çıkarılamaz.
 - C) Metin 'çoğu' der; kovukta yuva yapmayan türlerin durumu bilinmez. 'Tamamı' metinden çıkarılamaz.
-- E) Kovuk oluşması için en az kırk yaş gerekir; son yirmi yılda dikilen fidanlar en fazla yirmi yaşında olduğundan fidanlarda kovuk bulunmaz.
+- E) Kovuk oluşması için en az kırk yaş gerekir. Fidanlar son yirmi yılda dikildi, bugün en fazla yirmi yaşındadır; on yıl sonra en fazla otuz yaşında olurlar, kırk yaşa ulaşmazlar. (Bugünden sonra dikilecek fidanlar daha da gençtir.) Bu süre içinde fidanlarda kovuk bulunmaz.
 
 **Doğru şık metni parçadan doğrudan alıyor mu:** ÇIKARIM (tekrar yok). Üç bilgi birleştirilir; doğru şık parçadaki hiçbir cümleyi tekrar etmez (yalnız 'kovuk' ve 'yuva' sözcükleri ortaktır).
 

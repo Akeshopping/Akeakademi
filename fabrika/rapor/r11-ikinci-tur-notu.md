@@ -12,3 +12,9 @@ Yapılan düzeltmeler:
 
 **K4, K7 ve K8'in şıkları değişti: önceki 8/8 sonucu bu üç soru için artık geçerli değil, yeniden çözülmeleri gerekir.** K1, K2, K3, K5 ve K6'nın şıkları aynı kaldı; yalnız anahtar/rapor metinleri düzeldi.
 
+## Üçüncü tur (K4 zaman açığı)
+
+K4'te E şıkkı süre sınırı olmadan yazılmıştı; soru 'önümüzdeki yıllarda' dediği için fidanlar ileride kırk yaşına ulaşabilir ve şık bu kadar geniş bir ufukta yanlış sayılamazdı. E şıkkı 'önümüzdeki on yıl içinde' ile sınırlandı ve gerekçe buna göre yeniden yazıldı (fidanlar bugün en fazla yirmi yaşında; on yıl sonra en fazla otuz; kırk yaş şartı sağlanmaz). A şıkkı da on yıllık pencereyle sınırlıydı. İki şık yalnız on yıllık pencere için yanlıştır; bu bilinçli bir sınırdır.
+
+K7 ve K8'in yeni şıkları ekibin içerik incelemesinde daha iyi bulundu; ancak inceleyenler önceki anahtarı gördüğü için bu inceleme **yeni bir kör çözüm olarak kaydedilmedi**. K4, K7 ve K8 için kör çözüm hâlâ bekliyor.
+

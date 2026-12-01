@@ -18,6 +18,12 @@ Yapılan düzeltmeler:
 
 **K4, K7 ve K8'in şıkları değişti: önceki 8/8 sonucu bu üç soru için artık geçerli değil, yeniden çözülmeleri gerekir.** K1, K2, K3, K5 ve K6'nın şıkları aynı kaldı; yalnız anahtar/rapor metinleri düzeldi.
 
+## Üçüncü tur (K4 zaman açığı)
+
+K4'te E şıkkı süre sınırı olmadan yazılmıştı; soru 'önümüzdeki yıllarda' dediği için fidanlar ileride kırk yaşına ulaşabilir ve şık bu kadar geniş bir ufukta yanlış sayılamazdı. E şıkkı 'önümüzdeki on yıl içinde' ile sınırlandı ve gerekçe buna göre yeniden yazıldı (fidanlar bugün en fazla yirmi yaşında; on yıl sonra en fazla otuz; kırk yaş şartı sağlanmaz). A şıkkı da on yıllık pencereyle sınırlıydı. İki şık yalnız on yıllık pencere için yanlıştır; bu bilinçli bir sınırdır.
+
+K7 ve K8'in yeni şıkları ekibin içerik incelemesinde daha iyi bulundu; ancak inceleyenler önceki anahtarı gördüğü için bu inceleme **yeni bir kör çözüm olarak kaydedilmedi**. K4, K7 ve K8 için kör çözüm hâlâ bekliyor.
+
 ## Seçilen 8 soru
 Zorunlu üçü: z4-turkce-006, z2-turkce-016, z3-turkce-008. Uzunluk ipucu en belirgin beş soru (doğru şık / dört yanlışın ortalaması): z4-turkce-007 (2,08), z3-turkce-006 (1,93), z4-turkce-008 (1,88), z3-turkce-013 (1,78), z2-turkce-013 (1,763). Sırada z2-turkce-012 vardı (1,761, ikisi arasındaki fark yok denecek kadar küçük; z2-turkce-013'ün şıkları ayrıca karışık biçimdeydi, bu yüzden onu seçtim). z4-turkce-002'yi almadım: şıkları sayı, uzunluk ipucu taşımaz.
 
@@ -26,7 +32,7 @@ Zorunlu üçü: z4-turkce-006, z2-turkce-016, z3-turkce-008. Uzunluk ipucu en be
 |---|---|---|---|---|---|
 | z4-turkce-006 | ORTA | E → B (açıklamadaki harfler güncellendi) | 75 / 56.3 | 67 / 66 | evet → hayır |
 | z2-turkce-016 | ORTA | C (değişmedi) | 120 / 80.8 | 112 / 111.3 | evet → hayır |
-| z3-turkce-008 | ORTA | A → D (açıklamadaki harfler güncellendi) | 58 / 45 | 76 / 79.5 | evet → hayır |
+| z3-turkce-008 | ORTA | A → D (açıklamadaki harfler güncellendi) | 58 / 45 | 76 / 85.8 | evet → hayır |
 | z4-turkce-007 | ORTA | A → B (açıklamadaki harfler güncellendi) | 106 / 51 | 84 / 83.3 | evet → hayır |
 | z3-turkce-006 | ORTA | A → C (açıklamadaki harfler güncellendi) | 122 / 63.3 | 106 / 100.5 | evet → hayır |
 | z4-turkce-008 | ORTA | D → A (açıklamadaki harfler güncellendi) | 84 / 44.8 | 84 / 83.5 | evet → hayır |
@@ -166,11 +172,11 @@ A) Dikilen fidanlar büyüdükçe kovukta yuva yapan türlerin önümüzdeki on 
 B) Kovukta yuva yapmayan türlerin de yuva sıkıntısı yaşayarak kentten ayrılması _(76)_  
 C) Kentteki kuş türlerinin tamamının yuva bulmakta zorlanması _(58)_  
 D) Kovukta yuva yapan kuş türlerinin kentte uygun yuva yeri bulmakta zorlanması  ✅ _(76)_  
-E) Kovukta yuva yapan türlerin yuvalarını yeni dikilen fidanların kovuklarına kurması _(82)_
+E) Kovukta yuva yapan türlerin yuvalarını önümüzdeki on yıl içinde yeni dikilen fidanların kovuklarına kurması _(107)_
 
 **Doğru şık konumu:** A → D (açıklamadaki harfler güncellendi).
 
-**Uzunluk:** önce doğru 58, yanlış ortalaması 45 (oran 1.29); sonra doğru 76, yanlış ortalaması 79.5 (oran 0.96).
+**Uzunluk:** önce doğru 58, yanlış ortalaması 45 (oran 1.29); sonra doğru 76, yanlış ortalaması 85.8 (oran 0.89).
 
 **Doğru şık neden doğru:** Fidanların en fazla yirmi yaşında olması ve kovuk için kırk yaş gerekmesi nedeniyle kovuklu yeni ağaç uzun süre oluşmayacaktır; eski ağaçlar da kesildiğinden kovukta yuva yapan türler zorlanır.  
 Metin dayanağı: Üç bilgi: kuşların çoğu kovukta yuva yapar; kovuk için ağaç en az kırk yaşında olmalı; son yirmi yılda eski ağaçlar kesilip yerine fidan dikilmiştir.
@@ -179,13 +185,13 @@ Metin dayanağı: Üç bilgi: kuşların çoğu kovukta yuva yapar; kovuk için 
 - A) Fidanlar son yirmi yılda dikildi, yani en fazla yirmi yaşındadır; on yıl sonra en fazla otuz yaşında olurlar, kırk yaşa ulaşmazlar. Üç bilgiyi birlikte kullanınca elenir.
 - B) Metin kovukta yuva yapmayan türler hakkında bilgi vermez; onların yuva sıkıntısı yaşayacağı ya da kentten ayrılacağı çıkarılamaz.
 - C) Metin 'çoğu' der; kovukta yuva yapmayan türlerin durumu bilinmez. 'Tamamı' metinden çıkarılamaz.
-- E) Kovuk oluşması için en az kırk yaş gerekir; son yirmi yılda dikilen fidanlar en fazla yirmi yaşında olduğundan fidanlarda kovuk bulunmaz.
+- E) Kovuk oluşması için en az kırk yaş gerekir. Fidanlar son yirmi yılda dikildi, bugün en fazla yirmi yaşındadır; on yıl sonra en fazla otuz yaşında olurlar, kırk yaşa ulaşmazlar. (Bugünden sonra dikilecek fidanlar daha da gençtir.) Bu süre içinde fidanlarda kovuk bulunmaz.
 
 **Doğru şık metni parçadan doğrudan alıyor mu:** ÇIKARIM (tekrar yok). Üç bilgi birleştirilir; doğru şık parçadaki hiçbir cümleyi tekrar etmez (yalnız 'kovuk' ve 'yuva' sözcükleri ortaktır).
 
 **Olası ikinci cevap değerlendirmesi:** Düşük–orta. C ('tamamı'), doğru şıkla aynı kalıbı taşıdığı için dikkatsiz okuyanı çeker; ama yalnız 'çoğu' bilgisiyle desteklenemez. Bu şık bilerek güçlü bırakıldı; öğretmen çok sert bulursa 'tamamı' yerine daha hafif bir genelleme yazılabilir.
 
-**Ne değişti:** Eski çeldiriciler ('hemen artması', 'yere yuva', 'tümüyle ayrılması', 'kovuk oluşumunun hızlanması') kolayca elenen uç ifadelerdi. Yeni çeldiriciler metindeki sayıları (kırk yaş, yirmi yıl) ve 'çoğu' bilgisini kullanır; A şıkkı aritmetik bir adım gerektirir. Etiket ORTA kalır; çeldiriciler güçlendiği için zor adayı sayılıp sayılmayacağı öğretmen kararına bırakıldı.
+**Ne değişti:** Eski çeldiriciler ('hemen artması', 'yere yuva', 'tümüyle ayrılması', 'kovuk oluşumunun hızlanması') kolayca elenen uç ifadelerdi. Yeni çeldiriciler metindeki sayıları (kırk yaş, yirmi yıl) ve 'çoğu' bilgisini kullanır; A ve E şıkları ('önümüzdeki on yıl içinde') aritmetik bir adım gerektirir ve süreyle sınırlıdır, çünkü 'önümüzdeki yıllarda' ifadesi uzun vadeyi de kapsar (fidanlar daha sonra kırk yaşına ulaşır); bu iki şık yalnız on yıllık pencere için yanlıştır. Etiket ORTA kalır; çeldiriciler güçlendiği için zor adayı sayılıp sayılmayacağı öğretmen kararına bırakıldı.
 
 **Öğretmen kararı:** ☐ yayıma uygun  ☐ düzeltilmeli  ☐ elenmeli · Not: ________
 

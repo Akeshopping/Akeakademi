@@ -1,7 +1,7 @@
 // r11: r10 dosyaları DEĞİŞTİRİLMEZ. Girdi = r10-*.json. Yeni soru yok; 8 sözel sorunun şıkları yeniden yazıldı (yazim/r11-sozel-sik.mjs).
 // Etiket (d), zor/orta/dışarıda sınıflaması ve parça (p) aynı kalır; yalnız şıklar (o), cevap konumu (a) ve açıklama (x) değişir.
 import fs from "node:fs";
-import { S, SIRA } from "./yazim/r11-sozel-sik.mjs";
+import { S, SIRA, harfle } from "./yazim/r11-sozel-sik.mjs";
 const yol = n => new URL(`./cikti/${n}.json`, import.meta.url);
 const oku = n => JSON.parse(fs.readFileSync(yol(n), "utf8"));
 const H = "ABCDE";
@@ -9,7 +9,7 @@ export function yeniSoru(q, s) {
   const o = new Array(5).fill(null); o[s.konum] = s.dogru;
   let k = 0; for (let i = 0; i < 5; i++) if (i !== s.konum) o[i] = s.yanlis[k++][0];
   const cel = []; k = 0; for (let i = 0; i < 5; i++) if (i !== s.konum) cel.push(`${H[i]} — ${s.yanlis[k++][1]}`);
-  const x = `Metin dayanağı: ${s.dayanak} Doğru şık (${H[s.konum]}): ${s.dogruNeden} Çeldiriciler: ${cel.join(" ")}`;
+  const x = harfle(`Metin dayanağı: ${s.dayanak} Doğru şık (${H[s.konum]}): ${s.dogruNeden} Çeldiriciler: ${cel.join(" ")}`, s.konum);
   return { ...q, o, a: s.konum, x };
 }
 const degistir = L => L.map(q => S[q.id] ? yeniSoru(q, S[q.id]) : q);

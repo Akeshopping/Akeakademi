@@ -3,6 +3,7 @@
 // 2) 8 soruda: 5 şık, benzersiz, boş değil; a aralıkta; x'te "Doğru şık (<harf>)" doğru; dört yanlış harfi x'te var; doğru şık metni x'te çelişmez.
 // 3) Kör dosyada cevap, açıklama, etiket sızıntısı yok; kör dosyadaki her şık metni r11'deki şıkla aynı; anahtar harfleri r11 ile aynı.
 import fs from "node:fs";
+import { S, SIRA, TEKRAR } from "./yazim/r11-sozel-sik.mjs";
 const oku = n => JSON.parse(fs.readFileSync(new URL(`./cikti/${n}.json`, import.meta.url), "utf8"));
 const H = "ABCDE"; let hata = 0; const h = m => { hata++; console.log("HATA:", m); };
 const dos = new Set(oku("r11-sozel-sik-8").map(q => q.id));
@@ -27,6 +28,12 @@ for (const id of dos) {
   if (JSON.stringify(q.o) === JSON.stringify(eski.o)) h(id + ": şıklar değişmemiş");
   const bol = q.o.map(o => o.length); if (Math.max(...bol) / Math.min(...bol) > 2.2) console.log("uyarı (şık uzunluk oranı > 2,2):", id, bol.join("/"));
 }
+// yazım dosyasında elle yazılmış şık harfi yok (yer tutucu kullanılmalı); her soruda TEKRAR sınıflaması var
+{ const re = /(?<![\p{L}0-9{])[A-E](?![\p{L}0-9}])/u;
+  for (const id of SIRA) { const s = S[id]; if (!TEKRAR[id]) h(id + ": TEKRAR sınıflaması yok");
+    const alanlar = { ikinci: s.ikinci, degisiklik: s.degisiklik, etiketNotu: s.etiketNotu || "", dayanak: s.dayanak, dogru: s.dogru, dogruNeden: s.dogruNeden, tekrar: TEKRAR[id] ? TEKRAR[id].not : "" };
+    s.yanlis.forEach((y, i) => { alanlar["yanlis" + i + "_metin"] = y[0]; alanlar["yanlis" + i + "_neden"] = y[1]; });
+    for (const [ad, t] of Object.entries(alanlar)) if (re.test(t)) h(`${id}: '${ad}' içinde elle yazılmış şık harfi var`); } }
 // kör dosya
 const kor = fs.readFileSync(new URL("./rapor/r11-sozel-kor-inceleme.md", import.meta.url), "utf8"), anahtar = fs.readFileSync(new URL("./rapor/r11-sozel-kor-anahtar.md", import.meta.url), "utf8");
 for (const yasak of ["✅", "Doğru şık", "Doğru cevap", "Gerekçe", "dayanak", "Etiket", "ORTA", "ZOR", "elendi", "ikinci cevap", "z2-turkce", "z3-turkce", "z4-turkce"]) if (kor.includes(yasak)) h("kör dosyada sızıntı: " + yasak);
@@ -39,6 +46,7 @@ for (const [, n, id, harf] of anahtarSatir) {
   const blok = korBloklar[Number(n) - 1] || ""; for (let k = 0; k < 5; k++) if (!blok.includes(`${H[k]}) ${q.o[k]}`)) h(`kör dosya K${n} (${id}): ${H[k]} şıkkı r11'den farklı`);
   if (!blok.includes(q.q)) h(`kör dosya K${n}: soru kökü farklı`);
 }
+for (const [ad, t] of [["kör", kor], ["anahtar", anahtar], ["rapor", fs.readFileSync(new URL("./rapor/r11-sozel-sik-duzeltme-raporu.md", import.meta.url), "utf8")]]) if (/\{(w[1-4]|d)\}|KMAP/.test(t)) h(ad + " dosyasında doldurulmamış yer tutucu var");
 const ids = new Set(anahtarSatir.map(m => m[2])); for (const id of dos) if (!ids.has(id)) h("anahtarda yok: " + id);
 console.log(`r11 şık denetimi: 8 soru, kör dosya 8 blok, anahtar 8 satır · HATA ${hata}`);
 process.exit(hata ? 1 : 0);

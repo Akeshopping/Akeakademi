@@ -13,6 +13,11 @@ export const ozellik = {
 };
 const kok = t => new Set(String(t).toLocaleLowerCase("tr").replace(/[^a-zçğıöşü ]/g, " ").split(/\s+/).filter(w => w.length > 3).map(w => w.slice(0, 5)));
 export function ortusme(q) { const P = kok((q.p || "") + " " + q.q); return q.o.map(o => { const K = kok(o); let n = 0; for (const w of K) if (P.has(w)) n++; return K.size ? n / K.size : 0; }); }
+// parçayla en uzun ardışık ortak sözcük dizisi (5 harflik köke göre)
+const sozc = t => String(t).toLocaleLowerCase("tr").replace(/[^a-zçğıöşü ]/g, " ").split(/\s+/).filter(Boolean);
+export function ortakDizi(parca, secenek) { const P = sozc(parca), O = sozc(secenek); let en = { n: 0, ifade: "" };
+  for (let i = 0; i < P.length; i++) for (let j = 0; j < O.length; j++) { let k = 0; while (i + k < P.length && j + k < O.length && P[i + k].slice(0, 5) === O[j + k].slice(0, 5)) k++; if (k > en.n) en = { n: k, ifade: O.slice(j, j + k).join(" ") }; }
+  return en; }
 export function olc(q) {
   const u = q.o.map(o => o.length), dogru = u[q.a], diger = u.filter((_, i) => i !== q.a), ort = diger.reduce((a, c) => a + c, 0) / 4, m = Math.max(...u);
   const tekUzun = dogru === m && u.filter(l => l === m).length === 1;

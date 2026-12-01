@@ -6,12 +6,12 @@
 |---|---|---|---|---|---|---|---|---|
 | z4-turkce-006 | 64/66/51/44/75 | E | 1.33 | tek uzun oran≥1,3 biçim | 64/67/67/62/71 | B | 1.02 | yok |
 | z2-turkce-016 | 85/70/120/84/84 | C | 1.49 | tek uzun oran≥1,3 biçim | 115/112/112/108/110 | C | 1.01 | yok |
-| z3-turkce-008 | 58/55/42/37/46 | A | 1.29 | tek uzun | 102/76/58/76/73 | D | 0.98 | yok |
+| z3-turkce-008 | 58/55/42/37/46 | A | 1.29 | tek uzun | 102/76/58/76/82 | D | 0.96 | yok |
 | z4-turkce-007 | 106/49/40/46/69 | A | 2.08 | tek uzun oran≥1,3 | 88/84/82/80/83 | B | 1.01 | yok |
-| z3-turkce-006 | 122/56/56/57/84 | A | 1.93 | tek uzun oran≥1,3 biçim | 98/107/106/93/94 | C | 1.08 | yok |
+| z3-turkce-006 | 122/56/56/57/84 | A | 1.93 | tek uzun oran≥1,3 biçim | 107/107/106/93/95 | C | 1.05 | yok |
 | z4-turkce-008 | 54/46/38/84/41 | D | 1.88 | tek uzun oran≥1,3 biçim | 84/89/87/80/78 | A | 1.01 | yok |
 | z3-turkce-013 | 39/39/47/41/74 | E | 1.78 | tek uzun oran≥1,3 biçim | 83/84/80/88/94 | D | 1.03 | yok |
-| z2-turkce-013 | 40/67/54/29/29 | B | 1.76 | tek uzun oran≥1,3 | 73/53/67/58/53 | C | 1.13 | yok |
+| z2-turkce-013 | 40/67/54/29/29 | B | 1.76 | tek uzun oran≥1,3 | 73/72/67/64/53 | C | 1.02 | yok |
 
 **8 soru · ÖNCE: 8 soru · doğru şık tek başına en uzun 8 · oran ≥1,30 7 · biçim ipucu 5 · herhangi bir ipucu 8**
 
@@ -27,7 +27,7 @@ Biçim ipucu ayrıntısı (önce):
 Biçim ipucu ayrıntısı (sonra):
 - yok
 
-**Metinle sözcük örtüşmesi en yüksek şık doğru şık mı (köke göre, ayrı ölçüt):** önce 3/8, sonra 3/8. Örtüşme (A–E), sonra: z4-turkce-006: 0.43/0.5/0.29/0.33/0.29 · z2-turkce-016: 0/0/0.17/0/0 · z3-turkce-008: 0.58/0.5/0.5/0.44/0.6 · z4-turkce-007: 1/0.75/0.44/0.38/0.75 · z3-turkce-006: 0.27/0.18/0.08/0/0.09 · z4-turkce-008: 0.83/0.2/0.33/0.2/0.67 · z3-turkce-013: 0.4/0.75/0.3/0.44/0.44 · z2-turkce-013: 0.43/0.17/0.25/0.33/0.5
+**Metinle sözcük örtüşmesi en yüksek şık doğru şık mı (köke göre, ayrı ölçüt):** önce 3/8, sonra 3/8. Örtüşme (A–E), sonra: z4-turkce-006: 0.43/0.5/0.29/0.33/0.29 · z2-turkce-016: 0/0/0.17/0/0 · z3-turkce-008: 0.58/0.5/0.5/0.44/0.56 · z4-turkce-007: 1/0.75/0.44/0.38/0.75 · z3-turkce-006: 0.17/0.18/0.08/0/0.09 · z4-turkce-008: 0.83/0.2/0.33/0.2/0.67 · z3-turkce-013: 0.4/0.75/0.3/0.44/0.44 · z2-turkce-013: 0.43/0.13/0.25/0.17/0.5
 
 ## 42 sözel sorunun tamamı (kalan 34 soruya DOKUNULMADI)
 

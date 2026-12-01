@@ -4,6 +4,20 @@ Durum: **İNSAN İNCELEMESİ BEKLİYOR.** Hiçbir soru yayıma hazır değil; D1
 
 Yazım ve ölçüm aynı modelin (benim) işidir; otomatik ölçüm yalnız uzunluk/biçim ipuçlarına bakar. Şıkların gerçekten ipucusuz olup olmadığını **insan kör çözümü** gösterir (`r11-sozel-kor-inceleme.md`); bu rapor onun yerine geçmez. Otomatik doğrulayıcıların ve testlerin geçmesi editör onayı değildir.
 
+## İkinci tur: kör çözüm geri bildirimi
+
+Bağımsız kör çözüm: 8 sorunun 8'i anahtarla uyuştu, ikinci doğru şık bulunmadı. **Bu, şıkların iyi olduğunu kanıtlamaz**: yanlışlar konu dışı ya da açıkça ters olunca da 8/8 çıkar; K7 ve K8'de tam bu durum vardı. K numaraları (kör dosyadaki sıra): K1 z4-turkce-007, K2 z4-turkce-006, K3 z3-turkce-013, K4 z3-turkce-008, K5 z4-turkce-008, K6 z2-turkce-016, K7 z2-turkce-013, K8 z3-turkce-006
+
+Yapılan düzeltmeler:
+- **K1 (z4-turkce-007):** anahtarda 'ikinci cevap' metni şık harflerini elle yazıyordu ve eski sıraya göre yanlıştı ('B ayrıntı'; B doğru şıktı, ayrıntı olan A). Taramada aynı hatanın başka yerlerde de olduğu görüldü: z4-turkce-006'nın değişiklik notu (ikna/saklama harfleri), z4-turkce-008'in ikinci-cevap ve değişiklik notları ('B şıkkı süre ölçütü'; doğrusu C). Bütün serbest metinlerde harfler artık yer tutucuyla (doğru şıkkın harfi, n. yanlışın harfi) son sıraya göre otomatik üretiliyor; denetim betiği ham metinde elle yazılmış harf arıyor.
+- **K4 (z3-turkce-008):** E şıkkının 'kovuklu ağaç sayısı artamaz, eski ağaçların kesilmesiyle azalır' gerekçesi kesin değildi (kesilmeyen daha genç ağaçlar kırk yaşına ulaşabilir). Şık, metinden kesin elenebilen biçimde değiştirildi: 'yuvaların yeni dikilen fidanların kovuklarına kurulması' (fidanlar en fazla yirmi yaşında, kovuk için kırk yaş gerekir).
+- **K7 (z2-turkce-013):** açıkça ters ('kilitli saklanma') ve konu dışı ('sessizlik') şıklar, benzetmenin makul yanlış okumalarıyla değiştirildi: anahtar = dışarıdan rehberlik; kapalı kapı = zor anlaşılan kitap.
+- **K8 (z3-turkce-006):** konudan ve çelişkiden uzak iki şık ('dumandan rahatsız olan', 'spor yapıp iyi hisseden') uyumsuzlukla ilgili iki çeldiriciyle değiştirildi: rahatsızlığı dikkat dağıtarak bastırma; çelişkiyi fark edip suçluluk duyma (giderilmeyen uyumsuzluk).
+- Üç gerekçe yumuşatıldı, çünkü kesinlikten fazlasını söylüyordu: z4-turkce-006 D ('kaçınılmaz'), z4-turkce-008 D ('yazar önemsiz saymaz'), z3-turkce-013 B ('tersini söyler').
+- **Doğrudan tekrar** her soru için işaretlendi (aşağıdaki tablo; rapor ve anahtarda da var).
+
+**K4, K7 ve K8'in şıkları değişti: önceki 8/8 sonucu bu üç soru için artık geçerli değil, yeniden çözülmeleri gerekir.** K1, K2, K3, K5 ve K6'nın şıkları aynı kaldı; yalnız anahtar/rapor metinleri düzeldi.
+
 ## Seçilen 8 soru
 Zorunlu üçü: z4-turkce-006, z2-turkce-016, z3-turkce-008. Uzunluk ipucu en belirgin beş soru (doğru şık / dört yanlışın ortalaması): z4-turkce-007 (2,08), z3-turkce-006 (1,93), z4-turkce-008 (1,88), z3-turkce-013 (1,78), z2-turkce-013 (1,763). Sırada z2-turkce-012 vardı (1,761, ikisi arasındaki fark yok denecek kadar küçük; z2-turkce-013'ün şıkları ayrıca karışık biçimdeydi, bu yüzden onu seçtim). z4-turkce-002'yi almadım: şıkları sayı, uzunluk ipucu taşımaz.
 
@@ -12,14 +26,30 @@ Zorunlu üçü: z4-turkce-006, z2-turkce-016, z3-turkce-008. Uzunluk ipucu en be
 |---|---|---|---|---|---|
 | z4-turkce-006 | ORTA | E → B (açıklamadaki harfler güncellendi) | 75 / 56.3 | 67 / 66 | evet → hayır |
 | z2-turkce-016 | ORTA | C (değişmedi) | 120 / 80.8 | 112 / 111.3 | evet → hayır |
-| z3-turkce-008 | ORTA | A → D (açıklamadaki harfler güncellendi) | 58 / 45 | 76 / 77.3 | evet → hayır |
+| z3-turkce-008 | ORTA | A → D (açıklamadaki harfler güncellendi) | 58 / 45 | 76 / 79.5 | evet → hayır |
 | z4-turkce-007 | ORTA | A → B (açıklamadaki harfler güncellendi) | 106 / 51 | 84 / 83.3 | evet → hayır |
-| z3-turkce-006 | ORTA | A → C (açıklamadaki harfler güncellendi) | 122 / 63.3 | 106 / 98 | evet → hayır |
+| z3-turkce-006 | ORTA | A → C (açıklamadaki harfler güncellendi) | 122 / 63.3 | 106 / 100.5 | evet → hayır |
 | z4-turkce-008 | ORTA | D → A (açıklamadaki harfler güncellendi) | 84 / 44.8 | 84 / 83.5 | evet → hayır |
 | z3-turkce-013 | ORTA | E → D (açıklamadaki harfler güncellendi) | 74 / 41.5 | 88 / 85.3 | evet → hayır |
-| z2-turkce-013 | ORTA | B → C (açıklamadaki harfler güncellendi) | 67 / 38 | 67 / 59.3 | evet → hayır |
+| z2-turkce-013 | ORTA | B → C (açıklamadaki harfler güncellendi) | 67 / 38 | 67 / 65.5 | evet → hayır |
 
 Ölçüm (ayrıntı: `r11-sik-olcum.md`): 8 soruda doğru şığın tek başına en uzun olduğu soru sayısı **8 → 0**; oran ≥ 1,30 olan soru **7 → 0**; biçim ipucu (tek şıkta nokta, virgül, tırnak, rakam ya da aşırılık deseni) **5 → 0**. Metinle sözcük örtüşmesi en yüksek şıkkın doğru şık olduğu soru sayısı **3 → 3** (beklenen rastgele sayı 1,6); doğru şık metinden çıkarıldığı için bir ölçüde doğaldır, bu ipucu giderilmedi. Kalan 34 sözel soruya dokunulmadı: onlarda ipucu aynen sürüyor.
+
+**Şık uzunluklarını eşitlemek kalite kanıtı değildir.** Uzunluk/biçim dengesi yalnız bir ipucunu kaldırır; çeldiricilerin makul olup olmadığını, tek doğru cevap bulunup bulunmadığını göstermez. Bu ölçüt ancak insan kör çözümü ve çeldirici içeriğinin kendisi incelenerek yorumlanabilir.
+
+## Doğrudan tekrar işaretleri
+| Soru | Sınıf | Not |
+|---|---|---|
+| z4-turkce-006 | YENİDEN İFADE (tek adım) | Doğru şık, parçadaki 'görüntü… kurgu… müzik… yönetmenin kararlarıdır' cümlesinin kısa yeniden ifadesidir; cümle neredeyse aynen alınabilir. |
+| z2-turkce-016 | UYGULAMA (tekrar yok) | Doğru şık parçadaki hiçbir cümleyi tekrar etmez; tanımı yeni bir senaryoya uygulamayı ister (ilgisiz sayı → tahminin o sayıya çekilmesi). |
+| z3-turkce-008 | ÇIKARIM (tekrar yok) | Üç bilgi birleştirilir; doğru şık parçadaki hiçbir cümleyi tekrar etmez (yalnız 'kovuk' ve 'yuva' sözcükleri ortaktır). |
+| z4-turkce-007 | DOĞRUDAN TEKRAR | Doğru şık, parçanın son cümlesindeki 'okunanın bir bölümünden vazgeçmek' ifadesini aynen taşır; ana düşünce metin eşleştirmesiyle de bulunabilir. (Yanlış şıklardan biri de parçanın ilk cümlesini aynen kopyalar; yani 'metinden birebir alınan şık' tek başına doğruyu göstermez.) |
+| z3-turkce-006 | UYGULAMA (tekrar yok) | Doğru şık tanımı yeni bir senaryoya uygular; parçadaki 'yeni gerekçeler' ifadesi tekrar edilmez, 'dedesinin hasta olmaması' somut bir gerekçedir. |
+| z4-turkce-008 | DOĞRUDAN YENİDEN İFADE | Doğru şık, 'ilk kez gelen kalabalık… ne ölçüde ilgi uyandırdığını değil, yalnızca ne ölçüde duyulduğunu gösterir' cümlesinin neredeyse sözcük sözcük yeniden ifadesidir ('duyulduğunu' → 'tanındığını'); çıkarım gerekmez. |
+| z3-turkce-013 | YENİDEN İFADE (iki cümle) | Doğru şık, parçanın iki cümlesini ('bir ölçüye kadar' yarar, 'eşiği aştığında' güçleştirir) sözcükleri değiştirerek yan yana koyar; eşleştirmeyle de bulunabilir. |
+| z2-turkce-013 | KISMEN TEKRAR + yorum | Doğru şık 'okurun merakı' ifadesini parçadan alır; ayrıca kapı = kitap, anahtar = merak eşlemesini çözmeyi ister. |
+
+Doğrudan tekrar eden doğru şıklar (z4-turkce-007, z4-turkce-008; kısmen z3-turkce-013, z4-turkce-006, z2-turkce-013) metin eşleştirmesiyle de bulunabilir; bu, bu sorulardaki ORTA etiketiyle uyumludur. z2-turkce-016, z3-turkce-006 ve z3-turkce-008'de doğru cevap parçadan doğrudan alınamaz.
 
 ## Yöntem
 Beş şık anlam ve biçim bakımından aynı tür yapıldı (hepsi isim öbeği ya da hepsi tam cümle). Yanlışlar uzatılmadı; metne yakın, ama metindeki belirli bir bilgiyle açıkça elenebilen senaryolar ya da genellemeler olarak yazıldı. Doğru şık konumu elle seçildi (B, C ve D az kullanıldığı için); açıklamadaki harfler son sıradan otomatik üretildi.
@@ -58,12 +88,14 @@ Metin dayanağı: 'Hangi görüntünün çekileceği, hangisinin kurguda bırak�
 **Dört yanlış neden elendi (SONRA):**
 - A) Metinde görüntülerin gerçek dışı olduğundan söz edilmez; sorun sahtelik değil seçimdir.
 - C) Müzik, sayılan üç karardan yalnız biridir; 'yalnızca' aşırılığı metinde yoktur.
-- D) Yazar kasıt ya da gizleme ileri sürmez; seçimlerin kaçınılmaz olarak bir yorum getirdiğini söyler.
+- D) Yazar kasıt ya da gizleme ileri sürmez; yalnızca seçimlerin bir yorum ortaya çıkardığını söyler.
 - E) İkna amacı metinde geçmez; yazarın karşı çıkış gerekçesi amaç değil, seçimdir.
+
+**Doğru şık metni parçadan doğrudan alıyor mu:** YENİDEN İFADE (tek adım). Doğru şık, parçadaki 'görüntü… kurgu… müzik… yönetmenin kararlarıdır' cümlesinin kısa yeniden ifadesidir; cümle neredeyse aynen alınabilir.
 
 **Olası ikinci cevap değerlendirmesi:** Düşük. A, 'Belgesel gerçeği göstermez' cümlesine dayanarak seçilebilir gibi görünür; ama metin görüntülerin sahte olduğunu değil, seçilmiş olduğunu söyler. Beş şık da aynı biçimde (-ma/-me isim öbeği) olduğundan doğru şık biçimle ayrılmaz.
 
-**Ne değişti:** Eski sürümde yalnız doğru şık tam cümleydi (nokta ile bitiyordu), dört yanlış isim öbeğiydi. Beşi de aynı biçime (-ması/-mesi ile biten isim öbeği) getirildi; doğru şık artık en uzun değil. D, 'ikna' fikrini koruyarak daha dolgun yazıldı; C'deki 'bilerek saklaması' kasıt fikri aynı kaldı.
+**Ne değişti:** Eski sürümde yalnız doğru şık tam cümleydi (nokta ile bitiyordu), dört yanlış isim öbeğiydi. Beşi de aynı biçime (-ması/-mesi ile biten isim öbeği) getirildi; doğru şık artık en uzun değil. E, 'ikna' fikrini koruyarak daha dolgun yazıldı; D şıkkındaki 'bilerek saklama' (kasıt) fikri aynı kaldı.
 
 **Öğretmen kararı:** ☐ yayıma uygun  ☐ düzeltilmeli  ☐ elenmeli · Not: ________
 
@@ -104,7 +136,9 @@ Metin dayanağı: 'Çıpalama, karşılaşılan ilk sayısal değerin sonraki ta
 - D) Kaygının belleğe etkisidir; ilk sayısal değerin yargıyı çekmesi söz konusu değildir.
 - E) Aşinalık ve alışkanlıktır; sayısal bir çıpa yoktur.
 
-**Olası ikinci cevap değerlendirmesi:** Düşük. A'da da sayı geçer (yüzde 90), ama bu sayı karara gerçekten ilişkindir ve tahmin ona çekilmemiştir; tanımın 'gerçek bir ilgisi olmasa bile' ölçütü bu iki durumu ayırır. Bu şık bilerek sayılı bırakıldı: 'sayı geçiyorsa çıpalamadır' kestirmesini kapatır.
+**Doğru şık metni parçadan doğrudan alıyor mu:** UYGULAMA (tekrar yok). Doğru şık parçadaki hiçbir cümleyi tekrar etmez; tanımı yeni bir senaryoya uygulamayı ister (ilgisiz sayı → tahminin o sayıya çekilmesi).
+
+**Olası ikinci cevap değerlendirmesi:** Düşük. A şıkkında da sayı geçer (yüzde 90), ama bu sayı karara gerçekten ilişkindir ve tahmin ona çekilmemiştir; tanımın 'gerçek bir ilgisi olmasa bile' ölçütü bu iki durumu ayırır. Bu şık bilerek sayılı bırakıldı: 'sayı geçiyorsa çıpalamadır' kestirmesini kapatır.
 
 **Ne değişti:** Eski örnek (etikette 900 TL, 600 TL'ye satış) gerçek bir fiyat düşüşüydü; 900 TL gerçek bilgi sayılabileceğinden 'gerçek indirim' ile çıpalama karışıyordu ve 'ilgisi olmasa bile' koşulu sınanmıyordu. İndirim senaryosu tamamen çıkarıldı; çıpa, karara hiç ilgisi olmayan bir sayı (şans çarkı) yapıldı. Yanlışlar eşit ayrıntıda somut senaryolar olarak yazıldı.
 
@@ -132,20 +166,22 @@ A) Dikilen fidanlar büyüdükçe kovukta yuva yapan türlerin önümüzdeki on 
 B) Kovukta yuva yapmayan türlerin de yuva sıkıntısı yaşayarak kentten ayrılması _(76)_  
 C) Kentteki kuş türlerinin tamamının yuva bulmakta zorlanması _(58)_  
 D) Kovukta yuva yapan kuş türlerinin kentte uygun yuva yeri bulmakta zorlanması  ✅ _(76)_  
-E) Fidanlar kırk yaşına gelene kadar kentteki kovuklu ağaç sayısının artması _(73)_
+E) Kovukta yuva yapan türlerin yuvalarını yeni dikilen fidanların kovuklarına kurması _(82)_
 
 **Doğru şık konumu:** A → D (açıklamadaki harfler güncellendi).
 
-**Uzunluk:** önce doğru 58, yanlış ortalaması 45 (oran 1.29); sonra doğru 76, yanlış ortalaması 77.3 (oran 0.98).
+**Uzunluk:** önce doğru 58, yanlış ortalaması 45 (oran 1.29); sonra doğru 76, yanlış ortalaması 79.5 (oran 0.96).
 
 **Doğru şık neden doğru:** Fidanların en fazla yirmi yaşında olması ve kovuk için kırk yaş gerekmesi nedeniyle kovuklu yeni ağaç uzun süre oluşmayacaktır; eski ağaçlar da kesildiğinden kovukta yuva yapan türler zorlanır.  
 Metin dayanağı: Üç bilgi: kuşların çoğu kovukta yuva yapar; kovuk için ağaç en az kırk yaşında olmalı; son yirmi yılda eski ağaçlar kesilip yerine fidan dikilmiştir.
 
 **Dört yanlış neden elendi (SONRA):**
 - A) Fidanlar son yirmi yılda dikildi, yani en fazla yirmi yaşındadır; on yıl sonra en fazla otuz yaşında olurlar, kırk yaşa ulaşmazlar. Üç bilgiyi birlikte kullanınca elenir.
-- B) Metin kovukta yuva yapmayan türler hakkında bilgi vermez; sıkıntı kovuğa bağlıdır.
+- B) Metin kovukta yuva yapmayan türler hakkında bilgi vermez; onların yuva sıkıntısı yaşayacağı ya da kentten ayrılacağı çıkarılamaz.
 - C) Metin 'çoğu' der; kovukta yuva yapmayan türlerin durumu bilinmez. 'Tamamı' metinden çıkarılamaz.
-- E) Kovuk için en az kırk yaş gerekir; fidanlar o yaşa gelene kadar kovuklu ağaç sayısı artamaz, eski ağaçların kesilmesiyle azalır.
+- E) Kovuk oluşması için en az kırk yaş gerekir; son yirmi yılda dikilen fidanlar en fazla yirmi yaşında olduğundan fidanlarda kovuk bulunmaz.
+
+**Doğru şık metni parçadan doğrudan alıyor mu:** ÇIKARIM (tekrar yok). Üç bilgi birleştirilir; doğru şık parçadaki hiçbir cümleyi tekrar etmez (yalnız 'kovuk' ve 'yuva' sözcükleri ortaktır).
 
 **Olası ikinci cevap değerlendirmesi:** Düşük–orta. C ('tamamı'), doğru şıkla aynı kalıbı taşıdığı için dikkatsiz okuyanı çeker; ama yalnız 'çoğu' bilgisiyle desteklenemez. Bu şık bilerek güçlü bırakıldı; öğretmen çok sert bulursa 'tamamı' yerine daha hafif bir genelleme yazılabilir.
 
@@ -190,7 +226,9 @@ Metin dayanağı: Son cümle: 'Hızı artıran şey okumanın kendisi değil, ok
 - D) 'Tüm okuyucular için zararlı' ve 'kullanılmamalı' metinde yoktur; yazar hız kazancının niteliğini sorgular.
 - E) Metin 'hiçbir işe yaramama' demez; hız kazancının anlamdan vazgeçmekle elde edildiğini söyler.
 
-**Olası ikinci cevap değerlendirmesi:** Düşük. Ana düşünce sorusunda tek şık sonuç cümlesini taşır; B ayrıntı, C ve D aşırı genelleme, E metinde olmayan bir bulgudur.
+**Doğru şık metni parçadan doğrudan alıyor mu:** DOĞRUDAN TEKRAR. Doğru şık, parçanın son cümlesindeki 'okunanın bir bölümünden vazgeçmek' ifadesini aynen taşır; ana düşünce metin eşleştirmesiyle de bulunabilir. (Yanlış şıklardan biri de parçanın ilk cümlesini aynen kopyalar; yani 'metinden birebir alınan şık' tek başına doğruyu göstermez.)
+
+**Olası ikinci cevap değerlendirmesi:** Düşük. Ana düşünce sorusunda tek şık parçanın son cümlesindeki sonucu taşır; A parçanın ilk cümlesindeki bir ayrıntı (eleştirilen vaat), C metinde olmayan bir öneri ekleyen genelleme, D metinde olmayan bir yargı, E metinde olmayan bir bulgudur.
 
 **Ne değişti:** Eski sürümde doğru şık 106 karakterlik tam cümle, yanlışlar 40–50 karakterlik kısa parçalardı. Beş şık da tam cümle ve benzer uzunlukta yazıldı. Aşırılık sözcüğü iki yanlışta (D, E) kaldı; 'çoğu yanlışta aşırılık var' kalıbı kırıldı: C, aşırılık sözcüğü yerine metinde olmayan bir öneriyi ('yavaşlık yeğlenmeli') ekleyen genelleme olarak yazıldı.
 
@@ -214,28 +252,30 @@ D) Sigaranın zararlı olduğunu bilmeyen birinin sigara içmesi _(57)_
 E) Zararlı olduğuna inandığı bir ürünü hiç satın almayan birinin kendini iyi hissetmesi _(84)_
 
 **SONRA** (işaretli cevap C; uzunluklar karakter):  
-A) Sigara içmeyen birinin, yanından geçen kişinin sigara dumanından rahatsız olup yolunu değiştirmesi _(98)_  
+A) Sigaranın zararlı olduğuna inanan birinin, duyduğu rahatsızlığı unutmak için sigara içerken müzik dinlemesi _(107)_  
 B) Sigaranın zararlı olduğuna inanan birinin, duyduğu rahatsızlıktan kurtulmak için sigarayı tamamen bırakması _(107)_  
 C) Sigaranın zararlı olduğuna inanan birinin, içmeyi sürdürürken dedesinin hasta olmadığına bakıp rahatlaması  ✅ _(106)_  
 D) Sigaranın zararlı olduğunu bilmeyen birinin, arkadaşlarının etkisiyle sigara içmeye başlaması _(93)_  
-E) Düzenli sporun yararlı olduğuna inanan birinin, her sabah spora giderek kendini iyi hissetmesi _(94)_
+E) Sigaranın zararlı olduğuna inandığı hâlde içen birinin, bu çelişkiyi fark edip suçluluk duyması _(95)_
 
 **Doğru şık konumu:** A → C (açıklamadaki harfler güncellendi).
 
-**Uzunluk:** önce doğru 122, yanlış ortalaması 63.3 (oran 1.93); sonra doğru 106, yanlış ortalaması 98 (oran 1.08).
+**Uzunluk:** önce doğru 122, yanlış ortalaması 63.3 (oran 1.93); sonra doğru 106, yanlış ortalaması 100.5 (oran 1.05).
 
 **Doğru şık neden doğru:** Kişi zararlı olduğuna inandığı hâlde içer (çelişki); davranışını değiştirmez, 'dedem de içti, hasta olmadı' gerekçesini bularak rahatlar.  
 Metin dayanağı: Tanım: inançla davranış çeliştiğinde duyulan rahatsızlık; ikinci cümle: rahatsızlık 'davranışını değiştirmek yerine, davranışına yeni gerekçeler bularak' da giderilebilir.
 
 **Dört yanlış neden elendi (SONRA):**
-- A) İnanç–davranış çelişkisi yoktur; rahatsızlık dumandandır.
+- A) Rahatsızlık, yeni bir gerekçe bulunarak değil, dikkat başka yöne çekilerek bastırılır; parçadaki 'yeni gerekçe' yolu burada yoktur.
 - B) Rahatsızlık davranış değiştirilerek giderilir; parça tam tersini ('değiştirmek yerine') söyler.
 - D) Kişi zararı bilmediği için inanç–davranış çelişkisi doğmaz.
-- E) Davranış inançla uyumludur; çelişki ve rahatsızlık yoktur.
+- E) Burada yalnız uyumsuzluğun kendisi (rahatsızlık) anlatılır; rahatsızlığın giderilmesi ya da yeni bir gerekçe bulunması yoktur.
 
-**Olası ikinci cevap değerlendirmesi:** Düşük. B, parçanın karşı karşıya koyduğu iki yoldan 'davranışı değiştirme' yoludur; soru ise gerekçe bulma yolunu sorar. Doğru ve B şıkları aynı cümleyle başlar; ayırt edici olan yalnız çözüm yoludur.
+**Doğru şık metni parçadan doğrudan alıyor mu:** UYGULAMA (tekrar yok). Doğru şık tanımı yeni bir senaryoya uygular; parçadaki 'yeni gerekçeler' ifadesi tekrar edilmez, 'dedesinin hasta olmaması' somut bir gerekçedir.
 
-**Ne değişti:** Eski sürümde doğru şık 122 karakter ve tırnak içinde bir söz içeriyordu (yalnız o şıkta tırnak vardı); dört yanlış 56–84 karakterdi. Tırnak kaldırıldı, yanlışlar benzer uzunlukta somut senaryolara çevrildi; doğru şık artık en uzun değil. B şıkkı doğru şıkla aynı başlangıcı taşır (en güçlü çeldirici).
+**Olası ikinci cevap değerlendirmesi:** Düşük. B, parçanın karşı karşıya koyduğu iki yoldan 'davranışı değiştirme' yoludur; soru ise gerekçe bulma yolunu sorar. E uyumsuzluğun kendisini anlatır, giderilmesini değil; A üçüncü bir yol (dikkat dağıtma) gösterir. Doğru şık ve B aynı cümleyle başlar; ayırt edici olan yalnız çözüm yoludur.
+
+**Ne değişti:** Eski sürümde doğru şık 122 karakter ve tırnak içinde bir söz içeriyordu (yalnız o şıkta tırnak vardı); dört yanlış 56–84 karakterdi. Tırnak kaldırıldı. İkinci turda (kör çözüm geri bildirimi üzerine) 'sigara içmeyen biri dumandan rahatsız olur' ve 'spor yapan biri kendini iyi hisseder' şıkları, konudan ve çelişkiden uzak oldukları için, uyumsuzlukla ilgili daha makul iki çeldiriciyle değiştirildi (A: dikkat dağıtma, E: uyumsuzluğu fark edip suçluluk duyma). B doğru şıkla aynı başlangıcı taşır (en güçlü çeldirici).
 
 **Öğretmen kararı:** ☐ yayıma uygun  ☐ düzeltilmeli  ☐ elenmeli · Not: ________
 
@@ -273,12 +313,14 @@ Metin dayanağı: 'İlk kez gelen kalabalık, müzenin ne ölçüde ilgi uyandı
 **Dört yanlış neden elendi (SONRA):**
 - B) Bilet gelirinden söz edilmez.
 - C) Süre, yazarın önerdiği bir ölçüttür; ama sayıyı yetersiz bulma gerekçesi kalış süresi değil, sayının yalnızca tanınırlığı göstermesidir.
-- D) Yazar tanınırlığı önemsiz saymaz; yalnızca tek ölçüt olamayacağını söyler.
+- D) Metin tanınırlığın önemsiz olduğunu söylemez; yalnızca ziyaretçi sayısının ilgiyi göstermediğini söyler.
 - E) Yeniden gelenlerin azlığı hakkında bilgi verilmez; yeniden gelme yalnızca önerilen bir ölçüttür.
 
-**Olası ikinci cevap değerlendirmesi:** Düşük. B şıkkı metindeki 'süre' ölçütünü kullandığı için yakın görünür, ama sayıyı yetersiz bulma nedeni olarak sunduğu gerekçe yazarın gerekçesi değildir.
+**Doğru şık metni parçadan doğrudan alıyor mu:** DOĞRUDAN YENİDEN İFADE. Doğru şık, 'ilk kez gelen kalabalık… ne ölçüde ilgi uyandırdığını değil, yalnızca ne ölçüde duyulduğunu gösterir' cümlesinin neredeyse sözcük sözcük yeniden ifadesidir ('duyulduğunu' → 'tanındığını'); çıkarım gerekmez.
 
-**Ne değişti:** Eski sürümde doğru şık 84 karakter, yanlışlar 38–54 karakterdi (yaklaşık iki kat). Şıklar benzer uzunlukta tam cümleler yapıldı; doğru şık dolgusuz, metindeki cümlenin yeniden ifadesidir ve en uzun değildir. B şıkkı metindeki 'süre' ölçütüne dayanır.
+**Olası ikinci cevap değerlendirmesi:** Düşük. C şıkkı metindeki 'süre' ölçütünü kullandığı için yakın görünür, ama sayıyı yetersiz bulma nedeni olarak sunduğu gerekçe yazarın gerekçesi değildir.
+
+**Ne değişti:** Eski sürümde doğru şık 84 karakter, yanlışlar 38–54 karakterdi (yaklaşık iki kat). Şıklar benzer uzunlukta tam cümleler yapıldı; doğru şık dolgusuz, metindeki cümlenin yeniden ifadesidir ve en uzun değildir. C şıkkı metindeki 'süre' ölçütüne dayanır.
 
 **Öğretmen kararı:** ☐ yayıma uygun  ☐ düzeltilmeli  ☐ elenmeli · Not: ________
 
@@ -315,11 +357,13 @@ Metin dayanağı: İlk cümle: kaygı 'bir ölçüye kadar' dikkati keskinleşti
 
 **Dört yanlış neden elendi (SONRA):**
 - A) İlk cümlenin yalnız bir yanını (ölçüye kadar yarar) sürekli artış gibi okur; eşikten sonra düşüşü yok sayar.
-- B) Parça tersini söyler: eşik aşılınca bilgilere ulaşmak güçleşir.
+- B) Parça bilgilere ulaşmanın kolaylaştığını söylemez; eşik aşılınca güçleştiğini söyler.
 - C) İlk cümle kaygının çalışmayı güdülediğini söyler; her düzeyde zararlı değildir.
 - E) Metin, kaygının bir ölçüye kadar yararlı olduğunu söyler; kaygısızlığın en iyi olduğu çıkarılamaz.
 
-**Olası ikinci cevap değerlendirmesi:** Düşük. A ve C, parçanın iki cümlesinden yalnız birini kullanır (A ilkini, C ikincisini abartarak). Doğru şık iki cümleyi birlikte içeren tek şıktır.
+**Doğru şık metni parçadan doğrudan alıyor mu:** YENİDEN İFADE (iki cümle). Doğru şık, parçanın iki cümlesini ('bir ölçüye kadar' yarar, 'eşiği aştığında' güçleştirir) sözcükleri değiştirerek yan yana koyar; eşleştirmeyle de bulunabilir.
+
+**Olası ikinci cevap değerlendirmesi:** Düşük. A ve C, parçanın iki cümlesinden yalnız birini kullanır (A ilkini sürekli artış gibi okur, C ikincisini her düzeye genişletir). Doğru şık iki cümleyi birlikte içeren tek şıktır.
 
 **Ne değişti:** Eski sürümde yanlışlar 'sürekli', 'hiçbir', 'her zaman', 'hiç' gibi aşırı sözcüklerle yazılmış kısa cümlelerdi; doğru şık ise dengeli ve ölçülü tek şıktı (hem biçim hem uzunluk ipucu). Yanlışlar artık metindeki iki cümleden birini abartan, aynı uzunlukta ve ölçülü cümlelerdir.
 
@@ -344,27 +388,29 @@ E) Doğru okurun çok az bulunması _(29)_
 
 **SONRA** (işaretli cevap C; uzunluklar karakter):  
 A) Kütüphanelerin okurlara kapalı tutulması yüzünden kitaplara ulaşılamaması _(73)_  
-B) Kitapların korunması için kilitli yerlerde saklanması _(53)_  
+B) Okurun bir kitabı anlayabilmek için dışarıdan rehberliğe ihtiyaç duyması _(72)_  
 C) Bir kitabın anlam kazanması için okurun merakına gereksinim duyması  ✅ _(67)_  
-D) Kütüphane ortamında sessizliğin korunmasının önemli olması _(58)_  
+D) Zor anlaşılan kitapların okur tarafından başlanmadan bırakılması _(64)_  
 E) Doğru okuru bulabilen kitapların çok az sayıda olması _(53)_
 
 **Doğru şık konumu:** B → C (açıklamadaki harfler güncellendi).
 
-**Uzunluk:** önce doğru 67, yanlış ortalaması 38 (oran 1.76); sonra doğru 67, yanlış ortalaması 59.3 (oran 1.13).
+**Uzunluk:** önce doğru 67, yanlış ortalaması 38 (oran 1.76); sonra doğru 67, yanlış ortalaması 65.5 (oran 1.02).
 
 **Doğru şık neden doğru:** Kapı kitabı, anahtar okurun merakını simgeler: kitap, merak edilip açılmadıkça kapalı kalır.  
 Metin dayanağı: 'her kitap, doğru okuru bulana kadar çevrilmeyi bekleyen kapalı bir kapıdır. O kapının anahtarı ise okurun merakıdır.'
 
 **Dört yanlış neden elendi (SONRA):**
 - A) Benzetmeyi sözlük anlamıyla okur; parça kütüphanenin kapalı olduğunu değil, kitabın okurunu beklediğini anlatır.
-- B) Parçada kitapların korunmasından söz edilmez; 'depo değildir' denerek bunun tersi vurgulanır.
-- D) Parçada sessizlik yalnız 'depo' imgesinin bir parçasıdır ve olumsuzlanır; benzetmenin anlamı değildir.
+- B) Parçada anahtar okurun kendi merakıdır; dışarıdan bir rehber ya da rehberlik anlatılmaz.
+- D) Parça kitapların zorluğundan değil, okurun merakıyla açılmayı beklemesinden söz eder; 'kapalı' kapı anlaşılmazlığı anlatmaz.
 - E) 'Doğru okuru bulana kadar' ifadesine dayanır ama kitapların azlığı söylenmez; bekleme, azlık değildir.
 
-**Olası ikinci cevap değerlendirmesi:** Düşük. E, parçanın 'doğru okuru bulana kadar' ifadesini yanlış yöne çeker; ama benzetmenin anlamı (kapı = kitap, anahtar = merak) yalnız doğru şıkta karşılanır.
+**Doğru şık metni parçadan doğrudan alıyor mu:** KISMEN TEKRAR + yorum. Doğru şık 'okurun merakı' ifadesini parçadan alır; ayrıca kapı = kitap, anahtar = merak eşlemesini çözmeyi ister.
 
-**Ne değişti:** Eski sürümde şıklar karışık biçimdeydi (isim öbeği, 'gerektiği' kalıbı, kısa isim öbeği) ve doğru şık 67 karakter, yanlışlar 29–54 karakterdi. Beşi de aynı biçime (-ması/-mesi ile biten isim öbeği) ve benzer uzunluğa getirildi.
+**Olası ikinci cevap değerlendirmesi:** Düşük. E, parçanın 'doğru okuru bulana kadar' ifadesini yanlış yöne çeker; B anahtarı 'rehber' sayar, D kapalılığı 'zor anlaşılma' sayar; ama benzetmenin anlamı (kapı = kitap, anahtar = merak) yalnız doğru şıkta karşılanır.
+
+**Ne değişti:** Eski sürümde şıklar karışık biçimdeydi (isim öbeği, 'gerektiği' kalıbı, kısa isim öbeği) ve doğru şık 67 karakter, yanlışlar 29–54 karakterdi. Beşi de aynı biçime (-ması/-mesi ile biten isim öbeği) ve benzer uzunluğa getirildi. İkinci turda (kör çözüm geri bildirimi üzerine) 'kilitli saklanma' ve 'sessizlik' şıkları, parçayla açıkça çeliştikleri ya da konu dışı kaldıkları için, benzetmenin makul yanlış okumalarıyla değiştirildi (B: anahtar = rehber, D: kapalı kapı = zor anlaşılma).
 
 **Öğretmen kararı:** ☐ yayıma uygun  ☐ düzeltilmeli  ☐ elenmeli · Not: ________
 

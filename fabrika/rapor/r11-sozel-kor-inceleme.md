@@ -73,7 +73,7 @@ A) Dikilen fidanlar büyüdükçe kovukta yuva yapan türlerin önümüzdeki on 
 B) Kovukta yuva yapmayan türlerin de yuva sıkıntısı yaşayarak kentten ayrılması  
 C) Kentteki kuş türlerinin tamamının yuva bulmakta zorlanması  
 D) Kovukta yuva yapan kuş türlerinin kentte uygun yuva yeri bulmakta zorlanması  
-E) Fidanlar kırk yaşına gelene kadar kentteki kovuklu ağaç sayısının artması
+E) Kovukta yuva yapan türlerin yuvalarını yeni dikilen fidanların kovuklarına kurması
 
 **Cevabınız:** ☐A ☐B ☐C ☐D ☐E   **Eminlik:** ☐düşük ☐orta ☐yüksek
 **Başka doğru olabilecek şık var mı (hangisi, neden):** ________
@@ -127,9 +127,9 @@ E) Yıllardır kullandığı markaya güvendiği için yeni bir markayı denemey
 **Soru:** Bu parçada 'kapalı kapı' benzetmesiyle anlatılmak istenen aşağıdakilerden hangisidir?
 
 A) Kütüphanelerin okurlara kapalı tutulması yüzünden kitaplara ulaşılamaması  
-B) Kitapların korunması için kilitli yerlerde saklanması  
+B) Okurun bir kitabı anlayabilmek için dışarıdan rehberliğe ihtiyaç duyması  
 C) Bir kitabın anlam kazanması için okurun merakına gereksinim duyması  
-D) Kütüphane ortamında sessizliğin korunmasının önemli olması  
+D) Zor anlaşılan kitapların okur tarafından başlanmadan bırakılması  
 E) Doğru okuru bulabilen kitapların çok az sayıda olması
 
 **Cevabınız:** ☐A ☐B ☐C ☐D ☐E   **Eminlik:** ☐düşük ☐orta ☐yüksek
@@ -145,11 +145,11 @@ E) Doğru okuru bulabilen kitapların çok az sayıda olması
 
 **Soru:** Aşağıdakilerden hangisi bilişsel uyumsuzluğun davranışa yeni gerekçeler bulunarak giderilmesine örnektir?
 
-A) Sigara içmeyen birinin, yanından geçen kişinin sigara dumanından rahatsız olup yolunu değiştirmesi  
+A) Sigaranın zararlı olduğuna inanan birinin, duyduğu rahatsızlığı unutmak için sigara içerken müzik dinlemesi  
 B) Sigaranın zararlı olduğuna inanan birinin, duyduğu rahatsızlıktan kurtulmak için sigarayı tamamen bırakması  
 C) Sigaranın zararlı olduğuna inanan birinin, içmeyi sürdürürken dedesinin hasta olmadığına bakıp rahatlaması  
 D) Sigaranın zararlı olduğunu bilmeyen birinin, arkadaşlarının etkisiyle sigara içmeye başlaması  
-E) Düzenli sporun yararlı olduğuna inanan birinin, her sabah spora giderek kendini iyi hissetmesi
+E) Sigaranın zararlı olduğuna inandığı hâlde içen birinin, bu çelişkiyi fark edip suçluluk duyması
 
 **Cevabınız:** ☐A ☐B ☐C ☐D ☐E   **Eminlik:** ☐düşük ☐orta ☐yüksek
 **Başka doğru olabilecek şık var mı (hangisi, neden):** ________

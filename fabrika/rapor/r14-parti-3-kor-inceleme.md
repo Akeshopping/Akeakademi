@@ -131,7 +131,7 @@ A) Yapay zekâ çevirilerinin kalitesinin insan çevirisine eşdeğer olduğunu 
 B) Mesleğin biteceği görüşünü çevirmen sayısındaki artışa dayanarak çürütüyor.  
 C) Çevirmenlik mesleğinin yakın gelecekte biteceği görüşüne katılıyor.  
 D) Daktilo ve hesap makinesinin yazarlığı ve matematikçiliği bitirdiğini ileri sürüyor.  
-E) Geçmişteki benzer örnekleri göz ardı ettikleri için görüşlerini dayanaksız buluyor.
+E) Geçmişteki benzer örnekleri göz ardı ettikleri için görüşlerini eksik buluyor.
 
 **Cevabınız:** ☐A ☐B ☐C ☐D ☐E   **Eminlik:** ☐düşük ☐orta ☐yüksek
 **Başka doğru olabilecek şık var mı (hangisi, neden):** ________

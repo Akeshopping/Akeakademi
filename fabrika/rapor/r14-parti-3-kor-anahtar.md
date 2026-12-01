@@ -125,9 +125,9 @@
 
 ### K7 · z3-turkce-010 · doğru şık E
 
-**Doğru cevap:** E) Geçmişteki benzer örnekleri göz ardı ettikleri için görüşlerini dayanaksız buluyor.
+**Doğru cevap:** E) Geçmişteki benzer örnekleri göz ardı ettikleri için görüşlerini eksik buluyor.
 
-**Gerekçe:** Yazar, karşıtların geçmişteki benzer örnekleri göz ardı ettiğini söyleyerek görüşlerini dayanaksız sayar. Metin dayanağı: Yazar, mesleğin biteceğini söyleyenlerin geçmişte daktilonun yazarlığı, hesap makinesinin matematikçiliği bitirmediğini göz ardı ettiğini söyleyerek görüşlerini yetersiz bulur.
+**Gerekçe:** Yazar, karşıtların geçmişteki benzer örnekleri göz ardı ettiğini söyleyerek görüşlerini eksik ve yetersiz bulur; görüşün tümüyle yanlış olduğunu söylemez. Metin dayanağı: Yazar, mesleğin biteceğini söyleyenlerin geçmişte daktilonun yazarlığı, hesap makinesinin matematikçiliği bitirmediğini göz ardı ettiğini söyleyerek görüşlerini yetersiz bulur.
 
 **Yanlışlar neden elendi:**
 - A) Parça çeviri kalitesinden söz etmez; yazar yalnız 'meslek biter' görüşünü eleştirir.
@@ -137,7 +137,7 @@
 
 **Olası ikinci cevap:** Düşük. Dört yanlıştan biri yazarın görüşünün tersidir, biri örneklerin tersini söyler; ikisi parçada hiç geçmeyen bir iddiadır.
 
-**Doğru şık metni parçadan doğrudan alıyor mu:** YENİDEN İFADE (tek adım). Doğru şık, parçadaki 'geçmişte ... bitirmediğini göz ardı ediyor' ifadesini 'dayanaksız bulma' olarak özetler; sözcükler parçada geçer.
+**Doğru şık metni parçadan doğrudan alıyor mu:** YENİDEN İFADE (tek adım). Doğru şık, parçadaki 'geçmişte ... bitirmediğini göz ardı ediyor' ifadesini 'eksik bulma' düzeyinde özetler; parça yalnız örneklerin göz ardı edildiğini söyler, 'dayanaksız' demez.
 
 ---
 

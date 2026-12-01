@@ -383,7 +383,7 @@ export const S3 = {
     tekrar: { tur: "ÇIKARIM (tekrar yok)", not: "Doğru şık yalnız bir konumdur; parçadaki cümleyi tekrar etmez." } },
 
   "z3-turkce-010": { konum: 4,
-    dogru: "Geçmişteki benzer örnekleri göz ardı ettikleri için görüşlerini dayanaksız buluyor.",
+    dogru: "Geçmişteki benzer örnekleri göz ardı ettikleri için görüşlerini eksik buluyor.",
     yanlis: [
       ["Yapay zekâ çevirilerinin kalitesinin insan çevirisine eşdeğer olduğunu savunuyor.", "Parça çeviri kalitesinden söz etmez; yazar yalnız 'meslek biter' görüşünü eleştirir."],
       ["Mesleğin biteceği görüşünü çevirmen sayısındaki artışa dayanarak çürütüyor.", "Parça çevirmen sayısından söz etmez; yazar geçmişteki örneklere dayanır."],
@@ -391,9 +391,174 @@ export const S3 = {
       ["Daktilo ve hesap makinesinin yazarlığı ve matematikçiliği bitirdiğini ileri sürüyor.", "Parça tersini söyler: ikisinin de mesleği bitirmediğini hatırlatır."],
     ],
     dayanak: "Yazar, mesleğin biteceğini söyleyenlerin geçmişte daktilonun yazarlığı, hesap makinesinin matematikçiliği bitirmediğini göz ardı ettiğini söyleyerek görüşlerini yetersiz bulur.",
-    dogruNeden: "Yazar, karşıtların geçmişteki benzer örnekleri göz ardı ettiğini söyleyerek görüşlerini dayanaksız sayar.",
+    dogruNeden: "Yazar, karşıtların geçmişteki benzer örnekleri göz ardı ettiğini söyleyerek görüşlerini eksik ve yetersiz bulur; görüşün tümüyle yanlış olduğunu söylemez.",
     anlam: "Anlam sağlam (yazarın tutumu). Eski doğru şıkta virgül yalnız o şıktaydı (yüzey ipucu); eski çeldiricilerden ikisi 'hiçbir sorun', 'bütünüyle' gibi aşırı sözcükler içeriyordu. Yazarın kendi görüşüyle karışabilecek bir şık ('meslek dönüşür ama bitmez') bilerek konmadı: ikinci cevap olurdu.",
     ikinci: "Düşük. Dört yanlıştan biri yazarın görüşünün tersidir, biri örneklerin tersini söyler; ikisi parçada hiç geçmeyen bir iddiadır.",
-    degisiklik: "Eski sürümde doğru şık 84, yanlışlar 41–84 karakterdi ve yalnız doğru şıkta virgül vardı; üç yanlış aşırı sözcük içeriyordu. Doğru şık virgülsüz, 80 karakter; yanlışlar 64–84. Doğru şık A'dan E'ye taşındı.".replace("A'dan E'ye taşındı", "eski konumundan {d} konumuna taşındı"),
-    tekrar: { tur: "YENİDEN İFADE (tek adım)", not: "Doğru şık, parçadaki 'geçmişte ... bitirmediğini göz ardı ediyor' ifadesini 'dayanaksız bulma' olarak özetler; sözcükler parçada geçer." } },
+    degisiklik: "Eski sürümde doğru şık 84, yanlışlar 41–84 karakterdi ve yalnız doğru şıkta virgül vardı; üç yanlış aşırı sözcük içeriyordu. Doğru şık virgülsüz; ilk sürümde 80, 'dayanaksız' → 'eksik' düzeltmesinden sonra 74 karakter, yanlışlar 64–84. Düzeltme gerekçesi: parça yalnız geçmiş örneklerin göz ardı edildiğini söyler, görüşü 'dayanaksız' ilan etmez. Doğru şık A'dan E'ye taşındı.".replace("A'dan E'ye taşındı", "eski konumundan {d} konumuna taşındı"),
+    tekrar: { tur: "YENİDEN İFADE (tek adım)", not: "Doğru şık, parçadaki 'geçmişte ... bitirmediğini göz ardı ediyor' ifadesini 'eksik bulma' düzeyinde özetler; parça yalnız örneklerin göz ardı edildiğini söyler, 'dayanaksız' demez." } },
+};
+
+// ---------------------------------------------------------------------------------------------
+// Parti 4 (z3-turkce-011, 015, 016, z4-turkce-001, 002, 003, 004, 005) ve parti 5 (z4-turkce-009, 010).
+// Etiketler DEĞİŞMEDİ (orta sorular orta, z4-turkce-004 zor kaldı). Yalnız şıklar/gerekçeler.
+export const SIRA4 = ["z3-turkce-011", "z3-turkce-015", "z3-turkce-016", "z4-turkce-001", "z4-turkce-002", "z4-turkce-003", "z4-turkce-004", "z4-turkce-005"];
+export const SIRA5 = ["z4-turkce-009", "z4-turkce-010"];
+export const TIP4 = {
+  "z3-turkce-011": { aile: "tanım uygulama", kurgu: "Verilen tanımı bir duruma uygulama (hoşgörü–kayıtsızlık)" },
+  "z3-turkce-015": { aile: "ana düşünce", kurgu: "Yazarın asıl vurgusu (okumanın azalması değil biçim değişimi)" },
+  "z3-turkce-016": { aile: "yazarın tutumu", kurgu: "Parçada eleştirilen koruma anlayışı" },
+  "z4-turkce-001": { aile: "çıkarılamaz", kurgu: "Parçadan çıkarılamayan yargı (boy farkı)" },
+  "z4-turkce-002": { aile: "anlatım bütünlüğü", kurgu: "Anlatım bütünlüğünü bozan cümle" },
+  "z4-turkce-003": { aile: "nedensellik", kurgu: "Ters nedensellik: ilişkinin yönü (hayvan beslemek–alerji)" },
+  "z4-turkce-004": { aile: "ana düşünce", kurgu: "İki koşulun birlikte aranması (kültür bilgisi + dil yeterliliği); iki görüş kurgusuna (z2-turkce-012, z3-turkce-004) yakın akraba, aile olarak ayrı sayıldı" },
+  "z4-turkce-005": { aile: "karşılaştırma", kurgu: "İki dönemin karşılaştırılması (ceviz ağacı–yatırım)" },
+};
+export const TIP5 = {
+  "z4-turkce-009": { aile: "yazarın tutumu", kurgu: "Benzetmeden çıkan eleştirilen yazar tutumu" },
+  "z4-turkce-010": { aile: "veri yorumu", kurgu: "İki gözlemi birleştirme; gözlemden neden çıkarma sınırı (ulaşım–trafik); nedensellik kurgusuna yakın akraba, aile olarak ayrı sayıldı (üç yanlış şık neden-sonuç iddiasıdır)" },
+};
+export const DEG4 = {
+  "z4-turkce-002": {
+    anlam: "Anlam sağlam (anlatım bütünlüğü). Şıklar yalnızca cümle numaralarıdır (I–V); uzunluk ya da biçim ipucu yoktur. III konu dışıdır (çobanlığın kuşaktan kuşağa aktarılan bir meslek olması); öteki dört cümle 'sürü stresi → çobanın dikkati → telaşın yayılması' zincirini kurar. Değişiklik gerekmedi. Uzunluk ölçümünde 'III' en uzun şık görünür; bu romen rakamlarının doğal uzunluğudur ve ipucu sayılmaz.",
+    ikinci: "Düşük–orta. IV çıkarılırsa III yine konu dışı kalır; V çıkarılırsa da öyle. I ya da II çıkarılırsa 'stres' ve 'Bu yüzden' bağı kopar. Tek zayıf nokta: III'teki 'çobanlık', IV'teki 'çobanlar'a hazırlık gibi okunabilir; ama IV'ün 'Bu yüzden' bağı III'e değil II'deki strese dayanır.",
+    degisiklik: "Değişmedi (şıklar numaralı cümlelerdir; konum cümle sırasından gelir).",
+    tekrar: { tur: "ÇIKARIM (tekrar yok)", not: "Şıklar yalnızca cümle numarasıdır; tekrar söz konusu değildir." },
+  },
+};
+export const S4 = {
+  "z3-turkce-011": { konum: 1,
+    dogru: "Komşusunun müziğine içten içe sinirlense de ses çıkarmayan kişinin tutumu",
+    yanlis: [
+      ["Komşusunun müziğini fark etmeyen ve umursamayan kişinin tutumu", "Burada rahatsızlık yoktur, kayıtsızlık vardır; parça kayıtsızlıkta rahatsızlığın bulunmadığını söyler, hoşgörüde ise rahatsızlık duyulur."],
+      ["Komşusunun müziğini kendisi de sevdiği için dinleyen kişinin tutumu", "Burada rahatsızlık yok, zevk var; hoşgörü rahatsızlığa katlanmayı gerektirir."],
+      ["Komşusunun müziğine yüksek sesli bir karşılıkla karşı çıkan kişinin tutumu", "Rahatsızlık duyulmuş ama karşı çıkılmıştır; parçaya göre hoşgörüde karşı çıkılmaz."],
+      ["Komşusunun müziği için yönetime şikâyette bulunan kişinin tutumu", "Şikâyet etmek karşı çıkmaktır; hoşgörü değildir."],
+    ],
+    dayanak: "Hoşgörüde katlanılan şey önemsenir, rahatsızlık duyulur ve buna rağmen karşı çıkılmaz; kayıtsızlıkta ise rahatsızlık yoktur.",
+    dogruNeden: "Bu örnekte kişi rahatsızlık duyuyor ('sinirlense de') ama karşı çıkmıyor ('ses çıkarmayan'); hoşgörünün iki koşulu da vardır.",
+    anlam: "Anlam sağlam (tanımı örneğe uygulama). Eski doğru şık 96 karakterdi ve tek başına en uzundu (oran ~1,5); eski iki şık ('fark etmeyen ve umursamayan', 'hiçbir fikri olmayan') aynı kayıtsızlık fikrindeydi, yani dört şıktan yalnız üçü çeşit sağlıyordu. İkincisi 'yüksek sesli karşılık veren' şıkla değiştirildi. Doğru şık tanımdaki sözcükleri ('rahatsızlık duyulduğu hâlde karşı çıkılmadığı') kopyalamaz; aynı koşulları başka sözcüklerle ('içten içe sinirlense de ses çıkarmayan') kurar.",
+    ikinci: "Düşük. Hoşgörünün iki koşulu (rahatsızlık, karşı çıkmama) parçada açıkça verilir. {w1} kayıtsızlıktır, {w2} zevktir, {w3} ve {w4} karşı çıkmadır; hiçbiri hoşgörü sayılamaz. Küçük nokta: {w3} için öğrencinin 'karşılık vermek karşı çıkmaktır' bağını kurması gerekir.",
+    degisiklik: "Eski sürümde doğru şık 96, yanlışlar 62–67 karakterdi (oran ~1,5). Doğru şık 70 karakter, yanlışlar 62–73; 'hiçbir fikri olmayan' şık 'yüksek sesli karşılık veren' şıkla değiştirildi. Doğru şık eski konumundan {d} konumuna taşındı.",
+    tekrar: { tur: "ÇIKARIM (örneğe uygulama)", not: "Doğru şık, tanımdaki iki koşulu bir duruma uygular; tanımın sözcüklerini ('rahatsızlık duyulduğu hâlde karşı çıkılmadığı') tekrar etmez. Öğrenci yine de 'rahatsız olup ses çıkarmama' ile tanım arasındaki bağı kurarak bulur." } },
+
+  "z3-turkce-015": { konum: 0,
+    dogru: "Gençlerin okuması azalmamış olup okuma biçimi değişmiştir.",
+    yanlis: [
+      ["Gençlerin okuma süresi son yıllarda giderek kısalmaktadır.", "Parçanın karşı çıktığı görüştür; yazar gençlerin okumasının azalmadığını söyler."],
+      ["Ekrandaki yazıları okumak kitap okumaktan daha yararlıdır.", "Parça ekrandaki yazılarla kitabı yararlılık yönünden karşılaştırmaz."],
+      ["Okuma alışkanlığı gençler için eskisi kadar önemli görülmemektedir.", "Önem derecesi parçada geçmez; yazar okumanın sürdüğünü söyler."],
+      ["Gençlere okumayı sevdirmek için ekrandaki yazılar bırakılmalıdır.", "Parça öneri getirmez; yalnız okumanın biçim değiştirdiğini söyler."],
+    ],
+    dayanak: "'Sorun okumanın azalması değil, biçim değiştirmesidir' cümlesi parçanın vurgusudur; gençlerin ekrandaki yazıları saatlerce okuduğu da söylenir.",
+    dogruNeden: "Yazarın asıl vurgusu, okumanın azalmadığı, yalnızca biçim değiştirdiğidir.",
+    anlam: "Anlam sağlam (ana düşünce). Eski doğru şık 56 karakterdi, virgüllü ve tek başına en uzundu (oran ~1,34); eski çeldiricilerden biri mutlaktı ('hiç okumamaktadır') ve 32 karakterle çok kısaydı. Yeni yanlışlar 55–66 karakter, mutlak sözcüksüz; ikisi parçanın karşı çıktığı görüşün makul biçimleri, ikisi parçada hiç geçmeyen bilgi ya da öneri. 'Gençler kitap okumuyor' türü bir şık bilerek konmadı: parçadan çıkarılabildiği için ana düşünce olmasa da ikinci cevap sayılabilirdi.",
+    ikinci: "Düşük. {w1} yazarın karşı çıktığı görüştür; {w2}, {w3} ve {w4} parçada geçmez ya da söylenmez. Hiçbir yanlış şık parçadan çıkarılamaz.",
+    degisiklik: "Eski sürümde doğru şık 56, yanlışlar 32–48 karakterdi; doğru şıkta virgül vardı ve bir yanlış mutlak sözcük taşıyordu. Doğru şık 58, yanlışlar 55–66; hepsi aynı biçimde (nokta ile biten, virgülsüz). Doğru şık aynı konumda ({d}) kaldı.",
+    tekrar: { tur: "YENİDEN İFADE (tek adım)", not: "Doğru şık, parçanın son cümlesini ('okumanın azalması değil, biçim değiştirmesi') kısaltır; sözcükler parçada geçer, eşleştirmeyle bulunabilir." } },
+
+  "z3-turkce-016": { konum: 0,
+    dogru: "Yapıları onarırken çevresindeki yaşamı gözetmeyen",
+    yanlis: [
+      ["Eski yapıları bakımsız bırakıp çürümeye terk eden", "Parçada eleştirilen yapıları ihmal etmek değil, onarıp yaşamı dışarıda bırakmaktır."],
+      ["Eski yapıları yıkıp yerine yenilerini yapan", "Parça yıkmaktan söz etmez; eleştirilen, yapıyı onarıp yaşamı gözetmemektir."],
+      ["Zanaatkârları ve pazarları da koruma kapsamına alan", "Bu, yazarın önerdiği anlayıştır; eleştirilen değildir."],
+      ["Eski yapıların çevresinde yeni konut alanları açan", "Parçada yeni konut alanlarından söz edilmez."],
+    ],
+    dayanak: "Yazar, 'binaları onarıp insanları ve alışkanlıkları dışarı atan' anlayışı 'kabuğu koruyup canlıyı yitirir' diyerek eleştirir.",
+    dogruNeden: "Onarım yapılır ama zanaatkârlar, pazarlar ve alışkanlıklar gözetilmez; eleştirilen tam budur.",
+    anlam: "Anlam sağlam (eleştirilen anlayış). Eski doğru şık 46 karakterdi ve tek başına en uzundu (oran ~1,5); iki yanlış çok kısaydı, ikisi mutlaktı ('hiçbir', 'tümüyle'). Şimdi hepsi 42–50 karakter, mutlak sözcüksüz ve aynı kalıpta ('…-an'). Yazarın önerdiği tutum ('zanaatkârları ve pazarları koruyan') korundu, çünkü 'eleştirilen değil önerilen' ayrımını sınıyor.",
+    ikinci: "Düşük. {w1} ve {w2} yapıya yönelik başka tutumlardır; parça bunları eleştirmez. {w3} yazarın önerdiği anlayıştır. {w4} parçada geçmez. Doğru şıkla {w3} yalnızca yaşamı gözetip gözetmemeyle ayrılır; parçada bu açıkça söylenir.",
+    degisiklik: "Eski sürümde doğru şık 46, yanlışlar 23–34 karakterdi ve iki yanlış mutlak sözcük taşıyordu. Doğru şık 48, yanlışlar 42–50. Doğru şık eski konumundan {d} konumuna taşındı.",
+    tekrar: { tur: "YENİDEN İFADE (tek adım)", not: "Doğru şık, parçadaki 'binaları onarıp insanları ve alışkanlıkları dışarı atan' ifadesini 'onarırken yaşamı gözetmeyen' diye yakın sözcüklerle verir; eşleştirmeyle bulunabilir." } },
+
+  "z4-turkce-001": { konum: 4,
+    dogru: "Boy farkı fabrikada geçen çalışma süresi uzadıkça daha da artmıştır.",
+    yanlis: [
+      ["Boy farkının nedeni fabrika yaşamıyla sınırlı değildir.", "Parçadan çıkarılabilir: farkın bir bölümü göçten önce başladığı için fabrika tek neden olamaz."],
+      ["Tarihçilerin çoğuna göre beslenme boy farkında etkili olmuştur.", "Parçada doğrudan söylenir: çoğu tarihçi farkı çocukluktaki yetersiz beslenmeye bağlar."],
+      ["Kente göç edenlerin aileleri kırsalda da yoksul bir yaşam sürüyordu.", "Parçada doğrudan söylenir: ailelerin kırsalda da yoksul olduğu bilinmektedir."],
+      ["Boy farkının bir bölümü kente göçten önce ortaya çıkmıştır.", "Parçada doğrudan söylenir: farkın bir bölümü göçten önce başlamıştır."],
+    ],
+    dayanak: "Parça yalnız farkın varlığını, tarihçilerin beslenme yorumunu, ailelerin kırsaldaki yoksulluğunu ve farkın bir bölümünün göçten önce başladığını söyler; çalışma süresiyle ilgili bilgi vermez.",
+    dogruNeden: "Fabrikada geçen süre ile boy farkının büyümesi arasında bir ilişki parçada kurulmaz; bu bilgi parçadan çıkarılamaz.",
+    anlam: "Anlam sağlam ('çıkarılamaz' kurgusu: dört şık çıkarılabilir, biri çıkarılamaz). Eski çıkarılamayan şık 'Fabrika çalışma koşulları işçilerin boyunu kısaltmıştır' idi; parçadaki 'bir bölümü' ifadesi kalan kısmın fabrikadan gelebileceğini düşündürdüğü için bu şık parçayla kısmen örtüşür gibi okunabilirdi (ikinci cevap riski). Yeni şık parçada hiç geçmeyen 'çalışma süresi' bilgisine dayanır, çıkarılamaz. Etiket orta kaldı; yükseltilmedi.",
+    ikinci: "Düşük–orta. Dört 'çıkarılabilir' şıktan {w1} bir çıkarımdır ('tek neden değil'); öğrenci bunu 'parçada yazmıyor' diye çıkarılamaz sanabilir. Öteki üçü parçadaki cümlelerin neredeyse aynısıdır. Doğru şık parçadaki hiçbir cümleyle desteklenmez.",
+    degisiklik: "Eski sürümde doğru (çıkarılamayan) şık 56, yanlışlar 41–63 karakterdi ve doğru şık parçayla kısmen örtüşebiliyordu. Şimdi doğru şık 66, yanlışlar 54–66; üç yanlış parçadaki cümlelere yakın bırakıldı. Doğru şık aynı konumda ({d}) kaldı.",
+    tekrar: { tur: "DOĞRUDAN TEKRAR (yanlış şıklar)", not: "'Çıkarılamaz' sorusunda dört yanlış şık parçadaki cümlelerin kopyası ya da yakın yeniden ifadesidir (bu soru tipinde böyle olur); doğru şık parçada olmayan bilgiyi içerir. Öğrenci 'parçada geçmeyen şıkkı bul' diye eşleştirmeyle çözebilir." } },
+
+  "z4-turkce-003": { konum: 0,
+    dogru: "İlk yorumu zayıflatır çünkü ilişki ters yönde de işleyebilir.",
+    yanlis: [
+      ["İlk yorumu güçlendirir çünkü ilişkinin yönünü doğrular.", "İkinci bilgi ilişkinin ters yönde de işleyebileceğini gösterir; ilk yorumu güçlendirmez."],
+      ["İlk yorumu çürütür çünkü alerjiyle hayvan arasında ilişki yoktur.", "İkinci bilgi ilk yorumu zayıflatır ama çürütmez: erken maruz kalmanın etkisi de olabilir."],
+      ["İlk yorumu etkilemez çünkü iki bilgi birbiriyle ilgisizdir.", "İkinci bilgi ilişkinin yönüyle ilgilidir; bu yüzden ilk yorumu etkiler."],
+      ["İlk yorumu değiştirir çünkü hayvanların alerjiye yol açtığı anlaşılır.", "Parçada hayvanların alerjiye yol açtığına dair bir bilgi yoktur."],
+    ],
+    dayanak: "Alerjik çocuğu olan ailelerin hayvan beslemekten çoğunlukla kaçınması, hayvanlı evlerde alerjinin az görünmesini ilişkinin yönü tersine çevrilerek de açıklar.",
+    dogruNeden: "Alerjisi olan çocukların aileleri hayvan beslemediği için aynı ilişki ortaya çıkabilir; ilk yorum tek açıklama olmaktan çıkar, yani zayıflar; ama çürütülmüş de olmaz.",
+    anlam: "Anlam sağlam (ters nedensellik, alternatif açıklama). Eski doğru şık 76 karakterdi, virgüllü ve tek başına en uzundu (oran ~1,5); üç yanlış mutlak ya da kesin ifade taşıyordu ('kanıtlar', 'kesin olarak', 'hiçbir'). Eski doğru şık sorunun kökünü ('nasıl etkiler') doğrudan yanıtlamıyor, bir açıklama veriyordu; yeni doğru şık etkiyi ('zayıflatır') ve gerekçesini söylüyor. Yeni yanlışlar mutlak sözcüksüz, hepsi 'etki + çünkü' kalıbında.",
+    ikinci: "Düşük–orta. Asıl ince nokta 'zayıflatır' ile 'çürütür' arasındaki farktır: {w2} ilk bakışta doğru gibi görünebilir, ama ikinci bilgi erken maruz kalmanın etkisini ortadan kaldırmaz. Öteki üç şık ya ilişkinin yönünü yok sayar ({w1}, {w3}) ya da parçada olmayan bir iddia taşır ({w4}).",
+    degisiklik: "Eski sürümde doğru şık 76, yanlışlar 33–62 karakterdi (oran ~1,5) ve doğru şıkta virgül vardı. Doğru şık 61, yanlışlar 54–66; hepsi 'etki + çünkü' kalıbında. Doğru şık aynı konumda ({d}) kaldı.",
+    tekrar: { tur: "YENİDEN İFADE (tek adım)", not: "Doğru şık, ikinci cümledeki bilgiyi ('ailelerin hayvan beslemekten kaçınması') ilk yorumla ilişkilendirir ve etkisini söyler; parçadaki cümleyi tekrar etmez." } },
+
+  "z4-turkce-004": { konum: 0,
+    dogru: "İyi çeviri hem dil yeterliliğini hem de kültür bilgisini gerektirir.",
+    yanlis: [
+      ["Çevirmen metnin kültürünün sezdirdiği anlamları da taşımak zorundadır.", "Parçanın yalnız ilk yarısını anlatır; parça 'kültür bilgisi tek başına yetmez' diyerek dil yeterliliğini de ister."],
+      ["Sözcük dağarcığı dar olan çevirmen kültürü bilse de metni sakatlar.", "Parçanın yalnız ikinci yarısını anlatır; parça kültür bilgisinin gerekliliğini de söyler."],
+      ["Çeviride kültür bilgisi dil bilgisinden daha önemli bir koşuldur.", "Parça iki koşulu karşılaştırıp sıralamaz; 'kültür bilgisi tek başına yetmez' der."],
+      ["İki dili iyi bilen kişi kültür bilgisi olmadan da iyi çevirmen olur.", "Parçanın tersidir: iki dili kusursuz bilip kültürü tanımayan biri iyi çevirmen sayılamaz."],
+    ],
+    dayanak: "İlk bölüm kültür bilgisinin gerekliliğini, 'Öte yandan' ile başlayan son bölüm dil yeterliliğinin de gerekliliğini söyler; iki bölüm birbirine karşı değil, birbirini tamamlar.",
+    dogruNeden: "Parçanın bütününü, iki koşulun birlikte aranması karşılar: kültür bilgisi tek başına yetmez, dil yeterliliği de tek başına yetmez.",
+    anlam: "Anlam sağlam (ana düşünce: iki koşulun birlikte aranması). Etiket zor kaldı; zorluk, parçadaki iki yarım doğru şıktan (yalnız kültür, yalnız sözcük dağarcığı) gelir ve bilerek korundu. Eski doğru şık 88 karakterdi ve tek başına en uzundu (oran ~1,4); bir yanlış mutlak sözcük taşıyordu ('herkes'). Şimdi hepsi 64–70 karakter, mutlak sözcüksüz.",
+    ikinci: "Düşük–orta. {w1} ve {w2} parçada yazan birer doğru cümledir ama ana düşünce değil, yarım düşüncedir; ana düşünce sorusunda doğru şık ikisini birleştirendir. Bu ayrımı yapamayan öğrenci için {w1} ya da {w2} ikinci cevap gibi görünebilir; bu, zor etiketinin parçasıdır ve öğretmen kararı gerektirir. {w3} ve {w4} parçayla çelişir.",
+    degisiklik: "Eski sürümde doğru şık 88, yanlışlar 49–71 karakterdi (oran ~1,4) ve bir yanlış mutlak sözcük taşıyordu. Doğru şık virgülsüz, 66 karakter; yanlışlar 64–70. Doğru şık eski konumundan {d} konumuna taşındı (konum dengesi için).",
+    tekrar: { tur: "ÇIKARIM (tekrar yok; iki yanlış şık parça cümlesi)", not: "Doğru şık iki bölümün birleşimidir ve parçadaki bir cümleyi tekrar etmez. İki yanlış şık ise parçadaki cümlelerin yakın yeniden ifadesidir; eşleştirmeyle bulunan şık burada yanlıştır (ters ipucu)." } },
+
+  "z4-turkce-005": { konum: 1,
+    dogru: "Eskiden başkası için yapılan yatırım bugün kendi getirisine bağlıdır.",
+    yanlis: [
+      ["Eskiden ağaç dikmek bugün yatırım yapmaktan daha zahmetliydi.", "Parça iki dönemi zahmet yönünden karşılaştırmaz; karşılaştırılan, işin kimin yararına yapıldığıdır."],
+      ["Ağaç dikmek eskiden gölge elde etmek amacıyla yapılırdı.", "Parçanın tersidir: ağaç dikenler gölgesinden yararlanamayacaklarını bilirdi."],
+      ["Ceviz ağacı gölge bakımından diğer ağaçlardan daha değerlidir.", "Parça ağaçları gölge yönünden kıyaslamaz; ceviz yalnız bir örnektir."],
+      ["Kuşaklar arası sorumluluk duygusu günümüzde eskisinden daha güçlüdür.", "Parçanın tersidir: eskiden sonrakilere söz verilirdi, bugün yatırım getiriye bağlanıyor."],
+    ],
+    dayanak: "'Kendinden sonrakilere verilmiş sessiz bir söz' ile 'ancak getirisini kendimiz göreceksek' ifadeleri iki dönemin yatırım anlayışını karşı karşıya koyar.",
+    dogruNeden: "Karşılaştırmanın vurgusu, eskiden sonrakiler için yapılan işin bugün kişisel getiriye bağlanmasıdır.",
+    anlam: "Anlam sağlam (karşılaştırmanın vurgusu). Eski doğru şık 86 karakterdi ve tek başına en uzundu (oran ~1,7); iki yanlış mutlak ifade taşıyordu ('her koşulda', 'hiç kimse'), ikisi çok kısaydı. Yeni yanlışlar 55–69 karakter, mutlak sözcüksüz; ikisi parçanın tersini, ikisi parçada hiç geçmeyen bilgiyi (zahmet, gölge değeri) söyler.",
+    ikinci: "Düşük. {w2} ve {w4} parçanın tersini söyler; {w1} ve {w3} parçada olmayan bir karşılaştırmadır. Hiçbir yanlış şık parçadan çıkarılamaz.",
+    degisiklik: "Eski sürümde doğru şık 86, yanlışlar 43–55 karakterdi (oran ~1,7). Doğru şık 68 karakter, yanlışlar 56–69. Doğru şık aynı konumda ({d}) kaldı.",
+    tekrar: { tur: "YENİDEN İFADE (iki cümle birleştirilir)", not: "Doğru şık, parçanın iki cümlesini ('kendinden sonrakilere verilmiş sessiz bir söz', 'ancak getirisini kendimiz göreceksek') tek karşılaştırmada özetler; sözcükler parçada geçer ama eşleştirme tek başına yetmez." } },
+};
+export const S5 = {
+  "z4-turkce-009": { konum: 4,
+    dogru: "Taslağı işlenecek bir ham madde yerine bitmiş eser saymak",
+    yanlis: [
+      ["Taslağı yazmaya başlamadan önce uzun süre beklemek", "Eleştirilen beklemek değil, taşı yontmadan yayımlamaktır."],
+      ["Taslağı gereğinden çok düzeltip aslından uzaklaştırmak", "Parça fazla düzeltmeyi değil, yontmamayı eleştirir; çok düzeltmek bunun tersidir."],
+      ["Heykeltıraşlığı yazarlıktan daha zor bir sanat saymak", "Heykeltıraş yalnız bir benzetmedir; parça iki sanatı kıyaslamaz."],
+      ["Taslağını yayımlamadan önce başkalarına göstermekten kaçınmak", "Parçada başkalarına gösterme konusu geçmez."],
+    ],
+    dayanak: "'Taşın kendisini sanat sanıp onu hiç yontmadan yayımlar' ifadesi eleştirilen tutumu verir: taslak taş bloktur, işlenmesi gerekir.",
+    dogruNeden: "Benzetmede taslak taş bloktur; eleştirilen, taşı yontmadan eser diye sunmak, yani taslağı bitmiş eser saymaktır.",
+    anlam: "Anlam sağlam (benzetmeden eleştirilen tutum). Eski doğru şık 57 karakterdi, virgüllüydü ve tek başına en uzundu (oran ~1,35); bir yanlış mutlak sözcük taşıyordu ('hiç'). Yeni şıklar 49–61 karakter, virgülsüz. Doğru şık benzetmeyi çözmeyi ister ('taş = taslak', 'yontmak = işlemek'): sözcük eşleştirmesiyle değil anlamla bulunur.",
+    ikinci: "Düşük. Eleştirilen tutum parçada tek cümleyle verilir. {w2} ('çok düzeltmek') tam tersidir; {w1}, {w3} ve {w4} parçada yoktur.",
+    degisiklik: "Eski sürümde doğru şık 57, yanlışlar 33–46 karakterdi ve doğru şıkta virgül vardı ('ham madde değil, bitmiş eser'). Doğru şık 57 karakter, virgülsüz; yanlışlar 49–61. Doğru şık aynı konumda ({d}) kaldı.",
+    tekrar: { tur: "ÇIKARIM (benzetmenin çözülmesi)", not: "Doğru şık, benzetmeyi (taş = taslak, yontmak = işlemek) açar; parçadaki cümleyi tekrar etmez." } },
+
+  "z4-turkce-010": { konum: 4,
+    dogru: "Araç sahipliği artmayı sürdürmüş olup yoğunluk diğer ilçelerden az artmıştır.",
+    yanlis: [
+      ["Ücretsiz ulaşım uygulanan üç ilçede araç sahipliği son iki yılda azalmıştır.", "Parça araç sahipliğinin artmaya devam ettiğini söyler; azalma yoktur."],
+      ["Uygulama olmayan ilçelerde araç sahipliği son iki yılda daha az artmıştır.", "Parça uygulama olmayan ilçelerde araç sahipliğinden söz etmez."],
+      ["Ücretsiz ulaşım uygulanan ilçelerde trafik yoğunluğu ortadan kalkmıştır.", "Parça yoğunluğun kalktığını değil, daha az arttığını söyler."],
+      ["Ücretsiz ulaşım uygulanan ilçelerde trafik yoğunluğu son iki yılda artmamıştır.", "Parça yoğunluğun arttığını söyler; yalnız artış uygulama olmayan ilçelerden azdır."],
+    ],
+    dayanak: "'Araç sahipliği ... artmaya devam etti' ve 'trafik yoğunluğu ... uygulama olmayan ilçelere göre daha az arttı' ifadeleri birlikte okunur.",
+    dogruNeden: "İlk bilgi sahipliğin artmaya devam ettiğini, ikinci bilgi yoğunluğun uygulama olmayan ilçelere göre daha az arttığını söyler; şık ikisini birleştirir.",
+    anlam: "Anlam sağlam (iki bilgiyi birleştirme). Eski doğru şık 76 karakterdi, virgüllüydü ve tek başına en uzundu (oran ~1,3); 'görece yavaşlamıştır' ifadesinde karşılaştırma grubu belli değildi. Yeni doğru şıkta karşılaştırma grubu 'diğer ilçeler' diye açık verildi (parçada 'uygulama olmayan ilçelere göre' denir). Doğru şık nedensellik iddiası taşımaz; nedensellik iddiası taşıyan şıklar ('azaltmıştır', 'ortadan kalkmıştır') yanlış tutuldu.",
+    ikinci: "Düşük. {w1} ve {w3} parçanın tersini ya da abartısını söyler, {w4} 'daha az arttı' bilgisini 'artmadı'ya çevirir; {w2} parçada olmayan bir bilgidir. Parça yalnızca gözlem verdiği için neden-sonuç içeren hiçbir şık doğru değildir.",
+    degisiklik: "Eski sürümde doğru şık 76, yanlışlar 46–65 karakterdi ve yalnız doğru şıkta virgül vardı. Yeni doğru şık virgülsüz, 75 karakter; yanlışlar 70–76; 'görece' yerine karşılaştırma grubu açık yazıldı. Doğru şık eski konumundan {d} konumuna taşındı.",
+    tekrar: { tur: "YENİDEN İFADE (iki bilgi birleştirilir)", not: "Doğru şık, parçanın iki bilgisini ('artmaya devam etti', 'daha az arttı') tek cümlede birleştirir; sözcükler parçada geçer, eşleştirmeyle bulunabilir." } },
 };

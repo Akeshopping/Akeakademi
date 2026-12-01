@@ -46,7 +46,7 @@ const say = (L, f) => L.filter(f).length;
 const enKisa = (q, r) => { const m = Math.min(...r.uzunluklar); return r.uzunluklar[q.a] === m && r.uzunluklar.filter(l => l === m).length === 1 && q.o.every(o => /[a-zçğıöşü]{3}/i.test(o)); };
 const konumDeg = id => { const a = eski.get(id), c = yeni.get(id); return a.a !== c.a ? `${H[a.a]} → ${H[c.a]}` : `${H[c.a]} (değişmedi)`; };
 
-let md = `# r${CIK} · parti ${b} · kalan 34 sözel sorudan 8'i (${SIRA[0]} … ${SIRA[SIRA.length - 1]})
+let md = `# r${CIK} · parti ${b} · kalan sözel sorulardan ${SIRA.length}'i (${SIRA[0]} … ${SIRA[SIRA.length - 1]})
 
 Durum: **İNSAN İNCELEMESİ BEKLİYOR.** Hiçbir soru yayıma hazır değil; D1'e aktarılmadı, öğrenciye yayımlanmadı; PR #47 taslak. r${GIR} dosyaları değişmedi; \`cikti/r${CIK}-*.json\` yalnız bu partide değişen soruların şıklarını, cevap konumunu ve açıklamasını farklı üretir. Etiketler (zor/orta) **değişmedi**.
 

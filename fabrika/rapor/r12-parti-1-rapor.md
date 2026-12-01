@@ -1,4 +1,4 @@
-# r12 · parti 1 · kalan 34 sözel sorudan 8'i (z2-turkce-001 … z2-turkce-008)
+# r12 · parti 1 · kalan sözel sorulardan 8'i (z2-turkce-001 … z2-turkce-008)
 
 Durum: **İNSAN İNCELEMESİ BEKLİYOR.** Hiçbir soru yayıma hazır değil; D1'e aktarılmadı, öğrenciye yayımlanmadı; PR #47 taslak. r11 dosyaları değişmedi; `cikti/r12-*.json` yalnız bu partide değişen soruların şıklarını, cevap konumunu ve açıklamasını farklı üretir. Etiketler (zor/orta) **değişmedi**.
 

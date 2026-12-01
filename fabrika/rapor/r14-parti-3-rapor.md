@@ -1,4 +1,4 @@
-# r14 · parti 3 · kalan 34 sözel sorudan 8'i (z2-turkce-020 … z3-turkce-010)
+# r14 · parti 3 · kalan sözel sorulardan 8'i (z2-turkce-020 … z3-turkce-010)
 
 Durum: **İNSAN İNCELEMESİ BEKLİYOR.** Hiçbir soru yayıma hazır değil; D1'e aktarılmadı, öğrenciye yayımlanmadı; PR #47 taslak. r13 dosyaları değişmedi; `cikti/r14-*.json` yalnız bu partide değişen soruların şıklarını, cevap konumunu ve açıklamasını farklı üretir. Etiketler (zor/orta) **değişmedi**.
 
@@ -42,7 +42,7 @@ Risk düzeyi benim değerlendirmemdir. "Düşük" bile olsa ikinci cevabı yaln�
 | z3-turkce-005 | E (değişmedi) | 65 / 47 (1.38) | 59 / 58.8 (1) | evet → hayır | yok | 0/0 → 0/0 |
 | z3-turkce-007 | E → B | 93 / 66 (1.41) | 74 / 70.5 (1.05) | evet → hayır | yok | 0/2 → 0/0 |
 | z3-turkce-009 | C (değişmedi) | 3 / 17.3 (0.17) | 19 / 18 (1.06) | hayır → hayır | yok | 0/0 → 0/0 |
-| z3-turkce-010 | A → E | 84 / 57.8 (1.45) | 83 / 76.8 (1.08) | hayır → hayır | yok | 0/2 → 0/0 |
+| z3-turkce-010 | A → E | 84 / 57.8 (1.45) | 78 / 76.8 (1.02) | hayır → hayır | yok | 0/2 → 0/0 |
 
 **Parti özeti (8 soru):** doğru şık tek başına en kısa (ters ipucu): **0 → 0**; doğru şık tek başına en uzun: **5 → 0**; oran ≥ 1,30: **6 → 0**; biçim ipucu: **2 → 0**; metinle sözcük örtüşmesi en yüksek şıkkın doğru şık olduğu soru: **2 → 2** (örtüşme ipucu doğru şık metinden çıkarıldığı için kısmen doğaldır, giderilmedi).
 Ölçüm yazımı etkiledi: yazarken bu ölçütlere bakıldı; "ipucu kalmadı" ile "iyi çeldirici" aynı şey değildir.
@@ -57,7 +57,7 @@ Risk düzeyi benim değerlendirmemdir. "Düşük" bile olsa ikinci cevabı yaln�
 | z3-turkce-005 | ÇIKARIM (tekrar yok) | Doğru şık, ironiyi adlandırır ('alaycı bir dille eleştirmek'); parçadaki sözcükleri ('verimli', 'doyum') tekrar etmez. | doğru şıkkın sözcük köklerinin %14'i parçada geçiyor (5 şık arasında 4. sırada); parçayla en uzun ardışık ortak dizi 1 sözcük, yanlış şıklarda en çok 1 |
 | z3-turkce-007 | YENİDEN İFADE (tek adım) | Doğru şık, parçadaki 'artarsa işsizlik artar' yargısını ve 'oysa' ile gelen örneği 'istisna' olarak özetler; sözcükler parçada geçer. | doğru şıkkın sözcük köklerinin %63'i parçada geçiyor (5 şık arasında 1. sırada); parçayla en uzun ardışık ortak dizi 2 sözcük ("asgari ücret"), yanlış şıklarda en çok 2 |
 | z3-turkce-009 | ÇIKARIM (tekrar yok) | Doğru şık yalnız bir konumdur; parçadaki cümleyi tekrar etmez. | doğru şıkkın sözcük köklerinin %100'i parçada geçiyor (5 şık arasında 1. sırada); parçayla en uzun ardışık ortak dizi 1 sözcük, yanlış şıklarda en çok 1 |
-| z3-turkce-010 | YENİDEN İFADE (tek adım) | Doğru şık, parçadaki 'geçmişte ... bitirmediğini göz ardı ediyor' ifadesini 'dayanaksız bulma' olarak özetler; sözcükler parçada geçer. | doğru şıkkın sözcük köklerinin %22'i parçada geçiyor (5 şık arasında 5. sırada); parçayla en uzun ardışık ortak dizi 2 sözcük ("göz ardı"), yanlış şıklarda en çok 3 |
+| z3-turkce-010 | YENİDEN İFADE (tek adım) | Doğru şık, parçadaki 'geçmişte ... bitirmediğini göz ardı ediyor' ifadesini 'eksik bulma' düzeyinde özetler; parça yalnız örneklerin göz ardı edildiğini söyler, 'dayanaksız' demez. | doğru şıkkın sözcük köklerinin %22'i parçada geçiyor (5 şık arasında 5. sırada); parçayla en uzun ardışık ortak dizi 2 sözcük ("göz ardı"), yanlış şıklarda en çok 3 |
 
 Otomatik ölçü yeniden ifadeyi yakalamaz; sınıflama elle yapıldı. DOĞRUDAN TEKRAR ve YENİDEN İFADE sınıfındaki sorularda doğru şık metin eşleştirmesiyle de bulunabilir.
 
@@ -328,7 +328,7 @@ A) Yapay zekâ çevirilerinin kalitesinin insan çevirisine eşdeğer olduğunu 
 B) Mesleğin biteceği görüşünü çevirmen sayısındaki artışa dayanarak çürütüyor. _(75)_  
 C) Çevirmenlik mesleğinin yakın gelecekte biteceği görüşüne katılıyor. _(67)_  
 D) Daktilo ve hesap makinesinin yazarlığı ve matematikçiliği bitirdiğini ileri sürüyor. _(84)_  
-E) Geçmişteki benzer örnekleri göz ardı ettikleri için görüşlerini dayanaksız buluyor.  ✅ _(83)_
+E) Geçmişteki benzer örnekleri göz ardı ettikleri için görüşlerini eksik buluyor.  ✅ _(78)_
 
 **Dört yanlış neden elendi (SONRA):**
 - A) Parça çeviri kalitesinden söz etmez; yazar yalnız 'meslek biter' görüşünü eleştirir.
@@ -336,7 +336,7 @@ E) Geçmişteki benzer örnekleri göz ardı ettikleri için görüşlerini daya
 - C) Yazar bu görüşü eleştirir; katılmaz.
 - D) Parça tersini söyler: ikisinin de mesleği bitirmediğini hatırlatır.
 
-**Ne değişti / neden değişmedi:** Eski sürümde doğru şık 84, yanlışlar 41–84 karakterdi ve yalnız doğru şıkta virgül vardı; üç yanlış aşırı sözcük içeriyordu. Doğru şık virgülsüz, 80 karakter; yanlışlar 64–84. Doğru şık eski konumundan E konumuna taşındı.
+**Ne değişti / neden değişmedi:** Eski sürümde doğru şık 84, yanlışlar 41–84 karakterdi ve yalnız doğru şıkta virgül vardı; üç yanlış aşırı sözcük içeriyordu. Doğru şık virgülsüz; ilk sürümde 80, 'dayanaksız' → 'eksik' düzeltmesinden sonra 74 karakter, yanlışlar 64–84. Düzeltme gerekçesi: parça yalnız geçmiş örneklerin göz ardı edildiğini söyler, görüşü 'dayanaksız' ilan etmez. Doğru şık eski konumundan E konumuna taşındı.
 
 **Öğretmen kararı:** ☐ yayıma uygun  ☐ düzeltilmeli  ☐ elenmeli · Not: ________
 

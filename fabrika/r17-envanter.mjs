@@ -1,0 +1,355 @@
+// r17: 42 sözel sorunun güncel sürümlerinin tek inceleme envanteri.
+// Çıktılar (rapor/): r17-sozel-42-envanter.md (ekip içi, anahtarlı), r17-sozel-42-ogretmen-inceleme.md (anahtarsız),
+//                    r17-sozel-42-anahtar.md (ayrı anahtar); cikti/r17-sozel-42-envanter.json (denetim için).
+// SORU METİNLERİ DEĞİŞTİRİLMEZ: veri yalnız cikti/r16-tum-sorular.json'dan okunur. Revizyon önerileri uygulanmaz, yalnız yazılır.
+import fs from "node:fs";
+import { execFileSync } from "node:child_process";
+import * as Y from "./yazim/r12-sozel-sik.mjs";
+import * as R11 from "./yazim/r11-sozel-sik.mjs";
+import { olc, ortusme, ortakDizi } from "./rapor/r11-sik-olcum.mjs";
+
+const H = "ABCDE";
+const oku = n => JSON.parse(fs.readFileSync(new URL(`./cikti/${n}.json`, import.meta.url), "utf8"));
+const yaz = (n, t) => fs.writeFileSync(new URL(`./rapor/${n}`, import.meta.url), t);
+const hucre = t => String(t ?? "").replace(/\|/g, "/").replace(/\s*\n\s*/g, " ");
+const KISA = (t, n = 150) => { t = String(t ?? "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n - 1) + "…" : t; };
+
+// ---------- 42 soru: hangi turda yazıldı, kaynağı ne
+const TUR = [{ ad: "r11", sira: R11.SIRA, S: R11.S, DEG: {}, TEKRAR: R11.TEKRAR, commit: "10baf5a", dosya: "r11-tum-sorular", parti: "r11-sozel-sik-8" }];
+for (let b = 1; b <= 5; b++) TUR.push({ ad: `r${11 + b}`, sira: Y[`SIRA${b}`], S: Y[`S${b}`] || {}, DEG: Y[`DEG${b}`] || {}, TEKRAR: null, commit: { 1: "20d8abc", 2: "897627c", 3: "b9ff8a9", 4: "0cdb2cb", 5: "0cdb2cb" }[b], dosya: `r${11 + b}-tum-sorular`, parti: `r${11 + b}-${b === 1 ? "sozel-parti-1" : `sozel-parti-${b}`}` });
+const kaynak = new Map();
+for (const t of TUR) for (const id of t.sira) { if (kaynak.has(id)) throw new Error("yinelenen id " + id); kaynak.set(id, t); }
+if (kaynak.size !== 42) throw new Error("42 değil: " + kaynak.size);
+
+const tum = oku("r16-tum-sorular"), zorK = oku("r16-zor"), ortaK = oku("r16-orta-banka"), disK = oku("r16-disarida");
+const QS = new Map(tum.map(q => [q.id, q]));
+const dosyaSinif = id => zorK.some(q => q.id === id) ? "r16-zor.json" : ortaK.some(q => q.id === id) ? "r16-orta-banka.json" : disK.some(q => q.id === id) ? "r16-disarida.json" : "?";
+for (const id of kaynak.keys()) if (dosyaSinif(id) === "r16-disarida.json" || dosyaSinif(id) === "?") throw new Error("42'nin içinde olmaması gereken: " + id);
+// 42 dışındaki Türkçe sorular (dışarıda) listeden çıkmış olmalı
+const digerTr = tum.filter(q => /turkce/.test(q.id) && !kaynak.has(q.id)).map(q => q.id);
+
+// ---------- aile / kurgu (TIP: parti 1–5; r11'in sekizi için burada)
+const TIP11 = {
+  "z4-turkce-006": { aile: "karşı çıkılan görüş", kurgu: "Karşı çıkışın gerekçesi (belgesel–yönetmen kararları)" },
+  "z2-turkce-016": { aile: "tanım uygulama", kurgu: "Çıpalama tanımını bir senaryoya uygulama" },
+  "z3-turkce-008": { aile: "bilgi birleştirme", kurgu: "Üç bilgiyi birleştirip beklenen sonucu çıkarma (kovuklu ağaç)" },
+  "z4-turkce-007": { aile: "ana düşünce", kurgu: "Hızlı okuma: ana düşünce" },
+  "z3-turkce-006": { aile: "tanım uygulama", kurgu: "Bilişsel uyumsuzluğu gidermeyi bir senaryoya uygulama" },
+  "z4-turkce-008": { aile: "ölçüt yorumu", kurgu: "Ziyaretçi sayısının neden yetersiz ölçüt olduğu" },
+  "z3-turkce-013": { aile: "çıkarım", kurgu: "Kaygı–başarı ilişkisinden çıkarılabilir yargı" },
+  "z2-turkce-013": { aile: "benzetme çözme", kurgu: "'Kapalı kapı' benzetmesinin anlamı" },
+};
+const TIPALL = Object.assign({}, TIP11, ...Object.keys(Y).filter(k => /^TIP/.test(k)).sort().map(k => Y[k]));
+for (const id of kaynak.keys()) if (!TIPALL[id]) throw new Error("aile yok: " + id);
+
+// ---------- revizyon adayları (en çok 5) — öneriler uygulanmadı
+const REV = {
+  "z3-turkce-015": {
+    sorun: "Doğrudan tekrar + zayıf çeldirici. Doğru şık parçanın son cümlesinin ('okumanın azalması değil, biçim değiştirmesi') kısa yeniden ifadesi; ana düşünce sözcük eşleştirmesiyle bulunabilir. Çeldiricilerden yalnız biri (okuma süresi kısalıyor) makul: parçanın karşı çıktığı görüş. Ekrandaki yazıların kitaptan yararlı olduğu ve ekrandaki yazıların bırakılması gerektiği şıkları parçada hiç geçmez, cazip değil.",
+    oneri: "Doğru şıkkı daha az kopyalı yazın (ör. 'Okuma gençler arasında sürmekte, değişen şey okunan ortamdır.'). İki zayıf çeldiriciden birini parçada doğru olan ama ana düşünce olmayan bir ayrıntıyla değiştirin (ör. 'Gençler okumalarının büyük bölümünü ekrandaki yazılardan yapmaktadır.'), diğerini parçada geçmeyen bir neden iddiasıyla ('Okumanın azalması ekrandaki yazıların artmasından kaynaklanmaktadır.').",
+    risk: "Ayrıntı şıkkı ana düşünce sorusunda ikinci cevap gibi okunabilir (parça bunu destekler); bu yüzden yeni bir kör çözüm şart. Etiket orta kalır.",
+  },
+  "z4-turkce-010": {
+    sorun: "Doğrudan tekrar + çeldiriciler kolay elenir. Doğru şık parçanın iki ifadesinin ('artmaya devam etti', 'daha az arttı') birleşimi. Dört yanlıştan üçü açıkça ters ya da abartı (azalmıştır / ortadan kalkmıştır / artmamıştır); öğrencinin 'daha az arttı' bilgisini ve karşılaştırma grubunu doğru okuması gerekmeden elenir. En cazip yanlış okumalar (neyin neye göre karşılaştırıldığını karıştırmak) yok.",
+    oneri: "İki çeldiriciyi karşılaştırma karışıklığına çevirin: 'Ücretsiz ulaşım uygulanan ilçelerde araç sahipliği uygulama olmayan ilçelerden daha az artmıştır.' (karşılaştırılan şey yoğunluk, sahiplik değil) ve 'Uygulama olan ilçelerde trafik yoğunluğu uygulama olmayanlardan daha çok artmıştır.' (grup yer değiştirmiş). 'Azalmıştır' ve 'artmamıştır' şıklarından biri kalabilir. Nedensellik iddiası içeren yeni şık eklemeyin: nedensellik ailesi zaten 5 soru.",
+    risk: "Karşılaştırma şıkları ikinci cevap riskini artırabilir; parçada 'uygulama olmayan ilçelere göre' ifadesi açık olduğu için düşük–orta. Kör çözüm gerekir.",
+  },
+  "z2-turkce-017": {
+    sorun: "İçerik tekrarı. 'En çok zayıflatan' kökü ve 'üçüncü bir etken iki olguyu birlikte açıklar' kurgusu z2-turkce-010 ile aynı beceri; z2-turkce-004 de aynı üçüncü-etken becerisini 'güvenilmezliğin nedeni' köküyle ölçüyor. Üç soru aynı beceriyi ölçüyor.",
+    oneri: "Parçayı koruyup kökü değiştirin: 'Bu çıkarımı en çok güçlendiren bilgi hangisidir?' (doğru şık: dondurma ile boğulma arasında bir mekanizma gösteren bilgi gibi; ortak neden ile ayırt edilmesi gerekir) ya da z2-turkce-010/017'den birini farklı bir beceriye çevirin. Öğretmen hangisinin kalacağına karar verir.",
+    risk: "Güçlendirme kökünde 'doğru olabilecek ikinci şık' riski artar (mekanizma şıkları); yeni şıklar ve yeni kör çözüm gerekir.",
+  },
+  "z3-turkce-010": {
+    sorun: "İçerik tekrarı. z2-turkce-003 ile aynı beceri: yazar karşıt görüşü 'yetersiz/eksik' bulur; çeldiriciler aynı kalıpta (reddediyor / katılıyor / zararlı buluyor). Doğru şıkların biçimi artık neredeyse aynı ('iddialarını yetersiz buluyor' / 'görüşlerini eksik buluyor').",
+    oneri: "z2-turkce-003'ü olduğu gibi tutun; z3-turkce-010'u aynı parçayla farklı beceriye çevirin: 'Yazar, karşıt görüşü çürütmek için hangi yola başvurmaktadır?' (doğru: geçmişteki benzer örnekleri hatırlatma; yanlışlar: istatistik, uzman görüşü, deney, tanım).",
+    risk: "Yeni kök 'argüman yöntemi' becerisini ölçer; yeni şıklar ve yeni kör çözüm gerekir.",
+  },
+  "z3-turkce-016": {
+    sorun: "İçerik tekrarı. z2-turkce-005 ile aynı beceri: parçanın 'Oysa/…' cümlesinde adı geçen eleştirilen görüşü seçmek; doğru şık parçadaki ifadenin yeniden ifadesi. z4-turkce-009 ('eleştirilen yazar tutumu') benzetme çözmeyi de gerektirdiği için ayrı sayılabilir.",
+    oneri: "z2-turkce-005'i tutun; z3-turkce-016'yı farklı beceriye çevirin: 'Bu parçanın sonuna aşağıdakilerden hangisi getirilebilir?' (paragraf tamamlama; ailede yalnız z2-turkce-011 var) ya da 'kabuğu koruyup canlıyı yitirir' ifadesinin anlamı (benzetme çözme).",
+    risk: "Paragraf tamamlama kökünde ikinci cevap riski şıklara bağlıdır; yeni şıklar ve yeni kör çözüm gerekir.",
+  },
+};
+if (Object.keys(REV).length > 5) throw new Error("en çok 5 revizyon önerisi");
+
+// ---------- z3-turkce-015 ve z4-turkce-010 şık tabloları (şık metni → neden elenir / cazibe); metinler güncel veriyle birebir eşleşmeli (denetim bunu da kontrol eder)
+const CEL015 = {
+  "Gençlerin okuma süresi son yıllarda giderek kısalmaktadır.": "Parçanın karşı çıktığı görüştür ('Bazıları gençlerin artık okumadığını söyler'); yazar okumanın azalmadığını söyler.",
+  "Ekrandaki yazıları okumak kitap okumaktan daha yararlıdır.": "Parça ekrandaki yazılarla kitabı yararlılık yönünden karşılaştırmaz.",
+  "Okuma alışkanlığı gençler için eskisi kadar önemli görülmemektedir.": "Önem derecesi parçada geçmez; yazar okumanın sürdüğünü söyler.",
+  "Gençlere okumayı sevdirmek için ekrandaki yazılar bırakılmalıdır.": "Parça öneri getirmez; yalnız okumanın biçim değiştirdiğini söyler.",
+};
+const CAZ015 = {
+  "Gençlerin okuma süresi son yıllarda giderek kısalmaktadır.": "orta: tek makul çeldirici (parçanın karşı çıktığı görüş)",
+  "Ekrandaki yazıları okumak kitap okumaktan daha yararlıdır.": "düşük: yararlılık parçada hiç geçmez",
+  "Okuma alışkanlığı gençler için eskisi kadar önemli görülmemektedir.": "düşük–orta: karşı görüşün yumuşatılmış biçimi gibi okunabilir",
+  "Gençlere okumayı sevdirmek için ekrandaki yazılar bırakılmalıdır.": "düşük: öneri parçada yok",
+};
+const DEG015 = "Doğrudan tekrar **var**: doğru şık parçanın son cümlesinin kısa yeniden ifadesidir ve 'azalma / biçim / değişme' sözcük kökleri parçadan alınmıştır (otomatik ortak-dizi ölçüsü düşük çıkar, çünkü ifade yeniden yazılmıştır: tekrar sözcük değil anlam düzeyindedir). Dört çeldiriciden yalnız ikisi (okuma süresinin kısalması; önemin azalması) parçanın karşı çıktığı görüşle ilgilidir; ekrandaki yazıların yararı ve ekrandaki yazıların bırakılması parçada hiç geçmeyen konulardır, cazip değildir. Ana düşünce bu yüzden hem sözcük eşleştirmesiyle hem eleme yoluyla bulunur. Doğru cevap tek ve açık; sorun cevabın kendisi değil, **soruyu çözmek için okumanın gerekmemesi**. Revizyon adayı (§7).";
+const CEL010 = {
+  "Ücretsiz ulaşım uygulanan üç ilçede araç sahipliği son iki yılda azalmıştır.": "Parça araç sahipliğinin artmaya devam ettiğini söyler; azalma yoktur.",
+  "Uygulama olmayan ilçelerde araç sahipliği son iki yılda daha az artmıştır.": "Parça uygulama olmayan ilçelerde araç sahipliğinden söz etmez.",
+  "Ücretsiz ulaşım uygulanan ilçelerde trafik yoğunluğu ortadan kalkmıştır.": "Parça yoğunluğun kalktığını değil, daha az arttığını söyler.",
+  "Ücretsiz ulaşım uygulanan ilçelerde trafik yoğunluğu son iki yılda artmamıştır.": "Parça yoğunluğun arttığını söyler; yalnız artış uygulama olmayan ilçelerden azdır.",
+};
+const CAZ010 = {
+  "Ücretsiz ulaşım uygulanan üç ilçede araç sahipliği son iki yılda azalmıştır.": "düşük: açıkça ters",
+  "Uygulama olmayan ilçelerde araç sahipliği son iki yılda daha az artmıştır.": "orta: parçada olmayan ama 'uygulama olmayan ilçeler' karşılaştırmasını andırır",
+  "Ücretsiz ulaşım uygulanan ilçelerde trafik yoğunluğu ortadan kalkmıştır.": "düşük: abartı",
+  "Ücretsiz ulaşım uygulanan ilçelerde trafik yoğunluğu son iki yılda artmamıştır.": "düşük–orta: 'daha az arttı'yı 'artmadı'ya çevirir",
+};
+const DEG010 = "Doğrudan tekrar **var**: doğru şık parçanın iki ifadesinin ('artmaya devam etti', 'daha az arttı') birleşimidir ve bu sözcük kökleri parçadan gelir (otomatik ortak-dizi ölçüsü yalnız 2 sözcük: tekrar sözcük değil anlam düzeyindedir). 'Parçaya göre söylenebilir' kökünde bu doğaldır, ama burada çeldiriciler de kolaydır: üçü açıkça ters ya da abartı (azalmıştır, ortadan kalkmıştır, artmamıştır), biri parçada olmayan bir bilgidir. Neyin neye göre karşılaştırıldığını karıştıran (grup ya da ölçüt yer değiştirmiş) şık yok; nedensellik iddiası taşıyan şık da yok (nedensellik ailesine yeni soru eklememek için bilinçli). Doğru cevap tek ve açık. Revizyon adayı (§7).";
+
+// ---------- git: çözülen sürümle birebir aynı mı
+const gitDosya = (commit, dosya) => { try { return JSON.parse(execFileSync("git", ["-C", "..", "show", `${commit}:fabrika/cikti/${dosya}.json`], { encoding: "utf8", maxBuffer: 1 << 28 })); } catch { return null; } };
+const surumler = new Map();
+const anahtar = q => JSON.stringify({ p: q.p, q: q.q, o: q.o, a: q.a });
+const sur = (commit, dosya) => { const k = commit + dosya; if (!surumler.has(k)) surumler.set(k, gitDosya(commit, dosya)); return surumler.get(k); };
+const KOR = {
+  r11: { ne: "r11 kör çözüm, 8 sorunun 8'i anahtarla uyuştu (ikinci doğru şık yok)", kim: "ekip içi kör çözüm" },
+  r12: { ne: "r12 parti 1 kör çözüm 8/8 uyuştu (ikinci doğru şık yok)", kim: "kullanıcının anahtarsız çözümü" },
+  r13: { ne: "r13 parti 2 kör çözüm 8/8 uyuştu (ikinci doğru şık yok)", kim: "kullanıcının anahtarsız çözümü" },
+  r14: { ne: "r14 parti 3 kör çözüm 8/8 uyuştu (ikinci doğru şık yok)", kim: "kullanıcının anahtarsız çözümü" },
+  r15: { ne: "r15 parti 4 kör çözüm (10 sorunun 10'u) uyuştu, belirgin ikinci cevap yok", kim: "kullanıcının anahtarsız çözümü" },
+  r16: { ne: "r16 parti 5 kör çözüm (10 sorunun 10'u) uyuştu, belirgin ikinci cevap yok", kim: "kullanıcının anahtarsız çözümü" },
+};
+
+// ---------- eski kör/paket dosyalarında şıklar güncel mi
+const ESKI_DOSYALAR = ["r10-sozel-paket-1.md", "r10-sozel-paket-2.md", "r10-sozel-paket-3.md", "r10-sozel-paket-4.md", "r10-sozel-paket-5.md", "r11-sozel-kor-inceleme.md",
+  "r12-parti-1-kor-inceleme.md", "r13-parti-2-kor-inceleme.md", "r13-parti-2-duzeltme-kor-inceleme.md", "r14-parti-3-kor-inceleme.md", "r15-parti-4-kor-inceleme.md", "r16-parti-5-kor-inceleme.md"];
+const mdMetin = new Map(ESKI_DOSYALAR.map(f => { const y = new URL(`./rapor/${f}`, import.meta.url); return [f, fs.existsSync(y) ? fs.readFileSync(y, "utf8") : null]; }));
+const parcaAnahtar = q => String(q.p).replace(/\s+/g, " ").slice(0, 45);
+function dosyaDurumu(q) {
+  const guncel = [], eski = [];
+  for (const [f, m] of mdMetin) {
+    if (!m) continue; const duz = m.replace(/\s+/g, " ");
+    // 014 gibi parçası değişenler: eski parçanın ilk 45 karakteri farklı olabilir; o durumda 'eski' sayılmaz, parça bulunamadığı için dosyada yok demektir
+    const p = parcaAnahtar(q).replace(/\s+/g, " "); if (!duz.includes(p)) continue;
+    const hepsi = q.o.every(o => duz.includes(o)); (hepsi ? guncel : eski).push(f);
+  }
+  return { guncel, eski };
+}
+
+// ---------- kayıtlar
+const SEVIYE = /^(Düşük–orta|Düşük|Orta|Yüksek)/;
+const kayitlar = [];
+const idler = [...kaynak.keys()].sort();
+for (const id of idler) {
+  const q = QS.get(id), t = kaynak.get(id), a = q.a;
+  const S = t.S[id], DEG = t.DEG[id], bil = S || DEG;
+  if (!bil) throw new Error("yazım bilgisi yok: " + id);
+  const tekrar = t.TEKRAR ? t.TEKRAR[id] : bil.tekrar;
+  if (!tekrar) throw new Error("tekrar yok: " + id);
+  const ikinciHam = bil.ikinci || ""; const m = ikinciHam.match(SEVIYE); if (!m) throw new Error("ikinci seviye yok: " + id);
+  const ikinci = R11.harfle(ikinciHam, a);
+  const romen = q.o.every(o => /^[IVX]+$/.test(o.trim()));
+  const o = romen ? null : olc(q);
+  const biçim = romen ? ["romen rakamlı şıklar: uzunluk/biçim ölçümü anlamsız (en uzun görünen 'III' doğal uzunluktur)"] : [];
+  if (o) { if (o.tekUzun) biçim.push("doğru şık tek başına en uzun"); if (o.belirgin) biçim.push(`uzunluk oranı ${o.oran} (≥1,30)`); for (const b of o.biçim) biçim.push(b); }
+  const ort = romen ? null : ortusme(q), sira = ort ? [...ort].sort((x, y) => y - x) : null;
+  const ortak = romen ? null : q.o.map(op => ortakDizi((q.p || "") + " " + q.q, op));
+  const cikarilamaz = /çıkarılamaz/.test(q.q);
+  let ortakNot = "";
+  if (ortak) {
+    const dN = ortak[a].n, yN = Math.max(...ortak.filter((_, i) => i !== a).map(x => x.n));
+    ortakNot = cikarilamaz ? `ortak sözcük dizisi doğru ${dN} / yanlışlarda en çok ${yN} (çıkarılamaz tipi: yanlışlar parçadan alınır)` : `ortak sözcük dizisi doğru ${dN} / yanlışlarda en çok ${yN}`;
+    if (ort && !cikarilamaz && ort[a] === sira[0] && sira[0] > sira[1]) ortakNot += "; metinle en çok örtüşen şık doğru";
+  }
+  // çözülen sürüm
+  const eskiQ = (sur(t.commit, t.dosya) || []).find(x => x.id === id);
+  const ayni = eskiQ ? anahtar(eskiQ) === anahtar(q) : null;
+  const degisen = eskiQ && !ayni ? [...(eskiQ.p !== q.p ? ["parça"] : []), ...(eskiQ.q !== q.q ? ["kök"] : []), ...q.o.map((x, i) => (eskiQ.o[i] !== x ? H[i] : null)).filter(Boolean).map(h => `şık ${h}`), ...(eskiQ.a !== a ? ["doğru şık konumu"] : [])] : [];
+  const kor = ayni === null ? { durum: "bilinmiyor", metin: "çözülen sürüm git geçmişinde bulunamadı" }
+    : ayni ? { durum: "güncel sürümle birebir aynı sürümde çözüldü", metin: `${KOR[t.ad].ne}; çözülen sürüm güncel sürümle birebir aynı (${KOR[t.ad].kim}; öğretmen onayı değildir)` }
+      : { durum: "çözümden sonra değişti", metin: `güncel sürüm için kör çözüm YOK; çözümden sonra değişen: ${degisen.join(", ")}` };
+  if (id === "z2-turkce-012" || id === "z2-turkce-014" || id === "z2-turkce-017") kor.metin += "; düzeltme kör dosyası gönderildi, sonucu kayıtlı değil";
+  // r10 paketi
+  const r10 = oku("r10-tum-sorular").find(x => x.id === id), r10Ayni = r10 ? anahtar(r10) === anahtar(q) : null;
+  const ds = dosyaDurumu(q);
+  const rev = REV[id] ? "revizyon adayı" : "hazır";
+  const sinif = dosyaSinif(id);
+  const etiketMetin = id === "z4-turkce-004" ? "d=3, zor ADAYI (öğretmen ve öğrenci verisi bekliyor; zor olduğu kesin değil)"
+    : id === "z2-turkce-012" || id === "z4-turkce-001" ? "d=2 orta (r10'da kullanıcı kararı; yükseltilmedi)" : `d=${q.d} ${q.d === 2 ? "orta" : q.d === 3 ? "zor adayı" : "?"}`;
+  kayitlar.push({ id, sira: 0, tur: t.ad, partiDosya: `cikti/${t.parti}.json`, sonDosya: "cikti/r16-tum-sorular.json", sinifDosya: `cikti/${sinif}`, guncelOkumaDosyalari: ds.guncel, eskiDosyalar: ds.eski, r10Ayni,
+    dogru: H[a], dogruMetin: q.o[a], dogruNeden: bil.dogruNeden ? R11.harfle(bil.dogruNeden, a) : null, d: q.d, etiket: etiketMetin, aile: TIPALL[id].aile, kurgu: TIPALL[id].kurgu,
+    tekrarTur: tekrar.tur, tekrarNot: R11.harfle(tekrar.not, a), ortakNot, biçim, ikinciSeviye: m[1], ikinciMetin: ikinci, kor, durum: rev, rev: REV[id] || null, romen });
+}
+kayitlar.forEach((k, i) => (k.sira = i + 1));
+const sayi = f => kayitlar.filter(f).length;
+const SAY = { toplam: kayitlar.length, hazir: sayi(k => k.durum === "hazır"), rev: sayi(k => k.durum === "revizyon adayı"), korGuncel: sayi(k => k.kor.durum.startsWith("güncel")), korYok: sayi(k => k.kor.durum !== "güncel sürümle birebir aynı sürümde çözüldü") };
+const korYokIds = kayitlar.filter(k => k.kor.durum !== "güncel sürümle birebir aynı sürümde çözüldü").map(k => k.id);
+
+// ---------- aile tabloları
+const aileler = {}; for (const k of kayitlar) (aileler[k.aile] = aileler[k.aile] || []).push(k.id);
+const tekrarAile = Object.entries(aileler).filter(([, L]) => L.length > 1).sort((x, y) => y[1].length - x[1].length);
+
+// ---------- ENVANTER (ekip içi, anahtarlı)
+let md = `# r17 · 42 sözel sorunun güncel sürümleri — inceleme envanteri (EKİP İÇİ, ANAHTARLI)
+
+> **Bu dosya cevap ve etiket içerir; öğretmene anahtarsız okuma için \`r17-sozel-42-ogretmen-inceleme.md\` verilir.**
+> **Öğretmen onayı değildir.** Aşağıdaki "kör çözüm" kayıtları ekibin/kullanıcının anahtarsız çözümleridir; öğretmen incelemesi yapılmadı, hiçbir soru "doğrulanmış", "yayına hazır" ya da "zor" olarak raporlanmıyor.
+> Veri kaynağı: \`cikti/r16-tum-sorular.json\` (tek güncel dosya). Hiçbir soru bu çalışmada değiştirilmedi. D1'e aktarım, yayın, birleştirme yok.
+
+## 1. Özet
+| | Sayı | Sorular |
+|---|---|---|
+| Toplam sözel soru | **${SAY.toplam}** | (r11 sekizlisi + r12–r16 partileri = 8 + 34) |
+| Öğretmen incelemesine hazır (bilinen açık kusur yok) | **${SAY.hazir}** | ${kayitlar.filter(k => k.durum === "hazır").map(k => k.id).join(", ")} |
+| Revizyon adayı (gerekçeli öneri hazır, uygulanmadı) | **${SAY.rev}** | ${kayitlar.filter(k => k.durum === "revizyon adayı").map(k => k.id).join(", ")} |
+| Güncel sürümle birebir aynı sürümde ekip içi kör çözümü olan | ${SAY.korGuncel} | |
+| Güncel sürüm için kör çözümü olmayan (şık/parça çözümden sonra değişti) | ${SAY.korYok} | ${korYokIds.join(", ")} |
+
+"Hazır" yalnızca şunu söyler: bilinen bir kusur bırakmadım, öğretmen okuyabilir. Doğruluk, düzey ya da yayın uygunluğu hakkında karar değildir.
+Revizyon adayı olan 5 soru da öğretmen dosyasında **mevcut hâliyle** yer alır; öneriler öğretmen kararına kadar uygulanmaz.
+Kör çözümü olmayanlar arasında hazır sayılanlar da var: kör çözümün olmaması "kusur" değil, "bağımsız kontrol eksik" demektir; ilgili satırlarda yazıyor.
+
+**Öğretmen-kararı bekleyen etiket:** \`z4-turkce-004\` — **zor adayı, öğretmen ve öğrenci verisi bekliyor.** Veride d=3 durur ama zor olduğu kesin değildir; zorluk iki yarım doğru şıktan gelir ve gerçek zorluk yalnızca öğrenci verisi ve öğretmen görüşüyle anlaşılır. \`z2-turkce-012\` ve \`z4-turkce-001\` kullanıcı kararıyla orta. Diğer 39 soru orta (d=2); hiçbiri zor hedefini doldurmak için yükseltilmedi.
+
+## 2. Envanter (42 soru)
+Dosya bilgisi (güncel metnin bulunduğu dosya) her sorunun ayrıntısındadır (§3). **Tur** = güncel şıkların yazıldığı tur. **Doğrudan tekrar / Biçim ipucu** = doğrudan tekrar sınıfı (elle) ve yüzey ölçümü (otomatik, yalnız biçim). **Kör çözüm** = ekip içi kayıt, öğretmen onayı değil.
+
+| # | ID | Tur | Doğru şık | d / etiket | Doğrudan tekrar | Biçim ipucu | İkinci cevap riski | Kör çözüm (güncel sürüm için) | Durum | Öğretmen kararı |
+|---|---|---|---|---|---|---|---|---|---|---|
+${kayitlar.map(k => `| ${k.sira} | ${k.id} | ${k.tur} | ${k.dogru} | ${hucre(k.etiket)} | ${hucre(k.tekrarTur)} | ${hucre(k.biçim.length ? k.biçim.join("; ") : "yok")} | ${k.ikinciSeviye} | ${hucre(k.kor.durum.startsWith("güncel") ? "VAR (aynı sürüm)" : "YOK (çözümden sonra değişti)")} | ${k.durum}${k.id === "z4-turkce-004" ? " · ZOR ADAYI" : ""} | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |`).join("\n")}
+
+Her satırın ayrıntısı (dosya, doğru şık metni, ikinci cevap açıklaması, kör çözüm kaydı) §3'tedir.
+
+## 3. Soru soru ayrıntı
+${kayitlar.map(k => `### ${k.sira}. ${k.id} · ${k.durum}${k.id === "z4-turkce-004" ? " · ZOR ADAYI (öğretmen ve öğrenci verisi bekliyor)" : ""}
+- **Güncel metin:** \`${k.sonDosya}\` (sınıf dosyası \`${k.sinifDosya}\`; tur dosyası \`${k.partiDosya}\`). Güncel şıkları içeren kör/okuma dosyaları: ${k.guncelOkumaDosyalari.length ? k.guncelOkumaDosyalari.map(f => `\`rapor/${f}\``).join(", ") : "yok (yalnız JSON)"}.
+- **Doğru şık:** ${k.dogru}) ${k.dogruMetin}
+- **Etiket:** ${k.etiket}
+- **Aile / kurgu:** ${k.aile} — ${k.kurgu}
+- **Doğrudan tekrar:** ${k.tekrarTur}. ${k.tekrarNot}${k.ortakNot ? ` (Otomatik: ${k.ortakNot}.)` : ""}
+- **Biçim ipucu:** ${k.biçim.length ? k.biçim.join("; ") : "yok (otomatik yüzey ölçümü)"}
+- **İkinci cevap riski:** ${KISA(k.ikinciMetin, 520)}
+- **Kör çözüm kaydı:** ${k.kor.metin}
+- **Eski dosyalar:** ${k.eskiDosyalar.length ? `⚠ ESKİ ŞIKLARLA gösteren dosya(lar): ${k.eskiDosyalar.map(f => `\`rapor/${f}\``).join(", ")} — bunlardaki şıkları güncel sanmayın.` : "eski şıklarla gösteren dosya yok."}${k.r10Ayni === false ? " r10 sürümünden farklı (r10 paketleri eski)." : k.r10Ayni ? " r10 sürümüyle aynı." : ""}
+- **Öğretmen kararı:** ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar  | etiket kanaati: ☐ kolay ☐ orta ☐ zor  | not: ________
+`).join("\n")}
+
+## 4. Öncelikli inceleme: z3-turkce-015 ve z4-turkce-010
+${["z3-turkce-015", "z4-turkce-010"].map(id => { const q = QS.get(id), k = kayitlar.find(x => x.id === id); const ok = ortakDizi((q.p || "") + " " + q.q, q.o[q.a]); return `### ${id}
+**Parça:** ${q.p}
+
+**Soru:** ${q.q}
+
+**Doğrudan tekrar ölçümü:** doğru şık parçayla en uzun ${ok.n} sözcüklük ortak diziyi paylaşıyor ("${ok.ifade}"); elle sınıf: **${k.tekrarTur}**. ${k.tekrarNot}
+
+**Metinle sözcük köklerinin örtüşmesi (şık şık, %):** ${ortusme(q).map((v, i) => `${H[i]}${i === q.a ? "✔" : ""} ${Math.round(v * 100)}`).join(" · ")} (yüzeysel; yalnız sözcük eşleşmesi).
+
+| Şık | Metin | Ne söylüyor / neden elenir | Cazibe |
+|---|---|---|---|
+${q.o.map((o, i) => `| ${H[i]}${i === q.a ? " ✔" : ""} | ${hucre(o)} | ${hucre(i === q.a ? (k.dogruNeden || q.x) : (id === "z3-turkce-015" ? CEL015 : CEL010)[o] || "")} | ${hucre(i === q.a ? "doğru" : (id === "z3-turkce-015" ? CAZ015 : CAZ010)[o] || "")} |`).join("\n")}
+
+**Değerlendirme:** ${id === "z3-turkce-015" ? DEG015 : DEG010}
+`; }).join("\n")}
+
+## 5. z4-turkce-004 ve z4-turkce-003
+**z4-turkce-004 — zor adayı, öğretmen ve öğrenci verisi bekliyor.** d=3 şu an veride duruyor; zor olduğu kesin değil. Zorluk iki yarım doğru şıktan (yalnız kültür bilgisi; yalnız sözcük dağarcığı) gelir; bu şıklar parçada yazan doğru cümlelerdir, ana düşünce değil yarım düşüncedir. İkinci cevap riski düşük–orta olarak işaretli. Güncel sürümün kör çözümü kayıtlı (r15, ekip içi); öğretmen onayı yok; öğrenci verisi yok. Etiketi ne yükseltin ne indirin, kararı öğretmen verir.
+
+**z4-turkce-003 — zayıflatma/çürütme ayrımı korundu.** Doğru şık: "${QS.get("z4-turkce-003").o[QS.get("z4-turkce-003").a]}". Yanlış şıklardan biri: "${QS.get("z4-turkce-003").o.find(o => /çürütür/.test(o))}". Parça yalnız ilişkinin ters yönde de işleyebileceğini gösterir: bu ilk yorumu **zayıflatır**, **çürütmez** (erken maruz kalmanın etkisi de olabilir). Bu ayrım hiçbir revizyon önerisinde bozulmadı; z4-turkce-003 revizyon adayı değildir.
+
+## 6. İçerik tekrarı: hangi sorular aynı beceriyi ölçüyor?
+Aile = sorunun dayandığı kurgu (elle). **Ekip değerlendirmesi, öğretmen karar verir.** Aşağıdaki tablo ≥2 soruluk aileleri gösterir:
+
+| Aile | Sayı | Sorular |
+|---|---|---|
+${tekrarAile.map(([a, L]) => `| ${a} | ${L.length} | ${L.join(", ")} |`).join("\n")}
+
+### Nedensellik ailesi (5 soru)
+| Soru | Ölçtüğü beceri | Aynı beceri mi? |
+|---|---|---|
+| z2-turkce-004 | Üçüncü etken (özel ders): karşılaştırmada hesaba katılmayan başka etken | **Evet**, z2-turkce-010 ve 017 ile aynı "başka etken" becerisi; kök 'güvenilmezliğin nedeni' |
+| z2-turkce-010 | Aynı dönemde başka bir değişiklik (tek yön, kısmi kapama) savunmayı zayıflatır | **Evet**, aynı beceri; kök 'en çok zayıflatır' |
+| z2-turkce-017 | Ortak neden (sıcak hava hem dondurmayı hem denize girmeyi artırır) çıkarımı zayıflatır | **Evet**; z2-turkce-010 ile kök de aynı ('zayıflatır') |
+| z3-turkce-003 | Birliktelik ≠ neden: araştırmanın göstermediğini ayırt etme | Kısmen: nedensellik ilkesi aynı, ama 'ne söylenebilir' (okuma sınırı), karıştırıcı etken aramak değil |
+| z4-turkce-003 | Ters yön (alerjik ailelerin hayvan beslememesi): zayıflatma/çürütme ayrımı | **Hayır**, ters nedensellik ayrı beceri; korundu |
+Özet: z2-turkce-004, 010, 017 aynı beceriyi (üçüncü/başka etken) ölçüyor; z3-turkce-003 komşu beceri; z4-turkce-003 ayrı. En yakın çift: **z2-turkce-010 ve z2-turkce-017** (kök de aynı).
+
+### Yazarın tutumu / eleştirilen görüş ailesi (z2-turkce-003, z2-turkce-005, z3-turkce-010, z3-turkce-016, z4-turkce-009, z4-turkce-006)
+| Soru | Ölçtüğü beceri | Aynı beceri mi? |
+|---|---|---|
+| z2-turkce-003 | Yazar karşıt görüşü 'yetersiz' bulur (ölçütün sınırı) | **z3-turkce-010 ile aynı** ('eksik/yetersiz buluyor' kalıbı, aynı çeldirici kalıbı) |
+| z3-turkce-010 | Yazar karşıt görüşü 'eksik' bulur (geçmiş örnekler göz ardı) | **z2-turkce-003 ile aynı** |
+| z2-turkce-005 | Parçada karşı çıkılan görüşü seçme | **z3-turkce-016 ile aynı** (karşı çıkılan/eleştirilen ifade parçada adıyla geçer) |
+| z3-turkce-016 | Eleştirilen koruma anlayışını seçme | **z2-turkce-005 ile aynı** |
+| z4-turkce-009 | Benzetmeyi çözüp eleştirilen tutumu bulma | Hayır, benzetme çözme eklenir; ayrı sayılabilir |
+| z4-turkce-006 | Karşı çıkışın gerekçesi | Kısmen: tutum sorusu değil, gerekçe sorusu |
+Özet: bu ailede iki ikiz çift var: (z2-turkce-003, z3-turkce-010) ve (z2-turkce-005, z3-turkce-016).
+
+### Diğer aileler
+- **Tanım uygulama (3):** z2-turkce-016, z3-turkce-006, z3-turkce-011 — üçü de "tanımı bir senaryoya uygula"; kurgu çeşitli ama beceri aynı.
+- **Ana düşünce (4):** z2-turkce-001, z3-turkce-015, z4-turkce-004, z4-turkce-007.
+- **Koşul mantığı (2), iki görüş (2), çıkarılamaz (2), karşılaştırma (2):** yukarıdaki tabloda.
+- z4-turkce-004 (iki koşulun birlikte aranması) iki görüş kurgusuna (z2-turkce-012, z3-turkce-004) yakın akrabadır; aile olarak ayrı sayıldı.
+- z4-turkce-010 (veri yorumu) nedensellik kurgusuna yakın akrabadır; üç yanlış şıkkı neden-sonuç/abartı iddiasıdır.
+
+## 7. Revizyon önerileri (en çok 5; hiçbiri uygulanmadı)
+Toplu yeniden yazım yapılmadı. Öğretmen onaylarsa her biri ayrı ayrı yazılır, yeni anahtarsız çözüm ister.
+${Object.entries(REV).map(([id, r], i) => `### ${i + 1}. ${id}
+- **Sorun:** ${r.sorun}
+- **Öneri:** ${r.oneri}
+- **Risk / sonraki adım:** ${r.risk}
+`).join("\n")}
+Gözlem (öneri yok): **z4-turkce-001** 'çıkarılamaz' tipinde dört yanlış şık parçadan neredeyse aynen alınmıştır (bu tipte doğal); doğru şık parçada olmayan bilgiyi taşıdığı için "parçada geçmeyeni bul" ile eşleştirmeyle de çözülebilir. Öğretmen isterse not düşer; aday sayılmadı.
+
+## 8. Eski dosyalar uyarısı
+${(() => { const esk = kayitlar.filter(k => k.eskiDosyalar.length); const r10 = kayitlar.filter(k => k.r10Ayni === false); return `**r10 sözel paketleri** (\`rapor/r10-sozel-paket-1…5.md\`) ve r11 kör dosyası şıkları güncel sürüm olarak okunmamalıdır.
+- r10 sürümünden farklı olan soru sayısı: **${r10.length}** / 42 (r10 paketleri bunları eski şıklarla gösterir): ${r10.map(k => k.id).join(", ")}.
+- r10 sürümüyle aynı kalan: ${kayitlar.filter(k => k.r10Ayni).map(k => k.id).join(", ") || "yok"}.
+- Eski şıklarla gösteren (tam şık eşleşmesi bulunmayan) dosya bulunan sorular: ${esk.length ? esk.map(k => `${k.id} (${k.eskiDosyalar.join(", ")})`).join("; ") : "yok"}.
+- Çözülen sürüm ile güncel sürüm arasındaki farklar için §2'deki 'Kör çözüm' sütununa bakın.`; })()}
+
+## 9. Nasıl doğrulandı
+\`node r17-envanter.mjs\` (bu dosyayı üretir) ve \`node r17-denetim.mjs\` (42 kimlik, doğru şık/etiket/şıkların güncel veriyle birebir eşitliği, öğretmen dosyasında sızıntı yokluğu, anahtar uyumu, sayımlar). Soru verisi bu çalışmada değişmedi (\`git diff\` cikti/ sıfır).
+`;
+yaz("r17-sozel-42-envanter.md", md);
+
+// ---------- ÖĞRETMEN DOSYASI (anahtarsız)
+const ogr = `# 42 sözel soru — öğretmen incelemesi (anahtarsız)
+
+**Bu dosyada cevap, doğru şık, açıklama, zorluk etiketi ve ekip notu yoktur.** Anahtar ayrı dosyadadır (\`r17-sozel-42-anahtar.md\`); sorulara cevap vermeden önce açmayın.
+Soruların hepsi **güncel sürümdür**; eski r10/r11 dosyalarındaki şıklar bu sürümle aynı olmayabilir.
+
+Her soru için: cevabınızı işaretleyin; eminlik; doğru olabilecek ikinci şık; şıkların uzunluğu/biçimi yüzünden mi seçtiniz; parçayı birebir tekrar eden şık var mı; zorluk kanaatiniz; kararınız.
+
+${kayitlar.map(k => { const q = QS.get(k.id); return `---
+
+### ${k.sira}. ${k.id}
+
+**Parça:** ${q.p}
+
+**Soru:** ${q.q}
+
+${q.o.map((o, i) => `${H[i]}) ${o}  `).join("\n")}
+
+**Cevabınız:** ☐A ☐B ☐C ☐D ☐E   **Eminlik:** ☐düşük ☐orta ☐yüksek
+**Başka doğru olabilecek şık (hangisi, neden):** ________
+**Şıkların biçimi/uzunluğu yüzünden mi seçtiniz:** ☐evet ☐hayır
+**Parçayı birebir tekrar eden şık var mı:** ☐yok ☐var: ________
+**Zorluk kanaatiniz:** ☐kolay ☐orta ☐zor
+**Karar:** ☐olduğu gibi onay ☐küçük düzeltme ☐revize ☐çıkar
+**Not:** ________
+`; }).join("\n")}`;
+yaz("r17-sozel-42-ogretmen-inceleme.md", ogr);
+
+// ---------- AYRI ANAHTAR
+const key = `# 42 sözel soru — anahtar (ayrı dosya)
+
+**Öğretmen anahtarsız dosyayı (\`r17-sozel-42-ogretmen-inceleme.md\`) çözdükten sonra açsın.** Bu dosya cevap ve etiket içerir. Öğretmen onayı değildir.
+
+| # | ID | Doğru şık | Doğru şık metni | d / etiket | Durum |
+|---|---|---|---|---|---|
+${kayitlar.map(k => `| ${k.sira} | ${k.id} | ${k.dogru} | ${hucre(k.dogruMetin)} | ${hucre(k.etiket)} | ${k.durum}${k.id === "z4-turkce-004" ? " · ZOR ADAYI" : ""} |`).join("\n")}
+
+## Doğru şık açıklamaları (güncel veri)
+${kayitlar.map(k => `**${k.sira}. ${k.id} (${k.dogru})** — ${QS.get(k.id).x}\n`).join("\n")}
+`;
+yaz("r17-sozel-42-anahtar.md", key);
+
+fs.writeFileSync(new URL("./cikti/r17-sozel-42-envanter.json", import.meta.url), JSON.stringify({ say: SAY, digerTurkce: digerTr, revizyon: Object.keys(REV), korYok: korYokIds, kayitlar: kayitlar.map(({ romen, ...k }) => k) }, null, 1));
+console.log(`42 soru · hazır ${SAY.hazir} · revizyon adayı ${SAY.rev} · kör çözümü güncel sürümle aynı ${SAY.korGuncel} · kör çözümü olmayan ${SAY.korYok}: ${korYokIds.join(" ")}`);
+console.log("42 dışı Türkçe (dışarıda):", digerTr.join(" "));
+console.log("tekrar aileleri:", tekrarAile.map(([a, L]) => `${a}(${L.length})`).join(" "));
+

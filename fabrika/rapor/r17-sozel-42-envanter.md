@@ -10,12 +10,14 @@
 | Toplam sözel soru | **42** | (r11 sekizlisi + r12–r16 partileri = 8 + 34) |
 | Öğretmen incelemesine hazır (bilinen açık kusur yok) | **37** | z2-turkce-001, z2-turkce-002, z2-turkce-003, z2-turkce-004, z2-turkce-005, z2-turkce-006, z2-turkce-007, z2-turkce-008, z2-turkce-009, z2-turkce-010, z2-turkce-011, z2-turkce-012, z2-turkce-013, z2-turkce-014, z2-turkce-015, z2-turkce-016, z2-turkce-018, z2-turkce-020, z3-turkce-001, z3-turkce-003, z3-turkce-004, z3-turkce-005, z3-turkce-006, z3-turkce-007, z3-turkce-008, z3-turkce-009, z3-turkce-011, z3-turkce-013, z4-turkce-001, z4-turkce-002, z4-turkce-003, z4-turkce-004, z4-turkce-005, z4-turkce-006, z4-turkce-007, z4-turkce-008, z4-turkce-009 |
 | Revizyon adayı (gerekçeli öneri hazır, uygulanmadı) | **5** | z2-turkce-017, z3-turkce-010, z3-turkce-015, z3-turkce-016, z4-turkce-010 |
-| Güncel sürümle birebir aynı sürümde ekip içi kör çözümü olan | 35 | |
-| Güncel sürüm için kör çözümü olmayan (şık/parça çözümden sonra değişti) | 7 | z2-turkce-012, z2-turkce-013, z2-turkce-014, z2-turkce-017, z3-turkce-006, z3-turkce-008, z3-turkce-010 |
+| Güncel sürümle birebir aynı sürümde ekip içi kör çözümü olan | 42 | (5 revizyon adayı dahil; öneriler uygulanırsa o 5 sorunun kaydı geçersiz olur) |
+| Güncel sürüm için kör çözümü olmayan | 0 | — |
 
 "Hazır" yalnızca şunu söyler: bilinen bir kusur bırakmadım, öğretmen okuyabilir. Doğruluk, düzey ya da yayın uygunluğu hakkında karar değildir.
 Revizyon adayı olan 5 soru da öğretmen dosyasında **mevcut hâliyle** yer alır; öneriler öğretmen kararına kadar uygulanmaz.
-Kör çözümü olmayanlar arasında hazır sayılanlar da var: kör çözümün olmaması "kusur" değil, "bağımsız kontrol eksik" demektir; ilgili satırlarda yazıyor.
+Güncel sürümde kör çözümü olmayan soru kalmadı (7 soru r17 sonrası çözüldü). Bu kayıtlar ekip içidir; **bir soru değişirse o sorunun kör çözüm kaydı geçersiz olur** (envanter sürüm özetiyle bunu otomatik denetler).
+
+**Açık sorular (revizyon notu, aday sayısına katılmaz):** `z2-turkce-013` ('kitabın anlam kazanması' metni aşıyor mu) ve `z3-turkce-008` (A ve E aynı gerekçeyle eleniyor mu): §7.
 
 **Öğretmen-kararı bekleyen etiket:** `z4-turkce-004` — **zor adayı, öğretmen ve öğrenci verisi bekliyor.** Veride d=3 durur ama zor olduğu kesin değildir; zorluk iki yarım doğru şıktan gelir ve gerçek zorluk yalnızca öğrenci verisi ve öğretmen görüşüyle anlaşılır. `z2-turkce-012` ve `z4-turkce-001` kullanıcı kararıyla orta. Diğer 39 soru orta (d=2); hiçbiri zor hedefini doldurmak için yükseltilmedi.
 
@@ -35,23 +37,23 @@ Dosya bilgisi (güncel metnin bulunduğu dosya) her sorunun ayrıntısındadır 
 | 9 | z2-turkce-009 | r13 | B | d=2 orta | ÇIKARIM (tekrar yok) | yok | Düşük | VAR (aynı sürüm) | hazır | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
 | 10 | z2-turkce-010 | r13 | D | d=2 orta | UYGULAMA (tekrar yok) | yok | Düşük | VAR (aynı sürüm) | hazır | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
 | 11 | z2-turkce-011 | r13 | D | d=2 orta | YENİDEN İFADE (iki cümle) | yok | Düşük | VAR (aynı sürüm) | hazır | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
-| 12 | z2-turkce-012 | r13 | C | d=2 orta (r10'da kullanıcı kararı; yükseltilmedi) | YENİDEN İFADE (tek adım) | yok | Düşük | YOK (çözümden sonra değişti) | hazır | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
-| 13 | z2-turkce-013 | r11 | C | d=2 orta | KISMEN TEKRAR + yorum | yok | Düşük | YOK (çözümden sonra değişti) | hazır | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
-| 14 | z2-turkce-014 | r13 | C | d=2 orta | YENİDEN İFADE (özet) | yok | Düşük | YOK (çözümden sonra değişti) | hazır | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
+| 12 | z2-turkce-012 | r13 | C | d=2 orta (r10'da kullanıcı kararı; yükseltilmedi) | YENİDEN İFADE (tek adım) | yok | Düşük | VAR (aynı sürüm) | hazır | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
+| 13 | z2-turkce-013 | r11 | C | d=2 orta | KISMEN TEKRAR + yorum | yok | Düşük | VAR (aynı sürüm) | hazır | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
+| 14 | z2-turkce-014 | r13 | C | d=2 orta | YENİDEN İFADE (özet) | yok | Düşük | VAR (aynı sürüm) | hazır | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
 | 15 | z2-turkce-015 | r13 | D | d=2 orta | YENİDEN İFADE (iki koşul) | yok | Düşük | VAR (aynı sürüm) | hazır | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
 | 16 | z2-turkce-016 | r11 | C | d=2 orta | UYGULAMA (tekrar yok) | yok | Düşük | VAR (aynı sürüm) | hazır | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
-| 17 | z2-turkce-017 | r13 | B | d=2 orta | UYGULAMA (tekrar yok) | yok | Düşük | YOK (çözümden sonra değişti) | revizyon adayı | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
+| 17 | z2-turkce-017 | r13 | B | d=2 orta | UYGULAMA (tekrar yok) | yok | Düşük | VAR (aynı sürüm) | revizyon adayı | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
 | 18 | z2-turkce-018 | r13 | D | d=2 orta | ÇIKARIM (tekrar yok) | yok | Düşük | VAR (aynı sürüm) | hazır | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
 | 19 | z2-turkce-020 | r14 | A | d=2 orta | ÇIKARIM (tekrar yok) | yok | Düşük–orta | VAR (aynı sürüm) | hazır | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
 | 20 | z3-turkce-001 | r14 | A | d=2 orta | DOĞRUDAN TEKRAR | yok | Düşük–orta | VAR (aynı sürüm) | hazır | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
 | 21 | z3-turkce-003 | r14 | C | d=2 orta | YENİDEN İFADE (tek adım) | yok | Düşük | VAR (aynı sürüm) | hazır | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
 | 22 | z3-turkce-004 | r14 | A | d=2 orta | YENİDEN İFADE (tek adım) | yok | Düşük | VAR (aynı sürüm) | hazır | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
 | 23 | z3-turkce-005 | r14 | E | d=2 orta | ÇIKARIM (tekrar yok) | yok | Düşük | VAR (aynı sürüm) | hazır | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
-| 24 | z3-turkce-006 | r11 | C | d=2 orta | UYGULAMA (tekrar yok) | yok | Düşük | YOK (çözümden sonra değişti) | hazır | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
+| 24 | z3-turkce-006 | r11 | C | d=2 orta | UYGULAMA (tekrar yok) | yok | Düşük | VAR (aynı sürüm) | hazır | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
 | 25 | z3-turkce-007 | r14 | B | d=2 orta | YENİDEN İFADE (tek adım) | yok | Düşük–orta | VAR (aynı sürüm) | hazır | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
-| 26 | z3-turkce-008 | r11 | D | d=2 orta | ÇIKARIM (tekrar yok) | yok | Düşük–orta | YOK (çözümden sonra değişti) | hazır | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
+| 26 | z3-turkce-008 | r11 | D | d=2 orta | ÇIKARIM (tekrar yok) | yok | Düşük–orta | VAR (aynı sürüm) | hazır | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
 | 27 | z3-turkce-009 | r14 | C | d=2 orta | ÇIKARIM (tekrar yok) | yok | Düşük–orta | VAR (aynı sürüm) | hazır | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
-| 28 | z3-turkce-010 | r14 | E | d=2 orta | YENİDEN İFADE (tek adım) | yok | Düşük | YOK (çözümden sonra değişti) | revizyon adayı | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
+| 28 | z3-turkce-010 | r14 | E | d=2 orta | YENİDEN İFADE (tek adım) | yok | Düşük | VAR (aynı sürüm) | revizyon adayı | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
 | 29 | z3-turkce-011 | r15 | B | d=2 orta | ÇIKARIM (örneğe uygulama) | yok | Düşük | VAR (aynı sürüm) | hazır | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
 | 30 | z3-turkce-013 | r11 | D | d=2 orta | YENİDEN İFADE (iki cümle) | yok | Düşük | VAR (aynı sürüm) | hazır | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
 | 31 | z3-turkce-015 | r15 | A | d=2 orta | YENİDEN İFADE (tek adım) | yok | Düşük | VAR (aynı sürüm) | revizyon adayı | ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar · etiket: ☐ orta ☐ zor ☐ kolay |
@@ -210,7 +212,7 @@ Her satırın ayrıntısı (dosya, doğru şık metni, ikinci cevap açıklamas�
 - **Doğrudan tekrar:** YENİDEN İFADE (tek adım). Doğru şık, ikinci görüşün 'artırsa bile ... uzaklaştıracağı' kısmını soruya dönüştürür; parçadaki sözcükler ('artış', 'araçla gelen') şıkta da geçer. (Otomatik: ortak sözcük dizisi doğru 2 / yanlışlarda en çok 4.)
 - **Biçim ipucu:** yok (otomatik yüzey ölçümü)
 - **İkinci cevap riski:** Düşük. A ve D yakındır, ama iki görüş ikisini de paylaşır (artış olacağı, kazancın etkileneceği); ayrılık yalnız kazancın kayıp karşısında yeterli olup olmadığındadır ve doğru şık bunu açıkça söyler.
-- **Kör çözüm kaydı:** güncel sürüm için kör çözüm YOK; çözümden sonra değişen: şık B, şık C, şık D, şık E; düzeltme kör dosyası gönderildi, sonucu kayıtlı değil
+- **Kör çözüm kaydı:** r17 envanteri sonrası ekip içi kör çözüm (kullanıcı, 1 Aralık 19:00): cevap C, anahtarla uyuştu; çözülen sürüm güncel sürümle birebir aynı (sürüm özeti a819e2e477c27057). Ekip içi kayıttır: öğretmen onayı ya da yayın uygunluğu değildir; soru değişirse bu kayıt geçersiz olur. Önceki sürümden sonra değişen: şık B, şık C, şık D, şık E
 - **Eski dosyalar:** ⚠ ESKİ ŞIKLARLA gösteren dosya(lar): `rapor/r10-sozel-paket-1.md` — bunlardaki şıkları güncel sanmayın. r10 sürümünden farklı (r10 paketleri eski).
 - **Öğretmen kararı:** ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar  | etiket kanaati: ☐ kolay ☐ orta ☐ zor  | not: ________
 
@@ -222,7 +224,8 @@ Her satırın ayrıntısı (dosya, doğru şık metni, ikinci cevap açıklamas�
 - **Doğrudan tekrar:** KISMEN TEKRAR + yorum. Doğru şık 'okurun merakı' ifadesini parçadan alır; ayrıca kapı = kitap, anahtar = merak eşlemesini çözmeyi ister. (Otomatik: ortak sözcük dizisi doğru 2 / yanlışlarda en çok 2.)
 - **Biçim ipucu:** yok (otomatik yüzey ölçümü)
 - **İkinci cevap riski:** Düşük. E, parçanın 'doğru okuru bulana kadar' ifadesini yanlış yöne çeker; B anahtarı 'rehber' sayar, D kapalılığı 'zor anlaşılma' sayar; ama benzetmenin anlamı (kapı = kitap, anahtar = merak) yalnız doğru şıkta karşılanır.
-- **Kör çözüm kaydı:** güncel sürüm için kör çözüm YOK; çözümden sonra değişen: şık B, şık D
+- **Kör çözüm kaydı:** r17 envanteri sonrası ekip içi kör çözüm (kullanıcı, 1 Aralık 19:00): cevap C, anahtarla uyuştu; çözülen sürüm güncel sürümle birebir aynı (sürüm özeti 697242b26e837735). Ekip içi kayıttır: öğretmen onayı ya da yayın uygunluğu değildir; soru değişirse bu kayıt geçersiz olur. Önceki sürümden sonra değişen: şık B, şık D
+- **Açık soru (revizyon notu):** Doğru şıkta 'kitabın anlam kazanması' ifadesi metni aşıyor olabilir: parça kitabın kapalı bir kapı gibi okurunu beklediğini ve anahtarın okurun merakı olduğunu söyler; yani kapı 'açılır / okura ulaşır', 'anlam kazanır' denmez. Anahtar gerekçesi bile 'merak edilip açılmadıkça kapalı kalır' diyor. 'Anlam kazanma' makul bir yorum ama ek bir adımdır. Üstelik çeldiricilerden ikisi de anlama çerçevesindedir ('anlayabilmek için rehberlik', 'zor anlaşılan kitaplar'); doğru şık bu çerçeveyi paylaştığı için 'anlam' sözcüğü seçimi kolaylaştırıp zorlaştırıyor olabilir. Olası düzeltme: doğru şıkkı 'Bir kitabın okura açılması için okurun merakına gereksinim duyması' diye metne sadık yazmak ve 'anlayabilmek' / 'zor anlaşılan' çeldiricilerini bu çerçeveye göre gözden geçirmek. Uygulanmadı; sürüm değişirse kör çözüm kaydı geçersiz olur.
 - **Eski dosyalar:** ⚠ ESKİ ŞIKLARLA gösteren dosya(lar): `rapor/r10-sozel-paket-3.md` — bunlardaki şıkları güncel sanmayın. r10 sürümünden farklı (r10 paketleri eski).
 - **Öğretmen kararı:** ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar  | etiket kanaati: ☐ kolay ☐ orta ☐ zor  | not: ________
 
@@ -234,7 +237,7 @@ Her satırın ayrıntısı (dosya, doğru şık metni, ikinci cevap açıklamas�
 - **Doğrudan tekrar:** YENİDEN İFADE (özet). Başlık parçanın tümünü ('yangın', 'bazı çam', 'katkıda bulunabilir') özetler; sözcükler parçada geçer; eşleştirmeyle de bulunabilir. (Otomatik: ortak sözcük dizisi doğru 2 / yanlışlarda en çok 2; metinle en çok örtüşen şık doğru.)
 - **Biçim ipucu:** yok (otomatik yüzey ölçümü)
 - **İkinci cevap riski:** Düşük. B parçadaki bir ayrıntıdır ve bütünü karşılamaz; A parçanın reddettiği yargıdır; D ve E parçada işlenmez.
-- **Kör çözüm kaydı:** güncel sürüm için kör çözüm YOK; çözümden sonra değişen: parça, şık C; düzeltme kör dosyası gönderildi, sonucu kayıtlı değil
+- **Kör çözüm kaydı:** r17 envanteri sonrası ekip içi kör çözüm (kullanıcı, 1 Aralık 19:00): cevap C, anahtarla uyuştu; çözülen sürüm güncel sürümle birebir aynı (sürüm özeti f4410c2861d7ff32). Ekip içi kayıttır: öğretmen onayı ya da yayın uygunluğu değildir; soru değişirse bu kayıt geçersiz olur. Önceki sürümden sonra değişen: parça, şık C
 - **Eski dosyalar:** ⚠ ESKİ ŞIKLARLA gösteren dosya(lar): `rapor/r10-sozel-paket-3.md` — bunlardaki şıkları güncel sanmayın. r10 sürümünden farklı (r10 paketleri eski).
 - **Öğretmen kararı:** ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar  | etiket kanaati: ☐ kolay ☐ orta ☐ zor  | not: ________
 
@@ -270,7 +273,7 @@ Her satırın ayrıntısı (dosya, doğru şık metni, ikinci cevap açıklamas�
 - **Doğrudan tekrar:** UYGULAMA (tekrar yok). Doğru şık parçadaki cümleyi tekrar etmez; 'ortak neden' kavramını yeni duruma uygular (sıcak hava). (Otomatik: ortak sözcük dizisi doğru 2 / yanlışlarda en çok 2; metinle en çok örtüşen şık doğru.)
 - **Biçim ipucu:** yok (otomatik yüzey ölçümü)
 - **İkinci cevap riski:** Düşük. Dört yanlış şıkkın hiçbiri iki olayı birlikte artıran ortak bir neden ya da boğulma için başka bir açıklama vermez; C ve E çıkarımı pekiştirir, A ve D nötrdür.
-- **Kör çözüm kaydı:** güncel sürüm için kör çözüm YOK; çözümden sonra değişen: şık D; düzeltme kör dosyası gönderildi, sonucu kayıtlı değil
+- **Kör çözüm kaydı:** r17 envanteri sonrası ekip içi kör çözüm (kullanıcı, 1 Aralık 19:00): cevap B, anahtarla uyuştu; çözülen sürüm güncel sürümle birebir aynı (sürüm özeti e9081e3c55c6eb56). Ekip içi kayıttır: öğretmen onayı ya da yayın uygunluğu değildir; soru değişirse bu kayıt geçersiz olur. Önceki sürümden sonra değişen: şık D
 - **Eski dosyalar:** ⚠ ESKİ ŞIKLARLA gösteren dosya(lar): `rapor/r10-sozel-paket-1.md` — bunlardaki şıkları güncel sanmayın. r10 sürümünden farklı (r10 paketleri eski).
 - **Öğretmen kararı:** ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar  | etiket kanaati: ☐ kolay ☐ orta ☐ zor  | not: ________
 
@@ -354,7 +357,7 @@ Her satırın ayrıntısı (dosya, doğru şık metni, ikinci cevap açıklamas�
 - **Doğrudan tekrar:** UYGULAMA (tekrar yok). Doğru şık tanımı yeni bir senaryoya uygular; parçadaki 'yeni gerekçeler' ifadesi tekrar edilmez, 'dedesinin hasta olmaması' somut bir gerekçedir. (Otomatik: ortak sözcük dizisi doğru 1 / yanlışlarda en çok 2.)
 - **Biçim ipucu:** yok (otomatik yüzey ölçümü)
 - **İkinci cevap riski:** Düşük. B, parçanın karşı karşıya koyduğu iki yoldan 'davranışı değiştirme' yoludur; soru ise gerekçe bulma yolunu sorar. E uyumsuzluğun kendisini anlatır, giderilmesini değil; A üçüncü bir yol (dikkat dağıtma) gösterir. Doğru şık ve B aynı cümleyle başlar; ayırt edici olan yalnız çözüm yoludur.
-- **Kör çözüm kaydı:** güncel sürüm için kör çözüm YOK; çözümden sonra değişen: şık A, şık E
+- **Kör çözüm kaydı:** r17 envanteri sonrası ekip içi kör çözüm (kullanıcı, 1 Aralık 19:00): cevap C, anahtarla uyuştu; çözülen sürüm güncel sürümle birebir aynı (sürüm özeti 2e167cbb69736343). Ekip içi kayıttır: öğretmen onayı ya da yayın uygunluğu değildir; soru değişirse bu kayıt geçersiz olur. Önceki sürümden sonra değişen: şık A, şık E
 - **Eski dosyalar:** ⚠ ESKİ ŞIKLARLA gösteren dosya(lar): `rapor/r10-sozel-paket-4.md` — bunlardaki şıkları güncel sanmayın. r10 sürümünden farklı (r10 paketleri eski).
 - **Öğretmen kararı:** ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar  | etiket kanaati: ☐ kolay ☐ orta ☐ zor  | not: ________
 
@@ -378,7 +381,8 @@ Her satırın ayrıntısı (dosya, doğru şık metni, ikinci cevap açıklamas�
 - **Doğrudan tekrar:** ÇIKARIM (tekrar yok). Üç bilgi birleştirilir; doğru şık parçadaki hiçbir cümleyi tekrar etmez (yalnız 'kovuk' ve 'yuva' sözcükleri ortaktır). (Otomatik: ortak sözcük dizisi doğru 2 / yanlışlarda en çok 3.)
 - **Biçim ipucu:** yok (otomatik yüzey ölçümü)
 - **İkinci cevap riski:** Düşük–orta. C ('tamamı'), doğru şıkla aynı kalıbı taşıdığı için dikkatsiz okuyanı çeker; ama yalnız 'çoğu' bilgisiyle desteklenemez. Bu şık bilerek güçlü bırakıldı; öğretmen çok sert bulursa 'tamamı' yerine daha hafif bir genelleme yazılabilir.
-- **Kör çözüm kaydı:** güncel sürüm için kör çözüm YOK; çözümden sonra değişen: şık E
+- **Kör çözüm kaydı:** r17 envanteri sonrası ekip içi kör çözüm (kullanıcı, 1 Aralık 19:00): cevap D, anahtarla uyuştu; çözülen sürüm güncel sürümle birebir aynı (sürüm özeti 9c632892838956a6). Ekip içi kayıttır: öğretmen onayı ya da yayın uygunluğu değildir; soru değişirse bu kayıt geçersiz olur. Önceki sürümden sonra değişen: şık E
+- **Açık soru (revizyon notu):** A ve E aynı gerekçeyle eleniyor: ikisi de 'fidanlar en fazla yirmi yaşında, on yıl sonra en fazla otuz; kovuk için kırk gerekir' çıkarımına dayanıyor. Bu, çeldirici kalitesini düşürüyor olabilir: öğrenci tek bir çıkarımı yaptığında iki şıkkı birden eliyor (bir adımda iki eleme); çıkarımı yapamayan öğrenci için de iki şık aynı hataya çekiyor, yani ayırt edicilik artmıyor. Dört yanlıştan fiilen üç ayrı mantık kalıyor (fidan süresi, kovuklu olmayan türler, 'tamamı'). Olası düzeltme: A ya da E'yi farklı bir öncülün yanlış kullanımıyla değiştirmek; örn. 'eski ağaçların büyük bölümünün kesildiğini yok sayan' bir şık ('kalan eski ağaçlar sayesinde kovukta yuva yapan türlerin sayısının değişmemesi'). Uygulanmadı; sürüm değişirse kör çözüm kaydı geçersiz olur.
 - **Eski dosyalar:** ⚠ ESKİ ŞIKLARLA gösteren dosya(lar): `rapor/r10-sozel-paket-4.md` — bunlardaki şıkları güncel sanmayın. r10 sürümünden farklı (r10 paketleri eski).
 - **Öğretmen kararı:** ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar  | etiket kanaati: ☐ kolay ☐ orta ☐ zor  | not: ________
 
@@ -402,7 +406,7 @@ Her satırın ayrıntısı (dosya, doğru şık metni, ikinci cevap açıklamas�
 - **Doğrudan tekrar:** YENİDEN İFADE (tek adım). Doğru şık, parçadaki 'geçmişte ... bitirmediğini göz ardı ediyor' ifadesini 'eksik bulma' düzeyinde özetler; parça yalnız örneklerin göz ardı edildiğini söyler, 'dayanaksız' demez. (Otomatik: ortak sözcük dizisi doğru 2 / yanlışlarda en çok 3.)
 - **Biçim ipucu:** yok (otomatik yüzey ölçümü)
 - **İkinci cevap riski:** Düşük. Dört yanlıştan biri yazarın görüşünün tersidir, biri örneklerin tersini söyler; ikisi parçada hiç geçmeyen bir iddiadır.
-- **Kör çözüm kaydı:** güncel sürüm için kör çözüm YOK; çözümden sonra değişen: şık E
+- **Kör çözüm kaydı:** r17 envanteri sonrası ekip içi kör çözüm (kullanıcı, 1 Aralık 19:00): cevap E, anahtarla uyuştu; çözülen sürüm güncel sürümle birebir aynı (sürüm özeti 21cdcb277326a87f). Ekip içi kayıttır: öğretmen onayı ya da yayın uygunluğu değildir; soru değişirse bu kayıt geçersiz olur. Önceki sürümden sonra değişen: şık E
 - **Eski dosyalar:** ⚠ ESKİ ŞIKLARLA gösteren dosya(lar): `rapor/r10-sozel-paket-4.md` — bunlardaki şıkları güncel sanmayın. r10 sürümünden farklı (r10 paketleri eski).
 - **Öğretmen kararı:** ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar  | etiket kanaati: ☐ kolay ☐ orta ☐ zor  | not: ________
 
@@ -664,7 +668,7 @@ Aile = sorunun dayandığı kurgu (elle). **Ekip değerlendirmesi, öğretmen ka
 - z4-turkce-010 (veri yorumu) nedensellik kurgusuna yakın akrabadır; üç yanlış şıkkı neden-sonuç/abartı iddiasıdır.
 
 ## 7. Revizyon önerileri (en çok 5; hiçbiri uygulanmadı)
-Toplu yeniden yazım yapılmadı. Öğretmen onaylarsa her biri ayrı ayrı yazılır, yeni anahtarsız çözüm ister.
+Toplu yeniden yazım yapılmadı. Her önerinin mevcut ve önerilen sürümü **yan yana**, ayrı anahtar ve ayrı kör dosyayla birlikte hazırlandı: `r17-oneri-yan-yana.md` (gerekçeli), `r17-oneri-kor-inceleme.md` (yalnız önerilen sürümler, anahtarsız), `r17-oneri-kor-anahtar.md` (ayrı anahtar). Kanonik soru dosyaları değişmedi; öneriler yalnızca bu dosyalarda durur. Öğretmen onaylarsa uygulanır ve yeni anahtarsız çözüm ister (eski kör çözüm kayıtları yeni sürüm için geçersiz olur).
 ### 1. z3-turkce-015
 - **Sorun:** Doğrudan tekrar + zayıf çeldirici. Doğru şık parçanın son cümlesinin ('okumanın azalması değil, biçim değiştirmesi') kısa yeniden ifadesi; ana düşünce sözcük eşleştirmesiyle bulunabilir. Çeldiricilerden yalnız biri (okuma süresi kısalıyor) makul: parçanın karşı çıktığı görüş. Ekrandaki yazıların kitaptan yararlı olduğu ve ekrandaki yazıların bırakılması gerektiği şıkları parçada hiç geçmez, cazip değil.
 - **Öneri:** Doğru şıkkı daha az kopyalı yazın (ör. 'Okuma gençler arasında sürmekte, değişen şey okunan ortamdır.'). İki zayıf çeldiriciden birini parçada doğru olan ama ana düşünce olmayan bir ayrıntıyla değiştirin (ör. 'Gençler okumalarının büyük bölümünü ekrandaki yazılardan yapmaktadır.'), diğerini parçada geçmeyen bir neden iddiasıyla ('Okumanın azalması ekrandaki yazıların artmasından kaynaklanmaktadır.').
@@ -689,6 +693,10 @@ Toplu yeniden yazım yapılmadı. Öğretmen onaylarsa her biri ayrı ayrı yaz�
 - **Sorun:** İçerik tekrarı. z2-turkce-005 ile aynı beceri: parçanın 'Oysa/…' cümlesinde adı geçen eleştirilen görüşü seçmek; doğru şık parçadaki ifadenin yeniden ifadesi. z4-turkce-009 ('eleştirilen yazar tutumu') benzetme çözmeyi de gerektirdiği için ayrı sayılabilir.
 - **Öneri:** z2-turkce-005'i tutun; z3-turkce-016'yı farklı beceriye çevirin: 'Bu parçanın sonuna aşağıdakilerden hangisi getirilebilir?' (paragraf tamamlama; ailede yalnız z2-turkce-011 var) ya da 'kabuğu koruyup canlıyı yitirir' ifadesinin anlamı (benzetme çözme).
 - **Risk / sonraki adım:** Paragraf tamamlama kökünde ikinci cevap riski şıklara bağlıdır; yeni şıklar ve yeni kör çözüm gerekir.
+
+### Revizyon notu: açık sorular (aday değil)
+- **z2-turkce-013:** Doğru şıkta 'kitabın anlam kazanması' ifadesi metni aşıyor olabilir: parça kitabın kapalı bir kapı gibi okurunu beklediğini ve anahtarın okurun merakı olduğunu söyler; yani kapı 'açılır / okura ulaşır', 'anlam kazanır' denmez. Anahtar gerekçesi bile 'merak edilip açılmadıkça kapalı kalır' diyor. 'Anlam kazanma' makul bir yorum ama ek bir adımdır. Üstelik çeldiricilerden ikisi de anlama çerçevesindedir ('anlayabilmek için rehberlik', 'zor anlaşılan kitaplar'); doğru şık bu çerçeveyi paylaştığı için 'anlam' sözcüğü seçimi kolaylaştırıp zorlaştırıyor olabilir. Olası düzeltme: doğru şıkkı 'Bir kitabın okura açılması için okurun merakına gereksinim duyması' diye metne sadık yazmak ve 'anlayabilmek' / 'zor anlaşılan' çeldiricilerini bu çerçeveye göre gözden geçirmek. Uygulanmadı; sürüm değişirse kör çözüm kaydı geçersiz olur.
+- **z3-turkce-008:** A ve E aynı gerekçeyle eleniyor: ikisi de 'fidanlar en fazla yirmi yaşında, on yıl sonra en fazla otuz; kovuk için kırk gerekir' çıkarımına dayanıyor. Bu, çeldirici kalitesini düşürüyor olabilir: öğrenci tek bir çıkarımı yaptığında iki şıkkı birden eliyor (bir adımda iki eleme); çıkarımı yapamayan öğrenci için de iki şık aynı hataya çekiyor, yani ayırt edicilik artmıyor. Dört yanlıştan fiilen üç ayrı mantık kalıyor (fidan süresi, kovuklu olmayan türler, 'tamamı'). Olası düzeltme: A ya da E'yi farklı bir öncülün yanlış kullanımıyla değiştirmek; örn. 'eski ağaçların büyük bölümünün kesildiğini yok sayan' bir şık ('kalan eski ağaçlar sayesinde kovukta yuva yapan türlerin sayısının değişmemesi'). Uygulanmadı; sürüm değişirse kör çözüm kaydı geçersiz olur.
 
 Gözlem (öneri yok): **z4-turkce-001** 'çıkarılamaz' tipinde dört yanlış şık parçadan neredeyse aynen alınmıştır (bu tipte doğal); doğru şık parçada olmayan bilgiyi taşıdığı için "parçada geçmeyeni bul" ile eşleştirmeyle de çözülebilir. Öğretmen isterse not düşer; aday sayılmadı.
 

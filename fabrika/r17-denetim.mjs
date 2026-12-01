@@ -95,6 +95,30 @@ if (mdKey.includes("**Parça:**")) H1("anahtar soru metni içermemeli (yalnız a
 // soru verisi değişmedi mi (HEAD'e göre)
 try { const d = execFileSync("git", ["-C", "..", "status", "--porcelain", "--", "fabrika/cikti"], { encoding: "utf8" }).split("\n").filter(Boolean).filter(l => !/r17-sozel-42-envanter\.json/.test(l)); if (d.length) H1("cikti/ altında beklenmeyen değişiklik: " + d.join(" ; ")); } catch (e) { uyarilar.push("git durumu okunamadı: " + e.message); }
 
+
+// r17 sonrası ek kör çözüm kayıtları (1 Aralık 19:00): ekip içi, sürüme bağlı
+const EK = { "z2-turkce-012": "C", "z2-turkce-013": "C", "z2-turkce-014": "C", "z2-turkce-017": "B", "z3-turkce-006": "C", "z3-turkce-008": "D", "z3-turkce-010": "E" };
+for (const [id, c] of Object.entries(EK)) {
+  const k = env.kayitlar.find(x => x.id === id), q = Q.get(id);
+  if (!k) { H1("ek kayıt: envanterde yok " + id); continue; }
+  if (H[q.a] !== c) H1(`${id}: kullanıcı cevabı ${c} güncel anahtarla uyuşmuyor`);
+  if (!k.kor.ekKayit) H1(`${id}: ek kör çözüm kaydı işlenmemiş`);
+  if (!k.kor.durum.startsWith("güncel")) H1(`${id}: ek kayıt güncel sürümle eşleşmiyor`);
+  if (!/ekip içi/.test(k.kor.metin) || !/öğretmen onayı ya da yayın uygunluğu değildir/.test(k.kor.metin)) H1(`${id}: ek kayıt 'ekip içi / öğretmen onayı değildir' ifadesini taşımıyor`);
+  if (!new RegExp(`cevap ${c}`).test(k.kor.metin)) H1(`${id}: kayıt metninde cevap ${c} yok`);
+  if (k.kor.surumHash !== k.kor.kayitHash) H1(`${id}: sürüm özeti kayıtlı özetle aynı değil`);
+}
+if (env.korYok.length) H1("korYok boş olmalı: " + env.korYok.join(","));
+if (env.say.korGuncel !== 42 || env.say.korYok !== 0) H1(`say: korGuncel ${env.say.korGuncel}, korYok ${env.say.korYok}`);
+for (const id of ["z2-turkce-013", "z3-turkce-008"]) {
+  const k = env.kayitlar.find(x => x.id === id);
+  if (!k.acik) H1(id + ": açık soru notu yok");
+  if (k.rev) H1(id + ": açık soru notu aday sayısına karıştı");
+  if (!new RegExp("\\*\\*" + id + ":\\*\\*").test(mdEnv)) H1(id + ": envanter §7 notu yok");
+}
+if (!/anlam kazanması/.test(mdEnv) || !/A ve E aynı gerekçeyle eleniyor/.test(mdEnv)) H1("iki açık soru metni envanterde yok");
+if (!/kör çözüm kaydı geçersiz olur/.test(mdEnv)) H1("geçersiz olma uyarısı envanterde yok");
+// mutasyon güvenliği: yanlış özet kaydı geçersiz sayılmalı
 console.log(`r17 denetimi: ${ids.length} soru · hazır ${hz} · revizyon adayı ${rv.length} (${rv.map(k => k.id).join(", ")}) · öğretmen bloğu ${parcalar.length} · anahtar ${keyRows.length} · HATA ${hatalar.length}`);
 for (const h of hatalar) console.log("HATA:", h);
 for (const u of uyarilar) console.log("UYARI:", u);

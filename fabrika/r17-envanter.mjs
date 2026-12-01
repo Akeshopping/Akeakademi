@@ -4,6 +4,7 @@
 // SORU METİNLERİ DEĞİŞTİRİLMEZ: veri yalnız cikti/r16-tum-sorular.json'dan okunur. Revizyon önerileri uygulanmaz, yalnız yazılır.
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
+import crypto from "node:crypto";
 import * as Y from "./yazim/r12-sozel-sik.mjs";
 import * as R11 from "./yazim/r11-sozel-sik.mjs";
 import { olc, ortusme, ortakDizi } from "./rapor/r11-sik-olcum.mjs";
@@ -105,6 +106,20 @@ const gitDosya = (commit, dosya) => { try { return JSON.parse(execFileSync("git"
 const surumler = new Map();
 const anahtar = q => JSON.stringify({ p: q.p, q: q.q, o: q.o, a: q.a });
 const sur = (commit, dosya) => { const k = commit + dosya; if (!surumler.has(k)) surumler.set(k, gitDosya(commit, dosya)); return surumler.get(k); };
+const ozet = q => crypto.createHash("sha1").update(anahtar(q)).digest("hex").slice(0, 16);
+// r17 envanterinden sonra yapılan ek kör çözüm (kullanıcı, 1 Aralık 19:00): cevap + o anki sürümün özeti (parça+kök+şıklar+anahtar).
+// Soru değişirse özet tutmaz ve kayıt GEÇERSİZ sayılır (envanter bunu otomatik yazar).
+const KOR_EK = {
+  "z2-turkce-012": { cevap: "C", ozet: "a819e2e477c27057" }, "z2-turkce-013": { cevap: "C", ozet: "697242b26e837735" },
+  "z2-turkce-014": { cevap: "C", ozet: "f4410c2861d7ff32" }, "z2-turkce-017": { cevap: "B", ozet: "e9081e3c55c6eb56" },
+  "z3-turkce-006": { cevap: "C", ozet: "2e167cbb69736343" }, "z3-turkce-008": { cevap: "D", ozet: "9c632892838956a6" },
+  "z3-turkce-010": { cevap: "E", ozet: "21cdcb277326a87f" },
+};
+// Revizyon notuna eklenen açık sorular (aday sayısına katılmaz; öğretmen karar verir)
+const ACIK = {
+  "z2-turkce-013": "Doğru şıkta 'kitabın anlam kazanması' ifadesi metni aşıyor olabilir: parça kitabın kapalı bir kapı gibi okurunu beklediğini ve anahtarın okurun merakı olduğunu söyler; yani kapı 'açılır / okura ulaşır', 'anlam kazanır' denmez. Anahtar gerekçesi bile 'merak edilip açılmadıkça kapalı kalır' diyor. 'Anlam kazanma' makul bir yorum ama ek bir adımdır. Üstelik çeldiricilerden ikisi de anlama çerçevesindedir ('anlayabilmek için rehberlik', 'zor anlaşılan kitaplar'); doğru şık bu çerçeveyi paylaştığı için 'anlam' sözcüğü seçimi kolaylaştırıp zorlaştırıyor olabilir. Olası düzeltme: doğru şıkkı 'Bir kitabın okura açılması için okurun merakına gereksinim duyması' diye metne sadık yazmak ve 'anlayabilmek' / 'zor anlaşılan' çeldiricilerini bu çerçeveye göre gözden geçirmek. Uygulanmadı; sürüm değişirse kör çözüm kaydı geçersiz olur.",
+  "z3-turkce-008": "A ve E aynı gerekçeyle eleniyor: ikisi de 'fidanlar en fazla yirmi yaşında, on yıl sonra en fazla otuz; kovuk için kırk gerekir' çıkarımına dayanıyor. Bu, çeldirici kalitesini düşürüyor olabilir: öğrenci tek bir çıkarımı yaptığında iki şıkkı birden eliyor (bir adımda iki eleme); çıkarımı yapamayan öğrenci için de iki şık aynı hataya çekiyor, yani ayırt edicilik artmıyor. Dört yanlıştan fiilen üç ayrı mantık kalıyor (fidan süresi, kovuklu olmayan türler, 'tamamı'). Olası düzeltme: A ya da E'yi farklı bir öncülün yanlış kullanımıyla değiştirmek; örn. 'eski ağaçların büyük bölümünün kesildiğini yok sayan' bir şık ('kalan eski ağaçlar sayesinde kovukta yuva yapan türlerin sayısının değişmemesi'). Uygulanmadı; sürüm değişirse kör çözüm kaydı geçersiz olur.",
+};
 const KOR = {
   r11: { ne: "r11 kör çözüm, 8 sorunun 8'i anahtarla uyuştu (ikinci doğru şık yok)", kim: "ekip içi kör çözüm" },
   r12: { ne: "r12 parti 1 kör çözüm 8/8 uyuştu (ikinci doğru şık yok)", kim: "kullanıcının anahtarsız çözümü" },
@@ -162,7 +177,13 @@ for (const id of idler) {
   const kor = ayni === null ? { durum: "bilinmiyor", metin: "çözülen sürüm git geçmişinde bulunamadı" }
     : ayni ? { durum: "güncel sürümle birebir aynı sürümde çözüldü", metin: `${KOR[t.ad].ne}; çözülen sürüm güncel sürümle birebir aynı (${KOR[t.ad].kim}; öğretmen onayı değildir)` }
       : { durum: "çözümden sonra değişti", metin: `güncel sürüm için kör çözüm YOK; çözümden sonra değişen: ${degisen.join(", ")}` };
-  if (id === "z2-turkce-012" || id === "z2-turkce-014" || id === "z2-turkce-017") kor.metin += "; düzeltme kör dosyası gönderildi, sonucu kayıtlı değil";
+  const ek = KOR_EK[id], suAn = ozet(q);
+  if (ek) {
+    if (ek.cevap !== H[a]) throw new Error(id + ": kayıtlı cevap güncel anahtarla uyuşmuyor");
+    if (ek.ozet === suAn) { kor.durum = "güncel sürümle birebir aynı sürümde çözüldü"; kor.metin = `r17 envanteri sonrası ekip içi kör çözüm (kullanıcı, 1 Aralık 19:00): cevap ${ek.cevap}, anahtarla uyuştu; çözülen sürüm güncel sürümle birebir aynı (sürüm özeti ${suAn}). Ekip içi kayıttır: öğretmen onayı ya da yayın uygunluğu değildir; soru değişirse bu kayıt geçersiz olur${degisen.length ? `. Önceki sürümden sonra değişen: ${degisen.join(", ")}` : ""}`; kor.ekKayit = true; }
+    else { kor.durum = "kayıt geçersiz (soru sonradan değişti)"; kor.metin = "r17 sonrası kör çözüm kaydı var ama soru o günden sonra değişti: kayıt bu sürüm için geçersiz"; }
+  }
+  kor.surumHash = suAn; if (ek) kor.kayitHash = ek.ozet;
   // r10 paketi
   const r10 = oku("r10-tum-sorular").find(x => x.id === id), r10Ayni = r10 ? anahtar(r10) === anahtar(q) : null;
   const ds = dosyaDurumu(q);
@@ -172,7 +193,7 @@ for (const id of idler) {
     : id === "z2-turkce-012" || id === "z4-turkce-001" ? "d=2 orta (r10'da kullanıcı kararı; yükseltilmedi)" : `d=${q.d} ${q.d === 2 ? "orta" : q.d === 3 ? "zor adayı" : "?"}`;
   kayitlar.push({ id, sira: 0, tur: t.ad, partiDosya: `cikti/${t.parti}.json`, sonDosya: "cikti/r16-tum-sorular.json", sinifDosya: `cikti/${sinif}`, guncelOkumaDosyalari: ds.guncel, eskiDosyalar: ds.eski, r10Ayni,
     dogru: H[a], dogruMetin: q.o[a], dogruNeden: bil.dogruNeden ? R11.harfle(bil.dogruNeden, a) : null, d: q.d, etiket: etiketMetin, aile: TIPALL[id].aile, kurgu: TIPALL[id].kurgu,
-    tekrarTur: tekrar.tur, tekrarNot: R11.harfle(tekrar.not, a), ortakNot, biçim, ikinciSeviye: m[1], ikinciMetin: ikinci, kor, durum: rev, rev: REV[id] || null, romen });
+    tekrarTur: tekrar.tur, tekrarNot: R11.harfle(tekrar.not, a), ortakNot, biçim, ikinciSeviye: m[1], ikinciMetin: ikinci, kor, durum: rev, rev: REV[id] || null, acik: ACIK[id] || null, romen });
 }
 kayitlar.forEach((k, i) => (k.sira = i + 1));
 const sayi = f => kayitlar.filter(f).length;
@@ -196,12 +217,12 @@ let md = `# r17 · 42 sözel sorunun güncel sürümleri — inceleme envanteri 
 | Toplam sözel soru | **${SAY.toplam}** | (r11 sekizlisi + r12–r16 partileri = 8 + 34) |
 | Öğretmen incelemesine hazır (bilinen açık kusur yok) | **${SAY.hazir}** | ${kayitlar.filter(k => k.durum === "hazır").map(k => k.id).join(", ")} |
 | Revizyon adayı (gerekçeli öneri hazır, uygulanmadı) | **${SAY.rev}** | ${kayitlar.filter(k => k.durum === "revizyon adayı").map(k => k.id).join(", ")} |
-| Güncel sürümle birebir aynı sürümde ekip içi kör çözümü olan | ${SAY.korGuncel} | |
-| Güncel sürüm için kör çözümü olmayan (şık/parça çözümden sonra değişti) | ${SAY.korYok} | ${korYokIds.join(", ")} |
+| Güncel sürümle birebir aynı sürümde ekip içi kör çözümü olan | ${SAY.korGuncel} | (5 revizyon adayı dahil; öneriler uygulanırsa o 5 sorunun kaydı geçersiz olur) |
+| Güncel sürüm için kör çözümü olmayan | ${SAY.korYok} | ${korYokIds.join(", ") || "—"} |
 
 "Hazır" yalnızca şunu söyler: bilinen bir kusur bırakmadım, öğretmen okuyabilir. Doğruluk, düzey ya da yayın uygunluğu hakkında karar değildir.
 Revizyon adayı olan 5 soru da öğretmen dosyasında **mevcut hâliyle** yer alır; öneriler öğretmen kararına kadar uygulanmaz.
-Kör çözümü olmayanlar arasında hazır sayılanlar da var: kör çözümün olmaması "kusur" değil, "bağımsız kontrol eksik" demektir; ilgili satırlarda yazıyor.
+${korYokIds.length ? `Kör çözümü olmayanlar arasında hazır sayılanlar da var: kör çözümün olmaması "kusur" değil, "bağımsız kontrol eksik" demektir; ilgili satırlarda yazıyor.` : "Güncel sürümde kör çözümü olmayan soru kalmadı (7 soru r17 sonrası çözüldü). Bu kayıtlar ekip içidir; **bir soru değişirse o sorunun kör çözüm kaydı geçersiz olur** (envanter sürüm özetiyle bunu otomatik denetler)."}\n\n**Açık sorular (revizyon notu, aday sayısına katılmaz):** \`z2-turkce-013\` ('kitabın anlam kazanması' metni aşıyor mu) ve \`z3-turkce-008\` (A ve E aynı gerekçeyle eleniyor mu): §7.
 
 **Öğretmen-kararı bekleyen etiket:** \`z4-turkce-004\` — **zor adayı, öğretmen ve öğrenci verisi bekliyor.** Veride d=3 durur ama zor olduğu kesin değildir; zorluk iki yarım doğru şıktan gelir ve gerçek zorluk yalnızca öğrenci verisi ve öğretmen görüşüyle anlaşılır. \`z2-turkce-012\` ve \`z4-turkce-001\` kullanıcı kararıyla orta. Diğer 39 soru orta (d=2); hiçbiri zor hedefini doldurmak için yükseltilmedi.
 
@@ -224,7 +245,7 @@ ${kayitlar.map(k => `### ${k.sira}. ${k.id} · ${k.durum}${k.id === "z4-turkce-0
 - **Biçim ipucu:** ${k.biçim.length ? k.biçim.join("; ") : "yok (otomatik yüzey ölçümü)"}
 - **İkinci cevap riski:** ${KISA(k.ikinciMetin, 520)}
 - **Kör çözüm kaydı:** ${k.kor.metin}
-- **Eski dosyalar:** ${k.eskiDosyalar.length ? `⚠ ESKİ ŞIKLARLA gösteren dosya(lar): ${k.eskiDosyalar.map(f => `\`rapor/${f}\``).join(", ")} — bunlardaki şıkları güncel sanmayın.` : "eski şıklarla gösteren dosya yok."}${k.r10Ayni === false ? " r10 sürümünden farklı (r10 paketleri eski)." : k.r10Ayni ? " r10 sürümüyle aynı." : ""}
+${k.acik ? `- **Açık soru (revizyon notu):** ${k.acik}\n` : ""}- **Eski dosyalar:** ${k.eskiDosyalar.length ? `⚠ ESKİ ŞIKLARLA gösteren dosya(lar): ${k.eskiDosyalar.map(f => `\`rapor/${f}\``).join(", ")} — bunlardaki şıkları güncel sanmayın.` : "eski şıklarla gösteren dosya yok."}${k.r10Ayni === false ? " r10 sürümünden farklı (r10 paketleri eski)." : k.r10Ayni ? " r10 sürümüyle aynı." : ""}
 - **Öğretmen kararı:** ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar  | etiket kanaati: ☐ kolay ☐ orta ☐ zor  | not: ________
 `).join("\n")}
 
@@ -286,12 +307,15 @@ ${tekrarAile.map(([a, L]) => `| ${a} | ${L.length} | ${L.join(", ")} |`).join("\
 - z4-turkce-010 (veri yorumu) nedensellik kurgusuna yakın akrabadır; üç yanlış şıkkı neden-sonuç/abartı iddiasıdır.
 
 ## 7. Revizyon önerileri (en çok 5; hiçbiri uygulanmadı)
-Toplu yeniden yazım yapılmadı. Öğretmen onaylarsa her biri ayrı ayrı yazılır, yeni anahtarsız çözüm ister.
+Toplu yeniden yazım yapılmadı. Her önerinin mevcut ve önerilen sürümü **yan yana**, ayrı anahtar ve ayrı kör dosyayla birlikte hazırlandı: \`r17-oneri-yan-yana.md\` (gerekçeli), \`r17-oneri-kor-inceleme.md\` (yalnız önerilen sürümler, anahtarsız), \`r17-oneri-kor-anahtar.md\` (ayrı anahtar). Kanonik soru dosyaları değişmedi; öneriler yalnızca bu dosyalarda durur. Öğretmen onaylarsa uygulanır ve yeni anahtarsız çözüm ister (eski kör çözüm kayıtları yeni sürüm için geçersiz olur).
 ${Object.entries(REV).map(([id, r], i) => `### ${i + 1}. ${id}
 - **Sorun:** ${r.sorun}
 - **Öneri:** ${r.oneri}
 - **Risk / sonraki adım:** ${r.risk}
 `).join("\n")}
+### Revizyon notu: açık sorular (aday değil)
+${Object.entries(ACIK).map(([id, n]) => `- **${id}:** ${n}`).join("\n")}
+
 Gözlem (öneri yok): **z4-turkce-001** 'çıkarılamaz' tipinde dört yanlış şık parçadan neredeyse aynen alınmıştır (bu tipte doğal); doğru şık parçada olmayan bilgiyi taşıdığı için "parçada geçmeyeni bul" ile eşleştirmeyle de çözülebilir. Öğretmen isterse not düşer; aday sayılmadı.
 
 ## 8. Eski dosyalar uyarısı

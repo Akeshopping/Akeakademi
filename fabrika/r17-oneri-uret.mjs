@@ -1,0 +1,89 @@
+// r17: 5 revizyon adayı için mevcut ↔ önerilen sürüm. Üç dosya üretir (kanonik cikti/ dosyalarına YAZMAZ):
+//   rapor/r17-oneri-yan-yana.md      (gerekçeli; cevaplar içerir)
+//   rapor/r17-oneri-kor-inceleme.md  (yalnız önerilen sürümler; anahtarsız, gerekçesiz)
+//   rapor/r17-oneri-kor-anahtar.md   (ayrı anahtar + şık gerekçeleri)
+import fs from "node:fs";
+import { ONERI, KOR_SIRA } from "./yazim/r17-oneriler.mjs";
+import { olc } from "./rapor/r11-sik-olcum.mjs";
+const H = "ABCDE";
+const oku = n => JSON.parse(fs.readFileSync(new URL(`./cikti/${n}.json`, import.meta.url), "utf8"));
+const yaz = (n, s) => fs.writeFileSync(new URL(`./rapor/${n}`, import.meta.url), s);
+const tum = new Map(oku("r16-tum-sorular").map(q => [q.id, q]));
+const env = oku("r17-sozel-42-envanter"), K = new Map(env.kayitlar.map(k => [k.id, k]));
+const AILE = {
+  "z3-turkce-015": "Ana düşünce ailesi (4 soru) aynı kalır; bu soru 'son cümleyi bul'dan 'ana düşünce ↔ ayrıntı ↔ karşı görüş' ayrımına döner.",
+  "z4-turkce-010": "Veri yorumu ailesinde kalır; nedensellik ailesine (5) eklenmez, çünkü nedensellik şıkkı kondurulmadı.",
+  "z2-turkce-017": "Nedensellik ailesi 5 soru olarak kalır (çıkmaz); ama z2-turkce-010 ve z2-turkce-004 ile aynı 'üçüncü etken' becerisinden ayrılır. Öğretmen aileyi küçültmek isterse bu soru yerine başka bir soruyu da değiştirebilir.",
+  "z3-turkce-010": "Yazarın tutumu ailesi 4 → 3 olur (z2-turkce-003 ile aynı kalıptan ayrılır); 'argüman yöntemi' becerisi bu aileye yeni bir ayrıntı katar.",
+  "z3-turkce-016": "Yazarın tutumu ailesi 3 → 2 olur; paragraf tamamlama ailesi 1 → 2 olur (z2-turkce-011 ile).",
+};
+const oz = (q) => { const r = olc(q); const d = r.biçim.length ? r.biçim.join("; ") : "yok"; return { satir: `uzunluklar ${r.uzunluklar.join("/")} · doğru ${r.dogruHarf} · doğru/ortalama ${r.oran} · tek başına en uzun ${r.tekUzun ? "EVET" : "hayır"} · biçim ipucu: ${d} · metinle sözcük örtüşmesi (A–E) ${r.ortusme.join("/")} (en yüksek şık doğru mu: ${r.ortEnYuksek ? "EVET" : "hayır"})`, r }; };
+const kayit = [];
+for (const O of ONERI) {
+  const c = tum.get(O.id); if (!c) throw new Error("yok: " + O.id);
+  if (O.parcaAyni && O.p) throw new Error("parça aynı denmiş ama p verilmiş");
+  const n = { ...c, q: O.q, o: O.o, a: O.a, p: c.p };
+  kayit.push({ O, c, n, kayitEnv: K.get(O.id) });
+}
+// 1) yan yana
+const y = [];
+y.push("# r17 · beş revizyon adayı: mevcut ve önerilen sürüm yan yana\n");
+y.push("> **Bu dosya cevap içerir (✔ işaretleri); kör çözüm için AÇMAYIN.** Kör çözümcü için ayrı dosya: `r17-oneri-kor-inceleme.md` (yalnız önerilen sürümler, cevapsız). Anahtar ve şık gerekçeleri: `r17-oneri-kor-anahtar.md`.\n");
+y.push("**Durum:** öneridir. Kanonik soru dosyaları (`cikti/r16-*.json`), D1, yayın ve `main` DEĞİŞMEDİ; önerilen sürümler yalnız bu üç dosyada durur. Mevcut sorular topluca yeniden yazılmadı: yalnız envanterde ayrılan 5 aday.\n");
+y.push("**Dürüst sınırlar:**");
+y.push("- Önerilen sürümlerin hiçbiri **kör çözülmedi**. Mevcut sürümleri çözen ekip, önerilenlerde bağımsız çözücü sayılmaz (parçaları ve çoğu şıkkı gördü). Uygulanırsa yeni anahtarsız çözüm gerekir ve **mevcut sürümler için kayıtlı ekip içi kör çözüm kayıtları o sorular için geçersiz olur.**");
+y.push("- Yüzey ölçümü (uzunluk, biçim, sözcük örtüşmesi) otomatiktir; anlam ipucunu ölçmez. Öneriyi yazan ve ölçen aynı modeldir. **Uzunluk eşitliği kalite kanıtı değildir:** bu önerilerde asıl hedef, her sorunun hangi okuma becerisini daha iyi ölçtüğü ve ikinci cevap riskidir.");
+y.push("- 'd' etiketi hiçbirinde değişmedi (hepsi orta/2). Etiket yükseltilmedi; yeni sürümlerin zorluğu için kör çözüm ve öğrenci verisi gerekir.");
+y.push("- Hepsi öğretmen kararıdır: kabul, kısmen kabul ya da reddedilebilir. Öğretmen onayı ya da yayın uygunluğu iddiası yoktur.\n");
+y.push("## Özet\n");
+y.push("| Soru | Mevcut beceri | Önerilen beceri | İkinci cevap riski | Doğru şık (mevcut → önerilen) |\n|---|---|---|---|---|");
+for (const { O, c } of kayit) y.push(`| ${O.id} | ${O.beceriMevcut} | ${O.beceriYeni} | ${O.ikinci} | ${H[c.a]} → ${H[O.a]} |`);
+y.push("");
+for (const { O, c, n, kayitEnv } of kayit) {
+  const eski = oz(c), yeni = oz(n);
+  y.push(`## ${O.id} (${kayitEnv.aile}, d=${c.d})\n`);
+  y.push(`**Mevcut sürümün sorunu:** ${kayitEnv.rev.sorun}\n`);
+  y.push("| | Mevcut (r16) | Önerilen |\n|---|---|---|");
+  y.push(`| Parça | ${c.p} | ${O.parcaAyni ? "(aynı)" : "?"} |`);
+  y.push(`| Kök | ${c.q} | ${O.q === c.q ? "(aynı)" : O.q} |`);
+  for (let i = 0; i < 5; i++) y.push(`| ${H[i]} | ${c.o[i]}${i === c.a ? " ✔" : ""} | ${O.o[i]}${i === O.a ? " ✔" : ""} |`);
+  y.push(`| Doğru şık | ${H[c.a]} | ${H[O.a]} |\n`);
+  y.push(`**Ne değişti:** ${O.degisen}\n`);
+  y.push(`**Hangi beceri:** mevcut sürüm — ${O.beceriMevcut} Önerilen — ${O.beceriYeni}\n`);
+  y.push(`**Olası ikinci cevap riski (önerilen sürüm): ${O.ikinci}.** ${O.ikinciNot}\n`);
+  y.push(`**Aile etkisi:** ${AILE[O.id]}\n`);
+  y.push(`**Yüzey ölçümü (yalnız yüzey; kalite kanıtı değil):**\n- Mevcut: ${eski.satir}\n- Önerilen: ${yeni.satir}\n`);
+  y.push(`**Kör çözüm durumu:** mevcut sürüm — ${kayitEnv.kor.metin}. Önerilen sürüm — **kör çözüm yok**; yeni anahtarsız çözüm gerekir.\n`);
+}
+y.push("## Ortak not\nİki öneri (z2-turkce-017, z3-turkce-016) doğru şıkta yine parçadaki fikri taşır; bu, 'sonuç' ve 'güçlendirme' kökünün doğası gereği. Şıkları ne kadar uzaklaştırırsak ikinci cevap riski o kadar artar; bu denge öğretmenin kararıdır.\n");
+yaz("r17-oneri-yan-yana.md", y.join("\n"));
+// 2) kör dosya (yalnız önerilen sürümler)
+const b = [];
+b.push("# AKE Akademi · sözel · önerilen beş yeni sürüm (kör inceleme)\n");
+b.push("Bu dosyadaki beş soru **önerilen yeni sürümlerdir**; yayımlanmış ya da kanonik soru değildir. Daha önce aynı kimlikli soruyu çözmüş olsanız da buradaki metinler farklıdır; mümkünse önceki çözümü bırakıp bu sorunun metnine göre çözün.");
+b.push("Lütfen anahtarsız çözün. Her soru için tek cevap yazın; ikinci bir şık da doğru olabilir diye düşünüyorsanız onu da yazın. Cevap, gerekçe ve anahtar başka dosyadadır; bu dosyada bulunmaz.\n");
+KOR_SIRA.forEach((id, i) => {
+  const O = ONERI.find(x => x.id === id), c = tum.get(id);
+  b.push(`## K${i + 1} · ${id}\n`);
+  b.push(`**Parça:** ${c.p}\n`);
+  b.push(`**Soru:** ${O.q}\n`);
+  O.o.forEach((o, j) => b.push(`${H[j]}) ${o}`));
+  b.push("\nCevabınız: ____    İkinci olası cevap (varsa): ____    Not: ____\n");
+});
+yaz("r17-oneri-kor-inceleme.md", b.join("\n"));
+// 3) ayrı anahtar
+const k = [];
+k.push("# r17 · önerilen beş sürümün anahtarı ve şık gerekçeleri\n");
+k.push("> **Kör çözümden önce AÇMAYIN.** Bu anahtar yalnız önerilen sürümler içindir; mevcut (r16) sorularla karıştırmayın.\n");
+k.push("| K | Soru | Önerilen doğru şık | Doğru şık metni |\n|---|---|---|---|");
+KOR_SIRA.forEach((id, i) => { const O = ONERI.find(x => x.id === id); k.push(`| K${i + 1} | ${id} | ${H[O.a]} | ${O.o[O.a]} |`); });
+k.push("");
+KOR_SIRA.forEach((id, i) => {
+  const O = ONERI.find(x => x.id === id);
+  k.push(`## K${i + 1} · ${id} · doğru ${H[O.a]}\n`);
+  k.push("| Şık | Metin | Gerekçe |\n|---|---|---|");
+  O.o.forEach((o, j) => k.push(`| ${H[j]}${j === O.a ? " ✔" : ""} | ${o} | ${O.g[j]} |`));
+  k.push(`\nİkinci cevap riski: **${O.ikinci}.** ${O.ikinciNot}\n`);
+});
+yaz("r17-oneri-kor-anahtar.md", k.join("\n"));
+console.log("üç dosya yazıldı:", kayit.length, "öneri");

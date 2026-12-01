@@ -1,7 +1,7 @@
 // Bağımsız sayısal doğrulama · r07'de yazılan z6-mat-001…004 (Sayılar). Yazım dosyasından değer/işlev almaz; soru metnindeki sayılarla yeniden çözer.
 import fs from "node:fs";
 const oku = n => JSON.parse(fs.readFileSync(new URL(`./cikti/${n}.json`, import.meta.url), "utf8"));
-const L = [...oku("r08-zor"), ...oku("r08-orta-banka")].filter(q => q.id.startsWith("z6-mat-")).sort((a, b) => a.id.localeCompare(b.id));
+const L = [...oku("r09-zor"), ...oku("r09-orta-banka")].filter(q => q.id.startsWith("z6-mat-")).sort((a, b) => a.id.localeCompare(b.id));
 const R = [];
 // 001 · katman katman (BFS): her katmanda tahtadaki çoklu kümelerin tümü; sonda kalan tek sayıların farklı değerlerini say
 { let katman = new Set(["1,2,3,4,5,6,7,8,9,10"]);

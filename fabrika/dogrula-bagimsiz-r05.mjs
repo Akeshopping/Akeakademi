@@ -1,7 +1,7 @@
 // Bağımsız sayısal doğrulama · r05'te yazılan z4-mat-001…003. Yazım dosyalarından değer/işlev almaz; metinden yeniden çözer.
 import fs from "node:fs";
 const oku = n => JSON.parse(fs.readFileSync(new URL(`./cikti/${n}.json`, import.meta.url), "utf8"));
-const L = [...oku("r08-zor"), ...oku("r08-orta-banka")].filter(q => q.id.startsWith("z4-mat-")).sort((a, b) => a.id.localeCompare(b.id));
+const L = [...oku("r09-zor"), ...oku("r09-orta-banka")].filter(q => q.id.startsWith("z4-mat-")).sort((a, b) => a.id.localeCompare(b.id));
 const R = [];
 // 001 · a<b<c, abc=2(a+b+c): üçlüleri 1…300 aralığında tara, toplamları topla
 { const top = new Set(); for (let a = 1; a < 300; a++) for (let b = a + 1; b < 300; b++) { const p = a * b; const pay = 2 * (a + b); /* abc = 2a+2b+2c ⇒ c(ab−2) = 2(a+b) */ if (p - 2 > 0 && pay % (p - 2) === 0) { const c = pay / (p - 2); if (c > b) top.add(a + "," + b + "," + c); } } R.push([...top].reduce((s, t) => s + t.split(",").reduce((x, y) => x + Number(y), 0), 0)); }

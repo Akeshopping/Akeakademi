@@ -1,0 +1,533 @@
+[
+ {
+  "id": "z2-mat-001",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 3,
+  "q": "a ve b pozitif tam sayılar, a > b, EBOB(a, b) = 12, EKOK(a, b) = 360 ve a − b = 84 olduğuna göre a + b kaçtır?",
+  "o": [
+   "120",
+   "132",
+   "156",
+   "204",
+   "372"
+  ],
+  "a": 2,
+  "x": "a = 12m, b = 12n ve m, n aralarında asal olmalı; EKOK = 12·m·n = 360 olduğundan m·n = 30. Aralarında asal çiftler (m, n): (30,1), (15,2), (10,3), (6,5). a − b = 12(m − n) = 84 ise m − n = 7 yalnız (10, 3) çiftinde sağlanır. a = 120, b = 36, a + b = 156. Fark koşulunu unutup diğer çiftlerin toplamını almak 132, 204, 372 gibi yanlış sonuçlara götürür."
+ },
+ {
+  "id": "z2-mat-003",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 3,
+  "q": "Toplamı 2025 olan ardışık pozitif tam sayılar yazılıyor. Bu toplamda en çok kaç terim bulunabilir?",
+  "o": [
+   "15",
+   "45",
+   "54",
+   "63",
+   "81"
+  ],
+  "a": 2,
+  "x": "k terimli, ilk terimi a olan toplam k·a + k(k − 1)/2 = 2025 olur. a pozitif tam sayı olmalı; k büyüdükçe a küçülür. Deneme ile en büyük uygun k = 54 bulunur ve a = 11. (54·11 + 1431 = 2025.) Toplam 15 farklı k değeri uygundur; bu sayıyı ya da √4050 ≈ 63 gibi tahmini yanıt olarak seçmek yanlıştır."
+ },
+ {
+  "id": "z2-mat-005",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 3,
+  "q": "a ve b tam sayılar olmak üzere ab − 3a + 2b = 20 eşitliği sağlanıyor. Buna göre a + b toplamının alabileceği en büyük değer kaçtır?",
+  "o": [
+   "8",
+   "16",
+   "22",
+   "28",
+   "48"
+  ],
+  "a": 1,
+  "x": "ab − 3a + 2b = (a + 2)(b − 3) + 6 olduğundan (a + 2)(b − 3) = 14. 14'ün (negatifler dahil) çarpan çiftleri taranır; çözümler (a, b): (-16,2), (-9,1), (-4,-4), (-3,-11), (-1,17), (0,10), (5,5), (12,4). En büyük toplam 16. +6'yı unutup (a+2)(b−3) = 20 çözmek 22 verir; yalnız pozitif çiftlere bakmak negatif çözümleri dışarıda bırakır."
+ },
+ {
+  "id": "z2-mat-009",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 3,
+  "q": "Pozitif bölen sayısı 24 olan en küçük tek doğal sayı kaçtır?",
+  "o": [
+   "3465",
+   "4095",
+   "4725",
+   "5355",
+   "8505"
+  ],
+  "a": 0,
+  "x": "Bölen sayısı, asal çarpanların üslerinin 1 fazlasının çarpımıdır; 24 = 3·2·2·2 = 4·3·2 = 6·2·2 biçimlerinde yazılabilir. Tek sayıda yalnız 3, 5, 7, 11, … asalları kullanılır ve küçük asallara büyük üs verilir. 3²·5·7·11 = 3465 en küçüğüdür; diğer tek adaylar daha büyüktür: 3²·5·7·13 = 4095, 3³·5²·7 = 4725, 3²·5·7·17 = 5355, 3⁵·5·7 = 8505. 24 bölenli en küçük sayı olan 360 çifttir, 'tek' koşuluna uymaz."
+ },
+ {
+  "id": "z2-mat-010",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 3,
+  "q": "12! sayısının pozitif bölenlerinden kaç tanesi tam karedir?",
+  "o": [
+   "30",
+   "36",
+   "72",
+   "144",
+   "792"
+  ],
+  "a": 1,
+  "x": "12! = 2^10 · 3^5 · 5^2 · 7 · 11 (üsler: ⌊12/2⌋+⌊12/4⌋+⌊12/8⌋ = 10, 3 için 5, 5 için 2). Bir bölen, ancak bütün üsleri çift ise tam karedir: 2 için 0, 2, …, 10 (6 seçenek); 3 için 0, 2, 4 (3); 5 için 0, 2 (2); 7 ve 11 için yalnız 0 (1'er seçenek). Sayı 6·3·2·1·1 = 36. Bütün bölenleri saymak 792; 2'nin üssünü 9 bulmak (8'i unutmak) 30; 7 ve 11'e de iki seçenek vermek 144 sonucunu verir."
+ },
+ {
+  "id": "z2-mat-011",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 3,
+  "q": "x < y olmak üzere x ve y pozitif tam sayıları için 1/x + 1/y = 1/12 eşitliğini sağlayan kaç farklı (x, y) çifti vardır?",
+  "o": [
+   "6",
+   "7",
+   "8",
+   "14",
+   "15"
+  ],
+  "a": 1,
+  "x": "Eşitlik (x − 12)(y − 12) = 144 biçimine getirilir (xy − 12x − 12y = 0 ⇒ (x − 12)(y − 12) = 144). x, y > 12 olmalı; 144'ün pozitif bölen sayısı 15'tir. Sıralı çiftler 15 tanedir; x = y = 24 çifti bunlardan biridir ve x < y koşulunu sağlamaz. Geriye (15 − 1)/2 = 7 çift kalır. Sıralı çiftleri saymak 15, x = y'yi de saymak 8 verir."
+ },
+ {
+  "id": "z2-mat-012",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 3,
+  "q": "|x − 2| + |x − 6| = k denkleminin tam olarak iki farklı gerçek sayı çözümü olacak biçimde 1 ≤ k ≤ 30 aralığında kaç k tam sayısı vardır?",
+  "o": [
+   "24",
+   "25",
+   "26",
+   "27",
+   "30"
+  ],
+  "a": 2,
+  "x": "|x − 2| + |x − 6|, x'in 2 ve 6 noktalarına uzaklıklarının toplamıdır. Bu toplam en az 4'tür; 2 ≤ x ≤ 6 aralığında her yerde tam 4'e eşittir, dışarıda ise büyür. k < 4 için çözüm yoktur; k = 4 için sonsuz çözüm vardır; k > 4 için sol ve sağ dış bölgelerde birer çözüm olmak üzere tam iki çözüm vardır. k = 5, 6, …, 30 ⇒ 26 değer. k = 4'ü de saymak 27, k = 4 ve 5'i dışarıda bırakmak 24 verir."
+ },
+ {
+  "id": "z2-mat-013",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 3,
+  "q": "p bir asal sayı olmak üzere p, p + 2, p + 6, p + 8 ve p + 14 sayılarının hepsi asal ise bu beş sayının toplamı kaçtır?",
+  "o": [
+   "5",
+   "36",
+   "53",
+   "55",
+   "65"
+  ],
+  "a": 3,
+  "x": "5'e bölümünden kalanlar bakılırsa p'nin 5'e göre kalanı 0, 1, 2, 3, 4'ten biridir. Sayıların p'ye eklenen değerleri 0, 2, 6, 8, 14'ün 5'e göre kalanları 0, 2, 1, 3, 4'tür; yani beş sayının tam biri mutlaka 5'e bölünür. 5'e bölünen sayı asal olacağına göre 5'in kendisi olmalıdır. p + d = 5 yalnız d = 0, p = 5 durumunda mümkündür: 5, 7, 11, 13, 19 (hepsi asal). Toplam 55. p'nin kendisini (5), son sayıyı hesaba katmamayı (36) ya da 14 yerine 12 almayı (53) yanıt sanmak hatalıdır."
+ },
+ {
+  "id": "z2-mat-020",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 3,
+  "q": "a ≤ b olmak üzere EKOK(a, b) = 60 koşulunu sağlayan kaç farklı (a, b) pozitif tam sayı çifti vardır?",
+  "o": [
+   "12",
+   "22",
+   "23",
+   "24",
+   "45"
+  ],
+  "a": 2,
+  "x": "60 = 2²·3·5. EKOK(a, b) = 60 ise her asal için a ve b'nin üslerinden en büyüğü 60'taki üsse eşit olmalıdır. 2 için (2'nin üsleri) en az biri 2: 2·2 + 1 = 5 sıralı seçenek (üs çiftleri (2,0),(2,1),(2,2),(1,2),(0,2)); 3 için 3 seçenek; 5 için 3 seçenek. Sıralı çift sayısı 5·3·3 = 45. Çiftlerden yalnız a = b = 60 simetriktir; a ≤ b için (45 + 1)/2 = 23. Sıralı çifti saymak 45, 60'ın bölen sayısı 12 verir."
+ },
+ {
+  "id": "z3-mat-001",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 3,
+  "q": "n pozitif tam sayı olmak üzere 1/x + 1/y = 1/n eşitliğini sağlayan (x, y) pozitif tam sayı sıralı çiftlerinin sayısı 45 ise n'nin alabileceği en küçük değer kaçtır?",
+  "o": [
+   "36",
+   "60",
+   "84",
+   "90",
+   "120"
+  ],
+  "a": 1,
+  "x": "Eşitlik (x − n)(y − n) = n² biçimine gelir; x, y > n olduğundan sıralı çift sayısı n²'nin pozitif bölen sayısına eşittir. n = 2^a·3^b·5^c… için n² bölen sayısı (2a+1)(2b+1)(2c+1)… olur. 45 = 5·3·3 olduğundan üç asal çarpan ve üsler (2, 1, 1) gerekir: en küçük n = 2²·3·5 = 60. Aynı üs kalıbıyla daha büyük sayılar da vardır (84 = 2²·3·7); 45 = 9·5 için n = 2⁴·3² = 144 olur. n = 36 için n² = 2⁴·3⁴ bölen sayısı 25'tir."
+ },
+ {
+  "id": "z3-mat-002",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 3,
+  "q": "n pozitif tam sayı ve S(n), n'nin rakamları toplamı olmak üzere n + S(n) = 2025 eşitliğini sağlayan kaç farklı n sayısı vardır?",
+  "o": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "a": 2,
+  "x": "n ≥ 2025 − 28 = 1997'dir (dört basamaklı bir sayıda S(n) ≤ 1 + 9 + 9 + 9 = 28 olabilir), yani n yalnız 1997–2025 aralığında aranır. Mod 9'da n + S(n) ≡ 2n olduğundan 2n ≡ 2025 ≡ 0 ve n ≡ 0 (mod 9) olmalıdır. Bu aralıktaki 9'un katları: 1998, 2007, 2016. Denemede 1998 + 27 = 2025 ve 2016 + 9 = 2025 sağlanır; 2007 + 9 = 2016 sağlamaz. Sayı 2 (1998, 2016). Tek çözüm sanmak ya da 1997–2025 arasındaki bütün sayıları yoklamadan karar vermek hatalıdır."
+ },
+ {
+  "id": "z3-mat-004",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 3,
+  "q": "a < b olmak üzere EBOB(a, b) + EKOK(a, b) = 75 koşulunu sağlayan kaç farklı (a, b) pozitif tam sayı çifti vardır?",
+  "o": [
+   "6",
+   "7",
+   "8",
+   "9",
+   "12"
+  ],
+  "a": 2,
+  "x": "a = d·x, b = d·y, EBOB = d, x ile y aralarında asal ve EKOK = d·x·y olsun. d(1 + xy) = 75 ise d, 75'in böleni olmalıdır: d = 1, 3, 5, 15, 25. (d = 75 için xy = 0 olur.) xy = 74, 24, 14, 4, 2 ve x < y, aralarında asal çiftler: 74 → (1,74), (2,37); 24 → (1,24), (3,8); 14 → (1,14), (2,7); 4 → (1,4); 2 → (1,2). Toplam 2 + 2 + 2 + 1 + 1 = 8. Aralarında asal olma koşulunu unutup x, y'yi serbest bırakmak sayımı büyütür."
+ },
+ {
+  "id": "z3-mat-009",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 3,
+  "q": "10! sayısının bütün pozitif bölenlerinin çarpımı 2ᵏ·m (m tek sayı) biçiminde yazılırsa k kaçtır?",
+  "o": [
+   "135",
+   "270",
+   "540",
+   "1080",
+   "2160"
+  ],
+  "a": 3,
+  "x": "10! = 2⁸·3⁴·5²·7 olduğundan bölen sayısı 9·5·3·2 = 270'dır. Bölenler çarpımı N^{d/2} = (10!)^{135} olur (bölenler eşlenik çiftlerle çarpımı N verir). 2'nin üssü 8·135 = 1080. Bölen sayısını (270) ya da 135'i yanıt almak ara sonuçta kalmaktır; 8·270 = 2160 ise çarpımı N^{d} sanmaktır."
+ },
+ {
+  "id": "z4-mat-001",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 3,
+  "q": "a < b < c olan pozitif tam sayıları için a·b·c = 2·(a + b + c) eşitliğini sağlayan (a, b, c) üçlülerinin her birinde a + b + c hesaplanıp bulunan farklı değerler toplanıyor. Bu toplam kaçtır?",
+  "o": [
+   "10",
+   "12",
+   "22",
+   "30",
+   "44"
+  ],
+  "a": 2,
+  "x": "a < b < c olduğundan abc = 2(a+b+c) < 6c, yani ab < 6 olmalıdır; a = 2 için b ≥ 3 ve ab ≥ 6 olacağından yalnız a = 1 kalır. Bu durumda bc = 2(1+b+c) ⇒ (b−2)(c−2) = 6. b = 3 ⇒ c = 8; b = 4 ⇒ c = 5; b = 5 ⇒ c = 4 < b olduğundan atılır; b = 2 olamaz. Üçlüler (1, 3, 8) ve (1, 4, 5): toplamlar 12 ve 10, bunların toplamı 22. 12 ve 10, yalnız bir üçlüyü almaktır; 30, a < b < c koşulunu gevşetip (2, 2, 4) üçlüsünü de katmaktır (12 + 10 + 8); 44 ise toplam yerine çarpımları toplamaktır (24 + 20)."
+ },
+ {
+  "id": "z4-mat-002",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 3,
+  "q": "a² + b² = 20·(a + b) eşitliğini sağlayan kaç tane (a, b) sıralı pozitif tam sayı çifti vardır?",
+  "o": [
+   "3",
+   "4",
+   "5",
+   "8",
+   "12"
+  ],
+  "a": 2,
+  "x": "Eşitlik (a − 10)² + (b − 10)² = 200 biçimine gelir. 200 yalnızca 10² + 10² ve 14² + 2² biçiminde iki tam kare toplamıdır. (a − 10, b − 10) için 12 tam sayı çifti çıkar: (±10, ±10), (±14, ±2), (±2, ±14). Bunlardan a ve b'nin ikisi de pozitif olanlar: (20, 20), (24, 12), (24, 8), (12, 24), (8, 24); (0, 0), (0, 20), (20, 0) sıfır içerdiğinden, a ya da b negatif olanlar da pozitif sayılamayacağından atılır. Cevap 5. 12, bütün tam sayı çözümlerini saymaktır; 8, sıfırlı çiftleri de katmaktır (a, b ≥ 0); 3, sıralı çiftleri sırasız saymaktır; 4 ise (20, 20) çiftini unutmaktır."
+ },
+ {
+  "id": "z6-mat-001",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 3,
+  "q": "Tahtaya 1, 2, 3, …, 10 sayıları yazılmıştır. Her adımda tahtadan herhangi iki sayı silinip yerine bu iki sayının farkının mutlak değeri yazılıyor. Tahtada tek bir sayı kalana kadar bu işlem sürdürülüyor. Tahtada son kalan sayı kaç farklı değer alabilir?",
+  "o": [
+   "4",
+   "5",
+   "9",
+   "10",
+   "11"
+  ],
+  "a": 1,
+  "x": "Her işlemde |a − b| ≤ en büyük(a, b) olduğundan tahtadaki en büyük sayı hiç artmaz; son sayı en çok 10 olabilir. Ayrıca |a − b| ile a + b aynı pariteli olduğundan tahtadaki sayıların toplamının paritesi hiç değişmez: 1 + 2 + … + 10 = 55 tek olduğundan son sayı tektir. Böylece son sayı 1, 3, 5, 7 ya da 9'dur (10 çift olduğundan olamaz). Beş değerin hepsi elde edilir; örneğin 9 için işlemler sırasıyla (1,2 → 1), (3,4 → 1), (5,7 → 2), (6,9 → 3), (8,1 → 7), (1,7 → 6), (2,6 → 4), (3,4 → 1), (10,1 → 9) biçimindedir; öteki dört değer için de işlem dizileri vardır (tüm olasılıklar kodla taranmıştır). Farklı değer sayısı 5. Çeldiriciler: 11 — yalnız \"en çok 10\" düşünülüp 0'dan 10'a her değer sayılmıştır; 10 — 0 elenmiş ama parite kullanılmadan 1'den 10'a her değer sayılmıştır; 9 — 1'den 9'a her değer sayılmıştır (10 elenmiş, parite yine unutulmuştur); 4 — 9'un elde edilemeyeceği sanılıp yalnız 1, 3, 5, 7 sayılmıştır."
+ },
+ {
+  "id": "z6-mat-002",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 3,
+  "q": "Toplamları 20 olan, birbirinden farklı pozitif tam sayıların çarpımı hesaplanıyor. Bu çarpımın alabileceği en büyük değer kaçtır?",
+  "o": [
+   "240",
+   "264",
+   "480",
+   "720",
+   "1458"
+  ],
+  "a": 3,
+  "x": "Çarpımı büyütmek için sayıların birbirine yakın olması gerekir; 1 çarpımı değiştirmediğinden kullanılmaz (1'i başka bir sayıya eklemek çarpımı artırır). Farklı sayılarla en yakın seçim ardışık sayılardır ve 2 + 3 + 4 + 5 + 6 = 20 toplamı tam yakalar: çarpım 2·3·4·5·6 = 720. Başka ayrılışın bunu aşamadığının ispatı (k = sayı adedi): k ≥ 6 olamaz, çünkü birbirinden farklı 6 pozitif tam sayının toplamı en az 1 + 2 + 3 + 4 + 5 + 6 = 21 > 20'dir. k ≤ 4 için aritmetik-geometrik ortalama eşitsizliğinden çarpım ≤ (20/k)^k olur: k = 1 için 20, k = 2 için 100, k = 3 için (20/3)³ ≈ 296.3, k = 4 için 5⁴ = 625; hepsi 720'den küçüktür, yani dört veya daha az sayıyla çarpım 720'yi geçemez. k = 5 için sayılar a < b < c < d < e olsun. a = 1 ise çarpım b·c·d·e ve b + c + d + e = 19 olduğundan çarpım ≤ (19/4)⁴ ≈ 509.1 < 720 olur. a ≥ 2 ise b ≥ 3, c ≥ 4, d ≥ 5, e ≥ 6 olduğundan toplam en az 2 + 3 + 4 + 5 + 6 = 20'dir; toplam tam 20 olduğundan sayılar yalnız 2, 3, 4, 5, 6 olabilir ve çarpım 720 bulunur. Böylece en büyük değer 720'dir (tüm ayrılışlar ayrıca kodla taranmıştır). Çeldiriciler: 1458 — \"farklı\" koşulu unutulup 3'lerden oluşan ayrılış (3·3·3·3·3·3·2) alınmıştır; 240 — 1'den başlayıp kalan fazlalık en büyük sayıya eklenmiştir (1, 2, 3, 4, 10); 264 — dört sayı alınıp fazlalık en büyüğe eklenmiştir (2, 3, 4, 11); 480 — dört sayı birbirine yakın seçilmiştir (3, 4, 5, 8) ama beş sayı daha iyi sonuç verir."
+ },
+ {
+  "id": "z6-mat-003",
+  "s": "mat",
+  "t": "Sayılar",
+  "d": 3,
+  "q": "8/21 ile 13/34 kesirleri arasında bulunan (bu iki kesir dahil değil) bütün kesirler içinde paydası en küçük olanın pay ile paydasının toplamı kaçtır?",
+  "o": [
+   "29",
+   "47",
+   "76",
+   "123",
+   "1973"
+  ],
+  "a": 2,
+  "x": "8/21 < p/q < 13/34 olsun. 21p − 8q = m ve 13q − 34p = n pozitif tam sayılardır (m, n ≥ 1). Birinci eşitliği 34 ile, ikinciyi 21 ile çarpıp toplarsak q·(−272 + 273) = 34m + 21n ⇒ q = 34m + 21n ≥ 34 + 21 = 55 bulunur. m = n = 1 için q = 55 ve 21p = 8·55 + 1 = 441 ⇒ p = 21; 13·55 − 34·21 = 1 olduğundan n = 1 de sağlanır. Kesir 21/55 (yaklaşık 0,3810 < 0,3818 < 0,3824) ve pay + payda = 76. Çeldiriciler: 29 — açık aralık unutulup sol uç 8/21 seçilmiştir; 47 — sağ uç 13/34 seçilmiştir; 123 — 21/55 bulunduktan sonra aralık yeniden bölünüp 34/89 alınmıştır; 1973 — iki kesrin ortalaması alınmıştır (545/1428)."
+ },
+ {
+  "id": "z2-mat-023",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 3,
+  "q": "Yürüyen bir merdivende sabit hızla yukarı yürüyen Ela 30 basamak sayıyor. Aynı hızla, merdivene ters yönde (aşağı doğru) yürüyen Ela ise 90 basamak sayıyor. Merdiven çalışırken görünen basamak sayısı değişmediğine göre merdiven durduğunda kaç basamak görünür?",
+  "o": [
+   "45",
+   "60",
+   "75",
+   "90",
+   "120"
+  ],
+  "a": 0,
+  "x": "Ela'nın hızına göre merdivenin hızı oranı r olsun. Yukarı yürürken merdiven ona yardım eder: N = 30(1 + r). Aşağı yürürken ters etkiler: N = 90(1 − r). Eşitlenirse 30 + 30r = 90 − 90r ⇒ r = 1/2 ve N = 45. İki sayının ortalamasını (60) almak, merdivenin hareketini yok saymaktır; 30 + 90 = 120 toplam sayılan basamaktır."
+ },
+ {
+  "id": "z2-mat-025",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 3,
+  "q": "A kabında %20'lik 40 litre, B kabında %40'lık 20 litre tuzlu su vardır. Önce A'dan 20 litre alınıp B'ye boşaltılıyor ve iyice karıştırılıyor; sonra B'den 20 litre alınıp A'ya geri boşaltılıyor. Son durumda A kabındaki karışımın tuz oranı yüzde kaçtır?",
+  "o": [
+   "20",
+   "25",
+   "28",
+   "30",
+   "35"
+  ],
+  "a": 1,
+  "x": "A'dan alınan 20 litrede 4 litre tuz vardır; B'ye geçince B'de 20 + 20 = 40 litre ve 8 + 4 = 12 litre tuz olur (oran %30). B'den geri alınan 20 litrede 6 litre tuz vardır. A'da 20 litre (4 litre tuz) kalmıştı; geri gelen 6 litreyle 10 litre tuz, 40 litre karışım olur: 10/40 = %25. %30, B'nin ara durumundaki orandır; %20, A'nın ilk oranıdır."
+ },
+ {
+  "id": "z2-mat-030",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 3,
+  "q": "28 kişilik bir sınıfta kızların %40'ı, erkeklerin %25'i gözlüklüdür. Gözlüklü öğrencilerin %80'i kız olduğuna göre sınıfta kaç öğrenci gözlüklüdür?",
+  "o": [
+   "8",
+   "9",
+   "10",
+   "11",
+   "12"
+  ],
+  "a": 2,
+  "x": "Kız sayısı g, erkek sayısı b olsun. Gözlüklü kız 0,4g, gözlüklü erkek 0,25b. Gözlüklülerin %80'i kız ise gözlüklü kız sayısı gözlüklü erkeğin 4 katıdır: 0,4g = 4·0,25b ⇒ 0,4g = b ⇒ g:b = 5:2. 28 kişi için g = 20, b = 8; gözlüklü kız 8, gözlüklü erkek 2 ⇒ 10. Yalnız kızları (8) saymak ya da 28'in %40'ını almak (11) bir grubun yüzdesini bütüne uygulamaktır."
+ },
+ {
+  "id": "z2-mat-032",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 3,
+  "q": "Bir sınıfta kızların not ortalaması 66, erkeklerin 56, sınıfın ortalaması 62'dir. Sınıfa, sayısı sınıftaki kızların sayısına eşit ve not ortalaması 78 olan yeni öğrenciler katılıyor. Sınıfın yeni not ortalaması kaçtır?",
+  "o": [
+   "64",
+   "66",
+   "67",
+   "68",
+   "70"
+  ],
+  "a": 3,
+  "x": "Önce kız ve erkek sayısının oranı bulunur: (66 − 62)·k = (62 − 56)·e ⇒ 4k = 6e ⇒ k : e = 3 : 2. Kız sayısı 3m, erkek sayısı 2m olsun; yeni öğrenci sayısı da 3m'dir. Toplam puan 62·5m + 78·3m = 544m, toplam kişi 8m ⇒ ortalama 68. 62 ile 78'in düz ortalamasını (70) almak, grupların sayılarını yok saymaktır; 66, kızların eski ortalamasıdır."
+ },
+ {
+  "id": "z3-mat-012",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 3,
+  "q": "Bir havuzu A musluğu tek başına 6 saatte doldurur; B borusu dolu havuzu 7,5 saatte boşaltır. Havuz boşken önce yalnız A 1 saat, sonra yalnız B 1 saat, sonra yine yalnız A 1 saat… diye dönüşümlü açılıyor. Havuz kaçıncı saatin sonunda dolar?",
+  "o": [
+   "50",
+   "51",
+   "52",
+   "55",
+   "60"
+  ],
+  "a": 1,
+  "x": "Havuz 30 birim sayılırsa A saatte 5 birim doldurur, B saatte 4 birim boşaltır. Her iki saatlik turda net kazanç 5 − 4 = 1 birimdir. 25 turun (50 saat) sonunda seviye 25'tir; 51. saatte A açılınca seviye 25 + 5 = 30 olur ve havuz dolar. Cevap 51. Ortalama hızla (saatte 0,5 birim) 30/0,5 = 60 saat bulmak son A saatini kaçırır; 50, son A saatini hiç eklememektir."
+ },
+ {
+  "id": "z3-mat-014",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 3,
+  "q": "A ve B ustaları aynı işi ayrı ayrı yapıyor. A işin yarısını, B de kalan yarısını yapsa iş 40 günde biter. İkisi birlikte çalışırsa iş 19,2 günde biter. Buna göre iki ustadan hızlı olanı işi tek başına kaç günde bitirir?",
+  "o": [
+   "24",
+   "32",
+   "36",
+   "40",
+   "48"
+  ],
+  "a": 1,
+  "x": "A işi x günde, B y günde bitirsin. Yarım işler: x/2 + y/2 = 40 ⇒ x + y = 80. Birlikte: 1/x + 1/y = 1/19,2 = 5/96 ⇒ xy/(x + y) = 19,2 ⇒ xy = 1536. t² − 80t + 1536 = 0 ⇒ t = 32 ya da 48. Hızlı olan 32 günde bitirir (yavaş olan 48). 48 yavaş ustanın süresidir; 40, iki usta süresinin ortalamasıdır."
+ },
+ {
+  "id": "z3-mat-017",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 3,
+  "q": "Bir kayık akıntıya karşı giderken bir şişe suya düşüyor. Kayık 20 dakika sonra şişenin düştüğünü fark edip hemen geri dönüyor (kayığın suya göre hızı sabittir) ve şişeyi, düştüğü yerin akıntı yönünde 4 km uzağında yakalıyor. Akıntının hızı saatte kaç km'dir?",
+  "o": [
+   "3",
+   "4",
+   "6",
+   "8",
+   "12"
+  ],
+  "a": 2,
+  "x": "Akıntıyla birlikte hareket eden gözlemciye göre şişe durur; kayık 20 dakika uzaklaşır ve aynı hızla 20 dakikada geri gelir. Yakalama, düşmeden 40 dakika (2/3 saat) sonradır ve bu sürede şişe akıntıyla 4 km gitmiştir. Akıntının hızı 4/(2/3) = 6 km/sa. 4 km'yi 20 dakikaya bölüp 12 km/sa bulmak yalnız ilk 20 dakikayı hesaba katmaktır; 4, yolu hız sanmaktır."
+ },
+ {
+  "id": "z3-mat-020",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 3,
+  "q": "Pozitif tam sayılardan oluşan a ≤ b ≤ c ≤ d ≤ e beş sayısının aritmetik ortalaması 12, medyanı 10 ve tek modu (en çok tekrar eden değeri) 8'dir. Buna göre e'nin alabileceği en küçük değer kaçtır?",
+  "o": [
+   "17",
+   "18",
+   "19",
+   "20",
+   "22"
+  ],
+  "a": 1,
+  "x": "Medyan c = 10; toplam 60. Mod 8 olduğundan 8 en az iki kez geçmeli ve 8 ≤ 10 olduğundan a = b = 8. Böylece d + e = 60 − 8 − 8 − 10 = 34. d = 10 olursa 10 da iki kez geçer ve mod tek olmaz; bu yüzden d ≥ 11. e'yi en küçük yapmak için d'yi büyütürüz; d < e (d = e olursa iki kez geçer) ve d + e = 34 ⇒ d = 16, e = 18. d = 17 olsaydı e de 17 olurdu ve 17 iki kez geçerdi. 17, bu yüzden geçersizdir; 19, 20, 22 geçerli ama en küçük değildir."
+ },
+ {
+  "id": "z5-mat-001",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 3,
+  "q": "Birinci zil 12 saniyede bir, ikinci zil 18 saniyede bir, üçüncü zil 30 saniyede bir çalmaktadır. Üç zil t = 0 anında birlikte çalıyor ve bundan sonra aynı düzende çalmaya devam ediyor. t = 0 anı hariç, sonraki 3600 saniye içinde (3600. saniye dahil) tam olarak iki zilin aynı anda çaldığı kaç an vardır?",
+  "o": [
+   "120",
+   "140",
+   "160",
+   "180",
+   "200"
+  ],
+  "a": 1,
+  "x": "İkili ortak çalma anları: 12 ile 18 için EKOK 36, 12 ile 30 için 60, 18 ile 30 için 90 saniyedir; üçü birlikte için EKOK(12, 18, 30) = 180 saniyedir. 3600 saniyede bu anların sayıları sırasıyla 100, 60, 40 ve 20'dir. Üçlü ortak anlar her ikili sayıma da girdiğinden (180'in katı 36, 60 ve 90'ın da katıdır) her ikili sayımdan 20 çıkarılmalıdır: (100 − 20) + (60 − 20) + (40 − 20) = 140. Çeldiriciler: 200 — üçlü anlar çıkarılmadan ikili sayımlar toplanmıştır; 180 — üçlü anlar yalnız bir kez çıkarılmıştır; 160 — \"en az iki zil\" sayılmıştır (üçlü anlar iki kez çıkarılmıştır, o anlar da içeride kalır); 120 — üçlü anlar fazladan bir kez daha çıkarılmıştır."
+ },
+ {
+  "id": "z5-mat-002",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 3,
+  "q": "Bir kitabın sayfaları 1'den başlayarak ardışık olarak numaralanmıştır. Her yaprağın ön yüzü tek, arka yüzü çift numaralıdır ve kitabın son yaprağının iki yüzü de numaralıdır. Bu kitaptan bir yaprak tamamen sökülüyor ve kitapta kalan sayfa numaralarının toplamı 2970 oluyor. Sökülen yaprağın ön yüzündeki (tek) numara kaçtır?",
+  "o": [
+   "16",
+   "28",
+   "55",
+   "56",
+   "111"
+  ],
+  "a": 2,
+  "x": "Sayfa sayısı n ise tüm numaraların toplamı n(n + 1)/2'dir; sökülen yaprağın numaraları 2k − 1 ve 2k olduğundan toplamları 4k − 1'dir. Her yüz numaralı olduğundan n çifttir. n(n + 1)/2 ≥ 2970 + 3 olması için n ≥ 77 gerekir (76·77/2 = 2926 yetmez). Sökülen yaprağın numara toplamı en çok (n − 1) + n = 2n − 1 olabilir; n = 80 için 3240 − 2970 = 270 > 159 olduğundan n ≥ 80 olamaz. Çift n yalnız 78 kalır: 78·79/2 = 3081 ve 3081 − 2970 = 111 = 4k − 1 ⇒ k = 28. Sökülen yaprağın numaraları 55 ve 56'dır. Çeldiriciler: 16 — sayfa sayısı 77 (tek) alınıp 33 toplamlı iki ardışık sayfa (16 + 17) sökülmüş sayılmıştır, oysa yaprağın iki yüzü tek-çift sırasındadır ve sayfa sayısı çifttir; 28 — yaprağın numarası yerine yaprağın sırası (k) verilmiştir; 56 — ön yüz yerine arka yüzün (çift) numarası verilmiştir; 111 — yaprağın iki yüzünün numara toplamı verilmiştir."
+ },
+ {
+  "id": "z5-mat-004",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 3,
+  "q": "A ve B kentleri arasındaki yolda iki araç, aynı anda biri A'dan biri B'den olmak üzere birbirine doğru sabit hızlarla yola çıkıyor. Her araç karşı kente varır varmaz beklemeden geri dönüyor ve aynı hızla yoluna devam ediyor. Araçlar ilk kez A'dan 60 km uzakta karşılaşıyor. Araçların karşılıklı gelerek ikinci kez karşılaştıkları nokta ile ilk karşılaştıkları nokta arasındaki uzaklık 40 km'dir (bir aracın ötekini arkadan yakalaması karşılaşma sayılmıyor). B'den çıkan aracın hızı, A'dan çıkan aracın hızından büyük olduğuna göre A ile B kentleri arası kaç km'dir?",
+  "o": [
+   "80",
+   "100",
+   "140",
+   "160",
+   "180"
+  ],
+  "a": 2,
+  "x": "İlk karşılaşmaya kadar iki araç birlikte AB = d yolunu tamamlar ve A'dan çıkan 60 km gider. Karşılıklı gelerek ikinci karşılaşmaya kadar iki araç birlikte toplam 3d yol alır, dolayısıyla A'dan çıkan 3·60 = 180 km gitmiştir. B'den çıkan hızlı olduğundan ilk karşılaşmada B'nin yolu d − 60 > 60 ⇒ d > 120 olmalıdır. A'nın 180 km'si iki durumda değerlendirilir. (i) d ≥ 180: A henüz B'ye varmamıştır (d = 180 ise tam B'dedir), ikinci karşılaşma A'dan 180 km uzaktadır ve ilk karşılaşma noktasına uzaklığı 180 − 60 = 120 km olur; bu 40 km olamayacağından durum elenir. (ii) 120 < d < 180: A, B'ye varıp geri dönmüştür ve ikinci karşılaşma noktasının A'ya uzaklığı 2d − 180'dir. |(2d − 180) − 60| = 40 ⇒ 2d − 240 = ±40 ⇒ d = 140 veya d = 100. d = 100 hem 120 < d koşuluna hem hız koşuluna uymaz (B'nin ilk yolu 40 < 60'tır). d = 140: A 60, B 80 km gider (hız oranı 3 : 4), ikinci karşılaşma A'dan 100 km uzaktadır, 100 − 60 = 40 ✓. Çeldiriciler: 100 — hız koşulu kullanılmadan |2d − 240| = 40'ın ikinci kökü alınmıştır (B yavaş); 80 — A'nın 180 km'sinin iki dönüş yaptığı durum (konum 180 − 2d = 20, B hızlı değil) alınmıştır, bu da hız koşuluna uymaz (B'nin ilk yolu 20 km); 160 — A'nın dönüşü hesaba katılmadan konum 180 − d alınıp |(180 − d) − 60| = 40 çözülmüştür; 180 — ikinci karşılaşmaya kadar A'nın aldığı toplam yol (3·60) mesafe sanılmıştır."
+ },
+ {
+  "id": "z7-mat-001",
+  "s": "mat",
+  "t": "Problemler",
+  "d": 3,
+  "q": "6 takımın katıldığı bir ligde her takım diğer takımların her biriyle bir kez oynamıştır. Galibiyet 3, beraberlik 1, mağlubiyet 0 puandır. Lig sonunda takımların puanlarının hepsi birbirinden farklı çıkmıştır. Puan sıralamasında son sırada yer alan takım en çok kaç puan almış olabilir?",
+  "o": [
+   "0",
+   "3",
+   "4",
+   "5",
+   "7"
+  ],
+  "a": 2,
+  "x": "Toplam 15 maç oynanır; her maçta en çok 3 puan dağıtıldığından bütün takımların puanları toplamı en çok 45'tir. Son sıradaki takımın puanı x ise ötekilerin puanları farklı olduğundan en az x + 1, x + 2, x + 3, x + 4, x + 5'tir; toplam en az x + (x + 1) + … + (x + 5) = 6x + 15 olur. 6x + 15 ≤ 45 ise x ≤ 5. x = 5 olabilir mi? Olsaydı toplam tam 6·5 + 15 = 45 olurdu; bu da ancak 15 maçın hepsi galibiyetle bitmişse mümkündür (bir beraberlik toplamı 2 puan azaltır). O zaman her takımın puanı 3'ün katı olurdu, oysa son sıradaki 5 puanlıdır: çelişki. Yani x = 5 olamaz, x ≥ 6 da olamaz. x = 4 olur mu? Evet: A, B, C, D, E, F takımlarının oynadığı 15 maç şöyle bitmiş olsun: A–B: A kazandı; A–C: A kazandı; A–D: A kazandı; A–E: A kazandı; F–A: F kazandı; B–C: B kazandı; B–D: B kazandı; B–E: B kazandı; F–B: F kazandı; C–D: C kazandı; E–C: E kazandı; C–F: C kazandı; D–E: berabere; D–F: D kazandı; E–F: berabere. Puanlar A = 12, B = 9, C = 6, D = 4, E = 5, F = 7 olur; hepsi farklıdır ve en düşüğü 4'tür. Son sıradaki en çok 4 puan alır. Çeldiriciler: 5 — yalnız toplam sınırı (6x + 15 ≤ 45) kullanılmış, 45 puanın bütün maçların galibiyetle bitmesi ve puanların 3'ün katı olması anlamına geldiği görülmemiştir; 3 — 5 takımlı ligin cevabı alınmıştır; 7 — puanların farklı olması koşulu yok sayılmıştır (6 takımın hepsi 7 puan alabilir, en düşük 7 olur); 0 — bütün maçların galibiyetle bittiği sanılıp puanların 0, 3, 6, … olması gerektiği düşünülmüştür."
+ },
+ {
+  "id": "z2-turkce-012",
+  "s": "turkce",
+  "t": "Paragraf",
+  "d": 3,
+  "q": "Bu iki görüş arasındaki temel ayrılık aşağıdakilerden hangisidir?",
+  "o": [
+   "Gelen kişi sayısındaki artışın, araçla gelen alışverişçilerin kaybını karşılayıp karşılamayacağı",
+   "Yaya bölgesinin çarşıya gelen kişi sayısını artırıp artırmayacağı",
+   "Tarihi çarşının korunması gerekip gerekmediği",
+   "Esnafın kazancının önemsenip önemsenmeyeceği",
+   "Kent merkezinde araç trafiğinin sınırlanması gerekip gerekmediği"
+  ],
+  "a": 0,
+  "x": "İkinci görüş 'gelen kişi sayısını artırsa bile' diyerek birincinin sayı artışı iddiasını kabul eder; ayrılık, bu artışın araçla gelen alışverişçilerin kaybını telafi edip etmeyeceğindedir (A). B yakın görünür ama ikinci görüş artışı tartışmaz. C, D ve E iki görüşte de tartışma konusu değildir.",
+  "p": "Kent merkezindeki tarihi çarşının yaya bölgesi yapılması konusunda iki görüş var. Birincisine göre yaya bölgesi, çarşıya gelen kişi sayısını artıracağı için esnafın kazancını yükseltir. İkincisine göre ise yaya bölgesi gelen kişi sayısını artırsa bile araçla gelen alışverişçileri uzaklaştıracağı için kazancı düşürür."
+ },
+ {
+  "id": "z4-turkce-001",
+  "s": "turkce",
+  "t": "Paragraf",
+  "d": 3,
+  "q": "Bu parçadan aşağıdakilerden hangisi çıkarılamaz?",
+  "o": [
+   "Boy farkının tek nedeni fabrika yaşamı değildir.",
+   "Tarihçilerin çoğuna göre beslenme boy farkında etkili olmuştur.",
+   "Göç edenlerin aileleri kırsalda yoksuldu.",
+   "Boy farkının bir bölümü göçten önce ortaya çıkmıştır.",
+   "Fabrika çalışma koşulları işçilerin boyunu kısaltmıştır."
+  ],
+  "a": 4,
+  "x": "Metin dayanağı: Parça, boy farkını saptar ve farkın bir bölümünün göçten önce başladığını söyler; fabrika koşullarının boyu kısalttığına dair bir yargı kurmaz. Doğru şık (E): Metin yalnız bir fark ve olası nedenleri (beslenme, göç öncesi yoksulluk) anlatır; fabrika koşullarını neden olarak göstermez, bu yüzden çıkarılamaz. Çeldiriciler: A — Çıkarılır: 'farkın bir bölümü göçten önce başlamıştır' cümlesi fabrika yaşamının tek neden olmadığını gösterir. B — Çıkarılır: 'Tarihçilerin çoğu bu farkı ... yetersiz beslenmeye bağlar.' C — Çıkarılır: 'kentlere göç edenlerin ailelerinin kırsalda da yoksul olduğu bilinmektedir.' D — Çıkarılır: son cümle bunu açıkça söyler.",
+  "p": "Sanayi Devrimi'nin ilk yıllarında fabrika işçilerinin boy ortalamasının kırsaldaki yaşıtlarından kısa olduğu saptanmıştır. Tarihçilerin çoğu bu farkı çocukluktaki yetersiz beslenmeye bağlar. Ancak kentlere göç edenlerin ailelerinin kırsalda da yoksul olduğu bilinmektedir; yani farkın bir bölümü göçten önce başlamıştır."
+ },
+ {
+  "id": "z4-turkce-004",
+  "s": "turkce",
+  "t": "Paragraf",
+  "d": 3,
+  "q": "Bu parçada asıl anlatılmak istenen aşağıdakilerden hangisidir?",
+  "o": [
+   "Çeviride kültür bilgisi, dil bilgisinden daha önemlidir.",
+   "İki dili kusursuz bilen herkes iyi çevirmen olur.",
+   "Çevirmen, metnin kültürünün sezdirdiği anlamları da taşımak zorundadır.",
+   "İyi bir çeviri, dil yeterliliğinin ve kültür bilgisinin birlikte bulunmasını gerektirir.",
+   "Sözcük dağarcığı dar olan çevirmen metni sakatlar."
+  ],
+  "a": 3,
+  "x": "Metin dayanağı: Birinci bölüm kültür bilgisinin gerekliliğini, 'Öte yandan' ile başlayan son bölüm dil/sözcük yeterliliğinin de gerekliliğini söyler. Doğru şık (D): Parça iki koşulu birbirine karşı değil, birlikte arar: kültür bilgisi tek başına yetmez, dil yeterliliği de. Çeldiriciler: A — Parça iki bilgiyi birbirine üstün tutmaz; ikisini de gerekli sayar. B — Parça tam tersini söyler: kültürü tanımayan, dilleri kusursuz bilse de iyi çevirmen sayılamaz. C — Parçanın yalnız ilk yarısıdır; 'kültür bilgisi tek başına yetmez' diyen ikinci yarıyı karşılamaz (kısmi şık). E — Parçanın yalnız son cümlesidir; kültür bilgisinin gerekliliğini içermez (kısmi şık).",
+  "p": "Çeviri, sözcüklerin bir dilden ötekine aktarılmasından ibaret değildir; çevirmen, metnin içinden çıktığı kültürün sezdirdiği anlamları da taşımak zorundadır. İki dili kusursuz bilen ama bu dillerin kültürlerini tanımayan biri bu yüzden iyi çevirmen sayılamaz. Öte yandan kültür bilgisi tek başına yetmez; sözcük dağarcığı dar olan bir çevirmen, kültürü ne kadar iyi bilirse bilsin, metni sakatlar."
+ }
+]

@@ -3,7 +3,7 @@
 import fs from "node:fs";
 const oku = n => JSON.parse(fs.readFileSync(new URL(`../cikti/${n}.json`, import.meta.url), "utf8"));
 const H = "ABCDE";
-const ASIRI = /\b(hiç|hiçbir|hiçbiri|her zaman|her seferinde|daima|asla|mutlaka|tüm|tamamı|tamamen|bütün|yalnızca|sürekli|kesinlikle|ne düzeyde olursa olsun|hangi yolla)\b/i;
+const ASIRI = /(?<![\p{L}])(hiç|hiçbir|hiçbiri|bütünüyle|hepsinin|hepsi|her zaman|her seferinde|daima|asla|mutlaka|tüm|tamamı|tamamen|bütün|yalnızca|sürekli|kesinlikle|ne düzeyde olursa olsun|hangi yolla)(?![\p{L}])/iu; // \b Türkçe harflerde (ç, ı…) çalışmaz; harf sınırı Unicode ile
 export const ozellik = {
   "nokta ile bitiş": o => /[.!?]$/.test(o.trim()),
   "virgül veya noktalı virgül": o => /[,;]/.test(o),
@@ -25,7 +25,7 @@ export function olc(q) {
   const biçim = [];
   for (const [ad, f] of Object.entries(ozellik)) {
     const d = f(q.o[q.a]), ayniDeger = q.o.filter((o, i) => i !== q.a && f(o) === d).length;
-    if (ad === "aşırılık sözcüğü") { if (!d && ayniDeger === 0) biçim.push("doğru şık ölçülü, dört yanlışın dördü aşırı sözcük içeriyor"); else if (!d && q.o.filter((o, i) => i !== q.a && f(o)).length >= 3) biçim.push("doğru şık ölçülü, yanlışların çoğu aşırı sözcük içeriyor"); }
+    if (ad === "aşırılık sözcüğü") { if (!d && ayniDeger === 0) biçim.push("doğru şık ölçülü, dört yanlışın dördü aşırı sözcük içeriyor"); else if (!d && q.o.filter((o, i) => i !== q.a && f(o)).length >= 3) biçim.push("doğru şık ölçülü, yanlışların çoğu aşırı sözcük içeriyor"); else if (d && ayniDeger === 0) biçim.push("yalnız doğru şıkta aşırılık sözcüğü var"); }
     else if (ayniDeger === 0) biçim.push(`yalnız doğru şıkta ${d ? "" : "YOK: "}${ad}${d ? " var" : " (dört yanlışta var)"}`);
   }
   const ort2 = ortusme(q), mx = Math.max(...ort2), ortEnYuksek = ort2[q.a] === mx && ort2.filter(v => v === mx).length === 1;

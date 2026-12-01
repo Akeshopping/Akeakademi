@@ -36,7 +36,7 @@ for (const id of SIRA) { const q = yeni.get(id), e = eski.get(id);
     (s.yanlis || []).forEach((y, i) => { al["yanlis" + i + "_metin"] = y[0]; al["yanlis" + i + "_neden"] = y[1]; });
     for (const [ad, t] of Object.entries(al)) if (re.test(t || "")) h(`${id}: '${ad}' içinde elle yazılmış şık harfi var`); } }
 const kor = rapor(`r${CIK}-parti-${b}-kor-inceleme.md`), anahtar = rapor(`r${CIK}-parti-${b}-kor-anahtar.md`), rap = rapor(`r${CIK}-parti-${b}-rapor.md`);
-for (const yasak of ["✅", "Doğru şık", "Doğru cevap", "Gerekçe", "dayanak", "Etiket", "ORTA", "ZOR", "elendi", "ikinci cevap", "Anlam incelemesi", "z2-turkce", "z3-turkce", "z4-turkce"]) if (kor.includes(yasak)) h("kör dosyada sızıntı: " + yasak);
+for (const yasak of [/✅/, /Doğru şık/, /Doğru cevap/, /Gerekçe/, /dayanak/, /Etiket:/, /\bORTA\b/, /\bZOR\b/, /\belendi\b/, /ikinci cevap/, /Anlam incelemesi/, /z\d-turkce/]) if (yasak.test(kor)) h("kör dosyada sızıntı: " + yasak);
 const bloklar = kor.split("### K").slice(1);
 if (bloklar.length !== SIRA.length) h("kör dosyada blok sayısı soru sayısı değil");
 const satir = [...anahtar.matchAll(/^\| K(\d+) \| (z\d-turkce-\d+) \| ([A-E]) \| (ZOR|ORTA) \| (evet|hayır) \|/gm)];

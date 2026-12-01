@@ -169,7 +169,7 @@ E) Özel ders alan öğrencilerin okulun verdiği ödevleri de yapmak zorunda ol
 
 **Dört yanlış neden elendi (SONRA):**
 - B) Öğrenci sayısına dair parçada bilgi yoktur.
-- C) Parça tersini söyler: ödev yapmayanların çoğu zaten özel ders alıyordu.
+- C) Parçadan çıkarılamaz: özel ders almak daha az hazırlanmış olmayı kesin çürütmez, ama parça hazırlık düzeyinden de söz etmez. Güvenilmezliğin nedeni olarak gösterilen etken özel derstir; bu şık metinde bulunmayan bir iddiaya dayanır.
 - D) Eğitimcilerin tutumu parçada güvenilmezliğin nedeni olarak gösterilmez; güvenilmezlik özel ders etkeninden gelir.
 - E) Özel ders alanların ödev yapma zorunluluğu hakkında bilgi yoktur; sorun özel dersin başarıyı etkilemesidir.
 

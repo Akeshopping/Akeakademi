@@ -22,7 +22,7 @@ Biçim ipucu ayrıntısı (önce):
 - z2-turkce-016: yalnız doğru şıkta tırnak işareti var; yalnız doğru şıkta rakam var
 - z3-turkce-006: yalnız doğru şıkta virgül veya noktalı virgül var; yalnız doğru şıkta tırnak işareti var
 - z4-turkce-008: yalnız doğru şıkta virgül veya noktalı virgül var
-- z3-turkce-013: doğru şık ölçülü, yanlışların çoğu aşırı sözcük içeriyor
+- z3-turkce-013: doğru şık ölçülü, dört yanlışın dördü aşırı sözcük içeriyor
 
 Biçim ipucu ayrıntısı (sonra):
 - yok
@@ -31,9 +31,9 @@ Biçim ipucu ayrıntısı (sonra):
 
 ## 42 sözel sorunun tamamı (kalan 34 soruya DOKUNULMADI)
 
-- r10 (önce): metin şıklı: 40 soru · doğru şık tek başına en uzun 33 · oran ≥1,30 29 · biçim ipucu 15 · herhangi bir ipucu 35
-- r11 (sonra): metin şıklı: 40 soru · doğru şık tek başına en uzun 25 · oran ≥1,30 22 · biçim ipucu 10 · herhangi bir ipucu 27
-- Dokunulmayan 34 soru (r10=r11): 34 soru · tek uzun 26 · oran ≥1,30 23 · biçim ipucu 10 · herhangi bir ipucu 28
+- r10 (önce): metin şıklı: 40 soru · doğru şık tek başına en uzun 33 · oran ≥1,30 29 · biçim ipucu 16 · herhangi bir ipucu 36
+- r11 (sonra): metin şıklı: 40 soru · doğru şık tek başına en uzun 25 · oran ≥1,30 22 · biçim ipucu 11 · herhangi bir ipucu 28
+- Dokunulmayan 34 soru (r10=r11): 34 soru · tek uzun 26 · oran ≥1,30 23 · biçim ipucu 11 · herhangi bir ipucu 29
 
 **'En uzun şıkkı seç' tahmincisi, 8 soruda:** önce 8/8, sonra 0/8 doğru (rastgele tahminin beklentisi 1,6/8).
 **Doğru şık konumu, 8 soruda:** önce {"E":2,"C":1,"A":3,"D":1,"B":1}, sonra {"B":2,"C":3,"D":2,"A":1}. 42 sözelde: önce {"D":7,"B":5,"E":13,"A":11,"C":6}, sonra {"D":8,"B":6,"E":11,"A":9,"C":8}.

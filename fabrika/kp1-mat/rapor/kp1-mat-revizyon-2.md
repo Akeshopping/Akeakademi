@@ -3,12 +3,12 @@
 **Taslak · öğrenciye yayımlanmadı · D1'e aktarılmadı · PR #48 taslak.**
 
 ## Sorun
-Önceki metinde okulda yalnız 9–12. sınıfların bulunduğu yazmıyordu. Başka sınıflar olsaydı, örneğin 60 öğrenci başka sınıflarda olsaydı, 11. ve 12. sınıfa kalan pay değişir ve 12. sınıf 80 kişi olabilirdi. Tek cevap garantisi yoktu.
+Önceki metinde okulda yalnız 9–12. sınıfların bulunduğu yazmıyordu. Başka sınıflar olsaydı, örneğin 60 öğrenci başka sınıflarda olsaydı, 11. ve 12. sınıfa kalan pay değişir ve 12. sınıf 80 kişi olabilirdi (yeni metinle tek cevap 100). Tek cevap garantisi yoktu.
 
 ## Değişiklik
 - Soru kökü: "Bir okulda **yalnız 9, 10, 11 ve 12. sınıflar bulunmaktadır ve okulda toplam 720 öğrenci vardır**." (önce: "Bir okulda 720 öğrenci vardır.")
 - Çözümün ilk adımına "Okulda yalnız bu dört sınıf var" eklendi.
-- Şıklar, doğru cevap (80) ve doğru cevap konumu **değişmedi**.
+- Şıklar, doğru cevap (100) ve doğru cevap konumu **değişmedi**.
 - Kaynak JSON, taslak ve meta dosyası, kör dosya, çözümler, rapor ve karar tablosu birlikte yeniden üretildi.
 
 ## Kör inceleme durumu

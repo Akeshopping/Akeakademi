@@ -10,7 +10,7 @@ const NOT = {
   "kp1-mat-012": ["Parçalı tanım ‘x<1 ise … x≥1 ise’ biçiminde yazılı; küme parantezi yok ama okunuş net.", "Net.", "Bankada yok."],
   "kp1-mat-014": ["Eş zamanlılık ve seferlerin sürekliliği açıkça yazıldı (önceki sürüm 17/18 belirsizdi).", "9, 10, 16, 18 adlandırılmış hata; 18 ‘bir terminal buluşması da sayıldı’ okumasıyla örtüşür ve bilerek çeldiricidir.", "Bankada yok (z5-mat-004 farklı kavram)."],
   "kp1-mat-015": ["Net.", "Net.", "z3-mat-020 ile aynı ‘beş sayı, ortalama–medyan’ ailesi; kısıtlar ve sorulan nicelik farklı. Aynı aileden iki soru bankada olması insan kararına bırakıldı, kopya sayılmadı."],
-  "kp1-mat-016": ["Önceki sürümde okulda başka sınıf olup olmadığı yazmıyordu (başka sınıflara 60 öğrenci düşerse 12. sınıf 80 olabilirdi; tek cevap yoktu). Yeni metin ‘yalnız 9, 10, 11 ve 12. sınıflar’ diyor; tek cevap 80.", "Net.", "GRF-007/010 iki grafik karşılaştırır; farklı."],
+  "kp1-mat-016": ["Önceki sürümde okulda başka sınıf olup olmadığı yazmıyordu (başka sınıflara 60 öğrenci düşerse 12. sınıf 80 olabilirdi; tek cevap yoktu). Yeni metin ‘yalnız 9, 10, 11 ve 12. sınıflar’ diyor; tek cevap 100.", "Net.", "GRF-007/010 iki grafik karşılaştırır; farklı."],
   "kp1-mat-019": ["Değilleme kapsamı netleştirildi (önceki sürüm 39/40 okumasına açıktı).", "Net; 1/40 şıkkı yeni okumada da yanlış.", "Bankada yok."],
   "kp1-mat-022": ["Net; m sınırı olmadan toplam sonsuz olurdu, sınır metinde var.", "Net.", "PILOT-017 tam sayı çözüm sayma ailesi; mekanizma farklı."],
   "kp1-mat-023": ["Net; ‘iş kaçıncı gün biter’ gün içinde bitmeyi kapsar.", "4, 5, 6, 8 adlandırılmış hata (B ile başlama = 10 şıkta yok).", "Bankada dönüşümlü çalışma yok."],

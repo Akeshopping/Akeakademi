@@ -13,10 +13,10 @@ Her soru için: cevabınızı işaretleyin; eminliğinizi yazın; doğru olabile
 **Soru:** Bu iki görüş arasındaki temel ayrılık aşağıdakilerden hangisidir?
 
 A) Yaya bölgesi yapıldığında çarşıya gelen toplam kişi sayısının artıp artmayacağı  
-B) Tarihi çarşının korunması için yaya bölgesinin zorunlu olup olmadığı  
-C) Kişi sayısındaki artışın araçla gelenlerin kaybını karşılayıp karşılamayacağı  
-D) Yaya bölgesinin esnafın kazancını etkileyip etkilemeyeceği  
-E) Kent merkezinde araç trafiğinin sınırlanmasının gerekli olup olmadığı
+B) Kent merkezindeki tarihi çarşının korunması için yaya bölgesinin zorunlu olup olmadığı  
+C) Artan müşteriden gelecek kazancın araçla gelenlerin kaybını karşılayıp karşılamayacağı  
+D) Yaya bölgesi yapılmasının çarşıdaki esnafın kazancını etkileyip etkilemeyeceği  
+E) Kent merkezinde araç trafiğinin genel olarak sınırlanmasının gerekli olup olmadığı
 
 **Cevabınız:** ☐A ☐B ☐C ☐D ☐E   **Eminlik:** ☐düşük ☐orta ☐yüksek
 **Başka doğru olabilecek şık var mı (hangisi, neden):** ________
@@ -53,7 +53,7 @@ E) Kaçak oranının yüksekliği, çoğu zaman eski boruların değiştirilmesi
 A) Dondurma satışlarının yaz aylarında kentin her bölgesinde aynı oranda artması  
 B) Sıcak havanın hem dondurma tüketimini hem de denize girme sıklığını artırması  
 C) Boğulma olaylarının çoğunun dondurma satış noktalarına yakın yerlerde yaşanması  
-D) Dondurma yiyenlerin arasında yüzme bilmeyenlerin daha sık görülmesi  
+D) Dondurma fiyatlarının yaz aylarında önceki yıllara göre değişmemiş olması  
 E) Boğulanların büyük bölümünün o gün dondurma yemiş olduğunun saptanması
 
 **Cevabınız:** ☐A ☐B ☐C ☐D ☐E   **Eminlik:** ☐düşük ☐orta ☐yüksek
@@ -141,13 +141,13 @@ E) I numaralı cümledeki yargıyı genelleyerek pekiştirmek
 
 ### K8
 
-**Parça:** Pek çok kişi, bir ormanın yangından sonra yok olduğunu sanır. Oysa bazı çam türlerinin kozalakları ancak yüksek ısıda açılır; yangın, tohumların toprağa düşmesini sağlar. Yanmış alan kısa sürede yeşerir ve ormanın yenilenmesi hızlanır.
+**Parça:** Pek çok kişi, bir ormanın yangından sonra yok olduğunu sanır. Oysa bazı çam türlerinin kozalakları ancak yüksek ısıda açılır; yangın, bu türlerde tohumların toprağa düşmesini sağlar. Uygun koşullar sağlandığında bu durum, yanmış alanda ormanın yenilenmesine katkıda bulunabilir.
 
 **Soru:** Bu parçaya en uygun başlık aşağıdakilerden hangisidir?
 
 A) Ormanların Yangınla Yok Oluşu  
 B) Çam Kozalaklarının Yapısal Özellikleri  
-C) Yangının Bazı Ormanları Yenilemesi  
+C) Yangının Bazı Çam Ormanlarına Katkısı  
 D) Orman Yangınlarıyla Mücadele Yolları  
 E) Tohumların Rüzgârla Taşınması
 

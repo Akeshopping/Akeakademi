@@ -11,23 +11,23 @@
 | K5 | z2-turkce-015 | D | ORTA | evet |
 | K6 | z2-turkce-010 | D | ORTA | evet |
 | K7 | z2-turkce-018 | D | ORTA | evet |
-| K8 | z2-turkce-014 | C | ORTA | hayır |
+| K8 | z2-turkce-014 | C | ORTA | evet |
 
 ---
 
 ### K1 · z2-turkce-012 · doğru şık C
 
-**Doğru cevap:** C) Kişi sayısındaki artışın araçla gelenlerin kaybını karşılayıp karşılamayacağı
+**Doğru cevap:** C) Artan müşteriden gelecek kazancın araçla gelenlerin kaybını karşılayıp karşılamayacağı
 
-**Gerekçe:** İki görüş artışı kabul eder; ayrıldıkları nokta bu artışın araçla gelenlerin kaybını telafi edip etmeyeceğidir. Metin dayanağı: İkinci görüş: yaya bölgesi 'gelen kişi sayısını artırsa bile araçla gelen alışverişçileri uzaklaştıracağı için kazancı düşürür.'
+**Gerekçe:** İki görüş de müşteri sayısının artacağını kabul eder. Birincisi bu artıştan doğan kazancın esnafı kazançlı çıkaracağını, ikincisi araçla gelen alışverişçilerin kaybının bu kazancı aşacağını söyler; ayrılık, artan kişi sayısından gelen kazancın bu kaybı telafi edip etmeyeceğindedir. Metin dayanağı: İkinci görüş: yaya bölgesi 'gelen kişi sayısını artırsa bile araçla gelen alışverişçileri uzaklaştıracağı için kazancı düşürür.'
 
 **Yanlışlar neden elendi:**
 - A) İkinci görüş 'gelen kişi sayısını artırsa bile' diyerek artışı kabul eder; tartışılan artış değil, sonucudur.
 - B) İki görüş de çarşının korunmasını tartışmaz.
-- D) İki görüş de kazancın etkileneceğini kabul eder (biri artar, öteki düşer); ayrılık etkinin yönündedir.
+- D) İki görüş de kazancın etkileneceğini kabul eder (biri artar, öteki düşer); ayrılık, artan müşterinin kazancının araçla gelenlerin kaybını karşılayıp karşılamayacağındadır.
 - E) Parçada genel trafik sınırlaması tartışılmaz.
 
-**Olası ikinci cevap:** Düşük. A ve D yakındır, ama ikinci görüş ikisini de birinci görüşle paylaşır (artış, etki); ayrılık yalnız doğru şıktadır.
+**Olası ikinci cevap:** Düşük. A ve D yakındır, ama iki görüş ikisini de paylaşır (artış olacağı, kazancın etkileneceği); ayrılık yalnız kazancın kayıp karşısında yeterli olup olmadığındadır ve doğru şık bunu açıkça söyler.
 
 **Doğru şık metni parçadan doğrudan alıyor mu:** YENİDEN İFADE (tek adım). Doğru şık, ikinci görüşün 'artırsa bile ... uzaklaştıracağı' kısmını soruya dönüştürür; parçadaki sözcükler ('artış', 'araçla gelen') şıkta da geçer.
 
@@ -60,10 +60,10 @@
 **Yanlışlar neden elendi:**
 - A) Satışların bölgelere dağılımı ilişkinin nedenini değiştirmez; çıkarımı zayıflatmaz.
 - C) Birlikteliği pekiştirir; ortak bir neden göstermez.
-- D) Çıkarımı zayıflatmaz; boğulmanın başka bir nedenini de göstermez.
+- D) Fiyatın değişmemesi ne ortak bir neden gösterir ne de dondurma ile boğulma arasındaki bağı pekiştirir ya da zayıflatır; çıkarıma etki etmez.
 - E) Birlikteliği pekiştirir; çıkarımı zayıflatmaz.
 
-**Olası ikinci cevap:** Düşük. Dört yanlış şıkkın hiçbiri iki olayı birlikte artıran ortak bir neden vermez; C ve E çıkarımı pekiştirir.
+**Olası ikinci cevap:** Düşük. Dört yanlış şıkkın hiçbiri iki olayı birlikte artıran ortak bir neden ya da boğulma için başka bir açıklama vermez; C ve E çıkarımı pekiştirir, A ve D nötrdür.
 
 **Doğru şık metni parçadan doğrudan alıyor mu:** UYGULAMA (tekrar yok). Doğru şık parçadaki cümleyi tekrar etmez; 'ortak neden' kavramını yeni duruma uygular (sıcak hava).
 
@@ -143,11 +143,17 @@
 
 ### K8 · z2-turkce-014 · doğru şık C
 
-**Doğru cevap:** C) Yangının Bazı Ormanları Yenilemesi
+**Doğru cevap:** C) Yangının Bazı Çam Ormanlarına Katkısı
 
-**Gerekçe (r12 açıklaması, değişmedi):** Parça, yaygın yargıyı ('yok olur') düzeltir ve bazı çamlarda yangının tohum salımıyla yenilenmeyi hızlandırdığını anlatır (C). A parçanın reddettiği görüştür; B tek bir ayrıntıyı (kozalak) başlık yapar, ana fikri karşılamaz; D ve E metinde işlenmez.
+**Gerekçe:** Başlık parçanın bütününü, sınırlarıyla birlikte kapsar: yangın yalnız bazı çam ormanlarında ve uygun koşullarda yenilenmeye katkı yapar; her ormanı yenilediği söylenmez. Metin dayanağı: Parça, yaygın yargıyı ('yok olur') düzeltir; bazı çam türlerinde yangının tohumların toprağa düşmesini sağladığını ve uygun koşullarda yenilenmeye katkıda bulunabileceğini söyler.
 
-**Olası ikinci cevap:** Düşük. Kozalak ve tohum şıkları parçadaki ayrıntılara değinir ama bütünü karşılamaz; en yakın çeldirici kozalak şıkkıdır ve ana fikri (yenilenme) söylemez.
+**Yanlışlar neden elendi:**
+- A) Parça bu yaygın yargıyı ('yok olur') düzeltir; başlık parçanın reddettiği görüştür.
+- B) Tek bir ayrıntıyı (kozalak) başlık yapar; yangının yenilenmeye katkısını karşılamaz.
+- D) Mücadele yöntemleri parçada işlenmez.
+- E) Rüzgârla taşınma parçada geçmez; tohum, kozalağın yangında açılmasıyla toprağa düşer.
 
-**Doğru şık metni parçadan doğrudan alıyor mu:** YENİDEN İFADE (özet). Başlık parçanın tümünü ('yangın', 'ormanın yenilenmesi') özetler; sözcükler parçada geçer; eşleştirmeyle de bulunabilir.
+**Olası ikinci cevap:** Düşük. B parçadaki bir ayrıntıdır ve bütünü karşılamaz; A parçanın reddettiği yargıdır; D ve E parçada işlenmez.
+
+**Doğru şık metni parçadan doğrudan alıyor mu:** YENİDEN İFADE (özet). Başlık parçanın tümünü ('yangın', 'bazı çam', 'katkıda bulunabilir') özetler; sözcükler parçada geçer; eşleştirmeyle de bulunabilir.
 

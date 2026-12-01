@@ -13,9 +13,9 @@ Durum: **İNSAN İNCELEMESİ BEKLİYOR.** Hiçbir soru yayıma hazır değil; D1
 | z2-turkce-010 | ORTA | D | evet | Anlam sağlam (alternatif neden). Eski çeldiricilerden ikisi ('yapım maliyeti', 'istatistikleri yayımlaması') savunmayla ilgisiz olduğu için kolayca eleniyordu; savunmayla ilgili ama onu zayıflatmayan şıklara çevrildi (hafif/ağır kaza dağılımı, başka düzenleme olmaması). İlk taslaktaki 'tanıtım kampanyası' şıkkı kampanya sürücü davranışını da etkilemiş olabileceği için alternatif neden gibi okunabilirdi; bu yüzden alınmadı. |
 | z2-turkce-011 | ORTA | D | evet | Anlam sağlam. Eski çeldiricilerin dördü de 'hiçbir önemi yoktur', 'hiçbir metinde', 'yalnızca', 'güvenmemelidir' gibi aşırı ve açıkça parçayla çelişen yargılardı; makul ama parçanın dengesini bozan sonuçlara çevrildi. İlk taslaktaki 'sözcük karşılıklarını bulmak yerine genel havayı aktarmakla yetinmelidir' şıkkı akışı bozmayan bir sonuç gibi de okunabileceği için alınmadı. |
 | z2-turkce-012 | ORTA | C | evet | Anlam sağlam. Eski doğru şık 96 karakter ve virgül içeriyordu (yüzey ipucu); eski çeldiricilerden ikisi ('çarşının korunması', 'esnafın kazancının önemsenmesi') iki görüşün de tartışmadığı konulardı. Makul ama parçaya göre ayrılık olmayan noktalara çevrildi. |
-| z2-turkce-014 | ORTA | C | hayır | Anlam sağlam: başlık parçanın bütününü kapsar (yangın bazı ormanları yok etmez, yeniler). Yanlışlar makul: biri parçanın reddettiği görüş, biri tek ayrıntı (kozalak), biri parçada işlenmeyen konu, biri tohumla ilgili ama başlık olamayacak kadar dar. |
+| z2-turkce-014 | ORTA | C | evet | Anlam sağlam. Önceki parçada 'yanmış alan kısa sürede yeşerir ve ormanın yenilenmesi hızlanır' cümlesi her yanmış alan için geçerliymiş gibi okunabilen bir genellemeydi; kaldırıldı. Yeni parça yangının etkisini bazı çam türleriyle ve uygun koşullarla sınırlar, başlık da 'bazı' ve 'katkı' sözcükleriyle bu sınırı korur. Yanlışlar: biri parçanın reddettiği görüş, biri tek ayrıntı, biri parçada işlenmeyen konu, biri tohumla ilgili ama parçada geçmeyen bir taşınma biçimi. |
 | z2-turkce-015 | ORTA | D | evet | Anlam sağlam (gerekli koşullar). 'Kesinlikle doğrudur' ifadesi iki gerekli koşuldan çıkar. Yanlışlar koşulları tek tek bozar (yetersiz koşulu yeterli sayma, bir koşulu atlama) ya da metinde olmayan bir kural ekler. |
-| z2-turkce-017 | ORTA | B | evet | Anlam sağlam (ortak neden). Eski çeldiricilerden üçü kısa ve konu dışıydı (marka sayısı, yüzme bilmeyen satıcılar, boğulmaların gece olması); yalnız biri çıkarımı pekiştiriyordu. Şimdi hepsi aynı alandan ve çıkarımı zayıflatmayan (nötr ya da pekiştiren) şıklardır. 'Kış aylarında satışların azalması' gibi ortak neden fikrini de çağrıştırabilecek şıklardan bilerek kaçınıldı. |
+| z2-turkce-017 | ORTA | B | evet | Anlam sağlam (ortak neden). Eski çeldiricilerden üçü kısa ve konu dışıydı (marka sayısı, yüzme bilmeyen satıcılar, boğulmaların gece olması); yalnız biri çıkarımı pekiştiriyordu. Şimdi hepsi aynı alandan ve çıkarımı zayıflatmayan (nötr ya da pekiştiren) şıklardır. Parti 2 kör çözümünde 'yüzme bilmeyenlerin daha sık görülmesi' şıkkı boğulma için dondurma dışında bir açıklama gibi okunabildiği ve 'daha sık'ın karşılaştırma grubu belirsiz olduğu için ikinci cevap riski taşıdı (kullanıcı bulgusu); nötr bir fiyat şıkkıyla değiştirildi. 'Kış aylarında satışların azalması' gibi ortak neden fikrini de çağrıştırabilecek şıklardan bilerek kaçınıldı. |
 | z2-turkce-018 | ORTA | D | evet | Anlam sağlam (bağlaç işlevi). Eski çeldiricilerden ikisi ('konuyu başka bir alana taşımak', 'örnek vermek') işlev sorularının bilinen kolay yanlışlarıydı; I ve III ile ilişkili, daha makul yanlış işlevlere çevrildi. |
 
 ## 2. İKİNCİ CEVAP değerlendirmesi
@@ -24,10 +24,10 @@ Durum: **İNSAN İNCELEMESİ BEKLİYOR.** Hiçbir soru yayıma hazır değil; D1
 | z2-turkce-009 | düşük | Düşük. Dört yanlış şık metinden doğrudan çıkarılır; doğru şık metinde geçmeyen bir karşılaştırma ister. Küçük risk: 'boruların kendisinden değil' ifadesinden boru eskiliğinin basınçla ilgisiz olduğu düşünülebilir; bu da eski/yeni karşılaştırmasını çıkarılabilir yapmaz. |
 | z2-turkce-010 | düşük | Düşük. Dört yanlış şıktan hiçbiri azalmanın başka bir nedenini göstermez; üçü savunmayı güçlendirir, biri (hafif/ağır kaza) nötrdür. |
 | z2-turkce-011 | düşük | Düşük. Dört yanlış şıktan üçü parçanın söylediğiyle çelişir (A, B) ya da parçanın amacını aşar (C); E parçadan konu değiştirir. Hiçbiri parçanın 'sözcük karşılığı gerekli, ama yetmeyebilir' dengesini korumaz. |
-| z2-turkce-012 | düşük | Düşük. A ve D yakındır, ama ikinci görüş ikisini de birinci görüşle paylaşır (artış, etki); ayrılık yalnız doğru şıktadır. |
-| z2-turkce-014 | düşük | Düşük. Kozalak ve tohum şıkları parçadaki ayrıntılara değinir ama bütünü karşılamaz; en yakın çeldirici kozalak şıkkıdır ve ana fikri (yenilenme) söylemez. |
+| z2-turkce-012 | düşük | Düşük. A ve D yakındır, ama iki görüş ikisini de paylaşır (artış olacağı, kazancın etkileneceği); ayrılık yalnız kazancın kayıp karşısında yeterli olup olmadığındadır ve doğru şık bunu açıkça söyler. |
+| z2-turkce-014 | düşük | Düşük. B parçadaki bir ayrıntıdır ve bütünü karşılamaz; A parçanın reddettiği yargıdır; D ve E parçada işlenmez. |
 | z2-turkce-015 | düşük | Düşük. Dört yanlıştan üçü iki koşuldan birini atlar ya da tek başına yeterli sayar; E metinde olmayan bir kural ekler, 'kesinlikle doğru' değildir. |
-| z2-turkce-017 | düşük | Düşük. Dört yanlış şıkkın hiçbiri iki olayı birlikte artıran ortak bir neden vermez; C ve E çıkarımı pekiştirir. |
+| z2-turkce-017 | düşük | Düşük. Dört yanlış şıkkın hiçbiri iki olayı birlikte artıran ortak bir neden ya da boğulma için başka bir açıklama vermez; C ve E çıkarımı pekiştirir, A ve D nötrdür. |
 | z2-turkce-018 | düşük | Düşük. A, C ve E I'e bağlanan işlevlerdir; 'Ancak' bağlacı yalnızca sınırlamayı karşılar. |
 
 Risk düzeyi benim değerlendirmemdir. "Düşük" bile olsa ikinci cevabı yalnız insan kör çözümü sınar.
@@ -38,10 +38,10 @@ Risk düzeyi benim değerlendirmemdir. "Düşük" bile olsa ikinci cevabı yaln�
 | z2-turkce-009 | C → B | 75 / 86.5 (0.87) | 93 / 86.5 (1.08) | hayır → hayır | yok | 1/0 → 0/0 |
 | z2-turkce-010 | A → D | 95 / 66 (1.44) | 88 / 80.3 (1.1) | evet → hayır | yok | 0/0 → 0/0 |
 | z2-turkce-011 | A → D | 115 / 70 (1.64) | 94 / 88.5 (1.06) | evet → hayır | yok | 0/3 → 0/0 |
-| z2-turkce-012 | A → C | 96 / 54.5 (1.76) | 77 / 68.5 (1.12) | evet → hayır | yok | 0/0 → 0/0 |
-| z2-turkce-014 | C (değişmedi) | 34 / 33 (1.03) | 34 / 33 (1.03) | hayır → hayır | yok | 0/0 → 0/0 |
+| z2-turkce-012 | A → C | 96 / 54.5 (1.76) | 86 / 81.3 (1.06) | evet → hayır | yok | 0/0 → 0/0 |
+| z2-turkce-014 | C (değişmedi) | 34 / 33 (1.03) | 37 / 33 (1.12) | hayır → hayır | yok | 0/0 → 0/0 |
 | z2-turkce-015 | C → D | 90 / 73.3 (1.23) | 82 / 73.3 (1.12) | evet → hayır | yok | 1/3 → 1/3 |
-| z2-turkce-017 | D → B | 78 / 47.8 (1.63) | 77 / 73.3 (1.05) | evet → hayır | yok | 0/0 → 0/0 |
+| z2-turkce-017 | D → B | 78 / 47.8 (1.63) | 77 / 74.8 (1.03) | evet → hayır | yok | 0/0 → 0/0 |
 | z2-turkce-018 | D (değişmedi) | 54 / 41.3 (1.31) | 54 / 53 (1.02) | evet → hayır | yok | 0/0 → 0/0 |
 
 **Parti özeti (8 soru):** doğru şık tek başına en kısa (ters ipucu): **0 → 0**; doğru şık tek başına en uzun: **6 → 0**; oran ≥ 1,30: **5 → 0**; biçim ipucu: **4 → 0**; metinle sözcük örtüşmesi en yüksek şıkkın doğru şık olduğu soru: **3 → 4** (örtüşme ipucu doğru şık metinden çıkarıldığı için kısmen doğaldır, giderilmedi).
@@ -53,13 +53,33 @@ Risk düzeyi benim değerlendirmemdir. "Düşük" bile olsa ikinci cevabı yaln�
 | z2-turkce-009 | ÇIKARIM (tekrar yok) | Doğru şık çıkarılamayandır; metindeki bir cümleyi tekrar etmez. Dört yanlış (çıkarılabilen) şıkkın ikisi metni neredeyse birebir tekrar eder. | doğru şıkkın sözcük köklerinin %60'i parçada geçiyor (5 şık arasında 5. sırada); parçayla en uzun ardışık ortak dizi 4 sözcük ("eklem yerlerindeki basınç dalgalanmaları"), yanlış şıklarda en çok 6 |
 | z2-turkce-010 | UYGULAMA (tekrar yok) | Doğru şık parçadaki cümleyi tekrar etmez; savunmanın dayandığı bağa alternatif bir neden bulmayı ister. | doğru şıkkın sözcük köklerinin %30'i parçada geçiyor (5 şık arasında 4. sırada); parçayla en uzun ardışık ortak dizi 1 sözcük, yanlış şıklarda en çok 4 |
 | z2-turkce-011 | YENİDEN İFADE (iki cümle) | Doğru şık, parçanın 'sözcük karşılığı' ve 'anlatım biçimi / okurda etki' ikilisini sonuç cümlesine çevirir; eşleştirmeyle de bulunabilir. | doğru şıkkın sözcük köklerinin %56'i parçada geçiyor (5 şık arasında 1. sırada); parçayla en uzun ardışık ortak dizi 1 sözcük, yanlış şıklarda en çok 2 |
-| z2-turkce-012 | YENİDEN İFADE (tek adım) | Doğru şık, ikinci görüşün 'artırsa bile ... uzaklaştıracağı' kısmını soruya dönüştürür; parçadaki sözcükler ('artış', 'araçla gelen') şıkta da geçer. | doğru şıkkın sözcük köklerinin %57'i parçada geçiyor (5 şık arasında 3. sırada); parçayla en uzun ardışık ortak dizi 2 sözcük ("kişi sayısındaki"), yanlış şıklarda en çok 3 |
-| z2-turkce-014 | YENİDEN İFADE (özet) | Başlık parçanın tümünü ('yangın', 'ormanın yenilenmesi') özetler; sözcükler parçada geçer; eşleştirmeyle de bulunabilir. | doğru şıkkın sözcük köklerinin %100'i parçada geçiyor (5 şık arasında 1. sırada); parçayla en uzun ardışık ortak dizi 2 sözcük ("ormanları yenilemesi"), yanlış şıklarda en çok 2 |
+| z2-turkce-012 | YENİDEN İFADE (tek adım) | Doğru şık, ikinci görüşün 'artırsa bile ... uzaklaştıracağı' kısmını soruya dönüştürür; parçadaki sözcükler ('artış', 'araçla gelen') şıkta da geçer. | doğru şıkkın sözcük köklerinin %38'i parçada geçiyor (5 şık arasında 4. sırada); parçayla en uzun ardışık ortak dizi 2 sözcük ("araçla gelenlerin"), yanlış şıklarda en çok 4 |
+| z2-turkce-014 | YENİDEN İFADE (özet) | Başlık parçanın tümünü ('yangın', 'bazı çam', 'katkıda bulunabilir') özetler; sözcükler parçada geçer; eşleştirmeyle de bulunabilir. | doğru şıkkın sözcük köklerinin %100'i parçada geçiyor (5 şık arasında 1. sırada); parçayla en uzun ardışık ortak dizi 2 sözcük ("bazı çam"), yanlış şıklarda en çok 2 |
 | z2-turkce-015 | YENİDEN İFADE (iki koşul) | Doğru şık, parçadaki iki koşulu ('bütün bileşenleri doğal', 'belgelendirilmesi') tek cümlede birleştirir; sözcükler parçada geçer. | doğru şıkkın sözcük köklerinin %88'i parçada geçiyor (5 şık arasında 1. sırada); parçayla en uzun ardışık ortak dizi 3 sözcük ("bütün bileşenleri doğaldır"), yanlış şıklarda en çok 3 |
 | z2-turkce-017 | UYGULAMA (tekrar yok) | Doğru şık parçadaki cümleyi tekrar etmez; 'ortak neden' kavramını yeni duruma uygular (sıcak hava). | doğru şıkkın sözcük köklerinin %50'i parçada geçiyor (5 şık arasında 1. sırada); parçayla en uzun ardışık ortak dizi 2 sözcük ("dondurma tüketimini"), yanlış şıklarda en çok 2 |
 | z2-turkce-018 | ÇIKARIM (tekrar yok) | Doğru şık, 'Ancak' bağlacının işlevini ('sınır çizme') adlandırır; parçadaki sözcükleri tekrar etmez. | doğru şıkkın sözcük köklerinin %33'i parçada geçiyor (5 şık arasında 4. sırada); parçayla en uzun ardışık ortak dizi 1 sözcük, yanlış şıklarda en çok 1 |
 
 Otomatik ölçü yeniden ifadeyi yakalamaz; sınıflama elle yapıldı. DOĞRUDAN TEKRAR ve YENİDEN İFADE sınıfındaki sorularda doğru şık metin eşleştirmesiyle de bulunabilir.
+
+## 4. ÇEŞİTLİLİK (soru tipi / kurgu tekrarı)
+Aile = sorunun dayandığı kurgu. Aynı ailedeki sorular birbirinin benzeridir; tabloda bu partiye kadar yazılan sözel sorular (r12–r13) birlikte sayılır (r11'in 8 sorusu ve henüz işlenmeyen sorular bu tabloda yok).
+
+| Soru | Aile | Kurgu | Aynı ailede başka soru |
+|---|---|---|---|
+| z2-turkce-009 | çıkarılamaz | Parçadan çıkarılamayan yargı | — |
+| z2-turkce-010 | nedensellik | Alternatif neden: savunmayı zayıflatan bilgi (bisiklet yolu–kaza) | ⚠ TEKRAR: z2-turkce-004, z2-turkce-017 |
+| z2-turkce-011 | paragraf tamamlama | Parçanın sonuna uygun cümle | — |
+| z2-turkce-012 | iki görüş | İki görüş arasındaki temel ayrılık | — |
+| z2-turkce-014 | başlık | Parçaya uygun başlık | — |
+| z2-turkce-015 | koşul mantığı | Gerekli koşullardan kesin doğru çıkarım (etiket–belge) | ⚠ TEKRAR: z2-turkce-002 |
+| z2-turkce-017 | nedensellik | Ortak neden: birlikte artışı nedensellik sayma (dondurma–boğulma) | ⚠ TEKRAR: z2-turkce-004, z2-turkce-010 |
+| z2-turkce-018 | cümle işlevi | Bir cümlenin bağlaçtan doğan işlevi | — |
+
+**İşaretlenen tekrarlar:**
+- **koşul mantığı**: z2-turkce-002, z2-turkce-015 (2 soru)
+- **nedensellik**: z2-turkce-004, z2-turkce-010, z2-turkce-017 (3 soru; bunlardan 2 tanesi bu partide)
+
+Bu tekrarlar için soru değiştirilmedi; hangisinin tutulacağı ya da başka bir tiple değiştirileceği öğretmen kararıdır.
 
 ## Soru soru ayrıntı
 ---
@@ -122,7 +142,7 @@ E) Bisiklet yolu yapılan caddelerde aynı dönemde başka bir yol düzenlemesin
 - C) Azalmanın hangi tür kazalarda görüldüğü, azalmanın nedenini değiştirmez; savunmayı zayıflatmaz.
 - E) Başka bir düzenleme olmaması başka bir nedeni dışlar; savunmayı güçlendirir.
 
-**Ne değişti / neden değişmedi:** Eski sürümde doğru şık 95 karakter ve 'tamamının' sözcüklüydü (ilk taslakta 'hepsinin' kalmıştı, o da çıkarıldı), yanlışlar 51–81 (oran 1,44). Doğru şık kısaltıldı; iki ilgisiz çeldirici, savunmayla ilgili ama zayıflatmayan şıklara çevrildi. doğru şık eski konumundan D konumuna taşındı.
+**Ne değişti / neden değişmedi:** Eski sürümde doğru şık 95 karakter ve 'tamamının' sözcüklüydü (ilk taslakta 'hepsinin' kalmıştı, o da çıkarıldı), yanlışlar 51–81 (oran 1,44). Doğru şık kısaltıldı; iki ilgisiz çeldirici, savunmayla ilgili ama zayıflatmayan şıklara çevrildi. Doğru şık eski konumundan D konumuna taşındı.
 
 **Öğretmen kararı:** ☐ yayıma uygun  ☐ düzeltilmeli  ☐ elenmeli · Not: ________
 
@@ -154,7 +174,7 @@ E) Bu nedenle çeviri eğitiminde dil bilgisi öğretimine daha çok ağırlık 
 - C) Parça yazarın amaçladığı etkinin aktarılmasından söz eder; okurun beğenisine göre yeniden yazmak bu amacı aşar.
 - E) Parça eğitim programından söz etmez; cümle düşünce akışını sonuca taşımaz, konuyu değiştirir.
 
-**Ne değişti / neden değişmedi:** Eski sürümde doğru şık 115, yanlışlar 63–75 karakterdi (oran 1,64); yanlışlar aşırı sözcüklü ve açıkça çelişkiliydi. Dört yanlış benzer uzunlukta, makul ama dengeyi bozan sonuçlara çevrildi; doğru şık 115 → 93 karakter. Doğru şıkta virgül tek başına ipucuydu; bir yanlışa noktalı virgül konuldu. doğru şık eski konumundan D konumuna taşındı.
+**Ne değişti / neden değişmedi:** Eski sürümde doğru şık 115, yanlışlar 63–75 karakterdi (oran 1,64); yanlışlar aşırı sözcüklü ve açıkça çelişkiliydi. Dört yanlış benzer uzunlukta, makul ama dengeyi bozan sonuçlara çevrildi; doğru şık 115 → 93 karakter. Doğru şıkta virgül tek başına ipucuydu; bir yanlışa noktalı virgül konuldu. Doğru şık eski konumundan D konumuna taşındı.
 
 **Öğretmen kararı:** ☐ yayıma uygun  ☐ düzeltilmeli  ☐ elenmeli · Not: ________
 
@@ -175,37 +195,50 @@ E) Kent merkezinde araç trafiğinin sınırlanması gerekip gerekmediği _(64)_
 
 **SONRA** (işaretli cevap C):  
 A) Yaya bölgesi yapıldığında çarşıya gelen toplam kişi sayısının artıp artmayacağı _(79)_  
-B) Tarihi çarşının korunması için yaya bölgesinin zorunlu olup olmadığı _(68)_  
-C) Kişi sayısındaki artışın araçla gelenlerin kaybını karşılayıp karşılamayacağı  ✅ _(77)_  
-D) Yaya bölgesinin esnafın kazancını etkileyip etkilemeyeceği _(58)_  
-E) Kent merkezinde araç trafiğinin sınırlanmasının gerekli olup olmadığı _(69)_
+B) Kent merkezindeki tarihi çarşının korunması için yaya bölgesinin zorunlu olup olmadığı _(86)_  
+C) Artan müşteriden gelecek kazancın araçla gelenlerin kaybını karşılayıp karşılamayacağı  ✅ _(86)_  
+D) Yaya bölgesi yapılmasının çarşıdaki esnafın kazancını etkileyip etkilemeyeceği _(78)_  
+E) Kent merkezinde araç trafiğinin genel olarak sınırlanmasının gerekli olup olmadığı _(82)_
 
 **Dört yanlış neden elendi (SONRA):**
 - A) İkinci görüş 'gelen kişi sayısını artırsa bile' diyerek artışı kabul eder; tartışılan artış değil, sonucudur.
 - B) İki görüş de çarşının korunmasını tartışmaz.
-- D) İki görüş de kazancın etkileneceğini kabul eder (biri artar, öteki düşer); ayrılık etkinin yönündedir.
+- D) İki görüş de kazancın etkileneceğini kabul eder (biri artar, öteki düşer); ayrılık, artan müşterinin kazancının araçla gelenlerin kaybını karşılayıp karşılamayacağındadır.
 - E) Parçada genel trafik sınırlaması tartışılmaz.
 
-**Ne değişti / neden değişmedi:** Doğru şık 96 karakterden 77'ye ve virgülsüz hâle getirildi; yanlışlar 44–65 karakterden 58–82'ye, aynı biçimde (…ıp …mayacağı) yazıldı. doğru şık eski konumundan C konumuna taşındı.
+**Ne değişti / neden değişmedi:** Kör çözüm sonrası düzeltme (kullanıcı bulgusu): doğru şık 'kişi sayısının telafisi' gibi okunuyordu; şimdi ayrılık açıkça 'artan müşteriden gelecek kazancın araçla gelenlerin kaybını karşılayıp karşılamayacağı' olarak yazıldı. Önceki sürümde doğru şık 96 karakter ve virgüllüydü (yüzey ipucu); şimdi doğru şık 84, yanlışlar 78–87 karakter (doğru şık tek başına en uzun değil). Doğru şık virgülsüz; beş şık aynı biçimde (…ıp …mayacağı) yazıldı. Doğru şık eski konumundan C konumuna taşındı.
 
 **Öğretmen kararı:** ☐ yayıma uygun  ☐ düzeltilmeli  ☐ elenmeli · Not: ________
 
 ---
 
-### 5. z2-turkce-014 · ORTA · şıklar değişmedi
+### 5. z2-turkce-014 · ORTA · şıklar yeniden yazıldı
 
-**Parça:** Pek çok kişi, bir ormanın yangından sonra yok olduğunu sanır. Oysa bazı çam türlerinin kozalakları ancak yüksek ısıda açılır; yangın, tohumların toprağa düşmesini sağlar. Yanmış alan kısa sürede yeşerir ve ormanın yenilenmesi hızlanır.
+**Parça:** Pek çok kişi, bir ormanın yangından sonra yok olduğunu sanır. Oysa bazı çam türlerinin kozalakları ancak yüksek ısıda açılır; yangın, bu türlerde tohumların toprağa düşmesini sağlar. Uygun koşullar sağlandığında bu durum, yanmış alanda ormanın yenilenmesine katkıda bulunabilir.
 
 **Soru:** Bu parçaya en uygun başlık aşağıdakilerden hangisidir?
 
-**Şıklar (değişmedi, işaretli cevap C):**  
+**ÖNCE** (işaretli cevap C):  
 A) Ormanların Yangınla Yok Oluşu _(29)_  
 B) Çam Kozalaklarının Yapısal Özellikleri _(38)_  
 C) Yangının Bazı Ormanları Yenilemesi  ✅ _(34)_  
 D) Orman Yangınlarıyla Mücadele Yolları _(36)_  
 E) Tohumların Rüzgârla Taşınması _(29)_
 
-**Ne değişti / neden değişmedi:** Şıklar değiştirilmedi. İlk taslakta 'Tohumların Rüzgârla Taşınması' şıkkını değiştirmiştim; parçalarla yeniden karşılaştırınca bu şıkkın parçadaki tohum konusuna değinen, ama başlık olamayacak kadar dar iyi bir çeldirici olduğunu gördüm ve geri aldım. Uzunluk 29–38 karakter, biçim aynı; ipucu yok.
+**SONRA** (işaretli cevap C):  
+A) Ormanların Yangınla Yok Oluşu _(29)_  
+B) Çam Kozalaklarının Yapısal Özellikleri _(38)_  
+C) Yangının Bazı Çam Ormanlarına Katkısı  ✅ _(37)_  
+D) Orman Yangınlarıyla Mücadele Yolları _(36)_  
+E) Tohumların Rüzgârla Taşınması _(29)_
+
+**Dört yanlış neden elendi (SONRA):**
+- A) Parça bu yaygın yargıyı ('yok olur') düzeltir; başlık parçanın reddettiği görüştür.
+- B) Tek bir ayrıntıyı (kozalak) başlık yapar; yangının yenilenmeye katkısını karşılamaz.
+- D) Mücadele yöntemleri parçada işlenmez.
+- E) Rüzgârla taşınma parçada geçmez; tohum, kozalağın yangında açılmasıyla toprağa düşer.
+
+**Ne değişti / neden değişmedi:** Parça ve başlık değişti (kullanıcı kararı): 'Yanmış alan kısa sürede yeşerir ve ormanın yenilenmesi hızlanır' genellemesi çıkarıldı; yerine 'bazı çam türlerinde, uygun koşullarda yenilenmeye katkıda bulunabilir' sınırlaması kondu. Doğru şık ('Yangının Bazı Ormanları Yenilemesi') 'Yangının Bazı Çam Ormanlarına Katkısı' oldu; yanlışlar aynı, uzunluklar 29–38, doğru şık 37 (tek başına en uzun değil). Soru kökü ve etiket (ORTA) aynı.
 
 **Öğretmen kararı:** ☐ yayıma uygun  ☐ düzeltilmeli  ☐ elenmeli · Not: ________
 
@@ -260,16 +293,16 @@ E) Boğulan kişilerin çoğunun o gün dondurma yemiş olması _(53)_
 A) Dondurma satışlarının yaz aylarında kentin her bölgesinde aynı oranda artması _(77)_  
 B) Sıcak havanın hem dondurma tüketimini hem de denize girme sıklığını artırması  ✅ _(77)_  
 C) Boğulma olaylarının çoğunun dondurma satış noktalarına yakın yerlerde yaşanması _(79)_  
-D) Dondurma yiyenlerin arasında yüzme bilmeyenlerin daha sık görülmesi _(67)_  
+D) Dondurma fiyatlarının yaz aylarında önceki yıllara göre değişmemiş olması _(73)_  
 E) Boğulanların büyük bölümünün o gün dondurma yemiş olduğunun saptanması _(70)_
 
 **Dört yanlış neden elendi (SONRA):**
 - A) Satışların bölgelere dağılımı ilişkinin nedenini değiştirmez; çıkarımı zayıflatmaz.
 - C) Birlikteliği pekiştirir; ortak bir neden göstermez.
-- D) Çıkarımı zayıflatmaz; boğulmanın başka bir nedenini de göstermez.
+- D) Fiyatın değişmemesi ne ortak bir neden gösterir ne de dondurma ile boğulma arasındaki bağı pekiştirir ya da zayıflatır; çıkarıma etki etmez.
 - E) Birlikteliği pekiştirir; çıkarımı zayıflatmaz.
 
-**Ne değişti / neden değişmedi:** Doğru şık 78 → 74 karakter; yanlışlar 43–53 → 66–78 karakter. Yanlışlar konu dışı marka/gece şıklarından, dondurma ile boğulma arasındaki bağa dair nötr ya da pekiştiren şıklara çevrildi. doğru şık eski konumundan B konumuna taşındı.
+**Ne değişti / neden değişmedi:** Doğru şık 78 → 74 karakter; yanlışlar 43–53 → 66–78 karakter. Yanlışlar konu dışı marka/gece şıklarından, dondurma ile boğulma arasındaki bağa dair nötr ya da pekiştiren şıklara çevrildi. Doğru şık eski konumundan B konumuna taşındı. Kör çözüm sonrası düzeltme: yüzme bilmeyenler şıkkı fiyat şıkkıyla değiştirildi.
 
 **Öğretmen kararı:** ☐ yayıma uygun  ☐ düzeltilmeli  ☐ elenmeli · Not: ________
 

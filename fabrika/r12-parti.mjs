@@ -6,7 +6,7 @@ import fs from "node:fs";
 import * as Y from "./yazim/r12-sozel-sik.mjs";
 import { olc, ortakDizi, ortusme, ozellik } from "./rapor/r11-sik-olcum.mjs";
 const b = Number(process.argv[2] || 1), GIR = 10 + b, CIK = 11 + b;
-const S = Y[`S${b}`], DEG = Y[`DEG${b}`] || {}, SIRA = Y[`SIRA${b}`];
+const S = Y[`S${b}`], YEN = Y[`YENILEME${b}`] || [], TIP = Object.assign({}, ...Object.keys(Y).filter(k => /^TIP/.test(k)).sort().map(k => Y[k])), DEG = Y[`DEG${b}`] || {}, SIRA = Y[`SIRA${b}`];
 if (!S || !SIRA) throw new Error("parti tanımı yok: " + b);
 const { harfle, H } = Y;
 const yol = n => new URL(`./cikti/${n}.json`, import.meta.url);
@@ -16,7 +16,7 @@ export function yeniSoru(q, s) {
   const o = new Array(5).fill(null); o[s.konum] = s.dogru;
   let k = 0; for (let i = 0; i < 5; i++) if (i !== s.konum) o[i] = s.yanlis[k++][0];
   const cel = []; k = 0; for (let i = 0; i < 5; i++) if (i !== s.konum) cel.push(`${H[i]} — ${s.yanlis[k++][1]}`);
-  return { ...q, o, a: s.konum, x: harfle(`Metin dayanağı: ${s.dayanak} Doğru şık (${H[s.konum]}): ${s.dogruNeden} Çeldiriciler: ${cel.join(" ")}`, s.konum) };
+  return { ...q, ...(s.parca ? { p: s.parca } : {}), o, a: s.konum, x: harfle(`Metin dayanağı: ${s.dayanak} Doğru şık (${H[s.konum]}): ${s.dogruNeden} Çeldiriciler: ${cel.join(" ")}`, s.konum) };
 }
 const degistir = L => L.map(q => S[q.id] ? yeniSoru(q, S[q.id]) : q);
 const girZor = oku(`r${GIR}-zor`), girOrta = oku(`r${GIR}-orta-banka`), girDis = oku(`r${GIR}-disarida`), girTum = oku(`r${GIR}-tum-sorular`);
@@ -81,6 +81,9 @@ ${SIRA.map(id => { const r = tekrarSatir(id); return `| ${id} | ${r.t.tur} | ${h
 
 Otomatik ölçü yeniden ifadeyi yakalamaz; sınıflama elle yapıldı. DOĞRUDAN TEKRAR ve YENİDEN İFADE sınıfındaki sorularda doğru şık metin eşleştirmesiyle de bulunabilir.
 
+## 4. ÇEŞİTLİLİK (soru tipi / kurgu tekrarı)
+${(() => { const tum = Object.keys(TIP); const kes = tum.slice(0, tum.indexOf(SIRA[SIRA.length - 1]) + 1); const aileSay = {}; for (const id of kes) (aileSay[TIP[id].aile] = aileSay[TIP[id].aile] || []).push(id); const satir = SIRA.filter(id => TIP[id]).map(id => { const ayni = aileSay[TIP[id].aile].filter(x => x !== id); return `| ${id} | ${TIP[id].aile} | ${TIP[id].kurgu} | ${ayni.length ? "⚠ TEKRAR: " + ayni.join(", ") : "—"} |`; }); const tekrar = Object.entries(aileSay).filter(([, L]) => L.length > 1 && L.some(x => SIRA.includes(x))).map(([a, L]) => `- **${a}**: ${L.join(", ")} (${L.length} soru${L.filter(x => SIRA.includes(x)).length > 1 ? "; bunlardan " + L.filter(x => SIRA.includes(x)).length + " tanesi bu partide" : ""})`); return `Aile = sorunun dayandığı kurgu. Aynı ailedeki sorular birbirinin benzeridir; tabloda bu partiye kadar yazılan sözel sorular (r12–r${CIK}) birlikte sayılır (r11'in 8 sorusu ve henüz işlenmeyen sorular bu tabloda yok).\n\n| Soru | Aile | Kurgu | Aynı ailede başka soru |\n|---|---|---|---|\n${satir.join("\n")}\n\n**İşaretlenen tekrarlar:**\n${tekrar.length ? tekrar.join("\n") : "- yok"}\n\nBu tekrarlar için soru değiştirilmedi; hangisinin tutulacağı ya da başka bir tiple değiştirileceği öğretmen kararıdır.`; })()}
+
 ## Soru soru ayrıntı
 `;
 SIRA.forEach((id, i) => {
@@ -99,6 +102,16 @@ yaz(`r${CIK}-parti-${b}-kor-inceleme.md`, kd);
 let ak = `# r${CIK} · parti ${b} · kör inceleme ANAHTARI\n\n**Kör dosyayı çözmeden açmayın.** K numarası, kör dosyadaki sırayı gösterir.\n\n| K | Soru | Doğru şık | Etiket | Şıklar değişti mi |\n|---|---|---|---|---|\n${kor.map((id, i) => `| K${i + 1} | ${id} | ${H[yeni.get(id).a]} | ${etiket(id)} | ${degisti(id) ? "evet" : "hayır"} |`).join("\n")}\n\n`;
 kor.forEach((id, i) => { const q = yeni.get(id), s = bilgi(id); let k = 0; ak += `---\n\n### K${i + 1} · ${id} · doğru şık ${H[q.a]}\n\n**Doğru cevap:** ${H[q.a]}) ${q.o[q.a]}\n\n${degisti(id) ? `**Gerekçe:** ${harfle(s.dogruNeden, q.a)} Metin dayanağı: ${s.dayanak}\n\n**Yanlışlar neden elendi:**\n${[0, 1, 2, 3, 4].filter(x => x !== q.a).map(x => `- ${H[x]}) ${harfle(s.yanlis[k++][1], q.a)}`).join("\n")}\n\n` : `**Gerekçe (r${GIR} açıklaması, değişmedi):** ${q.x}\n\n`}**Olası ikinci cevap:** ${harfle(s.ikinci, q.a)}\n\n**Doğru şık metni parçadan doğrudan alıyor mu:** ${s.tekrar.tur}. ${harfle(s.tekrar.not, q.a)}\n\n`; });
 yaz(`r${CIK}-parti-${b}-kor-anahtar.md`, ak);
+if (YEN.length) {
+  const yk = [2, 0, 1, 3, 4, 5, 6, 7].filter(i => i < YEN.length).map(i => YEN[i]);
+  let kd2 = `# r${CIK} · parti ${b} · DÜZELTME turu · kör inceleme (${yk.length} soru)\n\n**Önce bu dosyayı çözün; anahtarı (\`r${CIK}-parti-${b}-duzeltme-kor-anahtar.md\`) çözdükten sonra açın.** Cevap, açıklama ve etiket yoktur. Bu üç soru parti ${b} kör çözümündeki bulgulara göre düzeltildi; **yeni bir kör çözüm gerekir** (önceki çözümler bu sürümler için geçerli değildir).\n\n`;
+  yk.forEach((id, i) => { const q = yeni.get(id); kd2 += `---\n\n### K${i + 1}\n\n**Parça:** ${q.p}\n\n**Soru:** ${q.q}\n\n${sikKor(q)}\n\n**Cevabınız:** ☐A ☐B ☐C ☐D ☐E   **Eminlik:** ☐düşük ☐orta ☐yüksek\n**Başka doğru olabilecek şık var mı (hangisi, neden):** ________\n**Metne bakmadan, şıkların biçimi/uzunluğu yüzünden seçtiniz mi:** ☐evet ☐hayır ________\n**Şıklarda eksik, hatalı ya da kafa karıştıran bir şey var mı:** ________\n\n`; });
+  yaz(`r${CIK}-parti-${b}-duzeltme-kor-inceleme.md`, kd2);
+  let ak2 = `# r${CIK} · parti ${b} · DÜZELTME turu · ANAHTAR + ikinci cevap denetimi\n\n**Kör dosyayı çözmeden açmayın.**\n\n| K | Soru | Doğru şık | Etiket |\n|---|---|---|---|\n${yk.map((id, i) => `| K${i + 1} | ${id} | ${H[yeni.get(id).a]} | ${etiket(id)} |`).join("\n")}\n\n`;
+  yk.forEach((id, i) => { const q = yeni.get(id), s = bilgi(id); let k = 0; ak2 += `---\n\n### K${i + 1} · ${id} · doğru şık ${H[q.a]}\n\n**Doğru cevap:** ${H[q.a]}) ${q.o[q.a]}\n\n**Gerekçe:** ${harfle(s.dogruNeden, q.a)} Metin dayanağı: ${s.dayanak}\n\n**Yanlışlar neden elendi:**\n${[0, 1, 2, 3, 4].filter(x => x !== q.a).map(x => `- ${H[x]}) ${harfle(s.yanlis[k++][1], q.a)}`).join("\n")}\n\n**İkinci cevap denetimi (şık şık):**\n${(s.ikinciDenetim || []).map(m => "- " + harfle(m, q.a)).join("\n")}\n\n**Genel değerlendirme:** ${harfle(s.ikinci, q.a)}\n\n**Bu turda ne değişti:** ${harfle(s.degisiklik, q.a)}\n\n`; if (!s.ikinciDenetim || s.ikinciDenetim.length !== 4) sorunlar.push(id + ": ikinciDenetim 4 satır değil"); });
+  ak2 += `---\n\n**Sınır:** İkinci cevap denetimi benim okumamdır; düzeltilmiş sürümleri henüz kimse kör çözmedi.\n`;
+  yaz(`r${CIK}-parti-${b}-duzeltme-kor-anahtar.md`, ak2);
+}
 if (sorunlar.length) { console.log("HATA:", sorunlar.join("; ")); process.exit(1); }
 const dag = L => JSON.stringify(L.reduce((m, q) => (m[H[q.a]] = (m[H[q.a]] || 0) + 1, m), {}));
 console.log(`parti ${b}: ${SIRA.length} soru (${Object.keys(S).length} değişti, ${SIRA.length - Object.keys(S).length} aynı) · ZOR ${zor.length} ORTA ${orta.length} DIŞARIDA ${dis.length} TOPLAM ${tum.length}`);

@@ -61,6 +61,25 @@ Risk düzeyi benim değerlendirmemdir. "Düşük" bile olsa ikinci cevabı yaln�
 
 Otomatik ölçü yeniden ifadeyi yakalamaz; sınıflama elle yapıldı. DOĞRUDAN TEKRAR ve YENİDEN İFADE sınıfındaki sorularda doğru şık metin eşleştirmesiyle de bulunabilir.
 
+## 4. ÇEŞİTLİLİK (soru tipi / kurgu tekrarı)
+Aile = sorunun dayandığı kurgu. Aynı ailedeki sorular birbirinin benzeridir; tabloda bu partiye kadar yazılan sözel sorular (r12–r12) birlikte sayılır (r11'in 8 sorusu ve henüz işlenmeyen sorular bu tabloda yok).
+
+| Soru | Aile | Kurgu | Aynı ailede başka soru |
+|---|---|---|---|
+| z2-turkce-001 | ana düşünce | Dil–toplum ilişkisinden ana düşünce çıkarma | — |
+| z2-turkce-002 | koşul mantığı | Gerekli/yeterli koşullardan kesin sonuç çıkarma | — |
+| z2-turkce-003 | yazarın tutumu | Yazarın bir görüşe karşı tutumu | — |
+| z2-turkce-004 | nedensellik | Karıştırıcı etken: karşılaştırmada hesaba katılmayan başka etken | — |
+| z2-turkce-005 | karşı çıkılan görüş | Yazarın karşı çıktığı görüş | — |
+| z2-turkce-006 | karşılaştırma | Köy–şehir arasındaki asıl fark | — |
+| z2-turkce-007 | paragraf sıralama | Bağlaçlara göre cümle sıralama | — |
+| z2-turkce-008 | davranış yorumu | Bir kişinin tutumunu yorumlama | — |
+
+**İşaretlenen tekrarlar:**
+- yok
+
+Bu tekrarlar için soru değiştirilmedi; hangisinin tutulacağı ya da başka bir tiple değiştirileceği öğretmen kararıdır.
+
 ## Soru soru ayrıntı
 ---
 

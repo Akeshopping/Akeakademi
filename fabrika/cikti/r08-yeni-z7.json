@@ -7,20 +7,20 @@
   "q": "6 takımın katıldığı bir ligde her takım diğer takımların her biriyle bir kez oynamıştır. Galibiyet 3, beraberlik 1, mağlubiyet 0 puandır. Lig sonunda takımların puanlarının hepsi birbirinden farklı çıkmıştır. Puan sıralamasında son sırada yer alan takım en çok kaç puan almış olabilir?",
   "o": [
    "0",
-   "2",
    "3",
    "4",
-   "5"
+   "5",
+   "7"
   ],
-  "a": 3,
-  "x": "Toplam 15 maç oynanır; maç başına en çok 3 puan dağıtıldığından bütün takımların puan toplamı en çok 45'tir. Son sıradaki takımın puanı x ise ötekiler en az x + 1, x + 2, …, x + 5 puandadır; toplam en az 6x + 15 olur. x = 5 için bu en az değer tam 45 eder: toplam 45 olabilmesi için 15 maçın hepsi galibiyetle bitmelidir (beraberlik toplamı 2 puana düşürür), bu durumda her takımın puanı 3'ün katıdır; oysa son sıradaki 5 puanlıdır, 3'ün katı değildir. Çelişki: x = 5 olamaz (x ≥ 6 için 6x + 15 > 45 olduğundan zaten olamaz). x = 4 olabilir: örneğin puanları 4, 5, 6, 7, 9, 12 olan bir sonuç tablosu vardır (kodla bulundu). Son sıradaki en çok 4 puan alır. Çeldiriciler: 5 — yalnız toplam sınırı (6x + 15 ≤ 45) kullanılıp \"toplam 45 ise bütün sonuçlar galibiyettir, puanlar 3'ün katıdır\" çelişkisi görülmemiştir; 3 — 5 takımlı ligin cevabı alınmıştır; 2 — 4 takımlı ligin cevabı alınmıştır; 0 — \"en çok\" yerine \"en az\" sanılmıştır (son sıra hiç puan alamayabilir)."
+  "a": 2,
+  "x": "Toplam 15 maç oynanır; her maçta en çok 3 puan dağıtıldığından bütün takımların puanları toplamı en çok 45'tir. Son sıradaki takımın puanı x ise ötekilerin puanları farklı olduğundan en az x + 1, x + 2, x + 3, x + 4, x + 5'tir; toplam en az x + (x + 1) + … + (x + 5) = 6x + 15 olur. 6x + 15 ≤ 45 ise x ≤ 5. x = 5 olabilir mi? Olsaydı toplam tam 6·5 + 15 = 45 olurdu; bu da ancak 15 maçın hepsi galibiyetle bitmişse mümkündür (bir beraberlik toplamı 2 puan azaltır). O zaman her takımın puanı 3'ün katı olurdu, oysa son sıradaki 5 puanlıdır: çelişki. Yani x = 5 olamaz, x ≥ 6 da olamaz. x = 4 olur mu? Evet: A, B, C, D, E, F takımlarının oynadığı 15 maç şöyle bitmiş olsun: A–B: A kazandı; A–C: A kazandı; A–D: A kazandı; A–E: A kazandı; F–A: F kazandı; B–C: B kazandı; B–D: B kazandı; B–E: B kazandı; F–B: F kazandı; C–D: C kazandı; E–C: E kazandı; C–F: C kazandı; D–E: berabere; D–F: D kazandı; E–F: berabere. Puanlar A = 12, B = 9, C = 6, D = 4, E = 5, F = 7 olur; hepsi farklıdır ve en düşüğü 4'tür. Son sıradaki en çok 4 puan alır. Çeldiriciler: 5 — yalnız toplam sınırı (6x + 15 ≤ 45) kullanılmış, 45 puanın bütün maçların galibiyetle bitmesi ve puanların 3'ün katı olması anlamına geldiği görülmemiştir; 3 — 5 takımlı ligin cevabı alınmıştır; 7 — puanların farklı olması koşulu yok sayılmıştır (6 takımın hepsi 7 puan alabilir, en düşük 7 olur); 0 — bütün maçların galibiyetle bittiği sanılıp puanların 0, 3, 6, … olması gerektiği düşünülmüştür."
  },
  {
   "id": "z7-mat-002",
   "s": "mat",
   "t": "Problemler",
   "d": 2,
-  "q": "Kolları eşit uzunlukta olmayan bir terazide kefelerin kütlesi önemsizdir. Bir kavun sol kefeye konulduğunda 9 kg'lık ağırlıkla, sağ kefeye konulduğunda ise 16 kg'lık ağırlıkla dengeleniyor. Kavunun gerçek kütlesi kaç kilogramdır?",
+  "q": "Kolları eşit uzunlukta olmayan bir terazide kefelerin kütlesi önemsizdir. Bir kavun sol kefeye konulduğunda, dengenin sağlanması için sağ kefeye 9 kg'lık ağırlık konuluyor. Aynı kavun sağ kefeye konulduğunda ise dengenin sağlanması için sol kefeye 16 kg'lık ağırlık konuluyor. Her iki ölçümde de 9 kg ve 16 kg'lık ağırlıklar kavunun karşı kefesindedir. Kavunun gerçek kütlesi kaç kilogramdır?",
   "o": [
    "7",
    "12",
@@ -29,7 +29,7 @@
    "144"
   ],
   "a": 1,
-  "x": "Sol kolun uzunluğu L, sağ kolun uzunluğu R, kavunun kütlesi m olsun. Kavun solda iken m·L = 9·R, sağda iken 16·L = m·R olur. Kol oranını yok etmek için birinci eşitlikten L/R = 9/m, ikinciden L/R = m/16 yazılır; bu ikisi eşit olduğundan m² = 9·16 = 144 ve m = 12. Çeldiriciler: 12.5 — iki okumanın aritmetik ortalaması alınmıştır; 144 — iki okuma çarpılıp karekök alınmamıştır; 25 — iki okuma toplanmıştır; 7 — iki okumanın farkı alınmıştır."
+  "x": "Sol kolun uzunluğu L, sağ kolun uzunluğu R, kavunun kütlesi m olsun. Denge koşulu (kütle × kol) her iki yanda eşittir. Kavun solda, 9 kg sağda iken m·L = 9·R; kavun sağda, 16 kg solda iken m·R = 16·L olur. Kol oranını yok etmek için birinci eşitlikten L/R = 9/m, ikinciden L/R = m/16 yazılır; bu ikisi eşit olduğundan m² = 9·16 = 144 ve m = 12. Çeldiriciler: 12,5 — iki okumanın aritmetik ortalaması alınmıştır; 144 — iki okuma çarpılıp karekök alınmamıştır; 25 — iki okuma toplanmıştır; 7 — iki okumanın farkı alınmıştır."
  },
  {
   "id": "z7-mat-003",
@@ -45,6 +45,6 @@
    "22"
   ],
   "a": 3,
-  "x": "Durumlar (13'lük kapta a, 8'lik kapta b litre) olarak taranır; her işlem bir durumdan ötekine geçiştir ve en kısa yol aranır. Hep 13'lük kabı doldurup 8'likteki boşluğa aktarmak, 8'lik dolunca boşaltmak yönünde 22 işlemde, hep 8'lik kabı doldurup 13'lüğe aktarmak, 13'lük dolunca boşaltmak yönünde ise 18 işlemde 9 litreye ulaşılır; iki yönün kısası 18 işlemdir (tüm durumlar kodla taranmıştır; bu yoldaki işlemler: 6 doldurma, 3 boşaltma, 9 aktarma). Çeldiriciler: 22 — yanlış yön seçilmiştir (hep 13'lük kabı doldurup 8'liğe aktarma yönü, 22 işlem); 9 — yalnız aktarma işlemleri sayılıp doldurma ve boşaltmalar sayılmamıştır; 17 — 9 litre iki kaptaki suyun toplamı sanılmıştır (en kısa yol o durumda 17); 15 — boşaltma işlemleri sayılmamıştır (yalnız doldurma + aktarma)."
+  "x": "Durumu (13 L'lik kapta, 8 L'lik kapta) litre olarak yazalım. 18 işlemlik bir yol: 1) 8'liği doldur → (0, 8); 2) 8'likten 13'lüğe aktar → (8, 0); 3) 8'liği doldur → (8, 8); 4) 8'likten 13'lüğe aktar → (13, 3); 5) 13'lüğü boşalt → (0, 3); 6) 8'likten 13'lüğe aktar → (3, 0); 7) 8'liği doldur → (3, 8); 8) 8'likten 13'lüğe aktar → (11, 0); 9) 8'liği doldur → (11, 8); 10) 8'likten 13'lüğe aktar → (13, 6); 11) 13'lüğü boşalt → (0, 6); 12) 8'likten 13'lüğe aktar → (6, 0); 13) 8'liği doldur → (6, 8); 14) 8'likten 13'lüğe aktar → (13, 1); 15) 13'lüğü boşalt → (0, 1); 16) 8'likten 13'lüğe aktar → (1, 0); 17) 8'liği doldur → (1, 8); 18) 8'likten 13'lüğe aktar → (9, 0). Böylece 13 L'lik kapta tam 9 L olur. Daha kısa yol yoktur: başlangıçtan her işlemle ulaşılabilen bütün durumlar adım adım listelenince (her adımda yeni durum bulunmayana dek) 9 L'nin hiçbir kapta bulunmadığı en erken adım 18'dir; 17 işlem ya da daha azıyla ulaşılan durumların hiçbirinde 9 L yoktur. Çeldiriciler: 22 — yanlış yön seçilmiştir (hep 13'lük kabı doldurup 8'liğe aktarma yönü, 22 işlem); 9 — yalnız aktarma işlemleri sayılıp doldurma ve boşaltmalar sayılmamıştır; 17 — 9 litre iki kaptaki suyun toplamı sanılmıştır (en kısa yol o durumda 17); 15 — boşaltma işlemleri sayılmamıştır (yalnız doldurma + aktarma)."
  }
 ]

@@ -471,13 +471,13 @@
   "q": "6 takımın katıldığı bir ligde her takım diğer takımların her biriyle bir kez oynamıştır. Galibiyet 3, beraberlik 1, mağlubiyet 0 puandır. Lig sonunda takımların puanlarının hepsi birbirinden farklı çıkmıştır. Puan sıralamasında son sırada yer alan takım en çok kaç puan almış olabilir?",
   "o": [
    "0",
-   "2",
    "3",
    "4",
-   "5"
+   "5",
+   "7"
   ],
-  "a": 3,
-  "x": "Toplam 15 maç oynanır; maç başına en çok 3 puan dağıtıldığından bütün takımların puan toplamı en çok 45'tir. Son sıradaki takımın puanı x ise ötekiler en az x + 1, x + 2, …, x + 5 puandadır; toplam en az 6x + 15 olur. x = 5 için bu en az değer tam 45 eder: toplam 45 olabilmesi için 15 maçın hepsi galibiyetle bitmelidir (beraberlik toplamı 2 puana düşürür), bu durumda her takımın puanı 3'ün katıdır; oysa son sıradaki 5 puanlıdır, 3'ün katı değildir. Çelişki: x = 5 olamaz (x ≥ 6 için 6x + 15 > 45 olduğundan zaten olamaz). x = 4 olabilir: örneğin puanları 4, 5, 6, 7, 9, 12 olan bir sonuç tablosu vardır (kodla bulundu). Son sıradaki en çok 4 puan alır. Çeldiriciler: 5 — yalnız toplam sınırı (6x + 15 ≤ 45) kullanılıp \"toplam 45 ise bütün sonuçlar galibiyettir, puanlar 3'ün katıdır\" çelişkisi görülmemiştir; 3 — 5 takımlı ligin cevabı alınmıştır; 2 — 4 takımlı ligin cevabı alınmıştır; 0 — \"en çok\" yerine \"en az\" sanılmıştır (son sıra hiç puan alamayabilir)."
+  "a": 2,
+  "x": "Toplam 15 maç oynanır; her maçta en çok 3 puan dağıtıldığından bütün takımların puanları toplamı en çok 45'tir. Son sıradaki takımın puanı x ise ötekilerin puanları farklı olduğundan en az x + 1, x + 2, x + 3, x + 4, x + 5'tir; toplam en az x + (x + 1) + … + (x + 5) = 6x + 15 olur. 6x + 15 ≤ 45 ise x ≤ 5. x = 5 olabilir mi? Olsaydı toplam tam 6·5 + 15 = 45 olurdu; bu da ancak 15 maçın hepsi galibiyetle bitmişse mümkündür (bir beraberlik toplamı 2 puan azaltır). O zaman her takımın puanı 3'ün katı olurdu, oysa son sıradaki 5 puanlıdır: çelişki. Yani x = 5 olamaz, x ≥ 6 da olamaz. x = 4 olur mu? Evet: A, B, C, D, E, F takımlarının oynadığı 15 maç şöyle bitmiş olsun: A–B: A kazandı; A–C: A kazandı; A–D: A kazandı; A–E: A kazandı; F–A: F kazandı; B–C: B kazandı; B–D: B kazandı; B–E: B kazandı; F–B: F kazandı; C–D: C kazandı; E–C: E kazandı; C–F: C kazandı; D–E: berabere; D–F: D kazandı; E–F: berabere. Puanlar A = 12, B = 9, C = 6, D = 4, E = 5, F = 7 olur; hepsi farklıdır ve en düşüğü 4'tür. Son sıradaki en çok 4 puan alır. Çeldiriciler: 5 — yalnız toplam sınırı (6x + 15 ≤ 45) kullanılmış, 45 puanın bütün maçların galibiyetle bitmesi ve puanların 3'ün katı olması anlamına geldiği görülmemiştir; 3 — 5 takımlı ligin cevabı alınmıştır; 7 — puanların farklı olması koşulu yok sayılmıştır (6 takımın hepsi 7 puan alabilir, en düşük 7 olur); 0 — bütün maçların galibiyetle bittiği sanılıp puanların 0, 3, 6, … olması gerektiği düşünülmüştür."
  },
  {
   "id": "z2-turkce-010",

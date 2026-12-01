@@ -788,7 +788,7 @@
   "s": "mat",
   "t": "Problemler",
   "d": 2,
-  "q": "Kolları eşit uzunlukta olmayan bir terazide kefelerin kütlesi önemsizdir. Bir kavun sol kefeye konulduğunda 9 kg'lık ağırlıkla, sağ kefeye konulduğunda ise 16 kg'lık ağırlıkla dengeleniyor. Kavunun gerçek kütlesi kaç kilogramdır?",
+  "q": "Kolları eşit uzunlukta olmayan bir terazide kefelerin kütlesi önemsizdir. Bir kavun sol kefeye konulduğunda, dengenin sağlanması için sağ kefeye 9 kg'lık ağırlık konuluyor. Aynı kavun sağ kefeye konulduğunda ise dengenin sağlanması için sol kefeye 16 kg'lık ağırlık konuluyor. Her iki ölçümde de 9 kg ve 16 kg'lık ağırlıklar kavunun karşı kefesindedir. Kavunun gerçek kütlesi kaç kilogramdır?",
   "o": [
    "7",
    "12",
@@ -797,7 +797,7 @@
    "144"
   ],
   "a": 1,
-  "x": "Sol kolun uzunluğu L, sağ kolun uzunluğu R, kavunun kütlesi m olsun. Kavun solda iken m·L = 9·R, sağda iken 16·L = m·R olur. Kol oranını yok etmek için birinci eşitlikten L/R = 9/m, ikinciden L/R = m/16 yazılır; bu ikisi eşit olduğundan m² = 9·16 = 144 ve m = 12. Çeldiriciler: 12.5 — iki okumanın aritmetik ortalaması alınmıştır; 144 — iki okuma çarpılıp karekök alınmamıştır; 25 — iki okuma toplanmıştır; 7 — iki okumanın farkı alınmıştır."
+  "x": "Sol kolun uzunluğu L, sağ kolun uzunluğu R, kavunun kütlesi m olsun. Denge koşulu (kütle × kol) her iki yanda eşittir. Kavun solda, 9 kg sağda iken m·L = 9·R; kavun sağda, 16 kg solda iken m·R = 16·L olur. Kol oranını yok etmek için birinci eşitlikten L/R = 9/m, ikinciden L/R = m/16 yazılır; bu ikisi eşit olduğundan m² = 9·16 = 144 ve m = 12. Çeldiriciler: 12,5 — iki okumanın aritmetik ortalaması alınmıştır; 144 — iki okuma çarpılıp karekök alınmamıştır; 25 — iki okuma toplanmıştır; 7 — iki okumanın farkı alınmıştır."
  },
  {
   "id": "z7-mat-003",
@@ -813,7 +813,7 @@
    "22"
   ],
   "a": 3,
-  "x": "Durumlar (13'lük kapta a, 8'lik kapta b litre) olarak taranır; her işlem bir durumdan ötekine geçiştir ve en kısa yol aranır. Hep 13'lük kabı doldurup 8'likteki boşluğa aktarmak, 8'lik dolunca boşaltmak yönünde 22 işlemde, hep 8'lik kabı doldurup 13'lüğe aktarmak, 13'lük dolunca boşaltmak yönünde ise 18 işlemde 9 litreye ulaşılır; iki yönün kısası 18 işlemdir (tüm durumlar kodla taranmıştır; bu yoldaki işlemler: 6 doldurma, 3 boşaltma, 9 aktarma). Çeldiriciler: 22 — yanlış yön seçilmiştir (hep 13'lük kabı doldurup 8'liğe aktarma yönü, 22 işlem); 9 — yalnız aktarma işlemleri sayılıp doldurma ve boşaltmalar sayılmamıştır; 17 — 9 litre iki kaptaki suyun toplamı sanılmıştır (en kısa yol o durumda 17); 15 — boşaltma işlemleri sayılmamıştır (yalnız doldurma + aktarma)."
+  "x": "Durumu (13 L'lik kapta, 8 L'lik kapta) litre olarak yazalım. 18 işlemlik bir yol: 1) 8'liği doldur → (0, 8); 2) 8'likten 13'lüğe aktar → (8, 0); 3) 8'liği doldur → (8, 8); 4) 8'likten 13'lüğe aktar → (13, 3); 5) 13'lüğü boşalt → (0, 3); 6) 8'likten 13'lüğe aktar → (3, 0); 7) 8'liği doldur → (3, 8); 8) 8'likten 13'lüğe aktar → (11, 0); 9) 8'liği doldur → (11, 8); 10) 8'likten 13'lüğe aktar → (13, 6); 11) 13'lüğü boşalt → (0, 6); 12) 8'likten 13'lüğe aktar → (6, 0); 13) 8'liği doldur → (6, 8); 14) 8'likten 13'lüğe aktar → (13, 1); 15) 13'lüğü boşalt → (0, 1); 16) 8'likten 13'lüğe aktar → (1, 0); 17) 8'liği doldur → (1, 8); 18) 8'likten 13'lüğe aktar → (9, 0). Böylece 13 L'lik kapta tam 9 L olur. Daha kısa yol yoktur: başlangıçtan her işlemle ulaşılabilen bütün durumlar adım adım listelenince (her adımda yeni durum bulunmayana dek) 9 L'nin hiçbir kapta bulunmadığı en erken adım 18'dir; 17 işlem ya da daha azıyla ulaşılan durumların hiçbirinde 9 L yoktur. Çeldiriciler: 22 — yanlış yön seçilmiştir (hep 13'lük kabı doldurup 8'liğe aktarma yönü, 22 işlem); 9 — yalnız aktarma işlemleri sayılıp doldurma ve boşaltmalar sayılmamıştır; 17 — 9 litre iki kaptaki suyun toplamı sanılmıştır (en kısa yol o durumda 17); 15 — boşaltma işlemleri sayılmamıştır (yalnız doldurma + aktarma)."
  },
  {
   "id": "z2-turkce-001",

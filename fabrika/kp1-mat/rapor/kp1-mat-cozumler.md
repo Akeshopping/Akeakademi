@@ -279,7 +279,7 @@ x bir gerçek sayı olmak üzere |x − 3| + |x + 5| + |x − 9| ifadesinin alab
 
 ## Soru 14 · kp1-mat-014
 
-A ve B kentleri arasındaki yolu aynı sabit hızla giden otobüsler her iki kentten de 20 dakikada bir kalkıyor; bir otobüs bu yolu 3 saatte alıyor. A'dan hareket eden bir yolcu, yolculuğu boyunca B'den A'ya doğru gelen kaç otobüsle karşılaşır? (Kalkış ve varış kentlerindeki buluşmalar karşılaşma sayılmaz.)
+A ve B kentleri arasındaki yolu aynı sabit hızla giden otobüsler her iki kentten de 20 dakikada bir kalkıyor; bir otobüs bu yolu 3 saatte alıyor. İki kentten kalkışlar eş zamanlıdır: A'dan her otobüs kalktığında B'den de bir otobüs kalkıyor. A'dan hareket eden bir yolcu, yolculuğu boyunca B'den A'ya doğru gelen kaç otobüsle karşılaşır? (Kalkış ve varış kentlerindeki buluşmalar karşılaşma sayılmaz.)
 
 **Doğru cevap:** D) 17
 
@@ -385,7 +385,7 @@ A, B ve C kümeleri için s(A) = 20, s(B) = 18, s(C) = 15, s(A ∩ B) = 6, s(B �
 
 ## Soru 19 · kp1-mat-019
 
-1'den 40'a kadar (40 dahil) numaralandırılmış 40 özdeş karttan rastgele biri çekiliyor. Çekilen kartın numarasının hem 4'ün katı hem de 9'un katı olmaması olasılığı kaçtır?
+1'den 40'a kadar (40 dahil) numaralandırılmış 40 özdeş karttan rastgele biri çekiliyor. Çekilen kartın numarasının 4'ün katı da 9'un katı da olmaması (ne 4'ün ne de 9'un katı olması) olasılığı kaçtır?
 
 **Doğru cevap:** E) 27/40
 

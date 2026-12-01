@@ -39,7 +39,7 @@ Komut (depo kökünden): `node --test tests/*.test.mjs tests/panel/*.test.mjs`
 ```
 komut: git diff --cached --name-only origin/main | grep -vc '^fabrika/'
 fabrika dışı dosya sayısı: 0
-eklenen dosya sayısı: 41 (ilk ölçüm 40; kapsam.txt kendisi eklenince 41; commit sonrası ölçüm: git diff --name-only origin/main...HEAD → 41 dosya, fabrika dışı 0)
+eklenen dosya sayısı: 42 (revizyon-1 dahil; fabrika dışı 0)
 PR #47 dalı (soru/parti-2-r05-inceleme, yerel ref, 202 değişen dosya) ile ortak değişen dosya: 0
 ```
 
@@ -49,7 +49,7 @@ PR #47 dalı (soru/parti-2-r05-inceleme, yerel ref, 202 değişen dosya) ile ort
 
 | Dosya | SHA-256 |
 |---|---|
-| cikti/kp1-mat-25.json | f7f051c8716b46b83be8e03fe6023b6025bbca9cdaa35b28a45d5310e68d4f30 |
-| rapor/kp1-mat-kor-inceleme.md | 005b6218f5d138c6b9e245686f6c9caced810bfa44f69e10f12a7338181eba9c |
+| cikti/kp1-mat-25.json | a4a2ff2777d4530886c9bea134689c465277466b23a85f31eb2ac09986d30777 |
+| rapor/kp1-mat-kor-inceleme.md | 0302811b00d4f7c1f76c0e0e36532ef345e9d5147a343e056518bd5f464b7c23 |
 | rapor/kp1-mat-anahtar.md | ef4576a4eb40e1d6f68e47d5d2f0dfd0687534d91e63c5a941c0d116f8286b04 |
-| rapor/kp1-mat-cozumler.md | e7f96ab4b9bbf57ccbf660091f5c210560e3ab3463e8f4dc728956f309222e28 |
+| rapor/kp1-mat-cozumler.md | 9a5a2eea85c2b86f4f56e3d6929c42872319d388178e498f01e9c3a19c934481 |

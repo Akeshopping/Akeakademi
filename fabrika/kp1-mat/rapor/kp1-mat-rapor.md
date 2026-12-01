@@ -222,9 +222,9 @@ Benzerlik: 3-gram Jaccard (ham metin), sayıları maskeleyen iskelet Jaccard'ı 
 - **İkinci çözüm yöntemi (yazımdan bağımsız):** Python: kalkış zamanı 20k dakika olan otobüsler için karşılaşma anının kesin kesirle bulunup 0 < an < 180 ve otobüsün yolda olma koşulunun denetlenmesi (k = −100…100).
   - Bağımsız sonuç: **17** → işaretli cevapla aynı; not: karşılaşma sayısı=17
 - **Benzerlik denetimi (en yakın 3):**
-  - metin 0,340 · iskelet 0,349 · kelime 0,101 — banka:cikti/r06-tum-sorular.json:z5-mat-004
-  - metin 0,314 · iskelet 0,332 · kelime 0,068 — banka:cikti/r02-zor60.json:z1-mat-022
-  - metin 0,295 · iskelet 0,314 · kelime 0,067 — banka:cikti/r04-zor.json:z3-mat-019
+  - metin 0,324 · iskelet 0,332 · kelime 0,097 — banka:cikti/r06-tum-sorular.json:z5-mat-004
+  - metin 0,292 · iskelet 0,307 · kelime 0,064 — banka:cikti/r02-zor60.json:z1-mat-022
+  - metin 0,271 · iskelet 0,289 · kelime 0,062 — banka:cikti/r04-zor.json:z3-mat-019
 - **Kavram taraması:** Bankada periyodik kalkışlı otobüsle karşılaşma sayımı yok; z5-mat-004 (A'dan karşılaşma noktası) farklı kavramdır.
 - **Çeldirici hata kaynakları:** A) 9; B) 10; C) 16; E) 18 (ayrıntı: çözüm dosyası)
 
@@ -302,9 +302,9 @@ Benzerlik: 3-gram Jaccard (ham metin), sayıları maskeleyen iskelet Jaccard'ı 
 - **İkinci çözüm yöntemi (yazımdan bağımsız):** Python: 1–40 sayılarının tek tek taranması.
   - Bağımsız sonuç: **27/40** → işaretli cevapla aynı
 - **Benzerlik denetimi (en yakın 3):**
-  - metin 0,228 · iskelet 0,240 · kelime 0,133 — banka:pilot-100.json:AKE-YKS-PILOT-01-TYT-MAT-012
-  - metin 0,177 · iskelet 0,194 · kelime 0,048 — banka:r01.json:f1-mat-034
-  - metin 0,181 · iskelet 0,194 · kelime 0,087 — banka:r01.json:f1-mat-035
+  - metin 0,232 · iskelet 0,244 · kelime 0,129 — banka:pilot-100.json:AKE-YKS-PILOT-01-TYT-MAT-012
+  - metin 0,191 · iskelet 0,212 · kelime 0,083 — banka:r01.json:f1-mat-035
+  - metin 0,187 · iskelet 0,207 · kelime 0,077 — banka:mevcut_ozet(gömülü özet):None
 - **Kavram taraması:** Bankada kapsama–dışlamalı tümleyen olasılığı yok; en yakın olasılık soruları zar toplamı ve renk sayımıdır.
 - **Çeldirici hata kaynakları:** A) 1/40; B) 13/40; C) 7/20; D) 13/20 (ayrıntı: çözüm dosyası)
 

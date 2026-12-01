@@ -4,8 +4,8 @@
 
 ## Kayıt ve sınırlar
 
-- Uzak dal başı doğrulandı: yerel HEAD, uzak `icerik/kp1-mat-25` ve PR #48 başı aynıydı (`a2f4494`) inceleme başında. Bu inceleme sonrası güncel baş PR sayfasındadır.
-- **Bağımsız kör inceleme durumu:** 23 değişmemiş soru için, anahtarı görmemiş ayrı bir çözücünün (sizin bildirdiğiniz) sonucu 25/25 işaretli cevapla eşleşti; bu kayıt değişmemiş 23 soru için geçerlidir. **`kp1-mat-014` ve `kp1-mat-019`'un güncel metinleri için bağımsız kör inceleme yapılmadı**; eski kör çözüm bu sürümlere kanıt sayılmadı. Ben yazar olarak bu soruları yeniden çözdüm; bu **bağımsız inceleme değildir** ve öyle kaydedilmedi.
+- Uzak dal başı doğrulandı: yerel HEAD, uzak `icerik/kp1-mat-25` ve PR #48 başı bu düzeltmenin başında aynıydı (`f194602`). Düzeltme sonrası güncel baş PR sayfasındadır.
+- **Bağımsız kör inceleme durumu:** 22 değişmemiş soru için, anahtarı görmemiş ayrı bir çözücünün (sizin bildirdiğiniz) sonucu işaretli cevapla eşleşti; bu kayıt yalnız metni değişmemiş 22 soru için geçerlidir. **`kp1-mat-014`, `kp1-mat-016` ve `kp1-mat-019`'un güncel metinleri için bağımsız kör inceleme: bekliyor** (yapılmadı; sonuç yok). Eski kör çözüm bu üç sorunun yeni sürümüne kanıt sayılmadı. Ben yazar olarak yeniden çözdüm; bu **bağımsız inceleme değildir** ve öyle kaydedilmedi.
 - Bu tabloyu yazan, soruları da yazandır (yazar incelemesi). Öğretmen incelemesi yapılmamıştır. ‘Kabul’ = yayıma aday; öğrenci bankasına alınma ayrı onay gerektirir.
 
 ## Zorluk ölçütü (öğrenci verisi yok)
@@ -34,7 +34,7 @@
 | kp1-mat-013 | Bağımsız script uyumlu; kör çözüm eşleşti. | Net. | Net. | Bankada kopya yok (benzerlik taraması + kavram taraması). | orta | kabul |
 | kp1-mat-014 | Bağımsız script: uyumlu. Güncel metin için kör çözüm **yok**. | Eş zamanlılık ve seferlerin sürekliliği açıkça yazıldı (önceki sürüm 17/18 belirsizdi). | 9, 10, 16, 18 adlandırılmış hata; 18 ‘bir terminal buluşması da sayıldı’ okumasıyla örtüşür ve bilerek çeldiricidir. | Bankada yok (z5-mat-004 farklı kavram). | zor adayı | **insan kararı bekliyor** (yeniden kör çözüm gerekli) |
 | kp1-mat-015 | Bağımsız script uyumlu; kör çözüm eşleşti. | Net. | Net. | z3-mat-020 ile aynı ‘beş sayı, ortalama–medyan’ ailesi; kısıtlar ve sorulan nicelik farklı. Aynı aileden iki soru bankada olması insan kararına bırakıldı, kopya sayılmadı. | zor adayı | kabul |
-| kp1-mat-016 | Bağımsız script uyumlu; kör çözüm eşleşti. | Okul 9–12. sınıflardan oluşuyor varsayılır; metin yalnız bu dört sınıfı anıyor. İsteğe bağlı netleştirme: ‘yalnız 9, 10, 11 ve 12. sınıflar’. | Net. | GRF-007/010 iki grafik karşılaştırır; farklı. | orta → kolay (düzeltildi) | kabul (etiket düzeltildi, öğretmen onayı bekler) |
+| kp1-mat-016 | Bağımsız script: uyumlu. Güncel metin için kör çözüm **yok**. | Önceki sürümde okulda başka sınıf olup olmadığı yazmıyordu (başka sınıflara 60 öğrenci düşerse 12. sınıf 80 olabilirdi; tek cevap yoktu). Yeni metin ‘yalnız 9, 10, 11 ve 12. sınıflar’ diyor; tek cevap 80. | Net. | GRF-007/010 iki grafik karşılaştırır; farklı. | orta → kolay (düzeltildi) | **insan kararı bekliyor** (yeniden kör çözüm gerekli) |
 | kp1-mat-017 | Bağımsız script uyumlu; kör çözüm eşleşti. | Net. | Net. | Bankada kopya yok (benzerlik taraması + kavram taraması). | zor adayı → orta (düzeltildi) | kabul (etiket düzeltildi, öğretmen onayı bekler) |
 | kp1-mat-018 | Bağımsız script uyumlu; kör çözüm eşleşti. | Net. | Net. | Bankada kopya yok (benzerlik taraması + kavram taraması). | zor adayı → orta (düzeltildi) | kabul (etiket düzeltildi, öğretmen onayı bekler) |
 | kp1-mat-019 | Bağımsız script: uyumlu. Güncel metin için kör çözüm **yok**. | Değilleme kapsamı netleştirildi (önceki sürüm 39/40 okumasına açıktı). | Net; 1/40 şıkkı yeni okumada da yanlış. | Bankada yok. | orta | **insan kararı bekliyor** (yeniden kör çözüm gerekli) |
@@ -47,6 +47,6 @@
 
 ## Sonuç
 
-- **Yayıma aday:** 23 soru. **İnsan kararı / yeniden kör çözüm bekleyen:** 2 (`kp1-mat-014`, `kp1-mat-019`). **Çıkarılan:** 0. **Açık düzeltme:** 0 (bu incelemede uygulananlar: 014 metin ekleri, 10 etiket).
-- Yayıma aday 23 sorunun zorluk dağılımı: d=1: 4, d=2: 15, d=3: 4. Yalnız 5 soru zor adayıdır (014 dahil); bankanın hedefi olan ~%25 zor için bu pilot yeterli zor soru üretmedi, bu bilinen bir eksiktir ve 25'e tamamlamak için etiket şişirilmedi.
-- Önerilen sonraki adım: 014 ve 019'u anahtarsız yeniden çözdürmek; 23 soruyu ve 10 etiket değişikliğini bir öğretmene göstermek.
+- **Yayıma aday:** 22 soru. **İnsan kararı / yeniden kör çözüm bekleyen:** 3 (`kp1-mat-014`, `kp1-mat-016`, `kp1-mat-019`). **Çıkarılan:** 0. **Açık düzeltme:** 0 (uygulananlar: 014 metin ekleri, 016 sınıf kapsamı, 10 etiket).
+- Yayıma aday 22 sorunun zorluk dağılımı: d=1: 3, d=2: 15, d=3: 4. Yalnız 5 soru zor adayıdır (014 dahil); bankanın hedefi olan ~%25 zor için bu pilot yeterli zor soru üretmedi, bu bilinen bir eksiktir ve 25'e tamamlamak için etiket şişirilmedi.
+- Önerilen sonraki adım: 014, 016 ve 019'u anahtarsız yeniden çözdürmek; 22 soruyu ve 10 etiket değişikliğini bir öğretmene göstermek.

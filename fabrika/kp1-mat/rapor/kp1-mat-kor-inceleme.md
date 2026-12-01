@@ -158,7 +158,7 @@ E) 10
 
 ## Soru 16
 
-Bir okulda 720 öğrenci vardır. Öğrencilerin sınıflara göre dağılımı gösteren daire grafiğinde 9. sınıfın merkez açısı 120°, 10. sınıfın merkez açısı 90°'dir. 11. sınıfta bulunan öğrenci sayısı 12. sınıftakinin 2 katı olduğuna göre 12. sınıftaki öğrenci sayısı kaçtır?
+Bir okulda yalnız 9, 10, 11 ve 12. sınıflar bulunmaktadır ve okulda toplam 720 öğrenci vardır. Öğrencilerin sınıflara göre dağılımı gösteren daire grafiğinde 9. sınıfın merkez açısı 120°, 10. sınıfın merkez açısı 90°'dir. 11. sınıfta bulunan öğrenci sayısı 12. sınıftakinin 2 katı olduğuna göre 12. sınıftaki öğrenci sayısı kaçtır?
 
 A) 100  
 B) 150  

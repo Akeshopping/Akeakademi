@@ -254,9 +254,9 @@ Benzerlik: 3-gram Jaccard (ham metin), sayıları maskeleyen iskelet Jaccard'ı 
 - **İkinci çözüm yöntemi (yazımdan bağımsız):** Python: 12. sınıfın merkez açısının 0–150 tam sayı taraması.
   - Bağımsız sonuç: **100** → işaretli cevapla aynı; not: açı=[50]
 - **Benzerlik denetimi (en yakın 3):**
-  - metin 0,220 · iskelet 0,278 · kelime 0,115 — banka:cikti/r03-zor60.json:z2-mat-032
-  - metin 0,254 · iskelet 0,275 · kelime 0,091 — banka:ake-yks-02-200.json:AKE-YKS-02-MAT-GRF-006
-  - metin 0,200 · iskelet 0,248 · kelime 0,067 — banka:ake-yks-02-200.json:AKE-YKS-02-MAT-GRF-007
+  - metin 0,245 · iskelet 0,269 · kelime 0,081 — banka:ake-yks-02-200.json:AKE-YKS-02-MAT-GRF-006
+  - metin 0,209 · iskelet 0,260 · kelime 0,100 — banka:cikti/r03-zor60.json:z2-mat-032
+  - metin 0,192 · iskelet 0,232 · kelime 0,056 — banka:pilot-100.json:AKE-YKS-PILOT-01-TYT-MAT-011
 - **Kavram taraması:** AKE-YKS-02-MAT-GRF-007/010 iki ayrı daire grafiğini karşılaştırır; burada tek grafik, merkez açı ve oran.
 - **Çeldirici hata kaynakları:** B) 150; C) 180; D) 200; E) 300 (ayrıntı: çözüm dosyası)
 

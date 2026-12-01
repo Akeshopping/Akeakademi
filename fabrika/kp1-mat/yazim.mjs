@@ -162,10 +162,10 @@ export const TASLAKLAR = [
 { k: "V1", t: "Veri analizi", d: 1, beceri: "daire grafiğinin merkez açılarından sayıya geçmek", kurgu: "720 öğrenci; 9. sınıf 120°, 10. sınıf 90°; 11. sınıf 12. sınıfın 2 katı; 12. sınıf sayısı",
   zor: "Açıdan öğrenci sayısına geçiş ve oranla paylaştırma; üç basit adım. Kolay. (İlk etiket orta; ölçüte göre kolay adayı.)",
   ikinciYontem: "Python: 12. sınıfın merkez açısının 0–150 tam sayı taraması.",
-  q: "Bir okulda 720 öğrenci vardır. Öğrencilerin sınıflara göre dağılımı gösteren daire grafiğinde 9. sınıfın merkez açısı 120°, 10. sınıfın merkez açısı 90°'dir. 11. sınıfta bulunan öğrenci sayısı 12. sınıftakinin 2 katı olduğuna göre 12. sınıftaki öğrenci sayısı kaçtır?",
+  q: "Bir okulda yalnız 9, 10, 11 ve 12. sınıflar bulunmaktadır ve okulda toplam 720 öğrenci vardır. Öğrencilerin sınıflara göre dağılımı gösteren daire grafiğinde 9. sınıfın merkez açısı 120°, 10. sınıfın merkez açısı 90°'dir. 11. sınıfta bulunan öğrenci sayısı 12. sınıftakinin 2 katı olduğuna göre 12. sınıftaki öğrenci sayısı kaçtır?",
   hesap() { const kalan = 360 - 120 - 90, a12 = kalan / 3, dogru = I(720 * a12 / 360);
     return { dogru, yanlis: [[I(a12), "Merkez açıyı (50°) doğrudan öğrenci sayısı sanmak"], [I(720 * (kalan / 2) / 360), "Kalan açıyı iki sınıfa eşit (75°) bölmek"], [I(720 * (2 * a12) / 360), "12. sınıf yerine 11. sınıfın öğrenci sayısını vermek"], [I(720 * kalan / 360), "11. ve 12. sınıfın toplamını (150°'ye karşılık gelen sayıyı) vermek"], [I(720 * 90 / 360), "10. sınıfın öğrenci sayısını vermek"]],
-      cozum: [`Tam daire 360°: 11. ve 12. sınıfa kalan açı 360 − 120 − 90 = ${kalan}°.`, `12. sınıfın açısı x ise 11. sınıfınki 2x: 3x = ${kalan} → x = ${a12}°.`, `720 öğrenci 360°'ye karşılık gelir: 1° = 2 öğrenci. 12. sınıf ${a12}·2 = ${deger(dogru)} öğrenci.`] }; } },
+      cozum: [`Okulda yalnız bu dört sınıf var; tam daire 360°: 11. ve 12. sınıfa kalan açı 360 − 120 − 90 = ${kalan}°.`, `12. sınıfın açısı x ise 11. sınıfınki 2x: 3x = ${kalan} → x = ${a12}°.`, `720 öğrenci 360°'ye karşılık gelir: 1° = 2 öğrenci. 12. sınıf ${a12}·2 = ${deger(dogru)} öğrenci.`] }; } },
 // ---------------- ÜSLÜ
 { k: "U1", t: "Üslü sayılar", d: 2, beceri: "üslü denklemi ortak çarpanla sadeleştirip istenen üsse taşımak", kurgu: "2^(x+2)+2^(x−1)=72; 4^x",
   zor: "Ortak çarpan parantezine alma ve istenen niceliğe (4^x) geçiş gerekir; tek adımlı çözüm kalıbı olduğundan orta.",

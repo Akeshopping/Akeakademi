@@ -322,13 +322,13 @@ Küçükten büyüğe a < b < c < d < e biçiminde sıralanan beş farklı pozit
 
 ## Soru 16 · kp1-mat-016
 
-Bir okulda 720 öğrenci vardır. Öğrencilerin sınıflara göre dağılımı gösteren daire grafiğinde 9. sınıfın merkez açısı 120°, 10. sınıfın merkez açısı 90°'dir. 11. sınıfta bulunan öğrenci sayısı 12. sınıftakinin 2 katı olduğuna göre 12. sınıftaki öğrenci sayısı kaçtır?
+Bir okulda yalnız 9, 10, 11 ve 12. sınıflar bulunmaktadır ve okulda toplam 720 öğrenci vardır. Öğrencilerin sınıflara göre dağılımı gösteren daire grafiğinde 9. sınıfın merkez açısı 120°, 10. sınıfın merkez açısı 90°'dir. 11. sınıfta bulunan öğrenci sayısı 12. sınıftakinin 2 katı olduğuna göre 12. sınıftaki öğrenci sayısı kaçtır?
 
 **Doğru cevap:** A) 100
 
 **Çözüm:**
 
-1. Tam daire 360°: 11. ve 12. sınıfa kalan açı 360 − 120 − 90 = 150°.
+1. Okulda yalnız bu dört sınıf var; tam daire 360°: 11. ve 12. sınıfa kalan açı 360 − 120 − 90 = 150°.
 2. 12. sınıfın açısı x ise 11. sınıfınki 2x: 3x = 150 → x = 50°.
 3. 720 öğrenci 360°'ye karşılık gelir: 1° = 2 öğrenci. 12. sınıf 50·2 = 100 öğrenci.
 

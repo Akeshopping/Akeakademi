@@ -1,5 +1,7 @@
 # 42 sözel soru — öğretmen incelemesi (anahtarsız)
 
+> **Bu dosyanın yerine `r17-ogretmen-paketi.md` kullanılır (tek güncel paket; taslak, öğrenciye yayımlanmadı).** Soru metinleri aynıdır; yeni pakette öneri sürümleri ayrı bölümdedir.
+
 **Bu dosyada cevap, doğru şık, açıklama, zorluk etiketi ve ekip notu yoktur.** Anahtar ayrı dosyadadır (`r17-sozel-42-anahtar.md`); sorulara cevap vermeden önce açmayın.
 Soruların hepsi **güncel sürümdür**; eski r10/r11 dosyalarındaki şıklar bu sürümle aynı olmayabilir.
 

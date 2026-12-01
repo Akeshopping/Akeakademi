@@ -1,6 +1,7 @@
 # r17 · 42 sözel sorunun güncel sürümleri — inceleme envanteri (EKİP İÇİ, ANAHTARLI)
 
 > **Bu dosya cevap ve etiket içerir; öğretmene anahtarsız okuma için `r17-sozel-42-ogretmen-inceleme.md` verilir.**
+> **Öğretmene giden TEK güncel paket artık `r17-ogretmen-paketi.md` (anahtarsız; 42 güncel soru + 3 öneri sürümü ayrı bölümde) ve ayrı anahtarı `r17-ogretmen-anahtar.md`dir (taslak, öğrenciye yayımlanmadı).**
 > **Öğretmen onayı değildir.** Aşağıdaki "kör çözüm" kayıtları ekibin/kullanıcının anahtarsız çözümleridir; öğretmen incelemesi yapılmadı, hiçbir soru "doğrulanmış", "yayına hazır" ya da "zor" olarak raporlanmıyor.
 > Veri kaynağı: `cikti/r16-tum-sorular.json` (tek güncel dosya). Hiçbir soru bu çalışmada değiştirilmedi. D1'e aktarım, yayın, birleştirme yok.
 

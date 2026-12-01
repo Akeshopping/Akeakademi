@@ -224,6 +224,7 @@ const tekrarAile = Object.entries(aileler).filter(([, L]) => L.length > 1).sort(
 let md = `# r17 · 42 sözel sorunun güncel sürümleri — inceleme envanteri (EKİP İÇİ, ANAHTARLI)
 
 > **Bu dosya cevap ve etiket içerir; öğretmene anahtarsız okuma için \`r17-sozel-42-ogretmen-inceleme.md\` verilir.**
+> **Öğretmene giden TEK güncel paket artık \`r17-ogretmen-paketi.md\` (anahtarsız; 42 güncel soru + 3 öneri sürümü ayrı bölümde) ve ayrı anahtarı \`r17-ogretmen-anahtar.md\`dir (taslak, öğrenciye yayımlanmadı).**
 > **Öğretmen onayı değildir.** Aşağıdaki "kör çözüm" kayıtları ekibin/kullanıcının anahtarsız çözümleridir; öğretmen incelemesi yapılmadı, hiçbir soru "doğrulanmış", "yayına hazır" ya da "zor" olarak raporlanmıyor.
 > Veri kaynağı: \`cikti/r16-tum-sorular.json\` (tek güncel dosya). Hiçbir soru bu çalışmada değiştirilmedi. D1'e aktarım, yayın, birleştirme yok.
 
@@ -349,6 +350,8 @@ yaz("r17-sozel-42-envanter.md", md);
 // ---------- ÖĞRETMEN DOSYASI (anahtarsız)
 const ogr = `# 42 sözel soru — öğretmen incelemesi (anahtarsız)
 
+> **Bu dosyanın yerine \`r17-ogretmen-paketi.md\` kullanılır (tek güncel paket; taslak, öğrenciye yayımlanmadı).** Soru metinleri aynıdır; yeni pakette öneri sürümleri ayrı bölümdedir.
+
 **Bu dosyada cevap, doğru şık, açıklama, zorluk etiketi ve ekip notu yoktur.** Anahtar ayrı dosyadadır (\`r17-sozel-42-anahtar.md\`); sorulara cevap vermeden önce açmayın.
 Soruların hepsi **güncel sürümdür**; eski r10/r11 dosyalarındaki şıklar bu sürümle aynı olmayabilir.
 
@@ -376,6 +379,8 @@ yaz("r17-sozel-42-ogretmen-inceleme.md", ogr);
 
 // ---------- AYRI ANAHTAR
 const key = `# 42 sözel soru — anahtar (ayrı dosya)
+
+> **Bu anahtarın yerine \`r17-ogretmen-anahtar.md\` kullanılır (tek güncel paket; taslak, öğrenciye yayımlanmadı).**
 
 **Öğretmen anahtarsız dosyayı (\`r17-sozel-42-ogretmen-inceleme.md\`) çözdükten sonra açsın.** Bu dosya cevap ve etiket içerir. Öğretmen onayı değildir.
 

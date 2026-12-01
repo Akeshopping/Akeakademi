@@ -1,5 +1,7 @@
 # 42 sözel soru — anahtar (ayrı dosya)
 
+> **Bu anahtarın yerine `r17-ogretmen-anahtar.md` kullanılır (tek güncel paket; taslak, öğrenciye yayımlanmadı).**
+
 **Öğretmen anahtarsız dosyayı (`r17-sozel-42-ogretmen-inceleme.md`) çözdükten sonra açsın.** Bu dosya cevap ve etiket içerir. Öğretmen onayı değildir.
 
 | # | ID | Doğru şık | Doğru şık metni | d / etiket | Durum |

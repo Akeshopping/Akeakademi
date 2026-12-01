@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
+import { KARAR as ONERI_KARAR, COZUM as ONERI_COZUM } from "./yazim/r17-oneriler.mjs";
 import * as Y from "./yazim/r12-sozel-sik.mjs";
 import * as R11 from "./yazim/r11-sozel-sik.mjs";
 import { olc, ortusme, ortakDizi } from "./rapor/r11-sik-olcum.mjs";
@@ -132,6 +133,21 @@ const KOR = {
 // ---------- eski kör/paket dosyalarında şıklar güncel mi
 const ESKI_DOSYALAR = ["r10-sozel-paket-1.md", "r10-sozel-paket-2.md", "r10-sozel-paket-3.md", "r10-sozel-paket-4.md", "r10-sozel-paket-5.md", "r11-sozel-kor-inceleme.md",
   "r12-parti-1-kor-inceleme.md", "r13-parti-2-kor-inceleme.md", "r13-parti-2-duzeltme-kor-inceleme.md", "r14-parti-3-kor-inceleme.md", "r15-parti-4-kor-inceleme.md", "r16-parti-5-kor-inceleme.md"];
+
+const kuyruk = () => {
+  const L = (f) => kayitlar.filter(f).map(k => k.id);
+  const sat = (ad, ids, not) => `| ${ad} | ${ids.length} | ${ids.join(", ") || "—"} | ${not} |`;
+  return ["### Öğretmene gidecek güncel sorular ve bekleyen kimlikler (tek tablo)", "",
+    "| Durum | Soru sayısı | Kimlikler | Not |", "|---|---|---|---|",
+    sat("Öğretmene gidecek güncel (kanonik r16) sorular", kayitlar.map(k => k.id), "hepsi güncel sürümde ekip içi kör çözümlü; ekip içi kayıttır, öğretmen onayı ya da yayın uygunluğu değildir"),
+    sat("— bunlardan revizyon adayı olmayanlar (incelemeye hazır)", L(k => k.durum === "hazır"), "yayına hazır anlamına gelmez; öğretmen kararı bekler"),
+    sat("— bunlardan revizyon adayı", L(k => k.durum === "revizyon adayı"), "kanonik sürümleri değişmedi; aşağıdaki satırlar karar durumunu verir"),
+    sat("Öneri sürümü öğretmen incelemesi adayı (uygulanmadı)", L(k => k.oneri && /^uygula \(/.test(k.oneri.karar)), "z4-turkce-010 (K1, orta; doğru şık parçayı yakından yeniden söylüyor), z3-turkce-016 (K2), z3-turkce-010 (K5)"),
+    sat("Mevcut sürüm korunuyor", L(k => k.oneri && /^mevcut sürümü koru/.test(k.oneri.karar)), "z3-turkce-015: öneri çeldiriciyi iyileştiriyor ama doğru şık hâlâ son cümlenin yeniden ifadesi; gerçek çözüm yeni parça"),
+    sat("Yeni kurgu veya öğretmen kararı bekliyor", L(k => k.oneri && /^uygulanmaz/.test(k.oneri.karar)), "z2-turkce-017: mevcut kanonik sürüm kalır; dondurma–boğulma örneği için öneri uygulanmaz"),
+    sat("Açık soru (revizyon notu; aday sayısına katılmaz)", L(k => k.acik), "z2-turkce-013 ('anlam kazanması' metni aşıyor mu), z3-turkce-008 (A ve E aynı gerekçeyle eleniyor)"),
+    sat("Zor adayı, öğretmen ve öğrenci verisi bekliyor", L(k => k.id === "z4-turkce-004"), "zor olduğu kesin değil")].join("\n");
+};
 const mdMetin = new Map(ESKI_DOSYALAR.map(f => { const y = new URL(`./rapor/${f}`, import.meta.url); return [f, fs.existsSync(y) ? fs.readFileSync(y, "utf8") : null]; }));
 const parcaAnahtar = q => String(q.p).replace(/\s+/g, " ").slice(0, 45);
 function dosyaDurumu(q) {
@@ -193,7 +209,7 @@ for (const id of idler) {
     : id === "z2-turkce-012" || id === "z4-turkce-001" ? "d=2 orta (r10'da kullanıcı kararı; yükseltilmedi)" : `d=${q.d} ${q.d === 2 ? "orta" : q.d === 3 ? "zor adayı" : "?"}`;
   kayitlar.push({ id, sira: 0, tur: t.ad, partiDosya: `cikti/${t.parti}.json`, sonDosya: "cikti/r16-tum-sorular.json", sinifDosya: `cikti/${sinif}`, guncelOkumaDosyalari: ds.guncel, eskiDosyalar: ds.eski, r10Ayni,
     dogru: H[a], dogruMetin: q.o[a], dogruNeden: bil.dogruNeden ? R11.harfle(bil.dogruNeden, a) : null, d: q.d, etiket: etiketMetin, aile: TIPALL[id].aile, kurgu: TIPALL[id].kurgu,
-    tekrarTur: tekrar.tur, tekrarNot: R11.harfle(tekrar.not, a), ortakNot, biçim, ikinciSeviye: m[1], ikinciMetin: ikinci, kor, durum: rev, rev: REV[id] || null, acik: ACIK[id] || null, romen });
+    tekrarTur: tekrar.tur, tekrarNot: R11.harfle(tekrar.not, a), ortakNot, biçim, ikinciSeviye: m[1], ikinciMetin: ikinci, kor, durum: rev, rev: REV[id] || null, acik: ACIK[id] || null, oneri: ONERI_KARAR[id] ? { k: ONERI_COZUM[id].k, karar: ONERI_KARAR[id].karar } : null, romen });
 }
 kayitlar.forEach((k, i) => (k.sira = i + 1));
 const sayi = f => kayitlar.filter(f).length;
@@ -222,7 +238,7 @@ let md = `# r17 · 42 sözel sorunun güncel sürümleri — inceleme envanteri 
 
 "Hazır" yalnızca şunu söyler: bilinen bir kusur bırakmadım, öğretmen okuyabilir. Doğruluk, düzey ya da yayın uygunluğu hakkında karar değildir.
 Revizyon adayı olan 5 soru da öğretmen dosyasında **mevcut hâliyle** yer alır; öneriler öğretmen kararına kadar uygulanmaz.
-${korYokIds.length ? `Kör çözümü olmayanlar arasında hazır sayılanlar da var: kör çözümün olmaması "kusur" değil, "bağımsız kontrol eksik" demektir; ilgili satırlarda yazıyor.` : "Güncel sürümde kör çözümü olmayan soru kalmadı (7 soru r17 sonrası çözüldü). Bu kayıtlar ekip içidir; **bir soru değişirse o sorunun kör çözüm kaydı geçersiz olur** (envanter sürüm özetiyle bunu otomatik denetler)."}\n\n**Açık sorular (revizyon notu, aday sayısına katılmaz):** \`z2-turkce-013\` ('kitabın anlam kazanması' metni aşıyor mu) ve \`z3-turkce-008\` (A ve E aynı gerekçeyle eleniyor mu): §7.
+${korYokIds.length ? `Kör çözümü olmayanlar arasında hazır sayılanlar da var: kör çözümün olmaması "kusur" değil, "bağımsız kontrol eksik" demektir; ilgili satırlarda yazıyor.` : "Güncel sürümde kör çözümü olmayan soru kalmadı (7 soru r17 sonrası çözüldü). Bu kayıtlar ekip içidir; **bir soru değişirse o sorunun kör çözüm kaydı geçersiz olur** (envanter sürüm özetiyle bunu otomatik denetler)."}\n\n${kuyruk()}\n\n**Açık sorular (revizyon notu, aday sayısına katılmaz):** \`z2-turkce-013\` ('kitabın anlam kazanması' metni aşıyor mu) ve \`z3-turkce-008\` (A ve E aynı gerekçeyle eleniyor mu): §7.
 
 **Öğretmen-kararı bekleyen etiket:** \`z4-turkce-004\` — **zor adayı, öğretmen ve öğrenci verisi bekliyor.** Veride d=3 durur ama zor olduğu kesin değildir; zorluk iki yarım doğru şıktan gelir ve gerçek zorluk yalnızca öğrenci verisi ve öğretmen görüşüyle anlaşılır. \`z2-turkce-012\` ve \`z4-turkce-001\` kullanıcı kararıyla orta. Diğer 39 soru orta (d=2); hiçbiri zor hedefini doldurmak için yükseltilmedi.
 
@@ -245,7 +261,7 @@ ${kayitlar.map(k => `### ${k.sira}. ${k.id} · ${k.durum}${k.id === "z4-turkce-0
 - **Biçim ipucu:** ${k.biçim.length ? k.biçim.join("; ") : "yok (otomatik yüzey ölçümü)"}
 - **İkinci cevap riski:** ${KISA(k.ikinciMetin, 520)}
 - **Kör çözüm kaydı:** ${k.kor.metin}
-${k.acik ? `- **Açık soru (revizyon notu):** ${k.acik}\n` : ""}- **Eski dosyalar:** ${k.eskiDosyalar.length ? `⚠ ESKİ ŞIKLARLA gösteren dosya(lar): ${k.eskiDosyalar.map(f => `\`rapor/${f}\``).join(", ")} — bunlardaki şıkları güncel sanmayın.` : "eski şıklarla gösteren dosya yok."}${k.r10Ayni === false ? " r10 sürümünden farklı (r10 paketleri eski)." : k.r10Ayni ? " r10 sürümüyle aynı." : ""}
+${k.acik ? `- **Açık soru (revizyon notu):** ${k.acik}\n` : ""}${k.oneri ? `- **Öneri kararı (K${k.oneri.k}, 1 Aralık 21:10):** ${k.oneri.karar}. Ayrıntı: \`r17-oneri-yan-yana.md\`. Kanonik sürüm bu dosyadaki sürümdür; öneri kanonik dosyalara uygulanmadı.\n` : ""}- **Eski dosyalar:** ${k.eskiDosyalar.length ? `⚠ ESKİ ŞIKLARLA gösteren dosya(lar): ${k.eskiDosyalar.map(f => `\`rapor/${f}\``).join(", ")} — bunlardaki şıkları güncel sanmayın.` : "eski şıklarla gösteren dosya yok."}${k.r10Ayni === false ? " r10 sürümünden farklı (r10 paketleri eski)." : k.r10Ayni ? " r10 sürümüyle aynı." : ""}
 - **Öğretmen kararı:** ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar  | etiket kanaati: ☐ kolay ☐ orta ☐ zor  | not: ________
 `).join("\n")}
 

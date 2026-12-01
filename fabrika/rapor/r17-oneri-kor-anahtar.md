@@ -20,7 +20,7 @@
 | D | Ücretsiz toplu ulaşım uygulanmayan ilçelerde trafik yoğunluğu son iki yılda değişmemiştir. | Karşılaştırma grubunun durumunu yanlış okur: parça uygulama olmayan ilçelerde yoğunluğun daha çok arttığını söyler, değişmediğini değil. |
 | E ✔ | Üç ilçede araç sahipliği artarken trafik yoğunluğu, uygulama olmayan ilçelerdekinden daha az artmıştır. | Doğru: sahiplik artışı + yoğunluktaki artışın karşılaştırma grubuna göre az olması birlikte okunur. Parçadaki iki ifadenin sözcük sözcük tekrarı değildir. |
 
-Ekip içi kör çözüm: kör çözüm kaydı (K1, cevap E) önceki sürüme aitti; öneri sonradan değişti, kayıt BU sürüm için geçersiz; yeni anahtarsız çözüm gerekir.
+Ekip içi kör çözüm: ekip içi kör çözüm (1 Aralık 21:10, K1): cevap E, anahtarla uyuştu; çözülen sürüm bu sürümle birebir aynı. Bağımsız değil (çözücüler aynı parçaların eski sürümlerini görmüştü); öğretmen onayı ya da yayın uygunluğu değildir.
 
 İkinci cevap riski: **Düşük–orta.** Karşılaştırma şıklarının üçü de 'uygulama olan/olmayan ilçe' ve 'artış' sözcüklerini taşıdığı için dikkatsiz okumada karışabilir; parça karşılaştırmayı açık verdiği için doğru şık tek başına karşılanır. Şık 2 (sahiplik karşılaştırması) 'metinde yok' diye elenir; bazı öğrenciler bunu 'olabilir' diye bırakabilir, ama kök 'söylenebilir' dediği için çıkarılamayan şık doğru sayılmaz.
 
@@ -45,12 +45,12 @@ Ekip içi kör çözüm: ekip içi kör çözüm (1 Aralık 20:40, K2): cevap C,
 | A | Dondurma satışlarının en düşük olduğu kış aylarında boğulma sayılarının ne olduğuna bakmak | Kış ayları da düşük sıcaklıkla birlikte gelir; hem satış hem boğulma düşük olur ve bu, çıkarımı sınamak yerine aynı birlikte değişimi yineler (sıcaklık hâlâ karışık durur). |
 | B | Boğulma olaylarının yaşandığı yerlerdeki dondurma satış noktalarını haritada işaretlemek | Satış noktası ile boğulma yeri arasındaki yakınlık, kıyıda hem satış hem yüzme yoğun olduğundan bir birlikteliktir; dondurmanın boğulmaya yol açıp açmadığını ayırmaz. |
 | C | Yaz aylarında dondurma satan işletmelerin sayısının yıllara göre değişimini karşılaştırmak | İşletme sayısı satış hacmiyle ilgili bir göstergedir; boğulmayla ilişkisini sınamaz. |
-| D ✔ | Sıcaklığı benzer günleri dondurma satışına göre ayırıp boğulma sayılarını karşılaştırmak | Doğru: sıcaklık benzer tutulduğunda dondurma satışı ile boğulma arasında bir fark kalıp kalmadığı görülür; ortak neden (mevsim/sıcaklık) dışarıda bırakılarak çıkarım sınanır. Tıbbi bir varsayım gerekmez. |
+| D ✔ | Sıcaklığı benzer günleri dondurma satışına göre ayırıp boğulma sayılarını karşılaştırmak | Anahtar: sıcaklığı benzer tutmak mevsim/sıcaklık etkisini azaltan yararlı bir kontroldür ve seçeneklerin en savunulabilir olanıdır. Ama yeterli bir kontrol değildir: günlük toplam satış ve boğulma sayısı bireysel tüketimi ve riski ölçmez; denize giren kişi sayısı gibi etkenler açık kalır. Bu şık 'ortak nedeni dışarıda bırakır' diye okunmamalıdır. |
 | E | Boğulanların yaş ve cinsiyet dağılımını dondurma satışlarının dağılımıyla karşılaştırmak | Yaş ve cinsiyet dağılımı kimlerin boğulduğunu gösterir; dondurma satışıyla nedensel bağı sınamaz. |
 
-Ekip içi kör çözüm: kör çözüm kaydı (K3, cevap E) önceki sürüme aitti; öneri sonradan değişti, kayıt BU sürüm için geçersiz; yeni anahtarsız çözüm gerekir.
+Ekip içi kör çözüm: ekip içi kör çözüm (1 Aralık 21:10, K3): cevap D, anahtarla uyuştu; çözülen sürüm bu sürümle birebir aynı. Bağımsız değil (çözücüler aynı parçaların eski sürümlerini görmüştü); öğretmen onayı ya da yayın uygunluğu değildir.
 
-İkinci cevap riski: **Orta.** Parça sıcaklıktan hiç söz etmez; çözücünün 'yaz = sıcak' çıkarımını kendisinin yapması gerekir. İlk şık (kış ayları) bazı öğrencilere doğal bir sınama gibi görünebilir (hem mevsimi hem satışı değiştirir); bunu elemek için sıcaklığın karışık durduğunu görmek gerekir. Soru yine nedensellik ailesindedir (5 soru): beceri 'zayıflatanı bul'dan 'sınama düzeni kur'a değişir, aileden çıkmaz. Parçada 'sıcak' sözcüğü yoktur; öğretmen isterse parçaya 'yaz aylarında' yerine 'sıcak yaz aylarında' ekleyerek bu yükü azaltabilir (parça değişirse eski kör çözümler geçersiz olur).
+İkinci cevap riski: **Orta.** Bu taslak UYGULANMAZ (bkz. karar): günlük toplam satış ve boğulma sayısı bireysel tüketimi ve riski ölçmez, denize giren kişi sayısı gibi etkenler açık kalır; 'sınamak için yapılmalıdır' kökü bu yetersizliği gizler. Parça sıcaklıktan hiç söz etmez; çözücünün 'yaz = sıcak' çıkarımını kendisinin yapması gerekir. İlk şık (kış ayları) bazı öğrencilere doğal bir sınama gibi görünebilir (hem mevsimi hem satışı değiştirir); bunu elemek için sıcaklığın karışık durduğunu görmek gerekir. Soru yine nedensellik ailesindedir (5 soru): beceri 'zayıflatanı bul'dan 'sınama düzeni kur'a değişir, aileden çıkmaz. Parçada 'sıcak' sözcüğü yoktur; öğretmen isterse parçaya 'yaz aylarında' yerine 'sıcak yaz aylarında' ekleyerek bu yükü azaltabilir (parça değişirse eski kör çözümler geçersiz olur).
 
 ## K4 · z3-turkce-015 · doğru D
 

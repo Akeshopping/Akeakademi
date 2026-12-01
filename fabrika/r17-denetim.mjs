@@ -119,6 +119,17 @@ for (const id of ["z2-turkce-013", "z3-turkce-008"]) {
 if (!/anlam kazanması/.test(mdEnv) || !/A ve E aynı gerekçeyle eleniyor/.test(mdEnv)) H1("iki açık soru metni envanterde yok");
 if (!/kör çözüm kaydı geçersiz olur/.test(mdEnv)) H1("geçersiz olma uyarısı envanterde yok");
 // mutasyon güvenliği: yanlış özet kaydı geçersiz sayılmalı
+// öğretmen kuyruğu tablosu (21:10)
+const tablo = mdEnv.split("### Öğretmene gidecek güncel sorular ve bekleyen kimlikler (tek tablo)")[1]?.split("\n\n")[1] || "";
+const kSatir = tablo.split("\n").filter(s => s.startsWith("| ") && !/^\| (Durum|---)/.test(s));
+if (kSatir.length !== 8) H1("öğretmen kuyruğu tablosunda 8 satır yok: " + kSatir.length);
+const bekle = (ad) => kSatir.find(s => s.startsWith(`| ${ad} |`)) || "";
+if (!/\| 42 \|/.test(bekle("Öğretmene gidecek güncel (kanonik r16) sorular"))) H1("tabloda 42 yok");
+if (!/\| 37 \|/.test(bekle("— bunlardan revizyon adayı olmayanlar (incelemeye hazır)"))) H1("tabloda 37 yok");
+if (!/\| 5 \|/.test(bekle("— bunlardan revizyon adayı"))) H1("tabloda 5 yok");
+const KT = { "Öneri sürümü öğretmen incelemesi adayı (uygulanmadı)": ["z3-turkce-010", "z3-turkce-016", "z4-turkce-010"], "Mevcut sürüm korunuyor": ["z3-turkce-015"], "Yeni kurgu veya öğretmen kararı bekliyor": ["z2-turkce-017"], "Açık soru (revizyon notu; aday sayısına katılmaz)": ["z2-turkce-013", "z3-turkce-008"], "Zor adayı, öğretmen ve öğrenci verisi bekliyor": ["z4-turkce-004"] };
+for (const [ad, kimler] of Object.entries(KT)) { const s = bekle(ad); const hucre = (s.split(" | ")[2] || ""); const bulunan = hucre.split(", ").map(x => x.trim()).filter(Boolean).sort(); if (JSON.stringify(bulunan) !== JSON.stringify([...kimler].sort())) H1(`kuyruk "${ad}": ${bulunan.join(",")} ≠ ${kimler.join(",")}`); }
+if (/yayına hazır(?!'? (anlamına gelmez|değil))/.test(mdEnv.replace(/yayına hazır anlamına gelmez/g, ""))) uyarilar.push("envanterde 'yayına hazır' ifadesi var, bağlamı kontrol edin");
 console.log(`r17 denetimi: ${ids.length} soru · hazır ${hz} · revizyon adayı ${rv.length} (${rv.map(k => k.id).join(", ")}) · öğretmen bloğu ${parcalar.length} · anahtar ${keyRows.length} · HATA ${hatalar.length}`);
 for (const h of hatalar) console.log("HATA:", h);
 for (const u of uyarilar) console.log("UYARI:", u);

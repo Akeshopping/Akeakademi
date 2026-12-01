@@ -17,6 +17,19 @@
 Revizyon adayı olan 5 soru da öğretmen dosyasında **mevcut hâliyle** yer alır; öneriler öğretmen kararına kadar uygulanmaz.
 Güncel sürümde kör çözümü olmayan soru kalmadı (7 soru r17 sonrası çözüldü). Bu kayıtlar ekip içidir; **bir soru değişirse o sorunun kör çözüm kaydı geçersiz olur** (envanter sürüm özetiyle bunu otomatik denetler).
 
+### Öğretmene gidecek güncel sorular ve bekleyen kimlikler (tek tablo)
+
+| Durum | Soru sayısı | Kimlikler | Not |
+|---|---|---|---|
+| Öğretmene gidecek güncel (kanonik r16) sorular | 42 | z2-turkce-001, z2-turkce-002, z2-turkce-003, z2-turkce-004, z2-turkce-005, z2-turkce-006, z2-turkce-007, z2-turkce-008, z2-turkce-009, z2-turkce-010, z2-turkce-011, z2-turkce-012, z2-turkce-013, z2-turkce-014, z2-turkce-015, z2-turkce-016, z2-turkce-017, z2-turkce-018, z2-turkce-020, z3-turkce-001, z3-turkce-003, z3-turkce-004, z3-turkce-005, z3-turkce-006, z3-turkce-007, z3-turkce-008, z3-turkce-009, z3-turkce-010, z3-turkce-011, z3-turkce-013, z3-turkce-015, z3-turkce-016, z4-turkce-001, z4-turkce-002, z4-turkce-003, z4-turkce-004, z4-turkce-005, z4-turkce-006, z4-turkce-007, z4-turkce-008, z4-turkce-009, z4-turkce-010 | hepsi güncel sürümde ekip içi kör çözümlü; ekip içi kayıttır, öğretmen onayı ya da yayın uygunluğu değildir |
+| — bunlardan revizyon adayı olmayanlar (incelemeye hazır) | 37 | z2-turkce-001, z2-turkce-002, z2-turkce-003, z2-turkce-004, z2-turkce-005, z2-turkce-006, z2-turkce-007, z2-turkce-008, z2-turkce-009, z2-turkce-010, z2-turkce-011, z2-turkce-012, z2-turkce-013, z2-turkce-014, z2-turkce-015, z2-turkce-016, z2-turkce-018, z2-turkce-020, z3-turkce-001, z3-turkce-003, z3-turkce-004, z3-turkce-005, z3-turkce-006, z3-turkce-007, z3-turkce-008, z3-turkce-009, z3-turkce-011, z3-turkce-013, z4-turkce-001, z4-turkce-002, z4-turkce-003, z4-turkce-004, z4-turkce-005, z4-turkce-006, z4-turkce-007, z4-turkce-008, z4-turkce-009 | yayına hazır anlamına gelmez; öğretmen kararı bekler |
+| — bunlardan revizyon adayı | 5 | z2-turkce-017, z3-turkce-010, z3-turkce-015, z3-turkce-016, z4-turkce-010 | kanonik sürümleri değişmedi; aşağıdaki satırlar karar durumunu verir |
+| Öneri sürümü öğretmen incelemesi adayı (uygulanmadı) | 3 | z3-turkce-010, z3-turkce-016, z4-turkce-010 | z4-turkce-010 (K1, orta; doğru şık parçayı yakından yeniden söylüyor), z3-turkce-016 (K2), z3-turkce-010 (K5) |
+| Mevcut sürüm korunuyor | 1 | z3-turkce-015 | z3-turkce-015: öneri çeldiriciyi iyileştiriyor ama doğru şık hâlâ son cümlenin yeniden ifadesi; gerçek çözüm yeni parça |
+| Yeni kurgu veya öğretmen kararı bekliyor | 1 | z2-turkce-017 | z2-turkce-017: mevcut kanonik sürüm kalır; dondurma–boğulma örneği için öneri uygulanmaz |
+| Açık soru (revizyon notu; aday sayısına katılmaz) | 2 | z2-turkce-013, z3-turkce-008 | z2-turkce-013 ('anlam kazanması' metni aşıyor mu), z3-turkce-008 (A ve E aynı gerekçeyle eleniyor) |
+| Zor adayı, öğretmen ve öğrenci verisi bekliyor | 1 | z4-turkce-004 | zor olduğu kesin değil |
+
 **Açık sorular (revizyon notu, aday sayısına katılmaz):** `z2-turkce-013` ('kitabın anlam kazanması' metni aşıyor mu) ve `z3-turkce-008` (A ve E aynı gerekçeyle eleniyor mu): §7.
 
 **Öğretmen-kararı bekleyen etiket:** `z4-turkce-004` — **zor adayı, öğretmen ve öğrenci verisi bekliyor.** Veride d=3 durur ama zor olduğu kesin değildir; zorluk iki yarım doğru şıktan gelir ve gerçek zorluk yalnızca öğrenci verisi ve öğretmen görüşüyle anlaşılır. `z2-turkce-012` ve `z4-turkce-001` kullanıcı kararıyla orta. Diğer 39 soru orta (d=2); hiçbiri zor hedefini doldurmak için yükseltilmedi.
@@ -274,6 +287,7 @@ Her satırın ayrıntısı (dosya, doğru şık metni, ikinci cevap açıklamas�
 - **Biçim ipucu:** yok (otomatik yüzey ölçümü)
 - **İkinci cevap riski:** Düşük. Dört yanlış şıkkın hiçbiri iki olayı birlikte artıran ortak bir neden ya da boğulma için başka bir açıklama vermez; C ve E çıkarımı pekiştirir, A ve D nötrdür.
 - **Kör çözüm kaydı:** r17 envanteri sonrası ekip içi kör çözüm (kullanıcı, 1 Aralık 19:00): cevap B, anahtarla uyuştu; çözülen sürüm güncel sürümle birebir aynı (sürüm özeti e9081e3c55c6eb56). Ekip içi kayıttır: öğretmen onayı ya da yayın uygunluğu değildir; soru değişirse bu kayıt geçersiz olur. Önceki sürümden sonra değişen: şık D
+- **Öneri kararı (K3, 1 Aralık 21:10):** uygulanmaz; yeni kurgu veya öğretmen kararı bekliyor (mevcut kanonik sürüm kalır). Ayrıntı: `r17-oneri-yan-yana.md`. Kanonik sürüm bu dosyadaki sürümdür; öneri kanonik dosyalara uygulanmadı.
 - **Eski dosyalar:** ⚠ ESKİ ŞIKLARLA gösteren dosya(lar): `rapor/r10-sozel-paket-1.md` — bunlardaki şıkları güncel sanmayın. r10 sürümünden farklı (r10 paketleri eski).
 - **Öğretmen kararı:** ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar  | etiket kanaati: ☐ kolay ☐ orta ☐ zor  | not: ________
 
@@ -407,6 +421,7 @@ Her satırın ayrıntısı (dosya, doğru şık metni, ikinci cevap açıklamas�
 - **Biçim ipucu:** yok (otomatik yüzey ölçümü)
 - **İkinci cevap riski:** Düşük. Dört yanlıştan biri yazarın görüşünün tersidir, biri örneklerin tersini söyler; ikisi parçada hiç geçmeyen bir iddiadır.
 - **Kör çözüm kaydı:** r17 envanteri sonrası ekip içi kör çözüm (kullanıcı, 1 Aralık 19:00): cevap E, anahtarla uyuştu; çözülen sürüm güncel sürümle birebir aynı (sürüm özeti 21cdcb277326a87f). Ekip içi kayıttır: öğretmen onayı ya da yayın uygunluğu değildir; soru değişirse bu kayıt geçersiz olur. Önceki sürümden sonra değişen: şık E
+- **Öneri kararı (K5, 1 Aralık 21:10):** uygula (öğretmen onayına bağlı aday). Ayrıntı: `r17-oneri-yan-yana.md`. Kanonik sürüm bu dosyadaki sürümdür; öneri kanonik dosyalara uygulanmadı.
 - **Eski dosyalar:** ⚠ ESKİ ŞIKLARLA gösteren dosya(lar): `rapor/r10-sozel-paket-4.md` — bunlardaki şıkları güncel sanmayın. r10 sürümünden farklı (r10 paketleri eski).
 - **Öğretmen kararı:** ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar  | etiket kanaati: ☐ kolay ☐ orta ☐ zor  | not: ________
 
@@ -443,6 +458,7 @@ Her satırın ayrıntısı (dosya, doğru şık metni, ikinci cevap açıklamas�
 - **Biçim ipucu:** yok (otomatik yüzey ölçümü)
 - **İkinci cevap riski:** Düşük. B yazarın karşı çıktığı görüştür; C, D ve E parçada geçmez ya da söylenmez. Hiçbir yanlış şık parçadan çıkarılamaz.
 - **Kör çözüm kaydı:** r15 parti 4 kör çözüm (10 sorunun 10'u) uyuştu, belirgin ikinci cevap yok; çözülen sürüm güncel sürümle birebir aynı (kullanıcının anahtarsız çözümü; öğretmen onayı değildir)
+- **Öneri kararı (K4, 1 Aralık 21:10):** mevcut sürümü koru. Ayrıntı: `r17-oneri-yan-yana.md`. Kanonik sürüm bu dosyadaki sürümdür; öneri kanonik dosyalara uygulanmadı.
 - **Eski dosyalar:** ⚠ ESKİ ŞIKLARLA gösteren dosya(lar): `rapor/r10-sozel-paket-5.md` — bunlardaki şıkları güncel sanmayın. r10 sürümünden farklı (r10 paketleri eski).
 - **Öğretmen kararı:** ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar  | etiket kanaati: ☐ kolay ☐ orta ☐ zor  | not: ________
 
@@ -455,6 +471,7 @@ Her satırın ayrıntısı (dosya, doğru şık metni, ikinci cevap açıklamas�
 - **Biçim ipucu:** yok (otomatik yüzey ölçümü)
 - **İkinci cevap riski:** Düşük. B ve C yapıya yönelik başka tutumlardır; parça bunları eleştirmez. D yazarın önerdiği anlayıştır. E parçada geçmez. Doğru şıkla D yalnızca yaşamı gözetip gözetmemeyle ayrılır; parçada bu açıkça söylenir.
 - **Kör çözüm kaydı:** r15 parti 4 kör çözüm (10 sorunun 10'u) uyuştu, belirgin ikinci cevap yok; çözülen sürüm güncel sürümle birebir aynı (kullanıcının anahtarsız çözümü; öğretmen onayı değildir)
+- **Öneri kararı (K2, 1 Aralık 21:10):** uygula (öğretmen onayına bağlı aday). Ayrıntı: `r17-oneri-yan-yana.md`. Kanonik sürüm bu dosyadaki sürümdür; öneri kanonik dosyalara uygulanmadı.
 - **Eski dosyalar:** ⚠ ESKİ ŞIKLARLA gösteren dosya(lar): `rapor/r10-sozel-paket-5.md` — bunlardaki şıkları güncel sanmayın. r10 sürümünden farklı (r10 paketleri eski).
 - **Öğretmen kararı:** ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar  | etiket kanaati: ☐ kolay ☐ orta ☐ zor  | not: ________
 
@@ -575,6 +592,7 @@ Her satırın ayrıntısı (dosya, doğru şık metni, ikinci cevap açıklamas�
 - **Biçim ipucu:** yok (otomatik yüzey ölçümü)
 - **İkinci cevap riski:** Düşük. A ve C parçanın tersini ya da abartısını söyler, D 'daha az arttı' bilgisini 'artmadı'ya çevirir; B parçada olmayan bir bilgidir. Parça yalnızca gözlem verdiği için neden-sonuç içeren hiçbir şık doğru değildir.
 - **Kör çözüm kaydı:** r16 parti 5 kör çözüm (10 sorunun 10'u) uyuştu, belirgin ikinci cevap yok; çözülen sürüm güncel sürümle birebir aynı (kullanıcının anahtarsız çözümü; öğretmen onayı değildir)
+- **Öneri kararı (K1, 1 Aralık 21:10):** uygula (öğretmen onayına bağlı aday). Ayrıntı: `r17-oneri-yan-yana.md`. Kanonik sürüm bu dosyadaki sürümdür; öneri kanonik dosyalara uygulanmadı.
 - **Eski dosyalar:** ⚠ ESKİ ŞIKLARLA gösteren dosya(lar): `rapor/r10-sozel-paket-5.md` — bunlardaki şıkları güncel sanmayın. r10 sürümünden farklı (r10 paketleri eski).
 - **Öğretmen kararı:** ☐ onay ☐ küçük düzeltme ☐ revize ☐ çıkar  | etiket kanaati: ☐ kolay ☐ orta ☐ zor  | not: ________
 

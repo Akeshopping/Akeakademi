@@ -11,7 +11,8 @@ export function kur(partiNo, tanimlar) {
   const sayac = {};
   for (const t of tanimlar) {
     const dogru = t.hesap(), bag = t.bagimsiz();
-    const eq = (a, b) => (typeof a === "number" && typeof b === "number") ? Math.abs(a - b) < 1e-9 : a === b;
+    const tol = t.tol || 1e-9; // sayısal yöntem (türev/limit/integral) yaklaşık sonuç verirse tolerans açıkça yazılır
+    const eq = (a, b) => (typeof a === "number" && typeof b === "number") ? Math.abs(a - b) < tol : a === b;
     if (!eq(dogru, bag)) throw new Error(`BAĞIMSIZ HESAP UYUŞMUYOR [${t.q.slice(0, 50)}]: ${dogru} ≠ ${bag}`);
     if (t.yanlis.length !== 4) throw new Error("4 yanlış şık gerekli: " + t.q.slice(0, 50));
     const hepsi = [{ v: dogru, e: t.etiket ? t.etiket(dogru) : tr(dogru), ok: true }, ...t.yanlis.map(([v, e, g]) => ({ v, e: e || tr(v), g }))];

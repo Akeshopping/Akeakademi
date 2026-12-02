@@ -124,3 +124,17 @@ Her satır: eski kodda KIRMIZI (aynı test `INDEX_YOLU=<eski index.html>` ya da 
 - Eski sürümden gelen ve gerçekten kendi verisini taşıyan kullanıcı, yükseltmeden sonra bir kez "Sahibi bilinmeyen eski ilerleme" kartı görür; hesabında zaten eşitlenmiş verisi varsa aktarmadan da kaybı olmaz (eski kopya cihazda durur). Eski sürümde başka hesabın verisi zaten yüklenmişse geriye dönük düzeltilemez.
 - Depolama tamamen dolarsa kilit uyarısı çıkar; yer açılana kadar hesap değiştirilemez ve eşitleme durur.
 - Aktarma yalnızca bölüm bazında "daha yeni olan kazanır" birleştirir; aynı bölümde iki tarafın farklı kayıtları tek parça olarak seçilir (alan içi birleştirme yok).
+
+## 4. tur: sahip kontrolü bitene kadar güvenli görünüm
+
+| # | Bulgu | Kırmızı (aa3287e) | Yeşil | Test |
+|---|---|---|---|---|
+| E1 | Açılışta ve `/ben` yanıtı beklenirken A'nın yerel adı/ilerlemesi, B'nin oturum çerezi açıkken B ekranında görünüyordu (`initHesap` sahip uyumundan önce `render` ediyordu); depolama hatasıyla kilitlenen geçişte de A verisi B ekranında kalıyordu | `/ben` 2,5 sn gecikirken 48 ekran örneğinde A'nın adı göründü; `/veri` gecikmesinde, sahibi bilinmeyen kayıtta ve kilitli geçişte (66 örnek) de göründü; kilit görünümü ve `kilitTekrar` yoktu | `SAHIP_KONTROL` perdesi: yerel veri bir hesaba ait / sahibi bilinmiyorsa kontrol bitene kadar yalnız "Hesabın kontrol ediliyor…" görünür. Kilitli geçişte yalnız kilit görünümü (Tekrar dene / Çıkış yap) görünür. Doğrulanamazsa (ağ yok, üretim ana makinesi) "Tekrar dene / çevrimdışı devam et" görünür, ilerleme kullanıcı bilerek devam edene kadar gösterilmez (17/17) | `tests/hesap-guvenli-yukleme.mjs` |
+
+Korunanlar (aynı dosya + önceki testler): oturumsuz cihazda yerel ilerleme görünür; `misafir` verisi perdesiz görünür; boş cihazda perde çıkmaz; başarılı geçiş, misafir ve yeniden giriş testleri değişmedi.
+
+### Kalan riskler (4. tur)
+- Hesaba ait yerel veriyle her açılışta, `/ben` yanıtı gelene kadar kısa bir "kontrol ediliyor" ekranı görünür (yavaş ağda 12 sn'ye kadar; ardından "doğrulanamadı" seçenekleri).
+- "Çevrimdışı devam et" kullanıcının bilinçli seçimidir: bu cihazdaki ilerleme, hesap doğrulanmadan görünür; hesaba bağlanınca sahip yeniden denetlenir.
+- Ekran perdesi yalnız uygulama arayüzünü kapsar; sekme başlığı ve `localStorage` içeriği (cihazın kendisine erişen biri için) kapsam dışıdır.
+- Zamanlama temelli bir Node testi (`kota` eşzamanlılık, "5 kez paralel") tarayıcı takımıyla aynı anda koşulunca bir kez kaldı; tek başına ve boş makinede 309/309 geçti. CI'da işler ayrı koşar.

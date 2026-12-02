@@ -4,7 +4,7 @@ const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 export const INDEX = readFileSync(process.env.INDEX_YOLU || KOK + "/index.html"); /* INDEX_YOLU: eski sürümle kırmızı kanıt almak için */
 export function sonuc() { let g = 0, k = 0; return { t(ad, ok, ek = "") { ok ? g++ : k++; console.log(ok ? "GEÇTİ " : "KALDI ", ad, ok ? "" : ek); }, bitir(kapat) { kapat(); console.log(`\n${g} geçti, ${k} kaldı`); process.exit(k ? 1 : 0); } }; }
 export async function sunucuBaslat() {
-  const S = { kullanicilar: {}, veri: {}, oturum: {}, log: [], putGecikme: 0, putHata: 0, cikisHata: false, veriGetirHata: false, putSayisi: 0 };
+  const S = { kullanicilar: {}, veri: {}, oturum: {}, log: [], putGecikme: 0, putHata: 0, cikisHata: false, veriGetirHata: false, putSayisi: 0, benGecikme: 0, veriGecikme: 0, benHata: false };
   const kidOf = e => "u-" + e.split("@")[0];
   const srv = http.createServer((q, r) => { let g = ""; q.on("data", c => g += c); q.on("end", async () => {
     const p = q.url.split("?")[0], tok = /ake_s=([^;]+)/.exec(q.headers.cookie || ""), kid = tok && S.oturum[tok[1]];
@@ -13,9 +13,12 @@ export async function sunucuBaslat() {
     if (p === "/" || p === "/index.html") { r.writeHead(200, { "content-type": "text/html; charset=utf-8" }); return r.end(INDEX); }
     if (p === "/api/hesap/kod-dogrula") { const e = JSON.parse(g).eposta, k = kidOf(e); S.kullanicilar[k] = { id: k, eposta: e, ad: "", yonetici: false }; S.oturum["t-" + k] = k;
       return J(200, { kullanici: S.kullanicilar[k], paket: null, ucretsiz: { kalanSoru: 20, kalanDeneme: 1 } }, { "set-cookie": `ake_s=t-${k}; Path=/` }); }
+    if (p === "/api/hesap/ben" && S.benHata) return r.destroy();
+    if (p === "/api/hesap/ben" && S.benGecikme) await new Promise(z => setTimeout(z, S.benGecikme));
     if (p === "/api/hesap/ben") return kid ? J(200, { kullanici: S.kullanicilar[kid], paket: null, kullanim: { mesaj: 0 }, ucretsiz: { kalanSoru: 20, kalanDeneme: 1 }, ayar: { google: false, eposta: true } }) : J(401, { error: "giris", ayar: { google: false, eposta: true } });
     if (p === "/api/hesap/cikis") { if (S.cikisHata) return r.destroy(); if (tok) delete S.oturum[tok[1]]; return J(200, { ok: true }, { "set-cookie": "ake_s=; Max-Age=0; Path=/" }); }
     if (!kid && p.startsWith("/api/hesap/")) return J(401, { error: "giris" });
+    if (p === "/api/hesap/veri" && q.method === "GET" && S.veriGecikme) await new Promise(z => setTimeout(z, S.veriGecikme));
     if (p === "/api/hesap/veri" && q.method === "GET") return S.veriGetirHata ? r.destroy() : J(200, { alanlar: S.veri[kid] || {} });
     if (p.startsWith("/api/hesap/veri/") && q.method === "PUT") {
       S.putSayisi++; if (S.putGecikme) await new Promise(z => setTimeout(z, S.putGecikme)); if (S.putHata) return J(503, { error: "gecici" });
@@ -24,9 +27,9 @@ export async function sunucuBaslat() {
     r.writeHead(404); r.end(); }); }).listen(0);
   S.port = srv.address().port; S.kapat = () => srv.close(); S.ad = (k, alan = "profile") => S.veri[k] && S.veri[k][alan] && S.veri[k][alan].profile && S.veri[k][alan].profile.name; return S;
 }
-export async function tarayici(init) {
+export async function tarayici(init, ek = {}) {
   const require = createRequire(process.cwd() + "/"), pw = require("playwright");
-  const br = await pw.chromium.launch({ executablePath: process.env.CHROME_YOLU || undefined, args: ["--no-sandbox"] });
+  const br = await pw.chromium.launch({ executablePath: process.env.CHROME_YOLU || undefined, args: ["--no-sandbox", ...(ek.args || [])] });
   const c = await br.newContext({ viewport: { width: 1280, height: 900 } });
   await c.route(/https:\/\/(fonts\.|static\.cloudflare).*/, r => r.fulfill({ status: 200, body: "", contentType: "text/css" }));
   const sf = await c.newPage(); const hatalar = []; sf.on("pageerror", e => hatalar.push(String(e)));
@@ -39,7 +42,7 @@ export const yaz = (sf, n) => sf.evaluate(n => { S.profile.name = n; touch("prof
 export const yerelAd = sf => sf.evaluate(() => S.profile.name);
 export const bekle = (sf, ms) => sf.waitForTimeout(ms);
 /* Sayfa açılmadan ÖNCE oturum çerezi açık bir kullanıcı (ör. dünden kalan oturum). Sentetik kullanıcı sunucuda oluşturulur. */
-export function oturumKur(sv, c, eposta) {
+export function oturumKur(sv, c, eposta, anaMakine = "127.0.0.1") {
   const k = "u-" + eposta.split("@")[0]; sv.kullanicilar[k] = { id: k, eposta, ad: "", yonetici: false }; sv.oturum["t-" + k] = k;
-  return c.addCookies([{ name: "ake_s", value: "t-" + k, url: `http://127.0.0.1:${sv.port}/` }]);
+  return c.addCookies([{ name: "ake_s", value: "t-" + k, url: `http://${anaMakine}:${sv.port}/` }]);
 }

@@ -7636,6 +7636,9 @@ let S = (() => { try { const r = LS.get("ake.state"); if (r) return JSON.parse(r
 normalize();
 /* Yeni kurulum (yerel kayıt yok) "misafir" damgası alır: bu ilerleme ilk girişte hesaba geçebilir. Damgasız eski kayıt = sahibi bilinmiyor. */
 if (LS.get("ake.state") === null && LS.get("ake.sahip") === null) LS.set("ake.sahip", "misafir");
+/* Sahip kontrolü: yerel veri bir hesaba ait (ya da sahibi bilinmiyor) ise, /ben yanıtı ve sahip uyumu bitene kadar ilerleme/ad ekranda GÖSTERİLMEZ
+   (başka hesabın oturumu açıksa onun ekranında önceki hesabın verisi görünmesin). "misafir" ya da boş yerel veri beklemez. */
+let SAHIP_KONTROL = false;
 
 /* ---------- kayıt: tarayıcı + (varsa) Claude hesabı ---------- */
 const cloud = { db: null, uid: null, col: null, state: "local", writable: null, owner: false, ownerKnown: false, busy: false };
@@ -9909,6 +9912,7 @@ function yerelVeriVarMi(st) {
   try { if (!st || typeof st !== "object") return false; const p = st.profile || {}, n = o => Object.keys(o || {}).length;
     return !!(p.ok || p.name || n(st.upd) || n(st.ans) || n(st.topic) || n(st.daily) || n(st.mistakes) || n(st.cards) || n(st.reports) || (st.exams || []).length || (st.myCards || []).length || (st.aiQs || []).length || ((st.plan && st.plan.tasks) || []).length); } catch (e) { return true; }
 }
+SAHIP_KONTROL = !CLAUDE_PANELI && LS.get("ake.sahip") !== "misafir" && yerelVeriVarMi(S);
 const eskiVeriAnahtarlari = () => { try { return Object.keys(localStorage).filter(k => k.startsWith(BILINMEYEN_ONEK)).sort(); } catch (e) { return []; } };
 function yerelKilitle(neden) { HESAP.kilit = neden; clearTimeout(saveTimer); dirty.clear(); cloud.col = null; cloud.state = "kilit"; return false; }
 const KILIT_METNI = "Bu cihazın depolaması yazılamıyor (dolu ya da izin yok). Önceki ilerlemenin kaybolmaması ve hesapların karışmaması için hesap değiştirilmedi ve eşitleme durduruldu. Tarayıcı depolamasında yer açıp sayfayı yenile.";
@@ -9941,7 +9945,8 @@ function yerelSahipUyumu() {
 }
 async function hesapEsitle() {
   if (IN_CLAUDE || !HESAP.user) return;
-  if (!yerelSahipUyumu()) { render(); return; }
+  const sahipTamam = yerelSahipUyumu(); SAHIP_KONTROL = false; /* artık bellekteki veri bu hesabın (ya da kilit görünümü açık) */
+  if (!sahipTamam) { render(); return; }
   cloud.col = webCol(); cloud.writable = null; cloud.state = "loading"; paintSave();
   try {
     const snap = await cloud.col.get(), remote = {};
@@ -9982,6 +9987,8 @@ async function initHesap() {
   if (IN_CLAUDE) return;
   const d = await hesapBenDene();
   HESAP.hazir = true;
+  if (d === "giris" || d === "yok") SAHIP_KONTROL = false; /* oturum yok: yerel ilerleme bu cihazındır */
+  render(); /* hata: doğrulama başarısız görünümü (SAHIP_KONTROL açık kalır) */
   if (d === "ok") { render(); await hesapEsitle(); sosyalBasla(); }
   ekSorularYukle();
   const h = location.hash || "";
@@ -10051,6 +10058,13 @@ function vHesap() {
       <div class="row">${H.user.yonetici ? `<a class="btn pri" href="#yonetim">Yönetim</a>` : ""}<button class="btn" data-a="cikis">Çıkış yap</button><button class="btn ghost" data-a="hesapSilAsk">Hesabımı sil</button></div></div>
     ${hesapUyariKartlari()}${paketKart()}</div>`;
 }
+function guvenliGorunum() {
+  if (IN_CLAUDE) return "";
+  if (HESAP.kilit && HESAP.user) return `<div class="view"><div class="card stack giris-kart" role="alert"><h2>Eşitleme durduruldu</h2><p>${esc(HESAP.kilit)}</p><p class="small muted">Bu cihazda başka bir hesabın ilerlemesi duruyor; bu hesabın ekranında gösterilmiyor ve hiçbir hesaba gönderilmiyor.</p><div class="row"><button class="btn pri" data-a="kilitTekrar">Tekrar dene</button><button class="btn" data-a="cikis">Çıkış yap</button></div></div></div>`;
+  if (!SAHIP_KONTROL) return "";
+  if (HESAP.hata) return `<div class="view"><div class="card stack giris-kart" role="alert"><h2>Hesabın doğrulanamadı</h2><p class="muted">${HESAP_DOGRULANAMADI} Bu cihazdaki ilerleme, hangi hesaba ait olduğu doğrulanana kadar gösterilmiyor.</p><div class="row"><button class="btn pri" data-a="hesapTekrarDene">Tekrar dene</button><button class="btn ghost" data-a="sahipKontrolAtla">Çevrimdışı, bu cihazdaki ilerlemeyle devam et</button></div></div></div>`;
+  return `<div class="view"><div class="card stack giris-kart" role="status" aria-live="polite"><h2>Hesabın kontrol ediliyor…</h2><p class="muted">Bu cihazdaki ilerleme, doğru hesaba ait olduğundan emin olunana kadar gösterilmiyor.</p></div></div>`;
+}
 function hesapUyariKartlari() {
   let h = "";
   if (HESAP.kilit) h += `<div class="card stack" role="alert"><h2>Eşitleme durduruldu</h2><p>${esc(HESAP.kilit)}</p></div>`;
@@ -10098,6 +10112,8 @@ Object.assign(OZ_ACT, {
   },
   eskiVeriIceAl() { const k = eskiVeriAnahtarlari()[0]; if (!k) return; UI.eskiIslem = { tur: "ice", k }; openModal("Eski ilerleme bu hesaba aktarılsın mı?", "<p>Bu cihazda hesap sistemi gelmeden kalmış, kime ait olduğu bilinmeyen ilerleme var. Aktarırsan bu hesabın ilerlemesine eklenir (her bölümde daha yeni olan kalır). Başkasının verisiyse aktarma.</p>", [{ l: "Vazgeç", a: "eskiVeriVazgec" }, { l: "Bu hesaba aktar", a: "eskiVeriOnayla", k: "pri" }]); },
   eskiVeriSil() { const k = eskiVeriAnahtarlari()[0]; if (!k) return; UI.eskiIslem = { tur: "sil", k }; openModal("Eski ilerleme silinsin mi?", "<p>Sahibi bilinmeyen eski ilerleme bu cihazdan kalıcı olarak silinir. Bu geri alınamaz.</p>", [{ l: "Vazgeç", a: "eskiVeriVazgec" }, { l: "Kalıcı sil", a: "eskiVeriOnayla", k: "pri" }]); },
+  async kilitTekrar() { if (HESAP.busy) return; HESAP.busy = true; try { await hesapEsitle(); } finally { HESAP.busy = false; } render(); },
+  sahipKontrolAtla() { SAHIP_KONTROL = false; render(); toast("Doğrulanamadı: bu cihazdaki ilerleme gösteriliyor, hesaba bağlanınca sahibi yeniden denetlenecek."); },
   eskiVeriVazgec() { UI.eskiIslem = null; UI.modal = null; render(); },
   async eskiVeriOnayla() {
     const o = UI.eskiIslem; UI.eskiIslem = null; UI.modal = null;
@@ -12540,6 +12556,7 @@ function chatScrollToLatest() {
 function render() {
   const r = route(), act = document.activeElement, aid = act && act.id, sel = act && typeof act.selectionStart === "number" ? [act.selectionStart, act.selectionEnd] : null;
   sayfaBasligi(r);
+  const guvenli = guvenliGorunum(); if (guvenli) { APP.innerHTML = guvenli; return; } /* sahip kontrolü bitmeden / hesap değişimi kilitliyken yerel ilerleme gösterilmez */
   if (r !== "bugun" && !(RUN && UI.inRun)) { GS_CUR = null; GS_A = null; }
   if (adminMode()) APP.innerHTML = vAdminShell();
   else if (r === "tanitim" && !(RUN && UI.inRun)) {

@@ -12,7 +12,8 @@ function d1() {
   const st = (sql, a = []) => ({ bind: (...x) => st(sql, x),
     first: async () => db.prepare(sql).get(...a) || null, all: async () => ({ results: db.prepare(sql).all(...a) }),
     run: async () => { const r = db.prepare(sql).run(...a); return { meta: { changes: r.changes } }; } });
-  return { prepare: st, batch: async arr => { for (const s of arr) await s.run(); return []; }, db };
+  /* D1 batch tek işlemdir: biri başarısız olursa hepsi geri alınır */
+  return { prepare: st, batch: async arr => { db.exec("BEGIN"); try { for (const s of arr) await s.run(); db.exec("COMMIT"); return []; } catch (e) { db.exec("ROLLBACK"); throw e; } }, db };
 }
 const SIR = "test-gizli-anahtar-123"; /* sahte test sırrı */
 const DB = d1();
@@ -49,4 +50,33 @@ test("2) bildirim tablosu hiç oluşmamışsa hesap silme yine başarılı olur"
   e.DB.db.exec("DROP TABLE IF EXISTS push");
   await sil(e, a.cookie);
   assert.equal(kidOf(e, "p3@ornek.com"), undefined, "hesap silinmiş olmalı");
+});
+
+/* ---- Atomiklik: push DELETE ana silme batch'inin parçasıdır (yukarıdaki d1() batch'i D1 gibi işlemlidir) ---- */
+const sayi = (e, tablo, kid) => e.DB.db.prepare(`SELECT COUNT(*) AS n FROM ${tablo} WHERE ${tablo === "kullanici" ? "id" : "kid"} = ?`).get(kid).n;
+
+test("3) push tablosu VAR ama DELETE başarısız: 200 dönmez, hesap/oturum/abonelik olduğu gibi kalır", async () => {
+  const e = env(), a = await girisYap(e, "p4@ornek.com"); pushTablo(e); const k = kidOf(e, "p4@ornek.com");
+  abone(e, k, "https://push.example/z1");
+  e.DB.db.exec("CREATE TRIGGER push_silme_engel BEFORE DELETE ON push BEGIN SELECT RAISE(ABORT, 'push silinemedi'); END");
+  const r = await istek(e, "sil", { m: "POST", cookie: a.cookie });
+  assert.notEqual(r.status, 200, "abonelik silinemediyse hesap silindi denmemeli");
+  assert.equal(r.status, 500);
+  assert.equal(sayi(e, "kullanici", k), 1, "hesap kalmalı"); assert.equal(say(e, k), 1, "abonelik kalmalı");
+  assert.ok(e.DB.db.prepare("SELECT COUNT(*) AS n FROM oturum WHERE kid = ?").get(k).n >= 1, "oturum kalmalı");
+  assert.equal(r.headers.get("set-cookie"), null, "çerez temizlenmemeli");
+  e.DB.db.exec("DROP TRIGGER push_silme_engel");
+  const r2 = await istek(e, "sil", { m: "POST", cookie: a.cookie });
+  assert.equal(r2.status, 200, "engel kalkınca tekrar denenebilir"); assert.equal(say(e, k), 0); assert.equal(sayi(e, "kullanici", k), 0);
+});
+test("4) push tablosu HİÇ YOK: silme akışı çalışır", async () => {
+  const e = env(), a = await girisYap(e, "p5@ornek.com"); e.DB.db.exec("DROP TABLE IF EXISTS push"); const k = kidOf(e, "p5@ornek.com");
+  const r = await istek(e, "sil", { m: "POST", cookie: a.cookie });
+  assert.equal(r.status, 200); assert.equal(sayi(e, "kullanici", k), 0);
+});
+test("5) normal başarı: abonelikler silinir, başkasınınki kalır", async () => {
+  const e = env(), a = await girisYap(e, "p6@ornek.com"); await girisYap(e, "p7@ornek.com"); pushTablo(e);
+  const k = kidOf(e, "p6@ornek.com"), k2 = kidOf(e, "p7@ornek.com"); abone(e, k, "https://push.example/n1"); abone(e, k2, "https://push.example/n2");
+  const r = await istek(e, "sil", { m: "POST", cookie: a.cookie });
+  assert.equal(r.status, 200); assert.equal(say(e, k), 0); assert.equal(say(e, k2), 1);
 });

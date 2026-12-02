@@ -180,12 +180,18 @@ export async function onRequest({ request, env, params }) {
     return json(200, { paket: r.paket, kullanim: k, limit: r.paket ? limitler(env, r.paket.plan) : null });
   }
   if (ad === "sil" && m === "POST") {
+    /* Bildirim (push) tablosu bildirim ucunda tembel kurulur; yoksa silinecek abonelik de yoktur. Var olup silinemeyen abonelik ise sessizce bırakılmaz:
+       DELETE ana batch'in içindedir (D1 batch tek işlemdir), başarısız olursa hesap, oturum ve veriler olduğu gibi kalır ve 500 döner.
+       Tablonun varlığı kontrol edilemezse de hiçbir şey silinmeden 500 dönülür. */
+    let pushVar = false;
+    try { pushVar = !!(await env.DB.prepare("SELECT 1 AS v FROM sqlite_master WHERE type = 'table' AND name = 'push'").first()); }
+    catch (e) { console.error("push tablo kontrol", e); return fail(500, "silinemedi"); }
     try { await sosyalSil(env, u.id); } catch (e) { console.error("sosyal sil", e); }
     /* Ücretsiz kota kötüye kullanımı önleme kaydı: bu günün soru ve bu ayın deneme kullanımı, e-postadan türetilen takma adlı kimliğe
        yazılır (düz e-posta, ad, Google kimliği, kid tutulmaz). Böylece aynı e-postayla yeniden açınca hak sıfırlanmaz. Kişisel hesap verisi
        aşağıda mevcut şekilde silinir. Hata olursa silme yine de tamamlanır. */
     await kotaKorumaYaz(env, u.id).catch(() => { });
-    await env.DB.batch([
+    const silme = [
       env.DB.prepare("DELETE FROM veri WHERE kid = ?").bind(u.id),
       env.DB.prepare("DELETE FROM oturum WHERE kid = ?").bind(u.id),
       env.DB.prepare("DELETE FROM kullanim WHERE kid = ?").bind(u.id),
@@ -193,10 +199,10 @@ export async function onRequest({ request, env, params }) {
       env.DB.prepare("UPDATE kod SET kid = 'silindi' WHERE kid = ?").bind(u.id),
       env.DB.prepare("DELETE FROM giris WHERE eposta = ?").bind(u.eposta || ""),
       env.DB.prepare("DELETE FROM kullanici WHERE id = ?").bind(u.id)
-    ]);
+    ];
+    if (pushVar) silme.unshift(env.DB.prepare("DELETE FROM push WHERE kid = ?").bind(u.id));
+    try { await env.DB.batch(silme); } catch (e) { console.error("hesap sil", e); return fail(500, "silinemedi"); }
     await kotaTemizle(env, true).catch(() => { }); /* geçmiş dönemlerin takma adlı kayıtlarını da sil */
-    /* Bildirim (push) abonelikleri hesaba bağlıdır; silinen hesabın cihazlarına bildirim gitmeye devam etmesin. Tablo bildirim ucunda tembel kurulur, yoksa sorun değildir. */
-    await env.DB.prepare("DELETE FROM push WHERE kid = ?").bind(u.id).run().catch(() => { });
     return json(200, { ok: true }, { "set-cookie": cerezYaz("ake_s", "", 0) });
   }
   return fail(404, "yok");

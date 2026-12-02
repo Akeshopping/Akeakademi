@@ -85,3 +85,23 @@ Aday sorular (kp1, PR #47) bu sayılara **girmez**; hiçbiri yayımlanmış değ
 - Klavye: Bugün sayfasında ilk 40 Tab durağında odak halkası görünmeyen öğe 0.
 - Paletler (mercan, zümrüt, lavanta, bakır) × açık/koyu: yalnız Merhaba çizgisi uymuyordu (B4, düzeltildi).
 - Sınır: canlı sitede ekran görüntüsü yalnız tarayıcı bölmesiyle alınabildi; ölçümler yerel kopyada yapıldı. Yerel kopyada giriş/ödeme gerçek sunucuya bağlı değildir (sentetik arka uç).
+
+## 2. tur: hesap ayrımı sertleştirme (PR #49, taslak)
+
+Her satır: eski kodda KIRMIZI (aynı test `INDEX_YOLU=<eski index.html>` ya da eski `functions` ile çalıştırıldı) → düzeltmede YEŞİL → kalan risk.
+
+| # | Bulgu | Kırmızı (eski kod) | Yeşil | Test |
+|---|---|---|---|---|
+| C1 | Eski sürümden kalan, `ake.sahip`i olmayan A verisi, oturumsuzken ilk kez giren B'nin hesabına yazılıyordu | B'nin hesabına "ESKİ A" gitti (1, 2, 3, 4, 5 kaldı) | Veri `ake.yedek.bilinmeyen.<zaman>` altına ayrı saklanır, B'ye yazılmaz; Hesabım'da "Bu hesaba aktar / Sil" kartı, ikisi de onay ister (16/16) | `tests/hesap-eski-surum-gecis.mjs` |
+| C1b | Koruma: bu sürümle yeni başlayan gerçek misafirin ilerlemesi ilk hesaba taşınır | — (davranış korundu) | "misafir" damgası; ilk hesaba taşınır, ayrı kopya/kart çıkmaz (11–14) | aynı dosya |
+| C2 | `ake.yedek.*`/`ake.sahip` yazma sonucu yok sayılıyordu | A'nın yerel verisi silindi, B'ye boş/yanlış durum yazıldı (10 kontrol kaldı) | Her yazma geri okunarak doğrulanır; doğrulanamazsa hesap DEĞİŞMEZ, eşitleme durur ("kilit"), uyarı gösterilir, sosyal başlatma kapanır; sahip yazılamazsa durum geri alınır (13/13) | `tests/hesap-depolama-hatasi.mjs` |
+| C3 | Hesap silmede push DELETE batch dışında, hata yutularak çalışıyordu | Tablo var + DELETE hata → 200 döndü, hesap silindi, abonelik kaldı | DELETE ana batch içinde (tablo `sqlite_master`'da varsa); hata → 500, hesap/oturum/abonelik aynen kalır, çerez silinmez; tablo yoksa silme çalışır (5/5) | `tests/hesap-sil-bildirim.test.mjs` |
+| C4 | Çıkışta ağ kesik / kayıt >3 sn | Çıkış başarısızken "Çıkış yapıldı" deniyordu; 7 sn'lik kaydı bekledi; bekleyen veri hakkında bilgi yoktu | En çok 3 sn beklenir; çıkış isteği başarısızsa oturum açık kalır ve bunu söyler; başarılıysa bekleyen verinin ulaştığının doğrulanamadığı, A hesabına bağlı saklandığı ve aynı hesapla girince gönderildiği söylenir (14/14) | `tests/hesap-cikis-kesinti.mjs` |
+| C5 | Tarayıcı regresyonları yalnız yerelde elle çalışıyordu | — | `.github/workflows/test.yml`: Node testleri + `tests/tarayici-calistir.sh` (8 tarayıcı dosyası, Playwright Chromium) | CI |
+
+### Kalan riskler (bilerek kabul edilen / açık)
+- **Oturum açıkken yükseltme:** eski sürümde A'nın oturumu açıksa ve sayfa yeni sürümle yenilenirse `ake.sahip` yoksa yerel veri o oturumun sahibine ait sayılır (yeni giriş işareti `giris=ok` yoksa). Eski sürümde başka hesabın verisi zaten yüklendiyse bu geriye dönük düzeltilemez.
+- **Sahip yazılamazsa geri alma da yazılamazsa** (depolama tamamen dolu) bellek A'da kalır ama `ake.state` B'nin boş durumu olabilir; kilit kullanıcıyı uyarır ve hiçbir şey yüklenmez. Depolama yazılabilir olunca yeniden giriş gerekir.
+- **Çıkış, istek hiç gitmediyse yapılmaz** (paylaşılan cihazda oturum açık kalır; kullanıcıya açıkça söylenir). Sunucuda oturum süresi dolunca kapanır.
+- **Push silme:** tablo, kontrol ile batch arasında yeni oluşursa o anki abonelikler kalabilir (nadir yarış). `sosyalSil` ve kota yazımı ana batch'ten önce çalışır; batch başarısız olursa sosyal veri silinmiş hesap kalabilir (önceki davranış, bu turda değiştirilmedi).
+- **CI:** iş akışı bu dalda yazıldı; ilk GitHub çalıştırma sonucu aşağıdaki PR notunda ayrıca belirtilir. Playwright sürümü sabitlendi (1.63.0).

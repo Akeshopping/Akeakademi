@@ -195,6 +195,8 @@ export async function onRequest({ request, env, params }) {
       env.DB.prepare("DELETE FROM kullanici WHERE id = ?").bind(u.id)
     ]);
     await kotaTemizle(env, true).catch(() => { }); /* geçmiş dönemlerin takma adlı kayıtlarını da sil */
+    /* Bildirim (push) abonelikleri hesaba bağlıdır; silinen hesabın cihazlarına bildirim gitmeye devam etmesin. Tablo bildirim ucunda tembel kurulur, yoksa sorun değildir. */
+    await env.DB.prepare("DELETE FROM push WHERE kid = ?").bind(u.id).run().catch(() => { });
     return json(200, { ok: true }, { "set-cookie": cerezYaz("ake_s", "", 0) });
   }
   return fail(404, "yok");

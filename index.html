@@ -9902,9 +9902,8 @@ const webCol = () => ({
 });
 /* Bu cihazdaki yerel ilerleme tek bir sahibe aittir (ake.sahip): hesap kimliği · "misafir" (bu sürümle yeni başlayan) · yok (eski sürümden kalan, sahibi bilinmiyor).
    Başka hesap girerse önceki sahibin kopyası ayrı saklanır (ake.yedek.<hesap>), sahibi bilinmeyen eski veri ise ake.yedek.bilinmeyen.<zaman> altında; ikisi de yeni hesaba YAZILMAZ.
-   Bilinmeyen eski veri yalnızca kullanıcı Hesabım sayfasından açıkça onaylarsa hesaba alınır. Her yazma okunarak doğrulanır; doğrulanamazsa hesap değiştirilmez ve eşitleme durur ("kilit"). */
+   Bilinmeyen eski veri (oturum açık olsa da, yeni giriş de olsa) yalnızca kullanıcı Hesabım sayfasından açıkça onaylarsa hesaba alınır. Her yazma okunarak doğrulanır; doğrulanamazsa hesap değiştirilmez ve eşitleme durur ("kilit"). */
 const SAHIP_ANAHTAR = "ake.sahip", YEDEK_ONEK = "ake.yedek.", BILINMEYEN_ONEK = "ake.yedek.bilinmeyen.";
-let GIRIS_YENI = false; /* bu açılışta kullanıcı yeni giriş yaptı (form ya da Google dönüşü) */
 const lsYaz = (k, v) => LS.set(k, v) && LS.get(k) === v;
 function yerelVeriVarMi(st) {
   try { if (!st || typeof st !== "object") return false; const p = st.profile || {}, n = o => Object.keys(o || {}).length;
@@ -9920,8 +9919,8 @@ function yerelSahipUyumu() {
   if (sahip === id) return true;
   let yedekAnahtar = null; /* şu anki yerel veri bu anahtara saklanacak */
   if (sahip && sahip !== "misafir") yedekAnahtar = YEDEK_ONEK + sahip;
-  else if (!sahip && GIRIS_YENI && yerelVeriVarMi(S)) yedekAnahtar = BILINMEYEN_ONEK + Date.now();
-  if (!yedekAnahtar) { /* misafir, boş eski kayıt ya da oturum zaten açıkken yükselen eski kayıt: hesabı devral */
+  else if (!sahip && yerelVeriVarMi(S)) yedekAnahtar = BILINMEYEN_ONEK + Date.now();
+  if (!yedekAnahtar) { /* misafir ya da boş eski kayıt: korunacak veri yok / veri bu sürümle başlamış misafir verisi, hesabı devral */
     return lsYaz(SAHIP_ANAHTAR, id) ? true : yerelKilitle(KILIT_METNI);
   }
   /* 1) önce eski sahibin verisini ayrı yere yaz ve geri okuyarak doğrula; olmazsa HİÇBİR ŞEY değişmez */
@@ -9983,7 +9982,7 @@ async function initHesap() {
   if (IN_CLAUDE) return;
   const d = await hesapBenDene();
   HESAP.hazir = true;
-  if (d === "ok") { GIRIS_YENI = /giris=ok/.test(location.hash || ""); render(); try { await hesapEsitle(); } finally { GIRIS_YENI = false; } sosyalBasla(); }
+  if (d === "ok") { render(); await hesapEsitle(); sosyalBasla(); }
   ekSorularYukle();
   const h = location.hash || "";
   if (/giris=ok/.test(h)) { toast("Giriş yapıldı. İlerlemen artık hesabında saklanıyor."); history.replaceState(null, "", "#hesap"); }
@@ -9996,8 +9995,8 @@ document.addEventListener("visibilitychange", async () => {
   try { const { r, j } = await hesapIstek("kota"); if (r.ok) { HESAP.ucr = j; render(); } } catch (e) { }
 });
 async function girisSonrasi(j) {
-  hesapUygula(j); GIRIS_YENI = true;
-  try {
+  hesapUygula(j);
+  {
     if (!yerelSahipUyumu()) { render(); toast("Giriş yapıldı ama hesap değiştirilemedi: bu cihazın depolaması yazılamıyor. Eşitleme durduruldu, ilerlemen hiçbir hesaba karışmadı."); return; } /* başka hesabın yerel verisi/kodu bu hesaba karışmasın */
     /* Eski sistemde bu cihaza girilmiş kod varsa hesaba bağla */
     const eski = LS.get("ake.kod");
@@ -10005,7 +10004,7 @@ async function girisSonrasi(j) {
     await hesapEsitle();
     sosyalBasla();
     toast(eskiVeriAnahtarlari().length ? "Giriş yapıldı. Bu cihazda sahibi bilinmeyen eski ilerleme var; hesabına eklenmedi. Hesabım sayfasından karar verebilirsin." : "Giriş yapıldı. İlerlemen artık hesabında saklanıyor.");
-  } finally { GIRIS_YENI = false; }
+  }
 }
 const HESAP_HATA = {
   eposta_gecersiz: "E-posta adresini kontrol et.", bekle: "Yeni kod için 1 dakika bekle.", cok_istek: "Çok fazla deneme yapıldı. Biraz sonra tekrar dene.",
@@ -10106,11 +10105,19 @@ Object.assign(OZ_ACT, {
     if (o.tur === "sil") { LS.del(o.k); render(); toast("Eski ilerleme silindi."); return; }
     let st = null; try { st = JSON.parse(LS.get(o.k) || "null").state; } catch (e) { }
     if (!st || typeof st !== "object") { render(); toast("Eski kayıt okunamadı; silinmedi."); return; }
-    const dolu = (a) => AREA[a].some(k => { const v = st[k]; return v && (Array.isArray(v) ? v.length : typeof v === "object" ? Object.keys(v).length : false); });
-    for (const a of Object.keys(AREA)) { const su = (st.upd && st.upd[a]) || 0, lu = S.upd[a] || 0; if (su > lu || (!lu && !su && dolu(a))) { AREA[a].forEach(k => { if (st[k] !== undefined) S[k] = clone(st[k]); }); touch(a); } }
-    normalize();
-    if (!saveLocal()) { render(); toast("Bu cihaza yazılamadı; eski kayıt silinmedi."); return; }
-    LS.del(o.k); clearTimeout(saveTimer); await flush(); render(); toast("Eski ilerleme bu hesaba aktarıldı.");
+    const bos = v => v === null || v === undefined || v === "" || v === 0 || v === false || (Array.isArray(v) ? v.every(bos) : typeof v === "object" ? Object.values(v).every(bos) : false);
+    const dolu = (a) => AREA[a].some(k => !bos(st[k]));
+    /* Önce KOPYA üzerinde hazırla, yerel yazmayı doğrula; ancak ondan sonra belleğe, dirty'ye ve zamanlayıcıya dokun. Yazma başarısızsa hiçbir şey değişmez
+       (bellek, dirty, zamanlayıcı, bulut durumu işlem öncesindeki gibi kalır; eski kayıt silinmez; kullanıcı tekrar onaylayabilir). */
+    const eski = S, yeni = JSON.parse(JSON.stringify(S)), alanlar = [], now = Date.now();
+    S = yeni;
+    try {
+      for (const a of Object.keys(AREA)) { const su = (st.upd && st.upd[a]) || 0, lu = yeni.upd[a] || 0; if (su > lu || (!lu && !su && dolu(a))) { AREA[a].forEach(k => { if (st[k] !== undefined) yeni[k] = clone(st[k]); }); yeni.upd[a] = now; alanlar.push(a); } }
+      normalize(); trimState();
+    } catch (e) { S = eski; render(); toast("Eski kayıt işlenemedi; hiçbir şey değişmedi, silinmedi."); return; }
+    const yazildi = lsYaz("ake.state", JSON.stringify(yeni));
+    if (!yazildi) { S = eski; render(); toast("Bu cihazın depolaması yazılamıyor; eski ilerleme aktarılmadı ve silinmedi. Yer açıp tekrar dene."); return; }
+    alanlar.forEach(a => dirty.add(a)); LS.del(o.k); clearTimeout(saveTimer); await flush(); render(); toast("Eski ilerleme bu hesaba aktarıldı.");
   },
   hesapSilAsk() { openModal("Hesabın silinsin mi?", "<p>Hesabın ve hesabında saklanan tüm çalışma verilerin kalıcı olarak silinir. Bu cihazdaki kopya silinmez. Hesabına bağlı paket kodu başka hesapta kullanılamaz hâle gelir.</p>", [{ l: "Vazgeç", a: "modalClose" }, { l: "Hesabımı sil", a: "hesapSilGo", k: "pri" }]); },
   async hesapSilGo() { UI.modal = null; const { r } = await hesapIstek("sil", { method: "POST" }).catch(() => ({ r: { ok: false } })); if (!r.ok) { toast("Hesap silinemedi. Tekrar dene."); render(); return; } HESAP.user = null; HESAP.paket = null; cloud.col = null; cloud.state = "local"; AI.fn = null; render(); toast("Hesabın silindi."); }

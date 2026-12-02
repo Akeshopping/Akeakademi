@@ -23,7 +23,7 @@
 
 import { ipHiz, bekleBaslik, kodDenemeSinir } from "../../../lib/hiz.js";
 import { json, fail, sha256, sema, oturum, oturumAc, cerez, cerezYaz, kullaniciBulVeyaAc, yoneticiMi, aktifPaket, kodBagla, kullanimAl, limitler, epostaGonder, epostaSablon, bekleyenKodlariBagla } from "../../../lib/ortak.js";
-import { sosyalSil } from "../../../lib/sosyal.js";
+import { sosyalSilIslemleri } from "../../../lib/sosyal.js";
 import { kotaDurum, kotaAl, kotaKorumaYaz, kotaTemizle } from "../../../lib/kota.js";
 
 const ALANLAR = ["profile", "stats", "exams", "mistakes", "cards", "plan", "ai", "reports"];
@@ -186,7 +186,9 @@ export async function onRequest({ request, env, params }) {
     let pushVar = false;
     try { pushVar = !!(await env.DB.prepare("SELECT 1 AS v FROM sqlite_master WHERE type = 'table' AND name = 'push'").first()); }
     catch (e) { console.error("push tablo kontrol", e); return fail(500, "silinemedi"); }
-    try { await sosyalSil(env, u.id); } catch (e) { console.error("sosyal sil", e); }
+    /* Sosyal veri (lig, sınıf, puan, özet...) hesapla AYNI batch'te silinir; hazırlık (okuma) başarısız olursa hiçbir şey silinmeden 500 dönülür. */
+    let sosyalOps;
+    try { sosyalOps = await sosyalSilIslemleri(env, u.id); } catch (e) { console.error("sosyal sil hazirlik", e); return fail(500, "silinemedi"); }
     /* Ücretsiz kota kötüye kullanımı önleme kaydı: bu günün soru ve bu ayın deneme kullanımı, e-postadan türetilen takma adlı kimliğe
        yazılır (düz e-posta, ad, Google kimliği, kid tutulmaz). Böylece aynı e-postayla yeniden açınca hak sıfırlanmaz. Kişisel hesap verisi
        aşağıda mevcut şekilde silinir. Hata olursa silme yine de tamamlanır. */
@@ -200,6 +202,7 @@ export async function onRequest({ request, env, params }) {
       env.DB.prepare("DELETE FROM giris WHERE eposta = ?").bind(u.eposta || ""),
       env.DB.prepare("DELETE FROM kullanici WHERE id = ?").bind(u.id)
     ];
+    silme.unshift(...sosyalOps);
     if (pushVar) silme.unshift(env.DB.prepare("DELETE FROM push WHERE kid = ?").bind(u.id));
     try { await env.DB.batch(silme); } catch (e) { console.error("hesap sil", e); return fail(500, "silinemedi"); }
     await kotaTemizle(env, true).catch(() => { }); /* geçmiş dönemlerin takma adlı kayıtlarını da sil */

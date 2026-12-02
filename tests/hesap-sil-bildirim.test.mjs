@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
+import { sosyalSema } from "../lib/sosyal.js";
 import { sha256, kullaniciBulVeyaAc, oturumAc, bugunIso, ayAnahtar } from "../lib/ortak.js";
 
 function d1() {
@@ -79,4 +80,36 @@ test("5) normal başarı: abonelikler silinir, başkasınınki kalır", async ()
   const k = kidOf(e, "p6@ornek.com"), k2 = kidOf(e, "p7@ornek.com"); abone(e, k, "https://push.example/n1"); abone(e, k2, "https://push.example/n2");
   const r = await istek(e, "sil", { m: "POST", cookie: a.cookie });
   assert.equal(r.status, 200); assert.equal(say(e, k), 0); assert.equal(say(e, k2), 1);
+});
+
+/* ---- Sosyal veri hesapla AYNI işlemde silinir ---- */
+const sosyalKur = async (e, k, k2, tag) => {
+  await sosyalSema(e); const r = e.DB.db;
+  r.prepare("INSERT INTO xp (kid, hafta, xp) VALUES (?, '2026-W49', 40)").run(k);
+  r.prepare("INSERT INTO ozet (kid, json, u) VALUES (?, '{}', 1)").run(k);
+  r.prepare("INSERT INTO lig (id, ad, sahip, kod, tarih) VALUES (?, 'Lig', ?, ?, 1)").run("lig-" + tag, k, "KOD" + tag);
+  r.prepare("INSERT INTO lig_uye (lig, kid, takma, tarih) VALUES (?, ?, 'a', 1)").run("lig-" + tag, k);
+  r.prepare("INSERT INTO lig_uye (lig, kid, takma, tarih) VALUES (?, ?, 'b', 2)").run("lig-" + tag, k2);
+};
+const sosyalSay = (e, k, tag) => ({ xp: e.DB.db.prepare("SELECT COUNT(*) AS n FROM xp WHERE kid = ?").get(k).n, ozet: e.DB.db.prepare("SELECT COUNT(*) AS n FROM ozet WHERE kid = ?").get(k).n,
+  uye: e.DB.db.prepare("SELECT COUNT(*) AS n FROM lig_uye WHERE kid = ?").get(k).n, sahip: (e.DB.db.prepare("SELECT sahip FROM lig WHERE id = ?").get("lig-" + tag) || {}).sahip });
+test("6) ana batch başarısız olursa SOSYAL veri de silinmez (lig sahipliği devredilmez), hesap kalır", async () => {
+  const e = env(), a = await girisYap(e, "s1@ornek.com"); await girisYap(e, "s2@ornek.com"); pushTablo(e);
+  const k = kidOf(e, "s1@ornek.com"), k2 = kidOf(e, "s2@ornek.com"); await sosyalKur(e, k, k2, "s6"); abone(e, k, "https://push.example/s6");
+  e.DB.db.exec("CREATE TRIGGER push_silme_engel2 BEFORE DELETE ON push BEGIN SELECT RAISE(ABORT, 'push silinemedi'); END");
+  const r = await istek(e, "sil", { m: "POST", cookie: a.cookie });
+  assert.equal(r.status, 500);
+  assert.deepEqual(sosyalSay(e, k, "s6"), { xp: 1, ozet: 1, uye: 1, sahip: k }, "sosyal veri ve lig sahipliği olduğu gibi kalmalı");
+  assert.equal(sayi(e, "kullanici", k), 1);
+  e.DB.db.exec("DROP TRIGGER push_silme_engel2");
+  const r2 = await istek(e, "sil", { m: "POST", cookie: a.cookie });
+  assert.equal(r2.status, 200);
+  assert.deepEqual(sosyalSay(e, k, "s6"), { xp: 0, ozet: 0, uye: 0, sahip: k2 }, "başarıda sosyal veri silinir, lig diğer üyeye devredilir");
+});
+test("7) sosyal hazırlık (okuma) başarısız olursa hiçbir şey silinmeden 500 döner", async () => {
+  const e = env(), a = await girisYap(e, "s3@ornek.com"); const k = kidOf(e, "s3@ornek.com"); await sosyalSema(e);
+  e.DB.db.prepare("INSERT INTO xp (kid, hafta, xp) VALUES (?, '2026-W49', 5)").run(k);
+  const o = e.DB.prepare; e.DB.prepare = sql => { if (/FROM lig WHERE sahip/.test(sql)) throw new Error("okuma hatası"); return o(sql); };
+  const r = await istek(e, "sil", { m: "POST", cookie: a.cookie }); e.DB.prepare = o;
+  assert.equal(r.status, 500); assert.equal(sayi(e, "kullanici", k), 1); assert.equal(e.DB.db.prepare("SELECT COUNT(*) AS n FROM xp WHERE kid = ?").get(k).n, 1);
 });

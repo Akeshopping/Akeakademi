@@ -6,7 +6,7 @@ const stashlar = sf => sf.evaluate(() => Object.keys(localStorage).filter(k => k
 const stashAd = sf => sf.evaluate(() => { const k = Object.keys(localStorage).find(k => k.startsWith("ake.yedek.bilinmeyen.")); if (!k) return null; try { return JSON.parse(localStorage.getItem(k)).state.profile.name } catch (e) { return "bozuk" } });
 
 /* Eski sürümün bıraktığı yerel kayıt: A'ya ait ilerleme, güncel upd değerleri, ake.sahip YOK */
-const ESKI = () => { const now = Date.now(); localStorage.setItem("ake.state", JSON.stringify({ v: 1, upd: { profile: now - 1000, stats: now - 500 }, profile: { name: "ESKİ A", alan: "SAY", hedef: "Tıp", gunluk: 40, examDate: "2027-06-19", ok: true }, ans: { "mat-1": { c: 1, ts: now - 500 } }, topic: {}, daily: {}, para: { times: [], c: 0, w: 0 }, exams: [], mistakes: {}, cards: {}, myCards: [], plan: { tasks: [] }, aiQs: [], reports: {}, badges: {}, tr: {}, td: {} })); localStorage.removeItem("ake.sahip"); };
+const ESKI = () => { if (window.top !== window || sessionStorage.getItem("__eski")) return; sessionStorage.setItem("__eski", "1"); const now = Date.now(); localStorage.setItem("ake.state", JSON.stringify({ v: 1, upd: { profile: now - 1000, stats: now - 500 }, profile: { name: "ESKİ A", alan: "SAY", hedef: "Tıp", gunluk: 40, examDate: "2027-06-19", ok: true }, ans: { "mat-1": { c: 1, ts: now - 500 } }, topic: {}, daily: {}, para: { times: [], c: 0, w: 0 }, exams: [], mistakes: {}, cards: {}, myCards: [], plan: { tasks: [] }, aiQs: [], reports: {}, badges: {}, tr: {}, td: {} })); localStorage.removeItem("ake.sahip"); };
 
 /* 1) KIRMIZI: oturumsuz, sahibi bilinmeyen veri varken B ilk kez giriş yapıyor */
 { const b = await tarayici(ESKI); await b.sf.goto(url); await bekle(b.sf, 1500);

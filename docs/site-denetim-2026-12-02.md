@@ -100,8 +100,27 @@ Her satır: eski kodda KIRMIZI (aynı test `INDEX_YOLU=<eski index.html>` ya da 
 | C5 | Tarayıcı regresyonları yalnız yerelde elle çalışıyordu | — | `.github/workflows/test.yml`: Node testleri + `tests/tarayici-calistir.sh` (8 tarayıcı dosyası, Playwright Chromium) | CI |
 
 ### Kalan riskler (bilerek kabul edilen / açık)
-- **Oturum açıkken yükseltme:** eski sürümde A'nın oturumu açıksa ve sayfa yeni sürümle yenilenirse `ake.sahip` yoksa yerel veri o oturumun sahibine ait sayılır (yeni giriş işareti `giris=ok` yoksa). Eski sürümde başka hesabın verisi zaten yüklendiyse bu geriye dönük düzeltilemez.
+- **Oturum açıkken yükseltme:** (3. turda kapatıldı, aşağıya bak.)
 - **Sahip yazılamazsa geri alma da yazılamazsa** (depolama tamamen dolu) bellek A'da kalır ama `ake.state` B'nin boş durumu olabilir; kilit kullanıcıyı uyarır ve hiçbir şey yüklenmez. Depolama yazılabilir olunca yeniden giriş gerekir.
 - **Çıkış, istek hiç gitmediyse yapılmaz** (paylaşılan cihazda oturum açık kalır; kullanıcıya açıkça söylenir). Sunucuda oturum süresi dolunca kapanır.
-- **Push silme:** tablo, kontrol ile batch arasında yeni oluşursa o anki abonelikler kalabilir (nadir yarış). `sosyalSil` ve kota yazımı ana batch'ten önce çalışır; batch başarısız olursa sosyal veri silinmiş hesap kalabilir (önceki davranış, bu turda değiştirilmedi).
+- **Push/sosyal silme:** (3. turda düzeltildi, aşağıya bak.)
 - **CI:** iş akışı bu dalda yazıldı; ilk GitHub çalıştırma sonucu aşağıdaki PR notunda ayrıca belirtilir. Playwright sürümü sabitlendi (1.63.0).
+
+
+## 3. tur: iki açık + silme atomikliği
+
+| # | Bulgu | Kırmızı (0a8c759) | Yeşil | Test |
+|---|---|---|---|---|
+| D1 | `ake.state` dolu, `ake.sahip` yok, B'nin oturumu zaten açık, normal URL: veri B'ye devralınıp gönderiliyordu (2. turda yalnız `giris=ok` / form girişi ayrılıyordu) | Normal URL: B'nin hesabına "ESKİ A" ve `mat-1` gitti, kopya yok, kart yok (1–5 kaldı) | Oturum açık olsa da yeni giriş olsa da veri `ake.yedek.bilinmeyen.*` altına alınır, B'ye atanmaz/gönderilmez, flush da göndermez; kart + onay beklenir. Koruma: yeni kurulum (misafir), boş eski kayıt ve sahibi zaten hesap olan kayıt ayrı kopya üretmeden devralınır (15/15) | `tests/hesap-acik-oturum-yukseltme.mjs` |
+| D2 | `eskiVeriOnayla` sırasında `ake.state` yazması başarısız: önce `touch` ile bellek/dirty/zamanlayıcı değişiyordu | Bellek aktarılan veriyle kaldı, dirty `plan,stats`, 6 sn sonra zamanlayıcı veriyi gönderdi (put 1→3), mesaj "silinmedi" demekle yetindi (5 kontrol kaldı) | Önce kopya üzerinde hazırlanır, yazma geri okunarak doğrulanır; yalnız başarıda belleğe/dirty'ye dokunulur. Başarısızlıkta bellek, dirty, zamanlayıcı, bulut durumu aynen kalır; eski kayıt durur; hata kalkınca yeniden onay çalışır (9/9). Ayrıca boş alanlar artık "dolu" sayılmıyor | `tests/hesap-ice-alma-hatasi.mjs` |
+| D3 | Hesap silmede `sosyalSil` ana batch'ten ÖNCE ve hata yutularak çalışıyordu: batch başarısız olursa sosyal veri silinir, lig sahipliği devredilir, hesap kalırdı | Test 6: sosyal veri silinmişti; test 7: okuma hatasında 200 döndü | `sosyalSilIslemleri` yalnız okuyup deyimleri döndürür; deyimler hesap + push ile AYNI D1 batch'inde çalışır. Batch başarısız → 500, sosyal veri/lig sahipliği/hesap/oturum aynen kalır. Hazırlık (okuma) hatası → hiçbir şey silinmeden 500 (7/7) | `tests/hesap-sil-bildirim.test.mjs` |
+
+### Atomiklik iddiasının gerçek kapsamı
+- **Tek işlemde (D1 batch):** push abonelikleri, sosyal veri (lig üyeliği/sahiplik devri, sınıflar, xp, takma ad, özet, canlı sonuçlar), `veri`, `oturum`, `kullanim`, `ucretsiz`, `kod`, `giris`, `kullanici`.
+- **İşlem dışı:** (a) `kotaKorumaYaz` batch'ten önce, hata yutularak çalışır: e-postadan türetilen takma adlı kota kaydıdır; silme başarısız olursa hesap kalır ve kayıt aynı hesabın kota kaydı olarak durur (zararsız). (b) `kotaTemizle` batch'ten sonra, best-effort: eski dönem takma adlı kayıtlar kalabilir. (c) Okuma ile batch arasında yeni üyelik/abonelik oluşursa o satırlar kalabilir (yarış, nadir).
+- **Bilinen değişiklik:** sosyal tablolar okunamazsa hesap silinemez (500, tekrar denenebilir); önceden sosyal hata yutulup hesap siliniyordu.
+
+### Kalan riskler (3. tur)
+- Eski sürümden gelen ve gerçekten kendi verisini taşıyan kullanıcı, yükseltmeden sonra bir kez "Sahibi bilinmeyen eski ilerleme" kartı görür; hesabında zaten eşitlenmiş verisi varsa aktarmadan da kaybı olmaz (eski kopya cihazda durur). Eski sürümde başka hesabın verisi zaten yüklenmişse geriye dönük düzeltilemez.
+- Depolama tamamen dolarsa kilit uyarısı çıkar; yer açılana kadar hesap değiştirilemez ve eşitleme durur.
+- Aktarma yalnızca bölüm bazında "daha yeni olan kazanır" birleştirir; aynı bölümde iki tarafın farklı kayıtları tek parça olarak seçilir (alan içi birleştirme yok).

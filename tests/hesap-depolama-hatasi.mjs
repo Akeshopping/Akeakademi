@@ -43,6 +43,7 @@ async function senaryo(ad, hataGovde, kur) {
 /* 4) sahibi bilinmeyen eski veri: ayrı kopya yazılamıyor → B'ye yükleme yok, veri yerinde */
 { /* init betiği serileştirilir: dış değişken kullanamaz, bu yüzden hata kancası ve eski kayıt tek işlevde */
   const KUR = () => { const o = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (window.__hata && window.__hata(k)) throw new DOMException("Kota doldu", "QuotaExceededError"); return o.call(this, k, v); };
+    if (window.top !== window || sessionStorage.getItem("__eski")) return; sessionStorage.setItem("__eski", "1");
     localStorage.setItem("ake.state", JSON.stringify({ v: 1, upd: { profile: Date.now() - 1000 }, profile: { name: "ESKİ A", alan: "SAY", hedef: "", gunluk: 40, examDate: "2027-06-19", ok: true } })); localStorage.removeItem("ake.sahip"); };
   sv.veri = {}; sv.oturum = {}; const b = await tarayici(KUR); await b.sf.goto(url); await bekle(b.sf, 1200);
   await hataAc(b.sf, "return k.startsWith('ake.yedek.')"); const put0 = sv.putSayisi; await giris(b.sf, "b@x.com"); await bekle(b.sf, 1200); const d = await durum(b.sf);

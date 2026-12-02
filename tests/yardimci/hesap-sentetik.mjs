@@ -38,3 +38,8 @@ export const giris = (sf, e) => sf.evaluate(async e => { const { r, j } = await 
 export const yaz = (sf, n) => sf.evaluate(n => { S.profile.name = n; touch("profile"); }, n);
 export const yerelAd = sf => sf.evaluate(() => S.profile.name);
 export const bekle = (sf, ms) => sf.waitForTimeout(ms);
+/* Sayfa açılmadan ÖNCE oturum çerezi açık bir kullanıcı (ör. dünden kalan oturum). Sentetik kullanıcı sunucuda oluşturulur. */
+export function oturumKur(sv, c, eposta) {
+  const k = "u-" + eposta.split("@")[0]; sv.kullanicilar[k] = { id: k, eposta, ad: "", yonetici: false }; sv.oturum["t-" + k] = k;
+  return c.addCookies([{ name: "ake_s", value: "t-" + k, url: `http://127.0.0.1:${sv.port}/` }]);
+}

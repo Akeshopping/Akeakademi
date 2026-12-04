@@ -24,3 +24,15 @@ Yönetici oturumu ve ayrı `AKE_SAHIP_EPOSTA` kimliği gerekir. `AKE_SAHIP_YAYIM
 5. Production geçişinde Preview D1 satırları kendiliğinden aktarılmaz. Tam içerik, kimlik ve hash envanterini Production'daki mevcut bankayla karşılaştır; kod dağıtımını ve D1 içe alımını ayrı doğrula. Önce küçük parti, sonra kalanları yönetici kararıyla yayımla. Canlı API ve öğrenci ekranında sayımları kontrol et. Yayım öncesinde hatalı soruyu geri çekmek için denetlenebilir bir işlem hazırla; mevcut `fabrika-karar` onaylı soruyu geri almıyor.
 
 Bu belge bir yayım kanıtı değildir. Gerçek API, D1 ve öğrenci ekranı sonuçları ayrıca kaydedilmelidir.
+
+## Çalıştırma sırası (77 soru, proje sahibi kabulü)
+Önkoşul: `AKE_SAHIP_YAYIM=1` ve `AKE_SAHIP_EPOSTA=<sahip e-postası>` yalnız ilgili ortamda tanımlı. Bayrak yokken hiçbir sahip ucu çalışmaz.
+
+1. `POST /api/yonetim/fabrika-sema-gecis` `{"onay":"sema-gecisini-uygula"}` — yalnız ekleme yapar; eski `soru` satırlarının parmak izi (durum, sayı, json uzunluğu, tarih, karar toplamı) öncesi/sonrası aynı değilse 409 döner.
+2. `fabrika-sahip-kabul` (içerik hash + cevap + çözüm + zorluk + konuya bağlı, değişirse geçersiz) → `fabrika-karar` `{sahipKabul:true}`.
+3. Her partide: `/api/sorular` sayısı ve öğrenci ekranında çözüm kontrolü.
+4. Geri çekme: `fabrika-geri-cek` `{soru_id, gerekce(>=20 krk)}` — silinemeyen denetim kaydı bırakır, soru gizlenir.
+
+## Geri dönüş
+- Soru: `fabrika-geri-cek`. Kod: önceki Pages dağıtımına dönüş + bayrakları kaldırma. Şema: yalnız ekleme, geri alma gerekmez. Son çare: D1 Time Travel (işaret önceden alınır).
+- Bu akış uzman/öğretmen onayı kaydı oluşturmaz; `fabrika_uzman` ve `fabrika_cevrimdisi` tabloları değişmez.

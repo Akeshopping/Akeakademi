@@ -15,7 +15,7 @@
 //   POST fabrika-robot {acik}   fabrika-pilot-baslat {hedef?,ders?,konu?}   fabrika-pilot-durdur   fabrika-karar {id|[id], karar:"yayin"|"red"}
 import { bayrakAcik, soruYazKanonik, soruOnayla } from "../../../lib/soru-yaz.js";
 import { cevrimdisiIceAl, cevrimdisiInceleme, cevrimdisiDurum } from "../../../lib/fabrika-cevrimdisi.js";
-import { taslagiKuyrugaAl, robotAyarla, pilotBaslat, pilotDurdur, fabrikaDurum, adaylar as fabrikaAdaylar, cagrilar as fabrikaCagrilar, yayimKarari, fabrikaHazirMi, fabrikaHazirla, fabrikaSema, onizlemeMi, usdToplam, notEkle, notKapat, uzmanKarari, sahipKabulu, geriCek, semaGecisi } from "../../../lib/fabrika.js";
+import { taslagiKuyrugaAl, robotAyarla, pilotBaslat, pilotDurdur, fabrikaDurum, adaylar as fabrikaAdaylar, cagrilar as fabrikaCagrilar, yayimKarari, yenidenYayim, fabrikaHazirMi, fabrikaHazirla, fabrikaSema, onizlemeMi, usdToplam, notEkle, notKapat, uzmanKarari, sahipKabulu, geriCek, semaGecisi } from "../../../lib/fabrika.js";
 import { yoneticiSaltOkunur, taslakOku } from "../../../lib/fabrika-okuma.js";
 import { kodKutusu, json, fail, sema, oturum, yoneticiMi, ayarOku, ayarYaz, siparisIsle, epostaGonder, epostaSablon, PAKETLER, claude, jsonAyikla, soruSema, rastgele, giderBugun, giderYaz, gunTR, pushToken } from "../../../lib/ortak.js";
 
@@ -229,6 +229,14 @@ export async function onRequest({ request, env, params }) {
       const b = await gov();
       const r = await sahipKabulu(env, { soruId: b.soru_id, aciklama: b.aciklama, onay: b.onay, kaydeden: u.eposta });
       return r.ok ? json(200, r) : fail(400, r.neden, "Proje sahibi kabulü kaydedilemedi: " + r.neden);
+    }
+    if (ad === "fabrika-yeniden-yayim" && m === "POST") {
+      if (env.AKE_SAHIP_YAYIM !== "1") return fail(403, "sahip_yolu_kapali");
+      if (!env.AKE_SAHIP_EPOSTA || u.eposta.toLowerCase() !== String(env.AKE_SAHIP_EPOSTA).trim().toLowerCase()) return fail(403, "proje_sahibi_degil");
+      if (!(await fabrikaHazirMi(env)).hazir) return fail(409, "sema_gecisi_gerekli", "Önce fabrika-sema-gecis çalıştırılmalı.");
+      const b = await gov();
+      const r = await yenidenYayim(env, { soruId: b.soru_id, gerekce: b.gerekce, onay: b.onay, kaydeden: u.eposta });
+      return r.ok ? json(200, r) : fail(409, r.neden, "Yeniden yayımlanamadı: " + r.neden);
     }
     if (ad === "fabrika-geri-cek" && m === "POST") {
       if (env.AKE_SAHIP_YAYIM !== "1") return fail(403, "sahip_yolu_kapali");

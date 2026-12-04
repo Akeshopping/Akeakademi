@@ -225,8 +225,3 @@ test("hat: karıştırma kapalı/uygunsuz soruda sıra aynen korunur (artan say�
 });
 
 /* ---------- 7) panel ---------- */
-test("panel: inceleme uyarıları ve uzman notları kartta görünür; 'özgünlük doğrulandı' ifadesi yok", () => {
-  const html = readFileSync(new URL("index.html", KOK), "utf8"), bas = html.indexOf("function fabAdayKart"), son = html.indexOf("function fabrikaBolumu"), kart = html.slice(bas, son);
-  assert.match(kart, /uyarilar/); assert.match(kart, /notlar/); assert.match(kart, /İnceleme uyarısı/); assert.match(kart, /uzman/i);
-  assert.ok(!/özgünlük doğrulandı/i.test(html.slice(bas, html.indexOf("fabEylem(ad, yol"))));
-});

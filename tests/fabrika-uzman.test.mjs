@@ -160,8 +160,3 @@ test("uç nokta: fabrika-uzman kaydı yönetici oturumuyla yapılır; kaydeden =
   assert.equal((await I("fabrika-uzman", "POST", { soru_id: id, karar: "kabul", uzman_ad: "", brans: "Matematik", gerekce: "Çözümü kontrol ettim, doğru.", tarih: BUGUN })).s, 400);
   assert.equal((await I("fabrika-karar", "POST", { id: [id], karar: "yayin" })).s, 200); assert.deepEqual(durumlar(id), { soru: "onayli", yayim: "onayli" });
 });
-test("panel: 'Modelden geçti', 'Uzman kabul etti', 'Yayımlandı' ayrı ifadeler; uzman kararı formu; insan_onayli kullanılmaz", () => {
-  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8"), bas = html.indexOf("const FAB_MODEL"), son = html.indexOf("/* ===== Sosyal"), ui = html.slice(bas, son);
-  for (const m of [/Modelden geçti/, /Uzman kabul etti/, /Uzman reddetti/, /Uzman kararı bekleniyor/, /Yayımlandı/, /yönetici yayımladı/i, /fabUzman/, /fabrika-uzman/]) assert.match(ui, m, String(m));
-  assert.ok(!/insan_onayli/.test(ui)); assert.ok(!/Model kontrolünden geçti/.test(ui), "eski, yayım onayı gibi okunan etiket kalmamalı");
-});

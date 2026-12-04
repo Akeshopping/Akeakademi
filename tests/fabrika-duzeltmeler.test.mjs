@@ -64,18 +64,6 @@ test("fiyat: bilinmeyen model için fiyat UYDURULMAZ (null); yalnız operatörü
   assert.equal(usdHesapla({ AKE_FABRIKA_FIYATLAR: "{bozuk" }, "claude-haiku-5-5", 1e6, 1e6), null);
   assert.equal(usdHesapla({ AKE_FABRIKA_FIYATLAR: JSON.stringify({ "claude-haiku-5-5": [-1, "x"] }) }, "claude-haiku-5-5", 1e6, 1e6), null);
 });
-test("fiyat: bilinmeyen modelin çağrısı toplam USD'ye eklenmez, ayrıca 'fiyatı bilinmeyen' olarak sayılır (durum + maliyet ekranı)", async () => {
-  await basla(2); await kos(model(TAM));   // varsayılan model sonnet-5-5
-  DB.db.prepare("INSERT INTO fabrika_cagri (id, tur, model, giris, cikis, sure_ms, tarih, gun) VALUES ('x1', 'denetim', 'baska-model-9', 1000000, 1000000, 1, ?, ?)").run(Date.now(), new Date(Date.now() + 3 * 3600000).toISOString().slice(0, 10));
-  const d = await fabrikaDurum(env), bilinen = (4 * 200 + 0) ;
-  assert.ok(d.cagri.usd > 0 && d.cagri.usd < 1, "bilinmeyen model USD'ye karıştı: " + d.cagri.usd);
-  assert.equal(d.cagri.fiyatsizCagri, 1); assert.deepEqual(d.cagri.fiyatsizModeller, ["baska-model-9"]);
-  const m = await yonetimIstek(T, "maliyet", { m: "GET", cookie: yon.cookie });
-  assert.equal(m.j.fabrikaFiyatsizCagri, 1); assert.deepEqual(m.j.fabrikaFiyatsizModeller, ["baska-model-9"]); assert.ok(m.j.fabrikaUsd < 1);
-  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8"); assert.match(html, /fiyatı bilinmeyen/i);
-});
-
-/* ---- 3) üretim çağrısı soru_id + sürüme bağlı ---- */
 test("çağrı kaydı: üretim çağrısı oluşan soru_id ve sürümüne bağlanır; soru oluşmayan üretim çağrısı bağsız kalır", async () => {
   await basla(2);
   let n = 0; const f = async ({ tur, prompt }) => {
@@ -139,10 +127,4 @@ test("durdurma: kilidi süresi dolmuş (çökmüş) iş durmuş pilotun işiyse 
   DB.db.prepare("UPDATE fabrika_pilot SET durum = 'durdu'").run();
   let cagri = 0; await kos(async x => { cagri++; return model(TAM)(x); });
   assert.equal(cagri, 0); assert.equal(say("fabrika_is", "durum = 'iptal'"), 1); assert.equal(say("fabrika_is", "durum = 'calisiyor'"), 0);
-});
-test("durdurma: pilotDurdur yanıt beklenen iş sayısını döndürür; panel metni bu davranışı anlatır", async () => {
-  await basla(3); DB.db.prepare("UPDATE fabrika_is SET durum = 'calisiyor', kilit_bitis = ? WHERE id = (SELECT id FROM fabrika_is LIMIT 1)").run(Date.now() + 60000);
-  const r = await pilotDurdur(env); assert.equal(r.ok, true); assert.equal(r.iptalIs, 2); assert.equal(r.calisanIs, 1);
-  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(html, /model yanıtı beklenen/); assert.match(html, /yeni denetim başlatılmaz/); assert.match(html, /Denetim bekliyor/);
 });

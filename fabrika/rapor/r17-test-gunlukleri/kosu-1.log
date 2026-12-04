@@ -1,0 +1,2653 @@
+TAP version 13
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at onRequest (file:///home/claude/akeakademi/functions/api/ai.js:158:11)
+#     at async TestContext.<anonymous> (file:///home/claude/akeakademi/tests/ai-gorsel.test.mjs:33:20)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+# Subtest: text-only requests keep Turkish characters
+ok 1 - text-only requests keep Turkish characters
+  ---
+  duration_ms: 38.59739
+  type: 'test'
+  ...
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at onRequest (file:///home/claude/akeakademi/functions/api/ai.js:158:11)
+#     at async TestContext.<anonymous> (file:///home/claude/akeakademi/tests/ai-gorsel.test.mjs:43:22)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Subtest: accepts a valid image/jpeg image
+ok 2 - accepts a valid image/jpeg image
+  ---
+  duration_ms: 5.246262
+  type: 'test'
+  ...
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at onRequest (file:///home/claude/akeakademi/functions/api/ai.js:158:11)
+#     at async TestContext.<anonymous> (file:///home/claude/akeakademi/tests/ai-gorsel.test.mjs:43:22)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Subtest: accepts a valid image/png image
+ok 3 - accepts a valid image/png image
+  ---
+  duration_ms: 3.311235
+  type: 'test'
+  ...
+# Subtest: accepts a valid image/webp image
+ok 4 - accepts a valid image/webp image
+  ---
+  duration_ms: 1.894095
+  type: 'test'
+  ...
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at onRequest (file:///home/claude/akeakademi/functions/api/ai.js:158:11)
+#     at async TestContext.<anonymous> (file:///home/claude/akeakademi/tests/ai-gorsel.test.mjs:43:22)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at onRequest (file:///home/claude/akeakademi/functions/api/ai.js:158:11)
+#     at async TestContext.<anonymous> (file:///home/claude/akeakademi/tests/ai-gorsel.test.mjs:43:22)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Subtest: accepts a valid image/gif image
+ok 5 - accepts a valid image/gif image
+  ---
+  duration_ms: 4.462544
+  type: 'test'
+  ...
+# Subtest: rejects mismatched, malformed, incomplete and unsupported images before the model call
+ok 6 - rejects mismatched, malformed, incomplete and unsupported images before the model call
+  ---
+  duration_ms: 4.671409
+  type: 'test'
+  ...
+# Subtest: rejects an over-limit declared request length
+ok 7 - rejects an over-limit declared request length
+  ---
+  duration_ms: 0.306083
+  type: 'test'
+  ...
+# Subtest: enforces the byte limit for a request stream with no length header
+ok 8 - enforces the byte limit for a request stream with no length header
+  ---
+  duration_ms: 13.069465
+  type: 'test'
+  ...
+# (node:169) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: migration: yalnızca yeni tablo ekler, tekrar çalıştırılabilir, yıkıcı komut yok
+ok 9 - migration: yalnızca yeni tablo ekler, tekrar çalıştırılabilir, yıkıcı komut yok
+  ---
+  duration_ms: 27.477113
+  type: 'test'
+  ...
+# Subtest: 1) başlangıçtan önce soru verilmez (425)
+ok 10 - 1) başlangıçtan önce soru verilmez (425)
+  ---
+  duration_ms: 168.552035
+  type: 'test'
+  ...
+# Subtest: 2) başlangıçtan önce cevap gönderilemez (425), kayıt oluşmaz
+ok 11 - 2) başlangıçtan önce cevap gönderilemez (425), kayıt oluşmaz
+  ---
+  duration_ms: 52.612942
+  type: 'test'
+  ...
+# Subtest: 3) soruları açmayan kullanıcı sonuç gönderemez (403): açık süre içinde de, tolerans içinde de
+ok 12 - 3) soruları açmayan kullanıcı sonuç gönderemez (403): açık süre içinde de, tolerans içinde de
+  ---
+  duration_ms: 64.079245
+  type: 'test'
+  ...
+# Subtest: 4) deneme bittikten sonra (tolerans dışında) gönderim kabul edilmez (410) ve kayıt oluşmaz
+ok 13 - 4) deneme bittikten sonra (tolerans dışında) gönderim kabul edilmez (410) ve kayıt oluşmaz
+  ---
+  duration_ms: 65.511536
+  type: 'test'
+  ...
+# Subtest: 5) bitiş anındaki ağ gecikmesi: tolerans içindeki gönderim kabul edilir, süre denemeyi aşamaz
+ok 14 - 5) bitiş anındaki ağ gecikmesi: tolerans içindeki gönderim kabul edilir, süre denemeyi aşamaz
+  ---
+  duration_ms: 68.285697
+  type: 'test'
+  ...
+# Subtest: 6) cevap anahtarı/çözüm erken alınamaz: açık süre, tolerans ve anahtar gecikmesi boyunca; sonra açılır
+ok 15 - 6) cevap anahtarı/çözüm erken alınamaz: açık süre, tolerans ve anahtar gecikmesi boyunca; sonra açılır
+  ---
+  duration_ms: 184.562621
+  type: 'test'
+  ...
+# Subtest: 6b) önbellek erken açılmaz: sonuçlandıktan sonra doldurulan önbellek, sonraki kullanıcı için de aynı kapıdan geçer
+ok 16 - 6b) önbellek erken açılmaz: sonuçlandıktan sonra doldurulan önbellek, sonraki kullanıcı için de aynı kapıdan geçer
+  ---
+  duration_ms: 125.377716
+  type: 'test'
+  ...
+# Subtest: 7) sahte 1 sn süre sıralamayı etkilemez: süre sunucu açılış kaydından hesaplanır
+ok 17 - 7) sahte 1 sn süre sıralamayı etkilemez: süre sunucu açılış kaydından hesaplanır
+  ---
+  duration_ms: 137.414846
+  type: 'test'
+  ...
+# Subtest: 8) iki cihaz / eşzamanlı: açılış kaydı sıfırlanamaz, tek sonuç kaydı, kaybeden isteğe kendi puanı dönmez
+ok 18 - 8) iki cihaz / eşzamanlı: açılış kaydı sıfırlanamaz, tek sonuç kaydı, kaybeden isteğe kendi puanı dönmez
+  ---
+  duration_ms: 84.224857
+  type: 'test'
+  ...
+# Subtest: 9) önceden gönderilmiş sonuçlar korunur: açılış kaydı olmayan eski kayıt, pencere dışında bile aynen döner ve sıralamada durur
+ok 19 - 9) önceden gönderilmiş sonuçlar korunur: açılış kaydı olmayan eski kayıt, pencere dışında bile aynen döner ve sıralamada durur
+  ---
+  duration_ms: 68.574476
+  type: 'test'
+  ...
+# Subtest: 10) bitiş yarışı: kontrol ile yazma arasında kapanış geçerse kayıt YAZILMAZ
+ok 20 - 10) bitiş yarışı: kontrol ile yazma arasında kapanış geçerse kayıt YAZILMAZ
+  ---
+  duration_ms: 55.326488
+  type: 'test'
+  ...
+# Subtest: 11) geç ağ isteği: kullanıcı çevrimdışıyken bekleyen gönderim kapanıştan sonra gelirse reddedilir, sonuç sonra açılır ve çözümler görülebilir
+ok 21 - 11) geç ağ isteği: kullanıcı çevrimdışıyken bekleyen gönderim kapanıştan sonra gelirse reddedilir, sonuç sonra açılır ve çözümler görülebilir
+  ---
+  duration_ms: 59.16001
+  type: 'test'
+  ...
+# Subtest: 12) liste: sonucZamani döner; açılış kaydı canlı deneme silinince ve hesap silinince temizlenir; var olan sonuç/sıralama bozulmaz
+ok 22 - 12) liste: sonucZamani döner; açılış kaydı canlı deneme silinince ve hesap silinince temizlenir; var olan sonuç/sıralama bozulmaz
+  ---
+  duration_ms: 52.248248
+  type: 'test'
+  ...
+# Subtest: 13) rastgele/geçersiz gönderim: yanlış uzunluk 400 ve kayıt yok; hatalı değerler boş sayılır
+ok 23 - 13) rastgele/geçersiz gönderim: yanlış uzunluk 400 ve kayıt yok; hatalı değerler boş sayılır
+  ---
+  duration_ms: 68.932028
+  type: 'test'
+  ...
+# Subtest: 14) giriş yapmamış kullanıcı: sorular ve gönderim 401
+ok 24 - 14) giriş yapmamış kullanıcı: sorular ve gönderim 401
+  ---
+  duration_ms: 3.666976
+  type: 'test'
+  ...
+# Subtest: 15) gonder: yanıt yalnızca kaydedildi bilgisi; farklı cevaplar farklı yanıt üretmez (puan yoklanamaz)
+ok 25 - 15) gonder: yanıt yalnızca kaydedildi bilgisi; farklı cevaplar farklı yanıt üretmez (puan yoklanamaz)
+  ---
+  duration_ms: 177.145181
+  type: 'test'
+  ...
+# Subtest: 16) sonuc: sonucZamani öncesi benim alanında puan/süre yok (gönderilmiş de, gönderilmemiş de)
+ok 26 - 16) sonuc: sonucZamani öncesi benim alanında puan/süre yok (gönderilmiş de, gönderilmemiş de)
+  ---
+  duration_ms: 150.111672
+  type: 'test'
+  ...
+# Subtest: 17) liste: sonucZamani öncesi benim alanında puan yok; sonra gerçek puan görünür
+ok 27 - 17) liste: sonucZamani öncesi benim alanında puan yok; sonra gerçek puan görünür
+  ---
+  duration_ms: 90.76744
+  type: 'test'
+  ...
+# Subtest: 18) sonuçlar açılınca gerçek puan, süre, sıralama ve çözümler eksiksiz
+ok 28 - 18) sonuçlar açılınca gerçek puan, süre, sıralama ve çözümler eksiksiz
+  ---
+  duration_ms: 134.909685
+  type: 'test'
+  ...
+# Subtest: logo: mutlak HTTPS adresi, PNG, alt metni ve boyutları var
+ok 29 - logo: mutlak HTTPS adresi, PNG, alt metni ve boyutları var
+  ---
+  duration_ms: 1.155258
+  type: 'test'
+  ...
+# Subtest: logo dosyası depoda var ve geçerli PNG (144x144 = 40px ekranın 3,6 katı)
+ok 30 - logo dosyası depoda var ve geçerli PNG (144x144 = 40px ekranın 3,6 katı)
+  ---
+  duration_ms: 1.151771
+  type: 'test'
+  ...
+# Subtest: e-posta istemcilerinin desteklemediği özellik yok: svg, animasyon, script, harici CSS, değişken
+ok 31 - e-posta istemcilerinin desteklemediği özellik yok: svg, animasyon, script, harici CSS, değişken
+  ---
+  duration_ms: 0.261652
+  type: 'test'
+  ...
+# Subtest: eski logo (icon-192) artık kullanılmıyor
+ok 32 - eski logo (icon-192) artık kullanılmıyor
+  ---
+  duration_ms: 0.227218
+  type: 'test'
+  ...
+# Subtest: kod kutusu: tek satır (nowrap), eşit genişlikli yazı, seçilebilir; satır kıran öğe yok
+ok 33 - kod kutusu: tek satır (nowrap), eşit genişlikli yazı, seçilebilir; satır kıran öğe yok
+  ---
+  duration_ms: 0.332445
+  type: 'test'
+  ...
+# Subtest: erişim kodu, yeniden gönderme ve diğer kod e-postaları aynı kod kutusunu ve şablonu kullanır
+ok 34 - erişim kodu, yeniden gönderme ve diğer kod e-postaları aynı kod kutusunu ve şablonu kullanır
+  ---
+  duration_ms: 2.048479
+  type: 'test'
+  ...
+# (node:187) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# hiz: D1 sınırlayıcı kullanılamadı, bellek içi yedeğe düşüldü: no such table: hiz
+# Subtest: kod-gonder 8 haneli kod üretir; geçerli kodla giriş yapılır, kod tüketilir
+ok 35 - kod-gonder 8 haneli kod üretir; geçerli kodla giriş yapılır, kod tüketilir
+  ---
+  duration_ms: 13.344747
+  type: 'test'
+  ...
+# Subtest: kod dağılımı: her kod tam 8 hane (baştaki sıfırlar korunur), sabit değil
+ok 36 - kod dağılımı: her kod tam 8 hane (baştaki sıfırlar korunur), sabit değil
+  ---
+  duration_ms: 66.250426
+  type: 'test'
+  ...
+# Subtest: hatalı kod: reddedilir, sayaç artar, oturum açılmaz; sonra doğru kod çalışır
+ok 37 - hatalı kod: reddedilir, sayaç artar, oturum açılmaz; sonra doğru kod çalışır
+  ---
+  duration_ms: 4.261737
+  type: 'test'
+  ...
+# Subtest: deneme sınırı dolunca doğru kod bile reddedilir
+ok 38 - deneme sınırı dolunca doğru kod bile reddedilir
+  ---
+  duration_ms: 5.800562
+  type: 'test'
+  ...
+# Subtest: süresi dolmuş kod reddedilir
+ok 39 - süresi dolmuş kod reddedilir
+  ---
+  duration_ms: 1.821177
+  type: 'test'
+  ...
+# Subtest: tek kullanım: aynı kod ikinci kez kullanılamaz
+ok 40 - tek kullanım: aynı kod ikinci kez kullanılamaz
+  ---
+  duration_ms: 3.321907
+  type: 'test'
+  ...
+# Subtest: 200 eşzamanlı hatalı istek (lockstep): en çok 5 deneme değerlendirilir; sonda doğru kod bile reddedilir
+ok 41 - 200 eşzamanlı hatalı istek (lockstep): en çok 5 deneme değerlendirilir; sonda doğru kod bile reddedilir
+  ---
+  duration_ms: 53.970527
+  type: 'test'
+  ...
+# Subtest: 200 eşzamanlı hatalı istek (jitter): en çok 5 deneme değerlendirilir; sonda doğru kod bile reddedilir
+ok 42 - 200 eşzamanlı hatalı istek (jitter): en çok 5 deneme değerlendirilir; sonda doğru kod bile reddedilir
+  ---
+  duration_ms: 61.332224
+  type: 'test'
+  ...
+# Subtest: 200 eşzamanlı istekte doğru kod rastgele konumda (jitter, 15 tekrar): en çok 1 giriş, en çok 5 değerlendirme
+ok 43 - 200 eşzamanlı istekte doğru kod rastgele konumda (jitter, 15 tekrar): en çok 1 giriş, en çok 5 değerlendirme
+  ---
+  duration_ms: 799.380763
+  type: 'test'
+  ...
+# Subtest: 50 eşzamanlı DOĞRU kod (lockstep): tam bir giriş, tek oturum, tek kullanıcı
+ok 44 - 50 eşzamanlı DOĞRU kod (lockstep): tam bir giriş, tek oturum, tek kullanıcı
+  ---
+  duration_ms: 12.553259
+  type: 'test'
+  ...
+# Subtest: 50 eşzamanlı DOĞRU kod (jitter): tam bir giriş, tek oturum, tek kullanıcı
+ok 45 - 50 eşzamanlı DOĞRU kod (jitter): tam bir giriş, tek oturum, tek kullanıcı
+  ---
+  duration_ms: 53.664839
+  type: 'test'
+  ...
+# Subtest: yeni kod gönderilince önceki kod geçersiz olur; sayaç yeni kod için sıfırlanır
+ok 46 - yeni kod gönderilince önceki kod geçersiz olur; sayaç yeni kod için sıfırlanır
+  ---
+  duration_ms: 5.846049
+  type: 'test'
+  ...
+# Subtest: kod-gonder: 50 eşzamanlı istek (lockstep) tek kod gönderir (bekleme süresi atomik)
+ok 47 - kod-gonder: 50 eşzamanlı istek (lockstep) tek kod gönderir (bekleme süresi atomik)
+  ---
+  duration_ms: 10.775407
+  type: 'test'
+  ...
+# Subtest: kod-gonder: 50 eşzamanlı istek (jitter) tek kod gönderir (bekleme süresi atomik)
+ok 48 - kod-gonder: 50 eşzamanlı istek (jitter) tek kod gönderir (bekleme süresi atomik)
+  ---
+  duration_ms: 14.683327
+  type: 'test'
+  ...
+# Subtest: kod-gonder: saatte en çok 5 kod; 6. istek reddedilir (bekle / cok_istek ayrımı korunur)
+ok 49 - kod-gonder: saatte en çok 5 kod; 6. istek reddedilir (bekle / cok_istek ayrımı korunur)
+  ---
+  duration_ms: 4.350335
+  type: 'test'
+  ...
+# Subtest: hata mesajları: bilinmeyen e-posta, yanlış kod, dolu limit, süre dolumu, kullanılmış kod aynı yanıtı verir
+ok 50 - hata mesajları: bilinmeyen e-posta, yanlış kod, dolu limit, süre dolumu, kullanılmış kod aynı yanıtı verir
+  ---
+  duration_ms: 13.614869
+  type: 'test'
+  ...
+# Subtest: geçiş: eski 6 haneli bekleyen kod süresi dolana dek çalışır; 6 haneli tahmin 8 haneli kodu eşleştirmez
+ok 51 - geçiş: eski 6 haneli bekleyen kod süresi dolana dek çalışır; 6 haneli tahmin 8 haneli kodu eşleştirmez
+  ---
+  duration_ms: 6.128219
+  type: 'test'
+  ...
+# Subtest: mevcut oturumlar korunur: yeni kod isteği, hatalı denemeler ve yeni giriş eski oturumları silmez
+ok 52 - mevcut oturumlar korunur: yeni kod isteği, hatalı denemeler ve yeni giriş eski oturumları silmez
+  ---
+  duration_ms: 13.986783
+  type: 'test'
+  ...
+# Subtest: YARIŞ: eski kodla süren doğrulama, bu sırada üretilen YENİ kodun deneme sayacını artırmaz; yeni kodun 5 hakkı korunur
+ok 53 - YARIŞ: eski kodla süren doğrulama, bu sırada üretilen YENİ kodun deneme sayacını artırmaz; yeni kodun 5 hakkı korunur
+  ---
+  duration_ms: 5.696185
+  type: 'test'
+  ...
+# Subtest: YARIŞ: eski DOĞRU kodla süren doğrulama yeni kodu tüketemez ve giriş yapamaz; yeni kod sonra geçerli
+ok 54 - YARIŞ: eski DOĞRU kodla süren doğrulama yeni kodu tüketemez ve giriş yapamaz; yeni kod sonra geçerli
+  ---
+  duration_ms: 3.506663
+  type: 'test'
+  ...
+# Subtest: YARIŞ: kod-gonder ile eşzamanlı 20 eski-kod doğrulaması: yeni kodun sayacı hiçbir koşulda 0'dan yukarı çıkmaz (eski kayıt için ayrılan haklar yeni kayda geçmez)
+ok 55 - YARIŞ: kod-gonder ile eşzamanlı 20 eski-kod doğrulaması: yeni kodun sayacı hiçbir koşulda 0'dan yukarı çıkmaz (eski kayıt için ayrılan haklar yeni kayda geçmez)
+  ---
+  duration_ms: 6.571912
+  type: 'test'
+  ...
+# (node:198) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: migration dosyası: yalnızca hiz tablosu + indeks; tekrar çalıştırılabilir; yıkıcı komut yok
+ok 56 - migration dosyası: yalnızca hiz tablosu + indeks; tekrar çalıştırılabilir; yıkıcı komut yok
+  ---
+  duration_ms: 14.364965
+  type: 'test'
+  ...
+# Subtest: çekirdek: 200 eşzamanlı istek, limit 10 → TAM 10 izin; tek satır; sayaç limiti aşmaz (3 tekrar)
+ok 57 - çekirdek: 200 eşzamanlı istek, limit 10 → TAM 10 izin; tek satır; sayaç limiti aşmaz (3 tekrar)
+  ---
+  duration_ms: 65.97773
+  type: 'test'
+  ...
+# Subtest: çekirdek: pencere dolunca sayaç sıfırlanır; reddedilen istek yazma üretmez; Retry-After doğru
+ok 58 - çekirdek: pencere dolunca sayaç sıfırlanır; reddedilen istek yazma üretmez; Retry-After doğru
+  ---
+  duration_ms: 62.052201
+  type: 'test'
+  ...
+# Subtest: izolasyon: farklı kimlik / farklı kova birbirini etkilemez; aynı kimlik farklı kovada ayrı sayılır
+ok 59 - izolasyon: farklı kimlik / farklı kova birbirini etkilemez; aynı kimlik farklı kovada ayrı sayılır
+  ---
+  duration_ms: 19.566656
+  type: 'test'
+  ...
+# Subtest: gizlilik: veritabanında IP/kimlik açık metin YOK; anahtarlar 32 hex; IPv6 /64'e indirilir
+ok 60 - gizlilik: veritabanında IP/kimlik açık metin YOK; anahtarlar 32 hex; IPv6 /64'e indirilir
+  ---
+  duration_ms: 33.974166
+  type: 'test'
+  ...
+# Subtest: büyüme: süresi dolmuş satırlar temizlenir; tablo sonsuz büyümez
+ok 61 - büyüme: süresi dolmuş satırlar temizlenir; tablo sonsuz büyümez
+  ---
+  duration_ms: 663.995883
+  type: 'test'
+  ...
+# hiz: D1 sınırlayıcı kullanılamadı, bellek içi yedeğe düşüldü: no such table: hiz
+# Subtest: güvenli hata: hiz tablosu YOKSA istek ENGELLENMEZ (bellek içi yedek, yedek:true); D1 hatası da engellemez
+ok 62 - güvenli hata: hiz tablosu YOKSA istek ENGELLENMEZ (bellek içi yedek, yedek:true); D1 hatası da engellemez
+  ---
+  duration_ms: 12.708269
+  type: 'test'
+  ...
+# Subtest: hesap/kod-gonder: aynı IP'den eşzamanlı 40 istek (farklı e-postalar) → TAM 20 kod; diğer IP etkilenmez; Retry-After var
+ok 63 - hesap/kod-gonder: aynı IP'den eşzamanlı 40 istek (farklı e-postalar) → TAM 20 kod; diğer IP etkilenmez; Retry-After var
+  ---
+  duration_ms: 88.724912
+  type: 'test'
+  ...
+# Subtest: hesap/kod-dogrula: tek IP'den eşzamanlı 100 yanlış kod → en çok 60 değerlendirilir (kalan 429); B1 deneme sayacı 5'i aşmaz
+ok 64 - hesap/kod-dogrula: tek IP'den eşzamanlı 100 yanlış kod → en çok 60 değerlendirilir (kalan 429); B1 deneme sayacı 5'i aşmaz
+  ---
+  duration_ms: 32.157786
+  type: 'test'
+  ...
+# Subtest: hesap/kod-bagla: kullanıcı başına saatte 20; iki kullanıcı birbirini etkilemez
+ok 65 - hesap/kod-bagla: kullanıcı başına saatte 20; iki kullanıcı birbirini etkilemez
+  ---
+  duration_ms: 260.624933
+  type: 'test'
+  ...
+# Subtest: geribildirim: IP başına saatte 5; eşzamanlı 12 istek → TAM 5 e-posta; başka IP etkilenmez; geçersiz istek hak yakmaz
+ok 66 - geribildirim: IP başına saatte 5; eşzamanlı 12 istek → TAM 5 e-posta; başka IP etkilenmez; geçersiz istek hak yakmaz
+  ---
+  duration_ms: 20.550519
+  type: 'test'
+  ...
+# Subtest: geribildirim: bot tuzağı (web) sessizce yok sayılır, sayaç/e-posta üretmez; tüm site günlük tavanı (300) korunur
+ok 67 - geribildirim: bot tuzağı (web) sessizce yok sayılır, sayaç/e-posta üretmez; tüm site günlük tavanı (300) korunur
+  ---
+  duration_ms: 588.23305
+  type: 'test'
+  ...
+# Subtest: hata: IP başına saatte 20 kayıt; eşzamanlı 30 istek → TAM 20 yazılır; başka IP etkilenmez; tablo sınırı korunur
+ok 68 - hata: IP başına saatte 20 kayıt; eşzamanlı 30 istek → TAM 20 yazılır; başka IP etkilenmez; tablo sınırı korunur
+  ---
+  duration_ms: 29.118352
+  type: 'test'
+  ...
+# Subtest: hata: tüm site saatlik tavanı (1500) dolunca yeni IP'ler de reddedilir ve veritabanına YAZILMAZ
+ok 69 - hata: tüm site saatlik tavanı (1500) dolunca yeni IP'ler de reddedilir ve veritabanına YAZILMAZ
+  ---
+  duration_ms: 2846.062514
+  type: 'test'
+  ...
+# Subtest: ai: hesap başına 5 dakikada 40 istek; eşzamanlı 60 istek → TAM 40 sağlayıcı çağrısı; başka kullanıcı etkilenmez
+ok 70 - ai: hesap başına 5 dakikada 40 istek; eşzamanlı 60 istek → TAM 40 sağlayıcı çağrısı; başka kullanıcı etkilenmez
+  ---
+  duration_ms: 143.965286
+  type: 'test'
+  ...
+# Subtest: sosyal/oda (girişsiz): IP başına dakikada 6; eşzamanlı 20 istek → 6 geçer; tablo tavanı yeni kimliği reddeder, mevcut kimliği yeniler
+ok 71 - sosyal/oda (girişsiz): IP başına dakikada 6; eşzamanlı 20 istek → 6 geçer; tablo tavanı yeni kimliği reddeder, mevcut kimliği yeniler
+  ---
+  duration_ms: 31093.192086
+  type: 'test'
+  ...
+# Subtest: sosyal: takma ad değiştirme saatte 10, lig kurma saatte 10, xp dakikada 30 (kullanıcı başına); kullanıcılar birbirini etkilemez
+ok 72 - sosyal: takma ad değiştirme saatte 10, lig kurma saatte 10, xp dakikada 30 (kullanıcı başına); kullanıcılar birbirini etkilemez
+  ---
+  duration_ms: 330.810219
+  type: 'test'
+  ...
+# Subtest: sosyal: davet kodu denemeleri (lig/sınıf katıl) IP başına saatte 20 ortak sınır; geçerli kullanım engellenmez
+ok 73 - sosyal: davet kodu denemeleri (lig/sınıf katıl) IP başına saatte 20 ortak sınır; geçerli kullanım engellenmez
+  ---
+  duration_ms: 233.844715
+  type: 'test'
+  ...
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# gider TypeError: Cannot read properties of undefined (reading 'prepare')
+#     at giderYaz (file:///home/claude/akeakademi/lib/ortak.js:404:18)
+#     at Object.flush (file:///home/claude/akeakademi/functions/api/ai.js:174:27)
+#     at invokePromiseCallback (node:internal/webstreams/util:172:10)
+#     at Object.flushAlgorithm (node:internal/webstreams/util:177:23)
+#     at transformStreamDefaultSinkCloseAlgorithm (node:internal/webstreams/transformstream:621:43)
+#     at node:internal/webstreams/transformstream:379:11
+#     at writableStreamDefaultControllerProcessClose (node:internal/webstreams/writablestream:1172:28)
+#     at writableStreamDefaultControllerAdvanceQueueIfNeeded (node:internal/webstreams/writablestream:1263:5)
+#     at writableStreamDefaultControllerClose (node:internal/webstreams/writablestream:1230:3)
+#     at writableStreamClose (node:internal/webstreams/writablestream:732:3)
+# Subtest: DB'siz kurulum: AI (DB yok) bellek içi yedekle çalışmaya devam eder; geribildirim DB'siz de sınırlanır
+ok 74 - DB'siz kurulum: AI (DB yok) bellek içi yedekle çalışmaya devam eder; geribildirim DB'siz de sınırlanır
+  ---
+  duration_ms: 47.259126
+  type: 'test'
+  ...
+# hiz: D1 sınırlayıcı kullanılamadı, bellek içi yedeğe düşüldü: no such table: hiz
+# Subtest: hiz tablosu hiç yokken (migration uygulanmadan dağıtım): tüm uçlar çalışır, kullanıcı engellenmez, B1 doğrulaması çalışır
+ok 75 - hiz tablosu hiç yokken (migration uygulanmadan dağıtım): tüm uçlar çalışır, kullanıcı engellenmez, B1 doğrulaması çalışır
+  ---
+  duration_ms: 54.755684
+  type: 'test'
+  ...
+# Subtest: D1 arızası (yalnızca sınırlayıcı): ücretli AI isteği REDDEDİLİR (503), sağlayıcıya GİTMEZ; diğer uçlar (geri bildirim) etkilenmez
+ok 76 - D1 arızası (yalnızca sınırlayıcı): ücretli AI isteği REDDEDİLİR (503), sağlayıcıya GİTMEZ; diğer uçlar (geri bildirim) etkilenmez
+  ---
+  duration_ms: 90.787207
+  type: 'test'
+  ...
+# Subtest: D1 tamamen arızalı: AI 200 DÖNMEZ ve sağlayıcıya istek gitmez
+ok 77 - D1 tamamen arızalı: AI 200 DÖNMEZ ve sağlayıcıya istek gitmez
+  ---
+  duration_ms: 52.769718
+  type: 'test'
+  ...
+# Subtest: hiz tablosu yokken (migration öncesi dağıtım) ücretli AI geçici 503 verir, ücretsiz uçlar çalışır; tablo gelince AI düzelir
+ok 78 - hiz tablosu yokken (migration öncesi dağıtım) ücretli AI geçici 503 verir, ücretsiz uçlar çalışır; tablo gelince AI düzelir
+  ---
+  duration_ms: 79.640412
+  type: 'test'
+  ...
+# Subtest: kod bütçesi ORTAK: bir kullanıcı AI (kod ve check) + kod-bagla uçlarından toplam 20 deneme yapabilir; 21. her iki uçta 429; AI'dan yakılan hak kod-bagla'dan düşer
+ok 79 - kod bütçesi ORTAK: bir kullanıcı AI (kod ve check) + kod-bagla uçlarından toplam 20 deneme yapabilir; 21. her iki uçta 429; AI'dan yakılan hak kod-bagla'dan düşer
+  ---
+  duration_ms: 283.340416
+  type: 'test'
+  ...
+# Subtest: kod bütçesi ORTAK (IP): aynı IP'den 4 hesap, iki uçtan toplam 60 deneme; 61. herhangi bir hesapta / uçta 429
+ok 80 - kod bütçesi ORTAK (IP): aynı IP'den 4 hesap, iki uçtan toplam 60 deneme; 61. herhangi bir hesapta / uçta 429
+  ---
+  duration_ms: 665.020285
+  type: 'test'
+  ...
+# Subtest: kod bütçesi EŞZAMANLI: tek kullanıcı, iki uca karışık 120 eşzamanlı deneme → TAM 20 değerlendirilir (kalanı 429); sınır aşılamaz (3 tekrar)
+ok 81 - kod bütçesi EŞZAMANLI: tek kullanıcı, iki uca karışık 120 eşzamanlı deneme → TAM 20 değerlendirilir (kalanı 429); sınır aşılamaz (3 tekrar)
+  ---
+  duration_ms: 297.613998
+  type: 'test'
+  ...
+# Subtest: D1 sınırlayıcı arızalıyken erişim kodu tahmini YOK: GEÇERLİ kod bile bağlanmaz (503), AI ve kod-bagla; sağlıklıyken bağlanır; check bypass'ı yok
+ok 82 - D1 sınırlayıcı arızalıyken erişim kodu tahmini YOK: GEÇERLİ kod bile bağlanmaz (503), AI ve kod-bagla; sağlıklıyken bağlanır; check bypass'ı yok
+  ---
+  duration_ms: 116.562687
+  type: 'test'
+  ...
+# Subtest: meşru kullanım engellenmez: geçerli kod ilk denemede bağlanır; paketi olan kullanıcının AI/check istekleri kod bütçesini YAKMAZ; tükenen kullanıcı diğerini etkilemez
+ok 83 - meşru kullanım engellenmez: geçerli kod ilk denemede bağlanır; paketi olan kullanıcının AI/check istekleri kod bütçesini YAKMAZ; tükenen kullanıcı diğerini etkilemez
+  ---
+  duration_ms: 480.608408
+  type: 'test'
+  ...
+# (node:211) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: kimlik: 64 hane, belirli, normalize (büyük/küçük harf, boşluk) aynı; farklı e-posta farklı
+ok 84 - kimlik: 64 hane, belirli, normalize (büyük/küçük harf, boşluk) aynı; farklı e-posta farklı
+  ---
+  duration_ms: 9.696207
+  type: 'test'
+  ...
+# Subtest: kimlik: bağımsız HMAC-SHA-256 hesabıyla birebir aynı, çıplak SHA-256 değil, sırla değişir
+ok 85 - kimlik: bağımsız HMAC-SHA-256 hesabıyla birebir aynı, çıplak SHA-256 değil, sırla değişir
+  ---
+  duration_ms: 2.222776
+  type: 'test'
+  ...
+# Subtest: geçiş: iki tarafta değer varsa toplanmaz (MAX); tekrar çalışması sayacı değiştirmez; hak azaltılmaz
+ok 86 - geçiş: iki tarafta değer varsa toplanmaz (MAX); tekrar çalışması sayacı değiştirmez; hak azaltılmaz
+  ---
+  duration_ms: 12.743949
+  type: 'test'
+  ...
+# Subtest: saklama: eski gün (soru) ve eski ay (deneme) kayıtları tembel temizlikle silinir, güncel dönem kalır
+ok 87 - saklama: eski gün (soru) ve eski ay (deneme) kayıtları tembel temizlikle silinir, güncel dönem kalır
+  ---
+  duration_ms: 6.672006
+  type: 'test'
+  ...
+# Subtest: sır tanımlı değilse eski kid tabanlı sayaca düşer (kesinti yok), takma adlı kayıt yazılmaz
+ok 88 - sır tanımlı değilse eski kid tabanlı sayaca düşer (kesinti yok), takma adlı kayıt yazılmaz
+  ---
+  duration_ms: 1.226734
+  type: 'test'
+  ...
+# Subtest: e-postası olmayan hesap da sırla türetilmiş kimlikle sayılır (düz kid yazılmaz)
+ok 89 - e-postası olmayan hesap da sırla türetilmiş kimlikle sayılır (düz kid yazılmaz)
+  ---
+  duration_ms: 2.63588
+  type: 'test'
+  ...
+# (node:222) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# hiz: D1 sınırlayıcı kullanılamadı, bellek içi yedeğe düşüldü: no such table: hiz
+# Subtest: 1) 20/20 soru kullan → hesabı sil → aynı e-postayla yeniden aç → soru hakkı hâlâ 0
+ok 90 - 1) 20/20 soru kullan → hesabı sil → aynı e-postayla yeniden aç → soru hakkı hâlâ 0
+  ---
+  duration_ms: 52.5754
+  type: 'test'
+  ...
+# Subtest: 2) 7 soru kullan → sil → yeniden aç → 13 soru kalır
+ok 91 - 2) 7 soru kullan → sil → yeniden aç → 13 soru kalır
+  ---
+  duration_ms: 18.235848
+  type: 'test'
+  ...
+# Subtest: 3) aylık deneme kullanıldı → sil → yeniden aç → ikinci deneme 402 limit
+ok 92 - 3) aylık deneme kullanıldı → sil → yeniden aç → ikinci deneme 402 limit
+  ---
+  duration_ms: 15.58574
+  type: 'test'
+  ...
+# Subtest: 4) farklı e-posta yeni hesap kendi 20/1 hakkını alır
+ok 93 - 4) farklı e-posta yeni hesap kendi 20/1 hakkını alır
+  ---
+  duration_ms: 19.82511
+  type: 'test'
+  ...
+# Subtest: 5) aynı e-posta farklı büyük/küçük harfle → aynı kota
+ok 94 - 5) aynı e-posta farklı büyük/küçük harfle → aynı kota
+  ---
+  duration_ms: 10.606023
+  type: 'test'
+  ...
+# Subtest: 6) e-posta girişiyle açılan hesap silinir, aynı e-postalı Google hesabı açılır → aynı kota
+ok 95 - 6) e-posta girişiyle açılan hesap silinir, aynı e-postalı Google hesabı açılır → aynı kota
+  ---
+  duration_ms: 10.386249
+  type: 'test'
+  ...
+# Subtest: 7) ücretli paketli kullanıcı sınırsız, kota engeli yok
+ok 96 - 7) ücretli paketli kullanıcı sınırsız, kota engeli yok
+  ---
+  duration_ms: 7.160037
+  type: 'test'
+  ...
+# Subtest: 8) eşzamanlı istekler limiti aşamaz (silip yeniden açılmış hesapta da)
+ok 97 - 8) eşzamanlı istekler limiti aşamaz (silip yeniden açılmış hesapta da)
+  ---
+  duration_ms: 21.923886
+  type: 'test'
+  ...
+# Subtest: 9) mevcut production kullanıcısının eski sayaç kullanımı geçişte sıfırlanmaz
+ok 98 - 9) mevcut production kullanıcısının eski sayaç kullanımı geçişte sıfırlanmaz
+  ---
+  duration_ms: 8.498869
+  type: 'test'
+  ...
+# Subtest: 10) geçiş (migration) tekrar tekrar çalışınca sayaç iki katına çıkmaz
+ok 99 - 10) geçiş (migration) tekrar tekrar çalışınca sayaç iki katına çıkmaz
+  ---
+  duration_ms: 20.156072
+  type: 'test'
+  ...
+# Subtest: 11) silme sonrası kişisel veri gider; yalnız takma adlı aktif dönem kota kaydı kalır
+ok 100 - 11) silme sonrası kişisel veri gider; yalnız takma adlı aktif dönem kota kaydı kalır
+  ---
+  duration_ms: 8.27626
+  type: 'test'
+  ...
+# Subtest: 12) sır ve e-posta loglara ve API cevaplarına çıkmaz
+ok 101 - 12) sır ve e-posta loglara ve API cevaplarına çıkmaz
+  ---
+  duration_ms: 12.77547
+  type: 'test'
+  ...
+# (node:233) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: oturum yoksa kota 401 verir
+ok 102 - oturum yoksa kota 401 verir
+  ---
+  duration_ms: 20.364018
+  type: 'test'
+  ...
+# hiz: D1 sınırlayıcı kullanılamadı, bellek içi yedeğe düşüldü: no such table: hiz
+# Subtest: yeni hesap: günde 20 soru, ayda 1 deneme (mevcut hak miktarı korunur)
+ok 103 - yeni hesap: günde 20 soru, ayda 1 deneme (mevcut hak miktarı korunur)
+  ---
+  duration_ms: 13.617597
+  type: 'test'
+  ...
+# Subtest: soru hakkı sunucuda düşer, 20'den fazlası verilmez, bitince 402
+ok 104 - soru hakkı sunucuda düşer, 20'den fazlası verilmez, bitince 402
+  ---
+  duration_ms: 9.597799
+  type: 'test'
+  ...
+# Subtest: deneme: ayda 1; ikincisi 402; soru hakkını etkilemez
+ok 105 - deneme: ayda 1; ikincisi 402; soru hakkını etkilemez
+  ---
+  duration_ms: 9.617702
+  type: 'test'
+  ...
+# Subtest: aynı hesapla yeni oturum (gizli sekme / başka cihaz): kalan hak aynı, sıfırlanmaz
+ok 106 - aynı hesapla yeni oturum (gizli sekme / başka cihaz): kalan hak aynı, sıfırlanmaz
+  ---
+  duration_ms: 18.334887
+  type: 'test'
+  ...
+# Subtest: ortak ağ (aynı IP): farklı hesaplar kendi haklarını ayrı kullanır
+ok 107 - ortak ağ (aynı IP): farklı hesaplar kendi haklarını ayrı kullanır
+  ---
+  duration_ms: 11.544273
+  type: 'test'
+  ...
+# Subtest: eşzamanlı istekler sınırı aşamaz
+ok 108 - eşzamanlı istekler sınırı aşamaz
+  ---
+  duration_ms: 14.065687
+  type: 'test'
+  ...
+# Subtest: ücretli paketi olan sınırsız, sayaç tutulmaz
+ok 109 - ücretli paketi olan sınırsız, sayaç tutulmaz
+  ---
+  duration_ms: 3.837675
+  type: 'test'
+  ...
+# Subtest: yeni gün: soru hakkı yenilenir; deneme ay içinde yenilenmez
+ok 110 - yeni gün: soru hakkı yenilenir; deneme ay içinde yenilenmez
+  ---
+  duration_ms: 8.496802
+  type: 'test'
+  ...
+# Subtest: geçersiz istekler reddedilir
+ok 111 - geçersiz istekler reddedilir
+  ---
+  duration_ms: 4.858135
+  type: 'test'
+  ...
+# Subtest: hesap silinince eski kid'li kota satırları silinir; takma adlı kayıt kalır (ayrıntılar: kota-yeniden-acma.test.mjs)
+ok 112 - hesap silinince eski kid'li kota satırları silinir; takma adlı kayıt kalır (ayrıntılar: kota-yeniden-acma.test.mjs)
+  ---
+  duration_ms: 5.656222
+  type: 'test'
+  ...
+# (node:244) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: sözleşme: ön yüzdeki her /api/yonetim çağrısı (yöntem + adres) backend'de tanımlı
+ok 113 - sözleşme: ön yüzdeki her /api/yonetim çağrısı (yöntem + adres) backend'de tanımlı
+  ---
+  duration_ms: 15.555972
+  type: 'test'
+  ...
+# Subtest: yetki: oturumsuz tüm yönetim uçlarında 403 alır ve veri/ağ değişmez
+ok 114 - yetki: oturumsuz tüm yönetim uçlarında 403 alır ve veri/ağ değişmez
+  ---
+  duration_ms: 46.900818
+  type: 'test'
+  ...
+# Subtest: yetki: yönetici olmayan öğrenci tüm yönetim uçlarında 403 alır ve veri/ağ değişmez
+ok 115 - yetki: yönetici olmayan öğrenci tüm yönetim uçlarında 403 alır ve veri/ağ değişmez
+  ---
+  duration_ms: 12.483714
+  type: 'test'
+  ...
+# Subtest: yetki: geçersiz oturum çerezi tüm yönetim uçlarında 403 alır ve veri/ağ değişmez
+ok 116 - yetki: geçersiz oturum çerezi tüm yönetim uçlarında 403 alır ve veri/ağ değişmez
+  ---
+  duration_ms: 9.302833
+  type: 'test'
+  ...
+# Subtest: yetki: yönetici e-postası AKE_YONETICI listesinde değilse (başka hesap) erişemez; büyük/küçük harf duyarsız eşleşir
+ok 117 - yetki: yönetici e-postası AKE_YONETICI listesinde değilse (başka hesap) erişemez; büyük/küçük harf duyarsız eşleşir
+  ---
+  duration_ms: 5.201773
+  type: 'test'
+  ...
+# Subtest: sözleşme: durum / aboneler / maliyet / bildirim / sorular yanıt alanları ön yüzün beklediğiyle uyumlu
+ok 118 - sözleşme: durum / aboneler / maliyet / bildirim / sorular yanıt alanları ön yüzün beklediğiyle uyumlu
+  ---
+  duration_ms: 13.050937
+  type: 'test'
+  ...
+# Subtest: üyelik iptali: yalnızca verilen kullanıcının paketi kapanır, hesap silinmez, hatalı girişler reddedilir
+ok 119 - üyelik iptali: yalnızca verilen kullanıcının paketi kapanır, hesap silinmez, hatalı girişler reddedilir
+  ---
+  duration_ms: 7.162666
+  type: 'test'
+  ...
+# Subtest: erişim kodu gönder: ödeme çağrısı yok; seçilen paketle kod üretir; geçersiz e-posta/paket güvenli varsayıla düşer
+ok 120 - erişim kodu gönder: ödeme çağrısı yok; seçilen paketle kod üretir; geçersiz e-posta/paket güvenli varsayıla düşer
+  ---
+  duration_ms: 55.904933
+  type: 'test'
+  ...
+# Resend 500 {}
+# Subtest: erişim kodu gönder: Resend hatasında yanıt durum='eposta_hatasi' (ön yüz 'gönderildi' dememeli); anahtar yoksa da çökmez
+ok 121 - erişim kodu gönder: Resend hatasında yanıt durum='eposta_hatasi' (ön yüz 'gönderildi' dememeli); anahtar yoksa da çökmez
+  ---
+  duration_ms: 9.276913
+  type: 'test'
+  ...
+# Resend 500 {}
+# Subtest: kod yeniden gönderme: yalnızca kayıtlı siparişin e-postasına gider; bilinmeyen sipariş 404; Resend hatası 502 ve durum değişmez
+ok 122 - kod yeniden gönderme: yalnızca kayıtlı siparişin e-postasına gider; bilinmeyen sipariş 404; Resend hatası 502 ve durum değişmez
+  ---
+  duration_ms: 9.961064
+  type: 'test'
+  ...
+# Subtest: eksik kod tamamlama: kimlik biçimi, kayıt yokluğu, süren işlem (409) ve eksik ham veri (422) güvenle reddedilir; hiçbir kayıt değişmez
+ok 123 - eksik kod tamamlama: kimlik biçimi, kayıt yokluğu, süren işlem (409) ve eksik ham veri (422) güvenle reddedilir; hiçbir kayıt değişmez
+  ---
+  duration_ms: 11.620947
+  type: 'test'
+  ...
+# siparis-tamamla yonetici@test.dev S9!kod gonderildi
+# Subtest: eksik kod tamamlama: doğrulanmış ham siparişten kod üretir, e-posta gönderir; ikinci çağrı çift kod üretmez
+ok 124 - eksik kod tamamlama: doğrulanmış ham siparişten kod üretir, e-posta gönderir; ikinci çağrı çift kod üretmez
+  ---
+  duration_ms: 7.395316
+  type: 'test'
+  ...
+# webhook 500 {}
+# Subtest: Shopier kurulum: SHOPIER_PAT yoksa 400; geçersiz anahtar 400; başarıda eski webhook silinir, yenisi kurulur, token yalnızca ayarda saklanır
+ok 125 - Shopier kurulum: SHOPIER_PAT yoksa 400; geçersiz anahtar 400; başarıda eski webhook silinir, yenisi kurulur, token yalnızca ayarda saklanır
+  ---
+  duration_ms: 15.346726
+  type: 'test'
+  ...
+# Subtest: origin: yönetici + doğru Origin + POST → izin; GET ekranları Origin olmadan da normal çalışır
+ok 126 - origin: yönetici + doğru Origin + POST → izin; GET ekranları Origin olmadan da normal çalışır
+  ---
+  duration_ms: 8.162629
+  type: 'test'
+  ...
+# Subtest: origin: yönetici oturumu olsa bile yabancı site ile gelen durum değiştiren istek 403 'origin' alır; hiçbir şey değişmez
+ok 127 - origin: yönetici oturumu olsa bile yabancı site ile gelen durum değiştiren istek 403 'origin' alır; hiçbir şey değişmez
+  ---
+  duration_ms: 3.346586
+  type: 'test'
+  ...
+# Subtest: origin: yönetici oturumu olsa bile sahte benzer alan adı (akeakademi.com.evil.example) ile gelen durum değiştiren istek 403 'origin' alır; hiçbir şey değişmez
+ok 128 - origin: yönetici oturumu olsa bile sahte benzer alan adı (akeakademi.com.evil.example) ile gelen durum değiştiren istek 403 'origin' alır; hiçbir şey değişmez
+  ---
+  duration_ms: 3.472119
+  type: 'test'
+  ...
+# Subtest: origin: yönetici oturumu olsa bile alt alan adı gibi görünen sahte (evil.akeakademi.com) ile gelen durum değiştiren istek 403 'origin' alır; hiçbir şey değişmez
+ok 129 - origin: yönetici oturumu olsa bile alt alan adı gibi görünen sahte (evil.akeakademi.com) ile gelen durum değiştiren istek 403 'origin' alır; hiçbir şey değişmez
+  ---
+  duration_ms: 3.580019
+  type: 'test'
+  ...
+# Subtest: origin: yönetici oturumu olsa bile www (istek apex'e giderken farklı origin) ile gelen durum değiştiren istek 403 'origin' alır; hiçbir şey değişmez
+ok 130 - origin: yönetici oturumu olsa bile www (istek apex'e giderken farklı origin) ile gelen durum değiştiren istek 403 'origin' alır; hiçbir şey değişmez
+  ---
+  duration_ms: 3.031861
+  type: 'test'
+  ...
+# Subtest: origin: yönetici oturumu olsa bile http şeması ile gelen durum değiştiren istek 403 'origin' alır; hiçbir şey değişmez
+ok 131 - origin: yönetici oturumu olsa bile http şeması ile gelen durum değiştiren istek 403 'origin' alır; hiçbir şey değişmez
+  ---
+  duration_ms: 3.228938
+  type: 'test'
+  ...
+# Subtest: origin: yönetici oturumu olsa bile farklı port ile gelen durum değiştiren istek 403 'origin' alır; hiçbir şey değişmez
+ok 132 - origin: yönetici oturumu olsa bile farklı port ile gelen durum değiştiren istek 403 'origin' alır; hiçbir şey değişmez
+  ---
+  duration_ms: 3.966206
+  type: 'test'
+  ...
+# Subtest: origin: yönetici oturumu olsa bile 'null' origin (sandbox/yönlendirme) ile gelen durum değiştiren istek 403 'origin' alır; hiçbir şey değişmez
+ok 133 - origin: yönetici oturumu olsa bile 'null' origin (sandbox/yönlendirme) ile gelen durum değiştiren istek 403 'origin' alır; hiçbir şey değişmez
+  ---
+  duration_ms: 3.378434
+  type: 'test'
+  ...
+# Subtest: origin: yönetici oturumu olsa bile boş Origin ile gelen durum değiştiren istek 403 'origin' alır; hiçbir şey değişmez
+ok 134 - origin: yönetici oturumu olsa bile boş Origin ile gelen durum değiştiren istek 403 'origin' alır; hiçbir şey değişmez
+  ---
+  duration_ms: 6.722974
+  type: 'test'
+  ...
+# Subtest: origin: Origin yoksa Sec-Fetch-Site/Referer aranır; hiçbiri yoksa ya da yabancıysa reddedilir
+ok 135 - origin: Origin yoksa Sec-Fetch-Site/Referer aranır; hiçbiri yoksa ya da yabancıysa reddedilir
+  ---
+  duration_ms: 4.73595
+  type: 'test'
+  ...
+# Subtest: origin: www alan adından gelen istek (Origin = istek adresinin origin'i) çalışır; apex Origin'i www'ya karşı reddedilir; joker yok
+ok 136 - origin: www alan adından gelen istek (Origin = istek adresinin origin'i) çalışır; apex Origin'i www'ya karşı reddedilir; joker yok
+  ---
+  duration_ms: 3.314395
+  type: 'test'
+  ...
+# Subtest: origin: öğrenci + doğru Origin yine 403 'yetki'; oturumsuz 403; yönetici olmayan için de yabancı Origin 403
+ok 137 - origin: öğrenci + doğru Origin yine 403 'yetki'; oturumsuz 403; yönetici olmayan için de yabancı Origin 403
+  ---
+  duration_ms: 7.099862
+  type: 'test'
+  ...
+# Subtest: çerez yapısı değişmedi: HttpOnly; Secure; SameSite=Lax
+ok 138 - çerez yapısı değişmedi: HttpOnly; Secure; SameSite=Lax
+  ---
+  duration_ms: 2.118588
+  type: 'test'
+  ...
+# Subtest: Shopier webhook'una Origin kontrolü uygulanmaz: imzalı bildirim yabancı/yok Origin ile de işlenir; geçersiz imza 401 (403 origin değil)
+ok 139 - Shopier webhook'una Origin kontrolü uygulanmaz: imzalı bildirim yabancı/yok Origin ile de işlenir; geçersiz imza 401 (403 origin değil)
+  ---
+  duration_ms: 7.028619
+  type: 'test'
+  ...
+# Subtest: abone-iptal: var olan üyelik → 200, yalnızca o kullanıcının kodları kapanır, hesap silinmez, diğer kullanıcı etkilenmez
+ok 140 - abone-iptal: var olan üyelik → 200, yalnızca o kullanıcının kodları kapanır, hesap silinmez, diğer kullanıcı etkilenmez
+  ---
+  duration_ms: 3.229537
+  type: 'test'
+  ...
+# Subtest: abone-iptal: olmayan kid → 404 kullanici_yok; boş/geçersiz kid → 400; hiçbir veri değişmez
+ok 141 - abone-iptal: olmayan kid → 404 kullanici_yok; boş/geçersiz kid → 400; hiçbir veri değişmez
+  ---
+  duration_ms: 5.172297
+  type: 'test'
+  ...
+# Subtest: abone-iptal: kullanıcı var ama paketi yok → 404 paket_yok; süresi dolmuş paket 'aktif' sayılmaz ve değiştirilmez
+ok 142 - abone-iptal: kullanıcı var ama paketi yok → 404 paket_yok; süresi dolmuş paket 'aktif' sayılmaz ve değiştirilmez
+  ---
+  duration_ms: 6.016271
+  type: 'test'
+  ...
+# Subtest: abone-iptal: aynı üyeliği ikinci kez iptal → sessiz 200 yok, açık 404; sonuç tutarlı
+ok 143 - abone-iptal: aynı üyeliği ikinci kez iptal → sessiz 200 yok, açık 404; sonuç tutarlı
+  ---
+  duration_ms: 4.092615
+  type: 'test'
+  ...
+# Subtest: abone-iptal: süresiz (bitis boş) paket aktif sayılır ve iptal edilir; yarışta 0 satır değişirse 409
+ok 144 - abone-iptal: süresiz (bitis boş) paket aktif sayılır ve iptal edilir; yarışta 0 satır değişirse 409
+  ---
+  duration_ms: 3.964465
+  type: 'test'
+  ...
+# siparis-tamamla yonetici@test.dev R1!kod gonderildi
+# Subtest: regresyon: deneme-siparis, tekrar-gonder, siparis-tamamla ve yönetici yetkilendirmesi Origin'li istekle çalışır
+ok 145 - regresyon: deneme-siparis, tekrar-gonder, siparis-tamamla ve yönetici yetkilendirmesi Origin'li istekle çalışır
+  ---
+  duration_ms: 12.552935
+  type: 'test'
+  ...
+# Subtest: abone-iptal: yalnızca aktif paket kapanır; aynı kullanıcının süresi dolmuş kaydı aynı kid üzerinde kalır; kapatilan=1; ikinci iptal 404 paket_yok; başkasının kayıtları değişmez
+ok 146 - abone-iptal: yalnızca aktif paket kapanır; aynı kullanıcının süresi dolmuş kaydı aynı kid üzerinde kalır; kapatilan=1; ikinci iptal 404 paket_yok; başkasının kayıtları değişmez
+  ---
+  duration_ms: 3.593621
+  type: 'test'
+  ...
+# Subtest: geçerli imza + paid + doğru ürün/tutar: kod üretilir ve hesaba bağlanır
+ok 147 - geçerli imza + paid + doğru ürün/tutar: kod üretilir ve hesaba bağlanır
+  ---
+  duration_ms: 68.603961
+  type: 'test'
+  ...
+# Subtest: premium yıllık liste fiyatıyla (4389 TL) geçerli
+ok 148 - premium yıllık liste fiyatıyla (4389 TL) geçerli
+  ---
+  duration_ms: 5.152357
+  type: 'test'
+  ...
+# Subtest: indirim: yalnızca sunucuda tanımlı (AKE_INDIRIMLI) tutar kabul edilir; bildirimdeki indirim alanına güvenilmez
+ok 149 - indirim: yalnızca sunucuda tanımlı (AKE_INDIRIMLI) tutar kabul edilir; bildirimdeki indirim alanına güvenilmez
+  ---
+  duration_ms: 7.891487
+  type: 'test'
+  ...
+# Subtest: `data` içinde sarılı geçerli sipariş de işlenir
+ok 150 - `data` içinde sarılı geçerli sipariş de işlenir
+  ---
+  duration_ms: 6.4094
+  type: 'test'
+  ...
+# Subtest: geçersiz imza: 401, kod yok
+ok 151 - geçersiz imza: 401, kod yok
+  ---
+  duration_ms: 1.489564
+  type: 'test'
+  ...
+# Subtest: imza başlığı yok: 401
+ok 152 - imza başlığı yok: 401
+  ---
+  duration_ms: 1.183539
+  type: 'test'
+  ...
+# Subtest: imza başka gövdeye ait (gövde değiştirilmiş): 401
+ok 153 - imza başka gövdeye ait (gövde değiştirilmiş): 401
+  ---
+  duration_ms: 1.700246
+  type: 'test'
+  ...
+# Subtest: webhook token kurulu değil: 503, kod yok
+ok 154 - webhook token kurulu değil: 503, kod yok
+  ---
+  duration_ms: 2.653094
+  type: 'test'
+  ...
+# Subtest: GET isteği: 405
+ok 155 - GET isteği: 405
+  ---
+  duration_ms: 1.450664
+  type: 'test'
+  ...
+# Subtest: başarısız ödeme (paymentStatus=failed/pending): kod yok
+ok 156 - başarısız ödeme (paymentStatus=failed/pending): kod yok
+  ---
+  duration_ms: 11.828678
+  type: 'test'
+  ...
+# Subtest: ödeme durumu EKSİK: kod üretilmez, denetim kaydı düşer (PAT yok)
+ok 157 - ödeme durumu EKSİK: kod üretilmez, denetim kaydı düşer (PAT yok)
+  ---
+  duration_ms: 1.844895
+  type: 'test'
+  ...
+# Subtest: ödeme durumu boş metin / null: kod yok
+ok 158 - ödeme durumu boş metin / null: kod yok
+  ---
+  duration_ms: 8.089072
+  type: 'test'
+  ...
+# Subtest: SHOPIER_PAT tanımlı olsa bile Shopier API çağrılmaz (uç nokta doğrulanmadı); durum eksikse kod yok
+ok 159 - SHOPIER_PAT tanımlı olsa bile Shopier API çağrılmaz (uç nokta doğrulanmadı); durum eksikse kod yok
+  ---
+  duration_ms: 1.402265
+  type: 'test'
+  ...
+# Subtest: doğrulanamayan sipariş sonradan geçerli (paid) gelirse yine işlenir (mükerrer sayılmaz)
+ok 160 - doğrulanamayan sipariş sonradan geçerli (paid) gelirse yine işlenir (mükerrer sayılmaz)
+  ---
+  duration_ms: 2.687319
+  type: 'test'
+  ...
+# Subtest: eksik zorunlu alan: id yok → kod yok; lineItems yok / tanınmayan ürün → kod yok
+ok 161 - eksik zorunlu alan: id yok → kod yok; lineItems yok / tanınmayan ürün → kod yok
+  ---
+  duration_ms: 2.157782
+  type: 'test'
+  ...
+# Subtest: gövde JSON değil / dizi / aşırı büyük: kod yok
+ok 162 - gövde JSON değil / dizi / aşırı büyük: kod yok
+  ---
+  duration_ms: 3.304496
+  type: 'test'
+  ...
+# Subtest: tekrar eden sipariş: ikinci teslimde yeni kod üretilmez
+ok 163 - tekrar eden sipariş: ikinci teslimde yeni kod üretilmez
+  ---
+  duration_ms: 2.645632
+  type: 'test'
+  ...
+# Subtest: tutar: %50 tolerans YOK; liste fiyatından 1 kuruş bile farklıysa kod yok + denetim kaydı
+ok 164 - tutar: %50 tolerans YOK; liste fiyatından 1 kuruş bile farklıysa kod yok + denetim kaydı
+  ---
+  duration_ms: 8.222142
+  type: 'test'
+  ...
+# Subtest: para birimi: USD/EUR/boş/yok → kod yok; TRY ve TL kabul
+ok 165 - para birimi: USD/EUR/boş/yok → kod yok; TRY ve TL kabul
+  ---
+  duration_ms: 8.701754
+  type: 'test'
+  ...
+# Subtest: tutar alanı yok/okunamıyor → kod yok (kesin doğrulanamaz)
+ok 166 - tutar alanı yok/okunamıyor → kod yok (kesin doğrulanamaz)
+  ---
+  duration_ms: 1.700306
+  type: 'test'
+  ...
+# Subtest: farklı olay (refund.updated): kod üretilmez
+ok 167 - farklı olay (refund.updated): kod üretilmez
+  ---
+  duration_ms: 0.816776
+  type: 'test'
+  ...
+# Subtest: çok adetli sipariş: miktar × fiyat kesin eşleşmeli
+ok 168 - çok adetli sipariş: miktar × fiyat kesin eşleşmeli
+  ---
+  duration_ms: 4.9445
+  type: 'test'
+  ...
+# Subtest: ürün–paket eşleşmesi: bilinen ürün kimliği doğru plana gider, tutar başka pakete aitse reddedilir
+ok 169 - ürün–paket eşleşmesi: bilinen ürün kimliği doğru plana gider, tutar başka pakete aitse reddedilir
+  ---
+  duration_ms: 0.878954
+  type: 'test'
+  ...
+# Subtest: yardımcılar: tutar ayrıştırma, kabul tutarları, alan eşlemesi
+ok 170 - yardımcılar: tutar ayrıştırma, kabul tutarları, alan eşlemesi
+  ---
+  duration_ms: 0.900452
+  type: 'test'
+  ...
+# Subtest: yönetici deneme siparişi (deneme=true, 0 TL) çalışmaya devam eder
+ok 171 - yönetici deneme siparişi (deneme=true, 0 TL) çalışmaya devam eder
+  ---
+  duration_ms: 1.166711
+  type: 'test'
+  ...
+# Subtest: GERÇEK örnek yük: kod üretilir (billingInfo boş, e-posta shippingInfo'da)
+ok 172 - GERÇEK örnek yük: kod üretilir (billingInfo boş, e-posta shippingInfo'da)
+  ---
+  duration_ms: 1.616957
+  type: 'test'
+  ...
+# Subtest: GERÇEK örnek yük: alan okuma (durum/para/tutar)
+ok 173 - GERÇEK örnek yük: alan okuma (durum/para/tutar)
+  ---
+  duration_ms: 0.132722
+  type: 'test'
+  ...
+# Subtest: GERÇEK yük, tutar 1 TL'ye oynanmış: kod yok
+ok 174 - GERÇEK yük, tutar 1 TL'ye oynanmış: kod yok
+  ---
+  duration_ms: 1.005659
+  type: 'test'
+  ...
+# Subtest: GERÇEK yük, aynı sipariş ikinci kez: tekrar kod yok
+ok 175 - GERÇEK yük, aynı sipariş ikinci kez: tekrar kod yok
+  ---
+  duration_ms: 1.901307
+  type: 'test'
+  ...
+# Subtest: doğrulanamayan sipariş: kod yok, 'inceleme' kaydı + yöneticiye tek uyarı e-postası (müşteri verisi/ham yük yok)
+ok 176 - doğrulanamayan sipariş: kod yok, 'inceleme' kaydı + yöneticiye tek uyarı e-postası (müşteri verisi/ham yük yok)
+  ---
+  duration_ms: 2.002951
+  type: 'test'
+  ...
+# Subtest: tutar uyuşmuyor / para birimi: kayıt + uyarı, kod yok
+ok 177 - tutar uyuşmuyor / para birimi: kayıt + uyarı, kod yok
+  ---
+  duration_ms: 3.559289
+  type: 'test'
+  ...
+# Subtest: e-posta altyapısı (RESEND_API_KEY) yoksa uyarı atlanır, webhook yine 200 ve kod yok (panel yeterli)
+ok 178 - e-posta altyapısı (RESEND_API_KEY) yoksa uyarı atlanır, webhook yine 200 ve kod yok (panel yeterli)
+  ---
+  duration_ms: 0.999836
+  type: 'test'
+  ...
+# Resend null ağ hatası
+# Subtest: e-posta servisi çökse bile uyarı webhook'u bozmaz
+ok 179 - e-posta servisi çökse bile uyarı webhook'u bozmaz
+  ---
+  duration_ms: 1.226341
+  type: 'test'
+  ...
+# kod_uretilemedi 100000001 d1 hata
+# siparis Error: d1 hata
+#     at e.DB.batch (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:206:38)
+#     at siparisIsle (file:///home/claude/akeakademi/lib/ortak.js:329:26)
+#     at async onRequest (file:///home/claude/akeakademi/functions/api/shopier.js:21:19)
+#     at async gonder (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:54:13)
+#     at async TestContext.<anonymous> (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:207:15)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# kod_uretilemedi 100000001 d1 hata
+# siparis Error: d1 hata
+#     at e.DB.batch (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:206:38)
+#     at siparisIsle (file:///home/claude/akeakademi/lib/ortak.js:329:26)
+#     at async onRequest (file:///home/claude/akeakademi/functions/api/shopier.js:21:19)
+#     at async gonder (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:54:13)
+#     at async TestContext.<anonymous> (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:209:5)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Subtest: ödeme DOĞRULANDI ama kod üretimi başarısız: ayrı 'kod_uretilemedi' kaydı + uyarı, 500 (Shopier tekrar dener); tekrarda çözülür
+ok 180 - ödeme DOĞRULANDI ama kod üretimi başarısız: ayrı 'kod_uretilemedi' kaydı + uyarı, 500 (Shopier tekrar dener); tekrarda çözülür
+  ---
+  duration_ms: 5.282457
+  type: 'test'
+  ...
+# Subtest: indirimli sipariş (sunucuda tanımsız) ve iade/yinelenen olay: mevcut güvenli davranış korunur
+ok 181 - indirimli sipariş (sunucuda tanımsız) ve iade/yinelenen olay: mevcut güvenli davranış korunur
+  ---
+  duration_ms: 1.180706
+  type: 'test'
+  ...
+# Subtest: çoklu adet (3): her kalem ayrı satır ve ayrı kod; tek e-postada 3 kod
+ok 182 - çoklu adet (3): her kalem ayrı satır ve ayrı kod; tek e-postada 3 kod
+  ---
+  duration_ms: 2.281841
+  type: 'test'
+  ...
+# Subtest: tamamlanmış siparişin tekrar gelmesi: yeni kod yok, ikinci e-posta yok
+ok 183 - tamamlanmış siparişin tekrar gelmesi: yeni kod yok, ikinci e-posta yok
+  ---
+  duration_ms: 1.966476
+  type: 'test'
+  ...
+# Subtest: EŞZAMANLI 4 aynı bildirim (tek kalem): tek kod, tek e-posta
+ok 184 - EŞZAMANLI 4 aynı bildirim (tek kalem): tek kod, tek e-posta
+  ---
+  duration_ms: 3.114562
+  type: 'test'
+  ...
+# Subtest: EŞZAMANLI 4 aynı bildirim (3 kalem): tam 3 kod, her kod tam bir kez e-postalanır
+ok 185 - EŞZAMANLI 4 aynı bildirim (3 kalem): tam 3 kod, her kod tam bir kez e-postalanır
+  ---
+  duration_ms: 5.923236
+  type: 'test'
+  ...
+# kod_uretilemedi 100000009 d1
+# siparis Error: d1
+#     at e.DB.batch (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:258:54)
+#     at siparisIsle (file:///home/claude/akeakademi/lib/ortak.js:329:26)
+#     at async onRequest (file:///home/claude/akeakademi/functions/api/shopier.js:21:19)
+#     at async gonder (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:54:13)
+#     at async TestContext.<anonymous> (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:259:15)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Subtest: KISMİ HATA (3 kalemden 2.'de D1 hatası): hazır kalem korunur, işaret 'kod_uretilemedi' (1/3), yönetici uyarılır, 500
+ok 186 - KISMİ HATA (3 kalemden 2.'de D1 hatası): hazır kalem korunur, işaret 'kod_uretilemedi' (1/3), yönetici uyarılır, 500
+  ---
+  duration_ms: 2.040724
+  type: 'test'
+  ...
+# kod_uretilemedi 100000009 d1
+# siparis Error: d1
+#     at e.DB.batch (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:268:54)
+#     at siparisIsle (file:///home/claude/akeakademi/lib/ortak.js:329:26)
+#     at async onRequest (file:///home/claude/akeakademi/functions/api/shopier.js:21:19)
+#     at async gonder (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:54:13)
+#     at async TestContext.<anonymous> (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:269:5)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Subtest: KISMİ HATA sonrası TOPARLANMA: eksikler tamamlanır, 1. kodun anahtarı değişmez, hiçbir kod tekrarlanmaz, e-postada 3 kod bir kez
+ok 187 - KISMİ HATA sonrası TOPARLANMA: eksikler tamamlanır, 1. kodun anahtarı değişmez, hiçbir kod tekrarlanmaz, e-postada 3 kod bir kez
+  ---
+  duration_ms: 4.008311
+  type: 'test'
+  ...
+# kod_uretilemedi 100000009 d1
+# siparis Error: d1
+#     at e.DB.batch (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:282:54)
+#     at siparisIsle (file:///home/claude/akeakademi/lib/ortak.js:329:26)
+#     at async onRequest (file:///home/claude/akeakademi/functions/api/shopier.js:21:19)
+#     at async gonder (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:54:13)
+#     at async TestContext.<anonymous> (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:282:92)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Subtest: KISMİ HATA sonrası EŞZAMANLI tekrar denemeler: 3 kod, tekrar yok, her kod bir kez e-postalanır
+ok 188 - KISMİ HATA sonrası EŞZAMANLI tekrar denemeler: 3 kod, tekrar yok, her kod bir kez e-postalanır
+  ---
+  duration_ms: 4.423272
+  type: 'test'
+  ...
+# Subtest: geçici D1 hatası (aynı istekte yeniden deneme): kod üretilir, işaret kalmaz, uyarı yok
+ok 189 - geçici D1 hatası (aynı istekte yeniden deneme): kod üretilir, işaret kalmaz, uyarı yok
+  ---
+  duration_ms: 1.712018
+  type: 'test'
+  ...
+# siparis Error: süreç çöktü
+#     at globalThis.fetch (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:293:111)
+#     at epostaGonder (file:///home/claude/akeakademi/lib/ortak.js:168:19)
+#     at siparisIsle (file:///home/claude/akeakademi/lib/ortak.js:369:19)
+#     at async onRequest (file:///home/claude/akeakademi/functions/api/shopier.js:21:19)
+#     at async gonder (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:54:13)
+#     at async TestContext.<anonymous> (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:294:19)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Subtest: e-posta gönderimi ortasında çökme: satır 'gonderiliyor'da kalır, tekrar bildirim çift e-posta/kod üretmez
+ok 190 - e-posta gönderimi ortasında çökme: satır 'gonderiliyor'da kalır, tekrar bildirim çift e-posta/kod üretmez
+  ---
+  duration_ms: 3.750389
+  type: 'test'
+  ...
+# kod_uretilemedi 100000009 d1
+# siparis Error: d1
+#     at e.DB.batch (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:299:52)
+#     at siparisIsle (file:///home/claude/akeakademi/lib/ortak.js:329:26)
+#     at async onRequest (file:///home/claude/akeakademi/functions/api/shopier.js:21:19)
+#     at async gonder (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:54:13)
+#     at async TestContext.<anonymous> (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:299:90)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Subtest: ödeme/tutar doğrulaması kısmi-hata toparlamasında da geçerli: tutarı değiştirilmiş tekrar kod üretmez
+ok 191 - ödeme/tutar doğrulaması kısmi-hata toparlamasında da geçerli: tutarı değiştirilmiş tekrar kod üretmez
+  ---
+  duration_ms: 4.09259
+  type: 'test'
+  ...
+# kod_uretilemedi 100000009 d1
+# Resend null ağ hatası
+# siparis Error: d1
+#     at e.DB.batch (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:311:131)
+#     at siparisIsle (file:///home/claude/akeakademi/lib/ortak.js:329:26)
+#     at async onRequest (file:///home/claude/akeakademi/functions/api/shopier.js:21:19)
+#     at async gonder (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:54:13)
+#     at async yarimSiparis (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:311:169)
+#     at async TestContext.<anonymous> (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:313:47)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# siparis-tamamla alikaaneren13@gmail.com 100000009!kod gonderildi
+# Subtest: yönetici 'Eksik kodları tamamla': yetkili yönetici eksik kodları tamamlar, çift kod yok
+ok 192 - yönetici 'Eksik kodları tamamla': yetkili yönetici eksik kodları tamamlar, çift kod yok
+  ---
+  duration_ms: 52.751619
+  type: 'test'
+  ...
+# kod_uretilemedi 100000009 d1
+# siparis Error: d1
+#     at e.DB.batch (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:311:131)
+#     at siparisIsle (file:///home/claude/akeakademi/lib/ortak.js:329:26)
+#     at async onRequest (file:///home/claude/akeakademi/functions/api/shopier.js:21:19)
+#     at async gonder (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:54:13)
+#     at async yarimSiparis (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:311:169)
+#     at async TestContext.<anonymous> (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:318:20)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Subtest: yönetici tamamlama: yönetici olmayan 403; geçersiz kimlik 400; kayıt yok 404
+ok 193 - yönetici tamamlama: yönetici olmayan 403; geçersiz kimlik 400; kayıt yok 404
+  ---
+  duration_ms: 5.340555
+  type: 'test'
+  ...
+# kod_uretilemedi 100000009 d1
+# siparis Error: d1
+#     at e.DB.batch (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:311:131)
+#     at siparisIsle (file:///home/claude/akeakademi/lib/ortak.js:329:26)
+#     at async onRequest (file:///home/claude/akeakademi/functions/api/shopier.js:21:19)
+#     at async gonder (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:54:13)
+#     at async yarimSiparis (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:311:169)
+#     at async TestContext.<anonymous> (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:323:20)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# siparis-tamamla alikaaneren13@gmail.com 100000009!kod eposta_hatasi
+# Subtest: yönetici tamamlama: yarım kalmış (kod_bekliyor) kayıt 2 dakikadan yeniyse 409, eskiyse tamamlanır
+ok 194 - yönetici tamamlama: yarım kalmış (kod_bekliyor) kayıt 2 dakikadan yeniyse 409, eskiyse tamamlanır
+  ---
+  duration_ms: 5.811949
+  type: 'test'
+  ...
+# kod_uretilemedi 100000009 d1
+# siparis Error: d1
+#     at e.DB.batch (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:311:131)
+#     at siparisIsle (file:///home/claude/akeakademi/lib/ortak.js:329:26)
+#     at async onRequest (file:///home/claude/akeakademi/functions/api/shopier.js:21:19)
+#     at async gonder (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:54:13)
+#     at async yarimSiparis (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:311:169)
+#     at async TestContext.<anonymous> (file:///home/claude/akeakademi/tests/shopier-webhook.test.mjs:328:20)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# siparis-tamamla alikaaneren13@gmail.com 100000009!kod tutar_uyusmuyor
+# siparis-tamamla alikaaneren13@gmail.com 100000009!kod odenmedi
+# Subtest: yönetici tamamlama sipariş doğrulamasını atlatamaz: kayıtlı yük değiştirilmişse (tutar/ödeme) kod üretilmez
+ok 195 - yönetici tamamlama sipariş doğrulamasını atlatamaz: kayıtlı yük değiştirilmişse (tutar/ödeme) kod üretilmez
+  ---
+  duration_ms: 5.590537
+  type: 'test'
+  ...
+# Subtest: EŞZAMANLILIK (rastgele gecikmeli, 60 tur): kod sayısı hep kalem sayısı, kodlar tekil, her kod en çok bir kez e-postalanır
+ok 196 - EŞZAMANLILIK (rastgele gecikmeli, 60 tur): kod sayısı hep kalem sayısı, kodlar tekil, her kod en çok bir kez e-postalanır
+  ---
+  duration_ms: 1350.098966
+  type: 'test'
+  ...
+# (node:266) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# hiz: D1 sınırlayıcı kullanılamadı, bellek içi yedeğe düşüldü: no such table: hiz
+# Subtest: 21) ücretsiz: günde 20 soru; 25 istenirse 20 verilir; sonrası 402
+ok 197 - 21) ücretsiz: günde 20 soru; 25 istenirse 20 verilir; sonrası 402
+  ---
+  duration_ms: 24.211637
+  type: 'test'
+  ...
+# Subtest: 22) 7 hak kaldıysa oturum yalnız 7 soru içerir
+ok 198 - 22) 7 hak kaldıysa oturum yalnız 7 soru içerir
+  ---
+  duration_ms: 10.894469
+  type: 'test'
+  ...
+# Subtest: 23) deneme: ayda 1; 80 soruluk sınav tek deneme harcar, soru sayacına dokunmaz; ikincisi 402 ve oturum oluşmaz
+ok 199 - 23) deneme: ayda 1; 80 soruluk sınav tek deneme harcar, soru sayacına dokunmaz; ikincisi 402 ve oturum oluşmaz
+  ---
+  duration_ms: 18.212332
+  type: 'test'
+  ...
+# Subtest: 24) ücretli: kota tüketilmez (sayaç satırı hiç artmaz), 50'lik oturumlar arka arkaya açılır
+ok 200 - 24) ücretli: kota tüketilmez (sayaç satırı hiç artmaz), 50'lik oturumlar arka arkaya açılır
+  ---
+  duration_ms: 40.467039
+  type: 'test'
+  ...
+# Subtest: 26) paralel 20+20 (ücretsiz): toplam soru ≤ 20, sayaç ≤ 20, grant'lar birebir
+ok 201 - 26) paralel 20+20 (ücretsiz): toplam soru ≤ 20, sayaç ≤ 20, grant'lar birebir
+  ---
+  duration_ms: 119.168286
+  type: 'test'
+  ...
+# Subtest: 26b) 7 hak kaldı, paralel 10+10: toplam ≤ 7; 5 paralel istek de aşmaz
+ok 202 - 26b) 7 hak kaldı, paralel 10+10: toplam ≤ 7; 5 paralel istek de aşmaz
+  ---
+  duration_ms: 69.199261
+  type: 'test'
+  ...
+# Subtest: 27) paralel iki sınav isteği: yalnız biri deneme hakkı alır, diğeri 402 ve aktif sınav oturumu oluşmaz
+ok 203 - 27) paralel iki sınav isteği: yalnız biri deneme hakkı alır, diğeri 402 ve aktif sınav oturumu oluşmaz
+  ---
+  duration_ms: 60.693042
+  type: 'test'
+  ...
+# Subtest: 28) aynı istek kimliği 5 kez paralel: tek oturum, tek kota rezervasyonu, hepsi aynı oturumu görür
+ok 204 - 28) aynı istek kimliği 5 kez paralel: tek oturum, tek kota rezervasyonu, hepsi aynı oturumu görür
+  ---
+  duration_ms: 27.091652
+  type: 'test'
+  ...
+# Subtest: 31) yanıt kaybı: istek tamamlandı ama istemci yanıtı alamadı → aynı istek tekrarı aynı oturumu verir, ikinci kota harcanmaz
+ok 205 - 31) yanıt kaybı: istek tamamlandı ama istemci yanıtı alamadı → aynı istek tekrarı aynı oturumu verir, ikinci kota harcanmaz
+  ---
+  duration_ms: 12.348724
+  type: 'test'
+  ...
+# Subtest: 29-30) batch'in HER noktasında hata: hiçbir iz kalmaz (kota dahil), aynı istek tekrarında tek grant tamamlanır
+ok 206 - 29-30) batch'in HER noktasında hata: hiçbir iz kalmaz (kota dahil), aynı istek tekrarında tek grant tamamlanır
+  ---
+  duration_ms: 113.991999
+  type: 'test'
+  ...
+# Subtest: B) oturum hazır, kota yarışı kaybedildi: işlem İÇİNDE sayaç başkasına gidince S5 doğrulaması TÜM batch'i geri alır; kotasız aktif oturum olmaz
+ok 207 - B) oturum hazır, kota yarışı kaybedildi: işlem İÇİNDE sayaç başkasına gidince S5 doğrulaması TÜM batch'i geri alır; kotasız aktif oturum olmaz
+  ---
+  duration_ms: 4.847964
+  type: 'test'
+  ...
+# Subtest: B2) okuma ile batch arasında kota başkasına tükenirse (işlem dışı): oturum açılmaz, 402, sayaç 20'yi aşmaz
+ok 208 - B2) okuma ile batch arasında kota başkasına tükenirse (işlem dışı): oturum açılmaz, 402, sayaç 20'yi aşmaz
+  ---
+  duration_ms: 6.266124
+  type: 'test'
+  ...
+# Subtest: C) uygun soru kalmadıysa: oturum açılmaz, hak harcanmaz
+ok 209 - C) uygun soru kalmadıysa: oturum açılmaz, hak harcanmaz
+  ---
+  duration_ms: 4.73309
+  type: 'test'
+  ...
+# Subtest: C2) soru ekleme ortasında sorular uygunsuz kalırsa (işlem İÇİNDE): S5 sayı doğrulaması batch'i geri alır, yarım aktif oturum olmaz; yeniden denemede temiz oturum
+ok 210 - C2) soru ekleme ortasında sorular uygunsuz kalırsa (işlem İÇİNDE): S5 sayı doğrulaması batch'i geri alır, yarım aktif oturum olmaz; yeniden denemede temiz oturum
+  ---
+  duration_ms: 8.008552
+  type: 'test'
+  ...
+#   PLAN {} → SEARCH soru USING INDEX soru_sec_rk (rk>?)
+#   PLAN {"ders":"mat"} → SEARCH soru USING INDEX soru_sec_s_rk (s=? AND rk>?)
+#   PLAN {"ders":"mat","konu":"T5"} → SEARCH soru USING INDEX soru_sec_st_rk (s=? AND t=? AND rk>?)
+#   PLAN {"ders":"kimya","zorluk":[1,3]} → SEARCH soru USING INDEX soru_sec_s_rk (s=? AND rk>?)
+#   PLAN {"ders":"mat","konu":"T5","zorluk":[2]} → SEARCH soru USING INDEX soru_sec_st_rk (s=? AND t=? AND rk>?)
+#   PLAN {"zorluk":[2]} → SEARCH soru USING INDEX soru_sec_rk (rk>?)
+#   PLAN rk<  → SEARCH soru USING INDEX soru_sec_rk (rk<?)
+#   PLAN rk< s → SEARCH soru USING INDEX soru_sec_s_rk (s=? AND rk<?)
+#   PLAN rk< st → SEARCH soru USING INDEX soru_sec_st_rk (s=? AND t=? AND rk<?)
+# Subtest: 35) 200k soruluk fixture: seçim sınırlı (LIMIT), indeksli, TEMP B-TREE yok, tüm banka JS'ye çekilmez
+ok 211 - 35) 200k soruluk fixture: seçim sınırlı (LIMIT), indeksli, TEMP B-TREE yok, tüm banka JS'ye çekilmez
+  ---
+  duration_ms: 1199.566853
+  type: 'test'
+  ...
+# Subtest: 37) uygunluk koşulu indeks koşuluyla birebir (planlayıcının partial indeksi kullanabilmesi için)
+ok 212 - 37) uygunluk koşulu indeks koşuluyla birebir (planlayıcının partial indeksi kullanabilmesi için)
+  ---
+  duration_ms: 0.72682
+  type: 'test'
+  ...
+# (node:277) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# hiz: D1 sınırlayıcı kullanılamadı, bellek içi yedeğe düşüldü: no such table: hiz
+# Subtest: 7-8, 18.1-2) /oturum yanıtı: a, x, h, rk, json, kopya_of, kaynak YOK (yapı bazlı, özyinelemeli) ve soru nesneleri yalnız izinli anahtarlar
+ok 213 - 7-8, 18.1-2) /oturum yanıtı: a, x, h, rk, json, kopya_of, kaynak YOK (yapı bazlı, özyinelemeli) ve soru nesneleri yalnız izinli anahtarlar
+  ---
+  duration_ms: 29.684642
+  type: 'test'
+  ...
+# Subtest: yapı yürüyücüsü gerçekten çalışıyor (yanlış negatif değil): yasaklı anahtarı iç içe bulur
+ok 214 - yapı yürüyücüsü gerçekten çalışıyor (yanlış negatif değil): yasaklı anahtarı iç içe bulur
+  ---
+  duration_ms: 0.361771
+  type: 'test'
+  ...
+# Subtest: 18.3-4) sınav sürerken /bitir dışında hiçbir yoldan anahtar alınamaz
+ok 215 - 18.3-4) sınav sürerken /bitir dışında hiçbir yoldan anahtar alınamaz
+  ---
+  duration_ms: 16.437017
+  type: 'test'
+  ...
+# Subtest: 18.5-6) başka oturumun / rastgele soru kimliğiyle cevap anahtarı çekilemez
+ok 216 - 18.5-6) başka oturumun / rastgele soru kimliğiyle cevap anahtarı çekilemez
+  ---
+  duration_ms: 27.755036
+  type: 'test'
+  ...
+# Subtest: 18.7) başka kullanıcının oturumu kullanılamaz (cevap/bitir/oturum tekrarı); kid istemciden alınmaz
+ok 217 - 18.7) başka kullanıcının oturumu kullanılamaz (cevap/bitir/oturum tekrarı); kid istemciden alınmaz
+  ---
+  duration_ms: 8.027483
+  type: 'test'
+  ...
+# Subtest: 18.8) bitmiş oturuma cevap gönderilemez (pratik ve sınav); bitir sonrası kayıt değişmez
+ok 218 - 18.8) bitmiş oturuma cevap gönderilemez (pratik ve sınav); bitir sonrası kayıt değişmez
+  ---
+  duration_ms: 9.895838
+  type: 'test'
+  ...
+# Subtest: SQL enjeksiyonu: konu/ders/istek yalnız bind ile; tablolar sağlam
+ok 219 - SQL enjeksiyonu: konu/ders/istek yalnız bind ile; tablolar sağlam
+  ---
+  duration_ms: 9.220688
+  type: 'test'
+  ...
+# Subtest: 25) ücretli kullanıcı da tek istekte 50/120'yi aşamaz (adet=100000 → 400); sınırda 50/120 verilir
+ok 220 - 25) ücretli kullanıcı da tek istekte 50/120'yi aşamaz (adet=100000 → 400); sınırda 50/120 verilir
+  ---
+  duration_ms: 10.373723
+  type: 'test'
+  ...
+# Subtest: abuse: kullanıcı başına en çok 3 açık oturum → 4.'sü 429; bitirince tekrar açılır; limit kullanıcıya özel
+ok 221 - abuse: kullanıcı başına en çok 3 açık oturum → 4.'sü 429; bitirince tekrar açılır; limit kullanıcıya özel
+  ---
+  duration_ms: 12.870916
+  type: 'test'
+  ...
+# Subtest: oturum kimliği ≥128 bit rastgele; istemci kendi kimliğini seçemez
+ok 222 - oturum kimliği ≥128 bit rastgele; istemci kendi kimliğini seçemez
+  ---
+  duration_ms: 4.336885
+  type: 'test'
+  ...
+# Subtest: istek kimliği çakışması: aynı istek + farklı parametre → 409 istek_cakisma (kota harcanmaz)
+ok 223 - istek kimliği çakışması: aynı istek + farklı parametre → 409 istek_cakisma (kota harcanmaz)
+  ---
+  duration_ms: 5.35055
+  type: 'test'
+  ...
+# Subtest: PLAN (ayrı PR): kalıcı saatlik oturum-oluşturma hız sınırı (D1 tabanlı, 429) — bu PR'da yalnız 3 açık oturum sınırı var
+ok 224 - PLAN (ayrı PR): kalıcı saatlik oturum-oluşturma hız sınırı (D1 tabanlı, 429) — bu PR'da yalnız 3 açık oturum sınırı var # TODO
+  ---
+  duration_ms: 0.19832
+  type: 'test'
+  ...
+# (node:288) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 1) bayrak kapalı → tüm uçlar 404
+ok 225 - 1) bayrak kapalı → tüm uçlar 404
+  ---
+  duration_ms: 9.11381
+  type: 'test'
+  ...
+# Subtest: 2) bayrak kapalı → env.DB.prepare/batch HİÇ çağrılmaz (şema/ALTER/kota/oturum yok); sorgu-çerez-başlıkla açılamaz
+ok 226 - 2) bayrak kapalı → env.DB.prepare/batch HİÇ çağrılmaz (şema/ALTER/kota/oturum yok); sorgu-çerez-başlıkla açılamaz
+  ---
+  duration_ms: 2.485267
+  type: 'test'
+  ...
+# Subtest: 3) oturumsuz → 401 (4 uç)
+ok 227 - 3) oturumsuz → 401 (4 uç)
+  ---
+  duration_ms: 7.992123
+  type: 'test'
+  ...
+# hiz: D1 sınırlayıcı kullanılamadı, bellek içi yedeğe düşüldü: no such table: hiz
+# Subtest: 4) cross-origin POST → 403; Origin yok + Sec-Fetch-Site/Referer kuralları; GET ozet origin istemez
+ok 228 - 4) cross-origin POST → 403; Origin yok + Sec-Fetch-Site/Referer kuralları; GET ozet origin istemez
+  ---
+  duration_ms: 26.54543
+  type: 'test'
+  ...
+# Subtest: yöntem/yol: yanlış yöntem 405, bilinmeyen yol 404, alt yol 404
+ok 229 - yöntem/yol: yanlış yöntem 405, bilinmeyen yol 404, alt yol 404
+  ---
+  duration_ms: 5.142778
+  type: 'test'
+  ...
+# Subtest: 5-6) practice ≤50, exam ≤120, 10.000 → 400; geçersiz mod/ders/zorluk/istek/idler → 400
+ok 230 - 5-6) practice ≤50, exam ≤120, 10.000 → 400; geçersiz mod/ders/zorluk/istek/idler → 400
+  ---
+  duration_ms: 18.885064
+  type: 'test'
+  ...
+# Subtest: filtreler doğru: ders, konu, zorluk (tekil/dizi) ve kopya_of/uygunsuz satırlar seçilmez
+ok 231 - filtreler doğru: ders, konu, zorluk (tekil/dizi) ve kopya_of/uygunsuz satırlar seçilmez
+  ---
+  duration_ms: 14.641806
+  type: 'test'
+  ...
+# Subtest: onayli (D1 ok-*) satırları da havuza girer
+ok 232 - onayli (D1 ok-*) satırları da havuza girer
+  ---
+  duration_ms: 4.84094
+  type: 'test'
+  ...
+# Subtest: 11-13) pratik: ilk cevapta a/x; aynı cevap idempotent; farklı ikinci cevap 409 cevap_kilitli
+ok 233 - 11-13) pratik: ilk cevapta a/x; aynı cevap idempotent; farklı ikinci cevap 409 cevap_kilitli
+  ---
+  duration_ms: 7.595156
+  type: 'test'
+  ...
+# Subtest: pratik /bitir: yalnız cevaplananların anahtarı; idempotent
+ok 234 - pratik /bitir: yalnız cevaplananların anahtarı; idempotent
+  ---
+  duration_ms: 6.006195
+  type: 'test'
+  ...
+# Subtest: 14-18) sınav: cevapta anahtar yok; seçim değişebilir; bitirde sonuç+a/x; bitir idempotent; bittikten sonra değişmez
+ok 235 - 14-18) sınav: cevapta anahtar yok; seçim değişebilir; bitirde sonuç+a/x; bitir idempotent; bittikten sonra değişmez
+  ---
+  duration_ms: 6.625321
+  type: 'test'
+  ...
+# Subtest: 19-20) süresi dolmuş oturum: cevap/bitir kabul edilmez, anahtar sızmaz; yeni oturum açılabilir
+ok 236 - 19-20) süresi dolmuş oturum: cevap/bitir kabul edilmez, anahtar sızmaz; yeni oturum açılabilir
+  ---
+  duration_ms: 8.270997
+  type: 'test'
+  ...
+# Subtest: süre ayarı: practice 24 sa, exam 6 sa
+ok 237 - süre ayarı: practice 24 sa, exam 6 sa
+  ---
+  duration_ms: 3.328836
+  type: 'test'
+  ...
+# Subtest: 32) tüm yanıtlar Cache-Control: private, no-store (başarı, hata, 401, 403, 404, 405)
+ok 238 - 32) tüm yanıtlar Cache-Control: private, no-store (başarı, hata, 401, 403, 404, 405)
+  ---
+  duration_ms: 5.310205
+  type: 'test'
+  ...
+# Subtest: 33) service worker /api/* isteklerini ağdan geçirir; soru payload'ı Cache Storage'a girmez
+ok 239 - 33) service worker /api/* isteklerini ağdan geçirir; soru payload'ı Cache Storage'a girmez
+  ---
+  duration_ms: 1.642552
+  type: 'test'
+  ...
+# Subtest: 34) ORDER BY RANDOM kodda yok; SELECT json / SELECT * yok; selecte a,x girmiyor
+ok 240 - 34) ORDER BY RANDOM kodda yok; SELECT json / SELECT * yok; selecte a,x girmiyor
+  ---
+  duration_ms: 0.376675
+  type: 'test'
+  ...
+# Subtest: 38) özet: yalnız sayılar (soru metni/şık/a/x yok), auth ister
+ok 241 - 38) özet: yalnız sayılar (soru metni/şık/a/x yok), auth ister
+  ---
+  duration_ms: 2.777601
+  type: 'test'
+  ...
+# Subtest: kapsam: soru-api yalnız functions/api/soru/[[yol]].js tarafından içe aktarılır; legacy uçlar, index.html ve sw.js yeni API'ye bağlanmaz
+ok 242 - kapsam: soru-api yalnız functions/api/soru/[[yol]].js tarafından içe aktarılır; legacy uçlar, index.html ve sw.js yeni API'ye bağlanmaz
+  ---
+  duration_ms: 12.458628
+  type: 'test'
+  ...
+# Subtest: doküman: güncel göç toplamı 1.216 ve yönetim write-path cutover blocker notu mevcut; kota yardımcısı 'yalnız okur' diye anlatılmıyor
+ok 243 - doküman: güncel göç toplamı 1.216 ve yönetim write-path cutover blocker notu mevcut; kota yardımcısı 'yalnız okur' diye anlatılmıyor
+  ---
+  duration_ms: 0.947393
+  type: 'test'
+  ...
+# (node:299) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 1) production + doğru kimlik + soru tablosu YOK → HARD STOP, yazma 0 (tablo kurulmaz)
+ok 244 - 1) production + doğru kimlik + soru tablosu YOK → HARD STOP, yazma 0 (tablo kurulmaz)
+  ---
+  duration_ms: 3.833588
+  type: 'test'
+  ...
+# Subtest: 2) production + soru tablosu var ama legacy kolon eksik (json/durum) → HARD STOP, yazma 0
+ok 245 - 2) production + soru tablosu var ama legacy kolon eksik (json/durum) → HARD STOP, yazma 0
+  ---
+  duration_ms: 1.510704
+  type: 'test'
+  ...
+# Subtest: 3) kurtarma manifesti olmadan apply BAŞLAYAMAZ (kapı RED, yazma 0, şema değişmez)
+ok 246 - 3) kurtarma manifesti olmadan apply BAŞLAYAMAZ (kapı RED, yazma 0, şema değişmez)
+  ---
+  duration_ms: 702.83531
+  type: 'test'
+  ...
+# Subtest: 4) kurtarma manifesti yazılamazsa (dizin yok / dosya zaten var) hiçbir DB yazması başlamaz — ALTER dahil
+ok 247 - 4) kurtarma manifesti yazılamazsa (dizin yok / dosya zaten var) hiçbir DB yazması başlamaz — ALTER dahil
+  ---
+  duration_ms: 645.883878
+  type: 'test'
+  ...
+# Subtest: 5-6) parça hatası: kurtarma manifesti ZATEN var, planlanan ID'ler doğru, başarılı final manifest yok, status kısmi
+ok 248 - 5-6) parça hatası: kurtarma manifesti ZATEN var, planlanan ID'ler doğru, başarılı final manifest yok, status kısmi
+  ---
+  duration_ms: 386.752948
+  type: 'test'
+  ...
+# Subtest: 6b) kurtarma manifesti içeriği: planlanan ID'ler doğru, alanlar tam, soru metni YOK; başarıdan sonra completed
+ok 249 - 6b) kurtarma manifesti içeriği: planlanan ID'ler doğru, alanlar tam, soru metni YOK; başarıdan sonra completed
+  ---
+  duration_ms: 1056.501392
+  type: 'test'
+  ...
+# Subtest: 10-11) Time Travel: bookmark kurtarma manifestine yazılır; production'da bookmark yoksa HARD STOP (hiç yazma/manifest yok)
+ok 250 - 10-11) Time Travel: bookmark kurtarma manifestine yazılır; production'da bookmark yoksa HARD STOP (hiç yazma/manifest yok)
+  ---
+  duration_ms: 1671.611464
+  type: 'test'
+  ...
+# Subtest: 10b) staging'de bookmark yoksa devam eder ama manifest bunu 'null' kaydeder (production'da zorunlu)
+ok 251 - 10b) staging'de bookmark yoksa devam eder ama manifest bunu 'null' kaydeder (production'da zorunlu)
+  ---
+  duration_ms: 844.815592
+  type: 'test'
+  ...
+# Subtest: 7) batch: üst düzey success true ama result[1].success false → driver HATA
+ok 252 - 7) batch: üst düzey success true ama result[1].success false → driver HATA
+  ---
+  duration_ms: 5.929068
+  type: 'test'
+  ...
+# Subtest: 8) batch: 3 ifade gönderildi, result uzunluğu 2 → HATA; result dizi değil → HATA
+ok 253 - 8) batch: 3 ifade gönderildi, result uzunluğu 2 → HATA; result dizi değil → HATA
+  ---
+  duration_ms: 1.384092
+  type: 'test'
+  ...
+# Subtest: 9) tek sorgu: result [] → HATA; result[0].success false → HATA; success alanı yok → HATA
+ok 254 - 9) tek sorgu: result [] → HATA; result[0].success false → HATA; success alanı yok → HATA
+  ---
+  duration_ms: 3.66168
+  type: 'test'
+  ...
+# Subtest: REST normal sonuç → PASS (first/all/run/batch/bookmark/kimlik)
+ok 255 - REST normal sonuç → PASS (first/all/run/batch/bookmark/kimlik)
+  ---
+  duration_ms: 1.77034
+  type: 'test'
+  ...
+# Subtest: 12) runbook: AKE_SORU_V2 açılıp smoke edilmeden migration kilidi KALDIRILMAZ (A..M sırası); PR3 dokümanı çelişmez
+ok 256 - 12) runbook: AKE_SORU_V2 açılıp smoke edilmeden migration kilidi KALDIRILMAZ (A..M sırası); PR3 dokümanı çelişmez
+  ---
+  duration_ms: 2.049141
+  type: 'test'
+  ...
+# Subtest: 13) migration aracı AKE_SORU_V2'yi / ortamı hiçbir yolla değiştirmez (statik + çalışma zamanı)
+ok 257 - 13) migration aracı AKE_SORU_V2'yi / ortamı hiçbir yolla değiştirmez (statik + çalışma zamanı)
+  ---
+  duration_ms: 1048.049537
+  type: 'test'
+  ...
+# (node:310) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 1) yanlış DB kimliği / ortam → HARD STOP (hiçbir şey okunmaz/yazılmaz)
+ok 258 - 1) yanlış DB kimliği / ortam → HARD STOP (hiçbir şey okunmaz/yazılmaz)
+  ---
+  duration_ms: 2.901687
+  type: 'test'
+  ...
+# Subtest: 2-3) varsayılan komut ve dry-run: yazma 0, şema değişmez, kanonik kolon eklenmez
+ok 259 - 2-3) varsayılan komut ve dry-run: yazma 0, şema değişmez, kanonik kolon eklenmez
+  ---
+  duration_ms: 265.05118
+  type: 'test'
+  ...
+# Subtest: 4) apply onaysız/eksik kapılarla RED: yazma 0 (confirm yok, freeze yok, yanlış ön sayım, yanlış belirteç, yedek yok)
+ok 260 - 4) apply onaysız/eksik kapılarla RED: yazma 0 (confirm yok, freeze yok, yanlış ön sayım, yanlış belirteç, yedek yok)
+  ---
+  duration_ms: 1332.494028
+  type: 'test'
+  ...
+# Subtest: 5-6) conflict ve invalid → apply RED (kapılar geçse bile plan başarısız)
+ok 261 - 5-6) conflict ve invalid → apply RED (kapılar geçse bile plan başarısız)
+  ---
+  duration_ms: 730.525183
+  type: 'test'
+  ...
+# Subtest: 7) beklenen sayı uyuşmazlığı (kaynak sapması) → red
+ok 262 - 7) beklenen sayı uyuşmazlığı (kaynak sapması) → red
+  ---
+  duration_ms: 139.483103
+  type: 'test'
+  ...
+# Subtest: 8-9) staging mutlu yol: 89 legacy + 1127 → 1216; ikinci apply idempotent no-op; Pilot 100; legacy korunur; banka durumu
+ok 263 - 8-9) staging mutlu yol: 89 legacy + 1127 → 1216; ikinci apply idempotent no-op; Pilot 100; legacy korunur; banka durumu
+  ---
+  duration_ms: 1947.234087
+  type: 'test'
+  ...
+# Subtest: 11) duplicate politikası: legacy satır embedded ile aynı içerik → kopya_of embedded kanonik; çok-kopya; kaynak önceliği
+ok 264 - 11) duplicate politikası: legacy satır embedded ile aynı içerik → kopya_of embedded kanonik; çok-kopya; kaynak önceliği
+  ---
+  duration_ms: 883.115815
+  type: 'test'
+  ...
+# Subtest: hazır canonical + id çakışması (aynı içerik): no-op; farklı yerde toplam dinamik
+ok 265 - hazır canonical + id çakışması (aynı içerik): no-op; farklı yerde toplam dinamik
+  ---
+  duration_ms: 816.722988
+  type: 'test'
+  ...
+# Subtest: 10) parça hatası → güvenli yeniden deneme (kısmi yazım sonrası tekrar tam sonuca ulaşır; mükerrer yok; legacy çalışır)
+ok 266 - 10) parça hatası → güvenli yeniden deneme (kısmi yazım sonrası tekrar tam sonuca ulaşır; mükerrer yok; legacy çalışır)
+  ---
+  duration_ms: 1424.098697
+  type: 'test'
+  ...
+# Subtest: parça boyutu sınırı: en çok 50 ifade/batch; istenen daha büyükse kırpılır
+ok 267 - parça boyutu sınırı: en çok 50 ifade/batch; istenen daha büyükse kırpılır
+  ---
+  duration_ms: 829.189548
+  type: 'test'
+  ...
+# Subtest: 16-17) yedek: sır içermez, repo dışı, 0600, üzerine yazmaz; loglar soru metni dökmez
+ok 268 - 16-17) yedek: sır içermez, repo dışı, 0600, üzerine yazmaz; loglar soru metni dökmez
+  ---
+  duration_ms: 1070.998595
+  type: 'test'
+  ...
+# Subtest: yedekten sonra veri değişirse (admin yazdı) apply RED; yedek başka DB'den ise RED
+ok 269 - yedekten sonra veri değişirse (admin yazdı) apply RED; yedek başka DB'den ise RED
+  ---
+  duration_ms: 635.33326
+  type: 'test'
+  ...
+# Subtest: 18) migration AKE_SORU_V2'yi / ortam değişkenlerini değiştirmez; yalnız soru tablosu + soru_sec indeksleri
+ok 270 - 18) migration AKE_SORU_V2'yi / ortam değişkenlerini değiştirmez; yalnız soru tablosu + soru_sec indeksleri
+  ---
+  duration_ms: 910.217377
+  type: 'test'
+  ...
+# Subtest: Cloudflare REST sürücüsü (sahte fetch): token yalnız Authorization'da; hata mesajlarında/loglarda token yok; batch gövdesi
+ok 271 - Cloudflare REST sürücüsü (sahte fetch): token yalnız Authorization'da; hata mesajlarında/loglarda token yok; batch gövdesi
+  ---
+  duration_ms: 4.190669
+  type: 'test'
+  ...
+# Subtest: CLI: uzak mod token olmadan HARD STOP (exit 3), yanlış kullanım exit 2; hiçbir ağ çağrısı yok
+ok 272 - CLI: uzak mod token olmadan HARD STOP (exit 3), yanlış kullanım exit 2; hiçbir ağ çağrısı yok
+  ---
+  duration_ms: 134.743626
+  type: 'test'
+  ...
+# (node:344) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# hiz: D1 sınırlayıcı kullanılamadı, bellek içi yedeğe düşüldü: no such table: hiz
+# Subtest: 12) onay: canonical boşsa json'dan doldurulur (kaynak/rk/h/govde/a/x) ve durum='onayli'
+ok 273 - 12) onay: canonical boşsa json'dan doldurulur (kaynak/rk/h/govde/a/x) ve durum='onayli'
+  ---
+  duration_ms: 13.85347
+  type: 'test'
+  ...
+# Subtest: geçersiz soru: 409, hiçbiri onaylanmaz (atomik), satır 'bekliyor' ve canonical NULL kalır
+ok 274 - geçersiz soru: 409, hiçbiri onaylanmaz (atomik), satır 'bekliyor' ve canonical NULL kalır
+  ---
+  duration_ms: 3.541353
+  type: 'test'
+  ...
+# Subtest: bozuk json: 409 json_bozuk, kısmi onay yok
+ok 275 - bozuk json: 409 json_bozuk, kısmi onay yok
+  ---
+  duration_ms: 4.073696
+  type: 'test'
+  ...
+# Subtest: 13) red eski davranış: canonical'e dokunmaz, durum='red'
+ok 276 - 13) red eski davranış: canonical'e dokunmaz, durum='red'
+  ---
+  duration_ms: 2.465437
+  type: 'test'
+  ...
+# Subtest: çoklu ID: biri çatışırsa (mevcut kanonikle aynı h, farklı cevap) hiçbiri onaylanmaz
+ok 277 - çoklu ID: biri çatışırsa (mevcut kanonikle aynı h, farklı cevap) hiçbiri onaylanmaz
+  ---
+  duration_ms: 4.695823
+  type: 'test'
+  ...
+# Subtest: istek içi çatışma (aynı h, farklı çözüm) → 409; aynı istekte tam kopya → ikisi onaylanır, ikincisi kopya_of
+ok 278 - istek içi çatışma (aynı h, farklı çözüm) → 409; aynı istekte tam kopya → ikisi onaylanır, ikincisi kopya_of
+  ---
+  duration_ms: 4.170217
+  type: 'test'
+  ...
+# Subtest: eşzamanlı değişiklik (araya giren çatışma) → ASSERT/WHERE ile batch geri alınır, hiçbir satır onaylanmaz
+ok 279 - eşzamanlı değişiklik (araya giren çatışma) → ASSERT/WHERE ile batch geri alınır, hiçbir satır onaylanmaz
+  ---
+  duration_ms: 2.584822
+  type: 'test'
+  ...
+# Subtest: RACE: preflight sonrası, batch öncesi B red yapılır → istek BAŞARISIZ (409), A onaylı KALMAZ, 'onaylanan:2' yok
+ok 280 - RACE: preflight sonrası, batch öncesi B red yapılır → istek BAŞARISIZ (409), A onaylı KALMAZ, 'onaylanan:2' yok
+  ---
+  duration_ms: 4.05661
+  type: 'test'
+  ...
+# Subtest: RACE: aynı durum, hazır-canonical satırlarla da başarısız olur
+ok 281 - RACE: aynı durum, hazır-canonical satırlarla da başarısız olur
+  ---
+  duration_ms: 3.064668
+  type: 'test'
+  ...
+# Subtest: durum değişikliği (başka bir duruma) ve SİLİNME: bekleyen satır batch öncesi değişirse istek başarılı sayılmaz
+ok 282 - durum değişikliği (başka bir duruma) ve SİLİNME: bekleyen satır batch öncesi değişirse istek başarılı sayılmaz
+  ---
+  duration_ms: 11.127167
+  type: 'test'
+  ...
+# Subtest: hazır canonical bekleyen + aynı h + FARKLI cevap/çözüm → onaylanmaz (409); satır 'bekliyor' kalır
+ok 283 - hazır canonical bekleyen + aynı h + FARKLI cevap/çözüm → onaylanmaz (409); satır 'bekliyor' kalır
+  ---
+  duration_ms: 4.152894
+  type: 'test'
+  ...
+# Subtest: hazır canonical bekleyen + tam duplicate → kopya_of kanonik ID'ye bağlanır, sonra onaylanır; eski kayıtlar değişmez
+ok 284 - hazır canonical bekleyen + tam duplicate → kopya_of kanonik ID'ye bağlanır, sonra onaylanır; eski kayıtlar değişmez
+  ---
+  duration_ms: 2.658516
+  type: 'test'
+  ...
+# Subtest: hazır canonical ama tutarsız (h govdeyle uyuşmuyor / yarım dolu) → 409, onaylanmaz
+ok 285 - hazır canonical ama tutarsız (h govdeyle uyuşmuyor / yarım dolu) → 409, onaylanmaz
+  ---
+  duration_ms: 12.977833
+  type: 'test'
+  ...
+# Subtest: hazır canonical bekleyen (kopya_of NULL) + tam duplicate: onayda UPDATE kopya_of'u bağlar
+ok 286 - hazır canonical bekleyen (kopya_of NULL) + tam duplicate: onayda UPDATE kopya_of'u bağlar
+  ---
+  duration_ms: 2.591387
+  type: 'test'
+  ...
+# (node:355) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# hiz: D1 sınırlayıcı kullanılamadı, bellek içi yedeğe düşüldü: no such table: hiz
+# Subtest: kilit yokken (varsayılan): soru-uret ve soru-karar normal çalışır (davranış değişmedi)
+ok 287 - kilit yokken (varsayılan): soru-uret ve soru-karar normal çalışır (davranış değişmedi)
+  ---
+  duration_ms: 11.92743
+  type: 'test'
+  ...
+# Subtest: AKE_SORU_MIGRATION_LOCK="" kilit sayılmaz (yalnız "1")
+ok 288 - AKE_SORU_MIGRATION_LOCK="" kilit sayılmaz (yalnız "1")
+  ---
+  duration_ms: 2.16297
+  type: 'test'
+  ...
+# Subtest: AKE_SORU_MIGRATION_LOCK="0" kilit sayılmaz (yalnız "1")
+ok 289 - AKE_SORU_MIGRATION_LOCK="0" kilit sayılmaz (yalnız "1")
+  ---
+  duration_ms: 2.56544
+  type: 'test'
+  ...
+# Subtest: AKE_SORU_MIGRATION_LOCK="true" kilit sayılmaz (yalnız "1")
+ok 290 - AKE_SORU_MIGRATION_LOCK="true" kilit sayılmaz (yalnız "1")
+  ---
+  duration_ms: 1.206904
+  type: 'test'
+  ...
+# Subtest: AKE_SORU_MIGRATION_LOCK="yes" kilit sayılmaz (yalnız "1")
+ok 291 - AKE_SORU_MIGRATION_LOCK="yes" kilit sayılmaz (yalnız "1")
+  ---
+  duration_ms: 1.341473
+  type: 'test'
+  ...
+# Subtest: kilit açık: soru-uret/soru-karar POST → 503 bakim, AI çağrılmaz, D1'e yazılmaz; GET yönetim ve hesap çalışır
+ok 292 - kilit açık: soru-uret/soru-karar POST → 503 bakim, AI çağrılmaz, D1'e yazılmaz; GET yönetim ve hesap çalışır
+  ---
+  duration_ms: 9.948014
+  type: 'test'
+  ...
+# Subtest: kilit ile AKE_SORU_V2 bağımsız: biri diğerini değiştirmez; V2 kapalıyken kilit V2'yi açmaz (V2 API 404)
+ok 293 - kilit ile AKE_SORU_V2 bağımsız: biri diğerini değiştirmez; V2 kapalıyken kilit V2'yi açmaz (V2 API 404)
+  ---
+  duration_ms: 4.314914
+  type: 'test'
+  ...
+# Subtest: yetkisiz istek kilit bilgisi sızdırmaz: yönetici olmayan 403 alır (503 değil)
+ok 294 - yetkisiz istek kilit bilgisi sızdırmaz: yönetici olmayan 403 alır (503 değil)
+  ---
+  duration_ms: 4.401998
+  type: 'test'
+  ...
+# (node:366) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 1-2) eski soru tablosunda şema genişler; mevcut sütunlar ve veri bozulmaz; tekrar çalışınca hata yok
+ok 295 - 1-2) eski soru tablosunda şema genişler; mevcut sütunlar ve veri bozulmaz; tekrar çalışınca hata yok
+  ---
+  duration_ms: 3.086987
+  type: 'test'
+  ...
+# Subtest: 3) legacy D1 satırları (ok-*) yeni sütunlara doldurulur; kimlik/durum/tarih/karar korunur; legacy json'a dokunulmaz
+ok 296 - 3) legacy D1 satırları (ok-*) yeni sütunlara doldurulur; kimlik/durum/tarih/karar korunur; legacy json'a dokunulmaz
+  ---
+  duration_ms: 11.918521
+  type: 'test'
+  ...
+# Subtest: 4-6) 1127 kaynak + 89 mevcut = 1216; ikinci göç yine 1216 ve hepsi no-op; mevcutlar kaynak sayısına karışmaz
+ok 297 - 4-6) 1127 kaynak + 89 mevcut = 1216; ikinci göç yine 1216 ve hepsi no-op; mevcutlar kaynak sayısına karışmaz
+  ---
+  duration_ms: 617.471026
+  type: 'test'
+  ...
+# Subtest: 7) aynı kimlik + aynı özet → no-op (eksik sütun varsa güvenle doldurulur, mevcut değer değişmez)
+ok 298 - 7) aynı kimlik + aynı özet → no-op (eksik sütun varsa güvenle doldurulur, mevcut değer değişmez)
+  ---
+  duration_ms: 3.952017
+  type: 'test'
+  ...
+# Subtest: 8) aynı kimlik + farklı içerik özeti → HARD CONFLICT; eski soru overwrite edilmez; uygulama reddedilir
+ok 299 - 8) aynı kimlik + farklı içerik özeti → HARD CONFLICT; eski soru overwrite edilmez; uygulama reddedilir
+  ---
+  duration_ms: 4.075502
+  type: 'test'
+  ...
+# Subtest: 9) içerik kopyası farklı kimliklerle: ikisi de korunur, kopya_of kanonik kimliğe işaret eder; q-only farkı kopya sayılmaz
+ok 300 - 9) içerik kopyası farklı kimliklerle: ikisi de korunur, kopya_of kanonik kimliğe işaret eder; q-only farkı kopya sayılmaz
+  ---
+  duration_ms: 2.574199
+  type: 'test'
+  ...
+# Subtest: 10) h UNIQUE değil: aynı h'li iki satır eklenebilir; h için normal (UNIQUE olmayan) indeks var
+ok 301 - 10) h UNIQUE değil: aynı h'li iki satır eklenebilir; h için normal (UNIQUE olmayan) indeks var
+  ---
+  duration_ms: 0.876931
+  type: 'test'
+  ...
+# Subtest: 11) kopya_of deterministik: sıra/kaynak sırası değişse de aynı kanonik; kimlikler kod sırasına göre
+ok 302 - 11) kopya_of deterministik: sıra/kaynak sırası değişse de aynı kanonik; kimlikler kod sırasına göre
+  ---
+  duration_ms: 6.879001
+  type: 'test'
+  ...
+# Subtest: 12) rk: aralıkta, ikinci göçte değişmez; doldurmada mevcut rk korunur
+ok 303 - 12) rk: aralıkta, ikinci göçte değişmez; doldurmada mevcut rk korunur
+  ---
+  duration_ms: 33.781934
+  type: 'test'
+  ...
+# Subtest: 13) Pilot 100: tam 100 kimlik taşınır, içerik özeti önce/sonra aynı; eksik/fazla pilot sapma sayılır
+ok 304 - 13) Pilot 100: tam 100 kimlik taşınır, içerik özeti önce/sonra aynı; eksik/fazla pilot sapma sayılır
+  ---
+  duration_ms: 78.319084
+  type: 'test'
+  ...
+# Subtest: 14) geçersiz soru sessizce atlanmaz: raporlanır, uygulama durur, hiçbir şey yazılmaz
+ok 305 - 14) geçersiz soru sessizce atlanmaz: raporlanır, uygulama durur, hiçbir şey yazılmaz
+  ---
+  duration_ms: 3.195615
+  type: 'test'
+  ...
+# Subtest: 15) rapor ve manifest soru metni/seçenek/a/x içermez; yalnız sayı, kimlik ve hash
+ok 306 - 15) rapor ve manifest soru metni/seçenek/a/x içermez; yalnız sayı, kimlik ve hash
+  ---
+  duration_ms: 115.774999
+  type: 'test'
+  ...
+# Subtest: kanonik özet: normalize (boşluk/Unicode), şık SIRASI özeti değiştirir, a/x özete girmez, p yoksa=boş
+ok 307 - kanonik özet: normalize (boşluk/Unicode), şık SIRASI özeti değiştirir, a/x özete girmez, p yoksa=boş
+  ---
+  duration_ms: 2.068239
+  type: 'test'
+  ...
+# Subtest: canlı davranışı değiştirmez: kanonik modülü yalnız bayrak-kapılı lib/soru-api.js ve lib/soru-yaz.js içe aktarır, functions/ dosyaları doğrudan içe aktarmaz; göç durumu 'banka' legacy uçlara görünmez
+ok 308 - canlı davranışı değiştirmez: kanonik modülü yalnız bayrak-kapılı lib/soru-api.js ve lib/soru-yaz.js içe aktarır, functions/ dosyaları doğrudan içe aktarmaz; göç durumu 'banka' legacy uçlara görünmez
+  ---
+  duration_ms: 9.40175
+  type: 'test'
+  ...
+# (node:391) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# hiz: D1 sınırlayıcı kullanılamadı, bellek içi yedeğe düşüldü: no such table: hiz
+# Subtest: 1) bayrak kapalı: soru-uret eski legacy davranışı (8 kolon, durum='onayli', json içinde a/x, yanıt {uretilen, gecen})
+ok 309 - 1) bayrak kapalı: soru-uret eski legacy davranışı (8 kolon, durum='onayli', json içinde a/x, yanıt {uretilen, gecen})
+  ---
+  duration_ms: 14.450239
+  type: 'test'
+  ...
+# Subtest: 2) bayrak kapalı: kanonik şema çağrısı YOK — soru tablosuna ALTER/kolon/indeks eklenmedi, kanonik kolon yazımı denenmedi
+ok 310 - 2) bayrak kapalı: kanonik şema çağrısı YOK — soru tablosuna ALTER/kolon/indeks eklenmedi, kanonik kolon yazımı denenmedi
+  ---
+  duration_ms: 0.692288
+  type: 'test'
+  ...
+# Subtest: kapalıyken soru-karar: onay/red eski tek-UPDATE davranışı; kanonik kolon yok
+ok 311 - kapalıyken soru-karar: onay/red eski tek-UPDATE davranışı; kanonik kolon yok
+  ---
+  duration_ms: 8.4289
+  type: 'test'
+  ...
+# Subtest: 19-24) üretim garantisi: bayrak yokken V2 API 404 ve D1 şeması dokunulmaz; /api/sorular legacy satırı okur; legacy yazım sürer
+ok 312 - 19-24) üretim garantisi: bayrak yokken V2 API 404 ve D1 şeması dokunulmaz; /api/sorular legacy satırı okur; legacy yazım sürer
+  ---
+  duration_ms: 5.933487
+  type: 'test'
+  ...
+# Subtest: bayrak değerleri: '', '0', 'true', 'yes' da kapalı sayılır (yalnız '1' açar) — soru-uret legacy kalır
+ok 313 - bayrak değerleri: '', '0', 'true', 'yes' da kapalı sayılır (yalnız '1' açar) — soru-uret legacy kalır
+  ---
+  duration_ms: 13.483078
+  type: 'test'
+  ...
+# (node:402) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# hiz: D1 sınırlayıcı kullanılamadı, bellek içi yedeğe düşüldü: no such table: hiz
+# Subtest: 3) bayrak açık: dual-write — legacy alanlar aynen + kaynak/rk/h/govde/a/x dolu, grup NULL, kopya_of NULL
+ok 314 - 3) bayrak açık: dual-write — legacy alanlar aynen + kaynak/rk/h/govde/a/x dolu, grup NULL, kopya_of NULL
+  ---
+  duration_ms: 13.234709
+  type: 'test'
+  ...
+# Subtest: 7) geçersiz soru kanonik bankaya yazılmaz (yanıtta sayılır)
+ok 315 - 7) geçersiz soru kanonik bankaya yazılmaz (yanıtta sayılır)
+  ---
+  duration_ms: 2.90381
+  type: 'test'
+  ...
+# Subtest: 10) ID çakışması: üzerine yazılmaz; yeni id ile yazılır; hep çakışırsa idCakisma ve mevcut satır bozulmaz
+ok 316 - 10) ID çakışması: üzerine yazılmaz; yeni id ile yazılır; hep çakışırsa idCakisma ve mevcut satır bozulmaz
+  ---
+  duration_ms: 3.25915
+  type: 'test'
+  ...
+# Subtest: 8) tam duplicate (aynı h + aynı cevap/çözüm): INSERT edilir, kopya_of = mevcut kanonik; V2 havuzuna girmez
+ok 317 - 8) tam duplicate (aynı h + aynı cevap/çözüm): INSERT edilir, kopya_of = mevcut kanonik; V2 havuzuna girmez
+  ---
+  duration_ms: 1.442618
+  type: 'test'
+  ...
+# Subtest: kaynak önceliği: gomulu < statik < ai — yeni AI mevcut gomulu/statik kanoniği devirmez, eski kayıtların kopya_of'u değişmez
+ok 318 - kaynak önceliği: gomulu < statik < ai — yeni AI mevcut gomulu/statik kanoniği devirmez, eski kayıtların kopya_of'u değişmez
+  ---
+  duration_ms: 2.625181
+  type: 'test'
+  ...
+# Subtest: 9) aynı h ama farklı cevap/çözüm: editoryal ÇATIŞMA — yazılmaz, kanonik bozulmaz
+ok 319 - 9) aynı h ama farklı cevap/çözüm: editoryal ÇATIŞMA — yazılmaz, kanonik bozulmaz
+  ---
+  duration_ms: 3.152723
+  type: 'test'
+  ...
+# Subtest: q-only benzerlik (farklı şık/pasaj) duplicate sayılmaz — ikisi de eligible
+ok 320 - q-only benzerlik (farklı şık/pasaj) duplicate sayılmaz — ikisi de eligible
+  ---
+  duration_ms: 1.691188
+  type: 'test'
+  ...
+# Subtest: 11) atomiklik: INSERT ifadesi tek; hata enjekte edilirse ne legacy ne kanonik satır kalır
+ok 321 - 11) atomiklik: INSERT ifadesi tek; hata enjekte edilirse ne legacy ne kanonik satır kalır
+  ---
+  duration_ms: 0.813715
+  type: 'test'
+  ...
+# Subtest: 16) V2 uyumu: yeni kanonik AI soru /api/soru/oturum ile seçilir; payload'da gizli alan yok; kopya_of'lu seçilmez
+ok 322 - 16) V2 uyumu: yeni kanonik AI soru /api/soru/oturum ile seçilir; payload'da gizli alan yok; kopya_of'lu seçilmez
+  ---
+  duration_ms: 7.741642
+  type: 'test'
+  ...
+# Subtest: legacy /api/sorular yeni dual-write satırı okur (json içinde a/x var)
+ok 323 - legacy /api/sorular yeni dual-write satırı okur (json içinde a/x var)
+  ---
+  duration_ms: 2.075126
+  type: 'test'
+  ...
+# Subtest: üretici: üretilmiş HEAD tabanı reddedilir (çift uygulama yok)
+ok 324 - üretici: üretilmiş HEAD tabanı reddedilir (çift uygulama yok)
+  ---
+  duration_ms: 159.319603
+  type: 'test'
+  ...
+# Subtest: üretici: özgün taban (870e057) varsa çıktı main ile aynı kalır
+ok 325 - üretici: özgün taban (870e057) varsa çıktı main ile aynı kalır
+  ---
+  duration_ms: 303.042259
+  type: 'test'
+  ...
+# Subtest: 1) korunan klasörler: tüm biçimler (kodlu, çift eğik çizgi, nokta-nokta, büyük harf, ters eğik çizgi, çift kodlama) korunur
+ok 326 - 1) korunan klasörler: tüm biçimler (kodlu, çift eğik çizgi, nokta-nokta, büyük harf, ters eğik çizgi, çift kodlama) korunur
+  ---
+  duration_ms: 2.467324
+  type: 'test'
+  ...
+# Subtest: 2) herkese açık yollar ve API'ler korunmaz
+ok 327 - 2) herkese açık yollar ve API'ler korunmaz
+  ---
+  duration_ms: 0.287552
+  type: 'test'
+  ...
+# Subtest: 3) kapatma yanıtı: 404 + no-store + nosniff, kaynak içermez
+ok 328 - 3) kapatma yanıtı: 404 + no-store + nosniff, kaynak içermez
+  ---
+  duration_ms: 18.100245
+  type: 'test'
+  ...
+# Subtest: 4) rota dosyaları: her korunan klasör için functions/<k>/[[yol]].js var, her yönteme 404 + no-store döner
+ok 329 - 4) rota dosyaları: her korunan klasör için functions/<k>/[[yol]].js var, her yönteme 404 + no-store döner
+  ---
+  duration_ms: 8.404575
+  type: 'test'
+  ...
+# Subtest: 5) _middleware: korunan yolu keser, diğerini next()'e geçirir
+ok 330 - 5) _middleware: korunan yolu keser, diğerini next()'e geçirir
+  ---
+  duration_ms: 2.365342
+  type: 'test'
+  ...
+# Subtest: 6) yapısal: depodaki her üst düzey öğe 'korunan' ya da 'bilerek herkese açık' olarak sınıflandırılmış (yeni klasör sessizce yayına girmesin)
+ok 331 - 6) yapısal: depodaki her üst düzey öğe 'korunan' ya da 'bilerek herkese açık' olarak sınıflandırılmış (yeni klasör sessizce yayına girmesin)
+  ---
+  duration_ms: 1.384173
+  type: 'test'
+  ...
+# Subtest: 7) _routes.json: tüm istekler Function'a gider; dışlananlar YALNIZ tam dosya yolu (joker yok), hepsi izlenen gerçek dosya; ≤100 kural
+ok 332 - 7) _routes.json: tüm istekler Function'a gider; dışlananlar YALNIZ tam dosya yolu (joker yok), hepsi izlenen gerçek dosya; ≤100 kural
+  ---
+  duration_ms: 0.988577
+  type: 'test'
+  ...
+# Subtest: 8) B4 uyumu: functions/sorular varsa (B4 kapatma rotası) /sorular/ dışlanamaz — yoksa kapatma sessizce çalışmaz
+ok 333 - 8) B4 uyumu: functions/sorular varsa (B4 kapatma rotası) /sorular/ dışlanamaz — yoksa kapatma sessizce çalışmaz
+  ---
+  duration_ms: 0.137754
+  type: 'test'
+  ...
+# Subtest: 9) hassas dosya taraması: izlenen dosyalarda sır/özel anahtar/.env/sqlite/yedek yok; koruma modülü sır içermez
+ok 334 - 9) hassas dosya taraması: izlenen dosyalarda sır/özel anahtar/.env/sqlite/yedek yok; koruma modülü sır içermez
+  ---
+  duration_ms: 139.183459
+  type: 'test'
+  ...
+1..334
+# tests 334
+# suites 0
+# pass 333
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 1
+# duration_ms 67015.479472

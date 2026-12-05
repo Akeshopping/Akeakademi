@@ -165,7 +165,7 @@ class _DenemeSekmesiState extends State<DenemeSekmesi> {
                       child: Text(
                         hesap.paketli
                             ? 'Paketin aktif: deneme sayısı sınırsız.'
-                            : (hesap.kalanDeneme == null ? 'Ücretsiz hesap: bu ay deneme hakkı sunucudan okunamadı.' : (hakYok ? 'Bu ayki ücretsiz deneme hakkın bitti. Ay değişince hakkın yenilenir; Paketle sınırsız deneme çözebilirsin.' : 'Ücretsiz hesap: bu ay ${hesap.kalanDeneme} deneme hakkın var.')),
+                            : (hesap.kalanDeneme == null ? 'Ücretsiz hesap: bu ay deneme hakkı sunucudan okunamadı.' : (hakYok ? 'Bu ayki ücretsiz deneme hakkın bitti. Ay değişince hakkın yenilenir; Paketle sınırsız deneme çözebilirsin.' : 'Ücretsiz hesap: bu ay ${hesap.kalanDeneme} deneme hakkın var. Deneme başlarken hak düşer; yarım bırakırsan geri verilmez.')),
                         style: TextStyle(color: hakYok ? t.uyari : t.murekkep, height: 1.35),
                       ),
                     ),

@@ -230,11 +230,11 @@ test("kapsam: soru-api yalnız functions/api/soru/[[yol]].js tarafından içe ak
   const tara = d => readdirSync(d, { withFileTypes: true }).flatMap(x => x.isDirectory() ? tara(join(d, x.name)) : [join(d, x.name)]);
   for (const f of tara("functions")) { const var_ = /soru-api|soru-kanonik/.test(oku(f, "utf8")); assert.equal(var_, f.endsWith(join("soru", "[[yol]].js")), f); }
   for (const f of ["sw.js", "functions/api/sorular.js"]) assert.ok(!/api\/soru\/|soru-api/.test(oku(f, "utf8")), f + " yeni API'ye bağlanmış");
-  /* index.html (web) YALNIZ web cevap kuyruğu için /api/soru/web-cevap'a bağlanır (Premium rota/analiz tutarlılığı; docs/yayin-oncesi-site-mobil.md). Soru seçimi, oturum, cevap, bitir,
+  /* index.html (web) YALNIZ web çalışma kaydı ve cevap kuyruğu için /api/soru/web-calisma ve /api/soru/web-cevap uçlarına bağlanır (Premium rota/analiz tutarlılığı; docs/yayin-oncesi-site-mobil.md). Soru seçimi, oturum, cevap, bitir,
      ilerleme, rota vb. başka hiçbir yeni uca bağlanmaz ve lib/soru-api.js içe aktarılmaz. */
   const html = oku("index.html", "utf8");
   assert.ok(!/soru-api/.test(html), "index.html lib/soru-api'yi içe aktarmaz");
-  assert.deepEqual([...new Set(html.match(/api\/soru\/[A-Za-z0-9_-]*/g) || [])], ["api/soru/web-cevap"], "index.html yalnız web-cevap ucuna bağlı");
+  assert.deepEqual([...new Set(html.match(/api\/soru\/[A-Za-z0-9_-]*/g) || [])], ["api/soru/web-calisma", "api/soru/web-cevap"], "index.html yalnız web-calisma ve web-cevap uçlarına bağlı");
 });
 
 test("doküman: güncel göç toplamı 1.216 ve yönetim write-path cutover blocker notu mevcut; kota yardımcısı 'yalnız okur' diye anlatılmıyor", async () => {

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -11,7 +13,7 @@ import 'soru_bildir.dart';
 import 'ortak.dart';
 import 'tema.dart';
 
-enum _Evre { yukleniyor, hata, bos, soru }
+enum _Evre { yukleniyor, hata, bos, soru, onay }
 
 const _harfler = ['A', 'B', 'C', 'D', 'E'];
 
@@ -30,6 +32,8 @@ class SoruEkrani extends StatefulWidget {
   final VoidCallback? donusBildir;
   /// Net Kurtarma adımı: yalnız çözülmemiş farklı sorular (sunucu seçer); sonuçta "Yeni 10 soru" yerine adım özeti gösterilir.
   final bool yeni;
+  /// Üretimde HEP açık. Yalnız eski testlerin (hak bildirimi olmadan açılan akışlar) kapatması için: yeni bildirim testi açık bırakır.
+  static bool hakBildirimiAcik = true;
   const SoruEkrani({super.key, required this.model, this.ders, this.konu, this.adet = 10, this.zorluk, this.ara, this.donusEtiketi, this.donusBildir, this.yeni = false});
   @override
   State<SoruEkrani> createState() => _SoruEkraniState();
@@ -37,6 +41,7 @@ class SoruEkrani extends StatefulWidget {
 
 class _SoruEkraniState extends State<SoruEkrani> {
   _Evre _evre = _Evre.yukleniyor;
+  HesapDurumu? _hak; // ücretsiz hesapta başlamadan gösterilen hak ayırma bildirimi için
   Object? _hata;
   OturumYaniti? _oturum;
   int _sira = 0;
@@ -59,7 +64,30 @@ class _SoruEkraniState extends State<SoruEkrani> {
   @override
   void initState() {
     super.initState();
-    _baslat();
+    _hazirla();
+  }
+
+  /// Ücretsiz hesapta test hakkı, oturum AÇILIRKEN soru sayısı kadar ayrılır (sunucu kuralı; web ile aynı): çözülmeyen sorular geri verilmez.
+  /// Bu kasıtlı rezervasyon öğrenciye BAŞLAMADAN açıkça gösterilir; hak ancak "Başla" ile düşer. Paketli hesapta ya da hak bilgisi alınamazsa
+  /// bildirim gösterilmez (yetki ve hakkı yine sunucu uygular; hak bitmişse mevcut "Ücretsiz hakkın bitti" ekranı çıkar).
+  Future<void> _hazirla() async {
+    if (SoruEkrani.hakBildirimiAcik) {
+      HesapDurumu? d;
+      try {
+        d = await _api.hesapDurumu(beklenenHesap: widget.model.kullanici?.id);
+      } catch (_) {
+        d = widget.model.hesapDurumu;
+      }
+      if (!mounted) return;
+      if (d != null && d.ucretsizVar && !d.paketli && (d.kalanSoru ?? 0) >= 1) {
+        setState(() {
+          _hak = d;
+          _evre = _Evre.onay;
+        });
+        return;
+      }
+    }
+    unawaited(_baslat());
   }
 
   @override
@@ -178,8 +206,28 @@ class _SoruEkraniState extends State<SoruEkrani> {
     );
   }
 
+  Widget _hakBildirimi() {
+    final kalan = _hak?.kalanSoru ?? 0;
+    final n = widget.adet < kalan ? widget.adet : kalan;
+    return KeyedSubtree(
+      key: const ValueKey('hak-bildirimi'),
+      child: DurumKutusu(
+        simge: Icons.timer_outlined,
+        baslik: 'Bu test günlük hakkından düşer',
+        aciklama: 'Bu test $n soru hakkı ayırır${widget.adet > n ? ' (istediğin ${widget.adet} soruydu, kalan hakkına göre kısaltılır)' : ''}. Bugün kalan hakkın: $kalan. '
+            'Hak, test açılırken düşer; çözmeden bıraktığın sorular geri verilmez.',
+        dugme: 'Başla · $n soru hakkı',
+        basinca: () => unawaited(_baslat()),
+        ikinciDugme: 'Vazgeç',
+        ikinciBasinca: () => Navigator.of(context).pop(),
+      ),
+    );
+  }
+
   Widget _govde() {
     switch (_evre) {
+      case _Evre.onay:
+        return _hakBildirimi();
       case _Evre.yukleniyor:
         return const Yukleniyor(metin: 'Sorular hazırlanıyor…');
       case _Evre.bos:

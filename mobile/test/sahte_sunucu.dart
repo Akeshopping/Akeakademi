@@ -1,12 +1,17 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:ake_akademi/ui/soru.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 /// Gerçek sunucu sözleşmesini (docs/soru-bankasi-api.md, functions/api/hesap) taklit eden bellek içi sunucu.
 /// Çerez KULLANMAZ: kimlik yalnızca "Authorization: Bearer" ile gelir; yoksa 401.
 class SahteSunucu {
+  /// Eski testler hak bildirimi OLMADAN açılan akışları sınar: burada kapatılır. Bildirimin kendi testi (hak_bildirimi_test.dart) açık bırakır.
+  SahteSunucu() {
+    SoruEkrani.hakBildirimiAcik = false;
+  }
   static const anahtar = 'a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4';
   final List<http.Request> istekler = [];
   /// Hesaba göre sunucu tarafı ilerleme (stats.topic): hesap -> "ders|konu" -> [doğru, yanlış, boş]

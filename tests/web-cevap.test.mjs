@@ -21,6 +21,8 @@ const idler = (konu, n) => DB.db.prepare("SELECT id FROM soru WHERE t = ? ORDER 
 const kullanici = async (e, plan) => { const g = await giris(e); if (plan === "premium") premiumYap(g.kid); return g; };
 const cevap = (soru, secim) => ({ soru, secim, ts: Date.now() });
 const gonder = (c, calisma, cevaplar, ek = {}) => api("web-cevap", { cookie: c.cookie, govde: { calisma, cevaplar, ...ek } });
+/* web testi başlarken sunucu hakkı + izinli listeyi ayırır (POST /api/soru/web-calisma); web-cevap yalnız bu kayda yazar */
+const kayit = (c, calisma, sorular, ek = {}) => api("web-calisma", { cookie: c.cookie, govde: { calisma, sorular, ...ek } });
 const analiz = async c => { const r = await soruMod.onRequest({ request: new Request(KOK + "/api/soru/analiz?tz=180", { headers: { origin: KOK, cookie: c.cookie } }), env: T.env, params: { yol: ["analiz"] } }); return r.json(); };
 const sayi = (sql, ...a) => DB.db.prepare(sql).get(...a).n;
 
@@ -29,9 +31,10 @@ test("1) web cevabı Premium analizine girer: sunucu soru kimliğini ve doğrulu
   const liste = idler("Sayılar", 20);
   /* ilk 12'si yanlış şık, kalanı doğru; istemci doğruluk iddiası GÖNDERMEZ (yalnız seçilen şık) */
   const cev = liste.map((id, i) => cevap(id, i < 12 ? (dogruSik(id) + 1) % 5 : dogruSik(id)));
+  assert.equal((await kayit(c, "calisma-wc1-0123456789", liste)).s, 200, "önce sunucu çalışma kaydı (Premium: hak düşmez)");
   const r = await gonder(c, "calisma-wc1-0123456789", cev);
   assert.equal(r.s, 200, JSON.stringify(r.j));
-  assert.deepEqual([r.j.kaydedilen, r.j.tekrar, r.j.atlanan], [20, 0, 0]);
+  assert.deepEqual([r.j.kaydedilen, r.j.tekrar, r.j.izinsiz], [20, 0, 0]);
   const a = await analiz(c);
   assert.equal(a.cevap, 20, "web cevapları analizde");
   assert.equal(a.farkliSoru, 20);
@@ -42,7 +45,7 @@ test("1) web cevabı Premium analizine girer: sunucu soru kimliğini ve doğrulu
 test("2) tekrar gönderim çift saymaz (aynı olaylar, aynı soru farklı şık); kota hiç değişmez", async () => {
   const c = await kullanici("wc2@ornek.com");
   const liste = idler("Fonksiyonlar", 5);
-  const once = await hesapKota(c.cookie, "soru", 5);          // web testi başlarken hakkı bu uçla ayırır
+  const once = await kayit(c, "calisma-wc2-0123456789", liste);          // web testi başlarken hakkı + izinli listeyi bu uçla ayırır
   assert.equal(once.j.verildi, 5);
   const kalan0 = (await (await hesapMod.onRequest({ request: new Request(KOK + "/api/hesap/kota", { headers: { cookie: c.cookie } }), env: T.env, params: { yol: ["kota"] } })).json()).kalanSoru;
   const cev = liste.map(id => cevap(id, dogruSik(id)));
@@ -54,7 +57,7 @@ test("2) tekrar gönderim çift saymaz (aynı olaylar, aynı soru farklı şık)
   assert.equal(sayi("SELECT COUNT(*) n FROM soru_oturum_soru WHERE oturum IN (SELECT id FROM soru_oturum WHERE kid = ?)", c.kid), 5);
   assert.equal(sayi("SELECT COUNT(*) n FROM soru_oturum_soru WHERE oturum IN (SELECT id FROM soru_oturum WHERE kid = ?) AND dogru = 1", c.kid), 5, "ilk cevap kalır");
   const kalan1 = (await (await hesapMod.onRequest({ request: new Request(KOK + "/api/hesap/kota", { headers: { cookie: c.cookie } }), env: T.env, params: { yol: ["kota"] } })).json()).kalanSoru;
-  assert.equal(kalan1, kalan0, "web-cevap kotadan düşmez: hak yalnız /api/hesap/kota ile bir kez ayrılır");
+  assert.equal(kalan1, kalan0, "web-cevap kotadan düşmez: hak yalnız web-calisma ile bir kez ayrılır");
 });
 
 test("3) web cevabı hesabın ilerleme belgesine ikinci kez işlenmez (web kendi stats'ını zaten yazdı)", async () => {
@@ -62,6 +65,7 @@ test("3) web cevabı hesabın ilerleme belgesine ikinci kez işlenmez (web kendi
   const stats = JSON.stringify({ topic: { "mat|Sayılar": [3, 0, 0] }, _u: 5 });
   DB.db.prepare("INSERT INTO veri (kid, alan, json, u) VALUES (?, 'stats', ?, 5)").run(c.kid, stats);
   const cev = idler("Sayılar", 3).map(id => cevap(id, dogruSik(id)));
+  assert.equal((await kayit(c, "calisma-wc3-0123456789", cev.map(x => x.soru))).s, 200);
   assert.equal((await gonder(c, "calisma-wc3-0123456789", cev)).j.kaydedilen, 3);
   const r = await api("ilerleme", { cookie: c.cookie, govde: { tz: 180 } });
   assert.equal(r.s, 200);
@@ -76,8 +80,9 @@ test("4) geçersiz girdi: bilinmeyen alan, kötü şık, uzun liste, banka dış
   assert.equal((await gonder(c, "kısa", [cevap(id, 1)])).s, 400, "çalışma kimliği");
   assert.equal((await gonder(c, "calisma-wc4-0123456789", Array.from({ length: 51 }, () => cevap(id, 1)))).s, 400, "en çok 50");
   assert.equal((await gonder(c, "calisma-wc4-0123456789", [cevap(id, 1)], { fazla: 1 })).s, 400);
+  assert.equal((await kayit(c, "calisma-wc4-0123456789", ["uret-123-yok", id])).s, 200, "bankada olmayan (istemcide üretilen) kimlik izinli listeye girmez");
   const g = await gonder(c, "calisma-wc4-0123456789", [cevap("uret-123-yok", 2), cevap(id, dogruSik(id))]);
-  assert.deepEqual([g.s, g.j.kaydedilen, g.j.atlanan], [200, 1, 1], "bankada olmayan (istemcide üretilen) soru atlanır, hata değil");
+  assert.deepEqual([g.s, g.j.kaydedilen, g.j.izinsiz], [200, 1, 1], "izinli listede olmayan soru kaydedilmez ve AÇIKÇA bildirilir (hata değil)");
   assert.equal((await api("web-cevap", { govde: { calisma: "calisma-wc4-0123456789", cevaplar: [cevap(id, 1)] } })).s, 401);
   assert.equal(sayi("SELECT COUNT(*) n FROM soru_oturum WHERE kid = ?", d.kid), 0, "başka hesaba satır yazılmaz");
   assert.equal((await analiz(d)).cevap, 0);
@@ -86,6 +91,8 @@ test("4) geçersiz girdi: bilinmeyen alan, kötü şık, uzun liste, banka dış
 test("5) aynı çalışma kimliği iki hesapta ayrı kalır; hesap silince web cevapları da silinir", async () => {
   const c = await kullanici("wc5@ornek.com"), d = await kullanici("wc5b@ornek.com");
   const [id] = idler("Sayılar", 1);
+  assert.equal((await kayit(c, "calisma-ortak-0123456789", [id])).s, 200);
+  assert.equal((await kayit(d, "calisma-ortak-0123456789", [id])).s, 200);
   assert.equal((await gonder(c, "calisma-ortak-0123456789", [cevap(id, 0)])).j.kaydedilen, 1);
   assert.equal((await gonder(d, "calisma-ortak-0123456789", [cevap(id, 0)])).j.kaydedilen, 1, "başka hesap aynı kimlikle çakışmaz");
   const sil = await hesapMod.onRequest({ request: new Request(KOK + "/api/hesap/sil", { method: "POST", headers: { cookie: c.cookie, origin: KOK, "content-type": "application/json", "cf-connecting-ip": "10.9.9.9" }, body: "{}" }), env: T.env, params: { yol: ["sil"] } });
@@ -106,7 +113,9 @@ test("6) bayrak kapalıyken web-cevap 404 ve D1'e hiç dokunmaz", async () => {
 
 test("7) eşzamanlı aynı gönderim ve iki ayrı parti: satır sayısı soru sayısını aşmaz, hiçbir cevap kaybolmaz", async () => {
   const c = await kullanici("wc7@ornek.com");
-  const liste = idler("Sayılar", 12), a = liste.slice(0, 8).map(id => cevap(id, dogruSik(id))), b = liste.slice(4).map(id => cevap(id, dogruSik(id)));
+  const liste = idler("Sayılar", 12);
+  assert.equal((await kayit(c, "calisma-wc7-0123456789", liste)).s, 200);
+  const a = liste.slice(0, 8).map(id => cevap(id, dogruSik(id))), b = liste.slice(4).map(id => cevap(id, dogruSik(id)));
   const [r1, r2, r3] = await Promise.all([gonder(c, "calisma-wc7-0123456789", a), gonder(c, "calisma-wc7-0123456789", a), gonder(c, "calisma-wc7-0123456789", b)]);
   assert.deepEqual([r1.s, r2.s, r3.s], [200, 200, 200]);
   assert.equal(sayi("SELECT COUNT(*) n FROM soru_oturum_soru WHERE oturum IN (SELECT id FROM soru_oturum WHERE kid = ?)", c.kid), 12);
@@ -118,9 +127,12 @@ test("8) KARAKTERİZASYON: yarım bırakılan testin hakkı geri verilmez (kası
   const c = await kullanici("wc8@ornek.com");
   const durum = async () => (await (await hesapMod.onRequest({ request: new Request(KOK + "/api/hesap/kota", { headers: { cookie: c.cookie } }), env: T.env, params: { yol: ["kota"] } })).json()).kalanSoru;
   assert.equal(await durum(), 20);
-  assert.equal((await hesapKota(c.cookie, "soru", 10)).j.verildi, 10);                       // web testi başlarken 10 soruluk hak ayırır
-  assert.equal((await gonder(c, "calisma-wc8-0123456789", [cevap(idler("Sayılar", 1)[0], 0)])).j.kaydedilen, 1);   // yalnız 1 soru çözülür ve bırakılır
+  const on = idler("Sayılar", 10);
+  assert.equal((await kayit(c, "calisma-wc8-0123456789", on)).j.verildi, 10);                // web testi başlarken 10 soruluk hak ayırır
+  assert.equal((await gonder(c, "calisma-wc8-0123456789", [cevap(on[0], 0)])).j.kaydedilen, 1);   // yalnız 1 soru çözülür ve bırakılır
   assert.equal(await durum(), 10, "çözülmeyen 9 hak geri verilmez; web-cevap kotaya dokunmaz");
-  assert.equal((await hesapKota(c.cookie, "soru", 10)).j.verildi, 10);                       // aynı testi yeniden başlatmak yeniden 10 ayırır
+  assert.equal((await kayit(c, "calisma-wc8-0123456789", on)).j.verildi, 10);               // "Kaydet ve çık" + "Devam et": aynı çalışma, hak yeniden düşmez
+  assert.equal(await durum(), 10, "devam ederken ikinci hak düşmez");
+  assert.equal((await kayit(c, "calisma-wc8-yeni-0123456789", on)).j.verildi, 10);           // yepyeni test başlatmak yeniden 10 ayırır
   assert.equal(await durum(), 0, "bu davranış öğrenciye başlamadan gösterilir (web: kotaBildirimIste); sunucu kuralı değişmedi");
 });

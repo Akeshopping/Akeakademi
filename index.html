@@ -7928,7 +7928,7 @@ function topicsOf(s) {
 }
 
 /* ---------- istatistik ---------- */
-function record(q, res, chosen) { // res: 1 doğru, 0 yanlış, -1 boş
+function record(q, res, chosen, ctx) { // res: 1 doğru, 0 yanlış, -1 boş
   const day = S.daily[dayKey()] || (S.daily[dayKey()] = { q: 0, c: 0 });
   const key = q.s + "|" + q.t, t = S.topic[key] || (S.topic[key] = [0, 0, 0]);
   if (res !== -1) { day.q++; if (res === 1) day.c++; day.tp = day.tp || {}; day.tp[key] = (day.tp[key] || 0) + 1; }
@@ -7939,27 +7939,56 @@ function record(q, res, chosen) { // res: 1 doğru, 0 yanlış, -1 boş
   if (res !== 1) addMistake(q, chosen);
   else if (S.mistakes[q.id] && !S.mistakes[q.id].learned) { if (tekrarDogru(S.mistakes[q.id])) touch("mistakes"); }
   olayEkle(statsOlay(q, res));
-  if (res !== -1) wqEkle(q, chosen);   /* sunucu soru kaydı: Premium rota/analiz ve mobil tutarlı */
+  if (res !== -1) wqEkle(q, chosen, ctx);   /* sunucu soru kaydı: yalnız kayıtlı çalışma bağlamında (ctx) */
   touch("stats");
 }
-/* ---------- Web cevap kuyruğu ----------
-   Webde çözülen soru yalnız kendi stats olayına yazılıyordu; Premium rota/analiz ve mobil ise sunucunun soru kayıtlarını okur. Bu yüzden her web cevabı
-   (soru kimliği + seçilen ORİJİNAL şık) ayrıca POST /api/soru/web-cevap ile sunucuya iletilir: doğruluğu SUNUCU kendi bankasından hesaplar,
-   tekrar gönderim çift saymaz, kotaya ve stats'a dokunmaz. Kuyruk stats olay listesinden (S.pend) ayrıdır; çevrimdışıyken yerelde bekler.
-   Her kayıt hesaba bağlıdır (h): başka hesabın oturumunda GÖNDERİLMEZ, hesap silinince silinir. Başarısız gönderimde cevap korunur; 404 (özellik kapalı)
-   ve 400/409 (geçersiz) yanıtlarında kuyruk boşalır (sonsuz yeniden deneme yok). Üretilmiş (gen) sorular gönderilmez. */
-const WQ_ANAHTAR = "ake.wq", WQ_MAKS = 500, WQ_PARTI = 50;
+/* ---------- Web çalışma kaydı + cevap kuyruğu ----------
+   Webde çözülen soru yalnız kendi stats olayına yazılıyordu; Premium rota/analiz ve mobil ise sunucunun soru kayıtlarını okur. Bu yüzden:
+   (1) Test BAŞLARKEN sunucu hesaba bağlı bir "çalışma kaydı" açar (POST /api/soru/web-calisma): ücretsizde hak AYNI işlemde ayrılır (eski /api/hesap/kota yerine),
+       izinli soru listesi sunucuda tutulur. Premium'da hak düşmez; kayıt ilk cevap gönderilirken tembel açılır (çevrimdışı başlayan test kaybolmaz).
+   (2) Her web cevabı (soru kimliği + seçilen ORİJİNAL şık) POST /api/soru/web-cevap ile bu kayda gider. Sunucu yalnız kayıtlı çalışmanın izinli ve henüz cevaplanmamış
+       sorularını, ayrılan sayı kadar kabul eder; doğruluğu kendi bankasından hesaplar; tekrar gönderim çift saymaz; kotaya ve stats'a dokunmaz.
+   Kuyruk stats olay listesinden (S.pend) ayrıdır; çevrimdışıyken yerelde bekler. Her kayıt hesaba bağlıdır (h): başka hesabın oturumunda GÖNDERİLMEZ, hesap silinince silinir.
+   SESSİZ VERİ KAYBI YOK: sunucunun kabul etmediği cevaplar (kayıt yok, izin dışı soru, süre dolmuş, geçersiz) silinmez; "ake.wq.eski" arşivine taşınır ve öğrenciye bildirilir
+   (ilerleme istatistiği etkilenmez; yalnız Premium analize işlenmez). Üretilmiş (gen) sorular ve canlı deneme içe aktarımı sunucuya gönderilmez (kasıtlı). */
+const WQ_ANAHTAR = "ake.wq", WQ_ESKI = "ake.wq.eski", WC_ANAHTAR = "ake.wcal", WQ_MAKS = 500, WQ_PARTI = 50, WC_MAKS = 40;
 let wqUcusta = false, wqT = null, wqKapali = false;
-function wqOku() { try { const a = JSON.parse(LS.get(WQ_ANAHTAR) || "[]"); return Array.isArray(a) ? a.filter(x => x && typeof x === "object") : []; } catch (e) { return []; } }
-function wqYaz(a) { try { if (a.length) LS.set(WQ_ANAHTAR, JSON.stringify(a)); else LS.del(WQ_ANAHTAR); } catch (e) { } }
-function wqEkle(q, chosen) {
-  const h = hesapKimlik(); if (!h || wqKapali || HESAP.yok) return;
+const wqOkuA = k => { try { const a = JSON.parse(LS.get(k) || "[]"); return Array.isArray(a) ? a.filter(x => x && typeof x === "object") : []; } catch (e) { return []; } };
+const wqYazA = (k, a) => { try { if (a.length) LS.set(k, JSON.stringify(a)); else LS.del(k); } catch (e) { } };
+const wqOku = () => wqOkuA(WQ_ANAHTAR), wqYaz = a => wqYazA(WQ_ANAHTAR, a);
+const wcOku = () => wqOkuA(WC_ANAHTAR), wcYaz = a => wqYazA(WC_ANAHTAR, a);
+const wcBul = (h, c) => wcOku().find(x => x.h === h && x.c === c) || null;
+function wcEkle(h, c, m, ids, ok, b) {   /* çalışma kaydı: ok=true sunucuda açıldı; ok=false tembel açılacak (ids saklanır) */
+  const a = wcOku().filter(x => !(x.h === h && x.c === c)); a.push(ok ? { h, c, m, ok: true } : { h, c, m, ok: false, ids: ids.slice(0, 500), b: b || Date.now() }); wcYaz(a.slice(-WC_MAKS));
+}
+function wqBildir(n, neden) { try { toast(`${neden === "eski-surum" ? "Güncelleme öncesi " : "Bazı "}${n} cevap Premium analizine işlenemedi. İlerleme istatistiğin etkilenmedi.`); } catch (e) { } }
+function wqArsivle(girdiler, neden, ertele) {   /* sunucunun kabul etmediği cevaplar: silinmez, arşive taşınır ve bildirilir */
+  if (!girdiler.length) return;
+  wqYazA(WQ_ESKI, wqOkuA(WQ_ESKI).concat(girdiler.map(x => Object.assign({}, x, { n: neden }))).slice(-WQ_MAKS));
+  if (ertele) setTimeout(() => wqBildir(girdiler.length, neden), 3000); else wqBildir(girdiler.length, neden);   /* ertele: sayfa açılışında arayüz hazır olunca göster */
+}
+function wqGocEt() {   /* eski sürüm kuyruğu (çalışma kaydı olmayan cevaplar) güvenle gönderilemez: arşive alınır, kullanıcıya bildirilir */
+  const a = wqOku(), eski = a.filter(x => x.v !== 2);
+  if (!eski.length) return;
+  wqYaz(a.filter(x => x.v === 2)); wqArsivle(eski, "eski-surum", true);
+}
+const wqUyarildi = {};
+function wqEkle(q, chosen, ctx) {
+  const h = hesapKimlik(); if (!h || !ctx || wqKapali || HESAP.yok) return;
   if (!q || q.gen || typeof q.id !== "string" || !q.id || !Number.isInteger(chosen) || chosen < 0 || chosen > 4) return;
-  const a = wqOku(); a.push({ h, c: (RUN && RUN.id) || ("gunluk-" + dayKey()), s: q.id, o: chosen, t: Date.now() });
-  wqYaz(a.slice(-WQ_MAKS)); wqPlanla();
+  const g = { v: 2, h, c: ctx, s: q.id, o: chosen, t: Date.now() };
+  if (!wcBul(h, ctx)) { if (!wqUyarildi[ctx]) { wqUyarildi[ctx] = 1; wqArsivle([g], "kayitsiz"); } else wqYazA(WQ_ESKI, wqOkuA(WQ_ESKI).concat([Object.assign({}, g, { n: "kayitsiz" })]).slice(-WQ_MAKS)); return; }   /* kaydı olmayan çalışma (ör. güncelleme öncesi başlayan test) */
+  wqYaz(wqOku().concat([g]).slice(-WQ_MAKS)); wqPlanla();
 }
 function wqPlanla(ms) { clearTimeout(wqT); wqT = setTimeout(() => { wqGonder().catch(() => { }); }, ms == null ? 1200 : ms); }
-function wqTemizle(h) { if (h) wqYaz(wqOku().filter(x => x.h !== h)); }
+function wqTemizle(h) { if (h) { wqYaz(wqOku().filter(x => x.h !== h)); wqYazA(WQ_ESKI, wqOkuA(WQ_ESKI).filter(x => x.h !== h)); wcYaz(wcOku().filter(x => x.h !== h)); } }
+const wcAyar = { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" } };
+async function wcKayitAc(e) {   /* tembel kayıt (Premium / hak ayrılmadan başlayan test). Dönüş: ok | ag | bekle | red | kapali */
+  let r; try { r = await fetch("/api/soru/web-calisma", Object.assign({ body: JSON.stringify({ calisma: e.c, mod: e.m, sorular: e.ids, basla: e.b }) }, wcAyar)); } catch (x) { return "ag"; }
+  if (r.status === 404) { let j = null; try { j = await r.json(); } catch (x) { } return j && j.error === "yok" ? "kapali" : "red"; }
+  if (r.ok) { wcYaz(wcOku().map(x => x.h === e.h && x.c === e.c ? { h: x.h, c: x.c, m: x.m, ok: true } : x)); return "ok"; }
+  return r.status === 400 || r.status === 402 || r.status === 403 || r.status === 409 ? "red" : "bekle";   /* 401, 429, 5xx: sonra yeniden */
+}
 async function wqGonder() {
   if (wqUcusta || wqKapali) return; const h = hesapKimlik();
   if (!h || HESAP.yok || HESAP.hata || (typeof navigator !== "undefined" && navigator.onLine === false)) return;
@@ -7968,17 +7997,31 @@ async function wqGonder() {
     for (let tur = 0; tur < 40; tur++) {
       if (hesapKimlik() !== h) break;   /* hesap değişti: bu hesabın cevapları ancak kendi oturumunda gider */
       const benim = wqOku().filter(x => x.h === h); if (!benim.length) break;
-      const c = benim[0].c, parti = benim.filter(x => x.c === c).slice(0, WQ_PARTI), anahtar = x => x.h + "|" + x.c + "|" + x.s;
-      let r; try { r = await fetch("/api/soru/web-cevap", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ calisma: c, cevaplar: parti.map(x => ({ soru: x.s, secim: x.o, ts: x.t })) }) }); } catch (e) { break; }
-      if (r.status === 404) { wqKapali = true; wqTemizle(h); break; }   /* özellik bu ortamda kapalı */
-      if (r.status === 400 || r.status === 409) { const at = new Set(parti.map(anahtar)); wqYaz(wqOku().filter(x => !at.has(anahtar(x)))); continue; }   /* geçersiz parti: tekrar denemeye değmez */
+      const c = benim[0].c, hepsi = benim.filter(x => x.c === c), parti = hepsi.slice(0, WQ_PARTI), anahtar = x => x.h + "|" + x.c + "|" + x.s;
+      const cikar = k => { const at = new Set(k.map(anahtar)); wqYaz(wqOku().filter(x => !at.has(anahtar(x)))); };
+      let e = wcBul(h, c);
+      if (!e) { cikar(hepsi); wqArsivle(hepsi, "kayitsiz"); continue; }
+      if (!e.ok) {
+        const d = await wcKayitAc(e);
+        if (d === "kapali") { wqKapali = true; wqTemizle(h); break; }
+        if (d === "red") { cikar(hepsi); wqArsivle(hepsi, "kayit-reddedildi"); continue; }
+        if (d !== "ok") break;
+      }
+      let r; try { r = await fetch("/api/soru/web-cevap", Object.assign({ body: JSON.stringify({ calisma: c, cevaplar: parti.map(x => ({ soru: x.s, secim: x.o, ts: x.t })) }) }, wcAyar)); } catch (x) { break; }
+      let j = null; try { j = await r.json(); } catch (x) { }
+      if (r.status === 404 && j && j.error === "yok") { wqKapali = true; wqTemizle(h); break; }   /* özellik bu ortamda kapalı */
+      if (r.status === 404) { cikar(hepsi); wqArsivle(hepsi, "kayit-yok"); continue; }          /* sunucu bu çalışmayı tanımıyor */
+      if (r.status === 410) { cikar(hepsi); wqArsivle(hepsi, "sure-doldu"); continue; }         /* cevap süresi doldu */
+      if (r.status === 400 || r.status === 409) { cikar(parti); wqArsivle(parti, "gecersiz"); continue; }   /* geçersiz parti: tekrar denemeye değmez ama SİLİNMEZ */
       if (!r.ok) break;   /* 401 (giriş yok), 403, 429, 5xx: cevaplar kuyrukta kalır */
-      const gitti = new Set(parti.map(anahtar)); wqYaz(wqOku().filter(x => !gitti.has(anahtar(x))));
+      cikar(parti);
+      const izinsiz = new Set((j && j.izinsizSoru) || []); if (izinsiz.size) wqArsivle(parti.filter(x => izinsiz.has(x.s)), "izinsiz");
     }
   } finally { wqUcusta = false; }
 }
 window.addEventListener("online", () => wqPlanla(300));
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") wqPlanla(300); });
+try { wqGocEt(); } catch (e) { }   /* açılışta, ilk gönderimden ÖNCE: çalışma kaydı olmayan eski kuyruk gönderilmeye çalışılmaz */
 function snap(q) { const o = { id: q.id, s: q.s, t: q.t, d: q.d, q: q.q, o: q.o, a: q.a, x: q.x }; if (q.p) o.p = q.p; if (q.fig) o.fig = q.fig; if (q.gen) o.gen = q.gen; if (q.fix) o.fix = 1; if (q.src) o.src = q.src; return o; }
 function addMistake(q, chosen) {
   const m = S.mistakes[q.id];
@@ -8827,7 +8870,7 @@ function kotaGirisModal() {
   openModal("Devam etmek için ücretsiz giriş yap", `<p>Ücretsiz hakların hesabına bağlıdır; böylece hakların her cihazda aynı kalır ve ilerlemen kaybolmaz. Giriş ücretsiz, e-posta ya da Google ile bir dakikada olur.</p><div class="row"><a class="btn pri" href="#hesap" data-a="modalClose">Giriş yap</a></div>`, [{ l: "Vazgeç", a: "modalClose" }]);
 }
 /* hak ayır: tur "soru" (adet kadar) ya da "deneme". Başarılıysa verilen adedi, olmazsa 0 döner. */
-async function kotaAl(tur, adet) {
+async function kotaAl(tur, adet, cal) {   /* cal: {c, m, ids} — web çalışma kaydı hak ayırmayla AYNI sunucu işleminde açılır */
   if (!sunucuKota()) {
     const h = ucretsizHak(); if (tur === "deneme") { if (h.kalanDeneme < 1) return 0; h.d.d = (h.d.d || 0) + 1; h.kaydet(); return 1; }
     const v = Math.min(adet, h.kalanSoru); if (v < 1) return 0; h.d.n = (h.d.n || 0) + v; h.kaydet(); return v;
@@ -8841,28 +8884,37 @@ async function kotaAl(tur, adet) {
   if (!HESAP.user) { kotaGirisModal(); return -1; }
   if (UI.kotaBusy) return -1; UI.kotaBusy = true;
   try {
-    const { r, j } = await hesapIstek("kota", { method: "POST", body: JSON.stringify({ tur, adet }) });
+    let r, j, h = hesapKimlik();
+    if (cal && !wqKapali) {
+      r = await fetch("/api/soru/web-calisma", Object.assign({ body: JSON.stringify({ calisma: cal.c, mod: cal.m, sorular: cal.ids.slice(0, 500) }) }, wcAyar)); j = {}; try { j = await r.json(); } catch (e) { }
+      if (r.status === 404) { wqKapali = true; r = null; }   /* sunucu soru API'si bu ortamda kapalı/yok: eski hak ayırma yolu (çalışma kaydı yok) */
+      else if (r.ok) { wcEkle(h, cal.c, cal.m, [], true); }
+    }
+    if (!r) ({ r, j } = await hesapIstek("kota", { method: "POST", body: JSON.stringify({ tur, adet }) }));
     if (r.status === 401) { HESAP.user = null; HESAP.ucr = null; kotaGirisModal(); return -1; }
     if (r.status === 402) { HESAP.ucr = j; return 0; }
-    if (!r.ok) { toast("Bağlantı kurulamadı. Birazdan tekrar dene."); return -1; }
+    if (!r.ok) { toast(r.status === 429 ? "Bugün çok fazla test başlattın. Yarın tekrar dene." : "Bağlantı kurulamadı. Birazdan tekrar dene."); return -1; }
     HESAP.ucr = j.sinirsiz ? { sinirsiz: true } : j; return j.verildi;
   } catch (e) { toast("Bağlantı kurulamadı. Birazdan tekrar dene."); return -1; }
   finally { UI.kotaBusy = false; }
 }
 async function kotaIste(cfg) {
-  const exam = cfg.mode === "exam", v = await kotaAl(exam ? "deneme" : "soru", exam ? 1 : cfg.qs.length);
+  const exam = cfg.mode === "exam", cid = cfg.cid || uid();
+  const v = await kotaAl(exam ? "deneme" : "soru", exam ? 1 : cfg.qs.length, { c: cid, m: exam ? "exam" : "practice", ids: cfg.qs.map(q => String(q.id).slice(0, 100)) });
   if (v < 0) { render(); return; }
   if (v === 0) { kotaLimitModal(exam); return; }
-  if (!exam && cfg.qs.length > v) { cfg = Object.assign({}, cfg, { qs: cfg.qs.slice(0, v) }); toast("Ücretsiz pakette bugün " + v + " soru hakkın kaldı."); }
+  cfg = Object.assign({}, cfg, { cid });
+  if (!exam && cfg.qs.length > v) { cfg = Object.assign({}, cfg, { qs: cfg.qs.slice(0, v) }); toast("Ücretsiz pakette bugün " + v + " soru hakkın kaldı."); }   /* sunucudaki izinli liste de ilk v soru */
   baslatRun(cfg);
 }
 function baslatRun(cfg) {
   const qs = cfg.qs.map(q => snap(q));
-  RUN = { id: uid(), kind: cfg.kind, type: cfg.type || null, title: cfg.title, mode: cfg.mode || "study", qs,
+  RUN = { id: cfg.cid || uid(), kind: cfg.kind, type: cfg.type || null, title: cfg.title, mode: cfg.mode || "study", qs,
     perm: qs.map(q => (q.fix || sabitSira(q)) ? [0, 1, 2, 3, 4] : shuffle([0, 1, 2, 3, 4])),
     ans: qs.map(() => null), rev: [], flag: [], times: [], start: Date.now(), dur: Math.round((cfg.dur || 0) * 60), cur: 0, qStart: Date.now(),
     secs: cfg.secs || [{ n: cfg.title, from: 0, to: qs.length }], canli: cfg.canli || null };
   markSeen(qs);
+  if (!cfg.canli) { const h = hesapKimlik(); if (h && !wqKapali && !wcBul(h, RUN.id)) wcEkle(h, RUN.id, RUN.mode === "exam" ? "exam" : "practice", qs.map(x => String(x.id).slice(0, 100)), false, RUN.start); }   /* Premium: kayıt ilk cevapla tembel açılır */
   UI.inRun = true; UI.modal = null; UI.sheetOpen = null; saveRun(); render(); window.scrollTo(0, 0); startTick();
 }
 
@@ -8920,7 +8972,7 @@ function pickAnswer(o) {
   R.ans[i] = o; R.rev[i] = true;
   const secs = Math.max(1, Math.round((Date.now() - R.qStart) / 1000)); R.times[i] = secs;
   const res = o === q.a ? 1 : 0, m0 = S.mistakes[q.id], ok0 = m0 && !m0.learned ? (m0.ok || 0) : null;
-  record(q, res, o);
+  record(q, res, o, R.id);
   if (R.kind === "para") { S.para.times.push(secs); if (res) S.para.c++; else S.para.w++; olayEkle({ e: olayId(), k: "p", secs, r: res, ts: Date.now() }); touch("stats"); }
   const m = S.mistakes[q.id];
   if (res === 1 && m && m.learned && ok0 != null) toast("Bu soruyu öğrendin, yanlış defterinden çıktı.");
@@ -8941,7 +8993,7 @@ function finishRun(auto) {
     const a = R.ans[i], res = a == null ? -1 : (a === q.a ? 1 : 0), si = Math.max(0, R.secs.findIndex(s => i >= s.from && i < s.to));
     if (R.mode === "study" && !R.rev[i]) { per[si].b++; return; }
     if (res === 1) per[si].d++; else if (res === 0) per[si].y++; else per[si].b++;
-    if (R.mode === "exam") record(q, res, a);
+    if (R.mode === "exam") record(q, res, a, R.id);
   });
   per.forEach(p => p.net = net(p.d, p.y));
   try { if (R.mode === "exam") setTimeout(() => KROM.pop(), 500); } catch (e) { }
@@ -11621,9 +11673,10 @@ Object.assign(OZ_ACT, {
   gsPick(d) {
     const q = gsSoru(); if (!q || GS_A != null) return;
     const o = +d.o; if (!(o >= 0 && o < q.o.length)) return;
-    const ver = () => { GS_A = o; record(q, o === q.a ? 1 : 0, o); render(); };
-    if (!ucretsizMi()) { ver(); return; }
-    kotaAl("soru", 1).then(v => { if (v === 1 && GS_CUR === q && GS_A == null) ver(); else if (v === 0) render(); });
+    const gsC = "gs-" + dayKey() + "-" + uid();   /* günün sorusu: kendi çalışma kaydı (1 soru, 1 hak) */
+    const ver = () => { GS_A = o; record(q, o === q.a ? 1 : 0, o, gsC); render(); };
+    if (!ucretsizMi()) { const h = hesapKimlik(); if (h && !wqKapali) wcEkle(h, gsC, "practice", [String(q.id).slice(0, 100)], false, Date.now()); ver(); return; }
+    kotaAl("soru", 1, { c: gsC, m: "practice", ids: [String(q.id).slice(0, 100)] }).then(v => { if (v === 1 && GS_CUR === q && GS_A == null) ver(); else if (v === 0) render(); });
   },
   gsYeni() { gsYeni(); }
 });

@@ -21,7 +21,7 @@ Hata, boş, yükleniyor, bağlantı yok, soru servisi kapalı, ücretsiz hak bit
 - Soru oturumu açarken istek kimliği ekran başına bir kez üretilir; ağ hatasında "Tekrar dene" aynı kimliği kullanır, yanıt kaybolsa bile ikinci kota kullanımı olmaz.
 
 ## Sunucu adresi (varsayılan YOK)
-`AKE_API` zorunludur; verilmezse uygulama "Yapılandırma hatası" gösterir ve ağa çıkmaz. Production adresine (akeakademi.com) yalnızca **release** derlemesi bağlanır; debug/profile/test için ayrıca `--dart-define=AKE_URETIM_ONAY=evet` gerekir. Test için **PR #44 dalının (`mobil/magaza-sandbox`) kendi Preview adresi**: `https://ozellik-net-kurtarma.akeakademi.pages.dev` (dal takma adı; her commit ayrıca kendi adresini alır, PR denetimindeki "Cloudflare Pages" satırında görünür). Başka dalın Preview adresi kullanılmaz.
+`AKE_API` zorunludur; verilmezse uygulama "Yapılandırma hatası" gösterir ve ağa çıkmaz. Production adresine (akeakademi.com) yalnızca **release** derlemesi bağlanır; debug/profile/test için ayrıca `--dart-define=AKE_URETIM_ONAY=evet` gerekir. Test için **PR #44 dalının (`mobil/magaza-sandbox`) kendi Preview adresi**: `https://yayin-oncesi-site-mobil.akeakademi.pages.dev` (dal takma adı; her commit ayrıca kendi adresini alır, PR denetimindeki "Cloudflare Pages" satırında görünür). Başka dalın Preview adresi kullanılmaz.
 
 Soru servisi sunucuda `AKE_SORU_V2=1` ve canonical soru verisi ister. **Production'da bayrak kapalıdır** (uygulama o zaman "Soru servisi henüz açık değil" gösterir). Preview'da bayrağın açık olduğu `/api/soru/ozet` → 401 (kapalı olsaydı 404) ile doğrulandı; Preview'ın test veritabanında canonical soru verisi olup olmadığı giriş yapılmadan doğrulanamaz, ilk gerçek denemede görülecek.
 
@@ -33,7 +33,7 @@ Soru servisi sunucuda `AKE_SORU_V2=1` ve canonical soru verisi ister. **Producti
    powershell -ExecutionPolicy Bypass -File .\kur.ps1     # android/ ve ios/ üretir, ayarları uygular, pub get
    flutter analyze
    flutter test
-   flutter run -d emulator-5554 --dart-define=AKE_API=https://ozellik-net-kurtarma.akeakademi.pages.dev
+   flutter run -d emulator-5554 --dart-define=AKE_API=https://yayin-oncesi-site-mobil.akeakademi.pages.dev
    ```
    Emülatör kimliğini `flutter devices` gösterir.
 

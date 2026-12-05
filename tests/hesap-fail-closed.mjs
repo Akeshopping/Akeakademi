@@ -54,7 +54,10 @@ async function sayfa(sen) {
 const baslat = (p, n, mod = "study") => p.evaluate(async ([n, mod]) => {
   RUN = null; UI.modal = null; const qs = BANK.filter(x => !x.p && x.o && x.o.length >= 4).slice(0, n).map((x, i) => Object.assign({}, x, { id: x.id + "-t" + i }));
   startRun({ kind: mod === "exam" ? "exam" : "practice", title: "Test", mode: mod, qs, secs: [{ n: "T", from: 0, to: qs.length }], dur: mod === "exam" ? 5 : 0 });
-  await new Promise(r => setTimeout(r, 500)); return { run: RUN ? RUN.qs.length : 0, modal: UI.modal ? UI.modal.title : null, metin: document.body.innerText };
+  await new Promise(r => setTimeout(r, 500));
+  /* ücretsiz + hesap doğrulanmış: başlamadan hak bildirimi açılır (kota-rezervasyon-bildirim.mjs sınar); burada onaylanır */
+  if (UI.modal && UI.modal.acts && UI.modal.acts.some(a => a.a === "kotaOnayla")) { ACT.kotaOnayla(); await new Promise(r => setTimeout(r, 500)); }
+  return { run: RUN ? RUN.qs.length : 0, modal: UI.modal ? UI.modal.title : null, metin: document.body.innerText };
 }, [n, mod]);
 const yetkisiz = (s, r) => r.run === 0 && s.kota.length === 0;
 const durum = p => p.evaluate(() => ({ mi: ucretsizMi(), yok: HESAP.yok, hazir: HESAP.hazir, plan: WEBAI.plan }));

@@ -7939,8 +7939,46 @@ function record(q, res, chosen) { // res: 1 doğru, 0 yanlış, -1 boş
   if (res !== 1) addMistake(q, chosen);
   else if (S.mistakes[q.id] && !S.mistakes[q.id].learned) { if (tekrarDogru(S.mistakes[q.id])) touch("mistakes"); }
   olayEkle(statsOlay(q, res));
+  if (res !== -1) wqEkle(q, chosen);   /* sunucu soru kaydı: Premium rota/analiz ve mobil tutarlı */
   touch("stats");
 }
+/* ---------- Web cevap kuyruğu ----------
+   Webde çözülen soru yalnız kendi stats olayına yazılıyordu; Premium rota/analiz ve mobil ise sunucunun soru kayıtlarını okur. Bu yüzden her web cevabı
+   (soru kimliği + seçilen ORİJİNAL şık) ayrıca POST /api/soru/web-cevap ile sunucuya iletilir: doğruluğu SUNUCU kendi bankasından hesaplar,
+   tekrar gönderim çift saymaz, kotaya ve stats'a dokunmaz. Kuyruk stats olay listesinden (S.pend) ayrıdır; çevrimdışıyken yerelde bekler.
+   Her kayıt hesaba bağlıdır (h): başka hesabın oturumunda GÖNDERİLMEZ, hesap silinince silinir. Başarısız gönderimde cevap korunur; 404 (özellik kapalı)
+   ve 400/409 (geçersiz) yanıtlarında kuyruk boşalır (sonsuz yeniden deneme yok). Üretilmiş (gen) sorular gönderilmez. */
+const WQ_ANAHTAR = "ake.wq", WQ_MAKS = 500, WQ_PARTI = 50;
+let wqUcusta = false, wqT = null, wqKapali = false;
+function wqOku() { try { const a = JSON.parse(LS.get(WQ_ANAHTAR) || "[]"); return Array.isArray(a) ? a.filter(x => x && typeof x === "object") : []; } catch (e) { return []; } }
+function wqYaz(a) { try { if (a.length) LS.set(WQ_ANAHTAR, JSON.stringify(a)); else LS.del(WQ_ANAHTAR); } catch (e) { } }
+function wqEkle(q, chosen) {
+  const h = hesapKimlik(); if (!h || wqKapali || HESAP.yok) return;
+  if (!q || q.gen || typeof q.id !== "string" || !q.id || !Number.isInteger(chosen) || chosen < 0 || chosen > 4) return;
+  const a = wqOku(); a.push({ h, c: (RUN && RUN.id) || ("gunluk-" + dayKey()), s: q.id, o: chosen, t: Date.now() });
+  wqYaz(a.slice(-WQ_MAKS)); wqPlanla();
+}
+function wqPlanla(ms) { clearTimeout(wqT); wqT = setTimeout(() => { wqGonder().catch(() => { }); }, ms == null ? 1200 : ms); }
+function wqTemizle(h) { if (h) wqYaz(wqOku().filter(x => x.h !== h)); }
+async function wqGonder() {
+  if (wqUcusta || wqKapali) return; const h = hesapKimlik();
+  if (!h || HESAP.yok || HESAP.hata || (typeof navigator !== "undefined" && navigator.onLine === false)) return;
+  wqUcusta = true;
+  try {
+    for (let tur = 0; tur < 40; tur++) {
+      if (hesapKimlik() !== h) break;   /* hesap değişti: bu hesabın cevapları ancak kendi oturumunda gider */
+      const benim = wqOku().filter(x => x.h === h); if (!benim.length) break;
+      const c = benim[0].c, parti = benim.filter(x => x.c === c).slice(0, WQ_PARTI), anahtar = x => x.h + "|" + x.c + "|" + x.s;
+      let r; try { r = await fetch("/api/soru/web-cevap", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ calisma: c, cevaplar: parti.map(x => ({ soru: x.s, secim: x.o, ts: x.t })) }) }); } catch (e) { break; }
+      if (r.status === 404) { wqKapali = true; wqTemizle(h); break; }   /* özellik bu ortamda kapalı */
+      if (r.status === 400 || r.status === 409) { const at = new Set(parti.map(anahtar)); wqYaz(wqOku().filter(x => !at.has(anahtar(x)))); continue; }   /* geçersiz parti: tekrar denemeye değmez */
+      if (!r.ok) break;   /* 401 (giriş yok), 403, 429, 5xx: cevaplar kuyrukta kalır */
+      const gitti = new Set(parti.map(anahtar)); wqYaz(wqOku().filter(x => !gitti.has(anahtar(x))));
+    }
+  } finally { wqUcusta = false; }
+}
+window.addEventListener("online", () => wqPlanla(300));
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") wqPlanla(300); });
 function snap(q) { const o = { id: q.id, s: q.s, t: q.t, d: q.d, q: q.q, o: q.o, a: q.a, x: q.x }; if (q.p) o.p = q.p; if (q.fig) o.fig = q.fig; if (q.gen) o.gen = q.gen; if (q.fix) o.fix = 1; if (q.src) o.src = q.src; return o; }
 function addMistake(q, chosen) {
   const m = S.mistakes[q.id];
@@ -8763,8 +8801,22 @@ function startRun(cfg) {
       [{ l: "Vazgeç", a: "modalClose" }, { l: "Eskisine devam et", a: "resume" }, { l: "Yenisini başlat", a: "runReplace", k: "pri" }]);
     return;
   }
-  if (!cfg.canli && ucretsizMi()) { kotaIste(cfg); return; }
+  if (!cfg.canli && ucretsizMi()) { kotaBildirimIste(cfg); return; }
   baslatRun(cfg);
+}
+/* Ücretsiz pakette hak, test BAŞLARKEN soru sayısı kadar ayrılır (yarım bırakılan geri verilmez; mobil/sunucu oturumuyla aynı kural). Bu kasıtlı rezervasyon
+   öğrenciye başlamadan açıkça gösterilir; hak ancak "Başla" ile düşer. Hesap/kota bilgisi yoksa (yükleniyor, oturumsuz, hata) eski akış çalışır: giriş/hata penceresi. */
+function kotaBildirimIste(cfg) {
+  const u = HESAP.user && HESAP.hazir && !HESAP.hata && HESAP.ucr && !HESAP.ucr.sinirsiz ? HESAP.ucr : null;
+  if (!u) { kotaIste(cfg); return; }
+  const exam = cfg.mode === "exam", kalanHak = exam ? u.kalanDeneme : u.kalanSoru;
+  if (!(kalanHak >= 1)) { kotaIste(cfg); return; }   /* hak bitmişse mevcut sınır penceresi */
+  const n = exam ? 1 : Math.min(cfg.qs.length, u.kalanSoru);
+  UI.kotaBekleyen = cfg;
+  openModal(exam ? "Bu deneme aylık hakkından düşer" : "Bu test günlük hakkından düşer",
+    exam ? `<p>Bu deneme <b>1 deneme hakkı</b> ayırır. Bu ayki kalan hakkın: ${kalanHak}. Başlayınca hak düşer; denemeyi yarım bırakırsan geri verilmez. "Kaydet ve çık" dersen sonra "Devam et" ile yeni hak düşmeden sürdürebilirsin.</p>`
+         : `<p>Bu test <b>${n} soru</b> hakkı ayırır${cfg.qs.length > n ? ` (istediğin ${cfg.qs.length} soruydu, kalan hakkına göre kısaltılır)` : ""}. Bugün kalan hakkın: ${u.kalanSoru}. Hak, test başlarken düşer; çözmeden bıraktığın sorular geri verilmez. "Kaydet ve çık" dersen sonra "Devam et" ile yeni hak düşmeden sürdürebilirsin.</p>`,
+    [{ l: "Vazgeç", a: "modalClose" }, { l: exam ? "Başla · 1 deneme hakkı" : `Başla · ${n} soru hakkı`, a: "kotaOnayla", k: "pri" }]);
 }
 /* Ücretsiz pakette soru/deneme başlatmadan önce hak ayrılır. Giriş yalnızca bu işlemde istenir; gezmek, okumak serbesttir. */
 const KOTA_GIT = `<a class="btn pri" href="#premium" data-a="modalClose">Paketlere bak</a>`;
@@ -10070,7 +10122,7 @@ async function hesapEsitle() {
     cloud.state = "cloud";
     if (dirty.size) await flush();
   } catch (e) { cloud.state = "local"; cloud.col = null; }
-  render();
+  render(); wqPlanla(600);   /* bekleyen web cevapları (çevrimdışıyken biriken) hesap doğrulanınca gider */
 }
 /* Hesap durumu: yükleniyor (hazir=false) · ücretli/ücretsiz (user) · oturumsuz (401) · doğrulanamadı (hata) · geliştirme (yok).
    Ağ hatası, zaman aşımı, 5xx ya da beklenmeyen cevap "hesap sistemi yok" demek DEĞİLDİR: hata sayılır, yetki verilmez.
@@ -10248,7 +10300,7 @@ Object.assign(OZ_ACT, {
     alanlar.forEach(a => dirty.add(a)); LS.del(o.k); clearTimeout(saveTimer); await flush(); render(); toast("Eski ilerleme bu hesaba aktarıldı.");
   },
   hesapSilAsk() { openModal("Hesabın silinsin mi?", "<p>Hesabın ve hesabında saklanan tüm çalışma verilerin kalıcı olarak silinir. Bu cihazdaki kopya silinmez. Hesabına bağlı paket kodu başka hesapta kullanılamaz hâle gelir.</p>", [{ l: "Vazgeç", a: "modalClose" }, { l: "Hesabımı sil", a: "hesapSilGo", k: "pri" }]); },
-  async hesapSilGo() { UI.modal = null; const { r } = await hesapIstek("sil", { method: "POST" }).catch(() => ({ r: { ok: false } })); if (!r.ok) { toast("Hesap silinemedi. Tekrar dene."); render(); return; } HESAP.user = null; HESAP.paket = null; cloud.col = null; cloud.state = "local"; AI.fn = null; render(); toast("Hesabın silindi."); }
+  async hesapSilGo() { UI.modal = null; const silinenH = hesapKimlik(); const { r } = await hesapIstek("sil", { method: "POST" }).catch(() => ({ r: { ok: false } })); if (!r.ok) { toast("Hesap silinemedi. Tekrar dene."); render(); return; } wqTemizle(silinenH); HESAP.user = null; HESAP.paket = null; cloud.col = null; cloud.state = "local"; AI.fn = null; render(); toast("Hesabın silindi."); }
 });
 const HESAP_SUB = {
   async girisEposta(fd) {
@@ -12798,6 +12850,7 @@ const ACT = {
     openModal("Oturumdan çıkılsın mı?", `<p>${RUN.mode === "exam" && RUN.dur ? "Kaydedip çıkarsan süre işlemeye devam eder. " : ""}Kaldığın yerden Çalışma alanım ya da Deneme merkezi'nden devam edebilirsin.</p>`,
       [{ l: "Vazgeç", a: "modalClose" }, { l: "Bitir ve değerlendir", a: "finishGo" }, { l: "Kaydet ve çık", a: "runSaveExit", k: "pri" }]);
   },
+  kotaOnayla() { const c = UI.kotaBekleyen; UI.kotaBekleyen = null; UI.modal = null; if (c) kotaIste(c); else render(); },
   runSaveExit() { UI.modal = null; UI.inRun = false; saveRun(); render(); window.scrollTo(0, 0); },
   finishAsk() {
     const blank = RUN.mode === "exam" ? RUN.ans.filter(a => a == null).length : RUN.qs.length - RUN.rev.filter(Boolean).length;

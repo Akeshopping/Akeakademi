@@ -7632,6 +7632,11 @@ function normalize() {
 }
 let S = (() => { try { const r = LS.get("ake.state"); if (r) return JSON.parse(r); } catch (e) { } return defState(); })();
 normalize();
+/* Yeni kurulum (yerel kayıt yok) "misafir" damgası alır: bu ilerleme ilk girişte hesaba geçebilir. Damgasız eski kayıt = sahibi bilinmiyor. */
+if (LS.get("ake.state") === null && LS.get("ake.sahip") === null) LS.set("ake.sahip", "misafir");
+/* Sahip kontrolü: yerel veri bir hesaba ait (ya da sahibi bilinmiyor) ise, /ben yanıtı ve sahip uyumu bitene kadar ilerleme/ad ekranda GÖSTERİLMEZ
+   (başka hesabın oturumu açıksa onun ekranında önceki hesabın verisi görünmesin). "misafir" ya da boş yerel veri beklemez. */
+let SAHIP_KONTROL = false;
 
 /* ---------- kayıt: tarayıcı + (varsa) Claude hesabı ---------- */
 const cloud = { db: null, uid: null, col: null, state: "local", writable: null, owner: false, ownerKnown: false, busy: false };
@@ -7646,7 +7651,7 @@ function trimState() {
   const days = Object.keys(S.daily).sort(); if (days.length > 400) days.slice(0, days.length - 400).forEach(k => delete S.daily[k]);
   if (S.para.times.length > 60) S.para.times = S.para.times.slice(-60);
 }
-function saveLocal() { trimState(); LS.set("ake.state", JSON.stringify(S)); }
+function saveLocal() { trimState(); return LS.set("ake.state", JSON.stringify(S)); }
 /* Hesaptaki her kayıt belgesi 256 KB ile sınırlı: sığmayan alanı en eski kayıtlardan kırparak küçült */
 const DOC_LIMIT = 230000, BYTES = s => { try { return new TextEncoder().encode(s).length; } catch (e) { return s.length * 2; } };
 function pack(a) {
@@ -7842,7 +7847,7 @@ async function initCloud() {
   render();
 }
 function saveLabel() {
-  return { cloud: ["cloud", "Hesabına kaydediliyor"], loading: ["", "Hesabın yükleniyor…"], slow: ["retry", "Hesaba ulaşılamıyor, bu cihazda saklanıyor"], retry: ["retry", "Kayıt bekliyor, tekrar denenecek"], dolu: ["retry", "Çevrimdışı kayıt sınırı doldu · internete bağlan"], local: ["", "Bu cihazda kayıtlı"] }[cloud.state] || ["", "Bu cihazda kayıtlı"];
+  return { cloud: ["cloud", "Hesabına kaydediliyor"], loading: ["", "Hesabın yükleniyor…"], slow: ["retry", "Hesaba ulaşılamıyor, bu cihazda saklanıyor"], retry: ["retry", "Kayıt bekliyor, tekrar denenecek"], kilit: ["retry", "Eşitleme durdu: bu cihaza yazılamıyor"], dolu: ["retry", "Çevrimdışı kayıt sınırı doldu · internete bağlan"], local: ["", "Bu cihazda kayıtlı"] }[cloud.state] || ["", "Bu cihazda kayıtlı"];
 }
 function paintSave() { const el = document.getElementById("savest"); if (el) { const [c, t] = saveLabel(); el.className = "save " + c; el.innerHTML = `<i></i><span class="lbl">${t}</span>`; el.title = t; } }
 
@@ -10005,8 +10010,50 @@ const webCol = () => ({
     } };
   }
 });
+/* Bu cihazdaki yerel ilerleme tek bir sahibe aittir (ake.sahip): hesap kimliği · "misafir" (bu sürümle yeni başlayan) · yok (eski sürümden kalan, sahibi bilinmiyor).
+   Başka hesap girerse önceki sahibin kopyası ayrı saklanır (ake.yedek.<hesap>), sahibi bilinmeyen eski veri ise ake.yedek.bilinmeyen.<zaman> altında; ikisi de yeni hesaba YAZILMAZ.
+   Bilinmeyen eski veri (oturum açık olsa da, yeni giriş de olsa) yalnızca kullanıcı Hesabım sayfasından açıkça onaylarsa hesaba alınır. Her yazma okunarak doğrulanır; doğrulanamazsa hesap değiştirilmez ve eşitleme durur ("kilit"). */
+const SAHIP_ANAHTAR = "ake.sahip", YEDEK_ONEK = "ake.yedek.", BILINMEYEN_ONEK = "ake.yedek.bilinmeyen.";
+const lsYaz = (k, v) => LS.set(k, v) && LS.get(k) === v;
+function yerelVeriVarMi(st) {
+  try { if (!st || typeof st !== "object") return false; const p = st.profile || {}, n = o => Object.keys(o || {}).length;
+    return !!(p.ok || p.name || n(st.upd) || n(st.ans) || n(st.topic) || n(st.daily) || n(st.mistakes) || n(st.cards) || n(st.reports) || (st.exams || []).length || (st.myCards || []).length || (st.aiQs || []).length || ((st.plan && st.plan.tasks) || []).length); } catch (e) { return true; }
+}
+SAHIP_KONTROL = !CLAUDE_PANELI && LS.get("ake.sahip") !== "misafir" && yerelVeriVarMi(S);
+const eskiVeriAnahtarlari = () => { try { return Object.keys(localStorage).filter(k => k.startsWith(BILINMEYEN_ONEK)).sort(); } catch (e) { return []; } };
+function yerelKilitle(neden) { HESAP.kilit = neden; clearTimeout(saveTimer); dirty.clear(); cloud.col = null; cloud.state = "kilit"; return false; }
+const KILIT_METNI = "Bu cihazın depolaması yazılamıyor (dolu ya da izin yok). Önceki ilerlemenin kaybolmaması ve hesapların karışmaması için hesap değiştirilmedi ve eşitleme durduruldu. Tarayıcı depolamasında yer açıp sayfayı yenile.";
+function yerelSahipUyumu() {
+  const id = HESAP.user && HESAP.user.id; if (!id) return true;
+  HESAP.kilit = null;
+  const sahip = LS.get(SAHIP_ANAHTAR);
+  if (sahip === id) return true;
+  let yedekAnahtar = null; /* şu anki yerel veri bu anahtara saklanacak */
+  if (sahip && sahip !== "misafir") yedekAnahtar = YEDEK_ONEK + sahip;
+  else if (!sahip && yerelVeriVarMi(S)) yedekAnahtar = BILINMEYEN_ONEK + Date.now();
+  if (!yedekAnahtar) { /* misafir ya da boş eski kayıt: korunacak veri yok / veri bu sürümle başlamış misafir verisi, hesabı devral */
+    return lsYaz(SAHIP_ANAHTAR, id) ? true : yerelKilitle(KILIT_METNI);
+  }
+  /* 1) önce eski sahibin verisini ayrı yere yaz ve geri okuyarak doğrula; olmazsa HİÇBİR ŞEY değişmez */
+  const eskiState = LS.get("ake.state"), yedekMetin = JSON.stringify({ state: S, chat: UI.chat || [], run: RUN, ts: Date.now() });
+  if (!lsYaz(yedekAnahtar, yedekMetin)) { LS.del(yedekAnahtar); return yerelKilitle(KILIT_METNI); }
+  /* 2) yeni hesabın kendi kopyası (varsa) ya da boş durum */
+  let y = null; try { const r = JSON.parse(LS.get(YEDEK_ONEK + id) || "null"); if (r && r.state && typeof r.state === "object") y = r; } catch (e) { }
+  const yeniS = y ? y.state : defState(); const eskiS = S; S = yeniS; normalize();
+  const yeniMetin = JSON.stringify(S);
+  /* 3) yeni durumu yaz, sonra sahibi damgala; sahip yazılamazsa eski duruma geri dön */
+  if (!lsYaz("ake.state", yeniMetin)) { S = eskiS; if (eskiState !== null) LS.set("ake.state", eskiState); return yerelKilitle(KILIT_METNI); }
+  if (!lsYaz(SAHIP_ANAHTAR, id)) { S = eskiS; if (eskiState !== null) LS.set("ake.state", eskiState); return yerelKilitle(KILIT_METNI); }
+  clearTimeout(saveTimer); dirty.clear();
+  RUN = y && y.run ? y.run : null; LS.del("ake.run"); saveRun();
+  UI.chat = y && Array.isArray(y.chat) ? y.chat : []; LS.del("ake.chat"); if (UI.chat.length) LS.set("ake.chat", JSON.stringify(UI.chat));
+  LS.del(YEDEK_ONEK + id); LS.del("ake.kod");
+  return true;
+}
 async function hesapEsitle() {
   if (IN_CLAUDE || !HESAP.user) return;
+  const sahipTamam = yerelSahipUyumu(); SAHIP_KONTROL = false; /* artık bellekteki veri bu hesabın (ya da kilit görünümü açık) */
+  if (!sahipTamam) { render(); return; }
   cloud.col = webCol(); cloud.writable = null; cloud.state = "loading"; paintSave();
   try {
     const snap = await cloud.col.get(), remote = {};
@@ -10049,6 +10096,8 @@ async function initHesap() {
   if (IN_CLAUDE) return;
   const d = await hesapBenDene();
   HESAP.hazir = true;
+  if (d === "giris" || d === "yok") SAHIP_KONTROL = false; /* oturum yok: yerel ilerleme bu cihazındır */
+  render(); /* hata: doğrulama başarısız görünümü (SAHIP_KONTROL açık kalır) */
   if (d === "ok") { render(); await hesapEsitle(); sosyalBasla(); }
   ekSorularYukle();
   const h = location.hash || "";
@@ -10063,12 +10112,15 @@ document.addEventListener("visibilitychange", async () => {
 });
 async function girisSonrasi(j) {
   hesapUygula(j);
-  /* Eski sistemde bu cihaza girilmiş kod varsa hesaba bağla */
-  const eski = LS.get("ake.kod");
-  if (!HESAP.paket && eski) { try { const b = await hesapIstek("kod-bagla", { method: "POST", body: JSON.stringify({ kod: eski }) }); if (b.r.ok) hesapUygula(b.j); } catch (e) { } }
-  await hesapEsitle();
-  sosyalBasla();
-  toast("Giriş yapıldı. İlerlemen artık hesabında saklanıyor.");
+  {
+    if (!yerelSahipUyumu()) { render(); toast("Giriş yapıldı ama hesap değiştirilemedi: bu cihazın depolaması yazılamıyor. Eşitleme durduruldu, ilerlemen hiçbir hesaba karışmadı."); return; } /* başka hesabın yerel verisi/kodu bu hesaba karışmasın */
+    /* Eski sistemde bu cihaza girilmiş kod varsa hesaba bağla */
+    const eski = LS.get("ake.kod");
+    if (!HESAP.paket && eski) { try { const b = await hesapIstek("kod-bagla", { method: "POST", body: JSON.stringify({ kod: eski }) }); if (b.r.ok) hesapUygula(b.j); } catch (e) { } }
+    await hesapEsitle();
+    sosyalBasla();
+    toast(eskiVeriAnahtarlari().length ? "Giriş yapıldı. Bu cihazda sahibi bilinmeyen eski ilerleme var; hesabına eklenmedi. Hesabım sayfasından karar verebilirsin." : "Giriş yapıldı. İlerlemen artık hesabında saklanıyor.");
+  }
 }
 const HESAP_HATA = {
   eposta_gecersiz: "E-posta adresini kontrol et.", bekle: "Yeni kod için 1 dakika bekle.", cok_istek: "Çok fazla deneme yapıldı. Biraz sonra tekrar dene.",
@@ -10113,7 +10165,24 @@ function vHesap() {
   return `<div class="view"><div class="vhead"><h1>Hesabım</h1></div>
     <div class="card stack"><h2>${esc(H.user.ad || "Hesap bilgilerin")}</h2><p><b>E-posta:</b> ${esc(H.user.eposta)}</p><p class="small muted"><b>Kayıt:</b> ${esc(st)}. Çalışma verilerin hesabında saklanır ve giriş yaptığın her cihazda eşitlenir.</p>
       <div class="row">${H.user.yonetici ? `<a class="btn pri" href="#yonetim">Yönetim</a>` : ""}<button class="btn" data-a="cikis">Çıkış yap</button><button class="btn ghost" data-a="hesapSilAsk">Hesabımı sil</button></div></div>
-    ${paketKart()}</div>`;
+    ${hesapUyariKartlari()}${paketKart()}</div>`;
+}
+function guvenliGorunum() {
+  if (IN_CLAUDE) return "";
+  if (HESAP.kilit && HESAP.user) return `<div class="view"><div class="card stack giris-kart" role="alert"><h2>Eşitleme durduruldu</h2><p>${esc(HESAP.kilit)}</p><p class="small muted">Bu cihazda başka bir hesabın ilerlemesi duruyor; bu hesabın ekranında gösterilmiyor ve hiçbir hesaba gönderilmiyor.</p><div class="row"><button class="btn pri" data-a="kilitTekrar">Tekrar dene</button><button class="btn" data-a="cikis">Çıkış yap</button></div></div></div>`;
+  if (!SAHIP_KONTROL) return "";
+  if (HESAP.hata) return `<div class="view"><div class="card stack giris-kart" role="alert"><h2>Hesabın doğrulanamadı</h2><p class="muted">${HESAP_DOGRULANAMADI} Bu cihazdaki ilerleme, hangi hesaba ait olduğu doğrulanana kadar gösterilmiyor.</p><div class="row"><button class="btn pri" data-a="hesapTekrarDene">Tekrar dene</button><button class="btn ghost" data-a="sahipKontrolAtla">Çevrimdışı, bu cihazdaki ilerlemeyle devam et</button></div></div></div>`;
+  return `<div class="view"><div class="card stack giris-kart" role="status" aria-live="polite"><h2>Hesabın kontrol ediliyor…</h2><p class="muted">Bu cihazdaki ilerleme, doğru hesaba ait olduğundan emin olunana kadar gösterilmiyor.</p></div></div>`;
+}
+function hesapUyariKartlari() {
+  let h = "";
+  if (HESAP.kilit) h += `<div class="card stack" role="alert"><h2>Eşitleme durduruldu</h2><p>${esc(HESAP.kilit)}</p></div>`;
+  const ks = eskiVeriAnahtarlari();
+  if (ks.length) {
+    let n = 0; try { n = Object.keys(JSON.parse(LS.get(ks[0])).state.ans || {}).length; } catch (e) { }
+    h += `<div class="card stack"><h2>Sahibi bilinmeyen eski ilerleme</h2><p>Bu cihazda, hesap sistemi gelmeden önce kalmış${n ? ` (${n} çözülmüş soru dahil)` : ""} bir ilerleme var${ks.length > 1 ? ` (${ks.length} kayıt)` : ""}. Kime ait olduğunu bilmediğimiz için hesabına eklenmedi; silinmedi, burada güvenle duruyor.</p><div class="row"><button class="btn pri" data-a="eskiVeriIceAl">Bu hesaba aktar</button><button class="btn ghost" data-a="eskiVeriSil">Sil</button></div></div>`;
+  }
+  return h;
 }
 function hesapOzetKart() {
   if (IN_CLAUDE) return "";
@@ -10137,7 +10206,44 @@ Object.assign(OZ_ACT, {
   async hesapTekrarDene() { if (HESAP.busy) return; HESAP.busy = true; render(); let d = "hata"; try { d = await hesapBenDene(); } finally { HESAP.busy = false; } if (d === "ok") { render(); await hesapEsitle(); sosyalBasla(); } else if (d === "hata") toast(HESAP_DOGRULANAMADI); render(); },
   girisGeri() { HESAP.adim = "eposta"; HESAP.err = ""; render(); },
   async girisTekrar() { if (HESAP.busy || !HESAP.eposta) return; HESAP.busy = true; HESAP.err = ""; render(); const { r, j } = await hesapIstek("kod-gonder", { method: "POST", body: JSON.stringify({ eposta: HESAP.eposta }) }).catch(() => ({ r: { status: 0 }, j: {} })); HESAP.busy = false; if (r.ok) toast("Yeni kod gönderildi."); else HESAP.err = hesapHata(j, r); render(); },
-  async cikis() { try { await hesapIstek("cikis", { method: "POST" }); } catch (e) { } HESAP.user = null; HESAP.paket = null; HESAP.kullanim = null; HESAP.limit = null; HESAP.ucr = null; sosyalSifirla(); cloud.col = null; cloud.state = "local"; AI.fn = null; AI.images = false; render(); toast("Çıkış yapıldı. Bu cihazdaki ilerlemen duruyor."); },
+  async cikis() {
+    const bekle = ms => new Promise(r => setTimeout(r, ms));
+    clearTimeout(saveTimer);
+    /* Bekleyen kayıt çıkıştan ÖNCE hesaba yazılmaya çalışılır; en çok 3 sn beklenir (ağ kesikse ya da sunucu yavaşsa takılıp kalmaz) */
+    await Promise.race([(async () => { try { for (let i = 0; i < 20 && cloud.busy; i++) await bekle(150); if (dirty.size) await flush(); } catch (e) { } })(), bekle(3000)]);
+    const bekleyen = dirty.size > 0 || cloud.busy || cloud.state === "retry" || cloud.state === "slow";
+    saveLocal(); /* hesaba ulaşmayan değişiklik, hesaba bağlı yerel kopyada (ake.sahip değişmez) güncel upd ile durur; aynı hesapla girince gönderilir */
+    let tamam = false; try { const { r } = await hesapIstek("cikis", { method: "POST" }); tamam = r.ok; } catch (e) { }
+    if (!tamam) { paintSave(); toast("Çıkış yapılamadı: sunucuya ulaşılamadı. Hesabın bu cihazda hâlâ açık." + (bekleyen ? " Son değişikliklerin hesabına ulaştığı doğrulanamadı; bu cihazda saklanıyor, bağlantı gelince tekrar denenecek." : " İlerlemen kayıtlı.") + " Bağlantı gelince tekrar dene."); return; }
+    const ad = HESAP.user && HESAP.user.eposta;
+    HESAP.user = null; HESAP.paket = null; HESAP.kullanim = null; HESAP.limit = null; HESAP.ucr = null; HESAP.kilit = null; sosyalSifirla(); cloud.col = null; cloud.state = "local"; AI.fn = null; AI.images = false; render();
+    toast(bekleyen ? "Çıkış yapıldı, ama son değişikliklerin hesabına ulaştığı doğrulanamadı. Bunlar bu cihazda " + (ad || "bu") + " hesabına bağlı olarak saklandı ve aynı hesapla tekrar girince gönderilir; başka hesaba karışmaz." : "Çıkış yapıldı. Bu cihazdaki ilerlemen duruyor.");
+  },
+  eskiVeriIceAl() { const k = eskiVeriAnahtarlari()[0]; if (!k) return; UI.eskiIslem = { tur: "ice", k }; openModal("Eski ilerleme bu hesaba aktarılsın mı?", "<p>Bu cihazda hesap sistemi gelmeden kalmış, kime ait olduğu bilinmeyen ilerleme var. Aktarırsan bu hesabın ilerlemesine eklenir (her bölümde daha yeni olan kalır). Başkasının verisiyse aktarma.</p>", [{ l: "Vazgeç", a: "eskiVeriVazgec" }, { l: "Bu hesaba aktar", a: "eskiVeriOnayla", k: "pri" }]); },
+  eskiVeriSil() { const k = eskiVeriAnahtarlari()[0]; if (!k) return; UI.eskiIslem = { tur: "sil", k }; openModal("Eski ilerleme silinsin mi?", "<p>Sahibi bilinmeyen eski ilerleme bu cihazdan kalıcı olarak silinir. Bu geri alınamaz.</p>", [{ l: "Vazgeç", a: "eskiVeriVazgec" }, { l: "Kalıcı sil", a: "eskiVeriOnayla", k: "pri" }]); },
+  async kilitTekrar() { if (HESAP.busy) return; HESAP.busy = true; try { await hesapEsitle(); } finally { HESAP.busy = false; } render(); },
+  sahipKontrolAtla() { SAHIP_KONTROL = false; render(); toast("Doğrulanamadı: bu cihazdaki ilerleme gösteriliyor, hesaba bağlanınca sahibi yeniden denetlenecek."); },
+  eskiVeriVazgec() { UI.eskiIslem = null; UI.modal = null; render(); },
+  async eskiVeriOnayla() {
+    const o = UI.eskiIslem; UI.eskiIslem = null; UI.modal = null;
+    if (!o || !HESAP.user || HESAP.kilit) { render(); return; }
+    if (o.tur === "sil") { LS.del(o.k); render(); toast("Eski ilerleme silindi."); return; }
+    let st = null; try { st = JSON.parse(LS.get(o.k) || "null").state; } catch (e) { }
+    if (!st || typeof st !== "object") { render(); toast("Eski kayıt okunamadı; silinmedi."); return; }
+    const bos = v => v === null || v === undefined || v === "" || v === 0 || v === false || (Array.isArray(v) ? v.every(bos) : typeof v === "object" ? Object.values(v).every(bos) : false);
+    const dolu = (a) => AREA[a].some(k => !bos(st[k]));
+    /* Önce KOPYA üzerinde hazırla, yerel yazmayı doğrula; ancak ondan sonra belleğe, dirty'ye ve zamanlayıcıya dokun. Yazma başarısızsa hiçbir şey değişmez
+       (bellek, dirty, zamanlayıcı, bulut durumu işlem öncesindeki gibi kalır; eski kayıt silinmez; kullanıcı tekrar onaylayabilir). */
+    const eski = S, yeni = JSON.parse(JSON.stringify(S)), alanlar = [], now = Date.now();
+    S = yeni;
+    try {
+      for (const a of Object.keys(AREA)) { const su = (st.upd && st.upd[a]) || 0, lu = yeni.upd[a] || 0; if (su > lu || (!lu && !su && dolu(a))) { AREA[a].forEach(k => { if (st[k] !== undefined) yeni[k] = clone(st[k]); }); yeni.upd[a] = now; alanlar.push(a); } }
+      normalize(); trimState();
+    } catch (e) { S = eski; render(); toast("Eski kayıt işlenemedi; hiçbir şey değişmedi, silinmedi."); return; }
+    const yazildi = lsYaz("ake.state", JSON.stringify(yeni));
+    if (!yazildi) { S = eski; render(); toast("Bu cihazın depolaması yazılamıyor; eski ilerleme aktarılmadı ve silinmedi. Yer açıp tekrar dene."); return; }
+    alanlar.forEach(a => dirty.add(a)); LS.del(o.k); clearTimeout(saveTimer); await flush(); render(); toast("Eski ilerleme bu hesaba aktarıldı.");
+  },
   hesapSilAsk() { openModal("Hesabın silinsin mi?", "<p>Hesabın ve hesabında saklanan tüm çalışma verilerin kalıcı olarak silinir. Bu cihazdaki kopya silinmez. Hesabına bağlı paket kodu başka hesapta kullanılamaz hâle gelir.</p>", [{ l: "Vazgeç", a: "modalClose" }, { l: "Hesabımı sil", a: "hesapSilGo", k: "pri" }]); },
   async hesapSilGo() { UI.modal = null; const { r } = await hesapIstek("sil", { method: "POST" }).catch(() => ({ r: { ok: false } })); if (!r.ok) { toast("Hesap silinemedi. Tekrar dene."); render(); return; } HESAP.user = null; HESAP.paket = null; cloud.col = null; cloud.state = "local"; AI.fn = null; render(); toast("Hesabın silindi."); }
 });
@@ -10389,7 +10495,7 @@ Object.assign(OZ_ACT, {
 Object.assign(OZ_CHG, { soruDers(el) { SORU.s = el.value; render(); } });
 /* ===== Sosyal: arkadaş ligi, canlı deneme, sınıf (öğretmen paneli), odak odası (akeakademi.com, hesapla) ===== */
 const SOS = { ben: null, lig: null, sinif: null, canli: null, sinifAc: {}, sinifDetay: {}, sonuc: {}, t: {}, busy: "", err: {}, oda: null, odaT: 0, odaBusy: 0 };
-const sosAktif = () => !IN_CLAUDE && typeof HESAP !== "undefined" && !!HESAP.user && !HESAP.yok;
+const sosAktif = () => !IN_CLAUDE && typeof HESAP !== "undefined" && !!HESAP.user && !HESAP.yok && !HESAP.kilit;
 const fmtN = n => Number(n || 0).toLocaleString("tr-TR");
 const hashParam = k => { try { return new URLSearchParams((location.hash.split("?")[1]) || "").get(k) || ""; } catch (e) { return ""; } };
 async function sosIstek(path, body, keep) {
@@ -12549,6 +12655,7 @@ function chatScrollToLatest() {
 function render() {
   const r = route(), act = document.activeElement, aid = act && act.id, sel = act && typeof act.selectionStart === "number" ? [act.selectionStart, act.selectionEnd] : null;
   sayfaBasligi(r);
+  const guvenli = guvenliGorunum(); if (guvenli) { APP.innerHTML = guvenli; return; } /* sahip kontrolü bitmeden / hesap değişimi kilitliyken yerel ilerleme gösterilmez */
   if (r !== "bugun" && !(RUN && UI.inRun)) { GS_CUR = null; GS_A = null; }
   if (adminMode()) APP.innerHTML = vAdminShell();
   else if (r === "tanitim" && !(RUN && UI.inRun)) {
@@ -12755,6 +12862,14 @@ Bu sonucu 6-10 satırda yorumla: güçlü yanı, en acil 3 konu ve gelecek hafta
         const items = s.exists ? ((s.data() || {}).items || []).slice(-99) : [];
         items.push({ qid: q.id, gen: q.gen || "", s: q.s, t: q.t, q: String(q.q).slice(0, 300), r: reason, n: note.slice(0, 300), ts: Date.now() });
         await ref.set({ items }); sent = true;
+      } catch (e) { }
+    }
+    /* akeakademi.com'da (Claude paneli dışında) bildirim sunucuya, geri bildirim ucu üzerinden iletilir; yalnızca yerelde kalıp kimseye ulaşmaz */
+    if (!sent && !IN_CLAUDE) {
+      try {
+        const mesaj = `Soru bildirimi\nSoru: ${q.id} (${(SUBJ[q.s] && SUBJ[q.s].n) || q.s} · ${q.t || "-"})\nNeden: ${reason}\nNot: ${note || "-"}\nMetin: ${String(q.q || "").slice(0, 300)}\nİşaretli doğru şık: ${LET[q.a] || "?"}`;
+        const rr = await fetch("/api/geribildirim", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tur: "soru", mesaj }) });
+        sent = rr.ok;
       } catch (e) { }
     }
     toast(sent ? "Bildirimin iletildi, teşekkürler." : "Bildirimin bu cihaza kaydedildi; bu soru denemelerinde artık karşına çıkmayacak.");

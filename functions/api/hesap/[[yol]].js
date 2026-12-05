@@ -26,7 +26,7 @@
 
 import { ipHiz, bekleBaslik, kodDenemeSinir } from "../../../lib/hiz.js";
 import { json, fail, sha256, sema, oturum, bearerToken, oturumAc, cerez, cerezYaz, kullaniciBulVeyaAc, yoneticiMi, aktifPaket, kodBagla, kullanimAl, limitler, epostaGonder, epostaSablon, bekleyenKodlariBagla } from "../../../lib/ortak.js";
-import { sosyalSil } from "../../../lib/sosyal.js";
+import { sosyalSilIslemleri } from "../../../lib/sosyal.js";
 import { magazaModu, URUNLER, satisaAcikUrunler, hesapKimligi, dogrula, uygula, googleOnayla, hesapIslemleri, islemJson, yenile as magazaYenile } from "../../../lib/magaza.js";
 import { kotaDurum, kotaAl, kotaKorumaYaz, kotaTemizle, ucretsizLimit } from "../../../lib/kota.js";
 
@@ -242,23 +242,35 @@ export async function onRequest({ request, env, params }) {
     return json(200, { paket: r.paket, kullanim: k, limit: r.paket ? limitler(env, r.paket.plan) : null });
   }
   if (ad === "sil" && m === "POST") {
-    try { await sosyalSil(env, u.id); } catch (e) { console.error("sosyal sil", e); }
+    /* Tablolar ilk kullanımda tembel kurulur (push, mobil soru oturumları, Premium rota, Net Kurtarma, soru raporları, mağaza işlemi); hiç kurulmamışsa
+       silinecek satır da yoktur ve atlanır. Var olan tablonun silmesi ana batch'in İÇİNDEDİR (D1 batch tek işlemdir): herhangi biri başarısız olursa
+       hesap, oturum ve tüm veriler olduğu gibi kalır ve 500 döner (eski "tek tek sil, hatayı yut" davranışı yok). Tablo varlığı kontrol edilemezse
+       de hiçbir şey silinmeden 500 dönülür. */
+    const HESAP_TABLOLARI = [   // sıra önemli: çocuk tablo önce
+      ["push", "DELETE FROM push WHERE kid = ?"],
+      ["soru_oturum_soru", "DELETE FROM soru_oturum_soru WHERE oturum IN (SELECT id FROM soru_oturum WHERE kid = ?)"],
+      ["soru_oturum", "DELETE FROM soru_oturum WHERE kid = ?"],
+      ["ilerleme_olay", "DELETE FROM ilerleme_olay WHERE kid = ?"],
+      ["premium_rota", "DELETE FROM premium_rota WHERE kid = ?"],
+      ["net_kurtarma_neden", "DELETE FROM net_kurtarma_neden WHERE kid = ?"],
+      ["net_kurtarma_gorev", "DELETE FROM net_kurtarma_gorev WHERE kid = ?"],
+      ["soru_rapor", "DELETE FROM soru_rapor WHERE kid = ?"],
+      ["magaza_islem", "UPDATE magaza_islem SET kid = 'silindi' WHERE kid = ?"]   // işlem başka hesaba geçmesin; abonelik mağazadan iptal edilmelidir
+    ];
+    let varOlan;
+    try {
+      const ad2 = HESAP_TABLOLARI.map(x => x[0]);
+      const r = await env.DB.prepare(`SELECT name FROM sqlite_master WHERE type = 'table' AND name IN (${ad2.map(() => "?").join(",")})`).bind(...ad2).all();
+      varOlan = new Set((r && r.results || []).map(x => x.name));
+    } catch (e) { console.error("tablo kontrol", e); return fail(500, "silinemedi"); }
+    /* Sosyal veri (lig, sınıf, puan, özet...) hesapla AYNI batch'te silinir; hazırlık (okuma) başarısız olursa hiçbir şey silinmeden 500 dönülür. */
+    let sosyalOps;
+    try { sosyalOps = await sosyalSilIslemleri(env, u.id); } catch (e) { console.error("sosyal sil hazirlik", e); return fail(500, "silinemedi"); }
     /* Ücretsiz kota kötüye kullanımı önleme kaydı: bu günün soru ve bu ayın deneme kullanımı, e-postadan türetilen takma adlı kimliğe
        yazılır (düz e-posta, ad, Google kimliği, kid tutulmaz). Böylece aynı e-postayla yeniden açınca hak sıfırlanmaz. Kişisel hesap verisi
        aşağıda mevcut şekilde silinir. Hata olursa silme yine de tamamlanır. */
     await kotaKorumaYaz(env, u.id).catch(() => { });
-    /* Mobil soru oturumları ve ilerleme olayları da hesaba aittir: silinir. Tablolar ilk kullanımda oluşur; hiç oluşmamışsa atlanır. */
-    for (const q of [
-      "DELETE FROM soru_oturum_soru WHERE oturum IN (SELECT id FROM soru_oturum WHERE kid = ?)",
-      "DELETE FROM soru_oturum WHERE kid = ?",
-      "DELETE FROM ilerleme_olay WHERE kid = ?",
-      "DELETE FROM premium_rota WHERE kid = ?",
-      "DELETE FROM net_kurtarma_neden WHERE kid = ?",
-      "DELETE FROM net_kurtarma_gorev WHERE kid = ?",
-      "DELETE FROM soru_rapor WHERE kid = ?",   /* öğrenci soru raporları ve notları */
-      "UPDATE magaza_islem SET kid = 'silindi' WHERE kid = ?" /* mağaza işlemi başka hesaba geçmesin; abonelik mağazadan iptal edilmelidir */
-    ]) { try { await env.DB.prepare(q).bind(u.id).run(); } catch (e) { if (!/no such table/i.test(String(e && e.message))) console.error("soru verisi sil", e); } }
-    await env.DB.batch([
+    const silme = [
       env.DB.prepare("DELETE FROM veri WHERE kid = ?").bind(u.id),
       env.DB.prepare("DELETE FROM oturum WHERE kid = ?").bind(u.id),
       env.DB.prepare("DELETE FROM kullanim WHERE kid = ?").bind(u.id),
@@ -266,7 +278,10 @@ export async function onRequest({ request, env, params }) {
       env.DB.prepare("UPDATE kod SET kid = 'silindi' WHERE kid = ?").bind(u.id),
       env.DB.prepare("DELETE FROM giris WHERE eposta = ?").bind(u.eposta || ""),
       env.DB.prepare("DELETE FROM kullanici WHERE id = ?").bind(u.id)
-    ]);
+    ];
+    silme.unshift(...sosyalOps);
+    silme.unshift(...HESAP_TABLOLARI.filter(x => varOlan.has(x[0])).map(x => env.DB.prepare(x[1]).bind(u.id)));
+    try { await env.DB.batch(silme); } catch (e) { console.error("hesap sil", e); return fail(500, "silinemedi"); }
     await kotaTemizle(env, true).catch(() => { }); /* geçmiş dönemlerin takma adlı kayıtlarını da sil */
     return json(200, { ok: true }, { "set-cookie": cerezYaz("ake_s", "", 0) });
   }

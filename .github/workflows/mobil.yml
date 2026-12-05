@@ -31,8 +31,8 @@ jobs:
         with:
           node-version: '22'
       - run: node --version
-      - name: node --test tests/*.test.mjs
-        run: node --test tests/*.test.mjs
+      - name: Node testleri (dış ağ kapalı)
+        run: node --import ./tests/yardim/ag-kapali.mjs --test tests/*.test.mjs tests/panel/*.test.mjs
 
   android:
     name: pub get · analyze · test · Android debug APK

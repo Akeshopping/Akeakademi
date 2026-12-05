@@ -10240,6 +10240,9 @@ Object.assign(OZ_ACT, {
       for (const a of Object.keys(AREA)) { const su = (st.upd && st.upd[a]) || 0, lu = yeni.upd[a] || 0; if (su > lu || (!lu && !su && dolu(a))) { AREA[a].forEach(k => { if (st[k] !== undefined) yeni[k] = clone(st[k]); }); yeni.upd[a] = now; alanlar.push(a); } }
       normalize(); trimState();
     } catch (e) { S = eski; render(); toast("Eski kayıt işlenemedi; hiçbir şey değişmedi, silinmedi."); return; }
+    /* Web stats senkronu olay tabanlıdır: S.sb=1 iken yalnız uzak belge + bekleyen OLAYLAR birleşir ve yerel sayaçlar atılırdı. İçe alınan eski sayaçlar olay değildir;
+       bu yüzden sb=0 yapılır ve ilk senkron uzak belge ile yerel sayaçları büyüğünün altına düşmeden birleştirir (statsMaks) — içe alınan ilerleme kaybolmaz. */
+    if (alanlar.includes("stats")) yeni.sb = 0;
     const yazildi = lsYaz("ake.state", JSON.stringify(yeni));
     if (!yazildi) { S = eski; render(); toast("Bu cihazın depolaması yazılamıyor; eski ilerleme aktarılmadı ve silinmedi. Yer açıp tekrar dene."); return; }
     alanlar.forEach(a => dirty.add(a)); LS.del(o.k); clearTimeout(saveTimer); await flush(); render(); toast("Eski ilerleme bu hesaba aktarıldı.");

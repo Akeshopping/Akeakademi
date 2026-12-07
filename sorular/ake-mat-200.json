@@ -1,0 +1,3202 @@
+[
+ {
+  "id": "AKE-MAT-200-TYT-001",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 2,
+  "q": "Aşağıdaki iki eşitlikte □, △ ve ○ sembollerinin her biri toplama (+), çıkarma (-), çarpma (×) ve bölme (÷) işlemlerinden farklı birer tanesini temsil etmektedir:\n\n12  □  4  △  2  ○  3 = 13\n\n20  ○  4  □  15  △  3 = A\n\nBuna göre, A sayısı kaçtır?",
+  "o": [
+   "3",
+   "11",
+   "19",
+   "23",
+   "29"
+  ],
+  "a": 2,
+  "x": "12  □  4  △  2  ○  3 = 13 eşitliğinde dört farklı işlemin tüm üçlü yerleşimleri denendiğinde işlem önceliğine göre yalnızca (□, △, ○) = (-, ÷, +) üçlüsü 12 - 4 ÷ 2 + 3 = 12 - 2 + 3 = 13 sonucunu verir. İkinci ifadede yerine konursa A = 20 + 4 - 15 ÷ 3 = 24 - 5 = 19 bulunur.\n\nEn güçlü yanlış seçenek: **A (3)**; ikinci ifadeyi işlem önceliği olmadan soldan sağa ((20 + 4) - 15) ÷ 3 = 3 biçiminde hesaplayan öğrencilerin düştüğü çeldiricidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-002",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 3,
+  "q": "x ve y gerçel sayıları ile ilgili şunlar bilinmektedir:\n* x irrasyonel bir sayıdır.\n* x + y rasyonel bir sayıdır.\n* x · y rasyonel bir sayıdır.\n\nBuna göre;\nI. x^{2} - y^{2} rasyonel bir sayıdır.\nII. x - y irrasyonel bir sayıdır.\nIII. 1/x + 1/y rasyonel bir sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "II ve III"
+  ],
+  "a": 4,
+  "x": "x + y = r ∈ ℚ ve x · y = s ∈ ℚ olsun. x ∉ ℚ olduğundan y = r - x ∉ ℚ'dur ve 0 ∈ ℚ olduğundan x ≠ 0, y ≠ 0'dır.\n• I: x = 1 + √{2}, y = 1 - √{2} seçilirse x+y=2, xy=-1 olmasına karşın x^{2} - y^{2} = 4√{2} ∉ ℚ'dur (her zaman doğru değil).\n• II: x - y ∈ ℚ olsaydı (x+y)+(x-y) = 2x ∈ ℚ ⟹ x ∈ ℚ olurdu; çelişki. O hâlde x - y daima irrasyoneldir.\n• III: 1/x + 1/y = (x + y)/xy = r/s ∈ ℚ daima rasyoneldir. Doğru cevap II ve III'tür.\n\nEn güçlü yanlış seçenek: **D (I ve III)**; yalnızca x = √{2}, y = -√{2} örneğini deneyip x^{2} - y^{2} = 0 ∈ ℚ çıktığını görerek I'i her zaman doğru sanan öğrencilerin seçeceği şıktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-003",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 1,
+  "q": "a, b ve c tam sayılar olmak üzere,\n\n3a + 4b = 5c + 1\n\neşitliği sağlanmaktadır.\nBuna göre, aşağıdakilerden hangisi kesinlikle çift sayıdır?",
+  "o": [
+   "a + b",
+   "a · c",
+   "a + c",
+   "b + c",
+   "a + b + c"
+  ],
+  "a": 1,
+  "x": "b tam sayı olduğundan 4b çifttir. Eşitlikte tek-çift analizi yapılırsa 3a ≡ 5c + 1 (mod 2) ⟹ a ve c zıt paritelidir (biri tek, biri çift). Zıt pariteli iki tam sayının çarpımı olan a · c kesinlikle çifttir. (b hem tek hem çift olabildiğinden a+b, b+c, a+b+c değişken; a+c ise daima tektir.)\n\nEn güçlü yanlış seçenek: **C (a + c)**; a ve c'nin zıt pariteli olduğunu bulup toplamlarının çift olacağını sanan öğrencilerin yanıldığı seçenektir (zıt pariteli sayıların toplamı tektir)."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-004",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 2,
+  "q": "Ardışık 7 pozitif tam sayıdan en küçüğü ile en büyüğünün çarpımı, ortanca sayının 10 katından 18 eksiktir.\nBuna göre, bu 7 sayının toplamı kaçtır?",
+  "o": [
+   "7",
+   "35",
+   "49",
+   "63",
+   "70"
+  ],
+  "a": 3,
+  "x": "Ortanca sayı n olsun. Sayılar n-3, …, n+3 olur. (n-3)(n+3) = 10n - 18 ⟹ n^{2} - 9 = 10n - 18 ⟹ n^{2} - 10n + 9 = 0 ⟹ (n-1)(n-9) = 0. Tüm sayılar pozitif olduğundan n - 3 > 0 ⟹ n = 1 elenir, n = 9 alınır. Toplam 7n = 7 · 9 = 63'tür.\n\nEn güçlü yanlış seçenek: **A (7)**; denklemin iki kökünden n = 1'i pozitiflik şartıyla elemeyi unutup 7 · 1 = 7'yi işaretleyenlerin çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-005",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 3,
+  "q": "a, b ve c gerçel sayılar olmak üzere,\n\na^{3} · b < 0\n\na + b + c = 0\n\na · c > b · c\n\nkoşulları sağlanmaktadır.\nBuna göre;\nI. a · c > 0\nII. b/c < -1\nIII. a · b · c > 0\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 2,
+  "x": "a^{3} · b < 0 olduğundan a ve b zıt işaretlidir; dolayısıyla a - b ≠ 0 ve a - b ifadesi a ile aynı işaretlidir. ac > bc ⟹ c(a - b) > 0 olduğundan c de a - b ile, yani a ile aynı işaretlidir. Bu yüzden a · c > 0 (I doğru). Ayrıca b = -(a + c) olduğundan b/c = -a/c - 1 olur; a ve c aynı işaretli olduğu için a/c > 0 ⟹ b/c < -1 (II doğru). (a, b, c) = (1, -3, 2) için abc = -6 < 0, (-1, 3, -2) için abc = 6 > 0 olduğundan III her zaman doğru değildir.\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; a, c > 0, b < 0 durumunu incelemeden yalnızca a < 0, c < 0, b > 0 örneğini deneyerek abc > 0'ı da doğru kabul edenlerin seçeceği şıktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-006",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 2,
+  "q": "x ve y birer doğal sayı olmak üzere,\n\nx · y = 3x + 4y\n\neşitliğini sağlayan kaç farklı (x, y) sıralı ikilisi vardır?",
+  "o": [
+   "3",
+   "4",
+   "5",
+   "6",
+   "7"
+  ],
+  "a": 4,
+  "x": "xy - 3x - 4y = 0 ⟹ x(y - 3) - 4(y - 3) = 12 ⟹ (x - 4)(y - 3) = 12. x, y ∈ ℕ (0 dâhil) için 12'nin pozitif çarpan çiftleri (1,12), (2,6), (3,4), (4,3), (6,2), (12,1) ile 6 çözüm gelir. Negatif çarpan çiftlerinden yalnızca (-4, -3) ikilisi (x, y) = (0, 0) ∈ ℕ^{2} çözümünü üretir. Toplam 6 + 1 = 7 ikili vardır.\n\nEn güçlü yanlış seçenek: **D (6)**; 0'ın doğal sayı olduğunu gözden kaçırıp (0, 0) çözümünü veya negatif çarpanları hiç incelemeyenlerin bulduğu değerdir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-007",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 3,
+  "q": "x, y ve z pozitif tam sayılar olup x > 2 ve y > 2'dir. Bu sayılar arasında\n\n(x · y + z)/2 = x + y\n\neşitliği sağlanmaktadır.\nBuna göre;\nI. x + y + z tek sayıdır.\nII. x · y · z çift sayıdır.\nIII. (x + 1)(y + 1) çift sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 3,
+  "x": "xy + z = 2x + 2y ⟹ 4 - z = (x - 2)(y - 2). z ≥ 1 olduğundan (x - 2)(y - 2) ≤ 3 olmalıdır. x, y > 2 tam sayıları için x - 2 ≥ 1 ve y - 2 ≥ 1 olduğundan ikisi birden ≥ 2 olamaz; en az biri 1'e eşit olmalıdır (yani x veya y'den en az biri 3'tür). x = 3 alınırsa z = 6 - y ⟹ x + y + z = 3 + y + (6 - y) = 9 daima tektir (I doğru). (x, y, z) = (3, 3, 3) için xyz = 27 tek olduğundan II yanlıştır. x veya y'den biri daima 3 olduğu için 3 + 1 = 4 çarpanı bulunur ve (x+1)(y+1) daima çifttir (III doğru).\n\nEn güçlü yanlış seçenek: **A (Yalnız I)** veya **C (I ve II)**; özellikle (4, 4) gibi iki çift sayının z ≤ 0 yapacağını fark etmeden parite tablosundan yanlış çıkarım yapanların ya da 3 şartını göremeyenlerin düştüğü tuzaktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-008",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 2,
+  "q": "Bir öğrenci, içinde parantez bulunmayan\n\n12 + 18 ÷ x × 2 - 4\n\nifadesini standart işlem önceliği kurallarına uymadan soldan sağa doğru sırasıyla hesapladığında, doğru sonuçtan 4 eksik bir değer elde ediyor.\nBuna göre, x sayısı kaçtır?",
+  "o": [
+   "3",
+   "4",
+   "5",
+   "6",
+   "9"
+  ],
+  "a": 0,
+  "x": "Doğru işlem önceliği ile sonuç: 12 + 18/x · 2 - 4 = 8 + 36/x. Soldan sağa hatalı hesapla sonuç: ((12 + 18) ÷ x) × 2 - 4 = 60/x - 4. Fark 4 eksik olduğundan (8 + 36/x) - (60/x - 4) = 4 ⟹ 12 - 24/x = 4 ⟹ 24/x = 8 ⟹ x = 3.\n\nEn güçlü yanlış seçenek: **E (9)** veya **D (6)**; doğru hesaplamada 18 ÷ x × 2 ifadesinde çarpmaya öncelik verip 18 ÷ (2x) alan veya işareti ters kuran öğrencilerin düştüğü çeldiricidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-009",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 2,
+  "q": "Sayı doğrusu üzerinde x < y < 0 < z sıralamasıyla verilen x, y ve z gerçel sayıları için aşağıdakilerden hangisi kesinlikle negatiftir?",
+  "o": [
+   "(x^{2} - y^{2})/(y · z)",
+   "x · y + z",
+   "y^{2} - x · z",
+   "(x + z)/(x · y)",
+   "x · z + y^{2}"
+  ],
+  "a": 0,
+  "x": "x < y < 0 olduğundan |x| > |y| ⟹ x^{2} > y^{2} ⟹ x^{2} - y^{2} > 0'dır. Ayrıca y < 0 < z ⟹ y · z < 0'dır. Pozitif bir sayının negatif bir sayıya oranı olan (x^{2} - y^{2})/(y · z) kesinlikle negatiftir. (B ve C daima pozitif; D ve E'nin işareti sayılara göre değişir.)\n\nEn güçlü yanlış seçenek: **E (x · z + y^{2})**; x · z'nin negatif olduğunu görüp y^{2}'den mutlak değerce büyük olacağını varsayanların seçeceği şıktır (x=-2, y=-1, z=0,1 için sonuç pozitiftir)."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-010",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 3,
+  "q": "Ardışık n tane çift doğal sayının toplamı 360'tır.\nBu sayıların en küçüğü 10'dan büyük ve n > 3 olduğuna göre, n'nin alabileceği farklı değerlerin toplamı kaçtır?",
+  "o": [
+   "14",
+   "17",
+   "22",
+   "29",
+   "37"
+  ],
+  "a": 2,
+  "x": "Ardışık n çift sayının ortalaması M için n · M = 360 = 2^{3} · 45'tir. n tek ise ortanca sayı çift (M çift), n çift ise ortalama iki çift sayının ortası olduğundan M tektir. Yani n ve M zıt paritelidir; 2^{3} = 8 çarpanının tamamı birine gider. En küçük terim M - (n - 1) > 10 ⟹ M - n > 9 olmalıdır:\n• n tek (n ∣ 45, n > 3): n = 5 ⟹ M = 72 (a_{1} = 68 > 10, uygun); n = 9 ⟹ M = 40 (a_{1} = 32 > 10, uygun); n = 15 ⟹ M = 24 (a_{1} = 10 /> 10, elenir).\n• n çift (8 ∣ n): n = 8 ⟹ M = 45 (a_{1} = 38 > 10, uygun); n = 24 ⟹ M = 15 (elenir).\nUygun n değerleri 5, 8, 9 olup toplamları 5 + 8 + 9 = 22'dir.\n\nEn güçlü yanlış seçenek: **E (37)**; n = 15 durumunda en küçük sayının 10 çıktığını ve \"10'dan büyük\" şartını sağlamadığını kontrol etmeden 22 + 15 = 37 bulanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-011",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 1,
+  "q": "(-2)^{3} - 18 ÷ 3 × 2 + (-1)^{5} işleminin sonucu kaçtır?",
+  "o": [
+   "-21",
+   "-19",
+   "-12",
+   "-5",
+   "-3"
+  ],
+  "a": 0,
+  "x": "(-2)^{3} = -8, (-1)^{5} = -1 ve 18 ÷ 3 × 2 işlemi soldan sağa 6 × 2 = 12 olarak hesaplanır. Sonuç: -8 - 12 - 1 = -21.\n\nEn güçlü yanlış seçenek: **C (-12)**; 18 ÷ 3 × 2 işleminde çarpmaya öncelik verip 18 ÷ 6 = 3 alarak -8 - 3 - 1 = -12 bulanların düştüğü klasik işlem önceliği hatasıdır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-012",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 3,
+  "q": "a, b ve c birbirinden farklı doğal sayılar olmak üzere,\n\na · b + c = 23\n\nb · c + a = 24\n\neşitlikleri sağlanmaktadır.\nBuna göre, a + b + c toplamı kaçtır?",
+  "o": [
+   "24",
+   "35",
+   "41",
+   "46",
+   "47"
+  ],
+  "a": 4,
+  "x": "İki denklem taraf tarafa çıkarılırsa (bc + a) - (ab + c) = 24 - 23 ⟹ (b - 1)(c - a) = 1 elde edilir. Tam sayılarda çarpım 1 ise iki durum vardır: b - 1 = 1, c - a = 1 için b = 2, c = a + 1 olur ve 2a + (a + 1) = 23 ⟹ 3a = 22 tam sayı çıkmaz. b - 1 = -1, c - a = -1 için b = 0 ∈ ℕ ve c = 23, a = 24 bulunur (üçü de farklı doğal sayılar). Toplam 24 + 0 + 23 = 47'dir.\n\nEn güçlü yanlış seçenek: **A (24)** ya da **D (46)**; 0'ı doğal sayı kabul etmeyip yalnızca b = 2 durumunu zorlayan veya b = 0 hâlinde a ile c'yi karıştıranların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-013",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 2,
+  "q": "x, y ve z tam sayılar olmak üzere,\n* x · (y + z) tek sayı,\n* y · (x + z) çift sayıdır.\n\nBuna göre;\nI. x + z çift sayıdır.\nII. x · y + z tek sayıdır.\nIII. y · z + x çift sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "I ve II",
+   "I ve III",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 1,
+  "x": "x(y + z) tek ise x tek ve y + z tektir (y ile z zıt pariteli). Eğer y tek, z çift olsaydı x + z tek olur ve y(x + z) tek çıkardı; bu da 2. koşula aykırıdır. O hâlde x tek, y çift ve z tektir.\n• I: x + z = Tek + Tek = Çift (doğru).\n• II: xy + z = Çift + Tek = Tek (doğru).\n• III: yz + x = Çift + Tek = Tek (yanlış).\n\nEn güçlü yanlış seçenek: **C (I ve III)**; y'nin çift olduğunu bulduktan sonra x'in tek oluşunu unutarak yz + x'in çift kalacağını sananların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-014",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 2,
+  "q": "x, y ve z sıfırdan farklı gerçel sayılar olmak üzere,\n\nx^{2} · y < 0\n\nx · y · z > 0\n\ny + z > 0\n\neşitsizlikleri sağlanmaktadır.\nBuna göre, aşağıdakilerden hangisi her zaman doğrudur?",
+  "o": [
+   "x + y + z > 0",
+   "x · y > z",
+   "y^{2} > z^{2}",
+   "x + z < 0",
+   "z/y < -1"
+  ],
+  "a": 4,
+  "x": "x^{2} > 0 ve x^{2} y < 0 ⟹ y < 0. y + z > 0 ⟹ z > -y > 0 (yani z > |y| > 0). xyz > 0 ve y < 0, z > 0 ⟹ x < 0. z > -y eşitsizliğinin her iki yanı negatif olan y'ye bölünürse yön değişir ve z/y < -1 bulunur.\n\nEn güçlü yanlış seçenek: **C (y^{2} > z^{2})**; y < 0 < z ve y + z > 0 eşitsizliğini yanlış yorumlayıp negatif sayının karesinin daha büyük olacağını düşünenlerin seçeceği şıktır (tersine z^{2} > y^{2}'dir)."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-015",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 3,
+  "q": "1'den n'ye kadar olan ardışık tüm doğal sayıların (1, 2, 3, …, n) yazılı olduğu bir listeden ardışık iki sayı siliniyor. Kalan n - 2 tane sayının aritmetik ortalaması 109/7 olarak bulunuyor.\nBuna göre, silinen iki sayıdan büyük olanı kaçtır?",
+  "o": [
+   "13",
+   "15",
+   "17",
+   "19",
+   "29"
+  ],
+  "a": 1,
+  "x": "Kalan n - 2 sayının toplamı (n - 2) · 109/7 tam sayı olmalı ve EBOB(109, 7) = 1 olduğundan 7 ∣ (n - 2) gerekir. Ortalama, en büyük iki sayının (n-1, n) silinmesiyle elde edilen (n-1)/2 ile en küçük iki sayının (1, 2) silinmesiyle elde edilen (n+3)/2 arasındadır:\n\n(n - 1)/2 ≤ 109/7 ≤ (n + 3)/2 ⟹ n - 1 ≤ 31,14 ≤ n + 3 ⟹ 28,14 ≤ n ≤ 32,14\n\nn ∈ {29, 30, 31, 32} içinde 7 ∣ (n - 2) şartını yalnızca n = 30 sağlar. 1'den 30'a toplam (30 · 31)/2 = 465, kalanların toplamı 28 · 109/7 = 436'dır. Silinen ardışık sayıların toplamı 465 - 436 = 29 ⟹ 14 + 15 = 29 olduğundan büyük sayı 15'tir.\n\nEn güçlü yanlış seçenek: **E (29)**; silinen sayıların toplamını (29) bulup sorunun istediği \"büyük olan sayı\" (15) yerine toplamı işaretleyenlerin ya da 14'le karıştıranların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-016",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 2,
+  "q": "a ve b birbirinden farklı pozitif tam sayılar olmak üzere,\n\n(a + 2b)/b    ve    (2b + 9)/a\n\nifadelerinin her ikisi de birer tam sayıdır.\nBuna göre, bu koşulları sağlayan kaç farklı (a, b) sıralı ikilisi vardır?",
+  "o": [
+   "3",
+   "4",
+   "5",
+   "6",
+   "9"
+  ],
+  "a": 0,
+  "x": "(a + 2b)/b = a/b + 2 ∈ ℤ ⟹ a = k · b (a ≠ b ve a, b ∈ ℤ^{+} olduğu için k ≥ 2 tam sayıdır). İkinci ifadede yazılırsa (2b + 9)/kb ∈ ℤ ⟹ b ∣ (2b + 9) ⟹ b ∣ 9 ⟹ b ∈ {1, 3, 9}:\n• b = 1 ⟹ 11/k ∈ ℤ ⟹ k = 11 ⟹ (11, 1).\n• b = 3 ⟹ 15/3k = 5/k ∈ ℤ ⟹ k = 5 ⟹ (15, 3).\n• b = 9 ⟹ 27/9k = 3/k ∈ ℤ ⟹ k = 3 ⟹ (27, 9).\nToplam 3 ikili vardır.\n\nEn güçlü yanlış seçenek: **D (6)**; \"a ve b birbirinden farklı\" şartını unutup her üç b değeri için k = 1 durumunu ((1,1), (3,3), (9,9)) da sayanların bulduğu değerdir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-017",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 3,
+  "q": "36 ÷ 6 - 3 × 2 + 4 ifadesine yalnızca bir çift parantez ( ... ) eklenerek (parantez içinde en az iki sayı ve aralarındaki işlem bulunacak biçimde) elde edilebilecek tanımlı en büyük değer M, en küçük değer ise m'dir.\nBuna göre, M - m farkı kaçtır?",
+  "o": [
+   "16",
+   "22",
+   "32",
+   "40",
+   "44"
+  ],
+  "a": 3,
+  "x": "Tüm olası parantez yerleşimleri incelendiğinde:\n• 36 ÷ (6 - 3) × 2 + 4 = 36 ÷ 3 × 2 + 4 = 12 × 2 + 4 = 28 (en büyük değer M = 28).\n• 36 ÷ (6 - 3 × 2) + 4 tanımsızdır (36 ÷ 0).\n• 36 ÷ 6 - 3 × (2 + 4) = 6 - 18 = -12 (en küçük değer m = -12).\n• Diğer yerleşimler 4, 9, 10, -4 değerlerini verir. M - m = 28 - (-12) = 40.\n\nEn güçlü yanlış seçenek: **B (22)**; 36 ÷ (6 - 3) × 2 + 4 ifadesinde çarpmaya bölmeye göre öncelik verip 36 ÷ 6 + 4 = 10 bularak 10 - (-12) = 22 hesaplayanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-018",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 2,
+  "q": "a, b ve c doğal sayılar olmak üzere,\n\n(a + 1)^{b} · (b + 2)^{c}\n\nsayısı tek sayı, a + b + c toplamı ise çift sayıdır.\nBuna göre;\nI. a çift sayıdır.\nII. b + c çift sayıdır.\nIII. b · c tek sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "I ve II",
+   "I ve III",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 1,
+  "x": "Doğal sayılarda 0 üssü unutulmamalıdır. Çarpım tek ise her iki çarpan tektir.\n• Eğer b = 0 ise (b + 2)^{c} = 2^{c} tek olacağından c = 0 olur; a + 0 + 0 çift olduğundan a çifttir.\n• Eğer b ≥ 1 ise (a + 1)^{b} tek olacağından a + 1 tek, yani a yine çifttir.\nDolayısıyla a daima çifttir (I doğru). a + b + c çift ve a çift olduğundan b + c daima çifttir (II doğru). (a, b, c) = (2, 2, 0) seçildiğinde 3^{2} · 4^{0} = 9 (tek) ve 2 + 2 + 0 = 4 (çift) sağlanır; fakat b · c = 0 çifttir (III yanlış).\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; b, c ∈ ℕ için c = 0 durumunu atlayıp (b+2)^{c}'nin tek olması için b'nin kesinlikle tek olması gerektiğini düşünenlerin düştüğü tuzaktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-019",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 3,
+  "q": "x, y ve z gerçel sayıları için\n\nx < y < z\n\nx · y · z > 0\n\nx + y + z < 0\n\nkoşulları sağlanmaktadır.\nBuna göre;\nI. x · y > 0\nII. x + z < 0\nIII. 2x + z < 0\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız III",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 3,
+  "x": "x < y < z ve x + y + z < 0 olduğundan üçü birden pozitif olamaz; çarpım xyz > 0 olduğu için ikisi negatif, biri pozitif olmalıdır: x < y < 0 < z.\n• I: x < 0 ve y < 0 ⟹ x · y > 0 (daima doğru).\n• II: (x, y, z) = (-3, -2, 4) için tüm koşullar sağlanır (-3 < -2 < 4, xyz = 24 > 0, x+y+z = -1 < 0); ancak x + z = 1 > 0 (yanlış).\n• III: x < y ⟹ 2x < x + y. Ayrıca x + y + z < 0 ⟹ x + y < -z. Zincirleme olarak 2x < -z ⟹ 2x + z < 0 (daima doğru).\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; x + y + z < 0 ve x < y < 0 < z eşitsizliklerinden yola çıkarak |x|'in tek başına z'den büyük olması gerektiğini sananların II'yi doğru kabul etmesidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-020",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 2,
+  "q": "a < b < c < d sıralamasına sahip ardışık dört tek tam sayı için\n\n(1 - 2/b)(1 - 2/c)(1 - 2/d) = 5/7\n\neşitliği sağlanmaktadır.\nBuna göre, a + b + c + d toplamı kaçtır?",
+  "o": [
+   "54",
+   "64",
+   "72",
+   "76",
+   "80"
+  ],
+  "a": 2,
+  "x": "Ardışık tek tam sayılar olduklarından b - 2 = a, c - 2 = b, d - 2 = c ve d = a + 6 olur. Çarpım düzenlenirse:\n\n(b - 2)/b · (c - 2)/c · (d - 2)/d = a/b · b/c · c/d = a/d = a/(a + 6) = 5/7\n\n7a = 5a + 30 ⟹ 2a = 30 ⟹ a = 15. Sayılar 15, 17, 19, 21 olup toplamları 72'dir.\n\nEn güçlü yanlış seçenek: **B (64)** veya **D (76)**; ardışık tek sayı farkını 2 yerine 1 alıp yanlış denklem kuran ya da toplamı hesaplarken terimlerden birini eksik/hatalı toplayanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-021",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 3,
+  "q": "a ve b pozitif tam sayılar olmak üzere (a < b), a'dan b'ye kadar olan ardışık tüm tam sayıların oluşturduğu dizide tek sayıların toplamı T, çift sayıların toplamı Ç'dir.\n\nT - Ç = 15    ve    b = 2a - 3\n\neşitlikleri sağlandığına göre, bu dizideki terim sayısının alabileceği farklı değerlerin toplamı kaçtır?",
+  "o": [
+   "21",
+   "30",
+   "39",
+   "45",
+   "51"
+  ],
+  "a": 2,
+  "x": "Ardışık tam sayılarda T - Ç > 0 yalnızca iki durumda gerçekleşir:\n1. a tek, b tek ise (a, b) uçları dahil T - Ç = a + (b - a)/2 = (a + b)/2 = 15 ⟹ a + b = 30. b = 2a - 3 yerine yazılırsa 3a - 3 = 30 ⟹ a = 11, b = 19 (ikisi de tek, uygun). Terim sayısı k = 19 - 11 + 1 = 9.\n2. a çift, b tek ise ardışık (çift, tek) ikilileri 1 fark verir: T - Ç = (b - a + 1)/2 = 15 ⟹ b - a = 29. b = 2a - 3 yerine yazılırsa a - 3 = 29 ⟹ a = 32, b = 61 (çift ve tek, uygun). Terim sayısı k = 61 - 32 + 1 = 30.\nFarklı terim sayıları toplamı 9 + 30 = 39'dur.\n\nEn güçlü yanlış seçenek: **B (30)**; yalnızca çift-tek eşleşmesiyle k = 30'u bulup tekten teke giden k = 9 durumunu gözden kaçıranların bulduğu değerdir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-022",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 1,
+  "q": "a, b ve c gerçel sayıları için a < 0 < b < c sıralaması vardır.\nBuna göre, aşağıdakilerden hangisi daima pozitiftir?",
+  "o": [
+   "a + b",
+   "b · (c - a)",
+   "b - c",
+   "a · c",
+   "a · (b + c)"
+  ],
+  "a": 1,
+  "x": "a < 0 < b < c olduğundan b > 0 ve c > a ⟹ c - a > 0'dır. Dolayısıyla b · (c - a) çarpımı kesinlikle pozitiftir. (b-c, a· c, a(b+c) daima negatif; a+b'nin işareti ise |a| ile b'ye bağlıdır.)\n\nEn güçlü yanlış seçenek: **A (a + b)**; sayı doğrusu üzerinde b > 0 olduğu için a + b'nin de pozitif olabileceğini düşünüp \"daima\" şartını gözden kaçıranların seçebileceği çeldiricidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-023",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 2,
+  "q": "x, y ve z birbirinden farklı rakamlar olmak üzere,\n\nA = 2x - 3y + 4z\n\nifadesinin alabileceği en büyük değer ile en küçük değer arasındaki fark kaçtır?",
+  "o": [
+   "27",
+   "68",
+   "77",
+   "81",
+   "85"
+  ],
+  "a": 2,
+  "x": "Rakamlar {0, 1, …, 9} kümesinden farklı seçilmelidir.\n• A_{max} = 2(8) - 3(0) + 4(9) = 16 - 0 + 36 = 52.\n• A_{min} = 2(1) - 3(9) + 4(0) = 2 - 27 + 0 = -25.\nFark: 52 - (-25) = 77.\n\nEn güçlü yanlış seçenek: **B (68)**; 0'ı rakamlar kümesine katmayıp {1, …, 9} ile A_{max} = 49, A_{min} = -19 bularak farkı 68 hesaplayanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-024",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 3,
+  "q": "Aşağıdaki işlem satırında kutuların içine toplama (+), çıkarma (-), çarpma (×) ve bölme (÷) işlemlerinden her biri tam olarak bir kez yerleştiriliyor:\n\n4  □_{1}  2  □_{2}  12  □_{3}  3  □_{4}  6\n\nİşlem önceliği kurallarına göre hesaplanan bu ifadenin sonucu bir tam sayıdır. Elde edilebilecek en büyük tam sayı değeri M, en küçük tam sayı değeri ise m'dir.\nBuna göre, M + m toplamı kaçtır?",
+  "o": [
+   "-4",
+   "4",
+   "6",
+   "8",
+   "14"
+  ],
+  "a": 1,
+  "x": "Sonucun tam sayı olması için ÷ işaretinin konumu incelenir:\n• 2 ÷ 12 kesirli kalır (yanında × 4 veya × 3 olsa bile 2/3 veya 1/2 çıkar, elenir).\n• 3 ÷ 6 yalnızca 12 × 3 ÷ 6 = 6 durumunda tam sayıdır (4 ± 2 ∓ 6 ∈ {0, 8}).\n• 12 ÷ 3 = 4 ile 4 × 2 + 4 - 6 = 6, 4 - 2 + 4 × 6 değil 4 + 2 - 4 × 6? Dikkat: 12 ÷ 3 × 6 = 24 ile 4 - 2 + 24 = 26 ve 4 + 2 - 24 = -18 elde edilir.\n• 4 ÷ 2 = 2 ile 4 ÷ 2 + 12 × 3 - 6 = 32 (M = 32) ve 4 ÷ 2 - 12 × 3 + 6 = -28 (m = -28) bulunur.\nM + m = 32 + (-28) = 4.\n\nEn güçlü yanlış seçenek: **D (8)**; 12 ÷ 3 × 6 = 24 yerleşimini en uç kabul edip 26 + (-18) = 8 bulanların ya da 4 ÷ 2 ile 12 × 3 birleşimini atlayanların düştüğü tuzaktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-025",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 2,
+  "q": "a ve b tam sayılar olmak üzere,\n\nA = a^{2} + b    ve    B = a · b + 3\n\nsayılarından yalnızca biri tek sayıdır.\nBuna göre;\nI. a ve b sayılarının ikisi de çifttir.\nII. (a + 1)(b + 1) tek sayıdır.\nIII. a + b tek sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "I ve II",
+   "I ve III",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 1,
+  "x": "(a, b) için dört parite durumu denenirse: (Ç, T) → A  tek, B  tek; (T, Ç) → A  tek, B  tek; (T, T) → A  çift, B  çift; yalnızca (Ç, Ç) → A  çift, B  tek olur. O hâlde a ve b kesinlikle çifttir (I doğru). a+1 ve b+1 tek olacağından (a+1)(b+1) daima tektir (II doğru). a + b çifttir (III yanlış).\n\nEn güçlü yanlış seçenek: **A (Yalnız I)**; a ve b'nin çift olduğunu bulduktan sonra (a+1)(b+1) çarpımının daima tek olacağını gözden kaçıranların veya işaret hatası yapanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-026",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 2,
+  "q": "Bir tiyatro salonunda 1'den n'ye kadar numaralanmış koltuk sıraları bulunmaktadır. 1. sırada 10 koltuk vardır ve her bir sonraki sırada bir önceki sıradan 2 koltuk fazla yer almaktadır. Salondaki son 5 sıranın toplam koltuk sayısı, ilk 5 sıranın toplam koltuk sayısının 3 katıdır.\nBuna göre, bu salonda toplam kaç sıra vardır?",
+  "o": [
+   "15",
+   "16",
+   "17",
+   "18",
+   "19"
+  ],
+  "a": 4,
+  "x": "k. sıradaki koltuk sayısı a_{k} = 10 + 2(k - 1) = 2k + 8'dir. İlk 5 sıra toplamı 10 + 12 + 14 + 16 + 18 = 70'tir. Son 5 sıra toplamı 3 · 70 = 210 olduğundan son 5 sıranın ortancası olan a_{n-2} = 210/5 = 42'dir. 2(n - 2) + 8 = 42 ⟹ 2n + 4 = 42 ⟹ n = 19.\n\nEn güçlü yanlış seçenek: **C (17)**; ortanca sıranın sıra numarasını 2k + 8 = 42 ⟹ k = 17 olarak bulup n'ye ulaşmak için 2 eklemeyi unutanların düştüğü çeldiricidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-027",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 3,
+  "q": "a ve b birer rasyonel sayı olmak üzere,\n\na/(1 + √{2}) - b/(1 - √{2}) = (7√{2} - 4)/(2 - √{2})\n\neşitliği sağlanmaktadır.\nBuna göre, a^{2} + b^{2} toplamı kaçtır?",
+  "o": [
+   "13",
+   "15",
+   "17",
+   "20",
+   "25"
+  ],
+  "a": 2,
+  "x": "Sol taraf eşleniklerle düzenlenirse (a(1-√{2}))/-1 - (b(1+√{2}))/-1 = (-a + a√{2}) + (b + b√{2}) = (b - a) + (a + b)√{2}. Sağ taraf ((7√{2}-4)(2+√{2}))/(4 - 2) = (6 + 10√{2})/2 = 3 + 5√{2}. a, b ∈ ℚ ve √{2} ∉ ℚ olduğundan b - a = 3 ve a + b = 5 ⟹ b = 4, a = 1. Toplam a^{2} + b^{2} = 1 + 16 = 17'dir.\n\nEn güçlü yanlış seçenek: **A (13)** veya **E (25)**; eşlenik çarpımında 1 - (√{2})^{2} = -1 işaretini gözden kaçırıp farklı katsayılar bulanların düşeceği çeldiricidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-028",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 2,
+  "q": "a, b ve c sıfırdan farklı gerçel sayılar olmak üzere,\n\na · b > 0,    b · c < 0    ve    |a| < |c| < |b|\n\nkoşulları sağlanmaktadır.\nBuna göre;\nI. a + b + c sayısı b ile aynı işaretlidir.\nII. (a + c) · b > 0\nIII. (a - c)/(b - c) < 1\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "II ve III"
+  ],
+  "a": 3,
+  "x": "ab > 0 ve bc < 0 olduğundan a ve b aynı işaretli, c bunlara zıt işaretlidir. |b| > |c| olduğundan b + c ifadesi b ile aynı işaretlidir; a da b ile aynı işaretli olduğundan a + b + c kesinlikle b ile aynı işaretlidir (I doğru). |a| < |c| olduğundan a + c ifadesi c ile aynı işaretli olur ve (a + c) · b < 0 çıkar (II yanlış). a - c ile b - c sayılarının ikisi de b ile aynı işaretli olup |a - c| = |a| + |c| < |b| + |c| = |b - c| sağlandığından (a - c)/(b - c) ∈ (0, 1) < 1'dir (III doğru).\n\nEn güçlü yanlış seçenek: **A (Yalnız I)**; yalnızca a>0, b>0, c<0 ya da a<0, b<0, c>0 durumlarını ayrı denerken mutlak değer uzaklıkları nedeniyle (a-c)/(b-c) oranının her iki durumda da (0, 1) aralığında kaldığını göremeyenlerin çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-029",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 3,
+  "q": "a, b ve c tam sayıları için\n\na^{2} + b^{2} + c^{2}\n\ntoplamı çift sayı,\n\na · b + b · c + c · a\n\ntoplamı ise tek sayıdır.\nBuna göre;\nI. a · b + c tek sayıdır.\nII. a · b tek sayıdır.\nIII. a + b çift sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 0,
+  "x": "(a+b+c)^{2} = (a^{2}+b^{2}+c^{2}) + 2(ab+bc+ca) çift olduğundan a+b+c çifttir. Kareler toplamı çift ve üçü de çift olsaydı ab+bc+ca çift olurdu; oysa tek verilmiş. O hâlde sayılardan **ikisi tek, biri çifttir** (hangi değişkenin çift olduğu bilinmez). Üç permütasyonda da (T,T,Ç), (T,Ç,T), (Ç,T,T) incelenirse ab + c daima tektir (I doğru). (T, Ç, T) seçilirse ab çift olur (II yanlış) ve a + b tek olur (III yanlış).\n\nEn güçlü yanlış seçenek: **D (I ve III)**; \"ikisi tek, biri çift\" sonucuna ulaşıp yalnızca a ve b'nin tek, c'nin çift olduğu tek bir durumu deneyerek a + b'nin çift olduğunu sananların seçeceği şıktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-030",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 2,
+  "q": "36 ÷ 6 × 3 - 18 ÷ 3 × 2\n\nifadesinin standart işlem önceliği kurallarına göre hesaplanan değeri K'dır. Aynı ifadede çarpma işlemine bölme işleminden daha yüksek öncelik verilerek (yani çarpmalar bölmelerden önce yapılarak) hesaplanan hatalı değer ise L'dir.\nBuna göre, K - L farkı kaçtır?",
+  "o": [
+   "0",
+   "4",
+   "5",
+   "6",
+   "7"
+  ],
+  "a": 4,
+  "x": "Doğru işlem önceliğinde bölme ve çarpma soldan sağa yapılır: K = (36 ÷ 6) × 3 - (18 ÷ 3) × 2 = 18 - 12 = 6. Hatalı kuralda çarpmalar önce yapılırsa L = 36 ÷ (6 × 3) - 18 ÷ (3 × 2) = 36 ÷ 18 - 18 ÷ 6 = 2 - 3 = -1. Fark: K - L = 6 - (-1) = 7.\n\nEn güçlü yanlış seçenek: **C (5)**; L = -1 değerini bulduktan sonra 6 - 1 = 5 diyerek çıkarma işaretini unutanların düştüğü çeldiricidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-031",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 3,
+  "q": "x ve y sıfırdan farklı gerçel sayılar olmak üzere,\n\nx · y < x < x/y\n\neşitsizlikleri sağlanmaktadır.\nBuna göre;\nI. x · y > 0\nII. y > 0\nIII. y + 1/y > 2\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "II ve III"
+  ],
+  "a": 4,
+  "x": "• Eğer x > 0 ise her taraf x'e bölündüğünde y < 1 < 1/y ⟹ 0 < y < 1 olur.\n• Eğer x < 0 ise eşitsizlik yön değiştirir ve y > 1 > 1/y ⟹ y > 1 olur.\nHer iki durumda da y > 0 ve y ≠ 1 sağlanır (II doğru). (y - 1)^{2} > 0 ⟹ y^{2} + 1 > 2y olup y > 0 ile bölünürse y + 1/y > 2 her zaman doğrudur (III doğru). x = -2, y = 2 alındığında -4 < -2 < -1 sağlanır ama xy = -4 < 0'dır (I yanlış).\n\nEn güçlü yanlış seçenek: **E'yi seçmek yerine C (I ve II) veya D'yi seçmek** — özellikle x'in negatif olabileceğini unutup yalnızca x > 0, 0 < y < 1 durumunu inceleyerek xy > 0'ı (I) doğru sananların düştüğü tuzaktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-032",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 1,
+  "q": "a ve b birer sayma sayısı olmak üzere,\n\n3a + 5b = 54\n\neşitliğini sağlayan kaç farklı (a, b) sıralı ikilisi vardır?",
+  "o": [
+   "3",
+   "4",
+   "5",
+   "6",
+   "9"
+  ],
+  "a": 0,
+  "x": "Sayma sayıları 1'den başlar (0 dâhil değildir). 3 ∣ 54 ve 3 ∣ 3a olduğundan 3 ∣ 5b ⟹ 3 ∣ b olmalıdır. 5b < 54 ⟹ b ∈ {3, 6, 9} için sırasıyla a = 13, 8, 3 bulunur; toplam 3 ikili vardır.\n\nEn güçlü yanlış seçenek: **B (4)**; \"sayma sayısı\" kümesinin 0'ı içermediğini unutup (18, 0) ikilisini de sayanların bulduğu değerdir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-033",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 2,
+  "q": "Küçükten büyüğe doğru sıralanmış:\n* Ardışık 6 pozitif tam sayıdan oluşan A kümesinin en küçük elemanı,\n* Ardışık 5 çift doğal sayıdan oluşan B kümesinin en küçük elemanından 3 fazladır.\n\nA kümesinin elemanları toplamı, B kümesinin elemanları toplamından 23 fazla olduğuna göre, A ∩ B kümesinin elemanları toplamı kaçtır?",
+  "o": [
+   "32",
+   "42",
+   "46",
+   "48",
+   "54"
+  ],
+  "a": 3,
+  "x": "A = {x, x+1, …, x+5} toplamı 6x + 15; B = {y, y+2, …, y+8} toplamı 5y + 20'dir. x = y + 3 ⟹ y = x - 3 yerine yazılırsa (6x + 15) - [5(x - 3) + 20] = 23 ⟹ x + 10 = 23 ⟹ x = 13, y = 10 elde edilir. A = {13, 14, 15, 16, 17, 18} ve B = {10, 12, 14, 16, 18} olduğundan A ∩ B = {14, 16, 18} ve toplamları 48'dir.\n\nEn güçlü yanlış seçenek: **A (32)** veya **C (46)**; B kümesinin 2'şer arttığını gözden kaçırarak B'yi ardışık tam sayılar gibi kuran ya da 13 yerine 12 bularak kesişimi hatalı belirleyenlerin çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-034",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 2,
+  "q": "a, b ve c tam sayılar olmak üzere,\n* a + b\n* b + c\n* a · c\n\nifadelerinden ikisinin tek, birinin çift olduğu biliniyor.\nBuna göre;\nI. a + b + c tek sayıdır.\nII. a ve c sayılarının ikisi de tektir.\nIII. a · b · c çift sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "II ve III"
+  ],
+  "a": 3,
+  "x": "Eğer a · c tek olsaydı a ve c tek olur, bu durumda a + b ile b + c aynı paritede kalacağından ikisinden biri tek diğeri çift olamazdı. O hâlde a · c çift, a + b ve b + c ise tektir. a + b ve b + c tek olduğu için a ve c aynı paritede, b onlara zıttır; çarpım ac çift olduğundan a ve c çift, b tektir. Dolayısıyla a+b+c tek (I doğru), a, c tek (II yanlış) ve abc çift (III doğru) olur.\n\nEn güçlü yanlış seçenek: **E (II ve III)**; a · c'nin tek olabileceğini varsayıp parite uyumsuzluğunu kontrol etmeden deneme yapanların düşeceği çeldiricidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-035",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 3,
+  "q": "24 ÷ 6 - 3 × 2\n\nifadesinde sayıların ve işlemlerin sırası değiştirilmeden, uygun yerlere gerektiği kadar parantez eklenerek (veya hiç parantez eklenmeden) elde edilebilecek tanımlı farklı sonuçların toplamı kaçtır?",
+  "o": [
+   "16",
+   "20",
+   "22",
+   "24",
+   "28"
+  ],
+  "a": 1,
+  "x": "Dört terimli ifadenin tüm parantezli hesaplanma ağaçları şunlardır:\n1. (24 ÷ 6) - (3 × 2) = 4 - 6 = -2 (parantezsiz durumla aynı)\n2. ((24 ÷ 6) - 3) × 2 = 1 × 2 = 2\n3. (24 ÷ (6 - 3)) × 2 = 8 × 2 = 16\n4. 24 ÷ ((6 - 3) × 2) = 24 ÷ 6 = 4\n5. 24 ÷ (6 - (3 × 2)) = 24 ÷ 0 (tanımsız)\nTanımlı değerler {-2, 2, 4, 16} olup toplamları -2 + 2 + 4 + 16 = 20'dir.\n\nEn güçlü yanlış seçenek: **C (22)**; negatif sonucu (-2) unutup yalnızca 2 + 4 + 16 = 22 toplayanların ya da 24 ÷ ((6 - 3) × 2) = 4 iç içe parantez durumunu atlayanların düştüğü çeldiricidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-036",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 2,
+  "q": "a, b ve c sıfırdan farklı gerçel sayılar olmak üzere,\n\na + b > 0\n\nb + c < 0\n\na + c = 0\n\nkoşulları sağlanmaktadır.\nBuna göre;\nI. a > 0\nII. a · b > 0\nIII. a^{2} > b^{2}\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "II ve III"
+  ],
+  "a": 3,
+  "x": "a + c = 0 ⟹ c = -a. Diğer eşitsizliklerde yerine yazılırsa b > -a ve b - a < 0 ⟹ b < a bulunur. Yani -a < b < a sağlanır. Buradan -a < a ⟹ a > 0 (I doğru) ve |b| < a ⟹ a^{2} > b^{2} (III doğru) elde edilir. a = 2, c = -2 için b = -1 de olabildiğinden a · b > 0 daima doğru değildir (II yanlış).\n\nEn güçlü yanlış seçenek: **A (Yalnız I)**; b'nin işaretinin belirsiz olmasından hareketle a^{2} ile b^{2}'nin de karşılaştırılamayacağını düşünenlerin III'ü elemesiyle ortaya çıkar."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-037",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 3,
+  "q": "x, y ve z pozitif tam sayılar ve x < y < z olmak üzere,\n\n1/x + 1/y + 1/z = 3/4\n\neşitliği sağlanmaktadır.\nBuna göre, x + y + z toplamının alabileceği farklı değerlerin toplamı kaçtır?",
+  "o": [
+   "33",
+   "40",
+   "47",
+   "54",
+   "60"
+  ],
+  "a": 4,
+  "x": "x < y < z pozitif tam sayılarında x ≥ 4 olsaydı 1/x + 1/y + 1/z ≤ 1/4 + 1/5 + 1/6 = 37/60 < 45/60 = 3/4 olurdu. x = 1 olamayacağından x ∈ {2, 3}'tür:\n• x = 2 ise 1/y + 1/z = 1/4 (y > 4 ve 2/y > 1/4 ⟹ y ∈ {5, 6, 7}). y=5 ⟹ z=20; y=6 ⟹ z=12; y=7 tam sayı vermez. Üçlüler: (2, 5, 20) ve (2, 6, 12).\n• x = 3 ise 1/y + 1/z = 5/12 (y ≥ 4 ve 2/y > 5/12 ⟹ y = 4). Buradan z = 6 ve üçlü (3, 4, 6) gelir.\nToplamlar: 27 + 20 + 13 = 60.\n\nEn güçlü yanlış seçenek: **C (47)**; x = 2 durumundaki iki üçlüyü bulup x = 3 durumunu (13) incelemeyi unutanların bulduğu 27 + 20 = 47 değeridir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-038",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 2,
+  "q": "{2, 3, 4, 12} kümesinin elemanları a, b, c ve d harflerinin yerine birer kez yazılarak\n\na + b ÷ c × d\n\nifadesi oluşturuluyor. İşlem önceliği kurallarına göre hesaplanan bu ifadenin sonucu bir tam sayıdır.\nBuna göre, bu tam sayının alabileceği en küçük değer kaçtır?",
+  "o": [
+   "3",
+   "4",
+   "6",
+   "9",
+   "11"
+  ],
+  "a": 0,
+  "x": "İfade a + (b · d)/c biçimindedir. Tüm elemanlar ≥ 2 ve kesir pozitif olduğundan sonuç en az 3 olabilir. c = 12, a = 2, b = 3, d = 4 seçildiğinde 2 + 3 ÷ 12 × 4 = 2 + 1/4 × 4 = 3 tam sayısı elde edilir.\n\nEn güçlü yanlış seçenek: **D (9)**; 3 ÷ 12 tam bölünmediği için c'nin 12 olamayacağını varsayıp c = 4, a = 3, b = 12, d = 2 ile 3 + 6 = 9 değerini en küçük sananların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-039",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 3,
+  "q": "a, b ve c pozitif tam sayılar olmak üzere,\n\n(a · b + c)/2    ve    (a + b · c)/3\n\nifadelerinin her ikisi de birer tek tam sayıdır.\nBuna göre;\nI. (b + c)/2 tek sayıdır.\nII. a + b + c çift sayıdır.\nIII. (a · b)/2 tek sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 0,
+  "x": "(a + bc)/3 tek olduğundan a + bc tektir. (ab + c)/2 tek olduğundan ab + c = 2 · (tek) çifttir; yani ab ile c aynı paritededir.\n• Eğer c tek ise ab tek (a tek, b tek) olur; bu durumda a + bc çift çıkacağından çelişir.\n• O hâlde c çifttir; dolayısıyla ab de çifttir. a + bc tek olacağından a kesinlikle tek, bu yüzden b de kesinlikle çifttir (a tek, b çift, c çift).\nb = 2k, c = 2m yazılırsa (ab + c)/2 = ak + m tektir. a tek olduğu için ak ile k aynı paritededir; o hâlde k + m = (b + c)/2 daima tektir (I doğru). a+b+c = Tek+Çift+Çift = Tek'tir (II yanlış). (a, b, c) = (1, 4, 2) tüm koşulları sağlar (6/2=3 ve 9/3=3) ama ab/2 = 2 çifttir (III yanlış).\n\nEn güçlü yanlış seçenek: **D (I ve III)**; (a, b, c) = (1, 2, 4) örneğiyle yetinip b'nin 4'ün katı olabileceği (1, 4, 2) durumunu denemediği için III'ü doğru kabul edenlerin düştüğü tuzaktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-040",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 2,
+  "q": "Pozitif çift tam sayılar, 1. satırda 1 sayı, 2. satırda 2 sayı, ..., n. satırda n sayı olacak biçimde küçükten büyüğe doğru satırlara diziliyor:\n* 1. satır: 2\n* 2. satır: 4, 6\n* 3. satır: 8, 10, 12\n* 4. satır: 14, 16, 18, 20\n\nBu kurala göre yazım sürdürüldüğünde, 190 sayısının bulunduğu satırdaki tüm sayıların aritmetik ortalaması kaçtır?",
+  "o": [
+   "193",
+   "195",
+   "197",
+   "199",
+   "201"
+  ],
+  "a": 2,
+  "x": "190, baştan 95. pozitif çift sayıdır (190 ÷ 2 = 95). İlk n satırdaki toplam terim sayısı (n(n+1))/2'dir. n = 13 için (13 · 14)/2 = 91 < 95, n = 14 için (14 · 15)/2 = 105 ≥ 95 olduğundan 190 sayısı 14. satırdadır. 14. satır 92. çift sayıdan (184) 105. çift sayıya (210) kadar olan ardışık çift sayılardan oluşur. Aritmetik ortalama (184 + 210)/2 = 197'dir.\n\nEn güçlü yanlış seçenek: **B (195)**; satır başlangıcını 91. terim olan 182'den başlatıp son terimi 208 alarak ortalamayı 195 hesaplayanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-041",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 2,
+  "q": "a, b ve c yerine {2, 4, 6} kümesinin elemanları birer kez yerleştirilerek\n\nA = 24 ÷ a + b × c\n\nB = 24 ÷ (a + b) × c\n\nifadeleri oluşturuluyor. A ve B sayılarının her ikisinin de tam sayı olduğu bilindiğine göre, A - B farkının alabileceği en büyük değer kaçtır?",
+  "o": [
+   "12",
+   "18",
+   "24",
+   "30",
+   "36"
+  ],
+  "a": 2,
+  "x": "a, b, c ∈ {2, 4, 6} olduğundan A = 24/a + bc her yerleşimde tam sayıdır. B = 24/(a + b) · c'nin tam sayı olması için a + b değerinin 24c'yi bölmesi gerekir:\n• (2, 4, 6) ve (4, 2, 6) için a + b = 6: B = 24, A - B sırasıyla 36 - 24 = 12 ve 18 - 24 = -6 olur.\n• (2, 6, 4) ve (6, 2, 4) için a + b = 8: B = 24 ÷ 8 × 4 = 12, A - B sırasıyla 36 - 12 = 24 ve 12 - 12 = 0 olur.\n• (4, 6, 2) ve (6, 4, 2) için a + b = 10: B = 24 ÷ 10 × 2 = 24/5 tam sayı olmaz, elenir.\nEn büyük fark (2, 6, 4) için 24'tür.\n\nEn güçlü yanlış seçenek: **A (12)**; B = 24 ÷ (a+b) × c ifadesinde çarpmaya öncelik verip 24 ÷ (8 × 4)'ün kesirli çıktığını sanarak (2, 6, 4) durumunu eleyen ve yalnızca (2, 4, 6) için 12 bulanların düştüğü hatadır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-042",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 3,
+  "q": "a, b ve c sıfırdan farklı gerçel sayılar olmak üzere,\n\na · b < b · c < 0 < a · c\n\neşitsizlikleri sağlanmaktadır.\nBuna göre;\nI. a/c > 1\nII. a > c\nIII. (a - b)/(c - b) > 1\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 3,
+  "x": "a · c > 0 olduğundan a ve c aynı işaretli, a · b < 0 ve b · c < 0 olduğundan b bunlara zıt işaretlidir.\n• a, c > 0, b < 0 ise ab < bc her iki taraf b < 0'a bölündüğünde a > c > 0 > b olur.\n• a, c < 0, b > 0 ise ab < bc bölündüğünde a < c < 0 < b olur.\nHer iki durumda da a/c > 1 (I doğru) ve (a - b)/(c - b) - 1 = (a - c)/(c - b) > 0 ⟹ (a - b)/(c - b) > 1 (III doğru) sağlanır. İkinci durumda a < c olduğundan II her zaman doğru değildir.\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; yalnızca b < 0 durumunu (a > c > 0 > b) inceleyip b > 0 olasılığını unutarak II'yi de doğru sayanların seçeceği şıktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-043",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 1,
+  "q": "x bir tek tam sayı olmak üzere, aşağıdakilerden hangisi kesinlikle çift sayıdır?",
+  "o": [
+   "x^{2} + 2",
+   "x^{3} + 3x",
+   "3x + 4",
+   "2x^{2} + 5",
+   "(x + 2)^{2}"
+  ],
+  "a": 1,
+  "x": "x tek sayı ise x^{3} tek ve 3x tek olur; iki tek sayının toplamı olan x^{3} + 3x kesinlikle çifttir. Diğer seçeneklerin tamamı tek sayı verir.\n\nEn güçlü yanlış seçenek: **C (3x + 4)** veya **A (x^{2} + 2)**; x^{3} + 3x'teki tek üs ve tek katsayılardan dolayı toplamın da tek olacağını düşünen veya tek + tek = çift kuralını karıştıranların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-044",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 2,
+  "q": "Bir caddenin kuzey tarafındaki evler soldan sağa ardışık tek sayılarla, güney tarafındaki evler ise soldan sağa ardışık çift sayılarla numaralanmıştır.\n* Kuzey tarafında 12 ev vardır ve en küçük kapı numarası 11'dir.\n* Güney tarafındaki ev sayısı, kuzey tarafındaki ev sayısından 4 eksiktir.\n* Güney tarafındaki evlerin kapı numaraları toplamı, kuzey tarafındaki evlerin kapı numaraları toplamına eşittir.\n\nBuna göre, güney tarafındaki en büyük kapı numarası kaçtır?",
+  "o": [
+   "34",
+   "36",
+   "38",
+   "39",
+   "40"
+  ],
+  "a": 4,
+  "x": "Kuzey tarafındaki 12 ardışık tek sayının en küçüğü 11, en büyüğü 11 + 2(11) = 33 ve toplamı 12 · (11 + 33)/2 = 12 · 22 = 264'tür. Güney tarafında 12 - 4 = 8 ardışık çift sayı olup toplamı 264, ortalaması 264/8 = 33'tür. Ardışık 8 çift sayının ortancası 33 ise ortadaki ikisi 32 ve 34 olur; sayılar 26, 28, 30, 32, 34, 36, 38, 40 olduğundan en büyüğü 40'tır.\n\nEn güçlü yanlış seçenek: **C (38)** veya **D (39)**; ortalamayı 33 bulduktan sonra çift sayı dizisinin terim adımını hatalı sayıp 33 + 6 = 39 ya da bir eksik adım ekleyerek 38 bulanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-045",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 3,
+  "q": "a ve b gerçel sayılar olmak üzere,\n\na + b,    a^{2} + b^{2}    ve    a^{3} + b^{3}\n\nsayılarının üçü de birer tam sayıdır.\nBuna göre;\nI. a · b rasyonel bir sayıdır.\nII. a + b tek sayı ise a · b tam sayıdır.\nIII. a · b her zaman tam sayıdır.\n\nifadelerinden hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 2,
+  "x": "a + b = s ∈ ℤ diyelim. 2ab = s^{2} - (a^{2} + b^{2}) ∈ ℤ olduğundan ab = k/2 ∈ ℚ daima rasyoneldir (I doğru). Ayrıca a^{3} + b^{3} = s^{3} - 3s · ab = s^{3} - 3sk/2 ∈ ℤ olduğundan 2 ∣ 3sk olmalıdır. Eğer s = a + b tek ise 3s tek olduğundan 2 ∣ k ⟹ ab ∈ ℤ olur (II doğru). Ancak a = 1 + (√{2})/2 ve b = 1 - (√{2})/2 için a+b = 2, a^{2}+b^{2} = 3, a^{3}+b^{3} = 5 tam sayı olmasına karşın ab = 1/2 tam sayı değildir (III yanlış).\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; (a+b)^{2} - (a^{2}+b^{2}) = 2ab ve a^{3}+b^{3} tam sayı olduğunda ab'nin yarım tam sayı (1/2) kalabileceği çift a+b durumunu fark etmeyenlerin düştüğü tuzaktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-046",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 2,
+  "q": "x pozitif bir gerçel sayı olmak üzere, hem 3x hem de 12/x sayıları birer tam sayıdır.\nBuna göre, x sayısının alabileceği kaç farklı değer vardır?",
+  "o": [
+   "3",
+   "6",
+   "8",
+   "9",
+   "12"
+  ],
+  "a": 3,
+  "x": "3x = m ∈ ℤ^{+} diyelim; buradan x = m/3 > 0 olur. 12/x = 36/m ifadesinin tam sayı olması için m sayısı 36'nın pozitif tam sayı böleni olmalıdır. 36 = 2^{2} · 3^{2} sayısının (2 + 1)(2 + 1) = 9 pozitif böleni bulunduğundan x için 9 farklı değer vardır (1/3, 2/3, 1, 4/3, 2, 3, 4, 6, 12).\n\nEn güçlü yanlış seçenek: **B (6)**; soruda \"x pozitif gerçel sayı\" dendiği hâlde x'in tam sayı olması gerektiğini varsayıp yalnızca 12'nin bölenlerini (1, 2, 3, 4, 6, 12) sayanların bulduğu değerdir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-047",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 3,
+  "q": "Bir öğretmen tahtaya içinde parantez bulunmayan\n\nA - B ÷ C × D\n\nifadesini yazıyor (A, B, C, D pozitif tam sayılar olup B sayısı C'ye tam bölünmektedir).\n* Ali, ifadeyi standart işlem önceliği kurallarına göre hesaplayıp 12 buluyor.\n* Burcu, yalnızca çarpma işlemine bölme işleminden daha yüksek öncelik vererek (diğer kurallara uyarak) hesaplayıp 21 buluyor.\n* Can, bütün işlemleri soldan sağa doğru sırasıyla hesaplayıp 4 buluyor.\n\nBuna göre, C + D toplamı kaçtır?",
+  "o": [
+   "5",
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "a": 0,
+  "x": "k = B/C ∈ ℤ^{+} olsun.\n• Ali: A - kD = 12\n• Burcu: A - k/D = 21\nBurcu tam sayı bulduğundan D ∣ k ⟹ k = mD (m ∈ ℤ^{+}) ve A - m = 21'dir. İki denklem çıkarılırsa m(D^{2} - 1) = 21 - 12 = 9 elde edilir. Pozitif tam sayılarda D^{2} - 1 ∈ {1, 3, 9} yalnızca D^{2} - 1 = 3 ⟹ D = 2, m = 3 için sağlanır. Buradan A = 24, k = 6 ⟹ B = 6C bulunur. Can'ın işlemi: ((24 - 6C) · 2)/C = 4 ⟹ 48 - 12C = 4C ⟹ 16C = 48 ⟹ C = 3 (ve B = 18). Böylece C + D = 3 + 2 = 5'tir.\n\nEn güçlü yanlış seçenek: **B (6)** veya **C (7)**; çarpmaya öncelik verilmesiyle oluşan A - B/CD = 21 denklemini yanlış kuran veya m(D^{2} - 1) = 9 adımında D'yi hatalı deneyenlerin seçeceği değerlerdir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-048",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 2,
+  "q": "x ve y gerçel sayılar olmak üzere,\n\nx^{3} · y^{2} < 0    ve    x - y > 0\n\neşitsizlikleri sağlanmaktadır.\nBuna göre, aşağıdakilerden hangisi her zaman doğrudur?",
+  "o": [
+   "x^{2} > y^{2}",
+   "x + y > 0",
+   "x/y > 1",
+   "x · y < 0",
+   "1/x < 1/y"
+  ],
+  "a": 4,
+  "x": "x^{3} y^{2} < 0 ⟹ y ≠ 0 ve x < 0. x - y > 0 ⟹ y < x. Dolayısıyla y < x < 0'dır. Eşitsizliğin her iki yanı pozitif olan xy'ye bölünürse y/xy < x/xy ⟹ 1/x < 1/y elde edilir. (y < x < 0 ⟹ y^{2} > x^{2} ve 0 < x/y < 1 olduğundan diğerleri yanlıştır.)\n\nEn güçlü yanlış seçenek: **A (x^{2} > y^{2})**; x > y eşitsizliğini görüp negatif sayıların karesi alınırken sıralamanın ters döneceğini unutanların seçtiği çeldiricidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-049",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 2,
+  "q": "Bir tahtaya 1'den 14'e kadar olan tüm tam sayılar (1, 2, 3, …, 14) yazılıyor. Bir öğrenci her adımda tahtadan rastgele iki sayı siliyor; seçilen bu iki sayının ikisi de tek veya ikisi de çift ise tahtaya farklarının mutlak değerini, biri tek diğeri çift ise tahtaya toplamlarını yazıyor. Bu işlem tahtada tek bir sayı kalana kadar sürdürülüyor.\nBuna göre;\nI. İşlemin sonunda tahtada kalan sayı kesinlikle tek sayıdır.\nII. İşlemin sonunda tahtada kalan sayı 0 olabilir.\nIII. Tahtaya başlangıçta 1'den 15'e kadar olan tam sayılar yazılmış olsaydı da son kalan sayı yine tek olurdu.\n\nifadelerinden hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 0,
+  "x": "Her adımda tahtadaki tüm sayıların toplamının (S) tekliği-çiftliği değişmez; çünkü iki tek veya iki çift silinip farkları |a - b| (çift) yazıldığında S'nin mod 2 değeri değişmez, bir tek bir çift silinip toplamları (tek) yazıldığında da S'nin mod 2 değeri korunur. Başlangıçta 1'den 14'e toplam (14 · 15)/2 = 105 (tek) olduğundan son kalan sayı kesinlikle tektir (I doğru). 0 çift olduğundan son sayı 0 olamaz (II yanlış). Başlangıç 1 … 15 olsaydı toplam 120 (çift) olacağından son sayı çift kalırdı (III yanlış).\n\nEn güçlü yanlış seçenek: **C (I ve II)** veya **D (I ve III)**; 0 yazılabilmesiyle son sayının da 0 kalabileceğini düşünen veya 1 … 15 toplamının çift olduğunu hesaplamadan iki durumun aynı olacağını sananların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-050",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 3,
+  "q": "Küçükten büyüğe doğru sıralanmış ardışık n tane pozitif tam sayının en küçüğü ile en büyüğünün toplamı 35'tir. Bu dizideki tüm sayıların toplamı, en büyük sayının 10 katından 5 fazladır.\nBuna göre, bu dizideki çift sayıların toplamı kaçtır?",
+  "o": [
+   "112",
+   "119",
+   "126",
+   "133",
+   "140"
+  ],
+  "a": 2,
+  "x": "En küçük sayı a, en büyük sayı b olsun. a + b = 35 ve b - a = n - 1 ⟹ 2b = 34 + n ⟹ b = 17 + n/2. Toplam S = 35n/2 = 10b + 5 eşitliğinde b = 17 + n/2 yazılırsa 35n/2 = 170 + 5n + 5 = 175 + 5n ⟹ 25n/2 = 175 ⟹ n = 14 bulunur. Buradan b = 24 ve a = 11'dir. Dizideki çift sayılar {12, 14, 16, 18, 20, 22, 24} (7 adet, ortalaması 18) olup toplamları 7 · 18 = 126'dır.\n\nEn güçlü yanlış seçenek: **B (119)**; dizideki çift sayılar yerine tek sayıların (11, 13, …, 23) toplamı olan 7 · 17 = 119'u hesaplayan ya da uç terimi yanlış alanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-051",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 2,
+  "q": "a, b ve c sıfırdan farklı birer tam sayı olmak üzere,\n\nA = a/b,    B = b/c    ve    C = a/c\n\nsayılarından ikisinin tam sayı, birinin ise tam sayı olmadığı biliniyor.\nBuna göre;\nI. C kesinlikle tam sayıdır.\nII. A + B kesinlikle tam sayı değildir.\nIII. A · C kesinlikle tam sayıdır.\n\nifadelerinden hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "I ve II",
+   "I ve III",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 1,
+  "x": "C = A · B olduğundan eğer A ve B'nin ikisi de tam sayı olsaydı C de tam sayı olurdu (üçü birden tam sayı çıkardı). Demek ki A ve B'den biri tam sayı, diğeri tam sayı değildir; bu yüzden tam sayı olan ikinci ifade kesinlikle C'dir (I doğru). Bir tam sayı ile tam sayı olmayan bir sayının toplamı (A + B) asla tam sayı olamaz (II doğru). (a, b, c) = (3, 2, 1) seçildiğinde A = 3/2 ∉ ℤ, B = 2 ∈ ℤ ve C = 3 ∈ ℤ olur; ancak A · C = 9/2 tam sayı değildir (III yanlış).\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; A = a/b kesrinin tam sayı olduğu ve B ∉ ℤ kaldığı tek yönü inceleyip B ∈ ℤ, A ∉ ℤ durumunda A · C'nin kesirli çıkabileceğini gözden kaçıranların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-052",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 3,
+  "q": "a ve b tam sayılar olmak üzere (a > 1 ve b > 0),\n\nx = (3a + 5)/(b + 2)    ve    y = (2b + 7)/(a - 1)\n\nsayılarının her ikisi de birer tam sayıdır.\nBuna göre, a + b toplamının alabileceği en büyük değer kaçtır?",
+  "o": [
+   "38",
+   "53",
+   "65",
+   "82",
+   "83"
+  ],
+  "a": 4,
+  "x": "m = a - 1 ≥ 1 ve n = b + 2 ≥ 3 diyelim. x = (3m + 8)/n ∈ ℤ^{+} ve y = (2n + 3)/m ∈ ℤ^{+} olur.\n• Eğer x ≥ 2 ve y ≥ 2 ise 2n ≤ 3m + 8 ve 2m ≤ 2n + 3 ⟹ 4m ≤ 3m + 11 ⟹ m ≤ 11 (ve n ≤ 20 ⟹ a + b = m + n - 1 ≤ 30).\n• Eğer x = 1 ise n = 3m + 8 ⟹ y = (6m + 19)/m = 6 + 19/m ∈ ℤ ⟹ m ∈ {1, 19}. En büyük değer m = 19, n = 65 için a = 20, b = 63 ⟹ a + b = 83 bulunur.\n• Eğer y = 1 ise m = 2n + 3 ⟹ x = (6n + 17)/n = 6 + 17/n ∈ ℤ ⟹ n = 17, m = 37 ⟹ a + b = 53 < 83.\nEn büyük değer 83'tür.\n\nEn güçlü yanlış seçenek: **B (53)**; yalnızca y = 1 (n = 17, m = 37) durumunu çözüp x = 1 (m = 19, n = 65) simetrik durumunu denemeyi unutanların bulduğu değerdir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-053",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 1,
+  "q": "2 × [15 - (8 - 12 ÷ 4) × 2] + 6 ÷ 3\n\nişleminin sonucu kaçtır?",
+  "o": [
+   "12",
+   "18",
+   "24",
+   "36",
+   "42"
+  ],
+  "a": 0,
+  "x": "İç parantez: 8 - 12 ÷ 4 = 8 - 3 = 5. Köşeli parantez: 15 - 5 × 2 = 15 - 10 = 5. Dış işlem: 2 × 5 + 6 ÷ 3 = 10 + 2 = 12.\n\nEn güçlü yanlış seçenek: **E (42)**; köşeli parantez içindeki 15 - 5 × 2 işleminde çarpmaya öncelik vermeyip 10 × 2 = 20 alarak 2 × 20 + 2 = 42 bulanların düştüğü işlem önceliği hatasıdır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-054",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 2,
+  "q": "x, y ve z sıfırdan farklı gerçel sayılar olmak üzere,\n\nx/(|x|) + y/(|y|) + z/(|z|) = -1\n\nx · y < 0    ve    x - z > 0\n\nkoşulları sağlanmaktadır.\nBuna göre;\nI. z < 0\nII. (x · y)/z > 0\nIII. x > 0\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "I ve II",
+   "I ve III",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 1,
+  "x": "t/(|t|) ∈ {-1, 1} değerlerini alan üç terimin toplamı -1 ise iki sayı negatif, bir sayı pozitiftir. x · y < 0 olduğundan x ile y zıt işaretlidir; dolayısıyla üçüncü sayı olan z kesinlikle negatiftir (I doğru). xy < 0 ve z < 0 olduğu için (x · y)/z > 0 daima doğrudur (II doğru). (x, y, z) = (-1, 2, -3) seçildiğinde x - z = 2 > 0 dâhil tüm koşullar sağlanır ama x < 0'dır (III yanlış).\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; z < 0 ve x > z bilgisini görünce x'in pozitif olması gerektiğini varsayıp z < x < 0 durumunu unutanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-055",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 3,
+  "q": "Her n ≥ 1 tam sayısı için\n\nB_{n} = 1^{1} + 2^{2} + 3^{3} + … + n^{n}\n\ntoplamı tanımlanıyor.\nBuna göre, n ∈ {1, 2, 3, …, 50} değerlerinden kaç tanesi için B_{n} sayısı tek sayıdır?",
+  "o": [
+   "24",
+   "25",
+   "26",
+   "27",
+   "28"
+  ],
+  "a": 2,
+  "x": "Her k ≥ 1 tam sayısı için k^{k} ile k aynı teklik-çiftlik özelliğine sahiptir. Bu yüzden B_{n} toplamının paritesi 1 + 2 + … + n = (n(n+1))/2 toplamının paritesiyle aynıdır. İlk 4 terim incelenirse (B_{1}, B_{2}, B_{3}, B_{4}) ≡ (Tek, Tek, Çift, Çift) biçiminde 4'lü döngü oluşur. 1'den 48'e kadar 12 × 2 = 24 değer tek olur; 49 (1 (mod 4)) ve 50 (2 (mod 4)) de tek verdiğinden toplam 24 + 2 = 26 değer bulunur.\n\nEn güçlü yanlış seçenek: **B (25)**; 50 sayının yarısının tek, yarısının çift sonuç vereceğini varsayarak döngünün (T, T, Ç, Ç) kaymasını kontrol etmeden 25 işaretleyenlerin çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-056",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 2,
+  "q": "İki arkadaş aynı kitabı farklı günlerde okuyup bitiriyor:\n* Arda, ilk gün x sayfa okuyup sonraki her gün bir önceki günden 3 sayfa fazla okuyarak 7 günde kitabı tamamlıyor.\n* Berk ise aynı kitabı ilk gün y sayfa okuyup sonraki her gün bir önceki günden 2 sayfa fazla okuyarak 9 günde tamamlıyor.\n\nArda'nın son gün okuduğu sayfa sayısı, Berk'in ilk gün okuduğu sayfa sayısının 2 katına eşit olduğuna göre, bu kitap kaç sayfadır?",
+  "o": [
+   "315",
+   "324",
+   "333",
+   "342",
+   "360"
+  ],
+  "a": 0,
+  "x": "Arda'nın 7 günde okuduğu sayfa sayıları x, x+3, …, x+18 olup toplamı 7(x+9)'dur. Berk'in 9 günde okuduğu sayfa sayıları y, y+2, …, y+16 olup toplamı 9(y+8)'dir. İki toplam eşit olduğundan 7x + 63 = 9y + 72 ⟹ 7x - 9y = 9. İkinci koşuldan x + 18 = 2y ⟹ x = 2y - 18 yazılırsa 7(2y - 18) - 9y = 9 ⟹ 5y = 135 ⟹ y = 27 ve x = 36 bulunur. Kitap 7(36 + 9) = 315 sayfadır.\n\nEn güçlü yanlış seçenek: **B (324)** veya **C (333)**; 7 günün son gününü x + 18 yerine x + 21 alarak denklemi yanlış kuranların düştüğü klasik aralık sayma hatasıdır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-057",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 3,
+  "q": "1'den n'ye kadar olan ardışık pozitif tam sayılar arasından 3'ün tam katı olmayanların tümü toplandığında 432 elde ediliyor.\nBuna göre, n'nin alabileceği farklı değerlerin toplamı kaçtır?",
+  "o": [
+   "35",
+   "36",
+   "70",
+   "71",
+   "73"
+  ],
+  "a": 3,
+  "x": "1'den 3m'ye kadar olan sayılardan 3'ün katı olmayanların toplamı (3m(3m+1))/2 - 3(m(m+1))/2 = 3m^{2}'dir. 3m^{2} = 432 ⟹ m^{2} = 144 ⟹ m = 12 ve 3m = 36 bulunur. 36 sayısı 3'ün katı olduğu için toplama eklenmez; bu nedenle hem n = 35 hem de n = 36 için toplam 432 olur (n = 37 için 469 olur). Değerler toplamı 35 + 36 = 71'dir.\n\nEn güçlü yanlış seçenek: **B (36)**; 3m^{2} = 432 ⟹ m = 12 bulup yalnızca 3m = 36 değerini işaretleyen, 36'nın 3'ün katı olması sebebiyle n = 35'te de toplamın aynı kaldığını fark etmeyenlerin çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-058",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 2,
+  "q": "x bir pozitif tam sayı olmak üzere, işlem önceliği kurallarına göre hesaplanan\n\nK = 24 ÷ x + 3 × x - 2\n\nL = 24 ÷ (x + 3) × x - 2\n\nifadelerinin ikisi de birer tam sayıdır.\nBuna göre, x sayısının alabileceği farklı değerlerin toplamı kaçtır?",
+  "o": [
+   "4",
+   "7",
+   "9",
+   "10",
+   "13"
+  ],
+  "a": 3,
+  "x": "K = 24/x + 3x - 2'nin tam sayı olması için x ∈ {1, 2, 3, 4, 6, 8, 12, 24} olmalıdır. Standart işlem önceliğine göre L = 24x/(x + 3) - 2 = 22 - 72/(x + 3) olduğundan (x + 3) sayısı 72'yi bölmelidir. x'in aday bölenleri içinde x + 3 ∣ 72 koşulunu yalnızca x = 1 (x+3=4), x = 3 (x+3=6) ve x = 6 (x+3=9) sağlar. Toplam: 1 + 3 + 6 = 10.\n\nEn güçlü yanlış seçenek: **A (4)**; L = 24 ÷ (x + 3) × x - 2 ifadesinde yalnızca x + 3 ∣ 24 şartını arayıp x = 6 (24 ÷ 9 × 6 = 16) değerini kaçırarak 1 + 3 = 4 bulanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-059",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 3,
+  "q": "a, b ve c sıfırdan farklı gerçel sayılar olmak üzere,\n\na/b < b/c < 0 < c/a\n\neşitsizlikleri sağlanmaktadır.\nBuna göre;\nI. a + c > 2b\nII. a · c > b^{2}\nIII. a^{2} + c^{2} > 2b^{2}\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "II ve III"
+  ],
+  "a": 4,
+  "x": "c/a > 0 olduğundan a ve c aynı işaretli; a/b < 0 ve b/c < 0 olduğundan b bunlara zıt işaretlidir. Bu yüzden b · c < 0'dır. a/b < b/c eşitsizliğinin iki yanı b · c < 0 ile çarpılırsa yön değişir ve a · c > b^{2} bulunur (II doğru). (a - c)^{2} ≥ 0 ⟹ a^{2} + c^{2} ≥ 2ac > 2b^{2} elde edilir (III doğru). a = -4, c = -4, b = 2 değerleri için -2 < -1/2 < 0 < 1 sağlanır fakat a + c = -8 < 2b = 4'tür (I yanlış).\n\nEn güçlü yanlış seçenek: **E yerine A veya C**; özellikle a, c > 0, b < 0 durumunu inceleyip a, c < 0, b > 0 olasılığını unutarak a + c > 2b'yi de doğru kabul edenlerin veya negatif çarpmada yön değiştirmeyi unutanların düştüğü hatadır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-060",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 2,
+  "q": "x < y < z sıralamasına sahip ardışık üç tam sayı için;\nI. x · z + y tek sayıdır.\nII. (x + y)(y + z) tek sayıdır.\nIII. x^{2} + y^{2} + z^{2} çift sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "I ve II",
+   "I ve III",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 1,
+  "x": "Ardışık üç tam sayı ya (Ç, T, Ç) ya da (T, Ç, T) düzenindedir.\n• I: (Ç·Ç) + T = T ve (T·T) + Ç = T olduğundan x · z + y daima tektir (doğru).\n• II: Ardışık iki sayının toplamı daima tek olduğundan x + y ve y + z tektir; çarpımları (x+y)(y+z) daima tektir (doğru).\n• III: (Ç, T, Ç) durumunda x^{2} + y^{2} + z^{2} tek çıkar (yanlış).\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; yalnızca (T, Ç, T) durumunu deneyip (Ç, T, Ç) durumunu kontrol etmeyenlerin III'ü de doğru sanmasıdır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-061",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 2,
+  "q": "a, b ve c birbirinden farklı negatif tam sayılar olmak üzere,\n\na + b + c = -18\n\neşitliği sağlanmaktadır.\nBuna göre, a · b · c çarpımının alabileceği en büyük değer ile en küçük değer arasındaki fark kaçtır?",
+  "o": [
+   "150",
+   "180",
+   "200",
+   "210",
+   "240"
+  ],
+  "a": 1,
+  "x": "a, b, c ∈ ℤ^{-} ve birbirinden farklı olduğundan a · b · c çarpımı daima negatiftir; mutlak değeri büyüdükçe sayı küçülür, mutlak değeri küçüldükçe sayı büyür. |a| + |b| + |c| = 18 için:\n• En küçük değer için mutlak değerler birbirine en yakın seçilir: (-5)(-6)(-7) = -210.\n• En büyük değer için mutlak değerler birbirine en uzak seçilir: (-1)(-2)(-15) = -30.\nFark: -30 - (-210) = 180.\n\nEn güçlü yanlış seçenek: **C (200)**; \"birbirinden farklı\" şartını unutup (-6)(-6)(-6) = -216 ve (-1)(-1)(-16) = -16 alarak farkı 200 bulanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-062",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 3,
+  "q": "a ve b pozitif tam sayılar olmak üzere,\n\nE = 36 ÷ a × b + 24 ÷ b × a\n\nifadesi veriliyor. Bu ifade, yalnızca çarpma işlemine bölme işleminden daha yüksek öncelik verilerek (diğer kurallara uyularak) hesaplandığında 10 değerini vermektedir.\nBuna göre, E'nin standart işlem önceliği kurallarına göre hesaplanan değeri en az kaç olabilir?",
+  "o": [
+   "50",
+   "54",
+   "60",
+   "70",
+   "80"
+  ],
+  "a": 2,
+  "x": "Çarpmaya bölmeden önce öncelik verilince 36/ab + 24/ab = 60/ab = 10 ⟹ a · b = 6 bulunur. (a, b) ∈ {(1, 6), (2, 3), (3, 2), (6, 1)} için standart işlem önceliğiyle E = 36b/a + 24a/b hesaplanır: sırasıyla 220, 70, 60, 150 elde edilir. En küçük değer (a, b) = (3, 2) için 60'tır.\n\nEn güçlü yanlış seçenek: **D (70)**; (2, 3) ikilisini deneyip 54 + 16 = 70 bulduktan sonra (3, 2) ikilisini kontrol etmeden duranların seçeceği değerdir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-063",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 1,
+  "q": "x, y ve z gerçel sayıları için\n\nx^{2} · y < 0\n\ny · z^{3} > 0\n\nx · z < 0\n\neşitsizlikleri sağlanmaktadır.\nBuna göre, x, y ve z sayılarının işaretleri sırasıyla aşağıdakilerden hangisidir?",
+  "o": [
+   "+, +, -",
+   "-, -, +",
+   "-, +, -",
+   "+, -, -",
+   "-, -, -"
+  ],
+  "a": 3,
+  "x": "x^{2} > 0 olduğundan x^{2} y < 0 ⟹ y < 0 (-). y z^{3} > 0 ve y < 0 olduğundan z^{3} < 0 ⟹ z < 0 (-). x z < 0 ve z < 0 olduğundan x > 0 (+). İşaretler sırasıyla +, -, - olur.\n\nEn güçlü yanlış seçenek: **C (-, +, -)**; üssün işareti nasıl etkilediğini karıştırıp x^{2}'nin negatif olabileceğini düşünenlerin çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-064",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 3,
+  "q": "a, b, c ve d tam sayıları arasından ikişer ikişer seçilen ikililerin toplamlarıyla oluşturulan\n\na+b,    a+c,    a+d,    b+c,    b+d,    c+d\n\naltı sayının dördünün tek, ikisinin ise çift sayı olduğu ve ayrıca a · b + c · d toplamının tek sayı olduğu bilinmektedir.\nBuna göre;\nI. a + b çift sayıdır.\nII. a · c + b · d çift sayıdır.\nIII. a · b çift sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 2,
+  "x": "Dört sayının ikili 6 toplamından 4'ünün tek, 2'sinin çift olması için bu sayılardan **ikisi tek, ikisi çift** olmalıdır (3 tek-1 çift durumunda 3 tek-3 çift olur). ab + cd tek ise iki gruptan biri tamamen tek, diğeri tamamen çift olmalıdır (yani {a, b} aynı pariteli ve {c, d} aynı paritelidir). Böylece a + b daima çifttir (I doğru) ve ac, bd ikisi de tek×çift = çift olduğundan ac + bd daima çifttir (II doğru). a, b'nin ikisi de tek olabildiğinden ab tek çıkabilir (III yanlış).\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; a, b'nin çift ve c, d'nin tek olduğu tek yönlü atamayı yapıp (a, b)'nin ikisinin birden tek olabileceği simetrik durumu unutanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-065",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 2,
+  "q": "Ardışık 6 doğal sayının toplamı A'dır. Bu 6 sayıya, dizideki en büyük sayıdan hemen sonra gelen ardışık 4 doğal sayı daha eklendiğinde elde edilen tüm sayıların toplamı B oluyor.\n\nB = 2A - 27\n\nolduğuna göre, başlangıçtaki 6 sayıdan en küçüğü kaçtır?",
+  "o": [
+   "18",
+   "19",
+   "20",
+   "21",
+   "24"
+  ],
+  "a": 3,
+  "x": "İlk 6 sayı x, x+1, …, x+5 olup A = 6x + 15'tir. Sonraki 4 sayı x+6, …, x+9'un toplamı 4x + 30'dur. Tüm 10 sayının toplamı B = A + 4x + 30 = 10x + 45 olur. 10x + 45 = 2(6x + 15) - 27 ⟹ 10x + 45 = 12x + 3 ⟹ 2x = 42 ⟹ x = 21.\n\nEn güçlü yanlış seçenek: **C (20)** veya **E (24)**; B'yi A'ya eklemeden yalnızca son 4 sayının toplamı alıp ya da işlem hatasıyla 21 yerine yakın sayılara kayanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-066",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 2,
+  "q": "x ve y gerçel sayılar olmak üzere,\n\nx < x^{3} < 0 < y^{2} < y\n\neşitsizlikleri sağlanmaktadır.\nBuna göre;\nI. x · y > -1\nII. (x + 1)(1 - y) > 0\nIII. x + y > 0\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "I ve II",
+   "I ve III",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 1,
+  "x": "x < x^{3} < 0 eşitsizliğinde her iki taraf negatif olan x'e bölünürse 1 > x^{2} ⟹ -1 < x < 0 elde edilir. 0 < y^{2} < y için y > 0'a bölünürse 0 < y < 1 bulunur. -1 < x < 0 < y < 1 olduğundan |xy| < 1 ⟹ x · y > -1 (I doğru) ve x + 1 > 0, 1 - y > 0 ⟹ (x+1)(1-y) > 0 (II doğru) daima sağlanır. x = -0,8, y = 0,2 için x + y = -0,6 < 0'dır (III yanlış).\n\nEn güçlü yanlış seçenek: **A (Yalnız I)** veya **C (I ve III)**; x < x^{3} < 0 eşitsizliğini yanlış yorumlayıp x < -1 sanan öğrencilerin II'yi elediği seçenektir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-067",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 3,
+  "q": "Tam sayı olmayan a, b ve c gerçel sayıları için\n\na + b,    b + c    ve    a + c\n\nsayılarının her üçünün de birer tam sayı olduğu bilinmektedir.\nBuna göre;\nI. a, b ve c sayılarının üçü de rasyonel sayıdır.\nII. a + b + c bir tam sayıdır.\nIII. 2a, 2b ve 2c sayılarının üçü de tek tam sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız III",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 3,
+  "x": "a+b=m, b+c=n, a+c=p ∈ ℤ olsun. Buradan 2a = m + p - n ∈ ℤ, 2b = m + n - p ∈ ℤ ve 2c = n + p - m ∈ ℤ bulunur; yani a, b, c ∈ ℚ (I doğru). a, b, c tam sayı olmadığı için 2a, 2b, 2c sayılarının üçü de tek tam sayıdır (III doğru). a + b + c = (m + n + p)/2 ifadesinde m + n + p ≡ m + p - n (tek) olduğundan a + b + c tam sayı olamaz (II yanlış).\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; kesirli sayıların toplamının (a + b + c) tam sayıya tamamlanabileceğini varsayıp m + n + p toplamının mecburen tek çıktığını kontrol etmeyenlerin düştüğü tuzaktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-068",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 2,
+  "q": "Aşağıdaki ifadede □ ve △ sembollerinin yerine toplama (+), çıkarma (-) ve bölme (÷) işlemlerinden farklı iki tanesi yerleştiriliyor:\n\n12  □  6  △  4 × 2\n\nİşlem önceliği kurallarına göre hesaplanan bu ifadenin alabileceği en büyük tam sayı değeri M, en küçük tam sayı değeri ise m'dir.\nBuna göre, M - m farkı kaçtır?",
+  "o": [
+   "5",
+   "6",
+   "19",
+   "20",
+   "21"
+  ],
+  "a": 4,
+  "x": "Tüm 6 farklı işlem çifti incelendiğinde:\n• 12 + 6 ÷ 4 × 2 = 12 + (6/4)×2 = 12 + 3 = 15 (en büyük tam sayı M = 15).\n• 12 ÷ 6 - 4 × 2 = 2 - 8 = -6 (en küçük tam sayı m = -6).\n• Diğer yerleşimler 14, 10, 9 sonuçlarını verir. M - m = 15 - (-6) = 21.\n\nEn güçlü yanlış seçenek: **D (20)**; 12 + 6 ÷ 4 × 2 ifadesinde 6 ÷ 4'ün tam bölünmediğini görünce soldan sağa çarpma-bölme birleşimiyle 3 tam sayısının çıktığını göremeyip en büyük değeri 12 - 6 + 4 × 2 = 14 alanların bulduğu 14 - (-6) = 20 değeridir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-069",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 3,
+  "q": "45 sayısı, en az iki tane ardışık pozitif tam sayının toplamı biçiminde farklı şekillerde yazılabilmektedir.\nBuna göre, bu şekilde yazılabilecek tüm dizilerin terim sayılarının toplamı kaçtır?",
+  "o": [
+   "19",
+   "23",
+   "25",
+   "29",
+   "35"
+  ],
+  "a": 2,
+  "x": "İlk terimi a ≥ 1 ve terim sayısı k ≥ 2 olan ardışık dizinin toplamı (k(2a + k - 1))/2 = 45 ⟹ k(2a + k - 1) = 90 olur. k ile 2a + k - 1 zıt pariteli ve k < 2a + k - 1 (yani k < √{90}) olmalıdır. 90'ın bu koşula uyan bölenleri k ∈ {2, 3, 5, 6, 9}'dur (k = 10 ⟹ a = 0 pozitif değil). Terim sayıları toplamı: 2 + 3 + 5 + 6 + 9 = 25.\n\nEn güçlü yanlış seçenek: **E (35)**; 0'dan 9'a toplam olan k = 10 durumunu \"pozitif tam sayı\" şartına rağmen kabul edip 25 + 10 = 35 bulanların ya da k = 6 (5+6+7+8+9+10 = 45) durumunu atlayıp 19 bulanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-070",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 2,
+  "q": "a, b ve c tam sayılar olmak üzere,\n* a · b + c çift sayı,\n* a + b + c tek sayıdır.\n\nBuna göre;\nI. a · b çift sayıdır.\nII. (a + 1)(b + 1) çift sayıdır.\nIII. (a + c)(b + c) çift sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "II ve III"
+  ],
+  "a": 4,
+  "x": "a+b+c tek ise ya üçü tek ya da biri tek, ikisi çifttir. Bu dört durumdan ab + c'yi çift yapanlar (T, T, T), (T, Ç, Ç) ve (Ç, T, Ç) üçlüleridir ((Ç, Ç, T) elenir). Her üç geçerli durumda da: a ve b'den en az biri tek olduğundan (a + 1)(b + 1) daima çifttir (II doğru); ayrıca (T, T, T)'de her iki parantez çift, diğerlerinde c çift ve a, b'den biri çift olduğundan (a + c)(b + c) daima çifttir (III doğru). (T, T, T) için ab tek olduğundan I yanlıştır.\n\nEn güçlü yanlış seçenek: **C (I ve II)** ya da **D (I ve III)**; (T, T, T) durumunu gözden kaçırarak ab'nin daima çift olduğunu düşünenlerin yanıldığı şıklardır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-071",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 3,
+  "q": "x, y ve z sıfırdan farklı gerçel sayılar olmak üzere,\n\n(x - y)/z > 0,    (y - z)/x < 0    ve    x · y · z > 0\n\nkoşulları sağlanmaktadır.\nBuna göre;\nI. y > 0\nII. x + z > 0\nIII. (x - y)(z - y) > 0\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız III",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 3,
+  "x": "xyz > 0 olduğundan ya üçü pozitif ya da ikisi negatif biri pozitiftir.\n• (+, +, +) durumunda (x-y)/z > 0 ⟹ x > y ve (y-z)/x < 0 ⟹ y < z olur (yani 0 < y < x ve 0 < y < z).\n• İki negatif bir pozitif durumunda tek tutarlı atama x < 0, z < 0, y > 0'dır (diğerlerinde iki eşitsizlikten biri çelişir).\nHer iki durumda da y > 0 (I doğru) ve x - y ile z - y aynı işaretli olduğundan (x - y)(z - y) > 0 (III doğru) her zaman sağlanır. İkinci durumda x, z < 0 olduğundan x + z > 0 yanlıştır (II yanlış).\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; yalnızca üçünün de pozitif olduğu (+, +, +) durumunu inceleyip x < 0, z < 0, y > 0 durumunu keşfedemeyenlerin düştüğü tuzaktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-072",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 1,
+  "q": "a < b < c sıralamasına sahip ardışık üç tek tam sayı için\n\na + b + c = 39\n\neşitliği sağlanmaktadır.\nBuna göre, a · c - b işleminin sonucu kaçtır?",
+  "o": [
+   "152",
+   "154",
+   "156",
+   "160",
+   "165"
+  ],
+  "a": 0,
+  "x": "Ortanca sayı b = 39/3 = 13'tür. Sayılar a = 11, b = 13, c = 15 olur. a · c - b = 11 · 15 - 13 = 165 - 13 = 152.\n\nEn güçlü yanlış seçenek: **E (165)**; a · c = 165'i bulup soruda istenen - b işlemini unutanların işaretlediği değerdir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-073",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 2,
+  "q": "x bir gerçel sayı ve 1 ≤ x ≤ 5 olmak üzere,\n\nA = (2x + 14)/(x + 1)\n\nifadesinin alabileceği farklı tam sayı değerlerinin toplamı kaçtır?",
+  "o": [
+   "23",
+   "24",
+   "26",
+   "28",
+   "30"
+  ],
+  "a": 4,
+  "x": "A = (2(x + 1) + 12)/(x + 1) = 2 + 12/(x + 1). x bir **gerçel sayı** olup 1 ≤ x ≤ 5 ⟹ 2 ≤ x + 1 ≤ 6 ⟹ 2 ≤ 12/(x + 1) ≤ 6 ⟹ 4 ≤ A ≤ 8 aralığındaki tüm değerleri alır. Bu aralıktaki tam sayılar {4, 5, 6, 7, 8} olup toplamları 4 + 5 + 6 + 7 + 8 = 30'dur.\n\nEn güçlü yanlış seçenek: **A (23)**; x gerçel sayı olduğu hâlde yalnızca x ∈ {1, 2, 3, 4, 5} tam sayılarını deneyip A = 7 değerinin (x = 1,4 için) alınabileceğini kaçırarak 8 + 6 + 5 + 4 = 23 bulanların düştüğü tuzaktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-074",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 3,
+  "q": "a, b, c ve d harfleri {1, 2, 3, 4} kümesinin birbirinden farklı elemanlarını göstermek üzere,\n\nS = a^{b} - c ÷ d × a\n\nifadesi tanımlanıyor. Standart işlem önceliği kurallarına göre hesaplanan S değerinin alabileceği en büyük tam sayı değeri M, en küçük tam sayı değeri ise m'dir.\nBuna göre, M - m farkı kaçtır?",
+  "o": [
+   "64",
+   "72",
+   "75",
+   "76",
+   "78"
+  ],
+  "a": 4,
+  "x": "S = a^{b} - (c · a)/d ifadesinde a ∈ {1, 2, 3, 4} ve diğer harfler kalan elemanlardan seçilir. Standart işlem önceliğine göre d ∣ c · a olmak zorundadır:\n• a = 3, b = 4, c = 2, d = 1 ⟹ 3^{4} - 2 ÷ 1 × 3 = 81 - 6 = 75 (M = 75).\n• a = 3, b = 2, c = 4, d = 1 ⟹ 3^{2} - 4 ÷ 1 × 3 = 9 - 12 = -3 (m = -3).\nM - m = 75 - (-3) = 78.\n\nEn güçlü yanlış seçenek: **A (64)**; c ÷ d × a işleminde çarpmaya öncelik verip 2 ÷ (1 × 3) kesirli çıkar diyerek (3, 4, 2, 1) dizilimini eleyen ve a = 4, b = 3 durumunu zorlayanların yanıldığı şıktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-075",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 2,
+  "q": "a, b ve c sıfırdan farklı gerçel sayılar olmak üzere,\n\n|a · b| = -a · b\n\n|b| + c = 0\n\na + c < b\n\nkoşulları sağlanmaktadır.\nBuna göre;\nI. b > 0\nII. a > 0\nIII. a · c < 0\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "II ve III"
+  ],
+  "a": 0,
+  "x": "|b| + c = 0 ⟹ c = -|b| < 0 ve |ab| = -ab ⟹ ab < 0'dır. Eğer b < 0 olsaydı c = -(-b) = b olurdu; bu durumda a + c < b ⟹ a + b < b ⟹ a < 0 çıkardı ki b < 0 ile ab < 0 (a > 0) çelişirdi. O hâlde kesinlikle b > 0 (I doğru), a < 0 (II yanlış) ve c < 0 olduğundan a · c > 0'dır (III yanlış).\n\nEn güçlü yanlış seçenek: **E (II ve III)** veya **B (Yalnız II)**; b < 0 olasılığında c = b eşitliğini fark edemeyip a > 0, b < 0, c < 0 durumunun da sağlanabileceğini düşünenlerin düştüğü tuzaktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-076",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 2,
+  "q": "a, b ve c tam sayılar olmak üzere, 2a + 3b = c eşitliği sağlanmaktadır ve a · b + c sayısı çift sayıdır.\nBuna göre;\nI. b + c çift sayıdır.\nII. a çift sayı ise b de çift sayıdır.\nIII. a · b · c çift sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "I ve II",
+   "I ve III",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 1,
+  "x": "c = 2a + 3b yerine yazılırsa ab + 2a + 3b ≡ b(a + 1) (mod 2) çift olur. (a, b) = (Ç, T) durumunda b(a+1) tek çıkacağından mümkün olan tek pariteler (T, T, T), (T, Ç, Ç) ve (Ç, Ç, Ç)'dir. Üç durumda da b ve c aynı paritede olduğundan b + c daima çifttir (I doğru) ve a çift iken b de çifttir (II doğru). (T, T, T) için abc tektir (III yanlış).\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; b ve c aynı pariteli olduğu için abc'nin kesinlikle çift kalacağını sanıp üç değişkenin de tek olabileceği (T, T, T) durumunu atlayanların seçeceği şıktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-077",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 3,
+  "q": "1'den 26'ya kadar olan ardışık doğal sayılardan (1, 2, 3, …, 26) farklı iki tanesi siliniyor. Kalan 24 sayının toplamı, silinen bu iki sayının çarpımına eşit oluyor.\nBuna göre, silinen iki sayının toplamı kaçtır?",
+  "o": [
+   "32",
+   "34",
+   "36",
+   "38",
+   "41"
+  ],
+  "a": 2,
+  "x": "1'den 26'ya toplam (26 · 27)/2 = 351'dir. Silinen sayılar a < b olmak üzere 351 - (a + b) = a · b ⟹ ab + a + b + 1 = 352 ⟹ (a + 1)(b + 1) = 352 = 2^{5} · 11 yazılır. 1 ≤ a < b ≤ 26 olduğu için 2 ≤ a + 1 < b + 1 ≤ 27 aralığındaki tek çarpan ikilisi 16 × 22 = 352'dir. Buradan a = 15, b = 21 ve toplamları 15 + 21 = 36 bulunur.\n\nEn güçlü yanlış seçenek: **E (41)**; 352 = 11 × 32 çarpanını da alıp b = 31'in 26'dan büyük olduğunu fark etmeden 10 + 31 = 41 bulanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-078",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 2,
+  "q": "x sıfırdan farklı bir tam sayı olmak üzere, işlem önceliği kurallarına göre hesaplanan\n\nP = 18 - 12 ÷ x × 2\n\nQ = 18 - 12 ÷ (x × 2)\n\nifadelerinin ikisi de birer tam sayıdır ve P > Q eşitsizliği sağlanmaktadır.\nBuna göre, x sayısının alabileceği farklı değerlerin toplamı kaçtır?",
+  "o": [
+   "-12",
+   "-6",
+   "-1",
+   "6",
+   "12"
+  ],
+  "a": 0,
+  "x": "Standart işlem önceliğine göre P = 18 - 24/x ve Q = 18 - 6/x olur. İkisinin de tam sayı olması için x ∣ 6, yani x ∈ {± 1, ± 2, ± 3, ± 6} olmalıdır. P > Q ⟹ 18 - 24/x > 18 - 6/x ⟹ 18/x < 0 ⟹ x < 0 bulunur. O hâlde x ∈ {-1, -2, -3, -6} olup toplamları -12'dir.\n\nEn güçlü yanlış seçenek: **E (12)**; P > Q eşitsizliğinde -24/x > -6/x adımında negatif sayıyla çarpma/bölme hatası yapıp x > 0 bularak 1 + 2 + 3 + 6 = 12 işaretleyenlerin çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-079",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 3,
+  "q": "A tam sayılar kümesi, B rasyonel sayılar kümesi ve C irrasyonel sayılar kümesi olmak üzere; sıfırdan farklı x ve y gerçel sayıları için\n\nx ∈ C,    x + y ∈ B    ve    x/y ∈ A\n\nkoşulları sağlanmaktadır.\nBuna göre;\nI. x + y = 0\nII. x^{2} ∈ B\nIII. x · y ∈ B\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 0,
+  "x": "x/y = k ∈ ℤ (k ≠ 0) olduğundan x = k · y'dir. x irrasyonel olduğundan y = x/k da kesinlikle irrasyoneldir (y ∈ C). Ayrıca x + y = (k + 1)y ∈ ℚ verilmiştir; y irrasyonel olduğu hâlde rasyonel bir tam katının çıkması ancak k + 1 = 0 ⟹ k = -1 ile mümkündür. Buradan y = -x, yani x + y = 0 kesinlikle doğrudur (I doğru). x = 1 + √{2}, y = -1 - √{2} seçilirse tüm koşullar sağlanır fakat x^{2} = 3 + 2√{2} ∉ ℚ (II yanlış) ve xy = -3 - 2√{2} ∉ ℚ (III yanlış) olur.\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; x = √{2}, y = -√{2} örneğini deneyip x^{2} = 2 ve xy = -2 rasyonel çıktığı için II ve III'ü de doğru sananların düştüğü tuzaktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-080",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 2,
+  "q": "ab ve ba iki basamaklı doğal sayılar, c ise bir tam sayı olmak üzere;\n* (ab) · (ba) + c sayısı tek,\n* ab + ba sayısı tek\nsayıdır.\nBuna göre;\nI. c tek sayıdır.\nII. a · b çift sayıdır.\nIII. (ab) + c çift sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "I ve II",
+   "I ve III",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 1,
+  "x": "İki basamaklı ab = 10a + b ≡ b (mod 2) ve ba = 10b + a ≡ a (mod 2) olduğundan ab + ba tek ise a + b tektir (a ve b zıt pariteli). Bu yüzden a · b daima çifttir (II doğru) ve (ab) · (ba) daima çifttir. (ab)(ba) + c tek olduğundan c kesinlikle tektir (I doğru). ab'nin tekliği-çiftliği b'ye bağlı olduğundan (ab) + c hem tek hem çift olabilir (III yanlış).\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; ab ve ba'nın 10'lar basamağının çiftliği gereği b'nin tek veya çift olabileceğini fark etmeden ab'yi hep çift ya da tek sananların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-081",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 3,
+  "q": "a, b, c ve d tam sayılar olmak üzere,\n* a · c + b · d sayısı tek,\n* a · d + b · c sayısı çift\nsayıdır.\nBuna göre;\nI. a + c çift sayıdır.\nII. (a + d)(b + c) tek sayıdır.\nIII. a · c tek sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 2,
+  "x": "İki ifade toplanırsa (ac + bd) + (ad + bc) = (a + b)(c + d) tek bulunur. O hâlde a + b ve c + d tektir (a ile b zıt, c ile d zıt pariteli). İlk koşulda ac + bd tek olduğundan (a, b, c, d) ya (T, Ç, T, Ç) ya da (Ç, T, Ç, T) biçimindedir. Her iki durumda da a ve c aynı paritede olduğu için a + c çifttir (I doğru) ve (a + d)(b + c) = Tek · Tek = Tek'tir (II doğru). (Ç, T, Ç, T) durumunda a · c çift olduğundan III her zaman doğru değildir.\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; yalnızca (T, Ç, T, Ç) durumunu deneyerek a · c'nin hep tek kalacağını düşünenlerin yanıldığı şıktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-082",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 2,
+  "q": "Bir marangozun elinde boyları santimetre cinsinden ardışık çift tam sayılar olan n tane ahşap çıta bulunmaktadır (n ≥ 6).\n* En kısa 3 çıtanın boyları toplamı 60 cm'dir.\n* En uzun 3 çıtanın boyları toplamı, tüm çıtaların boyları toplamından 200 cm eksiktir.\n\nBuna göre, en uzun çıtanın boyu kaç santimetredir?",
+  "o": [
+   "32",
+   "34",
+   "36",
+   "38",
+   "40"
+  ],
+  "a": 3,
+  "x": "En kısa 3 çıtanın toplamı 60 ⟹ ortancası 20, sayılar 18, 20, 22'dir. En uzun 3 çıtanın toplamı tüm toplamdan 200 eksik ise baştan ilk k = n - 3 çıtanın toplamı 200'dür. İlk terimi 18 olan ardışık k çift sayının toplamı (18 + 18 + 2(k - 1))/2 · k = k(k + 17) = 200 ⟹ k^{2} + 17k - 200 = 0 ⟹ (k + 25)(k - 8) = 0 ⟹ k = 8 bulunur. Toplam çıta sayısı n = 8 + 3 = 11, en uzun çıta ise 18 + 2(10) = 38 cm'dir.\n\nEn güçlü yanlış seçenek: **A (32)**; k = 8'i toplam çıta sayısı sanıp 18 + 2(7) = 32 hesaplayanların düştüğü çeldiricidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-083",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 1,
+  "q": "(-3)^{2} - 15 ÷ (-3) + (-2)^{3} × 2 işleminin sonucu kaçtır?",
+  "o": [
+   "-20",
+   "-2",
+   "10",
+   "14",
+   "30"
+  ],
+  "a": 1,
+  "x": "(-3)^{2} = 9, -15 ÷ (-3) = +5, (-2)^{3} × 2 = (-8) × 2 = -16. Sonuç: 9 + 5 - 16 = -2.\n\nEn güçlü yanlış seçenek: **A (-20)** veya **E (30)**; (-3)^{2}'yi -9 ya da (-2)^{3}'ü +8 alarak işaret hatası yapanların bulacağı değerlerdir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-084",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 3,
+  "q": "a ve b sıfırdan farklı birer tam sayı olmak üzere,\n\nx = a/b + b/a\n\nsayısı bir tam sayıdır.\nBuna göre;\nI. a = b\nII. |a| = |b|\nIII. x^{2} = 4\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "II ve III"
+  ],
+  "a": 4,
+  "x": "d = EBOB(|a|, |b|) olmak üzere a = d · p, b = d · q (EBOB(|p|, |q|) = 1) yazalım. x = (p^{2} + q^{2})/(p · q) ∈ ℤ olduğundan p ∣ (p^{2} + q^{2}) ⟹ p ∣ q^{2} olur; p ile q aralarında asal olduğundan |p| = 1 zorunludur. Aynı şekilde |q| = 1 elde edilir. Buradan |a| = |b| = d (II doğru) ve x = ± 2 ⟹ x^{2} = 4 (III doğru) bulunur. a = 3, b = -3 için x = -2 ∈ ℤ olduğundan a = b şart değildir (I yanlış).\n\nEn güçlü yanlış seçenek: **D** yerine **C (I ve II) veya E (I, II, III gibi okunan dikkatsizlik)** — özellikle tam sayılarda a = -b durumunu unutarak a = b olması gerektiğini varsayanların düştüğü tuzaktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-085",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 2,
+  "q": "Sayı doğrusu üzerinde a < b < c biçiminde sıralanan a, b ve c gerçel sayıları için\n\na · c < 0,    |a| < |c|    ve    b · (a + c) < 0\n\nkoşulları sağlanmaktadır.\nBuna göre;\nI. a + b + c > 0\nII. b < 0\nIII. a · b · c > 0\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "II ve III"
+  ],
+  "a": 4,
+  "x": "a < b < c ve ac < 0 ⟹ a < 0 < c. |a| < |c| olduğundan a + c > 0'dır. b(a + c) < 0 eşitsizliğinden b < 0 elde edilir (II doğru). Böylece a < 0, b < 0, c > 0 ⟹ abc > 0 (III doğru). a = -3, b = -2, c = 4 seçildiğinde tüm koşullar sağlanır ama a + b + c = -1 < 0 olduğundan I her zaman doğru değildir.\n\nEn güçlü yanlış seçenek: **D** veya **I, II ve III**; |a| < |c| sebebiyle a + c > 0 olduğunu bulduktan sonra b'nin negatif etkisini hesaba katmayıp a + b + c'nin de pozitif kalacağını düşünenlerin yanıldığı noktadır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-086",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 2,
+  "q": "x ve y tam sayılar olmak üzere,\n\nx^{2} + 3x + y = 2xy + 7\n\neşitliği sağlanmaktadır.\nBuna göre;\nI. y tek sayıdır.\nII. x çift sayıdır.\nIII. x + y tek sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 0,
+  "x": "Her x ∈ ℤ için x^{2} + 3x = x(x + 3) ardışık tek-çift pariteli iki sayının çarpımı olduğundan daima çifttir. 2xy de daima çift olduğundan denklem mod 2'de 0 + y ≡ 0 + 7 ⟹ y kesinlikle tektir (I doğru). x = 1 ⟹ y = -3 ve x = 2 ⟹ y = 1 her ikisi de eşitliği sağladığından x tek de çift de olabilir; dolayısıyla II ve III her zaman doğru değildir.\n\nEn güçlü yanlış seçenek: **C (I ve II)**; denklemin solundaki x'in tek olması hâlinde eşitliğin bozulacağını sanıp yalnızca x'e çift değerler deneyenlerin çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-087",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 3,
+  "q": "x ve y pozitif tam sayılar (x > y) olmak üzere, işlem önceliği kurallarına göre hesaplanan\n\nA = 36 ÷ x + y × 2\n\nB = 36 ÷ (x - y) + y\n\nifadelerinin ikisi de birer tam sayı olup A = B eşitliği sağlanmaktadır.\nBuna göre, x + y toplamının alabileceği en küçük değer kaçtır?",
+  "o": [
+   "6",
+   "14",
+   "16",
+   "21",
+   "34"
+  ],
+  "a": 1,
+  "x": "A = 36/x + 2y ve B = 36/(x - y) + y tam sayılar olduğundan x ∣ 36 ve (x - y) ∣ 36 olmalıdır. A = B ⟹ 36/x + y = 36/(x - y). k = 36/x yazılırsa (k + y)(x - y) = 36 = kx ⟹ kx - ky + xy - y^{2} = kx ⟹ y(x - y - k) = 0. y > 0 olduğundan y = x - 36/x bulunur. y ≥ 1 ⟹ x > 36/x ⟹ x > 6 olmalıdır. 36'nın 6'dan büyük bölenleri x ∈ {9, 12, 18, 36} olup en küçük ikili (x, y) = (9, 5) için x + y = 14'tür.\n\nEn güçlü yanlış seçenek: **A (6)**; y = x - 36/x denkleminde x = 6 için y = 0 çıktığını görüp \"pozitif tam sayı\" şartını ihmal ederek 6 + 0 = 6'yı işaretleyenlerin çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-088",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 2,
+  "q": "a, b ve c birer doğal sayı olmak üzere,\n\na · b = 24    ve    b · c = 36\n\neşitlikleri sağlanmaktadır.\nBuna göre, a + b + c toplamının alabileceği en küçük değer kaçtır?",
+  "o": [
+   "16",
+   "17",
+   "19",
+   "23",
+   "32"
+  ],
+  "a": 0,
+  "x": "b hem 24'ü hem 36'yı bölmelidir; yani b ∣ 12 ⟹ b ∈ {1, 2, 3, 4, 6, 12}. Toplam a + b + c = 24/b + b + 36/b = b + 60/b olur. Değerler incelendiğinde b = 6 için 6 + 10 = 16, b = 12 için 12 + 5 = 17 bulunur. En küçük değer 16'dır.\n\nEn güçlü yanlış seçenek: **B (17)**; ortak bölenlerin en büyüğünü (b = 12) seçmenin a + b + c toplamını da en küçük yapacağını varsayarak 2 + 12 + 3 = 17 bulanların düştüğü klasik tuzaktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-089",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 3,
+  "q": "a ve b sıfırdan farklı gerçel sayılar olmak üzere,\n\n1/a < 1/b < b < a\n\neşitsizlikleri sağlanmaktadır.\nBuna göre;\nI. a · b > 0\nII. (a^{2} - 1)(b^{2} - 1) > 0\nIII. a^{2} > b^{2}\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 2,
+  "x": "1/a < 1/b olduğundan a > 0 > b olamaz.\n• Eğer a, b < 0 ise b < a < 0 ve 1/b < b ⟹ 1 > b^{2} ⟹ -1 < b < a < 0 olur.\n• Eğer a, b > 0 ise 0 < b < a ve 1/b < b ⟹ 1 < b^{2} ⟹ 1 < b < a olur.\nHer iki durumda da a ve b aynı işaretli olduğundan a · b > 0 (I doğru) ve (a^{2} - 1) ile (b^{2} - 1) aynı işaretli olduğundan (a^{2} - 1)(b^{2} - 1) > 0 (II doğru) sağlanır. İlk durumda -1 < b < a < 0 iken |b| > |a| ⟹ b^{2} > a^{2} olduğundan III her zaman doğru değildir.\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; yalnızca pozitif durumunu (1 < b < a) görerek a > b'den hemen a^{2} > b^{2} sonucunu çıkaran ve -1 < b < a < 0 aralığını atlayanların düştüğü tuzaktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-090",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 2,
+  "q": "Küçükten büyüğe doğru sıralanmış ardışık n tane pozitif tam sayının oluşturduğu bir dizide (n ≥ 6):\n* İlk 3 sayının toplamı ile son 3 sayının toplamının toplamı 120'dir.\n* İlk 5 sayının toplamı, son 5 sayının toplamından 80 eksiktir.\n\nBuna göre, bu dizideki en küçük sayı kaçtır?",
+  "o": [
+   "10",
+   "12",
+   "14",
+   "16",
+   "20"
+  ],
+  "a": 0,
+  "x": "En küçük sayı a, en büyük sayı b olsun. İlk 3 ve son 3 sayının toplamı (3a + 3) + (3b - 3) = 3(a + b) = 120 ⟹ a + b = 40. Son 5 ile ilk 5 sayının farkı (5b - 10) - (5a + 10) = 5(b - a) - 20 = 80 ⟹ 5(b - a) = 100 ⟹ b - a = 20. Buradan 2a = 20 ⟹ a = 10 (b = 30, n = 21) bulunur.\n\nEn güçlü yanlış seçenek: **B (12)**; (5b - 10) - (5a + 10) farkında ± 10'ların birbirini götürdüğünü sanıp 5(b - a) = 80 ⟹ b - a = 16 alarak a = 12 bulanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-091",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 3,
+  "q": "Bir sokaktaki evler 1'den b'ye kadar ardışık tam sayılarla numaralanmıştır (1 < a < b). Numarası a'dan küçük olan tüm evlerin kapı numaraları toplamı, numarası a'dan büyük olan tüm evlerin kapı numaraları toplamına eşittir.\na iki basamaklı bir sayı olduğuna göre, a'nın alabileceği en küçük değer kaçtır?",
+  "o": [
+   "28",
+   "35",
+   "42",
+   "49",
+   "56"
+  ],
+  "a": 1,
+  "x": "1 + … + (a - 1) = (a + 1) + … + b ⟹ ((a - 1)a)/2 = (b(b + 1))/2 - (a(a + 1))/2 ⟹ 2a^{2} = b(b + 1) elde edilir. Ardışık b ve b + 1 sayıları aralarında asal olduğundan biri bir tam kare (k^{2}), diğeri 2m^{2} biçimindedir (ve k tek, a = km'dir). İki basamaklı a ≥ 10 için b(b+1) ≥ 200 gerekir. Tek tam kareler denenirse k = 5 (25: 24 ve 26, 2m^{2} değil), k = 7 (49: 50 = 2 · 5^{2}) bulunur. Böylece b = 49, b+1 = 50 ve a = 7 · 5 = 35'tir.\n\nEn güçlü yanlış seçenek: **D (49)**; 2a^{2} = b(b+1) denklemini çözüp b = 49 bulduktan sonra a yerine b'yi işaretleyenlerin veya 25'le yanlış çarpım yapanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-092",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 1,
+  "q": "x ve y birer tam sayı olmak üzere,\n\nx · y = 18\n\neşitliğini sağlayan (x, y) ikilileri için x + y toplamının alabileceği en küçük değer kaçtır?",
+  "o": [
+   "-19",
+   "-11",
+   "-9",
+   "9",
+   "19"
+  ],
+  "a": 0,
+  "x": "x ve y tam sayılar olduğu için negatif değerler de alabilir. Çarpımları 18 olan tam sayılardan toplamı en küçük olan ikili (-1, -18) olup x + y = -19'dur.\n\nEn güçlü yanlış seçenek: **D (9)** veya **C (-9)**; tam sayıların negatif olabileceğini unutup 3 + 6 = 9 bulan ya da negatiflerde -3 - 6 = -9'un en küçük olduğunu düşünenlerin çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-093",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 2,
+  "q": "3 × [20 - 18 ÷ (2k - 1) × 2] - 4 = 20\n\ndenklemini sağlayan k değeri kaçtır?",
+  "o": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "a": 1,
+  "x": "3 × […] - 4 = 20 ⟹ 3 × […] = 24 ⟹ 20 - 18 ÷ (2k - 1) × 2 = 8 ⟹ 18 ÷ (2k - 1) × 2 = 12. Bölme ve çarpma soldan sağa yapıldığından 18/(2k - 1) · 2 = 12 ⟹ 18/(2k - 1) = 6 ⟹ 2k - 1 = 3 ⟹ k = 2.\n\nEn güçlü yanlış seçenek: **A (1)**; 2k - 1 = 3 denkleminde -1'i karşıya eksi geçirip 2k = 2 ⟹ k = 1 bulan veya işlem önceliği sırasını şaşıranların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-094",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 3,
+  "q": "a, b ve c tam sayılar olmak üzere,\n\na^{2} + b^{2} = c^{2}\n\neşitliği sağlanmaktadır.\nBuna göre;\nI. a · b çift sayıdır.\nII. a + b + c çift sayıdır.\nIII. b · c çift sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 2,
+  "x": "Bir tam sayının karesi 4'e bölündüğünde ya 0 (çift ise) ya da 1 (tek ise) kalanını verir. Eğer a ve b'nin ikisi de tek olsaydı a^{2} + b^{2} toplamı 4'e bölündüğünde 1 + 1 = 2 kalanını verirdi; oysa hiçbir tam kare c^{2} için 4'e bölümden kalan 2 olamaz. Dolayısıyla a ve b'den en az biri kesinlikle çifttir; yani a · b daima çifttir (I doğru). Ayrıca a^{2} + b^{2} = c^{2} eşitliğinde pariteye bakılırsa a + b ≡ c (mod 2) ⟹ a + b + c daima çifttir (II doğru). (a, b, c) = (4, 3, 5) üçlüsü için b · c = 15 tek olduğundan III yanlıştır.\n\nEn güçlü yanlış seçenek: **A** yerine **B (Yalnız II)** — yalnızca mod 2 kontrolü yapıp Tek^{2} + Tek^{2} = Çift^{2} durumunu mümkün sanarak I'i eleyenlerin düştüğü derin tuzaktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-095",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 2,
+  "q": "Sıfırdan farklı a, b ve c gerçel sayıları için\n\na · b^{2} < 0\n\nb - a < c\n\na + c < 0\n\neşitsizlikleri sağlanmaktadır.\nBuna göre;\nI. a < b\nII. a · b > 0\nIII. b < c\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "II ve III"
+  ],
+  "a": 4,
+  "x": "a · b^{2} < 0 ⟹ b ≠ 0 ve a < 0. İkinci eşitsizlikten b < a + c ve üçüncüden a + c < 0 olduğundan b < a + c < 0 ⟹ b < 0 bulunur. Böylece a · b > 0 daima doğrudur (II doğru). Ayrıca a < 0 olduğundan a + c < c, dolayısıyla b < a + c < c ⟹ b < c daima doğrudur (III doğru). (a, b, c) = (-5, -7, -1) üçlüsü tüm koşulları sağlar fakat a > b'dir (I yanlış).\n\nEn güçlü yanlış seçenek: **D** veya **E yerine C** — b - a < c ve a + c < 0 eşitsizliklerini birleştirip b < a + c < 0 çıkarımını yapamayanların II'yi elemesiyle oluşur."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-096",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 2,
+  "q": "x ve y gerçel sayılar olmak üzere,\n* x · y irrasyonel bir sayıdır.\n* x^{2} · y rasyonel bir sayıdır.\n\nBuna göre;\nI. x irrasyonel bir sayıdır.\nII. y rasyonel bir sayıdır.\nIII. x^{3} · y^{2} irrasyonel bir sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız III",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 3,
+  "x": "x · y ∉ ℚ olduğundan x ≠ 0 ve y ≠ 0'dır. Eğer x ∈ ℚ olsaydı xy = (x^{2} y)/x ∈ ℚ olurdu (çelişki); bu yüzden x daima irrasyoneldir (I doğru). x = ³√{2} ve y = ³√{2} seçilirse xy = ³√{4} ∉ ℚ ve x^{2} y = 2 ∈ ℚ sağlanır; ancak y rasyonel değildir (II yanlış). Son olarak x^{3} · y^{2} = (x^{2} · y) · (x · y) çarpımında ilk çarpan sıfırdan farklı rasyonel, ikinci çarpan irrasyonel olduğundan sonuç daima irrasyoneldir (III doğru).\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; x = √{2}, y = 1 gibi yalnızca kareköklü bir örnek deneyip y'nin hep rasyonel olması gerektiğini düşünenlerin düştüğü tuzaktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-097",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 3,
+  "q": "x, y ve z sıfırdan farklı gerçel sayılar olmak üzere,\n\nx · y < x · z < y · z    ve    x · y · z < 0\n\nkoşulları sağlanmaktadır.\nBuna göre;\nI. x < 0\nII. y > z\nIII. x · y < 0\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 2,
+  "x": "x · y · z < 0 ise ya üçü de negatiftir ya da ikisi pozitif, biri negatiftir:\n• Üçü de negatifse (0 < xy < xz < yz): xy < xz negatif x'e bölünürse y > z; xz < yz negatif z'ye bölünürse x > y olur; yani z < y < x < 0.\n• İkisi pozitif, biri negatifse (xy < xz < 0 < yz): y ve z pozitif, x negatiftir; xy < xz negatif x'e bölünürse y > z olur; yani x < 0 < z < y.\nHer iki durumda da x < 0 (I doğru) ve y > z (II doğru) sağlanır. İlk durumda (z=-3, y=-2, x=-1) x · y = 2 > 0 olduğundan III her zaman doğru değildir.\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; xy < xz < yz ve xyz < 0 eşitsizliklerinden dolayı üç sayının da negatif olabileceği z < y < x < 0 durumunu atlayıp yalnızca x < 0 < z < y durumunu inceleyenlerin III'ü doğru saymasıdır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-098",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 2,
+  "q": "Bir gişe kuyruğunda baştan sona doğru 1'den n'ye kadar ardışık tam sayılarla numaralanmış n kişi beklemektedir (n > 10). Kuyruğun en başından 5 kişi ve en sonundan 5 kişi kuyruktan ayrıldığında kalan kişilerin numaraları toplamı 216 oluyor.\nBuna göre, başlangıçta kuyrukta kaç kişi vardır?",
+  "o": [
+   "16",
+   "21",
+   "24",
+   "26",
+   "27"
+  ],
+  "a": 3,
+  "x": "Baştan 5 (1 … 5) ve sondan 5 (n-4 … n) kişi ayrıldığında geriye 6, 7, …, n - 5 numaralı n - 10 kişi kalır. Kalanların toplamı:\n\n(n - 10) · (6 + (n - 5))/2 = 216 ⟹ (n - 10)(n + 1) = 432\n\nAralarındaki fark 11 ve çarpımları 432 olan iki pozitif tam sayı 16 ve 27'dir (16 · 27 = 432). Buradan n - 10 = 16 ⟹ n = 26 bulunur.\n\nEn güçlü yanlış seçenek: **A (16)**; n - 10 = 16 değerini bulduktan sonra başlangıçtaki kişi sayısını soran soruda kalan kişi sayısını (16) işaretleyenlerin çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-099",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 3,
+  "q": "a, b ve c sıfırdan farklı birer rakam olup a < b < c sıralamasına sahiptir. Standart işlem önceliği kurallarına göre hesaplanan\n\n24 ÷ a ÷ b × c = 12\n\neşitliği sağlanmaktadır.\nBuna göre, a + b + c toplamının alabileceği farklı değerlerin toplamı kaçtır?",
+  "o": [
+   "13",
+   "18",
+   "24",
+   "27",
+   "31"
+  ],
+  "a": 4,
+  "x": "Soldan sağa standart işlem önceliğinde 24 ÷ a ÷ b × c = (24 c)/(a · b) = 12 ⟹ a · b = 2c elde edilir. c > b > 0 olduğundan a = 2 · c/b > 2 ⟹ a ≥ 3'tür. 1 ≤ a < b < c ≤ 9 rakamları incelenirse:\n• a = 3 için 3b = 2c ⟹ (b, c) ∈ {(4, 6), (6, 9)}. (24 ÷ 3 ÷ 6 × 9 = 12 ara adımda tam bölünmese de sonuç tam sayıdır!)\n• a = 4 için c = 2b ve b ≥ 5 ⟹ c ≥ 10 > 9 (uygun değil); a ≥ 5 için c > 2b > 10 (uygun değil).\nÜçlüler (3, 4, 6) ve (3, 6, 9) olup a + b + c değerleri 13 ve 18, toplamları ise 13 + 18 = 31'dir.\n\nEn güçlü yanlış seçenek: **A (13)**; 24 ÷ 3 ÷ 6 × 9 işleminde 8 ÷ 6 tam sayı çıkmadığı için (3, 6, 9) üçlüsünü hatalı biçimde eleyen ve yalnızca (3, 4, 6) için 13 bulanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-100",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 2,
+  "q": "a, b ve c birbirinden farklı doğal sayılar olmak üzere,\n\nA = 2a + 3b + 5c    ve    B = 3a + 4b + 6c\n\nsayılarından yalnızca biri tek sayıdır.\nBuna göre;\nI. a + b + c tek sayıdır.\nII. a · b · c çift sayıdır.\nIII. (a + b) · c çift sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız III",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 3,
+  "x": "Mod 2'de A ≡ b + c ve B ≡ a'dır. İkisinden yalnızca biri tek olduğundan A + B ≡ a + b + c daima tektir (I doğru). Toplamları tek olan üç doğal sayı ya üçü de tektir ya da biri tek, ikisi çifttir:\n• Üçü de tekse (a=1, b=3, c=5): a + b çifttir; dolayısıyla (a+b) · c çifttir, fakat a · b · c tektir (II yanlış).\n• Biri tek, ikisi çiftse: ya c çifttir ya da c tek olup a, b çifttir (a + b çift); yani her durumda (a + b) · c çifttir (III doğru).\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; A ve B'den birinin tek, diğerinin çift olması nedeniyle değişkenlerden en az birinin mutlaka çift olması gerektiğini varsayıp (a, b, c) = (1, 3, 5) tek-tek-tek durumunu gözden kaçıranların düştüğü tuzaktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-101",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 2,
+  "q": "x, y ve z sıfırdan farklı gerçel sayılar olmak üzere,\n\nx^{5} · y^{2} < 0\n\nx · y · z > 0\n\ny + z < 0\n\neşitsizlikleri sağlanmaktadır.\nBuna göre;\nI. y < 0\nII. y · z < 0\nIII. x + y + z < 0\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "II ve III"
+  ],
+  "a": 4,
+  "x": "y^{2} > 0 olduğundan x^{5} · y^{2} < 0 ⟹ x < 0. x · y · z > 0 ve x < 0 olduğundan y · z < 0 (II doğru). Ayrıca x < 0 ve y + z < 0 olduğundan x + y + z < 0 (III doğru). x = -1, y = 2, z = -3 için tüm koşullar sağlanır ancak y > 0'dır (I yanlış).\n\nEn güçlü yanlış seçenek: **C (I ve II)**; y + z < 0 ifadesinden yola çıkarak y'nin de kesinlikle negatif olması gerektiğini varsayanların yanıldığı seçenektir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-102",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 3,
+  "q": "x ve y gerçel sayılar olmak üzere,\n* x^{2} - y^{2} rasyonel bir sayıdır.\n* x + y irrasyonel bir sayıdır.\n\nBuna göre;\nI. x - y irrasyonel bir sayıdır.\nII. x ≠ y ise x - y irrasyonel bir sayıdır.\nIII. x = y ise x · y rasyonel bir sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 1,
+  "x": "x = y = √{2} seçildiğinde x^{2} - y^{2} = 0 ∈ ℚ ve x + y = 2√{2} ∉ ℚ sağlanır; ancak x - y = 0 ∈ ℚ olduğundan I yanlıştır. x = y = 1 + √{2} seçildiğinde x · y = 3 + 2√{2} ∉ ℚ olduğundan III yanlıştır. Eğer x ≠ y ise x^{2} - y^{2} = r ∈ ℚ ∖ {0} olur (x + y ≠ 0 olduğundan) ve x - y = r/(x + y) sıfırdan farklı rasyonel sayının irrasyonele bölümü olduğu için kesinlikle irrasyoneldir (II doğru).\n\nEn güçlü yanlış seçenek: **C (I ve II)** veya **D (II ve III)**; x^{2} - y^{2} = 0 durumunu unutup I'i doğru sayanlar ya da x = y = √{2} ile yetinip III'ü doğru sananlar bu şıklara düşer."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-103",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 1,
+  "q": "Ardışık dört doğal sayının en küçüğü ile en büyüğünün toplamı 25'tir.\nBuna göre, bu dört sayıdan ortadaki iki sayının çarpımı kaçtır?",
+  "o": [
+   "132",
+   "144",
+   "156",
+   "168",
+   "182"
+  ],
+  "a": 2,
+  "x": "Sayılar n, n+1, n+2, n+3 olsun. n + (n + 3) = 25 ⟹ 2n = 22 ⟹ n = 11. Sayılar 11, 12, 13, 14 olup ortadaki iki sayının çarpımı 12 × 13 = 156'dır.\n\nEn güçlü yanlış seçenek: **B (144)** veya **D (168)**; 25'in yarısı 12,5'ten ortanca sayıları hatalı belirleyip 12 × 12 = 144 ya da 12 × 14 = 168 hesaplayanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-104",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 3,
+  "q": "a, b, c ve d harfleri {2, 3, 4, 12} kümesinin birbirinden farklı elemanlarını göstermek üzere, standart işlem önceliği kurallarına göre hesaplanan\n\nM = (a ÷ b - c) × d\n\nN = a ÷ (b + c) × d\n\nifadeleri için M = N eşitliği sağlanmaktadır.\nBuna göre, M değeri kaçtır?",
+  "o": [
+   "4",
+   "6",
+   "8",
+   "9",
+   "12"
+  ],
+  "a": 1,
+  "x": "M = N ⟹ (a/b - c)d = (a · d)/(b + c). d > 0 sadeleştirilirse a/b - c = a/(b + c) ⟹ ac/(b(b + c)) = c ⟹ a = b(b + c) elde edilir. {2, 3, 4, 12} kümesinde b ≠ c için en küçük b(b+c) değeri 2(2+3) = 10 > 4 olduğundan a = 12 olmak zorundadır. Kalanlar içinde yalnızca b = 2, c = 4 ikilisi 2(2+4) = 12 verir (d = 3). Buradan M = (12 ÷ 2 - 4) × 3 = 6'dır.\n\nEn güçlü yanlış seçenek: **A (4)** veya **E (12)**; N ifadesinde çarpmaya öncelik verip N = a/((b+c)d) kurarak denemelerde takılan veya a'nın değerini (12) işaretleyenlerin çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-105",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 2,
+  "q": "a, b ve c tam sayılar olmak üzere,\n* a · (b + 1) + c · (a + 1) sayısı tek,\n* a + b + c sayısı çift\nsayıdır.\nBuna göre;\nI. c tek sayıdır.\nII. a · c tek sayıdır.\nIII. a · b tek sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 0,
+  "x": "a + b + c çift ise (a, b, c) ya üçü de çift ya da ikisi tek, biri çifttir. Bu dört parite türü a(b + 1) + c(a + 1) ifadesinde denenirse yalnızca (T, Ç, T) ve (Ç, T, T) durumlarında sonuç tek çıkar. Her iki durumda da c kesinlikle tektir (I doğru) ve a ile b zıt pariteli olduğundan a · b kesinlikle çifttir (III yanlış). (Ç, T, T) durumunda a · c çift olduğundan II yanlıştır.\n\nEn güçlü yanlış seçenek: **C (I ve II)**; yalnızca (T, Ç, T) durumunu kontrol edip a ve c'nin ikisinin birden tek kalacağını varsayanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-106",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 3,
+  "q": "Ardışık n tane pozitif tam sayının yazılı olduğu bir listede (n ≥ 4) tüm sayıların aritmetik ortalaması 15'tir. Bu listedeki tek sayıların toplamı S_{tek}, çift sayıların toplamı ise S_{çift}'tir.\n\n(S_{tek})/(S_{çift}) = 7/6\n\nolduğuna göre, bu listedeki en büyük sayı kaçtır?",
+  "o": [
+   "15",
+   "17",
+   "19",
+   "21",
+   "25"
+  ],
+  "a": 3,
+  "x": "Ardışık n tam sayının ortalaması tam sayı (15) olduğuna göre n tek sayıdır ve ortanca terim 15'tir (n = 2k + 1). Terimler 15'e göre simetrik olduğundan hem tek sayıların hem de çift sayıların ayrı ayrı aritmetik ortalaması da 15'tir! (S_{tek})/(S_{çift}) = 7/6 > 1 olduğuna göre tek sayıların adedi çift sayıların adedinden fazladır; ardışık dizide tek ve çift adetleri arasındaki fark 1 olacağından 7 tek ve 6 çift sayı vardır (n = 13, k = 6). En büyük sayı 15 + 6 = 21'dir (9 … 21).\n\nEn güçlü yanlış seçenek: **C (19)** veya **E (25)**; ortalama 15'ten hareketle tek ve çift sayıların ayrı ayrı ortalamasının da 15 kaldığını göremeyip adım sayısını yanlış hesaplayanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-107",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 2,
+  "q": "a, b ve c sıfırdan farklı birer rakam olmak üzere,\n\na + 2b + 3c = 25\n\neşitliği sağlanmaktadır.\nBuna göre, a · b · c çarpımının alabileceği en küçük değer kaçtır?",
+  "o": [
+   "14",
+   "16",
+   "18",
+   "24",
+   "30"
+  ],
+  "a": 0,
+  "x": "a, b, c ∈ {1, …, 9} için a · b · c çarpımını küçültmek adına en küçük rakamları denediğimizde: a = 1 alınırsa 2b + 3c = 24 denkleminden (b, c) ∈ {(9, 2), (6, 4), (3, 6)} ile en küçük çarpım 1 · 9 · 2 = 18 gelir. Ancak b = 1, c = 7 seçilirse a = 25 - 2 - 21 = 2 bulunur ve a · b · c = 2 · 1 · 7 = 14 elde edilir. En küçük çarpım 14'tür.\n\nEn güçlü yanlış seçenek: **C (18)**; katsayısı en küçük olan a harfine doğrudan 1 vererek en küçük çarpımın burada oluşacağını sanıp b = 1 durumunu kontrol etmeyenlerin düştüğü tuzaktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-108",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 2,
+  "q": "Bir öğrenci, x pozitif tam sayısı için verilen\n\nE = 60 ÷ (x + 2) - 2 × (x - 1)\n\nifadesindeki tüm parantezleri hatalı biçimde doğrudan silerek ifadeyi\n\nF = 60 ÷ x + 2 - 2 × x - 1\n\nbiçiminde yazıyor. Öğrenci her iki ifadeyi de standart işlem önceliği kurallarına göre hesapladığında E = F eşitliğinin sağlandığını görüyor.\nBuna göre, x sayısı kaçtır?",
+  "o": [
+   "5",
+   "6",
+   "8",
+   "9",
+   "10"
+  ],
+  "a": 4,
+  "x": "İşlem önceliğiyle E = 60/(x + 2) - 2x + 2 ve F = 60/x + 2 - 2x - 1 = 60/x - 2x + 1 olur. E = F ⟹ 60/(x + 2) - 2x + 2 = 60/x - 2x + 1 ⟹ 60/x - 60/(x + 2) = 1 ⟹ 120/(x(x + 2)) = 1 ⟹ x(x + 2) = 120. Pozitif tam sayı çözümü x = 10'dur.\n\nEn güçlü yanlış seçenek: **B (6)** veya **D (12)**; -2(x - 1) açılımında işareti dağıtmadan -2x - 2 yazarak hatalı denklem kuranların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-109",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 3,
+  "q": "a, b ve c sıfırdan farklı gerçel sayılar olmak üzere,\n\na · b + b · c > 0\n\na · b + a · c < 0\n\nb · c + a · c < 0\n\neşitsizlikleri sağlanmaktadır.\nBuna göre;\nI. b^{2} < a^{2}\nII. a · b > 0\nIII. a · b · c < 0\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 0,
+  "x": "İkinci ve üçüncü eşitsizlik toplanırsa (ab + bc) + 2ac < 0; ilk eşitsizlikten ab + bc > 0 olduğundan ac < 0 olmalıdır (a ve c zıt işaretlidir). Böylece (ab)(bc) = b^{2} ac < 0 olup ab ile bc zıt işaretlidir:\n• ab > 0 ve bc < 0 ise ab + bc > 0 ⟹ |a| > |c| ve a(b + c) < 0 ⟹ |c| > |b| olur (|b| < |c| < |a|).\n• ab < 0 ve bc > 0 ise ab + bc > 0 ⟹ |c| > |a| ve c(a + b) < 0 ⟹ |a| > |b| olur (|b| < |a| < |c|).\nHer iki durumda da |b| < |a| ⟹ b^{2} < a^{2} doğrudur (I doğru). İkinci durumda ab < 0 olduğundan II yanlıştır; (-3, -1, 2) için abc = 6 > 0 olduğundan III yanlıştır.\n\nEn güçlü yanlış seçenek: **C (I ve II)** veya **D (I ve III)**; ab > 0 veya abc < 0 olan tek bir işaret atamasıyla yetinip simetrik diğer işaret durumunu test etmeyenlerin yanıldığı şıklardır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-110",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 2,
+  "q": "Bir sporcu 10 günlük antrenman programının ilk 5 gününde her gün bir önceki günden 4 dakika fazla, sonraki 5 gününde ise her gün bir önceki günden 6 dakika fazla koşmaktadır. Sporcunun ilk 5 günde koştuğu toplam süre, son 5 günde koştuğu toplam sürenin yarısına eşittir.\nBuna göre, bu sporcu 10 günde toplam kaç dakika koşmuştur?",
+  "o": [
+   "260",
+   "330",
+   "360",
+   "390",
+   "420"
+  ],
+  "a": 3,
+  "x": "İlk gün x dk koşsun. İlk 5 gün x, x+4, x+8, x+12, x+16 olup toplamı 5(x + 8) = 5x + 40'tır. 6. gün (x + 16) + 6 = x + 22 ile başlar ve son 5 gün x+22, x+28, x+34, x+40, x+46 olup toplamı 5(x + 34) = 5x + 170'tir. 2(5x + 40) = 5x + 170 ⟹ 5x = 90 ⟹ x = 18. İlk 5 gün 130, son 5 gün 260 dakika olup 10 günlük toplam 390 dakikadır.\n\nEn güçlü yanlış seçenek: **C (360)**; 6. günkü süreyi 5. günden 6 dakika fazla yerine 4 dakika fazla (x + 20) başlatarak x = 16 ve toplamı 360 bulanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-111",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 3,
+  "q": "x ve y tam sayılar olmak üzere,\n\n(x^{2} + 3y)/2\n\nifadesinin tek tam sayı,\n\n(x · y + 2)/3\n\nifadesinin ise çift tam sayı olduğu biliniyor.\nBuna göre;\nI. x/2 tek sayıdır.\nII. x ve y sayılarının ikisi de çifttir.\nIII. y/2 tek sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "II ve III"
+  ],
+  "a": 4,
+  "x": "(xy + 2)/3 çift ise xy çifttir. (x^{2} + 3y)/2 tek ise x^{2} + 3y = 4k + 2 çifttir; yani x ve y aynı paritededir. Çarpımları çift ve pariteleri aynı olduğuna göre x ve y ikisi de çifttir (II doğru). x çift olduğundan 4 ∣ x^{2}'dir. x^{2} + 3y = 4k + 2 ifadesi 2'ye bölündüğünde 2(x^{2}/4) + 3(y/2) = 2k + 1 (tek) olduğundan y/2 daima tektir (III doğru). (x, y) = (4, 10) için tüm koşullar sağlanır (46/2=23 tek, 42/3=14 çift) ama x/2 = 2 çifttir (I yanlış).\n\nEn güçlü yanlış seçenek: **E'yi kaçırıp B (Yalnız II)** veya **I, II, III**'ü seçmek — özellikle x^{2}'nin 4'ün katı olması nedeniyle y'nin tek-çiftlik yükünü tek başına taşıdığını fark edemeyenler III'ü kaçırır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-112",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 1,
+  "q": "Sıfırdan farklı a, b ve c gerçel sayıları için a < b < 0 < c sıralaması vardır.\nBuna göre, aşağıdakilerden hangisi kesinlikle pozitiftir?",
+  "o": [
+   "b - a",
+   "a + c",
+   "b + c",
+   "a · c",
+   "b · c"
+  ],
+  "a": 0,
+  "x": "a < b < 0 olduğundan b - a > 0 farkı kesinlikle pozitiftir. a · c < 0, b · c < 0 daima negatif; a + c ve b + c ise sayıların mutlak değerlerine göre değişir.\n\nEn güçlü yanlış seçenek: **C (b + c)**; c > 0 olduğu için toplamın pozitif kalabileceğini düşünüp mutlak değerleri kıyaslamayanların seçeceği çeldiricidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-113",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 2,
+  "q": "x ve y gerçel sayılar olmak üzere,\n\nA = {x + y,  x · y,  x^{2} + y^{2}}\n\nkümesinin elemanlarından ikisinin rasyonel sayı, birinin ise irrasyonel sayı olduğu bilinmektedir.\nBuna göre;\nI. x + y irrasyonel bir sayıdır.\nII. x - y irrasyonel bir sayıdır.\nIII. (x + y)^{2} rasyonel bir sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "I ve II",
+   "I ve III",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 2,
+  "x": "(x + y)^{2} = (x^{2} + y^{2}) + 2xy özdeşliğine göre: eğer x + y rasyonel olsaydı ve diğer ikisinden biri rasyonel olsaydı üçüncüsü de rasyonel olurdu (3 rasyonel çıkardı). O hâlde tek irrasyonel eleman kesinlikle x + y'dir (I doğru); xy ve x^{2} + y^{2} rasyoneldir. Bu yüzden (x + y)^{2} = (x^{2} + y^{2}) + 2xy rasyoneldir (III doğru). x = y = √{2} seçildiğinde xy = 2, x^{2} + y^{2} = 4 ∈ ℚ ve x + y = 2√{2} ∉ ℚ olduğu hâlde x - y = 0 ∈ ℚ'dur (II yanlış).\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; x + y irrasyonel iken x - y'nin de mutlaka irrasyonel kalacağını varsayıp x = y = √{2} durumunu gözden kaçıranların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-114",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 3,
+  "q": "x ve y birbirinden farklı pozitif tam sayılar olmak üzere, standart işlem önceliği kurallarına göre hesaplanan\n\nA = 48 ÷ x ÷ y\n\nB = 48 ÷ (x ÷ y)\n\nifadelerinin ikisi de birer tam sayıdır. A + B = 40 eşitliği sağlandığına göre, x + y toplamının alabileceği farklı değerlerin toplamı kaçtır?",
+  "o": [
+   "5",
+   "7",
+   "10",
+   "12",
+   "15"
+  ],
+  "a": 3,
+  "x": "Standart işlem önceliğinde A = 48/xy ve B = 48y/x'tir. A + B = (48(y^{2} + 1))/xy = 40 ⟹ 6(y^{2} + 1) = 5xy elde edilir. EBOB(y, y^{2} + 1) = 1 olduğundan y ∣ 6 ⟹ y ∈ {1, 2, 3, 6} olabilir:\n• y = 2 ⟹ x = (6(5))/10 = 3 (A = 8, B = 32, x+y = 5).\n• y = 3 ⟹ x = (6(10))/15 = 4 (A = 4, B = 36, x+y = 7).\n• y = 1 ve y = 6 tam sayı x vermez.\nx + y değerleri 5 ve 7 olup toplamları 5 + 7 = 12'dir.\n\nEn güçlü yanlış seçenek: **A (5)** veya **B (7)**; B = 48 ÷ (x ÷ y) ifadesinin tam sayı olması için x ÷ y'nin de tam sayı olması gerektiğini sanıp (3, 2) ve (4, 3) ikililerinden birini veya ikisini eleyenlerin düştüğü hatadır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-115",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 2,
+  "q": "a, b ve c pozitif tam sayılar olmak üzere,\n\nA = a^{2} + b^{2} + 1\n\nB = a · b + c\n\nsayılarından A'nın çift, B'nin ise tek sayı olduğu bilinmektedir.\nBuna göre;\nI. a · c + b çift sayıdır.\nII. a + b tek sayıdır.\nIII. c tek sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "II ve III"
+  ],
+  "a": 4,
+  "x": "A = a^{2} + b^{2} + 1 çift ise a^{2} + b^{2} tektir; yani a ve b zıt paritelidir. Bu yüzden a + b kesinlikle tektir (II doğru) ve a · b çifttir. B = a · b + c tek olduğundan c kesinlikle tektir (III doğru). c tek olduğu için a · c + b sayısı a + b ile aynı paritededir, yani tektir (I yanlış).\n\nEn güçlü yanlış seçenek: **A** yerine **I, II ve III** — a · c + b ifadesinin paritesini a + b'ye bağlamadan çift çıkabileceğini düşünenlerin yanıldığı şıktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-116",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 3,
+  "q": "a ve b birer rasyonel sayı olmak üzere (b - √{3} ≠ 0),\n\nx = (a + 2√{3})/(b - √{3})\n\nsayısı bir rasyonel sayıdır.\nBuna göre;\nI. x = -2\nII. a + 2b = 0\nIII. a · b < 0\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "I ve II",
+   "I ve III",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 1,
+  "x": "x = r ∈ ℚ diyelim. a + 2√{3} = r(b - √{3}) ⟹ (a - rb) + (2 + r)√{3} = 0 yazılır. a, b, r ∈ ℚ ve √{3} ∉ ℚ olduğundan 2 + r = 0 ⟹ r = -2 (I doğru) ve a - (-2)b = 0 ⟹ a + 2b = 0 (II doğru) bulunur. a = b = 0 seçildiğinde x = (2√{3})/(-√{3}) = -2 ∈ ℚ koşulu sağlanır ama a · b = 0'dır (III yanlış).\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; a = -2b ⟹ a · b = -2b^{2} < 0 çıkarımını yaparken b = 0 ∈ ℚ olabileceğini unutanların düştüğü klasik \"0 ∈ ℚ\" tuzağıdır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-117",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 2,
+  "q": "Sıfırdan farklı a, b ve c gerçel sayıları için\n\na · b < 0,    a + b > 0    ve    (a - b)/c < 0\n\nkoşulları sağlanmaktadır.\nBuna göre;\nI. a · c < 0\nII. b · c > 0\nIII. a · b · c > 0\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "I ve II",
+   "I ve III",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 1,
+  "x": "ab < 0 ve a + b > 0 olduğundan a ile b zıt işaretlidir ve pozitif olanın mutlak değeri daha büyüktür:\n• a > 0, b < 0 ise a - b > 0; (a - b)/c < 0 olması için c < 0 gerekir.\n• a < 0, b > 0 ise a - b < 0; (a - b)/c < 0 olması için c > 0 gerekir.\nHer iki durumda da a · c < 0 (I doğru) ve b · c > 0 (II doğru) daima sağlanır. İkinci durumda (a = -1, b = 2, c = 1) abc = -2 < 0 olduğundan III her zaman doğru değildir.\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; yalnızca a > 0, b < 0, c < 0 durumunu inceleyip simetrik ikinci durumu atlayarak abc > 0'ı doğru kabul edenlerin seçeceği şıktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-118",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 3,
+  "q": "n pozitif bir tam sayı olmak üzere, 1'den n'ye kadar olan ardışık tam sayılar kullanılarak:\n* A = 1 - 2 + 3 - 4 + 5 - 6 + … (bir artı, bir eksi)\n* B = 1 + 2 - 3 - 4 + 5 + 6 - 7 - 8 + … (iki artı, iki eksi)\n\ntoplamları n. terimde durularak hesaplanıyor.\n\nA + B = 16\n\nolduğuna göre, n'nin alabileceği farklı değerlerin toplamı kaçtır?",
+  "o": [
+   "29",
+   "31",
+   "60",
+   "90",
+   "114"
+  ],
+  "a": 3,
+  "x": "n sayısını 4'e bölümünden kalana göre incelersek her 4'lü blok A'da -2, B'de -4 katkı verir:\n• n = 4k ⟹ A = -2k, B = -4k ⟹ A + B = -6k ≤ 0 (16 olamaz).\n• n = 4k + 1 ⟹ A = 2k + 1, B = 1 ⟹ A + B = 2k + 2.\n• n = 4k + 2 ⟹ A = -2k - 1, B = 4k + 3 ⟹ A + B = 2k + 2.\n• n = 4k + 3 ⟹ A = 2k + 2, B = 0 ⟹ A + B = 2k + 2.\n2k + 2 = 16 ⟹ k = 7 için n ∈ {29, 30, 31} değerlerinin üçü de sağlanır. Toplamları 29 + 30 + 31 = 90'dır.\n\nEn güçlü yanlış seçenek: **A (29)** veya **B (31)**; A + B = 16 değerinin 4'lü periyottaki yalnızca tek bir kalan sınıfında (n = 4k + 1 veya 4k + 3) gerçekleştiğini sanıp diğerlerini kontrol etmeyenlerin çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-119",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 2,
+  "q": "İçinde parantez bulunmayan\n\n36 ÷ 6 ÷ 2 × 4 - 3\n\nifadesinin standart işlem önceliği kurallarına göre sonucu A'dır. Aynı ifadede yalnızca bölme işlemleri sağdan sola doğru yapılarak (diğer öncelik kurallarına uyularak) elde edilen sonuç ise B'dir.\nBuna göre, B ÷ A oranı kaçtır?",
+  "o": [
+   "1",
+   "3",
+   "5",
+   "6",
+   "9"
+  ],
+  "a": 2,
+  "x": "Standart işlem önceliğine göre A = (((36 ÷ 6) ÷ 2) × 4) - 3 = (3 × 4) - 3 = 9'dur. Bölmeler sağdan sola yapıldığında B = ((36 ÷ (6 ÷ 2)) × 4) - 3 = ((36 ÷ 3) × 4) - 3 = 48 - 3 = 45 bulunur. Oran: B ÷ A = 45/9 = 5.\n\nEn güçlü yanlış seçenek: **A (1)**; standart işlem önceliğinde de bölmeyi sağdan sola yaparak A = B bulanların düştüğü işlem önceliği hatasıdır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-120",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 2,
+  "q": "Üzerlerinde 1'den 10'a kadar ardışık tam sayıların yazılı olduğu 10 adet kart, her birinde en az iki kart bulunacak şekilde A ve B kutularına dağıtılıyor.\n* A kutusundaki sayıların çarpımı tek sayıdır.\n* B kutusundaki sayıların toplamı çift sayıdır.\n\nBuna göre, B kutusundaki sayıların toplamı en fazla kaç olabilir?",
+  "o": [
+   "30",
+   "39",
+   "46",
+   "51",
+   "54"
+  ],
+  "a": 2,
+  "x": "A kutusundaki sayıların çarpımı tek ise A'da hiç çift sayı yoktur; 5 çift sayının tamamı (2, 4, 6, 8, 10, toplamı 30) B kutusundadır. B'deki sayıların toplamı çift olacağından B'ye eklenecek tek sayıların adedi çift olmalıdır. A kutusunda en az 2 kart bulunması gerektiğinden 5 tek sayıdan en fazla 2 tanesi B'ye alınabilir (en büyükleri 7 ve 9). B'nin toplamı en fazla 30 + 7 + 9 = 46 olur (A = {1, 3, 5}).\n\nEn güçlü yanlış seçenek: **E (54)** veya **A (30)**; \"A'da en az iki kart\" şartını unutup 4 tek sayıyı birden B'ye gönderenler (54) veya A'nın çarpımı tek olduğu için tüm teklerin A'da olması gerektiğini sananlar (30) bu şıklara düşer."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-121",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 2,
+  "q": "Bir kütüphane rafında yan yana dizili 7 kitabın sayfa sayıları küçükten büyüğe doğru ardışık çift tam sayılardır. Bu kitaplardan en ince dördünün sayfa sayıları toplamı, en kalın üçünün sayfa sayıları toplamından 106 fazladır.\nBuna göre, en kalın kitabın sayfa sayısı kaçtır?",
+  "o": [
+   "124",
+   "130",
+   "132",
+   "134",
+   "136"
+  ],
+  "a": 4,
+  "x": "Ortanca (4.) kitabın sayfa sayısı n (çift) olsun. Kitaplar n-6, n-4, n-2, n, n+2, n+4, n+6 olur. En ince dördünün toplamı 4n - 12, en kalın üçünün toplamı 3n + 12'dir. Fark: (4n - 12) - (3n + 12) = n - 24 = 106 ⟹ n = 130. En kalın kitap 130 + 6 = 136 sayfadır.\n\nEn güçlü yanlış seçenek: **B (130)**; ortanca kitabın sayfa sayısı olan n = 130'u bulup en kalın kitabı hesaplamadan doğrudan 130'u işaretleyenlerin çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-122",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 3,
+  "q": "a, b ve c harfleri {2, 3, 4, 6} kümesinin birbirinden farklı elemanlarını göstermek üzere, standart işlem önceliği kurallarına göre hesaplanan\n\nA = a - b ÷ c × a\n\nB = (a - b) ÷ c × a\n\nifadelerinin ikisi de birer tam sayıdır. B - A = 6 eşitliği sağlandığına göre, A'nın alabileceği farklı değerlerin çarpımı kaçtır?",
+  "o": [
+   "-4",
+   "-2",
+   "0",
+   "2",
+   "4"
+  ],
+  "a": 0,
+  "x": "Standart işlem önceliğinde A = a - ba/c ve B = (a^{2} - ba)/c'dir. Buradan B - A = a^{2}/c - a = 6 elde edilir (b sadeleşir!). {2, 3, 4, 6} kümesinde a^{2}/c - a = 6 eşitliğini yalnızca a = 6, c = 3 sağlar (36/3 - 6 = 6). Kalan elemanlardan b = 2 ve b = 4 ikisi de A ve B'yi tam sayı yapar:\n• b = 2 ⟹ A = 6 - 2 ÷ 3 × 6 = 2 (ve B = 8).\n• b = 4 ⟹ A = 6 - 4 ÷ 3 × 6 = -2 (ve B = 4).\nA değerlerinin çarpımı 2 · (-2) = -4'tür.\n\nEn güçlü yanlış seçenek: **D (2)** veya **E (4)**; b = 4 durumunda A'nın negatif (-2) çıkabileceğini atlayıp yalnızca A > 0 olan b = 2 çözümünü alanların ya da b'nin alabileceği değerleri çarpmak yerine A ile karıştıranların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-123",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 1,
+  "q": "a bir çift tam sayı ve b bir tek tam sayı olmak üzere, aşağıdakilerden hangisi kesinlikle tek sayıdır?",
+  "o": [
+   "a · b + 2",
+   "3a + 2b",
+   "(a + 1)(b + 1)",
+   "a^{2} + b^{2}",
+   "2a + 4b"
+  ],
+  "a": 3,
+  "x": "a çift ve b tek olduğundan a^{2} çift, b^{2} tektir; toplamları olan a^{2} + b^{2} kesinlikle tektir. Diğer seçeneklerin tamamı çift sayı verir.\n\nEn güçlü yanlış seçenek: **C ((a+1)(b+1))**; a + 1'in tek olduğunu görüp b + 1'in de tek olacağını sanarak çarpımı tek işaretleyenlerin yanıldığı seçenektir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-124",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 3,
+  "q": "x ve y rasyonel sayılar, z ise bir gerçel sayı olmak üzere,\n\nx + y√{2} = z√{3}\n\neşitliği sağlanmaktadır.\nBuna göre;\nI. x · y = 0 ise z = 0'dır.\nII. z rasyonel bir sayı ise x = y = z = 0'dır.\nIII. x = 0 ve y ≠ 0 ise z irrasyonel bir sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "II ve III"
+  ],
+  "a": 4,
+  "x": "x + y√{2} = z√{3} eşitliğinin karesi alınırsa 2xy√{2} = 3z^{2} - x^{2} - 2y^{2} elde edilir. Eğer z ∈ ℚ ise sağ taraf rasyonel olduğundan 2xy = 0 olmalı; buradan da x = 0 ⟹ y√{2} = z√{3} ve y = 0 ⟹ x = z√{3} durumları incelendiğinde x = y = z = 0 çıkar (II doğru). x = 0, y ≠ 0 için z = (y√{6})/3 irrasyoneldir (III doğru). x = 0, y = 1, z = (√{6})/3 için x · y = 0 olduğu hâlde z ≠ 0'dır (I yanlış).\n\nEn güçlü yanlış seçenek: **E'yi kaçırıp D veya I, II, III**'ü seçmek — z'nin irrasyonel bir gerçel sayı olabileceği durumda x = 0 iken y, z'nin sıfırdan farklı kalabileceğini göremeyenler I'i de doğru sanır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-125",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 2,
+  "q": "Sıfırdan farklı a, b ve c gerçel sayıları için\n\na^{2} · b < 0,    b · c < 0    ve    a + c < 0\n\neşitsizlikleri sağlanmaktadır.\nBuna göre;\nI. a < 0\nII. a^{2} > c^{2}\nIII. b < a\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 2,
+  "x": "a^{2} > 0 olduğundan a^{2} b < 0 ⟹ b < 0. bc < 0 ⟹ c > 0. a + c < 0 ve c > 0 olduğundan a < -c < 0'dır (I doğru). Ayrıca |a| > c > 0 ⟹ a^{2} > c^{2} elde edilir (II doğru). (a, b, c) = (-5, -1, 2) tüm koşulları sağlar fakat b > a'dır (III yanlış).\n\nEn güçlü yanlış seçenek: **A (Yalnız I)**; a + c < 0 eşitsizliğinden |a| > |c| büyüklük ilişkisini çekip karelere geçirmeyi gözden kaçıranların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-126",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 3,
+  "q": "Birbirinden farklı 13 tam sayının ikişerli tüm eşleştirmelerinden elde edilen 78 çarpımın 57 tanesi çift sayıdır.\nBuna göre, bu 13 sayının ikişerli tüm eşleştirmelerinden elde edilen 78 toplamın kaç tanesi tek sayıdır?",
+  "o": [
+   "21",
+   "36",
+   "42",
+   "48",
+   "57"
+  ],
+  "a": 2,
+  "x": "78 çarpımın 57'si çift ise 78 - 57 = 21'i tektir. İki sayının çarpımının tek olması için ikisinin de tek olması gerekir. Tek sayıların adedi t olmak üzere (t(t - 1))/2 = 21 ⟹ t(t - 1) = 42 ⟹ t = 7'dir. Çift sayıların adedi 13 - 7 = 6 olur. Toplamın tek olması için bir tek ve bir çift sayı seçilmelidir: 7 × 6 = 42.\n\nEn güçlü yanlış seçenek: **B (36)**; tek ve çift toplamların sayılarını ters hesaplayıp çift toplam sayısı olan C(7, 2) + C(6, 2) = 21 + 15 = 36'yı bulanların ya da t = 6 alanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-127",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 2,
+  "q": "k pozitif bir tam sayı olmak üzere,\n\nA = (-2)^{k} - 18 ÷ (-3) × 2 + (-1)^{k + 1}\n\nifadesi tanımlanıyor. A'nın alabileceği en küçük pozitif tam sayı değeri A_{1} ve bu değeri sağlayan k değeri k_{1}'dir.\nBuna göre, k_{1} + A_{1} toplamı kaçtır?",
+  "o": [
+   "3",
+   "8",
+   "11",
+   "12",
+   "15"
+  ],
+  "a": 1,
+  "x": "Standart işlem önceliğine göre -18 ÷ (-3) × 2 = (+6) × 2 = +12'dir; yani A = (-2)^{k} + 12 + (-1)^{k + 1} olur. k = 1 → 11, k = 2 → 15, k = 3 → -8 + 12 + 1 = 5, k = 4 → 27, k ≥ 5 tekler için negatif, çiftler için ≥ 63 bulunur. En küçük pozitif değer A_{1} = 5 (k_{1} = 3 için) olup k_{1} + A_{1} = 3 + 5 = 8'dir.\n\nEn güçlü yanlış seçenek: **A (3)** veya **D (12)**; -18 ÷ (-3) × 2 işleminde çarpmaya öncelik verip +3 alarak k_{1} = 1, A_{1} = 2 ⟹ 3 bulanlar ya da k = 3'ü atlayıp k = 1 için 1 + 11 = 12 diyenler bu şıklara düşer."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-128",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 2,
+  "q": "Ardışık n tane pozitif tam sayının yazılı olduğu bir dizide (n çift sayıdır):\n* Dizideki tek sayıların aritmetik ortalaması ile çift sayıların aritmetik ortalamasının toplamı 45'tir.\n* Dizideki en büyük sayı, en küçük sayının 2 katından 3 eksiktir.\n\nBuna göre, bu dizide kaç tane sayı vardır?",
+  "o": [
+   "12",
+   "13",
+   "14",
+   "15",
+   "16"
+  ],
+  "a": 2,
+  "x": "En küçük sayı a, en büyük sayı b olsun. n çift olduğundan tek sayılarla çift sayılar uçlardan birer adım kayar: örneğin a tek, b çift ise teklerin ortalaması (a + (b - 1))/2, çiftlerin ortalaması ((a + 1) + b)/2 olup toplamları her iki parite durumunda da a + b = 45'tir. b = 2a - 3 yerine konursa 3a - 3 = 45 ⟹ a = 16, b = 29 bulunur. Terim sayısı n = 29 - 16 + 1 = 14'tür.\n\nEn güçlü yanlış seçenek: **B (13)**; en büyük ve en küçük terimi doğru bulup terim sayısını 29 - 16 = 13 olarak hesaplayarak +1'i unutanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-129",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 3,
+  "q": "Sıfırdan farklı a, b ve c gerçel sayıları için\n\na^{2} · b < b^{2} · a,    b · c > c^{2}    ve    a < b\n\nkoşulları sağlanmaktadır.\nBuna göre;\nI. a < c\nII. a · c > 0\nIII. a · (b - c) > 0\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "II ve III"
+  ],
+  "a": 4,
+  "x": "bc > c^{2} > 0 olduğundan b ve c aynı işaretlidir; ayrıca c > 0 ⟹ b > c, c < 0 ⟹ b < c'dir. a^{2} b < b^{2} a eşitsizliğinde eğer a < 0 < b olsaydı a^{2} b > 0 > b^{2} a olurdu (çelişki). a < b verildiği için b < 0 < a da olamaz; o hâlde a ve b de aynı işaretlidir. Yani a, b, c'nin üçü de aynı işaretlidir (a · c > 0, II doğru). Tüm sayılar pozitifse a > 0 ve b > c ⟹ a(b - c) > 0; tüm sayılar negatifse a < 0 ve b < c ⟹ a(b - c) > 0'dır (III doğru). Pozitif durumda (a, b, c) = (3, 4, 1) seçildiğinde a > c olduğundan I her zaman doğru değildir.\n\nEn güçlü yanlış seçenek: **E yerine C (I ve II) veya B** — üç sayının da negatif olabileceği durumda b < c ters dönmesini ve pozitif durumda a = 3, c = 1 olabileceğini gözden kaçıranların yanıldığı şıklardır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-130",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 2,
+  "q": "a ve b birbirinden farklı doğal sayılar olmak üzere,\n\n(a + b)/2,    (a · b)/3    ve    (a - b)/4\n\nifadelerinin üçü de birer pozitif tam sayıdır.\nBuna göre, a + b toplamı en az kaçtır?",
+  "o": [
+   "6",
+   "8",
+   "10",
+   "12",
+   "14"
+  ],
+  "a": 1,
+  "x": "(a - b)/4 ∈ ℤ^{+} ⟹ a = b + 4k (k ≥ 1). (a · b)/3 ∈ ℤ^{+} olduğu için b ≠ 0 (b ≥ 1) ve 3 ∣ ab olmalıdır. En küçük a + b = 2b + 4k için değerler denenirse: b = 1, k = 1 ⟹ a = 5 (3 ∤ 5, elenir). b = 2, k = 1 ⟹ a = 6 (3 ∣ 6, uygun). En küçük toplam 6 + 2 = 8'dir.\n\nEn güçlü yanlış seçenek: **A (6)** veya **C (10)**; (5, 1) ikilisinde 3 ∣ ab şartını atlayıp 6 bulanlar ya da b = 3, a = 7 veya b = 1, a = 9 ile 10 bulanlar bu şıklara düşer."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-131",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 1,
+  "q": "(-4)^{2} ÷ (-2)^{3} + 5 × (-2) - (-3) işleminin sonucu kaçtır?",
+  "o": [
+   "-15",
+   "-9",
+   "-5",
+   "3",
+   "9"
+  ],
+  "a": 1,
+  "x": "(-4)^{2} = 16, (-2)^{3} = -8 ⟹ 16 ÷ (-8) = -2. 5 × (-2) = -10 ve -(-3) = +3. Sonuç: -2 - 10 + 3 = -9.\n\nEn güçlü yanlış seçenek: **A (-15)** veya **C (-5)**; -(-3)'ü -3 alanlar (-15) veya (-4)^{2}'yi -16 alanlar (-5) bu şıklara düşer."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-132",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 3,
+  "q": "Bir sokağa yan yana 1'den n'ye kadar ardışık tam sayılarla numaralanmış n adet sokak lambası dikilmiştir (n > 5). Numarası 4'ün tam katı olan lambaların numaraları toplamı A, numarası 4'ün tam katı olmayan lambaların numaraları toplamı ise B'dir.\n\nB - A = 182\n\nolduğuna göre, n sayısı kaçtır?",
+  "o": [
+   "25",
+   "26",
+   "27",
+   "28",
+   "29"
+  ],
+  "a": 3,
+  "x": "1'den n'ye toplam A + B = (n(n+1))/2'dir. n = 4k iken A = 4 · (k(k+1))/2 = 2k(k+1) olduğundan B - A = (4k(4k+1))/2 - 4k(k+1) = 2k(2k - 1) bulunur. 2k(2k - 1) = 182 = 14 × 13 ⟹ 2k = 14 ⟹ k = 7 ⟹ n = 28'dir. (n=26 için 183, n=27 için 210, n=29 için 211 çıkar.)\n\nEn güçlü yanlış seçenek: **B (26)**; n = 26'da 183 değerini görüp n büyüdükçe B - A'nın hep artacağını sanarak n = 28'de 4'ün katı olan 28'in A'ya geçmesiyle farkın 182'ye düşeceğini öngöremeyenlerin düştüğü tuzaktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-133",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 2,
+  "q": "x, y ve z tam sayılar olmak üzere,\n* x · y + z sayısı çift,\n* x + y · z sayısı tek\nsayıdır.\nBuna göre;\nI. x tek sayıdır.\nII. y + z çift sayıdır.\nIII. x · z + y tek sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "I ve II",
+   "I ve III",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 1,
+  "x": "İki ifade toplanırsa (xy + z) + (x + yz) = (x + z)(y + 1) tek olur. O hâlde y + 1 tek (y çift) ve x + z tektir. y çift olduğundan xy çifttir; xy + z çift olduğu için z de çifttir. x + z tek ve z çift olduğundan x kesinlikle tektir (I doğru). y ve z ikisi de çift olduğundan y + z çifttir (II doğru). xz + y = Çift + Çift = Çift olduğundan III yanlıştır.\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; (T, Ç, Ç) paritelerini doğru bulduğu hâlde x · z + y ifadesinde x tek diye toplamı tek sananların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-134",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 3,
+  "q": "Sıfırdan farklı x, y ve z gerçel sayıları için\n\nx/y > 1,    y/z < -1    ve    x + z < 0\n\nkoşulları sağlanmaktadır.\nBuna göre;\nI. y + z < 0\nII. (x - z)/(y - z) < 1\nIII. x · y · z > 0\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 3,
+  "x": "x/y > 1 ⟹ x, y aynı işaretli ve |x| > |y|. y/z < -1 ⟹ y, z zıt işaretli ve |y| > |z|. Birleştirildiğinde |x| > |y| > |z| bulunur. Bu yüzden x + z ifadesi x'in işaretini taşır; x + z < 0 ⟹ x < 0'dır. Dolayısıyla x < y < 0 < z sıralaması vardır. |y| > z olduğundan y + z < 0 (I doğru) ve (-) · (-) · (+) > 0 ⟹ xyz > 0 (III doğru) daima sağlanır. x < y < 0 < z ⟹ x - z < y - z < 0 olup negatif olan y - z'ye bölündüğünde (x - z)/(y - z) > 1 olur (II yanlış).\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; x < y ⟹ x - z < y - z adımından sonra negatif olan y - z'ye bölmede yön değiştirmeyi unutup II'yi doğru kabul edenlerin çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-135",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 2,
+  "q": "x ve y gerçel sayılar olmak üzere,\n\nx - 2y    ve    2x + y\n\nifadelerinin ikisi de birer tam sayıdır.\nBuna göre;\nI. 5x ve 5y birer tam sayıdır.\nII. x + y bir tam sayıdır.\nIII. x ve y sayılarının ikisi de tam sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 0,
+  "x": "x - 2y = m ∈ ℤ ve 2x + y = n ∈ ℤ diyelim. İkinci denklem 2 ile çarpılıp birinciyle toplanırsa 5x = m + 2n ∈ ℤ; birinci denklem 2 ile çarpılıp ikinciden çıkarılırsa 5y = n - 2m ∈ ℤ elde edilir (I doğru). x = 1/5, y = 3/5 seçildiğinde x - 2y = -1 ∈ ℤ ve 2x + y = 1 ∈ ℤ sağlanır; ancak x ve y tam sayı değildir (III yanlış) ve x + y = 4/5 tam sayı değildir (II yanlış).\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; iki tam katsayılı kombinasyonun tam sayı olması için x ve y'nin de tam sayı olması gerektiğini varsayanların II ve III'ü doğru saymasıdır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-136",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 2,
+  "q": "{2, 3, 5} kümesinin elemanları □, △ ve ○ sembollerinin yerine birer kez yazılarak\n\nA = 30 ÷ □ × △ - ○^{2}\n\nifadesi oluşturuluyor.\nStandart işlem önceliği kurallarına göre hesaplanan A değerinin alabileceği negatif olmayan en küçük tam sayı değeri kaçtır?",
+  "o": [
+   "3",
+   "5",
+   "11",
+   "14",
+   "20"
+  ],
+  "a": 0,
+  "x": "{2, 3, 5} kümesinin tüm yerleşimleri içinde standart işlem önceliğiyle A = 30/(□) × △ - ○^{2} hesaplanır: (3, 2, 5) için 20 - 25 = -5 (negatif), (5, 2, 3) için 30 ÷ 5 × 2 - 3^{2} = 12 - 9 = 3 (negatif olmayan en küçük tam sayı), diğer yerleşimlerde 14, 20, 46, 66 elde edilir. En küçük değer 3'tür.\n\nEn güçlü yanlış seçenek: **B (5)** veya **D (14)**; (3, 2, 5) diziliminde -5 bulup mutlak değerini alanlar (5) ya da (5, 2, 3) dizilimini atlayıp (5, 3, 2) için 14 bulanlar bu şıklara düşer."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-137",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 3,
+  "q": "Bir çemberin çevresine saat yönünde 7 adet tam sayı yazılıyor. Çemberdeki her sayı için, o sayı ile hemen yanındaki iki komşusunun çarpımının toplamı tek sayıdır.\nBuna göre;\nI. Çemberdeki çift sayıların adedi 2 olabilir.\nII. Çemberde yan yana bulunan en az iki tek sayı kesinlikle vardır.\nIII. Çemberdeki 7 sayının toplamı çift sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "II ve III"
+  ],
+  "a": 4,
+  "x": "Her sayı komşularının çarpımına zıt pariteli olmalıdır.\n• Eğer iki çift sayı yan yana olsaydı her birinin diğer komşusuna bakıldığında ikisi birden komşu çarpımlarını çift (yani sayıların kendisini tek!) yapmak zorunda kalırdı: çelişki! O hâlde iki çift yan yana gelemez.\n• Eğer üç tek yan yana olsaydı ortadaki tekin iki komşusu da tek olur ve çarpımları tek çıkacağından ortadaki sayı çift olmak zorunda kalırdı: çelişki! O hâlde üç tek yan yana gelemez.\nÇemberde e tane çift sayı varsa, aralarındaki e adet boşlukta 1 ya da 2 tek sayı bulunabilir: 2e ≤ 7 ≤ 3e ⟹ e = 3 zorunludur (I yanlış). Dolayısıyla 3 çift ve 4 tek sayı vardır; 3 boşluğa 4 tek yerleştiğinden mutlaka en az iki tek yan yanadır (II doğru) ve 7 sayının toplamı 4T + 3Ç = Çift'tir (III doğru).\n\nEn güçlü yanlış seçenek: **B (Yalnız II)** veya **E yerine C** — e = 2 çift sayının kalan 5 tek sayıyı üçlü grup oluşturmadan ayıramayacağını (2 + 4 = 6 < 7) göremeyenlerin yanıldığı noktadır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-138",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 2,
+  "q": "Sıfırdan farklı a, b ve c gerçel sayıları için\n\na < b < c    ve    a + b = 0\n\nkoşulları sağlanmaktadır.\nBuna göre;\nI. (a + c) · b > 0\nII. a^{2} > c^{2}\nIII. a · c > 0\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 0,
+  "x": "a < b ve a + b = 0 ⟹ b = -a > 0 ve a < 0'dır. b < c olduğundan 0 < b < c, yani a < 0 < b < c ve |a| = b < c elde edilir. c > -a ⟹ a + c > 0 ve b > 0 ⟹ (a + c) · b > 0 daima doğrudur (I doğru). |a| = b < c ⟹ a^{2} < c^{2} (II yanlış) ve a < 0 < c ⟹ a · c < 0 (III yanlış) olur.\n\nEn güçlü yanlış seçenek: **C (I ve II)**; a'nın negatif ve c'den uzaklığına dikkat etmeden a^{2}'nin c^{2}'den büyük olabileceğini düşünenlerin çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-139",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 3,
+  "q": "a ve b sıfırdan farklı birer rakam olmak üzere, devirli ondalık açılımları verilen\n\nx = 0,a̅b̅    ve    y = 0,b̅a̅\n\nsayıları için x + y = 8/9 eşitliği sağlanmaktadır.\nBuna göre, x/y oranının bir tam sayı olmasını sağlayan (a, b) ikilileri için a · b çarpımının alabileceği farklı değerlerin toplamı kaçtır?",
+  "o": [
+   "7",
+   "16",
+   "21",
+   "23",
+   "28"
+  ],
+  "a": 3,
+  "x": "x = (9a + b)/90 ve y = (9b + a)/90 olduğundan x + y = (10(a + b))/90 = (a + b)/9 = 8/9 ⟹ a + b = 8'dir. Bu durumda 9a + b = 8a + (a + b) = 8(a + 1) ve 9b + a = 8(b + 1) olur; yani x/y = (a + 1)/(b + 1) = 10/(b + 1) - 1 ∈ ℤ gerekir. b ∈ {1, …, 7} için b + 1 ∣ 10 koşulunu b = 1 (a = 7 ⟹ a · b = 7) ve b = 4 (a = 4 ⟹ a · b = 16) sağlar. Toplam: 7 + 16 = 23.\n\nEn güçlü yanlış seçenek: **A (7)**; a ve b birbirinden farklı denmediği hâlde a = b = 4 (x/y = 1) durumunu eleyerek yalnızca (7, 1) için 7'yi işaretleyenlerin düştüğü tuzaktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-140",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 2,
+  "q": "Küçükten büyüğe doğru sıralanmış:\n* Ardışık 8 tane 3'ün katı olan pozitif tam sayıdan oluşan A kümesinin en büyük elemanı,\n* Ardışık 4 tane çift pozitif tam sayıdan oluşan B kümesinin en küçük elemanına\neşittir. A kümesinin elemanları toplamı B kümesinin elemanları toplamına eşit olduğuna göre, A ∪ B kümesinin tüm elemanlarının toplamı kaçtır?",
+  "o": [
+   "168",
+   "180",
+   "192",
+   "204",
+   "216"
+  ],
+  "a": 2,
+  "x": "Ortak sınır elemanı x olsun. A'nın terimleri x-21, x-18, …, x olup toplamı S_{A} = 8x - 84'tür. B'nin terimleri x, x+2, x+4, x+6 olup toplamı S_{B} = 4x + 12'dir. 8x - 84 = 4x + 12 ⟹ 4x = 96 ⟹ x = 24 (hem 3'ün katı hem çift!). S_{A} = S_{B} = 108'dir. A ∩ B = {24} olduğundan A ∪ B kümesinin elemanları toplamı 108 + 108 - 24 = 192'dir.\n\nEn güçlü yanlış seçenek: **E (216)**; ortak eleman olan 24'ün hem A'da hem B'de sayıldığını unutup 108 + 108 = 216 toplayanların düştüğü klasik kesişim hatasıdır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-141",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 3,
+  "q": "Sıfırdan farklı a, b ve c gerçel sayıları için\n\na · b > 1\n\nb · c > -1\n\na · c = -1\n\nkoşulları sağlanmaktadır.\nBuna göre;\nI. a^{2} > 1 > c^{2}\nII. b^{2} > c^{2}\nIII. a + b + c > 0\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 2,
+  "x": "a · c = -1 olduğundan c = -1/a (a ve c zıt işaretlidir). b · c > -1 eşitsizliğinde yazılırsa -b/a > -1 ⟹ b/a < 1 elde edilir. a · b > 1 > 0 olduğundan a ve b aynı işaretlidir; dolayısıyla 0 < b/a < 1 ⟹ |b| < |a|. Buradan a^{2} = (a · b) · (a/b) > 1 · 1 = 1 ve c^{2} = 1/a^{2} < 1 çıkar (I doğru). Ayrıca a · b > 1 ⟹ |a||b| > 1 ⟹ |b| > 1/(|a|) = |c|, yani b^{2} > c^{2} daima doğrudur (II doğru). (a, b, c) = (-3, -2, 1/3) tüm koşulları sağlar fakat a + b + c = -14/3 < 0'dır (III yanlış).\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; yalnızca a, b > 0, c < 0 pozitif ağırlıklı örnekle yetinip (-3, -2, 1/3) durumunu denemediği için III'ü doğru sayanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-142",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 2,
+  "q": "Bir apartmanda 1'den 20'ye kadar ardışık tam sayılarla numaralanmış 20 daire vardır.\n* Kapı numarası tek olan dairelerin her birinde 2 posta kutusu,\n* Kapı numarası çift olan dairelerin bazılarında 1, diğerlerinde 2 posta kutusu\nbulunmaktadır. Apartmandaki tüm posta kutularının toplam sayısı tek sayıdır.\nBuna göre;\nI. 1 posta kutusuna sahip dairelerin sayısı tek sayıdır.\nII. 2 posta kutusuna sahip dairelerin sayısı çift sayıdır.\nIII. Apartmandaki her dairenin kapı numarası ile o dairedeki posta kutusu sayısı çarpılıp toplandığında elde edilen sonuç tek sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız III",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 0,
+  "x": "Tek numaralı 10 dairenin her birinde 2 posta kutusu olduğundan buradan 20 (çift) kutu gelir. Çift numaralı 10 daireden k tanesinde 1, (10 - k) tanesinde 2 kutu olsun; buradaki toplam 20 - k'dır. Genel toplam 40 - k tek sayı olduğundan k tek sayıdır (I doğru). 2 posta kutulu daire sayısı 10 + (10 - k) = 20 - k da tektir (II yanlış). Tek kapı numaraları 2 ile, çift kapı numaraları 1 veya 2 ile çarpıldığından her çarpım çift, toplamları da daima çifttir (III yanlış).\n\nEn güçlü yanlış seçenek: **C (I ve II)** veya **D (I ve III)**; 20 - k ifadesini 2 kutulu daire sayısı yerine yalnızca çift daireler arasında sanan ya da III'teki çarpımların paritesini kontrol etmeden tahmin yürütenlerin seçeceği şıklardır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-143",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 1,
+  "q": "x ve y birer negatif tam sayı olmak üzere,\n\n3x + 2y = -21\n\neşitliğini sağlayan kaç farklı (x, y) sıralı ikilisi vardır?",
+  "o": [
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "a": 1,
+  "x": "x = -a, y = -b (a, b ∈ ℤ^{+}) yazılırsa 3a + 2b = 21 olur. 2b çift ve 21 tek olduğundan a tek olmalıdır: a = 1 ⟹ b = 9, a = 3 ⟹ b = 6, a = 5 ⟹ b = 3 olmak üzere 3 ikili vardır (a = 7 ⟹ b = 0 negatif değil).\n\nEn güçlü yanlış seçenek: **C (4)**; (-7, 0) ikilisini de \"negatif tam sayı\" kümesine dâhil ederek 4 bulanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-144",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 3,
+  "q": "1'den n'ye kadar olan ardışık pozitif tam sayıların toplamı, dört basamaklı a̅b̅a̅b̅ doğal sayısına eşittir (a ve b birer rakam olup a ≠ b'dir).\nBuna göre, n sayısının alabileceği farklı değerlerin toplamı kaçtır?",
+  "o": [
+   "100",
+   "101",
+   "151",
+   "199",
+   "201"
+  ],
+  "a": 4,
+  "x": "(n(n + 1))/2 = a̅b̅a̅b̅ = 101 · a̅b̅ ⟹ n(n + 1) = 2 · 101 · a̅b̅. İki basamaklı a̅b̅ ∈ [10, 99] (a ≠ b) için 2020 ≤ n(n + 1) ≤ 19998 ⟹ 45 ≤ n ≤ 140'tır. 101 asal olduğundan 101 ∣ n veya 101 ∣ (n + 1) gerekir; bu aralıkta yalnızca n = 100 ((100 · 101)/2 = 5050, a=5, b=0) ve n = 101 ((101 · 102)/2 = 5151, a=5, b=1) değerleri sağlanır. Toplam: 100 + 101 = 201.\n\nEn güçlü yanlış seçenek: **B (101)**; b = 0 rakamını (5050) göz ardı edip yalnızca 5151 için n = 101'i bulanların düştüğü çeldiricidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-145",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 2,
+  "q": "Bir öğrenci,\n\n24 - 18 ÷ 3 × 2 + 5\n\nifadesini standart işlem önceliği kurallarına göre hesaplayıp D sonucunu buluyor. Başka bir öğrenci ise aynı ifadede bölme ve çarpma işlemlerini doğru öncelikle yaptıktan sonra toplama işlemine çıkarma işleminden daha yüksek öncelik vererek (yani toplamayı çıkarmadan önce yaparak) H sonucunu buluyor.\nBuna göre, D + H toplamı kaçtır?",
+  "o": [
+   "10",
+   "18",
+   "24",
+   "32",
+   "42"
+  ],
+  "a": 2,
+  "x": "Önce bölme ve çarpma yapılır: 18 ÷ 3 × 2 = 6 × 2 = 12. İfade 24 - 12 + 5 olur. Standart yöntemle D = (24 - 12) + 5 = 17'dir. Toplama çıkarmadan önce yapılırsa H = 24 - (12 + 5) = 24 - 17 = 7 olur. D + H = 17 + 7 = 24.\n\nEn güçlü yanlış seçenek: **E (42)**; 18 ÷ 3 × 2 işleminde çarpmaya öncelik verip 18 ÷ 6 = 3 alarak D = 26 ve H = 16 bulanların ulaştığı 26 + 16 = 42 değeridir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-146",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 3,
+  "q": "a, b, c ve d harfleri {2, 3, 4, 6} kümesinin birbirinden farklı elemanlarını göstermek üzere,\n\nK = a/b + c/d\n\nifadesi tanımlanıyor.\nBuna göre, K'nin alabileceği farklı tam sayı değerlerinin toplamı kaçtır?",
+  "o": [
+   "4",
+   "5",
+   "7",
+   "8",
+   "10"
+  ],
+  "a": 3,
+  "x": "{2, 3, 4, 6} elemanları {a, b} ve {c, d} ikililerine üç farklı biçimde ayrılabilir:\n• {2, 4} ve {3, 6}: 4/2 + 6/3 = 4 ve 2/4 + 3/6 = 1.\n• {2, 3} ve {4, 6}: 3/2 + 6/4 = 3/2 + 3/2 = 3 (diğer yönler tam sayı değil).\n• {2, 6} ve {3, 4}: 6/2 = 3 veya 2/6 = 1/3 ile 3/4, 4/3 toplamları tam sayı vermez.\nAlınabilecek tam sayı değerleri {1, 3, 4} olup toplamları 1 + 3 + 4 = 8'dir.\n\nEn güçlü yanlış seçenek: **B (5)**; kesirlerin ayrı ayrı tam sayı olması gerekmediğini yalnızca 1/2 + 1/2 = 1 için görüp 3/2 + 6/4 = 3 değerini atlayarak 1 + 4 = 5 bulanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-147",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 2,
+  "q": "Sıfırdan farklı a, b ve c gerçel sayıları için\n\na^{3} · b^{2} < 0,    a + b > 0    ve    a · c < 0\n\neşitsizlikleri sağlanmaktadır.\nBuna göre;\nI. a + c > 0\nII. b^{2} > a^{2}\nIII. b · c > 0\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "II ve III"
+  ],
+  "a": 4,
+  "x": "b^{2} > 0 olduğundan a^{3} b^{2} < 0 ⟹ a < 0. a + b > 0 ve a < 0 olduğundan b > -a > 0 ⟹ b^{2} > a^{2} (II doğru). ac < 0 ve a < 0 olduğundan c > 0; dolayısıyla b · c > 0 (III doğru). (a, b, c) = (-2, 3, 1) için tüm koşullar sağlanır ama a + c = -1 < 0'dır (I yanlış).\n\nEn güçlü yanlış seçenek: **D** veya **C**; b > 0 ve c > 0 işaretlerini bulup a + b > 0 şartından b^{2} > a^{2} büyüklük kıyaslamasını çekemeyenlerin yanıldığı noktadır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-148",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 3,
+  "q": "a, b, c ve d harfleri {2, 3, 4, 6} kümesinin birbirinden farklı elemanları olmak üzere, standart işlem önceliği kurallarına göre\n\n24 ÷ a - b × c + d = 0\n\neşitliği sağlanmaktadır.\nBuna göre, a × d - b - c işleminin sonucu kaçtır?",
+  "o": [
+   "4",
+   "6",
+   "8",
+   "10",
+   "12"
+  ],
+  "a": 0,
+  "x": "24/a + d = b · c eşitliği {2, 3, 4, 6} kümesi için incelenir. a = 2 ⟹ 12 + d = bc (kalan {3, 4, 6} ile sağlanmaz); a = 4 ⟹ 6 + d = bc (kalan {2, 3, 6} ile sağlanmaz); a = 6 ⟹ 4 + d = bc (kalan {2, 3, 4} ile sağlanmaz); yalnızca a = 3 ⟹ 8 + d = bc denkleminde d = 4 seçildiğinde 8 + 4 = 2 · 6 sağlanır. O hâlde a = 3, d = 4, b + c = 8 olup a × d - b - c = 3 × 4 - 8 = 4'tür.\n\nEn güçlü yanlış seçenek: **C (8)** veya **E (12)**; b + c = 8 veya a · d = 12 ara değerlerini bulup sorunun istediği işlemi tamamlamayanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-149",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 2,
+  "q": "Küçükten büyüğe doğru sıralanmış ardışık üç çift pozitif tam sayı olan a < b < c sayıları için\n\n1/a + 1/b + 1/c = 37/120\n\neşitliği sağlanmaktadır.\nBuna göre, a + b + c toplamı kaçtır?",
+  "o": [
+   "24",
+   "27",
+   "30",
+   "33",
+   "36"
+  ],
+  "a": 2,
+  "x": "Ortanca sayı b (çift) için 3/b ≈ 37/120 ⟹ b ≈ 360/37 ≈ 9,73 ⟹ b = 10 denenir. (a, b, c) = (8, 10, 12) için 1/8 + 1/10 + 1/12 = (15 + 12 + 10)/120 = 37/120 sağlanır (ifade a'ya göre azalan olduğundan tektir). Toplam 8 + 10 + 12 = 30.\n\nEn güçlü yanlış seçenek: **A (24)**; payda 120'yi görünce 6, 8, 10 üçlüsünü (24) kontrol etmeden tahminle işaretleyenlerin düştüğü çeldiricidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-150",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 2,
+  "q": "x ve y tam sayılar olmak üzere,\n\nx^{2} + 5xy + 4y^{2}    ve    2x^{2} + 3xy + y^{2}\n\nifadelerinin ikisi de çift sayıdır.\nBuna göre;\nI. x + y çift sayıdır.\nII. x^{2} - y^{2} çift sayıdır.\nIII. x · y çift sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "I ve II",
+   "I ve III",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 1,
+  "x": "Mod 2'de x^{2} + 5xy + 4y^{2} ≡ x^{2} + xy ≡ x(x + y) çift ve 2x^{2} + 3xy + y^{2} ≡ y(x + y) çift olur. Eğer x + y tek olsaydı hem x'in hem y'nin çift olması gerekirdi ki bu da x + y'nin tekliğiyle çelişirdi. O hâlde x + y daima çifttir (I doğru) ve x^{2} - y^{2} = (x - y)(x + y) daima çifttir (II doğru). (x, y) = (1, 1) seçildiğinde iki ifade de 10 ve 6 (çift) çıkar fakat x · y = 1 tektir (III yanlış).\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; iki çarpımın da çift olması için x ve y'nin ayrı ayrı çift olması gerektiğini sanıp (1, 1) gibi iki tek sayıyı denemeyenlerin yanıldığı şıktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-151",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 3,
+  "q": "a_{1} < a_{2} < … < a_{13} sıralamasına sahip 13 tane ardışık tek pozitif tam sayı için\n\n1/(a_{1} · a_{2}) + 1/(a_{2} · a_{3}) + 1/(a_{3} · a_{4}) + … + 1/(a_{12} · a_{13}) = 4/99\n\neşitliği sağlanmaktadır.\nBuna göre, bu dizideki ortanca sayı (a_{7}) kaçtır?",
+  "o": [
+   "15",
+   "17",
+   "19",
+   "21",
+   "23"
+  ],
+  "a": 3,
+  "x": "Ardışık tek sayılar 2'şer arttığından 1/(a_{i} · a_{i+1}) = 1/2(1/(a_{i}) - 1/(a_{i+1})) yazılır. Taraf tarafa toplanırsa 1/2(1/(a_{1}) - 1/(a_{13})) = 1/2 · (a_{13} - a_{1})/(a_{1} · a_{13}). Burada a_{13} - a_{1} = 12 · 2 = 24 olduğundan 12/(a_{1}(a_{1} + 24)) = 4/99 ⟹ a_{1}(a_{1} + 24) = 297 ⟹ (a_{1} + 33)(a_{1} - 9) = 0 ⟹ a_{1} = 9 bulunur. Ortanca terim a_{7} = 9 + 6 · 2 = 21'dir.\n\nEn güçlü yanlış seçenek: **B (17)** veya **E (23)**; 1/2 çarpanını unutup yanlış denklem kuran veya ortanca terimi a_{1} + 12 yerine yanlış adımla hesaplayanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-152",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 1,
+  "q": "x ve y gerçel sayılar olmak üzere,\n\nx · y^{2} < 0    ve    x · y > 0\n\neşitsizlikleri sağlanmaktadır.\nBuna göre, aşağıdakilerden hangisi kesinlikle negatiftir?",
+  "o": [
+   "x · y",
+   "x - y",
+   "x^{3} · y",
+   "x/y",
+   "x + y"
+  ],
+  "a": 4,
+  "x": "y^{2} > 0 olduğundan x · y^{2} < 0 ⟹ x < 0. x · y > 0 olduğundan y < 0'dır. İki negatif sayının toplamı olan x + y kesinlikle negatiftir. (xy, x^{3} y, x/y daima pozitif; x - y ise değişkendir.)\n\nEn güçlü yanlış seçenek: **B (x - y)**; negatif iki sayının farkının daima negatif kalacağını varsayanların seçtiği çeldiricidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-153",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 2,
+  "q": "x, y ve z birer pozitif tam sayı olmak üzere,\n\n(x + y)/3 = (y + z)/4 = (x + z)/5\n\neşitliği ve 10 < x · z < 100 eşitsizliği sağlanmaktadır.\nBuna göre, x + y + z toplamının alabileceği farklı değerlerin toplamı kaçtır?",
+  "o": [
+   "30",
+   "42",
+   "48",
+   "54",
+   "60"
+  ],
+  "a": 3,
+  "x": "Oran k olsun: x + y = 3k, y + z = 4k, x + z = 5k. Toplanırsa 2(x + y + z) = 12k ⟹ x + y + z = 6k. Buradan x = 2k, y = k, z = 3k bulunur; y ∈ ℤ^{+} olduğundan k ∈ ℤ^{+}'tır. 10 < x · z < 100 ⟹ 10 < 6k^{2} < 100 ⟹ 1,66 < k^{2} < 16,66 ⟹ k ∈ {2, 3, 4} olur. x + y + z = 6k değerleri 12, 18, 24 olup toplamları 12 + 18 + 24 = 54'tür.\n\nEn güçlü yanlış seçenek: **C (48)** veya **E (60)**; k = 1 (xz = 6) ya da k = 5 (xz = 150) sınır değerlerinden birini yanlışlıkla dâhil edenlerin bulduğu değerlerdir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-154",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 3,
+  "q": "a, b ve c birer doğal sayı olmak üzere,\n\n(a + 2)^{b} + (b + 1)^{c}\n\nsayısı tek sayı, a + b + c toplamı ise çift sayıdır.\nBuna göre;\nI. c sıfırdan farklıdır.\nII. a + b çift sayıdır.\nIII. c çift sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "II ve III"
+  ],
+  "a": 4,
+  "x": "Doğal sayılarda b = 0 olsaydı (a+2)^{0} + 1^{c} = 1 + 1 = 2 (çift) olurdu; bu yüzden b ≥ 1'dir.\n• Eğer c ≥ 1 ise (a+2)^{b} + (b+1)^{c} ≡ a + b + 1 tek ⟹ a + b çift ve a + b + c çift ⟹ c çifttir.\n• Eğer c = 0 ise (b+1)^{0} = 1 (tek) olduğundan (a+2)^{b} çift, yani a çift olmalıdır; a + b + 0 çift olduğundan b de çifttir ((a, b, c) = (2, 2, 0) sağlanır!).\nHer iki durumda da a + b çifttir (II doğru) ve c çifttir (III doğru). c = 0 olabildiğinden I yanlıştır.\n\nEn güçlü yanlış seçenek: **E'yi kaçırıp D veya I, II, III**'ü seçmek — özellikle c = 0 durumunda (2, 2, 0) üçlüsünün koşulu sağladığını gözden kaçıranlar I'i doğru kabul eder."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-155",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 2,
+  "q": "x pozitif bir tam sayı olmak üzere, standart işlem önceliği kurallarına göre hesaplanan\n\nM = 36 ÷ x × 2 - 4\n\nN = 36 ÷ (x × 2) - 4\n\nifadelerinin ikisi de birer tam sayıdır.\nBuna göre, M ve N sayılarının ters işaretli (M · N < 0) olmasını sağlayan x değerlerinin toplamı kaçtır?",
+  "o": [
+   "15",
+   "18",
+   "24",
+   "27",
+   "33"
+  ],
+  "a": 0,
+  "x": "M = 72/x - 4 ve N = 18/x - 4 tam sayılar olduğundan x ∣ 18 ⟹ x ∈ {1, 2, 3, 6, 9, 18}'dir.\n• x ∈ {1, 2, 3} için M > 0, N > 0.\n• x = 6 için M = 8 > 0, N = -1 < 0 (uygun).\n• x = 9 için M = 4 > 0, N = -2 < 0 (uygun).\n• x = 18 için M = 0, N = -3 (M · N = 0 /< 0, elenir).\nUygun x değerleri 6 ve 9 olup toplamları 6 + 9 = 15'tir.\n\nEn güçlü yanlış seçenek: **E (33)**; x = 18 için M = 0 çıktığını ve sıfırın işaretsiz olduğunu gözden kaçırarak 6 + 9 + 18 = 33 bulanların düştüğü tuzaktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-156",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 3,
+  "q": "Sıfırdan farklı a, b ve c gerçel sayıları için\n\n|a + b| = |a| + |b|\n\n|b + c| < |b| + |c|\n\na + b + c < 0\n\nkoşulları sağlanmaktadır.\nBuna göre;\nI. a · c < 0\nII. (a + b) · c < 0\nIII. a · b · c < 0\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "I ve II",
+   "I ve III",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 1,
+  "x": "Sıfırdan farklı sayılarda |a + b| = |a| + |b| ⟺ a ve b aynı işaretlidir; |b + c| < |b| + |c| ⟺ b ve c zıt işaretlidir. Dolayısıyla a ile c zıt işaretli (a · c < 0, I doğru), a + b ile c de zıt işaretlidir ((a + b) · c < 0, II doğru). (a, b, c) = (-2, -3, 1) seçildiğinde a + b + c = -4 < 0 sağlanır ama a · b · c = +6 > 0'dır (III yanlış).\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; a + b + c < 0 eşitsizliğini yalnızca a, b > 0, c < 0 (abc < 0) durumuyla sağlayıp a, b < 0, c > 0 (abc > 0) durumunu kontrol etmeyenlerin düştüğü çeldiricidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-157",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 2,
+  "q": "a, b ve c birbirinden farklı sayma sayıları olmak üzere,\n\na · b + b · c = 42\n\neşitliği sağlanmaktadır.\nBuna göre, a + b + c toplamının alabileceği en büyük değer ile en küçük değer arasındaki fark kaçtır?",
+  "o": [
+   "10",
+   "20",
+   "26",
+   "30",
+   "32"
+  ],
+  "a": 3,
+  "x": "b(a + c) = 42 eşitliğinde a, b, c ≥ 1 birbirinden farklı sayma sayılarıdır (a + c ≥ 3). b bölenleri incelenirse:\n• b = 1 ⟹ a + c = 42 (ör. a = 2, c = 40): a + b + c = 43 (en büyük).\n• b = 6 ⟹ a + c = 7 (ör. a = 2, c = 5) ve b = 7 ⟹ a + c = 6 (ör. a = 1, c = 5): a + b + c = 13 (en küçük).\n(b = 21 veya 42 için farklı sayma sayılarıyla a + c = 2 veya 1 sağlanamaz.) Fark: 43 - 13 = 30.\n\nEn güçlü yanlış seçenek: **C (26)**; en küçük toplam için b = 14, a + c = 3 ⟹ 17 değerini alıp b = 6 ve b = 7 çarpanlarında 13'ün oluştuğunu kaçırarak 43 - 17 = 26 bulanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-158",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 3,
+  "q": "İçinde parantez bulunmayan\n\n36 ÷ 6 × 3 ÷ 2 + 4 × 3 - 1\n\nifadesi için aşağıdaki üç sonuç tanımlanıyor:\n* Standart işlem önceliğine göre gerçek değeri D'dir.\n* İfadeye yalnızca bir çift parantez eklenerek (parantez içine en az iki sayı ve aralarındaki işlem gelecek biçimde) elde edilebilecek en büyük değer M'dir.\n* İfadeye hiç parantez eklenmeden yalnızca çarpma ve bölme işlemlerine sağdan sola doğru öncelik verilip ardından toplama-çıkarma işlemleri soldan sağa yapılarak elde edilen değer H'dir.\n\nBuna göre, M - (D + H) işleminin sonucu kaçtır?",
+  "o": [
+   "45",
+   "58",
+   "63",
+   "72",
+   "81"
+  ],
+  "a": 2,
+  "x": "• D: 36 ÷ 6 × 3 ÷ 2 + 4 × 3 - 1 = 9 + 12 - 1 = 20.\n• H: çarpma ve bölmeler sağdan sola: 3 ÷ 2 = 1,5; 6 × 1,5 = 9; 36 ÷ 9 = 4; sonra 4 + 12 - 1 = 15.\n• M: parantez yerleşimleri denendiğinde en büyük değer 36 ÷ 6 × (3 ÷ 2 + 4) × 3 - 1 = 6 × 5,5 × 3 - 1 = 98 olur.\n• M - (D + H) = 98 - (20 + 15) = 63.\n\nEn güçlü yanlış seçenek: A (45); M için 80 bulup 80 - 35 = 45 sonucuna ulaşanların cevabıdır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-159",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 2,
+  "q": "Küçükten büyüğe doğru sıralanmış ardışık beş tek doğal sayı olan a < b < c < d < e sayıları için\n\nd^{2} - a^{2} + e^{2} - b^{2} = 360\n\neşitliği sağlanmaktadır.\nBuna göre, a + b + c + d + e toplamı kaçtır?",
+  "o": [
+   "75",
+   "80",
+   "85",
+   "90",
+   "95"
+  ],
+  "a": 0,
+  "x": "Ardışık tek sayılar olduklarından d - a = 6 ve e - b = 6'dır. İki kare farkı özdeşliği kullanılırsa:\n\n(d - a)(d + a) + (e - b)(e + b) = 6(a + b + d + e) = 360 ⟹ a + b + d + e = 60\n\nOrtanca sayı c için a + e = 2c ve b + d = 2c olduğundan 4c = 60 ⟹ c = 15 bulunur. Beş sayının toplamı 5c = 5 · 15 = 75'tir.\n\nEn güçlü yanlış seçenek: **C (85)** veya **B (80)**; d - a = 6 farkını 3 ya da 4 alarak denklemi yanlış kuranların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-160",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 2,
+  "q": "x, y ve z pozitif tam sayılar olmak üzere, 3x + 5y = 2z + 4 eşitliği sağlanmaktadır ve x · y + z sayısı tek sayıdır.\nBuna göre;\nI. x + y çift sayıdır.\nII. x + z tek sayıdır.\nIII. x + y + z tek sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "I ve II",
+   "I ve III",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 1,
+  "x": "3x + 5y = 2z + 4 eşitliğinde sağ taraf çift olduğundan x ve y aynı paritededir; bu yüzden x + y daima çifttir (I doğru). Eğer x, y tekse xy tek olur; xy + z tek olacağından z çifttir ((1, 1, 2)). Eğer x, y çiftse xy çift olur; xy + z tek olacağından z tektir ((2, 4, 11)). Her iki durumda da x ile z zıt paritede olduğundan x + z daima tektir (II doğru). İlk durumda x + y + z çift olduğundan III yanlıştır.\n\nEn güçlü yanlış seçenek: **A (Yalnız I)** veya **E (I, II ve III)**; (2, 2) için z = 6 çıktığını görüp x, y çift durumunun hiç olamayacağını sananlar III'ü yanlışlıkla doğru sayar."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-161",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 2,
+  "q": "a, b ve c birbirinden farklı sayma sayıları olmak üzere,\n\na/2 + b/3 + c/6 = 4\n\neşitliği sağlanmaktadır.\nBuna göre, a + b + c toplamının alabileceği en küçük değer kaçtır?",
+  "o": [
+   "10",
+   "11",
+   "12",
+   "13",
+   "15"
+  ],
+  "a": 0,
+  "x": "Denklem 6 ile çarpılırsa 3a + 2b + c = 24 bulunur. a, b, c ≥ 1 ve birbirinden farklı olduğundan a + b + c = 24 - (2a + b) toplamını en küçük yapmak için 2a + b ifadesi en büyük yapılmalıdır. a = 7 ⟹ b = c = 1 (aynı, elenir). a = 6 ⟹ (6, 1, 4) → 11 (b = 2 ⟹ c = 2 elenir). a = 5 ⟹ 2b + c = 9 ⟹ b = 4, c = 1 alınırsa (5, 4, 1) üçlüsü için toplam 5 + 4 + 1 = 10 bulunur (2a + b ≥ 15 olması 2c + b ≤ 3 yani b = c = 1 gerektirir ki mümkün değildir). En küçük toplam 10'dur.\n\nEn güçlü yanlış seçenek: **B (11)**; a'yı mümkün olan en büyük değerde tutmaya odaklanıp a = 6 ⟹ (6, 1, 4) ile 11'i en küçük sananların düştüğü çeldiricidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-162",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 3,
+  "q": "a, b, c ve d birbirinden farklı tam sayılar olmak üzere,\n* (a + b + c)(b + c + d) çarpımı tek sayı,\n* a · d + b · c toplamı ise çift sayıdır.\n\nBuna göre;\nI. a + d çift sayıdır.\nII. a · d + b + c tek sayıdır.\nIII. b · c çift sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 2,
+  "x": "(a + b + c)(b + c + d) tek ise iki parantez de tektir. İkisinin farkı a - d çift olacağından a ve d aynı paritededir.\n• Eğer a ve d tekse a · d tek olur; ad + bc çift olduğundan b · c tek (b, c tek) bulunur: (T, T, T, T).\n• Eğer a ve d çiftse a · d çift olur; a + b + c tek olduğundan b + c tek çıkar (b ve c zıt pariteli, bc çift): (Ç, T, Ç, Ç) veya (Ç, Ç, T, Ç).\nHer iki durumda da a + d çifttir (I doğru) ve a · d ile b + c zıt pariteli olduğundan a · d + b + c daima tektir (II doğru). (T, T, T, T) durumunda b · c tek olduğundan III yanlıştır.\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; a ve d'nin yalnızca çift olabileceği ikinci durumu inceleyip (T, T, T, T) durumunu atlayanların III'ü doğru saymasıdır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-163",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 1,
+  "q": "Ardışık 5 doğal sayının toplamı 65'tir.\nBuna göre, bu sayılardan en küçüğü ile en büyüğünün çarpımı kaçtır?",
+  "o": [
+   "144",
+   "156",
+   "165",
+   "168",
+   "169"
+  ],
+  "a": 2,
+  "x": "Ortanca sayı 65/5 = 13 olduğundan sayılar 11, 12, 13, 14, 15'tir. En küçük ile en büyüğün çarpımı 11 · 15 = 165'tir.\n\nEn güçlü yanlış seçenek: **D (168)** veya **E (169)**; ortancanın hemen yanındakileri (12 · 14 = 168) ya da ortancanın karesini (13^{2} = 169) alanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-164",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 3,
+  "q": "x ve y sıfırdan farklı gerçel sayılar olmak üzere,\n\nx^{2} < y^{2} < x < -y\n\neşitsizlikleri sağlanmaktadır.\nBuna göre;\nI. x - y < 1\nII. x · y > -1\nIII. 1/x + 1/y > 0\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "II ve III"
+  ],
+  "a": 4,
+  "x": "x^{2} < x eşitsizliğinden 0 < x < 1 bulunur. x < -y ⟹ y < -x < 0'dır. Ayrıca y^{2} < x < 1 ⟹ -1 < y < 0 elde edilir. Böylece -1 < y < -x < 0 < x < 1 ve |x · y| < 1 ⟹ x · y > -1 (II doğru) sağlanır. x < -y ⟹ x + y < 0 ve xy < 0 olduğundan 1/x + 1/y = (x + y)/(x · y) > 0 daima doğrudur (III doğru). x = 0,6 ve y = -0,7 için 0,36 < 0,49 < 0,6 < 0,7 tüm eşitsizlikleri sağlar fakat x - y = 1,3 > 1'dir (I yanlış).\n\nEn güçlü yanlış seçenek: **C** veya **B**; x + y < 0 eşitsizliğini gördükten sonra payda olan x · y'nin negatifliğini unutup 1/x + 1/y < 0 sananların düştüğü hatadır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-165",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 2,
+  "q": "Parantez bulunmayan\n\n24 ÷ 4 × 3 - 6 ÷ 3 × 2\n\nifadesi üç farklı biçimde hesaplanıyor:\n* Standart işlem önceliğine göre bulunan sonuç A,\n* Çarpma işlemine bölme işleminden daha yüksek öncelik verilerek (diğer kurallara uyularak) bulunan sonuç B,\n* Bütün işlemler soldan sağa sırasıyla yapılarak bulunan sonuç C'dir.\n\nBuna göre, A + B - C işleminin sonucu kaçtır?",
+  "o": [
+   "5",
+   "7",
+   "15",
+   "21",
+   "23"
+  ],
+  "a": 1,
+  "x": "• A = (24 ÷ 4) × 3 - (6 ÷ 3) × 2 = 18 - 4 = 14.\n• B = 24 ÷ (4 × 3) - 6 ÷ (3 × 2) = 24 ÷ 12 - 6 ÷ 6 = 2 - 1 = 1.\n• C: Soldan sağa 24 ÷ 4 = 6 → 6 × 3 = 18 → 18 - 6 = 12 → 12 ÷ 3 = 4 → 4 × 2 = 8.\nSonuç: A + B - C = 14 + 1 - 8 = 7.\n\nEn güçlü yanlış seçenek: **D (21)**; A - B + C = 14 - 1 + 8 = 21 biçiminde işaretleri karıştıranların ya da C'yi yanlış hesaplayanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-166",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 3,
+  "q": "a bir pozitif tek tam sayı, n ve m ise 1'den büyük tam sayılar olmak üzere:\n* a'dan başlayarak ardışık n tane tam sayının toplamı 84'tür.\n* a'dan başlayarak ardışık m tane tek tam sayının toplamı da 84'tür.\n\nBuna göre, n + m toplamı kaçtır?",
+  "o": [
+   "11",
+   "13",
+   "15",
+   "17",
+   "19"
+  ],
+  "a": 1,
+  "x": "a tek ve m ≥ 2 ardışık tek sayının toplamı m(a + m - 1) = 84'tür (m ≤ √{84} ⟹ m ∈ {2, 3, 4, 6, 7}). a = 84/m - m + 1 yalnızca m = 2 (a = 41) ve m = 6 (a = 9) için tek çıkar.\nArdışık n tam sayının toplamı (n(2a + n - 1))/2 = 84 ⟹ n(2a + n - 1) = 168 denkleminde: a = 41 için n = 2 → 166 < 168 < 252 çözüm vermez; a = 9 için n(17 + n) = 168 ⟹ (n + 24)(n - 7) = 0 ⟹ n = 7 bulunur (9 … 15 ve 9, 11, …, 19). n + m = 7 + 6 = 13.\n\nEn güçlü yanlış seçenek: **C (15)** veya **A (11)**; m'nin diğer bölenlerinden çift a çıktığını fark etmeden devam eden ya da (n+24)(n-7)=0 adımında işlem hatası yapanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-167",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 2,
+  "q": "a, b ve c tam sayılar olmak üzere,\n* (a + 2b)(b + 3c) çarpımı tek sayı,\n* a · c + b + c toplamı ise çift sayıdır.\n\nBuna göre;\nI. (b + 1) · c çift sayıdır.\nII. a + c çift sayıdır.\nIII. a · b + c tek sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "II ve III"
+  ],
+  "a": 4,
+  "x": "(a + 2b)(b + 3c) tek ise a + 2b tek (a tek) ve b + 3c tektir (b + c tek). a tek olduğundan ac + b + c ≡ c + b + c ≡ b çifttir. b + c tek ve b çift olduğuna göre c tektir; yani (a, b, c) = (Tek, Çift, Tek). Buradan a + c = Çift (II doğru), a · b + c = Çift + Tek = Tek (III doğru) ve (b + 1) · c = Tek · Tek = Tek (I yanlış) bulunur.\n\nEn güçlü yanlış seçenek: **C (I ve II)**; b'nin çift olmasından dolayı (b + 1)c'nin paritesini yanlış değerlendiren ya da ac + b + c'deki 2c sadeleşmesini yapamayanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-168",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 3,
+  "q": "a, b ve c sıfırdan farklı gerçel sayılar olmak üzere,\n\na · b,    b · c    ve    a · c\n\nçarpımlarının üçü de birer rasyonel sayıdır.\nBuna göre;\nI. a^{2} + b^{2} + c^{2} rasyonel bir sayıdır.\nII. a · b · c rasyonel bir sayıdır.\nIII. (a + b)/c rasyonel bir sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız III",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 3,
+  "x": "a^{2} = ((a · b)(a · c))/(b · c) ifadesi sıfırdan farklı rasyonel sayıların çarpım ve bölümü olduğundan a^{2} ∈ ℚ, benzer biçimde b^{2}, c^{2} ∈ ℚ'dur; yani a^{2} + b^{2} + c^{2} ∈ ℚ'dur (I doğru). Ayrıca (a + b)/c = a/c + b/c = ab/bc + ab/ac iki rasyonel sayının toplamı olduğundan rasyoneldir (III doğru). a = b = c = √{2} seçildiğinde tüm çarpımlar 2 ∈ ℚ olur fakat abc = 2√{2} ∉ ℚ'dur (II yanlış).\n\nEn güçlü yanlış seçenek: **A (Yalnız I)** veya **E (I, II ve III)**; a = b = c = √{2} örneğini görüp III'ün rasyonel kaldığını fark etmeyenler A'ya, hepsinin rasyonel olması gerektiğini sananlar E'ye düşer."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-169",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 2,
+  "q": "a, b ve c gerçel sayıları için\n\na < b < 0 < c    ve    |a| > c > |b|\n\nkoşulları sağlanmaktadır.\nBuna göre, aşağıdakilerden hangisi kesinlikle pozitiftir?",
+  "o": [
+   "a + c",
+   "a + b + c",
+   "a · (b + c)",
+   "(a + c) · c",
+   "(a + b + c) · b"
+  ],
+  "a": 4,
+  "x": "a < b < 0 < c ve |a| > c > |b| olduğundan a + c < 0 (A negatif) ve b < 0 olduğu için a + b + c < 0'dır (B negatif). c > |b| ⟹ b + c > 0 olup a < 0 ⟹ a(b + c) < 0 (C negatif) ve a+c < 0, c > 0 ⟹ (a + c)c < 0'dır (D negatif). Ancak a + b + c < 0 ve b < 0 olduğundan (a + b + c) · b > 0 daima pozitiftir.\n\nEn güçlü yanlış seçenek: **B (a + b + c)** veya **C (a(b+c))**; |a| > c > |b| sıralamasındaki büyüklükleri karıştırıp a + b + c'nin pozitif olabileceğini düşünenlerin çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-170",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 2,
+  "q": "x ve y pozitif tam sayılar olmak üzere, standart işlem önceliği kurallarına göre\n\n5 × x - 36 ÷ y × 2 = 21\n\neşitliği sağlanmaktadır.\nBuna göre, x + y toplamının alabileceği farklı değerlerin toplamı kaçtır?",
+  "o": [
+   "23",
+   "35",
+   "41",
+   "49",
+   "54"
+  ],
+  "a": 3,
+  "x": "Standart işlem önceliğine göre 5x - 72/y = 21 ⟹ 72/y = 5x - 21 ∈ ℤ^{+}. Bu değer 72'nin pozitif böleni olup 5x - 21 ≡ 4 (mod 5) koşulunu sağlamalıdır. 72'nin 5'e bölümünden 4 kalanını veren bölenleri 4, 9 ve 24'tür:\n• 5x - 21 = 4 ⟹ x = 5, y = 18 ⟹ x + y = 23.\n• 5x - 21 = 9 ⟹ x = 6, y = 8 ⟹ x + y = 14.\n• 5x - 21 = 24 ⟹ x = 9, y = 3 ⟹ x + y = 12.\nToplam: 23 + 14 + 12 = 49.\n\nEn güçlü yanlış seçenek: **B (35)**; 36 ÷ y × 2 ifadesinde y'nin mutlaka 36'yı bölmesi gerektiğini sanarak (6, 8) ikilisini (36 ÷ 8 × 2 = 9) kaçırıp 23 + 12 = 35 bulanların düştüğü tuzaktır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-171",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 3,
+  "q": "a, b ve c tam sayılar olmak üzere,\n\n(a^{2} + b^{2})/2\n\nifadesinin bir tek tam sayı, a · b · c çarpımının ise çift sayı olduğu bilinmektedir.\nBuna göre;\nI. a ve b sayılarının ikisi de tektir.\nII. c çift sayıdır.\nIII. (a + b)/2 tek sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "I ve II",
+   "I ve III",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 1,
+  "x": "(a^{2} + b^{2})/2 tek ise a^{2} + b^{2} = 4k + 2 (4'e bölümünden kalan 2 olan çift sayı) olur. Eğer a ve b çift olsaydı kareleri 4'ün katı olacağından toplamın yarısı çift çıkardı; eğer biri tek biri çift olsaydı toplam tek olur ve 2'ye bölünmezdi. O hâlde a ve b kesinlikle tektir (I doğru). a · b tek ve a · b · c çift olduğundan c kesinlikle çifttir (II doğru). (a, b, c) = (1, 3, 2) için (1 + 9)/2 = 5 (tek) ve abc = 6 (çift) sağlanır ama (a + b)/2 = 2 çifttir (III yanlış).\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; (a, b) = (1, 1) örneğini görüp a ve b'nin aynı kalan sınıfında kaldığını varsayarak (a + b)/2'nin de daima tek olacağını düşünenlerin çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-172",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 1,
+  "q": "(-3)^{3} + 24 ÷ (-4) × 2 - (-5) işleminin sonucu kaçtır?",
+  "o": [
+   "-44",
+   "-34",
+   "-25",
+   "-16",
+   "20"
+  ],
+  "a": 1,
+  "x": "(-3)^{3} = -27, 24 ÷ (-4) × 2 = (-6) × 2 = -12 ve -(-5) = +5. Sonuç: -27 - 12 + 5 = -34.\n\nEn güçlü yanlış seçenek: **C (-25)**; 24 ÷ (-4) × 2 işleminde çarpmaya öncelik verip 24 ÷ (-8) = -3 alarak -27 - 3 + 5 = -25 bulanların düştüğü işlem önceliği hatasıdır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-173",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 2,
+  "q": "Küçükten büyüğe doğru sıralanmış ardışık n tane çift pozitif tam sayının bulunduğu bir dizide (n ≥ 6):\n* İlk 4 sayının toplamı 44'tür.\n* Dizinin tüm elemanlarının toplamı, en büyük sayının 7 katından 12 eksiktir.\n\nBuna göre, bu dizide kaç tane sayı vardır?",
+  "o": [
+   "10",
+   "11",
+   "12",
+   "13",
+   "14"
+  ],
+  "a": 0,
+  "x": "İlk 4 çift sayının toplamı 44 ise ortalamaları 11, sayılar 8, 10, 12, 14'tür (a_{1} = 8). Son terim a_{n} = 8 + 2(n - 1) = 2n + 6 ve tüm toplam S_{n} = (8 + 2n + 6)/2 · n = n^{2} + 7n'dir. Koşuldan n^{2} + 7n = 7(2n + 6) - 12 ⟹ n^{2} - 7n - 30 = 0 ⟹ (n - 10)(n + 3) = 0 ⟹ n = 10 bulunur.\n\nEn güçlü yanlış seçenek: **C (12)**; ilk terimi 10 ya da terim sayısını 2n + 8 biçiminde yanlış kurarak farklı kök bulanların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-174",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 3,
+  "q": "Sıfırdan farklı a, b ve c gerçel sayıları için\n\na + b < 0,    b + c > 0    ve    a · b · c > 0\n\neşitsizlikleri sağlanmaktadır.\nBuna göre;\nI. a < 0\nII. a + b + c < 0\nIII. b · c < 0\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 3,
+  "x": "abc > 0 ve a + b < 0 olduğundan üçü de pozitif olamaz; ikisi negatif, biri pozitiftir. Eğer a > 0 olsaydı b < 0 ve c < 0 olurdu ki bu b + c > 0 ile çelişirdi. O hâlde a < 0 kesinlikle doğrudur (I doğru). b ve c'den biri pozitif, diğeri negatiftir; yani b · c < 0 kesinlikle doğrudur (III doğru). (a, b, c) = (-1, -2, 5) tüm koşulları sağlar fakat a + b + c = 2 > 0'dır (II yanlış).\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; a + b < 0 şartının yanında c'nin a + b'den büyük pozitif bir değer (c = 5) alabileceğini görmeyip toplamı negatif sananların çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-175",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 2,
+  "q": "Sıfırdan farklı x ve y gerçel sayıları kullanılarak elde edilen\n\nx,    y,    x + y,    x · y\n\ndört sayısından ikisinin rasyonel, ikisinin ise irrasyonel sayı olduğu bilinmektedir.\nBuna göre;\nI. x - y rasyonel bir sayıdır.\nII. x ve y sayılarının ikisi de irrasyoneldir.\nIII. x + y ve x · y sayılarının ikisi de rasyoneldir.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "II ve III"
+  ],
+  "a": 4,
+  "x": "x ve y ikisi birden rasyonel olamaz (4'ü de rasyonel olurdu). Biri rasyonel (x ∈ ℚ), biri irrasyonel (y ∉ ℚ) olsaydı x + y ∉ ℚ olacağı için x · y rasyonel olmak zorundaydı; fakat x ≠ 0 ve y ∉ ℚ iken x · y rasyonel olamaz. O hâlde x ve y ikisi de irrasyonel (II doğru), x + y ve x · y ise ikisi de rasyoneldir (III doğru). Eğer x - y ∈ ℚ olsaydı (x + y) + (x - y) = 2x ∈ ℚ ⟹ x ∈ ℚ olurdu, çelişki; bu yüzden I yanlıştır.\n\nEn güçlü yanlış seçenek: **B (Yalnız II)** veya **E yerine C** — \"x · y ∈ ℚ olabilir ama x ≠ 0 verilmiş\" ayrımını kaçıranlar veya x - y'nin rasyonel çıkabileceğini sananlar yanılır."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-176",
+  "s": "mat",
+  "t": "İşlem önceliği",
+  "d": 3,
+  "q": "n pozitif bir tam sayı olmak üzere, standart işlem önceliği kurallarına göre hesaplanan\n\n-2^{n} - (-2)^{n} - 24 ÷ 2^{2} × (-3) = -14\n\ndenklemini sağlayan n değeri kaçtır?",
+  "o": [
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "a": 2,
+  "x": "-24 ÷ 2^{2} × (-3) = -24 ÷ 4 × (-3) = (-6)(-3) = +18'dir.\n• n tek ise -2^{n} - (-2)^{n} = -2^{n} - (-2^{n}) = 0 olur ve 0 + 18 = 18 ≠ -14'tür.\n• n çift ise -2^{n} - (-2)^{n} = -2^{n} - 2^{n} = -2^{n+1} olur; -2^{n+1} + 18 = -14 ⟹ 2^{n+1} = 32 = 2^{5} ⟹ n = 4 bulunur (4 çifttir).\n\nEn güçlü yanlış seçenek: **B (3)**; -24 ÷ 2^{2} × (-3) işleminde çarpmaya öncelik verip -24 ÷ (-12) = +2 alarak -2^{n+1} + 2 = -14 ⟹ n = 3 bulanların düştüğü çift katlı işlem önceliği tuzağıdır (n=3 iken sol taraf 0 + 2 = 2 çıkar!)."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-177",
+  "s": "mat",
+  "t": "Tek-çift sayılar",
+  "d": 2,
+  "q": "a, b ve c tam sayılar olmak üzere, aşağıda verilen üç ifadeden yalnızca biri tek sayıdır:\n* a + b\n* a + 2c\n* b + 3c\n\nBuna göre;\nI. a · (b + c) çift sayıdır.\nII. a · b çift sayıdır.\nIII. a + b + c çift sayıdır.\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 0,
+  "x": "Üç ifadenin toplamı (a + b) + (a + 2c) + (b + 3c) = 2a + 2b + 5c ≡ c (mod 2) olup ifadelerden yalnızca biri tek olduğu için toplam tektir; yani c kesinlikle tektir. (a, b) için 4 durum c tek iken denenirse yalnızca (T, T, T), (Ç, T, T) ve (Ç, Ç, T) durumlarında tam olarak bir ifade tek çıkar ((T, Ç, T) üç tek verir). Her üç durumda da a · (b + c) daima çifttir (I doğru). (T, T, T) için a · b tek ve a + b + c tek olduğundan II ve III yanlıştır.\n\nEn güçlü yanlış seçenek: **C (I ve II)**; (T, T, T) durumunu gözden kaçırıp a · b'nin her zaman çift olacağını düşünenlerin yanıldığı seçenektir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-178",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 3,
+  "q": "n pozitif çift tam sayı olmak üzere, {1, 2, 3, …, n} kümesi eleman sayıları eşit olan ayrık A ve B kümelerine ayrılıyor (A ∪ B = {1, 2, …, n}).\n* A kümesindeki elemanların aritmetik ortalaması, B kümesindeki elemanların aritmetik ortalamasından 3 fazladır.\n* A kümesindeki elemanların toplamı 143'tür.\n\nBuna göre, n sayısı kaçtır?",
+  "o": [
+   "11",
+   "18",
+   "20",
+   "22",
+   "24"
+  ],
+  "a": 3,
+  "x": "n = 2k diyelim (|A| = |B| = k). 1'den 2k'ya tüm sayıların ortalaması (2k + 1)/2 olduğundan eşit elemanlı iki alt kümenin ortalamaları M_{A} ve M_{B} için (M_{A} + M_{B})/2 = (2k + 1)/2 ⟹ M_{A} + M_{B} = 2k + 1'dir. M_{A} - M_{B} = 3 ile toplanırsa 2M_{A} = 2k + 4 ⟹ M_{A} = k + 2 bulunur. S_{A} = k · M_{A} = k(k + 2) = 143 ⟹ k = 11 ve n = 2k = 22'dir (ör. B = {5, …, 15}, A = {1, 2, 3, 4, 16, …, 22}).\n\nEn güçlü yanlış seçenek: **A (11)**; k(k + 2) = 143 denkleminden k = 11'i bulup başlangıçtaki n = 2k yerine A'nın eleman sayısı olan 11'i işaretleyenlerin çeldiricisidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-179",
+  "s": "mat",
+  "t": "Pozitif-negatif sayılar",
+  "d": 2,
+  "q": "x ve y sıfırdan farklı gerçel sayılar olmak üzere,\n\nx^{2} > y^{2}    ve    1/x > 1/y\n\neşitsizlikleri sağlanmaktadır.\nBuna göre;\nI. x · (x + y) > 0\nII. x > y\nIII. x + y > 0\n\nifadelerinden hangileri her zaman doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 0,
+  "x": "x^{2} > y^{2} ⟹ |x| > |y| > 0. 1/x > 1/y eşitsizliği (+, +) ve (-, +) durumlarında bozulur; yalnızca iki durumda sağlanır:\n1. x > 0, y < 0 (x > |y| ⟹ x + y > 0).\n2. x < y < 0 (|x| > |y| ⟹ x + y < 0).\nHer iki durumda da x + y ifadesi x ile aynı işaretli olduğundan x · (x + y) > 0 daima doğrudur (I doğru). İkinci durumda (x = -3, y = -1) x < y ve x + y = -4 < 0 olduğundan II ve III her zaman doğru değildir.\n\nEn güçlü yanlış seçenek: **E (I, II ve III)**; yalnızca x > 0 > y durumunu düşünüp x < y < 0 negatif-negatif durumunu gözden kaçıranların II ve III'ü de doğru kabul etmesidir."
+ },
+ {
+  "id": "AKE-MAT-200-TYT-180",
+  "s": "mat",
+  "t": "Sayı kümeleri",
+  "d": 2,
+  "q": "x ve y gerçel sayıları için -3 < x < 5 ve -2 ≤ y ≤ 4 aralıkları veriliyor.\n* x ve y birer tam sayı olarak seçildiğinde 2x - 3y ifadesinin alabileceği en büyük değer A'dır.\n* x ve y birer gerçel sayı olarak seçildiğinde 2x - 3y ifadesinin alabileceği en büyük tam sayı değeri B'dir.\n\nBuna göre, A + B toplamı kaçtır?",
+  "o": [
+   "26",
+   "28",
+   "29",
+   "30",
+   "32"
+  ],
+  "a": 2,
+  "x": "• x, y ∈ ℤ iken x ≤ 4 ve y ≥ -2 olduğundan A = 2(4) - 3(-2) = 8 + 6 = 14'tür.\n• x, y ∈ ℝ iken -6 < 2x < 10 ve -12 ≤ -3y ≤ 6 ⟹ -18 < 2x - 3y < 16 olur. Bu aralıktaki en büyük tam sayı B = 15'tir (x = 4,5, y = -2 için).\nToplam: A + B = 14 + 15 = 29.\n\nEn güçlü yanlış seçenek: **B (28)** veya **D (30)**; gerçel sayı aralığında da uçları tam sayı seçip B = 14 (14+14=28) alanlar ya da tam sayılarda da 15 (15+15=30) alanlar bu şıklara düşer."
+ },
+ {
+  "id": "AKE-MAT-200-YKS-001",
+  "s": "mat",
+  "t": "YKS ileri düzey karma",
+  "d": 3,
+  "q": "n pozitif tam sayısı için T(n), \"n sayısının tüm pozitif tam sayı bölenlerinin toplamı\" olarak tanımlanıyor.  \np ve q birbirinden farklı iki asal sayı olmak üzere, A = p^{2} · q biçimindeki bir doğal sayı için:\n* T(A) sayısı tek sayıdır.\n* T(A) sayısı 9'a tam bölünmektedir.\n* A < 800\n\n**Buna göre, bu koşulları sağlayan tüm A sayılarının toplamı kaçtır?**",
+  "o": [
+   "436",
+   "820",
+   "1158",
+   "1280",
+   "1536"
+  ],
+  "a": 2,
+  "x": "A = p^{2} · q (p ≠ q asal) sayısının pozitif bölenleri toplamı:\n\nT(A) = (1 + p + p^{2})(1 + q)\n\n• p(p+1) her tam sayı için çift olduğundan 1 + p + p^{2} = 1 + p(p+1) daima **tek**tir.\n• T(A) tek olduğundan 1 + q da tek olmalıdır; yani q çift asal olmak zorundadır ⟹ q = 2 (p ≠ 2).\n• Bu durumda T(A) = 3(1 + p + p^{2}) olur. 9 ∣ T(A) olması için 3 ∣ (1 + p + p^{2}) gereklidir.\n• Mod 3'te incelersek yalnızca p ≡ 1 (mod 3) asal sayıları koşulu sağlar (1 + 1 + 1 = 3 ≡ 0 (mod 3)).\n• A = 2p^{2} < 800 ⟹ p^{2} < 400 ⟹ p < 20.\n• 20'den küçük ve 3'e bölümünden kalan 1 olan asallar: 7, 13, 19.\n• A değerleri: 2· 7^{2} = 98, 2· 13^{2} = 338, 2· 19^{2} = 722.\n• Toplam: 98 + 338 + 722 = **1158**."
+ },
+ {
+  "id": "AKE-MAT-200-YKS-002",
+  "s": "mat",
+  "t": "YKS ileri düzey karma",
+  "d": 3,
+  "q": "x ve y gerçel sayıları için\n\n|x - 2| + |x + 3| = 5\n\n|2y - 1| ≤ 2x + 3\n\nsistemini sağlayan tüm (x, y) sıralı ikilileri göz önüne alınıyor.\n\n**Buna göre, 2x - y ifadesinin alabileceği en büyük tam sayı değeri ile en küçük tam sayı değerinin toplamı kaçtır?**",
+  "o": [
+   "0",
+   "4",
+   "6",
+   "8",
+   "10"
+  ],
+  "a": 1,
+  "x": "• |x - 2| + |x + 3| = 5 eşitliği, sayı doğrusu üzerinde x'in -3 ve 2'ye uzaklıkları toplamının |2 - (-3)| = 5 olmasını gerektirir ⟹ x ∈ [-3, 2].\n• |2y - 1| ≤ 2x + 3 eşitsizliğinde sol taraf ≥ 0 olduğundan 2x + 3 ≥ 0 ⟹ x ≥ -3/2 olmalıdır. Kesişim: x ∈ [-3/2, 2].\n• x ve y birbirine bağlı olduğundan bağımsız aralık toplanamaz:\n\n-(2x + 3) ≤ 2y - 1 ≤ 2x + 3 ⟹ -x - 1 ≤ y ≤ x + 2\n\n-x - 2 ≤ -y ≤ x + 1 ⟹ x - 2 ≤ 2x - y ≤ 3x + 1\n\n• x ∈ [-3/2, 2] aralığında x - 2'nin en küçük değeri x = -3/2 için -3,5; 3x + 1'in en büyük değeri x = 2 için 7'dir.\n• 2x - y ∈ [-3,5, 7] aralığındaki tüm değerleri alır (uçlar x=-3/2, y=1/2 ve x=2, y=-3 ile gerçekleşir).\n• En büyük tam sayı 7, en küçük tam sayı -3 olup toplamları 7 + (-3) = **4**'tür."
+ },
+ {
+  "id": "AKE-MAT-200-YKS-003",
+  "s": "mat",
+  "t": "YKS ileri düzey karma",
+  "d": 3,
+  "q": "x ve y gerçel sayıları için\n\n2^{x} + 2^{-x} = 3    ve    4^{y} + 4^{-y} = 47\n\neşitlikleri sağlanmaktadır.\n\n**Buna göre, 2^{x+y} + 2^{-(x+y)} ifadesinin alabileceği farklı değerlerin toplamı kaçtır?**",
+  "o": [
+   "15",
+   "18",
+   "19",
+   "21",
+   "24"
+  ],
+  "a": 3,
+  "x": "• a = 2^{x} > 0 ve b = 2^{y} > 0 diyelim. a + 1/a = 3 ve b^{2} + 1/b^{2} = 47 ⟹ (b + 1/b)^{2} = 49 ⟹ b + 1/b = 7.\n• Dikkat edilirse 2^{x} + 2^{-x} = 3 ⟹ 4^{x} + 4^{-x} = 7 ⟹ 16^{x} + 16^{-x} = 47, yani 4^{2x} + 4^{-2x} = 47 = 4^{y} + 4^{-y}. Buradan y = 2x veya y = -2x olabilir!\n• y = 2x ise: 2^{3x} + 2^{-3x} = (2^{x} + 2^{-x})^{3} - 3(2^{x} + 2^{-x}) = 3^{3} - 3(3) = 18.\n• y = -2x ise: 2^{-x} + 2^{x} = 3.\n• (Alternatif olarak a - 1/a = ±√{5} ve b - 1/b = ± 3√{5} kullanılarak 2(ab + 1/ab) = (a+1/a)(b+1/b) + (a-1/a)(b-1/b) = 21 ± 15 ⟹ 18 ve 3 bulunur.)\n• Değerler toplamı: 18 + 3 = **21**."
+ },
+ {
+  "id": "AKE-MAT-200-YKS-004",
+  "s": "mat",
+  "t": "YKS ileri düzey karma",
+  "d": 3,
+  "q": "Pozitif tam sayılar kümesinde A ve B sayıları için EBOB(A, B) = d ve EKOK(A, B) = k olmak üzere,\n\nk - d = 203\n\neşitliği sağlanmaktadır. A ve B sayılarından hiçbiri diğerinin tam katı değildir.\n\n**Buna göre, A + B toplamının alabileceği en büyük değer ile en küçük değer arasındaki fark kaçtır?**",
+  "o": [
+   "90",
+   "145",
+   "188",
+   "232",
+   "580"
+  ],
+  "a": 0,
+  "x": "• A = d · x, B = d · y (EBOB(x, y) = 1). Hiçbiri diğerinin tam katı olmadığından x > 1 ve y > 1 olmalıdır.\n• k - d = dxy - d = d(xy - 1) = 203 = 7 · 29.\n• d bölenleri {1, 7, 29, 203} için durumlar:\n1. d = 203 ⟹ xy = 2 (Aralarında asal ve >1 çarpan yok, elenir).\n2. d = 29 ⟹ xy = 8 (1 × 8 ve aralarında asal olmayan 2 × 4 elenir).\n3. d = 7 ⟹ xy = 30. x > 1, y > 1 ve EBOB(x, y) = 1 şartını sağlayan ikililer: (2, 15), (3, 10), (5, 6). En büyük A + B = 7(2 + 15) = 119.\n4. d = 1 ⟹ xy = 204 = 4 · 3 · 17. Koşula uyan ikililer: (3, 68), (4, 51), (12, 17). En küçük A + B = 1(12 + 17) = 29.\n• Fark: 119 - 29 = **90**."
+ },
+ {
+  "id": "AKE-MAT-200-YKS-005",
+  "s": "mat",
+  "t": "YKS ileri düzey karma",
+  "d": 3,
+  "q": "Sıfırdan farklı a, b, c gerçel sayıları için\n\na + b + c = 0    ve    a^{2} + b^{2} + c^{2} = 10\n\neşitlikleri sağlanmaktadır.\n\n**Buna göre, (a^{5} + b^{5} + c^{5})/(a · b · c) ifadesinin değeri kaçtır?**",
+  "o": [
+   "10",
+   "12",
+   "15",
+   "20",
+   "25"
+  ],
+  "a": 4,
+  "x": "• e_{1} = a+b+c = 0. (a+b+c)^{2} = a^{2}+b^{2}+c^{2} + 2(ab+bc+ca) ⟹ 0 = 10 + 2e_{2} ⟹ e_{2} = -5.\n• a, b, c sayıları t^{3} - 5t - abc = 0 denkleminin kökleridir; dolayısıyla t^{3} = 5t + abc eşitliğini sağlarlar.\n• Üç kök için toplanırsa: a^{3} + b^{3} + c^{3} = 5(a+b+c) + 3abc = 3abc.\n• Denklemi t^{2} ile çarpalım: t^{5} = 5t^{3} + abc · t^{2}.\n• Üç kök için toplanırsa:\n\na^{5} + b^{5} + c^{5} = 5(a^{3} + b^{3} + c^{3}) + abc(a^{2} + b^{2} + c^{2}) = 5(3abc) + abc(10) = 25abc\n\n• Oran: 25abc/abc = **25**."
+ },
+ {
+  "id": "AKE-MAT-200-YKS-006",
+  "s": "mat",
+  "t": "YKS ileri düzey karma",
+  "d": 3,
+  "q": "Aralarında 450 km mesafe bulunan A ve B kentlerinden aynı anda birbirine doğru sabit hızlarla hareket eden iki araçtan A'dan çıkanın hızı v_{1} km/sa, B'den çıkanın hızı v_{2} km/sa'tir (v_{1} > v_{2}).\n* İki araç ilk kez t saat sonra karşılaşıyor ve durmadan yollarına devam ediyor.\n* Her iki araç da karşı kente ulaşıp hiç durmadan geri döndükten sonra ikinci kez, A kentine 180 km uzaklıktaki D noktasında karşılaşıyor.\n\n**İlk karşılaşma ile ikinci karşılaşma arasında geçen süre 6 saat olduğuna göre, v_{1} - v_{2} farkı kaçtır?**",
+  "o": [
+   "6",
+   "8",
+   "10",
+   "12",
+   "15"
+  ],
+  "a": 2,
+  "x": "• İki araç da karşı kente ulaşıp geri döndüğünde ikinci karşılaşma gerçekleştiğine göre, başlangıçtan 2. karşılaşmaya kadar aldıkları toplam yol 3 × 450 = 1350 km'dir.\n• İlk karşılaşmaya kadar toplam 450 km yol aldıklarından, 1. ile 2. karşılaşma arasındaki 6 saatte toplam 1350 - 450 = 900 km yol gitmişlerdir.\n• (v_{1} + v_{2}) · 6 = 900 ⟹ v_{1} + v_{2} = 150 km/sa.\n• İlk karşılaşma süresi t = 450/150 = 3 sa, 2. karşılaşma anı 3 + 6 = 9 sa olur.\n• v_{1} > v_{2} olduğundan A'dan çıkan araç B'ye gidip geri dönerek A'ya 180 km kala (450 + 270 = 720 km), B'den çıkan araç ise A'ya gidip 180 km dönerek (450 + 180 = 630 km) karşılaşır.\n• v_{1} = 720/9 = 80, v_{2} = 630/9 = 70 ⟹ v_{1} - v_{2} = **10**."
+ },
+ {
+  "id": "AKE-MAT-200-YKS-007",
+  "s": "mat",
+  "t": "YKS ileri düzey karma",
+  "d": 3,
+  "q": "Bir kahve kavurma atölyesinde çiğ A türü çekirdeğin kilogram alış fiyatı, çiğ B türü çekirdeğin kilogram alış fiyatından %25 fazladır. Kavurma işlemi sırasında A türü çekirdek ağırlığının %20'sini, B türü çekirdek ise ağırlığının %10'unu kaybetmektedir.\n\nAtölye sahibi, çiğ hâldeki A ve B çekirdeklerinden sırasıyla x kg ve y kg alıp ayrı ayrı kavurduktan sonra kavrulmuş çekirdeklerin tamamını karıştırarak tek bir harman elde ediyor. Elde edilen harmanın tamamını, kilogramını çiğ B çekirdeğinin kilogram alış fiyatının %50 fazlasına sattığında toplam satıştan %20 kâr elde ediyor.\n\n**Buna göre, x/y oranı kaçtır?**",
+  "o": [
+   "1/2",
+   "2/3",
+   "3/4",
+   "4/5",
+   "5/6"
+  ],
+  "a": 0,
+  "x": "• Çiğ B çekirdeğinin alış fiyatı 100 TL/kg olsun; çiğ A çekirdeği 125 TL/kg olur.\n• Toplam maliyet: 125x + 100y.\n• Kavurma sonrası ağırlıklar: 0,8x kg (A) ve 0,9y kg (B).\n• Harman satış fiyatı: 150 TL/kg. Toplam gelir: 150(0,8x + 0,9y) = 120x + 135y.\n• %20 kâr koşulu: 120x + 135y = 1,2(125x + 100y) = 150x + 120y ⟹ 15y = 30x ⟹ x/y = **1/2**."
+ },
+ {
+  "id": "AKE-MAT-200-YKS-008",
+  "s": "mat",
+  "t": "YKS ileri düzey karma",
+  "d": 3,
+  "q": "A, B ve C boş olmayan kümeler olmak üzere, p, q ve r önermeleri\n* p: “(A ∖ B) ∩ C = ∅”\n* q: “B ∩ C ≠ ∅”\n* r: “A ∩ C = ∅”\n\nbiçiminde tanımlanıyor. (p ∧ q) ⟹ r koşullu önermesinin **yanlış** olduğu bilindiğine göre;\nI. A ∩ B ∩ C ≠ ∅  \nII. B ∖ A ≠ ∅  \nIII. A ∩ B ≠ ∅  \n\n**ifadelerinden hangileri her zaman doğrudur?**",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 3,
+  "x": "• (p ∧ q) ⟹ r ≡ 0 ⟺ p ≡ 1, q ≡ 1 ve r ≡ 0.\n• p ≡ 1 ⟹ (A ∖ B) ∩ C = ∅ ⟹ A ∩ C ⊆ B ∩ C.\n• r ≡ 0 ⟹ A ∩ C ≠ ∅. Dolayısıyla boş olmayan A ∩ C'deki bir eleman B ∩ C'de de yer alır; yani A ∩ B ∩ C ≠ ∅ (**I daima doğrudur**).\n• Buradan A ∩ B ≠ ∅ sonucu da kesinlikle çıkar (**III daima doğrudur**).\n• A = B = C = {1} seçildiğinde p=1, q=1, r=0 sağlanır; fakat B ∖ A = ∅ olur (**II her zaman doğru değildir**). Cevap **I ve III**."
+ },
+ {
+  "id": "AKE-MAT-200-YKS-009",
+  "s": "mat",
+  "t": "YKS ileri düzey karma",
+  "d": 3,
+  "q": "Gerçel sayılar kümesi üzerinde tanımlı f fonksiyonu, her x ∈ ℝ için\n\nf(x) = \n{ |x - 2|, x < 4\n{ 7 - x, x ≥ 4\n\nbiçiminde tanımlanıyor.\n\n**Buna göre, (f ∘ f)(x) = 1 denklemini sağlayan farklı x gerçel sayılarının toplamı kaçtır?**",
+  "o": [
+   "5",
+   "9",
+   "12",
+   "14",
+   "17"
+  ],
+  "a": 1,
+  "x": "• u = f(x) diyelim. f(u) = 1 için:\n• u < 4 ise |u - 2| = 1 ⟹ u ∈ {1, 3}.\n• u ≥ 4 ise 7 - u = 1 ⟹ u = 6.\n• Şimdi her u ∈ {1, 3, 6} için f(x) = u denklemini çözüp dal sınırlarını kontrol edelim:\n• f(x) = 1: x < 4 için |x - 2| = 1 ⟹ x = 1, 3; x ≥ 4 için 7 - x = 1 ⟹ x = 6.\n• f(x) = 3: x < 4 için |x - 2| = 3 ⟹ x = -1 (x = 5 /< 4 elenir); x ≥ 4 için 7 - x = 3 ⟹ x = 4.\n• f(x) = 6: x < 4 için |x - 2| = 6 ⟹ x = -4 (x = 8 /< 4 elenir); x ≥ 4 için 7 - x = 6 ⟹ x = 1 (1 /≥ 4 elenir).\n• Kökler: {-4, -1, 1, 3, 4, 6}. Toplam: -4 - 1 + 1 + 3 + 4 + 6 = **9**."
+ },
+ {
+  "id": "AKE-MAT-200-YKS-010",
+  "s": "mat",
+  "t": "YKS ileri düzey karma",
+  "d": 3,
+  "q": "Baş katsayısı 1 olan dördüncü dereceden bir P(x) polinomunun (x - 1)^{2} ile bölümünden kalan 2x + 1, (x + 1)^{2} ile bölümünden kalan ise -2x + 5'tir.\n\n**Buna göre, P(2) değeri kaçtır?**",
+  "o": [
+   "11",
+   "13",
+   "15",
+   "17",
+   "19"
+  ],
+  "a": 4,
+  "x": "• Baş katsayı 1 ve 4. dereceden olduğundan P(x) = (x - 1)^{2}(x^{2} + ax + b) + 2x + 1 yazılabilir.\n• P(-1) = -2(-1) + 5 = 7 ⟹ (-2)^{2}(1 - a + b) - 2 + 1 = 7 ⟹ 4(1 - a + b) = 8 ⟹ b = a + 1.\n• Ayrıca P(x) - (-2x + 5) polinomu (x + 1)^{2} ile tam bölündüğünden x = -1 çift katlı köktür (türevi de sıfırdır: P'(-1) = -2):\n\nP'(x) = 2(x - 1)(x^{2} + ax + b) + (x - 1)^{2}(2x + a) + 2\n\nP'(-1) = 2(-2)(2) + 4(a - 2) + 2 = 4a - 14 = -2 ⟹ a = 3, b = 4\n\n• P(x) = (x - 1)^{2}(x^{2} + 3x + 4) + 2x + 1 ⟹ P(2) = 1^{2}(4 + 6 + 4) + 5 = **19**."
+ },
+ {
+  "id": "AKE-MAT-200-YKS-011",
+  "s": "mat",
+  "t": "YKS ileri düzey karma",
+  "d": 3,
+  "q": "b > 0 olmak üzere, gerçel katsayılı x^{2} + bx + c = 0 denkleminin köklerinden biri z_{1} karmaşık sayısıdır.\n\nz_{1} · z̅_{1} = 13    ve    z_{1}^{2} + z̅_{1}^{2} = -10\n\neşitlikleri sağlandığına göre, P(x) = x^{2} + bx + c ifadesinin alabileceği **en küçük değer** kaçtır?",
+  "o": [
+   "9",
+   "11",
+   "13",
+   "15",
+   "17"
+  ],
+  "a": 0,
+  "x": "• Gerçel katsayılı denklemin diğer kökü z̅_{1}'dir. Kökler çarpımı c = z_{1} · z̅_{1} = 13.\n• Kökler toplamı z_{1} + z̅_{1} = -b olmak üzere:\n\nz_{1}^{2} + z̅_{1}^{2} = (z_{1} + z̅_{1})^{2} - 2 z_{1} z̅_{1} ⟹ -10 = b^{2} - 26 ⟹ b^{2} = 16\n\n• b > 0 olduğundan b = 4.\n• P(x) = x^{2} + 4x + 13 = (x + 2)^{2} + 9 parabolünün en küçük değeri **9**'dur."
+ },
+ {
+  "id": "AKE-MAT-200-YKS-012",
+  "s": "mat",
+  "t": "YKS ileri düzey karma",
+  "d": 3,
+  "q": "a ≠ 0 gerçel sayısı için tanımlı f(x) = ax^{2} - 4ax + 2a + 3 parabolünün tepe noktası T, y-eksenini kestiği nokta A'dır. Her x ∈ ℝ için\n\n(f(x))/(-x^{2} + 2x - 5) < 0\n\neşitsizliği sağlanmaktadır.\n\n**Buna göre, köşeleri orijin O(0, 0), A ve T olan OAT üçgeninin alanının alabileceği tam sayı değerlerinin toplamı kaçtır?**",
+  "o": [
+   "7",
+   "9",
+   "11",
+   "13",
+   "15"
+  ],
+  "a": 1,
+  "x": "• Payda -x^{2} + 2x - 5 = -(x - 1)^{2} - 4 < 0 her x ∈ ℝ için daima negatiftir.\n• Kesrin her x için negatif olması adına f(x) > 0 daima sağlanmalıdır; bu da a > 0 ve Δ < 0 demektir:\n\nΔ = (-4a)^{2} - 4a(2a + 3) = 8a^{2} - 12a = 4a(2a - 3) < 0 ⟹ 0 < a < 3/2\n\n• Tepe noktasının apsisi r = 4a/2a = 2, y-ekseni kesim noktası A(0, 2a + 3) (2a + 3 > 0).\n• Taban |OA| = 2a + 3, yükseklik r = 2 ⟹ Alan(△ OAT) = 1/2(2a + 3)(2) = 2a + 3.\n• 0 < a < 3/2 ⟹ 3 < 2a + 3 < 6. Tam sayı değerleri 4 ve 5, toplamları **9**'dur."
+ },
+ {
+  "id": "AKE-MAT-200-YKS-013",
+  "s": "mat",
+  "t": "YKS ileri düzey karma",
+  "d": 3,
+  "q": "log_{x/4}(x + 4) ≥ log_{x/4}(-x^{2} + 6x)\n\n**eşitsizliğini sağlayan x tam sayı değerlerinin toplamı kaçtır?**",
+  "o": [
+   "6",
+   "8",
+   "10",
+   "11",
+   "15"
+  ],
+  "a": 3,
+  "x": "• Tanım kümesi: x/4 > 0, x/4 ≠ 1 ⟹ x > 0, x ≠ 4; x + 4 > 0 ⟹ x > -4; -x^{2} + 6x > 0 ⟹ 0 < x < 6. Dolayısıyla x ∈ (0, 4) ∪ (4, 6).\n• **1. Durum (0 < x < 4):** Taban 1'den küçük olduğundan eşitsizlik yön değiştirir:\n\nx + 4 ≤ -x^{2} + 6x ⟹ x^{2} - 5x + 4 ≤ 0 ⟹ 1 ≤ x ≤ 4\n\nAralıktaki tam sayılar: 1, 2, 3.\n• **2. Durum (4 < x < 6):** Taban 1'den büyük olduğundan yön korunur:\n\nx + 4 ≥ -x^{2} + 6x ⟹ x^{2} - 5x + 4 ≥ 0 ⟹ x ≤ 1  veya  x ≥ 4\n\n(4, 6) aralığındaki tam sayı: 5.\n• Toplam: 1 + 2 + 3 + 5 = **11**."
+ },
+ {
+  "id": "AKE-MAT-200-YKS-014",
+  "s": "mat",
+  "t": "YKS ileri düzey karma",
+  "d": 3,
+  "q": "İlk n teriminin toplamı S_{n} olan bir (a_{n}) aritmetik dizisi ile bir (b_{n}) geometrik dizisinin tüm terimleri arasında her n ≥ 1 tam sayısı için\n\nlog_{2}(b_{n}) = a_{n}\n\nbağıntısı vardır. S_{5} = 15 ve b_{2} + b_{4} = 20 olduğuna göre, **a_{1} + b_{1} toplamının alabileceği farklı değerlerin toplamı kaçtır?**",
+  "o": [
+   "3",
+   "24",
+   "34",
+   "37",
+   "40"
+  ],
+  "a": 4,
+  "x": "• b_{n} = 2^{aₙ} olduğundan (b_{n})'nin ortak çarpanı r = 2^{d} > 0'dır (d aritmetik dizinin ortak farkı).\n• S_{5} = 5a_{3} = 15 ⟹ a_{3} = 3 ⟹ b_{3} = 2^{3} = 8.\n• b_{2} + b_{4} = 8/r + 8r = 20 ⟹ 2r^{2} - 5r + 2 = 0 ⟹ (2r - 1)(r - 2) = 0 ⟹ r = 2 veya r = 1/2.\n• r = 2 (d = 1): a_{1} = 1, b_{1} = 2 ⟹ a_{1} + b_{1} = 3.\n• r = 1/2 (d = -1): a_{1} = 5, b_{1} = 32 ⟹ a_{1} + b_{1} = 37.\n• Farklı değerlerin toplamı: 3 + 37 = **40**."
+ },
+ {
+  "id": "AKE-MAT-200-YKS-015",
+  "s": "mat",
+  "t": "YKS ileri düzey karma",
+  "d": 3,
+  "q": "A = {1, 2, 3, 4} kümesinin tüm alt kümeleri arasından bağımsız ve rastgele biçimde sırasıyla X ve Y alt kümeleri seçiliyor (X ve Y birbirine eşit ya da boş küme olabilir).\n\n**Seçilen bu kümeler için X ∪ Y = A olduğu bilindiğine göre, X ∩ Y kümesinin iki elemanlı olma olasılığı kaçtır?**",
+  "o": [
+   "2/27",
+   "4/27",
+   "8/27",
+   "1/3",
+   "10/27"
+  ],
+  "a": 2,
+  "x": "• X ∪ Y = A koşulunda A'nın her bir elemanı için (x ∈ X, x ∉ Y), (x ∉ X, x ∈ Y) ve (x ∈ X, x ∈ Y) olmak üzere 3 eşit olasılıklı durum vardır. Tüm sıralı (X, Y) ikilisi sayısı 3^{4} = 81'dir.\n• |X ∩ Y| = 2 olması için hem X'te hem Y'de bulunacak 2 eleman C(4, 2) = 6 biçimde seçilir; kalan 2 elemandan her biri yalnızca X'te ya da yalnızca Y'de bulunabileceğinden 2^{2} = 4 durum vardır.\n• İstenen durum sayısı 6 · 4 = 24, olasılık ise 24/81 = **8/27**'dir."
+ },
+ {
+  "id": "AKE-MAT-200-YKS-016",
+  "s": "mat",
+  "t": "YKS ileri düzey karma",
+  "d": 3,
+  "q": "x ∈ [0, 2π) olmak üzere,\n\n(sin(2x) + sin(x))/(1 + cos(x) + cos(2x)) = -√{3}\n\n**denklemini sağlayan x değerlerinin toplamı kaç radyandır?**",
+  "o": [
+   "2π/3",
+   "π",
+   "4π/3",
+   "5π/3",
+   "7π/3"
+  ],
+  "a": 3,
+  "x": "• Pay: sin(2x) + sin(x) = sin(x)(2cos(x) + 1).\n• Payda: 1 + cos(x) + (2cos^{2}(x) - 1) = cos(x)(2cos(x) + 1).\n• Paydanın sıfır olmaması için cos(x) ≠ 0 ve cos(x) ≠ -1/2 olmalıdır.\n• Sadeleştirildiğinde tan(x) = -√{3} elde edilir; [0, 2π) aralığındaki aday kökler 2π/3 ve 5π/3'tür.\n• x = 2π/3 için cos(2π/3) = -1/2 olduğundan payda sıfır olur; bu kök elenir. Tek çözüm **5π/3**'tür."
+ },
+ {
+  "id": "AKE-MAT-200-YKS-017",
+  "s": "mat",
+  "t": "YKS ileri düzey karma",
+  "d": 3,
+  "q": "a ve b pozitif gerçel sayılar olmak üzere, gerçel sayılar kümesi üzerinde tanımlı\n\nf(x) = \n{ ax + b, x < 2\n{ 5, x = 2\n{ x^{2} - 3ax + 3, x > 2\n\nfonksiyonu x = 2 noktasında **sürekli değildir**; ancak |f(x)| fonksiyonu tüm gerçel sayılar kümesinde **süreklidir**.\n\n**Buna göre, f(5) + f(1) toplamı kaçtır?**",
+  "o": [
+   "-1",
+   "1",
+   "3",
+   "5",
+   "7"
+  ],
+  "a": 1,
+  "x": "• |f(x)| fonksiyonunun x = 2'de sürekli olması için |2a + b| = |7 - 6a| = |f(2)| = 5 gerekir.\n• a, b > 0 olduğundan 2a + b > 0'dır; bu nedenle 2a + b = 5 olmak zorundadır (yani x→2⁻ iken f(x) limiti = 5 = f(2)).\n• f fonksiyonu x = 2'de sürekli **olmadığına** göre sağ limit 5 olamaz; o hâlde x→2⁺ iken f(x) limiti = 7 - 6a = -5 ⟹ 6a = 12 ⟹ a = 2 bulunur.\n• 2(2) + b = 5 ⟹ b = 1.\n• f(5) = 25 - 30 + 3 = -2 ve f(1) = 2(1) + 1 = 3 ⟹ f(5) + f(1) = -2 + 3 = **1**."
+ },
+ {
+  "id": "AKE-MAT-200-YKS-018",
+  "s": "mat",
+  "t": "YKS ileri düzey karma",
+  "d": 3,
+  "q": "Dik koordinat düzleminde f(x) = 12 - x^{2} parabolüne, birinci bölgede yer alan bir P(a, 12 - a^{2}) noktasından (0 < a < 2√{3}) çizilen teğet doğrusu, koordinat eksenlerini A ve B noktalarında kesmektedir.\n\n**Orijin O(0, 0) olmak üzere, OAB dik üçgeninin alanı en az kaç birimkaredir?**",
+  "o": [
+   "16",
+   "20",
+   "24",
+   "28",
+   "32"
+  ],
+  "a": 4,
+  "x": "• P(a, 12 - a^{2}) noktasındaki teğetin eğimi f'(a) = -2a'dır.\n• Teğet denklemi: y - (12 - a^{2}) = -2a(x - a) ⟹ y = -2ax + (a^{2} + 12).\n• Eksenleri kestiği noktalar: y_{0} = a^{2} + 12 ve x_{0} = (a^{2} + 12)/2a.\n• Alan fonksiyonu: S(a) = 1/2 x_{0} y_{0} = ((a^{2} + 12)^{2})/4a, a ∈ (0, 2√{3}).\n• Türev alınıp sıfıra eşitlenirse:\n\nS'(a) = (2(a^{2} + 12)(2a)(4a) - (a^{2} + 12)^{2}(4))/16a^{2} = ((a^{2} + 12)(3a^{2} - 12))/4a^{2} = 0 ⟹ a = 2\n\n• (0, 2) aralığında S'(a) < 0, (2, 2√{3}) aralığında S'(a) > 0 olduğundan minimum alan a = 2 için S(2) = ((4 + 12)^{2})/8 = **32** bulunur."
+ },
+ {
+  "id": "AKE-MAT-200-YKS-019",
+  "s": "mat",
+  "t": "YKS ileri düzey karma",
+  "d": 3,
+  "q": "Gerçel sayılar kümesi üzerinde birebir, örten, sürekli ve artan bir f fonksiyonu için f(1) = 2, f(4) = 8 ve\n\n∫_{1}^{4} f(x) dx = 16\n\neşitlikleri verilmektedir.\n\n**Buna göre, ∫_{2}^{8} f^{-1}(x) dx + ∫_{1}^{2} x · f(x^{2}) dx toplamının değeri kaçtır?**",
+  "o": [
+   "22",
+   "24",
+   "28",
+   "30",
+   "36"
+  ],
+  "a": 0,
+  "x": "• Ters fonksiyon integral özelliği gereği:\n\n∫_{1}^{4} f(x) dx + ∫_{2}^{8} f^{-1}(x) dx = 4 · f(4) - 1 · f(1) = 4 · 8 - 1 · 2 = 30\n\nBuradan ∫_{2}^{8} f^{-1}(x) dx = 30 - 16 = 14 elde edilir.\n• İkinci integralde u = x^{2} ⟹ du = 2x dx dönüşümü yapılırsa (x=1 ⟹ u=1, x=2 ⟹ u=4):\n\n∫_{1}^{2} x · f(x^{2}) dx = 1/2 ∫_{1}^{4} f(u) du = 1/2 · 16 = 8\n\n• Toplam: 14 + 8 = **22**."
+ },
+ {
+  "id": "AKE-MAT-200-YKS-020",
+  "s": "mat",
+  "t": "YKS ileri düzey karma",
+  "d": 3,
+  "q": "Dik koordinat düzleminde merkezi birinci bölgede bulunan bir çember hem x-eksenine hem de y-eksenine teğettir.  \n3x + 4y - 20 = 0 doğrusu bu çemberi iki farklı A ve B noktasında kesmekte olup |AB| = 8 birimdir.\n\n**Buna göre, bu koşulları sağlayan çemberlerden yarıçapı büyük olanın yarıçapının, küçük olanın yarıçapına oranı kaçtır?**",
+  "o": [
+   "6/5",
+   "5/4",
+   "4/3",
+   "3/2",
+   "5/3"
+  ],
+  "a": 2,
+  "x": "• Birinci bölgede her iki eksene teğet çemberin merkezi M(r, r) ve yarıçapı r > 0'dır.\n• Kiriş uzunluğu |AB| = 8 olduğundan merkezin kirişe uzaklığı d için d^{2} + 4^{2} = r^{2} (r > 4) sağlanır.\n• Noktanın doğruya uzaklığı formülünden d = (|3r + 4r - 20|)/(√{3^{2} + 4^{2}}) = (|7r - 20|)/5.\n• Yerine yazılırsa:\n\n((7r - 20)^{2})/25 + 16 = r^{2} ⟹ 49r^{2} - 280r + 800 = 25r^{2} ⟹ 24r^{2} - 280r + 800 = 0\n\n3r^{2} - 35r + 100 = 0 ⟹ (3r - 20)(r - 5) = 0\n\n• Her iki kök (r_{1} = 5 > 4 ve r_{2} = 20/3 > 4) geçerlidir. İstenen oran: (20/3)/5 = **4/3**."
+ }
+]

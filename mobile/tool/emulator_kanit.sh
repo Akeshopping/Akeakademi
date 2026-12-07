@@ -31,13 +31,7 @@ for G in 320 390; do
     --dart-define=GENISLIK=$G 2>&1 | tee kanit/drive-$G.log
   if [ "${PIPESTATUS[0]}" != "0" ]; then echo "DRIVE_HATA_$G" | tee -a kanit/cihaz.txt; DRIVE_HATASI=1; fi
 done
-# 1b) tablet ölçüsü: BİLGİ amaçlı; başarısızlığı işi düşürmez (telefon yürüyüşü ölçüt). Hata satırı cihaz.txt'ye yazılır.
-for G in 820 1180; do
-  cihaz $G
-  flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/ekranlar_test.dart -d emulator-5554 \
-    --dart-define=GENISLIK=$G 2>&1 | tee kanit/drive-$G.log
-  [ "${PIPESTATUS[0]}" = "0" ] || echo "TABLET_DRIVE_HATA_$G (bilgi)" | tee -a kanit/cihaz.txt
-done
+# 1b) tablet ekranları ayrı işte (tool/emulator_tablet.sh): bu iş 60 dk sınırına takılıyordu.
 mkdir -p kanit/ekranlar && cp -r ekran-kanit/*.png kanit/ekranlar/ 2>/dev/null || true
 
 # 2) GERÇEK UYGULAMA: lib/main.dart, release (AOT), Preview adresli. Sürücüden SONRA derlenir (release derlemesi dev-bağımlılık eklentilerini

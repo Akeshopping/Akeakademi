@@ -68,10 +68,9 @@ class _GelisimSekmesiState extends State<GelisimSekmesi> {
           final bugun = v.bugun(simdi);
           final oran = v.toplamSoru == 0 ? 0 : (v.toplamDogru * 100 / v.toplamSoru).round();
           final liste = v.konular.where((k) => k.cozulen > 0).toList()..sort((a, b) => b.cozulen.compareTo(a.cozulen));
-          return ListView(
+          return SayfaListesi(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),
-            children: [
+            ust: [
               const Text('Gelişimim', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15)),
               const SizedBox(height: 14),
               Row(children: [
@@ -82,12 +81,16 @@ class _GelisimSekmesiState extends State<GelisimSekmesi> {
                 Expanded(child: _Sayi(deger: '${bugun.soru}', ad: 'bugün')),
               ]),
               const SizedBox(height: 14),
+            ],
+            sol: [
               _SonGunler(gunler: v.sonGunler(simdi, 7)),
               const SizedBox(height: 14),
               if (v.denemeler.isNotEmpty) ...[
                 DenemeGecmisiKarti(denemeler: v.denemeler),
                 const SizedBox(height: 14),
               ],
+            ],
+            sag: [
               KartKutu(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 6),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

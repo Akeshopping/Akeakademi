@@ -1,3 +1,5 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -8,6 +10,7 @@ import 'ai.dart';
 import 'deneme.dart';
 import 'marka.dart';
 import 'menu.dart';
+import 'ortak.dart';
 import 'secim.dart';
 import 'tema.dart';
 
@@ -60,7 +63,10 @@ class _AnaEkranState extends State<AnaEkran> {
     if (mounted && _veri == null) setState(() => _veri = v);
   }
 
-  Widget _sayfa(int i) {
+  /// Okuma/etkileşim sayfaları (Soru çöz, Deneme, AI) tablette tek okuma sütununda kalır; Ana ve Menü kendi iki sütun kararını verir.
+  Widget _sayfa(int i) => (i >= 1 && i <= 3) ? OkumaSutunu(child: _sayfaGovde(i)) : _sayfaGovde(i);
+
+  Widget _sayfaGovde(int i) {
     switch (i) {
       case 0:
         return AnaSayfa(model: m, veriGeldi: _veriGeldi);
@@ -78,6 +84,10 @@ class _AnaEkranState extends State<AnaEkran> {
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
+    // Yan gezinme kararı: pencere genişliği (bölünmüş pencerede dar kalırsa telefon düzeni) + yön. Yatay ve ≥900 dp → etiketli geniş; dikey tablet → dar.
+    final boy = MediaQuery.sizeOf(context);
+    final yan = boy.width >= kTabletEsik;
+    final genisYan = yan && boy.width > boy.height && boy.width >= 900;
     return PopScope(
       canPop: m.sekme == 0 && m.menuSayfasi == null,
       onPopInvokedWithResult: (didPop, _) {
@@ -93,11 +103,18 @@ class _AnaEkranState extends State<AnaEkran> {
             return _UstCubuk(model: m, kalanGun: tarih == null ? null : HesapVerisi.kalanGunTarih(tarih, DateTime.now()), yil: tarih == null ? null : HesapVerisi.sinavYili(tarih));
           }(),
           Expanded(
-            child: IndexedStack(index: m.sekme, children: [
-              for (var i = 0; i < _sekmeler.length; i++) _acilan.contains(i) ? _sayfa(i) : const SizedBox.shrink(),
-            ]),
+            child: () {
+              final govde = IndexedStack(index: m.sekme, children: [
+                for (var i = 0; i < _sekmeler.length; i++) _acilan.contains(i) ? _sayfa(i) : const SizedBox.shrink(),
+              ]);
+              if (!yan) return govde;
+              return Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                _YanGezinme(secili: m.sekme, secince: m.sekmeGit, genis: genisYan),
+                Expanded(child: govde),
+              ]);
+            }(),
           ),
-          _AltGezinme(secili: m.sekme, secince: m.sekmeGit),
+          if (!yan) _AltGezinme(secili: m.sekme, secince: m.sekmeGit),
         ]),
       ),
       ),
@@ -216,6 +233,66 @@ class _AltGezinme extends StatelessWidget {
             ),
           ),
       ]),
+    );
+  }
+}
+
+
+/// Tablet yan gezinmesi: yatayda etiketli (200 dp), dikeyde dar simge+etiket (88 dp). Arka plan YARI SAYDAM + bulanıklık
+/// (yalnız gezinmede; soru metninin arkasında değil). Anahtarlar alt gezinmeyle aynıdır ('sekme-i').
+class _YanGezinme extends StatelessWidget {
+  final int secili;
+  final ValueChanged<int> secince;
+  final bool genis;
+  const _YanGezinme({required this.secili, required this.secince, required this.genis});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.ake;
+    final w = genis ? 200.0 : 88.0;
+    return ClipRect(
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+        child: Container(
+          key: const ValueKey('yan-gezinme'),
+          width: w + MediaQuery.paddingOf(context).left,
+          decoration: BoxDecoration(color: t.ustCubuk.withValues(alpha: 0.92), border: Border(right: BorderSide(color: Colors.white.withValues(alpha: 0.08)))),
+          padding: EdgeInsets.fromLTRB(8 + MediaQuery.paddingOf(context).left, 12, 8, 12 + MediaQuery.paddingOf(context).bottom),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            for (var i = 0; i < _sekmeler.length; i++)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Semantics(
+                  key: ValueKey('sekme-$i'),
+                  selected: i == secili,
+                  button: true,
+                  label: _sekmeler[i].ad,
+                  child: ExcludeSemantics(
+                    child: AkeDokun(
+                      basinca: () => secince(i),
+                      child: Container(
+                        constraints: const BoxConstraints(minHeight: 56),
+                        padding: EdgeInsets.symmetric(horizontal: genis ? 14 : 4, vertical: 8),
+                        decoration: BoxDecoration(color: i == secili ? t.mercanAcik.withValues(alpha: 0.16) : Colors.transparent, borderRadius: BorderRadius.circular(14)),
+                        child: genis
+                            ? Row(children: [
+                                Icon(_sekmeler[i].simge, size: 24, color: i == secili ? t.mercanAcik : AkeTok.uzerindeKoyu3),
+                                const SizedBox(width: 14),
+                                Expanded(child: Text(_sekmeler[i].ad, maxLines: 1, overflow: TextOverflow.ellipsis, textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3), style: TextStyle(fontSize: 15, fontWeight: i == secili ? FontWeight.w700 : FontWeight.w600, color: i == secili ? AkeTok.porselen : AkeTok.uzerindeKoyu2))),
+                              ])
+                            : Column(mainAxisSize: MainAxisSize.min, children: [
+                                Icon(_sekmeler[i].simge, size: 24, color: i == secili ? t.mercanAcik : AkeTok.uzerindeKoyu3),
+                                const SizedBox(height: 4),
+                                Text(_sekmeler[i].ad, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.15), style: TextStyle(fontSize: 11, fontWeight: i == secili ? FontWeight.w700 : FontWeight.w600, color: i == secili ? AkeTok.porselen : AkeTok.uzerindeKoyu3)),
+                              ]),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ]),
+        ),
+      ),
     );
   }
 }

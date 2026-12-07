@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../durum/uygulama.dart';
 import 'ayarlar.dart';
 import 'gelisim.dart';
+import 'ortak.dart';
 import 'paket.dart';
 import 'plan.dart';
 import 'premium.dart';
@@ -19,7 +20,7 @@ class MenuSekmesi extends StatelessWidget {
       listenable: model,
       builder: (context, _) {
         final s = model.menuSayfasi;
-        if (s == null) return _Liste(model: model);
+        if (s == null) return OkumaSutunu(child: _Liste(model: model));
         final (baslik, icerik) = switch (s) {
           MenuSayfasi.gelisim => ('Gelişim', GelisimSekmesi(model: model)),
           MenuSayfasi.plan => ('Plan', PlanSekmesi(model: model)),

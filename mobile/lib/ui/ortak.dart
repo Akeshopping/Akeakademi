@@ -146,7 +146,7 @@ String kodDogrulaHataMetni(Object e) {
 }
 
 /// Geniş ekranda gövdenin en çok genişliği (dp): ~70-80 karakterlik okunabilir satır.
-const double _okumaGenisligi = 720;
+const double _okumaGenisligi = kOkumaSutunu;
 
 /// Alt sayfa iskeleti: koyu mürekkep üst çubuk (geri + başlık + isteğe bağlı sağ alan), gövde, isteğe bağlı alt eylem alanı.
 class AkeSayfa extends StatelessWidget {
@@ -203,4 +203,69 @@ class AkeSayfa extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Tablet yerleşimi (kabuk + sayfalar). Karar ekran genişliğine TEK BAŞINA bağlı değildir:
+/// yön, kullanılabilir içerik genişliği ve yazı ölçeği birlikte bakılır.
+const double kTabletEsik = 600; // bu genişlikten itibaren yan gezinme (bölünmüş pencerede dar kalırsa telefon düzeni)
+const double kOkumaSutunu = 720; // tek sütunda içerik en çok bu kadar; soru metni ve şıklar her zaman bu sütunda
+const double kGenisIcerik = 1120; // iki sütunlu sayfaların toplam üst sınırı
+const double _kSutunAra = 16;
+
+/// Bir kartın okunabilir kalması için gereken en az sütun genişliği (yazı büyüdükçe artar).
+double enAzSutunGenisligi(BuildContext context) {
+  final o = MediaQuery.textScalerOf(context).scale(1.0).clamp(1.0, 2.0);
+  return 340 * o;
+}
+
+/// İki sütun: yatay + sütunlar [enAzSutunGenisligi]'nden dar kalmıyorsa. Aksi halde tek sütun.
+bool ikiSutunMu(BuildContext context, double icerikGenisligi) {
+  final yatay = MediaQuery.orientationOf(context) == Orientation.landscape;
+  return yatay && icerikGenisligi >= 2 * enAzSutunGenisligi(context) + _kSutunAra + 32;
+}
+
+/// Sayfa gövdesi. [ust] tam genişlik; [sol]/[sag] iki sütuna bölünür; tek sütunda ust+sol+sag sırayla (okuma sütunu ≤ 720 dp, ortalı).
+class SayfaListesi extends StatelessWidget {
+  final List<Widget> ust;
+  final List<Widget> sol;
+  final List<Widget> sag;
+  final EdgeInsets padding;
+  final ScrollPhysics? physics;
+  const SayfaListesi({super.key, this.ust = const [], required this.sol, this.sag = const [], this.padding = const EdgeInsets.fromLTRB(16, 14, 16, 24), this.physics});
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, k) {
+      final iki = sag.isNotEmpty && ikiSutunMu(context, k.maxWidth);
+      final govde = iki ? kGenisIcerik : kOkumaSutunu;
+      final yan = k.maxWidth > govde + 2 * padding.left ? (k.maxWidth - govde) / 2 : padding.left;
+      final p = EdgeInsets.fromLTRB(yan, padding.top, yan, padding.bottom);
+      if (!iki) {
+        return ListView(key: const ValueKey('sayfa-tek-sutun'), physics: physics, padding: p, children: [...ust, ...sol, ...sag]);
+      }
+      return SingleChildScrollView(
+        key: const ValueKey('sayfa-iki-sutun'),
+        physics: physics,
+        padding: p,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          ...ust,
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: sol)),
+            const SizedBox(width: _kSutunAra),
+            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: sag)),
+          ]),
+        ]),
+      );
+    });
+  }
+}
+
+/// Soru çözme gibi okuma sayfalarında içerik tek sütunda (≤ 720 dp) ortalanır.
+class OkumaSutunu extends StatelessWidget {
+  final Widget child;
+  const OkumaSutunu({super.key, required this.child});
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, k) => Align(alignment: Alignment.topCenter, child: SizedBox(key: const ValueKey('okuma-sutunu'), width: k.maxWidth < kOkumaSutunu ? k.maxWidth : kOkumaSutunu, height: k.maxHeight, child: child)),
+      );
 }

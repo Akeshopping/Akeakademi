@@ -18,7 +18,7 @@ void main() {
     runApp(YapilandirmaHataEkrani(mesaj: h.mesaj));
     return;
   }
-  final api = AkeApi(taban: adres, istemci: http.Client(), depo: GuvenliDepo());
+  final api = AkeApi(taban: adres, istemci: http.Client(), depo: GuvenliDepo(), yenidenDenemeBekleme: const Duration(milliseconds: 400));
   final model = UygulamaModeli(api, IlerlemeSenkron(api), ayar: GuvenliAyar())..magaza = GercekMagazaKoprusu();
   model.baslat();
   runApp(AkeUygulamasi(model: model));

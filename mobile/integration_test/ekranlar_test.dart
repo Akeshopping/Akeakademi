@@ -444,7 +444,7 @@ void main() {
       await ek('89b-premium-yeterli-soru-yok-gorev-$tema');
 
       // 5) bağlantı hatası: anlaşılır metin + Tekrar dene
-      s = _premiumSunucu()..rotaYaniti = {'rota': _rotaJ()}..premiumAgHatasi = 1;
+      s = _premiumSunucu()..rotaYaniti = {'rota': _rotaJ()}..premiumAgHatasi = 2; // GET bir kez yeniden denenir: ilk deneme + yeniden deneme düşer
       await ac(s, tema);
       await menudenGit('rota');
       expect(find.text('Rota getirilemedi'), findsOneWidget);

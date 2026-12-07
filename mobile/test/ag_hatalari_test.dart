@@ -225,6 +225,13 @@ void main() {
       }
     });
 
+    test('kod doğrulama: cevap gelmediyse kod kullanılmış olabileceği söylenir', () {
+      final t = kodDogrulaHataMetni(const ApiHata(HataTuru.ag, agSebep: AgSebep.zamanAsimi, belirsiz: true));
+      expect(t, contains('kullanılmış olabilir'));
+      expect(t, contains('yeni kod iste'));
+      expect(kodDogrulaHataMetni(const ApiHata(HataTuru.ag, agSebep: AgSebep.dns)), hataMetni(const ApiHata(HataTuru.ag, agSebep: AgSebep.dns)));
+    });
+
     test('giriş kodu: DNS/TLS gibi kesin ulaşamama genel metni kullanır', () {
       expect(kodGonderHataMetni(const ApiHata(HataTuru.ag, agSebep: AgSebep.dns)), hataMetni(const ApiHata(HataTuru.ag, agSebep: AgSebep.dns)));
     });

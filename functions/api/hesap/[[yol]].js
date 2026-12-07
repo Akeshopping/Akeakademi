@@ -82,10 +82,14 @@ export async function onRequest({ request, env, params }) {
       return now - ((g && g.son_gonderim) || 0) < BEKLEME_MS ? fail(429, "bekle", "Yeni kod için 1 dakika bekle.") : fail(429, "cok_istek", "Bir saat içinde en fazla 5 kod istenebilir.");
     }
     const r = await epostaGonder(env, {
+      zamanAsimiMs: Number(env.AKE_EPOSTA_ZAMAN_ASIMI_MS) || 8000, /* istemci 20 sn bekler; sunucu ondan önce yanıt verir */
       to: eposta, subject: `AKE Akademi giriş kodun: ${kod}`,
       text: `AKE Akademi giriş kodun: ${kod}\n\nKod 10 dakika geçerlidir. Bu kodu kimseyle paylaşma.`,
       html: epostaSablon("Giriş kodun", `<p style="margin:0 0 14px">akeakademi.com'a giriş yapmak için bu kodu yaz:</p><div style="font-size:32px;font-weight:800;letter-spacing:5px;background:#e9eeff;color:#1c38b0;border-radius:10px;padding:14px;text-align:center">${kod}</div><p style="margin:14px 0 0;color:#475569">Kod 10 dakika geçerlidir. Bu kodu kimseyle paylaşma; AKE Akademi senden asla kod istemez.</p>`)
     });
+    if (!r.ok && r.hata === "belirsiz") { /* yanıt gelmedi: e-posta yine de teslim edilmiş olabilir; kod kaydı (10 dk) geçerli kalır, geri alınmaz */
+      return fail(504, "eposta_belirsiz", "E-posta servisi zamanında cevap vermedi. Kod e-postana gelmiş olabilir; gelen kutunu ve spam klasörünü kontrol et. Gelmezse 1 dakika sonra tekrar iste.");
+    }
     if (!r.ok) return fail(502, r.hata === "yapilandirma" ? "yapilandirma" : "eposta", "E-posta gönderilemedi.");
     return json(200, { ok: true });
   }

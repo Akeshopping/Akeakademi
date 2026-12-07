@@ -133,7 +133,7 @@ void main() {
   });
 
   testWidgets('Ağ hatası: hata kartı + Tekrar dene; tekrar denenince veri gelir', (t) async {
-    final s = SahteSunucu()..nkAgHatasi = 1..nkYaniti = _ucretsiz();
+    final s = SahteSunucu()..nkAgHatasi = 2..nkYaniti = _ucretsiz(); // GET bir kez yeniden denenir: ilk deneme + yeniden deneme düşer
     await _ac(t, s);
     expect(find.byKey(const ValueKey('nk-hata')), findsOneWidget);
     expect(find.textContaining('İnternet bağlantına ulaşılamadı'), findsOneWidget);

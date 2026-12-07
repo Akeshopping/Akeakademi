@@ -81,7 +81,21 @@ String hataMetni(Object e) {
   if (e is! ApiHata) return 'Beklenmeyen bir sorun oldu. Biraz sonra tekrar dene.';
   switch (e.tur) {
     case HataTuru.ag:
-      return 'İnternet bağlantına ulaşılamadı. Bağlantını kontrol edip tekrar dene.';
+      // Yazma isteği gönderildi ama cevap gelmediyse sunucu işlemi yapmış olabilir: "olmadı" denmez.
+      if (e.belirsiz) return 'Sunucudan cevap alınamadı; işlem yapılmış olabilir. Kontrol edip tekrar dene.';
+      switch (e.agSebep) {
+        case AgSebep.zamanAsimi:
+          return 'Sunucu zamanında cevap vermedi. Biraz sonra tekrar dene.';
+        case AgSebep.dns:
+          return 'Sunucunun adresi bulunamadı. Mobil veri ya da başka bir Wi-Fi dene.';
+        case AgSebep.tls:
+          return 'Güvenli bağlantı kurulamadı. Telefonun saatini ve ağını kontrol et.';
+        case AgSebep.kopma:
+          return 'Bağlantı yarıda koptu. Tekrar dene.';
+        case AgSebep.ulasilamadi:
+        case null:
+          return 'İnternet bağlantına ulaşılamadı. Bağlantını kontrol edip tekrar dene.';
+      }
     case HataTuru.oturum:
       return 'Oturumun süresi doldu. Yeniden giriş yap.';
     case HataTuru.limit:
@@ -105,6 +119,23 @@ String hataMetni(Object e) {
     case HataTuru.sunucu:
       return 'Sunucuda geçici bir sorun var. Biraz sonra tekrar dene.';
   }
+}
+
+/// Giriş kodu isteme hatası: istek gönderildi ama cevap gelmediyse (zaman aşımı/kopma) ya da sunucu e-posta servisinin cevap vermediğini
+/// bildirdiyse e-posta YİNE DE teslim edilmiş olabilir; "gönderilemedi" denmez.
+String kodGonderHataMetni(Object e) {
+  if (e is ApiHata && ((e.tur == HataTuru.ag && e.belirsiz) || e.kod == 'eposta_belirsiz')) {
+    return 'Sunucu zamanında cevap vermedi. Kod e-postana gelmiş olabilir; gelen kutunu ve spam klasörünü kontrol et. Gelmezse 1 dakika sonra tekrar iste.';
+  }
+  return hataMetni(e);
+}
+
+/// Kod doğrulama hatası: cevap gelmediyse kod sunucuda kullanılmış (giriş yapılmış) olabilir.
+String kodDogrulaHataMetni(Object e) {
+  if (e is ApiHata && e.tur == HataTuru.ag && e.belirsiz) {
+    return 'Sunucudan cevap alınamadı. Kod kullanılmış olabilir; giriş olmadıysa yeni kod iste.';
+  }
+  return hataMetni(e);
 }
 
 /// Alt sayfa iskeleti: koyu mürekkep üst çubuk (geri + başlık + isteğe bağlı sağ alan), gövde, isteğe bağlı alt eylem alanı.

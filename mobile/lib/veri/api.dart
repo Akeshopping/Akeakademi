@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io' show TlsException;
 
 import 'package:http/http.dart' as http;
 
@@ -20,6 +21,16 @@ enum HataTuru {
   sunucu, // 5xx ve diğerleri
 }
 
+/// Ağ hatasının nedeni (yalnız HataTuru.ag için). İstisnanın kendisi (adres, istek içeriği, e-posta, kod, anahtar) ASLA saklanmaz;
+/// yalnız bu kategori tutulur.
+enum AgSebep {
+  zamanAsimi, // cevap süresinde gelmedi
+  dns, // sunucu adı çözülemedi (istek sunucuya ulaşmadı)
+  tls, // güvenli bağlantı kurulamadı (istek sunucuya ulaşmadı)
+  kopma, // bağlantı kuruldu ama yarıda koptu / sıfırlandı
+  ulasilamadi, // diğer: bağlantı reddedildi, ağ erişilemez, bilinmeyen
+}
+
 class ApiHata implements Exception {
   final HataTuru tur;
   final int durum;
@@ -27,9 +38,32 @@ class ApiHata implements Exception {
   final String mesaj;
   final int? beklemeSn;
   final Map<String, dynamic> govde;
-  const ApiHata(this.tur, {this.durum = 0, this.kod = '', this.mesaj = '', this.beklemeSn, this.govde = const {}});
+
+  /// Yalnız tur == ag iken dolu.
+  final AgSebep? agSebep;
+
+  /// true: yazma isteği (POST/PUT) gönderildi ama cevap alınamadı (zaman aşımı/bağlantı kopması); sunucu işlemi YAPMIŞ olabilir.
+  /// Ekran "olmadı" demez; kullanıcıdan durumu kontrol edip tekrar denemesi istenir.
+  final bool belirsiz;
+  const ApiHata(this.tur, {this.durum = 0, this.kod = '', this.mesaj = '', this.beklemeSn, this.govde = const {}, this.agSebep, this.belirsiz = false});
   @override
-  String toString() => 'ApiHata($tur, $durum, $kod)';
+  String toString() => 'ApiHata($tur, $durum, $kod${agSebep != null ? ', ${agSebep!.name}' : ''})';
+}
+
+/// İstisnayı kategoriye çevirir. Metin yalnız burada, yerelde eşleştirilir ve atılır (ekrana/günlüğe gitmez).
+AgSebep agSebebiBul(Object e) {
+  if (e is TimeoutException) return AgSebep.zamanAsimi;
+  if (e is TlsException) return AgSebep.tls;
+  final m = e.toString().toLowerCase();
+  bool icerir(List<String> l) => l.any(m.contains);
+  if (icerir(const ['handshake', 'certificate'])) return AgSebep.tls;
+  if (icerir(const ['failed host lookup', 'no address associated', 'nodename nor servname', 'name or service not known', 'temporary failure in name resolution'])) {
+    return AgSebep.dns;
+  }
+  if (icerir(const ['connection reset', 'connection closed', 'broken pipe', 'connection terminated', 'connection abort', 'software caused'])) {
+    return AgSebep.kopma;
+  }
+  return AgSebep.ulasilamadi; // bağlantı reddedildi, ağ erişilemez ya da bilinmeyen
 }
 
 /// AKE sunucusuyla konuşan tek katman. Kimlik: "Authorization: Bearer <oturum anahtarı>". Çerez, CSRF üstbilgisi ya da sahte Origin KULLANILMAZ.
@@ -47,16 +81,55 @@ class AkeApi {
   void Function()? oturumBittiDinleyici;
 
   /// [taban] ZORUNLU: varsayılan adres yoktur; test derlemesi yanlışlıkla Production'a bağlanamaz (bkz. Yapilandirma).
-  AkeApi({required String taban, required http.Client istemci, required OturumDeposu depo})
-      : taban = taban.replaceAll(RegExp(r'/+$'), ''),
+  /// [zamanAsimi]: bir istek için en çok bekleme. [yenidenDenemeBekleme]: GET'in tek yeniden denemesinden önceki kısa bekleme
+  /// (Duration.zero = bekleme yok; testler zamanlayıcı kullanmadan çalışsın diye varsayılan sıfırdır, uygulama main.dart'ta kısa bir değer verir).
+  AkeApi({
+    required String taban,
+    required http.Client istemci,
+    required OturumDeposu depo,
+    Duration zamanAsimi = const Duration(seconds: 20),
+    Duration yenidenDenemeBekleme = Duration.zero,
+  })  : taban = taban.replaceAll(RegExp(r'/+$'), ''),
         _c = istemci,
-        _depo = depo;
+        _depo = depo,
+        _zamanAsimi = zamanAsimi,
+        _yenidenDenemeBekleme = yenidenDenemeBekleme;
+
+  final Duration _zamanAsimi;
+  final Duration _yenidenDenemeBekleme;
 
   bool get girisli => _anahtar != null;
 
   Future<bool> anahtariYukle() async {
     _anahtar = await _depo.oku();
     return girisli;
+  }
+
+  /// Tek ağ çağrısı. Yalnız GET (okuma, yan etkisi yok) ağ hatasında BİR kez yeniden denenir; POST/PUT (giriş kodu, kod doğrulama,
+  /// cevap kaydı, satın alma, silme vb.) hiçbir koşulda otomatik yinelenmez: ilk istek sunucuya ulaşmış olabilir.
+  /// HTTP hata yanıtları (4xx/5xx) ağ hatası değildir ve yeniden denenmez.
+  Future<http.Response> _gonder(String yontem, Uri uri, Map<String, String> basliklar, Map<String, dynamic>? govde) async {
+    for (var deneme = 1;; deneme++) {
+      try {
+        final Future<http.Response> f;
+        if (yontem == 'GET') {
+          f = _c.get(uri, headers: basliklar);
+        } else if (yontem == 'PUT') {
+          f = _c.put(uri, headers: basliklar, body: jsonEncode(govde ?? const {}));
+        } else {
+          f = _c.post(uri, headers: basliklar, body: jsonEncode(govde ?? const {}));
+        }
+        return await f.timeout(_zamanAsimi);
+      } catch (e) {
+        if (yontem == 'GET' && deneme == 1) {
+          if (_yenidenDenemeBekleme > Duration.zero) await Future<void>.delayed(_yenidenDenemeBekleme);
+          continue;
+        }
+        final sebep = agSebebiBul(e); // istisna burada atılır; ayrıntısı (adres, e-posta, kod, anahtar) saklanmaz
+        final belirsiz = yontem != 'GET' && (sebep == AgSebep.zamanAsimi || sebep == AgSebep.kopma);
+        throw ApiHata(HataTuru.ag, mesaj: 'Sunucuya ulaşılamadı.', agSebep: sebep, belirsiz: belirsiz);
+      }
+    }
   }
 
   Future<Map<String, dynamic>> _istek(String yontem, String yol,
@@ -76,20 +149,7 @@ class AkeApi {
       }
       basliklar['authorization'] = 'Bearer $gonderilenAnahtar';
     }
-    http.Response r;
-    try {
-      final Future<http.Response> f;
-      if (yontem == 'GET') {
-        f = _c.get(uri, headers: basliklar);
-      } else if (yontem == 'PUT') {
-        f = _c.put(uri, headers: basliklar, body: jsonEncode(govde ?? const {}));
-      } else {
-        f = _c.post(uri, headers: basliklar, body: jsonEncode(govde ?? const {}));
-      }
-      r = await f.timeout(const Duration(seconds: 20));
-    } catch (_) {
-      throw const ApiHata(HataTuru.ag, mesaj: 'Sunucuya ulaşılamadı.');
-    }
+    final r = await _gonder(yontem, uri, basliklar, govde);
     Map<String, dynamic> m = const {};
     try {
       final d = jsonDecode(utf8.decode(r.bodyBytes));

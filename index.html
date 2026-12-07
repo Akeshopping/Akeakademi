@@ -10230,7 +10230,7 @@ async function girisSonrasi(j) {
 const HESAP_HATA = {
   eposta_gecersiz: "E-posta adresini kontrol et.", bekle: "Yeni kod için 1 dakika bekle.", cok_istek: "Çok fazla deneme yapıldı. Biraz sonra tekrar dene.",
   kod_gecersiz: "8 haneli kodu yaz.", kod_yanlis: "Kod yanlış. E-postadaki kodu kontrol et.", kod_suresi: "Kodun süresi doldu. Yeni kod iste.", cok_deneme: "Çok fazla yanlış deneme. Yeni kod iste.",
-  eposta: "E-posta gönderilemedi. Adresi kontrol edip tekrar dene.", yapilandirma: "Giriş sistemi henüz ayarlanıyor. Biraz sonra tekrar dene.",
+  eposta: "E-posta gönderilemedi. Adresi kontrol edip tekrar dene.", eposta_belirsiz: "E-posta servisi zamanında cevap vermedi. Kod e-postana gelmiş olabilir; gelen kutunu ve spam klasörünü kontrol et. Gelmezse 1 dakika sonra tekrar iste.", yapilandirma: "Giriş sistemi henüz ayarlanıyor. Biraz sonra tekrar dene.",
   kod: "Bu erişim kodu geçerli değil. Harfleri ve tireleri kontrol et.", suresi: "Bu kodun süresi dolmuş. Paketini yenilemek için Paketler sayfasına bak.",
   baska_hesap: "Bu erişim kodu başka bir hesaba bağlı. Kodlar kişiseldir; bir sorun varsa bize yaz."
 };
@@ -10360,7 +10360,7 @@ const HESAP_SUB = {
     const e = String(fd.get("eposta") || "").trim(); if (!e || HESAP.busy) return;
     HESAP.busy = true; HESAP.err = ""; HESAP.eposta = e; render();
     const { r, j } = await hesapIstek("kod-gonder", { method: "POST", body: JSON.stringify({ eposta: e }) }).catch(() => ({ r: { status: 0 }, j: {} }));
-    HESAP.busy = false; if (r.ok) HESAP.adim = "kod"; else HESAP.err = hesapHata(j, r); render();
+    HESAP.busy = false; if (r.ok || (j && j.error === "eposta_belirsiz")) HESAP.adim = "kod"; if (!r.ok) HESAP.err = hesapHata(j, r); render();
     if (r.ok) { const el = document.querySelector(".kod-in"); if (el) el.focus(); }
   },
   async girisKod(fd) {

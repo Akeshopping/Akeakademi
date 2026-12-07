@@ -50,7 +50,7 @@ class _AcilisEkraniState extends State<AcilisEkrani> {
       await widget.model.kodIste(e);
       if (mounted) setState(() => _kodGitti = true);
     } catch (err) {
-      if (mounted) setState(() => _hata = hataMetni(err));
+      if (mounted) setState(() => _hata = kodGonderHataMetni(err));
     } finally {
       if (mounted) setState(() => _mesgul = false);
     }
@@ -69,7 +69,7 @@ class _AcilisEkraniState extends State<AcilisEkrani> {
     try {
       await widget.model.kodDogrula(_eposta.text, kod);
     } catch (err) {
-      if (mounted) setState(() => _hata = hataMetni(err));
+      if (mounted) setState(() => _hata = kodDogrulaHataMetni(err));
     } finally {
       if (mounted) setState(() => _mesgul = false);
     }

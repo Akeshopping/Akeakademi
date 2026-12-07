@@ -8,7 +8,7 @@ adb shell input keyevent 82 || true
 for A in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $A 1 || true; done
 adb shell getprop ro.product.model | tr -d '\r' | sed 's/^/EMULATOR_MODEL=/' | tee kanit/cihaz.txt
 G=${1:?genislik}
-for OLCEK in 1.0 1.5; do
+for OLCEK in ${2:?yazi olcegi}; do
   adb shell settings put system font_scale $OLCEK
   for _ in 1; do
     case $G in 820) adb shell wm size 1640x2360;; 1180) adb shell wm size 2360x1640;; esac

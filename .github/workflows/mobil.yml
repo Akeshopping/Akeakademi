@@ -325,6 +325,7 @@ jobs:
       fail-fast: false
       matrix:
         genislik: [820, 1180]
+        olcek: ['1.0', '1.5']
     timeout-minutes: 60
     permissions:
       contents: write   # yalnız kanıt dalını yayınlamak için (kanit/pr43-<sha>); main/Production'a yazılmaz
@@ -364,15 +365,15 @@ jobs:
           arch: x86_64
           target: google_apis
           profile: pixel_6
-          ram-size: 4096M
+          ram-size: 6144M
           disable-animations: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4
           working-directory: ./mobile
-          script: ./tool/emulator_tablet.sh ${{ matrix.genislik }}
+          script: ./tool/emulator_tablet.sh ${{ matrix.genislik }} ${{ matrix.olcek }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ake-emulator-tablet-kanit-${{ matrix.genislik }}
+          name: ake-emulator-tablet-kanit-${{ matrix.genislik }}-${{ matrix.olcek }}
           path: mobile/kanit
           retention-days: 14
       - name: Kanıtı ayrı dalda yayınla (PR ve push; main/Production'a dokunmaz, [skip ci])
@@ -385,7 +386,7 @@ jobs:
           test -d kanit || exit 0
           rm -rf /tmp/kanit && mkdir /tmp/kanit && cp -r kanit/. /tmp/kanit/
           cd /tmp/kanit
-          git init -q -b "kanit/pr43-tablet${{ matrix.genislik }}-${KANIT_SHA::7}"
+          git init -q -b "kanit/pr43-tablet${{ matrix.genislik }}-x${{ matrix.olcek }}-${KANIT_SHA::7}"
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "Tablet emülatör kanıtı ${KANIT_SHA::7} [skip ci]"
-          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/kanit/pr43-tablet${{ matrix.genislik }}-${KANIT_SHA::7}"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/kanit/pr43-tablet${{ matrix.genislik }}-x${{ matrix.olcek }}-${KANIT_SHA::7}"

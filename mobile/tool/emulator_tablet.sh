@@ -11,8 +11,9 @@ G=${1:?genislik}
 for OLCEK in ${2:?yazi olcegi}; do
   adb shell settings put system font_scale $OLCEK
   for _ in 1; do
-    case $G in 820) adb shell wm size 1640x2360;; 1180) adb shell wm size 2360x1640;; esac
-    adb shell wm density 320; sleep 3
+    # 213 dpi (1 dp = 1,33 piksel): aynı mantıksal ölçü, %56 az piksel; 1640×2360 ekran görüntüleri yazılım GPU'lu emülatörü düşürüyordu
+    case $G in 820) adb shell wm size 1093x1573;; 1180) adb shell wm size 1573x1093;; esac
+    adb shell wm density 213; sleep 3
     echo "EKRAN $G dp yazi x$OLCEK: $(adb shell wm size | tr -d '\r' | tail -1)" | tee -a kanit/cihaz.txt
     rm -rf ekran-kanit
     flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/ekranlar_test.dart -d emulator-5554 \

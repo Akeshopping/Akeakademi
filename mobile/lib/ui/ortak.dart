@@ -76,6 +76,11 @@ class DurumKutusu extends StatelessWidget {
   }
 }
 
+/// Tekrar denemekle DÜZELMEYEN devam hataları: oturum bitmiş / süresi dolmuş / artık yok. Bunlarda "Tekrar dene" işe yaramaz;
+/// ekran çıkış eylemi ("Geri dön") gösterir. Ağ, sunucu ve oturum (giriş) hataları geçici sayılır, tekrar denenebilir.
+bool kaliciOturumHatasi(Object? e) =>
+    e is ApiHata && (e.tur == HataTuru.sureDoldu || e.kod == 'oturum_bitti' || e.kod == 'oturum_yok');
+
 /// ApiHata → kullanıcıya anlaşılır Türkçe metin (sunucu ayrıntısı, adres, belirteç gösterilmez).
 String hataMetni(Object e) {
   if (e is! ApiHata) return 'Beklenmeyen bir sorun oldu. Biraz sonra tekrar dene.';

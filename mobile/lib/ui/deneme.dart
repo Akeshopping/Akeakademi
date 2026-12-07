@@ -491,6 +491,7 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
       _zamanlayici = Timer.periodic(const Duration(seconds: 1), (_) => _tik());
       if (plan.sureDk > 0 && _kalanSn <= 0) unawaited(_bitir(sureDoldu: true)); // süre kapalıyken dolmuş: kayıtlı cevaplarla bitir
     } catch (e) {
+      if (kaliciOturumHatasi(e)) unawaited(widget.model.devamKaydi.temizle(_hesapId)); // bitmiş/dolmuş oturumun planı cihazda kalmasın
       if (!mounted) return;
       setState(() {
         _hata = e;
@@ -629,10 +630,10 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
                     simge: Icons.cloud_off,
                     baslik: _hata is ApiHata && (_hata as ApiHata).tur == HataTuru.limit ? 'Deneme hakkın bitti' : 'Deneme başlatılamadı',
                     aciklama: hataMetni(_hata ?? 'x'),
-                    dugme: _hata is ApiHata && (_hata as ApiHata).tur == HataTuru.limit ? 'Paketleri gör' : 'Tekrar dene',
+                    dugme: _hata is ApiHata && (_hata as ApiHata).tur == HataTuru.limit ? 'Paketleri gör' : (widget.devam != null && kaliciOturumHatasi(_hata) ? 'Geri dön' : 'Tekrar dene'),
                     basinca: _hata is ApiHata && (_hata as ApiHata).tur == HataTuru.limit
                         ? () { Navigator.of(context).pop(); widget.model.menuyeGit(MenuSayfasi.paket); }
-                        : _baslat,
+                        : (widget.devam != null && kaliciOturumHatasi(_hata) ? () => Navigator.of(context).pop() : _baslat),
                   )
                 : _icerik(t, o),
       ),

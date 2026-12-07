@@ -81,6 +81,34 @@ void main() {
     expect(s.istekler.where((r) => r.url.path == '/api/soru/oturum').length, 1, reason: 'yalnız ilk (test hazırlığı) oturum açıldı');
   });
 
+  testWidgets('kalıcı devam hataları (süresi dolmuş / bitmiş / yok): işe yaramayan "Tekrar dene" YOK, "Geri dön" çıkış eylemi var', (t) async {
+    final s = SahteSunucu();
+    final (m, api) = await _kur(t, s);
+    final o = await api.oturumOlustur(istek: 'k1', adet: 2, ders: 'mat', konu: 'Sayılar');
+    for (final durum in ['doldu', 'bitti', null]) {
+      if (durum == null) { s.oturumDurumu.remove(o.oturum); s.hesapId = 'u2'; } else { s.oturumDurumu[o.oturum] = durum; }
+      await _goster(t, SoruEkrani(model: m, devam: o.oturum));
+      expect(find.text('Tekrar dene'), findsNothing, reason: 'kalıcı hata ($durum) tekrar denemekle düzelmez');
+      expect(find.text('Geri dön'), findsOneWidget, reason: 'çıkış eylemi ($durum)');
+    }
+  });
+
+  testWidgets('kalıcı devam hatası denemede: "Tekrar dene" yok, "Geri dön" var, cihazdaki deneme planı kaydı temizlenir', (t) async {
+    final s = SahteSunucu();
+    final (m, api) = await _kur(t, s);
+    final o = await api.oturumOlustur(istek: 'k2', adet: 2, ders: 'mat', sinav: true);
+    final hesap = m.kullanici!.id;
+    await m.devamKaydi.denemeKaydet(hesap, o.oturum, DenemePlani(adet: 2, sureDk: 20, ders: 'mat'));
+    s.oturumDurumu[o.oturum] = 'bitti';
+
+    await _goster(t, DenemeEkrani(model: m, plan: DenemePlani(adet: 2, sureDk: 20), devam: o.oturum));
+
+    expect(find.text('Tekrar dene'), findsNothing);
+    expect(find.text('Geri dön'), findsOneWidget);
+    expect(await m.devamKaydi.denemePlani(hesap, o.oturum), isNull, reason: 'bitmiş oturumun planı cihazda kalmaz');
+    await t.pumpWidget(const SizedBox());
+  });
+
   testWidgets('ağ kaybı: devam hatası "Tekrar dene" ile AYNI oturumu açar, kota değişmez', (t) async {
     final s = SahteSunucu();
     final (m, api) = await _kur(t, s);

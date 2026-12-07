@@ -289,6 +289,15 @@ class _SoruEkraniState extends State<SoruEkrani> {
           );
         }
         if (h is ApiHata && h.tur == HataTuru.oturum) return const Yukleniyor(metin: 'Oturum kontrol ediliyor…');
+        if (widget.devam != null && kaliciOturumHatasi(h)) {
+          return DurumKutusu(
+            simge: Icons.history_toggle_off,
+            baslik: 'Oturum devam ettirilemiyor',
+            aciklama: hataMetni(h!),
+            dugme: 'Geri dön',
+            basinca: () => Navigator.of(context).pop(),
+          );
+        }
         return DurumKutusu(
           simge: Icons.cloud_off,
           baslik: 'Sorular açılamadı',

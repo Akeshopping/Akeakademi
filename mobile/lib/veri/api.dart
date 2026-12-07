@@ -231,8 +231,9 @@ class AkeApi {
   // ---------- soru bankası (sunucu tarafı oturum; cevap anahtarı yalnızca cevaptan sonra gelir) ----------
   Future<Ozet> ozet() async => Ozet.fromJson(await _istek('GET', '/api/soru/ozet'));
 
-  Future<OturumYaniti> oturumOlustur({required String istek, required int adet, String? ders, String? konu, int? zorluk, String? ara, bool sinav = false, List<Map<String, dynamic>>? bolumler, String? tur, String? uzunluk, bool yeni = false}) async {
+  Future<OturumYaniti> oturumOlustur({required String istek, required int adet, String? ders, String? konu, int? zorluk, String? ara, bool sinav = false, List<Map<String, dynamic>>? bolumler, String? tur, String? uzunluk, bool yeni = false, int? sure}) async {
     final g = <String, dynamic>{'istek': istek, 'mod': sinav ? 'exam' : 'practice', 'adet': adet};
+    if (sinav && sure != null) g['sure'] = sure; // deneme süresi (dk) sunucuda saklanır: cihazdan plan silinse de süre kaybolmaz
     if (yeni) g['yeni'] = true; // Net Kurtarma adımı: yalnız bu hesabın daha önce çözmediği sorular (sunucu uygular)
     if (ara != null) g['ara'] = ara;
     if (ders != null) g['ders'] = ders;

@@ -11,9 +11,10 @@ permissions:
   contents: read
 
 env:
-  # Bu dalın (yayin-oncesi-site-mobil) Preview adresi: Cloudflare Pages dal takma adı, Preview D1 bağlaması akeakademi-preview-test. Production adresi hiçbir derlemeye verilmez.
+  # Bu PR dalının Preview adresi: Cloudflare Pages dal takma adı, Preview D1 bağlaması akeakademi-preview-test. Production adresi hiçbir derlemeye verilmez.
   # Eski dal adresi (ozellik-net-kurtarma) KULLANILMAZ; derleme kaydı onun gömülü olmadığını da doğrular.
-  AKE_API_PREVIEW: https://yayin-oncesi-site-mobil.akeakademi.pages.dev
+  # Adres, PR'ın KENDİ dal takma adından türer (yayin/entegrasyon → yayin-entegrasyon). Eskiden sabit #53 adresiydi: entegrasyon APK'sı #53'ün sunucusuna bağlanıp B/#60 sunucu kodunu görmüyordu.
+  AKE_API_PREVIEW: https://${{ replace(github.head_ref || github.ref_name, '/', '-') }}.akeakademi.pages.dev
   AKE_API_ESKI_DAL: ozellik-net-kurtarma.akeakademi.pages.dev
 
 concurrency:

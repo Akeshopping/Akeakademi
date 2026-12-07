@@ -247,7 +247,13 @@ void main() {
         await t.pumpAndSettle();
         await dokun('Kodu bağla');
       }
-      await bekleBul(find.byKey(const ValueKey('ai-girdi')));
+      // bekleBul 4 sn sonra SESSİZCE vazgeçer; yavaş emülatörde (#60 koşusu: kare süresi 2-3 sn) girdi gelmeden enterText "Bad state: No element" ile düşüyordu.
+      // Burada 40 sn'ye kadar beklenir ve gelmezse AÇIK bir mesajla düşer.
+      for (var i = 0; i < 400 && find.byKey(const ValueKey('ai-girdi')).evaluate().isEmpty; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        await t.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.byKey(const ValueKey('ai-girdi')), findsOneWidget, reason: 'AI sohbet girdisi 40 sn içinde gelmedi ($tema)');
       await ek('50b-ai-bos-$tema'); // site ile aynı durum: henüz mesaj yok
       await t.enterText(find.byKey(const ValueKey('ai-girdi')), 'Asal sayı nedir?');
       await t.tap(find.byKey(const ValueKey('ai-gonder')));

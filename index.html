@@ -7726,6 +7726,7 @@ function paintSave() { const el = document.getElementById("savest"); if (el) { c
 /* Onaylı ek sorular (yönetimde AI ile üretilip onaylananlar), sunucudan gelir ve bu cihazda saklanır */
 let EKQ = (() => { try { const a = JSON.parse(LS.get("ake.ek") || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } })();
 const allQ = () => BANK.concat(EKQ, S.aiQs);
+const soruSayisi = () => new Set(BANK.concat(EKQ).map(q => q.id)).size; // soru bankası + sunucudan gelen onaylı sorular
 function findQ(id) { return allQ().find(q => q.id === id) || (S.mistakes[id] && S.mistakes[id].q) || null; }
 /* Daha önce görülen üretilmiş soruları hatırla; aynı soru tekrar gelmesin */
 const SEEN = (() => { try { return new Set(JSON.parse(LS.get("ake.seen") || "[]")); } catch (e) { return new Set(); } })();
@@ -8303,7 +8304,7 @@ function vBank() {
   const B = UI.bank, tops = B.s ? topicsOf(B.s).filter(t => t.n) : [], list = bankFiltered();
   const ai = S.aiQs.length;
   return `<div class="view">
-  <div class="vhead"><span class="eyebrow">Açıklamalı sorular</span><h1>Soru bankası</h1><p>${BANK.length} özgün, çözümü yazılmış soru${ai ? ` ve senin ürettiğin ${ai} AI sorusu` : ""}. Denemelerde ve Çalışma stüdyosunda bunlara ek olarak her seferinde yeni sayılarla üretilen sorular da gelir; gördüğün soru tekrar karşına çıkmaz.</p></div>
+  <div class="vhead"><span class="eyebrow">Açıklamalı sorular</span><h1>Soru bankası</h1><p>${soruSayisi()} özgün, çözümü yazılmış soru${ai ? ` ve senin ürettiğin ${ai} AI sorusu` : ""}. Denemelerde ve Çalışma stüdyosunda bunlara ek olarak her seferinde yeni sayılarla üretilen sorular da gelir; gördüğün soru tekrar karşına çıkmaz.</p></div>
   ${subTabs(SORU_TABS, "banka")}
   <div class="card stack">
     <div class="fields">
@@ -8554,7 +8555,7 @@ function vSettings() {
     ${UI.installEvt ? `<button class="btn pri" style="align-self:flex-start" data-a="installApp">Uygulamayı yükle</button>` : ""}
     ${IN_CLAUDE ? `<p class="small muted">Telefonunda Claude uygulaması varsa sayfayı Claude uygulamasının içinden de açabilirsin; AI öğretmen ve hesaba kayıt orada da çalışır.</p>` : ""}</div>
   <div class="card stack"><h2>Sorular hakkında</h2>
-    <p class="small muted">${BANK.length} özgün soru AKE Akademi için yazıldı; her sorunun adım adım çözümü vardır ve sorular otomatik tutarlılık kontrolünden geçer (5 farklı şık, geçerli cevap, çözüm metni). Soru sayısı kalite ölçüsü değildir; hatalı gördüğün soruyu bildirmen kaliteyi artırır. ${GENS.length} soru kalıbı, her seferinde farklı sayılar ve bilgilerle kuramsal olarak en az ${nfx(QSTATS.distinct)} farklı soru üretebilir; sayısal cevaplar kodla hesaplanır, sözel kalıplar kontrol edilmiş bilgi tablolarından üretilir. Daha önce gördüğün kalıp sorusu sana tekrar sorulmaz. AI ile ürettiğin sorular iki ayrı çözümle kontrol edilir. Hatalı bulduğun bir soruyu, soru ekranındaki <b>Bildir</b> düğmesiyle iletebilirsin; bildirdiğin soru denemelerinde bir daha karşına çıkmaz.</p>
+    <p class="small muted">${soruSayisi()} özgün soru AKE Akademi için yazıldı; her sorunun adım adım çözümü vardır ve sorular otomatik tutarlılık kontrolünden geçer (5 farklı şık, geçerli cevap, çözüm metni). Soru sayısı kalite ölçüsü değildir; hatalı gördüğün soruyu bildirmen kaliteyi artırır. ${GENS.length} soru kalıbı, her seferinde farklı sayılar ve bilgilerle kuramsal olarak en az ${nfx(QSTATS.distinct)} farklı soru üretebilir; sayısal cevaplar kodla hesaplanır, sözel kalıplar kontrol edilmiş bilgi tablolarından üretilir. Daha önce gördüğün kalıp sorusu sana tekrar sorulmaz. AI ile ürettiğin sorular iki ayrı çözümle kontrol edilir. Hatalı bulduğun bir soruyu, soru ekranındaki <b>Bildir</b> düğmesiyle iletebilirsin; bildirdiğin soru denemelerinde bir daha karşına çıkmaz.</p>
     <p class="small muted">Deneme bölümleri ÖSYM'nin 2026 YKS oturum yapısına göre hazırlandı. Ders içi dağılımlar (örneğin matematik–geometri) yaklaşıktır ve resmî bir sabit dağılım değildir.</p></div>
   </div>`;
 }
@@ -10966,7 +10967,7 @@ function vHakkimizda() {
   <div class="card stack"><h2>Soruları nasıl hazırlıyoruz?</h2>
     <p>Soru havuzu sitenin kalbi; bu yüzden nasıl dolduğunu açıkça yazıyoruz:</p>
     <div class="hak-grid">
-      <div class="card sunk"><b class="num" style="font-size:28px">${fmtN(BANK.length)}</b><div class="small muted">elle yazılmış, çözümlü soru</div></div>
+      <div class="card sunk"><b class="num" style="font-size:28px">${fmtN(soruSayisi())}</b><div class="small muted">elle yazılmış, çözümlü soru</div></div>
       <div class="card sunk"><b class="num" style="font-size:28px">${fmtN(GENS.length)}</b><div class="small muted">sayıları her seferinde değişen soru kalıbı</div></div>
       <div class="card sunk"><b class="num" style="font-size:28px">${fmtN(konu.size)}</b><div class="small muted">konu başlığı</div></div></div>
     <ul class="small" style="margin:0;padding-left:18px;line-height:1.7"><li>Her soru, ÖSYM'nin güncel sınav yapısına ve mevcut lise müfredatına göre yazılır; her birinin açıklamalı çözümü vardır.</li>

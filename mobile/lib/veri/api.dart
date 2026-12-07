@@ -254,8 +254,15 @@ class AkeApi {
   }
 
   /// Aynı sunucu oturumunu cevaplarıyla yeniden açar. Ücretsiz hak ikinci kez DÜŞMEZ (sunucu salt okur).
-  Future<DevamYaniti> oturumDevam(String oturum, {String? beklenenHesap}) async =>
-      DevamYaniti.fromJson(await _istek('POST', '/api/soru/devam', govde: {'oturum': oturum}, beklenenHesap: beklenenHesap));
+  /// Sunucu "yok" (404) kaybolmuş/başkasının oturumu için döner; genel eşleme bunu "servis kapalı" sayar, burada doğru türe çevrilir.
+  Future<DevamYaniti> oturumDevam(String oturum, {String? beklenenHesap}) async {
+    try {
+      return DevamYaniti.fromJson(await _istek('POST', '/api/soru/devam', govde: {'oturum': oturum}, beklenenHesap: beklenenHesap));
+    } on ApiHata catch (e) {
+      if (e.tur == HataTuru.kapali) throw const ApiHata(HataTuru.gecersiz, durum: 404, kod: 'oturum_yok');
+      rethrow;
+    }
+  }
 
   Future<CevapSonucu> cevapVer({required String oturum, required String soru, required int secim}) async =>
       CevapSonucu.fromJson(await _istek('POST', '/api/soru/cevap', govde: {'oturum': oturum, 'soru': soru, 'secim': secim}));

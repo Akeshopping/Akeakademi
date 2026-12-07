@@ -27,7 +27,7 @@ Future<(UygulamaModeli, AkeApi)> _kur(WidgetTester t, SahteSunucu s) async {
 }
 
 Future<void> _goster(WidgetTester t, Widget ekran) async {
-  await t.pumpWidget(MaterialApp(theme: akeTema(koyu: false), home: ekran));
+  await t.pumpWidget(MaterialApp(key: UniqueKey(), theme: akeTema(koyu: false), home: ekran)); // UniqueKey: aynı ekran türü yeniden kurulsun (State sızmasın)
   await t.pumpAndSettle();
 }
 

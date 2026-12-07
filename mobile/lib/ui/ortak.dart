@@ -138,6 +138,9 @@ String kodDogrulaHataMetni(Object e) {
   return hataMetni(e);
 }
 
+/// Geniş ekranda gövdenin en çok genişliği (dp): ~70-80 karakterlik okunabilir satır.
+const double _okumaGenisligi = 720;
+
 /// Alt sayfa iskeleti: koyu mürekkep üst çubuk (geri + başlık + isteğe bağlı sağ alan), gövde, isteğe bağlı alt eylem alanı.
 class AkeSayfa extends StatelessWidget {
   final String baslik;
@@ -179,7 +182,15 @@ class AkeSayfa extends StatelessWidget {
             ),
           ),
           if (altCubuk != null) altCubuk!,
-          Expanded(child: govde),
+          // Okuma satırı: geniş ekranda (tablet) gövde 720 dp'de sınırlanıp ortalanır; telefonda (≤720) değişmez.
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, k) => Align(
+                alignment: Alignment.topCenter,
+                child: SizedBox(width: k.maxWidth < _okumaGenisligi ? k.maxWidth : _okumaGenisligi, height: k.maxHeight, child: govde),
+              ),
+            ),
+          ),
           if (alt != null) alt!,
         ]),
       ),

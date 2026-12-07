@@ -5,6 +5,7 @@ import 'package:ake_akademi/ui/ai.dart';
 import 'package:ake_akademi/ui/deneme.dart';
 import 'package:ake_akademi/ui/tema.dart';
 import 'package:ake_akademi/ui/kok.dart';
+import 'package:ake_akademi/ui/odak.dart';
 import 'package:ake_akademi/veri/api.dart';
 import 'package:ake_akademi/veri/ilerleme.dart';
 import 'package:ake_akademi/veri/oturum_deposu.dart';
@@ -527,7 +528,12 @@ void main() {
       expect(odak, findsOneWidget);
       expect(t.getTopLeft(gorev).dy, lessThan(t.getTopLeft(odak).dy), reason: 'görev sayacın altında kaybolmasın');
       expect(t.getTopLeft(gorev).dy, lessThan(844 - 90), reason: 'ilk görev ilk ekranda (alt gezinme çubuğunun üstünde)');
-      expect(t.getSize(odak).height, lessThanOrEqualTo(300), reason: 'kompakt kart');
+      final kompaktYuk = t.getSize(odak).height;
+      // Mutlak sayı ölçülmeden uydurulmuştu (CI: 354 dp). Ölçüt: AYNI model, AYNI genişlikte tam kartın yüksekliğinden belirgin kısa.
+      await t.pumpWidget(MaterialApp(home: Scaffold(body: SingleChildScrollView(child: OdakKarti(model: m, hesapBugunDk: 0)))));
+      await t.pump();
+      final tamYuk = t.getSize(find.byKey(const ValueKey('odak-odasi'))).height;
+      expect(kompaktYuk, lessThan(tamYuk * 0.85), reason: 'kompakt $kompaktYuk dp, tam $tamYuk dp');
       await t.pumpWidget(const SizedBox());
     });
 

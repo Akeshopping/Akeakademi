@@ -108,12 +108,14 @@ String hataMetni(Object e) {
       final sn = e.beklemeSn;
       return sn != null ? 'Çok fazla deneme yapıldı. $sn saniye sonra tekrar dene.' : 'Çok fazla deneme yapıldı. Biraz sonra tekrar dene.';
     case HataTuru.cakisma:
+      if (e.kod == 'oturum_bitti') return 'Bu oturum zaten bitmiş; devam ettirilemez.';
       return e.kod == 'cevap_kilitli' ? 'Bu soru zaten cevaplandı.' : 'İşlem şu an tamamlanamadı. Tekrar dene.';
     case HataTuru.sureDoldu:
       return 'Bu soru oturumunun süresi doldu. Yeni bir oturum başlat.';
     case HataTuru.gecersiz:
       if (e.kod == 'kod_yanlis' || e.kod == 'kod_gecersiz') return 'Kod hatalı ya da süresi dolmuş. Yeni kod iste.';
       if (e.kod == 'eposta_gecersiz') return 'E-posta adresi geçerli görünmüyor.';
+      if (e.kod == 'oturum_yok') return 'Bu oturum artık bulunamıyor.';
       if (e.kod == 'premium_gerekli') return 'Bu özellik Premium pakete dahildir.';
       return e.mesaj.isNotEmpty ? e.mesaj : 'İstek kabul edilmedi.';
     case HataTuru.sunucu:

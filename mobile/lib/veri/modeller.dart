@@ -78,6 +78,69 @@ class OturumYaniti {
   }
 }
 
+/// Devam eden oturumda daha önce verilmiş bir cevap. Pratikte doğru/anahtar/açıklama sunucudan gelir (öğrenci o cevabı zaten görmüştü);
+/// sınavda yalnız seçim gelir (anahtar bitişe kadar yok).
+class DevamCevap {
+  final String soru;
+  final int secim;
+  final bool? dogru;
+  final int? dogruSecenek;
+  final String? aciklama;
+  const DevamCevap({required this.soru, required this.secim, this.dogru, this.dogruSecenek, this.aciklama});
+  factory DevamCevap.fromJson(Map<String, dynamic> j) => DevamCevap(
+        soru: '${j['soru']}',
+        secim: (j['secim'] as num).toInt(),
+        dogru: j['dogru'] is bool ? j['dogru'] as bool : null,
+        dogruSecenek: j['a'] is num ? (j['a'] as num).toInt() : null,
+        aciklama: j['x'] is String && (j['x'] as String).isNotEmpty ? j['x'] as String : null,
+      );
+  CevapSonucu? get sonuc => dogru == null || dogruSecenek == null ? null : CevapSonucu(dogru: dogru!, dogruSecenek: dogruSecenek!, aciklama: aciklama);
+}
+
+/// POST /api/soru/devam yanıtı: aynı sunucu oturumu + verilmiş cevaplar. Süre sunucu saatine göre (cihaz saati farkı etkilemesin).
+class DevamYaniti {
+  final OturumYaniti oturum;
+  final List<DevamCevap> cevaplar;
+  final int? simdi;
+  final int? olusturma;
+  const DevamYaniti({required this.oturum, required this.cevaplar, this.simdi, this.olusturma});
+  factory DevamYaniti.fromJson(Map<String, dynamic> j) {
+    final c = <DevamCevap>[];
+    for (final e in (j['cevaplar'] as List? ?? const [])) {
+      try {
+        c.add(DevamCevap.fromJson(Map<String, dynamic>.from(e as Map)));
+      } catch (_) {
+        // bozuk satır atlanır
+      }
+    }
+    return DevamYaniti(
+      oturum: OturumYaniti.fromJson(j),
+      cevaplar: c,
+      simdi: j['simdi'] is num ? (j['simdi'] as num).toInt() : null,
+      olusturma: j['olusturma'] is num ? (j['olusturma'] as num).toInt() : null,
+    );
+  }
+
+  /// Oturum açıldığından beri geçen saniye (sunucu saatiyle); bilinmiyorsa 0.
+  int get gecenSn => (simdi != null && olusturma != null) ? ((simdi! - olusturma!) ~/ 1000).clamp(0, 1 << 30).toInt() : 0;
+}
+
+/// GET /api/soru/acik satırı: "Kaldığın yerden devam et" kartı için.
+class AcikOturum {
+  final String oturum;
+  final String mod; // practice | exam
+  final int adet;
+  final int cevaplanan;
+  const AcikOturum({required this.oturum, required this.mod, required this.adet, required this.cevaplanan});
+  bool get sinav => mod == 'exam';
+  factory AcikOturum.fromJson(Map<String, dynamic> j) => AcikOturum(
+        oturum: '${j['oturum']}',
+        mod: '${j['mod']}',
+        adet: (j['adet'] as num?)?.toInt() ?? 0,
+        cevaplanan: (j['cevaplanan'] as num?)?.toInt() ?? 0,
+      );
+}
+
 class CevapSonucu {
   final bool dogru;
   final int dogruSecenek;

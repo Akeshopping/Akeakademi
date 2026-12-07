@@ -101,6 +101,7 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
     try {
       final ad = _ad.text.trim();
       await _profil.kaydet({'name': ad.length > 60 ? ad.substring(0, 60) : ad, 'alan': _alan, 'gunluk': _hedef, 'examDate': _sinav});
+      widget.model.sinavTarihiBildir(_sinav); // yalnız kayıt BAŞARILI olunca: üst geri sayım hemen yeni tarihi gösterir
       if (mounted) {
         setState(() {
           _mesaj = 'Kaydedildi. Siteyle aynı profil güncellendi.';

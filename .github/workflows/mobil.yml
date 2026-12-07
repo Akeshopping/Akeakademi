@@ -11,9 +11,9 @@ permissions:
   contents: read
 
 env:
-  # Bu dalın (yayin-oncesi-site-mobil) Preview adresi: Cloudflare Pages dal takma adı, Preview D1 bağlaması akeakademi-preview-test. Production adresi hiçbir derlemeye verilmez.
+  # Bu PR dalının Preview adresi: Cloudflare Pages dal takma adı, Preview D1 bağlaması akeakademi-preview-test. Production adresi hiçbir derlemeye verilmez.
   # Eski dal adresi (ozellik-net-kurtarma) KULLANILMAZ; derleme kaydı onun gömülü olmadığını da doğrular.
-  AKE_API_PREVIEW: https://yayin-oncesi-site-mobil.akeakademi.pages.dev
+  # Adres, PR'ın KENDİ dal takma adından türer (yayin/entegrasyon → yayin-entegrasyon). Eskiden sabit #53 adresiydi: entegrasyon APK'sı #53'ün sunucusuna bağlanıp B/#60 sunucu kodunu görmüyordu.
   AKE_API_ESKI_DAL: ozellik-net-kurtarma.akeakademi.pages.dev
 
 concurrency:
@@ -42,6 +42,13 @@ jobs:
       run:
         working-directory: mobile
     steps:
+      - name: Preview API adresi (bu PR dalının Cloudflare Pages takma adı; #53 için eski adresle aynı)
+        shell: bash
+        working-directory: .
+        run: |
+          dal="${{ github.head_ref || github.ref_name }}"
+          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev" >> "$GITHUB_ENV"
+          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev"
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with:
@@ -108,6 +115,13 @@ jobs:
       run:
         working-directory: mobile
     steps:
+      - name: Preview API adresi (bu PR dalının Cloudflare Pages takma adı; #53 için eski adresle aynı)
+        shell: bash
+        working-directory: .
+        run: |
+          dal="${{ github.head_ref || github.ref_name }}"
+          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev" >> "$GITHUB_ENV"
+          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev"
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with:
@@ -175,6 +189,13 @@ jobs:
       run:
         working-directory: mobile
     steps:
+      - name: Preview API adresi (bu PR dalının Cloudflare Pages takma adı; #53 için eski adresle aynı)
+        shell: bash
+        working-directory: .
+        run: |
+          dal="${{ github.head_ref || github.ref_name }}"
+          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev" >> "$GITHUB_ENV"
+          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev"
       - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with:
@@ -231,6 +252,13 @@ jobs:
       run:
         working-directory: mobile
     steps:
+      - name: Preview API adresi (bu PR dalının Cloudflare Pages takma adı; #53 için eski adresle aynı)
+        shell: bash
+        working-directory: .
+        run: |
+          dal="${{ github.head_ref || github.ref_name }}"
+          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev" >> "$GITHUB_ENV"
+          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev"
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with:

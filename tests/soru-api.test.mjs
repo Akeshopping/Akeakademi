@@ -229,7 +229,12 @@ test("kapsam: soru-api yalnız functions/api/soru/[[yol]].js tarafından içe ak
   const { readdirSync, readFileSync: oku } = await import("node:fs"), { join } = await import("node:path");
   const tara = d => readdirSync(d, { withFileTypes: true }).flatMap(x => x.isDirectory() ? tara(join(d, x.name)) : [join(d, x.name)]);
   for (const f of tara("functions")) { const var_ = /soru-api|soru-kanonik/.test(oku(f, "utf8")); assert.equal(var_, f.endsWith(join("soru", "[[yol]].js")), f); }
-  for (const f of ["index.html", "sw.js", "functions/api/sorular.js"]) assert.ok(!/api\/soru\/|soru-api/.test(oku(f, "utf8")), f + " yeni API'ye bağlanmış");
+  for (const f of ["sw.js", "functions/api/sorular.js"]) assert.ok(!/api\/soru\/|soru-api/.test(oku(f, "utf8")), f + " yeni API'ye bağlanmış");
+  /* index.html (web) YALNIZ web çalışma kaydı ve cevap kuyruğu için /api/soru/web-calisma ve /api/soru/web-cevap uçlarına bağlanır (Premium rota/analiz tutarlılığı; docs/yayin-oncesi-site-mobil.md). Soru seçimi, oturum, cevap, bitir,
+     ilerleme, rota vb. başka hiçbir yeni uca bağlanmaz ve lib/soru-api.js içe aktarılmaz. */
+  const html = oku("index.html", "utf8");
+  assert.ok(!/soru-api/.test(html), "index.html lib/soru-api'yi içe aktarmaz");
+  assert.deepEqual([...new Set(html.match(/api\/soru\/[A-Za-z0-9_-]*/g) || [])], ["api/soru/web-calisma", "api/soru/web-cevap"], "index.html yalnız web-calisma ve web-cevap uçlarına bağlı");
 });
 
 test("doküman: güncel göç toplamı 1.216 ve yönetim write-path cutover blocker notu mevcut; kota yardımcısı 'yalnız okur' diye anlatılmıyor", async () => {
@@ -237,4 +242,23 @@ test("doküman: güncel göç toplamı 1.216 ve yönetim write-path cutover bloc
   assert.ok(/1\.216/.test(d) && !/1\.016|\b1016\b/.test(d));
   assert.ok(/CUTOVER BLOCKER/.test(d) && /soru-uret/.test(d) && /ZORUNDADIR/.test(d));
   assert.ok(!/yalnız okur|yalnız okuma/.test(d + k) && /saf okuma/.test(d) && /hazirla\(\)/.test(k));
+});
+
+test("ara: metin araması doğru filtreler; joker karakter etkisiz; geçersiz ara → 400; aynı istek aynı oturum", async () => {
+  const K = T;
+  tohumla(K.DB, 24, { onek: "ar", s: "kimya", konular: ["Asitler"], zorluklar: [1, 2] });
+  K.DB.db.exec("UPDATE soru SET govde = json_set(govde, '$.q', 'Mol kavramı nedir ar-3') WHERE id = 'ar-3'");
+  K.DB.db.exec("UPDATE soru SET govde = json_set(govde, '$.q', '100% saf %_ madde') WHERE id = 'ar-5'");
+  const k = await K.giris("ara@ornek.com"); K.premiumYap(k.kid);
+  const al = async g => K.api("oturum", { cookie: k.cookie, govde: { istek: K.yeniIstek(), mod: "practice", adet: 10, ...g } });
+  const a = await al({ ders: "kimya", ara: "mol kavramı" }); assert.equal(a.s, 200); assert.deepEqual(a.j.sorular.map(q => q.id), ["ar-3"]);
+  K.DB.db.prepare("UPDATE soru_oturum SET durum = 'bitti' WHERE id = ?").run(a.j.oturum);
+  const j = await al({ ders: "kimya", ara: "0% s" }); assert.equal(j.s, 200); assert.deepEqual(j.j.sorular.map(q => q.id), ["ar-5"]);   // % joker değil, düz karakter
+  K.DB.db.prepare("UPDATE soru_oturum SET durum = 'bitti' WHERE id = ?").run(j.j.oturum);
+  for (const kotu of ["a", "x".repeat(61), 5, {}, ["mol"]]) assert.equal((await al({ ders: "kimya", ara: kotu })).s, 400);
+  assert.equal((await al({ ders: "kimya", ara: "yokböyle" })).s, 503);   // sonuç yok → güvenli açık hata
+  const id = K.yeniIstek(), r1 = await K.api("oturum", { cookie: k.cookie, govde: { istek: id, mod: "practice", adet: 5, ders: "kimya", ara: "ar-1" } });
+  const r2 = await K.api("oturum", { cookie: k.cookie, govde: { istek: id, mod: "practice", adet: 5, ders: "kimya", ara: "ar-1" } });
+  assert.equal(r1.s, 200); assert.equal(r2.j.oturum, r1.j.oturum);
+  assert.equal((await K.api("oturum", { cookie: k.cookie, govde: { istek: id, mod: "practice", adet: 5, ders: "kimya", ara: "ar-2" } })).s, 409);   // farklı filtre aynı kimlikle çakışır
 });

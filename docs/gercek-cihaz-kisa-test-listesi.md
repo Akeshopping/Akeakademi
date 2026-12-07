@@ -12,6 +12,7 @@
 | # | Adım | Beklenen | Sorumlu |
 |---|---|---|---|
 | 1 | APK'yı indir (GitHub Actions çıktısı, zip içinden), telefona kur | Açılır, "Yapılandırma hatası" çıkmaz | S |
+| 1b | Ayarlar'ın en altındaki "sunucu:" satırına bak | Satır Preview adresini gösterir (ör. `yayin-entegrasyon.akeakademi.pages.dev`); `…-pr53…` veya Production adresi görünürse DUR, yanlış APK | S (ekran görüntüsü) |
 | 2 | Misafir olarak aç; Ana ekran, Soru çöz, Ayarlar'a bak; ekranı yan çevir | Metin kesilmez, düğmeler görünür | S (ekran görüntüsü at) |
 | 3 | Giriş: test e-postanla kod iste, kodu gir | Giriş olur; kod gelmezse "kod gelmedi" yaz | S |
 | 4 | Soru çöz: 5 soru çöz, birini yanlış yap | "Doğru cevap / Senin cevabın" görünür; açıklama yalnız varsa | S |

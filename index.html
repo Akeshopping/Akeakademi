@@ -7581,7 +7581,7 @@ const DIFF = ["", "Kolay", "Orta", "Zor"];
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 function fq(s) {
   return esc(s).replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>").replace(/_\{([^}]*)\}/g, "<sub>$1</sub>")
-    .replace(/√\{([^}]*)\}/g, '√<span class="ov">$1</span>').replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
+    .replace(/√\{([^}]*)\}/g, '√<span class="ov">$1</span>').replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|\n)\* /g, "$1• ").replace(/\n/g, "<br>");
 }
 function md(s) { // yapay zekâ yanıtları için sade biçimlendirme
   const lines = esc(s).split("\n"); let out = "", list = null;
@@ -7854,8 +7854,34 @@ function paintSave() { const el = document.getElementById("savest"); if (el) { c
 /* ---------- soru havuzu ---------- */
 /* Onaylı ek sorular (yönetimde AI ile üretilip onaylananlar), sunucudan gelir ve bu cihazda saklanır */
 let EKQ = (() => { try { const a = JSON.parse(LS.get("ake.ek") || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } })();
-const allQ = () => BANK.concat(EKQ, S.aiQs);
-const soruSayisi = () => new Set(BANK.concat(EKQ).map(q => q.id)).size; // soru bankası + sunucudan gelen onaylı sorular
+/* ===== Soru havuzu: statik BANK + sunucu EKQ + yapay zekâ soruları, TEK kimlik = TEK soru =====
+   Aynı kimlik iki kaynaktan geliyorsa: içerik özeti (soru+şıklar+cevap+çözüm) aynıysa bir kez sayılır ve çözülür;
+   özet FARKLIYSA kaynaklardan biri sessizce seçilmez: kimliğin iki sürümü de havuzdan çıkarılır ve çatışma raporuna yazılır. */
+const icerikOzeti = q => {
+  const s = JSON.stringify([String(q.q || "").trim(), (q.o || []).map(x => String(x).trim()), q.a, String(q.x || "").trim()]);
+  let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return h.toString(16).padStart(8, "0") + "-" + s.length;
+};
+const HAVUZ = { ekq: null, nB: -1, nE: -1, nA: -1, liste: [], cakisma: [], tekrar: 0, sayi: 0 };
+function havuzKur() {
+  if (HAVUZ.ekq === EKQ && HAVUZ.nB === BANK.length && HAVUZ.nE === EKQ.length && HAVUZ.nA === S.aiQs.length) return HAVUZ;
+  const gruplar = new Map(), sira = [];
+  const ekle = (kaynak, q) => { if (!q || typeof q.id !== "string") return; let g = gruplar.get(q.id); if (!g) { g = []; gruplar.set(q.id, g); sira.push(q.id); } g.push({ kaynak, q, ozet: icerikOzeti(q) }); };
+  BANK.forEach(q => ekle("statik", q)); EKQ.forEach(q => ekle("sunucu", q)); S.aiQs.forEach(q => ekle("yz", q));
+  const liste = [], cakisma = []; let tekrar = 0, sayi = 0;
+  for (const id of sira) {
+    const g = gruplar.get(id);
+    if (new Set(g.map(x => x.ozet)).size > 1) { cakisma.push({ id, surumler: g.map(x => ({ kaynak: x.kaynak, ozet: x.ozet })) }); continue; }
+    if (g.length > 1) tekrar += g.length - 1;
+    liste.push(g[0].q); if (g[0].kaynak !== "yz") sayi++;
+  }
+  Object.assign(HAVUZ, { ekq: EKQ, nB: BANK.length, nE: EKQ.length, nA: S.aiQs.length, liste, cakisma, tekrar, sayi });
+  if (cakisma.length) { try { console.warn("[AKE] Soru havuzu çatışması: aynı kimlik, farklı içerik; çözülmeyecek:", cakisma.map(c => c.id)); LS.set("ake.havuz.cakisma", JSON.stringify(cakisma)); } catch (e) { } }
+  return HAVUZ;
+}
+const allQ = () => havuzKur().liste.slice();
+const soruSayisi = () => havuzKur().sayi; // çözülebilir TEKİL soru (statik + sunucu, yz hariç); sayaç = gerçek havuz
+const havuzRaporu = () => { const h = havuzKur(); return { tekilSoru: h.sayi, yinelenenKimlikBirlestirildi: h.tekrar, cakisma: h.cakisma.slice() }; };
 function findQ(id) { return allQ().find(q => q.id === id) || (S.mistakes[id] && S.mistakes[id].q) || null; }
 /* Daha önce görülen üretilmiş soruları hatırla; aynı soru tekrar gelmesin */
 const SEEN = (() => { try { return new Set(JSON.parse(LS.get("ake.seen") || "[]")); } catch (e) { return new Set(); } })();

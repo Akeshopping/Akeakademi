@@ -10,6 +10,7 @@ import '../veri/katalog.dart';
 import '../veri/modeller.dart';
 import 'net_kurtarma.dart';
 import 'soru_bildir.dart';
+import 'mat_metin.dart';
 import 'ortak.dart';
 import 'tema.dart';
 
@@ -307,7 +308,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
           ),
           const SizedBox(height: 16),
         ],
-        Text(soru.metin, style: const TextStyle(fontSize: 17.5, height: 1.5, fontWeight: FontWeight.w600)),
+        MatMetin(soru.metin, stil: const TextStyle(fontSize: 17.5, height: 1.5, fontWeight: FontWeight.w600)),
         const SizedBox(height: 18),
         for (var i = 0; i < soru.secenekler.length; i++) ...[
           _SecenekSatiri(
@@ -419,7 +420,7 @@ class _SecenekSatiri extends StatelessWidget {
     final etiket = durum == _SecenekDurumu.dogru ? ', doğru cevap' : (durum == _SecenekDurumu.yanlis ? ', yanlış seçim' : (secili ? ', seçili' : ''));
     return Semantics(
       selected: secili,
-      label: '$harf şıkkı: $metin$etiket',
+      label: '$harf şıkkı: ${matOkunus(metin)}$etiket',
       child: ExcludeSemantics(
         child: AkeDokun(
           basinca: aktif ? basinca : null,
@@ -446,7 +447,7 @@ class _SecenekSatiri extends StatelessWidget {
                           : Text(harf, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: rozetYazi)),
                 ),
                 const SizedBox(width: 12),
-                Expanded(child: Text(metin, style: const TextStyle(fontSize: 16, height: 1.4))),
+                Expanded(child: MatMetin(metin, stil: const TextStyle(fontSize: 16, height: 1.4))),
               ]),
             ),
           ),
@@ -482,7 +483,7 @@ class _GeriBildirim extends StatelessWidget {
             const SizedBox(height: 10),
             Text('AÇIKLAMA', style: TextStyle(color: t.murekkep3, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.1)),
             const SizedBox(height: 6),
-            Text(sonuc.aciklama!, style: const TextStyle(height: 1.6, fontSize: 15.5)),
+            MatMetin(sonuc.aciklama!, stil: const TextStyle(height: 1.6, fontSize: 15.5)),
           ],
         ]),
       ),

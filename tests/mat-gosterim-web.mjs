@@ -48,8 +48,10 @@ if (process.env.SHOT_DIR) {
     for (const tema of ["light", "dark"]) for (const [w, h, ad] of ekran) {
       await sf.setViewportSize({ width: w, height: h });
       await sf.evaluate(([id, tema]) => { document.documentElement.setAttribute("data-theme", tema); const q = findQ(id); startRun({ kind: "practice", title: "Örnek", qs: [q], mode: "study", force: true, canli: true }); }, [id, tema]);
-      await sf.waitForTimeout(500);
-      await sf.screenshot({ path: `${process.env.SHOT_DIR}/web-${id.slice(-7)}-${ad}-${tema}.png`, fullPage: false });
+      await sf.waitForSelector(".run .qcard .opt", { timeout: 8000 }); await sf.evaluate(() => document.querySelectorAll("#intro,.atl-intro,.atl-intro3d").forEach(e => e.remove())); await sf.waitForTimeout(500);
+      const dosya = `${process.env.SHOT_DIR}/web-${id.slice(-7)}-${ad}-${tema}.png`;
+      const png = await sf.screenshot({ path: dosya, fullPage: false });
+      t(`ekran görüntüsü boş değil: ${id.slice(-7)} ${ad} ${tema} (${png.length} bayt)`, png.length > 8000, "boş/perde görüntüsü: dosya kanıt olarak kullanılamaz");
     }
   }
 }

@@ -1,15 +1,16 @@
-# Gerçek cihaz kontrolü · hazırlık (2026-12-05, PR #53)
+# Gerçek cihaz kontrolü · hazırlık (2026-12-05; APK ve test planı 2026-12-07'de güncellendi, PR #53)
 
 **Durum:** Aşağıdaki cihaz adımlarının HİÇBİRİ yapılmadı. Bu belge yalnız hazırlıktır; gerçek telefon veya mağaza sandbox kanıtı değildir.
 
-## 1) Android APK (CI çıktısı, doğrulananlar)
-- İş: `Mobil (Flutter) + sunucu testleri` koşusu 47553411801, commit `2da40ec` (CI birleşme commit'i `c0bc41c` = `2da40ec` + `main` tabanı).
-- Artifact: `ake-akademi-android-debug-magaza-sandbox` (id 15946987389, zip 80.582.960 bayt, süresi 2026-12-19'da dolar). Bağlantı (GitHub girişi ister): https://github.com/Akeshopping/Akeakademi/actions/runs/47553411801/artifacts/15946987389
-- APK: `app-debug.apk`, 159.650.472 bayt, SHA-256 `8e65657443fa4b5521d6b96e866d1a9ff865c43e0f77dbb4dd9f288d138e3f87` (CI günlüğünden okundu; indirilen dosyadan HESAPLANMADI).
-- Gömülü API adresi: derleme adımı `--dart-define=AKE_API=https://yayin-oncesi-site-mobil.akeakademi.pages.dev` ile derler ve APK içinde bu adresi arar; adres yoksa, eski `ozellik-net-kurtarma` ya da `mobil-ake-ilk-surum` adresi varsa adım kırmızı olur. Adım yeşil geçti, günlükte adres görünüyor.
-- Preview adresi derleme öncesi `GET /api/hesap/ben` → 401 verdi (dağıtım ayakta).
+## 1) Android APK (CI çıktısı, doğrulananlar) · GÜNCEL (2026-12-07, ağ hatası düzeltmesi)
+- İş: `Mobil (Flutter) + sunucu testleri` koşusu 47812335808, kod commit'i `8922b29` (CI birleşme commit'i `576bb87` = `8922b29` + `main` tabanı `93c46c5`). Sonraki yalnız-belge commit'leri APK'yi değiştirmez.
+- Artifact: `ake-akademi-android-debug-magaza-sandbox` (id 16055263592, zip 80.591.335 bayt, süresi 2026-12-21'de dolar). Bağlantı (GitHub girişi ister): https://github.com/Akeshopping/Akeakademi/actions/runs/47812335808/artifacts/16055263592
+- APK: `app-debug.apk`, 159.658.692 bayt, SHA-256 `7838fa48ca1c7fb6f6b6f20b41e1d05e9204d0feb15fca0753e81b22365dffef` (CI günlüğünden okundu; indirilen dosyadan HESAPLANMADI).
+- Gömülü API adresi: `https://yayin-oncesi-site-mobil.akeakademi.pages.dev`; derleme adımı adresi APK içinde arar, eski `ozellik-net-kurtarma` ya da `mobil-ake-ilk-surum` adresi varsa kırmızı olur; adım yeşil.
+- **Kurulu APK kendiliğinden GÜNCELLENMEZ.** Bu bir mağaza sürümü değil, elle kurulan debug APK; telefonda eski sürüm yeni sürümle kendiliğinden yer değiştirmez. Yeni APK'yi elle kurmak gerekir. CI her çalışmada yeni bir debug anahtarı üretiyor olabilir; bu durumda Android eski uygulamanın üstüne kurmayı "imza çakışması" diye reddeder ve eskisini önce kaldırman gerekir (kaldırınca telefondaki oturum silinir, sunucudaki hesap silinmez). Bunu denemedim; iş akışında sabit bir debug anahtarı tanımlı değil.
 - **Doğrulanamayan:** APK dosyasını buradan indiremedim (ağ izni yok); bağlantının tarayıcıda açıldığını ve zip'in indiğini görmedim.
 - **Sınır:** Bu debug APK Play'den kurulmaz. Play faturalama (A1–A16) için Play kapalı test kanalına yüklenmiş imzalı AAB gerekir. `Release AAB` işi AAB üretiyor ama artifact adı `…-IMZASIZ-play-e-yuklenemez`: GitHub Secrets'ta Android yükleme anahtarı yok (sırlara bakamıyorum; artifact adı bunu gösteriyor).
+- Önceki APK (2026-12-05, commit `2da40ec`, run 47553411801) ağ hatası düzeltmesinden ÖNCEKİ sürümdür; testte kullanma.
 
 ## 2) Telefonda senin yapacağın sıra (Android, debug APK, Preview)
 Hazırlık (sen): bilgisayarda GitHub'a girip zip'i indir, içinden `app-debug.apk`'yı telefona aktar, "bilinmeyen kaynaklardan yüklemeye" izin ver, kur. Test için yeni sentetik adres kullan: `alikaaneren13+zz-p49-5@gmail.com`. Kodu e-postandan kendin gir, bana yazma.
@@ -18,11 +19,17 @@ Hazırlık (sen): bilgisayarda GitHub'a girip zip'i indir, içinden `app-debug.a
 2. **Başlangıç hakkı:** Soru çöz ekranında günlük hak **20** görünmeli. Farklıysa dur, ekran görüntüsü al.
 3. **Hak uyarısı:** Bir konudan test başlat. Beklenen: başlamadan "Bu test günlük hakkından düşer" kutusu, "Başla · N soru hakkı" ve "Vazgeç". Önce Vazgeç'e bas: hak 20 kalmalı. Tekrar aç, Başla'ya bas: soru ekranı açılır, hak testteki soru sayısı kadar düşer (özet: Başla'dan önce düşmez).
 4. **Soru çözme:** 3–5 soru cevapla, bitir. Gelişim ekranında sayılar bir kez artmalı.
-5. **Çevrimdışı kuyruk:** Uçak modunu aç, birkaç soru daha cevapla, uçak modunu kapat, uygulamayı aç. Beklenen: cevaplar bir kez işlenir, gelişim sayıları iki kat artmaz. (Not: web'deki "Kaydet ve çık" mobilde yok.)
+5. ~~Çevrimdışı kuyruk~~ **ÇIKARILDI: mobilde çevrimdışı cevap kuyruğu yok** (aşağıdaki "Açık eksik" bölümü). Yerine isteğe bağlı kısa hata davranışı denemesi: uçak modunda bir soruyu cevapla; beklenen: "İnternet bağlantına ulaşılamadı" (ya da "Sunucudan cevap alınamadı; işlem yapılmış olabilir") metni, cevap KAYDEDİLMEZ; uçak modunu kapatıp Cevapla'ya tekrar bas: cevap bir kez kaydedilir, ilerleme iki katına çıkmaz.
 6. **Premium / Net Kurtarma:** Premium erişimi olan bir test hesabı gerekir; bu hesap yok. Bunun için Preview test D1'ine bir erişim kodu satırı yazılması gerekir; ben senin onayın olmadan yazmadım. İstersen sentetik bir Premium kodu üretip yazarım, sen Ayarlar → Erişim kodu'na gir. Sonra: Menü'de "7 günlük rota" ve "AKE Net Kurtarma" görünür, Net Kurtarma görevi yalnız çözülmemiş soru verir; ücretsiz hesapta bu girişler YOK.
 7. **Hesap silme:** Ayarlar → Hesabımı sil → onay. Beklenen: giriş ekranına dönülür; aynı adresle yeniden giriş yeni hesap açar. Silme sonrası sunucu tarafını ben D1'de kimlikle kontrol ederim.
 
 Her adımda ✅/❌ ve ekran görüntüsünü bana ilet.
+
+### Açık eksik: mobilde çevrimdışı cevap kuyruğu yok (koddan doğrulandı, cihazda denenmedi)
+- `mobile/lib/ui/soru.dart` her cevabı hemen `/api/soru/cevap` ile gönderir; ağ yoksa cevap kaydedilmeden hata gösterilir, cevap yerelde saklanmaz.
+- `IlerlemeSenkron` (`mobile/lib/veri/ilerleme.dart`) bir cevap KUYRUĞU değil: "şu oturumu ilerlememe işle" listesidir, bellekte durur (diske yazılmaz) ve yalnız başarılı bir cevaptan sonra dolar. Uygulama kapanırsa liste kaybolur; sunucuda kayıtlı cevaplar bir sonraki girişte süpürmeyle toparlanır.
+- Web'deki `ake.wq` kuyruğu mobilde YOKTUR; web testleri mobilin çevrimdışı davranışını kanıtlamaz.
+- Bu yüzden "uçak modunda cevapla, bağlanınca tek sefer işlensin" testi mobil için geçerli değil. Gerekirse ayrı bir iş olarak tasarlanır (kalıcı kuyruk, aynı `oturum+soru` için tek kayıt).
 
 ## 3) iPhone: eksikler
 - CI'daki iOS işi **imzasız** derliyor (`flutter build ios --no-codesign`) ve simülatörde sahte sunucuyla ekran yürüyor. Gerçek iPhone'a kurulabilir paket (IPA) üretmiyor.

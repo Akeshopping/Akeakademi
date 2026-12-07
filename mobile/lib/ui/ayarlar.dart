@@ -168,11 +168,12 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
           builder: (context, s) {
             final yuklendi = s.connectionState == ConnectionState.done && !s.hasError;
             final d = _durum;
-            return ListView(
-              padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),
-              children: [
+            return SayfaListesi(
+              ust: [
                 const Text('Ayarlar ve hesap', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15)),
                 const SizedBox(height: 14),
+              ],
+              sol: [
                 KartKutu(
                   child: Row(children: [
                     Container(width: 48, height: 48, alignment: Alignment.center, decoration: BoxDecoration(color: AkeTok.acik.mercanAcik, shape: BoxShape.circle), child: Text(bas, style: const TextStyle(color: AkeTok.murekkepSabit, fontWeight: FontWeight.w700, fontSize: 18))),
@@ -207,6 +208,8 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
                 if (d != null) const SizedBox(height: 14),
                 if (d != null && !d.paketli) _kodKarti(t),
                 if (d != null && !d.paketli) const SizedBox(height: 14),
+              ],
+              sag: [
                 KartKutu(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     const Text('Görünüm', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),

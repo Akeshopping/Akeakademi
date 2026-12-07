@@ -202,10 +202,9 @@ class _PlanSekmesiState extends State<PlanSekmesi> {
       color: t.mercan,
       backgroundColor: t.kart,
       onRefresh: _oku,
-      child: ListView(
+      child: SayfaListesi(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),
-        children: [
+        ust: [
           Row(children: [
             const Expanded(child: Text('Planım', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15))),
             if (liste.isNotEmpty) Hap('$bitenSayi / ${liste.length}'),
@@ -219,6 +218,8 @@ class _PlanSekmesiState extends State<PlanSekmesi> {
             KartKutu(renk: t.uyariZemin, kenar: t.uyari, child: Text(_islemHatasi!, style: TextStyle(color: t.uyari))),
           ],
           const SizedBox(height: 14),
+        ],
+        sol: [
           if (liste.isEmpty)
             const KartKutu(child: Text('Henüz görevin yok. “Görev ekle” ile ilk görevini yaz.', style: TextStyle(height: 1.4)))
           else
@@ -234,6 +235,8 @@ class _PlanSekmesiState extends State<PlanSekmesi> {
                 ),
                 const SizedBox(height: 12),
               ],
+        ],
+        sag: [
           // Görevler önce; sayaç kompakt kart olarak görevlerin ALTINDA (büyük sayaç görevleri aşağı itmesin)
           OdakKarti(model: widget.model, hesapBugunDk: _bugunFm, kompakt: true),
           const SizedBox(height: 14),

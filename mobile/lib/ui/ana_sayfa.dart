@@ -76,28 +76,29 @@ class _AnaSayfaState extends State<AnaSayfa> {
         builder: (context, s) {
           final v = s.data;
           final yukleniyor = s.connectionState != ConnectionState.done;
-          return ListView(
+          final (sol, sag) = yukleniyor ? (<Widget>[const _Iskelet()], <Widget>[]) : (s.hasError ? (<Widget>[_Hata(hata: s.error!, tekrar: _yenile)], <Widget>[]) : _icerik(v!));
+          return SayfaListesi(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),
-            children: [
+            ust: [
               ListenableBuilder(listenable: widget.model, builder: (_, __) => _Karsilama(model: widget.model, veri: v)),
               const SizedBox(height: 14),
               DevamKarti(key: ValueKey('devam-${widget.model.kullanici?.id}'), model: widget.model),
-              if (yukleniyor) const _Iskelet() else if (s.hasError) _Hata(hata: s.error!, tekrar: _yenile) else ..._icerik(v!),
-              const SizedBox(height: 14),
-              const _MobildeYok(),
             ],
+            sol: sol,
+            sag: [...sag, const SizedBox(height: 14), const _MobildeYok()],
           );
         },
       ),
     );
   }
 
-  List<Widget> _icerik(HesapVerisi v) {
+  (List<Widget>, List<Widget>) _icerik(HesapVerisi v) {
     final t = context.ake;
     final zayif = v.konular.where((k) => k.cozulen >= 5).toList()..sort((a, b) => a.yuzde.compareTo(b.yuzde));
-    return [
+    return (<Widget>[
+      const SizedBox(height: 14),
       _Program(model: widget.model, veri: v, gorevIsaretle: _gorevIsaretle, mesgul: _gorevMesgul),
+      ], <Widget>[
       const SizedBox(height: 14),
       KartKutu(
         padding: const EdgeInsets.fromLTRB(18, 18, 18, 8),
@@ -115,7 +116,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
             for (final k in zayif.take(3)) _KonuSatiri(konu: k, model: widget.model),
         ]),
       ),
-    ];
+    ]);
   }
 }
 

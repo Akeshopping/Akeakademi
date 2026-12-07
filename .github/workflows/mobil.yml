@@ -44,6 +44,7 @@ jobs:
     steps:
       - name: Preview API adresi (bu PR dalının Cloudflare Pages takma adı; #53 için eski adresle aynı)
         shell: bash
+        working-directory: .
         run: |
           dal="${{ github.head_ref || github.ref_name }}"
           echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev" >> "$GITHUB_ENV"
@@ -116,6 +117,7 @@ jobs:
     steps:
       - name: Preview API adresi (bu PR dalının Cloudflare Pages takma adı; #53 için eski adresle aynı)
         shell: bash
+        working-directory: .
         run: |
           dal="${{ github.head_ref || github.ref_name }}"
           echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev" >> "$GITHUB_ENV"
@@ -189,6 +191,7 @@ jobs:
     steps:
       - name: Preview API adresi (bu PR dalının Cloudflare Pages takma adı; #53 için eski adresle aynı)
         shell: bash
+        working-directory: .
         run: |
           dal="${{ github.head_ref || github.ref_name }}"
           echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev" >> "$GITHUB_ENV"
@@ -251,6 +254,7 @@ jobs:
     steps:
       - name: Preview API adresi (bu PR dalının Cloudflare Pages takma adı; #53 için eski adresle aynı)
         shell: bash
+        working-directory: .
         run: |
           dal="${{ github.head_ref || github.ref_name }}"
           echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev" >> "$GITHUB_ENV"

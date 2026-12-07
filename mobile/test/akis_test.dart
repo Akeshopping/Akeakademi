@@ -59,6 +59,7 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('Doğru!'), findsOneWidget);
     expect(find.text('Açıklama metni'), findsOneWidget);
+    expect(find.byKey(const ValueKey('geri-senin')), findsNothing, reason: 'doğru cevapta "Senin cevabın" satırı gösterilmez');
 
     await t.tap(find.text('Sonraki soru'));
     await t.pumpAndSettle();
@@ -69,6 +70,12 @@ void main() {
     await t.tap(find.text('Cevapla'));
     await t.pumpAndSettle();
     expect(find.textContaining('Yanlış — doğru cevap A'), findsOneWidget);
+    // Yanlışta açıklama tek renkli blok değil: GERÇEK alanlardan (doğru şık, seçilen şık, çözüm) ayrı satırlar. "Neden?/Diğer şıklar" gibi veride OLMAYAN bölümler uydurulmaz.
+    expect(t.widget<Text>(find.byKey(const ValueKey('geri-dogru'))).data, startsWith('Doğru cevap: A'));
+    expect(t.widget<Text>(find.byKey(const ValueKey('geri-senin'))).data, startsWith('Senin cevabın: B'));
+    expect(find.text('AÇIKLAMA'), findsOneWidget);
+    expect(find.text('Neden?'), findsNothing);
+    expect(find.text('Diğer şıklar'), findsNothing);
 
     await t.tap(find.text('Bitir'));
     await t.pumpAndSettle();

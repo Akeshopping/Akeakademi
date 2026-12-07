@@ -505,6 +505,32 @@ void main() {
       await t.pumpWidget(const SizedBox());
     });
 
+    testWidgets('Planım: görevler Odak odasından ÖNCE gelir; 390×844 ilk ekranda ilk görev görünür; Odak kartı kompakt', (t) async {
+      final simdi = DateTime.now();
+      final s = SahteSunucu()
+        ..veriAlanlari = {
+          'plan': {
+            '_u': 1,
+            'plan': {
+              'tasks': [
+                {'id': 'b1', 'day': simdi.weekday - 1, 'text': 'Hareket konu tekrarı', 's': 'fizik', 'min': 40, 'done': false},
+              ],
+            },
+          },
+        };
+      final m = await ac(t, s, yukseklik: 844, saat: saat);
+      m.menuyeGit(MenuSayfasi.plan);
+      await t.pumpAndSettle();
+      final gorev = find.text('Hareket konu tekrarı');
+      final odak = find.byKey(const ValueKey('odak-odasi'), skipOffstage: false);
+      expect(gorev, findsOneWidget);
+      expect(odak, findsOneWidget);
+      expect(t.getTopLeft(gorev).dy, lessThan(t.getTopLeft(odak).dy), reason: 'görev sayacın altında kaybolmasın');
+      expect(t.getTopLeft(gorev).dy, lessThan(844 - 90), reason: 'ilk görev ilk ekranda (alt gezinme çubuğunun üstünde)');
+      expect(t.getSize(odak).height, lessThanOrEqualTo(300), reason: 'kompakt kart');
+      await t.pumpWidget(const SizedBox());
+    });
+
     testWidgets('Plan boş olsa da Odak odası görünür', (t) async {
       await planAc(t);
       expect(find.byKey(const ValueKey('odak-odasi')), findsOneWidget);

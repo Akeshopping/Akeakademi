@@ -10,6 +10,7 @@ import '../veri/katalog.dart';
 import '../veri/modeller.dart';
 import '../veri/hesap_verisi.dart';
 import 'gelisim.dart' show DenemeGecmisiKarti;
+import 'mat_metin.dart';
 import 'ortak.dart';
 import 'tema.dart';
 
@@ -614,13 +615,13 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
               SolSeritKutu(serit: t.mercanDeko, seritGenisligi: 3, renk: t.girinti, kenar: Colors.transparent, yaricap: 14, child: Text(soru.paragraf!, style: const TextStyle(fontFamily: AkeYazi.serif, fontFamilyFallback: AkeYazi.yedek, fontSize: 16.5, height: 1.55))),
               const SizedBox(height: 12),
             ],
-            Text(soru.metin, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600, height: 1.45)),
+            MatMetin(soru.metin, stil: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600, height: 1.45)),
             const SizedBox(height: 14),
             for (var i = 0; i < soru.secenekler.length; i++) ...[
               Semantics(
                 button: true,
                 selected: secili == i,
-                label: 'Şık ${_harfler[i]}: ${soru.secenekler[i]}',
+                label: 'Şık ${_harfler[i]}: ${matOkunus(soru.secenekler[i])}',
                 child: ExcludeSemantics(
                   child: AkeDokun(
                     basinca: _kaydediliyor || _bitiyor ? null : () => _sec(i),
@@ -636,7 +637,7 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
                       child: Row(children: [
                         Container(width: 30, height: 30, alignment: Alignment.center, decoration: BoxDecoration(shape: BoxShape.circle, color: secili == i ? t.murekkep : t.girinti), child: Text(_harfler[i], style: TextStyle(fontWeight: FontWeight.w700, color: secili == i ? t.kart : t.murekkep2))),
                         const SizedBox(width: 12),
-                        Expanded(child: Text(soru.secenekler[i], style: const TextStyle(height: 1.35))),
+                        Expanded(child: MatMetin(soru.secenekler[i], stil: const TextStyle(height: 1.35))),
                       ]),
                     ),
                   ),
@@ -824,16 +825,16 @@ class _SatirKarti extends StatelessWidget {
             Text('Soru $no · ${Katalog.dersAdi(soru.ders)}', style: TextStyle(fontWeight: FontWeight.w700, color: t.murekkep2, fontSize: 13)),
           ]),
           const SizedBox(height: 8),
-          Text(soru.metin, maxLines: 4, overflow: TextOverflow.ellipsis, style: const TextStyle(height: 1.4)),
+          MatMetin(soru.metin, maxLines: 4, overflow: TextOverflow.ellipsis, stil: const TextStyle(height: 1.4)),
           const SizedBox(height: 8),
           Text(
             bos ? 'Boş bıraktın' : 'Senin cevabın: ${_harfler[secim]}',
             style: TextStyle(color: renk, fontWeight: FontWeight.w600, fontSize: 13.5),
           ),
-          if (dogruS != null && dogruS >= 0 && dogruS < 5) Text('Doğru cevap: ${_harfler[dogruS]}  ${soru.secenekler[dogruS]}', style: TextStyle(color: t.dogru, fontWeight: FontWeight.w600, fontSize: 13.5, height: 1.35)),
+          if (dogruS != null && dogruS >= 0 && dogruS < 5) MatMetin('Doğru cevap: ${_harfler[dogruS]}  ${soru.secenekler[dogruS]}', stil: TextStyle(color: t.dogru, fontWeight: FontWeight.w600, fontSize: 13.5, height: 1.35)),
           if (satir?.aciklama != null) ...[
             const SizedBox(height: 8),
-            Text(satir!.aciklama!, style: TextStyle(color: t.murekkep2, height: 1.45, fontSize: 14)),
+            MatMetin(satir!.aciklama!, stil: TextStyle(color: t.murekkep2, height: 1.45, fontSize: 14)),
           ],
         ]),
       ),

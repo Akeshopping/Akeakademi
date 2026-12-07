@@ -10,8 +10,9 @@ adb shell getprop ro.product.model | tr -d '\r' | sed 's/^/EMULATOR_MODEL=/' | t
 for OLCEK in 1.0 1.5; do
   adb shell settings put system font_scale $OLCEK
   for G in 820 1180; do
-    case $G in 820) adb shell wm size 1640x2360;; 1180) adb shell wm size 2360x1640;; esac
-    adb shell wm density 320; sleep 3
+    # 160 dpi => 1 piksel = 1 dp: aynı mantıksal ölçü, 4× az piksel (2360×1640 piksel yazılım GPU'sunda emülatörü düşürüyordu)
+    case $G in 820) adb shell wm size 820x1180;; 1180) adb shell wm size 1180x820;; esac
+    adb shell wm density 160; sleep 3
     echo "EKRAN $G dp yazi x$OLCEK: $(adb shell wm size | tr -d '\r' | tail -1)" | tee -a kanit/cihaz.txt
     rm -rf ekran-kanit
     flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/ekranlar_test.dart -d emulator-5554 \

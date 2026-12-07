@@ -1,10 +1,14 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
 import '../durum/uygulama.dart';
+import '../veri/deneme_plani.dart';
 import '../veri/hesap_verisi.dart';
+import '../veri/modeller.dart';
 import '../veri/katalog.dart';
+import 'deneme.dart' show DenemeEkrani, denemeSuresiDk;
 import 'ortak.dart';
 import 'plan.dart';
 import 'soru.dart';
@@ -78,6 +82,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
             children: [
               _Karsilama(model: widget.model, veri: v),
               const SizedBox(height: 14),
+              DevamKarti(key: ValueKey('devam-${widget.model.kullanici?.id}'), model: widget.model),
               if (yukleniyor) const _Iskelet() else if (s.hasError) _Hata(hata: s.error!, tekrar: _yenile) else ..._icerik(v!),
               const SizedBox(height: 14),
               const _MobildeYok(),
@@ -450,6 +455,83 @@ class _Hata extends StatelessWidget {
         const SizedBox(height: 12),
         AkeDugme('Tekrar dene', basinca: tekrar, tur: DugmeTuru.cizgili, genis: false),
       ]),
+    );
+  }
+}
+
+
+/// "Kaldığın yerden devam et": bu hesabın açık (bitmemiş, süresi dolmamış) sunucu oturumları. Aynı oturum cevaplarıyla açılır;
+/// ücretsiz hak ikinci kez düşmez. Liste okunamazsa kart gösterilmez (çözme akışı bundan etkilenmez).
+class DevamKarti extends StatefulWidget {
+  final UygulamaModeli model;
+  const DevamKarti({super.key, required this.model});
+  @override
+  State<DevamKarti> createState() => _DevamKartiState();
+}
+
+class _DevamKartiState extends State<DevamKarti> {
+  List<AcikOturum> _liste = const [];
+  bool _mesgul = false; // çift dokunuşta ikinci ekran açılmaz
+
+  late final String _hesap = widget.model.kullanici?.id ?? '';
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_yukle());
+  }
+
+  Future<void> _yukle() async {
+    try {
+      final l = await widget.model.api.acikOturumlar(beklenenHesap: _hesap.isEmpty ? null : _hesap);
+      // Hesap bu arada değiştiyse eski hesabın oturumları gösterilmez.
+      if (!mounted || widget.model.kullanici?.id != _hesap) return;
+      setState(() => _liste = l.take(2).toList());
+    } catch (_) {
+      if (mounted) setState(() => _liste = const []);
+    }
+  }
+
+  Future<void> _ac(AcikOturum a) async {
+    if (_mesgul) return;
+    setState(() => _mesgul = true);
+    try {
+      final rota = MaterialPageRoute<void>(
+        builder: (_) => a.sinav
+            ? DenemeEkrani(model: widget.model, plan: DenemePlani(adet: a.adet, sureDk: denemeSuresiDk(a.adet)), devam: a.oturum)
+            : SoruEkrani(model: widget.model, adet: a.adet, devam: a.oturum),
+      );
+      await Navigator.of(context).push(rota);
+    } finally {
+      if (mounted) setState(() => _mesgul = false);
+    }
+    if (mounted) await _yukle();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_liste.isEmpty) return const SizedBox.shrink();
+    final t = context.ake;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: KartKutu(
+        padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Text('Kaldığın yerden devam et', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 8),
+          for (final a in _liste)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Row(children: [
+                Expanded(
+                  child: Text('${a.sinav ? 'Deneme' : 'Soru çözme'} · ${a.cevaplanan}/${a.adet} cevaplandı', style: TextStyle(color: t.murekkep2, fontSize: 14, height: 1.35)),
+                ),
+                const SizedBox(width: 10),
+                AkeDugme('Devam et', key: ValueKey('devam-et-${a.oturum}'), kompakt: true, genis: false, basinca: _mesgul ? null : () => unawaited(_ac(a))),
+              ]),
+            ),
+        ]),
+      ),
     );
   }
 }

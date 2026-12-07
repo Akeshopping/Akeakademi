@@ -106,6 +106,34 @@ class DenemePlani {
 
   bool get bolumlu => tur != null && satirlar.isNotEmpty;
 
+  /// Cihazda saklanır ("Kaldığın yerden devam et" için süre ve ders bölümü planı).
+  Map<String, dynamic> toJson() => {
+        'tur': tur,
+        'uzunluk': uzunluk.kod,
+        'satirlar': [for (final s in satirlar) {'bolum': s.bolum, 'ders': s.ders, 'tam': s.tam, 'n': s.n}],
+        'ders': ders,
+        'adet': adet,
+        'sureDk': sureDk,
+      };
+
+  /// Bozuk/eksik kayıtta null döner (çağıran güvenli varsayılana düşer).
+  static DenemePlani? fromJson(Object? o) {
+    try {
+      final j = Map<String, dynamic>.from(o as Map);
+      final satirlar = [for (final e in (j['satirlar'] as List? ?? const [])) DenemeSatiri('${e['bolum']}', '${e['ders']}', (e['tam'] as num).toInt(), (e['n'] as num).toInt())];
+      return DenemePlani(
+        tur: j['tur'] as String?,
+        uzunluk: DenemeUzunluk.values.firstWhere((u) => u.kod == j['uzunluk'], orElse: () => DenemeUzunluk.tam),
+        satirlar: satirlar,
+        ders: j['ders'] as String?,
+        adet: (j['adet'] as num).toInt(),
+        sureDk: (j['sureDk'] as num).toInt(),
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// Sunucuya giden bölüm listesi.
   List<Map<String, dynamic>> bolumlerJson() => [for (final s in satirlar) {'bolum': s.bolum, 'ders': s.ders, 'adet': s.n}];
 

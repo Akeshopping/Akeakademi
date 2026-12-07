@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 
 import '../veri/api.dart';
+import '../veri/devam_kaydi.dart';
 import '../veri/hesap_verisi.dart';
 import '../veri/ilerleme.dart';
 import '../veri/modeller.dart';
@@ -24,6 +25,8 @@ class UygulamaModeli extends ChangeNotifier {
   final AkeApi api;
   final IlerlemeSenkron senkron;
   final AyarDeposu ayar;
+  /// Açık deneme oturumunun planı (cihazda, hesap başına): "Kaldığın yerden devam et" için.
+  late final DevamKaydi devamKaydi = DevamKaydi(ayar);
   final DateTime Function() saat; // test için değiştirilebilir saat
   /// Odak odası sayacı (aktif hesaba bağlı; sekmeler arasında yaşar).
   OdakSayaci? odak;

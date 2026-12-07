@@ -32,9 +32,11 @@ class SoruEkrani extends StatefulWidget {
   final VoidCallback? donusBildir;
   /// Net Kurtarma adımı: yalnız çözülmemiş farklı sorular (sunucu seçer); sonuçta "Yeni 10 soru" yerine adım özeti gösterilir.
   final bool yeni;
+  /// Doluysa yeni oturum AÇILMAZ: bu sunucu oturumu cevaplarıyla yeniden açılır ("Kaldığın yerden devam et"); ücretsiz hak ikinci kez düşmez.
+  final String? devam;
   /// Üretimde HEP açık. Yalnız eski testlerin (hak bildirimi olmadan açılan akışlar) kapatması için: yeni bildirim testi açık bırakır.
   static bool hakBildirimiAcik = true;
-  const SoruEkrani({super.key, required this.model, this.ders, this.konu, this.adet = 10, this.zorluk, this.ara, this.donusEtiketi, this.donusBildir, this.yeni = false});
+  const SoruEkrani({super.key, required this.model, this.ders, this.konu, this.adet = 10, this.zorluk, this.ara, this.donusEtiketi, this.donusBildir, this.yeni = false, this.devam});
   @override
   State<SoruEkrani> createState() => _SoruEkraniState();
 }
@@ -71,6 +73,10 @@ class _SoruEkraniState extends State<SoruEkrani> {
   /// Bu kasıtlı rezervasyon öğrenciye BAŞLAMADAN açıkça gösterilir; hak ancak "Başla" ile düşer. Paketli hesapta ya da hak bilgisi alınamazsa
   /// bildirim gösterilmez (yetki ve hakkı yine sunucu uygular; hak bitmişse mevcut "Ücretsiz hakkın bitti" ekranı çıkar).
   Future<void> _hazirla() async {
+    if (widget.devam != null) {
+      unawaited(_baslat()); // devam: hak zaten ayrılmıştı, bildirim gösterilmez
+      return;
+    }
     if (SoruEkrani.hakBildirimiAcik) {
       HesapDurumu? d;
       try {
@@ -101,6 +107,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
       _evre = _Evre.yukleniyor;
       _hata = null;
     });
+    if (widget.devam != null) return _devamEt();
     try {
       final o = await _api.oturumOlustur(istek: _istekKimligi, adet: widget.adet, ders: widget.ders, konu: widget.konu, zorluk: widget.zorluk, ara: widget.ara, yeni: widget.yeni);
       if (!mounted) return;
@@ -116,6 +123,32 @@ class _SoruEkraniState extends State<SoruEkrani> {
       setState(() {
         _hata = e;
         _evre = _hataBosMu(e) ? _Evre.bos : _Evre.hata;
+      });
+    }
+  }
+
+  /// Aynı sunucu oturumunu açar; verilmiş cevaplar geri yüklenir, ilk cevapsız soruya gidilir (hepsi cevaplıysa sonuncuda kalır, "Bitir" görünür).
+  Future<void> _devamEt() async {
+    try {
+      final y = await _api.oturumDevam(widget.devam!, beklenenHesap: _hesapId.isEmpty ? null : _hesapId);
+      if (!mounted) return;
+      final o = y.oturum;
+      final verilen = {for (final c in y.cevaplar) c.soru: c};
+      var sira = o.sorular.indexWhere((q) => !verilen.containsKey(q.id));
+      if (sira < 0) sira = o.sorular.isEmpty ? 0 : o.sorular.length - 1;
+      final c = o.sorular.isEmpty ? null : verilen[o.sorular[sira].id];
+      setState(() {
+        _oturum = o;
+        _sira = sira;
+        _secili = c?.secim;
+        _sonuc = c?.sonuc;
+        _evre = o.sorular.isEmpty ? _Evre.bos : _Evre.soru;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _hata = e;
+        _evre = _Evre.hata;
       });
     }
   }

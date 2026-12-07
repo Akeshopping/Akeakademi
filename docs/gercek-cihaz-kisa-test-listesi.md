@@ -3,7 +3,7 @@
 **Durum: HİÇBİRİ YAPILMADI.** Bu bir listedir. Yapılmadan "gerçek cihazda görüldü" yazılmaz. Yalnız Preview; Production'a ve gerçek öğrenci hesabına dokunulmaz.
 
 ## Önce bilmen gerekenler
-- **Hangi APK:** #59'un (entegrasyon) en son geçen CI koşusunun `ake-akademi-android-debug-magaza-sandbox` çıktısı. Bu çıktı 7 Aralık'ta düzeltilmeden önce **yanlış sunucuya (#53'ün adresine)** bağlanıyordu; düzeltme (commit a52ad7b2) sonrası koşunun APK'sını kullan. Telefonda "Ayarlar → Hakkında/Sunucu" adresi `yayin-entegrasyon.akeakademi.pages.dev` olmalı; değilse testi durdur.
+- **Hangi APK:** #59'un (entegrasyon) en son geçen CI koşusunun `ake-akademi-android-debug-magaza-sandbox` çıktısı. Bu çıktı 7 Aralık'ta düzeltilmeden önce **yanlış sunucuya (#53'ün adresine)** bağlanıyordu; düzeltme (commit a52ad7b2) sonrası koşunun APK'sını kullan. Telefonda Ayarlar sayfasının en altındaki "test sürümü · sunucu: …" satırı `yayin-entegrasyon` adresini göstermeli; değilse testi durdur.
 - **iPhone/iPad:** imzalı yapı ve TestFlight **yok** → gerçek iPhone/iPad testi **yapılamaz**. Elinde yalnız CI iOS simülatörü derlemesi var (ekranlarını göremedim). Tablet için Android tablet gerekir; yoksa "yapılmadı" kalır.
 - **Mağaza sandbox (Play/App Store satın alma) ayrı bir testtir**, bu listede YOK; satış kapalı. Ayrı bölümde en altta.
 - **Test hesabı:** yalnız kendi test e-postan (arkadaşının gerçek hesabı ve e-postası kullanılmaz). Giriş kodunu bana yazma; ben kod/şifre istemem. Preview'da e-posta gönderimi (Resend) çalışıyor mu bilmiyorum; kod gelmezse "bekliyor" yaz, başka yol deneme.
@@ -21,7 +21,7 @@
 | 8 | Hesap ayrımı: Çıkış yap → ikinci bir test e-postasıyla giriş | İkinci hesapta birinci hesabın devam kartı, ilerlemesi, yanlışları **görünmez** | S |
 | 9 | Hesap silme: yalnız bu test hesabında Ayarlar → Hesabımı sil → onay yaz | Çıkış yapılır; aynı e-postayla yeni giriş boş hesap açar | S |
 | 10 | Uçak modu: soru çözerken ağı kes | Anlaşılır hata, yarım kayıp yok | S |
-| 11 | Büyük yazı (Ayarlar → Erişilebilirlik → yazı boyutu en büyük) ile Ana, Plan, Soru | Taşma/kesilme yok | S (ekran görüntüsü) |
+| 11 | Büyük yazı (telefon ayarlarından yazı boyutu en büyük) ile Ana, Plan, Soru | Taşma/kesilme yok | S (ekran görüntüsü) |
 | 12 | TalkBack açık: Ana ekran, bir soru, alt gezinme | Her düğme anlamlı okunur (ör. "194 gün, YKS 2027") | S |
 | 13 | Her adımdan sonra veri doğrulaması | Test hesabı satırlarında beklenen değişiklik (oturum, silme sonrası satır yok); yalnız SELECT | C (sen "bitti" deyince) |
 

@@ -28,8 +28,17 @@ const mod = await import(pathToFileURL(resolve("functions/api/hesap/[[yol]].js")
 
 /* Sahte e-posta: Resend çağrılarını yakalar (başka ağ isteği olursa test patlar) */
 const postalar = [];
+let resend = "tamam"; /* "tamam" | "yavas" (yanıt gelmez; istek yine de iletilmiş olabilir) | "500" (Resend açıkça hata döner) */
 globalThis.fetch = async (url, opt) => {
-  if (String(url).includes("api.resend.com")) { postalar.push(JSON.parse(opt.body)); return new Response("{}", { status: 200 }); }
+  if (String(url).includes("api.resend.com")) {
+    postalar.push(JSON.parse(opt.body));
+    if (resend === "500") return new Response("{}", { status: 500 });
+    if (resend === "yavas") return new Promise((_, red) => { /* AbortSignal verilmişse onunla düşer; verilmediyse 1,5 sn sonra ağ koptu sayılır (test sonsuza asılmasın) */
+      if (opt.signal) opt.signal.addEventListener("abort", () => red(opt.signal.reason));
+      setTimeout(() => red(new Error("sahte ağ kesildi")), 1500);
+    });
+    return new Response("{}", { status: 200 });
+  }
   throw new Error("beklenmeyen ağ isteği: " + url);
 };
 
@@ -234,4 +243,30 @@ test("YARIŞ: kod-gonder ile eşzamanlı 20 eski-kod doğrulaması: yeni kodun s
   const [B] = await Promise.all([g, ...v]);
   if (B.s === 200) { const s = satir(e); assert.ok(s.deneme <= 5, "sayaç sınırı aşıldı"); }
   assert.ok(satir(e).deneme <= 5);
+});
+
+
+/* ---- E-posta servisi yanıt vermezse: "gönderilemedi" DENMEZ (e-posta yine de teslim edilmiş olabilir); kod geçerli kalır ---- */
+test("Resend zaman aşımı: 504 eposta_belirsiz, hızlı yanıt, 'gönderilemedi' denmez; e-posta sonradan gelirse kod çalışır", async () => {
+  const e = posta("zaman");
+  env.AKE_EPOSTA_ZAMAN_ASIMI_MS = "40"; resend = "yavas";
+  try {
+    const t0 = Date.now(), r = await cevap(await istek("kod-gonder", { m: "POST", govde: { eposta: e } }));
+    assert.ok(Date.now() - t0 < 1000, "sunucu süre sınırında yanıt vermeli (" + (Date.now() - t0) + " ms)");
+    assert.equal(r.s, 504); assert.equal(r.j.error, "eposta_belirsiz");
+    assert.ok(!/gönderilemedi/i.test(r.j.message || ""), "belirsiz durumda 'gönderilemedi' denmemeli: " + r.j.message);
+    assert.match(r.j.message, /gelmiş olabilir/);
+    const kod = String(postalar[postalar.length - 1].text).match(/\d{8}/)[0], g = satir(e);
+    assert.ok(g.hash && g.bitis > Date.now() + 9 * 60000, "kod kaydı geçerli kalmalı (e-posta geç ulaşabilir)");
+    resend = "tamam";
+    assert.equal((await dogrula(e, kod)).s, 200, "geç ulaşan e-postadaki kod çalışmalı");
+  } finally { delete env.AKE_EPOSTA_ZAMAN_ASIMI_MS; resend = "tamam"; }
+});
+
+test("Resend açıkça hata dönerse (HTTP 500): e-posta kesin gönderilmedi → 502 eposta, 'gönderilemedi'", async () => {
+  const e = posta("hata"); resend = "500";
+  try {
+    const r = await cevap(await istek("kod-gonder", { m: "POST", govde: { eposta: e } }));
+    assert.equal(r.s, 502); assert.equal(r.j.error, "eposta"); assert.match(r.j.message, /gönderilemedi/i);
+  } finally { resend = "tamam"; }
 });

@@ -15,6 +15,8 @@ cihaz() { # $1=mantıksal dp genişlik
   case "$1" in
     320) adb shell wm size 640x1360; adb shell wm density 320;;
     390) adb shell wm size 780x1600; adb shell wm density 320;;
+    820) adb shell wm size 1640x2360; adb shell wm density 320;;    # tablet dikey (820×1180 dp; emülatör ekranı, GERÇEK tablet değil)
+    1180) adb shell wm size 2360x1640; adb shell wm density 320;;   # tablet yatay (1180×820 dp)
   esac
   sleep 3
   echo "EKRAN $1 dp: $(adb shell wm size | tr -d '\r' | tail -1) / $(adb shell wm density | tr -d '\r' | tail -1)" | tee -a kanit/cihaz.txt
@@ -28,6 +30,13 @@ for G in 320 390; do
   flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/ekranlar_test.dart -d emulator-5554 \
     --dart-define=GENISLIK=$G 2>&1 | tee kanit/drive-$G.log
   if [ "${PIPESTATUS[0]}" != "0" ]; then echo "DRIVE_HATA_$G" | tee -a kanit/cihaz.txt; DRIVE_HATASI=1; fi
+done
+# 1b) tablet ölçüsü: BİLGİ amaçlı; başarısızlığı işi düşürmez (telefon yürüyüşü ölçüt). Hata satırı cihaz.txt'ye yazılır.
+for G in 820 1180; do
+  cihaz $G
+  flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/ekranlar_test.dart -d emulator-5554 \
+    --dart-define=GENISLIK=$G 2>&1 | tee kanit/drive-$G.log
+  [ "${PIPESTATUS[0]}" = "0" ] || echo "TABLET_DRIVE_HATA_$G (bilgi)" | tee -a kanit/cihaz.txt
 done
 mkdir -p kanit/ekranlar && cp -r ekran-kanit/*.png kanit/ekranlar/ 2>/dev/null || true
 

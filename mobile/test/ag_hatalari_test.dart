@@ -88,7 +88,8 @@ void main() {
       final s = SahteSunucu(), k = _Kayit();
       final api = _kur(k, (r, n) async {
         if (n == 1) throw const SocketException('Connection reset by peer', osError: OSError('Connection reset by peer', 104));
-        return http.Response.fromStream(await s.istemci.send(r));
+        final kopya = http.Request(r.method, r.url)..headers.addAll(r.headers); // MockClient'ın verdiği istek bir kez gönderilmiş olur; yenisini kur
+        return http.Response.fromStream(await s.istemci.send(kopya));
       });
       await api.anahtariYukle();
       await api.ozet();
@@ -121,7 +122,7 @@ void main() {
       'kodBagla (POST)': (a) => a.kodBagla('KOD-ORNEK'),
       'magazaDogrula (POST, satın alma)': (a) => a.magazaDogrula('google', 'islem-1'),
       'ilerlemeIsle (POST)': (a) => a.ilerlemeIsle(oturum: 'o', tzDk: 180),
-      'veriYaz (PUT)': (a) => a.veriYaz('stats', {'x': 1}, 0),
+      'veriYaz (PUT)': (a) => a.veriYaz('plan', {'x': 1}, 0),
       'hesapSil (POST)': (a) => a.hesapSil(),
       'aiSor (POST)': (a) => a.aiSor(mesajlar: [
             {'role': 'user', 'content': 'merhaba'}

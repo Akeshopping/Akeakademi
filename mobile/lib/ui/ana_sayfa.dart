@@ -80,7 +80,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),
             children: [
-              _Karsilama(model: widget.model, veri: v),
+              ListenableBuilder(listenable: widget.model, builder: (_, __) => _Karsilama(model: widget.model, veri: v)),
               const SizedBox(height: 14),
               DevamKarti(key: ValueKey('devam-${widget.model.kullanici?.id}'), model: widget.model),
               if (yukleniyor) const _Iskelet() else if (s.hasError) _Hata(hata: s.error!, tekrar: _yenile) else ..._icerik(v!),
@@ -304,7 +304,8 @@ class _Karsilama extends StatelessWidget {
   Widget build(BuildContext context) {
     final simdi = DateTime.now();
     final ad = (veri?.ad.isNotEmpty == true ? veri!.ad : (model.kullanici?.ad.trim() ?? ''));
-    final kalan = veri?.kalanGun(simdi);
+    final tarih = model.sinavTarihi ?? veri?.sinavTarihi; // profilde kaydedilen güncel tarih önce
+    final kalan = tarih == null ? null : HesapVerisi.kalanGunTarih(tarih, simdi);
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -325,7 +326,7 @@ class _Karsilama extends StatelessWidget {
                 TextSpan(children: [
                   TextSpan(text: tarihMetni(simdi)),
                   if (kalan != null) ...[
-                    const TextSpan(text: " · YKS 2027'ye "),
+                    TextSpan(text: ' · YKS ${HesapVerisi.sinavYili(tarih!)} için '),
                     TextSpan(text: '$kalan', style: rakamStili(context.ake.mercanAcik, 15)),
                     const TextSpan(text: ' gün'),
                   ],

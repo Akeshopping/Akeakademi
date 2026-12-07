@@ -78,7 +78,17 @@ class UygulamaModeli extends ChangeNotifier {
     }
   }
 
+  /// Profilde KAYDEDİLEN güncel sınav tarihi (YYYY-AA-GG). Üst çubuk ve Ana sayfa karşılaması geri sayımı bundan okur; hesap verisi
+  /// yeniden okunana kadar eski tarihte kalmasın diye. null = henüz profil kaydedilmedi (hesap verisindeki tarih geçerli).
+  String? sinavTarihi;
+  void sinavTarihiBildir(String tarih) {
+    if (!RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(tarih) || tarih == sinavTarihi) return;
+    sinavTarihi = tarih;
+    notifyListeners();
+  }
+
   void _planiSifirla() {
+    sinavTarihi = null; // başka hesaba önceki hesabın sınav tarihi taşınmaz
     hesapDurumu = null;
     _planNesil++;
   }

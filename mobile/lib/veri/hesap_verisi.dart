@@ -143,13 +143,19 @@ class HesapVerisi {
   int get toplamDogru => gunluk.isNotEmpty ? gunluk.values.fold(0, (a, g) => a + g.dogru) : konular.fold(0, (a, k) => a + k.dogru);
 
   /// Sınava kalan tam gün (en az 0). Site: ceil((sınav 10:15 +03:00 − şimdi) / gün).
-  int kalanGun(DateTime simdi) {
+  int kalanGun(DateTime simdi) => kalanGunTarih(sinavTarihi, simdi);
+
+  /// Yalnız tarih metninden (YYYY-AA-GG) hesaplar: profil kaydedilince üst çubuk/karşılama, hesap verisini yeniden okumadan günceller.
+  static int kalanGunTarih(String sinavTarihi, DateTime simdi) {
     final p = sinavTarihi.split('-').map(int.parse).toList();
     final hedef = DateTime.utc(p[0], p[1], p[2], 7, 15); // 10:15 +03:00
     final fark = hedef.difference(simdi.toUtc()).inMinutes / 1440;
     final g = fark.ceil();
     return g < 0 ? 0 : g;
   }
+
+  /// "2027-06-19" → "2027"
+  static String sinavYili(String sinavTarihi) => sinavTarihi.split('-').first;
 }
 
 const gunAdlari = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];

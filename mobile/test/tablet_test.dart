@@ -110,6 +110,11 @@ void main() {
         // 2) Odak kartındaki eylemler ≥ 44×44 (kaydırarak ulaşılır; boyut ölçülür)
         for (final k in ['odak-basla', 'odak-sifirla']) {
           final f = find.byKey(ValueKey(k), skipOffstage: false);
+          if (f.evaluate().isEmpty) {
+            // liste tembel kurulur: kartın kendisi çok aşağıdaysa kaydırarak ulaşılır (kaydırmayla ulaşılamıyorsa test başarısız olur)
+            await t.scrollUntilVisible(find.byKey(ValueKey(k)), 300, scrollable: find.byType(Scrollable).first);
+            await t.pumpAndSettle();
+          }
           expect(f, findsOneWidget, reason: k);
           final b = t.getSize(f);
           expect(b.height, greaterThanOrEqualTo(44), reason: '$k yüksekliği ${b.height}');

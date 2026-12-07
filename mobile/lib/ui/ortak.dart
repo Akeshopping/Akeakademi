@@ -266,6 +266,6 @@ class OkumaSutunu extends StatelessWidget {
   const OkumaSutunu({super.key, required this.child});
   @override
   Widget build(BuildContext context) => LayoutBuilder(
-        builder: (context, k) => Align(alignment: Alignment.topCenter, child: SizedBox(width: k.maxWidth < kOkumaSutunu ? k.maxWidth : kOkumaSutunu, height: k.maxHeight, child: child)),
+        builder: (context, k) => Align(alignment: Alignment.topCenter, child: SizedBox(key: const ValueKey('okuma-sutunu'), width: k.maxWidth < kOkumaSutunu ? k.maxWidth : kOkumaSutunu, height: k.maxHeight, child: child)),
       );
 }

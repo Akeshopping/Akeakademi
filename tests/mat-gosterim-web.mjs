@@ -1,0 +1,57 @@
+// Web matematik gösterimi: ake-mat-200.json'daki 200 sorunun soru/şık/çözüm metinlerinde ham işaretleme (^{ _{ √{ ** satır başı *) KALMAZ
+// ve görünen metin, işaretleme çıkarılmış özgün metinle aynıdır (anlam/harf kaybı yok). Gerçek Chromium + gerçek index.html + SENTETİK arka uç.
+// Çalıştırma: CHROME_YOLU=/usr/bin/google-chrome node tests/mat-gosterim-web.mjs
+// SHOT_DIR=klasör: ek olarak gerçek soru ekranından 320/390/820 px, açık/koyu ekran görüntüsü alır (önce/sonra kanıtı; INDEX_YOLU ile eski sürüm).
+import { createRequire } from "module"; import http from "node:http"; import { readFileSync, mkdirSync } from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+const require = createRequire(process.cwd() + "/"); const pw = require("playwright");
+const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), INDEX = readFileSync(process.env.INDEX_YOLU || KOK + "/index.html");
+const SORULAR = JSON.parse(readFileSync(process.env.SORU_YOLU || KOK + "/sorular/ake-mat-200.json", "utf8"));
+let gecen = 0, kalan = 0; const t = (ad, ok, ek = "") => { ok ? gecen++ : kalan++; console.log(ok ? "GEÇTİ " : "KALDI ", ad, ok ? "" : ek); };
+const srv = http.createServer((q, r) => { q.resume(); q.on("end", () => {
+  const p = q.url.split("?")[0], J = (k, o) => { r.writeHead(k, { "content-type": "application/json" }); r.end(JSON.stringify(o)); };
+  if (p === "/") { r.writeHead(200, { "content-type": "text/html; charset=utf-8" }); return r.end(INDEX); }
+  if (p === "/sorular/liste.json") return J(200, ["ake-mat-200.json"]);
+  if (p === "/sorular/ake-mat-200.json") return J(200, SORULAR);
+  if (p === "/api/hesap/ben") return J(401, { error: "giris", ayar: { google: false, eposta: true } });
+  if (p.startsWith("/api/")) return J(200, { sorular: [] });
+  r.writeHead(404); r.end(); }); }).listen(0);
+const PORT = srv.address().port;
+const br = await pw.chromium.launch({ executablePath: process.env.CHROME_YOLU || undefined, args: ["--no-sandbox"] });
+const c = await br.newContext({ viewport: { width: 1280, height: 900 } });
+await c.route(/https:\/\/(fonts\.|static\.cloudflare).*/, r => r.fulfill({ status: 200, body: "", contentType: "text/css" }));
+const sf = await c.newPage(); const hatalar = []; sf.on("pageerror", e => hatalar.push(String(e)));
+await sf.addInitScript(() => { localStorage.setItem("ake.intro", "1"); localStorage.setItem("ake.intro3d", "1"); });
+await sf.goto(`http://127.0.0.1:${PORT}/`); await sf.waitForTimeout(2500);
+
+const sonuc = await sf.evaluate(metinler => {
+  const kal = [], fark = [];
+  const beklenen = s => String(s).replace(/\^\{([^}]*)\}/g, "$1").replace(/_\{([^}]*)\}/g, "$1").replace(/√\{([^}]*)\}/g, "√$1").replace(/\*\*([^*]+)\*\*/g, "$1").replace(/(^|\n)\* /g, "$1• ").replace(/\n/g, "");
+  for (const m of metinler) {
+    const d = document.createElement("div"); d.innerHTML = fq(m.s);
+    const g = d.textContent;
+    if (/\^\{|_\{|√\{|\*\*|(^|\n)\* /.test(g)) kal.push(m.id + ": " + g.slice(0, 60));
+    if (g.replace(/\n/g, "") !== beklenen(m.s)) fark.push(m.id + "\n  görünen: " + g.slice(0, 80) + "\n  beklenen: " + beklenen(m.s).slice(0, 80));
+  }
+  return { n: metinler.length, kal: kal.slice(0, 5), kalSay: kal.length, fark: fark.slice(0, 3), farkSay: fark.length };
+}, SORULAR.flatMap(q => [{ id: q.id + ".q", s: q.q }, { id: q.id + ".x", s: q.x }, ...q.o.map((o, i) => ({ id: q.id + ".o" + i, s: o }))]));
+t(`1 ${sonuc.n} metinde (200 soru × soru+5 şık+çözüm) ham işaretleme kalmadı`, sonuc.kalSay === 0, JSON.stringify(sonuc.kal));
+t("2 görünen metin = işaretlemesi çıkarılmış özgün metin (anlam/harf kaybı yok)", sonuc.farkSay === 0, JSON.stringify(sonuc.fark));
+const madde = await sf.evaluate(() => fq("Şunlar bilinir:\n* x irrasyonel\n* y rasyonel\n3 * 4 = 12"));
+t("3 satır başı '* ' madde işareti '•' olur, satır ortası yıldıza dokunulmaz", madde.includes("• x irrasyonel<br>• y rasyonel") && madde.includes("3 * 4 = 12"), madde);
+const yuklu = await sf.evaluate(() => !!findQ("AKE-MAT-200-YKS-005"));
+t("4 gerçek 200'lük dosya sayfada yüklü (ekran kanıtı için)", yuklu);
+
+if (process.env.SHOT_DIR) {
+  mkdirSync(process.env.SHOT_DIR, { recursive: true });
+  const ekran = [[320, 640, "320"], [390, 844, "390"], [820, 1180, "820"]];
+  for (const id of ["AKE-MAT-200-YKS-005", "AKE-MAT-200-YKS-013", "AKE-MAT-200-YKS-019"]) {
+    for (const tema of ["light", "dark"]) for (const [w, h, ad] of ekran) {
+      await sf.setViewportSize({ width: w, height: h });
+      await sf.evaluate(([id, tema]) => { document.documentElement.setAttribute("data-theme", tema); const q = findQ(id); startRun({ kind: "practice", title: "Örnek", qs: [q], mode: "study", force: true, canli: true }); }, [id, tema]);
+      await sf.waitForTimeout(500);
+      await sf.screenshot({ path: `${process.env.SHOT_DIR}/web-${id.slice(-7)}-${ad}-${tema}.png`, fullPage: false });
+    }
+  }
+}
+t("5 sayfa hatası yok", hatalar.length === 0, hatalar.join(" | "));
+await br.close(); srv.close(); console.log(`\n${gecen} geçti, ${kalan} kaldı`); process.exit(kalan ? 1 : 0);

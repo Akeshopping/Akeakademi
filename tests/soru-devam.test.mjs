@@ -63,6 +63,9 @@ test("4) sınav oturumu: devamda yalnız seçim gelir (anahtar, doğru/yanlış,
   assert.deepEqual(r.j.cevaplar, [{ soru: o.j.sorular[0].id, secim: 2 }, { soru: o.j.sorular[4].id, secim: 4 }]);
   assert.deepEqual(sizintiBul(r.j), []);
   assert.ok(Number.isFinite(r.j.sonaErme));
+  // süre hesabı cihaz saatine bağlı kalmasın: sunucu "şimdi" ve oturumun açılış zamanını verir
+  assert.ok(Math.abs(r.j.simdi - Date.now()) < 5000);
+  assert.ok(r.j.olusturma <= r.j.simdi && r.j.simdi - r.j.olusturma < 60000);
 });
 
 test("5) başkasının oturumu: acik'ta görünmez, devam 404 (varlığı sızmaz)", async () => {

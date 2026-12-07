@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'ozellik_test.dart' show ac, ekran;
+import 'ozellik_test.dart' show ac;
 import 'sahte_sunucu.dart';
 
 SahteSunucu _planli() {

@@ -445,8 +445,8 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
     try {
       final p = _plan;
       final o = p.bolumlu
-          ? await _api.oturumOlustur(istek: _istek, adet: p.adet, sinav: true, bolumler: p.bolumlerJson(), tur: p.tur, uzunluk: p.uzunluk.kod)
-          : await _api.oturumOlustur(istek: _istek, adet: p.adet, ders: p.ders, sinav: true);
+          ? await _api.oturumOlustur(istek: _istek, adet: p.adet, sinav: true, bolumler: p.bolumlerJson(), tur: p.tur, uzunluk: p.uzunluk.kod, sure: p.sureDk)
+          : await _api.oturumOlustur(istek: _istek, adet: p.adet, ders: p.ders, sinav: true, sure: p.sureDk);
       if (!mounted) return;
       setState(() {
         _oturum = o;
@@ -472,7 +472,11 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
       final kayit = await widget.model.devamKaydi.denemePlani(_hesapId, y.oturum.oturum);
       if (!mounted) return;
       final o = y.oturum;
-      final plan = kayit ?? DenemePlani(adet: o.adet, sureDk: denemeSuresiDk(o.adet));
+      // Süre: SUNUCU değeri esastır (cihaz planı silinse/yeniden kurulsa da kaybolmaz); sunucuda yoksa (eski oturum) cihaz planı, o da yoksa varsayılan.
+      final sunucuSure = o.sureDk;
+      final plan = kayit != null
+          ? (sunucuSure == null ? kayit : DenemePlani(tur: kayit.tur, uzunluk: kayit.uzunluk, satirlar: kayit.satirlar, ders: kayit.ders, adet: kayit.adet, sureDk: sunucuSure))
+          : DenemePlani(adet: o.adet, sureDk: sunucuSure ?? denemeSuresiDk(o.adet));
       final verilen = {for (final c in y.cevaplar) c.soru: c.secim};
       var sira = o.sorular.indexWhere((q) => !verilen.containsKey(q.id));
       if (sira < 0) sira = 0;

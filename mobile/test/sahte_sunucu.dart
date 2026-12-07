@@ -94,6 +94,7 @@ class SahteSunucu {
   final Map<String, String> oturumModu = {}; // oturum -> practice | exam
   final Map<String, String> oturumDurumu = {}; // oturum -> bitti | doldu (yoksa açık)
   final Map<String, int> oturumOlusturma = {}; // oturum -> açılış (sunucu saati, ms)
+  final Map<String, int> oturumSure = {}; // exam oturumu -> sunucuda saklanan süre (dk)
   int sunucuSimdi = 1800000000000; // sunucu saati (testler ilerletir; cihaz saatinden BAĞIMSIZ)
   int devamIstekleri = 0;
   int devamAgHatasi = 0; // ilk N /devam isteği ağ hatasıyla düşsün
@@ -326,6 +327,7 @@ class SahteSunucu {
           'kota': {'tur': 'soru', 'limit': 30, 'kalan': 30 - kotaKullanilan},
           'simdi': sunucuSimdi,
           'olusturma': oturumOlusturma[id] ?? sunucuSimdi,
+          if (oturumSure[id] != null) 'sure': oturumSure[id],
           'cevaplar': [
             for (final (soru, secim) in liste)
               sinav ? {'soru': soru, 'secim': secim} : {'soru': soru, 'secim': secim, 'dogru': secim == dogruSecenek[soru], 'a': dogruSecenek[soru], 'x': aciklama}
@@ -352,12 +354,13 @@ class SahteSunucu {
           oturumSahibi[oturum] = hesapId;
           oturumModu[oturum] = '${b['mod']}';
           oturumOlusturma[oturum] = sunucuSimdi;
+          if (b['sure'] != null) oturumSure[oturum] = b['sure'] as int;
         }
         if (yanitKaybi > 0) {
           yanitKaybi--;
           throw http.ClientException('yanıt kayboldu');
         }
-        return _y(200, {'oturum': oturum, 'mod': '${b['mod']}', 'adet': sorular.length, 'sonaErme': 0, 'sorular': sorular, 'kota': {'tur': 'soru', 'limit': 30, 'kalan': 30 - kotaKullanilan}});
+        return _y(200, {'oturum': oturum, 'mod': '${b['mod']}', 'adet': sorular.length, 'sonaErme': 0, if (oturumSure[oturum] != null) 'sure': oturumSure[oturum], 'sorular': sorular, 'kota': {'tur': 'soru', 'limit': 30, 'kalan': 30 - kotaKullanilan}});
       }
       if (yol == '/api/soru/ilerleme') {
         if (ilerlemeHata500 > 0) {

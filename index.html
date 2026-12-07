@@ -197,7 +197,7 @@ main{min-width:0;padding-block:24px 64px}
   .tabbar .on{color:var(--ink)}
   .tabbar .on svg{color:var(--form)}
 }
-@media (max-width:420px){.chip-cd span{display:none}.brand .wm{font-size:17px}.logo-tile{width:30px;height:30px}}
+@media (max-width:420px){.chip-cd .y{display:none}.brand .wm{font-size:17px}.logo-tile{width:30px;height:30px}}
 
 /* ---------- yüzeyler ---------- */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);min-width:0}
@@ -481,7 +481,7 @@ code.kod{font:700 14px/1 var(--f-mono);letter-spacing:.14em;background:var(--for
 .kod-in{max-width:160px;font-size:20px;letter-spacing:.3em;text-align:center;font-variant-numeric:tabular-nums}
 .hesap-btn{padding:4px}
 .giris-btn svg{width:17px;height:17px}
-@media (max-width:440px){.giris-btn{padding:7px 10px}.top-in{gap:8px}.top-in .save .lbl,.top-in .chip-cd span{display:none}}
+@media (max-width:440px){.giris-btn{padding:7px 10px}.top-in{gap:8px}.top-in .save .lbl,.top-in .chip-cd .y{display:none}}
 .hesap-btn .av{width:28px;height:28px;border-radius:50%;background:var(--form);color:var(--white);display:grid;place-items:center;font-weight:700;font-size:13px}
 /* ---------- AKE krom görünüm: arka plan, giriş, logo, rozet yıldızı ---------- */
 #krom-bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
@@ -8369,7 +8369,7 @@ function header() {
     ${cloud.owner && IN_CLAUDE ? `<button class="btn sm adm-go" data-a="admEnter" title="Yönetim paneli (yalnızca sen görüyorsun)">${icon("users")}<span>Panel</span></button>` : ""}
     ${!IN_CLAUDE && !HESAP.yok && HESAP.hazir && !HESAP.hata ? (HESAP.user ? `<a class="btn sm ghost hesap-btn" href="#hesap" aria-label="Hesabım" title="${esc(HESAP.user.eposta)}"><span class="av">${esc((HESAP.user.ad || HESAP.user.eposta || "?").slice(0, 1).toLocaleUpperCase("tr"))}</span></a>` : `<a class="btn sm giris-btn" href="#hesap" aria-label="Giriş yap">${icon("users")}<span>Giriş yap</span></a>`) : ""}
     <button type="button" class="btn sm ghost tema-btn" data-a="temaHizli" aria-label="${koyuMu() ? "Açık temaya geç" : "Koyu temaya geç"}" title="${koyuMu() ? "Açık temaya geç" : "Koyu temaya geç"}">${icon(koyuMu() ? "sun" : "moon")}</button>
-    <div class="chip-cd" title="YKS 2027 TYT oturumuna kalan gün"><b>${daysLeft()}</b><span>gün · YKS 2027</span></div>
+    <div class="chip-cd" role="img" aria-label="YKS 2027 TYT oturumuna ${daysLeft()} gün kaldı" title="YKS 2027 TYT oturumuna kalan gün"><b>${daysLeft()}</b><span>gün<span class="y"> · YKS 2027</span></span></div>
   </div></header>`;
 }
 function tabbar(r) {
@@ -8573,6 +8573,9 @@ function bankFiltered() {
     && (!B.st || (B.st === "new" ? !S.ans[q.id] : B.st === "wrong" ? (S.ans[q.id] && S.ans[q.id][4] !== 1) : (S.ans[q.id] && S.ans[q.id][4] === 1)))
     && (!needle || (q.q + " " + (q.p || "") + " " + q.t).toLocaleLowerCase("tr").includes(needle)));
 }
+/* Düğme, sayaçta yazan sayıyı değil GERÇEKTE açacağı sayıyı söyler (bankAll en çok BANK_SET soru açar). */
+const BANK_SET = 40;
+const bankAllEtiket = n => n > BANK_SET ? `İlk ${BANK_SET} soruyu sırayla çöz` : "Bu soruları sırayla çöz";
 function bankList() {
   const list = bankFiltered(), shown = list.slice(0, UI.bank.lim);
   if (!list.length) return `<div class="empty">Bu filtrelerle soru bulunamadı.</div>`;
@@ -8595,7 +8598,7 @@ function vBank() {
       ${ai ? `<label class="f">Kaynak<select class="in" data-c="bank" data-k="src"><option value="">Hepsi</option><option value="own"${B.src === "own" ? " selected" : ""}>Özgün sorular</option><option value="ai"${B.src === "ai" ? " selected" : ""}>AI soruları</option></select></label>` : ""}
     </div>
     <label class="f">Ara<input class="in" type="search" data-i="bankQ" placeholder="Soru metninde ya da konuda ara" value="${esc(B.q)}"></label>
-    <div class="row" style="justify-content:space-between"><span class="small muted" id="bankCount">${list.length} soru</span><button class="btn pri" data-a="bankAll" ${list.length ? "" : "disabled"}>Bu soruları sırayla çöz</button></div>
+    <div class="row" style="justify-content:space-between"><span class="small muted" id="bankCount">${list.length} soru</span><button class="btn pri" id="bankAllBtn" data-a="bankAll" ${list.length ? "" : "disabled"}>${bankAllEtiket(list.length)}</button></div>
   </div>
   <div class="card" id="bankList">${bankList()}</div>
   </div>`;
@@ -13011,7 +13014,7 @@ Bu sonucu 6-10 satırda yorumla: güçlü yanı, en acil 3 konu ve gelecek hafta
     toast(sent ? "Bildirimin iletildi, teşekkürler." : "Bildirimin bu cihaza kaydedildi; bu soru denemelerinde artık karşına çıkmayacak.");
   },
   bankOne(d) { const list = bankFiltered(), i = Math.max(0, list.findIndex(q => q.id === d.id)); startRun({ kind: "practice", title: "Soru bankası", mode: "study", qs: list.slice(i, i + 30) }); },
-  bankAll() { startRun({ kind: "practice", title: "Soru bankası", mode: "study", qs: bankFiltered().slice(0, 40) }); },
+  bankAll() { startRun({ kind: "practice", title: "Soru bankası", mode: "study", qs: bankFiltered().slice(0, BANK_SET) }); },
   bankMore() { UI.bank.lim += 40; const el = document.getElementById("bankList"); if (el) el.innerHTML = bankList(); },
   genSolve() { const ids = (UI.gen.res && UI.gen.res.ids) || []; startRun({ kind: "practice", title: "AI soruları", mode: "study", qs: ids.map(id => S.aiQs.find(q => q.id === id)).filter(Boolean) }); },
   paraStart() {
@@ -13120,7 +13123,7 @@ const CHG = {
   importFile(el) { const f = el.files && el.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { const ta = document.getElementById("impTxt"); if (ta) ta.value = String(r.result || ""); }; r.readAsText(f); }
 };
 const INP = {
-  bankQ(el) { UI.bank.q = el.value; UI.bank.lim = 40; const l = document.getElementById("bankList"), c = document.getElementById("bankCount"); if (l) l.innerHTML = bankList(); if (c) c.textContent = bankFiltered().length + " soru"; },
+  bankQ(el) { UI.bank.q = el.value; UI.bank.lim = 40; const l = document.getElementById("bankList"), c = document.getElementById("bankCount"); if (l) l.innerHTML = bankList(); const n = bankFiltered().length; if (c) c.textContent = n + " soru"; const bt = document.getElementById("bankAllBtn"); if (bt) { bt.textContent = bankAllEtiket(n); bt.disabled = !n; } },
   chatDraft(el) { UI.chatDraft = el.value; el.style.height = "auto"; el.style.height = Math.min(160, el.scrollHeight) + "px"; },
   paraDraft(el) { UI.paraDraft[el.dataset.id] = el.value; }
 };

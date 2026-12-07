@@ -17,7 +17,9 @@ String _dkSn(int sn) {
 class OdakKarti extends StatefulWidget {
   final UygulamaModeli model;
   final int hesapBugunDk; // hesaptaki bugünkü odak dakikası (sunucudan)
-  const OdakKarti({super.key, required this.model, required this.hesapBugunDk});
+  /// Kompakt: görev listesinin altında yer tutan küçük kart (sayaç 40 pt, açıklamalar "Nasıl çalışır?" altında). Varsayılan tam görünüm.
+  final bool kompakt;
+  const OdakKarti({super.key, required this.model, required this.hesapBugunDk, this.kompakt = false});
   @override
   State<OdakKarti> createState() => _OdakKartiState();
 }
@@ -90,6 +92,46 @@ class _OdakKartiState extends State<OdakKarti> with WidgetsBindingObserver {
     }
   }
 
+  bool _bilgiAcik = false;
+
+  /// Planım'da görevlerin ALTINDA duran kompakt Odak kartı: aynı anahtarlar, aynı sayaç/durum; yalnız yerleşim sıkıdır.
+  Widget _kompaktKart(AkeTok t, OdakSayaci s, bool calisiyor, int bugun, Widget Function(String, String) mod) {
+    return KartKutu(
+      key: const ValueKey('odak-odasi'),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Text('Odak odası', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 8),
+        Wrap(spacing: 8, runSpacing: 8, children: [mod('odak', 'Odak 25 dk'), mod('mola', 'Mola 5 dk')]),
+        const SizedBox(height: 8),
+        Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 12, runSpacing: 4, children: [
+          Semantics(
+            label: s.mod == 'odak' ? 'Odak sayacı' : 'Mola sayacı',
+            child: Text(_dkSn(s.kalanSn), key: const ValueKey('odak-saat'), style: rakamStili(s.mod == 'mola' ? t.dogru : t.murekkep, 40, agirlik: FontWeight.w700)),
+          ),
+          calisiyor
+              ? AkeDugme('Duraklat', key: const ValueKey('odak-duraklat'), kompakt: true, genis: false, tur: DugmeTuru.cizgili, basinca: s.duraklat)
+              : AkeDugme(s.kismenKullanildi ? 'Devam et' : 'Başlat', key: const ValueKey('odak-basla'), kompakt: true, genis: false, basinca: s.basla),
+          AkeDugme('Sıfırla', key: const ValueKey('odak-sifirla'), kompakt: true, genis: false, tur: DugmeTuru.metin, basinca: s.sifirla),
+        ]),
+        const SizedBox(height: 6),
+        Text('Bugün odaklı çalışma: $bugun dk.', key: const ValueKey('odak-bugun'), style: TextStyle(color: t.murekkep2, fontSize: 13, height: 1.4)),
+        if (s.bekleyen.isNotEmpty) ...[
+          const SizedBox(height: 4),
+          Text('${s.bekleyen.length} tur hesabına yazılmayı bekliyor; bağlantı gelince otomatik yazılır.', key: const ValueKey('odak-bekleyen'), style: TextStyle(color: t.murekkep2, fontSize: 12.5, height: 1.4)),
+        ],
+        if (_bilgiAcik) ...[
+          const SizedBox(height: 6),
+          Text('Telefonu bırak, 25 dakika tek bir işe odaklan; sayaç bitince mola zamanı. Süre gerçek saate göre sayılır: uygulamayı arka plana alsan da kalan süre doğru görünür. Süre dolunca bildirim gelmez; uygulamayı açınca tur tamamlanmış olur.', style: TextStyle(color: t.murekkep2, fontSize: 12.5, height: 1.4)),
+        ],
+        Align(
+          alignment: Alignment.centerLeft,
+          child: AkeDugme(_bilgiAcik ? 'Gizle' : 'Nasıl çalışır?', key: const ValueKey('odak-bilgi'), kompakt: true, genis: false, tur: DugmeTuru.metin, basinca: () => setState(() => _bilgiAcik = !_bilgiAcik)),
+        ),
+      ]),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
@@ -118,6 +160,7 @@ class _OdakKartiState extends State<OdakKarti> with WidgetsBindingObserver {
             ),
           ),
         );
+    if (widget.kompakt) return _kompaktKart(t, s, calisiyor, bugun, mod);
     return KartKutu(
       key: const ValueKey('odak-odasi'),
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),

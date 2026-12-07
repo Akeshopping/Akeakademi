@@ -369,7 +369,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
         ],
         if (cevaplandi) ...[
           const SizedBox(height: 6),
-          KeyedSubtree(key: _geriBildirimAnahtari, child: _GeriBildirim(sonuc: _sonuc!, secilen: _secili ?? -1)),
+          KeyedSubtree(key: _geriBildirimAnahtari, child: _GeriBildirim(sonuc: _sonuc!, secilen: _secili ?? -1, secenekler: soru.secenekler)),
           SoruBildirButonu(key: ValueKey('bildir-${o.sorular[_sira].id}'), model: widget.model, soruId: o.sorular[_sira].id),
         ],
         if (_cevapHatasi != null) ...[
@@ -502,31 +502,57 @@ class _SecenekSatiri extends StatelessWidget {
 class _GeriBildirim extends StatelessWidget {
   final CevapSonucu sonuc;
   final int secilen;
-  const _GeriBildirim({required this.sonuc, required this.secilen});
+  final List<String> secenekler;
+  const _GeriBildirim({required this.sonuc, required this.secilen, this.secenekler = const []});
+
+  /// "C) şık metni" (metin yoksa yalnız harf). Şık metni zaten sorunun altında olduğundan kısa tutulur.
+  String _sikSatiri(int i) {
+    if (i < 0 || i >= 5) return '?';
+    final metin = i < secenekler.length ? secenekler[i].replaceAll(RegExp(r'\s+'), ' ').trim() : '';
+    return metin.isEmpty ? _harfler[i] : '${_harfler[i]}) ${metin.length > 90 ? '${metin.substring(0, 90)}…' : metin}';
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
     final d = sonuc.dogru;
     final renk = d ? t.dogru : t.yanlis;
     final harf = (sonuc.dogruSecenek >= 0 && sonuc.dogruSecenek < 5) ? _harfler[sonuc.dogruSecenek] : '?';
+    // Yalnız GERÇEK alanlar ayrı satır olur: doğru şık (a), senin şıkkın (seçim), çözüm (x). Veride olmayan bölüm (Neden?, Diğer şıklar) uydurulmaz.
     return Semantics(
       liveRegion: true,
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(color: d ? t.dogruZemin : t.yanlisZemin, borderRadius: BorderRadius.circular(16), border: Border.all(color: renk)),
+        decoration: BoxDecoration(color: t.kart, borderRadius: BorderRadius.circular(16), border: Border.all(color: renk)),
+        clipBehavior: Clip.antiAlias,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(children: [
-            Icon(d ? Icons.check_circle_rounded : Icons.cancel_rounded, color: renk),
-            const SizedBox(width: 8),
-            Expanded(child: Text(d ? 'Doğru!' : 'Yanlış — doğru cevap $harf', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 18, color: renk))),
-          ]),
-          if (sonuc.aciklama != null) ...[
-            const SizedBox(height: 10),
-            Text('AÇIKLAMA', style: TextStyle(color: t.murekkep3, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.1)),
-            const SizedBox(height: 6),
-            MatMetin(sonuc.aciklama!, stil: const TextStyle(height: 1.6, fontSize: 15.5)),
-          ],
+          // Renkli şerit yalnız sonucu söyler; uzun metin renkli zeminde DEĞİL, okunaklı kart yüzeyinde.
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+            color: d ? t.dogruZemin : t.yanlisZemin,
+            child: Row(children: [
+              Icon(d ? Icons.check_circle_rounded : Icons.cancel_rounded, color: renk),
+              const SizedBox(width: 8),
+              Expanded(child: Text(d ? 'Doğru!' : 'Yanlış — doğru cevap $harf', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 18, color: renk))),
+            ]),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('Doğru cevap: ${_sikSatiri(sonuc.dogruSecenek)}', key: const ValueKey('geri-dogru'), style: TextStyle(color: t.dogru, fontWeight: FontWeight.w700, height: 1.4)),
+              if (!d && secilen >= 0) ...[
+                const SizedBox(height: 4),
+                Text('Senin cevabın: ${_sikSatiri(secilen)}', key: const ValueKey('geri-senin'), style: TextStyle(color: t.yanlis, fontWeight: FontWeight.w600, height: 1.4)),
+              ],
+              if (sonuc.aciklama != null) ...[
+                const SizedBox(height: 14),
+                Text('AÇIKLAMA', style: TextStyle(color: t.murekkep3, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.1)),
+                const SizedBox(height: 6),
+                MatMetin(sonuc.aciklama!, stil: const TextStyle(height: 1.6, fontSize: 15.5)),
+              ],
+            ]),
+          ),
         ]),
       ),
     );

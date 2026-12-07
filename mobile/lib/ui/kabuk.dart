@@ -88,7 +88,10 @@ class _AnaEkranState extends State<AnaEkran> {
       child: Scaffold(
         backgroundColor: t.kagit,
         body: Column(children: [
-          _UstCubuk(model: m, kalanGun: _veri?.kalanGun(DateTime.now())),
+          () {
+            final tarih = m.sinavTarihi ?? _veri?.sinavTarihi; // kaydedilen güncel tarih önce
+            return _UstCubuk(model: m, kalanGun: tarih == null ? null : HesapVerisi.kalanGunTarih(tarih, DateTime.now()), yil: tarih == null ? null : HesapVerisi.sinavYili(tarih));
+          }(),
           Expanded(
             child: IndexedStack(index: m.sekme, children: [
               for (var i = 0; i < _sekmeler.length; i++) _acilan.contains(i) ? _sayfa(i) : const SizedBox.shrink(),
@@ -105,7 +108,8 @@ class _AnaEkranState extends State<AnaEkran> {
 class _UstCubuk extends StatelessWidget {
   final UygulamaModeli model;
   final int? kalanGun;
-  const _UstCubuk({required this.model, required this.kalanGun});
+  final String? yil;
+  const _UstCubuk({required this.model, required this.kalanGun, required this.yil});
 
   @override
   Widget build(BuildContext context) {
@@ -159,7 +163,7 @@ class _UstCubuk extends StatelessWidget {
           )),
           if (kalanGun != null)
             Semantics(
-              label: 'YKS 2027 sınavına $kalanGun gün kaldı',
+              label: 'YKS $yil sınavına $kalanGun gün kaldı',
               child: ExcludeSemantics(
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),

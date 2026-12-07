@@ -9,6 +9,8 @@
 | `POST /api/soru/oturum` | `{istek, mod: practice\|exam, adet, ders?, konu?, zorluk?}` → `{oturum, mod, adet, sonaErme, sorular:[{id,s,t,d,p?,q,o}], kota}`. **a/x/h/rk/json/kopya_of/kaynak yok.** |
 | `POST /api/soru/cevap` | `{oturum, soru, secim 0-4}` → pratik: `{dogru, a, x}` (ilk cevapta; sonra kilitli, farklı seçim `409 cevap_kilitli`); sınav: `{kaydedildi:true}` (bitene kadar değiştirilebilir, anahtar yok). |
 | `POST /api/soru/bitir` | Sahibi atomik bitirir; idempotent. Sınav: tüm sorular + `secim, a, x, dogru`; pratik: yalnız cevaplananların anahtarı. |
+| `GET /api/soru/acik` | Çağıranın açık (bitmemiş, süresi dolmamış) oturumları, en yeni önce, en çok 10: `{oturumlar:[{oturum, mod, adet, cevaplanan, olusturma, sonaErme}]}`. Salt okuma. |
+| `POST /api/soru/devam` | `{oturum}` → `/oturum` yanıtı (`sorular` aynı sıra, anahtarsız) + `cevaplar:[{soru, secim}]`, `simdi` (sunucu saati, ms), `olusturma` (oturum açılışı, ms; süre cihaz saatine bağlanmasın diye); **pratikte** cevaplanmış sorular için ayrıca `dogru, a, x` (öğrenci o cevabı zaten görmüştü), cevaplanmamışta anahtar YOK; sınavda yalnız seçim. Kota/oturum DEĞİŞMEZ (hak oturum açılırken ayrılmıştı; ikinci kez düşmez). Başkasının/var olmayan 404; bitti 409 `oturum_bitti`; süre doldu 410 `sure_doldu`. |
 | `GET /api/soru/ozet` | Yalnız sayılar (ders/konu/zorluk); metin, şık, a/x yok. |
 
 Sıra: **bayrak → yöntem/yol → aynı-origin (CSRF) → oturum (çerezden kid) → şema → iş.** Tüm yanıtlar `Cache-Control: private, no-store`. Bilinmeyen alan (örn. `idler`, `kid`, `oturum`/`id` ile kendi kimliğini seçme) `400`.

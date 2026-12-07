@@ -90,6 +90,13 @@ class SahteSunucu {
   bool odakHata = false;
   String? sonModu;
   final Map<String, List<(String soru, int secim)>> sinavCevaplari = {};
+  // ---- devam (GET /acik · POST /devam): sözleşme docs/soru-bankasi-api.md ----
+  final Map<String, String> oturumModu = {}; // oturum -> practice | exam
+  final Map<String, String> oturumDurumu = {}; // oturum -> bitti | doldu (yoksa açık)
+  final Map<String, int> oturumOlusturma = {}; // oturum -> açılış (sunucu saati, ms)
+  int sunucuSimdi = 1800000000000; // sunucu saati (testler ilerletir; cihaz saatinden BAĞIMSIZ)
+  int devamIstekleri = 0;
+  int devamAgHatasi = 0; // ilk N /devam isteği ağ hatasıyla düşsün
   int ilerlemeHata500 = 0; // ilk N /ilerleme isteği 500 dönsün
   final List<Map<String, dynamic>> sorular = [
     {'id': 'q1', 's': 'mat', 't': 'Sayılar', 'd': 1, 'q': 'Soru 1?', 'o': ['a', 'b', 'c', 'd', 'e']},
@@ -282,7 +289,49 @@ class SahteSunucu {
           },
         });
       }
+      if (yol == '/api/soru/acik') {
+        final l = [
+          for (final e in oturumSahibi.entries)
+            if (e.value == hesapId && !oturumDurumu.containsKey(e.key))
+              {
+                'oturum': e.key,
+                'mod': oturumModu[e.key] ?? 'practice',
+                'adet': sorular.length,
+                'cevaplanan': (oturumModu[e.key] == 'exam' ? sinavCevaplari[e.key]?.length : cevaplar[e.key]?.length) ?? 0,
+                'olusturma': oturumOlusturma[e.key] ?? sunucuSimdi,
+                'sonaErme': sunucuSimdi + 86400000,
+              }
+        ];
+        return _y(200, {'oturumlar': l});
+      }
       final b = jsonDecode(r.body) as Map<String, dynamic>;
+      if (yol == '/api/soru/devam') {
+        devamIstekleri++;
+        if (devamAgHatasi > 0) {
+          devamAgHatasi--;
+          throw http.ClientException('ağ koptu');
+        }
+        final id = '${b['oturum']}';
+        if (oturumSahibi[id] != hesapId) return _y(404, {'error': 'yok'});
+        if (oturumDurumu[id] == 'bitti') return _y(409, {'error': 'oturum_bitti'});
+        if (oturumDurumu[id] == 'doldu') return _y(410, {'error': 'sure_doldu'});
+        final sinav = oturumModu[id] == 'exam';
+        final liste = sinav ? (sinavCevaplari[id] ?? const <(String, int)>[]) : (cevaplar[id] ?? const <(String, int)>[]);
+        return _y(200, {
+          'oturum': id,
+          'mod': oturumModu[id] ?? 'practice',
+          'adet': sorular.length,
+          'sonaErme': sunucuSimdi + 86400000,
+          'sorular': sorular,
+          'kota': {'tur': 'soru', 'limit': 30, 'kalan': 30 - kotaKullanilan},
+          'simdi': sunucuSimdi,
+          'olusturma': oturumOlusturma[id] ?? sunucuSimdi,
+          'cevaplar': [
+            for (final (soru, secim) in liste)
+              sinav ? {'soru': soru, 'secim': secim} : {'soru': soru, 'secim': secim, 'dogru': secim == dogruSecenek[soru], 'a': dogruSecenek[soru], 'x': aciklama}
+          ],
+        });
+      }
       if (yol == '/api/soru/odak') {
         odakIstekleri.add(b);
         if (odakHata) return _y(503, {'error': 'gecici'});
@@ -301,6 +350,8 @@ class SahteSunucu {
           oturum = 'o${kotaKullanilan.toString().padLeft(47, '0')}';
           istekOturum[anahtarIstek] = oturum;
           oturumSahibi[oturum] = hesapId;
+          oturumModu[oturum] = '${b['mod']}';
+          oturumOlusturma[oturum] = sunucuSimdi;
         }
         if (yanitKaybi > 0) {
           yanitKaybi--;
@@ -340,6 +391,7 @@ class SahteSunucu {
         (cevaplar[b['oturum'] as String] ??= []).add((b['soru'] as String, b['secim'] as int));
         return _y(200, {'dogru': b['secim'] == dogru, 'a': dogru, 'x': aciklama});
       }
+      if (yol == '/api/soru/bitir') oturumDurumu['${b['oturum']}'] = 'bitti';
       if (yol == '/api/soru/bitir' && sonModu == 'exam') {
         final l = sinavCevaplari[b['oturum'] as String] ?? [];
         var d = 0, y = 0;

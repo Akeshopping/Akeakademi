@@ -398,7 +398,9 @@ class _Secenek extends StatelessWidget {
 class DenemeEkrani extends StatefulWidget {
   final UygulamaModeli model;
   final DenemePlani plan;
-  const DenemeEkrani({super.key, required this.model, required this.plan});
+  /// Doluysa yeni oturum AÇILMAZ: bu sunucu oturumu cevaplarıyla ve KALAN süreyle yeniden açılır. [plan] yalnız cihazda kayıt yoksa varsayılandır.
+  final String? devam;
+  const DenemeEkrani({super.key, required this.model, required this.plan, this.devam});
   @override
   State<DenemeEkrani> createState() => _DenemeEkraniState();
 }
@@ -413,9 +415,11 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
   bool _bitiyor = false;
   Object? _cevapHatasi;
   Timer? _zamanlayici;
-  late int _kalanSn = widget.plan.sureDk * 60; // süresizde (0) geçen süre sayılır
+  late int _kalanSn = _plan.sureDk * 60; // süresizde (0) geçen süre sayılır
   final String _istek = UygulamaModeli.yeniIstekKimligi();
-  final DateTime _baslangic = DateTime.now();
+  DateTime _baslangic = DateTime.now();
+  late DenemePlani _plan = widget.plan; // devamda cihazdaki kayıtla değişebilir
+  late final String _hesapId = widget.model.kullanici?.id ?? '';
 
   AkeApi get _api => widget.model.api;
 
@@ -436,8 +440,9 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
       _yukleniyor = true;
       _hata = null;
     });
+    if (widget.devam != null) return _devamEt();
     try {
-      final p = widget.plan;
+      final p = _plan;
       final o = p.bolumlu
           ? await _api.oturumOlustur(istek: _istek, adet: p.adet, sinav: true, bolumler: p.bolumlerJson(), tur: p.tur, uzunluk: p.uzunluk.kod)
           : await _api.oturumOlustur(istek: _istek, adet: p.adet, ders: p.ders, sinav: true);
@@ -446,8 +451,44 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
         _oturum = o;
         _yukleniyor = false;
       });
+      unawaited(widget.model.devamKaydi.denemeKaydet(_hesapId, o.oturum, p));
       _zamanlayici?.cancel();
       _zamanlayici = Timer.periodic(const Duration(seconds: 1), (_) => _tik());
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _hata = e;
+        _yukleniyor = false;
+      });
+    }
+  }
+
+  /// Aynı sunucu oturumunu açar: cevaplar geri gelir, geçen süre SUNUCU saatiyle hesaplanır (cihaz saati oynansa da etkilemez).
+  /// Plan cihazdaki kayıttan okunur; yoksa (yeniden kurulum) soru sayısına göre varsayılan süre kullanılır.
+  Future<void> _devamEt() async {
+    try {
+      final y = await _api.oturumDevam(widget.devam!, beklenenHesap: _hesapId.isEmpty ? null : _hesapId);
+      final kayit = await widget.model.devamKaydi.denemePlani(_hesapId, y.oturum.oturum);
+      if (!mounted) return;
+      final o = y.oturum;
+      final plan = kayit ?? DenemePlani(adet: o.adet, sureDk: denemeSuresiDk(o.adet));
+      final verilen = {for (final c in y.cevaplar) c.soru: c.secim};
+      var sira = o.sorular.indexWhere((q) => !verilen.containsKey(q.id));
+      if (sira < 0) sira = 0;
+      setState(() {
+        _plan = plan;
+        _oturum = o;
+        _cevaplar
+          ..clear()
+          ..addAll(verilen);
+        _sira = sira;
+        _baslangic = DateTime.now().subtract(Duration(seconds: y.gecenSn));
+        _kalanSn = plan.sureDk == 0 ? y.gecenSn : plan.sureDk * 60 - y.gecenSn;
+        _yukleniyor = false;
+      });
+      _zamanlayici?.cancel();
+      _zamanlayici = Timer.periodic(const Duration(seconds: 1), (_) => _tik());
+      if (plan.sureDk > 0 && _kalanSn <= 0) unawaited(_bitir(sureDoldu: true)); // süre kapalıyken dolmuş: kayıtlı cevaplarla bitir
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -460,11 +501,11 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
   void _tik() {
     if (!mounted || _oturum == null || _bitiyor) return;
     final gecen = DateTime.now().difference(_baslangic).inSeconds;
-    if (widget.plan.sureDk == 0) {
+    if (_plan.sureDk == 0) {
       setState(() => _kalanSn = gecen); // süresiz: geçen süre görünür, otomatik bitirme yok
       return;
     }
-    final kalan = widget.plan.sureDk * 60 - gecen;
+    final kalan = _plan.sureDk * 60 - gecen;
     setState(() => _kalanSn = kalan);
     if (kalan <= 0) {
       _zamanlayici?.cancel();
@@ -517,6 +558,7 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
     });
     try {
       final s = await _api.bitir(o.oturum);
+      unawaited(widget.model.devamKaydi.temizle(_hesapId));
       // Deneme sonucu Gelişim geçmişine SUNUCUDA işlenir (stats + deneme özeti, çift sayım korumalı); uygulama sayaç göndermez.
       final hesap = widget.model.kullanici?.id ?? '';
       if (hesap.isNotEmpty) {
@@ -525,7 +567,7 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
       }
       if (!mounted) return;
       _zamanlayici?.cancel();
-      await Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => DenemeSonucEkrani(model: widget.model, sonuc: s, sorular: o.sorular, sureDoldu: sureDoldu, harcananSn: DateTime.now().difference(_baslangic).inSeconds, plan: widget.plan)));
+      await Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => DenemeSonucEkrani(model: widget.model, sonuc: s, sorular: o.sorular, sureDoldu: sureDoldu, harcananSn: DateTime.now().difference(_baslangic).inSeconds, plan: _plan)));
     } catch (e) {
       if (mounted) {
         setState(() {
@@ -542,7 +584,7 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
       context: context,
       builder: (c) => AlertDialog(
         title: const Text('Denemeden çıkılsın mı?'),
-        content: const Text('Çıkarsan bu deneme burada devam ettirilemez. Kaydedilmiş cevapların sunucuda kalır ama sonuç gösterilmez.'),
+        content: const Text('Çıkarsan sonra Ana sayfadaki "Kaldığın yerden devam et" ile dönebilirsin. Cevapların ve kalan süren korunur; süre dolarsa oturum kapanır.'),
         actions: [
           TextButton(onPressed: () => Navigator.of(c).pop(false), child: const Text('Devam et')),
           TextButton(onPressed: () => Navigator.of(c).pop(true), child: const Text('Çık')),
@@ -576,7 +618,7 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
                   key: const ValueKey('deneme-sure'),
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                   decoration: BoxDecoration(borderRadius: BorderRadius.circular(999), color: Colors.white.withValues(alpha: 0.08)),
-                  child: Text(sureMetni(_kalanSn), style: rakamStili(widget.plan.sureDk > 0 && _kalanSn < 300 ? context.ake.mercanAcik : AkeTok.porselen, 15, agirlik: FontWeight.w700)),
+                  child: Text(sureMetni(_kalanSn), style: rakamStili(_plan.sureDk > 0 && _kalanSn < 300 ? context.ake.mercanAcik : AkeTok.porselen, 15, agirlik: FontWeight.w700)),
                 ),
               ),
         govde: _yukleniyor

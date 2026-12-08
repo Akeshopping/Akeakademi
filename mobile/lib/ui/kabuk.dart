@@ -186,7 +186,14 @@ class _UstCubuk extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                   decoration: BoxDecoration(borderRadius: BorderRadius.circular(999), color: Colors.white.withValues(alpha: 0.06), border: Border.all(color: Colors.white.withValues(alpha: 0.16))),
-                  child: Text('$kalanGun', style: rakamStili(context.ake.mercanAcik, 15, agirlik: FontWeight.w700)),
+                  // Yalnız sayı belirsizdi: görünür etiketle "YKS'ye N gün" okunur (ekran okuyucu etiketi aynı anlamı söyler).
+                  child: Text.rich(
+                    TextSpan(children: [
+                      TextSpan(text: '$kalanGun', style: rakamStili(context.ake.mercanAcik, 15, agirlik: FontWeight.w700)),
+                      const TextSpan(text: ' gün', style: TextStyle(fontSize: 12, color: AkeTok.uzerindeKoyu2, fontWeight: FontWeight.w600)),
+                    ]),
+                    maxLines: 1,
+                  ),
                 ),
               ),
             ),

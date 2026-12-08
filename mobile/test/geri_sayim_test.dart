@@ -64,6 +64,7 @@ void main() {
       };
     await _ac(t, s);
     expect(find.bySemanticsLabel(RegExp(r'YKS 2028 sınavına \d+ gün kaldı')), findsOneWidget);
+    expect(find.textContaining(RegExp(r'^\d+ gün$')), findsWidgets, reason: 'rozet yalnız sayı değil, görünür "gün" etiketi taşır');
     sem.dispose();
   });
 }

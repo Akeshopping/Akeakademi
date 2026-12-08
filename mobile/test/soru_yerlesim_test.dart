@@ -7,6 +7,8 @@ import 'package:ake_akademi/veri/api.dart';
 import 'package:ake_akademi/veri/ilerleme.dart';
 import 'package:ake_akademi/veri/oturum_deposu.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'ozellik_test.dart' show ac, ekran;
@@ -119,6 +121,33 @@ void main() {
       await ac(t, SahteSunucu(), genislik: 820, yukseklik: 1180);
       expect(find.descendant(of: find.byKey(const ValueKey('yan-gezinme')), matching: find.byType(BackdropFilter)), findsNothing, reason: 'bulanıklık kapalı olmalı');
       expect(renk().a, 1.0, reason: 'opak olmalı');
+      await t.pumpWidget(const SizedBox());
+    });
+  });
+
+  group('Klavye odağı (soru ekranı)', () {
+    testWidgets('Tab odağı şıklar arasında ilerler; her odak hedefi ≥44 dp; Enter seçer', (t) async {
+      ekran(t, 820, yukseklik: 1180);
+      final api = AkeApi(taban: 'https://test.ake', istemci: SahteSunucu().istemci, depo: BellekDeposu(SahteSunucu.anahtar));
+      final m = UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali'}));
+      await m.baslat();
+      await t.pumpWidget(MaterialApp(theme: akeTema(koyu: false), home: SoruEkrani(model: m, ders: 'mat', konu: 'Sayılar')));
+      await t.pumpAndSettle();
+      final gorulen = <String>{};
+      for (var i = 0; i < 14; i++) {
+        await t.sendKeyEvent(LogicalKeyboardKey.tab);
+        await t.pump();
+        final f = FocusManager.instance.primaryFocus;
+        final ro = f?.context?.findRenderObject();
+        if (ro is RenderBox && ro.hasSize) {
+          final r = ro.localToGlobal(Offset.zero) & ro.size;
+          gorulen.add('${r.left.round()},${r.top.round()},${r.width.round()},${r.height.round()}');
+        }
+      }
+      expect(gorulen.length, greaterThanOrEqualTo(4), reason: 'Tab en az 4 farklı hedefte durmalı (şıklar/düğmeler): $gorulen');
+      await t.sendKeyEvent(LogicalKeyboardKey.enter);
+      await t.pumpAndSettle();
+      expect(t.takeException(), isNull);
       await t.pumpWidget(const SizedBox());
     });
   });

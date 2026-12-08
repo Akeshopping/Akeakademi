@@ -307,6 +307,9 @@ class _Karsilama extends StatelessWidget {
     final ad = (veri?.ad.isNotEmpty == true ? veri!.ad : (model.kullanici?.ad.trim() ?? ''));
     final tarih = model.sinavTarihi ?? veri?.sinavTarihi; // profilde kaydedilen güncel tarih önce
     final kalan = tarih == null ? null : HesapVerisi.kalanGunTarih(tarih, simdi);
+    // Büyük yazıda (≥1.5×) karşılama kartı bugünün görevini ve "Kaldığın yerden devam et"i aşağı itmesin:
+    // iç boşluk azalır, "Soru çöz" düğmesi kartta tekrarlanmaz (alt gezinmede "Soru çöz" sekmesi zaten var).
+    final kompakt = MediaQuery.textScalerOf(context).scale(1.0) >= 1.5;
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -319,7 +322,7 @@ class _Karsilama extends StatelessWidget {
         child: Stack(children: [
           Positioned.fill(child: CustomPaint(painter: _YayBoyaci())),
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
+            padding: EdgeInsets.all(kompakt ? 14 : 20),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(ad.trim().isEmpty ? 'Merhaba' : 'Merhaba ${ad.trim()}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: AkeTok.porselen, height: 1.1)),
               const SizedBox(height: 8),
@@ -334,8 +337,10 @@ class _Karsilama extends StatelessWidget {
                 ]),
                 style: const TextStyle(color: AkeTok.uzerindeKoyu2, height: 1.4),
               ),
-              const SizedBox(height: 18),
-              AkeDugme('Soru çöz', basinca: () => model.sekmeGit(1), genis: false),
+              if (!kompakt) ...[
+                const SizedBox(height: 18),
+                AkeDugme('Soru çöz', basinca: () => model.sekmeGit(1), genis: false),
+              ],
             ]),
           ),
         ]),

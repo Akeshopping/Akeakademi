@@ -91,6 +91,23 @@ void main() {
     });
   });
 
+  group('Ana: bugünün görevi ilk ekranda (telefon, büyük yazı)', () {
+    for (final o in [1.0, 1.5, 2.0]) {
+      testWidgets('Ana 390×844 yazı ×$o: bugünün görevi ilk ekranda, Soru çöz alt gezinmede erişilebilir', (t) async {
+        _yaziOlcegi(t, o);
+        await ac(t, _planli(), genislik: 390, yukseklik: 844);
+        await t.pumpAndSettle();
+        final gorev = find.text('Hareket konu tekrarı');
+        expect(gorev, findsOneWidget, reason: 'bugünün görevi Ana ekranda listelenmeli');
+        final gr = t.getRect(gorev);
+        expect(gr.bottom, lessThanOrEqualTo(844 - 66.0), reason: 'bugünün görevi ilk ekranda olmalı (görev alt=${gr.bottom}, sınır ${844 - 66.0})');
+        expect(find.byKey(const ValueKey('sekme-1')), findsOneWidget, reason: 'Soru çöz sekmesi her ölçekte görünür');
+        expect(t.takeException(), isNull);
+        await t.pumpWidget(const SizedBox());
+      });
+    }
+  });
+
   group('Plan / Odak ölçümü (telefon + tablet + büyük yazı)', () {
     for (final (w, h, o) in [(390.0, 844.0, 1.0), (320.0, 640.0, 1.0), (390.0, 844.0, 1.5), (390.0, 844.0, 2.0), (1180.0, 820.0, 1.0), (820.0, 1180.0, 1.5)]) {
       testWidgets('Planım ${w.toInt()}×${h.toInt()} yazı ×$o: ilk görev ilk ekranda, dokunma alanları ≥44, metin kesilmez', (t) async {

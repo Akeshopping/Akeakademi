@@ -257,7 +257,7 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
                 decoration: BoxDecoration(color: secili ? t.girinti : t.kart, borderRadius: BorderRadius.circular(12), border: Border.all(color: secili ? t.murekkep : t.cizgi, width: secili ? 1.6 : 1)),
                 child: Align(alignment: Alignment.center, widthFactor: 1, child: Row(mainAxisSize: MainAxisSize.min, children: [
                   if (secili) ...[Icon(Icons.check_rounded, size: 16, color: t.murekkep), const SizedBox(width: 4)], // seçili durum yalnız renkle değil, işaretle de görünür
-                  Text(ad, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: secili ? t.murekkep : t.murekkep2)),
+                  Flexible(child: Text(ad, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: secili ? t.murekkep : t.murekkep2))),
                 ])),
               ),
             ),

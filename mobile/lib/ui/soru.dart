@@ -475,7 +475,7 @@ class _SecenekSatiri extends StatelessWidget {
         child: AkeDokun(
           basinca: aktif ? basinca : null,
           child: AnimatedOpacity(
-            opacity: soluk ? 0.62 : 1,
+            opacity: soluk ? 0.78 : 1, // 0.62 iken koyu temada harf kontrastı 4,8:1 (silik); 0.78 ile 6,8:1
             duration: const Duration(milliseconds: 200),
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 180),

@@ -255,7 +255,10 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 // Align(widthFactor: 1): Container(alignment) Wrap içinde tam genişliğe yayılıyordu; seçenekler artık içeriği kadar geniş.
                 decoration: BoxDecoration(color: secili ? t.girinti : t.kart, borderRadius: BorderRadius.circular(12), border: Border.all(color: secili ? t.murekkep : t.cizgi, width: secili ? 1.6 : 1)),
-                child: Align(alignment: Alignment.center, widthFactor: 1, child: Text(ad, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: secili ? t.murekkep : t.murekkep2))),
+                child: Align(alignment: Alignment.center, widthFactor: 1, child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  if (secili) ...[Icon(Icons.check_rounded, size: 16, color: t.murekkep), const SizedBox(width: 4)], // seçili durum yalnız renkle değil, işaretle de görünür
+                  Text(ad, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: secili ? t.murekkep : t.murekkep2)),
+                ])),
               ),
             ),
           ),
@@ -391,6 +394,7 @@ class _TemaSecici extends StatelessWidget {
                   Icon(ic, size: 18, color: secili ? t.mercan : t.murekkep2),
                   const SizedBox(width: 6),
                   Flexible(child: Text(ad, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: secili ? t.mercan : t.murekkep))),
+                  if (secili) ...[const SizedBox(width: 4), Icon(Icons.check_rounded, size: 16, color: t.mercan)],
                 ]),
               ),
             ),

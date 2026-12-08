@@ -7579,8 +7579,37 @@ const ALAN = { SAY: "Sayısal", EA: "Eşit Ağırlık", SOZ: "Sözel", DIL: "Dil
 const DIFF = ["", "Kolay", "Orta", "Zor"];
 
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+/*matOn:başla*/
+/* Düz yazılmış üst/alt simge ve kökü, kaynak metni DEĞİŞTİRMEDEN, yalnız görünüm için süslü parantezli işaretlemeye çevirir
+   (x^2, 10^-5, t_çıkış, √(…), √400). Mobil MatMetin.matOn ile AYNI kuraldır; ortak test verisi: tests/fixtures/mat-on.json.
+   Belirsiz yazımlar (Pb2+, Cl-) bilerek dokunulmaz. Zaten süslü parantezli işaretleme aynen kalır (idempotent). */
+function matOn(s) {
+  s = String(s == null ? "" : s);
+  if (!/[\^_√]/.test(s)) return s;
+  const L = "A-Za-zÇĞİÖŞÜçğıöşüâÂ", EKS = "\u2212";
+  s = s.replace(/\^\(([^()]*)\)/g, (m, a) => "^{(" + a + ")}");
+  s = s.replace(/\^(\d+)([+\-\u2212])(?=[\s.,;:)\]]|$)/g, (m, a, b) => "^{" + a + (b === "+" ? "+" : EKS) + "}");
+  s = s.replace(/\^([\-\u2212]?\d+)/g, (m, a) => "^{" + a.replace(/-/g, EKS) + "}");
+  s = s.replace(new RegExp("\\^([A-Za-z])(?![" + L + "0-9_])", "g"), "^{$1}");
+  s = s.replace(new RegExp("([" + L + "0-9)\\]])_([" + L + "0-9]+)", "g"), "$1_{$2}");
+  if (s.indexOf("√") < 0) return s;
+  let o = "", i = 0;
+  while (i < s.length) {
+    if (s[i] === "√" && s[i + 1] === "(") {
+      let d = 0, j = -1;
+      for (let k = i + 1; k < s.length; k++) { if (s[k] === "(") d++; else if (s[k] === ")") { d--; if (d === 0) { j = k; break; } } }
+      if (j > 0) { o += "√{" + s.slice(i + 2, j) + "}"; i = j + 1; continue; }
+    } else if (s[i] === "√") {
+      const m = s.slice(i + 1).match(new RegExp("^(\\d+|[A-Za-z](?![" + L + "0-9_]))"));
+      if (m) { o += "√{" + m[1] + "}"; i += 1 + m[1].length; continue; }
+    }
+    o += s[i++];
+  }
+  return o;
+}
+/*matOn:bitir*/
 function fq(s) {
-  return esc(s).replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>").replace(/_\{([^}]*)\}/g, "<sub>$1</sub>")
+  return esc(matOn(s)).replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>").replace(/_\{([^}]*)\}/g, "<sub>$1</sub>")
     .replace(/√\{([^}]*)\}/g, '√<span class="ov">$1</span>').replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|\n)\* /g, "$1• ").replace(/\n/g, "<br>");
 }
 function md(s) { // yapay zekâ yanıtları için sade biçimlendirme

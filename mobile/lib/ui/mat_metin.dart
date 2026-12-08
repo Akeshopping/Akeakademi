@@ -22,6 +22,56 @@ final RegExp _maddeRe = RegExp(r'(^|\n)\* ');
 bool matIsaretliMi(String s) =>
     s.contains('^{') || s.contains('_{') || s.contains('√{') || s.contains('**') || _maddeRe.hasMatch(s);
 
+const _matL = 'A-Za-zÇĞİÖŞÜçğıöşüâÂ';
+const _eks = '\u2212';
+
+/// Düz yazılmış üst/alt simge ve kökü (x^2, 10^-5, t_çıkış, √(…), √400), kaynak metni DEĞİŞTİRMEDEN, yalnız görünüm için süslü parantezli
+/// işaretlemeye çevirir. Web'deki `matOn` ile AYNI kuraldır; ortak test verisi: tests/fixtures/mat-on.json (iki taraf da aynı dosyayı sınar).
+/// Belirsiz yazımlar (Pb2+, Cl-) bilerek dokunulmaz; zaten işaretli metin aynen kalır (yinelenebilir).
+String matOn(String s) {
+  if (!s.contains('^') && !s.contains('_') && !s.contains('√')) return s;
+  s = s.replaceAllMapped(RegExp(r'\^\(([^()]*)\)'), (m) => '^{(${m[1]})}');
+  s = s.replaceAllMapped(RegExp(r'\^(\d+)([+\-\u2212])(?=[\s.,;:)\]]|$)'), (m) => '^{${m[1]}${m[2] == '+' ? '+' : _eks}}');
+  s = s.replaceAllMapped(RegExp(r'\^([\-\u2212]?\d+)'), (m) => '^{${m[1]!.replaceAll('-', _eks)}}');
+  s = s.replaceAllMapped(RegExp('\\^([A-Za-z])(?![$_matL' '0-9_])'), (m) => '^{${m[1]}}');
+  s = s.replaceAllMapped(RegExp('([$_matL' '0-9)\\]])_([$_matL' '0-9]+)'), (m) => '${m[1]}_{${m[2]}}');
+  if (!s.contains('√')) return s;
+  final o = StringBuffer();
+  var i = 0;
+  while (i < s.length) {
+    if (s[i] == '√' && i + 1 < s.length && s[i + 1] == '(') {
+      var d = 0;
+      var j = -1;
+      for (var k = i + 1; k < s.length; k++) {
+        if (s[k] == '(') {
+          d++;
+        } else if (s[k] == ')') {
+          d--;
+          if (d == 0) {
+            j = k;
+            break;
+          }
+        }
+      }
+      if (j > 0) {
+        o.write('√{${s.substring(i + 2, j)}}');
+        i = j + 1;
+        continue;
+      }
+    } else if (s[i] == '√') {
+      final m = RegExp('^(\\d+|[A-Za-z](?![$_matL' '0-9_]))').firstMatch(s.substring(i + 1));
+      if (m != null) {
+        o.write('√{${m[1]}}');
+        i += 1 + m[1]!.length;
+        continue;
+      }
+    }
+    o.write(s[i]);
+    i++;
+  }
+  return o.toString();
+}
+
 List<MatParca> matAyristir(String s) => _ayristir(s.replaceAllMapped(_maddeRe, (m) => '${m[1]}• '));
 
 int _kapanis(String s, int acik) {
@@ -97,7 +147,7 @@ String matKaynak(List<MatParca> p) {
 }
 
 /// Ekran okuyucu için okunuş: "x üzeri 2", "a alt n", "karekök 3". İşaret karakterleri (^ _ { }) okunmaz.
-String matOkunus(String s) => _okunus(matAyristir(s)).replaceAll(RegExp(r'\s+'), ' ').trim();
+String matOkunus(String s) => _okunus(matAyristir(matOn(s))).replaceAll(RegExp(r'\s+'), ' ').trim();
 
 String _okunus(List<MatParca> p) {
   final b = StringBuffer();
@@ -164,10 +214,11 @@ class MatMetin extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!matIsaretliMi(metin)) return Text(_gorunum(metin), style: stil, maxLines: maxLines, overflow: overflow, semanticsLabel: metin.contains('\u2212') ? matOkunus(metin) : null);
+    final m = matOn(metin); // düz yazılmış üst/alt simge ve kök görünüm için işaretlemeye çevrilir; kaynak metin değişmez
+    if (!matIsaretliMi(m)) return Text(_gorunum(metin), style: stil, maxLines: maxLines, overflow: overflow, semanticsLabel: metin.contains('\u2212') ? matOkunus(metin) : null);
     final temel = DefaultTextStyle.of(context).style.merge(stil);
     return Text.rich(
-      TextSpan(style: temel, children: _spanlar(context, matAyristir(_gorunum(metin)), temel)),
+      TextSpan(style: temel, children: _spanlar(context, matAyristir(_gorunum(m)), temel)),
       maxLines: maxLines,
       overflow: overflow,
       semanticsLabel: matOkunus(metin),

@@ -25,7 +25,7 @@ await sf.goto(`http://127.0.0.1:${PORT}/`); await sf.waitForTimeout(2500);
 
 const sonuc = await sf.evaluate(metinler => {
   const kal = [], fark = [];
-  const beklenen = s => String(s).replace(/\^\{([^}]*)\}/g, "$1").replace(/_\{([^}]*)\}/g, "$1").replace(/√\{([^}]*)\}/g, "√$1").replace(/\*\*([^*]+)\*\*/g, "$1").replace(/(^|\n)\* /g, "$1• ").replace(/\n/g, "");
+  const beklenen = s => matOn(String(s)).replace(/\^\{([^}]*)\}/g, "$1").replace(/_\{([^}]*)\}/g, "$1").replace(/√\{([^}]*)\}/g, "√$1").replace(/\*\*([^*]+)\*\*/g, "$1").replace(/(^|\n)\* /g, "$1• ").replace(/\n/g, "");
   for (const m of metinler) {
     const d = document.createElement("div"); d.innerHTML = fq(m.s);
     const g = d.textContent;

@@ -1,11 +1,16 @@
 // Tablet yerleşimi ve Odak kartı ÖLÇÜMLERİ (widget testi: GERÇEK CİHAZ/EMÜLATÖR değildir; ekran görüntüleri emülatör işinde ayrıca alınır).
 import 'package:ake_akademi/durum/uygulama.dart';
 import 'package:ake_akademi/ui/ortak.dart';
+import 'package:ake_akademi/ui/soru.dart';
+import 'package:ake_akademi/ui/tema.dart';
+import 'package:ake_akademi/veri/api.dart';
+import 'package:ake_akademi/veri/ilerleme.dart';
+import 'package:ake_akademi/veri/oturum_deposu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'ozellik_test.dart' show ac;
+import 'ozellik_test.dart' show ac, ekran;
 import 'gorsel/font_yukle.dart';
 import 'sahte_sunucu.dart';
 
@@ -164,5 +169,19 @@ void main() {
       expect(o.top, lessThan(820), reason: 'Odak ilk ekranda');
       await t.pumpWidget(const SizedBox());
     });
+  });
+
+  testWidgets('390×844 yazı ×2: uzun konu adı (Çözünürlük dengesi) üst çubukta kesilmeden, 2 satırda tam okunur', (t) async {
+    _yaziOlcegi(t, 2.0);
+    ekran(t, 390, yukseklik: 844);
+    final s = SahteSunucu();
+    final api = AkeApi(taban: 'https://test.ake', istemci: s.istemci, depo: BellekDeposu(SahteSunucu.anahtar));
+    final m = UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali'}));
+    await m.baslat();
+    await t.pumpWidget(MaterialApp(theme: akeTema(koyu: true), home: SoruEkrani(model: m, ders: 'akimya', konu: 'Çözünürlük dengesi')));
+    await t.pumpAndSettle();
+    expect(find.text('Çözünürlük dengesi'), findsWidgets);
+    _kesilmeYok(t, find.text('Çözünürlük dengesi'), 'üst çubuk konu adı');
+    await t.pumpWidget(const SizedBox());
   });
 }

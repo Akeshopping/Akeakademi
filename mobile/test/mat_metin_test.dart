@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:ake_akademi/ui/kok.dart';
 import 'package:ake_akademi/ui/mat_metin.dart';
 import 'package:flutter/material.dart';
@@ -44,6 +47,7 @@ Widget _sar(Widget c, {required double genislik, double olcek = 1.0, Brightness 
 
 void main() {
   eksiIsaretiTesti();
+  matOnTesti();
   group('ayrıştırma', () {
     test('üst simge, alt simge, kök, kalın', () {
       final p = matAyristir('x^{2} + a_{n} + √{3} + **önemli**');
@@ -233,5 +237,41 @@ void eksiIsaretiTesti() {
     await t.pumpWidget(const MaterialApp(home: Scaffold(body: MatMetin('3x − 5 ≤ x + 1'))));
     expect(find.textContaining('−'), findsNothing);
     expect(find.textContaining('3x – 5'), findsOneWidget);
+  });
+}
+
+// Düz yazılmış üst/alt simge ve kök (Production'daki yayımlı sorular böyle yazılmış): web'deki matOn ile AYNI kural, ortak test verisi.
+void matOnTesti() {
+  group('matOn: düz yazılmış simgeler (web ile ortak veri: tests/fixtures/mat-on.json)', () {
+    final vakalar = (jsonDecode(File('../tests/fixtures/mat-on.json').readAsStringSync()) as List).cast<Map<String, dynamic>>();
+    test('her vaka beklenen işaretlemeyi üretir (web testiyle aynı dosya)', () {
+      for (final v in vakalar) {
+        expect(matOn(v['giris'] as String), v['cikis'], reason: jsonEncode(v['giris']));
+      }
+    });
+    test('yinelenebilir ve kaynak metin değişmez (yalnız görünüm dönüştürülür)', () {
+      for (final v in vakalar) {
+        final g = v['giris'] as String;
+        expect(matOn(matOn(g)), matOn(g), reason: g);
+      }
+    });
+    test('ekran okuyucu: x^2 → "x üzeri 2", √(…) → karekök, t_çıkış → "t alt çıkış"', () {
+      expect(matOkunus('x^2'), 'x üzeri 2');
+      expect(matOkunus('t_çıkış = 4 s'), 't alt çıkış = 4 s');
+      expect(matOkunus('√(2*80/10) = 4'), 'karekök 2*80/10 = 4');
+    });
+  });
+
+  testWidgets('MatMetin: düz yazılmış x^2, 10^-5, t_çıkış gerçek simge olarak çizilir (harfi harfine ^ _ görünmez)', (t) async {
+    await t.pumpWidget(const MaterialApp(home: Scaffold(body: MatMetin('x^2 − 4 = 0, 1,6×10^-5 ve t_çıkış'))));
+    final span = t.widget<RichText>(find.byType(RichText).first).text;
+    var n = 0;
+    span.visitChildren((c) {
+      if (c is WidgetSpan) n++;
+      return true;
+    });
+    expect(n, 3, reason: 'üst simge 2, üst simge −5, alt simge çıkış');
+    expect(find.textContaining('^'), findsNothing);
+    expect(find.textContaining('_'), findsNothing);
   });
 }

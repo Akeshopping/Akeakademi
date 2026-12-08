@@ -170,7 +170,7 @@ class AkeSayfa extends StatelessWidget {
             color: t.ustCubuk,
             padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top),
             child: Container(
-              height: 58,
+              constraints: const BoxConstraints(minHeight: 58), // büyük yazıda uzun konu adı 2 satıra yayılır (tam hâli görünür); normalde 58 dp
               padding: EdgeInsets.only(left: geriGoster ? 4 : 16, right: 8),
               decoration: BoxDecoration(border: Border(bottom: BorderSide(color: Colors.white.withValues(alpha: 0.08)))),
               child: Row(children: [
@@ -183,7 +183,7 @@ class AkeSayfa extends StatelessWidget {
                       child: const SizedBox(width: 48, height: 48, child: Icon(Icons.arrow_back_rounded, color: AkeTok.porselen)),
                     ),
                   )),
-                Expanded(child: Text(baslik, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: AkeTok.porselen, fontSize: 17, fontWeight: FontWeight.w700))),
+                Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 6), child: Text(baslik, maxLines: MediaQuery.textScalerOf(context).scale(1.0) >= 1.5 ? 2 : 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: AkeTok.porselen, fontSize: 17, fontWeight: FontWeight.w700)))),
                 if (sag != null) sag!,
               ]),
             ),

@@ -6,6 +6,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'ozellik_test.dart' show ac;
+import 'gorsel/font_yukle.dart';
 import 'sahte_sunucu.dart';
 
 SahteSunucu _planli() {
@@ -39,6 +40,8 @@ void _kesilmeYok(WidgetTester t, Finder kapsam, String ad) {
 }
 
 void main() {
+  // Ölçümler GERÇEK yazı tipleriyle (Ahem kutu yazı tipi metni ~1.5–2× genişletip ölçümü şişirir; 8 Aralık'ta fark edildi).
+  setUpAll(() async => fontlariYukle());
   group('Tablet kabuğu', () {
     testWidgets('820×1180 DİKEY: dar yan gezinme (≈88 dp), alt çubuk yok, Ana tek sütun', (t) async {
       final m = await ac(t, SahteSunucu(), genislik: 820, yukseklik: 1180);

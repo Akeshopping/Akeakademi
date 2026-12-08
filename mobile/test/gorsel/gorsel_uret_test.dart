@@ -7,7 +7,6 @@ import 'package:ake_akademi/durum/uygulama.dart';
 import 'package:ake_akademi/ui/kok.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ake_akademi/ui/soru.dart';
@@ -15,6 +14,7 @@ import 'package:ake_akademi/ui/tema.dart';
 
 import '../ozellik_test.dart' show ekran, model;
 import '../sahte_sunucu.dart';
+import 'font_yukle.dart';
 import 'gercek_veri.dart';
 
 final String? _dizin = Platform.environment['GORSEL_DIZIN'];
@@ -46,29 +46,10 @@ Future<void> _yaz(WidgetTester t, GlobalKey k, String ad) async {
   });
 }
 
-/// Test motoru varsayılan olarak "Ahem" (kutu) yazı tipini kullanır; gerçek AkeSans/AkeSerif/AkeRakam ve Material simgeleri yüklenir.
-Future<void> _fontlariYukle() async {
-  for (final aile in ['AkeSans', 'AkeSerif', 'AkeRakam']) {
-    final y = FontLoader(aile);
-    for (final f in Directory('assets/fontlar').listSync().whereType<File>().where((f) => f.path.contains('/$aile-'))) {
-      y.addFont(Future.value(ByteData.sublistView(f.readAsBytesSync())));
-    }
-    await y.load();
-  }
-  final kok = Platform.environment['FLUTTER_ROOT'];
-  final ikon = kok == null ? null : File('$kok/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
-  if (ikon != null && ikon.existsSync()) {
-    final y = FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(ikon.readAsBytesSync())));
-    await y.load();
-  } else {
-    stdout.writeln('UYARI: MaterialIcons bulunamadı; simgeler kutu görünür');
-  }
-}
-
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    if (_dizin != null) await _fontlariYukle();
+    if (_dizin != null) await fontlariYukle();
   });
   final yapilandirmalar = <(String, double, double, double, bool)>[
     ('820', 820, 1180, 1.0, false),

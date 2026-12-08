@@ -173,7 +173,7 @@ class _UstCubuk extends StatelessWidget {
                     height: 32,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(color: AkeTok.acik.mercanAcik, shape: BoxShape.circle),
-                    child: Text(bas, style: const TextStyle(color: AkeTok.murekkepSabit, fontWeight: FontWeight.w700, fontSize: 14)),
+                    child: Text(bas, textScaler: TextScaler.noScaling, style: const TextStyle(color: AkeTok.murekkepSabit, fontWeight: FontWeight.w700, fontSize: 14)),
                   ),
                 ),
               ),
@@ -251,13 +251,12 @@ class _YanGezinme extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.ake;
     final w = genis ? 200.0 : 88.0;
-    return ClipRect(
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
-        child: Container(
+    // Saydamlık yalnız gezinmede ve yüksek karşıtlık / azaltılmış şeffaflık açık DEĞİLKEN kullanılır (Flutter'da ayrı "şeffaflığı azalt" API'si yok; highContrast bu amaçla izlenir).
+    final saydam = !MediaQuery.highContrastOf(context);
+    final kutu = Container(
           key: const ValueKey('yan-gezinme'),
           width: w + MediaQuery.paddingOf(context).left,
-          decoration: BoxDecoration(color: t.ustCubuk.withValues(alpha: 0.92), border: Border(right: BorderSide(color: Colors.white.withValues(alpha: 0.08)))),
+          decoration: BoxDecoration(color: t.ustCubuk.withValues(alpha: saydam ? 0.92 : 1.0), border: Border(right: BorderSide(color: Colors.white.withValues(alpha: 0.08)))),
           padding: EdgeInsets.fromLTRB(8 + MediaQuery.paddingOf(context).left, 12, 8, 12 + MediaQuery.paddingOf(context).bottom),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             for (var i = 0; i < _sekmeler.length; i++)
@@ -292,8 +291,7 @@ class _YanGezinme extends StatelessWidget {
                 ),
               ),
           ]),
-        ),
-      ),
-    );
+        );
+    return ClipRect(child: saydam ? BackdropFilter(filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14), child: kutu) : kutu);
   }
 }

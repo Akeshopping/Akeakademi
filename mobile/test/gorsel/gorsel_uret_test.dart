@@ -119,7 +119,7 @@ void main() {
         final k = GlobalKey();
         await t.pumpWidget(RepaintBoundary(key: k, child: MaterialApp(debugShowCheckedModeBanner: false, theme: akeTema(koyu: koyu), home: SoruEkrani(model: m, ders: 'mat', konu: 'Sayılar'))));
         await t.pumpAndSettle();
-        await t.tap(find.textContaining(uzun ? 'Üçüncü' : 'c').first);
+        await t.tap(uzun ? find.textContaining('Üçüncü').first : find.text('c'));
         await t.pump();
         await _yaz(t, k, '$etiket-soru-${uzun ? 'uzun' : 'kisa'}');
         await t.pumpWidget(const SizedBox());

@@ -34,7 +34,7 @@ Future<void> _soruAc(WidgetTester t, {required double w, required double h, requ
   await m.baslat();
   await t.pumpWidget(MaterialApp(theme: akeTema(koyu: false), home: SoruEkrani(model: m, ders: 'mat', konu: 'Sayılar')));
   await t.pumpAndSettle();
-  await t.tap(find.textContaining(uzun ? 'Üçüncü' : 'c').first);
+  await t.tap(uzun ? find.textContaining('Üçüncü').first : find.text('c'));
   await t.pump();
 }
 
@@ -63,7 +63,7 @@ void main() {
           final liste = find.byType(Scrollable).first;
           await t.drag(liste, const Offset(0, -4000));
           await t.pumpAndSettle();
-          final son = _r(t, find.textContaining(uzun ? 'Beşinci' : 'e').last);
+          final son = _r(t, uzun ? find.textContaining('Beşinci').last : find.text('e'));
           expect(son.bottom, lessThanOrEqualTo(b.top + 0.5), reason: 'son şık Cevapla tarafından örtülüyor (şık alt ${son.bottom}, düğme üst ${b.top})');
           // 4) metin kesilmemiş
           expect(t.takeException(), isNull);
@@ -91,7 +91,7 @@ void main() {
       await ac(t, SahteSunucu());
       final harf = find.descendant(of: find.byKey(const ValueKey('hesap-dugmesi')), matching: find.byType(Text));
       expect(harf, findsOneWidget);
-      expect(t.getSize(harf).height, lessThanOrEqualTo(32), reason: 'harf kutusu ${t.getSize(harf).height} dp > 32 dp daire');
+      expect(t.getSize(harf).height, lessThanOrEqualTo(24), reason: 'harf kutusu ${t.getSize(harf).height} dp; 32 dp dairenin yazılabilir karesi 24 dp');
       await t.pumpWidget(const SizedBox());
     });
 
@@ -104,7 +104,7 @@ void main() {
       final rakam = find.byKey(const ValueKey('adim-no-1'));
       expect(rakam, findsOneWidget);
       final kutu = t.getSize(find.ancestor(of: rakam, matching: find.byType(Container)).first);
-      expect(t.getSize(rakam).height, lessThanOrEqualTo(kutu.height + 0.5), reason: 'rakam ${t.getSize(rakam).height} dp, rozet ${kutu.height} dp');
+      expect(t.getSize(rakam).height, lessThanOrEqualTo(kutu.height * 0.75), reason: 'rakam ${t.getSize(rakam).height} dp, rozet ${kutu.height} dp (yazılabilir kare ≈ %72)');
       await t.pumpWidget(const SizedBox());
     });
 

@@ -389,12 +389,13 @@ class _SoruEkraniState extends State<SoruEkrani> {
     return Container(
       padding: EdgeInsets.fromLTRB(16, 12, 16, 12 + MediaQuery.paddingOf(context).bottom),
       decoration: BoxDecoration(color: t.kart, border: Border(top: BorderSide(color: t.cizgi))),
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
+      // Çubuk tam genişlikte kalır; düğme ve "Seçimin" notu soru/şık sütunuyla (≤ 720 dp) aynı hizada durur.
+      child: Center(heightFactor: 1, child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: kOkumaSutunu - 32), child: Column(mainAxisSize: MainAxisSize.min, children: [
         if (secimMetni != null) Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(secimMetni, style: TextStyle(color: t.murekkep2, fontSize: 13))),
         cevaplandi
             ? AkeDugme(_gonderiliyor ? 'Bekle…' : (son ? 'Bitir' : 'Sonraki soru'), basinca: _gonderiliyor ? null : _ileri, simge: son ? Icons.flag_rounded : Icons.arrow_forward_rounded)
             : AkeDugme(_gonderiliyor ? 'Gönderiliyor…' : 'Cevapla', basinca: (_secili == null || _gonderiliyor) ? null : _cevapla),
-      ]),
+      ]))),
     );
   }
 

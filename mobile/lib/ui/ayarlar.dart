@@ -253,9 +253,9 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
                 key: ValueKey(anahtar),
                 constraints: const BoxConstraints(minHeight: 44, minWidth: 56),
                 padding: const EdgeInsets.symmetric(horizontal: 12),
-                alignment: Alignment.center,
+                // Align(widthFactor: 1): Container(alignment) Wrap içinde tam genişliğe yayılıyordu; seçenekler artık içeriği kadar geniş.
                 decoration: BoxDecoration(color: secili ? t.girinti : t.kart, borderRadius: BorderRadius.circular(12), border: Border.all(color: secili ? t.murekkep : t.cizgi, width: secili ? 1.6 : 1)),
-                child: Text(ad, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: secili ? t.murekkep : t.murekkep2)),
+                child: Align(alignment: Alignment.center, widthFactor: 1, child: Text(ad, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: secili ? t.murekkep : t.murekkep2))),
               ),
             ),
           ),

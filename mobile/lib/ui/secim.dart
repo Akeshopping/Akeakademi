@@ -185,10 +185,12 @@ class _AdimBasligi extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
+    // Rozet yazıyla birlikte büyür (en çok 1,6×): rakam daireden taşıp kesilmez.
+    final olcek = MediaQuery.textScalerOf(context).scale(1.0).clamp(1.0, 1.6);
     return Row(children: [
       Container(
-        width: 26,
-        height: 26,
+        width: 26 * olcek,
+        height: 26 * olcek,
         alignment: Alignment.center,
         decoration: BoxDecoration(color: t.koyu ? t.murekkep : AkeTok.murekkepSabit, shape: BoxShape.circle),
         child: Text('$no', key: ValueKey('adim-no-$no'), style: TextStyle(color: t.koyu ? AkeTok.murekkepSabit : AkeTok.porselen, fontWeight: FontWeight.w700, fontSize: 13)),

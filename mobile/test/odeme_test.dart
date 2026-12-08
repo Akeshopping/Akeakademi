@@ -725,7 +725,7 @@ void main() {
     m.menuyeGit(MenuSayfasi.paket);
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('paket-kapali')), findsOneWidget);
-    expect(find.textContaining('Atılım: sınırsız soru ve deneme'), findsOneWidget);
+    expect(find.textContaining('Atılım: günlük soru ve aylık deneme sınırı yok'), findsOneWidget);
     expect(find.textContaining('₺'), findsNothing);
     expect(find.byWidgetPredicate((w) => w.key is ValueKey && '${(w.key as ValueKey).value}'.startsWith('paket-satin-')), findsNothing);
     expect(t.takeException(), isNull);

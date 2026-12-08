@@ -12597,11 +12597,11 @@ const tl = v => { const n = Number(String(v || "").replace(/[^\d]/g, "")); retur
 const okLink = u => /^https:\/\/\S+$/i.test(String(u || ""));
 function planlar() {
   return [
-    { k: "ucretsiz", n: "Ücretsiz", tag: "her zaman", feats: ["Günde 20 soru, ayda 1 deneme", "Canlı denemeler ve Türkiye sıralaması", "Arkadaş ligi ve odak odası", "Yanlış defteri ve tekrar kartları", "AI öğretmen paketlerde"] },
+    { k: "ucretsiz", n: "Ücretsiz", tag: "her zaman", feats: ["Günde 20 soru, ayda 1 deneme", "Canlı denemeler ve Türkiye sıralaması", "Arkadaş ligi ve odak odası", "Yanlış defteri ve tekrar kartları", "AI öğretmen: Atılım ve Premium paketlerinde"] },
     { k: "orta", n: "Atılım", tag: "yükseliş", ay: AYAR.fiyatOrta, yil: AYAR.yillikOrta, link: { ay: AYAR.linkOrtaAy, yil: AYAR.linkOrtaYil },
-      feats: ["Ücretsiz paketteki her şey", "Günlük soru ve aylık deneme sınırı yok", `AI öğretmen (ayda ${tl(AYAR.aiOrta) || "sınırlı sayıda"} mesaj)`, ...(tl(AYAR.cozumOrta) ? [`Soru çözümünde gelişmiş model (ayda ${tl(AYAR.cozumOrta)} soru)`] : []), "Konuna özel AI ile yeni sorular", "AI konu özetleri"] },
+      feats: ["Ücretsiz paketteki her şey", "Günlük 20 soru ve aylık 1 deneme sınırı kalkar", `AI öğretmen (ayda ${tl(AYAR.aiOrta) || "sınırlı sayıda"} mesaj)`, ...(tl(AYAR.cozumOrta) ? [`Soru çözümünde gelişmiş model (ayda ${tl(AYAR.cozumOrta)} soru)`] : []), "Konuna özel AI ile yeni sorular", "AI konu özetleri"] },
     { k: "premium", n: "Premium", tag: "en kapsamlı", ay: AYAR.fiyatPremium, yil: AYAR.yillikPremium, link: { ay: AYAR.linkPremiumAy, yil: AYAR.linkPremiumYil },
-      feats: ["Atılım paketindeki her şey", "Günlük soru ve aylık deneme sınırı yok", `AI öğretmen (ayda ${tl(AYAR.aiPremium) || "daha fazla"} mesaj)`, ...(tl(AYAR.cozumPremium) ? [`Soru çözümünde gelişmiş model (ayda ${tl(AYAR.cozumPremium)} soru)`] : []), "Deneme sonuçlarına AI yorumu", "AI ile kişisel haftalık çalışma planı"] }
+      feats: ["Atılım paketindeki her şey", "Günlük 20 soru ve aylık 1 deneme sınırı kalkar", `AI öğretmen (ayda ${tl(AYAR.aiPremium) || "daha fazla"} mesaj)`, ...(tl(AYAR.cozumPremium) ? [`Soru çözümünde gelişmiş model (ayda ${tl(AYAR.cozumPremium)} soru)`] : []), "Deneme sonuçlarına AI yorumu", "AI ile kişisel haftalık çalışma planı"] }
   ];
 }
 function uyelikOzet() {

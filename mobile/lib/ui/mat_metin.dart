@@ -158,12 +158,16 @@ class MatMetin extends StatelessWidget {
   final TextOverflow? overflow;
   const MatMetin(this.metin, {super.key, this.stil, this.maxLines, this.overflow});
 
+  /// AkeSans/AkeSerif'te gerçek eksi işareti (U+2212) glifi yok; yedek yazı tipi olmayan ortamda boş görünüp "3x − 5" → "3x  5" okunuyordu
+  /// (widget render'ında görüldü). Görünüm için kısa çizgi (U+2013, yazı tiplerinde var) kullanılır; ekran okuyucu etiketi özgün metinden gelir.
+  static String _gorunum(String m) => m.replaceAll('\u2212', '\u2013');
+
   @override
   Widget build(BuildContext context) {
-    if (!matIsaretliMi(metin)) return Text(metin, style: stil, maxLines: maxLines, overflow: overflow);
+    if (!matIsaretliMi(metin)) return Text(_gorunum(metin), style: stil, maxLines: maxLines, overflow: overflow, semanticsLabel: metin.contains('\u2212') ? matOkunus(metin) : null);
     final temel = DefaultTextStyle.of(context).style.merge(stil);
     return Text.rich(
-      TextSpan(style: temel, children: _spanlar(context, matAyristir(metin), temel)),
+      TextSpan(style: temel, children: _spanlar(context, matAyristir(_gorunum(metin)), temel)),
       maxLines: maxLines,
       overflow: overflow,
       semanticsLabel: matOkunus(metin),

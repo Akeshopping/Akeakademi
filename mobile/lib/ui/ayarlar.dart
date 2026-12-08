@@ -255,7 +255,10 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 // Align(widthFactor: 1): Container(alignment) Wrap içinde tam genişliğe yayılıyordu; seçenekler artık içeriği kadar geniş.
                 decoration: BoxDecoration(color: secili ? t.girinti : t.kart, borderRadius: BorderRadius.circular(12), border: Border.all(color: secili ? t.murekkep : t.cizgi, width: secili ? 1.6 : 1)),
-                child: Align(alignment: Alignment.center, widthFactor: 1, child: Text(ad, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: secili ? t.murekkep : t.murekkep2))),
+                child: Align(alignment: Alignment.center, widthFactor: 1, child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  if (secili) ...[Icon(Icons.check_rounded, size: 16, color: t.murekkep), const SizedBox(width: 4)], // seçili durum yalnız renkle değil, işaretle de görünür
+                  Flexible(child: Text(ad, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: secili ? t.murekkep : t.murekkep2))),
+                ])),
               ),
             ),
           ),
@@ -289,7 +292,7 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         const Text('Erişim kodu', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
         const SizedBox(height: 6),
-        Text('Paket erişim kodun varsa hesabına bağla; AI öğretmen ve sınırsız soru açılır.', style: TextStyle(color: t.murekkep2, height: 1.4)),
+        Text('Paket erişim kodun varsa hesabına bağla; AI öğretmen açılır, günlük soru sınırı kalkar.', style: TextStyle(color: t.murekkep2, height: 1.4)),
         const SizedBox(height: 12),
         TextField(key: const ValueKey('ayar-kod'), controller: _kod, textCapitalization: TextCapitalization.characters, autocorrect: false, enableSuggestions: false, decoration: const InputDecoration(labelText: 'Kod', border: OutlineInputBorder())),
         if (_kodHatasi != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(_kodHatasi!, style: TextStyle(color: t.yanlis))),
@@ -391,6 +394,7 @@ class _TemaSecici extends StatelessWidget {
                   Icon(ic, size: 18, color: secili ? t.mercan : t.murekkep2),
                   const SizedBox(width: 6),
                   Flexible(child: Text(ad, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: secili ? t.mercan : t.murekkep))),
+                  if (secili) ...[const SizedBox(width: 4), Icon(Icons.check_rounded, size: 16, color: t.mercan)],
                 ]),
               ),
             ),

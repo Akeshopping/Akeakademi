@@ -179,6 +179,13 @@ class _SoruEkraniState extends State<SoruEkrani> {
     }
   }
 
+  /// Cevap gönderilemediyse öğrenciye cevabın KAYDEDİLMEDİĞİ açıkça söylenir (mobilde çevrimdışı cevap kuyruğu yok; belirsiz durumda "olmadı" denmez).
+  String _cevapHatasiMetni(Object e) {
+    final m = hataMetni(e);
+    if (e is ApiHata && e.tur == HataTuru.ag && !e.belirsiz) return '$m Cevabın henüz kaydedilmedi; bağlantı gelince aynı şıkkı tekrar gönder.';
+    return m;
+  }
+
   Future<void> _ileri() async {
     final o = _oturum!;
     if (_sira + 1 < o.sorular.length) {
@@ -249,7 +256,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
         simge: Icons.timer_outlined,
         baslik: 'Bu test günlük hakkından düşer',
         aciklama: 'Bu test $n soru hakkı ayırır${widget.adet > n ? ' (istediğin ${widget.adet} soruydu, kalan hakkına göre kısaltılır)' : ''}. Bugün kalan hakkın: $kalan. '
-            'Hak, test açılırken düşer; çözmeden bıraktığın sorular geri verilmez.',
+            'Hak, test açılırken düşer; çözmeden bıraktığın sorular geri verilmez. Yarıda bırakırsan Ana sayfadaki "Kaldığın yerden devam et" ile yeni hak düşmeden sürdürebilirsin.',
         dugme: 'Başla · $n soru hakkı',
         basinca: () => unawaited(_baslat()),
         ikinciDugme: 'Vazgeç',
@@ -278,7 +285,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
           return DurumKutusu(
             simge: Icons.lock_clock,
             baslik: 'Ücretsiz hakkın bitti',
-            aciklama: 'Bugünkü ücretsiz soru hakkını kullandın. Paketle sınırsız soru çözebilir veya gün değişince ücretsiz hakkınla devam edebilirsin.',
+            aciklama: 'Bugünkü ücretsiz soru hakkını kullandın. Paketle günlük soru sınırı olmadan çözebilir veya gün değişince ücretsiz hakkınla devam edebilirsin.',
             dugme: 'Paketleri gör',
             basinca: () {
               Navigator.of(context).pop();
@@ -374,7 +381,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
         ],
         if (_cevapHatasi != null) ...[
           const SizedBox(height: 12),
-          Semantics(liveRegion: true, child: Text(hataMetni(_cevapHatasi!), style: TextStyle(color: t.yanlis, fontWeight: FontWeight.w600))),
+          Semantics(liveRegion: true, child: Text(_cevapHatasiMetni(_cevapHatasi!), style: TextStyle(color: t.yanlis, fontWeight: FontWeight.w600))),
         ],
       ]),
     );
@@ -468,7 +475,7 @@ class _SecenekSatiri extends StatelessWidget {
         child: AkeDokun(
           basinca: aktif ? basinca : null,
           child: AnimatedOpacity(
-            opacity: soluk ? 0.62 : 1,
+            opacity: soluk ? 0.78 : 1, // 0.62 iken koyu temada harf kontrastı 4,8:1 (silik); 0.78 ile 6,8:1
             duration: const Duration(milliseconds: 200),
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 180),

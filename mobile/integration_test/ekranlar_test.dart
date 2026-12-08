@@ -197,7 +197,7 @@ void main() {
       await ek('32-soru-yanlis-aciklama-$tema');
       await dokun('Sonraki soru');
       await ek('33-soru-2-$tema');
-      await dokun('|x − y| = 2'); // doğru şık
+      await dokun('|x – y| = 2'); // doğru şık (ekranda eksi işareti kısa çizgi olarak çizilir: MatMetin)
       await dokun('Cevapla');
       await ek('34-soru-dogru-$tema');
       await dokun('Bitir');
@@ -393,10 +393,10 @@ void main() {
       await t.pumpAndSettle();
       expect(s.sonOturumGovdesi, contains('"konu":"Sayılar"'), reason: 'rota görevi doğru konuyla soru oturumu açmalı');
       await ek('83-premium-soru-$tema');
-      await dokun('|x − y| = 2');
+      await dokun('|x – y| = 2');
       await dokun('Cevapla');
       await dokun('Sonraki soru');
-      await dokun('a − b = 1');
+      await dokun('a – b = 1');
       await dokun('Cevapla');
       await dokun('Bitir');
       await ek('84-premium-sonuc-rotaya-don-$tema');

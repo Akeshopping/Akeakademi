@@ -43,6 +43,7 @@ Widget _sar(Widget c, {required double genislik, double olcek = 1.0, Brightness 
 }
 
 void main() {
+  eksiIsaretiTesti();
   group('ayrıştırma', () {
     test('üst simge, alt simge, kök, kalın', () {
       final p = matAyristir('x^{2} + a_{n} + √{3} + **önemli**');
@@ -223,5 +224,14 @@ void main() {
       expect(sonra.contains(g.cozum), isTrue, reason: 'çözüm metni MatMetin ile çizilmeli');
       expect(t.takeException(), isNull);
     });
+  });
+}
+
+// Widget render'ında görüldü: AkeSans'ta U+2212 yok → eksi işareti boş çiziliyordu. Görünümde artık kısa çizgi kullanılır.
+void eksiIsaretiTesti() {
+  testWidgets('MatMetin: gerçek eksi (U+2212) görünümde kısa çizgiye çevrilir, metin kaybolmaz', (t) async {
+    await t.pumpWidget(const MaterialApp(home: Scaffold(body: MatMetin('3x − 5 ≤ x + 1'))));
+    expect(find.textContaining('−'), findsNothing);
+    expect(find.textContaining('3x – 5'), findsOneWidget);
   });
 }

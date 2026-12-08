@@ -155,7 +155,7 @@ class _OdakKartiState extends State<OdakKarti> with WidgetsBindingObserver {
                   borderRadius: BorderRadius.circular(999),
                   border: Border.all(color: s.mod == k ? t.murekkep : t.cizgi),
                 ),
-                child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [Text(ad, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: s.mod == k ? t.kart : (calisiyor ? t.murekkep3 : t.murekkep2)))]),
+                child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [Flexible(child: Text(ad, textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: s.mod == k ? t.kart : (calisiyor ? t.murekkep3 : t.murekkep2))))]),
               ),
             ),
           ),

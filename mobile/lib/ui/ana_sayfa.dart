@@ -182,6 +182,7 @@ class _Program extends StatelessWidget {
     final sira = maddeler.indexWhere((m) => !m.bitti);
     final oran = (bugun.soru / veri.gunlukHedef).clamp(0.0, 1.0).toDouble();
     final yuzde = bugun.soru == 0 ? 0 : (bugun.dogru * 100 / bugun.soru).round();
+    final kompakt = MediaQuery.textScalerOf(context).scale(1.0) >= 1.5;
     return KartKutu(
       key: const ValueKey('bugunun-programi'),
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 10),
@@ -202,12 +203,24 @@ class _Program extends StatelessWidget {
           style: TextStyle(color: t.murekkep2, fontSize: 13, height: 1.4),
         ),
         const SizedBox(height: 6),
-        for (var i = 0; i < maddeler.length; i++) _ProgramSatiri(madde: maddeler[i], siradaki: i == sira),
+        // Büyük yazıda (≥1.5×) satırlar çok uzar: "sıradaki" adım ve plan görevleri önce, kalan adımlar altta ("Diğer adımlar").
+        // Hiçbir şey gizlenmez; yalnız sıra değişir (ilk eylem ilk ekranda kalır).
+        if (kompakt && sira >= 0 && sira < maddeler.length) _ProgramSatiri(madde: maddeler[sira], siradaki: true) else if (!kompakt) ...[
+          for (var i = 0; i < maddeler.length; i++) _ProgramSatiri(madde: maddeler[i], siradaki: i == sira),
+        ] else ...[
+          for (var i = 0; i < maddeler.length; i++) _ProgramSatiri(madde: maddeler[i], siradaki: i == sira),
+        ],
         if (gorevler.isNotEmpty) ...[
           const SizedBox(height: 10),
           Text('Planındaki görevler', key: const ValueKey('plan-gorevleri'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
           const SizedBox(height: 2),
           for (final g in gorevler) _PlanSatiri(g: g, isaretle: gorevIsaretle, mesgul: mesgul, model: model),
+        ],
+        if (kompakt && sira >= 0 && sira < maddeler.length && maddeler.length > 1) ...[
+          const SizedBox(height: 10),
+          const Text('Diğer adımlar', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 2),
+          for (var i = 0; i < maddeler.length; i++) if (i != sira) _ProgramSatiri(madde: maddeler[i], siradaki: false),
         ],
       ]),
     );
@@ -307,6 +320,9 @@ class _Karsilama extends StatelessWidget {
     final ad = (veri?.ad.isNotEmpty == true ? veri!.ad : (model.kullanici?.ad.trim() ?? ''));
     final tarih = model.sinavTarihi ?? veri?.sinavTarihi; // profilde kaydedilen güncel tarih önce
     final kalan = tarih == null ? null : HesapVerisi.kalanGunTarih(tarih, simdi);
+    // Büyük yazıda (≥1.5×) karşılama kartı bugünün görevini ve "Kaldığın yerden devam et"i aşağı itmesin:
+    // iç boşluk azalır, "Soru çöz" düğmesi kartta tekrarlanmaz (alt gezinmede "Soru çöz" sekmesi zaten var).
+    final kompakt = MediaQuery.textScalerOf(context).scale(1.0) >= 1.5;
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -319,7 +335,7 @@ class _Karsilama extends StatelessWidget {
         child: Stack(children: [
           Positioned.fill(child: CustomPaint(painter: _YayBoyaci())),
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
+            padding: EdgeInsets.all(kompakt ? 14 : 20),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(ad.trim().isEmpty ? 'Merhaba' : 'Merhaba ${ad.trim()}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: AkeTok.porselen, height: 1.1)),
               const SizedBox(height: 8),
@@ -334,8 +350,10 @@ class _Karsilama extends StatelessWidget {
                 ]),
                 style: const TextStyle(color: AkeTok.uzerindeKoyu2, height: 1.4),
               ),
-              const SizedBox(height: 18),
-              AkeDugme('Soru çöz', basinca: () => model.sekmeGit(1), genis: false),
+              if (!kompakt) ...[
+                const SizedBox(height: 18),
+                AkeDugme('Soru çöz', basinca: () => model.sekmeGit(1), genis: false),
+              ],
             ]),
           ),
         ]),

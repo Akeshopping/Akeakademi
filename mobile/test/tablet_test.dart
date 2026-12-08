@@ -6,6 +6,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'ozellik_test.dart' show ac;
+import 'gorsel/font_yukle.dart';
 import 'sahte_sunucu.dart';
 
 SahteSunucu _planli() {
@@ -39,6 +40,8 @@ void _kesilmeYok(WidgetTester t, Finder kapsam, String ad) {
 }
 
 void main() {
+  // Ölçümler GERÇEK yazı tipleriyle (Ahem kutu yazı tipi metni ~1.5–2× genişletip ölçümü şişirir; 8 Aralık'ta fark edildi).
+  setUpAll(() async => fontlariYukle());
   group('Tablet kabuğu', () {
     testWidgets('820×1180 DİKEY: dar yan gezinme (≈88 dp), alt çubuk yok, Ana tek sütun', (t) async {
       final m = await ac(t, SahteSunucu(), genislik: 820, yukseklik: 1180);
@@ -91,6 +94,27 @@ void main() {
     });
   });
 
+  group('Ana: bugünün görevi ilk ekranda (telefon, büyük yazı)', () {
+    for (final o in [1.0, 1.5, 2.0]) {
+      testWidgets('Ana 390×844 yazı ×$o: bugünün görevi ilk ekranda, Soru çöz alt gezinmede erişilebilir', (t) async {
+        _yaziOlcegi(t, o);
+        await ac(t, _planli(), genislik: 390, yukseklik: 844);
+        await t.pumpAndSettle();
+        // İlk eylem = "SIRADAKİ" program adımı (kendi düğmesiyle); plan görevi kaydırmayla erişilir ve ayrıca ölçülür.
+        final siradaki = find.text('SIRADAKİ');
+        expect(siradaki, findsOneWidget, reason: 'sıradaki adım Ana ekranda olmalı');
+        final sr = t.getRect(siradaki);
+        expect(sr.bottom, lessThanOrEqualTo(844 - 66.0), reason: 'sıradaki adım ilk ekranda olmalı (alt=${sr.bottom}, sınır ${844 - 66.0})');
+        final gorev = find.text('Hareket konu tekrarı');
+        await t.scrollUntilVisible(gorev, 200, scrollable: find.byType(Scrollable).first);
+        expect(gorev, findsOneWidget, reason: 'bugünün plan görevi kaydırmayla erişilebilir');
+        expect(find.byKey(const ValueKey('sekme-1')), findsOneWidget, reason: 'Soru çöz sekmesi her ölçekte görünür');
+        expect(t.takeException(), isNull);
+        await t.pumpWidget(const SizedBox());
+      });
+    }
+  });
+
   group('Plan / Odak ölçümü (telefon + tablet + büyük yazı)', () {
     for (final (w, h, o) in [(390.0, 844.0, 1.0), (320.0, 640.0, 1.0), (390.0, 844.0, 1.5), (390.0, 844.0, 2.0), (1180.0, 820.0, 1.0), (820.0, 1180.0, 1.5)]) {
       testWidgets('Planım ${w.toInt()}×${h.toInt()} yazı ×$o: ilk görev ilk ekranda, dokunma alanları ≥44, metin kesilmez', (t) async {
@@ -105,7 +129,8 @@ void main() {
         final gr = t.getRect(gorev);
         expect(gr.top, greaterThanOrEqualTo(0));
         // Telefonda 2× yazıda başlık+düğme ekranın büyük kısmını alır (ölçüldü: 967 > 778 dp): bu durumda en fazla yarım ekran kaydırmayla ulaşılmalı (bilinen sınır, raporda ayrıca yazılı).
-        final sinir = (w < 600 && o >= 2.0) ? altSinir + h * 0.5 : altSinir;
+        final sinir = altSinir; // #65: görev ekle başlığa, açıklama alta → 2× telefonda da tam ilk ekran şartı
+        expect(find.byKey(const ValueKey('plan-ekle')), findsOneWidget, reason: 'Görev ekle eylemi her ölçekte erişilebilir olmalı');
         expect(gr.bottom, lessThanOrEqualTo(sinir), reason: 'ilk görev ilk ekranda görünmeli (sınır $sinir, görev ${gr.bottom})');
         // 2) Odak kartındaki eylemler ≥ 44×44 (kaydırarak ulaşılır; boyut ölçülür)
         for (final k in ['odak-basla', 'odak-sifirla']) {

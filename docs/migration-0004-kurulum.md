@@ -24,3 +24,11 @@ Aynı sırayı önce `akeakademi-preview-test` (`2b62c1d6-…`) üzerinde, `DB` 
 - **Sütun kaldırmak istenirse:** `ALTER TABLE soru_oturum DROP COLUMN sure_dk;` (D1/SQLite ≥3.35). Önce adım 1'deki yedek alınmış olmalı.
 - **Tablo hiç istenmezse (kodun tamamı geri):** önce yedek, sonra `DROP TABLE soru_oturum_soru; DROP TABLE soru_oturum; DROP TABLE ilerleme_olay;` — yalnız öğrenci kaydı olmadığı doğrulanınca ve açık onayla.
 - Ters sıra (migration önce) denenirse hata verir, veriye dokunmaz; adım 2–3'ten devam edilir.
+
+## 8 Aralık 2026 · Salt okunur durum kontrolü (yalnız SELECT, yazma yok)
+| Ortam | `soru_oturum` | `sure_dk` kolonu | Sonuç |
+|---|---|---|---|
+| Preview `akeakademi-preview-test` | **var** (21 satır; kolonlar: id, kid, mod, durum, olusturma, sona_erme, bitis, adet, kota_tur, kota_verilen, istek, filtre) | **yok** | 0004 henüz uygulanmamış; sunucu kodu eski şemayla çalışır (`tests/soru-sure.test.mjs` 6/6: sunucu-önce güvenli). Preview'da 0004 uygulanabilir (tablo var). |
+| Production `akeakademi-db` | **yok** (yalnız `oturum`; `d1_migrations` tablosu da yok) | — | **0004 Production'da ÇALIŞTIRILMAMALI**: `ALTER TABLE` "no such table" verir. Doğru sıra: sunucu dağıtımı → ilk soru oturumu tabloyu `CREATE TABLE IF NOT EXISTS` ile oluşturur → tablo doğrulanır → 0004. Şu an Production'a hiçbir şey uygulanmadı. |
+
+Kanıt sınıfı: gerçek D1'den salt okunur sorgu + yerel Node testi. Preview'da sunucu→tablo→0004→uygulama sırasının uçtan uca çalıştırılması **yapılmadı** (0004 Preview'a uygulanmadı; bunun için sentetik hesap + `akeakademi-preview-test` bağlama doğrulaması gerekir).

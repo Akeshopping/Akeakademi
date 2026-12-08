@@ -105,7 +105,8 @@ void main() {
         final gr = t.getRect(gorev);
         expect(gr.top, greaterThanOrEqualTo(0));
         // Telefonda 2× yazıda başlık+düğme ekranın büyük kısmını alır (ölçüldü: 967 > 778 dp): bu durumda en fazla yarım ekran kaydırmayla ulaşılmalı (bilinen sınır, raporda ayrıca yazılı).
-        final sinir = (w < 600 && o >= 2.0) ? altSinir + h * 0.5 : altSinir;
+        final sinir = altSinir; // #65: görev ekle başlığa, açıklama alta → 2× telefonda da tam ilk ekran şartı
+        expect(find.bySemanticsLabel('Görev ekle'), findsWidgets, reason: 'Görev ekle eylemi her ölçekte erişilebilir olmalı');
         expect(gr.bottom, lessThanOrEqualTo(sinir), reason: 'ilk görev ilk ekranda görünmeli (sınır $sinir, görev ${gr.bottom})');
         // 2) Odak kartındaki eylemler ≥ 44×44 (kaydırarak ulaşılır; boyut ölçülür)
         for (final k in ['odak-basla', 'odak-sifirla']) {

@@ -197,6 +197,11 @@ class _PlanSekmesiState extends State<PlanSekmesi> {
     if (_hata != null || _liste == null) return DurumKutusu(simge: Icons.cloud_off, baslik: 'Plan getirilemedi', aciklama: hataMetni(_hata ?? 'x'), dugme: 'Tekrar dene', basinca: _oku);
     final liste = _liste!;
     final bugun = DateTime.now().weekday - 1;
+    // Büyük yazıda (≥1.5×) üst blok görevleri ekran dışına itmesin: açıklama cümlesi görevlerin altına iner,
+    // "Görev ekle" başlık satırında 48 dp'lik simge düğmesine dönüşür (yazı küçültülmez, işlev kaybolmaz).
+    final kompakt = MediaQuery.textScalerOf(context).scale(1.0) >= 1.5;
+    // Bugünkü günden başla: ilk görünen grup "bugün", sonra yaklaşan günler, geçmiş günler en sona.
+    final gunSirasi = [for (var i = 0; i < 7; i++) (bugun + i) % 7];
     final bitenSayi = liste.where((g) => g.bitti).length;
     return RefreshIndicator(
       color: t.mercan,
@@ -208,22 +213,43 @@ class _PlanSekmesiState extends State<PlanSekmesi> {
           Row(children: [
             const Expanded(child: Text('Planım', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15))),
             if (liste.isNotEmpty) Hap('$bitenSayi / ${liste.length}'),
+            if (kompakt) ...[
+              const SizedBox(width: 8),
+              Semantics(
+                button: true,
+                label: 'Görev ekle',
+                child: ExcludeSemantics(
+                  child: Material(
+                    color: t.mercan,
+                    shape: const CircleBorder(),
+                    child: InkWell(
+                      key: const ValueKey('plan-ekle'),
+                      customBorder: const CircleBorder(),
+                      onTap: _kaydediliyor ? null : _ekle,
+                      child: SizedBox(width: 48, height: 48, child: Icon(Icons.add_rounded, color: t.mercanUstu)),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ]),
-          const SizedBox(height: 4),
-          Text('Haftalık görevlerin sitedeki planla aynıdır; burada ekleyip işaretleyebilirsin.', style: TextStyle(color: t.murekkep2, height: 1.4)),
-          const SizedBox(height: 14),
-          AkeDugme('Görev ekle', key: const ValueKey('plan-ekle'), simge: Icons.add_rounded, basinca: _kaydediliyor ? null : _ekle),
+          if (!kompakt) ...[
+            const SizedBox(height: 4),
+            Text('Haftalık görevlerin sitedeki planla aynıdır; burada ekleyip işaretleyebilirsin.', style: TextStyle(color: t.murekkep2, height: 1.4)),
+            const SizedBox(height: 14),
+            AkeDugme('Görev ekle', key: const ValueKey('plan-ekle'), simge: Icons.add_rounded, basinca: _kaydediliyor ? null : _ekle),
+          ],
           if (_islemHatasi != null) ...[
             const SizedBox(height: 10),
             KartKutu(renk: t.uyariZemin, kenar: t.uyari, child: Text(_islemHatasi!, style: TextStyle(color: t.uyari))),
           ],
-          const SizedBox(height: 14),
+          SizedBox(height: kompakt ? 10 : 14),
         ],
         sol: [
           if (liste.isEmpty)
             const KartKutu(child: Text('Henüz görevin yok. “Görev ekle” ile ilk görevini yaz.', style: TextStyle(height: 1.4)))
           else
-            for (var g = 0; g < 7; g++)
+            for (final g in gunSirasi)
               if (liste.any((p) => p.gun == g)) ...[
                 _Gun(
                   gun: g,
@@ -249,6 +275,10 @@ class _PlanSekmesiState extends State<PlanSekmesi> {
             ]),
           ],
           const SizedBox(height: 8),
+          if (kompakt) ...[
+            Text('Haftalık görevlerin sitedeki planla aynıdır; burada ekleyip işaretleyebilirsin.', style: TextStyle(color: t.murekkep2, height: 1.4)),
+            const SizedBox(height: 8),
+          ],
           Text('AI ile plan hazırlama mobilde henüz yok.', style: TextStyle(color: t.murekkep3, fontSize: 12.5)),
         ],
       ),

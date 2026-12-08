@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../durum/uygulama.dart';
 import '../veri/api.dart';
+import '../veri/hak_hesabi.dart';
 import '../veri/ilerleme.dart';
 import '../veri/katalog.dart';
 import '../veri/modeller.dart';
@@ -287,6 +288,7 @@ class KonuEkrani extends StatefulWidget {
 class _KonuEkraniState extends State<KonuEkrani> {
   Map<String, KonuIlerlemesi> _ilerleme = const {};
   int? _zorluk; // null = karışık
+  int _adet = 10; // test uzunluğu: 3 · 5 · 10 (varsayılan 10; stoktan fazlası ayrılmaz, aşağıda sınırlanır)
 
   @override
   void initState() {
@@ -298,9 +300,15 @@ class _KonuEkraniState extends State<KonuEkrani> {
     });
   }
 
+  /// Seçime (konu + zorluk) uyan çözülebilir soru sayısı; bilinmiyorsa null.
+  int? _stok(String? konu) => widget.ozet.stok(widget.ders, konu: konu, zorluk: _zorluk);
+
   void _baslat(String? konu) {
+    final stok = _stok(konu);
+    if (stok == 0) return; // seçimde soru yok: oturum açılmaz, hak ayrılmaz
+    // İstenen adet olduğu gibi gider; ayrılacak hak = min(istenen, kalan hak, stok) (sunucuyla aynı kural, bkz. hak_hesabi.dart).
     Navigator.of(context).push(MaterialPageRoute<void>(
-      builder: (_) => SoruEkrani(model: widget.model, ders: widget.ders, konu: konu, zorluk: _zorluk),
+      builder: (_) => SoruEkrani(model: widget.model, ders: widget.ders, konu: konu, zorluk: _zorluk, adet: _adet, stok: stok),
     ));
   }
 
@@ -318,15 +326,17 @@ class _KonuEkraniState extends State<KonuEkrani> {
               padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),
               children: [
                 _ZorlukSecici(secili: _zorluk, degisti: (z) => setState(() => _zorluk = z)),
+                const SizedBox(height: 10),
+                _AdetSecici(secili: _adet, stok: _stok(null), degisti: (a) => setState(() => _adet = a)),
                 const SizedBox(height: 12),
-                AkeDugme(_zorluk == null ? 'Karışık 10 soru' : '10 ${_zorlukAdi(_zorluk!).toLowerCase()} soru', basinca: () => _baslat(null), simge: Icons.shuffle_rounded),
+                _karisikDugme(),
                 const SizedBox(height: 16),
                 for (final k in adlar) ...[
                   Semantics(
-                    label: '$k, ${konular[k]} soru',
+                    label: '$k, bu konuda ${konular[k]} soru var${_kisaMetni(k) == null ? '' : ', ${_kisaMetni(k)}'}',
                     child: ExcludeSemantics(
                       child: AkeDokun(
-                        basinca: () => _baslat(k),
+                        basinca: _stok(k) == 0 ? null : () => _baslat(k),
                         child: SolSeritKutu(
                           serit: r.metin,
                           minYukseklik: 64,
@@ -337,6 +347,10 @@ class _KonuEkraniState extends State<KonuEkrani> {
                                 Text(k, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, height: 1.25)),
                                 const SizedBox(height: 3),
                                 Text(_altMetin(k, konular[k] ?? 0), style: TextStyle(color: t.murekkep2, fontSize: 13)),
+                                if (_kisaMetni(k) != null) ...[
+                                  const SizedBox(height: 2),
+                                  Text(_kisaMetni(k)!, key: ValueKey('konu-kisa-$k'), style: TextStyle(color: t.murekkep3, fontSize: 12.5)),
+                                ],
                               ]),
                             ),
                             Icon(Icons.chevron_right_rounded, color: t.murekkep3),
@@ -352,15 +366,90 @@ class _KonuEkraniState extends State<KonuEkrani> {
     );
   }
 
+  /// Üstteki "Karışık" düğmesi: gerçekten başlayacak soru sayısını gösterir (seçilen adet ders stokuna sığdırılır).
+  Widget _karisikDugme() {
+    final stok = _stok(null);
+    final n = stoklaSinirla(_adet, stok);
+    if (n == 0) {
+      return KartKutu(child: Text('Bu zorlukta soru yok. Başka bir zorluk seç.', key: const ValueKey('karisik-yok'), style: TextStyle(color: context.ake.murekkep2, height: 1.4)));
+    }
+    return AkeDugme(
+      _zorluk == null ? 'Karışık $n soru' : '$n ${_zorlukAdi(_zorluk!).toLowerCase()} soru',
+      key: const ValueKey('karisik-baslat'),
+      basinca: () => _baslat(null),
+      simge: Icons.shuffle_rounded,
+    );
+  }
+
+  /// Konu satırı: seçilen test uzunluğu o konunun (ve zorluğun) stokundan büyükse gerçekten başlayacak sayıyı söyler; stok yoksa nedenini.
+  String? _kisaMetni(String konu) {
+    final stok = _stok(konu);
+    if (stok == null) return null;
+    if (stok == 0) return _zorluk == null ? 'Soru yok' : 'Bu zorlukta soru yok';
+    if (_adet <= stok) return null;
+    return '$stok soruluk test başlar (seçtiğin $_adet yerine; bu seçimde $stok soru var)';
+  }
+
+  /// Konudaki toplam soru sayısı (test uzunluğu değil); ilerleme varsa yanına eklenir.
   String _altMetin(String konu, int n) {
     final p = _ilerleme['${widget.ders}|$konu'];
-    if (p == null || p.cozulen == 0) return '$n soru';
+    if (p == null || p.cozulen == 0) return 'Bu konuda $n soru var';
     final yuzde = (p.dogru * 100 / p.cozulen).round();
-    return '$n soru · ${p.cozulen} çözüldü · %$yuzde doğru';
+    return 'Bu konuda $n soru var · ${p.cozulen} çözüldü · %$yuzde doğru';
   }
 }
 
 String _zorlukAdi(int z) => z == 1 ? 'Kolay' : (z == 2 ? 'Orta' : 'Zor');
+
+/// Test uzunluğu: 3 · 5 · 10 soru. [stok] biliniyorsa onu aşan seçenekler kapalıdır (stoktan fazla seçtirmez).
+class _AdetSecici extends StatelessWidget {
+  final int secili;
+  final int? stok;
+  final ValueChanged<int> degisti;
+  const _AdetSecici({required this.secili, required this.stok, required this.degisti});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.ake;
+    return Semantics(
+      container: true,
+      label: 'Test uzunluğu seçimi',
+      child: Row(children: [
+        for (var i = 0; i < testUzunluklari.length; i++) ...[
+          if (i > 0) const SizedBox(width: 8),
+          Expanded(child: _secenek(t, testUzunluklari[i])),
+        ],
+      ]),
+    );
+  }
+
+  Widget _secenek(AkeTok t, int a) {
+    final acik = stok == null || a <= stok!;
+    final isaretli = secili == a;
+    return Semantics(
+      button: true,
+      selected: isaretli,
+      enabled: acik,
+      label: '$a soruluk test${acik ? '' : ', bu seçimde yeterli soru yok'}',
+      child: ExcludeSemantics(
+        child: AkeDokun(
+          basinca: acik ? () => degisti(a) : null,
+          child: Container(
+            key: ValueKey('adet-$a'),
+            height: 48,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: isaretli && acik ? t.girinti : t.kart,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: isaretli && acik ? t.murekkep : t.cizgi, width: isaretli && acik ? 1.6 : 1),
+            ),
+            child: Text('$a soru', maxLines: 1, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: !acik ? t.murekkep3 : (isaretli ? t.murekkep : t.murekkep2))),
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 /// Sitedeki "Zorluk" seçimi: Karışık · Kolay · Orta · Zor (sunucu `zorluk` filtresi 1/2/3; yoksa karışık).
 class _ZorlukSecici extends StatelessWidget {

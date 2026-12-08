@@ -4,13 +4,14 @@ name: Mobil · AKE Preview Test (yan yana kurulabilen debug APK)
 # yalnız test amaçlı bir debug APK üretmek. Kimlik farkı yalnız bu iş akışında uygulanır:
 #   - applicationId: com.akeakademi.ake_akademi.previewtest (yalnız debug derlemesi)
 #   - başlatıcı adı: "AKE Preview Test" (yalnız debug manifest katmanı)
+# Bu dalda ayrıca konu ekranındaki 3 · 5 · 10 soru seçimi ve stoka göre doğru hak uyarısı vardır (mobile/lib/ui/secim.dart, soru.dart, veri/hak_hesabi.dart).
 # kur.sh, mobil.yml, release/AAB ve Production ayarlarına dokunulmaz. Mağazaya yüklenmez (debug, imzasız-üretim DEĞİL).
 # Sunucu adresi sabit: https://yayin-birlesik-aday.akeakademi.pages.dev (Preview D1: akeakademi-preview-test).
 
 on:
   push:
     branches: ['mobil/preview-test-apk']
-    paths: ['.github/workflows/mobil-preview-test.yml']
+    paths: ['.github/workflows/mobil-preview-test.yml', 'mobile/**']
 
 permissions:
   contents: read

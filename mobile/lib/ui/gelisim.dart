@@ -123,7 +123,7 @@ class _Sayi extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(deger, style: rakamStili(t.murekkep, 26))),
             const SizedBox(height: 4),
-            Text(ad, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: t.murekkep2, fontSize: 12)),
+            Text(ad, style: TextStyle(color: t.murekkep2, fontSize: 12)),
           ]),
         ),
       ),
@@ -237,7 +237,7 @@ class DenemeGecmisiKarti extends StatelessWidget {
             child: Row(children: [
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(d.baslik, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+                  Text(d.baslik, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
                   Text('${d.dogru} doğru · ${d.yanlis} yanlış · ${d.bos} boş', style: TextStyle(color: t.murekkep2, fontSize: 12.5)),
                 ]),
               ),

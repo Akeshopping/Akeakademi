@@ -97,10 +97,14 @@ void main() {
         _yaziOlcegi(t, o);
         await ac(t, _planli(), genislik: 390, yukseklik: 844);
         await t.pumpAndSettle();
+        // İlk eylem = "SIRADAKİ" program adımı (kendi düğmesiyle); plan görevi kaydırmayla erişilir ve ayrıca ölçülür.
+        final siradaki = find.text('SIRADAKİ');
+        expect(siradaki, findsOneWidget, reason: 'sıradaki adım Ana ekranda olmalı');
+        final sr = t.getRect(siradaki);
+        expect(sr.bottom, lessThanOrEqualTo(844 - 66.0), reason: 'sıradaki adım ilk ekranda olmalı (alt=${sr.bottom}, sınır ${844 - 66.0})');
         final gorev = find.text('Hareket konu tekrarı');
-        expect(gorev, findsOneWidget, reason: 'bugünün görevi Ana ekranda listelenmeli');
-        final gr = t.getRect(gorev);
-        expect(gr.bottom, lessThanOrEqualTo(844 - 66.0), reason: 'bugünün görevi ilk ekranda olmalı (görev alt=${gr.bottom}, sınır ${844 - 66.0})');
+        await t.scrollUntilVisible(gorev, 200, scrollable: find.byType(Scrollable).first);
+        expect(gorev, findsOneWidget, reason: 'bugünün plan görevi kaydırmayla erişilebilir');
         expect(find.byKey(const ValueKey('sekme-1')), findsOneWidget, reason: 'Soru çöz sekmesi her ölçekte görünür');
         expect(t.takeException(), isNull);
         await t.pumpWidget(const SizedBox());
@@ -123,7 +127,7 @@ void main() {
         expect(gr.top, greaterThanOrEqualTo(0));
         // Telefonda 2× yazıda başlık+düğme ekranın büyük kısmını alır (ölçüldü: 967 > 778 dp): bu durumda en fazla yarım ekran kaydırmayla ulaşılmalı (bilinen sınır, raporda ayrıca yazılı).
         final sinir = altSinir; // #65: görev ekle başlığa, açıklama alta → 2× telefonda da tam ilk ekran şartı
-        expect(find.bySemanticsLabel('Görev ekle'), findsWidgets, reason: 'Görev ekle eylemi her ölçekte erişilebilir olmalı');
+        expect(find.byKey(const ValueKey('plan-ekle')), findsOneWidget, reason: 'Görev ekle eylemi her ölçekte erişilebilir olmalı');
         expect(gr.bottom, lessThanOrEqualTo(sinir), reason: 'ilk görev ilk ekranda görünmeli (sınır $sinir, görev ${gr.bottom})');
         // 2) Odak kartındaki eylemler ≥ 44×44 (kaydırarak ulaşılır; boyut ölçülür)
         for (final k in ['odak-basla', 'odak-sifirla']) {

@@ -193,6 +193,7 @@ class _UstCubuk extends StatelessWidget {
                       const TextSpan(text: ' gün', style: TextStyle(fontSize: 12, color: AkeTok.uzerindeKoyu2, fontWeight: FontWeight.w600)),
                     ]),
                     maxLines: 1,
+                    textScaler: TextScaler.noScaling, // üst çubuk rozeti büyük yazıda başlığı taşırmasın; tam anlam ekran okuyucu etiketinde
                   ),
                 ),
               ),

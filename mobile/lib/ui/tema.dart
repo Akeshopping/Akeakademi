@@ -225,6 +225,7 @@ class AkeDokun extends StatefulWidget {
 
 class _AkeDokunState extends State<AkeDokun> {
   bool _basili = false;
+  bool _odak = false; // klavye odağı görünür halka (yalnız klavye/odak gezinmesinde)
   void _ayarla(bool v) {
     if (_basili != v && mounted) setState(() => _basili = v);
   }
@@ -232,7 +233,17 @@ class _AkeDokunState extends State<AkeDokun> {
   @override
   Widget build(BuildContext context) {
     final aktif = widget.basinca != null;
-    return Semantics(
+    // Klavye: Tab ile odaklanır, Enter/Boşluk (ActivateIntent) basinca'yı çalıştırır; odak halkası 2 dp vurgu rengi.
+    return FocusableActionDetector(
+      enabled: aktif,
+      onShowFocusHighlight: (v) {
+        if (_odak != v && mounted) setState(() => _odak = v);
+      },
+      actions: {ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
+        widget.basinca?.call();
+        return null;
+      })},
+      child: Semantics(
       button: true,
       enabled: aktif,
       child: GestureDetector(
@@ -245,10 +256,18 @@ class _AkeDokunState extends State<AkeDokun> {
           scale: _basili ? 0.97 : 1.0,
           duration: const Duration(milliseconds: 120),
           curve: Curves.easeOut,
-          child: AnimatedOpacity(opacity: _basili ? 0.9 : 1.0, duration: const Duration(milliseconds: 120), child: widget.child),
+          child: AnimatedOpacity(
+            opacity: _basili ? 0.9 : 1.0,
+            duration: const Duration(milliseconds: 120),
+            child: DecoratedBox(
+              position: DecorationPosition.foreground,
+              decoration: BoxDecoration(borderRadius: widget.yaricap ?? BorderRadius.circular(14), border: _odak ? Border.all(color: context.ake.mercan, width: 2) : null),
+              child: widget.child,
+            ),
+          ),
         ),
       ),
-    );
+    ));
   }
 }
 

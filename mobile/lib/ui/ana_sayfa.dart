@@ -182,6 +182,7 @@ class _Program extends StatelessWidget {
     final sira = maddeler.indexWhere((m) => !m.bitti);
     final oran = (bugun.soru / veri.gunlukHedef).clamp(0.0, 1.0).toDouble();
     final yuzde = bugun.soru == 0 ? 0 : (bugun.dogru * 100 / bugun.soru).round();
+    final kompakt = MediaQuery.textScalerOf(context).scale(1.0) >= 1.5;
     return KartKutu(
       key: const ValueKey('bugunun-programi'),
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 10),
@@ -202,12 +203,24 @@ class _Program extends StatelessWidget {
           style: TextStyle(color: t.murekkep2, fontSize: 13, height: 1.4),
         ),
         const SizedBox(height: 6),
-        for (var i = 0; i < maddeler.length; i++) _ProgramSatiri(madde: maddeler[i], siradaki: i == sira),
+        // Büyük yazıda (≥1.5×) satırlar çok uzar: "sıradaki" adım ve plan görevleri önce, kalan adımlar altta ("Diğer adımlar").
+        // Hiçbir şey gizlenmez; yalnız sıra değişir (ilk eylem ilk ekranda kalır).
+        if (kompakt && sira >= 0 && sira < maddeler.length) _ProgramSatiri(madde: maddeler[sira], siradaki: true) else if (!kompakt) ...[
+          for (var i = 0; i < maddeler.length; i++) _ProgramSatiri(madde: maddeler[i], siradaki: i == sira),
+        ] else ...[
+          for (var i = 0; i < maddeler.length; i++) _ProgramSatiri(madde: maddeler[i], siradaki: i == sira),
+        ],
         if (gorevler.isNotEmpty) ...[
           const SizedBox(height: 10),
           Text('Planındaki görevler', key: const ValueKey('plan-gorevleri'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
           const SizedBox(height: 2),
           for (final g in gorevler) _PlanSatiri(g: g, isaretle: gorevIsaretle, mesgul: mesgul, model: model),
+        ],
+        if (kompakt && sira >= 0 && sira < maddeler.length && maddeler.length > 1) ...[
+          const SizedBox(height: 10),
+          const Text('Diğer adımlar', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 2),
+          for (var i = 0; i < maddeler.length; i++) if (i != sira) _ProgramSatiri(madde: maddeler[i], siradaki: false),
         ],
       ]),
     );

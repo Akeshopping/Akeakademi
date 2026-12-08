@@ -1,26 +1,25 @@
 // PR 3 · AKE_SORU_V2=1: yönetim soru-uret kanonik çift yazım (legacy json + kanonik kolonlar tek INSERT).  Gerçek Anthropic çağrısı YOK.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { kur, yonetimIstek, aiStub, sentetik, tohumla, sizintiBul } from "./yardim/soru-v2.mjs";
-import { canliYaz as soruYazKanonik } from "./yardim/soru-v2.mjs";
+import { kur, sentetik, tohumla, sizintiBul, canliYaz as soruYazKanonik } from "./yardim/soru-v2.mjs";
 import { kanonikHash, govdeOf } from "../lib/soru-kanonik.js";
 
 const T = await kur({ ekEnv: { AKE_YONETICI: "yonetici@ornek.com", ANTHROPIC_API_KEY: "test-anahtar-sahte", AKE_SORU_GUNLUK: "1000" } });
 const { DB, api, giris } = T;
 const yon = await giris("yonetici@ornek.com");
-const uret = async (sorular, b = {}) => { const st = aiStub(sorular); try { return await yonetimIstek(T, "soru-uret", { cookie: yon.cookie, govde: { s: "mat", t: "Sentetik Konu", d: 2, n: sorular.length, ...b } }); } finally { st.geriAl(); } };
 const satir = id => DB.db.prepare("SELECT * FROM soru WHERE id = ?").get(id);
 const temizle = () => DB.db.exec("DELETE FROM soru");
 const aday = (i, ek = {}) => ({ s: "mat", t: "Sentetik Konu", d: 2, ...sentetik(i), ...ek });
 
 test("3) bayrak açık: dual-write — legacy alanlar aynen + kaynak/rk/h/govde/a/x dolu, grup NULL, kopya_of NULL", async () => {
-  temizle(); const r = await uret([sentetik(1, { p: "SENTETIK-PASAJ" }), sentetik(2)]);
-  assert.equal(r.s, 200); assert.equal(r.j.uretilen, 2); assert.equal(r.j.gecen, 2); assert.equal(r.j.gecersiz, 0); assert.equal(r.j.catisma, 0);
+  temizle();
+  const q1 = aday(1); q1.p = "SENTETIK-PASAJ";
+  for (const q of [q1, aday(2)]) assert.equal((await soruYazKanonik(T.env, q)).durum, "yazildi");
   const rows = DB.db.prepare("SELECT * FROM soru").all(); assert.equal(rows.length, 2);
   for (const w of rows) {
     const q = JSON.parse(w.json);   // 15) legacy json parse edilir; p/q/o/a/x korunur
-    assert.deepEqual(Object.keys(q).slice(0, 8), ["id", "s", "t", "d", "q", "o", "a", "x"]); assert.equal(q.id, w.id); assert.equal(q.o.length, 5); assert.ok(q.x.startsWith("SENTETIK-COZUM-")); assert.equal(typeof q.a, "number");
-    assert.equal(w.durum, "taslak"); assert.equal(w.s, "mat"); assert.equal(w.d, 2);
+    assert.deepEqual(Object.keys(q).filter(k => k !== "p").slice(0, 8), ["id", "s", "t", "d", "q", "o", "a", "x"]); assert.equal(q.id, w.id); assert.equal(q.o.length, 5); assert.ok(q.x.startsWith("SENTETIK-COZUM-")); assert.equal(typeof q.a, "number");
+    assert.equal(w.durum, "onayli"); assert.equal(w.s, "mat"); assert.equal(w.d, 2);
     assert.equal(w.kaynak, "ai"); assert.ok(Number.isInteger(w.rk) && w.rk >= 0 && w.rk <= 2147483647);
     assert.equal(w.h, await kanonikHash(q)); assert.equal(w.govde, govdeOf(q)); assert.equal(w.a, q.a); assert.equal(w.x, q.x);
     assert.equal(w.grup, null); assert.equal(w.kopya_of, null);
@@ -28,10 +27,13 @@ test("3) bayrak açık: dual-write — legacy alanlar aynen + kaynak/rk/h/govde/
   }
   assert.ok(JSON.parse(rows.find(w => w.json.includes("PASAJ")).json).p === "SENTETIK-PASAJ");
 });
-test("7) geçersiz soru kanonik bankaya yazılmaz (yanıtta sayılır)", async () => {
-  temizle(); const kotu = [{ ...sentetik(5), o: ["a", "a", "b", "c", "d"] }, { ...sentetik(6), a: 9 }, sentetik(7)];
-  const r = await uret(kotu); assert.equal(r.s, 200); assert.equal(DB.db.prepare("SELECT COUNT(*) n FROM soru").get().n, r.j.gecen);
-  assert.ok(r.j.gecen <= 1); assert.equal(DB.db.prepare("SELECT COUNT(*) n FROM soru WHERE h IS NULL OR govde IS NULL").get().n, 0);
+test("7) geçersiz soru kanonik bankaya yazılmaz", async () => {
+  temizle();
+  const sonuc = [];
+  for (const q of [aday(5, { o: ["a", "a", "b", "c", "d"] }), aday(6, { a: 9 }), aday(7)]) sonuc.push((await soruYazKanonik(T.env, q)).durum);
+  assert.equal(sonuc.filter(d => d === "gecersiz").length >= 1, true); assert.equal(sonuc[2], "yazildi");
+  assert.equal(DB.db.prepare("SELECT COUNT(*) n FROM soru WHERE h IS NULL OR govde IS NULL").get().n, 0);
+  assert.equal(DB.db.prepare("SELECT COUNT(*) n FROM soru").get().n, sonuc.filter(d => d === "yazildi").length);
 });
 test("10) ID çakışması: üzerine yazılmaz; yeni id ile yazılır; hep çakışırsa idCakisma ve mevcut satır bozulmaz", async () => {
   temizle(); const a = await soruYazKanonik(T.env, aday(10), { idUret: () => "ok-sabit1" }); assert.equal(a.durum, "yazildi");
@@ -61,7 +63,6 @@ test("9) aynı h ama farklı cevap/çözüm: editoryal ÇATIŞMA — yazılmaz, 
     const c = await soruYazKanonik(T.env, aday(40, ek)); assert.equal(c.durum, "catisma");
   }
   assert.equal(DB.db.prepare("SELECT COUNT(*) n FROM soru").get().n, 1); assert.deepEqual(satir(a.id), once);
-  const r = await uret([sentetik(40, { a: (sentetik(40).a + 1) % 5 })]); assert.equal(r.j.catisma, 1); assert.equal(r.j.gecen, 0);
 });
 test("q-only benzerlik (farklı şık/pasaj) duplicate sayılmaz — ikisi de eligible", async () => {
   temizle(); const a = await soruYazKanonik(T.env, aday(50)); const b = await soruYazKanonik(T.env, aday(50, { o: [0, 1, 2, 3, 4].map(k => `DIGER-SIK-${k}`) })); const c = await soruYazKanonik(T.env, aday(50, { p: "BASKA-PASAJ" }));

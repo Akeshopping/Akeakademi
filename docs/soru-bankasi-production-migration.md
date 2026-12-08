@@ -32,7 +32,7 @@ Restore örneği (**insan onayıyla, bu PR'da çalıştırılmaz**): `wrangler d
 - Parça hatasında "yeniden çalıştırmak güvenlidir" denir. Yeniden denemeden önce **yeni yedek + yeni dry-run + yeni belirteç** gerekir (veri değişti).
 
 ## Admin yazma kilidi: `AKE_SORU_MIGRATION_LOCK` (varsayılan KAPALI)
-Yalnız `POST soru-uret` ve `POST soru-karar` için 503 `bakim`; yönetim GET'leri, hesap, ödeme, `/api/sorular` etkilenmez; `AKE_SORU_V2`'den bağımsızdır. Pages'te ortam değişkeni **yeni dağıtımla** etkinleşir.
+Yalnız `POST soru-karar` için 503 (`soru-uret` ucu KALDIRILDI) `bakim`; yönetim GET'leri, hesap, ödeme, `/api/sorular` etkilenmez; `AKE_SORU_V2`'den bağımsızdır. Pages'te ortam değişkeni **yeni dağıtımla** etkinleşir.
 **Güvenli yoklama (veri yazmaz):** `POST /api/yonetim/soru-karar` gövde `{"id":[],"karar":"red"}` → kilitliyken **503**, değilken 200 `{ok:true,n:0}`. `soru-uret` ile yoklama YAPMA.
 
 ## Runbook
@@ -82,7 +82,7 @@ Yalnız `POST soru-uret` ve `POST soru-karar` için 503 `bakim`; yönetim GET'le
 14. Yeniden dağıt (değişken yeni dağıtımla etkinleşir).
 
 ### PHASE M — unlock doğrula
-15. Yoklama `soru-karar` `{"id":[],"karar":"red"}` → **200**. Yeni admin yazımı (soru-uret/soru-karar) artık `AKE_SORU_V2=1` ile canonical çift yazım yapar. **Dur:** hâlâ 503 ise kilit kalkmadı.
+15. Yoklama `soru-karar` `{"id":[],"karar":"red"}` → **200**. Yeni admin yazımı (soru-karar) artık `AKE_SORU_V2=1` ile canonical çift yazım yapar. **Dur:** hâlâ 503 ise kilit kalkmadı.
 
 ## Rollback katmanları (hiçbiri otomatik çalışmaz)
 1. **V2 kapalı / admin kilidi açık (=yazma kapalı):** ilk ve en güvenli katman. `AKE_SORU_V2` kapalıyken legacy frontend/API çalışır (yeni kolonlar nullable, `banka` satırları legacy uçlara görünmez); kilit açıkken veri değişmez.

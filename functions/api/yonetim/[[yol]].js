@@ -3,7 +3,7 @@
 //   POST shopier-kur      Shopier'de sipariş bildirimini (webhook) kurar; SHOPIER_PAT gerekir
 //   POST deneme-siparis   Ödeme yapmadan sahte bir siparişle sistemi dener (kod e-postası yöneticiye gider)
 //   POST tekrar-gonder {id}  Bir siparişin kod e-postasını yeniden gönderir
-//   POST soru-uret {s,t,sn,e,d,n,ornek}  AI ile soru üretir, onaya koyar
+//   (soru-uret KALDIRILDI: doğrudan AI üretimi yok; kontrollü içe aktarma + sorular/soru-karar incelemesi var)
 //   GET  sorular          onay bekleyen sorular ve sayılar
 //   GET  aboneler         paketi süren aboneler
 //   POST abone-iptal {kid}  abonenin paketini iptal eder (hesabı silmez); kullanıcı/aktif paket yoksa 404
@@ -13,65 +13,12 @@
 //   GET  fabrika-durum | fabrika-adaylar | fabrika-cagrilar
 //   POST fabrika-not {soru_id, tur:"uzman_bekliyor", mesaj} | {not_id, kapat:true, gerekce}   (inceleme notu; soru kaydına dokunmaz)
 //   POST fabrika-robot {acik}   fabrika-pilot-baslat {hedef?,ders?,konu?}   fabrika-pilot-durdur   fabrika-karar {id|[id], karar:"yayin"|"red"}
-import { bayrakAcik, soruYazKanonik, soruOnayla } from "../../../lib/soru-yaz.js";
+import { bayrakAcik, soruOnayla } from "../../../lib/soru-yaz.js";
 import { cevrimdisiIceAl, cevrimdisiInceleme, cevrimdisiDurum } from "../../../lib/fabrika-cevrimdisi.js";
 import { taslagiKuyrugaAl, robotAyarla, pilotBaslat, pilotDurdur, fabrikaDurum, adaylar as fabrikaAdaylar, cagrilar as fabrikaCagrilar, yayimKarari, yenidenYayim, fabrikaHazirMi, fabrikaHazirla, fabrikaSema, onizlemeMi, usdToplam, notEkle, notKapat, uzmanKarari, sahipKabulu, geriCek, semaGecisi } from "../../../lib/fabrika.js";
 import { yoneticiSaltOkunur, taslakOku } from "../../../lib/fabrika-okuma.js";
-import { kodKutusu, json, fail, sema, oturum, yoneticiMi, ayarOku, ayarYaz, siparisIsle, epostaGonder, epostaSablon, PAKETLER, claude, jsonAyikla, soruSema, rastgele, giderBugun, giderYaz, gunTR, pushToken } from "../../../lib/ortak.js";
-
-const LET = ["A", "B", "C", "D", "E"];
-/* AI soru üretimi: hızlı model yazar, güçlü model cevabı görmeden çözer; tutanlar onaya düşer */
-async function soruUret(env, b) {
-  const s = String(b.s || ""), t = String(b.t || "").slice(0, 80), sn = String(b.sn || s), e = String(b.e || "YKS"), d = [1, 2, 3].includes(+b.d) ? +b.d : 2, n = Math.max(1, Math.min(10, +b.n || 5));
-  const ornek = Array.isArray(b.ornek) ? b.ornek.slice(0, 2) : [], en = s === "ingilizce";
-  const prompt = `${e} ${sn} dersi, "${t}" konusu için ${n} adet ${["", "kolay", "orta", "zor"][d]} seviyede, özgün çoktan seçmeli soru yaz.
-Kurallar:
-- ÖSYM soru tarzına ve 2026-2027 YKS müfredatına uy; hiçbir kaynaktan soru kopyalama.
-- Her soruda tam 5 seçenek ve yalnızca bir kesin doğru cevap olsun; seçenekler birbirinden farklı ve makul olsun.
-- Doğru cevabın yeri sorudan soruya değişsin (hep aynı şık olmasın).
-- Sayısal sorularda sonucu iki kez hesapla. Sözel sorularda tartışmalı, yoruma açık ya da güncelliğini yitirebilecek bilgi kullanma.
-- ${en ? "Soru ve seçenekler İngilizce, açıklama Türkçe olsun." : "Soru, seçenekler ve açıklama Türkçe olsun."}
-- Paragraf sorusu yazıyorsan parçayı "p" alanına, soru kökünü "q" alanına koy; değilse "p" boş kalsın.
-- Matematik ifadelerini düz metinle yaz: x^2, √x, a/b. LaTeX kullanma. Şekil gerektiren soru yazma.
-- Soruda numaralı ifadeler (I, II, III…) kullanırsan seçenekler de "Yalnız I", "I ve II", "I, II ve III" gibi bu numaralara göre olsun; numaralı ifade kullanmayacaksan hiç numara koyma.
-- Açıklama 2-4 cümle olsun ve çözümü adım adım göstersin.
-${ornek.length ? "Üslup için bu konudaki mevcut örnekler (kopyalama, aynı tarzda yeni soru yaz):\n" + ornek.map(o => "- " + String(o).slice(0, 400)).join("\n") + "\n" : ""}Yalnızca JSON dizisi döndür:
-[{"p":"","q":"Soru metni","o":["…","…","…","…","…"],"a":2,"x":"Açıklama"}]
-"a", doğru seçeneğin 0-4 arası sırasıdır.`;
-  const ham = await claude(env, { model: env.AKE_MODEL_HIZLI || "claude-haiku-5-5", prompt, effort: "medium", max_tokens: 12000 });
-  let arr = jsonAyikla(ham);
-  /* Yanıt yarıda kesildiyse ya da bozuksa: dizideki tamamlanmış soruları tek tek kurtar (boşa token harcanmasın) */
-  if (!Array.isArray(arr)) {
-    arr = []; const t = String(ham || "").replace(/```(?:json)?/gi, ""); let der = 0, bas = -1, str = false, kc = false;
-    for (let i = 0; i < t.length; i++) {
-      const c = t[i];
-      if (str) { if (kc) kc = false; else if (c === "\\") kc = true; else if (c === '"') str = false; continue; }
-      if (c === '"') str = true; else if (c === "{") { if (!der) bas = i; der++; } else if (c === "}" && der) { der--; if (!der && bas >= 0) { try { arr.push(JSON.parse(t.slice(bas, i + 1))); } catch (e) { } bas = -1; } }
-    }
-  }
-  if (!arr.length) return { hata: "uretim" };
-  arr = arr.map(o => o && Object.assign({}, o, { a: Number(o.a) })).filter(o => o && typeof o.q === "string" && o.q.trim() && Array.isArray(o.o) && o.o.length === 5 && o.o.every(x => typeof x === "string" && x.trim()) && new Set(o.o.map(x => x.trim())).size === 5 && Number.isInteger(o.a) && o.a >= 0 && o.a <= 4).slice(0, n);
-  /* numaralı ifade (I, II, III) varsa seçenekler de numaralara göre olmalı; yoksa soruyu ele */
-  const nmr = o => (((o.p || "") + "\n" + o.q).match(/(^|\n)\s*(I{1,3}|IV|V)[.)]\s|\((I{1,3}|IV|V)\)/g) || []).length >= 2, rmz = o => o.o.filter(x => /^(yalnız\s+)?(I{1,3}|IV|V)(\s|,|$)/i.test(String(x).trim())).length;
-  arr = arr.filter(o => !nmr(o) || rmz(o) >= 3);
-  if (!arr.length) return { hata: "uretim" };
-  const tut = arr; /* sorular 'taslak' yazılır; canlıya yalnızca denetim hattı + yönetici yayım kararı ile geçer (lib/fabrika.js) */
-  const v2 = bayrakAcik(env), say = { yazilan: 0, gecersiz: 0, kopya: 0, catisma: 0, idCakisma: 0 };   // AKE_SORU_V2=1: legacy json + kanonik kolonlar tek INSERT'te (lib/soru-yaz.js)
-  for (const o of tut) {
-    if (v2) {
-      const aday = { s, t, d, q: o.q.trim(), o: o.o.map(x => x.trim()), a: o.a, x: String(o.x || "").trim() || "Açıklama eklenmedi." };
-      if (typeof o.p === "string" && o.p.trim()) aday.p = o.p.trim();
-      const r = await soruYazKanonik(env, aday);
-      if (r.durum === "yazildi" || r.durum === "kopya") { say.yazilan++; await taslagiKuyrugaAl(env, { id: r.id, ders: s, konu: t }); }   // taslak → kör denetim kuyruğu (canlıya yazılmaz)
-      if (r.durum === "kopya") say.kopya++; else if (r.durum === "gecersiz") say.gecersiz++; else if (r.durum === "catisma") say.catisma++; else if (r.durum === "idCakisma") say.idCakisma++;
-      continue;
-    }
-    const q = { id: "ok-" + rastgele(5), s, t, d, q: o.q.trim(), o: o.o.map(x => x.trim()), a: o.a, x: String(o.x || "").trim() || "Açıklama eklenmedi." };
-    if (typeof o.p === "string" && o.p.trim()) q.p = o.p.trim();
-    await env.DB.prepare("INSERT INTO soru (id, s, t, d, json, durum, tarih, karar) VALUES (?, ?, ?, ?, ?, 'taslak', ?, ?)").bind(q.id, s, t, d, JSON.stringify(q), Date.now(), Date.now()).run();
-  }
-  return v2 ? { uretilen: arr.length, gecen: say.yazilan, gecersiz: say.gecersiz, kopya: say.kopya, catisma: say.catisma, idCakisma: say.idCakisma } : { uretilen: arr.length, gecen: tut.length };
-}
+import { raporListe, raporKarar } from "../../../lib/soru-rapor.js";
+import { kodKutusu, json, fail, sema, oturum, yoneticiMi, ayarOku, ayarYaz, siparisIsle, epostaGonder, epostaSablon, PAKETLER,  soruSema, rastgele, giderBugun, giderYaz, gunTR, pushToken } from "../../../lib/ortak.js";
 
 /* Cross-site istek koruması (CSRF): durum değiştiren isteğin Origin'i bu isteğin kendi adresinin origin'i ile birebir aynı olmalı.
    Joker (wildcard) yok: www ve apex ayrı origin sayılır; tarayıcı hangi adresten sayfayı açtıysa istek de oraya gider (göreli fetch).
@@ -109,7 +56,7 @@ export async function onRequest({ request, env, params }) {
   if (!u || !yoneticiMi(env, u)) return fail(403, "yetki");
   const ad = [].concat(params.yol || [])[0] || "", m = request.method, origin = new URL(request.url).origin;
   /* Soru göçü sırasında yazma kilidi (varsayılan KAPALI; AKE_SORU_V2'den bağımsız): yalnız soru yazan iki uç 503 verir, okuma/ödeme/hesap etkilenmez. */
-  if (env.AKE_SORU_MIGRATION_LOCK === "1" && m === "POST" && (ad === "soru-uret" || ad === "soru-karar" || ad === "fabrika-pilot-baslat" || ad === "fabrika-karar")) return fail(503, "bakim", "Soru yazımı geçici olarak durduruldu (bakım). Biraz sonra tekrar dene.", { "retry-after": "300" });
+  if (env.AKE_SORU_MIGRATION_LOCK === "1" && m === "POST" && (ad === "soru-karar" || ad === "fabrika-pilot-baslat" || ad === "fabrika-karar")) return fail(503, "bakim", "Soru yazımı geçici olarak durduruldu (bakım). Biraz sonra tekrar dene.", { "retry-after": "300" });
 
   if (ad === "durum" && m === "GET") {
     /* inceleme bekleyenler: doğrulanamayan ödeme/tutar/para, kod üretim hatası, yarım kalmış (5 dk+) kod üretimi, takılmış (10 dk+) e-posta gönderimi */
@@ -266,17 +213,8 @@ export async function onRequest({ request, env, params }) {
     }
     return fail(404, "yok");
   }
-  if (ad === "soru-uret" && m === "POST") {
-    if (!env.ANTHROPIC_API_KEY) return fail(500, "yapilandirma");
-    await soruSema(env);
-    let b = {}; try { b = await request.json(); } catch (e) { }
-    if (!b.s || !b.t) return fail(400, "eksik");
-    const glim = +env.AKE_SORU_GUNLUK || 20;
-    if (await giderBugun(env, "soru-uret") >= glim) return fail(429, "gunluk_limit", `Günlük AI soru üretme sınırına (${glim}) ulaşıldı. Yarın tekrar dene.`);
-    await giderYaz(env, "soru-uret", "cagri", 0, 0);
-    const r = await soruUret(env, b);
-    return r.hata ? fail(502, r.hata, "AI soru üretemedi, tekrar dene.") : json(200, r);
-  }
+  /* DOĞRUDAN AI SORU ÜRETİMİ KALDIRILDI (bayrakla kapatılmıyor, kodu yok): soru-uret ucu ve üretim fonksiyonu silindi.
+     Yeni soru yalnız kontrollü içe aktarma + yönetici incelemesi (sorular, soru-karar) ile bankaya girer. */
   if (ad === "sorular" && m === "GET") {
     await soruSema(env);
     const { results } = await env.DB.prepare("SELECT id, json, tarih FROM soru WHERE durum = 'bekliyor' ORDER BY tarih ASC LIMIT 100").all();
@@ -284,6 +222,8 @@ export async function onRequest({ request, env, params }) {
     const sayim = {}; ((await env.DB.prepare("SELECT s, t, COUNT(*) AS n FROM soru WHERE durum = 'onayli' GROUP BY s, t").all()).results || []).forEach(r => { sayim[r.s + "|" + r.t] = r.n; });
     return json(200, { bekleyen: (results || []).map(r => JSON.parse(r.json)), sayi: say || {}, onayliKonu: sayim });
   }
+  if (ad === "soru-rapor" && m === "GET") return raporListe(env, json);                       // öğrenci raporları (yalnız okuma)
+  if (ad === "soru-rapor-karar" && m === "POST") { let b = {}; try { b = await request.json(); } catch (e) { } return raporKarar(env, json, b); }   // yalnız rapor durumu; soruya dokunmaz
   if (ad === "soru-karar" && m === "POST") {
     await soruSema(env);
     let b = {}; try { b = await request.json(); } catch (e) { }

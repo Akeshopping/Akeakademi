@@ -1,0 +1,195 @@
+name: Mobil · AKE Preview Test (yan yana kurulabilen debug APK)
+
+# Amaç: Production kimliğini (com.akeakademi.ake_akademi) DEĞİŞTİRMEDEN, gerçek cihazda eski uygulamanın yanına kurulabilen,
+# yalnız test amaçlı bir debug APK üretmek. Kimlik farkı yalnız bu iş akışında uygulanır:
+#   - applicationId: com.akeakademi.ake_akademi.previewtest (yalnız debug derlemesi)
+#   - başlatıcı adı: "AKE Preview Test" (yalnız debug manifest katmanı)
+# kur.sh, mobil.yml, release/AAB ve Production ayarlarına dokunulmaz. Mağazaya yüklenmez (debug, imzasız-üretim DEĞİL).
+# Sunucu adresi sabit: https://yayin-birlesik-aday.akeakademi.pages.dev (Preview D1: akeakademi-preview-test).
+
+on:
+  push:
+    branches: ['mobil/preview-test-apk']
+    paths: ['.github/workflows/mobil-preview-test.yml']
+
+permissions:
+  contents: read
+
+env:
+  AKE_API_PREVIEW: https://yayin-birlesik-aday.akeakademi.pages.dev
+  AKE_API_ESKI_DAL: ozellik-net-kurtarma.akeakademi.pages.dev
+  URETIM_PAKET: com.akeakademi.ake_akademi
+  TEST_PAKET: com.akeakademi.ake_akademi.previewtest
+  TEST_AD: AKE Preview Test
+
+concurrency:
+  group: mobil-preview-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  derle:
+    name: Debug APK (test kimliği) + kimlik ve gömülü adres doğrulaması
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Preview adresi dağıtılmış mı (oturumsuz /api/hesap/ben 401 dönmeli)
+        working-directory: .
+        run: |
+          for i in $(seq 1 10); do
+            kod=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "${AKE_API_PREVIEW}/api/hesap/ben" || echo 000)
+            echo "deneme $i: ${AKE_API_PREVIEW}/api/hesap/ben -> HTTP $kod"
+            [ "$kod" = "401" ] && exit 0
+            sleep 15
+          done
+          echo "HATA: ${AKE_API_PREVIEW} yanıt vermiyor"; exit 1
+      - name: Platform klasörlerini üret (kur.sh, değişmeden)
+        run: ./kur.sh
+      - name: Kontrol derlemesi — Production kimlikli debug APK (yan yana kurulum denemesinde "eski uygulama" yerine geçer)
+        run: |
+          set -e
+          flutter build apk --debug --dart-define=AKE_API=${AKE_API_PREVIEW}
+          mkdir -p ../apk-cikti
+          cp build/app/outputs/flutter-apk/app-debug.apk ../apk-cikti/uretim-kimlikli-debug.apk
+      - name: Test kimliğini uygula (yalnız debug; applicationIdSuffix + başlatıcı adı)
+        run: |
+          set -e
+          python3 - <<'PY'
+          import pathlib, sys
+          kts = pathlib.Path('android/app/build.gradle.kts'); gr = pathlib.Path('android/app/build.gradle')
+          if kts.exists():
+              kts.write_text(kts.read_text(encoding='utf-8') + '\n// AKE test kimliği (yalnız mobil-preview-test iş akışı; release değişmez)\nandroid {\n    buildTypes {\n        getByName("debug") {\n            applicationIdSuffix = ".previewtest"\n        }\n    }\n}\n', encoding='utf-8')
+          elif gr.exists():
+              gr.write_text(gr.read_text(encoding='utf-8') + '\n// AKE test kimliği (yalnız mobil-preview-test iş akışı; release değişmez)\nandroid {\n    buildTypes {\n        debug {\n            applicationIdSuffix ".previewtest"\n        }\n    }\n}\n', encoding='utf-8')
+          else:
+              sys.exit('HATA: android/app/build.gradle(.kts) yok')
+          d = pathlib.Path('android/app/src/debug'); d.mkdir(parents=True, exist_ok=True)
+          (d / 'AndroidManifest.xml').write_text('<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">\n    <uses-permission android:name="android.permission.INTERNET"/>\n    <application android:label="AKE Preview Test" tools:replace="android:label"/>\n</manifest>\n', encoding='utf-8')
+          print('Test kimliği uygulandı.')
+          PY
+          echo "--- build.gradle(.kts) son satırlar ---"
+          tail -n 12 android/app/build.gradle.kts 2>/dev/null || tail -n 12 android/app/build.gradle
+          echo "--- debug manifest ---"
+          cat android/app/src/debug/AndroidManifest.xml
+      - name: Test kimlikli debug APK (sabit Preview adresiyle)
+        run: |
+          set -e
+          flutter clean
+          flutter pub get
+          flutter build apk --debug --dart-define=AKE_API=${AKE_API_PREVIEW}
+          cp build/app/outputs/flutter-apk/app-debug.apk ../apk-cikti/ake-preview-test-debug.apk
+          ls -l ../apk-cikti
+      - name: Kimlik, ad ve gömülü adres doğrulaması (derleme kaydı)
+        working-directory: .
+        run: |
+          set -e
+          AAPT2=$(ls -d "${ANDROID_HOME:-/usr/local/lib/android/sdk}"/build-tools/*/aapt2 | sort -V | tail -n 1)
+          echo "aapt2: $AAPT2"
+          TEST=apk-cikti/ake-preview-test-debug.apk
+          URETIM=apk-cikti/uretim-kimlikli-debug.apk
+          mkdir -p apk-kayit
+          "$AAPT2" dump badging "$TEST"   | grep -E "^package: |^application-label:|^launchable-activity" | tee apk-kayit/test-badging.txt
+          "$AAPT2" dump badging "$URETIM" | grep -E "^package: |^application-label:" | tee apk-kayit/uretim-badging.txt
+          grep -q "^package: name='${TEST_PAKET}'" apk-kayit/test-badging.txt || { echo "HATA: test paket kimliği beklenen değil"; exit 1; }
+          grep -q "^application-label:'${TEST_AD}'" apk-kayit/test-badging.txt || { echo "HATA: test uygulama adı beklenen değil"; exit 1; }
+          grep -q "^package: name='${URETIM_PAKET}'" apk-kayit/uretim-badging.txt || { echo "HATA: Production kimliği değişmiş"; exit 1; }
+          grep -q "^application-label:'AKE Akademi'" apk-kayit/uretim-badging.txt || { echo "HATA: Production adı değişmiş"; exit 1; }
+          for APK in "$TEST" "$URETIM"; do
+            unzip -p "$APK" assets/flutter_assets/kernel_blob.bin | strings -n 8 | grep -oE 'https://[A-Za-z0-9.-]+\.(pages\.dev|com)' | sort | uniq -c > "apk-kayit/gomulu-$(basename "$APK" .apk).txt" || true
+          done
+          G=apk-kayit/gomulu-ake-preview-test-debug.txt
+          grep -qF "${AKE_API_PREVIEW#https://}" "$G" || { echo "HATA: beklenen API adresi test APK'de yok"; exit 1; }
+          if grep -qF "${AKE_API_ESKI_DAL}" "$G"; then echo "HATA: eski dal adresi APK'de"; exit 1; fi
+          if grep -q 'mobil-ake-ilk-surum' "$G"; then echo "HATA: eski dal adresi APK'de"; exit 1; fi
+          {
+            echo "commit: ${GITHUB_SHA}"
+            echo "calisma: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo "beklenen_api: ${AKE_API_PREVIEW}"
+            echo "test_apk_sha256: $(sha256sum "$TEST" | cut -d' ' -f1)"
+            echo "test_apk_boyut: $(stat -c %s "$TEST")"
+            echo "uretim_kimlikli_kontrol_apk_sha256: $(sha256sum "$URETIM" | cut -d' ' -f1)"
+            echo "--- test APK içinde bulunan https adresleri (adet adres) ---"
+            cat "$G"
+          } | tee apk-kayit/derleme-kaydi.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ake-preview-test-yan-yana-debug
+          path: |
+            apk-cikti/ake-preview-test-debug.apk
+            apk-cikti/uretim-kimlikli-debug.apk
+            apk-kayit/
+          retention-days: 14
+
+  kurulum:
+    name: Emülatörde yan yana kurulum (Production kimlikli + test kimlikli)
+    needs: derle
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ake-preview-test-yan-yana-debug
+          path: indirilen
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Kurulum betiği
+        run: |
+          cat > "$RUNNER_TEMP/yanyana.sh" <<'SH'
+          set -u
+          cd "$GITHUB_WORKSPACE/indirilen"
+          mkdir -p "$GITHUB_WORKSPACE/kurulum-kayit"
+          K="$GITHUB_WORKSPACE/kurulum-kayit/kurulum-kaydi.txt"
+          {
+            echo "== 1) Production kimlikli debug APK (eski uygulamanın yerine) =="
+            adb install -r apk-cikti/uretim-kimlikli-debug.apk
+            echo "== 2) Test kimlikli APK, ÜSTÜNE değil YANINA (-r YOK) =="
+            adb install apk-cikti/ake-preview-test-debug.apk
+            echo "== 3) Paket listesi =="
+            adb shell pm list packages | grep akeakademi
+            echo "== 4) Production paketi hâlâ kurulu mu =="
+            adb shell pm path com.akeakademi.ake_akademi
+            echo "== 5) Test paketi yolu ve sürümü =="
+            adb shell pm path com.akeakademi.ake_akademi.previewtest
+            adb shell dumpsys package com.akeakademi.ake_akademi.previewtest | grep -E "versionName|versionCode|firstInstallTime" | head -5
+            echo "== 6) Test uygulamasını aç =="
+            adb shell monkey -p com.akeakademi.ake_akademi.previewtest -c android.intent.category.LAUNCHER 1
+            sleep 12
+            echo "pid: $(adb shell pidof com.akeakademi.ake_akademi.previewtest)"
+            adb exec-out screencap -p > "$GITHUB_WORKSPACE/kurulum-kayit/test-uygulamasi-acilis.png"
+          } 2>&1 | tee "$K"
+          P=$(adb shell pm list packages | grep -c "package:com.akeakademi.ake_akademi$")
+          T=$(adb shell pm list packages | grep -c "package:com.akeakademi.ake_akademi.previewtest$")
+          PID=$(adb shell pidof com.akeakademi.ake_akademi.previewtest)
+          echo "uretim_paketi_kurulu=$P test_paketi_kurulu=$T test_pid=${PID:-yok}" | tee -a "$K"
+          [ "$P" = "1" ] && [ "$T" = "1" ] && [ -n "$PID" ]
+          SH
+      - name: Emülatörde yan yana kurulum ve açılış
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          ram-size: 4096M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: bash ${{ runner.temp }}/yanyana.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ake-preview-test-kurulum-kaydi
+          path: kurulum-kayit/
+          retention-days: 14

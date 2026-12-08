@@ -145,6 +145,22 @@ void main() {
     await t.pumpWidget(const SizedBox());
   });
 
+  testWidgets('deneme: cihaz planı SİLİNMİŞ olsa da süre SUNUCUDAN gelir (plan kaydı yok → 20 dk, varsayılan DEĞİL)', (t) async {
+    final s = SahteSunucu();
+    final (m, api) = await _kur(t, s);
+    final o = await api.oturumOlustur(istek: 'd3', adet: 2, ders: 'mat', sinav: true, sure: 20);
+    expect(s.sonOturumGovdesi, contains('"sure":20'), reason: 'deneme başlarken süre sunucuya yazılır');
+    await api.sinavCevabi(oturum: o.oturum, soru: 'q1', secim: 2);
+    // plan kaydı YOK (yeniden kurulum/temizlenmiş cihaz); 2 soruluk varsayılan süre 20 dk'dan farklı olsun diye adet=2 için varsayılanı kullanmıyoruz
+    s.sunucuSimdi += 5 * 60 * 1000;
+
+    await _goster(t, DenemeEkrani(model: m, plan: DenemePlani(adet: 2, sureDk: 99), devam: o.oturum));
+
+    final sure = t.widget<Text>(find.descendant(of: find.byKey(const ValueKey('deneme-sure')), matching: find.byType(Text))).data!;
+    expect(sure, anyOf('15:00', '14:59'), reason: 'sunucudaki 20 dk − geçen 5 dk');
+    await t.pumpWidget(const SizedBox());
+  });
+
   testWidgets('deneme: süre kapalıyken dolmuşsa kayıtlı cevaplarla bitirilir (sonuç ekranı)', (t) async {
     final s = SahteSunucu();
     final (m, api) = await _kur(t, s);

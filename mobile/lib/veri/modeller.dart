@@ -49,6 +49,7 @@ class OturumYaniti {
   final List<Soru> sorular;
   final bool sinirsiz;
   final int? kotaKalan;
+  final int? sureDk; // deneme süresi (dk, 0 = süresiz); sunucuda saklanır, yoksa null (eski sunucu/pratik)
   const OturumYaniti({
     required this.oturum,
     required this.mod,
@@ -56,6 +57,7 @@ class OturumYaniti {
     required this.sorular,
     required this.sinirsiz,
     required this.kotaKalan,
+    this.sureDk,
   });
   factory OturumYaniti.fromJson(Map<String, dynamic> j) {
     final kota = j['kota'] is Map ? Map<String, dynamic>.from(j['kota'] as Map) : const <String, dynamic>{};
@@ -74,6 +76,7 @@ class OturumYaniti {
       sorular: sorular,
       sinirsiz: kota['sinirsiz'] == true,
       kotaKalan: kota['kalan'] is num ? (kota['kalan'] as num).toInt() : null,
+      sureDk: (j['sure'] is num) ? (j['sure'] as num).toInt() : null,
     );
   }
 }

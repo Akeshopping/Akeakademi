@@ -10,6 +10,9 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:ake_akademi/ui/soru.dart';
+import 'package:ake_akademi/ui/tema.dart';
+
 import '../ozellik_test.dart' show ekran, model;
 import '../sahte_sunucu.dart';
 
@@ -100,5 +103,27 @@ void main() {
       }
       await t.pumpWidget(const SizedBox());
     }, skip: _dizin == null);
+
+    for (final uzun in [false, true]) {
+      testWidgets('görüntü $etiket soru ${uzun ? 'uzun' : 'kisa'}', (t) async {
+        t.platformDispatcher.textScaleFactorTestValue = o;
+        addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+        ekran(t, w, yukseklik: h);
+        final s = SahteSunucu();
+        if (uzun) {
+          s.sorular[0]['q'] = 'Bir okulda 9. sınıf öğrencileri sabah ve öğleden sonra olmak üzere iki ayrı grupta kütüphane çalışması yapıyor. Sabah grubunun sayısı öğleden sonra grubunun sayısının üç katından beş eksiktir. Her iki gruptan ikişer öğrenci diğer gruba geçtiğinde sabah grubunun sayısı öğleden sonra grubunun sayısının iki katına eşit oluyor. Buna göre başlangıçta sabah grubunda kaç öğrenci vardır? Çözümünüzü adım adım düşünerek ilerleyiniz ve işlem hatası yapmamaya özen gösteriniz.';
+          s.sorular[0]['o'] = [for (final x in ['Birinci', 'İkinci', 'Üçüncü', 'Dördüncü', 'Beşinci']) '$x seçenek: iki basamaklı bir sayıdır ve rakamları toplamı çifttir.'];
+        }
+        final m = model(s);
+        await m.baslat();
+        final k = GlobalKey();
+        await t.pumpWidget(RepaintBoundary(key: k, child: MaterialApp(debugShowCheckedModeBanner: false, theme: akeTema(koyu: koyu), home: SoruEkrani(model: m, ders: 'mat', konu: 'Sayılar'))));
+        await t.pumpAndSettle();
+        await t.tap(find.textContaining(uzun ? 'Üçüncü' : 'c').first);
+        await t.pump();
+        await _yaz(t, k, '$etiket-soru-${uzun ? 'uzun' : 'kisa'}');
+        await t.pumpWidget(const SizedBox());
+      }, skip: _dizin == null);
+    }
   }
 }

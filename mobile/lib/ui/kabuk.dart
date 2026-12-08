@@ -164,6 +164,7 @@ class _UstCubuk extends StatelessWidget {
             child: AkeDokun(
               basinca: () => model.menuyeGit(MenuSayfasi.ayarlar),
               child: SizedBox(
+                key: const ValueKey('hesap-dugmesi'),
                 width: 48,
                 height: 48,
                 child: Center(

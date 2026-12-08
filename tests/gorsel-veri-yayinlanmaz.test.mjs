@@ -6,7 +6,7 @@ import path from "node:path";
 import { korunanMi } from "../lib/yol-koruma.js";
 
 const VERI = "mobile/test/gorsel/gercek_veri.dart";
-const IZLER = ["ok-9361e8bbc7", "ake-tyt-trk-159", "Deneme Öğrenci", "grup düşüncesi", "doluHesapAlanlari"];
+const IZLER = ["ok-9361e8bbc7", "ake-tyt-trk-159", "ok-dc868dedca", "ok-8e857f094a", "ok-1f6b4c1165", "gercekIsaretliSorular", "Deneme Öğrenci", "grup düşüncesi", "doluHesapAlanlari"];
 
 function dosyalar(dir, cikti = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {

@@ -31,6 +31,18 @@ for G in 320 390; do
     --dart-define=GENISLIK=$G 2>&1 | tee kanit/drive-$G.log
   if [ "${PIPESTATUS[0]}" != "0" ]; then echo "DRIVE_HATA_$G" | tee -a kanit/cihaz.txt; DRIVE_HATASI=1; fi
 done
+# 1a) GERÇEK yayımlı sorular (işaretli matematik/fen + gerçek kısa/uzun): 390 ve 820 dp, normal ve 2x yazı. Çıktı: kanit/gercek-soru-*.log
+for G in 390 820; do
+  cihaz $G
+  for OLC in 1.0 2.0; do
+    adb shell settings put system font_scale $OLC
+    sleep 2
+    flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/gercek_soru_test.dart -d emulator-5554 \
+      --dart-define=GENISLIK=$G --dart-define=OLCEK=x${OLC%.*} 2>&1 | tee kanit/gercek-soru-$G-x${OLC%.*}.log
+    if [ "${PIPESTATUS[0]}" != "0" ]; then echo "GERCEK_SORU_HATA_${G}_$OLC" | tee -a kanit/cihaz.txt; fi
+  done
+done
+adb shell settings put system font_scale 1.0
 # 1b) tablet ekranları ayrı işte (tool/emulator_tablet.sh): bu iş 60 dk sınırına takılıyordu.
 mkdir -p kanit/ekranlar && cp -r ekran-kanit/*.png kanit/ekranlar/ 2>/dev/null || true
 

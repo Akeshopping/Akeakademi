@@ -60,10 +60,10 @@ void main() {
             expect(b.right, lessThanOrEqualTo(w - sol + 0.5), reason: 'Cevapla okuma sütununun sağına taşıyor (${b.right} > ${w - sol})');
           }
           // 3) şıklarla ilişki: sonuna kaydırınca SON şık Cevapla'nın üstünde kalır (örtülmez)
-          final liste = find.byType(Scrollable).first;
-          await t.drag(liste, const Offset(0, -4000));
+          final sonSik = uzun ? find.textContaining('Beşinci').last : find.text('e');
+          await t.scrollUntilVisible(sonSik, 300, scrollable: find.byType(Scrollable).first);
           await t.pumpAndSettle();
-          final son = _r(t, uzun ? find.textContaining('Beşinci').last : find.text('e'));
+          final son = _r(t, sonSik);
           expect(son.bottom, lessThanOrEqualTo(b.top + 0.5), reason: 'son şık Cevapla tarafından örtülüyor (şık alt ${son.bottom}, düğme üst ${b.top})');
           // 4) metin kesilmemiş
           expect(t.takeException(), isNull);

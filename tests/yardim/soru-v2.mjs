@@ -106,9 +106,10 @@ export function sizintiBul(v, yasak = YASAKLI_ANAHTAR) {
 export const SORU_ANAHTARLARI = new Set(["id", "s", "t", "d", "p", "q", "o"]);
 
 /* ---- yönetim uçları + sahte Anthropic (PR 3) ---- */
-export async function yonetimIstek(T, yol, { m = "POST", govde, cookie } = {}) {
+/* uretKapali:true → varsayılan üretim kapısı (AKE_SORU_URET_ACIK yok) sınanır; aksi hâlde eski yazıcı testleri için kapı açık verilir. */
+export async function yonetimIstek(T, yol, { m = "POST", govde, cookie, uretKapali = false } = {}) {
   const mod = await import(pathToFileURL(resolve("functions/api/yonetim/[[yol]].js")).href);
-  const r = await mod.onRequest({ request: new Request(KOK + "/api/yonetim/" + yol, { method: m, headers: { "content-type": "application/json", origin: KOK, ...(cookie ? { cookie } : {}) }, body: m === "GET" ? undefined : JSON.stringify(govde || {}) }), env: T.env, params: { yol: [yol] } });
+  const r = await mod.onRequest({ request: new Request(KOK + "/api/yonetim/" + yol, { method: m, headers: { "content-type": "application/json", origin: KOK, ...(cookie ? { cookie } : {}) }, body: m === "GET" ? undefined : JSON.stringify(govde || {}) }), env: uretKapali ? T.env : { ...T.env, AKE_SORU_URET_ACIK: "1" }, params: { yol: [yol] } });
   const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch (e) { }
   return { s: r.status, j, t };
 }

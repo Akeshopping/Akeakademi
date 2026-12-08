@@ -9,6 +9,8 @@
 | `POST /api/soru/oturum` | `{istek, mod: practice\|exam, adet, ders?, konu?, zorluk?}` → `{oturum, mod, adet, sonaErme, sorular:[{id,s,t,d,p?,q,o}], kota}`. **a/x/h/rk/json/kopya_of/kaynak yok.** |
 | `POST /api/soru/cevap` | `{oturum, soru, secim 0-4}` → pratik: `{dogru, a, x}` (ilk cevapta; sonra kilitli, farklı seçim `409 cevap_kilitli`); sınav: `{kaydedildi:true}` (bitene kadar değiştirilebilir, anahtar yok). |
 | `POST /api/soru/bitir` | Sahibi atomik bitirir; idempotent. Sınav: tüm sorular + `secim, a, x, dogru`; pratik: yalnız cevaplananların anahtarı. |
+| `GET /api/soru/acik` | Çağıranın açık (bitmemiş, süresi dolmamış) oturumları, en yeni önce, en çok 10: `{oturumlar:[{oturum, mod, adet, cevaplanan, olusturma, sonaErme}]}`. Salt okuma. |
+| `POST /api/soru/devam` | `{oturum}` → `/oturum` yanıtı (`sorular` aynı sıra, anahtarsız) + `cevaplar:[{soru, secim}]`, `simdi` (sunucu saati, ms), `olusturma` (oturum açılışı, ms; süre cihaz saatine bağlanmasın diye); **pratikte** cevaplanmış sorular için ayrıca `dogru, a, x` (öğrenci o cevabı zaten görmüştü), cevaplanmamışta anahtar YOK; sınavda yalnız seçim. Kota/oturum DEĞİŞMEZ (hak oturum açılırken ayrılmıştı; ikinci kez düşmez). Başkasının/var olmayan 404; bitti 409 `oturum_bitti`; süre doldu 410 `sure_doldu`. |
 | `GET /api/soru/ozet` | Yalnız sayılar (ders/konu/zorluk); metin, şık, a/x yok. |
 
 Sıra: **bayrak → yöntem/yol → aynı-origin (CSRF) → oturum (çerezden kid) → şema → iş.** Tüm yanıtlar `Cache-Control: private, no-store`. Bilinmeyen alan (örn. `idler`, `kid`, `oturum`/`id` ile kendi kimliğini seçme) `400`.
@@ -52,6 +54,15 @@ Doğrulama: yerel SQLite kabuğunda (iç içe geçen istekler, her noktada hata 
 
 > **PR 3 ile giderildi (yalnız `AKE_SORU_V2=1` iken).** Ayrıntı ve cutover sırası: [`soru-bankasi-yazim.md`](soru-bankasi-yazim.md). Aşağıdaki metin PR 2 zamanındaki durumu anlatır.
 
-`functions/api/yonetim/[[yol]].js` → `soru-uret` bugün yeni `onayli` soruları **legacy biçimde** yazar (`id, s, t, d, json, durum, tarih, karar`); `govde, a, x, h, rk, kaynak` kanonik kolonlarını **doldurmaz**. V2 uygun-soru koşulu (`durum IN ('banka','onayli') AND kopya_of IS NULL AND govde IS NOT NULL AND a IS NOT NULL AND x IS NOT NULL`) olduğundan, production göçünden SONRA üretilen yeni legacy `ok-*` soruları kanonik backfill/write-path yapılmazsa V2 havuzuna GİRMEZ. Bu PR'da yönetim kodu değiştirilmedi.
+`functions/api/yonetim/[[yol]].js` → `soru-uret` (KALDIRILDI — doğrudan AI üretimi yok; denetimli içe aktarma + `soru-karar` sürer). Eskiden yeni `onayli` soruları **legacy biçimde** yazar (`id, s, t, d, json, durum, tarih, karar`); `govde, a, x, h, rk, kaynak` kanonik kolonlarını **doldurmaz**. V2 uygun-soru koşulu (`durum IN ('banka','onayli') AND kopya_of IS NULL AND govde IS NOT NULL AND a IS NOT NULL AND x IS NOT NULL`) olduğundan, production göçünden SONRA üretilen yeni legacy `ok-*` soruları kanonik backfill/write-path yapılmazsa V2 havuzuna GİRMEZ. Bu PR'da yönetim kodu değiştirilmedi.
 
 **V2 frontend cutover'ı ve `/api/sorular`'ın kapatılması öncesinde, yönetim soru üretim write-path'i kanonik kolonları (`govde, a, x, h, rk, kaynak`) atomik olarak dolduracak şekilde güncellenmek ZORUNDADIR.** Bu iş sonraki uygun PR'a blocker olarak taşınmıştır.
+
+## `ara` filtresi (mobil Soru ara)
+`POST /api/soru/oturum` gövdesine isteğe bağlı `ara` (2–60 karakter metin) eklendi: soru metni/paragraf/seçeneklerde geçen kelime. Parametreli `LIKE` (`%`, `_`, `\` etkisizleştirilir); sonuç yoksa `503 banka_yok`. Aynı `istek` kimliği + farklı filtre `409`. SQLite küçük/büyük harf eşlemesi yalnız ASCII'dir: Türkçe büyük harf (Ç, İ…) için yazıldığı gibi eşleşme yedektir.
+
+## Deneme sonucunun Gelişim geçmişine kaydı (`POST /api/soru/ilerleme {oturum, tz}`, sınav oturumu)
+- Yalnız **bitmiş** (`bitir` çağrılmış) sınav oturumu işlenir; açıksa `409 oturum_acik`. Başkasının oturumu `404`.
+- Web `finishRun()` ile aynı iki sonuç: (1) her soru `stats`'a (doğru/yanlış; **boş** yalnız `topic[2]`, günlük sayaca girmez); (2) `exams` belgesine tek özet kaydı `{id:"m:<oturum>", kind:"exam", mode:"exam", src:"mobil", d, y, b, net, sections, ...}` (`qs` yok; en çok 60 kayıt).
+- **Çift sayım koruması:** özet kaydı kimliği oturuma bağlıdır; stats ile `ilerleme_olay` (boşlar dahil tüm sorular) tek batch'te "stats gerçekten değişti" şartıyla yazılır; özet yazılamazsa stats'a dokunulmaz. Kısmi hata sonrası yeniden denemede özet çiftlenmez, stats bir kez işlenir. Oturumsuz çağrı (süpürme) bitmiş ama işlenmemiş denemeleri toparlar.
+- Testler: `tests/mobil-deneme-gelisim.test.mjs` (gerçek sunucu kodu, node:sqlite).

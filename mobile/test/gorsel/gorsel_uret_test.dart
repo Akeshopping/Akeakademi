@@ -61,6 +61,9 @@ void main() {
     ('390', 390, 844, 1.0, false),
     ('390', 390, 844, 2.0, false),
     ('390', 390, 844, 1.0, true),
+    ('820', 820, 1180, 2.0, true),
+    ('1180', 1180, 820, 2.0, true),
+    ('390', 390, 844, 2.0, true),
   ];
   for (final (ad, w, h, o, koyu) in yapilandirmalar) {
     final etiket = '$ad-x${o.toStringAsFixed(0)}-${koyu ? 'koyu' : 'acik'}';
@@ -122,7 +125,7 @@ void main() {
         await _yaz(t, k, '$etiket-gercek-${uzun ? 'uzun' : 'kisa'}-0-bos');
         // YANLIŞ şık (C) seçilir: seçili durum, ardından cevap sonrası (yanlış C + doğru B) görüntülenir
         await t.tap(uzun ? find.textContaining('Liderlerin').first : find.text('3').first);
-        await t.pump();
+        await t.pumpAndSettle(); // 180 ms seçim animasyonu bitsin (önceki sürümde tek kare alınıp rozet yarı geçişte silik görünüyordu)
         await _yaz(t, k, '$etiket-gercek-${uzun ? 'uzun' : 'kisa'}-1-secili');
         await t.tap(find.text('Cevapla'));
         await t.pumpAndSettle();

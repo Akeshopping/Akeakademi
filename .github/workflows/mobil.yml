@@ -390,3 +390,39 @@ jobs:
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "Tablet emülatör kanıtı ${KANIT_SHA::7} [skip ci]"
           git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/kanit/pr43-tablet${{ matrix.genislik }}-x${{ matrix.olcek }}-${KANIT_SHA::7}"
+
+  gorsel:
+    name: Flutter widget görüntüleri (EMÜLATÖR/CİHAZ DEĞİL; 820/1180/390 dp, açık/koyu, 1×/2× yazı)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write   # yalnız kanıt dalı (kanit/gorsel-<sha>); main/Production'a yazılmaz
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Platform klasörleri ve bağımlılıklar
+        run: ./kur.sh
+      - name: Görüntüleri üret
+        env:
+          GORSEL_DIZIN: ${{ github.workspace }}/gorsel-cikti
+        run: flutter test test/gorsel/gorsel_uret_test.dart --reporter expanded
+      - name: Görüntüleri kanıt dalına yayınla
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          KANIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        working-directory: .
+        run: |
+          set -e
+          test -d gorsel-cikti || exit 0
+          cd gorsel-cikti
+          git init -q -b "kanit/gorsel-${KANIT_SHA::7}"
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Flutter widget görüntüleri ${KANIT_SHA::7} (emülatör/cihaz değil) [skip ci]"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/kanit/gorsel-${KANIT_SHA::7}"

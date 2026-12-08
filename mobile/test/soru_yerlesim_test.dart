@@ -1,0 +1,125 @@
+// Soru ekranında "Cevapla" konumu/ilişkisi + tablet iyileştirme ölçümleri (WIDGET TESTİ: emülatör/gerçek cihaz değil).
+import 'package:ake_akademi/durum/uygulama.dart';
+import 'package:ake_akademi/ui/ortak.dart';
+import 'package:ake_akademi/ui/soru.dart';
+import 'package:ake_akademi/ui/tema.dart';
+import 'package:ake_akademi/veri/api.dart';
+import 'package:ake_akademi/veri/ilerleme.dart';
+import 'package:ake_akademi/veri/oturum_deposu.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'ozellik_test.dart' show ac, ekran;
+import 'sahte_sunucu.dart';
+
+const _uzunSoru =
+    'Bir okulda 9. sınıf öğrencileri sabah ve öğleden sonra olmak üzere iki ayrı grupta kütüphane çalışması yapıyor. Sabah grubunun sayısı öğleden sonra '
+    'grubunun sayısının üç katından beş eksiktir. Her iki gruptan ikişer öğrenci diğer gruba geçtiğinde sabah grubunun sayısı öğleden sonra grubunun '
+    'sayısının iki katına eşit oluyor. Buna göre başlangıçta sabah grubunda kaç öğrenci vardır? Çözümünüzü adım adım düşünerek ilerleyiniz ve işlem '
+    'hatası yapmamaya özen gösteriniz. Soruda verilen bütün bilgileri kullanmayı unutmayınız; yalnız tek bir doğru seçenek vardır.';
+
+Future<void> _soruAc(WidgetTester t, {required double w, required double h, required double olcek, required bool uzun}) async {
+  t.platformDispatcher.textScaleFactorTestValue = olcek;
+  addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+  ekran(t, w, yukseklik: h);
+  final s = SahteSunucu();
+  if (uzun) {
+    s.sorular[0]['q'] = _uzunSoru;
+    s.sorular[0]['o'] = [
+      for (final h in ['Birinci', 'İkinci', 'Üçüncü', 'Dördüncü', 'Beşinci']) '$h seçenek: iki basamaklı bir sayıdır ve rakamları toplamı çifttir, ayrıca dokuza bölünmez.'
+    ];
+  }
+  final api = AkeApi(taban: 'https://test.ake', istemci: s.istemci, depo: BellekDeposu(SahteSunucu.anahtar));
+  final m = UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali'}));
+  await m.baslat();
+  await t.pumpWidget(MaterialApp(theme: akeTema(koyu: false), home: SoruEkrani(model: m, ders: 'mat', konu: 'Sayılar')));
+  await t.pumpAndSettle();
+  await t.tap(uzun ? find.textContaining('Üçüncü').first : find.text('c'));
+  await t.pump();
+}
+
+Rect _r(WidgetTester t, Finder f) => t.getRect(f);
+
+void main() {
+  group('Cevapla konumu', () {
+    for (final (w, h, o) in [(390.0, 844.0, 1.0), (390.0, 844.0, 2.0), (820.0, 1180.0, 1.0), (820.0, 1180.0, 2.0), (1180.0, 820.0, 1.0), (1180.0, 820.0, 2.0)]) {
+      for (final uzun in [false, true]) {
+        testWidgets('${w.toInt()}×${h.toInt()} yazı ×$o ${uzun ? 'UZUN' : 'KISA'} soru: Cevapla görünür, ≥48 dp, okuma sütunuyla hizalı, şıkları örtmez', (t) async {
+          await _soruAc(t, w: w, h: h, olcek: o, uzun: uzun);
+          final bas = find.text('Cevapla');
+          expect(bas, findsOneWidget);
+          final b = _r(t, find.ancestor(of: bas, matching: find.byType(AkeDugme)).first);
+          // 1) her zaman ekranda ve alt kenara yaslı
+          expect(b.bottom, lessThanOrEqualTo(h), reason: 'Cevapla ekran dışında (alt ${b.bottom} > $h)');
+          expect(b.top, greaterThanOrEqualTo(0));
+          expect(b.height, greaterThanOrEqualTo(48), reason: 'dokunma yüksekliği ${b.height}');
+          // 2) tablette düğme, soru/şık sütunuyla (≤720 dp, ortalı) aynı sütunda: tam genişliğe yayılmaz
+          if (w > kOkumaSutunu) {
+            final sol = (w - kOkumaSutunu) / 2;
+            expect(b.left, greaterThanOrEqualTo(sol - 0.5), reason: 'Cevapla okuma sütununun soluna taşıyor (${b.left} < $sol)');
+            expect(b.right, lessThanOrEqualTo(w - sol + 0.5), reason: 'Cevapla okuma sütununun sağına taşıyor (${b.right} > ${w - sol})');
+          }
+          // 3) şıklarla ilişki: sonuna kaydırınca SON şık Cevapla'nın üstünde kalır (örtülmez)
+          final sonSik = uzun ? find.textContaining('Beşinci').last : find.text('e');
+          await t.scrollUntilVisible(sonSik, 300, scrollable: find.byType(Scrollable).first);
+          await t.pumpAndSettle();
+          final son = _r(t, sonSik);
+          expect(son.bottom, lessThanOrEqualTo(b.top + 0.5), reason: 'son şık Cevapla tarafından örtülüyor (şık alt ${son.bottom}, düğme üst ${b.top})');
+          // 4) metin kesilmemiş
+          expect(t.takeException(), isNull);
+          await t.pumpWidget(const SizedBox());
+        });
+      }
+    }
+  });
+
+  group('Tablet iyileştirme ölçümleri', () {
+    testWidgets('Ayarlar: Alan/hedef seçenekleri tam genişlik DEĞİL, satıra sığanlar yan yana (820 dp)', (t) async {
+      final m = await ac(t, SahteSunucu(), genislik: 820, yukseklik: 1180);
+      m.menuyeGit(MenuSayfasi.ayarlar);
+      await t.pumpAndSettle();
+      final h40 = find.byKey(const ValueKey('hedef-40'));
+      final h60 = find.byKey(const ValueKey('hedef-60'));
+      expect(t.getSize(h40).width, lessThan(200), reason: 'hedef seçeneği ${t.getSize(h40).width} dp: tam genişlik');
+      expect((t.getTopLeft(h40).dy - t.getTopLeft(h60).dy).abs(), lessThan(1), reason: '40 ve 60 aynı satırda olmalı');
+      await t.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('Üst çubuk hesap harfi 2× yazıda 32 dp daireye sığar (kesilmez)', (t) async {
+      t.platformDispatcher.textScaleFactorTestValue = 2.0;
+      addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+      await ac(t, SahteSunucu());
+      final harf = find.descendant(of: find.byKey(const ValueKey('hesap-dugmesi')), matching: find.byType(Text));
+      expect(harf, findsOneWidget);
+      expect(t.getSize(harf).height, lessThanOrEqualTo(24), reason: 'harf kutusu ${t.getSize(harf).height} dp; 32 dp dairenin yazılabilir karesi 24 dp');
+      await t.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('Soru Çöz adım rozeti 2× yazıda rakamı kesmez', (t) async {
+      t.platformDispatcher.textScaleFactorTestValue = 2.0;
+      addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+      final m = await ac(t, SahteSunucu());
+      m.sekmeGit(1);
+      await t.pumpAndSettle();
+      final rakam = find.byKey(const ValueKey('adim-no-1'));
+      expect(rakam, findsOneWidget);
+      final kutu = t.getSize(find.ancestor(of: rakam, matching: find.byType(Container)).first);
+      expect(t.getSize(rakam).height, lessThanOrEqualTo(kutu.height * 0.75), reason: 'rakam ${t.getSize(rakam).height} dp, rozet ${kutu.height} dp (yazılabilir kare ≈ %72)');
+      await t.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('Yan gezinme: varsayılan YARI SAYDAM + bulanık; yüksek karşıtlık/azaltılmış şeffaflıkta OPAK', (t) async {
+      await ac(t, SahteSunucu(), genislik: 820, yukseklik: 1180);
+      expect(find.byType(BackdropFilter), findsWidgets);
+      Color renk() => ((t.widget<Container>(find.byKey(const ValueKey('yan-gezinme'))).decoration) as BoxDecoration).color!;
+      expect(renk().a, lessThan(1.0));
+      await t.pumpWidget(const SizedBox());
+      t.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(highContrast: true);
+      addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
+      await ac(t, SahteSunucu(), genislik: 820, yukseklik: 1180);
+      expect(find.descendant(of: find.byKey(const ValueKey('yan-gezinme')), matching: find.byType(BackdropFilter)), findsNothing, reason: 'bulanıklık kapalı olmalı');
+      expect(renk().a, 1.0, reason: 'opak olmalı');
+      await t.pumpWidget(const SizedBox());
+    });
+  });
+}

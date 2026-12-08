@@ -58,7 +58,7 @@ class _PaketSekmesiState extends State<PaketSekmesi> with WidgetsBindingObserver
               SizedBox(height: 16),
               Text('Ücretsiz: günlük soru ve aylık deneme hakkı, çalışma planı ve gelişim.'),
               SizedBox(height: 8),
-              Text('Atılım: sınırsız soru ve deneme, her ay belirli sayıda AI öğretmen mesajı.'),
+              Text('Atılım: günlük soru ve aylık deneme sınırı yok, her ay belirli sayıda AI öğretmen mesajı.'),
             ]);
           case OdemeFazi.magazaYok:
             return DurumKutusu(simge: Icons.storefront_rounded, baslik: 'Mağazaya ulaşılamıyor', aciklama: 'Bu cihazda Google Play ya da App Store satın alma şu an kullanılamıyor. Mağaza hesabına giriş yaptığından emin olup tekrar dene.', dugme: 'Tekrar dene', basinca: _o.yenile);
@@ -195,7 +195,7 @@ class _PaketSekmesiState extends State<PaketSekmesi> with WidgetsBindingObserver
     final satirlar = _o.paketler.where((p) => p.plan == plan).toList();
     final ad = plan == 'premium' ? 'Premium' : 'Atılım';
     final mesaj = _o.hak(plan, 'mesaj'); // rakam sunucunun gerçek ayarıdır; bilinmiyorsa yazılmaz
-    final aciklama = mesaj == null ? 'Sınırsız soru ve deneme; AI öğretmen mesaj hakkı.' : 'Sınırsız soru ve deneme; ayda $mesaj AI öğretmen mesajı.';
+    final aciklama = mesaj == null ? 'Günlük soru ve aylık deneme sınırı yok; AI öğretmen mesaj hakkı.' : 'Günlük soru ve aylık deneme sınırı yok; ayda $mesaj AI öğretmen mesajı.';
     return KartKutu(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(ad, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),

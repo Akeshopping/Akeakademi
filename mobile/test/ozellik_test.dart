@@ -198,7 +198,7 @@ void main() {
       s.paketli = true; // satın alma başka ekranda doğrulandı
       m.sekmeGit(2);
       await t.pumpAndSettle();
-      expect(find.textContaining('deneme sayısı sınırsız'), findsOneWidget);
+      expect(find.textContaining('aylık deneme sınırı yok'), findsOneWidget);
       expect(t.widget<AkeDugme>(find.ancestor(of: find.text('Denemeyi başlat'), matching: find.byType(AkeDugme))).basinca, isNotNull);
     });
 
@@ -230,7 +230,7 @@ void main() {
       final s = SahteSunucu()..paketli = true;
       await ac(t, s);
       await sekme(t, 2);
-      expect(find.textContaining('sınırsız'), findsOneWidget);
+      expect(find.textContaining('sınırı yok'), findsOneWidget);
     });
 
     test('süre: 20 soru 28 dk (site 120 soru / 165 dk oranı)', () {

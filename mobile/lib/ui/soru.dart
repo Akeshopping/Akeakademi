@@ -278,7 +278,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
           return DurumKutusu(
             simge: Icons.lock_clock,
             baslik: 'Ücretsiz hakkın bitti',
-            aciklama: 'Bugünkü ücretsiz soru hakkını kullandın. Paketle sınırsız soru çözebilir veya gün değişince ücretsiz hakkınla devam edebilirsin.',
+            aciklama: 'Bugünkü ücretsiz soru hakkını kullandın. Paketle günlük soru sınırı olmadan çözebilir veya gün değişince ücretsiz hakkınla devam edebilirsin.',
             dugme: 'Paketleri gör',
             basinca: () {
               Navigator.of(context).pop();

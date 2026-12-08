@@ -289,7 +289,7 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         const Text('Erişim kodu', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
         const SizedBox(height: 6),
-        Text('Paket erişim kodun varsa hesabına bağla; AI öğretmen ve sınırsız soru açılır.', style: TextStyle(color: t.murekkep2, height: 1.4)),
+        Text('Paket erişim kodun varsa hesabına bağla; AI öğretmen açılır, günlük soru sınırı kalkar.', style: TextStyle(color: t.murekkep2, height: 1.4)),
         const SizedBox(height: 12),
         TextField(key: const ValueKey('ayar-kod'), controller: _kod, textCapitalization: TextCapitalization.characters, autocorrect: false, enableSuggestions: false, decoration: const InputDecoration(labelText: 'Kod', border: OutlineInputBorder())),
         if (_kodHatasi != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(_kodHatasi!, style: TextStyle(color: t.yanlis))),

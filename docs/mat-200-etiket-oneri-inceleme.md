@@ -1,6 +1,8 @@
-# ake-mat-200: sınav ve konu etiketi (soru bazında)
+# ake-mat-200: 20 etiket ÖNERİSİ — UYGULANMADI, eğitmen incelemesi bekliyor
 
-Kapsam: `sorular/ake-mat-200.json` içindeki 200 soru. Soru metni, şıklar, cevap, çözüm ve zorluk **değişmedi** (testle kilitli: `tests/mat200-sinav-etiket.test.mjs`, gövde özeti ana sürüm `93c46c5` ile birebir aynı). Yalnız `s` (TYT `mat` / AYT `amat`) ve `t` (konu) alanları değişti; kimlikler aynı.
+> Karar (8 Aralık 2026): bu etiket değişikliği #66'dan ÇIKARILDI; `sorular/ake-mat-200.json` ana sürümle aynı. Aşağıdaki tablo yalnız inceleme listesidir. **Beş belirsiz etiketle olası çakışma:** bu listedeki "orta" güvenli 5 soru (001, 003, 005, 009, 015) ile "5 belirsiz etiket" aynı küme olabilir; bunu eğitmen netleştirir (depoda 5'lik ayrı bir liste yok, çakışma DOĞRULANMADI).
+
+Kapsam: `sorular/ake-mat-200.json` içindeki 200 soru. Soru metni, şıklar, cevap, çözüm ve zorluk **değişmedi** (test: `tests/mat200-sinav-etiket.test.mjs`, gövde özeti ana sürüm `93c46c5` ile birebir aynı). Yalnız `s` (TYT `mat` / AYT `amat`) ve `t` (konu) alanları değişti; kimlikler aynı.
 
 ## Neden değişti
 Önceden 20 "YKS ileri düzey" sorunun hepsi `s: mat` (TYT Matematik) ve konu `YKS ileri düzey karma` idi. Sonuç: logaritma, trigonometri, türev, integral, polinom, parabol gibi **AYT konuları TYT öğrencisine** TYT adıyla çıkıyordu, konu listesinde de genel bir "karma" başlığı vardı. Hepsini toplu AYT yapmak da yanlış: 9 soru TYT konusudur (EBOB-EKOK, problemler, mantık, mutlak değer vb.).

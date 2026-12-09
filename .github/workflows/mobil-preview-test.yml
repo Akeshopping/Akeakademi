@@ -208,6 +208,8 @@ jobs:
     name: Emülatör ekranı — 3/5/10 seçici (Soru çöz, ders seçmeden önce) + hak 0 durumu
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      contents: write   # yalnız kanıt dalını (kanit/secici-<sha>) yayınlamak için; main/Production'a yazılmaz
     defaults:
       run:
         working-directory: mobile
@@ -247,6 +249,20 @@ jobs:
           name: ake-secici-ekran-kaniti
           path: mobile/ekran-kanit/*.png
           retention-days: 14
+      - name: Ekran görüntülerini kanıt dalında yayınla (main/Production'a dokunmaz, [skip ci])
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          test -d ekran-kanit || exit 0
+          rm -rf /tmp/kanit && mkdir /tmp/kanit && cp ekran-kanit/*.png /tmp/kanit/
+          echo "yapi: ${YAPI} commit: ${GITHUB_SHA}" > /tmp/kanit/YAPI.txt
+          cd /tmp/kanit
+          git init -q -b "kanit/secici-${GITHUB_SHA::7}"
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Seçici ekran kanıtı ${GITHUB_SHA::7} [skip ci]"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/kanit/secici-${GITHUB_SHA::7}"
 
   onceki-apk-icerigi:
     name: Telefona verilen önceki APK'lerin içeriği (artefakt dizeleri)

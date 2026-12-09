@@ -294,7 +294,7 @@ void main() {
       expect(_oturumGovdeleri(s), isEmpty);
     });
 
-    testWidgets('Soru ara ve Paragraf sekmelerinde de seçici görünür; hak 0 iken Ara ve çöz pasif, seçilen adet isteğe gider', (t) async {
+    testWidgets('Soru ara sekmesinde de seçici görünür; seçim model üzerinde tutulur', (t) async {
       await _buyukEkran(t);
       final s = SahteSunucu()..ozetOzel = _ozet({'Sayılar': {1: 10, 2: 10, 3: 10}});
       final m = _model(s);
@@ -305,7 +305,10 @@ void main() {
       await t.pumpAndSettle();
       expect(find.byKey(const ValueKey('adet-3')), findsOneWidget);
       expect(m.testAdedi, 3);
+    });
 
+    testWidgets('hak 0 iken Ara ve çöz pasif', (t) async {
+      await _buyukEkran(t);
       final s0 = SahteSunucu()
         ..kalanSoruHak = 0
         ..ozetOzel = _ozet({'Sayılar': {1: 10, 2: 10, 3: 10}});
@@ -316,5 +319,6 @@ void main() {
       await t.pumpAndSettle();
       expect(t.widget<AkeDugme>(find.byKey(const ValueKey('ara-baslat'))).basinca, isNull);
     });
+  });
   });
 }

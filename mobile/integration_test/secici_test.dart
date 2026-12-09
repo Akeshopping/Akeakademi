@@ -56,6 +56,7 @@ void main() {
     await binding.takeScreenshot('$ad-2-soru-coz-5-secili');
     await t.tap(find.text('TYT'));
     await t.pumpAndSettle();
+    await t.scrollUntilVisible(find.text('Matematik'), 200, scrollable: find.byType(Scrollable).first);
     await t.tap(find.text('Matematik'));
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('ayar-baslik')), findsOneWidget);

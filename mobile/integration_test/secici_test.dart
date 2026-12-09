@@ -26,7 +26,7 @@ Map<String, dynamic> _ozet() => {
     };
 
 UygulamaModeli _model(SahteSunucu s) {
-  final api = AkeApi(taban: 'https://test.ake', istemci: s.istemci, depo: BellekDeposu());
+  final api = AkeApi(taban: 'https://test.ake', istemci: s.istemci, depo: BellekDeposu(SahteSunucu.anahtar));
   return UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali'}));
 }
 

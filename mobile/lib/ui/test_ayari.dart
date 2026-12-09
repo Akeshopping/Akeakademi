@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../veri/hak_hesabi.dart';
 import '../veri/modeller.dart';
-import 'ortak.dart';
 import 'tema.dart';
 
 /// Bu derlemenin ayırt edici numarası (CI: `--dart-define=AKE_BUILD=<commit>-r<çalışma no>`); yerelde "yerel".

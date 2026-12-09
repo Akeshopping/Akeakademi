@@ -1143,7 +1143,7 @@ html.fx-lite .top .btn,html.fx-lite .vitrin .btn{-webkit-backdrop-filter:none;ba
 .sc3-pair{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 .sc3-pair .sc3-step{padding:16px}
 .sc3-opt{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.sc3-opt5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.sc3-opt5{grid-template-columns:repeat(4,minmax(0,1fr))}
 .sc3-o{min-height:48px;padding:0 10px;text-align:center;font-weight:600;font-size:15px;display:grid;place-items:center}
 .sc3-sum{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
 .sc3-sum h2,.sc3-osym h2{margin:0 0 12px;font-size:17px}
@@ -1164,11 +1164,11 @@ html.fx-lite .top .btn,html.fx-lite .vitrin .btn{-webkit-backdrop-filter:none;ba
 @media (min-width:700px){
   .sc3-exams{grid-template-columns:2fr 2fr 1.25fr}.sc3-ex.yd{grid-column:auto;flex-direction:column;align-items:flex-start;gap:3px;min-height:104px}.sc3-ex.yd .sc3-ex-t{font-size:26px}.sc3-ex.yd .sc3-ex-m{margin-top:auto;padding-top:6px}
   .sc3-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
-  .sc3-opt{grid-template-columns:repeat(4,minmax(0,1fr))}.sc3-opt5{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .sc3-opt{grid-template-columns:repeat(4,minmax(0,1fr))}.sc3-opt5{grid-template-columns:repeat(7,minmax(0,1fr))}
 }
 @media (min-width:700px) and (max-width:1023.98px){.sc3-aside{display:grid;grid-template-columns:1fr 1fr;gap:14px}.sc3-osym{margin-top:0}}
 @media (min-width:1024px){.sc3-grid{grid-template-columns:minmax(0,1fr) 340px}.sc3-aside{position:sticky;top:84px}}
-@media (max-width:699.98px){.sc3-pair .sc3-opt{grid-template-columns:repeat(2,minmax(0,1fr))}.sc3-opt5{grid-template-columns:repeat(3,minmax(0,1fr))}.sc3-hero{border-radius:18px}}
+@media (max-width:699.98px){.sc3-pair .sc3-opt{grid-template-columns:repeat(2,minmax(0,1fr))}.sc3-pair .sc3-opt5,.sc3-opt5{grid-template-columns:repeat(4,minmax(0,1fr))}.sc3-hero{border-radius:18px}}
 @media (max-width:420px){.sc3-step{padding:15px}.sc3-ex{padding:14px 38px 14px 14px}}
 @media (prefers-reduced-motion:reduce){.sc3-new{animation:none}.sc3-bar i,.sc3-ex,.sc3-d,.sc3-k,.sc3-o{transition:none}}
 :root[data-motion="off"] .sc3-new{animation:none}:root[data-motion="off"] .sc3-bar i{transition:none}
@@ -8656,7 +8656,7 @@ function vStudio() {
   const konu = !s ? "" : !tops.length ? `<div class="empty">Bu ders için henüz konu bulunamadı. Başka bir ders seç.</div>`
     : `<div class="sc3-kl" role="group" aria-label="Konu">${konuSatir("", "Tüm konular", `${tops.length} konudan karışık${ders.n ? ` · bu derste ${ders.n} soru çözdün, %${ders.acc} doğru` : ""}`, isiSinif(ders.acc))}${tops.map(x => { const k = konuOzet(s, x.t); return konuSatir(x.t, x.t, `${x.g ? "Kalıp sorular" : x.n + " soru"}${k.n ? ` · ${k.n} çözdün, %${k.acc} doğru` : " · henüz çözmedin"}`, isiSinif(k.acc)); }).join("")}</div><div class="hm-leg sc3-leg">${heatLegend()}</div>`;
   const zorluk = `<div class="sc3-opt" role="group" aria-label="Zorluk seviyesi">${SC_DIFF.map(([k, l]) => `<button type="button" id="sc3-d-${k}" data-a="stD" data-d="${k}" class="sc3-o${o.d === k ? " on" : ""}" aria-pressed="${o.d === k}">${l}</button>`).join("")}</div>`;
-  const adet = `<div class="sc3-opt sc3-opt5" role="group" aria-label="Soru sayısı">${[10, 20, 30, 70, 80].map(n => `<button type="button" id="sc3-n-${n}" data-a="stN" data-n="${n}" class="sc3-o${o.n === n ? " on" : ""}" aria-pressed="${o.n === n}">${n}</button>`).join("")}</div>`;
+  const adet = `<div class="sc3-opt sc3-opt5" role="group" aria-label="Soru sayısı">${[3, 5, 10, 20, 30, 70, 80].map(n => `<button type="button" id="sc3-n-${n}" data-a="stN" data-n="${n}" class="sc3-o${o.n === n ? " on" : ""}" aria-pressed="${o.n === n}">${n}</button>`).join("")}</div>`;
   const zl = SC_DIFF.find(x => x[0] === o.d)[1];
   const ozet = `<aside class="sc3-aside" aria-label="Seçim özeti"><div class="sc3-sum"><h2>Seçimlerin</h2>
     <dl><div><dt>Sınav</dt><dd>${e}</dd></div><div><dt>Ders</dt><dd>${s ? esc(dn) : `<span class="sc3-bos">Henüz seçmedin</span>`}</dd></div><div><dt>Konu</dt><dd>${s ? esc(t || "Tüm konular") : `<span class="sc3-bos">–</span>`}</dd></div><div><dt>Zorluk</dt><dd>${zl}</dd></div><div><dt>Soru sayısı</dt><dd>${o.n}</dd></div></dl>
@@ -8913,11 +8913,12 @@ function kotaBildirimIste(cfg) {
   if (!u) { kotaIste(cfg); return; }
   const exam = cfg.mode === "exam", kalanHak = exam ? u.kalanDeneme : u.kalanSoru;
   if (!(kalanHak >= 1)) { kotaIste(cfg); return; }   /* hak bitmişse mevcut sınır penceresi */
-  const n = exam ? 1 : Math.min(cfg.qs.length, u.kalanSoru);
+  const stok = cfg.qs.length, istenen = Math.max(cfg.istenen || stok, stok), n = exam ? 1 : Math.min(stok, u.kalanSoru);   /* ayrılacak = min(istenen, stok, kalan hak): sunucuyla aynı kural */
+  const kisa = istenen > n ? (stok < istenen && stok <= u.kalanSoru ? ` (istediğin ${istenen} soruydu; bu seçimde ${stok} soru var)` : ` (istediğin ${istenen} soruydu, kalan hakkına göre kısaltılır)`) : "";
   UI.kotaBekleyen = cfg;
   openModal(exam ? "Bu deneme aylık hakkından düşer" : "Bu test günlük hakkından düşer",
     exam ? `<p>Bu deneme <b>1 deneme hakkı</b> ayırır. Bu ayki kalan hakkın: ${kalanHak}. Başlayınca hak düşer; denemeyi yarım bırakırsan geri verilmez. "Kaydet ve çık" dersen sonra "Devam et" ile yeni hak düşmeden sürdürebilirsin.</p>`
-         : `<p>Bu test <b>${n} soru</b> hakkı ayırır${cfg.qs.length > n ? ` (istediğin ${cfg.qs.length} soruydu, kalan hakkına göre kısaltılır)` : ""}. Bugün kalan hakkın: ${u.kalanSoru}. Hak, test başlarken düşer; çözmeden bıraktığın sorular geri verilmez. "Kaydet ve çık" dersen sonra "Devam et" ile yeni hak düşmeden sürdürebilirsin.</p>`,
+         : `<p>Bu test <b>${n} soru</b> hakkı ayırır${kisa}. Bugün kalan hakkın: ${u.kalanSoru}. Hak, test başlarken düşer; çözmeden bıraktığın sorular geri verilmez. "Kaydet ve çık" dersen sonra "Devam et" ile yeni hak düşmeden sürdürebilirsin.</p><dl class="xs muted" id="kota-ozet" style="display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0 0"><dt>Seçtiğin</dt><dd>${istenen} soru</dd><dt>Bu seçimde bulunan soru</dt><dd>${stok} soru</dd><dt>Bugün kalan hakkın</dt><dd>${u.kalanSoru} soru</dd><dt>Ayrılacak hak</dt><dd><b>${n} soru</b>${n < u.kalanSoru ? ` (testten sonra ${u.kalanSoru - n} kalır)` : " (testten sonra 0 kalır)"}</dd></dl>`,
     [{ l: "Vazgeç", a: "modalClose" }, { l: exam ? "Başla · 1 deneme hakkı" : `Başla · ${n} soru hakkı`, a: "kotaOnayla", k: "pri" }]);
 }
 /* Ücretsiz pakette soru/deneme başlatmadan önce hak ayrılır. Giriş yalnızca bu işlemde istenir; gezmek, okumak serbesttir. */
@@ -9660,11 +9661,11 @@ Object.assign(ADM_ACT, {
 
 /* ---------- 15 · Erişilebilirlik: tema, yazı boyutu, okuma dostu yazı tipi ---------- */
 const ERISIM = { tema: LS.get("ake.tema") || "auto", yazi: LS.get("ake.yazi") || "n", font: LS.get("ake.font") || "std", hareket: LS.get("ake.hareket") || "on", acilis: LS.get("ake.acilis") || "esik", pal: LS.get("ake.pal") || "mercan", saydam: LS.get("ake.saydam") === "off" ? "off" : "on", saydamSv: LS.get("ake.saydamSv") === "belirgin" ? "belirgin" : "dengeli" };
-const stOpt = () => ({ n: [10, 20, 30, 70, 80].includes(UI.studio.n) ? UI.studio.n : 10, d: [1, 2, 3].includes(UI.studio.d) ? UI.studio.d : 0 });
+const stOpt = () => ({ n: [3, 5, 10, 20, 30, 70, 80].includes(UI.studio.n) ? UI.studio.n : 10, d: [1, 2, 3].includes(UI.studio.d) ? UI.studio.d : 0 });
 function stBaslat(b, baslik, o) {
   if (!b.qs.length) { toast("Bu seçimde soru bulunamadı. Zorluğu 'Karışık' yap ya da başka bir konu seç."); return; }
   if (b.qs.length < o.n) toast(`Bu seçimde ${b.qs.length} soru bulundu (istediğin ${o.n}). Test bu kadar soruyla başlıyor.`);
-  startRun({ kind: "practice", title: baslik + (o.d ? " · " + DIFF[o.d] : ""), mode: "study", qs: b.qs });
+  startRun({ kind: "practice", title: baslik + (o.d ? " · " + DIFF[o.d] : ""), mode: "study", qs: b.qs, istenen: o.n });
 }
 const koyuMu = () => ERISIM.tema === "dark";
 /* ---------- renk paletleri · özel renk · şeffaf kartlar ---------- */

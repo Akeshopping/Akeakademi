@@ -218,6 +218,7 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
           echo "IOS_SIMULATOR $(xcrun simctl list devices | grep "$UDID" | head -1 | sed 's/^ *//')" | tee kanit/ios-cihaz.txt
           flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/ekranlar_test.dart -d "$UDID" 2>&1 | tee kanit/ios-drive.log
+          flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/secici_test.dart -d "$UDID" 2>&1 | tee kanit/ios-secici-drive.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:

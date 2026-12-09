@@ -37,6 +37,9 @@ jobs:
         working-directory: mobile
     steps:
       - uses: actions/checkout@v5
+      - name: Yapı numarası (uygulamada Soru çöz başlığında ve Ayarlar'da görünür)
+        working-directory: .
+        run: echo "YAPI=${GITHUB_SHA::7}-r${GITHUB_RUN_NUMBER}" | tee -a "$GITHUB_ENV"
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -60,7 +63,7 @@ jobs:
       - name: Kontrol derlemesi — Production kimlikli debug APK (yan yana kurulum denemesinde "eski uygulama" yerine geçer)
         run: |
           set -e
-          flutter build apk --debug --dart-define=AKE_API=${AKE_API_PREVIEW}
+          flutter build apk --debug --dart-define=AKE_API=${AKE_API_PREVIEW} --dart-define=AKE_BUILD=${YAPI}
           mkdir -p ../apk-cikti
           cp build/app/outputs/flutter-apk/app-debug.apk ../apk-cikti/uretim-kimlikli-debug.apk
       - name: Test kimliğini uygula (yalnız debug; applicationIdSuffix + başlatıcı adı)
@@ -88,7 +91,7 @@ jobs:
           set -e
           flutter clean
           flutter pub get
-          flutter build apk --debug --dart-define=AKE_API=${AKE_API_PREVIEW}
+          flutter build apk --debug --dart-define=AKE_API=${AKE_API_PREVIEW} --dart-define=AKE_BUILD=${YAPI}
           cp build/app/outputs/flutter-apk/app-debug.apk ../apk-cikti/ake-preview-test-debug.apk
           ls -l ../apk-cikti
       - name: Kimlik, ad ve gömülü adres doğrulaması (derleme kaydı)
@@ -113,7 +116,13 @@ jobs:
           grep -qF "${AKE_API_PREVIEW#https://}" "$G" || { echo "HATA: beklenen API adresi test APK'de yok"; exit 1; }
           if grep -qF "${AKE_API_ESKI_DAL}" "$G"; then echo "HATA: eski dal adresi APK'de"; exit 1; fi
           if grep -q 'mobil-ake-ilk-surum' "$G"; then echo "HATA: eski dal adresi APK'de"; exit 1; fi
+          for APK in "$TEST" "$URETIM"; do unzip -p "$APK" assets/flutter_assets/kernel_blob.bin > "apk-kayit/kernel-$(basename "$APK" .apk).bin"; done
+          K=apk-kayit/kernel-ake-preview-test-debug.bin
+          grep -qa "${YAPI}" "$K" || { echo "HATA: yapı numarası ${YAPI} APK içinde yok"; exit 1; }
+          for T in ayar-baslik ayar-hak-bitti ayar-ayrilacak yapi-no adet-; do grep -qa -- "$T" "$K" || { echo "HATA: yeni seçici kodu (${T}) APK içinde yok"; exit 1; }; done
           {
+            echo "yapi_no: ${YAPI}"
+            echo "apk_icinde_secici_kodu: ayar-baslik ayar-hak-bitti ayar-ayrilacak yapi-no adet- (hepsi bulundu)"
             echo "commit: ${GITHUB_SHA}"
             echo "calisma: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
             echo "beklenen_api: ${AKE_API_PREVIEW}"
@@ -129,7 +138,7 @@ jobs:
           path: |
             apk-cikti/ake-preview-test-debug.apk
             apk-cikti/uretim-kimlikli-debug.apk
-            apk-kayit/
+            apk-kayit/*.txt
           retention-days: 14
 
   kurulum:
@@ -193,4 +202,86 @@ jobs:
         with:
           name: ake-preview-test-kurulum-kaydi
           path: kurulum-kayit/
+          retention-days: 14
+
+  secici:
+    name: Emülatör ekranı — 3/5/10 seçici (Soru çöz, ders seçmeden önce) + hak 0 durumu
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v5
+      - name: Yapı numarası
+        working-directory: .
+        run: echo "YAPI=${GITHUB_SHA::7}-r${GITHUB_RUN_NUMBER}" | tee -a "$GITHUB_ENV"
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: ./kur.sh
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Emülatörde seçici ekranı (sahte sunucu verisi, gerçek uygulama kodu)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          ram-size: 4096M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          working-directory: ./mobile
+          script: flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/secici_test.dart -d emulator-5554 --dart-define=AKE_BUILD=${{ env.YAPI }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ake-secici-ekran-kaniti
+          path: mobile/ekran-kanit/*.png
+          retention-days: 14
+
+  onceki-apk-icerigi:
+    name: Telefona verilen önceki APK'lerin içeriği (artefakt dizeleri)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ake-preview-test-yan-yana-debug
+          run-id: 48168619334
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: eski-3a2bab1
+      - uses: actions/download-artifact@v4
+        with:
+          name: ake-preview-test-yan-yana-debug
+          run-id: 48157460302
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: eski-c02a
+      - name: SHA-256 ve dize denetimi
+        run: |
+          for D in eski-3a2bab1 eski-c02a; do
+            echo "== $D =="
+            cat "$D"/apk-kayit/derleme-kaydi.txt | head -6
+            APK="$D/apk-cikti/ake-preview-test-debug.apk"
+            echo "sha256_indirilen: $(sha256sum "$APK" | cut -d' ' -f1)"
+            unzip -p "$APK" assets/flutter_assets/kernel_blob.bin > /tmp/k.bin
+            for T in adet- konu-kisa- hak-bildirimi ayar-baslik yapi-no; do
+              printf '%s: ' "$T"; (grep -qa -- "$T" /tmp/k.bin && echo VAR || echo YOK)
+            done
+          done 2>&1 | tee onceki-apk-denetimi.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ake-onceki-apk-denetimi
+          path: onceki-apk-denetimi.txt
           retention-days: 14

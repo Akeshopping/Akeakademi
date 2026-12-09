@@ -4,11 +4,13 @@ import 'dart:io';
 import 'package:ake_akademi/durum/uygulama.dart';
 import 'package:ake_akademi/ui/kok.dart';
 import 'package:ake_akademi/ui/soru.dart';
+import 'package:ake_akademi/ui/test_ayari.dart';
 import 'package:ake_akademi/veri/api.dart';
 import 'package:ake_akademi/veri/hak_hesabi.dart';
 import 'package:ake_akademi/veri/ilerleme.dart';
 import 'package:ake_akademi/veri/modeller.dart';
 import 'package:ake_akademi/veri/oturum_deposu.dart';
+import 'package:ake_akademi/ui/tema.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -233,5 +235,86 @@ void main() {
     await t.pumpAndSettle();
     expect(_oturumGovdeleri(s).length, 2);
     expect(_oturumGovdeleri(s).last, contains('"adet":3'));
+  });
+
+  group('Soru çöz ekranında konuya girmeden önce seçici ve hak panelleri', () {
+    Future<void> sekmeAc(WidgetTester t, UygulamaModeli model) async {
+      await model.baslat();
+      await t.pumpWidget(AkeUygulamasi(model: model));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('sekme-1')));
+      await t.pumpAndSettle();
+    }
+
+    testWidgets('ilk Soru çöz ekranında (ders seçmeden) 3 · 5 · 10 seçici, kalan hak ve yapı numarası görünür; seçim konu ekranına taşınır', (t) async {
+      await _buyukEkran(t);
+      final s = SahteSunucu()..ozetOzel = _ozet({'Sayılar': {1: 10, 2: 10, 3: 10}});
+      await sekmeAc(t, _model(s));
+      expect(find.byKey(const ValueKey('ayar-baslik')), findsOneWidget);
+      for (final a in [3, 5, 10]) {
+        expect(find.byKey(ValueKey('adet-$a')), findsOneWidget);
+      }
+      expect(find.byKey(const ValueKey('yapi-no')), findsOneWidget);
+      expect(t.widget<Text>(find.byKey(const ValueKey('yapi-no'))).data, 'Yapı: $kYapiNo');
+      expect(t.widget<Text>(find.byKey(const ValueKey('ayar-hak'))).data, 'Bugün kalan hakkın: 12 soru');
+      expect(find.byKey(const ValueKey('ayar-stok')), findsNothing, reason: 'ders seçilmeden stok bilinmez');
+      expect(t.widget<Text>(find.byKey(const ValueKey('ayar-ayrilacak'))).data, startsWith('Bu test 10 soru hakkı ayırır'));
+
+      await t.tap(find.byKey(const ValueKey('adet-5')));
+      await t.pumpAndSettle();
+      expect(t.widget<Text>(find.byKey(const ValueKey('ayar-ayrilacak'))).data, 'Bu test 5 soru hakkı ayırır; sonra 7 hakkın kalır.');
+
+      await t.tap(find.text('TYT'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Matematik'));
+      await t.pumpAndSettle();
+      expect(find.text('Karışık 5 soru'), findsOneWidget, reason: 'önceki ekranda seçilen 5 konu ekranına taşınır');
+      expect(t.widget<Text>(find.byKey(const ValueKey('ayar-stok'))).data, 'Bu seçimde soru stoku: 30 soru');
+      expect(t.widget<Text>(find.byKey(const ValueKey('ayar-hak'))).data, 'Bugün kalan hakkın: 12 soru');
+    });
+
+    testWidgets('kalan hak 0: sebep yazılır, Karışık ve konu satırları pasif, hiçbir oturum isteği gitmez', (t) async {
+      await _buyukEkran(t);
+      final s = SahteSunucu()
+        ..kalanSoruHak = 0
+        ..ozetOzel = _ozet({'Sayılar': {1: 10, 2: 10, 3: 10}});
+      await sekmeAc(t, _model(s));
+      expect(find.byKey(const ValueKey('ayar-hak-bitti')), findsOneWidget);
+      expect(find.byKey(const ValueKey('ayar-ayrilacak')), findsNothing);
+
+      await t.tap(find.text('TYT'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Matematik'));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('ayar-hak-bitti')), findsOneWidget);
+      expect(t.widget<AkeDugme>(find.byKey(const ValueKey('karisik-baslat'))).basinca, isNull, reason: 'hak 0: başlatma düğmesi pasif');
+      await t.tap(find.text('Sayılar'), warnIfMissed: false);
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('hak-bildirimi')), findsNothing);
+      expect(_oturumGovdeleri(s), isEmpty);
+    });
+
+    testWidgets('Soru ara ve Paragraf sekmelerinde de seçici görünür; hak 0 iken Ara ve çöz pasif, seçilen adet isteğe gider', (t) async {
+      await _buyukEkran(t);
+      final s = SahteSunucu()..ozetOzel = _ozet({'Sayılar': {1: 10, 2: 10, 3: 10}});
+      final m = _model(s);
+      await sekmeAc(t, m);
+      await t.tap(find.byKey(const ValueKey('adet-3')));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Soru ara'));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('adet-3')), findsOneWidget);
+      expect(m.testAdedi, 3);
+
+      final s0 = SahteSunucu()
+        ..kalanSoruHak = 0
+        ..ozetOzel = _ozet({'Sayılar': {1: 10, 2: 10, 3: 10}});
+      await sekmeAc(t, _model(s0));
+      await t.tap(find.text('Soru ara'));
+      await t.pumpAndSettle();
+      await t.enterText(find.byKey(const ValueKey('ara-girdi')), 'asal');
+      await t.pumpAndSettle();
+      expect(t.widget<AkeDugme>(find.byKey(const ValueKey('ara-baslat'))).basinca, isNull);
+    });
   });
 }

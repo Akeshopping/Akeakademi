@@ -183,6 +183,9 @@ void main() {
       await t.enterText(find.byKey(const ValueKey('ara-girdi')), 'asal sayı');
       await t.pumpAndSettle();
       await ek('41-soru-ara-$tema');
+      // Klavye açıkken liste kaydı; sekme satırı görünene dek yukarı çek (TestAyari paneli üstü uzattı).
+      await t.drag(find.byType(ListView).first, const Offset(0, 900));
+      await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('soru-sekme-0')));
       await t.pumpAndSettle();
       await dokun('TYT');

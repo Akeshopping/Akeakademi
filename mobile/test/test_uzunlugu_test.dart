@@ -320,5 +320,4 @@ void main() {
       expect(t.widget<AkeDugme>(find.byKey(const ValueKey('ara-baslat'))).basinca, isNull);
     });
   });
-  });
 }

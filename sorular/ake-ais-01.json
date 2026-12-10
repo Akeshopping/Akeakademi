@@ -1,0 +1,594 @@
+[
+ {
+  "id": "AKE-AIS1-TYT-MAT-001",
+  "s": "mat",
+  "t": "Temel kavramlar ve sayı kümeleri",
+  "d": 2,
+  "q": "a, b, c ve d birer pozitif tam sayı olmak üzere,\n\na + 3b = c\n\n\nb + 2c = d\n\neşitlikleri verilmektedir.\nd ≤ 25 olduğuna göre a + b + c + d toplamının alabileceği **en büyük** değer kaçtır?",
+  "o": [
+   "41",
+   "42",
+   "45",
+   "47",
+   "48"
+  ],
+  "a": 3,
+  "x": "c = a + 3b ifadesini ikinci denklemde yerine yazarsak d = b + 2(a + 3b) = 2a + 7b ≤ 25 elde edilir. İstenen toplam S = a + b + (a + 3b) + (2a + 7b) = 4a + 11b olur. Bunu 4a + 11b = 2(2a + 7b) - 3b ≤ 2(25) - 3b = 50 - 3b şeklinde yazarsak, b ≥ 1 olduğu için S ≤ 47 bulunur. b = 1 ve a = 9 için (c = 12, d = 25) üst sınır sağlanır; dolayısıyla en büyük değer 47'dir.\n\nEn güçlü yanlış seçenek: **E (48)** — b = 0 alınarak a = 12, c = 12, d = 24 durumunu geçerli sanan öğrenci hatasıdır; ancak b'nin pozitif tam sayı (b ≥ 1) olması gerekir. (**B: 42** ise b=2, a=5 seçiminden doğar.)"
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-010",
+  "s": "mat",
+  "t": "Yüzde problemleri",
+  "d": 3,
+  "q": "Bir giyim mağazası, maliyeti birbirine eşit olan bir grup gömleğin etiket fiyatını alış fiyatı üzerinden %x kârla belirlemiştir. Mağaza, elindeki tüm gömlekleri üç aşamada aşağıdaki gibi satarak bitirmiştir:\n- İlk aşamada gömleklerin %25'ini etiket fiyatından satmıştır.\n- İkinci aşamada, kalan gömleklerin (2)/(3)'ünü etiket fiyatı üzerinden %20 indirimle satmıştır.\n- Üçüncü aşamada ise geriye kalan son gömlekleri alış fiyatının %40 eksiğine satmıştır.\n\nMağazanın üç aşamanın tamamından elde ettiği toplam kâr, yalnızca ilk aşamadaki satıştan elde ettiği kâra eşit olduğuna göre x kaçtır?",
+  "o": [
+   "35",
+   "40",
+   "45",
+   "50",
+   "60"
+  ],
+  "a": 3,
+  "x": "Toplam 100 gömlek ve gömlek başı maliyet 100 birim olsun. Etiket fiyatı M = 100 + x'tir. - 1. aşama: 25 gömlek M'den satılır; kâr 25(M - 100). - 2. aşama: Kalan 75 gömleğin (2)/(3)'ü (50 gömlek) 0,8M'den satılır; kâr 50(0,8M - 100). - 3. aşama: Kalan 25 gömlek 60'tan satılır; zarar 25(60 - 100) = -1000. Toplam kâr 1. aşama kârına eşitse, 2. ve 3. aşama kâr-zarar toplamı sıfır olmalıdır: 50(0,8M - 100) - 1000 = 0 ⇒ 40M = 6000 ⇒ M = 150 ⇒ x = 50.\n\nEn güçlü yanlış seçenek: **B (40)** — Etiket fiyatı üzerinden %20 indirimi, kâr oranından doğrudan 20 puan düşerek (x - 20)% kâr biçiminde hesaplayan [50(x - 20) - 1000 = 0 ⇒ x = 40] klasik yüzde hatasıdır."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-019",
+  "s": "mat",
+  "t": "Sayma ve olasılık",
+  "d": 3,
+  "q": "Bir torbada 1'den 5'e kadar numaralandırılmış 5 özdeş kart vardır. Defne ve Kerem sırayla aşağıdaki oyunu oynuyor:\n- Önce Defne torbadan rastgele iki kart çekiyor, bu kartların numaralarını topluyor ve kartları torbaya geri atmadan kenara koyuyor.\n- Ardından Kerem, torbada kalan üç karttan rastgele iki kart çekiyor ve bu kartların numaralarını topluyor.\n\nBuna göre, Kerem'in bulduğu toplamın Defne'nin bulduğu toplamdan **büyük** olma olasılığı kaçtır?",
+  "o": [
+   "(1)/(5)",
+   "(1)/(3)",
+   "(2)/(5)",
+   "(7)/(15)",
+   "(1)/(2)"
+  ],
+  "a": 2,
+  "x": "Seçim sonucunda Defne'de 2 kart (toplamı D), Kerem'de 2 kart (toplamı K) ve torbada 1 kart (R) kalır. Simetri gereği P(K > D) = P(D > K) olup 2 · P(K > D) + P(K = D) = 1'dir. Tüm durum sayısı C(5, 2)C(3, 2) = 30'dur. D = K olması için 2D + R = 15 sağlanmalıdır; dolayısıyla R ∈ {1, 3, 5} olmalıdır: - R = 1: {2,5} ve {3,4} (2 sıralı eşleşme) - R = 3: {1,5} ve {2,4} (2 sıralı eşleşme) - R = 5: {1,4} ve {2,3} (2 sıralı eşleşme) Böylece P(K = D) = (6)/(30) = (1)/(5), buradan P(K > D) = (1 - (1)/(5))/(2) = (2)/(5) bulunur.\n\nEn güçlü yanlış seçenek: **E (1/2)** — Defne ile Kerem arasındaki simetriyi görüp eşitlik (K = D) durumlarını düşmeyi unutan klasik olasılık hatasıdır. (**B: 1/3** ise üç durumun eşit olasılıklı olduğunu sanan öğrencilerin hatasıdır.)"
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-022",
+  "s": "mat",
+  "t": "Bölünebilme ve EBOB–EKOK",
+  "d": 2,
+  "q": "x ve y pozitif tam sayıları için\n\nEBOB(x, y) = 6 ve EKOK(x, y) = 252\n\neşitlikleri sağlanmaktadır.\nx sayısı 4 ile tam bölünemediğine ve y sayısı 9 ile tam bölünemediğine göre, x + y toplamının alabileceği **en küçük** değer kaçtır?",
+  "o": [
+   "78",
+   "90",
+   "102",
+   "138",
+   "258"
+  ],
+  "a": 2,
+  "x": "x = 6a, y = 6b ve EBOB(a, b) = 1 yazılırsa 36ab = 6 · 252 ⇒ ab = 42 olur. 4 ∤ 6a ⇒ a tek olmalıdır; 9 ∤ 6b ⇒ 3 ∤ b olmalıdır. Aralarında asal ab = 42 ikililerinden bu şartları sağlayanlar yalnızca (3, 14) ve (21, 2)'dir. En küçük toplam x = 18, y = 84 için 18 + 84 = 102'dir.\n\nEn güçlü yanlış seçenek: **A (78)** — 4 ∤ 6a ve 9 ∤ 6b yerine yalnızca 4 ∤ a ve 9 ∤ b kontrol ederek (6, 7) veya (7, 6) ikilisini geçerli sanan klasik hatadır."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-038",
+  "s": "mat",
+  "t": "Hareket problemleri",
+  "d": 2,
+  "q": "Aralarındaki uzaklık 360 km olan A ve B kentlerinden aynı anda birbirine doğru sabit hızlarla hareket eden iki araçtan A'dan hareket eden araç, B'den hareket eden araçtan daha hızlıdır.\nBu iki araç yola çıktıktan 3 saat sonra bir C noktasında karşılaşıp durmadan kendi yollarına devam ediyor.\nB'den hareket eden araç A'ya, A'dan hareket eden aracın B'ye varmasından 2,5 saat sonra ulaşıyor.\nBuna göre, **yavaş olan** aracın hızı saatte kaç km'dir?",
+  "o": [
+   "48",
+   "54",
+   "60",
+   "72",
+   "80"
+  ],
+  "a": 0,
+  "x": "C'de 3 saat sonra karşılaştıklarında, A'dan gelenin kalan yolu (CB) alma süresi t_{A}, B'den gelenin kalan yolu (CA) alma süresi t_{B} olsun. Karşılaşma bağıntısından t_{A} · t_{B} = 3^{2} = 9 ve verilen süre farkından (3 + t_{B}) - (3 + t_{A}) = t_{B} - t_{A} = 2,5 olur. Buradan t_{B} = 4,5 sa ve t_{A} = 2 sa bulunur. Yavaş aracın tüm yolu alma süresi 3 + 4,5 = 7,5 saat, hızı ise (360)/(7,5) = 48 km/sa'tir.\n\nEn güçlü yanlış seçenek: **D (72)** — Yavaş olan aracın hızı yerine hızlı olan aracın hızını ((360)/(5) = 72) işaretleyen soruyu dikkatsiz okuma hatasıdır."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-043",
+  "s": "mat",
+  "t": "Mutlak değer ve eşitsizlik",
+  "d": 3,
+  "q": "a ve b birer tam sayı olmak üzere,\n\n|a + b| = |a| - |b|\n\n\n||a| - 3| ≤ 1\n\n\n|b - 1| ≤ 3\n\nkoşulları sağlanmaktadır.\nBuna göre, bu üç koşulu birden sağlayan kaç farklı (a, b) tam sayı ikilisi vardır?",
+  "o": [
+   "12",
+   "15",
+   "18",
+   "21",
+   "24"
+  ],
+  "a": 3,
+  "x": "|a + b| = |a| - |b| eşitliği yalnızca a · b ≤ 0 ve |a| ≥ |b| olduğunda sağlanır. Diğer iki eşitsizlikten 2 ≤ |a| ≤ 4 ⇒ a ∈ {-4,-3,-2,2,3,4} ve -2 ≤ b ≤ 4 bulunur. Her a için geçerli b tam sayıları: a = -4 → {0,1,2,3,4} (5), a = -3 → {0,1,2,3} (4), a = -2 → {0,1,2} (3), a ∈ {2,3,4} → {-2,-1,0} (3+3+3=9). Toplam 5 + 4 + 3 + 9 = 21 ikili vardır.\n\nEn güçlü yanlış seçenek: **E (24)** veya **B (15)** — |a| ≥ |b| şartını unutup a=-3, b=4 ve a=-2, b=3,4 ikililerini eklemek 24'e; b=0 durumunu unutmak 15'e götürür."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-049",
+  "s": "mat",
+  "t": "Mantık",
+  "d": 1,
+  "q": "p, q ve r birer önerme olmak üzere,\n\n(p ⇒ q) ∨ (r' ∧ q)\n\nbileşik önermesinin doğruluk değeri 0 olduğuna göre;\nI. p ≡ 1\nII. q ≡ 0\nIII. r ≡ 1\nifadelerinden hangileri **kesinlikle** doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 2,
+  "x": "Veya (∨) bağlacının sonucu 0 ise (p ⇒ q) ≡ 0 ve (r' ∧ q) ≡ 0 olmalıdır. p ⇒ q ≡ 0 yalnızca p ≡ 1 ve q ≡ 0 iken sağlanır (**I ve II kesinlikle doğru**). q ≡ 0 olduğunda r' ∧ 0 ≡ 0 zaten sağlandığından r önermesi 0 da 1 de olabilir (**III kesin değil**).\n\nEn güçlü yanlış seçenek: **E (I, II ve III)** — r' ∧ q ≡ 0 ifadesinden r' ≡ 0 (r ≡ 1) olması gerektiğini sanan öğrenci hatasıdır."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-056",
+  "s": "mat",
+  "t": "Karışım problemleri",
+  "d": 2,
+  "q": "Tuz oranı %40 olan bir tuzlu su karışımının önce (1)/(4)'ü dökülüp yerine dökülen miktar kadar saf su ekleniyor.\nArdından elde edilen yeni karışımın (1)/(5)'i dökülüp yerine dökülen miktarın **yarısı kadar** saf tuz ve **diğer yarısı kadar** saf su ekleniyor.\nBuna göre, son karışımın tuz oranı yüzde kaç olur?",
+  "o": [
+   "24",
+   "30",
+   "34",
+   "35",
+   "40"
+  ],
+  "a": 2,
+  "x": "Başlangıçta 100 g karışım alalım (40 g tuz). (1)/(4)'ü (25 g) dökülünce 75 g'da 30 g tuz kalır; 25 g su eklenince 100 g'da 30 g tuz (%30) olur. İkinci adımda (1)/(5)'i (20 g) dökülünce 80 g'da 24 g tuz kalır; 10 g saf tuz ve 10 g saf su eklenince 100 g karışımda 34 g tuz, yani %34 tuz oranı elde edilir.\n\nEn güçlü yanlış seçenek: **B (30)** veya **E (40)** — Eşit miktarda tuz ve su eklenince oranın değişmediğini sanmak 30'a, 20 g dökülürken 6 g tuzun da gittiğini unutmak 30 + 10 = 40'a götürür."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-062",
+  "s": "mat",
+  "t": "Üslü ve köklü sayılar",
+  "d": 3,
+  "q": "a ve b pozitif tam sayılar olmak üzere,\n\n√{a - 2√{b}} + √{a + 2√{b}} = 6\n\neşitliğini sağlayan kaç farklı (a, b) ikilisi vardır?",
+  "o": [
+   "3",
+   "6",
+   "8",
+   "9",
+   "10"
+  ],
+  "a": 3,
+  "x": "Denklemin karesi alındığında 2a + 2√{a^{2} - 4b} = 36 ⇒ √{a^{2} - 4b} = 18 - a bulunur. Sağ taraf negatif olamayacağından a ≤ 18 gerekir. Yeniden kare alınırsa a^{2} - 4b = 324 - 36a + a^{2} ⇒ b = 9(a - 9) olur. b ∈ ℤ^+ için a ≥ 10 sağlanmalıdır. a ∈ {10, 11, …, 18} için her (a, b) ikilisi √{9 + (a-9) ± 6√{a-9}} = 3 ± √{a-9} olduğundan toplamı 6 verir; böylece **9** ikili vardır.\n\nEn güçlü yanlış seçenek: **C (8)** veya **E (10)** — a - 2√{b} > 0 sanıp a = 18, b = 81 çözümünü elemek 8'e; b = 0 (a = 9) durumunu katmak 10'a götürür."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-069",
+  "s": "mat",
+  "t": "Yaş problemleri",
+  "d": 2,
+  "q": "Bir annenin bugünkü yaşı, iki çocuğunun bugünkü yaşları toplamının 2 katından 4 eksiktir.\n6 yıl sonra annenin yaşı, iki çocuğunun o zamanki yaşları toplamının (3)/(2) katından 2 eksik olacaktır.\nBüyük çocuk küçük çocuktan 4 yaş büyük olduğuna göre, **büyük çocuğun** bugünkü yaşı kaçtır?",
+  "o": [
+   "7",
+   "12",
+   "16",
+   "18",
+   "22"
+  ],
+  "a": 2,
+  "x": "Küçük çocuk k, büyük çocuk k + 4 yaşında olsun (toplam 2k + 4). Anne bugün 2(2k + 4) - 4 = 4k + 4 yaşındadır. 6 yıl sonra annenin yaşı 4k + 10, iki çocuğun yaşları toplamı ise (2k + 4) + 12 = 2k + 16 olur. Denklemden 4k + 10 = (3)/(2)(2k + 16) - 2 = 3k + 22 ⇒ k = 12 bulunur. Büyük çocuk 12 + 4 = 16 yaşındadır.\n\nEn güçlü yanlış seçenek: **A (7)** — 6 yıl sonra iki çocuğun yaşları toplamına 12 yerine yalnızca 6 ekleyen (k = 3 ⇒ 3 + 4 = 7) klasik yaş problemi hatasıdır."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-082",
+  "s": "mat",
+  "t": "Sayı basamakları",
+  "d": 3,
+  "q": "Rakamları birbirinden farklı üç basamaklı bir ABC doğal sayısının rakamları kullanılarak yazılabilecek, rakamları birbirinden farklı **tüm** üç basamaklı doğal sayıların toplamı 2532'dir.\nBuna göre, bu koşulu sağlayan **en büyük** ABC sayısı ile **en küçük** ABC sayısının farkı kaçtır?",
+  "o": [
+   "432",
+   "540",
+   "621",
+   "792",
+   "891"
+  ],
+  "a": 2,
+  "x": "Rakamları farklı ve sıfırdan farklı {x, y, z} rakamlarıyla 6 sayı yazılır ve toplamları 222(x + y + z) olur; ancak 2532, 222'ye tam bölünmez. Demek ki rakamlardan biri 0'dır! {x, y, 0} (x > y ≥ 1) ile xy0, x0y, yx0, y0x olmak üzere 4 sayı yazılır ve toplamları 211(x + y) = 2532 ⇒ x + y = 12 bulunur. Tüm (x, y, 0) üçlüleri {9, 3, 0}, {8, 4, 0}, {7, 5, 0} olup en büyük ABC = 930, en küçük ABC = 309'dur. Fark 930 - 309 = 621'dir.\n\nEn güçlü yanlış seçenek: **B (540)** — En küçük sayıyı 309 yerine 390 alıp 930 - 390 = 540 bulan dikkatsizlik hatasıdır."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-089",
+  "s": "mat",
+  "t": "İşçi-havuz problemleri",
+  "d": 2,
+  "q": "Bir atölyede özdeş hızla çalışan A tipi makinelerden 1 tanesi ile özdeş hızla çalışan B tipi makinelerden 4 tanesi birlikte çalıştırıldığında belirli bir siparişi 15 günde tamamlayabilmektedir.\nAynı siparişi 5 tane A tipi makine ile 2 tane B tipi makine birlikte çalıştırıldığında ise 12 günde tamamlayabilmektedir.\nBuna göre, 1 tane A tipi makine ile 1 tane B tipi makine bu siparişi birlikte kaç günde tamamlar?",
+  "o": [
+   "27",
+   "35",
+   "40",
+   "45",
+   "72"
+  ],
+  "a": 2,
+  "x": "1 tane A ve 1 tane B makinesinin günlük iş hızları a, b ve toplam iş W olsun. 15(a + 4b) = 12(5a + 2b) ⇒ 15a + 60b = 60a + 24b ⇒ 36b = 45a ⇒ 4b = 5a. a = 4k, b = 5k seçilirse W = 15(4k + 20k) = 360k bulunur. 1A + 1B birlikte (360k)/(4k + 5k) = (360)/(9) = 40 günde bitirir.\n\nEn güçlü yanlış seçenek: **B (35)** — 4b = 5a oranını ters çevirip a = 5k, b = 4k alan (15(5 + 16)/9 = 35) klasik oran hatasıdır."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-096",
+  "s": "mat",
+  "t": "Tek-çift ve pozitif-negatif sayılar",
+  "d": 2,
+  "q": "x, y ve z sıfırdan farklı birer tam sayı olmak üzere;\n- x^{2} · y < 0\n- x · y · z > 0\n- x · (y + z) tek sayıdır.\n\nBuna göre;\nI. x + y + z çift tam sayıdır.\nII. y tek tam sayıdır.\nIII. x · y^{2} · z negatif tam sayıdır.\nifadelerinden hangileri **kesinlikle** doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız III",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 3,
+  "x": "x · (y + z) tek ise x tek ve y + z tek sayıdır. Dolayısıyla x + y + z = tek + tek = çift'tir (**I kesinlikle doğru**). y + z tek olduğundan y çift, z tek veya y tek, z çift olabilir (**II kesin değil**). x^{2} · y < 0 ⇒ y < 0'dır; x · y · z > 0 ile birleşince x · z < 0 elde edilir. y^{2} > 0 olduğundan x · y^{2} · z < 0'dır (**III kesinlikle doğru**).\n\nEn güçlü yanlış seçenek: **A (Yalnız I)** veya **E (I, II ve III)** — y^{2}'nin pozitif olduğunu gözden kaçırıp x · z < 0 çıkarımını yapamayanlar III'ü eler."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-102",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 3,
+  "q": "1'den n'ye kadar (1, 2, 3, …, n) numaralandırılmış n adet karttan ardışık iki kart çıkarılıyor.\nGeriye kalan n - 2 kartın üzerindeki sayıların aritmetik ortalaması 18,25 olduğuna göre, çıkarılan bu iki karttaki sayıların toplamı kaçtır?",
+  "o": [
+   "7",
+   "11",
+   "15",
+   "23",
+   "37"
+  ],
+  "a": 1,
+  "x": "Çıkarılan kartlar k ve k+1 (toplam 2k+1) olsun. ((n(n+1))/(2) - (2k+1))/(n-2) = (73)/(4) tam sayı verdiğinden 4 | (n-2) olmalıdır. (n+1)/(2) ≈ 18,25 civarından n ∈ {30, 34, 38} denenir: - n = 30 ⇒ 465 - 511 < 0 (olamaz). - n = 34 ⇒ 595 - 584 = 11 (k = 5, yani 5 ve 6 numaralı kartlar; geçerli!). - n = 38 ⇒ 741 - 657 = 84 > 2(38)-1 (hem sınır dışı hem çift!). Dolayısıyla tek çözüm 11'dir.\n\nEn güçlü yanlış seçenek: **E (37)** — Çıkarılan ardışık iki kartın tam ortadaki 18 ve 19 olduğunu varsayan (18 + 19 = 37) tahmin hatasıdır."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-108",
+  "s": "mat",
+  "t": "Oran-orantı",
+  "d": 2,
+  "q": "x, y ve z pozitif gerçel sayılar olmak üzere,\n\n(x + 2y)/(5) = (y + 2z)/(4) = (z + 2x)/(3)\n\norantısı verilmektedir.\nx^{2} + y^{2} + z^{2} = 54 olduğuna göre, x + y + z toplamı kaçtır?",
+  "o": [
+   "6",
+   "9",
+   "12",
+   "16",
+   "24"
+  ],
+  "a": 2,
+  "x": "Orantı sabiti k olsun: x + 2y = 5k, y + 2z = 4k, z + 2x = 3k. Taraf tarafa toplama 3(x + y + z) = 12k ⇒ x + y + z = 4k verir. Denklemler çözülürse y = 2k, x = k, z = k elde edilir. x^{2} + y^{2} + z^{2} = k^{2} + 4k^{2} + k^{2} = 6k^{2} = 54 ⇒ k = 3 (x, y, z > 0). Dolayısıyla x + y + z = 4(3) = 12'dir.\n\nEn güçlü yanlış seçenek: **B (9)** veya **A (6)** — Orantı sabitini bulup y = 2k = 6 ya da 3k = 9 değerini x+y+z sanan hatadır."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-115",
+  "s": "mat",
+  "t": "Sayı problemleri",
+  "d": 2,
+  "q": "Bir şirkette çalışan kadın ve erkek personellere dağıtılmak üzere belirli sayıda hediye paketi hazırlanmıştır.\n- Her kadın personele 4, her erkek personele 3 paket verilirse 18 paket artmaktadır.\n- Her kadın personele 5, her erkek personele 4 paket verilmek istenirse 12 paket eksik kalmaktadır.\n- Her kadın personele 6, her erkek personele 2 paket verilirse hiç paket artmamaktadır.\nBuna göre, hazırlanan toplam hediye paketi sayısı kaçtır?",
+  "o": [
+   "116",
+   "120",
+   "124",
+   "128",
+   "136"
+  ],
+  "a": 2,
+  "x": "Kadın sayısı K, erkek sayısı E ve paket sayısı P olsun: P = 4K + 3E + 18 = 5K + 4E - 12 = 6K + 2E. İlk iki eşitlikten K + E = 30, birinci ve üçüncü eşitlikten 2K - E = 18 bulunur. Toplamdan 3K = 48 ⇒ K = 16 ve E = 14 olur. Paket sayısı P = 6(16) + 2(14) = 124'tür.\n\nEn güçlü yanlış seçenek: **A (116)** — K ve E değerlerini yer değiştirerek 6(14) + 2(16) = 116 bulan hatadır."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-124",
+  "s": "mat",
+  "t": "Rasyonel sayılar",
+  "d": 1,
+  "q": "(2 - (1)/(3))/(1 + (2)/(3)) : ((3)/(4) - (1)/(2)) + 0,3̅\n\nişleminin sonucu kaçtır?",
+  "o": [
+   "(7)/(12)",
+   "(23)/(6)",
+   "(43)/(10)",
+   "(13)/(3)",
+   "(16)/(3)"
+  ],
+  "a": 3,
+  "x": "(5/3)/(5/3) = 1, (3)/(4) - (1)/(2) = (1)/(4) olduğundan 1 : (1)/(4) = 4 ve 0,3̅ = (1)/(3) elde edilir; sonuç 4 + (1)/(3) = (13)/(3)'tür.\n\nEn güçlü yanlış seçenek: **C ((43)/(10))** — Devirli 0,3̅ sayısını 0,3 = (3)/(10) olarak okuyan dikkatsizlik hatasıdır."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-131",
+  "s": "mat",
+  "t": "Denklemler",
+  "d": 2,
+  "q": "m bir gerçel sayı olmak üzere, (x, y) gerçel sayı ikilileri için verilen\n\nmx + 4y = m + 2\n\n\n9x + my = m + 12\n\ndenklem sisteminin çözüm kümesi **boş küme (∅)** olduğuna göre, m değeri kaçtır?",
+  "o": [
+   "-6",
+   "-4",
+   "0",
+   "4",
+   "6"
+  ],
+  "a": 4,
+  "x": "Çözüm kümesinin boş olması için doğrular paralel ancak çakışık olmamalıdır: (m)/(9) = (4)/(m) ⇒ m = ± 6. m = -6 konulduğunda (-6)/(9) = (4)/(-6) = (-4)/(6) olup doğrular çakışık (sonsuz çözüm) olur. m = 6 için (6)/(9) = (4)/(6) ≠ (8)/(18) olduğundan doğrular paraleldir ve çözüm kümesi boştur.\n\nEn güçlü yanlış seçenek: **A (-6)** — m^{2} = 36'dan iki kökü bulup sağ tarafların oranını kontrol etmeden negatif kökü seçen ya da sonsuz çözümle boş kümeyi karıştıran hatadır."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-136",
+  "s": "mat",
+  "t": "Yüzde problemleri",
+  "d": 3,
+  "q": "Bir tüccar kilogramını 50 TL'den aldığı yaş incirleri kurutarak satmaktadır.\n- İncirleri kurutma ve paketleme süreci için ayrıca yaş incirin alış maliyeti üzerinden %8 oranında ek gider oluşmaktadır.\n- Yaş incirler kuruyunca ağırlıklarının %x'ini kaybetmektedir.\n- Tüccar elde ettiği kuru incirlerin %60'ını kilogramı 100 TL'den, kalanını ise %25 indirimle satarak toplam maliyet üzerinden net **%25 kâr** elde etmektedir.\n\nBuna göre x kaçtır?",
+  "o": [
+   "20",
+   "25",
+   "30",
+   "35",
+   "75"
+  ],
+  "a": 1,
+  "x": "Başlangıçta 100 kg yaş incir alınsın (5000 TL); %8 ek giderle toplam maliyet 5400 TL'dir. %25 kâr için gereken gelir 5400 · 1,25 = 6750 TL olur. Kuru ağırlık M = 100 - x kg ise ortalama satış fiyatı 0,6(100) + 0,4(75) = 90 TL/kg'dır. Buradan 90 M = 6750 ⇒ M = 75 kg ⇒ x = 100 - 75 = 25 bulunur.\n\nEn güçlü yanlış seçenek: **E (75)** veya **C (30)** — Kalan kuru ağırlık yüzdesi (75)'i kaybedilen ağırlık yüzdesi (x = 25) sanmak 75'e, %8 ek gideri ihmal etmek yanlış sonuca götürür."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-143",
+  "s": "mat",
+  "t": "Sayma ve olasılık",
+  "d": 3,
+  "q": "Bir sırada yan yana dizilmiş 7 özdeş sandalyeye birbirinden farklı 3 doktor ve 4 mühendis aşağıdaki koşullarla oturacaktır:\n- Hiçbir iki doktor yan yana oturmayacaktır.\n- Başta ve sonda (1. ve 7. sandalyelerde) oturan kişiler aynı meslekten olmayacaktır.\n\nBuna göre, bu 7 kişi bu sandalyelere kaç farklı biçimde oturabilir?",
+  "o": [
+   "432",
+   "864",
+   "1008",
+   "1296",
+   "1440"
+  ],
+  "a": 1,
+  "x": "Önce 4 mühendis (M) yan yana konulduğunda aralarında ve uçlarda 5 boşluk oluşur (_ M _ M _ M _ M _). Doktorlar (D) yan yana gelmeyeceğinden 5 boşluktan 3'ü seçilir (C(5, 3) = 10 desen). Baş ve sonun farklı meslekten olması için uç boşluklardan (`1` ve `5`) **yalnızca biri** doktor olmalıdır: `1`'de doktor (5 boş) için C(3, 2) = 3 desen, `5`'te doktor (1 boş) için C(3, 2) = 3 desen olmak üzere toplam 6 geçerli desen vardır. Her desen için 3! · 4! = 144 sıralama yapıldığından toplam 6 · 144 = 864 dizilim vardır.\n\nEn güçlü yanlış seçenek: **C (1008)** veya **E (1440)** — Uçların ikisinin de M olduğu (M… M) 1 deseni çıkarmayı unutup yalnızca D… D'yi çıkarmak 7· 144 = 1008'e; uç şartını unutmak 1440'a götürür."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-149",
+  "s": "mat",
+  "t": "Bölünebilme ve EBOB–EKOK",
+  "d": 2,
+  "q": "Rakamları birbirinden farklı dört basamaklı 5A4B doğal sayısı 36 ile tam bölünebilmektedir.\nBuna göre, 5A4B sayısının alabileceği **en büyük** değer ile **en küçük** değerin farkı kaçtır?",
+  "o": [
+   "396",
+   "720",
+   "792",
+   "840",
+   "900"
+  ],
+  "a": 2,
+  "x": "36 = 4 · 9 olduğundan son iki basamak 4B sayısı 4'e bölünmelidir; rakamlar farklı olduğu için B ≠ 4 olup B ∈ {0, 8} kalır. - B = 0: 5 + A + 4 + 0 = 9 + A ≡ 0 mod 9 ⇒ A = 9 (A = 0, B = 0 ile çakışır) ⇒ 5940. - B = 8: 5 + A + 4 + 8 = 17 + A ≡ 0 mod 9 ⇒ A = 1 ⇒ 5148. Fark 5940 - 5148 = 792'dir.\n\nEn güçlü yanlış seçenek: **E (900)** — B = 0 durumunda A = 0 değerinin de rakam tekrarı nedeniyle elendiğini fark etmeyip 5940 - 5040 = 900 bulan hatadır."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-156",
+  "s": "mat",
+  "t": "Hareket problemleri",
+  "d": 2,
+  "q": "Akıntı hızının sabit ve saatte 4 km olduğu bir nehirde, durgun sudaki hızı saatte v km (v > 4) olan bir motorlu tekne A iskelesinden B iskelesine akıntıyla aynı yönde gidip hiç durmadan B'den A'ya akıntıya karşı geri dönüyor.\nA ve B iskeleleri arası uzaklık 60 km olup tekne bu gidiş-dönüş yolculuğunu toplam **8 saatte** tamamladığına göre, v değeri kaçtır?",
+  "o": [
+   "12",
+   "15",
+   "16",
+   "18",
+   "20"
+  ],
+  "a": 2,
+  "x": "Akıntı yönünde hız v + 4, akıntıya karşı hız v - 4'tür. Toplam süre (60)/(v + 4) + (60)/(v - 4) = 8 denkleminden 120v = 8(v^{2} - 16) ⇒ v^{2} - 15v - 16 = 0 ⇒ v = 16 km/sa bulunur (v > 4).\n\nEn güçlü yanlış seçenek: **B (15)** — Gidiş ve dönüş hızlarının aritmetik ortalamasını (v) alıp toplam yolu doğrudan (120)/(v) = 8 ⇒ v = 15 şeklinde çözen klasik harmonik ortalama hatasıdır."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-163",
+  "s": "mat",
+  "t": "Mutlak değer ve eşitsizlik",
+  "d": 3,
+  "q": "a, b ve c sıfırdan farklı birer gerçel sayı olmak üzere,\n- a < b < c\n- |a - b| + |b| = |a|\n- a · c < 0\n- |a| > |c|\nkoşulları sağlanmaktadır.\n\nBuna göre;\nI. b · c < 0'dır.\nII. a + b + c < 0'dır.\nIII. |b - c| = |c| - |b|'dir.\nifadelerinden hangileri **kesinlikle** doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 2,
+  "x": "a · c < 0 ve a < c olduğundan a < 0 < c'dir. a < b ve |a - b| + |b| = |a| eşitliği (b - a) + |b| = -a ⇒ |b| = -b verir; b ≠ 0 olduğundan b < 0'dır. Dolayısıyla b < 0 < c ⇒ b · c < 0 (**I doğru**). |a| > |c| ve a < 0 < c olduğundan a + c < 0, buna b < 0 eklenince a + b + c < 0 bulunur (**II doğru**). b < 0 < c olduğundan |b - c| = c - b = |c| + |b| ≠ |c| - |b|'dir (**III yanlış**).\n\nEn güçlü yanlış seçenek: **D (I ve III)** veya **E (I, II ve III)** — b'nin negatif olduğunu bulmasına karşın |b - c| ifadesini b ile c'nin zıt işaretli olmasından dolayı |c| - |b| sanan mutlak değer hatasıdır."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-169",
+  "s": "mat",
+  "t": "Kümeler",
+  "d": 2,
+  "q": "A ve B boş olmayan iki küme olmak üzere;\n- A ∩ B ≠ ∅\n- s(A ∖ B) + s(B ∖ A) = 7\n- A ∪ B kümesinin kendisi dışındaki alt küme sayısı 1023'tür.\n- s((A ∖ B) × B) = 24\nkoşulları sağlanmaktadır.\n\nBuna göre, s(A) değeri **en az** kaç olabilir?",
+  "o": [
+   "4",
+   "6",
+   "7",
+   "9",
+   "10"
+  ],
+  "a": 2,
+  "x": "2^{s(A ∪ B)} - 1 = 1023 ⇒ s(A ∪ B) = 10'dur. s(A ∖ B) + s(B ∖ A) = 7 olduğundan s(A ∩ B) = 10 - 7 = 3 bulunur. x = s(A ∖ B) yazılırsa s(B) = 10 - x olur. s((A ∖ B) × B) = x(10 - x) = 24 ⇒ (x - 4)(x - 6) = 0 ⇒ x ∈ {4, 6} elde edilir. En küçük s(A) = 4 + 3 = 7'dir.\n\nEn güçlü yanlış seçenek: **D (9)** veya **A (4)** — x = 6 ile s(A)'nın en büyük değerini (9) ya da s(A) yerine s(A ∖ B) = 4 değerini işaretlemek sık yapılan hatalardır."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-176",
+  "s": "mat",
+  "t": "Üslü ve köklü sayılar",
+  "d": 2,
+  "q": "Pozitif a, b ve c gerçel sayıları için\n\n2^{a} = 15, 3^{b} = 45, 5^{c} = 80\n\neşitlikleri verilmektedir.\nBuna göre a, b ve c sayılarının küçükten büyüğe doğru sıralanışı aşağıdakilerden hangisidir?",
+  "o": [
+   "a < b < c",
+   "a < c < b",
+   "b < c < a",
+   "c < a < b",
+   "c < b < a"
+  ],
+  "a": 4,
+  "x": "5^{c} = 80 < 125 = 5^{3} ⇒ c < 3, 2^{3} = 8 < 2^{a} = 15 ve 3^{3} = 27 < 3^{b} = 45 olduğundan a, b > 3'tür. a ve b'yi 3,5 = (7)/(2) ile kıyaslarsak: 2^{7/2} = √{128} < √{225} = 15 = 2^{a} ⇒ a > 3,5 ve 3^{7/2} = √{2187} > √{2025} = 45 = 3^{b} ⇒ b < 3,5 bulunur. Böylece c < b < a elde edilir.\n\nEn güçlü yanlış seçenek: **D (c < a < b)** veya **A (a < b < c)** — 15 < 45 < 80 sıralamasını doğrudan üslere taşımak a < b < c'ye, 3,5 ara değerini kontrol etmeden tahmin etmek c < a < b'ye götürür."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-183",
+  "s": "mat",
+  "t": "Mantık",
+  "d": 2,
+  "q": "p, q ve r birer önerme olmak üzere,\n\n[(p ⇒ q')' ∧ (q ⊻ r)] ⇒ r\n\nbileşik önermesinin doğruluk değeri **0** (yanlış) olduğuna göre; p, q ve r önermelerinin doğruluk değerleri sırasıyla aşağıdakilerden hangisidir?",
+  "o": [
+   "(1, 0, 1)",
+   "(1, 1, 0)",
+   "(0, 1, 0)",
+   "(1, 0, 0)",
+   "(0, 0, 1)"
+  ],
+  "a": 1,
+  "x": "Ana ise (⇒) bağlacının sonucu 0 ise r ≡ 0 ve sol taraf (p ⇒ q')' ∧ (q ⊻ r) ≡ 1 olmalıdır. q ⊻ 0 ≡ 1 ⇒ q ≡ 1'dir. (p ⇒ 0)' ≡ 1 ⇒ (p ⇒ 0) ≡ 0 ⇒ p ≡ 1 bulunur. Sıralı değer (1, 1, 0)'dır.\n\nEn güçlü yanlış seçenek: **C (0, 1, 0)** — (p ⇒ q')' ifadesindeki dıştaki değili (') unutup p ⇒ 0 ≡ 1 ⇒ p = 0 alan dikkatsizlik hatasıdır."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-191",
+  "s": "mat",
+  "t": "Karışım problemleri",
+  "d": 3,
+  "q": "İki ayrı kaptan:\n- **1. kapta** tuz oranı %15 olan 60 g tuzlu su,\n- **2. kapta** tuz oranı %60 olan 40 g tuzlu su\nbulunmaktadır.\nÖnce 1. kaptaki karışımın (1)/(3)'ü 2. kaba aktarılıp homojen olarak karıştırılıyor. Ardından 2. kapta oluşan yeni karışımın (1)/(3)'ü 1. kaba geri aktarılıp homojen olarak karıştırılıyor.\n\nBuna göre, son durumda **1. kaptaki** karışımın tuz oranı yüzde kaçtır?",
+  "o": [
+   "25",
+   "27",
+   "30",
+   "33",
+   "45"
+  ],
+  "a": 0,
+  "x": "1. kapta 9 g tuz (60 g), 2. kapta 24 g tuz (40 g) vardır. 1. kabın (1)/(3)'ü (20 g, yani 3 g tuz) 2. kaba geçince: 1. kapta 40 g karışımda 6 g tuz kalır; 2. kap 60 g karışımda 27 g tuza (%45) ulaşır. 2. kabın (1)/(3)'ü (20 g, yani 9 g tuz) 1. kaba geri aktarılınca 1. kap toplam 60 g karışımda 6 + 9 = 15 g tuz içerir; yüzde oranı (15)/(60) · 100 = %25'tir.\n\nEn güçlü yanlış seçenek: **C (30)** — 2. kaptan geri aktarılan 20 g karışımın tuz oranını güncel %45 yerine başlangıçtaki %60 alarak (12 + 6 = 18 g → %30) hesaplayan klasik aktarım hatasıdır."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-196",
+  "s": "mat",
+  "t": "Temel kavramlar ve sayı kümeleri",
+  "d": 3,
+  "q": "p, q ve r birbirinden farklı birer asal sayı olmak üzere,\n\np · q + r = 53\n\neşitliği sağlanmaktadır.\nBuna göre, p + q + r toplamının alabileceği **en küçük** değer kaçtır?",
+  "o": [
+   "22",
+   "32",
+   "38",
+   "44",
+   "52"
+  ],
+  "a": 0,
+  "x": "p · q + r = 53 (tek) olduğundan terimlerden biri çift diğeri tek olmalıdır; yani asal sayılardan biri kesinlikle 2'dir. - p = 2 (veya q = 2) ise 2q + r = 53: tek asal q, r ≥ 3 için en küçük toplam q = 23, r = 7 ⇒ 2 + 23 + 7 = 32 olur. - r = 2 ise p · q = 51 = 3 · 17 ⇒ {p, q} = {3, 17} geçerli farklı asallardır ve 3 + 17 + 2 = 22 elde edilir! En küçük değer 22'dir.\n\nEn güçlü yanlış seçenek: **B (32)** — 51'i asal sayı sanıp r = 2 durumunu eleyerek yalnızca 2q + r = 53 durumundan 2 + 23 + 7 = 32 bulan klasik asal sayı hatasıdır."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-203",
+  "s": "mat",
+  "t": "Yaş problemleri",
+  "d": 2,
+  "q": "Üç kardeşten oluşan bir grubun 2018 yılındaki yaşlarının aritmetik ortalaması 14'tür. En küçük kardeş ile en büyük kardeşin doğum yılları arasındaki fark 8'dir.\n2028 yılında en büyük kardeşin yaşı, diğer iki kardeşin 2028 yılındaki yaşları toplamının (3)/(5)'ine eşit olacağına göre, **ortanca kardeşin doğum yılı** kaçtır?",
+  "o": [
+   "2000",
+   "2001",
+   "2002",
+   "2004",
+   "2009"
+  ],
+  "a": 2,
+  "x": "2018'deki yaşlar küçükten büyüğe k, m, b olsun: k + m + b = 3 · 14 = 42 ve b - k = 8. 2028'de (10 yıl sonra) b + 10 = (3)/(5)((k + 10) + (m + 10)) = (3)/(5)(42 - b + 20) ⇒ 5b + 50 = 186 - 3b ⇒ 8b = 136 ⇒ b = 17 bulunur. Buradan k = 17 - 8 = 9 ve m = 42 - 17 - 9 = 16 olur. Ortanca kardeşin doğum yılı 2018 - 16 = 2002'dir.\n\nEn güçlü yanlış seçenek: **B (2001)** veya **D (2004)** — En büyük kardeşin doğum yılı (2018 - 17 = 2001) ya da yaş ortalamasına göre doğum yılı (2018 - 14 = 2004) sık yapılan karışıklıklardır."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-211",
+  "s": "mat",
+  "t": "Tablo ve grafik yorumlama",
+  "d": 2,
+  "q": "Bir kütüphanedeki kitapların türlerine göre sayıca dağılımı bir daire grafiğinde gösterildiğinde:\n- Roman türündeki kitaplara ait merkez açı 144°,\n- Bilim türündeki kitaplara ait merkez açı 90°,\n- Tarih türündeki kitaplara ait merkez açı 72°,\n- Geriye kalan tüm kitaplar ise Sanat türündedir.\n\nBu kütüphaneye daha sonra 60 adet Bilim kitabı ve 90 adet Sanat kitabı eklendiğinde, son durumda **Bilim** kitaplarının sayısı tüm kitapların sayısının %30'una eşit olmaktadır.\nBuna göre, başlangıçta kütüphanede bulunan **Roman** kitaplarının sayısı kaçtır?",
+  "o": [
+   "75",
+   "90",
+   "120",
+   "135",
+   "300"
+  ],
+  "a": 2,
+  "x": "Başlangıçtaki oranlar: Roman (144)/(360) = (2)/(5) (%40), Bilim (90)/(360) = (1)/(4) (%25), Tarih (72)/(360) = (1)/(5) (%20), Sanat %15. Başlangıç toplamı 20k olursa Bilim 5k, Roman 8k'dır. 60 Bilim ve 90 Sanat eklenince (5k + 60)/(20k + 150) = (30)/(100) = (3)/(10) ⇒ 50k + 600 = 60k + 450 ⇒ k = 15 bulunur. Başlangıçtaki Roman kitabı 8 · 15 = 120'dir.\n\nEn güçlü yanlış seçenek: **A (75)** veya **D (135)** — Başlangıçtaki veya sondaki Bilim kitabı sayısını işaretleyen okuma hatasıdır."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-216",
+  "s": "mat",
+  "t": "Sayı basamakları",
+  "d": 3,
+  "q": "Rakamları sıfırdan farklı iki basamaklı AB ve BA doğal sayıları için\n\nAB^{2} - BA^{2} = 4752\n\neşitliği sağlanmaktadır.\nBuna göre, bu koşulu sağlayan AB sayılarının **toplamı** kaçtır?",
+  "o": [
+   "71",
+   "84",
+   "155",
+   "168",
+   "243"
+  ],
+  "a": 2,
+  "x": "AB^{2} - BA^{2} = (AB - BA)(AB + BA) = 9(A - B) · 11(A + B) = 99(A - B)(A + B) = 4752 ⇒ (A - B)(A + B) = 48 elde edilir. A, B ∈ {1, …, 9} ve (A - B) ile (A + B) aynı pariteye sahip olacağından geçerli çarpan ikilileri: - (2, 24) ⇒ A = 13 > 9 (rakam değil, elenir). - (4, 12) ⇒ A = 8, B = 4 ⇒ AB = 84. - (6, 8) ⇒ A = 7, B = 1 ⇒ AB = 71. Toplam 84 + 71 = 155'tir.\n\nEn güçlü yanlış seçenek: **B (84)** veya **A (71)** — Çarpan çiftlerinden yalnızca birini bulup diğerini kaçıran öğrenci hatasıdır."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-223",
+  "s": "mat",
+  "t": "İşçi-havuz problemleri",
+  "d": 2,
+  "q": "Boş bir havuzu tek başına A musluğu 12 saatte, B musluğu ise 24 saatte doldurabilmektedir. Havuzun tabanındaki C musluğu dolu havuzun tamamını tek başına 40 saatte boşaltabilmektedir.\nHavuz tamamen boşken üç musluk birlikte açılıyor. Havuzun yarısı dolduğu anda C musluğu kapatılıyor ve kalan kısım yalnızca A ve B musluklarıyla dolduruluyor.\nBuna göre, havuzun tamamı toplam kaç saatte dolmuştur?",
+  "o": [
+   "8",
+   "9",
+   "9,5",
+   "10",
+   "12"
+  ],
+  "a": 1,
+  "x": "Havuz kapasitesi EKOK(12, 24, 40) = 120 birim seçilirse A = +10, B = +5, C = -3 birim/saat olur. İlk yarı (60 birim) üç musluk açıkken 10 + 5 - 3 = 12 birim/sa hızla (60)/(12) = 5 saatte dolar. Kalan yarı (60 birim) yalnızca A ve B açıkken 10 + 5 = 15 birim/sa hızla (60)/(15) = 4 saatte dolar. Toplam süre 5 + 4 = 9 saattir.\n\nEn güçlü yanlış seçenek: **D (10)** veya **A (8)** — C musluğunun hep açık kaldığını varsaymak (10) veya başlangıçtan beri kapalı olduğunu varsaymak (8) sık yapılan hatalardır."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-229",
+  "s": "mat",
+  "t": "Tek-çift ve pozitif-negatif sayılar",
+  "d": 3,
+  "q": "a, b ve c birer tam sayı olmak üzere,\n\n(3a^{2} + 2b)/(2) = c^{2} + c + 1\n\neşitliği sağlanmaktadır.\nBuna göre;\nI. a + b toplamı tek sayıdır.\nII. a · c + b ifadesi tek sayıdır.\nIII. a + b + c toplamı tek sayıdır.\nifadelerinden hangileri **kesinlikle** doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 2,
+  "x": "c^{2} + c + 1 = c(c + 1) + 1 her c tam sayısı için tektir. (3a^{2} + 2b)/(2) = tek ⇒ 3a^{2} + 2b = çift olup a çift olmalıdır (a = 2m). Yerine konulursa (3(4m^{2}) + 2b)/(2) = 6m^{2} + b = tek ⇒ b kesinlikle tektir. Böylece a + b = çift + tek = tek (**I doğru**) ve a çift olduğundan her c için a · c + b = çift + tek = tek (**II doğru**) bulunur. c hem çift hem tek olabildiğinden (a=0,b=3,c=1 ⇒ a+b+c=4) III kesin değildir (**III yanlış**).\n\nEn güçlü yanlış seçenek: **A (Yalnız I)** veya **E (I, II ve III)** — a = 2m yazarak b'nin kesinlikle tek olduğunu görmeden a · c + b'nin c'ye bağlı olduğunu sanmak A'ya götürür."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-236",
+  "s": "mat",
+  "t": "Ardışık sayılar",
+  "d": 3,
+  "q": "Ardışık n tane pozitif tam sayının (n ≥ 2) toplamı 180'dir.\nBuna göre, n'nin alabileceği **en büyük tek** tam sayı değeri ile **en büyük çift** tam sayı değerinin toplamı kaçtır?",
+  "o": [
+   "17",
+   "23",
+   "25",
+   "27",
+   "33"
+  ],
+  "a": 1,
+  "x": "İlk terimi a ≥ 1 ve terim sayısı n ≥ 2 ise n· (2a + n - 1)/(2) = 180 ⇒ n(2a + n - 1) = 360 = 8 · 45'tir. (2a + n - 1) - n = 2a - 1 tek olduğundan n ve (360)/(n) zıt paritede olmalı ve n(n - 1) < 360 ⇒ n ≤ 19 sağlanmalıdır: - n tek ise n | 45 ve n ≤ 19 ⇒ n_{tek,max} = 15 (a = 5). - n çift ise (360)/(n) tek olacağından 8 | n şartı gerekir (10, 12, 18 bu şartı sağlamaz, tam sayı a vermez!) ⇒ n_{çift,max} = 8 (a = 19). Toplam 15 + 8 = 23'tür.\n\nEn güçlü yanlış seçenek: **E (33)** veya **D (27)** — n'nin yalnızca 180'i bölmesini yeterli sanıp n = 18 (15 + 18 = 33) ya da n = 12 (15 + 12 = 27) değerlerini geçerli kabul eden parite hatasıdır."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-243",
+  "s": "mat",
+  "t": "Oran-orantı",
+  "d": 2,
+  "q": "Toplam 620 adet bilye üç çocuk arasında aşağıdaki kurallara göre paylaştırılıyor:\n- En küçük çocuk 2 ile **doğru**,\n- Ortanca çocuk 3 ile **ters**,\n- En büyük çocuk 4 ile **ters**\norantılı olacak biçimde bilye almaktadır.\n\nBuna göre, en büyük çocuk en küçük çocuktan kaç bilye **eksik** almıştır?",
+  "o": [
+   "60",
+   "240",
+   "360",
+   "420",
+   "480"
+  ],
+  "a": 3,
+  "x": "En küçük k, ortanca m, en büyük b olmak üzere (k)/(2) = 3m = 4b = 12c alınırsa k = 24c, m = 4c, b = 3c olur. Toplam 31c = 620 ⇒ c = 20 bulunur. Buradan k = 480 ve b = 60 olduğundan fark 480 - 60 = 420'dir.\n\nEn güçlü yanlış seçenek: **E (480)** veya **C (360)** — İstenen fark (k - b) yerine en küçük çocuğun aldığı toplam bilye sayısını (480) işaretleme dikkatsizliğidir."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-249",
+  "s": "mat",
+  "t": "Sayı problemleri",
+  "d": 3,
+  "q": "40 soruluk bir deneme sınavında her doğru yanıt için +4 puan verilmekte, her yanlış yanıt için -1 puan silinmekte ve boş bırakılan sorulara 0 puan verilmektedir.\n- Arda bu sınavda 35 soruyu yanıtlayıp 95 puan almıştır.\n- Defne ise Arda'nın yanlış sayısından **fazla** yanlış yapmış ve Arda'dan **daha yüksek** puan almıştır.\n\nBuna göre, Defne bu sınavda **en çok** kaç soruyu boş bırakmış olabilir?",
+  "o": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "a": 2,
+  "x": "Arda'nın doğru sayısı D_{A}, yanlış sayısı Y_{A} olsun: D_{A} + Y_{A} = 35 ve 4D_{A} - Y_{A} = 95 ⇒ 5D_{A} = 130 ⇒ D_{A} = 26, Y_{A} = 9. Defne için Y > 9 ⇒ Y ≥ 10 ve 4D - Y > 95 ⇒ 4D - Y ≥ 96'dır. Boş sayısı B = 40 - D - Y'yi en çok yapmak için D + Y en az seçilmelidir: Y = 10 için 4D ≥ 106 ⇒ D_{min} = 27 (4· 27 - 10 = 98 > 95). En az 27 + 10 = 37 soru yanıtlandığından en çok 40 - 37 = 3 soru boş bırakabilir.\n\nEn güçlü yanlış seçenek: **D (4)** veya **B (2)** — 4D ≥ 106 ⇒ D ≥ 26,5 sınırında tam sayı yuvarlamasını yanlış yapmak 4'e götürür."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-256",
+  "s": "mat",
+  "t": "Yüzde problemleri",
+  "d": 2,
+  "q": "Bir kafede bir fincan kahvenin satış fiyatı 100 TL, maliyeti ise 60 TL'dir (fincan başına maliyet sabittir).\nKafe işletmecisi kahvenin satış fiyatına %20 zam yaptığında günlük satılan kahve adedinin %25 azaldığını tespit ediyor.\nBuna göre, zam sonrasında kafenin **günlük toplam kârı** başlangıçtaki günlük toplam kârına göre nasıl değişmiştir?",
+  "o": [
+   "%12,5 azalmıştır.",
+   "%10 azalmıştır.",
+   "Değişmemiştir.",
+   "%10 artmıştır.",
+   "%12,5 artmıştır."
+  ],
+  "a": 4,
+  "x": "Başlangıçta günde 100 fincan kahve satılsın: fincan kârı 100 - 60 = 40 TL olup toplam kâr 4000 TL'dir. Zam sonrası satış fiyatı 120 TL, maliyet yine 60 TL olduğundan fincan başı kâr 60 TL, günlük satış adedi 75 olur; yeni günlük kâr 75 · 60 = 4500 TL'dir. Artış oranı (4500 - 4000)/(4000) · 100 = %12,5'tir.\n\nEn güçlü yanlış seçenek: **B (%10 azalmıştır)** — Toplam kârdaki değişim yerine toplam cirodaki (10 000 → 9 000 TL, %10 azalma) değişimi hesaplayan klasik işletme problemi tuzağıdır."
+ }
+]

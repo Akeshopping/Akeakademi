@@ -8,8 +8,8 @@ import { planla, rapor, statikKaynaklar, BEKLENEN } from "../fabrika/soru-migrat
 const kar = JSON.parse(readFileSync(new URL("../fabrika/karantina.json", import.meta.url), "utf8"));
 const mat = JSON.parse(readFileSync(new URL("../sorular/ake-mat-200.json", import.meta.url), "utf8"));
 
-test("BEKLENEN artık ake-mat-200: 200 içerir; diğer kaynak sayıları değişmedi", () => {
-  assert.deepEqual(BEKLENEN, { embedded: 728, r01: 99, "pilot-100": 100, "ake-yks-02-200": 200, "ake-mat-200": 200 });
+test("BEKLENEN ake-mat-200: 200 ve ake-ais-01: 37 içerir; diğer kaynak sayıları değişmedi", () => {
+  assert.deepEqual(BEKLENEN, { embedded: 728, r01: 99, "pilot-100": 100, "ake-yks-02-200": 200, "ake-mat-200": 200, "ake-ais-01": 37 });
 });
 
 test("karantina dosyası: yalnız ake-mat-200'ün 20 'YKS ileri düzey karma' sorusu, gerekçeli, tekil ve kaynakta var", () => {
@@ -37,7 +37,7 @@ test("planla: mat-200 listede, sapma 0 / çatışma 0 / geçersiz 0; karantina s
   assert.equal(r.sayim.sapma, 0, JSON.stringify(r.sapma));
   assert.equal(r.sayim.conflicts, 0); assert.equal(r.sayim.invalid, 0);
   assert.equal(r.sayim.karantina, 20);
-  assert.equal(r.sayim.new_insert, 99 + 100 + 200 + 180);
+  assert.equal(r.sayim.new_insert, 99 + 100 + 200 + 180 + 37);
   const eklenen = new Set(plan._ekle.map(e => e.id));
   for (const id of kar["ake-mat-200"].idler) assert.ok(!eklenen.has(id), id + " içe aktarılmamalı");
   assert.equal(plan._ekle.filter(e => e.kaynakAd === "ake-mat-200").length, 180);
@@ -46,7 +46,7 @@ test("planla: mat-200 listede, sapma 0 / çatışma 0 / geçersiz 0; karantina s
 test("karantina boşaltılırsa (eğitmen kararı sonrası) 200'ün tamamı içe aktarılır ve sapma yine 0", async () => {
   const kaynaklar = statikKaynaklar().map(k => k.ad === "ake-mat-200" ? { ...k, sorular: mat, karantina: undefined } : k);
   const r = rapor(await planla({ kaynaklar }));
-  assert.equal(r.sayim.sapma, 0); assert.equal(r.sayim.karantina, 0); assert.equal(r.sayim.new_insert, 99 + 100 + 200 + 200);
+  assert.equal(r.sayim.sapma, 0); assert.equal(r.sayim.karantina, 0); assert.equal(r.sayim.new_insert, 99 + 100 + 200 + 200 + 37);
 });
 
 test("sayı yine denetlenir: karantina + kalan ≠ beklenen ise sapma", async () => {

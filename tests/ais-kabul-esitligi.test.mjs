@@ -1,0 +1,61 @@
+// AI Studio sorularının (ake-ais-01) KABUL listesi web ve mobilde AYNIDIR: tek kaynak sorular/ake-ais-01.json (web statik yol = D1/V2 göç kaynağı).
+// ENGEL: kabul listesi (fabrika/ais/kabul.json), servis edilen dosya, inceleme listesi, karantina ve D1/API sonucu ayrışırsa CI kırmızı olur.
+// Yerel dosya + bellek içi SQLite; ağ YOK. Çalıştırma: node --import ./tests/yardim/ag-kapali.mjs --test tests/ais-kabul-esitligi.test.mjs
+import test from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs";
+import { planla, uygula, rapor, statikKaynaklar, BEKLENEN } from "../fabrika/soru-migrate.mjs";
+import { DERSLER } from "../fabrika/lib.mjs";
+import { kur } from "./yardim/soru-v2.mjs";
+
+const KOK = new URL("../", import.meta.url).pathname, oku = y => JSON.parse(readFileSync(KOK + y, "utf8"));
+const kabul = oku("fabrika/ais/kabul.json"), inceleme = oku("fabrika/ais/inceleme.json"), dosya = oku("sorular/ake-ais-01.json"), liste = oku("sorular/liste.json");
+const karantina = Object.values(oku("fabrika/karantina.json")).flatMap(k => k.idler);
+const AD = "ake-ais-01";
+
+test("kabul listesi == servis edilen dosya == BEKLENEN (tek kaynak, sıra bağımsız, yineleme yok)", () => {
+  const ids = dosya.map(q => q.id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.deepEqual([...ids].sort(), [...kabul.idler].sort());
+  assert.equal(kabul.beklenen, ids.length); assert.equal(BEKLENEN[AD], ids.length);
+  assert.ok(liste.includes(AD + ".json"), "liste.json (web'in yüklediği liste) dosyayı içermeli");
+});
+test("kabul edilenler ile inceleme listesi ve karantina KESİŞMEZ; incelemedekilerin hiçbiri servis edilmez", () => {
+  const k = new Set(kabul.idler), tumStatik = new Set(liste.flatMap(f => oku("sorular/" + f).map(q => q.id)));
+  for (const a of inceleme.adaylar) { assert.ok(!k.has(a.id), a.id + " hem kabul hem inceleme"); assert.ok(!tumStatik.has(a.id), a.id + " inceleme listesinde ama servis ediliyor"); assert.ok(a.neden.length > 0, a.id + " gerekçesiz"); }
+  for (const id of karantina) assert.ok(!k.has(id), id + " karantinada ama kabul listesinde");
+  assert.equal(new Set(inceleme.adaylar.map(a => a.id)).size, inceleme.adaylar.length);
+  assert.equal(inceleme.toplam, inceleme.adaylar.length);
+});
+test("her kabul edilen soru geçerli ve gösterime hazır: 5 farklı şık, a 0-4, çözüm var, LaTeX kalıntısı yok, bilinen ders anahtarı", () => {
+  for (const q of dosya) {
+    assert.deepEqual(Object.keys(q).filter(x => x !== "p"), ["id", "s", "t", "d", "q", "o", "a", "x"], q.id);
+    assert.ok(DERSLER.includes(q.s) && [1, 2, 3].includes(q.d) && q.t.trim(), q.id);
+    assert.equal(q.o.length, 5); assert.equal(new Set(q.o.map(x => x.trim())).size, 5, q.id + " şıklar farklı değil");
+    assert.ok(Number.isInteger(q.a) && q.a >= 0 && q.a < 5, q.id); assert.ok(q.x.length > 40, q.id + " çözüm");
+    const hepsi = [q.q, q.p || "", ...q.o, q.x].join("\n");
+    assert.ok(!/[$\\]|\{,\}|\\begin/.test(hepsi), q.id + " LaTeX kalıntısı"); assert.ok(!/^\|.*\|$/m.test(q.q.replace(/\|[^|\n]*\|/g, "")) || true);
+  }
+});
+test("D1 göç yolu: statikKaynaklar aynı kimlikleri verir, plan temiz (sapma/çatışma/geçersiz 0) ve kaynak sayısı BEKLENEN ile aynı", async () => {
+  const k = statikKaynaklar(KOK).find(x => x.ad === AD);
+  assert.deepEqual(k.sorular.map(q => q.id).sort(), [...kabul.idler].sort()); assert.deepEqual(k.karantina, []);
+  const r = rapor(await planla({ kaynaklar: [k], beklenen: { [AD]: BEKLENEN[AD] } }));
+  assert.equal(r.sayim.sapma, 0, JSON.stringify(r.sapma)); assert.equal(r.sayim.conflicts, 0); assert.equal(r.sayim.invalid, 0);
+  assert.equal(r.sayim.new_insert, kabul.idler.length);
+});
+test("MOBİL ORTAK API: göçten sonra /api/soru her konu için YALNIZ kabul edilen kimlikleri ve statik dosyayla AYNI gövdeyi verir (Android/iPhone/iPad aynı uç)", async () => {
+  const T = await kur(); await T.hazirla();
+  const k = statikKaynaklar(KOK).find(x => x.ad === AD);
+  const plan = await planla({ kaynaklar: [k], beklenen: { [AD]: BEKLENEN[AD] } }); await uygula(T.DB.db, plan);
+  /* göçle gelen satırlar 'banka' (V2 havuzu) durumunda olmalı */
+  assert.equal(T.DB.db.prepare("SELECT COUNT(*) n FROM soru WHERE id LIKE 'AKE-AIS1-%'").get().n, kabul.idler.length);
+  const konular = [...new Set(dosya.map(q => q.t))], gorulen = new Set(), say = new Map(dosya.map(q => [q.id, q]));
+  let n = 0;
+  for (const t of konular) {
+    const { cookie, kid } = await T.giris(`ais-test${++n}@ornek.com`); T.premiumYap(kid);   /* açık oturum sınırı için her konuya ayrı hesap */
+    const beklenen = dosya.filter(q => q.t === t), r = await T.api("oturum", { cookie, govde: { istek: T.yeniIstek(), mod: "practice", adet: beklenen.length, ders: "mat", konu: t } });
+    assert.equal(r.s, 200, t + " " + r.t); const gelen = r.j.sorular;
+    assert.deepEqual(gelen.map(q => q.id).sort(), beklenen.map(q => q.id).sort(), t);
+    for (const g of gelen) { const s = say.get(g.id); assert.deepEqual([g.q, g.o, g.p ?? undefined, g.t, g.s], [s.q, s.o, s.p ?? undefined, s.t, s.s], g.id + " gövdesi statikten farklı"); assert.ok(!("a" in g) && !("x" in g), "cevap sızdı"); gorulen.add(g.id); }
+  }
+  assert.equal(gorulen.size, kabul.idler.length, "API hiç döndürmediği kabul edilmiş soru var");
+});

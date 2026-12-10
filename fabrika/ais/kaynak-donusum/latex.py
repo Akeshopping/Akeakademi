@@ -70,6 +70,10 @@ def _cases(m):
         a,_,c=r.partition('&')
         out.append('* '+c.strip().rstrip(',')+' için: '+a.strip().rstrip(','))
     return '\n'+'\n'.join(out)+'\n'
+def _ust_arti(s):
+    return s.replace('ℤ^+','ℤ⁺').replace('ℕ^+','ℕ⁺').replace('ℝ^+','ℝ⁺')
+
+
 def sade(s):
     s=re.sub(r'\\begin\{cases\}(.+?)\\end\{cases\}',_cases,s,flags=re.S)
     """LaTeX'li metin -> sitenin sade gösterimi"""

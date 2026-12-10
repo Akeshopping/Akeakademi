@@ -575,7 +575,8 @@ void main() {
       expect(find.text('10 soru, bugün 4/10'), findsOneWidget);
       expect(find.text('Türkçe: Paragraf'), findsOneWidget);
       expect(find.text('Mini deneme'), findsOneWidget, reason: 'hiç deneme yok → haftalık mini deneme önerilir');
-      expect(find.text('SIRADAKİ'), findsOneWidget);
+      expect(find.text('SIRADAKİ'), findsOneWidget, reason: 'tek odak kartı; program listesi sıradakini tekrar etmez');
+      expect(find.byKey(const ValueKey('rota-odagi')), findsOneWidget);
       expect(find.text('Hareket konu tekrarı'), findsOneWidget);
       expect(find.text('Başka günün görevi'), findsNothing, reason: 'yalnız bugünün görevleri');
       expect(find.text('Tekrar çözmeye değer'), findsOneWidget, reason: 'mevcut tekrar kartı korunur');

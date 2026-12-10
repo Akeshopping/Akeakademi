@@ -80,9 +80,8 @@ class _AnaSayfaState extends State<AnaSayfa> {
           return SayfaListesi(
             physics: const AlwaysScrollableScrollPhysics(),
             ust: [
-              ListenableBuilder(listenable: widget.model, builder: (_, __) => _Karsilama(model: widget.model, veri: v)),
-              const SizedBox(height: 14),
               DevamKarti(key: ValueKey('devam-${widget.model.kullanici?.id}'), model: widget.model),
+              ListenableBuilder(listenable: widget.model, builder: (_, __) => _RotaOdagi(model: widget.model, veri: v)),
             ],
             sol: sol,
             sag: [...sag, const SizedBox(height: 14), const _MobildeYok()],
@@ -182,7 +181,6 @@ class _Program extends StatelessWidget {
     final sira = maddeler.indexWhere((m) => !m.bitti);
     final oran = (bugun.soru / veri.gunlukHedef).clamp(0.0, 1.0).toDouble();
     final yuzde = bugun.soru == 0 ? 0 : (bugun.dogru * 100 / bugun.soru).round();
-    final kompakt = MediaQuery.textScalerOf(context).scale(1.0) >= 1.5;
     return KartKutu(
       key: const ValueKey('bugunun-programi'),
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 10),
@@ -203,24 +201,13 @@ class _Program extends StatelessWidget {
           style: TextStyle(color: t.murekkep2, fontSize: 13, height: 1.4),
         ),
         const SizedBox(height: 6),
-        // Büyük yazıda (≥1.5×) satırlar çok uzar: "sıradaki" adım ve plan görevleri önce, kalan adımlar altta ("Diğer adımlar").
-        // Hiçbir şey gizlenmez; yalnız sıra değişir (ilk eylem ilk ekranda kalır).
-        if (kompakt && sira >= 0 && sira < maddeler.length) _ProgramSatiri(madde: maddeler[sira], siradaki: true) else if (!kompakt) ...[
-          for (var i = 0; i < maddeler.length; i++) _ProgramSatiri(madde: maddeler[i], siradaki: i == sira),
-        ] else ...[
-          for (var i = 0; i < maddeler.length; i++) _ProgramSatiri(madde: maddeler[i], siradaki: i == sira),
-        ],
+        // Sıradaki adım yukarıdaki odak kartında; burada yalnız kalan adımlar ve günün durumu (aynı iş iki kez büyük kart olmaz).
+        for (var i = 0; i < maddeler.length; i++) if (i != sira) _ProgramSatiri(madde: maddeler[i], siradaki: false),
         if (gorevler.isNotEmpty) ...[
           const SizedBox(height: 10),
           Text('Planındaki görevler', key: const ValueKey('plan-gorevleri'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
           const SizedBox(height: 2),
           for (final g in gorevler) _PlanSatiri(g: g, isaretle: gorevIsaretle, mesgul: mesgul, model: model),
-        ],
-        if (kompakt && sira >= 0 && sira < maddeler.length && maddeler.length > 1) ...[
-          const SizedBox(height: 10),
-          const Text('Diğer adımlar', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
-          const SizedBox(height: 2),
-          for (var i = 0; i < maddeler.length; i++) if (i != sira) _ProgramSatiri(madde: maddeler[i], siradaki: false),
         ],
       ]),
     );
@@ -309,78 +296,63 @@ class _PlanSatiri extends StatelessWidget {
   }
 }
 
-class _Karsilama extends StatelessWidget {
+/// "Bugünün tek sıradaki adımı": gerçek programdan hesaplanır (Merhaba kartı ve süs çizgisi yok).
+/// Durumlar: ilk/sıradaki adım, hepsi tamam, veri yok (yükleniyor/hata → yalnız "Soru çöz").
+/// Kaldığın yerden devam, bu kartın üstündeki [DevamKarti]'dır; ikisi aynı anda büyük eylem sunmaz.
+class _RotaOdagi extends StatelessWidget {
   final UygulamaModeli model;
   final HesapVerisi? veri;
-  const _Karsilama({required this.model, required this.veri});
+  const _RotaOdagi({required this.model, required this.veri});
 
   @override
   Widget build(BuildContext context) {
+    final t = context.ake;
     final simdi = DateTime.now();
-    final ad = (veri?.ad.isNotEmpty == true ? veri!.ad : (model.kullanici?.ad.trim() ?? ''));
-    final tarih = model.sinavTarihi ?? veri?.sinavTarihi; // profilde kaydedilen güncel tarih önce
+    final tarih = model.sinavTarihi ?? veri?.sinavTarihi;
     final kalan = tarih == null ? null : HesapVerisi.kalanGunTarih(tarih, simdi);
-    // Büyük yazıda (≥1.5×) karşılama kartı bugünün görevini ve "Kaldığın yerden devam et"i aşağı itmesin:
-    // iç boşluk azalır, "Soru çöz" düğmesi kartta tekrarlanmaz (alt gezinmede "Soru çöz" sekmesi zaten var).
     final kompakt = MediaQuery.textScalerOf(context).scale(1.0) >= 1.5;
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [AkeTok.murekkepAcik, AkeTok.murekkepSabit]),
-        border: Border.all(color: const Color(0x1AFFFFFF)),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(20),
-        child: Stack(children: [
-          Positioned.fill(child: CustomPaint(painter: _YayBoyaci())),
-          Padding(
-            padding: EdgeInsets.all(kompakt ? 14 : 20),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(ad.trim().isEmpty ? 'Merhaba' : 'Merhaba ${ad.trim()}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: AkeTok.porselen, height: 1.1)),
-              const SizedBox(height: 8),
-              Text.rich(
-                TextSpan(children: [
-                  TextSpan(text: tarihMetni(simdi)),
-                  if (kalan != null) ...[
-                    TextSpan(text: ' · YKS ${HesapVerisi.sinavYili(tarih!)} için '),
-                    TextSpan(text: '$kalan', style: rakamStili(context.ake.mercanAcik, 15)),
-                    const TextSpan(text: ' gün'),
-                  ],
-                ]),
-                style: const TextStyle(color: AkeTok.uzerindeKoyu2, height: 1.4),
-              ),
-              if (!kompakt) ...[
-                const SizedBox(height: 18),
-                AkeDugme('Soru çöz', basinca: () => model.sekmeGit(1), genis: false),
-              ],
-            ]),
-          ),
-        ]),
-      ),
+    final maddeler = veri == null ? <ProgramMaddesi>[] : programMaddeleri(veri!, simdi, model: model, context: context);
+    final sira = maddeler.indexWhere((m) => !m.bitti);
+    String baslik, alt, eylem;
+    VoidCallback? calistir;
+    String ust = 'SIRADAKİ';
+    if (veri == null || maddeler.isEmpty) {
+      baslik = 'Çalışmaya başla';
+      alt = 'Bir ders ve konu seçip soru çöz.';
+      eylem = 'Soru çöz';
+      calistir = () => model.sekmeGit(1);
+      ust = 'BUGÜN';
+    } else if (sira < 0) {
+      baslik = 'Bugünkü adımlar tamam';
+      alt = '${maddeler.length}/${maddeler.length} adım bitti. Dilersen birkaç soru daha çözebilirsin.';
+      eylem = 'Soru çöz';
+      calistir = () => model.sekmeGit(1);
+      ust = 'BUGÜN';
+    } else {
+      final m = maddeler[sira];
+      baslik = m.baslik;
+      alt = m.alt;
+      eylem = m.eylem;
+      calistir = m.calistir;
+    }
+    return KartKutu(
+      key: const ValueKey('rota-odagi'),
+      padding: EdgeInsets.all(kompakt ? 14 : 18),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(ust, style: TextStyle(color: t.mercan, fontSize: 10.5, fontWeight: FontWeight.w800, letterSpacing: 0.6)),
+        const SizedBox(height: 4),
+        Text(baslik, maxLines: 3, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, height: 1.15)),
+        const SizedBox(height: 6),
+        Text(alt, style: TextStyle(color: t.murekkep2, fontSize: 14, height: 1.4)),
+        if (kalan != null) ...[
+          const SizedBox(height: 4),
+          Text('YKS ${HesapVerisi.sinavYili(tarih!)} için $kalan gün', style: TextStyle(color: t.murekkep3, fontSize: 12.5)),
+        ],
+        const SizedBox(height: 14),
+        AkeDugme(eylem, key: const ValueKey('rota-odagi-eylem'), basinca: calistir, genis: false),
+      ]),
     );
   }
-}
-
-/// Kartın alt kenarındaki ince mercan yay (sitedeki karşılama kartının ışık çizgisi).
-class _YayBoyaci extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final yol = Path()
-      ..moveTo(size.width * 0.05, size.height * 1.02)
-      ..cubicTo(size.width * 0.35, size.height * 0.82, size.width * 0.7, size.height * 0.88, size.width * 1.02, size.height * 0.55);
-    final boya = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.6
-      ..shader = const LinearGradient(colors: [Color(0x00F27D6D), Color(0x99F27D6D), Color(0x00F27D6D)]).createShader(Rect.fromLTWH(0, 0, size.width, size.height));
-    canvas.drawPath(yol, boya);
-    final glow = Paint()
-      ..shader = const RadialGradient(colors: [Color(0x24F27D6D), Color(0x00F27D6D)]).createShader(Rect.fromCircle(center: Offset(size.width * 1.02, 0), radius: math.max(size.width, size.height) * 0.7));
-    canvas.drawRect(Offset.zero & size, glow);
-  }
-
-  @override
-  bool shouldRepaint(_YayBoyaci eski) => false;
 }
 
 class _KonuSatiri extends StatelessWidget {

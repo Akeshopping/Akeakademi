@@ -30,7 +30,7 @@ const aisSorular = <Map<String, dynamic>>[
     'id': 'AKE-AIS1-TYT-MAT-062', 's': 'mat', 't': 'Üslü ve köklü sayılar', 'd': 3,
     'q': 'a ve b pozitif tam sayılar olmak üzere,\n\n√{a - 2√{b}} + √{a + 2√{b}} = 6\n\neşitliğini sağlayan kaç farklı (a, b) ikilisi vardır?',
     'o': ['3', '6', '8', '9', '10'],
-    'a': 3, 'yanlis': '3', 'x': 'Denklemin karesi alındığında 2a + 2√{a^{2} - 4b} = 36 ⇒ √{a^{2} - 4b} = 18 - a bulunur. Sağ taraf negatif olamayacağından a ≤ 18 gerekir. Yeniden kare alınırsa a^{2} - 4b = 324 - 36a + a^{2} ⇒ b = 9(a - 9) olur. b ∈ ℤ^+ için a ≥ 10 sağlanmalıdır. a ∈ {10, 11, …, 18} için her (a, b) ikilisi √{9 + (a-9) ± 6√{a-9}} = 3 ± √{a-9} olduğundan toplamı 6 verir; böylece **9** ikili vardır.\n\nEn güçlü yanlış seçenek: **C (8)** veya **E (10)** — a - 2√{b} > 0 sanıp a = 18, b = 81 çözümünü elemek 8\'e; b = 0 (a = 9) durumunu katmak 10\'a götürür.', 'ad': 'kok',
+    'a': 3, 'yanlis': '3', 'x': 'Denklemin karesi alındığında 2a + 2√{a^{2} - 4b} = 36 ⇒ √{a^{2} - 4b} = 18 - a bulunur. Sağ taraf negatif olamayacağından a ≤ 18 gerekir. Yeniden kare alınırsa a^{2} - 4b = 324 - 36a + a^{2} ⇒ b = 9(a - 9) olur. b ∈ ℤ⁺ için a ≥ 10 sağlanmalıdır. a ∈ {10, 11, …, 18} için her (a, b) ikilisi √{9 + (a-9) ± 6√{a-9}} = 3 ± √{a-9} olduğundan toplamı 6 verir; böylece **9** ikili vardır.\n\nEn güçlü yanlış seçenek: **C (8)** veya **E (10)** — a - 2√{b} > 0 sanıp a = 18, b = 81 çözümünü elemek 8\'e; b = 0 (a = 9) durumunu katmak 10\'a götürür.', 'ad': 'kok',
   },
   {
     'id': 'AKE-AIS1-TYT-MAT-049', 's': 'mat', 't': 'Mantık', 'd': 1,

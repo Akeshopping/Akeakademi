@@ -256,6 +256,12 @@ void main() {
         await Future<void>.delayed(const Duration(milliseconds: 100));
         await t.pump(const Duration(milliseconds: 100));
       }
+      if (find.byKey(const ValueKey('ai-girdi')).evaluate().isEmpty) {
+        // Kanıt: girdi gelmediyse ekranda ne var (hangi sekme/kapı/yükleniyor/hata) günlüğe yazılır; süre artırılmaz.
+        final metinler = t.widgetList<Text>(find.byType(Text)).map((x) => (x.data ?? x.textSpan?.toPlainText() ?? '').replaceAll('\n', ' ')).where((x) => x.trim().isNotEmpty).take(40).join(' | ');
+        print('AI_TANI|$tema|ai-kod=${find.byKey(const ValueKey('ai-kod')).evaluate().length}|yukleniyor=${find.byType(CircularProgressIndicator).evaluate().length}|metinler=$metinler');
+        await ek('50x-ai-girdi-yok-$tema');
+      }
       expect(find.byKey(const ValueKey('ai-girdi')), findsOneWidget, reason: 'AI sohbet girdisi 40 sn içinde gelmedi ($tema)');
       await ek('50b-ai-bos-$tema'); // site ile aynı durum: henüz mesaj yok
       await t.enterText(find.byKey(const ValueKey('ai-girdi')), 'Asal sayı nedir?');

@@ -1,0 +1,108 @@
+// r17: 5 revizyon adayı için ÖNERİLEN sürümler. KANONİK DEĞİLDİR: cikti/ dosyalarına yazılmaz; yalnız r17-oneri-* raporlarını besler.
+// Her öneri: p (parça), q (kök), o (5 şık, önerilen sırayla), a (doğru şık indeksi 0-4), şık gerekçeleri (g), beceri, ikinci cevap riski.
+// Parça aynı kalan sorularda p, mevcut sürümle aynıdır (denetim bunu kontrol eder).
+export const ONERI = [
+  { id: "z3-turkce-015", parcaAyni: true, q: "Yazarın asıl vurgulamak istediği aşağıdakilerden hangisidir?",
+    o: ["Gençlerin okuma süresi son yıllarda giderek kısalmaktadır.",
+        "Okumanın azalması, ekrandaki yazıların artmasından kaynaklanmaktadır.",
+        "Gençler her gün saatlerce ekrandaki yazıları okumaktadır.",
+        "Okuma gençler arasında sürmekte, değişen şey okunan ortamdır.",
+        "Okuma alışkanlığı gençler için eskisi kadar önemli görülmemektedir."], a: 3,
+    g: ["Parçanın karşı çıktığı görüştür; yazar bunu 'Bazıları… söyler' diyerek aktarır, savunmaz.",
+        "Parçada geçmeyen bir neden iddiasıdır; yazar ekrandaki yazıları okumanın azalmasının nedeni olarak göstermez.",
+        "Parçada doğru bir ayrıntıdır (gençler saatlerce okuyor) ama ana düşünce değil, ana düşünceyi destekleyen bilgidir; parçanın vardığı sonuç ortamın değiştiğidir.",
+        "Ana düşünce: okuma sürüyor, değişen okunan ortam. Son cümlenin yeniden ifadesidir ama kopya değildir ('biçim' yerine 'ortam').",
+        "Parçanın karşı çıktığı görüşün başka sözcüklerle söylenişidir; yazar okumanın önemsenmediğini değil, azalmadığını söyler."],
+    degisen: "Doğru şık 'okumanın biçim değiştirmesi' ifadesinden uzaklaştırıldı. Yanlışlardan ikisi (ekrandaki yazılar kitaptan yararlıdır / ekrandaki yazılar bırakılmalıdır) kaldırıldı; yerlerine parçada doğru olan ama ana düşünce olmayan bir ayrıntı ile parçada geçmeyen bir neden iddiası konuldu.",
+    beceriMevcut: "Son cümleyi bulup sözcük eşleştirmek.",
+    beceriYeni: "Ana düşünceyi, destekleyici bir ayrıntıdan, karşı çıkılan görüşten ve eklenen bir neden iddiasından ayırmak.",
+    ikinci: "Orta", ikinciNot: "'Gençler her gün saatlerce ekrandaki yazıları okumaktadır' parçada açıkça doğrudur; kökte 'asıl vurgulamak' olduğu için ana düşünce değildir, ama aceleyle okuyan ya da 'ana düşünce = parçada geçen en belirgin bilgi' diye düşünen öğrenci bunu seçebilir. Bu şıkkı korumanın bedeli budur; kör çözümde özellikle bu şık izlenmeli." },
+  { id: "z4-turkce-010", parcaAyni: true, q: "Bu parçaya göre aşağıdakilerden hangisi söylenebilir?",
+    o: ["Ücretsiz toplu ulaşım uygulanan üç ilçede araç sahipliği son iki yılda azalmıştır.",
+        "Ücretsiz toplu ulaşım uygulanan ilçelerde araç sahipliği, uygulama olmayan ilçelere göre daha az artmıştır.",
+        "Ücretsiz toplu ulaşım uygulanan ilçelerde trafik yoğunluğu, uygulama olmayan ilçelere göre daha çok artmıştır.",
+        "Ücretsiz toplu ulaşım uygulanmayan ilçelerde trafik yoğunluğu son iki yılda değişmemiştir.",
+        "Üç ilçede araç sahipliği artarken trafik yoğunluğu, uygulama olmayan ilçelerdekinden daha az artmıştır."], a: 4,
+    g: ["Verinin yönünü ters okur: parça araç sahipliğinin artmaya devam ettiğini söyler.",
+        "Karşılaştırılan değişkeni karıştırır: parçadaki karşılaştırma trafik yoğunluğundadır; araç sahipliği için uygulama olmayan ilçelerle bir karşılaştırma verilmemiştir (metinden çıkarılamaz).",
+        "Karşılaştırmanın yönünü ters çevirir (grup yer değiştirmiş): parça uygulama olan ilçelerde artışın daha az olduğunu söyler.",
+        "Karşılaştırma grubunun durumunu yanlış okur: parça uygulama olmayan ilçelerde yoğunluğun daha çok arttığını söyler, değişmediğini değil.",
+        "Doğru: sahiplik artışı + yoğunluktaki artışın karşılaştırma grubuna göre az olması birlikte okunur. Parçadaki iki ifadenin sözcük sözcük tekrarı değildir."],
+    degisen: "Doğru şık parçadaki sözcüklerden ('devam etti', 'daha az arttı') uzaklaştırıldı. 'Ortadan kalkmıştır' ve 'artmamıştır' çeldiricileri kaldırıldı; yerlerine karşılaştırma karışıklığı kuran üç çeldirici kondu (yanlış değişken, ters grup, karşılaştırma grubunun durumunu yanlış okuma). 'Azalmıştır' tutuldu. Nedensellik iddiası içeren şık eklenmedi (nedensellik ailesi zaten 5 soru).",
+    beceriMevcut: "İki ifadeyi birleştirip abartı/ters şıkları elemek.",
+    beceriYeni: "Neyin neye göre karşılaştırıldığını izleyerek veriyi doğru okumak (değişken, grup, yön).",
+    ikinci: "Düşük–orta", ikinciNot: "Karşılaştırma şıklarının üçü de 'uygulama olan/olmayan ilçe' ve 'artış' sözcüklerini taşıdığı için dikkatsiz okumada karışabilir; parça karşılaştırmayı açık verdiği için doğru şık tek başına karşılanır. Şık 2 (sahiplik karşılaştırması) 'metinde yok' diye elenir; bazı öğrenciler bunu 'olabilir' diye bırakabilir, ama kök 'söylenebilir' dediği için çıkarılamayan şık doğru sayılmaz." },
+  { id: "z2-turkce-017", parcaAyni: true, q: "Bu çıkarımın doğru olup olmadığını sınamak için aşağıdakilerden hangisi yapılmalıdır?",
+    o: ["Dondurma satışlarının en düşük olduğu kış aylarında boğulma sayılarının ne olduğuna bakmak",
+        "Boğulma olaylarının yaşandığı yerlerdeki dondurma satış noktalarını haritada işaretlemek",
+        "Yaz aylarında dondurma satan işletmelerin sayısının yıllara göre değişimini karşılaştırmak",
+        "Sıcaklığı benzer günleri dondurma satışına göre ayırıp boğulma sayılarını karşılaştırmak",
+        "Boğulanların yaş ve cinsiyet dağılımını dondurma satışlarının dağılımıyla karşılaştırmak"], a: 3,
+    g: ["Kış ayları da düşük sıcaklıkla birlikte gelir; hem satış hem boğulma düşük olur ve bu, çıkarımı sınamak yerine aynı birlikte değişimi yineler (sıcaklık hâlâ karışık durur).",
+        "Satış noktası ile boğulma yeri arasındaki yakınlık, kıyıda hem satış hem yüzme yoğun olduğundan bir birlikteliktir; dondurmanın boğulmaya yol açıp açmadığını ayırmaz.",
+        "İşletme sayısı satış hacmiyle ilgili bir göstergedir; boğulmayla ilişkisini sınamaz.",
+        "Anahtar: sıcaklığı benzer tutmak mevsim/sıcaklık etkisini azaltan yararlı bir kontroldür ve seçeneklerin en savunulabilir olanıdır. Ama yeterli bir kontrol değildir: günlük toplam satış ve boğulma sayısı bireysel tüketimi ve riski ölçmez; denize giren kişi sayısı gibi etkenler açık kalır. Bu şık 'ortak nedeni dışarıda bırakır' diye okunmamalıdır.",
+        "Yaş ve cinsiyet dağılımı kimlerin boğulduğunu gösterir; dondurma satışıyla nedensel bağı sınamaz."],
+    degisen: "Önceki öneri (kök 'güçlendiren', doğru şık dondurma-kramp bilgisi) GERİ ÇEKİLDİ: kramp bilgisi boğulma verisi değildir ve tıbbi bir varsayım gerektirir; üstelik anahtar dayandığı dondurma-kramp fikrini yanlış inanış diye tanımlıyordu. Yeni taslak aynı parçayla tıbbi bir varsayım gerektirmeyen bir beceri ölçer: çıkarımı sınamak için hangi karşılaştırmanın yapılacağı (sıcaklığı benzer tutma; sınırlı bir kontrol).",
+    beceriMevcut: "Üçüncü bir etkenin iki olguyu birlikte açıkladığını görmek (z2-turkce-010 ve z2-turkce-004 ile aynı beceri).",
+    beceriYeni: "Sıcaklığı benzer tutan karşılaştırmayı, çıkarımı sınamada yararlı ama sınırlı bir kontrol olarak seçmek; yalnız birlikte değişimi yineleyen karşılaştırmaları elemek.",
+    ikinci: "Orta", ikinciNot: "Bu taslak UYGULANMAZ (bkz. karar): günlük toplam satış ve boğulma sayısı bireysel tüketimi ve riski ölçmez, denize giren kişi sayısı gibi etkenler açık kalır; 'sınamak için yapılmalıdır' kökü bu yetersizliği gizler. Parça sıcaklıktan hiç söz etmez; çözücünün 'yaz = sıcak' çıkarımını kendisinin yapması gerekir. İlk şık (kış ayları) bazı öğrencilere doğal bir sınama gibi görünebilir (hem mevsimi hem satışı değiştirir); bunu elemek için sıcaklığın karışık durduğunu görmek gerekir. Soru yine nedensellik ailesindedir (5 soru): beceri 'zayıflatanı bul'dan 'sınama düzeni kur'a değişir, aileden çıkmaz. Parçada 'sıcak' sözcüğü yoktur; öğretmen isterse parçaya 'yaz aylarında' yerine 'sıcak yaz aylarında' ekleyerek bu yükü azaltabilir (parça değişirse eski kör çözümler geçersiz olur)." },
+  { id: "z3-turkce-010", parcaAyni: true, q: "Yazar, çevirmenlik mesleğinin biteceğini söyleyenlere karşı hangi yola başvurmaktadır?",
+    o: ["Geçmişteki benzer gelişmelerin sonuçlarını örnek göstererek karşılık veriyor.",
+        "Çevirmen sayısındaki artışı gösteren verilere dayanarak karşılık veriyor.",
+        "Alanında söz sahibi kişilerin görüşlerini aktararak karşılık veriyor.",
+        "İnsan ve yapay zekâ çevirilerini karşılaştıran bir deneye dayanarak karşılık veriyor.",
+        "Yapay zekâ çevirilerinin yaygınlaşmadığını göstermeye çalışarak karşılık veriyor."], a: 0,
+    g: ["Doğru: parça daktilo ve hesap makinesi örnekleriyle geçmişte benzer endişelerin gerçekleşmediğini hatırlatır.",
+        "Parça hiçbir veri ya da sayı vermez; çevirmen sayısından söz etmez (istatistik yolu).",
+        "Parçada hiçbir uzman ya da kurum görüşü aktarılmaz (uzman görüşü yolu).",
+        "Parçada bir deney ya da karşılaştırma anlatılmaz (deney yolu).",
+        "Parça yaygınlaşmayı yadsımaz; yaygınlaşmaya bakıp karar verenleri eleştirir. Karşı görüşün öncülünü reddetmek ayrı bir yoldur ve parçada yoktur."],
+    degisen: "Parça aynı; kök tutumdan yönteme çevrildi ('karşı tutumu' yerine 'hangi yola başvurmaktadır'). Eski sürümdeki tutum şıkları ('çürütüyor', 'katılıyor', 'eşdeğer savunuyor') yerine dört yöntem şıkkı kondu: örnek, veri, uzman görüşü, deney ve öncülü reddetme. Doğru şık artık z2-turkce-003'teki gibi 'eksik/yetersiz buluyor' değil, argüman yöntemini adlandırır.",
+    beceriMevcut: "Yazarın karşıt görüşü eksik bulduğunu seçmek (z2-turkce-003 ile aynı beceri ve kalıp).",
+    beceriYeni: "Bir yazarın karşı görüşe yanıtını destekleyen kanıt türünü (örnek / veri / uzman / deney / öncülü reddetme) ayırt etmek.",
+    ikinci: "Düşük–orta", ikinciNot: "Kök 'yola' diye sorduğu için çeldiriciler parçada bulunmayan yöntem adlarıdır; parçada dayanağı olan tek yöntem örnek göstermedir. Risk: son şık (öncülü reddetme) 'geçmişte benzer örnekler göz ardı ediliyor' ifadesiyle karıştırılabilir, ama parça yaygınlaşmayı reddetmez. Doğru şık parçadaki iki örneği ('daktilo', 'hesap makinesi') adıyla anmaz, 'benzer gelişmeler' diye genellediği için hafif bir soyutlama gerektirir; parçadaki iki örnek bu genellemenin kapsamına girer, metni aşmaz." },
+  { id: "z3-turkce-016", parcaAyni: true, q: "Bu parçanın sonuna aşağıdakilerden hangisi getirilebilir?",
+    o: ["Bu yüzden tarihî yapıların yerine çağdaş binalar yapılması daha yararlı olur.",
+        "Bu nedenle onarım çalışmalarının daha hızlı yürütülmesi gerekir.",
+        "Bu nedenle koruma çalışmaları yapının yanında yaşamı da gözetmelidir.",
+        "Bu nedenle tarihî dokunun korunmasını yalnızca uzmanlara bırakmak doğru olur.",
+        "Bu nedenle bayram pazarlarının tarihî alanın dışına taşınması dokuyu daha iyi korur."], a: 2,
+    g: ["Parça yapıları yıkıp yenilemeyi önermez; binaları korumayı savunur ve yalnız yaşamı yok sayan korumayı eleştirir.",
+        "Parçada onarımın yavaşlığı sorun edilmez; eleştirilen şey hız değil, çevredeki yaşamın dışlanmasıdır.",
+        "Doğru: parçanın mantıksal sonucudur (koruma yalnız yapıyı değil yaşamı da kapsamalıdır). Parçadaki fikri sonuç cümlesine çevirir; yeni bir bilgi eklemez.",
+        "Parça kimin koruyacağından söz etmez; koruma kapsamını genişletmeyi savunur, uzmanlarla sınırlamayı değil.",
+        "Parça pazarların dokunun parçası olduğunu söyler; taşınmasını önermek parçanın düşüncesine ters düşer."],
+    degisen: "Parça aynı; kök 'eleştirilen koruma anlayışı'ndan 'sona getirilebilecek cümle'ye çevrildi. Eski şıklar ('onarırken yaşamı gözetmeyen' vb.) tamamen değişti. Paragraf tamamlama ailesinde şimdilik yalnız z2-turkce-011 var.",
+    beceriMevcut: "Parçada eleştirilen anlayışı bulup tarif etmek (z2-turkce-005 ile aynı beceri).",
+    beceriYeni: "Parçanın düşüncesinden mantıksal sonucu çıkarmak (paragraf tamamlama): parçayla tutarlı ama onu yinelemeyen sonucu, ters ya da konu dışı sonuçlardan ayırmak.",
+    ikinci: "Orta", ikinciNot: "Paragraf tamamlama kökünde ikinci cevap riski şıklara bağlıdır. 'Onarım hızlanmalı' (2. şık) ve 'uzmanlara bırakılmalı' (4. şık) parçaya doğrudan ters düşmez, yalnızca parçanın söylemediği şeyleri söyler; dikkatsiz öğrenci 'koruma' kavramına bakıp seçebilir. Doğru şık 'yaşam' sözcüğünü kullanır; parçadaki 'insanlar ve alışkanlıklar' ile 'canlı' benzetmesinin ortak adıdır, yani yeni bir yeniden ifadedir ama düşünceyi aynen sürdürür. Beğenilmezse öğretmen daha ileri bir sonuç cümlesi (ör. koruma ölçütünün değişmesi) isteyebilir." },
+];
+export const KOR_SIRA = ["z4-turkce-010", "z3-turkce-016", "z2-turkce-017", "z3-turkce-015", "z3-turkce-010"]; // kör dosyadaki sıra (K1–K5), yazım sırasından farklı
+
+// Geri çekilen K3 önerisi (kaydı tutulur; kanonik değildir)
+export const GERI_CEKILEN = { id: "z2-turkce-017", q: "Bu çıkarımı en çok güçlendiren bilgi aşağıdakilerden hangisidir?",
+  o: ["Dondurma satışlarının yaz aylarında kentin her bölgesinde aynı oranda artmış olması", "Sıcak havanın hem dondurma tüketimini hem de denize girme sıklığını artırmış olması", "Dondurma satışlarının en çok arttığı ayların, boğulmaların en çok arttığı aylarla aynı olması", "Dondurma fiyatlarının yaz aylarında önceki yıllara göre aynı düzeyde kalmış olması", "Denize girmeden önce dondurma yiyenlerde kramp görülme oranının yemeyenlerden yüksek çıkması"], a: 4,
+  neden: [
+    "Doğru şık tıbbi bir varsayım gerektiriyordu: dondurma-kramp ilişkisi. Anahtarın kendisi bu fikri yanlış inanış diye tanımlıyordu; yanlış bir inanışı 'güçlendiren bilgi' diye doğru şık yapmak, öğrenciye bu inanışı doğru bilgi gibi sunar.",
+    "Kramp verisi boğulma verisi değildir: kramp geçirmek ile boğulmak arasında ayrı bir köprü (kramp → boğulma) gerekir; bu köprü parçada ve şıklarda yoktu. Yani doğru şık bile çıkarımı doğrudan güçlendirmiyordu.",
+    "C şıkkı için 'yeni bir bilgi eklemez' gerekçesi fazla güçlüydü: en yüksek aylar çakışıyorsa bu, parçadaki 'birlikte artıyor' bilgisinden daha ince bir zamansal uyumdur ve çıkarımı zayıf da olsa destekler. Doğrusu: C çıkarımı güçlendirir ama yalnız ilişkinin gücünü artırır, nedenselliği ve ortak nedeni ayırmaz. Güçlendirme kökünde C makul bir ikinci cevap olurdu; ikinci cevap riski 'Orta' değil 'Yüksek' sayılmalıydı."],
+  cevap: "E", kimlik: "K3 (eski)" };
+
+// Ekip içi kör çözüm kayıtları (1 Aralık 20:40; K1 ve K3 için 21:10 yeniden çözüm): K sırasına göre cevap + çözülen sürümün özeti (id+kök+şıklar+doğru indeks)
+export const COZUM = {
+  "z4-turkce-010": { k: 1, cevap: "E", ozet: "fbf3c777d34d5948" }, "z3-turkce-016": { k: 2, cevap: "C", ozet: "0e342dd9b00d78cf" },
+  "z2-turkce-017": { k: 3, cevap: "D", ozet: "1a59c162fd5994e2" }, "z3-turkce-015": { k: 4, cevap: "D", ozet: "555bfc24ee6be9d6" },
+  "z3-turkce-010": { k: 5, cevap: "A", ozet: "47d090ad07a297c2" },
+};
+// Karar: uygula (öğretmen onayına bağlı aday) / mevcut sürümü koru / yeniden tasarla
+export const KARAR = {
+  "z3-turkce-015": { karar: "mevcut sürümü koru", neden: "Yeni doğru şık ('okuma sürmekte, değişen ortamdır') parçanın son cümlesinin ('okumanın azalması değil, biçim değiştirmesi') yeniden ifadesidir; sözcükler değişti, düşünce aynı. Ana düşünce sorusunda asıl kısayol bu: parça ana düşüncesini kendisi söylüyor. Kazanç yalnız çeldiricilerde (ayrıntı ve neden şıkkı; sözcük örtüşmesi en yüksek şık artık doğru şık değil), hedefte değil. Doğru şık hâlâ son cümleyi bulup eşleştirmeyle seçilebiliyor, yani becerisi gerçekten daha iyi ölçülmüyor. Gerçek çözüm parçanın yeniden tasarlanmasıdır (ana düşüncenin tek cümlede yazılmadığı, iki üç cümleden çıkarılması gereken bir parça); bu turda yapılmadı. Öneri, öğretmen isterse kullanabileceği bir ara iyileştirme olarak yedekte kalır." },
+  "z4-turkce-010": { karar: "uygula (öğretmen onayına bağlı aday)", neden: "'Söylenebilir' kökünde doğru şıkkın parçadaki iki bilgiyi birleştirmesi biçimin doğasındadır; sorun doğru şıkta değil, yanlışlardaydı: üçü kolayca elenen ters/abartı şıklardı. Yeni çeldiriciler değişkeni (sahiplik ↔ yoğunluk), grubu (uygulama olan ↔ olmayan) ve karşılaştırma grubunun durumunu karıştırmayı gerektirdiğinden öğrencinin veriyi doğru okuması gerekir. 'Araç sayısı' ↔ 'araç sahipliği' ayrımı giderildi: doğru şık artık parçadaki terimi ('araç sahipliği') kullanır. Doğru şık hâlâ parçadaki iki bilginin birleşimidir ve parçayı yakından yeniden söyler (iki ifade neredeyse sözcük sözcük karşılığıyla yer alır); bunu açıkça kaydediyoruz. Kazanç yalnız çeldiricilerdedir. Düzeltilmiş sürüm 1 Aralık 21:10'da ekip içinde çözüldü (E, anahtarla uyuştu); kayıt bu sürüm için geçerli, bağımsız değil, öğretmen onayı değil. 'd' orta (2) kalır, yükseltilmedi; öğretmen incelemesi adayıdır." },
+  "z2-turkce-017": { karar: "uygulanmaz; yeni kurgu veya öğretmen kararı bekliyor (mevcut kanonik sürüm kalır)", neden: "İlk öneri (kramp) geri çekildi: kramp verisi boğulma verisi değil, tıbbi varsayım gerektiriyor ve anahtar bu fikri yanlış inanış diye tanımlıyordu; C için 'yeni bilgi eklemez' gerekçesi de fazla güçlüydü. İkinci taslak (sıcaklığı benzer günleri karşılaştırmak) 1 Aralık 21:10'da ekip içinde çözüldü (D, anahtarla uyuştu) ama UYGULANMAZ: sıcaklığı benzer tutmak yararlı bir kontroldür, yeterli değildir. Günlük toplam dondurma satışı ve boğulma sayısı bireysel tüketimi ve riski ölçmez; denize giren kişi sayısı gibi etkenler açık kalır. Anahtardaki 'ortak neden dışarıda bırakılır' iddiası kaldırıldı. Aynı dondurma–boğulma örneğini küçük şık değişiklikleriyle düzeltmeye devam edilmez: sorun şık düzeyinde değil, örneğin kendisinde (kişi düzeyinde tüketim–risk verisi yok). Mevcut kanonik sürüm ('en çok zayıflatan', kör çözümlü) kalır; bu ID yeni bir kurgu (farklı örnek ya da farklı beceri) veya öğretmen kararı bekliyor." },
+  "z3-turkce-010": { karar: "uygula (öğretmen onayına bağlı aday)", neden: "Tutum ailesindeki z2-turkce-003 kalıbından ayrılıp argüman yöntemini ölçer; doğru şık parçadaki iki örneği ('daktilo', 'hesap makinesi') genelleyerek adlandırır (parçayı yinelemez), çeldiriciler parçada olmayan kanıt türleridir. Kör çözümde A seçildi, ikinci cevap raporlanmadı (ekip içi, bağımsız değil)." },
+  "z3-turkce-016": { karar: "uygula (öğretmen onayına bağlı aday)", neden: "Eleştirilen anlayışı bulmaktan (z2-turkce-005 ile aynı) paragraf tamamlamaya geçer; ailede yalnız z2-turkce-011 var. Doğru şık parçanın düşüncesinin sonucudur ('yaşamı da gözetmelidir'), yeni bilgi eklemez ama sözcükleri parçadan ayrıdır. Kör çözümde C seçildi (ekip içi, bağımsız değil). 'Onarım hızlansın' ve 'uzmanlara bırakılsın' şıkları ikinci cevap açısından izlenmeli." },
+};
+
+// Öğretmen incelemesine giden kör dosyada yer alan öneriler (K numaraları korunur; K3 uygulanmaz, K4 mevcut sürüm korunur)
+export const KOR_DOSYA = ["z4-turkce-010", "z3-turkce-016", "z3-turkce-010"];

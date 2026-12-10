@@ -11,3 +11,13 @@ Kaynak: Google AI Studio sohbet dışa aktarımı iki dosya (gerçek sayım): **
 ## Geri alma
 * Web: `sorular/liste.json`'dan `ake-ais-01.json` satırını ve `BEKLENEN`'den `"ake-ais-01"` girdisini çıkarıp dağıt; D1'e dokunmaz. Açık sekme/çevrimdışı önbellek yenilenene kadar eski listeyi gösterebilir; başlamış test bozulmaz.
 * D1 (göç çalıştırıldıysa): göçten ÖNCE `soru` tablosunun yedeği alınır; geri alma = `kaynak = 'ake-ais-01'` satırlarını silmek (V2 açılmadan önce hiçbir oturum bu satırlara bağlanmamış olur). V2 açıldıktan sonra silme yerine karantina listesine alınır.
+
+## Eğitmen kararı akışı (423 aday)
+1. Özel karar dosyası (xlsx; tam soru + şık + anahtar + çözüm + gerekçe; depoya konmaz) eğitmene verilir; yalnız KARAR (kabul/düzelt/reddet) ve imza doldurulur.
+2. `python3 fabrika/ais/xlsx-oku.py doldurulmus.xlsx paket.json` → karar paketi.
+3. `node fabrika/ais/karar-uygula.mjs paket.json` → yalnız `kabul`lar `sorular/ake-ais-02.json`'a (web statik + D1/V2 kaynağı AYNI dosya), `liste.json`, `BEKLENEN`, `kabul-egitmen.json`, `inceleme.json` güncellenir. Geçersiz paket hiçbir şeyi değiştirmez. `düzelt` soruları düzeltilmiş hâliyle yeniden pakete konup `kabul` olunca eklenir.
+4. Testler (`ais-kabul-esitligi`, `ais-karar-uygula`, `mat200-kaynak-listesi`, `ais-web-tarayici`) sayıyı otomatik izler.
+Şu an işlenmiş eğitmen kararı YOK: `ake-ais-02` yok, sayaç 37'de.
+
+## Bağımsız çözüm (37 soru)
+`bagimsiz-cozum/coz*.py`: cevap anahtarı görülmeden yazıldı. Bu otomatik bir doğrulamadır, eğitmen onayı değildir (bkz. `kabul.json › dogrulama`).

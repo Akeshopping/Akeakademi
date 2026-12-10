@@ -1,0 +1,68 @@
+// Eğitmen karar paketini (xlsx-oku.py çıktısı) uygular: 'kabul' sorular web statik havuzuna (sorular/ake-ais-02.json + liste.json) VE
+// D1/V2 göç kaynağına (aynı dosya + BEKLENEN) BİRLİKTE eklenir; fabrika/ais/kabul-egitmen.json ve inceleme.json güncellenir.
+// Kullanım: node fabrika/ais/karar-uygula.mjs paket.json [--kok DIZIN] [--tarih YYYY-AA-GG]
+// Bu betik yalnız eğitmenin açıkça 'kabul' dediği soruları ekler; paket yoksa/boşsa hiçbir şey değişmez. Production D1'e DOKUNMAZ.
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { DERSLER } from "../lib.mjs";
+
+export const AD = "ake-ais-02";
+const oku = (k, y) => JSON.parse(readFileSync(k + y, "utf8")), yaz = (k, y, v) => writeFileSync(k + y, JSON.stringify(v, null, 1) + "\n");
+
+export function kayitHatalari(q) {
+  const h = [], hepsi = [q.q, q.p || "", ...(q.o || []), q.x || ""].join("\n");
+  if (!DERSLER.includes(q.s)) h.push("bilinmeyen ders");
+  if (![1, 2, 3].includes(q.d)) h.push("zorluk 1-3 değil");
+  if (!q.t || !String(q.t).trim()) h.push("konu yok");
+  if (!q.q || !String(q.q).trim()) h.push("kök yok");
+  if (!Array.isArray(q.o) || q.o.length !== 5 || new Set(q.o.map(x => String(x ?? "").trim())).size !== 5 || q.o.some(x => !String(x ?? "").trim())) h.push("5 farklı dolu şık yok");
+  if (!Number.isInteger(q.a) || q.a < 0 || q.a > 4) h.push("cevap 0-4 değil");
+  if (!q.x || q.x.length < 40) h.push("çözüm yok/çok kısa");
+  if (/[$\\]|\{,\}|\\begin/.test(hepsi)) h.push("LaTeX kalıntısı");
+  return h;
+}
+
+export function uygula(paketYolu, kok, tarih) {
+  if (!kok.endsWith("/")) kok += "/";
+  const paket = JSON.parse(readFileSync(paketYolu, "utf8")), inc = oku(kok, "fabrika/ais/inceleme.json");
+  const kar = Object.values(oku(kok, "fabrika/karantina.json")).flatMap(k => k.idler), incIds = new Set(inc.adaylar.map(a => a.id));
+  const ais1 = new Set(oku(kok, "fabrika/ais/kabul.json").idler);
+  const egY = "fabrika/ais/kabul-egitmen.json", eg = oku(kok, egY), dosyaY = `sorular/${AD}.json`;
+  const mevcut = existsSync(kok + dosyaY) ? oku(kok, dosyaY) : [], mevcutIds = new Set(mevcut.map(q => q.id)), hatalar = [];
+  const yeni = [];
+  for (const k of paket.kararlar) {
+    if (!incIds.has(k.id) && !mevcutIds.has(k.id)) hatalar.push(`${k.id}: inceleme listesinde yok`);
+    if (!["kabul", "düzelt", "reddet"].includes(k.karar)) hatalar.push(`${k.id}: geçersiz karar`);
+    if (!String(k.imza || "").trim()) hatalar.push(`${k.id}: eğitmen adı/tarihi (imza) boş`);
+    if (k.karar === "düzelt" && !String(k.duzeltme || "").trim()) hatalar.push(`${k.id}: düzelt ama DÜZELTME notu boş`);
+    if (k.karar !== "kabul") continue;
+    if (kar.includes(k.id)) hatalar.push(`${k.id}: karantinada`);
+    if (ais1.has(k.id) || mevcutIds.has(k.id)) hatalar.push(`${k.id}: zaten kabul edilmiş`);
+    const q = k.kayit; if (!q || q.id !== k.id) { hatalar.push(`${k.id}: kayıt yok`); continue; }
+    for (const e of kayitHatalari(q)) hatalar.push(`${k.id}: ${e}`);
+    yeni.push(q);
+  }
+  if (new Set(paket.kararlar.map(k => k.id)).size !== paket.kararlar.length) hatalar.push("pakette yinelenen kimlik");
+  if (hatalar.length) return { hatalar };
+  /* 1) tek kaynak dosyası (web statik + D1/V2) */
+  const hepsi = [...mevcut, ...yeni]; if (hepsi.length) { yaz(kok, dosyaY, hepsi); }
+  const liste = oku(kok, "sorular/liste.json"); if (hepsi.length && !liste.includes(AD + ".json")) { liste.push(AD + ".json"); yaz(kok, "sorular/liste.json", liste); }
+  const mig = readFileSync(kok + "fabrika/soru-migrate.mjs", "utf8"), re = /(export const BEKLENEN = \{[^}]*?)(, "ake-ais-02": \d+)?( \};)/;
+  if (!re.test(mig)) hatalar.push("BEKLENEN satırı bulunamadı"); else if (hepsi.length) writeFileSync(kok + "fabrika/soru-migrate.mjs", mig.replace(re, `$1, "${AD}": ${hepsi.length}$3`));
+  /* 2) kayıtlar */
+  eg.kararlar = { ...eg.kararlar }; for (const k of paket.kararlar) eg.kararlar[k.id] = { karar: k.karar, parti: k.parti, imza: k.imza, duzeltme: k.duzeltme || undefined, tarih };
+  eg.idler = hepsi.map(q => q.id); eg.beklenen = hepsi.length;
+  eg.reddedilen = Object.entries(eg.kararlar).filter(([, v]) => v.karar === "reddet").map(([i]) => i); eg.duzeltilecek = Object.entries(eg.kararlar).filter(([, v]) => v.karar === "düzelt").map(([i]) => i);
+  yaz(kok, egY, eg);
+  const kabulSet = new Set(yeni.map(q => q.id));
+  inc.adaylar = inc.adaylar.filter(a => !kabulSet.has(a.id)).map(a => eg.kararlar[a.id] ? { ...a, karar: eg.kararlar[a.id].karar } : a);
+  inc.toplam = inc.adaylar.length; yaz(kok, "fabrika/ais/inceleme.json", inc);
+  return { eklenen: yeni.length, toplamEgitmenKabul: hepsi.length, reddet: eg.reddedilen.length, duzelt: eg.duzeltilecek.length, inceleme: inc.toplam };
+}
+
+if (process.argv[1] && process.argv[1].endsWith("karar-uygula.mjs")) {
+  const a = process.argv.slice(2), kokI = a.indexOf("--kok"), tI = a.indexOf("--tarih");
+  const kok = kokI >= 0 ? a[kokI + 1] : new URL("../../", import.meta.url).pathname, tarih = tI >= 0 ? a[tI + 1] : new Date().toISOString().slice(0, 10);
+  const r = uygula(a[0], kok, tarih);
+  if (r.hatalar) { console.error("REDDEDİLDİ (hiçbir dosya değişmedi):\n- " + r.hatalar.join("\n- ")); process.exit(1); }
+  console.log(JSON.stringify(r));
+}

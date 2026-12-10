@@ -41,9 +41,12 @@
   "AKE-AIS1-TYT-MAT-256"
  ],
  "dogrulama": {
-  "yontem": "Cevap anahtarı ve çözüm görülmeden, soru metninden kodla (Python/sympy/kaba kuvvet) bağımsız çözüldü; sonuç anahtarla karşılaştırıldı.",
+  "ad": "OTOMATİK BAĞIMSIZ ÇÖZÜM — eğitmen onayı DEĞİL",
+  "yontem": "Her soru yalnız kök ve şıklardan okunarak, cevap anahtarı ve kaynağın çözümü görülmeden Python (kaba kuvvet, Fraction, sympy) ile yeniden çözüldü; çıkan değer sonradan anahtardaki şıkla karşılaştırıldı.",
+  "betikler": "fabrika/ais/bagimsiz-cozum/coz1.py, coz2.py, coz3.py (her soru için R[\"MAT-NNN\"] = bağımsız sonuç)",
   "tarih": "2026-12-10",
-  "kapsam": "AI Studio dosyası 1, TYT Matematik: 39 sorudan 38'i çözüldü (035 çözülmedi), 38/38 anahtarla aynı; 078 tablo içerdiği için, kalan 37 kabul.",
-  "egitmen_onayi": "YOK: bu liste eğitmen onayı değildir; yalnız teknik/bağımsız doğrulamadır."
+  "kapsam": "Yalnız dosya 1 · TYT Matematik: 39 sorudan 38'i çözüldü (MAT-035 çözülmedi), 38/38 anahtarla aynı; MAT-078 tablo içerdiği için gösterim nedeniyle dışarıda; kalan 37 kabul. Diğer tüm dersler/sınavlar (AYT matematik, geometri, fizik, kimya, biyoloji, İngilizce, Türkçe, edebiyat) BU yöntemle doğrulanmadı.",
+  "sinirlar": "Yalnız cevap değeri doğrulandı. Soru dili, müfredat/ÖSYM uygunluğu, çeldirici kalitesi, zorluk etiketi, kaynağın çözüm anlatımı ve konu etiketi eğitmen tarafından incelenmedi. Anahtarın çözümle uyuşması eğitmen onayı sayılmaz.",
+  "egitmen_onayi": "YOK"
  }
 }

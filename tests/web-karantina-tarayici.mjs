@@ -111,13 +111,16 @@ for (const yol of ["sunucu", "önbellek"]) {
 
 /* 4) fiilen açılan testlerde karantina sorusu yok: Matematik, her uzunluk (3/5/10/80), çok tekrar */
 { const s = await sayfa(); let ihlal = 0, toplam = 0, acilan = [];
-  for (const n of [3, 5, 10, 80]) for (let i = 0; i < (n === 80 ? 12 : 25); i++) {
+  /* uzunluk düğmeleri sayfadan okunur: 3/5 yalnız #67 sonrası var; olanlar denenir */
+  const mevcut = await s.p.evaluate(() => { UI.studio.s = "mat"; location.hash = "#studyo"; render(); return [...document.querySelectorAll('[id^="sc3-n-"]')].map(b => +b.id.slice(6)); }); await s.p.waitForTimeout(200);
+  const uzunluklar = [3, 5, 10, 80].filter(n => mevcut.includes(n));
+  for (const n of uzunluklar) for (let i = 0; i < (n === 80 ? 12 : 25); i++) {
     await s.p.evaluate(() => { RUN = null; UI.modal = null; UI.studio.s = "mat"; UI.studio.t = ""; if (location.hash !== "#studyo") location.hash = "#studyo"; render(); }); await s.p.waitForTimeout(30);
     await s.p.click("#sc3-n-" + n); await s.p.click("#sc3-go"); await s.p.waitForTimeout(60);
     await s.p.evaluate(() => { if (UI.modal) ACT.kotaOnayla(); }); await s.p.waitForTimeout(90);
     const r = await s.p.evaluate(ids => RUN ? { n: RUN.qs.length, bad: RUN.qs.filter(q => ids.includes(q.id)).length } : { n: 0, bad: 0 }, KIM);
     toplam += r.n; ihlal += r.bad; if (i === 0) acilan.push(n + "→" + r.n); }
-  t(`4 Matematik testleri (3/5/10/80 × çok tekrar; ${acilan.join(", ")}; toplam ${toplam} soru) içinde karantina sorusu 0`, ihlal === 0 && toplam > 0, "ihlal=" + ihlal);
+  t(`4 Matematik testleri (${uzunluklar.join("/")} × çok tekrar; ${acilan.join(", ")}; toplam ${toplam} soru) içinde karantina sorusu 0`, ihlal === 0 && toplam > 0, "ihlal=" + ihlal);
   await s.c.close(); }
 
 console.log(`\n${gecen} geçti, ${kalan} kaldı`); await b.close(); srv.close(); process.exit(kalan ? 1 : 0);

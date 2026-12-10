@@ -1,7 +1,7 @@
 # AI Studio soruları · yayın yolu, geri alma ve runbook (soru metni YOK)
 
 ## 0. Durum özeti (2026-12-11)
-* 460 aday = **204 teknik kabul** (37 `ake-ais-01` + 167 `ake-ais-03`; Preview D1'de yalnız ilk 37 var, 167'si Preview'a YAZILMADI) + **256 aday** (255 eğitmen/inceleme bekliyor + 1 reddedilen tekrar).
+* 460 aday = **204 teknik kabul** (37 `ake-ais-01` + 167 `ake-ais-03`; Preview D1'de 204'ünün tamamı var: ilk 37 + 167 (11 Aralık, yalnız bu 167 kimlik yazıldı); Production D1'de 0) + **256 aday** (255 eğitmen/inceleme bekliyor + 1 reddedilen tekrar).
 * "Teknik kabul" = anahtar görülmeden yapılan bağımsız çözümün anahtarla aynı çıkması. **Eğitmen onayı DEĞİLDİR.** Eğitmen onayı sayısı: 0 (`kabul-egitmen.json` boş).
 * Hiçbir PR `main`e birleştirilmedi; Production D1 değişmedi; V2 bayrağı ve mağaza değişmedi.
 
@@ -61,3 +61,19 @@ Rollback: squash'lar `main`de ayrı tek commit'tir; `git revert <squash-sha>` (t
 * `TYT-MAT-078`: **çözüldü ve anahtarla aynı çıktı** (38 çözümün içinde), ama soru metni **tablo** içerdiği için site/mobilde çizilemediğinden dışarıda kaldı.
 * 39 − 1 (035) = 38 çözülen; 38 − 1 (078, tablo) = **37 kabul**.
 Bugünkü durum: 035 `T-M01` partisinde çözüldü (anahtarla aynı) ve **kabul**; 078 tablosu anlam değişmeden madde listesine çevrilip `T-K01` partisinde (düzeltme notuyla) **kabul**. İkisi de artık `ake-ais-03`'te; `ake-ais-01` 37 olarak kaldı.
+
+## 7. Preview uçtan uca kanıtı ve kimlik listeli geri alma (11 Aralık)
+Preview D1 `akeakademi-preview-test`: yazmadan önce `soru` 1262 (AIS 37), sonra 1429 (AIS 204); yalnız 167 yeni kimlik eklendi, mevcut satırlar değişmedi. Diğer tablolar aynı kaldı (kullanıcı 9, oturum 37, soru_oturum 29, soru_oturum_soru 163, ücretsiz_kimlik 1, kod 2). Yinelenen `rk` ve `h` yok.
+* Web (Preview sitesi): 6 statik dosya, 803 benzersiz kimlik; 204'ü AIS; her AIS sorusunun metin+şık özeti repodaki dosyayla aynı.
+* Mobil V2 API (Bearer, geçici hesap; sonra silindi): `/ozet` toplam 1331 = D1'deki UYGUN satır sayısı; 3/5/10 soruluk 6 pratik oturum doğru sayıda ve yalnız istenen konudan geldi; oturum yanıtında cevap/çözüm yok; AIS soruları web ile aynı metin/şıkla geldi; cevap gönderince `dogru`, `a`, `x` döndü ve anahtarla uyuştu.
+* Geri alma yalnız tam kimlik listesiyle: `fabrika/ais/kabul-teknik.json › idler` (167). Önce `SELECT COUNT(*) ... WHERE id IN (167 kimlik) AND kaynak='statik' AND durum='banka'` = 167 ve bu kimliklere bağlı `soru_oturum_soru` = 0 olmalı; sonra `DELETE FROM soru WHERE id IN (167 kimlik)` → changes 167, toplam 1262'ye döner. `LIKE 'AKE-AIS1-%'` ile SİLİNMEZ (ilk 37'yi de siler).
+* Production D1 bu işlemde yalnız SELECT edildi: 166 soru, AIS 0. Migration 0004 Production'da hiç çalıştırılmadı.
+
+## 8. Birleştirme öncesi kontrol listesi (#71 yok)
+Sıra: #67 → #68 → #69 → #70 → #72. Her adım ayrı açık "birleştir" emri ister; yöntem squash (veya rebase), merge commit değil.
+1. #67, #68, #69 tabanı `main`; her biri HEAD'inde `Testler` ve `Mobil` yeşil.
+2. #70: tabanı `main` yap, rebase et (`--onto`), CI yeşil.
+3. #72: tabanı şu an geçici dal (#71); önce `gh pr edit 72 --base main`, sonra rebase. Ağaç eşitliği `git diff --stat prova/kalici-sira-67-70-72 hazirlik/ais-500-aday` boş olmalı.
+4. #72 içindeki 204 AIS sorusu, `BEKLENEN` ve web/D1 eşitlik testi yeşil; teknik kabul eğitmen onayı olarak yazılmaz.
+5. #71 birleştirilmeden kapatılır.
+6. Production D1, V2 bayrağı, mağaza yüklemesi bu listenin DIŞINDA ve ayrı onaylıdır.

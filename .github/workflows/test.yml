@@ -14,6 +14,14 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node --import ./tests/yardim/ag-kapali.mjs --test tests/*.test.mjs tests/panel/*.test.mjs
+  karantina-engeli:
+    name: ENGEL · web ve D1 karantina listeleri ayrışamaz
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node --import ./tests/yardim/ag-kapali.mjs --test tests/karantina-ayrisma-engeli.test.mjs tests/web-karantina.test.mjs tests/mat200-kaynak-listesi.test.mjs
   tarayici-regresyonlari:
     runs-on: ubuntu-latest
     timeout-minutes: 25

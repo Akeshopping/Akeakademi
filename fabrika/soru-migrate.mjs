@@ -27,7 +27,9 @@ import { KAYNAK_ONCELIK, DURUM_BANKA, YENI_SUTUNLAR, soruKanonikSema, kanonikHas
 
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 /* PR 1 taban çizgisi: bu sayılar sabitlenmiştir. 1127 = 728 + 99 + 100 + 200; D1'deki ok-* soruları bunun DIŞINDADIR. */
-export const BEKLENEN = { embedded: 728, r01: 99, "pilot-100": 100, "ake-yks-02-200": 200 };
+export const BEKLENEN = { embedded: 728, r01: 99, "pilot-100": 100, "ake-yks-02-200": 200, "ake-mat-200": 200 };
+/* fabrika/karantina.json: kaynakta DURAN ama etiket/içerik kararı bekleyen sorular. Göçle içe aktarılmaz (yeni satır olmaz); sayı denetimine ham sayı (kalan + karantina) girer. */
+const KARANTINA_YOLU = "fabrika/karantina.json";
 export const PILOT = "pilot-100", PILOT_BEKLENEN = 100;
 const SUTUN_ADLARI = YENI_SUTUNLAR.map(x => x[0]);
 const DOLU_SUTUNLAR = ["kaynak", "rk", "h", "govde", "a", "x"];
@@ -60,7 +62,7 @@ export async function planla({ kaynaklar, mevcut = [], dersler = DERSLER, beklen
   for (const k of kaynaklar) {
     kaynakOzet[k.ad] = { sorular: k.sorular.length, ogeler: [] };
     if (beklenen && !(k.ad in beklenen)) sapma.push({ kaynak: k.ad, tur: "beklenmeyen_kaynak", sayi: k.sorular.length });
-    else if (beklenen && k.sorular.length !== beklenen[k.ad]) sapma.push({ kaynak: k.ad, tur: "sayi_uyusmuyor", beklenen: beklenen[k.ad], gelen: k.sorular.length });
+    else if (beklenen && k.sorular.length + (k.karantina || []).length !== beklenen[k.ad]) sapma.push({ kaynak: k.ad, tur: "sayi_uyusmuyor", beklenen: beklenen[k.ad], gelen: k.sorular.length + (k.karantina || []).length });
     for (const q of k.sorular) {
       const hatalar = dogrulaSoru(q, dersler);
       if (hatalar.length) { gecersiz.push({ kaynak: k.ad, id: q && q.id, hatalar }); continue; }
@@ -129,6 +131,7 @@ export async function planla({ kaynaklar, mevcut = [], dersler = DERSLER, beklen
     kaynaklar: Object.fromEntries(Object.entries(kaynakOzet).map(([ad, k]) => [ad, k.sorular])),
     existing_d1: mevcut.length,
     expected_total: kaynakToplam + mevcutKaynaksiz + (mevcut.length - mevcutOgeler.length),
+    karantina: kaynaklar.reduce((t, k) => t + (k.karantina || []).length, 0),
     new_insert: ekle.length, backfill: doldur.length, idempotent_noop: noop.length,
     kopya_guncelle: kopyaGuncelle.length,
     duplicate_content: hedefKopya.size, duplicate_content_groups: kopyaGruplari.length,
@@ -204,7 +207,11 @@ export async function gomuluBankaCikar(kok = KOK) {
 }
 export function statikKaynaklar(kok = KOK) {
   const dizin = path.join(kok, "sorular"), liste = JSON.parse(fs.readFileSync(path.join(dizin, "liste.json"), "utf8"));
-  return liste.filter(f => /^[a-z0-9_-]+\.json$/i.test(f)).map(f => ({ ad: f.replace(/\.json$/i, ""), tur: "statik", sorular: JSON.parse(fs.readFileSync(path.join(dizin, f), "utf8")) }));
+  const yol = path.join(kok, KARANTINA_YOLU), karantina = fs.existsSync(yol) ? JSON.parse(fs.readFileSync(yol, "utf8")) : {};
+  return liste.filter(f => /^[a-z0-9_-]+\.json$/i.test(f)).map(f => {
+    const ad = f.replace(/\.json$/i, ""), hepsi = JSON.parse(fs.readFileSync(path.join(dizin, f), "utf8")), kar = new Set(((karantina[ad] || {}).idler) || []);
+    return { ad, tur: "statik", sorular: hepsi.filter(q => !kar.has(q.id)), karantina: hepsi.filter(q => kar.has(q.id)).map(q => q.id) };
+  });
 }
 export function satirlariOku(db) { return db.prepare("SELECT * FROM soru ORDER BY id").all(); }
 function satirDosyasi(yol) { const j = JSON.parse(fs.readFileSync(yol, "utf8")); return Array.isArray(j) && j[0] && Array.isArray(j[0].results) ? j[0].results : j; }

@@ -47,8 +47,8 @@ jobs:
         working-directory: .
         run: |
           dal="${{ github.head_ref || github.ref_name }}"
-          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev" >> "$GITHUB_ENV"
-          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev"
+          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev" >> "$GITHUB_ENV"
+          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev"
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with:
@@ -120,8 +120,8 @@ jobs:
         working-directory: .
         run: |
           dal="${{ github.head_ref || github.ref_name }}"
-          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev" >> "$GITHUB_ENV"
-          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev"
+          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev" >> "$GITHUB_ENV"
+          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev"
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with:
@@ -194,8 +194,8 @@ jobs:
         working-directory: .
         run: |
           dal="${{ github.head_ref || github.ref_name }}"
-          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev" >> "$GITHUB_ENV"
-          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev"
+          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev" >> "$GITHUB_ENV"
+          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev"
       - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with:
@@ -218,6 +218,7 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
           echo "IOS_SIMULATOR $(xcrun simctl list devices | grep "$UDID" | head -1 | sed 's/^ *//')" | tee kanit/ios-cihaz.txt
           flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/ekranlar_test.dart -d "$UDID" 2>&1 | tee kanit/ios-drive.log
+          flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/secici_test.dart -d "$UDID" 2>&1 | tee kanit/ios-secici-drive.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -257,8 +258,8 @@ jobs:
         working-directory: .
         run: |
           dal="${{ github.head_ref || github.ref_name }}"
-          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev" >> "$GITHUB_ENV"
-          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev"
+          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev" >> "$GITHUB_ENV"
+          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev"
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with:
@@ -338,8 +339,8 @@ jobs:
         working-directory: .
         run: |
           dal="${{ github.head_ref || github.ref_name }}"
-          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev" >> "$GITHUB_ENV"
-          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev"
+          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev" >> "$GITHUB_ENV"
+          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev"
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with:

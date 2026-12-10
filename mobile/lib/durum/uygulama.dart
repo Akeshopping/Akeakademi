@@ -60,6 +60,8 @@ class UygulamaModeli extends ChangeNotifier {
 
   /// Sunucunun söylediği paket (yalnız Menü'deki Premium girişlerini göstermek için; erişimi yine sunucu yetkilendirir).
   HesapDurumu? hesapDurumu;
+  /// Test uzunluğu seçimi (3 · 5 · 10): Soru çöz ekranlarında ortak; uygulama açık kaldığı sürece korunur.
+  int testAdedi = 10;
   bool get premiumMu => hesapDurumu?.plan == 'premium';
   int _planNesil = 0; // yalnız en son okuma uygulanır; hesap değiştiyse eski yanıt atılır
 

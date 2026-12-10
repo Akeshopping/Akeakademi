@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../durum/uygulama.dart';
 import '../veri/api.dart';
+import '../veri/hak_hesabi.dart';
 import '../veri/ilerleme.dart';
 import '../veri/katalog.dart';
 import '../veri/modeller.dart';
@@ -35,9 +36,12 @@ class SoruEkrani extends StatefulWidget {
   final bool yeni;
   /// Doluysa yeni oturum AÇILMAZ: bu sunucu oturumu cevaplarıyla yeniden açılır ("Kaldığın yerden devam et"); ücretsiz hak ikinci kez düşmez.
   final String? devam;
+  /// Seçime uyan çözülebilir soru sayısı (biliniyorsa; konu ekranı gönderir). Hak uyarısı "ayrılacak = min(istenen, kalan hak, stok)" kuralını
+  /// sunucuyla aynı şekilde uygular; null ise yalnız kalan hak sınırlar.
+  final int? stok;
   /// Üretimde HEP açık. Yalnız eski testlerin (hak bildirimi olmadan açılan akışlar) kapatması için: yeni bildirim testi açık bırakır.
   static bool hakBildirimiAcik = true;
-  const SoruEkrani({super.key, required this.model, this.ders, this.konu, this.adet = 10, this.zorluk, this.ara, this.donusEtiketi, this.donusBildir, this.yeni = false, this.devam});
+  const SoruEkrani({super.key, required this.model, this.ders, this.konu, this.adet = 10, this.zorluk, this.ara, this.donusEtiketi, this.donusBildir, this.yeni = false, this.devam, this.stok});
   @override
   State<SoruEkrani> createState() => _SoruEkraniState();
 }
@@ -205,7 +209,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
     try {
       final s = await _api.bitir(o.oturum);
       if (!mounted) return;
-      await Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => SonucEkrani(model: widget.model, sonuc: s, oturum: o.oturum, yeni: widget.yeni, ders: widget.ders, konu: widget.konu, zorluk: widget.zorluk, ara: widget.ara, donusEtiketi: widget.donusEtiketi, donusBildir: widget.donusBildir)));
+      await Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => SonucEkrani(model: widget.model, sonuc: s, oturum: o.oturum, yeni: widget.yeni, ders: widget.ders, konu: widget.konu, zorluk: widget.zorluk, ara: widget.ara, adet: widget.adet, stok: widget.stok, donusEtiketi: widget.donusEtiketi, donusBildir: widget.donusBildir)));
     } catch (e) {
       if (mounted) setState(() => _cevapHatasi = e);
     } finally {
@@ -248,14 +252,19 @@ class _SoruEkraniState extends State<SoruEkrani> {
   }
 
   Widget _hakBildirimi() {
-    final kalan = _hak?.kalanSoru ?? 0;
-    final n = widget.adet < kalan ? widget.adet : kalan;
+    final h = hakHesabi(istenen: widget.adet, kalan: _hak?.kalanSoru ?? 0, stok: widget.stok);
+    final n = h.ayrilacak;
+    final kisaltma = switch (h.neden) {
+      HakKisaltma.yok => '',
+      HakKisaltma.stok => ' (seçtiğin ${h.istenen} soruydu, bu seçimde yalnız ${widget.stok} soru var)',
+      HakKisaltma.hak => ' (seçtiğin ${h.istenen} soruydu, kalan hakkına göre kısaltılır)',
+    };
     return KeyedSubtree(
       key: const ValueKey('hak-bildirimi'),
       child: DurumKutusu(
         simge: Icons.timer_outlined,
         baslik: 'Bu test günlük hakkından düşer',
-        aciklama: 'Bu test $n soru hakkı ayırır${widget.adet > n ? ' (istediğin ${widget.adet} soruydu, kalan hakkına göre kısaltılır)' : ''}. Bugün kalan hakkın: $kalan. '
+        aciklama: 'Bu test $n soru hakkı ayırır$kisaltma. Bugün kalan hakkın: ${h.kalan}; testten sonra ${h.sonrakiKalan} hakkın kalır. '
             'Hak, test açılırken düşer; çözmeden bıraktığın sorular geri verilmez. Yarıda bırakırsan Ana sayfadaki "Kaldığın yerden devam et" ile yeni hak düşmeden sürdürebilirsin.',
         dugme: 'Başla · $n soru hakkı',
         basinca: () => unawaited(_baslat()),
@@ -579,7 +588,10 @@ class SonucEkrani extends StatelessWidget {
   final VoidCallback? donusBildir;
   final String? oturum;
   final bool yeni;
-  const SonucEkrani({super.key, required this.model, required this.sonuc, this.oturum, this.yeni = false, this.ders, this.konu, this.zorluk, this.ara, this.donusEtiketi, this.donusBildir});
+  /// Biten testin istenen uzunluğu ve (biliniyorsa) seçimin stoku: "Yeni N soru" düğmesi aynı uzunlukla, stoka sığdırılmış başlar.
+  final int adet;
+  final int? stok;
+  const SonucEkrani({super.key, required this.model, required this.sonuc, this.oturum, this.yeni = false, this.ders, this.konu, this.zorluk, this.ara, this.adet = 10, this.stok, this.donusEtiketi, this.donusBildir});
 
   @override
   Widget build(BuildContext context) {
@@ -643,7 +655,7 @@ class SonucEkrani extends StatelessWidget {
           AkeDugme(donusEtiketi!, key: const ValueKey('sonuc-don'), simge: Icons.arrow_back_rounded, basinca: () => Navigator.of(context).pop()),
           const SizedBox(height: 12),
         ],
-        AkeDugme('Yeni 10 soru', tur: donusEtiketi != null ? DugmeTuru.cizgili : DugmeTuru.dolu, basinca: () => Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: model, ders: ders, konu: konu, zorluk: zorluk, ara: ara, donusEtiketi: donusEtiketi, donusBildir: donusBildir))), simge: Icons.refresh_rounded),
+        AkeDugme('Yeni ${stoklaSinirla(adet, stok)} soru', tur: donusEtiketi != null ? DugmeTuru.cizgili : DugmeTuru.dolu, basinca: () => Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: model, ders: ders, konu: konu, zorluk: zorluk, ara: ara, adet: adet, stok: stok, donusEtiketi: donusEtiketi, donusBildir: donusBildir))), simge: Icons.refresh_rounded),
         const SizedBox(height: 12),
         AkeDugme('Gelişimimi gör', tur: DugmeTuru.cizgili, basinca: () {
           Navigator.of(context).popUntil((r) => r.isFirst);

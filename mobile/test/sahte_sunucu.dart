@@ -42,6 +42,7 @@ class SahteSunucu {
   // ---- paket / AI ----
   bool paketli = false;
   int kalanDeneme = 3;
+  int kalanSoruHak = 12; // /api/hesap/ben ücretsiz kalan soru hakkı (0 = bugünkü hak bitti)
   bool aiKotaDoldu = false;
   final List<List<Map<String, dynamic>>> aiIstekleri = [];
   bool silindi = false;
@@ -132,7 +133,7 @@ class SahteSunucu {
         'paket': paketli || magazaPaketAcik ? {'plan': 'premium', 'bitis': '2027-06-30'} : null,
         'kullanim': {'mesaj': aiIstekleri.length, 'guclu': 0},
         'limit': paketli ? {'mesaj': 500, 'guclu': 60} : null,
-        'ucretsiz': paketli ? {'sinirsiz': true} : {'sinirsiz': false, 'kalanSoru': 12, 'kalanDeneme': kalanDeneme},
+        'ucretsiz': paketli ? {'sinirsiz': true} : {'sinirsiz': false, 'kalanSoru': kalanSoruHak, 'kalanDeneme': kalanDeneme},
       });
       if (benTut) {
         final c = Completer<void>();

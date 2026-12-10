@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="YKS 2027'ye hazırlanan öğrenciler için soru bankası, canlı TYT-AYT denemeleri, arkadaş ligi, kişisel AI öğretmen, yanlış defteri ve çalışma planı.">
-<script>try{var t=localStorage.getItem("ake.tema"),f=localStorage.getItem("ake.yazi"),d=document.documentElement;if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(f==="l"||f==="xl")d.setAttribute("data-fs",f);var p=localStorage.getItem("ake.pal");if(p==="zumrut"||p==="lavanta"||p==="bakir")d.setAttribute("data-pal",p);var sy=localStorage.getItem("ake.saydam"),sv=localStorage.getItem("ake.saydamSv");d.setAttribute("data-saydam",sy==="off"?"off":(sv==="belirgin"?"belirgin":"dengeli"));var oc=JSON.parse(localStorage.getItem("ake.ozelcss")||"null");if(oc&&oc[t==="dark"?"d":"l"])d.style.cssText+=oc[t==="dark"?"d":"l"];}catch(e){}</script>
+<script>try{var t=localStorage.getItem("ake.tema"),f=localStorage.getItem("ake.yazi"),d=document.documentElement;if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(f==="l"||f==="xl")d.setAttribute("data-fs",f);var p=localStorage.getItem("ake.pal");if(p==="zumrut"||p==="lavanta"||p==="bakir")d.setAttribute("data-pal",p);var sy=localStorage.getItem("ake.saydam"),sv=localStorage.getItem("ake.saydamSv");d.setAttribute("data-saydam",sy==="off"?"off":(sv==="belirgin"?"belirgin":"dengeli"));d.setAttribute("data-cam",sy==="off"?"opak":(sv==="belirgin"?"berrak":"dengeli"));var oc=JSON.parse(localStorage.getItem("ake.ozelcss")||"null");if(oc&&oc[t==="dark"?"d":"l"])d.style.cssText+=oc[t==="dark"?"d":"l"];}catch(e){}</script>
 <meta name="theme-color" content="#28232C">
 <link rel="manifest" href="/manifest.webmanifest?v=ritim1">
 <link rel="icon" href="/favicon.ico?v=ritim1" sizes="any">
@@ -879,7 +879,7 @@ html.fx-on .rvl.nt{transition:none!important;transition-delay:0s!important}
 .rota-iz i{position:absolute;left:1px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--coral-deco);box-shadow:0 0 0 3px var(--card,#fff)}
 .rota-odak[data-durum="tamam"] .rota-iz i{top:auto;bottom:8px;background:var(--ok,#2f7d5b)}
 .rota-odak[data-durum="bos"] .rota-iz i{background:transparent;border:2px solid var(--ink2)}
-.rota-e .btn{min-height:48px;padding-inline:22px}
+.rota-e{display:flex;flex-direction:column;gap:6px;align-items:stretch}.rota-e .btn{min-height:48px;padding-inline:22px}.rota-e .btn.ghost{min-height:44px}
 @media (max-width:640px){.rota-odak{grid-template-columns:auto minmax(0,1fr);}.rota-e{grid-column:1/-1}.rota-e .btn{width:100%;justify-content:center}}
 /* Merhaba kartı */
 .vitrin::before,.vitrin::after{content:"";position:absolute;inset:-25%;z-index:-1;pointer-events:none}
@@ -1637,6 +1637,49 @@ html[data-saydam="belirgin"]{--cam-a:50%;--cam-blur:18px}
 /* ---- 29. ikincil düğmeler: eski sıcak gri degrade yerine palete bağlı düz yüzey (tüm paletlerde aynı dil) ---- */
 html:root .btn:not(.pri):not(.acc):not(.ghost):not(:disabled):not(._1):not(._2):not(._3):not(._4){background:var(--card);background-image:none}
 html:root .btn:not(.pri):not(.acc):not(.ghost):not(:disabled):not(._1):not(._2):not(._3):not(._4):hover{background:var(--sunk)}
+
+/* ===== AKE Rotası tasarım sistemi (web ↔ Flutter ortak roller; adlar docs/tasarim-sistemi.md ve mobile/lib/ui/ake_tasarim.dart ile aynı) ===== */
+:root{
+  --ake-yazi-xs:12px;--ake-yazi-sm:13.5px;--ake-yazi-md:16px;--ake-yazi-lg:19px;--ake-yazi-xl:24px;--ake-yazi-2xl:30px;
+  --ake-bosluk-1:4px;--ake-bosluk-2:8px;--ake-bosluk-3:12px;--ake-bosluk-4:16px;--ake-bosluk-5:24px;--ake-bosluk-6:32px;
+  --ake-kose-sm:8px;--ake-kose-md:12px;--ake-kose-lg:18px;--ake-kose-hap:999px;
+  --ake-hedef:44px;--ake-hedef-ana:48px;--ake-kenar:1px;--ake-odak-kalinlik:3px;
+  --ake-dur-hizli:120ms;--ake-dur-orta:200ms;--ake-dur-yavas:320ms;--ake-ease:cubic-bezier(.2,.7,.2,1);
+  --ake-golge-1:0 1px 2px rgba(40,35,44,.10);--ake-golge-2:0 8px 22px -12px rgba(40,35,44,.35);--ake-golge-3:0 18px 40px -20px rgba(40,35,44,.45);
+  --ake-odak:#1F1A24;
+}
+:root[data-theme="dark"]{--ake-odak:#F8F5F0;--ake-golge-1:0 1px 2px rgba(0,0,0,.4);--ake-golge-2:0 8px 22px -12px rgba(0,0,0,.6);--ake-golge-3:0 18px 40px -20px rgba(0,0,0,.7)}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:var(--ake-odak-kalinlik) solid var(--ake-odak);outline-offset:2px}
+.btn.pri,.rota-e .btn{min-height:var(--ake-hedef-ana)}
+.gun-durum{margin:8px 0 4px}
+.cam-onizleme{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--ake-kose-lg);padding:14px;margin-top:10px;display:grid;gap:12px;background:var(--bg,#F8F5F0);border:1px solid var(--line)}
+.cam-leke{position:absolute;z-index:-1;border-radius:50%;filter:blur(2px)}
+.cam-leke.a{width:150px;height:150px;left:-30px;top:-20px;background:#E0705F}.cam-leke.b{width:140px;height:140px;right:-20px;top:20px;background:#3F8F73}.cam-leke.c{width:120px;height:120px;left:40%;bottom:-40px;background:#7C6BC4}
+.cam-nav{display:flex;gap:6px;justify-content:space-around;padding:10px;border-radius:var(--ake-kose-md);color:#F8F5F0;font-weight:600;font-size:var(--ake-yazi-sm);background:var(--top-bg);border:1px solid var(--glass-line)}
+.cam-kart{padding:14px;border-radius:var(--ake-kose-md);background:var(--card);color:var(--ink);border:1px solid var(--line);display:grid;gap:8px}
+.cam-btnlar{display:flex;gap:8px;flex-wrap:wrap}
+/* Şeffaflık modu — OPAK: düz, dolgun yüzeyler */
+html[data-cam="opak"]{--top-bg:#28232C}
+html[data-cam="opak"][data-theme="dark"]{--top-bg:#1E1A21}
+html[data-cam="opak"] :is(.top,.tabbar,.cam-nav){-webkit-backdrop-filter:none;backdrop-filter:none}
+/* BERRAK: temiz cam. Yalnız gezinme çubukları ve ikincil düğmeler; okuma yüzeyleri ve ana eylem hiçbir modda saydamlaşmaz. */
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  @media all{
+    html[data-cam="berrak"]:not(.fx-lite){--top-bg:rgba(40,35,44,.72)}
+    html[data-cam="berrak"][data-theme="dark"]:not(.fx-lite){--top-bg:rgba(24,20,28,.70)}
+    html[data-cam="berrak"]:not(.fx-lite) :is(.top,.tabbar,.cam-nav){-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.06)}
+    html[data-cam="berrak"]:not(.fx-lite):root .btn:not(.pri):not(.acc):not(.ghost):not(:disabled):not(._1):not(._2):not(._3):not(._4){background:color-mix(in srgb,var(--card) 78%,transparent);border-color:color-mix(in srgb,var(--ink) 36%,transparent);color:var(--ink);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),var(--ake-golge-2)}
+    html[data-cam="berrak"][data-theme="dark"]:not(.fx-lite):root .btn:not(.pri):not(.acc):not(.ghost):not(:disabled):not(._1):not(._2):not(._3):not(._4){box-shadow:inset 0 1px 0 rgba(255,255,255,.18),var(--ake-golge-2)}
+  }
+}
+/* DENGELİ: mevcut görünüm (hafif cam çubuklar, düz düğmeler) */
+/* Sistem şeffaflığı azaltma / yüksek karşıtlık / zorunlu renk: her modda okunur opak yüzey */
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){
+  html[data-cam][data-theme]:not(.x):not(.y){--top-bg:#28232C}
+  html[data-cam][data-theme="dark"]:not(.x):not(.y){--top-bg:#1E1A21}
+  html[data-cam] :is(.top,.tabbar,.cam-nav,.btn){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  html[data-cam] .btn:not(.pri):not(.acc):not(.ghost):not(:disabled){background:var(--card)!important;border-color:var(--line-strong,var(--line))!important}
+}
 
 /* dar ekranda sıra: bugün → odak odası → ilerleme → görev ekle (masaüstünde iki sütun) */
 @media (max-width:899.98px){
@@ -8476,7 +8519,7 @@ function rotaOdak(p, prog, done, today, goal, dateStr) {
   const kafa = (etiket, baslik, alt, eylem, durum) => `<section class="rota-odak" data-durum="${durum}" aria-label="Bugünkü adım"><div class="rota-iz" aria-hidden="true"><i></i></div><div class="rota-g"><span class="eyebrow">${etiket}</span><h1>${baslik}</h1><p class="muted">${alt}</p><p class="small muted rota-gun">${ad ? ad + " · " : ""}${gun}</p></div><div class="rota-e">${eylem}</div></section>`;
   if (RUN && !UI.inRun) {
     const n = RUN.ans.filter(a => a != null).length;
-    return kafa("Kaldığın yerden devam et", esc(RUN.title), `${n}/${RUN.qs.length} cevap verildi`, `<button class="btn pri" data-a="resume">Devam et</button>`, "devam");
+    return kafa("Kaldığın yerden devam et", esc(RUN.title), `${n}/${RUN.qs.length} cevap verildi`, `<button class="btn pri" data-a="resume">Devam et</button><button class="btn ghost sm" data-a="discardAsk">Oturumu sil</button>`, "devam");
   }
   const sira = prog.find(x => !x.done);
   if (sira) {
@@ -8490,13 +8533,16 @@ function rotaOdak(p, prog, done, today, goal, dateStr) {
 function vHome() {
   const p = S.profile, goal = gunlukHedef(), today = S.daily[dayKey()] || { q: 0, c: 0 }, tot = totals(), last = S.exams[S.exams.length - 1];
   const ng = netGelisimKart(), prog = gunlukProgram(), done = prog.filter(x => x.done).length, weak = weakTopics(3), tasks = S.plan.tasks.filter(t => t.day === todayIdx());
+  /* Odak kartı sıradaki adımı gösterir; aşağıdaki liste onu tekrarlamaz (yarım test odaktaysa liste sırayı kendisi işaretler). */
+  const odakSira = (RUN && !UI.inRun) ? null : prog.find(x => !x.done), kalan = prog.filter(x => x !== odakSira), i0 = -1;   /* odak kartı tek öncelikli eylemi taşır; liste ikinci bir birincil düğme çıkarmaz */
   const dateStr = new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
-  return `<div class="view">${resumeBanner()}
+  return `<div class="view">
   ${rotaOdak(p, prog, done, today, goal, dateStr)}
   ${p.ok ? "" : obKart(goal)}
   <section class="card today"><div class="card-h"><h2>Bugünün programı</h2><span class="small muted">${done}/${prog.length} tamam</span></div>
     <div class="bar ${today.q >= goal ? "ok" : ""}"><i style="width:${Math.min(100, pct(today.q, goal))}%"></i></div>
-    <div class="tasks">${(i0 => prog.map((x, i) => gtaskHTML(x, i === i0)).join(""))(prog.findIndex(y => !y.done))}</div>
+    <p class="small muted gun-durum">${today.q ? `Bugün ${today.q}/${goal} soru çözüldü.` : `Bugün hedef ${goal} soru; henüz soru çözülmedi.`}${odakSira && kalan.length ? ` Sıradaki adım yukarıda; ${kalan.filter(x => !x.done).length} adım daha var.` : ""}</p>
+    ${kalan.length ? `<div class="tasks" aria-label="Diğer adımlar">${kalan.map((x, i) => gtaskHTML(x, i === i0)).join("")}</div>` : ""}
     ${tasks.length ? `<h3 style="margin-top:14px">Planındaki görevler</h3><div class="list">${tasks.map(taskRow).join("")}</div>` : ""}
     </section>
   ${uyelikKart()}
@@ -9754,6 +9800,7 @@ function renkUygula() {
   const d = document.documentElement, koyu = d.getAttribute("data-theme") === "dark", pk = PALET[ERISIM.pal] ? ERISIM.pal : "mercan", o = ozelOku();
   if (pk === "mercan") d.removeAttribute("data-pal"); else d.setAttribute("data-pal", pk);
   d.setAttribute("data-saydam", ERISIM.saydam === "off" ? "off" : ERISIM.saydamSv);
+  d.setAttribute("data-cam", camDeger());
   ["--coral", "--coral-hover", "--coral-deco", "--coral-light", "--coral-ink", "--coral-soft", "--on-coral", "--coral-deco-rgb", "--coral-light-rgb", "--baslik", "--baslik-light"].forEach(p => d.style.removeProperty(p));
   const v = ozelDeger(o, pk, koyu); Object.keys(v).forEach(p => d.style.setProperty(p, v[p]));
   const ar = acilisRengi(o, pk); d.style.setProperty("--acilis-isik", ar.isik); d.style.setProperty("--acilis-cizgi", ar.cizgi); d.style.setProperty("--acilis-rgb", rkRgb(ar.isik).join(","));
@@ -9786,12 +9833,17 @@ function renkBolumu() {
     <div class="row"><button type="button" class="btn sm ghost" data-a="renkAc" aria-expanded="${acik}" aria-controls="renkGel">${acik ? "Gelişmiş renkleri gizle" : "Gelişmiş renkler"}</button>${ERISIM.pal !== "mercan" || ozelVar ? `<button type="button" class="btn sm ghost" data-a="renkSifirla">Varsayılana dön</button>` : ""}</div>
     ${acik ? `<div id="renkGel" class="renk-gel"><p class="small muted">Okunmayacak renkler kendiliğinden daha koyu ya da açık eşdeğeriyle değiştirilir. Soru ve gövde yazısı rengi değişmez.</p>${RENK_ALAN.map(satir).join("")}</div>` : ""}</div>`;
 }
+/* Şeffaflık modu: Opak / Dengeli / Berrak. Eski "Şeffaf kartlar" tercihleri (ake.saydam, ake.saydamSv) korunur: kapalı → Opak, Belirgin → Berrak. */
+const camDeger = () => ERISIM.saydam === "off" ? "opak" : (ERISIM.saydamSv === "belirgin" ? "berrak" : "dengeli");
+function camSistemOpak() { try { return !!(window.matchMedia && (matchMedia("(prefers-reduced-transparency: reduce)").matches || matchMedia("(prefers-contrast: more)").matches || matchMedia("(forced-colors: active)").matches)); } catch (e) { return false; } }
 function saydamBolumu() {
-  const ac = ERISIM.saydam !== "off";
-  return `<div class="erisim-blok" id="saydam"><h3 class="erisim-bas">Şeffaf kartlar</h3>
-    <div class="erisim-row"><div><b>Şeffaf kartlar</b><p class="small muted">Çalışma planı kartlarında arkadaki ışık hafifçe görünür. Soru çözme ekranı etkilenmez.</p></div>${segSec("saydam", ERISIM.saydam, [["on", "Açık"], ["off", "Kapalı"]])}</div>
-    ${ac ? `<div class="erisim-row"><b>Düzey</b>${segSec("saydamSv", ERISIM.saydamSv, [["dengeli", "Dengeli"], ["belirgin", "Belirgin"]])}</div>` : ""}
-    <div class="sd-ornek" aria-hidden="true"><span class="sd-isik"></span><span class="sd-isik b"></span><div class="sd-kart"><b>Bugün · Salı</b><span>2/5 görev tamam</span><i></i></div></div></div>`;
+  const cm = camDeger();
+  return `<div class="erisim-blok" id="saydam"><h3 class="erisim-bas">Şeffaflık</h3>
+    <div class="erisim-row"><div><b>Yüzey şeffaflığı</b><p class="small muted">Üst çubuk, alt gezinme ve ikincil düğmeler. Soru, pasaj, şık, çözüm ve form alanları her modda düz zeminde kalır; ana eylem düğmesi değişmez.</p></div>${segSec("cam", cm, [["opak", "Opak"], ["dengeli", "Dengeli"], ["berrak", "Berrak"]])}</div>
+    ${camSistemOpak() ? `<p class="small muted" role="status">Cihazının şeffaflığı azaltma ya da yüksek karşıtlık ayarı açık olduğu için yüzeyler okunur, opak gösteriliyor.</p>` : ""}
+    <div class="cam-onizleme" aria-label="Şeffaflık önizlemesi" role="group"><span class="cam-leke a" aria-hidden="true"></span><span class="cam-leke b" aria-hidden="true"></span><span class="cam-leke c" aria-hidden="true"></span>
+      <div class="cam-nav"><span>Ana sayfa</span><span>Soru çöz</span><span>Deneme</span></div>
+      <div class="cam-kart"><b>Bugün sıradaki adım</b><span class="small">20 soru çöz · 0/4 adım tamam</span><div class="cam-btnlar"><button type="button" class="btn pri">Başla</button><button type="button" class="btn">Plana bak</button></div></div></div></div>`;
 }
 function erisimUygula() {
   const d = document.documentElement;
@@ -9809,6 +9861,7 @@ function erisimUygula() {
   });
 }
 function erisimSet(k, v) {
+  if (k === "cam") { if (!["opak", "dengeli", "berrak"].includes(v)) return; ERISIM.saydam = v === "opak" ? "off" : "on"; ERISIM.saydamSv = v === "berrak" ? "belirgin" : "dengeli"; LS.set("ake.saydam", ERISIM.saydam); LS.set("ake.saydamSv", ERISIM.saydamSv); erisimUygula(); render(); return; }
   const ok = { tema: ["auto", "light", "dark"], yazi: ["n", "l", "xl"], font: ["std", "okuma"], hareket: ["on", "off"], acilis: ["esik", "iz", "yogunlas", "sayfa"], pal: ["mercan", "zumrut", "lavanta", "bakir"], saydam: ["on", "off"], saydamSv: ["dengeli", "belirgin"] };
   if (!ok[k] || !ok[k].includes(v)) return;
   ERISIM[k] = v; LS.set("ake." + k, v); erisimUygula(); render();

@@ -868,6 +868,19 @@ html.fx-on .rvl{opacity:0;transform:translate3d(0,22px,0) scale(.985)}
 html.fx-on .rvl.rvi{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
 html.fx-on .rvl.nt{transition:none!important;transition-delay:0s!important}
 
+
+/* AKE Rotası odağı: düz yüzey, parıltı/çapraz çizgi/sürekli hareket yok. Nokta+iz yalnız gerçek ilerlemeyi (adım sırası) anlatır. */
+.rota-odak{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 20px;margin:0 0 14px;border-radius:18px;background:var(--surface-solid,var(--card,#fff));border:1px solid var(--line);color:var(--ink)}
+.rota-odak h1{font-size:clamp(20px,2.4vw,26px);line-height:1.25;margin:2px 0 4px;overflow-wrap:anywhere}
+.rota-odak .muted,.rota-odak .small{color:var(--ink2)}
+.rota-odak .rota-gun{margin-top:8px}
+.rota-iz{width:14px;align-self:stretch;position:relative;min-height:56px}
+.rota-iz::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--line);border-radius:2px}
+.rota-iz i{position:absolute;left:1px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--coral-deco);box-shadow:0 0 0 3px var(--card,#fff)}
+.rota-odak[data-durum="tamam"] .rota-iz i{top:auto;bottom:8px;background:var(--ok,#2f7d5b)}
+.rota-odak[data-durum="bos"] .rota-iz i{background:transparent;border:2px solid var(--ink2)}
+.rota-e .btn{min-height:48px;padding-inline:22px}
+@media (max-width:640px){.rota-odak{grid-template-columns:auto minmax(0,1fr);}.rota-e{grid-column:1/-1}.rota-e .btn{width:100%;justify-content:center}}
 /* Merhaba kartı */
 .vitrin::before,.vitrin::after{content:"";position:absolute;inset:-25%;z-index:-1;pointer-events:none}
 .vitrin::before{background:radial-gradient(42% 52% at 28% 42%,rgba(40,35,44,.20),transparent 70%),radial-gradient(34% 46% at 78% 58%,rgba(var(--coral-light-rgb),.22),transparent 70%)}
@@ -8457,12 +8470,29 @@ function uyelikKart() {
   return `<section class="card uyelik glass-d glow" aria-label="Paketler ve Üyelik"><div class="uy-i"><span class="eyebrow">Paketler ve Üyelik</span><b class="uy-ad">${esc(ad)} paket</b><span class="small uy-s">${pk ? (bit ? `Bitiş: ${esc(bit)}` : "Aktif") : "AI öğretmen ve daha yüksek haklar için paketleri incele"}</span></div><a class="btn ${pk ? "" : "pri"}" href="#premium">${pk ? "Üyeliği yönet" : "Paketleri gör"}</a></section>
   `;
 }
+/* AKE Rotası: Ana sayfanın tek odağı. Yalnız gerçek veriden beslenir; veri yoksa kişiselleştirme uydurmaz. */
+function rotaOdak(p, prog, done, today, goal, dateStr) {
+  const gun = `${esc(dateStr)} · YKS 2027'ye <b>${daysLeft()}</b> gün`, ad = p.name ? esc(p.name) : "";
+  const kafa = (etiket, baslik, alt, eylem, durum) => `<section class="rota-odak" data-durum="${durum}" aria-label="Bugünkü adım"><div class="rota-iz" aria-hidden="true"><i></i></div><div class="rota-g"><span class="eyebrow">${etiket}</span><h1>${baslik}</h1><p class="muted">${alt}</p><p class="small muted rota-gun">${ad ? ad + " · " : ""}${gun}</p></div><div class="rota-e">${eylem}</div></section>`;
+  if (RUN && !UI.inRun) {
+    const n = RUN.ans.filter(a => a != null).length;
+    return kafa("Kaldığın yerden devam et", esc(RUN.title), `${n}/${RUN.qs.length} cevap verildi`, `<button class="btn pri" data-a="resume">Devam et</button>`, "devam");
+  }
+  const sira = prog.find(x => !x.done);
+  if (sira) {
+    const at = sira.a === "topicStart" ? ` data-s="${sira.ds}" data-t="${esc(sira.dt)}"` : sira.a === "go" ? ` data-h="${sira.h}"` : sira.k ? ` data-k="${sira.k}"` : "";
+    const ilk = done === 0 && !(today.q > 0);
+    return kafa(ilk ? "Bugünün ilk adımı" : "Bugün sıradaki adım", esc(sira.t), `${esc(sira.s)} · ${done}/${prog.length} adım tamam`, `<button class="btn pri" data-a="${sira.a}"${at}>Başla</button>`, ilk ? "ilk" : "sirada");
+  }
+  if (prog.length) return kafa("Bugünkü adımlar tamam", `${prog.length}/${prog.length} adım bitti`, today.q ? `Bugün ${today.q} soru çözdün.` : "İstersen bir konu daha çalışabilirsin.", `<a class="btn pri" href="#studyo">Soru çöz</a>`, "tamam");
+  return kafa("Çalışmaya başla", "Bir konu seç, soru çöz", "Çalıştıkça burada sıradaki adımın görünür.", `<a class="btn pri" href="#studyo">Soru çöz</a>`, "bos");
+}
 function vHome() {
   const p = S.profile, goal = gunlukHedef(), today = S.daily[dayKey()] || { q: 0, c: 0 }, tot = totals(), last = S.exams[S.exams.length - 1];
   const ng = netGelisimKart(), prog = gunlukProgram(), done = prog.filter(x => x.done).length, weak = weakTopics(3), tasks = S.plan.tasks.filter(t => t.day === todayIdx());
   const dateStr = new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
   return `<div class="view">${resumeBanner()}
-  <div class="home-head vitrin">${arcSVG("hv")}<div><h1>${p.name ? `Merhaba ${esc(p.name)}` : "Merhaba"}</h1><p class="muted">${esc(dateStr)} · YKS 2027'ye <b>${daysLeft()}</b> gün</p></div><a class="btn pri" href="#studyo">Soru çöz</a></div>
+  ${rotaOdak(p, prog, done, today, goal, dateStr)}
   ${p.ok ? "" : obKart(goal)}
   <section class="card today"><div class="card-h"><h2>Bugünün programı</h2><span class="small muted">${done}/${prog.length} tamam</span></div>
     <div class="bar ${today.q >= goal ? "ok" : ""}"><i style="width:${Math.min(100, pct(today.q, goal))}%"></i></div>

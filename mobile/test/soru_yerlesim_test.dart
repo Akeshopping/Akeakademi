@@ -104,6 +104,8 @@ void main() {
       m.sekmeGit(1);
       await t.pumpAndSettle();
       final rakam = find.byKey(const ValueKey('adim-no-1'));
+      // Üstte test uzunluğu paneli var; 2× yazıda adım 1 ekran dışına düşebilir, listeyi kaydırarak getir.
+      await t.scrollUntilVisible(rakam, 200, scrollable: find.byType(Scrollable).first);
       expect(rakam, findsOneWidget);
       final kutu = t.getSize(find.ancestor(of: rakam, matching: find.byType(Container)).first);
       expect(t.getSize(rakam).height, lessThanOrEqualTo(kutu.height * 0.75), reason: 'rakam ${t.getSize(rakam).height} dp, rozet ${kutu.height} dp (yazılabilir kare ≈ %72)');

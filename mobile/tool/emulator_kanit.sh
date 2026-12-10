@@ -31,6 +31,12 @@ for G in 320 390; do
     --dart-define=GENISLIK=$G 2>&1 | tee kanit/drive-$G.log
   if [ "${PIPESTATUS[0]}" != "0" ]; then echo "DRIVE_HATA_$G" | tee -a kanit/cihaz.txt; DRIVE_HATASI=1; fi
 done
+# 1s) 3/5/10 seçici + hak paneli (Soru çöz ekranı, ders seçmeden önce; hak 12 ve hak 0). Test verisi = sahte sunucu. Hata işleri düşürmez, kanıt dosyasına yazılır.
+for G in 390; do
+  cihaz $G
+  flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/secici_test.dart -d emulator-5554 2>&1 | tee kanit/secici-drive.log
+  if [ "${PIPESTATUS[0]}" != "0" ]; then echo "SECICI_HATA" | tee -a kanit/cihaz.txt; DRIVE_HATASI=1; fi
+done
 # 1a) GERÇEK yayımlı sorular (işaretli matematik/fen + gerçek kısa/uzun): 390 ve 820 dp, normal ve 2x yazı. Çıktı: kanit/gercek-soru-*.log
 for G in 390 820; do
   cihaz $G

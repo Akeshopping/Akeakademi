@@ -1143,7 +1143,7 @@ html.fx-lite .top .btn,html.fx-lite .vitrin .btn{-webkit-backdrop-filter:none;ba
 .sc3-pair{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 .sc3-pair .sc3-step{padding:16px}
 .sc3-opt{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.sc3-opt5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.sc3-opt5{grid-template-columns:repeat(4,minmax(0,1fr))}
 .sc3-o{min-height:48px;padding:0 10px;text-align:center;font-weight:600;font-size:15px;display:grid;place-items:center}
 .sc3-sum{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
 .sc3-sum h2,.sc3-osym h2{margin:0 0 12px;font-size:17px}
@@ -1164,11 +1164,11 @@ html.fx-lite .top .btn,html.fx-lite .vitrin .btn{-webkit-backdrop-filter:none;ba
 @media (min-width:700px){
   .sc3-exams{grid-template-columns:2fr 2fr 1.25fr}.sc3-ex.yd{grid-column:auto;flex-direction:column;align-items:flex-start;gap:3px;min-height:104px}.sc3-ex.yd .sc3-ex-t{font-size:26px}.sc3-ex.yd .sc3-ex-m{margin-top:auto;padding-top:6px}
   .sc3-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
-  .sc3-opt{grid-template-columns:repeat(4,minmax(0,1fr))}.sc3-opt5{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .sc3-opt{grid-template-columns:repeat(4,minmax(0,1fr))}.sc3-opt5{grid-template-columns:repeat(7,minmax(0,1fr))}
 }
 @media (min-width:700px) and (max-width:1023.98px){.sc3-aside{display:grid;grid-template-columns:1fr 1fr;gap:14px}.sc3-osym{margin-top:0}}
 @media (min-width:1024px){.sc3-grid{grid-template-columns:minmax(0,1fr) 340px}.sc3-aside{position:sticky;top:84px}}
-@media (max-width:699.98px){.sc3-pair .sc3-opt{grid-template-columns:repeat(2,minmax(0,1fr))}.sc3-opt5{grid-template-columns:repeat(3,minmax(0,1fr))}.sc3-hero{border-radius:18px}}
+@media (max-width:699.98px){.sc3-pair .sc3-opt{grid-template-columns:repeat(2,minmax(0,1fr))}.sc3-pair .sc3-opt5,.sc3-opt5{grid-template-columns:repeat(4,minmax(0,1fr))}.sc3-hero{border-radius:18px}}
 @media (max-width:420px){.sc3-step{padding:15px}.sc3-ex{padding:14px 38px 14px 14px}}
 @media (prefers-reduced-motion:reduce){.sc3-new{animation:none}.sc3-bar i,.sc3-ex,.sc3-d,.sc3-k,.sc3-o{transition:none}}
 :root[data-motion="off"] .sc3-new{animation:none}:root[data-motion="off"] .sc3-bar i{transition:none}
@@ -7688,7 +7688,7 @@ function pack(a) {
   let o = mk(), guard = 0;
   while (BYTES(JSON.stringify(o)) > DOC_LIMIT && guard++ < 400) {
     if (a === "exams") { const e = S.exams.find(x => x.qs); if (e) delete e.qs; else S.exams.shift(); }
-    else if (a === "mistakes") { const ms = Object.entries(S.mistakes).sort((x, y) => (x[1].learned ? 0 : 1) - (y[1].learned ? 0 : 1) || x[1].ts - y[1].ts); if (!ms.length) break; ms.slice(0, 10).forEach(([k]) => delete S.mistakes[k]); }
+    else if (a === "mistakes") { const ms = hataEntries().sort((x, y) => (x[1].learned ? 0 : 1) - (y[1].learned ? 0 : 1) || x[1].ts - y[1].ts); if (!ms.length) break; ms.slice(0, 10).forEach(([k]) => delete S.mistakes[k]); }
     else if (a === "ai") { if (!S.aiQs.length) break; S.aiQs.splice(0, 10); }
     else if (a === "stats") { const ks = Object.keys(S.daily).sort(); if (ks.length > 60) ks.slice(0, 30).forEach(k => delete S.daily[k]); else break; }
     else break;
@@ -7891,11 +7891,16 @@ const icerikOzeti = q => {
   let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
   return h.toString(16).padStart(8, "0") + "-" + s.length;
 };
+/* Karantina: eğitmen kararı bekleyen sorular (tek kaynak: fabrika/karantina.json; tests/web-karantina.test.mjs ikisini eşler). Dosyada kalırlar ama havuza GİRMEZ;
+   sayaç, konu stoku, deneme, hata tekrarı ve tüm çalışma yolları aynı havuzdan beslendiği için hepsi tutarlı kalır. Karar gelince kimlikler buradan ve karantina.json'dan çıkarılır. */
+const KARANTINA = new Set(["AKE-MAT-200-YKS-001", "AKE-MAT-200-YKS-002", "AKE-MAT-200-YKS-003", "AKE-MAT-200-YKS-004", "AKE-MAT-200-YKS-005", "AKE-MAT-200-YKS-006", "AKE-MAT-200-YKS-007", "AKE-MAT-200-YKS-008", "AKE-MAT-200-YKS-009", "AKE-MAT-200-YKS-010", "AKE-MAT-200-YKS-011", "AKE-MAT-200-YKS-012", "AKE-MAT-200-YKS-013", "AKE-MAT-200-YKS-014", "AKE-MAT-200-YKS-015", "AKE-MAT-200-YKS-016", "AKE-MAT-200-YKS-017", "AKE-MAT-200-YKS-018", "AKE-MAT-200-YKS-019", "AKE-MAT-200-YKS-020"]);
+const hataEntries = () => Object.entries(S.mistakes).filter(([id, m]) => !KARANTINA.has(id) && !(m && m.q && KARANTINA.has(m.q.id)));
+const hataValues = () => hataEntries().map(e => e[1]);
 const HAVUZ = { ekq: null, nB: -1, nE: -1, nA: -1, liste: [], cakisma: [], tekrar: 0, sayi: 0 };
 function havuzKur() {
   if (HAVUZ.ekq === EKQ && HAVUZ.nB === BANK.length && HAVUZ.nE === EKQ.length && HAVUZ.nA === S.aiQs.length) return HAVUZ;
   const gruplar = new Map(), sira = [];
-  const ekle = (kaynak, q) => { if (!q || typeof q.id !== "string") return; let g = gruplar.get(q.id); if (!g) { g = []; gruplar.set(q.id, g); sira.push(q.id); } g.push({ kaynak, q, ozet: icerikOzeti(q) }); };
+  const ekle = (kaynak, q) => { if (!q || typeof q.id !== "string" || KARANTINA.has(q.id)) return; let g = gruplar.get(q.id); if (!g) { g = []; gruplar.set(q.id, g); sira.push(q.id); } g.push({ kaynak, q, ozet: icerikOzeti(q) }); };
   BANK.forEach(q => ekle("statik", q)); EKQ.forEach(q => ekle("sunucu", q)); S.aiQs.forEach(q => ekle("yz", q));
   const liste = [], cakisma = []; let tekrar = 0, sayi = 0;
   for (const id of sira) {
@@ -7911,7 +7916,7 @@ function havuzKur() {
 const allQ = () => havuzKur().liste.slice();
 const soruSayisi = () => havuzKur().sayi; // çözülebilir TEKİL soru (statik + sunucu, yz hariç); sayaç = gerçek havuz
 const havuzRaporu = () => { const h = havuzKur(); return { tekilSoru: h.sayi, yinelenenKimlikBirlestirildi: h.tekrar, cakisma: h.cakisma.slice() }; };
-function findQ(id) { return allQ().find(q => q.id === id) || (S.mistakes[id] && S.mistakes[id].q) || null; }
+function findQ(id) { return allQ().find(q => q.id === id) || (!KARANTINA.has(id) && S.mistakes[id] && S.mistakes[id].q) || null; }
 /* Daha önce görülen üretilmiş soruları hatırla; aynı soru tekrar gelmesin */
 const SEEN = (() => { try { return new Set(JSON.parse(LS.get("ake.seen") || "[]")); } catch (e) { return new Set(); } })();
 function hashQ(q) { const s = (q.p || "") + "|" + q.q + "|" + q.o[q.a] + "|" + (q.fig ? JSON.stringify(q.fig) : ""); let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
@@ -8417,7 +8422,7 @@ function toast(t) { UI.toast = t; try { bildirimSesi(bsesTur(t)); } catch (e) { 
 const tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`;
 const subjOpts = (sel, all) => (all ? `<option value="">Tüm dersler</option>` : "") + Object.entries(SUBJ).map(([k, v]) => `<option value="${k}"${sel === k ? " selected" : ""}>${v.n}</option>`).join("");
 const defaultExam = () => ({ SAY: "SAY", EA: "EA", SOZ: "SOZ", DIL: "YDT" })[S.profile.alan] || "TYT";
-function openMistakes() { return Object.entries(S.mistakes).filter(([, m]) => !m.learned); }
+function openMistakes() { return hataEntries().filter(([, m]) => !m.learned); }
 function resumeBanner() {
   if (!RUN || UI.inRun) return "";
   const left = RUN.dur ? Math.max(0, RUN.start + RUN.dur * 1000 - Date.now()) : 0;
@@ -8656,7 +8661,7 @@ function vStudio() {
   const konu = !s ? "" : !tops.length ? `<div class="empty">Bu ders için henüz konu bulunamadı. Başka bir ders seç.</div>`
     : `<div class="sc3-kl" role="group" aria-label="Konu">${konuSatir("", "Tüm konular", `${tops.length} konudan karışık${ders.n ? ` · bu derste ${ders.n} soru çözdün, %${ders.acc} doğru` : ""}`, isiSinif(ders.acc))}${tops.map(x => { const k = konuOzet(s, x.t); return konuSatir(x.t, x.t, `${x.g ? "Kalıp sorular" : x.n + " soru"}${k.n ? ` · ${k.n} çözdün, %${k.acc} doğru` : " · henüz çözmedin"}`, isiSinif(k.acc)); }).join("")}</div><div class="hm-leg sc3-leg">${heatLegend()}</div>`;
   const zorluk = `<div class="sc3-opt" role="group" aria-label="Zorluk seviyesi">${SC_DIFF.map(([k, l]) => `<button type="button" id="sc3-d-${k}" data-a="stD" data-d="${k}" class="sc3-o${o.d === k ? " on" : ""}" aria-pressed="${o.d === k}">${l}</button>`).join("")}</div>`;
-  const adet = `<div class="sc3-opt sc3-opt5" role="group" aria-label="Soru sayısı">${[10, 20, 30, 70, 80].map(n => `<button type="button" id="sc3-n-${n}" data-a="stN" data-n="${n}" class="sc3-o${o.n === n ? " on" : ""}" aria-pressed="${o.n === n}">${n}</button>`).join("")}</div>`;
+  const adet = `<div class="sc3-opt sc3-opt5" role="group" aria-label="Soru sayısı">${[3, 5, 10, 20, 30, 70, 80].map(n => `<button type="button" id="sc3-n-${n}" data-a="stN" data-n="${n}" class="sc3-o${o.n === n ? " on" : ""}" aria-pressed="${o.n === n}">${n}</button>`).join("")}</div>`;
   const zl = SC_DIFF.find(x => x[0] === o.d)[1];
   const ozet = `<aside class="sc3-aside" aria-label="Seçim özeti"><div class="sc3-sum"><h2>Seçimlerin</h2>
     <dl><div><dt>Sınav</dt><dd>${e}</dd></div><div><dt>Ders</dt><dd>${s ? esc(dn) : `<span class="sc3-bos">Henüz seçmedin</span>`}</dd></div><div><dt>Konu</dt><dd>${s ? esc(t || "Tüm konular") : `<span class="sc3-bos">–</span>`}</dd></div><div><dt>Zorluk</dt><dd>${zl}</dd></div><div><dt>Soru sayısı</dt><dd>${o.n}</dd></div></dl>
@@ -8702,7 +8707,7 @@ function vPara() {
 
 /* ---------- Yanlış defterim ---------- */
 function vMistakes() {
-  const M = UI.mist, all = Object.entries(S.mistakes), open = all.filter(([, m]) => !m.learned), done = all.filter(([, m]) => m.learned);
+  const M = UI.mist, all = hataEntries(), open = all.filter(([, m]) => !m.learned), done = all.filter(([, m]) => m.learned);
   const list = (M.tab === "open" ? open : done).filter(([, m]) => !M.s || m.q.s === M.s)
     .sort((a, b) => M.tab === "open" ? (tekrarGunu(a[1]) < tekrarGunu(b[1]) ? -1 : tekrarGunu(a[1]) > tekrarGunu(b[1]) ? 1 : b[1].ts - a[1].ts) : b[1].ts - a[1].ts);
   const dueN = M.tab === "open" ? list.filter(([, m]) => tekrarVakti(m)).length : 0, sonraki = sonrakiTekrar();
@@ -8913,11 +8918,12 @@ function kotaBildirimIste(cfg) {
   if (!u) { kotaIste(cfg); return; }
   const exam = cfg.mode === "exam", kalanHak = exam ? u.kalanDeneme : u.kalanSoru;
   if (!(kalanHak >= 1)) { kotaIste(cfg); return; }   /* hak bitmişse mevcut sınır penceresi */
-  const n = exam ? 1 : Math.min(cfg.qs.length, u.kalanSoru);
+  const stok = cfg.qs.length, istenen = Math.max(cfg.istenen || stok, stok), n = exam ? 1 : Math.min(stok, u.kalanSoru);   /* ayrılacak = min(istenen, stok, kalan hak): sunucuyla aynı kural */
+  const kisa = istenen > n ? (stok < istenen && stok <= u.kalanSoru ? ` (istediğin ${istenen} soruydu; bu seçimde ${stok} soru var)` : ` (istediğin ${istenen} soruydu, kalan hakkına göre kısaltılır)`) : "";
   UI.kotaBekleyen = cfg;
   openModal(exam ? "Bu deneme aylık hakkından düşer" : "Bu test günlük hakkından düşer",
     exam ? `<p>Bu deneme <b>1 deneme hakkı</b> ayırır. Bu ayki kalan hakkın: ${kalanHak}. Başlayınca hak düşer; denemeyi yarım bırakırsan geri verilmez. "Kaydet ve çık" dersen sonra "Devam et" ile yeni hak düşmeden sürdürebilirsin.</p>`
-         : `<p>Bu test <b>${n} soru</b> hakkı ayırır${cfg.qs.length > n ? ` (istediğin ${cfg.qs.length} soruydu, kalan hakkına göre kısaltılır)` : ""}. Bugün kalan hakkın: ${u.kalanSoru}. Hak, test başlarken düşer; çözmeden bıraktığın sorular geri verilmez. "Kaydet ve çık" dersen sonra "Devam et" ile yeni hak düşmeden sürdürebilirsin.</p>`,
+         : `<p>Bu test <b>${n} soru</b> hakkı ayırır${kisa}. Bugün kalan hakkın: ${u.kalanSoru}. Hak, test başlarken düşer; çözmeden bıraktığın sorular geri verilmez. "Kaydet ve çık" dersen sonra "Devam et" ile yeni hak düşmeden sürdürebilirsin.</p><dl class="xs muted" id="kota-ozet" style="display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0 0"><dt>Seçtiğin</dt><dd>${istenen} soru</dd><dt>Bu seçimde bulunan soru</dt><dd>${stok} soru</dd><dt>Bugün kalan hakkın</dt><dd>${u.kalanSoru} soru</dd><dt>Ayrılacak hak</dt><dd><b>${n} soru</b>${n < u.kalanSoru ? ` (testten sonra ${u.kalanSoru - n} kalır)` : " (testten sonra 0 kalır)"}</dd></dl>`,
     [{ l: "Vazgeç", a: "modalClose" }, { l: exam ? "Başla · 1 deneme hakkı" : `Başla · ${n} soru hakkı`, a: "kotaOnayla", k: "pri" }]);
 }
 /* Ücretsiz pakette soru/deneme başlatmadan önce hak ayrılır. Giriş yalnızca bu işlemde istenir; gezmek, okumak serbesttir. */
@@ -9660,11 +9666,11 @@ Object.assign(ADM_ACT, {
 
 /* ---------- 15 · Erişilebilirlik: tema, yazı boyutu, okuma dostu yazı tipi ---------- */
 const ERISIM = { tema: LS.get("ake.tema") || "auto", yazi: LS.get("ake.yazi") || "n", font: LS.get("ake.font") || "std", hareket: LS.get("ake.hareket") || "on", acilis: LS.get("ake.acilis") || "esik", pal: LS.get("ake.pal") || "mercan", saydam: LS.get("ake.saydam") === "off" ? "off" : "on", saydamSv: LS.get("ake.saydamSv") === "belirgin" ? "belirgin" : "dengeli" };
-const stOpt = () => ({ n: [10, 20, 30, 70, 80].includes(UI.studio.n) ? UI.studio.n : 10, d: [1, 2, 3].includes(UI.studio.d) ? UI.studio.d : 0 });
+const stOpt = () => ({ n: [3, 5, 10, 20, 30, 70, 80].includes(UI.studio.n) ? UI.studio.n : 10, d: [1, 2, 3].includes(UI.studio.d) ? UI.studio.d : 0 });
 function stBaslat(b, baslik, o) {
   if (!b.qs.length) { toast("Bu seçimde soru bulunamadı. Zorluğu 'Karışık' yap ya da başka bir konu seç."); return; }
   if (b.qs.length < o.n) toast(`Bu seçimde ${b.qs.length} soru bulundu (istediğin ${o.n}). Test bu kadar soruyla başlıyor.`);
-  startRun({ kind: "practice", title: baslik + (o.d ? " · " + DIFF[o.d] : ""), mode: "study", qs: b.qs });
+  startRun({ kind: "practice", title: baslik + (o.d ? " · " + DIFF[o.d] : ""), mode: "study", qs: b.qs, istenen: o.n });
 }
 const koyuMu = () => ERISIM.tema === "dark";
 /* ---------- renk paletleri · özel renk · şeffaf kartlar ---------- */
@@ -11179,7 +11185,7 @@ function rozetCtx() {
   const t = totals(); let fm = 0, best = 0, run = 0, prev = null;
   Object.keys(S.daily).sort().forEach(k => { const d = S.daily[k]; fm += d.fm || 0; if (d.q) { const dt = new Date(k + "T12:00:00"); run = prev && Math.round((dt - prev) / 86400000) === 1 ? run + 1 : 1; prev = dt; best = Math.max(best, run); } });
   best = Math.max(best, streak());
-  return { q: t.q, acc: pct(t.c, t.q), fm, best, den: S.exams.filter(e => e.kind === "exam").length, canli: S.exams.filter(e => String(e.id).startsWith("canli:")).length, ogr: Object.values(S.mistakes).filter(m => m.learned).length };
+  return { q: t.q, acc: pct(t.c, t.q), fm, best, den: S.exams.filter(e => e.kind === "exam").length, canli: S.exams.filter(e => String(e.id).startsWith("canli:")).length, ogr: hataValues().filter(m => m.learned).length };
 }
 function rozetVer(ids) {
   if (!S.badges) S.badges = {}; const yeni = ROZET.filter(r => ids.includes(r.id) && !S.badges[r.id]);
@@ -11717,7 +11723,7 @@ function hataKarti() {
   let q7 = 0, c7 = 0, q14 = 0, c14 = 0;
   for (let i = 0; i < 14; i++) { const d = new Date(); d.setDate(d.getDate() - i); const k = S.daily[dayKey(d)]; if (!k) continue; if (i < 7) { q7 += k.q; c7 += k.c; } else { q14 += k.q; c14 += k.c; } }
   const grup = {};
-  Object.values(S.mistakes).forEach(m => { if (!m.q || now - m.ts > hafta) return; const k = m.q.s + "|" + m.q.t; grup[k] = (grup[k] || 0) + 1; });
+  hataValues().forEach(m => { if (!m.q || now - m.ts > hafta) return; const k = m.q.s + "|" + m.q.t; grup[k] = (grup[k] || 0) + 1; });
   const top = Object.entries(grup).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => { const [s, t] = k.split("|"); return { s, t, n }; }).filter(x => SUBJ[x.s]);
   if (q7 < 5 && !top.length) return "";
   const acc = pct(c7, q7), onceki = q14 ? pct(c14, q14) : null, fark = onceki == null ? null : acc - onceki;
@@ -11840,12 +11846,12 @@ const KOC_MIN = 4;
 const kocSay = (s) => (s.match(/1/g) || []).length;
 function kocAnaliz() {
   const keys = new Set(Object.keys(S.topic));
-  Object.values(S.mistakes).forEach(m => { if (!m.learned && m.q) keys.add(m.q.s + "|" + m.q.t); });
+  hataValues().forEach(m => { if (!m.learned && m.q) keys.add(m.q.s + "|" + m.q.t); });
   const out = [];
   keys.forEach(k => {
     const [s, t] = k.split("|"); if (!SUBJ[s]) return;
     const v = S.topic[k] || [0, 0, 0], n = v[0] + v[1];
-    const open = Object.values(S.mistakes).filter(m => !m.learned && m.q && m.q.s === s && m.q.t === t).length;
+    const open = hataValues().filter(m => !m.learned && m.q && m.q.s === s && m.q.t === t).length;
     if (n < KOC_MIN && !open) return;
     const sm = (v[0] + 1) / (n + 2), tr = (S.tr && S.tr[k]) || "", rec = tr.length >= 4 ? kocSay(tr) / tr.length : null;
     const trend = tr.length >= 8 ? kocSay(tr.slice(-4)) / 4 - kocSay(tr.slice(-8, -4)) / 4 : 0;
@@ -11872,7 +11878,7 @@ const kocToplam = () => Object.values(S.topic).reduce((a, v) => a + v[0] + v[1],
 function kocSet(s, t, n) {
   n = n || 10;
   const a = kocAnaliz().find(x => x.s === s && x.t === t), L = a ? a.seviye : 2;
-  const mq = Object.values(S.mistakes).filter(m => !m.learned && m.q && m.q.s === s && m.q.t === t && !m.q.fig).sort((x, y) => y.n - x.n).slice(0, 2).map(m => Object.assign({}, m.q));
+  const mq = hataValues().filter(m => !m.learned && m.q && m.q.s === s && m.q.t === t && !m.q.fig).sort((x, y) => y.n - x.n).slice(0, 2).map(m => Object.assign({}, m.q));
   const kalan = n - mq.length, w = [[6, 3, 1], [2, 5, 3], [1, 3, 6]][L - 1], top = w[0] + w[1] + w[2];
   let sayi = w.map(x => Math.round(kalan * x / top)); sayi[1] += kalan - sayi.reduce((p, c) => p + c, 0);
   const take = []; const ids = new Set(mq.map(q => q.id));
@@ -11912,7 +11918,7 @@ function kocKonuKart(x) {
 function vKoc() {
   if (KOC.key) {
     const [s, t] = KOC.key.split("|"), a = kocAnaliz().find(x => x.s === s && x.t === t);
-    const ms = Object.values(S.mistakes).filter(m => !m.learned && m.q && m.q.s === s && m.q.t === t && !m.q.fig && m.q.o).sort((x, y) => y.n - x.n).slice(0, 3);
+    const ms = hataValues().filter(m => !m.learned && m.q && m.q.s === s && m.q.t === t && !m.q.fig && m.q.o).sort((x, y) => y.n - x.n).slice(0, 3);
     return `<div class="view"><div class="vhead"><h1>${esc(t)}</h1><p>${esc(SUBJ[s].n)} · sana özel konu çalışması</p></div>
       <div class="row"><button class="btn sm ghost" data-a="kocGeri">← Sana özel</button></div>
       ${a ? `<div class="card stack"><div class="card-h" style="margin:0"><h2>Durumun</h2>${kocDurumPill(a.durum)}</div>

@@ -27,7 +27,7 @@ import { KAYNAK_ONCELIK, DURUM_BANKA, YENI_SUTUNLAR, soruKanonikSema, kanonikHas
 
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 /* PR 1 taban çizgisi: bu sayılar sabitlenmiştir. 1127 = 728 + 99 + 100 + 200; D1'deki ok-* soruları bunun DIŞINDADIR. */
-export const BEKLENEN = { embedded: 728, r01: 99, "pilot-100": 100, "ake-yks-02-200": 200, "ake-mat-200": 200 };
+export const BEKLENEN = { embedded: 728, r01: 99, "pilot-100": 100, "ake-yks-02-200": 200, "ake-mat-200": 200, "ake-ais-01": 37 };
 /* fabrika/karantina.json: kaynakta DURAN ama etiket/içerik kararı bekleyen sorular. Göçle içe aktarılmaz (yeni satır olmaz); sayı denetimine ham sayı (kalan + karantina) girer. */
 const KARANTINA_YOLU = "fabrika/karantina.json";
 export const PILOT = "pilot-100", PILOT_BEKLENEN = 100;

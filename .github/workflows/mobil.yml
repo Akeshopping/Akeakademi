@@ -243,6 +243,46 @@ jobs:
           git add -A && git commit -q -m "iOS simülatör ekran kanıtı ${KANIT_SHA::7} [skip ci]"
           git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/kanit/pr43-ios-${KANIT_SHA::7}"
 
+  ios-ipad:
+    name: iPad · AYRI simülatör (iPad cihaz sınıfı; AI Studio kabul soruları + seçici)
+    runs-on: macos-latest
+    timeout-minutes: 50
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - name: Preview API adresi (iOS işiyle aynı kural)
+        shell: bash
+        working-directory: .
+        run: |
+          dal="${{ github.head_ref || github.ref_name }}"
+          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Platform klasörlerini üret (kur.sh; flutter pub get dahil)
+        run: ./kur.sh
+      - name: iPad simülatöründe gerçek soru ekranı (iPhone DEĞİL; cihaz adı kanıt dosyasına yazılır, iPad değilse iş KIRMIZI)
+        run: |
+          mkdir -p kanit ekran-kanit
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import sys,json; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPad')))")
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          echo "IPAD_SIMULATOR $(xcrun simctl list devices | grep "$UDID" | head -1 | sed 's/^ *//')" | tee kanit/ipad-cihaz.txt
+          grep -q "IPAD_SIMULATOR iPad" kanit/ipad-cihaz.txt
+          flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/ais_soru_test.dart -d "$UDID" 2>&1 | tee kanit/ipad-ais-soru-drive.log
+          flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/secici_test.dart -d "$UDID" 2>&1 | tee kanit/ipad-secici-drive.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ipad-simulator-kanit
+          path: |
+            mobile/ekran-kanit/*.png
+            mobile/kanit/*
+          retention-days: 14
+
   emulator:
     name: Emülatör ekran kanıtı (320/390 dp ekran yürüyüşü + gerçek zamanlı açılış kaydı)
     needs: android

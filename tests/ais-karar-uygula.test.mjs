@@ -68,3 +68,37 @@ test("boş paket: ake-ais-02 oluşmaz, liste ve BEKLENEN değişmez; kayitHatala
     assert.deepEqual(kayitHatalari(sent("A-1")), []);
   } finally { rmSync(k, { recursive: true, force: true }); }
 });
+
+/* ---- TEKNİK kabul (bağımsız çözüm): ake-ais-03 / kabul-teknik.json; eğitmen onayı DEĞİL ---- */
+const tpaket = (k, kararlar) => { const y = k + "paket-t.json"; writeFileSync(y, JSON.stringify({ tur: "teknik", kararlar })); return y; };
+function teknikSifirla(k) {   /* kopyada gerçek teknik kabulleri sil: sentetik test temiz başlasın */
+  rmSync(k + "sorular/ake-ais-03.json", { force: true });
+  writeFileSync(k + "sorular/liste.json", JSON.stringify(oku(k, "sorular/liste.json").filter(f => f !== "ake-ais-03.json")));
+  writeFileSync(k + "fabrika/ais/kabul-teknik.json", JSON.stringify({ kaynak: "ake-ais-03", idler: [], kararlar: {}, reddedilen: [], duzeltilecek: [], bekleyen: [], beklenen: 0 }));
+  const mg = readFileSync(k + "fabrika/soru-migrate.mjs", "utf8"); writeFileSync(k + "fabrika/soru-migrate.mjs", mg.replace(/, "ake-ais-03": \d+/, ""));
+}
+const tk = (id, ek = {}, q = {}) => ({ id, parti: "T", karar: "kabul", yontem: "sentetik bağımsız çözüm", cozumcu_harf: "C", kayit: sent(id, q), ...ek });
+test("TEKNİK: kabul web statik + D1/V2 kaynağına (ake-ais-03) birlikte girer; bekliyor/reddet servis edilmez; eğitmen kaydı değişmez", async () => {
+  const k = kopya(); try {
+    teknikSifirla(k); hazirla(k, ["T-1", "T-2", "T-3"]);
+    const egOnce = readFileSync(k + "fabrika/ais/kabul-egitmen.json", "utf8");
+    const r = karar(tpaket(k, [tk("T-1"), { id: "T-2", parti: "T", karar: "bekliyor", yontem: "zayıf", cozumcu_harf: "A", neden: "anahtar görüldükten sonra düzeltildi" }, { id: "T-3", parti: "T", karar: "reddet", yontem: "tekrar", neden: "tekrar" }]), k, "2026-12-11");
+    assert.equal(r.hatalar, undefined, JSON.stringify(r)); assert.equal(r.eklenen, 1); assert.equal(r.bekleyen, 1); assert.equal(r.reddet, 1);
+    assert.deepEqual(oku(k, "sorular/ake-ais-03.json").map(q => q.id), ["T-1"]); assert.ok(oku(k, "sorular/liste.json").includes("ake-ais-03.json"));
+    assert.equal(readFileSync(k + "fabrika/ais/kabul-egitmen.json", "utf8"), egOnce, "teknik kabul eğitmen kaydını değiştirdi");
+    const t = oku(k, "fabrika/ais/kabul-teknik.json"); assert.deepEqual(t.idler, ["T-1"]); assert.deepEqual(t.bekleyen, ["T-2"]); assert.deepEqual(t.reddedilen, ["T-3"]); assert.ok(!t.kararlar["T-1"].imza, "teknik kabul imza taşımamalı");
+    const m = await import(pathToFileURL(k + "fabrika/soru-migrate.mjs").href + "?t=" + Date.now()); assert.equal(m.BEKLENEN["ake-ais-03"], 1);
+    const ks = m.statikKaynaklar(k); assert.deepEqual(ks.find(x => x.ad === "ake-ais-03").sorular.map(q => q.id), ["T-1"]);
+    const rap = m.rapor(await m.planla({ kaynaklar: ks, beklenen: m.BEKLENEN })); assert.equal(rap.sayim.sapma, 0, JSON.stringify(rap.sapma));
+    const inc = oku(k, "fabrika/ais/inceleme.json"); assert.ok(!inc.adaylar.some(a => a.id === "T-1")); assert.equal(inc.adaylar.find(a => a.id === "T-2").karar, "bekliyor");
+  } finally { rmSync(k, { recursive: true, force: true }); }
+});
+test("TEKNİK: çözümcü harfi anahtarla uyuşmazsa, yöntem boşsa, tablo varsa kabul REDDEDİLİR ve hiçbir dosya değişmez", () => {
+  const k = kopya(); try {
+    teknikSifirla(k); hazirla(k, ["T-1"]);
+    const dosyalar = ["sorular/liste.json", "fabrika/ais/inceleme.json", "fabrika/soru-migrate.mjs"], onceki = dosyalar.map(y => readFileSync(k + y, "utf8"));
+    const kotuler = [[tk("T-1", { cozumcu_harf: "A" }), "uyuşmuyor"], [tk("T-1", { yontem: "" }), "yöntem"], [tk("T-1", {}, { q: "x\n| a | b |\n|---|---|\n| 1 | 2 |" }), "tablo"]];
+    for (const [kr, parca] of kotuler) { const r = karar(tpaket(k, [kr]), k, "2026-12-11"); assert.ok(r.hatalar && r.hatalar.join("|").includes(parca), parca + " yakalanmadı: " + JSON.stringify(r)); }
+    assert.deepEqual(dosyalar.map(y => readFileSync(k + y, "utf8")), onceki); assert.ok(!existsSync(k + "sorular/ake-ais-03.json") || oku(k, "sorular/ake-ais-03.json").every(q => q.id !== "T-1"));
+  } finally { rmSync(k, { recursive: true, force: true }); }
+});

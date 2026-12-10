@@ -10,8 +10,10 @@ const KOK = new URL("../", import.meta.url).pathname, oku = y => JSON.parse(read
 import { existsSync } from "node:fs";
 const inceleme = oku("fabrika/ais/inceleme.json"), liste = oku("sorular/liste.json"), egitmen = oku("fabrika/ais/kabul-egitmen.json");
 const karantina = Object.values(oku("fabrika/karantina.json")).flatMap(k => k.idler);
-/* kaynaklar: ake-ais-01 (bağımsız çözüm) her zaman; ake-ais-02 (eğitmen kabulü) yalnız eğitmen kararı işlendiyse */
+/* kaynaklar: ake-ais-01 + ake-ais-03 (TEKNİK kabul: bağımsız çözüm; eğitmen onayı DEĞİL); ake-ais-02 (eğitmen kabulü) yalnız eğitmen kararı işlendiyse */
+const teknik = oku("fabrika/ais/kabul-teknik.json");
 const KAYNAKLAR = [{ ad: "ake-ais-01", kabul: oku("fabrika/ais/kabul.json") }];
+if (teknik.idler.length) KAYNAKLAR.push({ ad: "ake-ais-03", kabul: teknik });
 if (egitmen.idler.length) KAYNAKLAR.push({ ad: "ake-ais-02", kabul: egitmen });
 for (const k of KAYNAKLAR) k.dosya = oku(`sorular/${k.ad}.json`);
 const dosya = KAYNAKLAR.flatMap(k => k.dosya), kabul = { idler: KAYNAKLAR.flatMap(k => k.kabul.idler) };
@@ -28,6 +30,12 @@ test("her kaynak için: kabul listesi == servis edilen dosya == BEKLENEN (tek ka
   if (!egitmen.idler.length) { assert.ok(!liste.includes("ake-ais-02.json") && !existsSync(KOK + "sorular/ake-ais-02.json") && !("ake-ais-02" in BEKLENEN), "eğitmen kabulü yokken ake-ais-02 servis edilmemeli"); assert.equal(egitmen.beklenen, 0); }
   for (const i of [...egitmen.reddedilen, ...egitmen.duzeltilecek]) assert.ok(!kabul.idler.includes(i) && !dosya.some(q => q.id === i), i + " reddedildi/düzeltilecek ama servis ediliyor");
   for (const i of egitmen.idler) assert.ok(egitmen.kararlar[i]?.karar === "kabul" && String(egitmen.kararlar[i].imza || "").trim(), i + " eğitmen kabulü/imzası yok");
+  /* TEKNİK kabul: her kayıtta yöntem ve çözümcü harfi var, harf anahtarla AYNI; bekliyor/reddet servis edilmez; teknik kabul eğitmen onayı sayılmaz */
+  const d3 = new Map(dosya.map(q => [q.id, q]));
+  for (const i of teknik.idler) { const k = teknik.kararlar[i], q = d3.get(i); assert.ok(k?.karar === "kabul" && String(k.yontem || "").trim() && !k.imza, i + " teknik kabul kaydı eksik/eğitmen imzası gibi görünüyor"); assert.equal(k.cozumcu_harf, "ABCDE"[q.a], i + " çözümcü harfi anahtarla farklı"); assert.ok(!egitmen.idler.includes(i), i + " hem teknik hem eğitmen kabulü"); }
+  for (const i of [...teknik.reddedilen, ...(teknik.bekleyen || [])]) assert.ok(!d3.has(i) && !dosya.some(q => q.id === i) && inceleme.adaylar.some(a => a.id === i), i + " reddedildi/bekliyor ama servis ediliyor ya da inceleme kaydı yok");
+  assert.equal(teknik.beklenen, teknik.idler.length);
+  assert.deepEqual(new Set(teknik.idler).size, teknik.idler.length);
 });
 test("kabul edilenler ile inceleme listesi ve karantina KESİŞMEZ; incelemedekilerin hiçbiri servis edilmez", () => {
   const k = new Set(kabul.idler), tumStatik = new Set(liste.flatMap(f => oku("sorular/" + f).map(q => q.id)));

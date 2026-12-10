@@ -49,6 +49,16 @@ for G in 390 820; do
   done
 done
 adb shell settings put system font_scale 1.0
+# 1a2) AI Studio'dan KABUL EDİLEN gerçek sorular (kısa, uzun, kesir, üst simge, kök, öncül): 390 dp, normal ve 2x yazı. Çıktı: kanit/ais-soru-*.log
+cihaz 390
+for OLC in 1.0 2.0; do
+  adb shell settings put system font_scale $OLC
+  sleep 2
+  flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/ais_soru_test.dart -d emulator-5554 \
+    --dart-define=GENISLIK=390 --dart-define=OLCEK=x${OLC%.*} 2>&1 | tee kanit/ais-soru-390-x${OLC%.*}.log
+  if [ "${PIPESTATUS[0]}" != "0" ]; then echo "AIS_SORU_HATA_390_$OLC" | tee -a kanit/cihaz.txt; fi
+done
+adb shell settings put system font_scale 1.0
 # 1b) tablet ekranları ayrı işte (tool/emulator_tablet.sh): bu iş 60 dk sınırına takılıyordu.
 mkdir -p kanit/ekranlar && cp -r ekran-kanit/*.png kanit/ekranlar/ 2>/dev/null || true
 

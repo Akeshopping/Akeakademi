@@ -7,6 +7,7 @@ import '../veri/modeller.dart';
 import '../yapilandirma.dart';
 import 'ortak.dart';
 import 'palet.dart';
+import 'test_ayari.dart';
 import 'tema.dart';
 
 /// Profil belgesini (web ile aynı `profile` alanı) sürümüyle okuyup KOŞULLU yazar; bilinmeyen alanlar korunur.
@@ -232,7 +233,7 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
                   ]),
                 ),
                 const SizedBox(height: 18),
-                Center(child: Text('AKE Akademi · test sürümü · sunucu: ${Yapilandirma.apiKisa()}', textAlign: TextAlign.center, style: TextStyle(color: t.murekkep3, fontSize: 12))),
+                Center(child: Text('AKE Akademi · test sürümü · yapı: $kYapiNo · sunucu: ${Yapilandirma.apiKisa()}', textAlign: TextAlign.center, style: TextStyle(color: t.murekkep3, fontSize: 12))),
               ],
             );
           },

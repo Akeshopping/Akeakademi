@@ -7,16 +7,27 @@ import { DERSLER } from "../fabrika/lib.mjs";
 import { kur } from "./yardim/soru-v2.mjs";
 
 const KOK = new URL("../", import.meta.url).pathname, oku = y => JSON.parse(readFileSync(KOK + y, "utf8"));
-const kabul = oku("fabrika/ais/kabul.json"), inceleme = oku("fabrika/ais/inceleme.json"), dosya = oku("sorular/ake-ais-01.json"), liste = oku("sorular/liste.json");
+import { existsSync } from "node:fs";
+const inceleme = oku("fabrika/ais/inceleme.json"), liste = oku("sorular/liste.json"), egitmen = oku("fabrika/ais/kabul-egitmen.json");
 const karantina = Object.values(oku("fabrika/karantina.json")).flatMap(k => k.idler);
-const AD = "ake-ais-01";
+/* kaynaklar: ake-ais-01 (bağımsız çözüm) her zaman; ake-ais-02 (eğitmen kabulü) yalnız eğitmen kararı işlendiyse */
+const KAYNAKLAR = [{ ad: "ake-ais-01", kabul: oku("fabrika/ais/kabul.json") }];
+if (egitmen.idler.length) KAYNAKLAR.push({ ad: "ake-ais-02", kabul: egitmen });
+for (const k of KAYNAKLAR) k.dosya = oku(`sorular/${k.ad}.json`);
+const dosya = KAYNAKLAR.flatMap(k => k.dosya), kabul = { idler: KAYNAKLAR.flatMap(k => k.kabul.idler) };
 
-test("kabul listesi == servis edilen dosya == BEKLENEN (tek kaynak, sıra bağımsız, yineleme yok)", () => {
-  const ids = dosya.map(q => q.id);
-  assert.equal(new Set(ids).size, ids.length);
-  assert.deepEqual([...ids].sort(), [...kabul.idler].sort());
-  assert.equal(kabul.beklenen, ids.length); assert.equal(BEKLENEN[AD], ids.length);
-  assert.ok(liste.includes(AD + ".json"), "liste.json (web'in yüklediği liste) dosyayı içermeli");
+test("her kaynak için: kabul listesi == servis edilen dosya == BEKLENEN (tek kaynak, sıra bağımsız, yineleme yok); eğitmen kararı yoksa ake-ais-02 hiçbir yerde yok", () => {
+  for (const k of KAYNAKLAR) {
+    const ids = k.dosya.map(q => q.id);
+    assert.equal(new Set(ids).size, ids.length);
+    assert.deepEqual([...ids].sort(), [...k.kabul.idler].sort(), k.ad);
+    assert.equal(k.kabul.beklenen, ids.length); assert.equal(BEKLENEN[k.ad], ids.length, k.ad + " BEKLENEN");
+    assert.ok(liste.includes(k.ad + ".json"), "liste.json (web'in yüklediği liste) " + k.ad + " dosyasını içermeli");
+  }
+  assert.equal(new Set(dosya.map(q => q.id)).size, dosya.length, "kaynaklar arası yineleme");
+  if (!egitmen.idler.length) { assert.ok(!liste.includes("ake-ais-02.json") && !existsSync(KOK + "sorular/ake-ais-02.json") && !("ake-ais-02" in BEKLENEN), "eğitmen kabulü yokken ake-ais-02 servis edilmemeli"); assert.equal(egitmen.beklenen, 0); }
+  for (const i of [...egitmen.reddedilen, ...egitmen.duzeltilecek]) assert.ok(!kabul.idler.includes(i) && !dosya.some(q => q.id === i), i + " reddedildi/düzeltilecek ama servis ediliyor");
+  for (const i of egitmen.idler) assert.ok(egitmen.kararlar[i]?.karar === "kabul" && String(egitmen.kararlar[i].imza || "").trim(), i + " eğitmen kabulü/imzası yok");
 });
 test("kabul edilenler ile inceleme listesi ve karantina KESİŞMEZ; incelemedekilerin hiçbiri servis edilmez", () => {
   const k = new Set(kabul.idler), tumStatik = new Set(liste.flatMap(f => oku("sorular/" + f).map(q => q.id)));
@@ -36,23 +47,23 @@ test("her kabul edilen soru geçerli ve gösterime hazır: 5 farklı şık, a 0-
   }
 });
 test("D1 göç yolu: statikKaynaklar aynı kimlikleri verir, plan temiz (sapma/çatışma/geçersiz 0) ve kaynak sayısı BEKLENEN ile aynı", async () => {
-  const k = statikKaynaklar(KOK).find(x => x.ad === AD);
-  assert.deepEqual(k.sorular.map(q => q.id).sort(), [...kabul.idler].sort()); assert.deepEqual(k.karantina, []);
-  const r = rapor(await planla({ kaynaklar: [k], beklenen: { [AD]: BEKLENEN[AD] } }));
+  const ks = KAYNAKLAR.map(k => statikKaynaklar(KOK).find(x => x.ad === k.ad));
+  assert.deepEqual(ks.flatMap(k => k.sorular.map(q => q.id)).sort(), [...kabul.idler].sort()); for (const k of ks) assert.deepEqual(k.karantina, []);
+  const r = rapor(await planla({ kaynaklar: ks, beklenen: Object.fromEntries(KAYNAKLAR.map(k => [k.ad, BEKLENEN[k.ad]])) }));
   assert.equal(r.sayim.sapma, 0, JSON.stringify(r.sapma)); assert.equal(r.sayim.conflicts, 0); assert.equal(r.sayim.invalid, 0);
   assert.equal(r.sayim.new_insert, kabul.idler.length);
 });
 test("MOBİL ORTAK API: göçten sonra /api/soru her konu için YALNIZ kabul edilen kimlikleri ve statik dosyayla AYNI gövdeyi verir (Android/iPhone/iPad aynı uç)", async () => {
   const T = await kur(); await T.hazirla();
-  const k = statikKaynaklar(KOK).find(x => x.ad === AD);
-  const plan = await planla({ kaynaklar: [k], beklenen: { [AD]: BEKLENEN[AD] } }); await uygula(T.DB.db, plan);
+  const ks = KAYNAKLAR.map(k => statikKaynaklar(KOK).find(x => x.ad === k.ad));
+  const plan = await planla({ kaynaklar: ks, beklenen: Object.fromEntries(KAYNAKLAR.map(k => [k.ad, BEKLENEN[k.ad]])) }); await uygula(T.DB.db, plan);
   /* göçle gelen satırlar 'banka' (V2 havuzu) durumunda olmalı */
-  assert.equal(T.DB.db.prepare("SELECT COUNT(*) n FROM soru WHERE id LIKE 'AKE-AIS1-%'").get().n, kabul.idler.length);
+  assert.equal(T.DB.db.prepare("SELECT COUNT(*) n FROM soru WHERE id LIKE 'AKE-AIS%'").get().n, kabul.idler.length);
   const konular = [...new Set(dosya.map(q => q.t))], gorulen = new Set(), say = new Map(dosya.map(q => [q.id, q]));
   let n = 0;
   for (const t of konular) {
     const { cookie, kid } = await T.giris(`ais-test${++n}@ornek.com`); T.premiumYap(kid);   /* açık oturum sınırı için her konuya ayrı hesap */
-    const beklenen = dosya.filter(q => q.t === t), r = await T.api("oturum", { cookie, govde: { istek: T.yeniIstek(), mod: "practice", adet: beklenen.length, ders: "mat", konu: t } });
+    const beklenen = dosya.filter(q => q.t === t), r = await T.api("oturum", { cookie, govde: { istek: T.yeniIstek(), mod: "practice", adet: beklenen.length, ders: beklenen[0].s, konu: t } });
     assert.equal(r.s, 200, t + " " + r.t); const gelen = r.j.sorular;
     assert.deepEqual(gelen.map(q => q.id).sort(), beklenen.map(q => q.id).sort(), t);
     for (const g of gelen) { const s = say.get(g.id); assert.deepEqual([g.q, g.o, g.p ?? undefined, g.t, g.s], [s.q, s.o, s.p ?? undefined, s.t, s.s], g.id + " gövdesi statikten farklı"); assert.ok(!("a" in g) && !("x" in g), "cevap sızdı"); gorulen.add(g.id); }

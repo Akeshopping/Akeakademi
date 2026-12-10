@@ -43,7 +43,8 @@ async function sayfa({ sunucuSorulari = [], sunucuHata = false, ekOnbellek = nul
   return { c, p, hata, cagri };
 }
 
-const AIS = JSON.parse(readFileSync(KOK + "/sorular/ake-ais-01.json", "utf8")), KABUL = JSON.parse(readFileSync(KOK + "/fabrika/ais/kabul.json", "utf8")).idler;
+const EG = JSON.parse(readFileSync(KOK + "/fabrika/ais/kabul-egitmen.json", "utf8")).idler;   /* eğitmen kabulü işlendiyse onlar da havuzda olmalı */
+const AIS = JSON.parse(readFileSync(KOK + "/sorular/ake-ais-01.json", "utf8")), KABUL = [...JSON.parse(readFileSync(KOK + "/fabrika/ais/kabul.json", "utf8")).idler, ...EG];
 const INC = JSON.parse(readFileSync(KOK + "/fabrika/ais/inceleme.json", "utf8")).adaylar.map(a => a.id);
 { const s = await sayfa();
   const g = await s.p.evaluate(ids => { const h = new Set(allQ().map(q => q.id)); return { var_: ids.filter(i => h.has(i)).length, sayac: (document.querySelector("#bankCount") || {}).textContent || "", soruSayisi: typeof soruSayisi !== "undefined" ? soruSayisi : null }; }, KABUL);

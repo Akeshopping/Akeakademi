@@ -6,6 +6,7 @@ import '../veri/hak_hesabi.dart';
 import '../veri/ilerleme.dart';
 import '../veri/katalog.dart';
 import '../veri/modeller.dart';
+import 'ake_tasarim.dart';
 import 'ortak.dart';
 import 'soru.dart';
 import 'test_ayari.dart';
@@ -71,8 +72,8 @@ class _SoruCozSekmesiState extends State<SoruCozSekmesi> {
           return DurumKutusu(simge: Icons.hourglass_empty, baslik: 'Henüz soru yok', aciklama: 'Soru bankası şu an boş görünüyor. Biraz sonra tekrar dene.', dugme: 'Yenile', basinca: _yenile);
         }
         final sinav = Katalog.sinavlar.firstWhere((e) => e.anahtar == _sinav, orElse: () => Katalog.sinavlar.first);
-        return ListView(
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),
+        return AltinaTasan(child: ListView(
+          padding: AltKatman.ekle(context, const EdgeInsets.fromLTRB(16, 14, 16, 24)),
           children: [
             const _Baslik('Soru Çözüm Merkezi'),
             Text('Yapı: $kYapiNo', key: const ValueKey('yapi-no'), style: TextStyle(color: context.ake.murekkep3, fontSize: 11.5)),
@@ -121,7 +122,7 @@ class _SoruCozSekmesiState extends State<SoruCozSekmesi> {
             }),
             ],
           ],
-        );
+        ));
       },
     );
   }

@@ -1,6 +1,9 @@
 import 'dart:async';
+import 'dart:math' as math;
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderBox;
 import 'package:flutter/services.dart';
 
 import '../durum/uygulama.dart';
@@ -9,6 +12,7 @@ import '../veri/hak_hesabi.dart';
 import '../veri/ilerleme.dart';
 import '../veri/katalog.dart';
 import '../veri/modeller.dart';
+import 'ake_tasarim.dart';
 import 'net_kurtarma.dart';
 import 'soru_bildir.dart';
 import 'mat_metin.dart';
@@ -53,10 +57,12 @@ class _SoruEkraniState extends State<SoruEkrani> {
   OturumYaniti? _oturum;
   int _sira = 0;
   int? _secili;
+  double _govdeUst = -1; // gövdenin pencere içindeki üst konumu (yatay menteşe hesabı için)
   CevapSonucu? _sonuc; // geçerli sorunun sonucu (cevaplandıysa)
   bool _gonderiliyor = false;
   Object? _cevapHatasi;
   final ScrollController _kaydirma = ScrollController();
+  final ScrollController _kaydirmaSol = ScrollController(); // iki panelli düzende soru metni paneli
   final GlobalKey _geriBildirimAnahtari = GlobalKey();
 
   /// Bu soru oturumu denemesinin kimliği: ağ hatasında "Tekrar dene" AYNI kimlikle gider; yanıt kaybolduysa sunucu aynı oturumu döner,
@@ -104,6 +110,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
   @override
   void dispose() {
     _kaydirma.dispose();
+    _kaydirmaSol.dispose();
     super.dispose();
   }
 
@@ -200,6 +207,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
         _cevapHatasi = null;
       });
       if (_kaydirma.hasClients) _kaydirma.jumpTo(0);
+      if (_kaydirmaSol.hasClients) _kaydirmaSol.jumpTo(0);
       return;
     }
     setState(() {
@@ -232,8 +240,10 @@ class _SoruEkraniState extends State<SoruEkrani> {
     final o = _oturum;
     final gosterIlerleme = _evre == _Evre.soru && o != null;
     final t = context.ake;
-    return AkeSayfa(
+    return CamAlani(cam: widget.model.cam, child: AkeSayfa(
       baslik: baslik,
+      sinirsiz: true, // gövde kendi sütun kararını verir (geniş pencerede iki panel)
+      altKatman: true, // Berrak: "Cevapla" çubuğu içeriğin üstüne biner
       sag: gosterIlerleme ? Padding(padding: const EdgeInsets.only(right: 8), child: Hap('${_sira + 1}/${o.sorular.length}', zemin: Colors.white.withValues(alpha: 0.1), yazi: AkeTok.porselen)) : null,
       altCubuk: gosterIlerleme
           ? PreferredSize(
@@ -248,7 +258,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
           : null,
       govde: _govde(),
       alt: gosterIlerleme ? _altEylem(o) : null,
-    );
+    ));
   }
 
   Widget _hakBildirimi() {
@@ -328,91 +338,176 @@ class _SoruEkraniState extends State<SoruEkrani> {
     }
   }
 
+  /// Pencere alanına göre panel kararı (cihaz adına değil): dikey kat izi/menteşe varsa panel izin iki yanına oturur;
+  /// yoksa ≥ 900 dp genişlikte iki eşit panel; aksi halde null (tek sütun, ≤ 720 dp ortalı).
+  /// Konumlar pencere koordinatlarındadır; alt çubuk da aynı hesabı kullanır.
+  ({double solBas, double solEn, double sagBas, double sagEn})? _paneller(BuildContext context, double w) {
+    final mq = MediaQuery.of(context);
+    final padL = math.max(16.0, mq.padding.left + 8), padR = math.max(16.0, mq.padding.right + 8);
+    final enAz = enAzSutunGenisligi(context) * 0.9;
+    final kat = dikeyKatlama(context);
+    if (kat != null) {
+      final solEn = kat.sol - padL - 12;
+      final sagBas = kat.sag + 12;
+      final sagEn = w - padR - sagBas;
+      return (solEn >= enAz && sagEn >= enAz) ? (solBas: padL, solEn: solEn, sagBas: sagBas, sagEn: sagEn) : null;
+    }
+    if (w < 900) return null;
+    const ara = 24.0;
+    final govde = math.min(w - padL - padR, kGenisIcerik);
+    final bas = padL + (w - padL - padR - govde) / 2;
+    final en = (govde - ara) / 2;
+    return en >= enAz ? (solBas: bas, solEn: en, sagBas: bas + en + ara, sagEn: en) : null;
+  }
+
   Widget _soruGorunumu() {
     final t = context.ake;
     final o = _oturum!;
     final soru = o.sorular[_sira];
     final cevaplandi = _sonuc != null;
     final r = dersRengi(context, soru.ders);
-    return SingleChildScrollView(
-      controller: _kaydirma,
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Wrap(spacing: 8, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: BoxDecoration(color: r.zemin, borderRadius: BorderRadius.circular(999)),
-            child: Text(Katalog.dersAdi(soru.ders), style: TextStyle(color: r.metin, fontWeight: FontWeight.w700, fontSize: 12.5)),
-          ),
-          Text('Soru ${_sira + 1} / ${o.sorular.length}', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w600, fontSize: 13)),
-          _ZorlukNoktalari(zorluk: soru.zorluk),
-        ]),
-        const SizedBox(height: 6),
-        Text(soru.konu, style: TextStyle(color: t.murekkep3, fontSize: 13)),
-        const SizedBox(height: 14),
-        if (soru.paragraf != null) ...[
-          SolSeritKutu(
-            serit: t.mercanDeko,
-            seritGenisligi: 3,
-            renk: t.girinti,
-            kenar: Colors.transparent,
-            yaricap: 14,
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('OKUMA PARÇASI', style: TextStyle(color: t.mercan, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.1)),
-              const SizedBox(height: 8),
-              Text(soru.paragraf!, style: TextStyle(fontFamily: AkeYazi.serif, fontFamilyFallback: const ['AkeSans'], fontSize: 16.5, height: 1.65, color: t.murekkep)),
-            ]),
-          ),
-          const SizedBox(height: 16),
-        ],
-        MatMetin(soru.metin, stil: const TextStyle(fontSize: 17.5, height: 1.5, fontWeight: FontWeight.w600)),
-        const SizedBox(height: 18),
-        for (var i = 0; i < soru.secenekler.length; i++) ...[
-          _SecenekSatiri(
-            harf: _harfler[i],
-            metin: soru.secenekler[i],
-            secili: _secili == i,
-            durum: _secenekDurumu(i),
-            aktif: !cevaplandi && !_gonderiliyor,
-            soluk: cevaplandi && _secenekDurumu(i) == _SecenekDurumu.normal,
-            basinca: () {
-              HapticFeedback.selectionClick();
-              setState(() => _secili = i);
-            },
-          ),
-          const SizedBox(height: 10),
-        ],
-        if (cevaplandi) ...[
-          const SizedBox(height: 6),
-          KeyedSubtree(key: _geriBildirimAnahtari, child: _GeriBildirim(sonuc: _sonuc!, secilen: _secili ?? -1, secenekler: soru.secenekler)),
-          SoruBildirButonu(key: ValueKey('bildir-${o.sorular[_sira].id}'), model: widget.model, soruId: o.sorular[_sira].id),
-        ],
-        if (_cevapHatasi != null) ...[
-          const SizedBox(height: 12),
-          Semantics(liveRegion: true, child: Text(_cevapHatasiMetni(_cevapHatasi!), style: TextStyle(color: t.yanlis, fontWeight: FontWeight.w600))),
-        ],
+    // Soru bölümü: ders/sıra/zorluk, konu, (okuma parçası), soru metni.
+    final soruBolumu = <Widget>[
+      Wrap(spacing: 8, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          decoration: BoxDecoration(color: r.zemin, borderRadius: BorderRadius.circular(999)),
+          child: Text(Katalog.dersAdi(soru.ders), style: TextStyle(color: r.metin, fontWeight: FontWeight.w700, fontSize: 12.5)),
+        ),
+        Text('Soru ${_sira + 1} / ${o.sorular.length}', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w600, fontSize: 13)),
+        _ZorlukNoktalari(zorluk: soru.zorluk),
       ]),
-    );
+      const SizedBox(height: 6),
+      Text(soru.konu, style: TextStyle(color: t.murekkep3, fontSize: 13)),
+      const SizedBox(height: 14),
+      if (soru.paragraf != null) ...[
+        SolSeritKutu(
+          serit: t.mercanDeko,
+          seritGenisligi: 3,
+          renk: t.girinti,
+          kenar: Colors.transparent,
+          yaricap: 14,
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('OKUMA PARÇASI', style: TextStyle(color: t.mercan, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.1)),
+            const SizedBox(height: 8),
+            Text(soru.paragraf!, style: TextStyle(fontFamily: AkeYazi.serif, fontFamilyFallback: const ['AkeSans'], fontSize: 16.5, height: 1.65, color: t.murekkep)),
+          ]),
+        ),
+        const SizedBox(height: 16),
+      ],
+      MatMetin(soru.metin, stil: const TextStyle(fontSize: 17.5, height: 1.5, fontWeight: FontWeight.w600)),
+    ];
+    // Cevap bölümü: şıklar, cevap sonrası geri bildirim + bildir, gönderim hatası.
+    final cevapBolumu = <Widget>[
+      for (var i = 0; i < soru.secenekler.length; i++) ...[
+        _SecenekSatiri(
+          harf: _harfler[i],
+          metin: soru.secenekler[i],
+          secili: _secili == i,
+          durum: _secenekDurumu(i),
+          aktif: !cevaplandi && !_gonderiliyor,
+          soluk: cevaplandi && _secenekDurumu(i) == _SecenekDurumu.normal,
+          basinca: () {
+            HapticFeedback.selectionClick();
+            setState(() => _secili = i);
+          },
+        ),
+        const SizedBox(height: 10),
+      ],
+      if (cevaplandi) ...[
+        const SizedBox(height: 6),
+        KeyedSubtree(key: _geriBildirimAnahtari, child: _GeriBildirim(sonuc: _sonuc!, secilen: _secili ?? -1, secenekler: soru.secenekler)),
+        SoruBildirButonu(key: ValueKey('bildir-${o.sorular[_sira].id}'), model: widget.model, soruId: o.sorular[_sira].id),
+      ],
+      if (_cevapHatasi != null) ...[
+        const SizedBox(height: 12),
+        Semantics(liveRegion: true, child: Text(_cevapHatasiMetni(_cevapHatasi!), style: TextStyle(color: t.yanlis, fontWeight: FontWeight.w600))),
+      ],
+    ];
+    return LayoutBuilder(builder: (context, k) {
+      final mq = MediaQuery.of(context);
+      final yatay = yatayKatlama(context);
+      if (yatay != null) {
+        // Yatay menteşe: üst yarıda soru, alt yarıda şıklar + açıklama; menteşenin kapattığı bant boş kalır, hiçbir içerik altında kalmaz.
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          final ro = context.findRenderObject();
+          if (!mounted || ro is! RenderBox || !ro.hasSize) return;
+          final y = ro.localToGlobal(Offset.zero).dy;
+          if ((y - _govdeUst).abs() > 0.5) setState(() => _govdeUst = y);
+        });
+        final ust0 = _govdeUst >= 0 ? _govdeUst : mq.padding.top + kToolbarHeight + 4;
+        final ustYuk = yatay.ust - 8 - ust0;
+        final altBas = yatay.alt + 8 - ust0;
+        if (ustYuk >= 200 && k.maxHeight - altBas >= 240) {
+          final padL = math.max(16.0, mq.padding.left + 8), padR = math.max(16.0, mq.padding.right + 8);
+          return AltinaTasan(
+            child: Stack(key: const ValueKey('soru-yatay'), children: [
+              Positioned(left: 0, right: 0, top: 0, height: ustYuk, child: SingleChildScrollView(key: const ValueKey('soru-yatay-ust'), controller: _kaydirmaSol, padding: EdgeInsets.fromLTRB(padL, 16, padR, 12), child: Align(alignment: Alignment.topCenter, child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: kOkumaSutunu - 32), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: soruBolumu))))),
+              Positioned(left: 0, right: 0, top: altBas, bottom: 0, child: SingleChildScrollView(key: const ValueKey('soru-yatay-alt'), controller: _kaydirma, padding: AltKatman.ekle(context, EdgeInsets.fromLTRB(padL, 8, padR, 28)), child: Align(alignment: Alignment.topCenter, child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: kOkumaSutunu - 32), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: cevapBolumu))))),
+            ]),
+          );
+        }
+      }
+      final p = _paneller(context, k.maxWidth);
+      if (p != null) {
+        // İki panel: solda soru, sağda şıklar + açıklama; her biri kendi kaydırmasıyla, soru ile şıklar aynı anda görünür.
+        EdgeInsets pay(BuildContext c) => AltKatman.ekle(c, const EdgeInsets.fromLTRB(0, 16, 0, 28));
+        return AltinaTasan(
+          child: Stack(key: const ValueKey('soru-iki-panel'), children: [
+            Positioned(left: p.solBas, width: p.solEn, top: 0, bottom: 0, child: SingleChildScrollView(key: const ValueKey('soru-sol-panel'), controller: _kaydirmaSol, padding: pay(context), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: soruBolumu))),
+            Positioned(left: p.sagBas, width: p.sagEn, top: 0, bottom: 0, child: SingleChildScrollView(key: const ValueKey('soru-sag-panel'), controller: _kaydirma, padding: pay(context), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: cevapBolumu))),
+          ]),
+        );
+      }
+      final padL = math.max(16.0, mq.padding.left + 8), padR = math.max(16.0, mq.padding.right + 8);
+      return AltinaTasan(
+        child: SingleChildScrollView(
+          key: const ValueKey('soru-tek-panel'),
+          controller: _kaydirma,
+          padding: AltKatman.ekle(context, EdgeInsets.fromLTRB(padL, 16, padR, 28)),
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: kOkumaSutunu - 32),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [...soruBolumu, const SizedBox(height: 18), ...cevapBolumu]),
+            ),
+          ),
+        ),
+      );
+    });
   }
 
   /// Alt eylem alanı: her zaman görünür; cevaplamadan önce "Cevapla", sonra "Sonraki soru" / "Bitir".
+  /// Güvenli alan: alt boşluk + yan çentik payı. Berrak'ta cam yüzey (içerik arkasında kayar); Opak/Dengeli'de eski opak çubuk.
+  /// İki panelde düğme sağ panelin hizasında durur (şıklarla aynı sütun).
   Widget _altEylem(OturumYaniti o) {
     final t = context.ake;
+    final mq = MediaQuery.of(context);
+    final y = camYuzeyiHesapla(context, widget.model.cam);
     final cevaplandi = _sonuc != null;
     final son = _sira + 1 == o.sorular.length;
-    final secimMetni = _secili == null || cevaplandi ? null : 'Seçimin: ${_harfler[_secili!]}';
-    return Container(
-      padding: EdgeInsets.fromLTRB(16, 12, 16, 12 + MediaQuery.paddingOf(context).bottom),
-      decoration: BoxDecoration(color: t.kart, border: Border(top: BorderSide(color: t.cizgi))),
-      // Çubuk tam genişlikte kalır; düğme ve "Seçimin" notu soru/şık sütunuyla (≤ 720 dp) aynı hizada durur.
-      child: Center(heightFactor: 1, child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: kOkumaSutunu - 32), child: Column(mainAxisSize: MainAxisSize.min, children: [
-        if (secimMetni != null) Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(secimMetni, style: TextStyle(color: t.murekkep2, fontSize: 13))),
-        cevaplandi
-            ? AkeDugme(_gonderiliyor ? 'Bekle…' : (son ? 'Bitir' : 'Sonraki soru'), basinca: _gonderiliyor ? null : _ileri, simge: son ? Icons.flag_rounded : Icons.arrow_forward_rounded)
-            : AkeDugme(_gonderiliyor ? 'Gönderiliyor…' : 'Cevapla', basinca: (_secili == null || _gonderiliyor) ? null : _cevapla),
-      ]))),
+    // Düğme pasifken nedeni söylenir (yalnız gri bir düğme "neden basamıyorum?" sorusunu açık bırakıyordu).
+    final ipucu = cevaplandi ? null : (_secili == null ? 'Cevaplamak için bir şık seç' : 'Seçimin: ${_harfler[_secili!]}');
+    final panel = _paneller(context, mq.size.width);
+    final padL = math.max(16.0, mq.padding.left + 8), padR = math.max(16.0, mq.padding.right + 8);
+    final icerik = Column(mainAxisSize: MainAxisSize.min, children: [
+      if (ipucu != null) Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(ipucu, key: const ValueKey('soru-ipucu'), textAlign: TextAlign.center, style: TextStyle(color: t.murekkep2, fontSize: 13))),
+      cevaplandi
+          ? AkeDugme(_gonderiliyor ? 'Bekle…' : (son ? 'Bitir' : 'Sonraki soru'), basinca: _gonderiliyor ? null : _ileri, simge: son ? Icons.flag_rounded : Icons.arrow_forward_rounded)
+          : AkeDugme(_gonderiliyor ? 'Gönderiliyor…' : 'Cevapla', basinca: (_secili == null || _gonderiliyor) ? null : _cevapla),
+    ]);
+    final Widget konum = panel != null
+        ? Padding(padding: EdgeInsets.only(left: panel.sagBas, right: math.max(padR, mq.size.width - panel.sagBas - panel.sagEn)), child: icerik)
+        // Çubuk tam genişlikte kalır; düğme ve ipucu soru/şık sütunuyla (≤ 720 dp) aynı hizada durur.
+        : Padding(padding: EdgeInsets.fromLTRB(padL, 0, padR, 0), child: Center(heightFactor: 1, child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: kOkumaSutunu - 32), child: icerik)));
+    final kutu = Container(
+      key: ValueKey(y.cam ? 'soru-alt-eylem-berrak' : 'soru-alt-eylem'),
+      padding: EdgeInsets.fromLTRB(0, 12, 0, 12 + mq.padding.bottom),
+      decoration: BoxDecoration(color: t.kart.withValues(alpha: y.cam ? y.alfa : 1.0), border: Border(top: BorderSide(color: y.cam ? t.murekkep.withValues(alpha: 0.28) : t.cizgi))),
+      child: konum,
     );
+    return y.cam ? ClipRect(child: BackdropFilter(filter: ImageFilter.blur(sigmaX: y.bulaniklik, sigmaY: y.bulaniklik), child: kutu)) : kutu;
   }
 
   _SecenekDurumu _secenekDurumu(int i) {

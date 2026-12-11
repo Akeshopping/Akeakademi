@@ -1,3 +1,5 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:flutter/material.dart';
 
 import '../durum/uygulama.dart';
@@ -5,6 +7,7 @@ import '../veri/api.dart';
 import '../veri/hesap_verisi.dart';
 import '../veri/modeller.dart';
 import '../yapilandirma.dart';
+import 'ake_tasarim.dart';
 import 'ortak.dart';
 import 'palet.dart';
 import 'test_ayari.dart';
@@ -218,6 +221,8 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
                     _TemaSecici(model: model),
                     const SizedBox(height: 16),
                     _PaletSecici(model: model),
+                    const SizedBox(height: 16),
+                    _CamSecici(model: model),
                   ]),
                 ),
                 const SizedBox(height: 14),
@@ -349,19 +354,30 @@ class _SilOnayiState extends State<_SilOnayi> {
   Widget build(BuildContext context) {
     final t = context.ake;
     final tamam = _sade(_c.text) == 'SIL';
-    return AlertDialog(
-      title: const Text('Hesabın silinsin mi?'),
-      content: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Hesabın ve hesabında saklanan tüm çalışma verilerin sunucudan kalıcı olarak silinir. Bu işlem geri alınamaz. Hesabına bağlı paket kodu başka hesapta kullanılabilir hâle gelmeyebilir.'),
-        const SizedBox(height: 12),
-        Text('Onaylamak için SİL yaz.', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w600)),
-        const SizedBox(height: 8),
-        TextField(key: const ValueKey('sil-yaz'), controller: _c, autofocus: true, autocorrect: false, enableSuggestions: false, textCapitalization: TextCapitalization.characters, decoration: const InputDecoration(border: OutlineInputBorder()), onChanged: (_) => setState(() {})),
-      ])),
-      actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(false), child: const Text('Vazgeç')),
-        TextButton(key: const ValueKey('sil-onay'), onPressed: tamam ? () => Navigator.of(context).pop(true) : null, child: Text('Hesabı kalıcı sil', style: TextStyle(color: tamam ? t.yanlis : null))),
-      ],
+    // Başlık + metin + alan + eylemler TEK kaydırılabilir gövdede: klavye açık, dar ekran ya da büyük yazıda hiçbir parça taşmaz,
+    // her şeye kaydırarak ulaşılır. Güvenli eylem (Vazgeç) üstte ve dolu; silme eylemi altta, çizgili ve "SİL" yazılana kadar kapalı.
+    return Dialog(
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 420),
+        child: SingleChildScrollView(
+          key: const ValueKey('sil-kaydirma'),
+          padding: const EdgeInsets.all(20),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Semantics(header: true, child: const Text('Hesabın silinsin mi?', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700))),
+            const SizedBox(height: 12),
+            const Text('Hesabın ve hesabında saklanan tüm çalışma verilerin sunucudan kalıcı olarak silinir. Bu işlem geri alınamaz. Hesabına bağlı paket kodu başka hesapta kullanılabilir hâle gelmeyebilir.', style: TextStyle(height: 1.4)),
+            const SizedBox(height: 14),
+            Text('Onaylamak için SİL yaz.', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w600)),
+            const SizedBox(height: 8),
+            TextField(key: const ValueKey('sil-yaz'), controller: _c, autofocus: true, autocorrect: false, enableSuggestions: false, textCapitalization: TextCapitalization.characters, decoration: const InputDecoration(border: OutlineInputBorder()), onChanged: (_) => setState(() {})),
+            const SizedBox(height: 18),
+            AkeDugme('Vazgeç', key: const ValueKey('sil-vazgec'), basinca: () => Navigator.of(context).pop(false)),
+            const SizedBox(height: 16),
+            AkeDugme('Hesabı kalıcı sil', key: const ValueKey('sil-onay'), tur: DugmeTuru.cizgili, simge: Icons.delete_forever_rounded, basinca: tamam ? () => Navigator.of(context).pop(true) : null),
+          ]),
+        ),
+      ),
     );
   }
 }
@@ -410,6 +426,117 @@ class _TemaSecici extends StatelessWidget {
       secenek('Koyu', Icons.dark_mode_outlined, ThemeMode.dark),
     ]);
   }
+}
+
+/// Şeffaflık: Opak / Dengeli / Berrak. Palet ve tema seçiminden bağımsızdır (kendi anahtarı 'cam'). Altta canlı önizleme:
+/// renkli lekeler üzerinde gerçek gezinme yüzeyi + ana ve ikincil düğme. Ana düğme hiçbir modda şeffaflaşmaz.
+class _CamSecici extends StatelessWidget {
+  final UygulamaModeli model;
+  const _CamSecici({required this.model});
+
+  static const _adlar = {'opak': 'Opak', 'dengeli': 'Dengeli', 'berrak': 'Berrak'};
+  static const _ipucu = {
+    'opak': 'Düz yüzeyler, bulanıklık yok.',
+    'dengeli': 'Hafif örtülü yüzeyler (varsayılan).',
+    'berrak': 'Menüde cam etkisi; yazılar ve ana düğme aynı okunaklılıkta kalır.',
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.ake;
+    final y = camYuzeyiHesapla(context, model.cam);
+    Widget secenek(String kod) {
+      final secili = model.cam == kod;
+      return Expanded(
+        child: Semantics(
+          selected: secili,
+          button: true,
+          label: 'Şeffaflık: ${_adlar[kod]}${secili ? '. Seçili' : ''}',
+          child: ExcludeSemantics(
+            child: AkeDokun(
+              key: ValueKey('cam-$kod'),
+              basinca: () => model.camDegistir(kod),
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 180),
+                height: 52,
+                margin: const EdgeInsets.symmetric(horizontal: 3),
+                decoration: BoxDecoration(
+                  color: secili ? t.mercanYumusak : t.kart,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: secili ? t.mercan : t.cizgiGuclu, width: secili ? 2 : 1),
+                ),
+                child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  Flexible(child: Text(_adlar[kod]!, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: secili ? t.mercan : t.murekkep))),
+                  if (secili) ...[const SizedBox(width: 4), Icon(Icons.check_rounded, size: 16, color: t.mercan)],
+                ]),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    final nav = Container(
+      key: ValueKey('cam-onizleme-nav-${y.cam ? 'berrak' : (y.alfa < 1 ? 'dengeli' : 'opak')}'),
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+      decoration: BoxDecoration(color: t.ustCubuk.withValues(alpha: y.alfa), borderRadius: BorderRadius.circular(12), border: Border.all(color: Colors.white.withValues(alpha: y.cam ? 0.22 : 0.08))),
+      child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
+        for (final e in const ['Ana sayfa', 'Soru çöz', 'Deneme'])
+          Flexible(child: Text(e, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: y.cam ? AkeTok.uzerindeKoyu2 : AkeTok.uzerindeKoyu3))),
+      ]),
+    );
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const Text('Şeffaflık', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+      const SizedBox(height: 8),
+      Row(children: [for (final k in kCamDegerleri) secenek(k)]),
+      const SizedBox(height: 8),
+      Text(y.zorunluOpak ? 'Yüksek karşıtlık ya da hareket azaltma açık olduğu için yüzeyler okunur, opak gösteriliyor.' : _ipucu[model.cam]!, key: const ValueKey('cam-aciklama'), style: TextStyle(fontSize: 13, height: 1.4, color: t.murekkep2)),
+      const SizedBox(height: 10),
+      Semantics(
+        container: true,
+        label: 'Şeffaflık önizlemesi: ${_adlar[model.cam]}',
+        child: ExcludeSemantics(
+          child: ClipRRect(
+            key: const ValueKey('cam-onizleme'),
+            borderRadius: BorderRadius.circular(16),
+            child: Container(
+              color: t.kagit,
+              padding: const EdgeInsets.all(12),
+              child: Stack(children: [
+                const Positioned(left: -24, top: -16, child: _Leke(Color(0xFFE0705F), 110)),
+                const Positioned(right: -10, top: 18, child: _Leke(Color(0xFF3F8F73), 96)),
+                const Positioned(left: 90, bottom: -30, child: _Leke(Color(0xFF7C6BD6), 90)),
+                Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  y.cam ? ClipRRect(borderRadius: BorderRadius.circular(12), child: BackdropFilter(filter: ImageFilter.blur(sigmaX: y.bulaniklik, sigmaY: y.bulaniklik), child: nav)) : nav,
+                  const SizedBox(height: 10),
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(color: t.kart, borderRadius: BorderRadius.circular(12), border: Border.all(color: t.cizgi)),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text('Bugün sıradaki adım', style: TextStyle(fontWeight: FontWeight.w700, color: t.murekkep)),
+                      const SizedBox(height: 10),
+                      Wrap(spacing: 8, runSpacing: 8, children: [
+                        AkeDugme('Başla', genis: false, kompakt: true, basinca: () {}),
+                        AkeDugme('Plana bak', genis: false, kompakt: true, tur: DugmeTuru.cizgili, basinca: () {}),
+                      ]),
+                    ]),
+                  ),
+                ]),
+              ]),
+            ),
+          ),
+        ),
+      ),
+    ]);
+  }
+}
+
+class _Leke extends StatelessWidget {
+  final Color renk;
+  final double boy;
+  const _Leke(this.renk, this.boy);
+  @override
+  Widget build(BuildContext context) => Container(width: boy, height: boy, decoration: BoxDecoration(color: renk, shape: BoxShape.circle));
 }
 
 /// Sitedeki dört palet + isteğe bağlı özel vurgu rengi. Seçim bu cihazda saklanır; sitedeki seçimle otomatik eşlenmez.

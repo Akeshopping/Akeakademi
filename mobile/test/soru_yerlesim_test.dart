@@ -55,15 +55,21 @@ void main() {
           expect(b.bottom, lessThanOrEqualTo(h), reason: 'Cevapla ekran dışında (alt ${b.bottom} > $h)');
           expect(b.top, greaterThanOrEqualTo(0));
           expect(b.height, greaterThanOrEqualTo(48), reason: 'dokunma yüksekliği ${b.height}');
-          // 2) tablette düğme, soru/şık sütunuyla (≤720 dp, ortalı) aynı sütunda: tam genişliğe yayılmaz
-          if (w > kOkumaSutunu) {
+          // 2) geniş pencerede (≥ 900 dp ve her panel okunur genişlikte) iki panel: düğme SAĞ panelin (şıkların) hizasında;
+          //    aksi halde tek sütun: düğme soru/şık sütunuyla (≤720 dp, ortalı) aynı sütunda, tam genişliğe yayılmaz.
+          final ikiPanel = find.byKey(const ValueKey('soru-iki-panel')).evaluate().isNotEmpty;
+          if (ikiPanel) {
+            final sag = _r(t, find.byKey(const ValueKey('soru-sag-panel')));
+            expect(b.left, greaterThanOrEqualTo(sag.left - 0.5), reason: 'Cevapla sağ panelin solundan taşıyor (${b.left} < ${sag.left})');
+            expect(b.right, lessThanOrEqualTo(sag.right + 0.5), reason: 'Cevapla sağ panelin sağından taşıyor (${b.right} > ${sag.right})');
+          } else if (w > kOkumaSutunu) {
             final sol = (w - kOkumaSutunu) / 2;
             expect(b.left, greaterThanOrEqualTo(sol - 0.5), reason: 'Cevapla okuma sütununun soluna taşıyor (${b.left} < $sol)');
             expect(b.right, lessThanOrEqualTo(w - sol + 0.5), reason: 'Cevapla okuma sütununun sağına taşıyor (${b.right} > ${w - sol})');
           }
           // 3) şıklarla ilişki: sonuna kaydırınca SON şık Cevapla'nın üstünde kalır (örtülmez)
           final sonSik = uzun ? find.textContaining('Beşinci').last : find.text('e');
-          await t.scrollUntilVisible(sonSik, 300, scrollable: find.byType(Scrollable).first);
+          await t.scrollUntilVisible(sonSik, 300, scrollable: find.ancestor(of: sonSik, matching: find.byType(Scrollable)).first);
           await t.pumpAndSettle();
           final son = _r(t, sonSik);
           expect(son.bottom, lessThanOrEqualTo(b.top + 0.5), reason: 'son şık Cevapla tarafından örtülüyor (şık alt ${son.bottom}, düğme üst ${b.top})');

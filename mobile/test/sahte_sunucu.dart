@@ -89,6 +89,7 @@ class SahteSunucu {
   final Set<String> odakTurlari = {};
   int odakFm = 0;
   bool odakHata = false;
+  bool veriHata = false; // true: /api/hesap/veri GET 500 döner (Ana sayfa gerçek 'veri yok' durumu)
   String? sonModu;
   final Map<String, List<(String soru, int secim)>> sinavCevaplari = {};
   // ---- devam (GET /acik · POST /devam): sözleşme docs/soru-bankasi-api.md ----
@@ -204,6 +205,7 @@ class SahteSunucu {
     }
     if (yol == '/api/hesap/cikis') return _y(200, {'ok': true});
     if (yol == '/api/hesap/veri' && r.method == 'GET') {
+      if (veriHata) return _y(500, {'error': 'sunucu_hatasi'});
       if (veriAlanlari != null) return _y(200, {'alanlar': veriAlanlari, 'u': {for (final k in veriAlanlari!.keys) k: _sur(k)}, 'hesap': hesapId});
       final t = ilerlemeler[hesapId];
       return _y(200, {'alanlar': {if (t != null) 'stats': {'topic': t}, ...belgeler}, 'u': {...surumler}, 'hesap': hesapId});

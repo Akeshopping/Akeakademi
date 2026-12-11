@@ -575,7 +575,8 @@ void main() {
       expect(find.text('10 soru, bugün 4/10'), findsOneWidget);
       expect(find.text('Türkçe: Paragraf'), findsOneWidget);
       expect(find.text('Mini deneme'), findsOneWidget, reason: 'hiç deneme yok → haftalık mini deneme önerilir');
-      expect(find.text('SIRADAKİ'), findsOneWidget);
+      expect(find.text('SIRADAKİ'), findsOneWidget, reason: 'tek odak kartı; program listesi sıradakini tekrar etmez');
+      expect(find.byKey(const ValueKey('rota-odagi')), findsOneWidget);
       expect(find.text('Hareket konu tekrarı'), findsOneWidget);
       expect(find.text('Başka günün görevi'), findsNothing, reason: 'yalnız bugünün görevleri');
       expect(find.text('Tekrar çözmeye değer'), findsOneWidget, reason: 'mevcut tekrar kartı korunur');
@@ -749,6 +750,7 @@ void main() {
       m.menuyeGit(MenuSayfasi.gelisim);
       await t.pumpAndSettle();
       expect(find.text('Henüz ilerleme yok'), findsNothing);
+      await t.dragUntilVisible(find.byKey(const ValueKey('deneme-gecmisi')), find.byType(Scrollable).first, const Offset(0, -300), maxIteration: 200);
       expect(find.byKey(const ValueKey('deneme-gecmisi')), findsOneWidget);
       expect(find.text('2 deneme'), findsOneWidget, reason: 'kind=exam olmayan kayıt sayılmaz');
       expect(find.byKey(const ValueKey('deneme-net-m:abc')), findsOneWidget);
@@ -786,7 +788,7 @@ void main() {
       final m = await ac(t, s, yukseklik: 2600);
       m.menuyeGit(MenuSayfasi.ayarlar);
       await t.pumpAndSettle();
-      await t.tap(find.byKey(const ValueKey('hesap-sil')));
+      await gorunurDokun(t, find.byKey(const ValueKey('hesap-sil')));
       await t.pumpAndSettle();
       expect(find.text('Hesabın silinsin mi?'), findsOneWidget);
       await t.tap(find.byKey(const ValueKey('sil-onay')), warnIfMissed: false);
@@ -809,7 +811,7 @@ void main() {
       final m = await ac(t, s, yukseklik: 2600);
       m.menuyeGit(MenuSayfasi.ayarlar);
       await t.pumpAndSettle();
-      await t.tap(find.byKey(const ValueKey('hesap-sil')));
+      await gorunurDokun(t, find.byKey(const ValueKey('hesap-sil')));
       await t.pumpAndSettle();
       await t.tap(find.text('Vazgeç'));
       await t.pumpAndSettle();

@@ -40,6 +40,8 @@ class UygulamaModeli extends ChangeNotifier {
   ThemeMode tema = ThemeMode.system;
   /// Renk paleti ve (varsa) özel vurgu rengi: yalnız BU cihazda saklanır; sitedeki seçimle otomatik eşlenmez.
   String palet = 'mercan';
+  /// Şeffaflık: 'opak' | 'dengeli' | 'berrak'. Palet ve tema tercihlerinden BAĞIMSIZ, yalnız bu cihazda saklanır.
+  String cam = 'dengeli';
   Color? ozelRenk;
 
   /// Her yeni uygulama çalıştırıldığında bir kez oynayan giriş animasyonu.
@@ -157,8 +159,11 @@ class UygulamaModeli extends ChangeNotifier {
       final pk = await ayar.oku('palet');
       palet = akePaletiBul(pk).kod;
       ozelRenk = akeRenkCoz(await ayar.oku('ozelrenk'));
+      final c = await ayar.oku('cam');
+      cam = (c == 'opak' || c == 'berrak') ? c! : 'dengeli';
       // Eski sürümlerin '1' (görüldü) kaydı artık açılışı engellemez.
-      acilisOynat = (await ayar.oku('acilis')) != 'kapali';
+      // Tam animasyon YALNIZ ilk açılışta; tekrar gelen kullanıcı beklemez (görüldü kaydı 'acilis_goruldu'). 'acilis'='kapali' her zaman kapatır.
+      acilisOynat = (await ayar.oku('acilis')) != 'kapali' && (await ayar.oku('acilis_goruldu')) == null;
     } catch (_) {
       // Ayar deposu okunamazsa bile o süreçte açılışın gösterilmesine izin ver.
     }
@@ -186,6 +191,14 @@ class UygulamaModeli extends ChangeNotifier {
     } catch (_) {}
   }
 
+  Future<void> camDegistir(String deger) async {
+    cam = (deger == 'opak' || deger == 'berrak') ? deger : 'dengeli';
+    notifyListeners();
+    try {
+      await ayar.yaz('cam', cam);
+    } catch (_) {}
+  }
+
   /// [renk] null ise özel renk kaldırılır (seçili palet geçerli kalır).
   Future<void> ozelRenkAyarla(Color? renk) async {
     ozelRenk = renk;
@@ -199,6 +212,7 @@ class UygulamaModeli extends ChangeNotifier {
   void acilisBitti() {
     if (!acilisOynat) return;
     acilisOynat = false;
+    unawaited(ayar.yaz('acilis_goruldu', '1').catchError((_) {})); // ilk açılış görüldü; sonraki açılışlarda oynamaz
     notifyListeners();
   }
 

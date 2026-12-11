@@ -44,7 +44,7 @@ const dene = (p, n, mod = "study") => p.evaluate(async ([n, mod]) => {
   await dene(s.p, 10); await s.p.evaluate(() => ACT.kotaOnayla()); await s.p.waitForTimeout(500);
   t("1e onayla: tek kota çağrısı (10 soru) ve test başladı", s.kota.length === 1 && s.kota[0].adet === 10 && (await s.p.evaluate(() => RUN && RUN.qs.length)) === 10, JSON.stringify(s.kota));
   /* bir soru çöz, kaydet ve çık, sayfayı yenile, devam et: ikinci hak düşmez */
-  await s.p.evaluate(() => { pickAnswer(RUN.qs[0].a); ACT.runSaveExit(); }); await s.p.reload({ waitUntil: "load" });
+  await s.p.evaluate(() => { pickAnswer(RUN.qs[0].a); ACT.answer(); ACT.runSaveExit(); }); await s.p.reload({ waitUntil: "load" });
   await s.p.waitForFunction(() => HESAP.hazir, null, { timeout: 8000 }); await s.p.evaluate(() => ACT.resume()); await s.p.waitForTimeout(400);
   t("1f 'Kaydet ve çık' sonrası devam: yeni hak düşmedi, ilerleme duruyor", s.kota.length === 1 && (await s.p.evaluate(() => RUN && RUN.ans.filter(a => a != null).length)) === 1, JSON.stringify(s.kota));
   await s.c.close(); }

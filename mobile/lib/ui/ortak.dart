@@ -1,9 +1,44 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderBox;
 import 'package:flutter/services.dart';
 
 import '../veri/api.dart';
+import 'ake_tasarim.dart';
 import 'marka.dart';
 import 'tema.dart';
+
+/// Yatay menteşe / kat izi varken ortalanmış durum içeriğini (ikon, başlık, düğme) menteşe bandının ALTINA yerleştirir.
+/// Menteşe yoksa çocuğu olduğu gibi bırakır. Bandın konumu pencere koordinatlarında bildirilir; kutunun kendi üstü ölçülerek hesaplanır.
+class MentesedenAsagi extends StatefulWidget {
+  final Widget child;
+  const MentesedenAsagi({super.key, required this.child});
+  @override
+  State<MentesedenAsagi> createState() => _MentesedenAsagiDurumu();
+}
+
+class _MentesedenAsagiDurumu extends State<MentesedenAsagi> {
+  final GlobalKey _kutu = GlobalKey();
+  double _ust = 0;
+
+  /// Çocuğun doğal konumu (kaydırma payı çıkarılarak) bandı kesiyorsa bandın altına iter; kesmiyorsa dokunmaz.
+  void _olc() {
+    if (!mounted) return;
+    final h = yatayKatlama(context);
+    final ro = _kutu.currentContext?.findRenderObject();
+    if (h == null || ro is! RenderBox || !ro.attached) return;
+    final dogalUst = ro.localToGlobal(Offset.zero).dy - _ust;
+    final kesiyor = dogalUst < h.alt && dogalUst + ro.size.height > h.ust;
+    final yeni = kesiyor ? h.alt - dogalUst + 16 : 0.0;
+    if ((yeni - _ust).abs() > 0.5) setState(() => _ust = yeni);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (yatayKatlama(context) == null) return widget.child;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _olc());
+    return Align(alignment: Alignment.topCenter, child: Padding(padding: EdgeInsets.only(top: _ust), child: KeyedSubtree(key: _kutu, child: widget.child)));
+  }
+}
 
 /// Yükleniyor / boş / hata durumları için ortak parçalar.
 class Yukleniyor extends StatelessWidget {
@@ -12,7 +47,7 @@ class Yukleniyor extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
-    return Center(
+    return MentesedenAsagi(child: Center(
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         const AmblemKutu(boyut: 44),
         const SizedBox(height: 18),
@@ -20,7 +55,7 @@ class Yukleniyor extends StatelessWidget {
         const SizedBox(height: 14),
         Text(metin, style: TextStyle(color: t.murekkep2)),
       ]),
-    );
+    ));
   }
 }
 
@@ -45,7 +80,7 @@ class DurumKutusu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
-    return Center(
+    return MentesedenAsagi(child: Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(28),
         child: ConstrainedBox(
@@ -72,7 +107,7 @@ class DurumKutusu extends StatelessWidget {
           ]),
         ),
       ),
-    );
+    ));
   }
 }
 
@@ -156,11 +191,16 @@ class AkeSayfa extends StatelessWidget {
   final Widget? sag;
   final bool geriGoster;
   final PreferredSizeWidget? altCubuk;
-  const AkeSayfa({super.key, required this.baslik, required this.govde, this.alt, this.sag, this.geriGoster = true, this.altCubuk});
+  /// true: gövde 720 dp okuma sütununa sıkıştırılmaz (geniş pencerede sayfa kendi sütunlarını kurar).
+  final bool sinirsiz;
+  /// true: Şeffaflık Berrak ise [alt] çubuğu içeriğin üstüne biner (içerik çubuğun arkasında kayar); gövde [AltinaTasan] ile uzamalıdır.
+  final bool altKatman;
+  const AkeSayfa({super.key, required this.baslik, required this.govde, this.alt, this.sag, this.geriGoster = true, this.altCubuk, this.sinirsiz = false, this.altKatman = false});
 
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
+    final kat = alt != null && altKatman && camYuzeyiHesapla(context, CamAlani.of(context)).cam;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light.copyWith(statusBarColor: t.ustCubuk, systemNavigationBarColor: alt != null ? t.kart : t.kagit, systemNavigationBarIconBrightness: t.koyu ? Brightness.light : Brightness.dark),
       child: Scaffold(
@@ -191,14 +231,17 @@ class AkeSayfa extends StatelessWidget {
           if (altCubuk != null) altCubuk!,
           // Okuma satırı: geniş ekranda (tablet) gövde 720 dp'de sınırlanıp ortalanır; telefonda (≤720) değişmez.
           Expanded(
-            child: LayoutBuilder(
-              builder: (context, k) => Align(
-                alignment: Alignment.topCenter,
-                child: SizedBox(width: k.maxWidth < _okumaGenisligi ? k.maxWidth : _okumaGenisligi, height: k.maxHeight, child: govde),
-              ),
-            ),
+            child: () {
+              final icerik = LayoutBuilder(
+                builder: (context, k) => Align(
+                  alignment: Alignment.topCenter,
+                  child: SizedBox(width: (sinirsiz || k.maxWidth < _okumaGenisligi) ? k.maxWidth : _okumaGenisligi, height: k.maxHeight, child: kat ? AltSayfa(child: govde) : govde),
+                ),
+              );
+              return kat ? AltKatmanKabi(icerik: icerik, cubuk: alt!) : icerik;
+            }(),
           ),
-          if (alt != null) alt!,
+          if (alt != null && !kat) alt!,
         ]),
       ),
     );
@@ -231,15 +274,61 @@ class SayfaListesi extends StatelessWidget {
   final List<Widget> sag;
   final EdgeInsets padding;
   final ScrollPhysics? physics;
-  const SayfaListesi({super.key, this.ust = const [], required this.sol, this.sag = const [], this.padding = const EdgeInsets.fromLTRB(16, 14, 16, 24), this.physics});
+  /// > 0 ise: YATAY menteşe/kat izi (masa üstü konumu) varken ust+sol+sag sırasının ilk [yatayUstAdet] öğesi menteşenin ÜSTÜNDEKİ
+  /// yarıda, kalanı ALTINDAKİ yarıda kendi kaydırmasıyla gösterilir; menteşe bandı hiçbir içerik taşımaz. Yarılardan biri çok darsa
+  /// (üst <200 dp, alt <240 dp) ya da menteşe yoksa eski düzen kullanılır.
+  final int yatayUstAdet;
+  const SayfaListesi({super.key, this.ust = const [], required this.sol, this.sag = const [], this.padding = const EdgeInsets.fromLTRB(16, 14, 16, 24), this.physics, this.yatayUstAdet = 0});
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, k) {
+    final padding = AltKatman.ekle(context, this.padding); // Berrak alt çubuğunun arkasında kayarken son öğe çubuğun altında kalmaz
+    final yatay = yatayUstAdet > 0 ? yatayKatlama(context) : null;
+    if (yatay != null) {
+      return _YatayBolunmus(
+        key: const ValueKey('sayfa-yatay-mentese'),
+        mentese: yatay,
+        ustAdet: yatayUstAdet,
+        cocuklar: [...ust, ...sol, ...sag],
+        padding: padding,
+        physics: physics,
+        yedek: (c) => _govde(c, padding),
+      );
+    }
+    return _govde(context, padding);
+  }
+
+  Widget _govde(BuildContext context, EdgeInsets padding) {
+    return AltinaTasan(child: LayoutBuilder(builder: (context, k) {
+      final mq = MediaQuery.of(context);
+      // Kat izi / menteşe: içerik penceresinin sağa yaslı olduğu varsayılır (solda gezinme olabilir); sütunlar izin iki yanına oturur,
+      // hiçbir içerik izin altında kalmaz. Cihaz adına değil, platformun bildirdiği görüntü özelliğine bakılır.
+      final kat = dikeyKatlama(context);
+      if (kat != null && sag.isNotEmpty) {
+        final icSol = mq.size.width - k.maxWidth;
+        final solGen = kat.sol - icSol - padding.left - 12;
+        final sagGen = k.maxWidth - (kat.sag - icSol) - padding.right - 12;
+        final en = enAzSutunGenisligi(context) * 0.9;
+        if (solGen >= en && sagGen >= en) {
+          return SingleChildScrollView(
+            key: const ValueKey('sayfa-kat-iki-sutun'),
+            physics: physics,
+            padding: EdgeInsets.fromLTRB(padding.left, padding.top, padding.right, padding.bottom),
+            // Tam genişlikli [ust] kartları sol sütuna alınır: hiçbir kart kat izinin üzerinden geçmez.
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              SizedBox(width: solGen, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [...ust, ...sol])),
+              SizedBox(width: kat.sag - kat.sol + 24),
+              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: sag)),
+            ]),
+          );
+        }
+      }
       final iki = sag.isNotEmpty && ikiSutunMu(context, k.maxWidth);
       final govde = iki ? kGenisIcerik : kOkumaSutunu;
       final yan = k.maxWidth > govde + 2 * padding.left ? (k.maxWidth - govde) / 2 : padding.left;
-      final p = EdgeInsets.fromLTRB(yan, padding.top, yan, padding.bottom);
+      // Çentik / kamera kesiği: sağ güvenli alan içeriği kesmesin (solda gezinme zaten kendi güvenli alanını alır).
+      final sagYan = yan < mq.padding.right + 8 ? mq.padding.right + 8 : yan;
+      final p = EdgeInsets.fromLTRB(yan, padding.top, sagYan, padding.bottom);
       if (!iki) {
         return ListView(key: const ValueKey('sayfa-tek-sutun'), physics: physics, padding: p, children: [...ust, ...sol, ...sag]);
       }
@@ -256,6 +345,46 @@ class SayfaListesi extends StatelessWidget {
           ]),
         ]),
       );
+    }));
+  }
+}
+
+/// Yatay menteşe: içerik menteşenin üstünde ve altında iki ayrı kaydırmalı yarıya bölünür (bkz. [SayfaListesi.yatayUstAdet]).
+class _YatayBolunmus extends StatefulWidget {
+  final ({double ust, double alt}) mentese;
+  final int ustAdet;
+  final List<Widget> cocuklar;
+  final EdgeInsets padding;
+  final ScrollPhysics? physics;
+  final Widget Function(BuildContext) yedek;
+  const _YatayBolunmus({super.key, required this.mentese, required this.ustAdet, required this.cocuklar, required this.padding, required this.physics, required this.yedek});
+  @override
+  State<_YatayBolunmus> createState() => _YatayBolunmusState();
+}
+
+class _YatayBolunmusState extends State<_YatayBolunmus> {
+  double _ust0 = -1; // bu alanın pencere içindeki üst konumu (başlık/çubuk yüksekliği)
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, k) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        final kutu = context.findRenderObject();
+        if (kutu is! RenderBox || !kutu.hasSize) return;
+        final y = kutu.localToGlobal(Offset.zero).dy;
+        if ((y - _ust0).abs() > 0.5) setState(() => _ust0 = y);
+      });
+      final ust0 = _ust0 < 0 ? 0.0 : _ust0;
+      final ustYuk = widget.mentese.ust - 8 - ust0;
+      final altBas = widget.mentese.alt + 8 - ust0;
+      if (ustYuk < 200 || k.maxHeight - altBas < 240) return widget.yedek(context);
+      final n = widget.ustAdet.clamp(0, widget.cocuklar.length).toInt();
+      final yan = k.maxWidth > kOkumaSutunu + 2 * widget.padding.left ? (k.maxWidth - kOkumaSutunu) / 2 : widget.padding.left;
+      final p = EdgeInsets.fromLTRB(yan, widget.padding.top, yan, 12);
+      return Stack(children: [
+        Positioned(left: 0, right: 0, top: 0, height: ustYuk, child: ListView(key: const ValueKey('sayfa-yatay-ust'), physics: widget.physics, padding: p, children: widget.cocuklar.take(n).toList())),
+        Positioned(left: 0, right: 0, top: altBas, bottom: 0, child: ListView(key: const ValueKey('sayfa-yatay-alt'), physics: widget.physics, padding: EdgeInsets.fromLTRB(yan, 12, yan, widget.padding.bottom), children: widget.cocuklar.skip(n).toList())),
+      ]);
     });
   }
 }

@@ -17,7 +17,7 @@ function huzmeDokusu(THREE) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
-baslat({ kavram: "final", sure: 5, fov: 38, yolculuk: true, kur({ THREE, scene, camera, renderer, mobil, durum }) {
+baslat({ kavram: "final", sure: 5, sureSinema: 3.2, fov: 38, yolculuk: true, kur({ THREE, scene, camera, renderer, mobil, durum }) {
   scene.background = GECE.clone(); scene.fog = new THREE.Fog(GECE.clone(), 5, 36);
   const KG = 1.7, KY = 3.3, GY = 1.65, SON_Z = -34; /* kapı genişliği ve yüksekliği, göz hizası, son sayfanın konumu */
   scene.add(new THREE.HemisphereLight(0x3a3340, 0x0e0b10, .22));
@@ -113,10 +113,10 @@ baslat({ kavram: "final", sure: 5, fov: 38, yolculuk: true, kur({ THREE, scene, 
       /* kapı: önce ışık sızar, sonra kanatlar açılır */
       const ac = yumusak(.04, .26, J), sizinti = yumusak(0, .05, J), salon = 1 - yumusak(.24, .42, J), guc = Math.max(sizinti * .25, ac);
       KANAT.forEach(k => { k.men.rotation.y = k.yon * (.02 + ac * 1.35); });
-      kapiIsik.intensity = 30 * guc * (1 - yumusak(.5, .8, J) * .6); parilti.material.opacity = .55 * guc * (1 - yumusak(.1, .2, J));
-      HUZME.forEach((h, i) => { h.material.opacity = .16 * ac * (1 - yumusak(.14, .3, J)) * (1 + Math.sin(t * .7 + i) * .15); });
-      havuz.material.opacity = .45 * ac * salon;
-      toz.material.opacity = .8 * ac * (1 - yumusak(.86, .97, J));
+      kapiIsik.intensity = 18 * guc * (1 - yumusak(.5, .8, J) * .6); parilti.material.opacity = .2 * guc * (1 - yumusak(.1, .2, J));
+      HUZME.forEach((h, i) => { h.material.opacity = .07 * ac * (1 - yumusak(.14, .3, J)) * (1 + Math.sin(t * .7 + i) * .15); });
+      havuz.material.opacity = .2 * ac * salon;
+      toz.material.opacity = .5 * ac * (1 - yumusak(.86, .97, J));
       const p = tg.attributes.position; for (let i = 0; i < N; i++) { let y = p.getY(i) + hiz[i] * dt; if (y > 3.6) y = 0; p.setY(i, y); p.setX(i, p.getX(i) + Math.sin(t * .4 + i) * .0007); } p.needsUpdate = true;
 
       /* kamera: tek eğri, zamanla yumuşak hızlanıp yumuşak durur */

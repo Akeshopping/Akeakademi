@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../durum/uygulama.dart';
 import 'acilis.dart';
+import 'ake_tasarim.dart';
 import 'giris.dart';
 import 'ortak.dart';
 import 'kabuk.dart';
@@ -48,10 +49,10 @@ class _AkeUygulamasiState extends State<AkeUygulamasi> {
         darkTheme: akeTema(koyu: true, palet: model.palet, ozel: model.ozelRenk),
         themeMode: model.tema,
         // Her yeni çalıştırmada bir kez oynayan giriş animasyonu uygulamanın ÜSTÜNDE durur; altta uygulama aynı anda yüklenir.
-        builder: (context, child) => Stack(children: [
+        builder: (context, child) => CamAlani(cam: model.cam, child: Stack(children: [
           Positioned.fill(child: child ?? const SizedBox.shrink()),
           if (model.acilisOynat) Positioned.fill(child: AcilisKatmani(bitti: model.acilisBitti)),
-        ]),
+        ])),
         home: Builder(builder: (context) {
           switch (model.faz) {
             case Faz.yukleniyor:

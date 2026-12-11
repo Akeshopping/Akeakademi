@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="YKS 2027'ye hazırlanan öğrenciler için soru bankası, canlı TYT-AYT denemeleri, arkadaş ligi, kişisel AI öğretmen, yanlış defteri ve çalışma planı.">
-<script>try{var t=localStorage.getItem("ake.tema"),f=localStorage.getItem("ake.yazi"),d=document.documentElement;if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(f==="l"||f==="xl")d.setAttribute("data-fs",f);var p=localStorage.getItem("ake.pal");if(p==="zumrut"||p==="lavanta"||p==="bakir")d.setAttribute("data-pal",p);var sy=localStorage.getItem("ake.saydam"),sv=localStorage.getItem("ake.saydamSv");d.setAttribute("data-saydam",sy==="off"?"off":(sv==="belirgin"?"belirgin":"dengeli"));var oc=JSON.parse(localStorage.getItem("ake.ozelcss")||"null");if(oc&&oc[t==="dark"?"d":"l"])d.style.cssText+=oc[t==="dark"?"d":"l"];}catch(e){}</script>
+<script>try{var t=localStorage.getItem("ake.tema"),f=localStorage.getItem("ake.yazi"),d=document.documentElement;if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(f==="l"||f==="xl")d.setAttribute("data-fs",f);var p=localStorage.getItem("ake.pal");if(p==="zumrut"||p==="lavanta"||p==="bakir")d.setAttribute("data-pal",p);var sy=localStorage.getItem("ake.saydam"),sv=localStorage.getItem("ake.saydamSv");d.setAttribute("data-saydam",sy==="off"?"off":(sv==="belirgin"?"belirgin":"dengeli"));d.setAttribute("data-cam",sy==="off"?"opak":(sv==="belirgin"?"berrak":"dengeli"));var oc=JSON.parse(localStorage.getItem("ake.ozelcss")||"null");if(oc&&oc[t==="dark"?"d":"l"])d.style.cssText+=oc[t==="dark"?"d":"l"];}catch(e){}</script>
 <meta name="theme-color" content="#28232C">
 <link rel="manifest" href="/manifest.webmanifest?v=ritim1">
 <link rel="icon" href="/favicon.ico?v=ritim1" sizes="any">
@@ -693,7 +693,9 @@ select.in{appearance:none;-webkit-appearance:none;padding-right:36px;cursor:poin
 .empty{border-radius:16px}
 .giris-sayfa{display:grid;gap:20px;max-width:880px;margin:8px auto 0;grid-template-columns:1fr}
 @media (min-width:820px){.giris-sayfa{grid-template-columns:minmax(0,440px) 1fr;align-items:center;gap:40px;margin-top:40px}}
-.giris-kart h1{font-size:24px;margin:0}.giris-logo .logo-tile{width:52px;height:52px}
+.giris-kart{overflow:hidden}.giris-kart h1{font-size:24px;margin:0}
+.giris-marka{display:flex;align-items:center;gap:14px;margin:-18px -18px 6px;padding:16px 18px;color:#F8F5F0;background:radial-gradient(120% 160% at 70% 0,#4A3A44 0,#28232C 75%)}
+.giris-marka>div:last-child{display:flex;flex-direction:column;gap:2px}.giris-marka small{font-size:12px;font-weight:700;letter-spacing:.2em;color:#F9A99D}.giris-marka b{font-size:22px;line-height:1.1;letter-spacing:-.2px}.giris-logo .logo-tile{width:52px;height:52px}
 .giris-fayda{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
 .giris-fayda li{display:flex;flex-direction:column;gap:2px;padding-left:16px;border-left:3px solid var(--form)}
 .giris-fayda b{font-size:15px}.giris-fayda span{font-size:13.5px;color:var(--ink2);line-height:1.5}
@@ -729,6 +731,11 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.012em}
 :root[data-theme="dark"] .btn.acc{background:var(--grad);border-color:transparent;color:var(--ink-fixed)}
 .btn[disabled]{opacity:.42;transform:none;box-shadow:none}
 .seg button{min-height:44px}
+/* Açılış seçimi: önceden stilsizdi (tarayıcı varsayılanı, 31 px). Rahat dokunma hedefi (≥56 px), seçili durum yalnız renkle değil çerçeve kalınlığıyla da belli. */
+.ake-acilis-kart{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;margin:0 0 8px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;cursor:pointer}
+.ake-acilis-kart strong{display:block;font-weight:700;line-height:1.25}.ake-acilis-kart small{display:block;margin-top:2px;color:var(--ink2);font-size:12.5px;line-height:1.3}
+.ake-acilis-kart .ake-acilis-ikon{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:var(--paper);font-size:18px}
+.ake-acilis-kart.on{border-color:var(--c1);box-shadow:inset 0 0 0 2px var(--c1)}
 .seg button.on{background:var(--ink-lift);border-color:var(--ink-lift);color:var(--white)}
 :root[data-theme="dark"] .seg button.on{background:var(--porcelain-fixed);border-color:var(--porcelain-fixed);color:var(--ink-lift)}
 @media (pointer:coarse){.btn.sm{min-height:44px}}
@@ -868,6 +875,20 @@ html.fx-on .rvl{opacity:0;transform:translate3d(0,22px,0) scale(.985)}
 html.fx-on .rvl.rvi{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
 html.fx-on .rvl.nt{transition:none!important;transition-delay:0s!important}
 
+
+/* AKE Rotası odağı: düz yüzey, parıltı/çapraz çizgi/sürekli hareket yok. Nokta+iz yalnız gerçek ilerlemeyi (adım sırası) anlatır. */
+.rota-odak{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 20px;margin:0 0 14px;border-radius:18px;background:var(--surface-solid,var(--card,#fff));border:1px solid var(--line);color:var(--ink)}
+.rota-odak h1{font-size:clamp(20px,2.4vw,26px);line-height:1.25;margin:2px 0 4px;overflow-wrap:anywhere}
+.rota-odak .muted,.rota-odak .small{color:var(--ink2)}
+.rota-odak .rota-gun{margin-top:8px}
+.rota-iz{width:14px;align-self:stretch;position:relative;min-height:56px}
+.rota-iz::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--line);border-radius:2px}
+.rota-iz i{position:absolute;left:1px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--coral-deco);box-shadow:0 0 0 3px var(--card,#fff)}
+.rota-odak[data-durum="tamam"] .rota-iz i{top:auto;bottom:8px;background:var(--ok,#2f7d5b)}
+.rota-odak[data-durum="bos"] .rota-iz i{background:transparent;border:2px solid var(--ink2)}
+.rota-e{display:flex;flex-direction:column;gap:6px;align-items:stretch}.rota-e .btn{min-height:48px;padding-inline:22px}.rota-e .btn.ghost{min-height:44px}
+.rota-e .rota-not{margin:2px 0 0;text-align:center}
+@media (max-width:640px){.rota-odak{grid-template-columns:auto minmax(0,1fr);}.rota-e{grid-column:1/-1}.rota-e .btn{width:100%;justify-content:center}}
 /* Merhaba kartı */
 .vitrin::before,.vitrin::after{content:"";position:absolute;inset:-25%;z-index:-1;pointer-events:none}
 .vitrin::before{background:radial-gradient(42% 52% at 28% 42%,rgba(40,35,44,.20),transparent 70%),radial-gradient(34% 46% at 78% 58%,rgba(var(--coral-light-rgb),.22),transparent 70%)}
@@ -943,7 +964,8 @@ html.fx-on .vitrin::before{animation:vAur 11s ease-in-out infinite alternate}
 @keyframes aurGlow{0%{opacity:.55;transform:translateX(0)}100%{opacity:1;transform:translateX(-9vw)}}
 @media (prefers-reduced-motion:reduce){}
 /* derinlikli, katmanlı belirme */
-html.fx-on #main .view{perspective:1100px;perspective-origin:50% 0}
+html.fx-on #main .view{perspective:1100px;perspective-origin:50% 0;overflow-x:clip}
+/* 320 px'te aralıklı 2-3 px yatay taşmanın kaynağı: belirme animasyonunun 3B dönüşü (rotateX + translateZ) çok uzun kartın alt kenarını perspektifle büyütür; kare kare örnekleme ile bulundu. Dönüşüm görsel kalır, kaydırma genişliği artmaz. */
 html.fx-on .rvl{opacity:0;transform:translate3d(0,34px,-70px) rotateX(5deg) scale(.97);transform-origin:50% 0}
 html.fx-on .rvl.rvi{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*80ms)}
 .arc-run{stroke-width:3.4}
@@ -1341,6 +1363,7 @@ body{background:var(--paper)}
 .durum.kilit{background:var(--sunk);border-style:dashed;border-color:var(--line-strong)}
 .skel{display:block;border-radius:8px;background:linear-gradient(90deg,var(--line2) 0%,var(--line) 50%,var(--line2) 100%);background-size:200% 100%;animation:ritimSkel 1.4s linear infinite}
 @keyframes ritimSkel{from{background-position:200% 0}to{background-position:-200% 0}}
+.toast .toast-geri{margin-left:12px;min-height:44px;min-width:44px;padding:0 12px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
 .toast{background:var(--ink-fixed);color:var(--on-dark);border:1px solid rgba(248,245,240,.12)}
 
 /* ---- 13. hareket azaltma: dekoratif hareket tamamen kapalı ---- */
@@ -1417,6 +1440,34 @@ html .vitrin,html .sc3-hero{background:linear-gradient(135deg,var(--ink-fixed) 0
 .pomo>.small.muted{max-width:34ch;margin-inline:auto;text-align:center}
 .durum.bos{display:flex;flex-direction:column;gap:4px;padding:18px;border:1px dashed var(--line);border-radius:var(--r);background:var(--sunk);color:var(--ink2);font-size:14px}
 .durum.bos b{color:var(--ink);font-size:15px}
+
+/* ---- Plan: gün şeridi, sıradaki görev, tamamlananlar ---- */
+.plan-gunler{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+@media (max-width:480px){.plan-glass .vhead p{display:none}}
+.gel-oneri{border-left:4px solid var(--form);display:flex;flex-direction:column;gap:8px}.gel-oneri h2{margin:0}.gel-oneri p{margin:0}.gel-metin{margin:8px 0 0;line-height:1.5;color:var(--muted)}.gel-donem p{margin:6px 0 0;line-height:1.5}.gel-donem h2{margin:0}
+.plan-gunler-alt{display:none}
+@media (max-width:359px){.plan-gunler{grid-template-columns:repeat(4,minmax(0,1fr))}.plan-gunler-ust{display:none}.plan-gunler-alt{display:grid;margin:10px 0}}
+.plan-gunler .pg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;padding:6px 0;min-width:0;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+.plan-gunler .pg-ad{font-weight:650;font-size:13px;white-space:nowrap}
+.plan-gunler .pg-n{font-size:12px;color:var(--ink2);white-space:nowrap}
+.plan-gunler .pg.bugun{border-color:var(--form)}
+.plan-gunler .pg.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.plan-gunler .pg.on .pg-n{color:inherit;opacity:.9}
+.plan-gunler .pg:focus-visible{outline:3px solid var(--form);outline-offset:2px}
+.plan-bugun .card-h{flex-wrap:wrap;gap:8px}
+.plan-bugun .pg-gorev{position:relative;min-height:48px;align-items:center;padding:10px 4px}
+.plan-bugun .pg-gorev input[type=checkbox]{width:24px;height:24px;margin:0}
+.plan-bugun .pg-gorev.siradaki{flex-wrap:wrap;border:1px solid var(--form);border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--form) 8%,var(--card));margin-bottom:6px}
+.plan-bugun .pg-sira{flex:0 0 100%;margin:0;font-size:12px;color:var(--ink2)}
+.plan-bugun .pg-dk{color:var(--ink2)}
+.plan-bugun .pg-gorev.done .tt{color:var(--ink2)}
+.plan-bugun .pg-bitti{display:grid;gap:4px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line2)}
+.plan-bugun .durum.ok{margin-bottom:10px}
+.plan-bugun .durum .btn{margin-top:8px}
+.week .task{align-items:center}
+.week .task .tl{display:flex;align-items:flex-start;gap:9px;flex:1;min-width:0;min-height:36px;cursor:pointer}
+.week .task.done .tt{color:var(--ink2)}
+@media (pointer:coarse){.week .task button.x{min-width:44px;min-height:44px;font-size:20px}.week .task .tl{min-height:44px;align-items:center}.week .task input[type=checkbox]{width:22px;height:22px}}
 
 /* ---- 19. gelişim: ilk kullanım durumu ---- */
 .ilk{display:flex;flex-direction:column;gap:14px;padding:24px;background:linear-gradient(180deg,var(--card),var(--sunk))}
@@ -1625,6 +1676,55 @@ html[data-saydam="belirgin"]{--cam-a:50%;--cam-blur:18px}
 html:root .btn:not(.pri):not(.acc):not(.ghost):not(:disabled):not(._1):not(._2):not(._3):not(._4){background:var(--card);background-image:none}
 html:root .btn:not(.pri):not(.acc):not(.ghost):not(:disabled):not(._1):not(._2):not(._3):not(._4):hover{background:var(--sunk)}
 
+/* ===== AKE Rotası tasarım sistemi (web ↔ Flutter ortak roller; adlar docs/tasarim-sistemi.md ve mobile/lib/ui/ake_tasarim.dart ile aynı) ===== */
+:root{
+  --ake-yazi-xs:12px;--ake-yazi-sm:13.5px;--ake-yazi-md:16px;--ake-yazi-lg:19px;--ake-yazi-xl:24px;--ake-yazi-2xl:30px;
+  --ake-bosluk-1:4px;--ake-bosluk-2:8px;--ake-bosluk-3:12px;--ake-bosluk-4:16px;--ake-bosluk-5:24px;--ake-bosluk-6:32px;
+  --ake-kose-sm:8px;--ake-kose-md:12px;--ake-kose-lg:18px;--ake-kose-hap:999px;
+  --ake-hedef:44px;--ake-hedef-ana:48px;--ake-kenar:1px;--ake-odak-kalinlik:3px;
+  --ake-dur-hizli:120ms;--ake-dur-orta:200ms;--ake-dur-yavas:320ms;--ake-ease:cubic-bezier(.2,.7,.2,1);
+  --ake-golge-1:0 1px 2px rgba(40,35,44,.10);--ake-golge-2:0 8px 22px -12px rgba(40,35,44,.35);--ake-golge-3:0 18px 40px -20px rgba(40,35,44,.45);
+  --ake-odak:#1F1A24;
+}
+:root[data-theme="dark"]{--ake-odak:#F8F5F0;--ake-golge-1:0 1px 2px rgba(0,0,0,.4);--ake-golge-2:0 8px 22px -12px rgba(0,0,0,.6);--ake-golge-3:0 18px 40px -20px rgba(0,0,0,.7)}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:var(--ake-odak-kalinlik) solid var(--ake-odak);outline-offset:2px}
+.btn.pri,.rota-e .btn{min-height:var(--ake-hedef-ana)}
+.gun-durum{margin:8px 0 4px}
+.cam-onizleme{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--ake-kose-lg);padding:14px;margin-top:10px;display:grid;gap:12px;background:var(--bg,#F8F5F0);border:1px solid var(--line)}
+.cam-leke{position:absolute;z-index:-1;border-radius:50%;filter:blur(2px)}
+.cam-leke.a{width:150px;height:150px;left:-30px;top:-20px;background:#E0705F}.cam-leke.b{width:140px;height:140px;right:-20px;top:20px;background:#3F8F73}.cam-leke.c{width:120px;height:120px;left:40%;bottom:-40px;background:#7C6BC4}
+.cam-nav{display:flex;gap:6px;justify-content:space-around;padding:10px;border-radius:var(--ake-kose-md);color:#F8F5F0;font-weight:600;font-size:var(--ake-yazi-sm);background:var(--top-bg);border:1px solid var(--glass-line)}
+.cam-kart{padding:14px;border-radius:var(--ake-kose-md);background:var(--card);color:var(--ink);border:1px solid var(--line);display:grid;gap:8px}
+.cam-btnlar{display:flex;gap:8px;flex-wrap:wrap}
+/* Şeffaflık modu — OPAK: düz, dolgun yüzeyler */
+html[data-cam="opak"]{--top-bg:#28232C}
+html[data-cam="opak"][data-theme="dark"]{--top-bg:#1E1A21}
+html[data-cam="opak"] :is(.top,.tabbar,.cam-nav){-webkit-backdrop-filter:none;backdrop-filter:none}
+/* Hareket azaltma / düşük güç (fx-lite): üst çubuk ve sekme çubuğu da bulanıklaştırmaz; --top-bg zaten %92-96 dolu olduğundan okunurluk değişmez. */
+html.fx-lite :is(.top,.tabbar,.cam-nav){-webkit-backdrop-filter:none;backdrop-filter:none}
+/* BERRAK: temiz cam. Yalnız gezinme çubukları ve ikincil düğmeler; okuma yüzeyleri ve ana eylem hiçbir modda saydamlaşmaz. */
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  @media all{
+    html[data-cam="berrak"]:not(.fx-lite){--top-bg:rgba(40,35,44,.72)}
+    html[data-cam="berrak"][data-theme="dark"]:not(.fx-lite){--top-bg:rgba(24,20,28,.70)}
+    html[data-cam="berrak"]:not(.fx-lite) :is(.top,.tabbar,.cam-nav){-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.06)}
+    @media (max-width:899px){html[data-cam="berrak"]:not(.fx-lite) .run .qnav{background:color-mix(in srgb,var(--paper) 84%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}}
+    html[data-cam="berrak"]:not(.fx-lite):root .btn:not(.pri):not(.acc):not(.ghost):not(:disabled):not(._1):not(._2):not(._3):not(._4){background:color-mix(in srgb,var(--card) 78%,transparent);border-color:color-mix(in srgb,var(--ink) 58%,transparent);color:var(--ink);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),var(--ake-golge-2)}
+    html[data-cam="berrak"][data-theme="dark"]:not(.fx-lite):root .btn:not(.pri):not(.acc):not(.ghost):not(:disabled):not(._1):not(._2):not(._3):not(._4){border-color:color-mix(in srgb,var(--ink) 52%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),var(--ake-golge-2)}
+  }
+}
+/* DENGELİ: mevcut görünüm (hafif cam çubuklar, düz düğmeler) */
+/* Sistem şeffaflığı azaltma / yüksek karşıtlık / zorunlu renk: her modda okunur opak yüzey */
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){
+  html[data-cam][data-theme]:not(.x):not(.y){--top-bg:#28232C}
+  html[data-cam][data-theme="dark"]:not(.x):not(.y){--top-bg:#1E1A21}
+  html[data-cam] :is(.top,.tabbar,.cam-nav,.btn,.run .qnav){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  html[data-cam] .run .qnav{background:var(--paper)!important}
+  html[data-cam] .btn:not(.pri):not(.acc):not(.ghost):not(:disabled){background:var(--card)!important;border-color:var(--line-strong,var(--line))!important}
+}
+
+/* Soru Çöz alt çubuğu: dar ekranda ve büyük yazıda tek satır (320 px + 2× yazıda 151 px → ~64 px); düğmeler ≥48 px kalır */
+@media (max-width:480px){.run .qnav{flex-wrap:nowrap;gap:8px;align-items:stretch;padding-top:6px}.run .qnav>.btn{flex:0 0 auto;min-height:48px;padding-inline:14px}.run .qnav>.row{flex:1 1 auto;min-width:0;justify-content:flex-end;flex-wrap:nowrap;gap:8px}.run .qnav .row .btn{min-height:48px;padding-inline:14px;flex:1 1 auto;min-width:0}.run .qnav .qn-uz{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 /* dar ekranda sıra: bugün → odak odası → ilerleme → görev ekle (masaüstünde iki sütun) */
 @media (max-width:899.98px){
   .plan-main{display:contents}
@@ -8418,7 +8518,8 @@ function modalHTML() {
 }
 function openModal(title, body, acts) { UI.modal = { title, body, acts: acts || [{ l: "Kapat", a: "modalClose" }] }; render(); }
 let toastT = null;
-function toast(t) { UI.toast = t; try { bildirimSesi(bsesTur(t)); } catch (e) { } render(); clearTimeout(toastT); toastT = setTimeout(() => { UI.toast = null; document.querySelectorAll(".toast,.run-toast").forEach(el => el.remove()); }, 3800); }
+function toastGeri(t, ms) { UI.toast = t; UI.toastGeri = 1; render(); clearTimeout(toastT); toastT = setTimeout(() => { UI.toast = null; UI.toastGeri = null; UI.undoTask = null; UI.undoReset = null; document.querySelectorAll(".toast,.run-toast").forEach(el => el.remove()); }, ms || 6000); }
+function toast(t) { UI.toastGeri = null; UI.toast = t; try { bildirimSesi(bsesTur(t)); } catch (e) { } render(); clearTimeout(toastT); toastT = setTimeout(() => { UI.toast = null; document.querySelectorAll(".toast,.run-toast").forEach(el => el.remove()); }, 3800); }
 const tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`;
 const subjOpts = (sel, all) => (all ? `<option value="">Tüm dersler</option>` : "") + Object.entries(SUBJ).map(([k, v]) => `<option value="${k}"${sel === k ? " selected" : ""}>${v.n}</option>`).join("");
 const defaultExam = () => ({ SAY: "SAY", EA: "EA", SOZ: "SOZ", DIL: "YDT" })[S.profile.alan] || "TYT";
@@ -8457,16 +8558,39 @@ function uyelikKart() {
   return `<section class="card uyelik glass-d glow" aria-label="Paketler ve Üyelik"><div class="uy-i"><span class="eyebrow">Paketler ve Üyelik</span><b class="uy-ad">${esc(ad)} paket</b><span class="small uy-s">${pk ? (bit ? `Bitiş: ${esc(bit)}` : "Aktif") : "AI öğretmen ve daha yüksek haklar için paketleri incele"}</span></div><a class="btn ${pk ? "" : "pri"}" href="#premium">${pk ? "Üyeliği yönet" : "Paketleri gör"}</a></section>
   `;
 }
+/* AKE Rotası: Ana sayfanın tek odağı. Yalnız gerçek veriden beslenir; veri yoksa kişiselleştirme uydurmaz. */
+function rotaOdak(p, prog, done, today, goal, dateStr) {
+  const gun = `${esc(dateStr)} · YKS 2027'ye <b>${daysLeft()}</b> gün`, ad = p.name ? esc(p.name) : "";
+  const kafa = (etiket, baslik, alt, eylem, durum) => `<section class="rota-odak" data-durum="${durum}" aria-label="Bugünkü adım"><div class="rota-iz" aria-hidden="true"><i></i></div><div class="rota-g"><span class="eyebrow">${etiket}</span><h1>${baslik}</h1><p class="muted">${alt}</p><p class="small muted rota-gun">${ad ? ad + " · " : ""}${gun}</p></div><div class="rota-e">${eylem}</div></section>`;
+  if (RUN && !UI.inRun) {
+    const n = RUN.ans.filter(a => a != null).length;
+    return kafa("Kaldığın yerden devam et", esc(RUN.title), `${n}/${RUN.qs.length} cevap verildi`, `<button class="btn pri" data-a="resume">Devam et</button><button class="btn ghost sm" data-a="discardAsk">Oturumu sil</button>`, "devam");
+  }
+  const gunluk = prog.filter(x => !x.haftalik), hMini = prog.find(x => x.haftalik && !x.done);
+  /* Günlük tamamlanma yalnız günlük maddelerle sayılır; haftalık mini deneme günü tamamlanmamış göstermez, ayrı bir madde olarak listede kalır. */
+  const sira = gunluk.find(x => !x.done);
+  const misafir = !CLAUDE_PANELI && HESAP.hazir && !HESAP.user && ucretsizMi();
+  if (sira) {
+    const at = sira.a === "topicStart" ? ` data-s="${sira.ds}" data-t="${esc(sira.dt)}"` : sira.a === "go" ? ` data-h="${sira.h}"` : sira.k ? ` data-k="${sira.k}"` : "";
+    const ilk = done === 0 && !(today.q > 0);
+    return kafa(ilk ? "Bugünün ilk adımı" : "Bugün sıradaki adım", esc(sira.t), `${esc(sira.s)} · ${done}/${prog.length} adım tamam`, `<button class="btn pri" data-a="${sira.a}"${at}>${misafir && (sira.a === "quick" || sira.a === "topicStart") ? "Giriş yap ve başla" : "Başla"}</button>${misafir && (sira.a === "quick" || sira.a === "topicStart") ? `<p class="small muted rota-not">Soru çözmek için ücretsiz giriş gerekir; hakların hesabına bağlı.</p>` : ""}`, ilk ? "ilk" : "sirada");
+  }
+  if (gunluk.length) return kafa("Bugünkü adımlar tamam", `${gunluk.length}/${gunluk.length} adım bitti`, (today.q ? `Bugün ${today.q} soru çözdün.` : "İstersen bir konu daha çalışabilirsin.") + (hMini ? " Haftalık mini deneme de hazır; istersen aşağıdan başlat." : ""), `<a class="btn pri" href="#studyo">Soru çöz</a>`, "tamam");
+  return kafa("Çalışmaya başla", "Bir konu seç, soru çöz", "Çalıştıkça burada sıradaki adımın görünür.", `<a class="btn pri" href="#studyo">Soru çöz</a>`, "bos");
+}
 function vHome() {
   const p = S.profile, goal = gunlukHedef(), today = S.daily[dayKey()] || { q: 0, c: 0 }, tot = totals(), last = S.exams[S.exams.length - 1];
-  const ng = netGelisimKart(), prog = gunlukProgram(), done = prog.filter(x => x.done).length, weak = weakTopics(3), tasks = S.plan.tasks.filter(t => t.day === todayIdx());
+  const ng = netGelisimKart(), prog = gunlukProgram(), gunluk = prog.filter(x => !x.haftalik), done = gunluk.filter(x => x.done).length, weak = weakTopics(3), tasks = S.plan.tasks.filter(t => t.day === todayIdx());
+  /* Odak kartı sıradaki adımı gösterir; aşağıdaki liste onu tekrarlamaz (yarım test odaktaysa liste sırayı kendisi işaretler). */
+  const odakSira = (RUN && !UI.inRun) ? null : gunluk.find(x => !x.done), kalan = prog.filter(x => x !== odakSira), i0 = -1;   /* odak kartı tek öncelikli eylemi taşır; liste ikinci bir birincil düğme çıkarmaz */
   const dateStr = new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
-  return `<div class="view">${resumeBanner()}
-  <div class="home-head vitrin">${arcSVG("hv")}<div><h1>${p.name ? `Merhaba ${esc(p.name)}` : "Merhaba"}</h1><p class="muted">${esc(dateStr)} · YKS 2027'ye <b>${daysLeft()}</b> gün</p></div><a class="btn pri" href="#studyo">Soru çöz</a></div>
+  return `<div class="view">
+  ${rotaOdak(p, prog, done, today, goal, dateStr)}
   ${p.ok ? "" : obKart(goal)}
-  <section class="card today"><div class="card-h"><h2>Bugünün programı</h2><span class="small muted">${done}/${prog.length} tamam</span></div>
+  <section class="card today"><div class="card-h"><h2>Bugünün programı</h2><span class="small muted">${done}/${gunluk.length} tamam</span></div>
     <div class="bar ${today.q >= goal ? "ok" : ""}"><i style="width:${Math.min(100, pct(today.q, goal))}%"></i></div>
-    <div class="tasks">${(i0 => prog.map((x, i) => gtaskHTML(x, i === i0)).join(""))(prog.findIndex(y => !y.done))}</div>
+    <p class="small muted gun-durum">${today.q ? `Bugün ${today.q}/${goal} soru çözüldü.` : `Bugün hedef ${goal} soru; henüz soru çözülmedi.`}${odakSira && kalan.length ? ` Sıradaki adım yukarıda; ${kalan.filter(x => !x.done && !x.haftalik).length} adım daha var.` : ""}</p>
+    ${kalan.length ? `<div class="tasks" aria-label="Diğer adımlar">${kalan.map((x, i) => gtaskHTML(x, i === i0)).join("")}</div>` : ""}
     ${tasks.length ? `<h3 style="margin-top:14px">Planındaki görevler</h3><div class="list">${tasks.map(taskRow).join("")}</div>` : ""}
     </section>
   ${uyelikKart()}
@@ -8758,27 +8882,54 @@ function vCards() {
 const deckName = d => d === "mine" ? "Benim kartlarım" : (DECKS.find(x => x.id === d) || { n: "" }).n;
 
 /* ---------- Çalışma planım ---------- */
-function planBugun(T, ti) {
-  const ts = T.filter(t => t.day === ti), dn = ts.filter(t => t.done).length;
-  return `<section class="card plan-bugun"><div class="card-h"><h2>Bugün · ${DAYS[ti]}</h2><span class="small muted">${dn}/${ts.length} tamam</span></div>
-    ${ts.length ? `<div class="bar ok"><i style="width:${pct(dn, ts.length)}%"></i></div><div class="list">${ts.map(taskRow).join("")}</div>` : `<div class="durum bos"><b>Bugün için görev yok</b><span>Aşağıdan bir görev ekle ya da haftalık planını oluştur.</span><button type="button" class="btn pri ilk-gorev" data-a="planIlkGorev">İlk görevini ekle</button></div>`}</section>`;
+const GUN_KISA = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
+/* Plan · gün şeridi: seçili gün (varsayılan bugün) aşağıdaki ana kartta görünür. Veri değişmez; yalnız görünüm. */
+function planGunSeridi(T, gi, ti, alt) {
+  return `<div class="plan-gunler ${alt ? "plan-gunler-alt" : "plan-gunler-ust"}" role="group" aria-label="Gün seç">${DAYS.map((d, i) => {
+    const ts = T.filter(t => t.day === i), dn = ts.filter(t => t.done).length;
+    const etiket = `${d}${i === ti ? ", bugün" : ""}, ${ts.length ? `${ts.length} görev, ${dn} tamam` : "görev yok"}`;
+    return `<button type="button" class="pg${i === gi ? " on" : ""}${i === ti ? " bugun" : ""}" data-a="planGun" data-v="${i}" aria-pressed="${i === gi}" aria-label="${etiket}"><span class="pg-ad" aria-hidden="true">${GUN_KISA[i]}</span><span class="pg-n" aria-hidden="true">${ts.length ? (dn === ts.length ? "✓" : `${dn}/${ts.length}`) : "–"}</span></button>`; }).join("")}</div>`;
+}
+function planGorev(t, sira) {
+  return `<label class="task pg-gorev${sira ? " siradaki" : ""}${t.done ? " done" : ""}">${sira ? `<span class="eyebrow pg-sira">Sıradaki</span>` : ""}<input type="checkbox" data-c="taskDone" data-id="${t.id}"${t.done ? " checked" : ""}><span class="tt">${esc(t.text)}${t.s && SUBJ[t.s] ? ` <span class="pill" data-g="${dg(t.s)}">${esc(SUBJ[t.s].n)}</span>` : ""}${t.min ? ` <span class="small pg-dk">${t.min} dk</span>` : ""}</span></label>`;
+}
+function planBugun(T, gi, ti) {
+  gi = gi == null ? ti : gi;
+  const ts = T.filter(t => t.day === gi), dn = ts.filter(t => t.done).length, bu = gi === ti, ad = bu ? `Bugün · ${DAYS[gi]}` : DAYS[gi];
+  const ek = `<button type="button" class="btn sm" data-a="planIlkGorev">Görev ekle</button>`, altSerit = planGunSeridi(T, gi, ti, true);
+  const baslik = `<div class="card-h"><h2>${ad}</h2><span class="row" style="gap:8px">${bu ? "" : `<button type="button" class="btn ghost sm" data-a="planGun" data-v="${ti}">Bugüne dön</button>`}${ts.length ? `<span class="small muted">${dn}/${ts.length} tamam</span>` : ""}${T.length ? ek : ""}</span></div>`;
+  const yuk = !T.length && ["loading", "slow", "retry"].includes(cloud.state);
+  if (yuk) {
+    const yav = cloud.state === "loading";
+    return `<section class="card plan-bugun" data-durum="yuk">${baslik}<div class="durum ${yav ? "" : "warn"}" role="${yav ? "status" : "alert"}"><i aria-hidden="true">${yav ? "…" : "!"}</i><div><b>${yav ? "Planın getiriliyor" : "Planın yüklenemedi"}</b><p>${yav ? "Hesabın yüklenirken görevlerin burada görünür." : "Hesabına ulaşılamadı; boş görünen plan gerçekten boş olmayabilir. Yeni görev eklemeden önce tekrar dene."}</p>${yav ? "" : `<button type="button" class="btn pri sm" data-a="planYenile">Tekrar dene</button>`}</div></div></section>`;
+  }
+  if (!T.length) return `<section class="card plan-bugun" data-durum="bos">${baslik}<div class="durum bos"><b>Henüz planın yok</b><span>İlk görevini yaz ya da haftalık planını oluştur; bugünün görevleri burada görünür.</span><button type="button" class="btn pri ilk-gorev" data-a="planIlkGorev">İlk görevini ekle</button></div>${altSerit}</section>`;
+  if (!ts.length) {
+    const sonraki = [1, 2, 3, 4, 5, 6, 7].map(k => (gi + k) % 7).find(d => T.some(t => t.day === d && !t.done));
+    return `<section class="card plan-bugun" data-durum="gun-bos">${baslik}<div class="durum bos"><b>${bu ? "Bugün" : DAYS[gi]} için görev yok</b><span>${sonraki != null ? `Sıradaki görevin ${DAYS[sonraki]} günü.` : "Bu günü boş bırakabilir ya da görev ekleyebilirsin."}</span><button type="button" class="btn pri ilk-gorev" data-a="planIlkGorev">Bu güne görev ekle</button></div>${altSerit}</section>`;
+  }
+  const yarim = ts.filter(t => !t.done), bitti = ts.filter(t => t.done), tamam = !yarim.length;
+  return `<section class="card plan-bugun" data-durum="${tamam ? "tamam" : "var"}">${baslik}<div class="bar ok" role="img" aria-label="${dn}/${ts.length} tamam"><i style="width:${pct(dn, ts.length)}%"></i></div>
+    ${tamam ? `<div class="durum ok" role="status"><i aria-hidden="true">✓</i><div><b>${bu ? "Bugünkü görevlerin tamam" : `${DAYS[gi]} görevleri tamam`}</b><p>Yeni bir görev ekleyebilir ya da dinlenebilirsin.</p></div></div>` : ""}${tamam ? altSerit : ""}
+    <div class="list">${yarim.slice(0, 1).map(t => planGorev(t, true)).join("")}</div>${altSerit}${yarim.length > 1 ? `<div class="list">${yarim.slice(1).map(t => planGorev(t, false)).join("")}</div>` : ""}
+    ${bitti.length ? `<div class="pg-bitti"><span class="small muted">Tamamlananlar · ${bitti.length}</span><div class="list">${bitti.map(t => planGorev(t, false)).join("")}</div></div>` : ""}</section>`;
 }
 function vPlan() {
-  const T = S.plan.tasks, done = T.filter(t => t.done).length, ti = todayIdx();
+  const T = S.plan.tasks, done = T.filter(t => t.done).length, ti = todayIdx(), gi = UI.planGun == null ? ti : UI.planGun;
   return `<div class="view plan-glass">
   <div class="vhead"><span class="eyebrow">Haftalık düzen</span><h1>Çalışma planım</h1><p>Her gün için görev yaz ya da ${IN_CLAUDE ? "Claude" : "Premium'daki AI"} zayıf konularına ve alanına göre bir hafta hazırlasın.</p></div>
-  <div class="plan-grid"><div class="plan-main">${planBugun(T, ti)}
+  <div class="plan-grid"><div class="plan-main">${planGunSeridi(T, gi, ti)}${planBugun(T, gi, ti)}
   <div class="card plan-ozet"><div class="row" style="justify-content:space-between"><div class="stack" style="gap:6px;flex:1;min-width:200px"><b>${done}/${T.length} görev tamam</b><div class="bar ok"><i style="width:${pct(done, T.length)}%"></i></div></div>
-    <div class="row">${aiOn() ? `<button class="btn pri" data-a="planAI" ${UI.planBusy ? "disabled" : ""}>${UI.planBusy ? "Plan hazırlanıyor…" : "AI ile haftalık plan"}</button>` : ""}${T.length ? `<button class="btn" data-a="planReset">Tikleri temizle</button><button class="btn ghost" data-a="planClearAsk">Planı sil</button>` : ""}</div></div>
+    <div class="row">${aiOn() ? `<button class="btn pri" data-a="planAI" ${UI.planBusy ? "disabled" : ""}>${UI.planBusy ? "Plan hazırlanıyor…" : "AI ile haftalık plan"}</button>` : ""}${T.length ? `${done ? `<button class="btn" data-a="planReset">Haftayı sıfırla</button>` : ""}<button class="btn ghost" data-a="planClearAsk">Planı sil</button>` : ""}</div></div>
     ${UI.planErr ? `<p class="small" style="color:var(--bad);margin-top:8px">${esc(UI.planErr)}</p>` : ""}</div>
   <form class="card stack" data-s="addTask"><h2>Görev ekle</h2><div class="fields">
-    <label class="f">Gün<select class="in" name="day">${DAYS.map((d, i) => `<option value="${i}"${i === ti ? " selected" : ""}>${d}</option>`).join("")}</select></label>
+    <label class="f">Gün<select class="in" name="day">${DAYS.map((d, i) => `<option value="${i}"${i === gi ? " selected" : ""}>${d}</option>`).join("")}</select></label>
     <label class="f" style="grid-column:span 2">Görev<input class="in" name="text" required maxlength="140" placeholder="Örn. 40 paragraf sorusu"></label>
     <label class="f">Ders<select class="in" name="s"><option value="">Seçme</option>${subjOpts("")}</select></label>
     <label class="f">Süre (dk)<input class="in" name="min" type="number" min="0" max="600" placeholder="60"></label></div>
     <button class="btn" style="align-self:flex-start">Ekle</button></form></div>
   <aside class="plan-side" aria-label="Odak odası">${pomoKart()}</aside></div>
-  <div class="week">${DAYS.map((d, i) => { const ts = T.filter(t => t.day === i); return `<div class="card day ${i === ti ? "today" : ""}"><h3>${d}${i === ti ? ` <span class="pill form">Bugün</span>` : ""}</h3><div class="list" style="margin-top:6px">${ts.length ? ts.map(t => `<div class="task ${t.done ? "done" : ""}${i < ti && !t.done ? " late" : ""}"><input type="checkbox" data-c="taskDone" data-id="${t.id}"${t.done ? " checked" : ""} aria-label="Tamamlandı"><span class="tt">${esc(t.text)}${t.s && SUBJ[t.s] ? ` <span class="pill" data-g="${dg(t.s)}">${esc(SUBJ[t.s].n)}</span>` : ""}${t.min ? ` <span class="faint small">${t.min} dk</span>` : ""}${i < ti && !t.done ? ` <span class="pill warn">Gecikti</span>` : ""}</span><button class="x" data-a="taskDel" data-id="${t.id}" aria-label="Görevi sil">×</button></div>`).join("") : `<p class="small faint" style="padding:6px 0">Boş gün</p>`}</div></div>`; }).join("")}</div>
+  <div class="week">${DAYS.map((d, i) => { const ts = T.filter(t => t.day === i); return `<div class="card day ${i === ti ? "today" : ""}"><h3>${d}${i === ti ? ` <span class="pill form">Bugün</span>` : ""}</h3><div class="list" style="margin-top:6px">${ts.length ? ts.map(t => `<div class="task ${t.done ? "done" : ""}${i < ti && !t.done ? " late" : ""}"><label class="tl"><input type="checkbox" data-c="taskDone" data-id="${t.id}"${t.done ? " checked" : ""} aria-label="${esc(t.text)}, tamamlandı"><span class="tt">${esc(t.text)}${t.s && SUBJ[t.s] ? ` <span class="pill" data-g="${dg(t.s)}">${esc(SUBJ[t.s].n)}</span>` : ""}${t.min ? ` <span class="faint small">${t.min} dk</span>` : ""}${i < ti && !t.done ? ` <span class="pill warn">Gecikti</span>` : ""}</span></label><button class="x" data-a="taskDel" data-id="${t.id}" aria-label="Görevi sil: ${esc(t.text)}">×</button></div>`).join("") : `<p class="small faint" style="padding:6px 0">Boş gün</p>`}</div></div>`; }).join("")}</div>
   </div>`;
 }
 
@@ -8792,14 +8943,14 @@ function lineChart(series) { // [{n, pts:[{x(label), y}]}]
     return `<path d="${d}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linejoin="round"/>${s.pts.map((p, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${i === s.pts.length - 1 ? 4.5 : 3}" fill="${c}"/>`).join("")}`; }).join("");
   const longest = series.reduce((a, s) => s.pts.length > a.pts.length ? s : a, series[0]);
   const labels = longest.pts.map((p, i) => (i === 0 || i === longest.pts.length - 1) ? `<text x="${X(i)}" y="${H - 8}" text-anchor="${i === 0 && n > 1 ? "start" : "end"}">${esc(p.x)}</text>` : "").join("");
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Deneme netleri grafiği">${g}${lines}${labels}</svg>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Deneme netleri grafiği" aria-describedby="gel-net-metin">${g}${lines}${labels}</svg>`;
 }
 function barChart(days) {
   const W = 640, H = 180, pl = 30, pb = 26, pt = 10, max = Math.max(10, Math.ceil(Math.max(...days.map(d => d.v)) / 2) * 2), bw = (W - pl - 10) / days.length;
   let s = ""; for (let k = 0; k <= 2; k++) { const v = Math.round(max * k / 2), y = pt + (H - pt - pb) * (1 - v / max); s += `<line class="gl" x1="${pl}" x2="${W - 10}" y1="${y}" y2="${y}"/><text x="${pl - 6}" y="${y + 4}" text-anchor="end">${v}</text>`; }
   days.forEach((d, i) => { const h = (H - pt - pb) * d.v / max, x = pl + i * bw + bw * 0.18; s += `<rect x="${x.toFixed(1)}" y="${(H - pb - h).toFixed(1)}" width="${(bw * 0.64).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${i === days.length - 1 ? "var(--form)" : "var(--pencil)"}" opacity="${i === days.length - 1 ? 1 : 0.75}"/>`;
     if (i % 2 === (days.length - 1) % 2) s += `<text x="${(x + bw * 0.32).toFixed(1)}" y="${H - 8}" text-anchor="middle">${esc(d.l)}</text>`; });
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Son 14 günde çözülen soru sayısı">${s}</svg>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Son 14 günde çözülen soru sayısı" aria-describedby="gel-gun-metin">${s}</svg>`;
 }
 function ilkKullanim() {
   return `<section class="card ilk"><span class="eyebrow">Henüz veri yok</span><h2>Gelişimin ilk soruyla başlar</h2>
@@ -8807,21 +8958,57 @@ function ilkKullanim() {
     <ol class="ilk-adim"><li><b>10 soru çöz</b><span>Doğruluk ve ders dağılımı oluşur.</span></li><li><b>İlk denemeni çöz</b><span>Net grafiğin başlar.</span></li><li><b>Zayıf konularını gör</b><span>Planın buna göre şekillenir.</span></li></ol>
     <div class="row"><a class="btn pri" href="#studyo">İlk soruyu çöz</a><a class="btn" href="#deneme">Deneme çöz</a></div></section>`;
 }
+/* Gelişim: gerçek veriden türeyen özet. Veri yoksa null/false; sahte sıfır, ok ya da yükseliş gösterilmez. */
+function gelOzet() {
+  const tot = totals(), hedef = +S.profile.gunluk || 40, bugunQ = (S.daily[dayKey(new Date())] || { q: 0 }).q;
+  let son = { q: 0, c: 0, fm: 0 }, onc = { q: 0, c: 0 };
+  for (let i = 0; i < 14; i++) { const d = new Date(); d.setDate(d.getDate() - i); const x = S.daily[dayKey(d)] || { q: 0, c: 0 }; const h = i < 7 ? son : onc; h.q += x.q || 0; h.c += x.c || 0; if (i < 7) son.fm += x.fm || 0; }
+  const zayif = weakTopics(50).filter(w => w.n >= 5 && w.acc < 70)[0] || null;
+  const ex = S.exams.filter(e => typeof e.net === "number"); let sonD = null, oncD = null;
+  if (ex.length >= 2) { sonD = ex[ex.length - 1]; oncD = ex.slice(0, -1).reverse().find(e => (e.type || "?") === (sonD.type || "?")) || null; if (!oncD) sonD = null; }
+  const yukleniyor = !tot.q && !S.exams.length && ["loading", "slow", "retry"].includes(cloud.state);
+  const seviye = yukleniyor ? "yuk" : (!tot.q && !S.exams.length) ? "bos" : (tot.q < 30 && S.exams.length < 2) ? "az" : "dolu";
+  return { seviye, q: tot.q, oran: tot.q ? pct(tot.c, tot.q) : null, bugunQ, hedef, denemeSayi: S.exams.length, zayif, son, onc, sonD, oncD, karsilastir: son.q >= 10 && onc.q >= 10 };
+}
+function gelOneriKart(o) {
+  let b, n, btn = "";
+  if (o.zayif && o.q >= 30) { const z = o.zayif; b = `${SUBJ[z.s].n}: ${z.t} · 10 soru çöz`; n = `Dayanak: ${z.t} konusunda kaydettiğin ${z.n} sorunun %${z.acc}'i doğru; en düşük konun bu.`; btn = `<button type="button" class="btn pri" data-a="topicStart" data-s="${esc(z.s)}" data-t="${esc(z.t)}">Çöz</button>`; }
+  else if (o.bugunQ < o.hedef) { b = `Bugünkü hedefe ${o.hedef - o.bugunQ} soru kaldı`; n = o.q < 30 ? `Dayanak: günlük hedefin ${o.hedef}, bugün ${o.bugunQ} soru çözdün. Henüz az kayıt var; konu önerisi daha çok soruyla çıkar.` : `Dayanak: günlük hedefin ${o.hedef}, bugün ${o.bugunQ} soru çözdün.`; btn = `<button type="button" class="btn pri" data-a="quick" data-k="mix">Soru çöz</button>`; }
+  else if (!o.denemeSayi) { b = "İlk denemeni çöz"; n = "Dayanak: kayıtlı denemen yok; net geçmişin ilk denemeyle başlar."; btn = `<a class="btn pri" href="#deneme">Deneme çöz</a>`; }
+  else { b = "Bugünkü hedefin tamam"; n = "Dayanak: bugünkü hedefini tamamladın. Yeni öneri, yeni soru çözdükçe çıkar."; }
+  return `<section class="card gel-oneri" aria-labelledby="gel-oneri-b"><span class="eyebrow">Şimdi ne yapmalıyım?</span><h2 id="gel-oneri-b">${esc(b)}</h2><p class="muted">${esc(n)}</p>${btn ? `<div class="row">${btn}</div>` : ""}</section>`;
+}
+function gelDonemKart(o) {
+  const y = (c, q) => q ? "%" + pct(c, q) : "–", nf = v => String(+v.toFixed(2)).replace(".", ",");
+  const l = [
+    o.karsilastir ? `Son 7 gün: ${o.son.q} soru, ${y(o.son.c, o.son.q)} doğru · Önceki 7 gün: ${o.onc.q} soru, ${y(o.onc.c, o.onc.q)} doğru.` : `Dönem karşılaştırması için son 7 günde ve önceki 7 günde en az 10'ar soru gerekir. Şimdi: son 7 gün ${o.son.q}, önceki 7 gün ${o.onc.q} soru.`,
+    o.sonD && o.oncD ? `Son net ${nf(o.sonD.net)} · bir önceki ${nf(o.oncD.net)} (aynı deneme türü).` : `Net karşılaştırması için aynı türden en az 2 deneme gerekir (${o.denemeSayi} deneme var).`,
+    o.son.fm > 0 ? `Odak odasında son 7 günde ${o.son.fm} dk çalıştın.` : "Odak odası süresi: son 7 günde kayıt yok."];
+  return `<section class="card gel-donem"><h2>Dönem karşılaştırması</h2>${l.map(x => `<p>${esc(x)}</p>`).join("")}</section>`;
+}
+function gelYukKart() {
+  const yav = cloud.state === "loading";
+  return `<section class="card gel-yuk" data-durum="yuk"><div class="durum ${yav ? "" : "warn"}" role="${yav ? "status" : "alert"}"><i aria-hidden="true">${yav ? "…" : "!"}</i><div><b>${yav ? "İlerlemen getiriliyor" : "İlerleme getirilemedi"}</b><p>${yav ? "Hesabın yüklenirken gelişimin burada görünür." : "Bu, hiç soru çözmediğin anlamına gelmez; kayıtların silinmedi."}</p>${yav ? "" : `<button type="button" class="btn sm" data-a="planYenile">Tekrar dene</button>`}</div></div></section>`;
+}
 function vProgress() {
   const tot = totals(), types = [...new Set(S.exams.map(e => e.type || "?"))];
   const series = types.map(t => ({ n: EXAMS[t] ? EXAMS[t].n : "Diğer", pts: S.exams.filter(e => (e.type || "?") === t).slice(-15).map(e => ({ x: new Date(e.date).toLocaleDateString("tr-TR", { day: "numeric", month: "short" }), y: Math.max(0, e.net) })) })).filter(s => s.pts.length);
-  const days = []; for (let i = 13; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = dayKey(d); days.push({ l: String(d.getDate()), v: (S.daily[k] || { q: 0 }).q }); }
+  const days = []; for (let i = 13; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = dayKey(d); days.push({ l: String(d.getDate()), t: d.toLocaleDateString("tr-TR", { day: "numeric", month: "short" }), v: (S.daily[k] || { q: 0 }).q }); }
   const bySub = {}; Object.entries(S.topic).forEach(([k, v]) => { const s = k.split("|")[0]; if (!SUBJ[s]) return; const b = bySub[s] || (bySub[s] = [0, 0, 0]); b[0] += v[0]; b[1] += v[1]; b[2] += v[2]; });
   const subs = Object.entries(bySub).map(([s, v]) => ({ s, n: v[0] + v[1] + v[2], acc: pct(v[0], v[0] + v[1] + v[2]) })).filter(x => x.n).sort((a, b) => b.n - a.n);
-  const weak = weakTopics(8), bos = !tot.q && !S.exams.length;
-  return `<div class="view"${bos ? ' data-bos="1"' : ""}>
+  const weak = weakTopics(8), bos = !tot.q && !S.exams.length, oz = gelOzet();
+  if (oz.seviye === "yuk") return `<div class="view" data-gel="yuk"><div class="vhead"><span class="eyebrow">Veriye bak, plana dön</span><h1>Gelişimim</h1></div>${hataKarti()}${gelYukKart()}</div>`;
+  const gunMetin = days.map(d => `${d.t}: ${d.v}`).join(", "), netMetin = series.map(x => `${x.n}: ${x.pts.map(p => `${p.x} ${nfx(p.y)}`).join(", ")}`).join(" · ");
+  return `<div class="view" data-gel="${oz.seviye}"${bos ? ' data-bos="1"' : ""}>
   <div class="vhead"><span class="eyebrow">Veriye bak, plana dön</span><h1>Gelişimim</h1></div>
+  ${bos ? "" : gelOneriKart(oz)}
   ${hataKarti()}
   ${kocToplam() >= 15 ? `<div class="card row"><div class="grow"><b>Sana özel çalışma</b><div class="small muted">Zayıf konuların için kişisel analiz, örnek ve test.</div></div><a class="btn pri sm" href="#koc">Aç</a></div>` : ""}
-  ${bos ? ilkKullanim() : `<div class="tiles">${tile(tot.q, "çözülen soru")}${tile("%" + pct(tot.c, tot.q), "doğruluk")}${tile(S.exams.length, "deneme")}${tile(S.exams.length ? nfx(S.exams[S.exams.length - 1].net) : "–", "son net")}</div>
+  ${bos ? ilkKullanim() : `<div class="tiles">${tile(tot.q, "çözülen soru")}${tile(tot.q ? "%" + pct(tot.c, tot.q) : "–", "doğruluk")}${tile(S.exams.length, "deneme")}${tile(S.exams.length ? nfx(S.exams[S.exams.length - 1].net) : "–", "son net")}</div>
   <div class="card"><div class="card-h"><h2>Deneme netleri</h2><div class="row small">${series.map((s, i) => `<span class="row" style="gap:6px"><i style="width:10px;height:10px;border-radius:50%;background:${["var(--form)", "var(--pencil)", "var(--ok)", "var(--warn)", "var(--bad)"][i % 5]}"></i>${esc(s.n)}</span>`).join("")}</div></div>
-    ${series.length ? lineChart(series) : `<div class="empty">İlk denemeni çözdüğünde net grafiğin burada oluşur.</div>`}</div>
-  <div class="card"><div class="card-h"><h2>Son 14 gün</h2><span class="small muted">günlük çözülen soru</span></div>${barChart(days)}</div>`}
+    ${series.length ? lineChart(series) + `<p class="small gel-metin" id="gel-net-metin">${esc(netMetin)}</p>` : `<div class="empty">İlk denemeni çözdüğünde net grafiğin burada oluşur.</div>`}</div>
+  ${gelDonemKart(oz)}
+  <div class="card"><div class="card-h"><h2>Son 14 gün</h2><span class="small muted">günlük çözülen soru</span></div>${barChart(days)}<p class="small gel-metin" id="gel-gun-metin">${esc(gunMetin)}</p></div>`}
   <div class="grid2">
     <div class="card"><h2 style="margin-bottom:10px">Ders bazında doğruluk</h2>${subs.length ? subs.map(x => `<div class="hbar"><span>${esc(SUBJ[x.s].n)}</span><span class="tr"><i style="width:${x.acc}%;background:${x.acc >= 70 ? "var(--ok)" : x.acc >= 50 ? "var(--warn)" : "var(--bad)"}"></i></span><span class="v">%${x.acc}</span></div>`).join("") : `<div class="empty">Henüz veri yok.</div>`}</div>
     <div class="card"><h2 style="margin-bottom:10px">Öncelikli konular</h2>${weak.length ? `<div class="list">${weak.map(w => `<div class="li"><div class="grow"><div class="t">${esc(w.t)}</div><div class="s">${esc(SUBJ[w.s].n)} · ${w.n} soru</div><div class="wbar ${w.acc < 50 ? "bad" : "warn"}" aria-hidden="true"><i style="width:${Math.max(4, Math.min(100, w.acc))}%"></i></div></div><span class="pill ${w.acc < 50 ? "bad" : w.acc < 70 ? "warn" : "ok"}">%${w.acc}</span><button class="btn sm" data-a="topicStart" data-s="${w.s}" data-t="${esc(w.t)}">Çalış</button></div>`).join("")}</div>` : `<div class="empty">Her konuda en az 3 soru çözünce sıralama oluşur.</div>`}</div>
@@ -9003,7 +9190,7 @@ function vRun() {
   return `<div class="run">
   <div class="runbar"><button class="btn sm ghost" data-a="runExit">${icon("back")} Çık</button><span class="ttl">${esc(R.title)}</span>
     <span class="timer" id="timer" title="${R.dur ? "Kalan süre" : "Geçen süre"}">${timerTxt}</span>${R.mode === "exam" ? `<button class="btn sm ghost" data-a="flag" aria-pressed="${!!R.flag[i]}">${icon("flag")} ${R.flag[i] ? "İşaretli" : "İşaretle"}</button>` : ""}<button class="btn sm pri" data-a="finishAsk">Bitir</button></div>
-  ${UI.toast ? `<div class="run-toast" role="status">${esc(UI.toast)}</div>` : ""}
+  ${UI.toast ? `<div class="run-toast" role="status">${esc(UI.toast)}${UI.toastGeri ? `<button type="button" class="toast-geri" data-a="taskUndo">Geri al</button>` : ""}</div>` : ""}
   <div class="rprog" role="progressbar" aria-label="Soru ilerlemesi" aria-valuemin="1" aria-valuemax="${R.qs.length}" aria-valuenow="${i + 1}">${R.qs.map((_, j) => `<i class="${j === i ? "cur" : R.ans[j] != null ? "dn" : ""}"></i>`).join("")}</div>
   <div class="rmain">
   <div class="qcard">
@@ -9013,7 +9200,7 @@ function vRun() {
   </div>
   <div class="qnav"><button class="btn" data-a="prev"${i ? "" : " disabled"}>Önceki</button>
     <div class="row">${R.mode === "exam" ? `<button class="btn ghost" data-a="flag">${icon("flag")} ${R.flag[i] ? "İşareti kaldır" : "Sonra bak"}</button>` : ""}${R.mode === "exam" && sel != null ? `<button class="btn ghost" data-a="clearAns">Cevabı sil</button>` : ""}
-    ${last ? `<button class="btn pri" data-a="finishAsk">Bitir ve değerlendir</button>` : `<button class="btn pri" data-a="next">Sonraki</button>`}</div></div>
+    ${R.mode === "study" && sel != null && !R.rev[i] ? `<button class="btn pri" data-a="answer" aria-label="Cevapla, seçimin ${LET[perm.indexOf(sel)]}">Cevapla · ${LET[perm.indexOf(sel)]}</button>` : last ? `<button class="btn pri" data-a="finishAsk">Bitir<span class="qn-uz"> ve değerlendir</span></button>` : `<button class="btn pri" data-a="next">Sonraki</button>`}</div></div>
   </div>
   <div class="sheet"><div class="sheet-h"><button class="btn sm ghost" data-a="sheetToggle" aria-expanded="${open}">Cevap kâğıdı ${open ? "▴" : "▾"}</button><span class="mono small">${answered}/${R.qs.length} işaretli</span></div>
     ${open ? `<div class="sheet-grid">${R.secs.map(s => `${R.secs.length > 1 ? `<div class="sec-lbl">${esc(s.n)}</div>` : ""}${R.qs.slice(s.from, s.to).map((qq, k) => sheetRow(s.from + k)).join("")}`).join("")}</div>` : ""}</div>
@@ -9034,7 +9221,14 @@ function pickAnswer(o) {
   const R = RUN, i = R.cur, q = R.qs[i];
   if (R.mode === "exam") { R.ans[i] = R.ans[i] === o ? null : o; saveRun(); render(); return; }
   if (R.rev[i]) return;
-  R.ans[i] = o; R.rev[i] = true;
+  /* Çalışma modu (mobil uygulamayla aynı kural): dokunuş yalnız SEÇER; cevap "Cevapla" ile kaydedilir ve açıklama o zaman açılır. Deneme modu seçimi değiştirilebilir bırakır, açıklama bitişte. */
+  R.ans[i] = o; saveRun(); render();
+}
+function commitAnswer() {
+  const R = RUN; if (!R) return;
+  const i = R.cur, q = R.qs[i], o = R.ans[i];
+  if (R.mode === "exam" || R.rev[i] || o == null) return;
+  R.rev[i] = true;
   const secs = Math.max(1, Math.round((Date.now() - R.qStart) / 1000)); R.times[i] = secs;
   const res = o === q.a ? 1 : 0, m0 = S.mistakes[q.id], ok0 = m0 && !m0.learned ? (m0.ok || 0) : null;
   record(q, res, o, R.id);
@@ -9338,7 +9532,7 @@ function vAdminShell() {
     <button class="btn sm" data-a="admExit" title="Öğrenci uygulamasına dön">${icon("home")}<span class="adm-hide">Uygulamaya dön</span></button></div></header>
   <div class="adm-wrap"><nav class="yn-tabs" aria-label="Yönetim bölümleri">${ADM_TABS.map(([k, l, ic]) => { const on = !ADM.sel && t === k; return `<button type="button" class="${on ? "on" : ""}" data-a="admTab" data-k="${k}"${on ? ' aria-current="page"' : ""}>${icon(ic)}<span>${l}</span></button>`; }).join("")}</nav>
   <main id="main" class="adm-main">${body}</main></div>
-  ${UI.modal ? modalHTML() : ""}${UI.toast ? `<div class="toast" role="status">${esc(UI.toast)}</div>` : ""}`;
+  ${UI.modal ? modalHTML() : ""}${UI.toast ? `<div class="toast" role="status">${esc(UI.toast)}${UI.toastGeri ? `<button type="button" class="toast-geri" data-a="taskUndo">Geri al</button>` : ""}</div>` : ""}`;
 }
 function admGuard(head) {
   if (!ADM.db) return `<div class="view">${head}<div class="empty">Paneli görmek için sayfayı Claude hesabınla açman gerekir.</div></div>`;
@@ -9724,6 +9918,7 @@ function renkUygula() {
   const d = document.documentElement, koyu = d.getAttribute("data-theme") === "dark", pk = PALET[ERISIM.pal] ? ERISIM.pal : "mercan", o = ozelOku();
   if (pk === "mercan") d.removeAttribute("data-pal"); else d.setAttribute("data-pal", pk);
   d.setAttribute("data-saydam", ERISIM.saydam === "off" ? "off" : ERISIM.saydamSv);
+  d.setAttribute("data-cam", camDeger());
   ["--coral", "--coral-hover", "--coral-deco", "--coral-light", "--coral-ink", "--coral-soft", "--on-coral", "--coral-deco-rgb", "--coral-light-rgb", "--baslik", "--baslik-light"].forEach(p => d.style.removeProperty(p));
   const v = ozelDeger(o, pk, koyu); Object.keys(v).forEach(p => d.style.setProperty(p, v[p]));
   const ar = acilisRengi(o, pk); d.style.setProperty("--acilis-isik", ar.isik); d.style.setProperty("--acilis-cizgi", ar.cizgi); d.style.setProperty("--acilis-rgb", rkRgb(ar.isik).join(","));
@@ -9756,12 +9951,28 @@ function renkBolumu() {
     <div class="row"><button type="button" class="btn sm ghost" data-a="renkAc" aria-expanded="${acik}" aria-controls="renkGel">${acik ? "Gelişmiş renkleri gizle" : "Gelişmiş renkler"}</button>${ERISIM.pal !== "mercan" || ozelVar ? `<button type="button" class="btn sm ghost" data-a="renkSifirla">Varsayılana dön</button>` : ""}</div>
     ${acik ? `<div id="renkGel" class="renk-gel"><p class="small muted">Okunmayacak renkler kendiliğinden daha koyu ya da açık eşdeğeriyle değiştirilir. Soru ve gövde yazısı rengi değişmez.</p>${RENK_ALAN.map(satir).join("")}</div>` : ""}</div>`;
 }
+/* Şeffaflık modu: Opak / Dengeli / Berrak. Eski "Şeffaf kartlar" tercihleri (ake.saydam, ake.saydamSv) korunur: kapalı → Opak, Belirgin → Berrak. */
+const camDeger = () => ERISIM.saydam === "off" ? "opak" : (ERISIM.saydamSv === "belirgin" ? "berrak" : "dengeli");
+function camSistemOpak() { try { return !!(window.matchMedia && (matchMedia("(prefers-reduced-transparency: reduce)").matches || matchMedia("(prefers-contrast: more)").matches || matchMedia("(forced-colors: active)").matches)); } catch (e) { return false; } }
+function fxLiteNeden() {
+  try {
+    if (!document.documentElement.classList.contains("fx-lite")) return "";
+    if (matchMedia("(prefers-reduced-motion:reduce)").matches) return "hareketi azaltma ayarı açık";
+    if (navigator.connection && navigator.connection.saveData) return "veri tasarrufu açık";
+    if (navigator.deviceMemory && navigator.deviceMemory <= 2) return "cihaz belleği düşük";
+    if (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 3) return "cihazın işlemci çekirdeği az";
+    return "hafif efekt modu açık";
+  } catch (e) { return ""; }
+}
 function saydamBolumu() {
-  const ac = ERISIM.saydam !== "off";
-  return `<div class="erisim-blok" id="saydam"><h3 class="erisim-bas">Şeffaf kartlar</h3>
-    <div class="erisim-row"><div><b>Şeffaf kartlar</b><p class="small muted">Çalışma planı kartlarında arkadaki ışık hafifçe görünür. Soru çözme ekranı etkilenmez.</p></div>${segSec("saydam", ERISIM.saydam, [["on", "Açık"], ["off", "Kapalı"]])}</div>
-    ${ac ? `<div class="erisim-row"><b>Düzey</b>${segSec("saydamSv", ERISIM.saydamSv, [["dengeli", "Dengeli"], ["belirgin", "Belirgin"]])}</div>` : ""}
-    <div class="sd-ornek" aria-hidden="true"><span class="sd-isik"></span><span class="sd-isik b"></span><div class="sd-kart"><b>Bugün · Salı</b><span>2/5 görev tamam</span><i></i></div></div></div>`;
+  const cm = camDeger(), hafif = cm === "berrak" ? fxLiteNeden() : "";
+  return `<div class="erisim-blok" id="saydam"><h3 class="erisim-bas">Şeffaflık</h3>
+    <div class="erisim-row"><div><b>Yüzey şeffaflığı</b><p class="small muted">Üst çubuk, alt gezinme ve ikincil düğmeler. Soru, pasaj, şık, çözüm ve form alanları her modda düz zeminde kalır; ana eylem düğmesi değişmez.</p></div>${segSec("cam", cm, [["opak", "Opak"], ["dengeli", "Dengeli"], ["berrak", "Berrak"]])}</div>
+    ${hafif ? `<p class="small muted" id="cam-etkin" role="status">Berrak seçili, ama şu an <b>opak</b> uygulanıyor: ${hafif}. Seçimin silinmez; bu durum kalkınca cam geri gelir.</p>` : ""}
+    ${camSistemOpak() ? `<p class="small muted" role="status">Cihazının şeffaflığı azaltma ya da yüksek karşıtlık ayarı açık olduğu için yüzeyler okunur, opak gösteriliyor.</p>` : ""}
+    <div class="cam-onizleme" aria-label="Şeffaflık önizlemesi" role="group"><span class="cam-leke a" aria-hidden="true"></span><span class="cam-leke b" aria-hidden="true"></span><span class="cam-leke c" aria-hidden="true"></span>
+      <div class="cam-nav"><span>Ana sayfa</span><span>Soru çöz</span><span>Deneme</span></div>
+      <div class="cam-kart"><b>Bugün sıradaki adım</b><span class="small">20 soru çöz · 0/4 adım tamam</span><div class="cam-btnlar"><button type="button" class="btn pri">Başla</button><button type="button" class="btn">Plana bak</button></div></div></div></div>`;
 }
 function erisimUygula() {
   const d = document.documentElement;
@@ -9779,6 +9990,7 @@ function erisimUygula() {
   });
 }
 function erisimSet(k, v) {
+  if (k === "cam") { if (!["opak", "dengeli", "berrak"].includes(v)) return; ERISIM.saydam = v === "opak" ? "off" : "on"; ERISIM.saydamSv = v === "berrak" ? "belirgin" : "dengeli"; LS.set("ake.saydam", ERISIM.saydam); LS.set("ake.saydamSv", ERISIM.saydamSv); erisimUygula(); render(); return; }
   const ok = { tema: ["auto", "light", "dark"], yazi: ["n", "l", "xl"], font: ["std", "okuma"], hareket: ["on", "off"], acilis: ["esik", "iz", "yogunlas", "sayfa"], pal: ["mercan", "zumrut", "lavanta", "bakir"], saydam: ["on", "off"], saydamSv: ["dengeli", "belirgin"] };
   if (!ok[k] || !ok[k].includes(v)) return;
   ERISIM[k] = v; LS.set("ake." + k, v); erisimUygula(); render();
@@ -9786,8 +9998,9 @@ function erisimSet(k, v) {
 if (window.matchMedia) try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (ERISIM.tema === "auto") render(); }); } catch (e) { }
 erisimUygula();
 
+const SEG_AD = { tema: "Tema", yazi: "Yazı boyutu", font: "Yazı tipi", hareket: "Hareket", cam: "Şeffaflık", acilis: "Açılış", pal: "Renk paleti", saydam: "Şeffaf kartlar", saydamSv: "Şeffaflık düzeyi" };
 function segSec(k, cur, opts) {
-  return `<div class="seg" role="group">${opts.map(([v, l]) => `<button type="button" data-a="erisim" data-k="${k}" data-v="${v}" class="${cur === v ? "on" : ""}" aria-pressed="${cur === v}">${l}</button>`).join("")}</div>`;
+  return `<div class="seg" role="group"${SEG_AD[k] ? ` aria-label="${SEG_AD[k]}"` : ""}>${opts.map(([v, l]) => `<button type="button" data-a="erisim" data-k="${k}" data-v="${v}" class="${cur === v ? "on" : ""}" aria-pressed="${cur === v}">${l}</button>`).join("")}</div>`;
 }
 function erisimKart() {
   const ses = !!window.speechSynthesis;
@@ -9961,7 +10174,7 @@ function gunlukProgram() {
   if (G.m0 || tekrarBekleyen().length) { const n = tekrarBekleyen().length; out.push({ t: "Yanlış tekrarı", s: n ? `${n} sorunun tekrar zamanı geldi` : "Bugünkü tekrarlar bitti", done: !n, a: "mistDue", l: "Başla" }); }
   if (G.k0 || dueCount()) { const n = dueCount(); out.push({ t: "Kart tekrarı", s: n ? `${n} kart bekliyor` : "Bugünkü kartlar bitti", done: !n, a: "go", h: "kartlar", l: "Aç" }); }
   G.w.forEach(x => { if (!SUBJ[x.s]) return; const n = tp[x.s + "|" + x.t] || 0; out.push({ t: `${SUBJ[x.s].n}: ${x.t}`, s: `10 soru, bugün ${Math.min(n, 10)}/10`, done: n >= 10, a: "topicStart", ds: x.s, dt: x.t, l: "Çöz" }); });
-  if (G.den) { const ok = S.exams.some(e => dayKey(new Date(e.date)) === bugun); out.push({ t: `Mini ${EXAMS[defaultExam()].n} denemesi`, s: "Haftalık durum kontrolü, süreli", done: ok, a: "quick", k: "mini", l: "Başla" }); }
+  if (G.den) { const ok = S.exams.some(e => dayKey(new Date(e.date)) === bugun); out.push({ t: `Mini ${EXAMS[defaultExam()].n} denemesi`, s: "Haftalık durum kontrolü, süreli", done: ok, a: "quick", k: "mini", l: "Başla", haftalik: true }); }
   return out;
 }
 const DG = { turkce: "tr", edebiyat: "tr", mat: "mat", geo: "mat", amat: "mat", fizik: "fen", kimya: "fen", biyoloji: "fen", afizik: "fen", akimya: "fen", abiyoloji: "fen", tarih: "sos", cografya: "sos", felsefe: "sos", din: "sos", tarih2: "sos", cografya2: "sos", psikoloji: "sos", sosyoloji: "sos", mantik: "sos", ingilizce: "dil" };
@@ -10307,7 +10520,7 @@ function girisFormu(kisa) {
       <div class="row"><input class="in kod-in" name="kod" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="????????" aria-label="8 haneli kod" required><button class="btn pri"${H.busy ? " disabled" : ""}>${H.busy ? "Kontrol ediliyor…" : "Giriş yap"}</button></div>
       <div class="row"><button type="button" class="linkbtn small" data-a="girisGeri">E-postayı değiştir</button><button type="button" class="linkbtn small" data-a="girisTekrar">Kodu yeniden gönder</button></div></form>`
     : `<form data-s="girisEposta" class="row"><input class="in" name="eposta" type="email" autocomplete="email" placeholder="E-posta adresin" aria-label="E-posta adresi" value="${esc(H.eposta)}" required style="flex:1;min-width:200px"><button class="btn ${H.ayar.google ? "" : "pri"}"${H.busy ? " disabled" : ""}>${H.busy ? "Gönderiliyor…" : "Kod gönder"}</button></form>`}
-    ${H.err ? `<p class="small" style="color:var(--bad)">${esc(H.err)}</p>` : ""}
+    ${H.err ? `<p class="small giris-hata" role="alert" style="color:var(--bad)">${esc(H.err)}</p>` : ""}
     ${kisa ? "" : `<p class="xs muted">Giriş yaparak <a href="#kosullar">Kullanım Koşulları</a>'nı kabul etmiş olursun. Kişisel verilerin <a href="#kvkk">KVKK Aydınlatma Metni</a>'ne göre işlenir.</p>`}`;
 }
 function paketKart() {
@@ -10328,7 +10541,7 @@ function vHesap() {
   if (!H.hazir) return `<div class="view"><div class="vhead"><h1>Hesabım</h1></div><div class="empty">Yükleniyor…</div></div>`;
   if (H.hata) return `<div class="view"><div class="vhead"><h1>Hesabım</h1></div>${hesapHataKart()}</div>`;
   if (!H.user) return `<div class="view"><div class="giris-sayfa">
-    <div class="card stack giris-kart"><div class="giris-logo">${logoTile ? logoTile("lg-giris", "") : ""}</div><h1>AKE Akademi'ye hoş geldin</h1><p class="muted" style="margin:0">Ücretsiz hesapla ilerlemen her cihazda seninle olur.</p>${girisFormu()}</div>
+    <div class="card stack giris-kart"><div class="giris-marka"><div class="giris-logo">${logoTile ? logoTile("lg-giris", "") : ""}</div><div><small>YKS 2027</small><b>AKE Akademi</b></div></div><h1>AKE Akademi'ye hoş geldin</h1><p class="muted" style="margin:0">Ücretsiz hesapla ilerlemen her cihazda seninle olur.</p>${girisFormu()}</div>
     <ul class="giris-fayda"><li><b>Her cihazda seninle</b><span>Telefonu değiştirsen de çözdüğün sorular, yanlış defterin ve netlerin kaybolmaz.</span></li><li><b>Arkadaş ligi ve canlı denemeler</b><span>Her pazar Türkiye genelinde sıralamaya gir, rozet kazan.</span></li><li><b>Hesapsız da kullanabilirsin</b><span>Ama verilerin yalnızca bu cihazda kalır; tarayıcı verisi silinirse gider.</span></li></ul></div></div>`;
   const [, st] = saveLabel();
   return `<div class="view"><div class="vhead"><h1>Hesabım</h1></div>
@@ -10373,7 +10586,7 @@ function tutorGirisKapisi() {
 
 Object.assign(OZ_ACT, {
   async hesapTekrarDene() { if (HESAP.busy) return; HESAP.busy = true; render(); let d = "hata"; try { d = await hesapBenDene(); } finally { HESAP.busy = false; } if (d === "ok") { render(); await hesapEsitle(); sosyalBasla(); } else if (d === "hata") toast(HESAP_DOGRULANAMADI); render(); },
-  girisGeri() { HESAP.adim = "eposta"; HESAP.err = ""; render(); },
+  girisGeri() { HESAP.adim = "eposta"; HESAP.err = ""; render(); const el = document.querySelector('input[name="eposta"]'); if (el) el.focus(); },
   async girisTekrar() { if (HESAP.busy || !HESAP.eposta) return; HESAP.busy = true; HESAP.err = ""; render(); const { r, j } = await hesapIstek("kod-gonder", { method: "POST", body: JSON.stringify({ eposta: HESAP.eposta }) }).catch(() => ({ r: { status: 0 }, j: {} })); HESAP.busy = false; if (r.ok) toast("Yeni kod gönderildi."); else HESAP.err = hesapHata(j, r); render(); },
   async cikis() {
     const bekle = ms => new Promise(r => setTimeout(r, ms));
@@ -10425,7 +10638,7 @@ const HESAP_SUB = {
     HESAP.busy = true; HESAP.err = ""; HESAP.eposta = e; render();
     const { r, j } = await hesapIstek("kod-gonder", { method: "POST", body: JSON.stringify({ eposta: e }) }).catch(() => ({ r: { status: 0 }, j: {} }));
     HESAP.busy = false; if (r.ok || (j && j.error === "eposta_belirsiz")) HESAP.adim = "kod"; if (!r.ok) HESAP.err = hesapHata(j, r); render();
-    if (r.ok) { const el = document.querySelector(".kod-in"); if (el) el.focus(); }
+    if (HESAP.adim === "kod") { const el = document.querySelector(".kod-in"); if (el) el.focus(); }
   },
   async girisKod(fd) {
     const k = String(fd.get("kod") || "").replace(/\D/g, ""); if (![6, 8].includes(k.length) || HESAP.busy) { HESAP.err = HESAP_HATA.kod_gecersiz; render(); return; }
@@ -11726,12 +11939,12 @@ function hataKarti() {
   hataValues().forEach(m => { if (!m.q || now - m.ts > hafta) return; const k = m.q.s + "|" + m.q.t; grup[k] = (grup[k] || 0) + 1; });
   const top = Object.entries(grup).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => { const [s, t] = k.split("|"); return { s, t, n }; }).filter(x => SUBJ[x.s]);
   if (q7 < 5 && !top.length) return "";
-  const acc = pct(c7, q7), onceki = q14 ? pct(c14, q14) : null, fark = onceki == null ? null : acc - onceki;
+  const acc = q7 ? pct(c7, q7) : null, onceki = q14 >= 10 && q7 >= 10 ? pct(c14, q14) : null, fark = onceki == null ? null : acc - onceki; // geçen hafta ile karşılaştırma yalnız iki haftada da ≥10 soru varsa (az veriyle sahte yükseliş yok)
   const acik = openMistakes().length;
   return `<section class="card stack"><div class="card-h" style="margin:0"><h2>Bu haftanın hata analizi</h2><span class="small muted">son 7 gün</span></div>
-    <p style="margin:0"><b>${q7}</b> soru çözdün, doğruluğun <b>%${acc}</b>${fark == null ? "" : fark === 0 ? ", geçen haftayla aynı" : fark > 0 ? `, geçen haftadan <b>%${fark}</b> yüksek` : `, geçen haftadan <b>%${-fark}</b> düşük`}.</p>
+    <p style="margin:0"><b>${q7}</b> soru çözdün${acc == null ? "" : `, doğruluğun <b>%${acc}</b>`}${fark == null ? "" : fark === 0 ? ", geçen haftayla aynı" : fark > 0 ? `, geçen haftadan <b>${fark} puan</b> yüksek` : `, geçen haftadan <b>${-fark} puan</b> düşük`}.</p>
     ${top.length ? `<div><p class="small muted" style="margin:0 0 6px">En çok yanlış yaptığın konular</p><div class="list">${top.map(x => `<div class="li"><div class="grow"><div class="t">${esc(x.t)}</div><div class="s">${esc(SUBJ[x.s].n)} · ${x.n} yanlış</div></div><button class="btn sm" data-a="topicStart" data-s="${x.s}" data-t="${esc(x.t)}">Çalış</button></div>`).join("")}</div></div>
-    <p class="small muted" style="margin:0">Önerim: önce <b>${esc(top[0].t)}</b> konusundan 10 soru çöz, sonra yanlış defterine dön.</p>` : `<p class="small muted" style="margin:0">Bu hafta belirgin bir zayıf konu çıkmadı. Böyle devam.</p>`}
+    ` : `<p class="small muted" style="margin:0">Bu hafta belirgin bir zayıf konu çıkmadı. Böyle devam.</p>`}
     ${acik ? `<div class="row"><a class="btn ghost" href="#yanlislar">Yanlış defterim (${acik})</a></div>` : ""}</section>`;
 }
 Object.assign(OZ_ACT, {
@@ -12533,13 +12746,15 @@ function atl3dAcilis() {
   const mh = e => { if (e.origin !== location.origin || !e.data) return; if (e.data.ake === "acilis-hazir") hazir = true; if (e.data.ake === "acilis-bitti") kapat(); };
   const kd = e => { if (e.key === "Escape") kapat(); };
   window.addEventListener("message", mh); document.addEventListener("keydown", kd);
-  /* çerçeve yüklendikten sonra 6 sn içinde hazır olmazsa sessizce kapat; en geç 30 sn */
-  const zt = setTimeout(kapat, 30000); fr.addEventListener("load", () => setTimeout(() => { if (!hazir) kapat(); }, 6000));
+  /* Açılış ilk eylemi geciktirmez: çerçeve yüklendikten sonra 3 sn içinde hazır olmazsa sessizce kapat; en geç 9 sn (eskiden 6 / 30 sn) */
+  const zt = setTimeout(kapat, 9000); fr.addEventListener("load", () => setTimeout(() => { if (!hazir) kapat(); }, 3000));
   fr.addEventListener("error", kapat);
   return true;
 }
 function atlIntro(zorla) {
   if (document.getElementById("atlIntro")) return;
+  if (!zorla && atlGoruldu()) return;
+  if (!atlHareketAz()) atlGorulduYaz();
   if (!atlHareketAz() && (zorla || !window.__atl3d) && ERISIM.acilis !== "esik" && akeAlternatifAcilis(ERISIM.acilis)) return;
   let goru3d = false, gorduyse = false; try { goru3d = !!LS.get("ake.intro3d"); gorduyse = !!LS.get("ake.intro"); } catch (e) { }
   if (!atlHareketAz() && (zorla || !window.__atl3d) && atl3dAcilis()) return;
@@ -12582,7 +12797,10 @@ function atlIntro(zorla) {
   raf = requestAnimationFrame(step);
 }
 /* ana sayfa dahil her sayfada: sayfa her yenilendiğinde 3B açılışı oynat */
-function atl3dIlk() { if (window.__atl3d || document.getElementById("atlIntro") || atlHareketAz()) return; if (ERISIM.acilis !== "esik" && akeAlternatifAcilis(ERISIM.acilis)) return; atl3dAcilis(); }
+/* Açılış politikası: tam animasyon YALNIZ ilk ziyarette otomatik oynar; geri dönen ziyaretçi beklemez. Eski kayıtlar (ake.intro / ake.intro3d) da "görüldü" sayılır. "Önizle" (zorla) her zaman çalışır. */
+function atlGoruldu() { try { return !!(LS.get("ake.acilis.goruldu") || LS.get("ake.intro3d") || LS.get("ake.intro")); } catch (e) { return false; } }
+function atlGorulduYaz() { try { LS.set("ake.acilis.goruldu", "1"); } catch (e) { } }
+function atl3dIlk() { if (window.__atl3d || document.getElementById("atlIntro") || atlHareketAz() || atlGoruldu()) return; atlGorulduYaz(); if (ERISIM.acilis !== "esik" && akeAlternatifAcilis(ERISIM.acilis)) return; atl3dAcilis(); }
 function atlKur() { if (route() !== "tanitim") return; ATLAS.mount(); atlIntro(false); }
 
 Object.assign(OZ_ACT, {
@@ -12833,14 +13051,14 @@ function render() {
   if (adminMode()) APP.innerHTML = vAdminShell();
   else if (r === "tanitim" && !(RUN && UI.inRun)) {
     let main; try { main = vTanitim(); } catch (e) { console.error(e); hataBildir("Görünüm (tanitim): " + (e && e.message), "", 0); main = `<div class="view"><div class="card"><h2>Tanıtım sayfası açılamadı</h2><p class="muted" style="margin-top:8px"><a href="#bugun">Uygulamaya geç</a></p></div></div>`; }
-    APP.innerHTML = `${main}${UI.modal ? modalHTML() : ""}${UI.toast ? `<div class="toast" role="status">${esc(UI.toast)}</div>` : ""}`;
+    APP.innerHTML = `${main}${UI.modal ? modalHTML() : ""}${UI.toast ? `<div class="toast" role="status">${esc(UI.toast)}${UI.toastGeri ? `<button type="button" class="toast-geri" data-a="taskUndo">Geri al</button>` : ""}</div>` : ""}`;
     setTimeout(atlKur, 0);
   }
   else {
   let main;
   try { main = (RUN && UI.inRun) ? vRun() : ROUTES[r](); }
   catch (e) { console.error(e); hataBildir("Görünüm (" + r + "): " + (e && e.message), e && e.stack ? String(e.stack).split("\n")[1] : "", 0); main = `<div class="view"><div class="card"><h2>Bu bölüm açılamadı</h2><p class="muted" style="margin-top:8px">Sayfayı yenilemeyi dene. Sorun sürerse ayarlardan yedek alıp verileri sıfırlayabilirsin.</p></div></div>`; }
-  APP.innerHTML = `${header()}<div class="shell"><aside class="side" aria-label="Bölümler">${navHTML(r)}</aside><main id="main">${(RUN && UI.inRun) ? "" : duyuruBanner()}${main}${(RUN && UI.inRun) ? "" : siteFoot()}</main></div>${tabbar(r)}${UI.menu ? menuSheet(r) : ""}${UI.modal ? modalHTML() : ""}${UI.toast ? `<div class="toast" role="status">${esc(UI.toast)}</div>` : ""}`;
+  APP.innerHTML = `${header()}<div class="shell"><aside class="side" aria-label="Bölümler">${navHTML(r)}</aside><main id="main">${(RUN && UI.inRun) ? "" : duyuruBanner()}${main}${(RUN && UI.inRun) ? "" : siteFoot()}</main></div>${tabbar(r)}${UI.menu ? menuSheet(r) : ""}${UI.modal ? modalHTML() : ""}${UI.toast ? `<div class="toast" role="status">${esc(UI.toast)}${UI.toastGeri ? `<button type="button" class="toast-geri" data-a="taskUndo">Geri al</button>` : ""}</div>` : ""}`;
   }
   if (!adminMode() && r !== "tanitim" && !(RUN && UI.inRun)) setTimeout(atl3dIlk, 0);
   if (aid) { const el = document.getElementById(aid); if (el && el !== document.activeElement) { el.focus({ preventScroll: true }); if (sel && el.setSelectionRange) try { el.setSelectionRange(sel[0], sel[1]); } catch (e) { } } }
@@ -12958,6 +13176,7 @@ const ACT = {
   discardAsk() { openModal("Oturum silinsin mi?", `<p>"${esc(RUN.title)}" oturumundaki cevapların silinecek.</p>`, [{ l: "Vazgeç", a: "modalClose" }, { l: "Sil", a: "discard", k: "pri" }]); },
   discard() { RUN = null; saveRun(); UI.modal = null; UI.inRun = false; render(); },
   pick(d) { pickAnswer(+d.o); },
+  answer() { commitAnswer(); },
   clearAns() { RUN.ans[RUN.cur] = null; saveRun(); render(); },
   next() { if (!RUN) return; moveTo(RUN.cur + 1); },
   prev() { if (!RUN) return; moveTo(RUN.cur - 1); },
@@ -13081,10 +13300,26 @@ Bu sonucu 6-10 satırda yorumla: güçlü yanı, en acil 3 konu ve gelecek hafta
     planAI();
   },
   planAIgo() { planAI(); },
-  planReset() { S.plan.tasks.forEach(t => t.done = false); touch("plan"); render(); },
+  /* Flutter Plan "Haftayı sıfırla" ile aynı: yalnız tamamlanan görev varsa; onay; görevler silinmez; 6 sn "Geri al". */
+  planReset() { const n = S.plan.tasks.filter(t => t.done).length; if (!n) return; openModal("Haftayı sıfırla?", `<p>${n} tamamlanan görev “yapılmadı” olur. Görevler silinmez. Hemen ardından geri alabilirsin.</p>`, [{ l: "Vazgeç", a: "modalClose" }, { l: "Sıfırla", a: "planResetOnay", k: "pri" }]); },
+  planResetOnay() { const ids = S.plan.tasks.filter(t => t.done).map(t => t.id); if (!ids.length) { UI.modal = null; render(); return; } S.plan.tasks.forEach(t => { if (ids.includes(t.id)) t.done = false; }); touch("plan"); UI.modal = null; UI.undoTask = null; UI.undoReset = ids; toastGeri(`Hafta sıfırlandı (${ids.length} görev)`, 6000); },
   planClearAsk() { openModal("Plan silinsin mi?", "<p>Haftalık plandaki bütün görevler silinecek.</p>", [{ l: "Vazgeç", a: "modalClose" }, { l: "Sil", a: "planClear", k: "pri" }]); },
   planClear() { S.plan.tasks = []; touch("plan"); UI.modal = null; render(); },
-  taskDel(d) { S.plan.tasks = S.plan.tasks.filter(t => t.id !== d.id); touch("plan"); render(); },
+  planGun(d) { UI.planGun = +d.v === todayIdx() ? null : +d.v; render(); },
+  planYenile() { if (!IN_CLAUDE && HESAP.user) hesapEsitle(); else toast("Hesaba şu an ulaşılamıyor; birazdan tekrar dene."); render(); },
+  taskDel(d) {
+    // Silme hemen yazılır (eşitleme akışı aynı); yanlış dokunmaya karşı 6 sn "Geri al": aynı kimlik, gün, metin ve sıra.
+    const idx = S.plan.tasks.findIndex(t => t.id === d.id); if (idx < 0) return;
+    const t0 = S.plan.tasks[idx]; S.plan.tasks = S.plan.tasks.filter(t => t.id !== d.id); UI.undoReset = null; UI.undoTask = { t: t0, idx }; touch("plan");
+    toastGeri(`Görev silindi: ${t0.text.length > 40 ? t0.text.slice(0, 40) + "…" : t0.text}`);
+  },
+  taskUndo() {
+    const ur = UI.undoReset; UI.undoReset = null;
+    if (ur) { S.plan.tasks.forEach(t => { if (ur.includes(t.id)) t.done = true; }); touch("plan"); UI.toast = null; UI.toastGeri = null; render(); return; }
+    const u = UI.undoTask; UI.undoTask = null; UI.toast = null; UI.toastGeri = null;
+    if (u && !S.plan.tasks.some(t => t.id === u.t.id)) { S.plan.tasks.splice(Math.min(u.idx, S.plan.tasks.length), 0, u.t); touch("plan"); }
+    render();
+  },
   async exportData() {
     const data = JSON.stringify({ app: "ake-akademi", v: 1, date: new Date().toISOString(), state: S });
     let dl = null; try { dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null; } catch (e) { }
@@ -13224,7 +13459,7 @@ document.addEventListener("keydown", e => {
   if (idx >= 0 && k.length === 1) { const oi = RUN.perm[RUN.cur][idx]; if (oi != null) pickAnswer(oi); }
   else if (e.key === "ArrowRight") moveTo(RUN.cur + 1);
   else if (e.key === "ArrowLeft") moveTo(RUN.cur - 1);
-  else if (e.key === "Enter" && !/button|a/i.test(e.target.tagName)) { if (RUN.cur < RUN.qs.length - 1) moveTo(RUN.cur + 1); }
+  else if (e.key === "Enter" && !/button|a/i.test(e.target.tagName)) { if (RUN.mode === "study" && RUN.ans[RUN.cur] != null && !RUN.rev[RUN.cur]) commitAnswer(); else if (RUN.cur < RUN.qs.length - 1) moveTo(RUN.cur + 1); }
   else if ((e.key === "i" || e.key === "I" || e.key === "İ") && RUN.mode === "exam") ACT.flag();
 });
 function bankaDersParam() { const d = hashParam("ders"); if (route() === "banka" && SUBJ[d] && UI.bank.s !== d) UI.bank = Object.assign(UI.bank, { s: d, t: "", d: 0, st: "", src: "", q: "", lim: 40 }); }

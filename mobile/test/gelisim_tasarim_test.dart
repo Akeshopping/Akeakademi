@@ -140,7 +140,9 @@ void main() {
         expect(dugme.height, greaterThanOrEqualTo(44));
         if (o >= 1.5) {
           // flutter_test'in Ahem yazı tipi çok geniştir: mutlak yükseklik değil sıra sınanır; gerçek yazıyla ilk ekran görsellerde ve web testinde sınanır.
-          expect(dugme.top, lessThan(t.getRect(find.text('çözülen soru')).top), reason: 'büyük yazıda tek eylem sayı kutularından önce gelir');
+          final kutu = find.text('çözülen soru');
+          // Sayı kutuları eylemin ALTINDA: ya hiç yapılmamış (tembel liste, ekran dışı) ya da daha aşağıda.
+          if (kutu.evaluate().isNotEmpty) expect(dugme.top, lessThan(t.getTopLeft(kutu).dy), reason: 'büyük yazıda tek eylem sayı kutularından önce gelir');
         } else {
           expect(dugme.top, lessThan(hh - 66.0), reason: 'eylem ilk ekranda başlar (üst ${dugme.top})');
         }

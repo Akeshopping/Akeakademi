@@ -323,7 +323,7 @@ class _RotaOdagi extends StatelessWidget {
     final kalan = tarih == null ? null : HesapVerisi.kalanGunTarih(tarih, simdi);
     final kompakt = MediaQuery.textScalerOf(context).scale(1.0) >= 1.5;
     final maddeler = veri == null ? <ProgramMaddesi>[] : programMaddeleri(veri!, simdi, model: model, context: context);
-    final sira = maddeler.indexWhere((m) => !m.bitti);
+    final sira = maddeler.indexWhere((m) => !m.bitti && !m.haftalik);
     String baslik, alt, eylem;
     VoidCallback? calistir;
     String ust = 'SIRADAKİ';
@@ -365,7 +365,6 @@ class _RotaOdagi extends StatelessWidget {
       alt = 'Henüz çalışma verin yok. Bir konu seçip başladığında ilerlemen burada görünür.';
       eylem = m.eylem;
       calistir = m.calistir;
-      ust = 'İLK ADIM';
     } else {
       final m = maddeler[sira];
       baslik = m.baslik;

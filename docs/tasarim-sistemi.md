@@ -63,6 +63,18 @@ Bu belge web (`index.html`, `--ake-*` değişkenleri) ve Flutter (`mobile/lib/ui
 ## Gelişim ekranı (web + Flutter birlikte)
 - Dört AYRI durum: veri okunamadı ("İlerleme getirilemedi" + Tekrar dene; "hiç soru çözmediğin anlamına gelmez") ≠ gerçek boş hesap ("Henüz ilerleme yok", tek eylem "İlk soruyu çöz") ≠ birkaç soru (<30 soru ve <2 deneme) ≠ dolu geçmiş.
 - Dürüst sayılar: soru yokken doğruluk "–" (asla %0); dönem karşılaştırması yalnız iki dönemde de ≥10 soru varsa; net karşılaştırması yalnız aynı türden ≥2 deneme varsa; yoksa nedeni yazılır. Odak süresi 0 ise yazılmaz. Deneme süresi verisi yok: "süre" yalnız odak dakikasıdır.
-- "Şimdi ne yapmalıyım?" TEK eylem, kural tabanlı: (1) ≥5 soruluk ve <%70 en zayıf konu → o konuda 10 soru; (2) günlük hedefe kalan; (3) deneme yoksa ilk deneme; (4) hepsi tamam → düğmesiz. Kartta "Ölçülmüş bir etki ya da eğitmen onayı değildir" yazar.
+- "Şimdi ne yapmalıyım?" TEK eylem, kural tabanlı: (1) ≥30 kayıtlı soru VE ≥5 soruluk, <%70 en zayıf konu → o konuda 10 soru; (2) günlük hedefe kalan; (3) deneme yoksa ilk deneme; (4) hepsi tamam → düğmesiz. Kartta HER ZAMAN kısa "Dayanak:" satırı (hangi konunun kaç sorusuna bakıldı). 30'dan az soruda kişisel çıkarım yapılmaz; genel başlangıç eylemi + "Henüz az kayıt var" yazılır. SINIR (yalnız belge ve test raporunda, arayüzde YOK): öneri ölçülmüş etki ya da eğitmen onayı değildir.
 - Grafiklerin yazılı karşılığı görünür (günlük değerler, deneme netleri); web'de `aria-describedby`, Flutter'da Semantics etiketi.
 - Büyük yazıda (≥1,5×) tek eylem sayı kutularından önce gelir.
+
+## Giriş ve açılış (web + Flutter birlikte)
+- Açılış politikası: tam animasyon YALNIZ ilk açılış/ziyarette otomatik oynar (web `ake.acilis.goruldu`, eski `ake.intro`/`ake.intro3d` kayıtları da "görüldü" sayılır; Flutter `acilis_goruldu`). Tekrar gelen kullanıcı beklemez. Web "Önizle" ve Flutter `acilis=kapali` tercihi korunur. Hareketi azalt açıkken animasyon yok; sayfa/giriş ekranı sabit görünür.
+- Sakin görünüm: 3B sahnede kapı ışığı, parıltı, huzme, havuz ve toz opaklıkları ile marka kartındaki parlama/kenar çizgisi kısıldı. Sahne seçimi, paletler ve Opak/Dengeli/Berrak değişmedi.
+- Marka eşleşmesi: giriş başlığı iki platformda koyu mürekkep zemin (#4A3A44→#28232C), K amblemi, "YKS 2027" (#F9A99D, ≥4,5:1 ölçüldü) ve "AKE Akademi". Web kart üstü bant; Flutter tam genişlik başlık.
+- Flutter büyük yazı (≥1,5×): amblem 40 dp, açıklama satırı gizli, boşluklar kısık; metinler küçültülmez. E-posta/kod alanları otomatik odaklı; "Geri" yalnız oturum süresi dolmamışken; başlıklar ekran okuyucuda başlık.
+- Web: hata satırı `role="alert"`; kod adımında odak kod alanında, "E-postayı değiştir" sonrası e-posta alanında.
+- Davranış değişmedi: gerçek e-posta kodu, hesap ve oturum akışı (testler sahte uçla koşar).
+- Platform farkı: web'de misafir kullanım ve Google girişi var; Flutter'da misafir yok, yalnız e-posta kodu.
+
+## Plan: "Haftayı sıfırla" bulgusu
+Yalnız Flutter Plan ekranında var, yalnız en az bir görev tamamlanmışsa görünür; onay iletişim kutusu + SnackBar "Geri al" (6 sn). Web Plan'da haftalık sıfırlama yok (`planClearAsk` "Plan silinsin mi?" ayrı).

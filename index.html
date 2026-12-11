@@ -693,7 +693,9 @@ select.in{appearance:none;-webkit-appearance:none;padding-right:36px;cursor:poin
 .empty{border-radius:16px}
 .giris-sayfa{display:grid;gap:20px;max-width:880px;margin:8px auto 0;grid-template-columns:1fr}
 @media (min-width:820px){.giris-sayfa{grid-template-columns:minmax(0,440px) 1fr;align-items:center;gap:40px;margin-top:40px}}
-.giris-kart h1{font-size:24px;margin:0}.giris-logo .logo-tile{width:52px;height:52px}
+.giris-kart{overflow:hidden}.giris-kart h1{font-size:24px;margin:0}
+.giris-marka{display:flex;align-items:center;gap:14px;margin:-18px -18px 6px;padding:16px 18px;color:#F8F5F0;background:radial-gradient(120% 160% at 70% 0,#4A3A44 0,#28232C 75%)}
+.giris-marka>div:last-child{display:flex;flex-direction:column;gap:2px}.giris-marka small{font-size:12px;font-weight:700;letter-spacing:.2em;color:#F9A99D}.giris-marka b{font-size:22px;line-height:1.1;letter-spacing:-.2px}.giris-logo .logo-tile{width:52px;height:52px}
 .giris-fayda{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
 .giris-fayda li{display:flex;flex-direction:column;gap:2px;padding-left:16px;border-left:3px solid var(--form)}
 .giris-fayda b{font-size:15px}.giris-fayda span{font-size:13.5px;color:var(--ink2);line-height:1.5}
@@ -10518,7 +10520,7 @@ function girisFormu(kisa) {
       <div class="row"><input class="in kod-in" name="kod" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="????????" aria-label="8 haneli kod" required><button class="btn pri"${H.busy ? " disabled" : ""}>${H.busy ? "Kontrol ediliyor…" : "Giriş yap"}</button></div>
       <div class="row"><button type="button" class="linkbtn small" data-a="girisGeri">E-postayı değiştir</button><button type="button" class="linkbtn small" data-a="girisTekrar">Kodu yeniden gönder</button></div></form>`
     : `<form data-s="girisEposta" class="row"><input class="in" name="eposta" type="email" autocomplete="email" placeholder="E-posta adresin" aria-label="E-posta adresi" value="${esc(H.eposta)}" required style="flex:1;min-width:200px"><button class="btn ${H.ayar.google ? "" : "pri"}"${H.busy ? " disabled" : ""}>${H.busy ? "Gönderiliyor…" : "Kod gönder"}</button></form>`}
-    ${H.err ? `<p class="small" style="color:var(--bad)">${esc(H.err)}</p>` : ""}
+    ${H.err ? `<p class="small giris-hata" role="alert" style="color:var(--bad)">${esc(H.err)}</p>` : ""}
     ${kisa ? "" : `<p class="xs muted">Giriş yaparak <a href="#kosullar">Kullanım Koşulları</a>'nı kabul etmiş olursun. Kişisel verilerin <a href="#kvkk">KVKK Aydınlatma Metni</a>'ne göre işlenir.</p>`}`;
 }
 function paketKart() {
@@ -10539,7 +10541,7 @@ function vHesap() {
   if (!H.hazir) return `<div class="view"><div class="vhead"><h1>Hesabım</h1></div><div class="empty">Yükleniyor…</div></div>`;
   if (H.hata) return `<div class="view"><div class="vhead"><h1>Hesabım</h1></div>${hesapHataKart()}</div>`;
   if (!H.user) return `<div class="view"><div class="giris-sayfa">
-    <div class="card stack giris-kart"><div class="giris-logo">${logoTile ? logoTile("lg-giris", "") : ""}</div><h1>AKE Akademi'ye hoş geldin</h1><p class="muted" style="margin:0">Ücretsiz hesapla ilerlemen her cihazda seninle olur.</p>${girisFormu()}</div>
+    <div class="card stack giris-kart"><div class="giris-marka"><div class="giris-logo">${logoTile ? logoTile("lg-giris", "") : ""}</div><div><small>YKS 2027</small><b>AKE Akademi</b></div></div><h1>AKE Akademi'ye hoş geldin</h1><p class="muted" style="margin:0">Ücretsiz hesapla ilerlemen her cihazda seninle olur.</p>${girisFormu()}</div>
     <ul class="giris-fayda"><li><b>Her cihazda seninle</b><span>Telefonu değiştirsen de çözdüğün sorular, yanlış defterin ve netlerin kaybolmaz.</span></li><li><b>Arkadaş ligi ve canlı denemeler</b><span>Her pazar Türkiye genelinde sıralamaya gir, rozet kazan.</span></li><li><b>Hesapsız da kullanabilirsin</b><span>Ama verilerin yalnızca bu cihazda kalır; tarayıcı verisi silinirse gider.</span></li></ul></div></div>`;
   const [, st] = saveLabel();
   return `<div class="view"><div class="vhead"><h1>Hesabım</h1></div>
@@ -10584,7 +10586,7 @@ function tutorGirisKapisi() {
 
 Object.assign(OZ_ACT, {
   async hesapTekrarDene() { if (HESAP.busy) return; HESAP.busy = true; render(); let d = "hata"; try { d = await hesapBenDene(); } finally { HESAP.busy = false; } if (d === "ok") { render(); await hesapEsitle(); sosyalBasla(); } else if (d === "hata") toast(HESAP_DOGRULANAMADI); render(); },
-  girisGeri() { HESAP.adim = "eposta"; HESAP.err = ""; render(); },
+  girisGeri() { HESAP.adim = "eposta"; HESAP.err = ""; render(); const el = document.querySelector('input[name="eposta"]'); if (el) el.focus(); },
   async girisTekrar() { if (HESAP.busy || !HESAP.eposta) return; HESAP.busy = true; HESAP.err = ""; render(); const { r, j } = await hesapIstek("kod-gonder", { method: "POST", body: JSON.stringify({ eposta: HESAP.eposta }) }).catch(() => ({ r: { status: 0 }, j: {} })); HESAP.busy = false; if (r.ok) toast("Yeni kod gönderildi."); else HESAP.err = hesapHata(j, r); render(); },
   async cikis() {
     const bekle = ms => new Promise(r => setTimeout(r, ms));
@@ -10636,7 +10638,7 @@ const HESAP_SUB = {
     HESAP.busy = true; HESAP.err = ""; HESAP.eposta = e; render();
     const { r, j } = await hesapIstek("kod-gonder", { method: "POST", body: JSON.stringify({ eposta: e }) }).catch(() => ({ r: { status: 0 }, j: {} }));
     HESAP.busy = false; if (r.ok || (j && j.error === "eposta_belirsiz")) HESAP.adim = "kod"; if (!r.ok) HESAP.err = hesapHata(j, r); render();
-    if (r.ok) { const el = document.querySelector(".kod-in"); if (el) el.focus(); }
+    if (HESAP.adim === "kod") { const el = document.querySelector(".kod-in"); if (el) el.focus(); }
   },
   async girisKod(fd) {
     const k = String(fd.get("kod") || "").replace(/\D/g, ""); if (![6, 8].includes(k.length) || HESAP.busy) { HESAP.err = HESAP_HATA.kod_gecersiz; render(); return; }
@@ -12751,6 +12753,8 @@ function atl3dAcilis() {
 }
 function atlIntro(zorla) {
   if (document.getElementById("atlIntro")) return;
+  if (!zorla && atlGoruldu()) return;
+  if (!atlHareketAz()) atlGorulduYaz();
   if (!atlHareketAz() && (zorla || !window.__atl3d) && ERISIM.acilis !== "esik" && akeAlternatifAcilis(ERISIM.acilis)) return;
   let goru3d = false, gorduyse = false; try { goru3d = !!LS.get("ake.intro3d"); gorduyse = !!LS.get("ake.intro"); } catch (e) { }
   if (!atlHareketAz() && (zorla || !window.__atl3d) && atl3dAcilis()) return;
@@ -12793,7 +12797,10 @@ function atlIntro(zorla) {
   raf = requestAnimationFrame(step);
 }
 /* ana sayfa dahil her sayfada: sayfa her yenilendiğinde 3B açılışı oynat */
-function atl3dIlk() { if (window.__atl3d || document.getElementById("atlIntro") || atlHareketAz()) return; if (ERISIM.acilis !== "esik" && akeAlternatifAcilis(ERISIM.acilis)) return; atl3dAcilis(); }
+/* Açılış politikası: tam animasyon YALNIZ ilk ziyarette otomatik oynar; geri dönen ziyaretçi beklemez. Eski kayıtlar (ake.intro / ake.intro3d) da "görüldü" sayılır. "Önizle" (zorla) her zaman çalışır. */
+function atlGoruldu() { try { return !!(LS.get("ake.acilis.goruldu") || LS.get("ake.intro3d") || LS.get("ake.intro")); } catch (e) { return false; } }
+function atlGorulduYaz() { try { LS.set("ake.acilis.goruldu", "1"); } catch (e) { } }
+function atl3dIlk() { if (window.__atl3d || document.getElementById("atlIntro") || atlHareketAz() || atlGoruldu()) return; atlGorulduYaz(); if (ERISIM.acilis !== "esik" && akeAlternatifAcilis(ERISIM.acilis)) return; atl3dAcilis(); }
 function atlKur() { if (route() !== "tanitim") return; ATLAS.mount(); atlIntro(false); }
 
 Object.assign(OZ_ACT, {

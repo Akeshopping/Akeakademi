@@ -197,7 +197,7 @@ class _Kahraman extends StatelessWidget {
           child: AnimatedContainer(duration: const Duration(milliseconds: 260), curve: Curves.easeOutCubic, width: sikisik ? 40 : (kucuk ? 56 : 88), child: AkeAmblem(genislik: sikisik ? 40 : (kucuk ? 56 : 88))),
         ),
         SizedBox(height: sikisik ? 8 : (kucuk ? 12 : 20)),
-        const Text('YKS 2027', style: TextStyle(color: Color(0xFFF27D6D), fontWeight: FontWeight.w700, fontSize: 12, letterSpacing: 3.2)),
+        const Text('YKS 2027', style: TextStyle(color: Color(0xFFF9A99D), fontWeight: FontWeight.w700, fontSize: 12, letterSpacing: 3.2)),
         const SizedBox(height: 8),
         Semantics(header: true, child: Text('AKE Akademi', textAlign: TextAlign.center, style: TextStyle(color: AkeTok.porselen, fontSize: kucuk ? 26 : 34, fontWeight: FontWeight.w700, height: 1.05, letterSpacing: -0.3))),
         if (!kucuk && !sikisik) ...[

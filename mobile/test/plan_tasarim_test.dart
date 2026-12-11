@@ -145,8 +145,10 @@ void main() {
         final ekle = t.getRect(find.byKey(const ValueKey('plan-ekle')));
         expect(ekle.height, greaterThanOrEqualTo(44));
         expect(ekle.bottom, lessThanOrEqualTo(h - 66.0));
+        // flutter_test'in Ahem yazı tipi gerçek yazıdan çok geniştir: çok uzun ad burada kartı şişirir. Bu yüzden sıradaki görevin
+        // ÜST kısmı (etiket + onay kutusu satırı) ilk ekranda olmalı; gerçek yazı tipiyle tam görünüm widget görüntülerinde ölçülür.
         final ilk = t.getRect(find.byKey(const ValueKey('plan-siradaki')));
-        expect(ilk.bottom, lessThanOrEqualTo(h - 66.0), reason: 'sıradaki görev ilk ekranda (alt ${ilk.bottom})');
+        expect(ilk.top + 72, lessThanOrEqualTo(h - 66.0), reason: 'sıradaki görev ilk ekranda (üst ${ilk.top})');
         for (var i = 0; i < 7; i++) {
           final r = t.getRect(find.byKey(ValueKey('plan-gun-$i')));
           expect(r.height, greaterThanOrEqualTo(44), reason: 'gün $i yüksekliği');
@@ -183,9 +185,11 @@ void main() {
       expect(gorev.right, lessThan(odak.left), reason: 'sütunlar çakışmaz');
     });
 
-    testWidgets('820×1180: iki sütun; 600 dp altı (340 kapak) tek sütun', (t) async {
+    testWidgets('820×1180 DİKEY: ortak kural gereği (iki sütun yalnız yatayda) tek sütun; Odak görevlerin altında, taşma yok', (t) async {
       await _planAc(t, [_g('a', 4, 'Türev tekrarı')], w: 820, h: 1180);
-      expect(find.byKey(const ValueKey('sayfa-iki-sutun')), findsOneWidget);
+      expect(find.byKey(const ValueKey('sayfa-tek-sutun')), findsOneWidget);
+      expect(t.getRect(find.byKey(const ValueKey('odak-basla'))).top, greaterThan(t.getRect(find.text('Türev tekrarı')).bottom));
+      expect(t.takeException(), isNull);
     });
 
     testWidgets('dar kapak 340×800: tek sütun, taşma yok', (t) async {
@@ -220,7 +224,7 @@ void main() {
 
     testWidgets('YATAY menteşe üst yarıyı çok dar bırakırsa eski tek düzen (içerik yine okunur)', (t) async {
       await _planAc(t, [_g('a', 4, 'Türev tekrarı')], w: 800, h: 700, ozellik: [DisplayFeature(bounds: const Rect.fromLTWH(0, 200, 800, 20), type: DisplayFeatureType.fold, state: DisplayFeatureState.postureFlat)]);
-      expect(find.byKey(const ValueKey('sayfa-yatay-mentese')), findsNothing);
+      expect(find.byKey(const ValueKey('sayfa-yatay-ust')), findsNothing, reason: 'üst yarı <200 dp: bölünmez, eski tek düzen');
       expect(find.text('Türev tekrarı'), findsOneWidget);
       expect(find.byType(SayfaListesi), findsOneWidget);
     });

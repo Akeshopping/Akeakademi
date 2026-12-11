@@ -218,8 +218,20 @@ class _PlanSekmesiState extends State<PlanSekmesi> {
     final digerGunler = [for (var i = 0; i < 7; i++) (bugun + i) % 7].where((g) => g != gun && liste.any((p) => p.gun == g)).toList();
     final ust = <Widget>[
       Row(children: [
-        const Expanded(child: Text('Planım', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15))),
-        if (liste.isNotEmpty) Hap('$bitenSayi / ${liste.length}'),
+        // Başlık + sayaç tek satırda ölçeklenir (dar ekran/büyük yazıda harf harf kırılmaz, düğmeyi ezmez).
+        Expanded(
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                const Text('Planım', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15)),
+                if (liste.isNotEmpty) ...[const SizedBox(width: 10), Hap('$bitenSayi / ${liste.length}')],
+              ]),
+            ),
+          ),
+        ),
         const SizedBox(width: 8),
         if (kompakt)
           Semantics(
@@ -383,8 +395,9 @@ class _GunKarti extends StatelessWidget {
     final bitti = gorevler.where((g) => g.bitti).toList();
     final yarim = gorevler.where((g) => !g.bitti).toList();
     final String durum = planBos ? 'bos' : (gorevler.isEmpty ? 'gun-bos' : (yarim.isEmpty ? 'tamam' : 'var'));
-    final baslik = Row(children: [
-      Expanded(child: Text(ad, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, height: 1.2))),
+    // Wrap: dar ekran/büyük yazıda sayaç alt satıra iner; gün adı harf harf kırılmaz.
+    final baslik = Wrap(spacing: 10, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
+      Text(ad, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, height: 1.2)),
       if (gorevler.isNotEmpty) Hap('${bitti.length}/${gorevler.length} tamam'),
     ]);
     final List<Widget> donus = bugunMu ? const <Widget>[] : [const SizedBox(height: 8), Align(alignment: Alignment.centerLeft, child: AkeDugme('Bugüne dön', key: const ValueKey('plan-bugune-don'), tur: DugmeTuru.cizgili, kompakt: true, genis: false, basinca: bugune))];

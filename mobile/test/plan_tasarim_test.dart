@@ -266,7 +266,7 @@ void main() {
     });
   });
 
-  group('Plan · "Haftayı sıfırla" (yalnız bu ekranda; web Plan'ında bu düğme yok)', () {
+  group('Plan · "Haftayı sıfırla" (yalnız bu ekranda; web Plan sayfasında bu düğme yok)', () {
     testWidgets('tamamlanan görev yoksa düğme görünmez; "Planı temizle" ayrı ve alt alta', (t) async {
       await _planAc(t, [_g('a', 4, 'Türev tekrarı'), _g('b', 5, 'Geometri')], h: 2400);
       expect(find.byKey(const ValueKey('plan-haftayi-sifirla')), findsNothing);

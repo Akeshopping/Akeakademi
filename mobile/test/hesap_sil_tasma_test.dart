@@ -4,7 +4,7 @@ import 'package:ake_akademi/durum/uygulama.dart' show MenuSayfasi;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'ozellik_test.dart' show ac, gorunurDokun;
+import 'ozellik_test.dart' show ac;
 import 'sahte_sunucu.dart';
 
 void main() {
@@ -22,7 +22,9 @@ void main() {
             final m = await ac(t, s, genislik: w, yukseklik: h);
             m.menuyeGit(MenuSayfasi.ayarlar);
             await t.pumpAndSettle();
-            await gorunurDokun(t, find.byKey(const ValueKey('hesap-sil')));
+            await t.dragUntilVisible(find.byKey(const ValueKey('hesap-sil')), find.byType(Scrollable).first, const Offset(0, -200), maxIteration: 120);
+            await t.pumpAndSettle();
+            await t.tap(find.byKey(const ValueKey('hesap-sil')));
             await t.pumpAndSettle();
             if (klavye > 0) {
               t.view.viewInsets = FakeViewPadding(bottom: klavye);

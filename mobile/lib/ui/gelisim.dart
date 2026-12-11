@@ -438,8 +438,17 @@ class DenemeGecmisiKarti extends StatelessWidget {
                 ]),
               ),
               const SizedBox(width: 10),
-              Text(_net(d.net), key: ValueKey('deneme-net-${d.id}'), style: rakamStili(t.murekkep, 22)),
-              Text(' net', style: TextStyle(color: t.murekkep3, fontSize: 12)),
+              // Büyük yazıda satır taşmasın: net değeri sığacak kadar küçülür (kaybolmaz).
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerRight,
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Text(_net(d.net), key: ValueKey('deneme-net-${d.id}'), style: rakamStili(t.murekkep, 22)),
+                    Text(' net', style: TextStyle(color: t.murekkep3, fontSize: 12)),
+                  ]),
+                ),
+              ),
             ]),
           ),
       ]),

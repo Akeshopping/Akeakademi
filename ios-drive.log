@@ -1,0 +1,46 @@
+The following plugins do not support Swift Package Manager for ios:
+  - flutter_secure_storage
+This will become an error in a future version of Flutter. Please contact the plugin maintainers to request Swift Package Manager adoption.
+Running Xcode build...                                          
+Xcode build done.                                           263.7s
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:53496/Z4eVVb0Bpak=/
+VMServiceFlutterDriver: Isolate found with number: 3201935481980431
+VMServiceFlutterDriver: Isolate 3201935481980431 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+VMServiceFlutterDriver: Connected to Flutter application.
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+Failure Details:
+Failure in method: ekran yürüyüşü: giriş → ana → Soru çöz → soru → Gelişim → Plan → Ayarlar (açık ve koyu)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following TestFailure was thrown running a test:
+Expected: null
+  Actual: FlutterError:<A RenderFlex overflowed by 142 pixels on
+the bottom.>
+ekranda taşma/çizim hatası: 71-hesap-sil-onay-koyu
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.ek (file:///Users/runner/work/Akeakademi/Akeakademi/mobile/integration_test/ekranlar_test.dart:122:7)
+<asynchronous suspension>
+#5      main.<anonymous closure>.yuru (file:///Users/runner/work/Akeakademi/Akeakademi/mobile/integration_test/ekranlar_test.dart:313:7)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///Users/runner/work/Akeakademi/Akeakademi/mobile/integration_test/ekranlar_test.dart:330:5)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#9      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+<asynchronous suspension>
+
+This was caught by the test expectation on the following line:
+  file:///Users/runner/work/Akeakademi/Akeakademi/mobile/integration_test/ekranlar_test.dart line 122
+The test description was:
+  ekran yürüyüşü: giriş → ana → Soru çöz → soru → Gelişim → Plan
+  → Ayarlar (açık ve koyu)
+═════════════════════════════════════════════════════════════════
+
+end of failure 1
+
+
+

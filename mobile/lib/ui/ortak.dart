@@ -17,15 +17,18 @@ class MentesedenAsagi extends StatefulWidget {
 }
 
 class _MentesedenAsagiDurumu extends State<MentesedenAsagi> {
+  final GlobalKey _kutu = GlobalKey();
   double _ust = 0;
 
+  /// Çocuğun doğal konumu (kaydırma payı çıkarılarak) bandı kesiyorsa bandın altına iter; kesmiyorsa dokunmaz.
   void _olc() {
     if (!mounted) return;
     final h = yatayKatlama(context);
-    final ro = context.findRenderObject();
+    final ro = _kutu.currentContext?.findRenderObject();
     if (h == null || ro is! RenderBox || !ro.attached) return;
-    final top = ro.localToGlobal(Offset.zero).dy;
-    final yeni = h.alt > top ? h.alt - top + 16 : 0.0;
+    final dogalUst = ro.localToGlobal(Offset.zero).dy - _ust;
+    final kesiyor = dogalUst < h.alt && dogalUst + ro.size.height > h.ust;
+    final yeni = kesiyor ? h.alt - dogalUst + 16 : 0.0;
     if ((yeni - _ust).abs() > 0.5) setState(() => _ust = yeni);
   }
 
@@ -33,7 +36,7 @@ class _MentesedenAsagiDurumu extends State<MentesedenAsagi> {
   Widget build(BuildContext context) {
     if (yatayKatlama(context) == null) return widget.child;
     WidgetsBinding.instance.addPostFrameCallback((_) => _olc());
-    return Align(alignment: Alignment.topCenter, child: Padding(padding: EdgeInsets.only(top: _ust), child: widget.child));
+    return Align(alignment: Alignment.topCenter, child: Padding(padding: EdgeInsets.only(top: _ust), child: KeyedSubtree(key: _kutu, child: widget.child)));
   }
 }
 

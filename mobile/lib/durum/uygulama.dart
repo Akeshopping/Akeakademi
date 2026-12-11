@@ -162,7 +162,8 @@ class UygulamaModeli extends ChangeNotifier {
       final c = await ayar.oku('cam');
       cam = (c == 'opak' || c == 'berrak') ? c! : 'dengeli';
       // Eski sürümlerin '1' (görüldü) kaydı artık açılışı engellemez.
-      acilisOynat = (await ayar.oku('acilis')) != 'kapali';
+      // Tam animasyon YALNIZ ilk açılışta; tekrar gelen kullanıcı beklemez (görüldü kaydı 'acilis_goruldu'). 'acilis'='kapali' her zaman kapatır.
+      acilisOynat = (await ayar.oku('acilis')) != 'kapali' && (await ayar.oku('acilis_goruldu')) == null;
     } catch (_) {
       // Ayar deposu okunamazsa bile o süreçte açılışın gösterilmesine izin ver.
     }
@@ -211,6 +212,7 @@ class UygulamaModeli extends ChangeNotifier {
   void acilisBitti() {
     if (!acilisOynat) return;
     acilisOynat = false;
+    unawaited(ayar.yaz('acilis_goruldu', '1').catchError((_) {})); // ilk açılış görüldü; sonraki açılışlarda oynamaz
     notifyListeners();
   }
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderBox;
 import 'package:flutter/services.dart';
 
 import '../veri/api.dart';
@@ -240,11 +241,31 @@ class SayfaListesi extends StatelessWidget {
   final List<Widget> sag;
   final EdgeInsets padding;
   final ScrollPhysics? physics;
-  const SayfaListesi({super.key, this.ust = const [], required this.sol, this.sag = const [], this.padding = const EdgeInsets.fromLTRB(16, 14, 16, 24), this.physics});
+  /// > 0 ise: YATAY menteşe/kat izi (masa üstü konumu) varken ust+sol+sag sırasının ilk [yatayUstAdet] öğesi menteşenin ÜSTÜNDEKİ
+  /// yarıda, kalanı ALTINDAKİ yarıda kendi kaydırmasıyla gösterilir; menteşe bandı hiçbir içerik taşımaz. Yarılardan biri çok darsa
+  /// (üst <200 dp, alt <240 dp) ya da menteşe yoksa eski düzen kullanılır.
+  final int yatayUstAdet;
+  const SayfaListesi({super.key, this.ust = const [], required this.sol, this.sag = const [], this.padding = const EdgeInsets.fromLTRB(16, 14, 16, 24), this.physics, this.yatayUstAdet = 0});
 
   @override
   Widget build(BuildContext context) {
     final padding = AltKatman.ekle(context, this.padding); // Berrak alt çubuğunun arkasında kayarken son öğe çubuğun altında kalmaz
+    final yatay = yatayUstAdet > 0 ? yatayKatlama(context) : null;
+    if (yatay != null) {
+      return _YatayBolunmus(
+        key: const ValueKey('sayfa-yatay-mentese'),
+        mentese: yatay,
+        ustAdet: yatayUstAdet,
+        cocuklar: [...ust, ...sol, ...sag],
+        padding: padding,
+        physics: physics,
+        yedek: (c) => _govde(c, padding),
+      );
+    }
+    return _govde(context, padding);
+  }
+
+  Widget _govde(BuildContext context, EdgeInsets padding) {
     return AltinaTasan(child: LayoutBuilder(builder: (context, k) {
       final mq = MediaQuery.of(context);
       // Kat izi / menteşe: içerik penceresinin sağa yaslı olduğu varsayılır (solda gezinme olabilir); sütunlar izin iki yanına oturur,
@@ -292,6 +313,46 @@ class SayfaListesi extends StatelessWidget {
         ]),
       );
     }));
+  }
+}
+
+/// Yatay menteşe: içerik menteşenin üstünde ve altında iki ayrı kaydırmalı yarıya bölünür (bkz. [SayfaListesi.yatayUstAdet]).
+class _YatayBolunmus extends StatefulWidget {
+  final ({double ust, double alt}) mentese;
+  final int ustAdet;
+  final List<Widget> cocuklar;
+  final EdgeInsets padding;
+  final ScrollPhysics? physics;
+  final Widget Function(BuildContext) yedek;
+  const _YatayBolunmus({super.key, required this.mentese, required this.ustAdet, required this.cocuklar, required this.padding, required this.physics, required this.yedek});
+  @override
+  State<_YatayBolunmus> createState() => _YatayBolunmusState();
+}
+
+class _YatayBolunmusState extends State<_YatayBolunmus> {
+  double _ust0 = -1; // bu alanın pencere içindeki üst konumu (başlık/çubuk yüksekliği)
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, k) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        final kutu = context.findRenderObject();
+        if (kutu is! RenderBox || !kutu.hasSize) return;
+        final y = kutu.localToGlobal(Offset.zero).dy;
+        if ((y - _ust0).abs() > 0.5) setState(() => _ust0 = y);
+      });
+      final ust0 = _ust0 < 0 ? 0.0 : _ust0;
+      final ustYuk = widget.mentese.ust - 8 - ust0;
+      final altBas = widget.mentese.alt + 8 - ust0;
+      if (ustYuk < 200 || k.maxHeight - altBas < 240) return widget.yedek(context);
+      final n = widget.ustAdet.clamp(0, widget.cocuklar.length).toInt();
+      final yan = k.maxWidth > kOkumaSutunu + 2 * widget.padding.left ? (k.maxWidth - kOkumaSutunu) / 2 : widget.padding.left;
+      final p = EdgeInsets.fromLTRB(yan, widget.padding.top, yan, 12);
+      return Stack(children: [
+        Positioned(left: 0, right: 0, top: 0, height: ustYuk, child: ListView(key: const ValueKey('sayfa-yatay-ust'), physics: widget.physics, padding: p, children: widget.cocuklar.take(n).toList())),
+        Positioned(left: 0, right: 0, top: altBas, bottom: 0, child: ListView(key: const ValueKey('sayfa-yatay-alt'), physics: widget.physics, padding: EdgeInsets.fromLTRB(yan, 12, yan, widget.padding.bottom), children: widget.cocuklar.skip(n).toList())),
+      ]);
+    });
   }
 }
 

@@ -1438,6 +1438,31 @@ html .vitrin,html .sc3-hero{background:linear-gradient(135deg,var(--ink-fixed) 0
 .durum.bos{display:flex;flex-direction:column;gap:4px;padding:18px;border:1px dashed var(--line);border-radius:var(--r);background:var(--sunk);color:var(--ink2);font-size:14px}
 .durum.bos b{color:var(--ink);font-size:15px}
 
+/* ---- Plan: gün şeridi, sıradaki görev, tamamlananlar ---- */
+.plan-gunler{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+@media (max-width:480px){.plan-glass .vhead p{display:none}}
+.plan-gunler .pg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;padding:6px 0;min-width:0;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+.plan-gunler .pg-ad{font-weight:650;font-size:13px;white-space:nowrap}
+.plan-gunler .pg-n{font-size:12px;color:var(--ink2);white-space:nowrap}
+.plan-gunler .pg.bugun{border-color:var(--form)}
+.plan-gunler .pg.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.plan-gunler .pg.on .pg-n{color:inherit;opacity:.9}
+.plan-gunler .pg:focus-visible{outline:3px solid var(--form);outline-offset:2px}
+.plan-bugun .card-h{flex-wrap:wrap;gap:8px}
+.plan-bugun .pg-gorev{position:relative;min-height:48px;align-items:center;padding:10px 4px}
+.plan-bugun .pg-gorev input[type=checkbox]{width:24px;height:24px;margin:0}
+.plan-bugun .pg-gorev.siradaki{flex-wrap:wrap;border:1px solid var(--form);border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--form) 8%,var(--card));margin-bottom:6px}
+.plan-bugun .pg-sira{flex:0 0 100%;margin:0;font-size:12px;color:var(--ink2)}
+.plan-bugun .pg-dk{color:var(--ink2)}
+.plan-bugun .pg-gorev.done .tt{color:var(--ink2)}
+.plan-bugun .pg-bitti{display:grid;gap:4px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line2)}
+.plan-bugun .durum.ok{margin-bottom:10px}
+.plan-bugun .durum .btn{margin-top:8px}
+.week .task{align-items:center}
+.week .task .tl{display:flex;align-items:flex-start;gap:9px;flex:1;min-width:0;min-height:36px;cursor:pointer}
+.week .task.done .tt{color:var(--ink2)}
+@media (pointer:coarse){.week .task button.x{min-width:44px;min-height:44px;font-size:20px}.week .task .tl{min-height:44px;align-items:center}.week .task input[type=checkbox]{width:22px;height:22px}}
+
 /* ---- 19. gelişim: ilk kullanım durumu ---- */
 .ilk{display:flex;flex-direction:column;gap:14px;padding:24px;background:linear-gradient(180deg,var(--card),var(--sunk))}
 .ilk h2{font-size:24px;letter-spacing:-.015em;margin:0}
@@ -8850,27 +8875,54 @@ function vCards() {
 const deckName = d => d === "mine" ? "Benim kartlarım" : (DECKS.find(x => x.id === d) || { n: "" }).n;
 
 /* ---------- Çalışma planım ---------- */
-function planBugun(T, ti) {
-  const ts = T.filter(t => t.day === ti), dn = ts.filter(t => t.done).length;
-  return `<section class="card plan-bugun"><div class="card-h"><h2>Bugün · ${DAYS[ti]}</h2><span class="small muted">${dn}/${ts.length} tamam</span></div>
-    ${ts.length ? `<div class="bar ok"><i style="width:${pct(dn, ts.length)}%"></i></div><div class="list">${ts.map(taskRow).join("")}</div>` : `<div class="durum bos"><b>Bugün için görev yok</b><span>Aşağıdan bir görev ekle ya da haftalık planını oluştur.</span><button type="button" class="btn pri ilk-gorev" data-a="planIlkGorev">İlk görevini ekle</button></div>`}</section>`;
+const GUN_KISA = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
+/* Plan · gün şeridi: seçili gün (varsayılan bugün) aşağıdaki ana kartta görünür. Veri değişmez; yalnız görünüm. */
+function planGunSeridi(T, gi, ti) {
+  return `<div class="plan-gunler" role="group" aria-label="Gün seç">${DAYS.map((d, i) => {
+    const ts = T.filter(t => t.day === i), dn = ts.filter(t => t.done).length;
+    const etiket = `${d}${i === ti ? ", bugün" : ""}, ${ts.length ? `${ts.length} görev, ${dn} tamam` : "görev yok"}`;
+    return `<button type="button" class="pg${i === gi ? " on" : ""}${i === ti ? " bugun" : ""}" data-a="planGun" data-v="${i}" aria-pressed="${i === gi}" aria-label="${etiket}"><span class="pg-ad" aria-hidden="true">${GUN_KISA[i]}</span><span class="pg-n" aria-hidden="true">${ts.length ? (dn === ts.length ? "✓" : `${dn}/${ts.length}`) : "–"}</span></button>`; }).join("")}</div>`;
+}
+function planGorev(t, sira) {
+  return `<label class="task pg-gorev${sira ? " siradaki" : ""}${t.done ? " done" : ""}">${sira ? `<span class="eyebrow pg-sira">Sıradaki</span>` : ""}<input type="checkbox" data-c="taskDone" data-id="${t.id}"${t.done ? " checked" : ""}><span class="tt">${esc(t.text)}${t.s && SUBJ[t.s] ? ` <span class="pill" data-g="${dg(t.s)}">${esc(SUBJ[t.s].n)}</span>` : ""}${t.min ? ` <span class="small pg-dk">${t.min} dk</span>` : ""}</span></label>`;
+}
+function planBugun(T, gi, ti) {
+  gi = gi == null ? ti : gi;
+  const ts = T.filter(t => t.day === gi), dn = ts.filter(t => t.done).length, bu = gi === ti, ad = bu ? `Bugün · ${DAYS[gi]}` : DAYS[gi];
+  const ek = `<button type="button" class="btn sm" data-a="planIlkGorev">Görev ekle</button>`;
+  const baslik = `<div class="card-h"><h2>${ad}</h2><span class="row" style="gap:8px">${bu ? "" : `<button type="button" class="btn ghost sm" data-a="planGun" data-v="${ti}">Bugüne dön</button>`}${ts.length ? `<span class="small muted">${dn}/${ts.length} tamam</span>` : ""}${T.length ? ek : ""}</span></div>`;
+  const yuk = !T.length && ["loading", "slow", "retry"].includes(cloud.state);
+  if (yuk) {
+    const yav = cloud.state === "loading";
+    return `<section class="card plan-bugun" data-durum="yuk">${baslik}<div class="durum ${yav ? "" : "warn"}" role="${yav ? "status" : "alert"}"><i aria-hidden="true">${yav ? "…" : "!"}</i><div><b>${yav ? "Planın getiriliyor" : "Planın yüklenemedi"}</b><p>${yav ? "Hesabın yüklenirken görevlerin burada görünür." : "Hesabına ulaşılamadı; boş görünen plan gerçekten boş olmayabilir. Yeni görev eklemeden önce tekrar dene."}</p>${yav ? "" : `<button type="button" class="btn pri sm" data-a="planYenile">Tekrar dene</button>`}</div></div></section>`;
+  }
+  if (!T.length) return `<section class="card plan-bugun" data-durum="bos">${baslik}<div class="durum bos"><b>Henüz planın yok</b><span>İlk görevini yaz ya da haftalık planını oluştur; bugünün görevleri burada görünür.</span><button type="button" class="btn pri ilk-gorev" data-a="planIlkGorev">İlk görevini ekle</button></div></section>`;
+  if (!ts.length) {
+    const sonraki = [1, 2, 3, 4, 5, 6, 7].map(k => (gi + k) % 7).find(d => T.some(t => t.day === d && !t.done));
+    return `<section class="card plan-bugun" data-durum="gun-bos">${baslik}<div class="durum bos"><b>${bu ? "Bugün" : DAYS[gi]} için görev yok</b><span>${sonraki != null ? `Sıradaki görevin ${DAYS[sonraki]} günü.` : "Bu günü boş bırakabilir ya da görev ekleyebilirsin."}</span><button type="button" class="btn pri ilk-gorev" data-a="planIlkGorev">Bu güne görev ekle</button></div></section>`;
+  }
+  const yarim = ts.filter(t => !t.done), bitti = ts.filter(t => t.done), tamam = !yarim.length;
+  return `<section class="card plan-bugun" data-durum="${tamam ? "tamam" : "var"}">${baslik}<div class="bar ok" role="img" aria-label="${dn}/${ts.length} tamam"><i style="width:${pct(dn, ts.length)}%"></i></div>
+    ${tamam ? `<div class="durum ok" role="status"><i aria-hidden="true">✓</i><div><b>${bu ? "Bugünkü görevlerin tamam" : `${DAYS[gi]} görevleri tamam`}</b><p>Yeni bir görev ekleyebilir ya da dinlenebilirsin.</p></div></div>` : ""}
+    <div class="list">${yarim.map((t, i) => planGorev(t, i === 0)).join("")}</div>
+    ${bitti.length ? `<div class="pg-bitti"><span class="small muted">Tamamlananlar · ${bitti.length}</span><div class="list">${bitti.map(t => planGorev(t, false)).join("")}</div></div>` : ""}</section>`;
 }
 function vPlan() {
-  const T = S.plan.tasks, done = T.filter(t => t.done).length, ti = todayIdx();
+  const T = S.plan.tasks, done = T.filter(t => t.done).length, ti = todayIdx(), gi = UI.planGun == null ? ti : UI.planGun;
   return `<div class="view plan-glass">
   <div class="vhead"><span class="eyebrow">Haftalık düzen</span><h1>Çalışma planım</h1><p>Her gün için görev yaz ya da ${IN_CLAUDE ? "Claude" : "Premium'daki AI"} zayıf konularına ve alanına göre bir hafta hazırlasın.</p></div>
-  <div class="plan-grid"><div class="plan-main">${planBugun(T, ti)}
+  <div class="plan-grid"><div class="plan-main">${planGunSeridi(T, gi, ti)}${planBugun(T, gi, ti)}
   <div class="card plan-ozet"><div class="row" style="justify-content:space-between"><div class="stack" style="gap:6px;flex:1;min-width:200px"><b>${done}/${T.length} görev tamam</b><div class="bar ok"><i style="width:${pct(done, T.length)}%"></i></div></div>
     <div class="row">${aiOn() ? `<button class="btn pri" data-a="planAI" ${UI.planBusy ? "disabled" : ""}>${UI.planBusy ? "Plan hazırlanıyor…" : "AI ile haftalık plan"}</button>` : ""}${T.length ? `<button class="btn" data-a="planReset">Tikleri temizle</button><button class="btn ghost" data-a="planClearAsk">Planı sil</button>` : ""}</div></div>
     ${UI.planErr ? `<p class="small" style="color:var(--bad);margin-top:8px">${esc(UI.planErr)}</p>` : ""}</div>
   <form class="card stack" data-s="addTask"><h2>Görev ekle</h2><div class="fields">
-    <label class="f">Gün<select class="in" name="day">${DAYS.map((d, i) => `<option value="${i}"${i === ti ? " selected" : ""}>${d}</option>`).join("")}</select></label>
+    <label class="f">Gün<select class="in" name="day">${DAYS.map((d, i) => `<option value="${i}"${i === gi ? " selected" : ""}>${d}</option>`).join("")}</select></label>
     <label class="f" style="grid-column:span 2">Görev<input class="in" name="text" required maxlength="140" placeholder="Örn. 40 paragraf sorusu"></label>
     <label class="f">Ders<select class="in" name="s"><option value="">Seçme</option>${subjOpts("")}</select></label>
     <label class="f">Süre (dk)<input class="in" name="min" type="number" min="0" max="600" placeholder="60"></label></div>
     <button class="btn" style="align-self:flex-start">Ekle</button></form></div>
   <aside class="plan-side" aria-label="Odak odası">${pomoKart()}</aside></div>
-  <div class="week">${DAYS.map((d, i) => { const ts = T.filter(t => t.day === i); return `<div class="card day ${i === ti ? "today" : ""}"><h3>${d}${i === ti ? ` <span class="pill form">Bugün</span>` : ""}</h3><div class="list" style="margin-top:6px">${ts.length ? ts.map(t => `<div class="task ${t.done ? "done" : ""}${i < ti && !t.done ? " late" : ""}"><input type="checkbox" data-c="taskDone" data-id="${t.id}"${t.done ? " checked" : ""} aria-label="Tamamlandı"><span class="tt">${esc(t.text)}${t.s && SUBJ[t.s] ? ` <span class="pill" data-g="${dg(t.s)}">${esc(SUBJ[t.s].n)}</span>` : ""}${t.min ? ` <span class="faint small">${t.min} dk</span>` : ""}${i < ti && !t.done ? ` <span class="pill warn">Gecikti</span>` : ""}</span><button class="x" data-a="taskDel" data-id="${t.id}" aria-label="Görevi sil">×</button></div>`).join("") : `<p class="small faint" style="padding:6px 0">Boş gün</p>`}</div></div>`; }).join("")}</div>
+  <div class="week">${DAYS.map((d, i) => { const ts = T.filter(t => t.day === i); return `<div class="card day ${i === ti ? "today" : ""}"><h3>${d}${i === ti ? ` <span class="pill form">Bugün</span>` : ""}</h3><div class="list" style="margin-top:6px">${ts.length ? ts.map(t => `<div class="task ${t.done ? "done" : ""}${i < ti && !t.done ? " late" : ""}"><label class="tl"><input type="checkbox" data-c="taskDone" data-id="${t.id}"${t.done ? " checked" : ""} aria-label="${esc(t.text)}, tamamlandı"><span class="tt">${esc(t.text)}${t.s && SUBJ[t.s] ? ` <span class="pill" data-g="${dg(t.s)}">${esc(SUBJ[t.s].n)}</span>` : ""}${t.min ? ` <span class="faint small">${t.min} dk</span>` : ""}${i < ti && !t.done ? ` <span class="pill warn">Gecikti</span>` : ""}</span></label><button class="x" data-a="taskDel" data-id="${t.id}" aria-label="Görevi sil: ${esc(t.text)}">×</button></div>`).join("") : `<p class="small faint" style="padding:6px 0">Boş gün</p>`}</div></div>`; }).join("")}</div>
   </div>`;
 }
 
@@ -13203,6 +13255,8 @@ Bu sonucu 6-10 satırda yorumla: güçlü yanı, en acil 3 konu ve gelecek hafta
   planReset() { S.plan.tasks.forEach(t => t.done = false); touch("plan"); render(); },
   planClearAsk() { openModal("Plan silinsin mi?", "<p>Haftalık plandaki bütün görevler silinecek.</p>", [{ l: "Vazgeç", a: "modalClose" }, { l: "Sil", a: "planClear", k: "pri" }]); },
   planClear() { S.plan.tasks = []; touch("plan"); UI.modal = null; render(); },
+  planGun(d) { UI.planGun = +d.v === todayIdx() ? null : +d.v; render(); },
+  planYenile() { if (!IN_CLAUDE && HESAP.user) hesapEsitle(); else toast("Hesaba şu an ulaşılamıyor; birazdan tekrar dene."); render(); },
   taskDel(d) { S.plan.tasks = S.plan.tasks.filter(t => t.id !== d.id); touch("plan"); render(); },
   async exportData() {
     const data = JSON.stringify({ app: "ake-akademi", v: 1, date: new Date().toISOString(), state: S });

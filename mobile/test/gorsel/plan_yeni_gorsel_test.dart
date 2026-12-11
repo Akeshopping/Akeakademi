@@ -170,7 +170,7 @@ void main() {
             var bozuk = 0;
             for (var y = 540; y < 560; y++) {
               final renkler = <int>{};
-              for (var x = 0; x < w.toInt(); x++) {
+              for (var x = 100; x < w.toInt(); x++) { // x<100: soldaki gezinme rayı tüm yüksekliği kaplar (içerik değil)
                 final i = (y * w.toInt() + x) * 4;
                 renkler.add((rgba0[i] >> 2) << 16 | (rgba0[i + 1] >> 2) << 8 | (rgba0[i + 2] >> 2));
               }

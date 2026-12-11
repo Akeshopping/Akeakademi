@@ -8518,7 +8518,7 @@ function modalHTML() {
 }
 function openModal(title, body, acts) { UI.modal = { title, body, acts: acts || [{ l: "Kapat", a: "modalClose" }] }; render(); }
 let toastT = null;
-function toastGeri(t, ms) { UI.toast = t; UI.toastGeri = 1; render(); clearTimeout(toastT); toastT = setTimeout(() => { UI.toast = null; UI.toastGeri = null; UI.undoTask = null; document.querySelectorAll(".toast,.run-toast").forEach(el => el.remove()); }, ms || 6000); }
+function toastGeri(t, ms) { UI.toast = t; UI.toastGeri = 1; render(); clearTimeout(toastT); toastT = setTimeout(() => { UI.toast = null; UI.toastGeri = null; UI.undoTask = null; UI.undoReset = null; document.querySelectorAll(".toast,.run-toast").forEach(el => el.remove()); }, ms || 6000); }
 function toast(t) { UI.toastGeri = null; UI.toast = t; try { bildirimSesi(bsesTur(t)); } catch (e) { } render(); clearTimeout(toastT); toastT = setTimeout(() => { UI.toast = null; document.querySelectorAll(".toast,.run-toast").forEach(el => el.remove()); }, 3800); }
 const tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`;
 const subjOpts = (sel, all) => (all ? `<option value="">Tüm dersler</option>` : "") + Object.entries(SUBJ).map(([k, v]) => `<option value="${k}"${sel === k ? " selected" : ""}>${v.n}</option>`).join("");
@@ -8920,7 +8920,7 @@ function vPlan() {
   <div class="vhead"><span class="eyebrow">Haftalık düzen</span><h1>Çalışma planım</h1><p>Her gün için görev yaz ya da ${IN_CLAUDE ? "Claude" : "Premium'daki AI"} zayıf konularına ve alanına göre bir hafta hazırlasın.</p></div>
   <div class="plan-grid"><div class="plan-main">${planGunSeridi(T, gi, ti)}${planBugun(T, gi, ti)}
   <div class="card plan-ozet"><div class="row" style="justify-content:space-between"><div class="stack" style="gap:6px;flex:1;min-width:200px"><b>${done}/${T.length} görev tamam</b><div class="bar ok"><i style="width:${pct(done, T.length)}%"></i></div></div>
-    <div class="row">${aiOn() ? `<button class="btn pri" data-a="planAI" ${UI.planBusy ? "disabled" : ""}>${UI.planBusy ? "Plan hazırlanıyor…" : "AI ile haftalık plan"}</button>` : ""}${T.length ? `<button class="btn" data-a="planReset">Tikleri temizle</button><button class="btn ghost" data-a="planClearAsk">Planı sil</button>` : ""}</div></div>
+    <div class="row">${aiOn() ? `<button class="btn pri" data-a="planAI" ${UI.planBusy ? "disabled" : ""}>${UI.planBusy ? "Plan hazırlanıyor…" : "AI ile haftalık plan"}</button>` : ""}${T.length ? `${done ? `<button class="btn" data-a="planReset">Haftayı sıfırla</button>` : ""}<button class="btn ghost" data-a="planClearAsk">Planı sil</button>` : ""}</div></div>
     ${UI.planErr ? `<p class="small" style="color:var(--bad);margin-top:8px">${esc(UI.planErr)}</p>` : ""}</div>
   <form class="card stack" data-s="addTask"><h2>Görev ekle</h2><div class="fields">
     <label class="f">Gün<select class="in" name="day">${DAYS.map((d, i) => `<option value="${i}"${i === gi ? " selected" : ""}>${d}</option>`).join("")}</select></label>
@@ -13300,7 +13300,9 @@ Bu sonucu 6-10 satırda yorumla: güçlü yanı, en acil 3 konu ve gelecek hafta
     planAI();
   },
   planAIgo() { planAI(); },
-  planReset() { S.plan.tasks.forEach(t => t.done = false); touch("plan"); render(); },
+  /* Flutter Plan "Haftayı sıfırla" ile aynı: yalnız tamamlanan görev varsa; onay; görevler silinmez; 6 sn "Geri al". */
+  planReset() { const n = S.plan.tasks.filter(t => t.done).length; if (!n) return; openModal("Haftayı sıfırla?", `<p>${n} tamamlanan görev “yapılmadı” olur. Görevler silinmez. Hemen ardından geri alabilirsin.</p>`, [{ l: "Vazgeç", a: "modalClose" }, { l: "Sıfırla", a: "planResetOnay", k: "pri" }]); },
+  planResetOnay() { const ids = S.plan.tasks.filter(t => t.done).map(t => t.id); if (!ids.length) { UI.modal = null; render(); return; } S.plan.tasks.forEach(t => { if (ids.includes(t.id)) t.done = false; }); touch("plan"); UI.modal = null; UI.undoTask = null; UI.undoReset = ids; toastGeri(`Hafta sıfırlandı (${ids.length} görev)`, 6000); },
   planClearAsk() { openModal("Plan silinsin mi?", "<p>Haftalık plandaki bütün görevler silinecek.</p>", [{ l: "Vazgeç", a: "modalClose" }, { l: "Sil", a: "planClear", k: "pri" }]); },
   planClear() { S.plan.tasks = []; touch("plan"); UI.modal = null; render(); },
   planGun(d) { UI.planGun = +d.v === todayIdx() ? null : +d.v; render(); },
@@ -13308,10 +13310,12 @@ Bu sonucu 6-10 satırda yorumla: güçlü yanı, en acil 3 konu ve gelecek hafta
   taskDel(d) {
     // Silme hemen yazılır (eşitleme akışı aynı); yanlış dokunmaya karşı 6 sn "Geri al": aynı kimlik, gün, metin ve sıra.
     const idx = S.plan.tasks.findIndex(t => t.id === d.id); if (idx < 0) return;
-    const t0 = S.plan.tasks[idx]; S.plan.tasks = S.plan.tasks.filter(t => t.id !== d.id); UI.undoTask = { t: t0, idx }; touch("plan");
+    const t0 = S.plan.tasks[idx]; S.plan.tasks = S.plan.tasks.filter(t => t.id !== d.id); UI.undoReset = null; UI.undoTask = { t: t0, idx }; touch("plan");
     toastGeri(`Görev silindi: ${t0.text.length > 40 ? t0.text.slice(0, 40) + "…" : t0.text}`);
   },
   taskUndo() {
+    const ur = UI.undoReset; UI.undoReset = null;
+    if (ur) { S.plan.tasks.forEach(t => { if (ur.includes(t.id)) t.done = true; }); touch("plan"); UI.toast = null; UI.toastGeri = null; render(); return; }
     const u = UI.undoTask; UI.undoTask = null; UI.toast = null; UI.toastGeri = null;
     if (u && !S.plan.tasks.some(t => t.id === u.t.id)) { S.plan.tasks.splice(Math.min(u.idx, S.plan.tasks.length), 0, u.t); touch("plan"); }
     render();

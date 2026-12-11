@@ -78,3 +78,11 @@ Bu belge web (`index.html`, `--ake-*` değişkenleri) ve Flutter (`mobile/lib/ui
 
 ## Plan: "Haftayı sıfırla" bulgusu
 Yalnız Flutter Plan ekranında var, yalnız en az bir görev tamamlanmışsa görünür; onay iletişim kutusu + SnackBar "Geri al" (6 sn). Web Plan'da haftalık sıfırlama yok (`planClearAsk` "Plan silinsin mi?" ayrı).
+
+## Hesap silme onayı (iOS simülatör taşması, 9d1a772)
+- **Bulgu:** iPhone simülatöründe "Hesabın silinsin mi?" penceresi koyu temada 142 px RenderFlex taşması verdi. Widget testinde yeniden üretildi (62ddc66): 320×640, yazı ×2, klavye 300 → 262 px taşma (açık ve koyu); diğer 14 durum geçti. Neden: `AlertDialog` içeriği kaydırılıyordu ama başlık + eylem satırı kaydırılmıyordu; klavye ve büyük yazıda sabit kısım ekranı aşıyordu.
+- **Düzeltme:** başlık, metin, "SİL" alanı ve iki eylem tek kaydırılabilir gövdede. "Vazgeç" dolu ve üstte, "Hesabı kalıcı sil" çizgili ve altta, aralarında 16 dp boşluk; silme "SİL" yazılana kadar kapalı (kural değişmedi).
+- **Test:** `test/hesap_sil_onay_test.dart` (16 durum: 320/390 × yazı 1×/2× × klavye 0/300 × açık/koyu; ≥48 dp, boşluk ≥12 dp, klavyenin altında kalmaz, SİL yazılmadan istek gitmez).
+
+## Platform eşliği: "Haftayı sıfırla"
+- Flutter Plan'da vardı, web Plan'da yalnız "Tikleri temizle" (onaysız, geri alınamaz) ve "Planı sil" vardı. Aynı plan verisi (`S.plan.tasks[].done`) olduğundan fark giderildi: web'de de "Haftayı sıfırla" yalnız tamamlanan görev varsa görünür, onay sorar, görevleri silmez, 6 sn "Geri al" verir. Test: `tests/plan-web.mjs` 3d.

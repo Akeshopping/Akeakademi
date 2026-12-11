@@ -100,6 +100,28 @@ for (const yazi of ["n", "xl"]) {
   ok(r.length === 7 && r.every(([w, h, , sag]) => w >= 44 && h >= 44 && sag <= 320), `320 yazı=${yazi}: 7 gün düğmesi ≥44×44, taşmaz: ${JSON.stringify(r[0])}`);
   await c.close();
 }
+// 3d) "Haftayı sıfırla" (Flutter ile aynı): yalnız tamamlanan görev varsa; onay; silmez; geri alınır
+{
+  const { c, p } = await sayfa({ dokun: true }); await kur(p, "gun-bos");
+  ok(await p.locator('button[data-a="planReset"]').count() === 0, "tamamlanan görev yokken 'Haftayı sıfırla' görünmez");
+  await kur(p, "dolu");
+  const once = await p.evaluate(() => JSON.stringify(S.plan.tasks.map(t => [t.id, t.done])));
+  const bt = await p.locator('button[data-a="planReset"]').first();
+  ok((await bt.innerText()).trim() === "Haftayı sıfırla" && (await bt.boundingBox()).height >= 44, "düğme 'Haftayı sıfırla', ≥44px");
+  await bt.click(); await p.waitForTimeout(250);
+  ok(/tamamlanan görev/.test(await p.evaluate(() => (document.querySelector('[role="dialog"]') || document.body).innerText)), "onay penceresi tamamlanan görev sayısını söyler");
+  ok(await p.evaluate(() => JSON.stringify(S.plan.tasks.map(t => [t.id, t.done]))) === once, "onaydan önce veri aynı");
+  await p.click('[data-a="modalClose"] >> nth=0'); await p.waitForTimeout(200);
+  ok(await p.evaluate(() => JSON.stringify(S.plan.tasks.map(t => [t.id, t.done]))) === once, "Vazgeç hiçbir şey yazmaz");
+  await p.locator('button[data-a="planReset"]').first().click(); await p.waitForTimeout(250); await p.click('[data-a="planResetOnay"]'); await p.waitForTimeout(300);
+  const son = await p.evaluate(() => ({ n: S.plan.tasks.length, yapilan: S.plan.tasks.filter(t => t.done).length, toast: (document.querySelector(".toast") || {}).innerText || "", geri: !!document.querySelector(".toast .toast-geri") }));
+  ok(son.n === 6 && son.yapilan === 0 && /Hafta sıfırlandı/.test(son.toast) && son.geri, "onay: görevler silinmez, tikler kalkar, 'Geri al' görünür: " + son.toast.replace(/\n/g, " "));
+  await p.click(".toast .toast-geri"); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => JSON.stringify(S.plan.tasks.map(t => [t.id, t.done]))) === once, "Geri al aynı görevleri tekrar tamam yapar");
+  await p.evaluate(() => { const f = document.querySelector(".toast .toast-geri"); if (f) f.click(); }); await p.waitForTimeout(150);
+  ok(await p.evaluate(() => JSON.stringify(S.plan.tasks.map(t => [t.id, t.done]))) === once, "çift Geri al durumu bozmaz");
+  await c.close();
+}
 // 3c) Silme: geri alma, kalıcılık, eşitleme işaretleri (touch/dirty)
 {
   const { c, p, hatalar } = await sayfa({ dokun: true }); await kur(p, "dolu");

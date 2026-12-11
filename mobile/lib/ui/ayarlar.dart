@@ -354,19 +354,30 @@ class _SilOnayiState extends State<_SilOnayi> {
   Widget build(BuildContext context) {
     final t = context.ake;
     final tamam = _sade(_c.text) == 'SIL';
-    return AlertDialog(
-      title: const Text('Hesabın silinsin mi?'),
-      content: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Hesabın ve hesabında saklanan tüm çalışma verilerin sunucudan kalıcı olarak silinir. Bu işlem geri alınamaz. Hesabına bağlı paket kodu başka hesapta kullanılabilir hâle gelmeyebilir.'),
-        const SizedBox(height: 12),
-        Text('Onaylamak için SİL yaz.', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w600)),
-        const SizedBox(height: 8),
-        TextField(key: const ValueKey('sil-yaz'), controller: _c, autofocus: true, autocorrect: false, enableSuggestions: false, textCapitalization: TextCapitalization.characters, decoration: const InputDecoration(border: OutlineInputBorder()), onChanged: (_) => setState(() {})),
-      ])),
-      actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(false), child: const Text('Vazgeç')),
-        TextButton(key: const ValueKey('sil-onay'), onPressed: tamam ? () => Navigator.of(context).pop(true) : null, child: Text('Hesabı kalıcı sil', style: TextStyle(color: tamam ? t.yanlis : null))),
-      ],
+    // Başlık + metin + alan + eylemler TEK kaydırılabilir gövdede: klavye açık, dar ekran ya da büyük yazıda hiçbir parça taşmaz,
+    // her şeye kaydırarak ulaşılır. Güvenli eylem (Vazgeç) üstte ve dolu; silme eylemi altta, çizgili ve "SİL" yazılana kadar kapalı.
+    return Dialog(
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 420),
+        child: SingleChildScrollView(
+          key: const ValueKey('sil-kaydirma'),
+          padding: const EdgeInsets.all(20),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Semantics(header: true, child: const Text('Hesabın silinsin mi?', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700))),
+            const SizedBox(height: 12),
+            const Text('Hesabın ve hesabında saklanan tüm çalışma verilerin sunucudan kalıcı olarak silinir. Bu işlem geri alınamaz. Hesabına bağlı paket kodu başka hesapta kullanılabilir hâle gelmeyebilir.', style: TextStyle(height: 1.4)),
+            const SizedBox(height: 14),
+            Text('Onaylamak için SİL yaz.', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w600)),
+            const SizedBox(height: 8),
+            TextField(key: const ValueKey('sil-yaz'), controller: _c, autofocus: true, autocorrect: false, enableSuggestions: false, textCapitalization: TextCapitalization.characters, decoration: const InputDecoration(border: OutlineInputBorder()), onChanged: (_) => setState(() {})),
+            const SizedBox(height: 18),
+            AkeDugme('Vazgeç', key: const ValueKey('sil-vazgec'), basinca: () => Navigator.of(context).pop(false)),
+            const SizedBox(height: 16),
+            AkeDugme('Hesabı kalıcı sil', key: const ValueKey('sil-onay'), tur: DugmeTuru.cizgili, simge: Icons.delete_forever_rounded, basinca: tamam ? () => Navigator.of(context).pop(true) : null),
+          ]),
+        ),
+      ),
     );
   }
 }

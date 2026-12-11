@@ -453,7 +453,7 @@ jobs:
       - name: Görüntüleri üret
         env:
           GORSEL_DIZIN: ${{ github.workspace }}/gorsel-cikti
-        run: flutter test test/gorsel/gorsel_uret_test.dart test/gorsel/soru_yeni_gorsel_test.dart test/gorsel/plan_yeni_gorsel_test.dart --reporter expanded
+        run: flutter test test/gorsel/gorsel_uret_test.dart test/gorsel/soru_yeni_gorsel_test.dart test/gorsel/plan_yeni_gorsel_test.dart test/gorsel/gelisim_yeni_gorsel_test.dart --reporter expanded
       - name: Görüntüleri kanıt dalına yayınla
         if: always()
         env:

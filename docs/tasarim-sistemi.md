@@ -18,11 +18,11 @@ Bu belge web (`index.html`, `--ake-*` değişkenleri) ve Flutter (`mobile/lib/ui
 - Berrak: menü %70–72 örtülü + blur(22px); ikincil düğme %78 kart rengi + blur(14px). Ana düğme hiçbir zaman şeffaflaşmaz.
 - Otomatik opak'a düşme: `backdrop-filter` yok, `prefers-reduced-transparency`, `prefers-contrast: more`, `forced-colors`, düşük güç/`prefers-reduced-motion` (`fx-lite`).
 - Saklama: `ake.saydam` (on/off) + `ake.saydamSv` (dengeli/belirgin); eski "Şeffaf kartlar" tercihleri korunur.
-- Ölçülen en kötü bileşik kontrast (metin/menü): Berrak ≥ 5.6:1; ikincil düğme ≥ 4.5:1.
+- Web (Chromium) bileşik kontrast ölçümü: Berrak ≥ 5.6:1; ikincil düğme ≥ 4.5:1. Flutter Berrak yüzeyleri ayrıca widget görüntüsündeki GERÇEK arka plan pikselleriyle ölçülür (`test/gorsel/soru_yeni_gorsel_test.dart` → `olcum-berrak.json`; kenar/anti-alias pikselleri hariç). Son ölçüm: ipucu ≥ 6.14, alt gezinme etiketleri ≥ 4.79 (en düşük ölçülen piksel). Bu bir widget görüntüsüdür; cihaz ölçümü değildir.
 
 ## Flutter karşılığı
 - Seçim anahtarı `cam` (opak/dengeli/berrak), palet ve temadan bağımsız; yalnız cihazda saklanır (`UygulamaModeli.camDegistir`).
-- Gezinme yüzeyi opaklığı: Opak 1.00 · Dengeli 0.96 · Berrak 0.84 + blur 22; Berrak'ta pasif etiket `uzerindeKoyu2` (en kötü arka planda hesapla ≥ 4.5:1).
+- Gezinme yüzeyi opaklığı: Opak 1.00 · Dengeli 0.96 · Berrak 0.84 + blur 22; Berrak'ta pasif etiket `uzerindeKoyu2` (ölçüm: yukarıdaki piksel ölçümü; hesapla değil).
 - Yüksek karşıtlık ve hareket azaltma açıkken Opak'a zorlanır (kullanıcının seçimi silinmez).
 - Düzen kararı pencere alanına göre: `kTabletEsik` (600 dp) yan gezinme; dikey kat izi/menteşe varsa iki sütun izin iki yanına oturur ve üst kartlar sol sütunda kalır; her iki yan en az sütun alt sınırı değilse tek sütun.
 - Berrak'ta gerçek içerik gezinmenin ARKASINDA kayar: `AltKatmanKabi` (içerik tam alan + alttaki çubuk üst katman), `AltKatman`/`AltinaTasan` kaydırma alanının sonuna çubuk yüksekliği kadar boşluk bırakır, böylece son öğe örtülmez. Opak/Dengeli eski Column düzeninde kalır. Yüksek karşıtlık / hareket azaltma → opak.
@@ -38,4 +38,9 @@ Bu belge web (`index.html`, `--ake-*` değişkenleri) ve Flutter (`mobile/lib/ui
 - Telefon: tek sütun (≤720 dp), alt eylem çubuğu güvenli alanda, uzun soru / 2× yazıda son şık çubuğun altında kalmaz. Pasif "Cevapla"nın nedeni yazılır ("Cevaplamak için bir şık seç" / "Seçimin: C").
 - Geniş pencere (≥900 dp) ve dikey kat izi: iki panel — solda soru, sağda şıklar + açıklama; Cevapla sağ panelin hizasında. Paneller en az sütun genişliğinin %90'ı değilse tek sütun.
 - Web: sabit `.qnav` Berrak'ta cam (<900 px); Opak/Dengeli ve sistem "şeffaflığı azalt" açıkken opak.
-- Soru doğruluğu, hak ayırma, oturum ve cevap gönderme davranışı bu turda değişmedi.
+- Yatay katlama/menteşe (Flutter, yalnız Soru Çöz): menteşe şeridi içeriği kesiyorsa soru üst yarıda, şıklar + Cevapla alt yarıda; yarılardan biri çok darsa (<200/<240 dp) tek sütun. Diğer ekranlar yatay menteşe için henüz ele alınmadı.
+- Çalışma (study) modunda web ve Flutter aynı iki adımı izler: şık seç → "Cevapla · X" → kayıt + açıklama. Web artık dokunuşta kaydetmez; kayıt/kota mantığı aynı, yalnız tetik adımı Cevapla'ya taşındı. Deneme (exam) modunda seçim açıklama göstermeden değiştirilebilir, açıklama sonda gelir; bu bilinçli bir ürün kuralıdır (amaç: bitene kadar geri bildirim yok). Çalışmada onaylanmamış seçim, bitirişte boş sayılır.
+- Web alt çubuğu ≤480 px: tek satır (Önceki + seçim/Cevapla), 48 px dokunma yüksekliği; 320 px + 2× yazıda 151 → 79 px.
+- Ayarlar: Berrak seçili ama cihaz hafif efekt modundaysa (hareket azaltma, veri tasarrufu, düşük bellek/çekirdek) etkin durum ve kısa neden yazılır.
+- 320 px aralıklı yatay taşma: kaynak belirme animasyonunun 3B dönüşümüydü (2× yazı + hafif efekt); `#main .view{overflow-x:clip}` ve `tests/tasma-320-web.mjs` (kare kare örnekleme) ile korunur.
+- Soru doğruluğu, hak ayırma, oturum ve cevap gönderme davranışı değişmedi (kayıt sayısı testlerle doğrulandı).

@@ -424,6 +424,9 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
 
   AkeApi get _api => widget.model.api;
 
+  /// Süreli denemede son 5 dakika: kalan süre belirginleşir (simge + renk; animasyon ve anons yok).
+  bool get _sureAzaldi => _plan.sureDk > 0 && _kalanSn < 300;
+
   @override
   void initState() {
     super.initState();
@@ -537,22 +540,84 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
     }
   }
 
+  int? _siradakiBos() {
+    final o = _oturum;
+    if (o == null) return null;
+    final n = o.sorular.length;
+    for (var k = 1; k <= n; k++) {
+      final i = (_sira + k) % n;
+      if (!_cevaplar.containsKey(o.sorular[i].id)) return i;
+    }
+    return null;
+  }
+
+  /// Bitirme onayı: her zaman sorulur (yanlışlıkla bitirme yok). Boş sorular numaralarıyla listelenir; "Boş sorulara dön" bitirmeden o soruya götürür.
+  /// Cevap gönderme / puanlama kuralı değişmedi: yalnız [_bitir] sunucuya gider.
   Future<void> _bitirSor() async {
     final o = _oturum;
     if (o == null) return;
-    final bos = o.sorular.length - _cevaplar.length;
-    final onay = await showDialog<bool>(
+    final bosNo = [for (var i = 0; i < o.sorular.length; i++) if (!_cevaplar.containsKey(o.sorular[i].id)) i];
+    final bos = bosNo.length;
+    final sonuc = await showDialog<Object>(
       context: context,
-      builder: (c) => AlertDialog(
-        title: const Text('Denemeyi bitir?'),
-        content: Text(bos == 0 ? 'Tüm soruları cevapladın. Sonuç açıklanacak.' : '$bos soru boş. Bitirirsen cevaplar değiştirilemez ve sonuç açıklanır.'),
-        actions: [
-          TextButton(onPressed: () => Navigator.of(c).pop(false), child: const Text('Devam et')),
-          TextButton(key: const ValueKey('deneme-bitir-onay'), onPressed: () => Navigator.of(c).pop(true), child: const Text('Bitir')),
-        ],
-      ),
+      builder: (c) {
+        final t = c.ake;
+        return Dialog(
+          insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: SingleChildScrollView(
+              key: const ValueKey('deneme-bitir-kaydirma'),
+              padding: const EdgeInsets.all(20),
+              child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Semantics(header: true, child: const Text('Denemeyi bitir?', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700))),
+                const SizedBox(height: 10),
+                Text('${o.sorular.length - bos} cevaplandı · $bos boş', key: const ValueKey('deneme-bitir-ozet'), style: const TextStyle(fontWeight: FontWeight.w700)),
+                const SizedBox(height: 6),
+                Text(bos == 0 ? 'Tüm soruları cevapladın. Sonuç açıklanacak.' : '$bos soru boş. Bitirirsen cevaplar değiştirilemez ve sonuç açıklanır.', style: TextStyle(color: t.murekkep2, height: 1.4)),
+                if (bos > 0) ...[
+                  const SizedBox(height: 12),
+                  Text('Boş sorular', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w700, fontSize: 13)),
+                  const SizedBox(height: 8),
+                  Wrap(spacing: 6, runSpacing: 6, children: [
+                    for (final i in bosNo)
+                      Semantics(
+                        button: true,
+                        label: 'Boş soru ${i + 1}, bu soruya git',
+                        child: ExcludeSemantics(
+                          child: AkeDokun(
+                            basinca: () => Navigator.of(c).pop(i),
+                            child: Container(
+                              key: ValueKey('deneme-bos-$i'),
+                              width: 44,
+                              height: 44,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(color: t.kart, borderRadius: BorderRadius.circular(10), border: Border.all(color: t.murekkep, width: 1.5)),
+                              child: Text('${i + 1}', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ]),
+                ],
+                const SizedBox(height: 18),
+                // Güvenli eylem üstte ve dolu; geri alınamayan "Bitir" altta, çizgili ve ayrı.
+                if (bos > 0) ...[
+                  AkeDugme('Boş sorulara dön', key: const ValueKey('deneme-bosa-don'), basinca: () => Navigator.of(c).pop(bosNo.first)),
+                  const SizedBox(height: 10),
+                  AkeDugme('Devam et', tur: DugmeTuru.cizgili, basinca: () => Navigator.of(c).pop(false)),
+                ] else
+                  AkeDugme('Devam et', basinca: () => Navigator.of(c).pop(false)),
+                const SizedBox(height: 16),
+                AkeDugme('Bitir', key: const ValueKey('deneme-bitir-onay'), tur: DugmeTuru.cizgili, basinca: () => Navigator.of(c).pop(true)),
+              ]),
+            ),
+          ),
+        );
+      },
     );
-    if (onay == true) await _bitir();
+    if (sonuc is int && mounted) setState(() => _sira = sonuc);
+    if (sonuc == true) await _bitir();
   }
 
   Future<void> _bitir({bool sureDoldu = false}) async {
@@ -624,7 +689,19 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
                   key: const ValueKey('deneme-sure'),
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                   decoration: BoxDecoration(borderRadius: BorderRadius.circular(999), color: Colors.white.withValues(alpha: 0.08)),
-                  child: Text(sureMetni(_kalanSn), style: rakamStili(_plan.sureDk > 0 && _kalanSn < 300 ? context.ake.mercanAcik : AkeTok.porselen, 15, agirlik: FontWeight.w700)),
+                  child: Semantics(
+                    // Sürekli anons YOK: liveRegion kapalı; okuyucu süreyi ancak odak gelince okur.
+                    label: _plan.sureDk == 0 ? 'Geçen süre ${sureMetni(_kalanSn)}' : 'Kalan süre ${sureMetni(_kalanSn)}${_sureAzaldi ? ', son 5 dakika' : ''}',
+                    child: ExcludeSemantics(
+                      child: Row(mainAxisSize: MainAxisSize.min, children: [
+                        if (_sureAzaldi) ...[
+                          Icon(Icons.hourglass_bottom_rounded, size: 16, color: context.ake.mercanAcik),
+                          const SizedBox(width: 4),
+                        ],
+                        Text(sureMetni(_kalanSn), style: rakamStili(_sureAzaldi ? context.ake.mercanAcik : AkeTok.porselen, 15, agirlik: FontWeight.w700)),
+                      ]),
+                    ),
+                  ),
                 ),
               ),
         govde: _yukleniyor
@@ -647,17 +724,50 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
   Widget _icerik(AkeTok t, OturumYaniti o) {
     final soru = o.sorular[_sira];
     final secili = _cevaplar[soru.id];
+    final bos = o.sorular.length - _cevaplar.length;
+    final siradaki = _siradakiBos();
     return Column(children: [
+      // Sabit durum şeridi: hangi soru, kaç cevap, kaç boş, boşa dönüş, bitirme; kaydırmayla kaybolmaz.
+      Container(
+        key: const ValueKey('deneme-serit'),
+        decoration: BoxDecoration(color: t.kart, border: Border(bottom: BorderSide(color: t.cizgi))),
+        padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Wrap(spacing: 12, runSpacing: 2, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            Text('Soru ${_sira + 1} / ${o.sorular.length}', style: const TextStyle(fontWeight: FontWeight.w700)),
+            Text('${_cevaplar.length} cevaplandı', style: TextStyle(color: t.murekkep2, fontSize: 13)),
+            Text('$bos boş', key: const ValueKey('deneme-bos-sayi'), style: TextStyle(color: bos == 0 ? t.murekkep2 : t.murekkep, fontSize: 13, fontWeight: bos == 0 ? FontWeight.w400 : FontWeight.w700)),
+          ]),
+          const SizedBox(height: 8),
+          Semantics(
+            label: 'Cevaplanan ${_cevaplar.length} / ${o.sorular.length}',
+            child: ExcludeSemantics(
+              child: ClipRRect(borderRadius: BorderRadius.circular(4), child: LinearProgressIndicator(value: o.sorular.isEmpty ? 0 : _cevaplar.length / o.sorular.length, minHeight: 6, backgroundColor: t.girinti, color: t.mercan)),
+            ),
+          ),
+          const SizedBox(height: 4),
+          Wrap(spacing: 8, children: [
+            if (siradaki != null)
+              TextButton.icon(
+                key: const ValueKey('deneme-siradaki-bos'),
+                style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+                onPressed: () => setState(() => _sira = siradaki),
+                icon: const Icon(Icons.skip_next_rounded, size: 20),
+                label: Text('Sıradaki boş soru (${siradaki + 1})'),
+              ),
+            TextButton(
+              key: const ValueKey('deneme-bitir'),
+              style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+              onPressed: _bitiyor ? null : _bitirSor,
+              child: const Text('Denemeyi bitir'),
+            ),
+          ]),
+        ]),
+      ),
       Expanded(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
           children: [
-            Row(children: [
-              Text('Soru ${_sira + 1} / ${o.sorular.length}', style: const TextStyle(fontWeight: FontWeight.w700)),
-              const Spacer(),
-              Text('${_cevaplar.length} cevaplandı', style: TextStyle(color: t.murekkep2, fontSize: 13)),
-            ]),
-            const SizedBox(height: 10),
             if (soru.paragraf != null) ...[
               SolSeritKutu(serit: t.mercanDeko, seritGenisligi: 3, renk: t.girinti, kenar: Colors.transparent, yaricap: 14, child: Text(soru.paragraf!, style: const TextStyle(fontFamily: AkeYazi.serif, fontFamilyFallback: AkeYazi.yedek, fontSize: 16.5, height: 1.55))),
               const SizedBox(height: 12),
@@ -695,13 +805,13 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
             if (_cevapHatasi != null)
               KartKutu(renk: t.uyariZemin, kenar: t.uyari, child: Text(hataMetni(_cevapHatasi!), style: TextStyle(color: t.uyari))),
             const SizedBox(height: 8),
-            Text('Soru paleti', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w700, fontSize: 13)),
+            Text('Soru paleti · dolu: cevaplandı, çerçeve: şu anki soru', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w700, fontSize: 13)),
             const SizedBox(height: 8),
             Wrap(spacing: 6, runSpacing: 6, children: [
               for (var i = 0; i < o.sorular.length; i++)
                 Semantics(
                   button: true,
-                  label: 'Soru ${i + 1}${_cevaplar.containsKey(o.sorular[i].id) ? ', cevaplandı' : ''}',
+                  label: 'Soru ${i + 1}${_cevaplar.containsKey(o.sorular[i].id) ? ', cevaplandı' : ', boş'}${i == _sira ? ', şu anki soru' : ''}',
                   child: ExcludeSemantics(
                     child: AkeDokun(
                       basinca: () => setState(() => _sira = i),
@@ -742,7 +852,7 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
 }
 
 /// Deneme sonucu: net, doğru/yanlış/boş, soru bazlı çözüm (anahtar ve açıklama sunucudan, bitişte gelir).
-class DenemeSonucEkrani extends StatelessWidget {
+class DenemeSonucEkrani extends StatefulWidget {
   final UygulamaModeli model;
   final OturumSonucu sonuc;
   final List<Soru> sorular;
@@ -752,9 +862,33 @@ class DenemeSonucEkrani extends StatelessWidget {
   const DenemeSonucEkrani({super.key, required this.model, required this.sonuc, required this.sorular, required this.sureDoldu, required this.harcananSn, required this.plan});
 
   @override
+  State<DenemeSonucEkrani> createState() => _DenemeSonucEkraniState();
+}
+
+class _DenemeSonucEkraniState extends State<DenemeSonucEkrani> {
+  String _filtre = 'hepsi'; // hepsi | yanlis | bos | dogru; yalnız görünüm, veri değişmez
+
+  UygulamaModeli get model => widget.model;
+  OturumSonucu get sonuc => widget.sonuc;
+  List<Soru> get sorular => widget.sorular;
+  bool get sureDoldu => widget.sureDoldu;
+  int get harcananSn => widget.harcananSn;
+  DenemePlani get plan => widget.plan;
+
+  String _durum(Map<String, SonucSatir> satirlar, Soru q) {
+    final r = satirlar[q.id];
+    if (r?.secim == null) return 'bos';
+    return r?.dogru == true ? 'dogru' : 'yanlis';
+  }
+
+  @override
   Widget build(BuildContext context) {
     final t = context.ake;
     final satirlar = {for (final s in sonuc.sorular) s.id: s};
+    final adet = {'hepsi': sorular.length, 'yanlis': 0, 'bos': 0, 'dogru': 0};
+    for (final q in sorular) {
+      adet[_durum(satirlar, q)] = adet[_durum(satirlar, q)]! + 1;
+    }
     return AkeSayfa(
       baslik: 'Deneme sonucu',
       geriGoster: false,
@@ -778,9 +912,33 @@ class DenemeSonucEkrani extends StatelessWidget {
             _DersDers(plan: plan, sorular: sorular, satirlar: satirlar),
           ],
           const SizedBox(height: 16),
-          const Text('Soru soru çözümler', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+          Semantics(header: true, child: const Text('Soru soru çözümler', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700))),
+          const SizedBox(height: 8),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            for (final (k, ad) in const [('hepsi', 'Tümü'), ('yanlis', 'Yanlış'), ('bos', 'Boş'), ('dogru', 'Doğru')])
+              Semantics(
+                button: true,
+                selected: _filtre == k,
+                label: '$ad, ${adet[k]} soru',
+                child: ExcludeSemantics(
+                  child: AkeDokun(
+                    basinca: () => setState(() => _filtre = k),
+                    child: Container(
+                      key: ValueKey('deneme-filtre-$k'),
+                      constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+                      padding: const EdgeInsets.symmetric(horizontal: 14),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(color: _filtre == k ? t.murekkep : t.kart, borderRadius: BorderRadius.circular(999), border: Border.all(color: _filtre == k ? t.murekkep : t.cizgi)),
+                      child: Text('$ad · ${adet[k]}', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: _filtre == k ? t.kart : t.murekkep)),
+                    ),
+                  ),
+                ),
+              ),
+          ]),
           const SizedBox(height: 10),
-          for (var i = 0; i < sorular.length; i++) _SatirKarti(no: i + 1, soru: sorular[i], satir: satirlar[sorular[i].id]),
+          if (adet[_filtre] == 0) Padding(padding: const EdgeInsets.symmetric(vertical: 12), child: Text('Bu grupta soru yok.', key: const ValueKey('deneme-filtre-bos'), style: TextStyle(color: t.murekkep2))),
+          for (var i = 0; i < sorular.length; i++)
+            if (_filtre == 'hepsi' || _durum(satirlar, sorular[i]) == _filtre) _SatirKarti(no: i + 1, soru: sorular[i], satir: satirlar[sorular[i].id]),
           const SizedBox(height: 12),
           AkeDugme('Yeni deneme', basinca: () {
             Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => DenemeEkrani(model: model, plan: plan)));

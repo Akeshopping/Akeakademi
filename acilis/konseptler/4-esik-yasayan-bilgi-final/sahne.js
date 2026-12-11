@@ -17,7 +17,7 @@ function huzmeDokusu(THREE) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
-baslat({ kavram: "final", sure: 5, fov: 38, yolculuk: true, kur({ THREE, scene, camera, renderer, mobil, durum }) {
+baslat({ kavram: "final", sure: 5, sureSinema: 3.2, fov: 38, yolculuk: true, kur({ THREE, scene, camera, renderer, mobil, durum }) {
   scene.background = GECE.clone(); scene.fog = new THREE.Fog(GECE.clone(), 5, 36);
   const KG = 1.7, KY = 3.3, GY = 1.65, SON_Z = -34; /* kapı genişliği ve yüksekliği, göz hizası, son sayfanın konumu */
   scene.add(new THREE.HemisphereLight(0x3a3340, 0x0e0b10, .22));

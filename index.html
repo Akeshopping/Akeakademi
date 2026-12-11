@@ -12746,8 +12746,8 @@ function atl3dAcilis() {
   const mh = e => { if (e.origin !== location.origin || !e.data) return; if (e.data.ake === "acilis-hazir") hazir = true; if (e.data.ake === "acilis-bitti") kapat(); };
   const kd = e => { if (e.key === "Escape") kapat(); };
   window.addEventListener("message", mh); document.addEventListener("keydown", kd);
-  /* çerçeve yüklendikten sonra 6 sn içinde hazır olmazsa sessizce kapat; en geç 30 sn */
-  const zt = setTimeout(kapat, 30000); fr.addEventListener("load", () => setTimeout(() => { if (!hazir) kapat(); }, 6000));
+  /* Açılış ilk eylemi geciktirmez: çerçeve yüklendikten sonra 3 sn içinde hazır olmazsa sessizce kapat; en geç 9 sn (eskiden 6 / 30 sn) */
+  const zt = setTimeout(kapat, 9000); fr.addEventListener("load", () => setTimeout(() => { if (!hazir) kapat(); }, 3000));
   fr.addEventListener("error", kapat);
   return true;
 }

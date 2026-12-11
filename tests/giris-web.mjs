@@ -26,6 +26,25 @@ async function sayfa(o = {}) {
 }
 const ivar = p => p.evaluate(() => !!document.getElementById("atlIntro"));
 
+// 0) Açılış SÜRESİ (yazılım GL = en kötü durum; gerçek cihaz/GPU ölçümü DEĞİL): kendiliğinden biter, Geç düğmesi hemen çalışır
+{
+  const c = await br.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: "block" });
+  await c.route(/https:\/\/(fonts\.|static\.cloudflare).*/, r => r.fulfill({ status: 200, body: "", contentType: "text/css" }));
+  await c.addInitScript(() => { Object.defineProperty(navigator, "hardwareConcurrency", { get: () => 8 }); });
+  const p = await c.newPage(); const t0 = Date.now(); await p.goto(`http://127.0.0.1:${PORT}/#bugun`);
+  await p.waitForFunction(() => !!document.getElementById("atlIntro"), null, { timeout: 15000 }).catch(() => { });
+  const basladi = Date.now() - t0;
+  await p.waitForFunction(() => !document.getElementById("atlIntro"), null, { timeout: 20000, polling: 100 }).catch(() => { });
+  const toplam = Date.now() - t0;
+  console.log(`ÖLÇÜM açılış (yazılım GL, ilk ziyaret): katman ${basladi} ms'de göründü, ${toplam} ms'de kapandı`);
+  ok(toplam <= 9500, `açılış kendiliğinden ≤9,5 sn'de kapanır (yazılım GL; ölçülen ${toplam} ms; aynı yöntemle eski kod bu sandbox’ta 19,4 sn sürdü)`);
+  await c.close();
+  const k = await sayfa({ ilk: true, rota: "#bugun", w: 1280, h: 800, bekle: 300 });
+  const tg = Date.now(); await k.p.evaluate(() => { const f = document.querySelector("#atlIntro iframe"); const b = f && f.contentDocument && f.contentDocument.querySelector(".atla"); if (b) b.click(); else document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })); });
+  await k.p.waitForFunction(() => !document.getElementById("atlIntro"), null, { timeout: 4000, polling: 50 }).catch(() => { });
+  ok(!(await ivar(k.p)), `"Animasyonu geç" ilk saniyelerde de çalışır (kapanma ${Date.now() - tg} ms)`);
+  await k.c.close();
+}
 // 1) Açılış politikası
 {
   const { c, p } = await sayfa({ ilk: true, rota: "#bugun", w: 1280, h: 800, bekle: 1500 });

@@ -9,7 +9,7 @@
 .mf-in{display:flex;flex-direction:column;align-items:center;gap:clamp(20px,3.6vmin,40px);position:relative;transform:scale(.94);opacity:0;transition:transform 1.6s cubic-bezier(.2,.7,.2,1),opacity 1s ease .25s}
 .marka-final.on .mf-in{transform:none;opacity:1}
 .mf-logo{width:clamp(128px,42vmin,300px);height:auto;filter:drop-shadow(0 0 clamp(12px,2.5vmin,28px) rgba(var(--ai-rgb,242,125,109),.14))}
-.mf-edge{stroke-dasharray:16 84;stroke-dashoffset:0;animation:mfEdge 2.2s linear .3s 1 both;opacity:.55}
+.mf-edge{stroke-dasharray:16 84;stroke-dashoffset:0;animation:mfEdge 1.5s linear .2s 1 both;opacity:.55}
 @keyframes mfEdge{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
 .mf-wm{font:700 clamp(30px,8vmin,64px)/1 "AKE Sans",system-ui,sans-serif;color:#f8f5f0;letter-spacing:-.005em;opacity:0;animation:mfW .9s ease .9s forwards}
 .mf-in::after{content:"";width:clamp(96px,28vmin,240px);height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(var(--ai-rgb,242,125,109),0),var(--ai,#f27d6d),rgba(var(--ai-rgb,242,125,109),0));opacity:0;transform:scaleX(.2);animation:mfLine .9s ease 1.4s forwards}

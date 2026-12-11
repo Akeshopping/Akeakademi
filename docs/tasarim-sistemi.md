@@ -86,3 +86,8 @@ Yalnız Flutter Plan ekranında var, yalnız en az bir görev tamamlanmışsa g�
 
 ## Platform eşliği: "Haftayı sıfırla"
 - Flutter Plan'da vardı, web Plan'da yalnız "Tikleri temizle" (onaysız, geri alınamaz) ve "Planı sil" vardı. Aynı plan verisi (`S.plan.tasks[].done`) olduğundan fark giderildi: web'de de "Haftayı sıfırla" yalnız tamamlanan görev varsa görünür, onay sorar, görevleri silmez, 6 sn "Geri al" verir. Test: `tests/plan-web.mjs` 3d.
+
+## Açılış süresi (ilk ziyaret)
+- **Sorun:** ana sitedeki 3B açılış 5 sn'lik sahne + 3 sn'lik marka finali + çerçeve yükleme beklemesinden oluşuyordu; üstelik sahne ilerlemesi kare süresiyle (üst sınırlı) sayıldığından yavaş yazılım GL'de süre uzuyordu (aynı ölçüm düzeneğinde eski kod ≈19,4 sn'de kapandı; kullanıcının gördüğü ≈7 sn bu sürenin bir kesiti). Katman, kapanana kadar ilk eylemi (Başla / giriş) kapatıyordu.
+- **Tasarım:** (1) ana site modunda ilerleme GERÇEK saatle: yavaş cihazda kare atlanır, süre uzamaz; (2) sahne 5 → 3,2 sn, marka finali 3 → 1,9 sn (logo zaten 1,8 sn'de tamamlanıyor), kenar ışığı 2,2 → 1,5 sn; (3) çerçeve yüklendikten sonra hazır olmazsa 6 → 3 sn'de sessizce kapanır, tavan 30 → 9 sn; (4) "Animasyonu geç", Escape, sahne seçimi (`ERISIM.acilis`) ve azaltılmış hareket aynen kaldı; yalnız ilk ziyarette oynar (önceki tur).
+- **Kanıt sınıfı:** yalnız Chromium + yazılım GL (swiftshader). Eski kod 19,4 sn, yeni kod ≈3,7 sn katman ömrü (`tests/giris-web.mjs`, "ÖLÇÜM açılış"). **Gerçek cihaz/GPU ölçümü yoktur; gerçek cihazda performansın iyileştiği iddia edilmez**, yalnız toplam süre sınırı kısaldı ve süre artık kare hızına bağlı değil.

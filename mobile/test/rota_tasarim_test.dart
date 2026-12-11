@@ -40,7 +40,7 @@ Future<UygulamaModeli> _ac(WidgetTester t, SahteSunucu s, BellekAyar ayar, {doub
   return m;
 }
 
-Map<String, dynamic> _alanlar({required int cozulen, bool gorevBitti = false}) {
+Map<String, dynamic> _alanlar({required int cozulen, bool gorevBitti = false, bool denemeBugun = false}) {
   final simdi = DateTime.now();
   return {
     'profile': {'_u': 1, 'profile': {'name': 'Test', 'alan': 'SAY', 'gunluk': 20}},
@@ -50,6 +50,7 @@ Map<String, dynamic> _alanlar({required int cozulen, bool gorevBitti = false}) {
       'topic': {},
     },
     'plan': {'_u': 1, 'plan': {'tasks': [{'id': 'g1', 'day': simdi.weekday - 1, 'text': 'Hareket konu tekrarı', 's': 'fizik', 'min': 40, 'done': gorevBitti}]}},
+    if (denemeBugun) 'exams': {'_u': 1, 'exams': [{'id': 'd1', 'kind': 'exam', 'title': 'Mini TYT', 'date': simdi.millisecondsSinceEpoch, 'd': 10, 'y': 5, 'b': 5, 'net': 8.75}]},
   };
 }
 
@@ -154,27 +155,62 @@ void main() {
       expect(m.sekme, 1, reason: 'eylem Soru çöz sekmesini açar');
     });
 
-    testWidgets('gün tamam: hedef ve plan görevi bitince odak kartı "adımlar tamam" der, eylem hâlâ Soru çöz', (t) async {
+    testWidgets('gün tamam: günlük hedef bitince haftalık mini deneme beklemeden "adımlar tamam" der; mini deneme ayrı satırda kalır', (t) async {
       final s = SahteSunucu()..veriAlanlari = _alanlar(cozulen: 20, gorevBitti: true);
       final m = await _ac(t, s, BellekAyar({'acilis': 'kapali'}), h: 1600);
-      // Mini deneme önerisi hiç deneme yokken günün adımıdır: tamam sayılmaz → odak o adıma geçer ("Mini deneme").
-      final tamamMi = find.text('Bugünkü adımlar tamam').evaluate().isNotEmpty;
-      if (tamamMi) {
-        await t.tap(find.byKey(const ValueKey('rota-odagi-eylem')));
-        await t.pumpAndSettle();
-        expect(m.sekme, 1);
-      } else {
-        expect(find.text('Mini deneme'), findsOneWidget, reason: 'gerçek veri: sıradaki adım mini deneme; 20 soru çöz artık listede tamam olarak durur');
-        expect(find.text('SIRADAKİ'), findsOneWidget);
-      }
+      expect(find.text('Bugünkü adımlar tamam'), findsOneWidget, reason: 'haftalık madde günü tamamlanmamış göstermez');
+      expect(find.textContaining('Haftalık mini deneme de hazır'), findsOneWidget);
+      expect(find.text('1/1 tamam'), findsOneWidget, reason: 'sayaç yalnız günlük maddeleri sayar');
+      expect(find.text('Mini deneme'), findsOneWidget, reason: 'haftalık madde listede ayrı satır olarak durur');
+      await t.tap(find.byKey(const ValueKey('rota-odagi-eylem')));
+      await t.pumpAndSettle();
+      expect(m.sekme, 1);
     });
 
-    testWidgets('gerçek boş durum: hesap verisi okunamayınca odak kartı "Çalışmaya başla" der ve Soru çöz\'e götürür', (t) async {
+    testWidgets('gün tamam: bugün mini deneme de yapıldıysa satır "Tamam" görünür ve sayaç değişmez', (t) async {
+      final s = SahteSunucu()..veriAlanlari = _alanlar(cozulen: 20, gorevBitti: true, denemeBugun: true);
+      await _ac(t, s, BellekAyar({'acilis': 'kapali'}), h: 1600);
+      expect(find.text('Bugünkü adımlar tamam'), findsOneWidget);
+      expect(find.textContaining('Haftalık mini deneme de hazır'), findsNothing);
+      expect(find.text('1/1 tamam'), findsOneWidget);
+      expect(find.text('Mini deneme'), findsOneWidget);
+      expect(find.text('Tamam'), findsWidgets);
+    });
+
+    testWidgets('hiç çalışma verisi yok (hesap okundu): "İLK ADIM", hata gibi görünmez', (t) async {
+      final s = SahteSunucu()..veriAlanlari = _alanlar(cozulen: 0);
+      final m = await _ac(t, s, BellekAyar({'acilis': 'kapali'}), h: 1600);
+      expect(find.text('İLK ADIM'), findsOneWidget);
+      expect(find.textContaining('Henüz çalışma verin yok'), findsOneWidget);
+      expect(find.text('Çalışma verin yüklenemedi'), findsNothing);
+      expect(find.text('Tekrar dene'), findsNothing);
+      await t.tap(find.byKey(const ValueKey('rota-odagi-eylem')));
+      await t.pumpAndSettle();
+      expect(m.sekme, 1);
+    });
+
+    testWidgets('hesap verisi yüklenemedi: başarılı boş durum yok; "Tekrar dene" yeniden yükler, "Yine de soru çöz" Soru çöz\'e götürür', (t) async {
       final s = SahteSunucu()..veriHata = true;
-      final m = await _ac(t, s, BellekAyar({'acilis': 'kapali'}));
-      expect(find.text('Çalışmaya başla'), findsOneWidget);
-      expect(find.text('SIRADAKİ'), findsNothing, reason: 'veri yokken "sıradaki" diye bir adım uydurulmaz');
+      final m = await _ac(t, s, BellekAyar({'acilis': 'kapali'}), h: 1600);
+      expect(find.text('Çalışma verin yüklenemedi'), findsOneWidget);
+      expect(find.text('Çalışmaya başla'), findsNothing, reason: 'hata, "henüz veri yok" gibi gösterilmez');
+      expect(find.text('İLK ADIM'), findsNothing);
+      expect(find.text('Hesap verin getirilemedi'), findsNothing, reason: 'eski metin ve ikinci hata kartı yok');
+      // Yeniden dene: sunucu düzelince program gelir.
+      s.veriHata = false;
+      s.veriAlanlari = _alanlar(cozulen: 5);
       await gorunurDokun(t, find.byKey(const ValueKey('rota-odagi-eylem')));
+      await t.pumpAndSettle();
+      expect(find.text('Çalışma verin yüklenemedi'), findsNothing);
+      expect(find.text('SIRADAKİ'), findsOneWidget);
+      // İkinci eylem (yeniden hata): Soru çöz'e gider.
+      expect(m.sekme, 0);
+    });
+
+    testWidgets('yüklenemedi: "Yine de soru çöz" Soru çöz sekmesini açar', (t) async {
+      final s = SahteSunucu()..veriHata = true;
+      final m = await _ac(t, s, BellekAyar({'acilis': 'kapali'}), h: 1600);
+      await gorunurDokun(t, find.byKey(const ValueKey('rota-odagi-ikinci')));
       expect(m.sekme, 1);
     });
   });

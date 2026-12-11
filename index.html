@@ -729,6 +729,11 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.012em}
 :root[data-theme="dark"] .btn.acc{background:var(--grad);border-color:transparent;color:var(--ink-fixed)}
 .btn[disabled]{opacity:.42;transform:none;box-shadow:none}
 .seg button{min-height:44px}
+/* Açılış seçimi: önceden stilsizdi (tarayıcı varsayılanı, 31 px). Rahat dokunma hedefi (≥56 px), seçili durum yalnız renkle değil çerçeve kalınlığıyla da belli. */
+.ake-acilis-kart{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;margin:0 0 8px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;cursor:pointer}
+.ake-acilis-kart strong{display:block;font-weight:700;line-height:1.25}.ake-acilis-kart small{display:block;margin-top:2px;color:var(--ink2);font-size:12.5px;line-height:1.3}
+.ake-acilis-kart .ake-acilis-ikon{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:var(--paper);font-size:18px}
+.ake-acilis-kart.on{border-color:var(--c1);box-shadow:inset 0 0 0 2px var(--c1)}
 .seg button.on{background:var(--ink-lift);border-color:var(--ink-lift);color:var(--white)}
 :root[data-theme="dark"] .seg button.on{background:var(--porcelain-fixed);border-color:var(--porcelain-fixed);color:var(--ink-lift)}
 @media (pointer:coarse){.btn.sm{min-height:44px}}
@@ -880,6 +885,7 @@ html.fx-on .rvl.nt{transition:none!important;transition-delay:0s!important}
 .rota-odak[data-durum="tamam"] .rota-iz i{top:auto;bottom:8px;background:var(--ok,#2f7d5b)}
 .rota-odak[data-durum="bos"] .rota-iz i{background:transparent;border:2px solid var(--ink2)}
 .rota-e{display:flex;flex-direction:column;gap:6px;align-items:stretch}.rota-e .btn{min-height:48px;padding-inline:22px}.rota-e .btn.ghost{min-height:44px}
+.rota-e .rota-not{margin:2px 0 0;text-align:center}
 @media (max-width:640px){.rota-odak{grid-template-columns:auto minmax(0,1fr);}.rota-e{grid-column:1/-1}.rota-e .btn{width:100%;justify-content:center}}
 /* Merhaba kartı */
 .vitrin::before,.vitrin::after{content:"";position:absolute;inset:-25%;z-index:-1;pointer-events:none}
@@ -1662,6 +1668,8 @@ html:root .btn:not(.pri):not(.acc):not(.ghost):not(:disabled):not(._1):not(._2):
 html[data-cam="opak"]{--top-bg:#28232C}
 html[data-cam="opak"][data-theme="dark"]{--top-bg:#1E1A21}
 html[data-cam="opak"] :is(.top,.tabbar,.cam-nav){-webkit-backdrop-filter:none;backdrop-filter:none}
+/* Hareket azaltma / düşük güç (fx-lite): üst çubuk ve sekme çubuğu da bulanıklaştırmaz; --top-bg zaten %92-96 dolu olduğundan okunurluk değişmez. */
+html.fx-lite :is(.top,.tabbar,.cam-nav){-webkit-backdrop-filter:none;backdrop-filter:none}
 /* BERRAK: temiz cam. Yalnız gezinme çubukları ve ikincil düğmeler; okuma yüzeyleri ve ana eylem hiçbir modda saydamlaşmaz. */
 @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
   @media all{
@@ -8521,27 +8529,30 @@ function rotaOdak(p, prog, done, today, goal, dateStr) {
     const n = RUN.ans.filter(a => a != null).length;
     return kafa("Kaldığın yerden devam et", esc(RUN.title), `${n}/${RUN.qs.length} cevap verildi`, `<button class="btn pri" data-a="resume">Devam et</button><button class="btn ghost sm" data-a="discardAsk">Oturumu sil</button>`, "devam");
   }
-  const sira = prog.find(x => !x.done);
+  const gunluk = prog.filter(x => !x.haftalik), hMini = prog.find(x => x.haftalik && !x.done);
+  /* Günlük tamamlanma yalnız günlük maddelerle sayılır; haftalık mini deneme günü tamamlanmamış göstermez, ayrı bir madde olarak listede kalır. */
+  const sira = gunluk.find(x => !x.done);
+  const misafir = !CLAUDE_PANELI && HESAP.hazir && !HESAP.user && ucretsizMi();
   if (sira) {
     const at = sira.a === "topicStart" ? ` data-s="${sira.ds}" data-t="${esc(sira.dt)}"` : sira.a === "go" ? ` data-h="${sira.h}"` : sira.k ? ` data-k="${sira.k}"` : "";
     const ilk = done === 0 && !(today.q > 0);
-    return kafa(ilk ? "Bugünün ilk adımı" : "Bugün sıradaki adım", esc(sira.t), `${esc(sira.s)} · ${done}/${prog.length} adım tamam`, `<button class="btn pri" data-a="${sira.a}"${at}>Başla</button>`, ilk ? "ilk" : "sirada");
+    return kafa(ilk ? "Bugünün ilk adımı" : "Bugün sıradaki adım", esc(sira.t), `${esc(sira.s)} · ${done}/${prog.length} adım tamam`, `<button class="btn pri" data-a="${sira.a}"${at}>${misafir && (sira.a === "quick" || sira.a === "topicStart") ? "Giriş yap ve başla" : "Başla"}</button>${misafir && (sira.a === "quick" || sira.a === "topicStart") ? `<p class="small muted rota-not">Soru çözmek için ücretsiz giriş gerekir; hakların hesabına bağlı.</p>` : ""}`, ilk ? "ilk" : "sirada");
   }
-  if (prog.length) return kafa("Bugünkü adımlar tamam", `${prog.length}/${prog.length} adım bitti`, today.q ? `Bugün ${today.q} soru çözdün.` : "İstersen bir konu daha çalışabilirsin.", `<a class="btn pri" href="#studyo">Soru çöz</a>`, "tamam");
+  if (gunluk.length) return kafa("Bugünkü adımlar tamam", `${gunluk.length}/${gunluk.length} adım bitti`, (today.q ? `Bugün ${today.q} soru çözdün.` : "İstersen bir konu daha çalışabilirsin.") + (hMini ? " Haftalık mini deneme de hazır; istersen aşağıdan başlat." : ""), `<a class="btn pri" href="#studyo">Soru çöz</a>`, "tamam");
   return kafa("Çalışmaya başla", "Bir konu seç, soru çöz", "Çalıştıkça burada sıradaki adımın görünür.", `<a class="btn pri" href="#studyo">Soru çöz</a>`, "bos");
 }
 function vHome() {
   const p = S.profile, goal = gunlukHedef(), today = S.daily[dayKey()] || { q: 0, c: 0 }, tot = totals(), last = S.exams[S.exams.length - 1];
-  const ng = netGelisimKart(), prog = gunlukProgram(), done = prog.filter(x => x.done).length, weak = weakTopics(3), tasks = S.plan.tasks.filter(t => t.day === todayIdx());
+  const ng = netGelisimKart(), prog = gunlukProgram(), gunluk = prog.filter(x => !x.haftalik), done = gunluk.filter(x => x.done).length, weak = weakTopics(3), tasks = S.plan.tasks.filter(t => t.day === todayIdx());
   /* Odak kartı sıradaki adımı gösterir; aşağıdaki liste onu tekrarlamaz (yarım test odaktaysa liste sırayı kendisi işaretler). */
-  const odakSira = (RUN && !UI.inRun) ? null : prog.find(x => !x.done), kalan = prog.filter(x => x !== odakSira), i0 = -1;   /* odak kartı tek öncelikli eylemi taşır; liste ikinci bir birincil düğme çıkarmaz */
+  const odakSira = (RUN && !UI.inRun) ? null : gunluk.find(x => !x.done), kalan = prog.filter(x => x !== odakSira), i0 = -1;   /* odak kartı tek öncelikli eylemi taşır; liste ikinci bir birincil düğme çıkarmaz */
   const dateStr = new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
   return `<div class="view">
   ${rotaOdak(p, prog, done, today, goal, dateStr)}
   ${p.ok ? "" : obKart(goal)}
-  <section class="card today"><div class="card-h"><h2>Bugünün programı</h2><span class="small muted">${done}/${prog.length} tamam</span></div>
+  <section class="card today"><div class="card-h"><h2>Bugünün programı</h2><span class="small muted">${done}/${gunluk.length} tamam</span></div>
     <div class="bar ${today.q >= goal ? "ok" : ""}"><i style="width:${Math.min(100, pct(today.q, goal))}%"></i></div>
-    <p class="small muted gun-durum">${today.q ? `Bugün ${today.q}/${goal} soru çözüldü.` : `Bugün hedef ${goal} soru; henüz soru çözülmedi.`}${odakSira && kalan.length ? ` Sıradaki adım yukarıda; ${kalan.filter(x => !x.done).length} adım daha var.` : ""}</p>
+    <p class="small muted gun-durum">${today.q ? `Bugün ${today.q}/${goal} soru çözüldü.` : `Bugün hedef ${goal} soru; henüz soru çözülmedi.`}${odakSira && kalan.length ? ` Sıradaki adım yukarıda; ${kalan.filter(x => !x.done && !x.haftalik).length} adım daha var.` : ""}</p>
     ${kalan.length ? `<div class="tasks" aria-label="Diğer adımlar">${kalan.map((x, i) => gtaskHTML(x, i === i0)).join("")}</div>` : ""}
     ${tasks.length ? `<h3 style="margin-top:14px">Planındaki görevler</h3><div class="list">${tasks.map(taskRow).join("")}</div>` : ""}
     </section>
@@ -10045,7 +10056,7 @@ function gunlukProgram() {
   if (G.m0 || tekrarBekleyen().length) { const n = tekrarBekleyen().length; out.push({ t: "Yanlış tekrarı", s: n ? `${n} sorunun tekrar zamanı geldi` : "Bugünkü tekrarlar bitti", done: !n, a: "mistDue", l: "Başla" }); }
   if (G.k0 || dueCount()) { const n = dueCount(); out.push({ t: "Kart tekrarı", s: n ? `${n} kart bekliyor` : "Bugünkü kartlar bitti", done: !n, a: "go", h: "kartlar", l: "Aç" }); }
   G.w.forEach(x => { if (!SUBJ[x.s]) return; const n = tp[x.s + "|" + x.t] || 0; out.push({ t: `${SUBJ[x.s].n}: ${x.t}`, s: `10 soru, bugün ${Math.min(n, 10)}/10`, done: n >= 10, a: "topicStart", ds: x.s, dt: x.t, l: "Çöz" }); });
-  if (G.den) { const ok = S.exams.some(e => dayKey(new Date(e.date)) === bugun); out.push({ t: `Mini ${EXAMS[defaultExam()].n} denemesi`, s: "Haftalık durum kontrolü, süreli", done: ok, a: "quick", k: "mini", l: "Başla" }); }
+  if (G.den) { const ok = S.exams.some(e => dayKey(new Date(e.date)) === bugun); out.push({ t: `Mini ${EXAMS[defaultExam()].n} denemesi`, s: "Haftalık durum kontrolü, süreli", done: ok, a: "quick", k: "mini", l: "Başla", haftalik: true }); }
   return out;
 }
 const DG = { turkce: "tr", edebiyat: "tr", mat: "mat", geo: "mat", amat: "mat", fizik: "fen", kimya: "fen", biyoloji: "fen", afizik: "fen", akimya: "fen", abiyoloji: "fen", tarih: "sos", cografya: "sos", felsefe: "sos", din: "sos", tarih2: "sos", cografya2: "sos", psikoloji: "sos", sosyoloji: "sos", mantik: "sos", ingilizce: "dil" };

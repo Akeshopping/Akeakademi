@@ -62,4 +62,33 @@ async function camDurum(opts) { const { c, p } = await ac(390, 844, opts); await
   const d = await p.evaluate(() => { const n = document.querySelector(".run .qnav").getBoundingClientRect(); const e = document.elementsFromPoint(innerWidth / 2, n.top + n.height / 2).map(x => x.className + ""); return { ust: n.top, arka: e }; });
   ok(d.arka.some(x => /qnav/.test(x)) && d.arka.some(x => /opt|qcard|run/.test(x)), `çubuğun arkasında gerçek içerik var (${d.arka.slice(0, 5).join(" | ")})`);
   await c.close(); }
+// 5) Çalışma modu mobil uygulamayla aynı: şık SEÇER, "Cevapla" kaydeder + açıklamayı açar; kayıt yalnız bir kez; açıklama çubuğun altında kalmaz.
+{ const { c, p } = await ac(390, 844, {}); await baslat(p, "AKE-MAT-200-YKS-007"); await p.waitForTimeout(500);
+  const once = await p.evaluate(() => JSON.stringify(S.daily));
+  await p.evaluate(() => document.querySelectorAll('.opt[data-a="pick"]')[1].click()); await p.waitForTimeout(200);
+  const a = await p.evaluate(() => ({ expl: !!document.querySelector(".expl"), cvp: (document.querySelector('[data-a="answer"]') || {}).textContent || "", d: JSON.stringify(S.daily), rev: RUN.rev[0] }));
+  ok(!a.expl && !a.rev && a.d === once, "şık seçmek açıklamayı açmaz ve kayıt oluşturmaz");
+  ok(/^Cevapla · [A-E]$/.test(a.cvp.trim()), `çubukta seçim bilgili 'Cevapla' (${a.cvp.trim()})`);
+  await p.evaluate(() => document.querySelectorAll('.opt[data-a="pick"]')[2].click()); await p.waitForTimeout(150);
+  ok(await p.evaluate(() => !document.querySelector(".expl") && RUN.ans[0] != null), "seçim değiştirilebilir (kayıt yok)");
+  await p.evaluate(() => document.querySelector('[data-a="answer"]').click()); await p.waitForTimeout(300);
+  const b = await p.evaluate(() => { const x = JSON.stringify(S.daily); document.querySelector('[data-a="answer"]'); return { expl: !!document.querySelector(".expl"), d: x, cvp: !!document.querySelector('[data-a="answer"]') }; });
+  ok(b.expl && b.d !== once && !b.cvp, "Cevapla açıklamayı açar, kaydı oluşturur, düğme Bitir/Sonraki'ye döner");
+  await p.evaluate(() => ACT.answer()); const d2 = await p.evaluate(() => JSON.stringify(S.daily)); ok(d2 === b.d, "ikinci Cevapla kaydı çoğaltmaz");
+  await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await p.waitForTimeout(250);
+  const g = await p.evaluate(() => { const e = document.querySelector(".expl").getBoundingClientRect(), n = document.querySelector(".run .qnav").getBoundingClientRect(); return { eAlt: e.bottom, nUst: n.top }; });
+  ok(g.eAlt <= g.nUst + 0.5, `açıklama sonu çubuğun üstünde (${g.eAlt.toFixed(0)} ≤ ${g.nUst.toFixed(0)})`);
+  await c.close(); }
+// 6) Deneme modu değişmez: seçim toggle, açıklama yok, "Cevapla" düğmesi yok.
+{ const { c, p } = await ac(390, 844, {}); await p.evaluate(() => { const q = findQ("AKE-MAT-200-YKS-007") || BANK.find(x => x.id === "AKE-MAT-200-YKS-007"); startRun({ kind: "exam", title: "Dnm", qs: [q], mode: "exam", force: true, canli: true }); }); await p.waitForTimeout(500);
+  await p.evaluate(() => document.querySelectorAll('.opt[data-a="pick"]')[1].click()); await p.waitForTimeout(150);
+  const e = await p.evaluate(() => ({ expl: !!document.querySelector(".expl"), cvp: !!document.querySelector('[data-a="answer"]'), sel: RUN.ans[0] }));
+  ok(!e.expl && !e.cvp && e.sel != null, "deneme modu: seçim var, açıklama ve Cevapla yok (amaç farklı: açıklama bitişte)");
+  await c.close(); }
+// 7) Ayarlar: Berrak seçili ama düşük donanım/hareket azaltma yüzünden opak uygulanıyorsa etkin durum ve kısa neden yazılır; tam efektte yazılmaz.
+for (const [ad, o, bekle] of [["az çekirdek", { guc: false }, true], ["hareket azaltma", { guc: true, hareket: "reduce" }, true], ["tam efekt", { guc: true }, false]]) {
+  const { c, p } = await ac(390, 844, { cam: "berrak", ...o });
+  const t = await p.evaluate(() => { const d = document.createElement("div"); d.innerHTML = saydamBolumu(); const e = d.querySelector("#cam-etkin"); return e ? e.textContent : ""; });
+  ok(bekle ? /opak uygulanıyor: /.test(t) && t.length < 200 : t === "", `${ad}: Ayarlar etkin durumu ${bekle ? "söylüyor (" + t.slice(0, 80) + ")" : "sessiz"}`);
+  await c.close(); }
 await br.close(); srv.close(); process.exit(kalan);

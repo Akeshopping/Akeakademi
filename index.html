@@ -1691,6 +1691,8 @@ html.fx-lite :is(.top,.tabbar,.cam-nav){-webkit-backdrop-filter:none;backdrop-fi
   html[data-cam] .btn:not(.pri):not(.acc):not(.ghost):not(:disabled){background:var(--card)!important;border-color:var(--line-strong,var(--line))!important}
 }
 
+/* Soru Çöz alt çubuğu: dar ekranda ve büyük yazıda tek satır (320 px + 2× yazıda 151 px → ~64 px); düğmeler ≥48 px kalır */
+@media (max-width:480px){.run .qnav{flex-wrap:nowrap;gap:8px;align-items:stretch;padding-top:6px}.run .qnav>.btn{flex:0 0 auto;min-height:48px;padding-inline:14px}.run .qnav>.row{flex:1 1 auto;min-width:0;justify-content:flex-end;flex-wrap:nowrap;gap:8px}.run .qnav .row .btn{min-height:48px;padding-inline:14px;flex:1 1 auto;min-width:0}.run .qnav .qn-uz{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 /* dar ekranda sıra: bugün → odak odası → ilerleme → görev ekle (masaüstünde iki sütun) */
 @media (max-width:899.98px){
   .plan-main{display:contents}
@@ -9102,7 +9104,7 @@ function vRun() {
   </div>
   <div class="qnav"><button class="btn" data-a="prev"${i ? "" : " disabled"}>Önceki</button>
     <div class="row">${R.mode === "exam" ? `<button class="btn ghost" data-a="flag">${icon("flag")} ${R.flag[i] ? "İşareti kaldır" : "Sonra bak"}</button>` : ""}${R.mode === "exam" && sel != null ? `<button class="btn ghost" data-a="clearAns">Cevabı sil</button>` : ""}
-    ${last ? `<button class="btn pri" data-a="finishAsk">Bitir ve değerlendir</button>` : `<button class="btn pri" data-a="next">Sonraki</button>`}</div></div>
+    ${R.mode === "study" && sel != null && !R.rev[i] ? `<button class="btn pri" data-a="answer" aria-label="Cevapla, seçimin ${LET[perm.indexOf(sel)]}">Cevapla · ${LET[perm.indexOf(sel)]}</button>` : last ? `<button class="btn pri" data-a="finishAsk">Bitir<span class="qn-uz"> ve değerlendir</span></button>` : `<button class="btn pri" data-a="next">Sonraki</button>`}</div></div>
   </div>
   <div class="sheet"><div class="sheet-h"><button class="btn sm ghost" data-a="sheetToggle" aria-expanded="${open}">Cevap kâğıdı ${open ? "▴" : "▾"}</button><span class="mono small">${answered}/${R.qs.length} işaretli</span></div>
     ${open ? `<div class="sheet-grid">${R.secs.map(s => `${R.secs.length > 1 ? `<div class="sec-lbl">${esc(s.n)}</div>` : ""}${R.qs.slice(s.from, s.to).map((qq, k) => sheetRow(s.from + k)).join("")}`).join("")}</div>` : ""}</div>
@@ -9123,7 +9125,14 @@ function pickAnswer(o) {
   const R = RUN, i = R.cur, q = R.qs[i];
   if (R.mode === "exam") { R.ans[i] = R.ans[i] === o ? null : o; saveRun(); render(); return; }
   if (R.rev[i]) return;
-  R.ans[i] = o; R.rev[i] = true;
+  /* Çalışma modu (mobil uygulamayla aynı kural): dokunuş yalnız SEÇER; cevap "Cevapla" ile kaydedilir ve açıklama o zaman açılır. Deneme modu seçimi değiştirilebilir bırakır, açıklama bitişte. */
+  R.ans[i] = o; saveRun(); render();
+}
+function commitAnswer() {
+  const R = RUN; if (!R) return;
+  const i = R.cur, q = R.qs[i], o = R.ans[i];
+  if (R.mode === "exam" || R.rev[i] || o == null) return;
+  R.rev[i] = true;
   const secs = Math.max(1, Math.round((Date.now() - R.qStart) / 1000)); R.times[i] = secs;
   const res = o === q.a ? 1 : 0, m0 = S.mistakes[q.id], ok0 = m0 && !m0.learned ? (m0.ok || 0) : null;
   record(q, res, o, R.id);
@@ -9849,10 +9858,21 @@ function renkBolumu() {
 /* Şeffaflık modu: Opak / Dengeli / Berrak. Eski "Şeffaf kartlar" tercihleri (ake.saydam, ake.saydamSv) korunur: kapalı → Opak, Belirgin → Berrak. */
 const camDeger = () => ERISIM.saydam === "off" ? "opak" : (ERISIM.saydamSv === "belirgin" ? "berrak" : "dengeli");
 function camSistemOpak() { try { return !!(window.matchMedia && (matchMedia("(prefers-reduced-transparency: reduce)").matches || matchMedia("(prefers-contrast: more)").matches || matchMedia("(forced-colors: active)").matches)); } catch (e) { return false; } }
+function fxLiteNeden() {
+  try {
+    if (!document.documentElement.classList.contains("fx-lite")) return "";
+    if (matchMedia("(prefers-reduced-motion:reduce)").matches) return "hareketi azaltma ayarı açık";
+    if (navigator.connection && navigator.connection.saveData) return "veri tasarrufu açık";
+    if (navigator.deviceMemory && navigator.deviceMemory <= 2) return "cihaz belleği düşük";
+    if (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 3) return "cihazın işlemci çekirdeği az";
+    return "hafif efekt modu açık";
+  } catch (e) { return ""; }
+}
 function saydamBolumu() {
-  const cm = camDeger();
+  const cm = camDeger(), hafif = cm === "berrak" ? fxLiteNeden() : "";
   return `<div class="erisim-blok" id="saydam"><h3 class="erisim-bas">Şeffaflık</h3>
     <div class="erisim-row"><div><b>Yüzey şeffaflığı</b><p class="small muted">Üst çubuk, alt gezinme ve ikincil düğmeler. Soru, pasaj, şık, çözüm ve form alanları her modda düz zeminde kalır; ana eylem düğmesi değişmez.</p></div>${segSec("cam", cm, [["opak", "Opak"], ["dengeli", "Dengeli"], ["berrak", "Berrak"]])}</div>
+    ${hafif ? `<p class="small muted" id="cam-etkin" role="status">Berrak seçili, ama şu an <b>opak</b> uygulanıyor: ${hafif}. Seçimin silinmez; bu durum kalkınca cam geri gelir.</p>` : ""}
     ${camSistemOpak() ? `<p class="small muted" role="status">Cihazının şeffaflığı azaltma ya da yüksek karşıtlık ayarı açık olduğu için yüzeyler okunur, opak gösteriliyor.</p>` : ""}
     <div class="cam-onizleme" aria-label="Şeffaflık önizlemesi" role="group"><span class="cam-leke a" aria-hidden="true"></span><span class="cam-leke b" aria-hidden="true"></span><span class="cam-leke c" aria-hidden="true"></span>
       <div class="cam-nav"><span>Ana sayfa</span><span>Soru çöz</span><span>Deneme</span></div>
@@ -13055,6 +13075,7 @@ const ACT = {
   discardAsk() { openModal("Oturum silinsin mi?", `<p>"${esc(RUN.title)}" oturumundaki cevapların silinecek.</p>`, [{ l: "Vazgeç", a: "modalClose" }, { l: "Sil", a: "discard", k: "pri" }]); },
   discard() { RUN = null; saveRun(); UI.modal = null; UI.inRun = false; render(); },
   pick(d) { pickAnswer(+d.o); },
+  answer() { commitAnswer(); },
   clearAns() { RUN.ans[RUN.cur] = null; saveRun(); render(); },
   next() { if (!RUN) return; moveTo(RUN.cur + 1); },
   prev() { if (!RUN) return; moveTo(RUN.cur - 1); },
@@ -13321,7 +13342,7 @@ document.addEventListener("keydown", e => {
   if (idx >= 0 && k.length === 1) { const oi = RUN.perm[RUN.cur][idx]; if (oi != null) pickAnswer(oi); }
   else if (e.key === "ArrowRight") moveTo(RUN.cur + 1);
   else if (e.key === "ArrowLeft") moveTo(RUN.cur - 1);
-  else if (e.key === "Enter" && !/button|a/i.test(e.target.tagName)) { if (RUN.cur < RUN.qs.length - 1) moveTo(RUN.cur + 1); }
+  else if (e.key === "Enter" && !/button|a/i.test(e.target.tagName)) { if (RUN.mode === "study" && RUN.ans[RUN.cur] != null && !RUN.rev[RUN.cur]) commitAnswer(); else if (RUN.cur < RUN.qs.length - 1) moveTo(RUN.cur + 1); }
   else if ((e.key === "i" || e.key === "I" || e.key === "İ") && RUN.mode === "exam") ACT.flag();
 });
 function bankaDersParam() { const d = hashParam("ders"); if (route() === "banka" && SUBJ[d] && UI.bank.s !== d) UI.bank = Object.assign(UI.bank, { s: d, t: "", d: 0, st: "", src: "", q: "", lim: 40 }); }

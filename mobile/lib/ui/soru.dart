@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderBox;
 import 'package:flutter/services.dart';
 
 import '../durum/uygulama.dart';
@@ -56,6 +57,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
   OturumYaniti? _oturum;
   int _sira = 0;
   int? _secili;
+  double _govdeUst = -1; // gövdenin pencere içindeki üst konumu (yatay menteşe hesabı için)
   CevapSonucu? _sonuc; // geçerli sorunun sonucu (cevaplandıysa)
   bool _gonderiliyor = false;
   Object? _cevapHatasi;
@@ -425,6 +427,28 @@ class _SoruEkraniState extends State<SoruEkrani> {
     ];
     return LayoutBuilder(builder: (context, k) {
       final mq = MediaQuery.of(context);
+      final yatay = yatayKatlama(context);
+      if (yatay != null) {
+        // Yatay menteşe: üst yarıda soru, alt yarıda şıklar + açıklama; menteşenin kapattığı bant boş kalır, hiçbir içerik altında kalmaz.
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          final ro = context.findRenderObject();
+          if (!mounted || ro is! RenderBox || !ro.hasSize) return;
+          final y = ro.localToGlobal(Offset.zero).dy;
+          if ((y - _govdeUst).abs() > 0.5) setState(() => _govdeUst = y);
+        });
+        final ust0 = _govdeUst >= 0 ? _govdeUst : mq.padding.top + kToolbarHeight + 4;
+        final ustYuk = yatay.ust - 8 - ust0;
+        final altBas = yatay.alt + 8 - ust0;
+        if (ustYuk >= 200 && k.maxHeight - altBas >= 240) {
+          final padL = math.max(16.0, mq.padding.left + 8), padR = math.max(16.0, mq.padding.right + 8);
+          return AltinaTasan(
+            child: Stack(key: const ValueKey('soru-yatay'), children: [
+              Positioned(left: 0, right: 0, top: 0, height: ustYuk, child: SingleChildScrollView(key: const ValueKey('soru-yatay-ust'), controller: _kaydirmaSol, padding: EdgeInsets.fromLTRB(padL, 16, padR, 12), child: Align(alignment: Alignment.topCenter, child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: kOkumaSutunu - 32), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: soruBolumu))))),
+              Positioned(left: 0, right: 0, top: altBas, bottom: 0, child: SingleChildScrollView(key: const ValueKey('soru-yatay-alt'), controller: _kaydirma, padding: AltKatman.ekle(context, EdgeInsets.fromLTRB(padL, 8, padR, 28)), child: Align(alignment: Alignment.topCenter, child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: kOkumaSutunu - 32), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: cevapBolumu))))),
+            ]),
+          );
+        }
+      }
       final p = _paneller(context, k.maxWidth);
       if (p != null) {
         // İki panel: solda soru, sağda şıklar + açıklama; her biri kendi kaydırmasıyla, soru ile şıklar aynı anda görünür.

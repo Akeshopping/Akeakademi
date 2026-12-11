@@ -57,6 +57,19 @@ CamYuzeyi camYuzeyiHesapla(BuildContext context, String cam, {bool yan = false})
   return null;
 }
 
+/// Yatay kat izi / menteşe (masaüstü/"tabletop" konumu): pencere içindeki üst-alt sınırı (pencere koordinatlarında). Yoksa null.
+/// Menteşenin kapattığı bant içerik taşımamalı; [dikeyKatlama] ile aynı ilke: cihaz adına değil, bildirilen görüntü özelliğine bakılır.
+({double ust, double alt})? yatayKatlama(BuildContext context) {
+  final boy = MediaQuery.sizeOf(context);
+  for (final f in MediaQuery.displayFeaturesOf(context)) {
+    final k = f.bounds;
+    final yatay = k.width >= boy.width * 0.9 && k.height < boy.height * 0.2;
+    final katlama = f.type == DisplayFeatureType.fold || f.type == DisplayFeatureType.hinge;
+    if (yatay && katlama && k.top > 0 && k.bottom < boy.height) return (ust: k.top, alt: k.bottom);
+  }
+  return null;
+}
+
 /// Şeffaflık ayarını (opak | dengeli | berrak) ağaçta aşağı taşır; kök [MaterialApp] ve doğrudan açılan ekranlar sarar.
 /// Sarılmamış bir yerde 'dengeli' (varsayılan) sayılır, yani eski görünüm değişmez.
 class CamAlani extends InheritedWidget {

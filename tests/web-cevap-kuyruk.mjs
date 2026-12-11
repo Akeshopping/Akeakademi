@@ -59,7 +59,7 @@ const coz = (p, n, { yanlis = [], gen = [], onayla = false, once = null } = {}) 
   if (onayla) { for (let i = 0; i < 30 && !RUN; i++) { if (UI.kotaBekleyen) ACT.kotaOnayla(); await new Promise(r => setTimeout(r, 100)); } }
   await new Promise(r => setTimeout(r, 400));
   const secimler = [];
-  for (let i = 0; i < RUN.qs.length; i++) { RUN.cur = i; const o = yanlis.includes(i) ? (RUN.qs[i].a + 1) % RUN.qs[i].o.length : RUN.qs[i].a; secimler.push(o); pickAnswer(o); }
+  for (let i = 0; i < RUN.qs.length; i++) { RUN.cur = i; const o = yanlis.includes(i) ? (RUN.qs[i].a + 1) % RUN.qs[i].o.length : RUN.qs[i].a; secimler.push(o); pickAnswer(o); ACT.answer(); }
   return { id: RUN.id, secimler, n: RUN.qs.length };
 }, [n, yanlis, gen, onayla]);
 const oku = (p, k) => p.evaluate(k => { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch (e) { return "bozuk"; } }, k);

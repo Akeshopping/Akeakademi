@@ -426,6 +426,26 @@ void main() {
       expect(b.left, greaterThanOrEqualTo(610));
     });
 
+    testWidgets('YATAY menteşe (800×1100, bant 540–560): soru üst yarıda, şıklar + Cevapla alt yarıda; hiçbir içerik menteşe bandına girmez', (t) async {
+      await _soruAc(t, w: 800, h: 1100, sec: false, ozellik: [DisplayFeature(bounds: const Rect.fromLTWH(0, 540, 800, 20), type: DisplayFeatureType.hinge, state: DisplayFeatureState.postureHalfOpened)]);
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('soru-yatay')), findsOneWidget);
+      final ust = _kare(t, find.byKey(const ValueKey('soru-yatay-ust'))), alt = _kare(t, find.byKey(const ValueKey('soru-yatay-alt')));
+      expect(ust.bottom, lessThanOrEqualTo(540), reason: 'üst panel menteşeye taşıyor');
+      expect(alt.top, greaterThanOrEqualTo(560), reason: 'alt panel menteşenin altından başlamalı');
+      expect(find.descendant(of: find.byKey(const ValueKey('soru-yatay-alt')), matching: find.text('c')), findsOneWidget, reason: 'şıklar alt yarıda');
+      expect(find.descendant(of: find.byKey(const ValueKey('soru-yatay-ust')), matching: find.text('c')), findsNothing);
+      final b = _kare(t, find.ancestor(of: find.text('Cevapla'), matching: find.byType(AkeDugme)).first);
+      expect(b.top, greaterThanOrEqualTo(560), reason: 'Cevapla menteşenin altında');
+      expect(t.takeException(), isNull);
+    });
+
+    testWidgets('YATAY menteşe çok dar bir üst yarı bırakırsa tek sütun (içerik yine okunur)', (t) async {
+      await _soruAc(t, w: 800, h: 700, sec: false, ozellik: [DisplayFeature(bounds: const Rect.fromLTWH(0, 300, 800, 20), type: DisplayFeatureType.fold, state: DisplayFeatureState.postureFlat)]);
+      expect(find.byKey(const ValueKey('soru-yatay')), findsNothing);
+      expect(t.takeException(), isNull);
+    });
+
     testWidgets('Berrak ikincil düğme cam; Opak/Dengeli ve yüksek karşıtlıkta düz; ana düğme hiçbir modda camlaşmaz', (t) async {
       Future<void> kur(String cam) => t.pumpWidget(MaterialApp(theme: akeTema(koyu: false), home: CamAlani(cam: cam, child: Scaffold(body: Column(children: [
             AkeDugme('Ikincil', basinca: () {}, tur: DugmeTuru.cizgili),

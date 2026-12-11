@@ -8970,12 +8970,11 @@ function gelOzet() {
 }
 function gelOneriKart(o) {
   let b, n, btn = "";
-  if (o.zayif) { const z = o.zayif; b = `${SUBJ[z.s].n}: ${z.t} · 10 soru çöz`; n = `${z.n} sorunun %${z.acc}'i doğru; en düşük konun bu.`; btn = `<button type="button" class="btn pri" data-a="topicStart" data-s="${esc(z.s)}" data-t="${esc(z.t)}">Çöz</button>`; }
-  else if (o.bugunQ < o.hedef) { b = `Bugünkü hedefe ${o.hedef - o.bugunQ} soru kaldı`; n = `Bugün ${o.bugunQ}/${o.hedef} soru çözdün.`; btn = `<button type="button" class="btn pri" data-a="quick" data-k="mix">Soru çöz</button>`; }
-  else if (!o.denemeSayi) { b = "İlk denemeni çöz"; n = "Net geçmişin ilk denemeyle başlar."; btn = `<a class="btn pri" href="#deneme">Deneme çöz</a>`; }
-  else { b = "Bugünkü hedefin tamam"; n = "Yeni bir öneri, yeni soru çözdükçe burada çıkar."; }
-  return `<section class="card gel-oneri" aria-labelledby="gel-oneri-b"><span class="eyebrow">Şimdi ne yapmalıyım?</span><h2 id="gel-oneri-b">${esc(b)}</h2><p class="muted">${esc(n)}</p>${btn ? `<div class="row">${btn}</div>` : ""}
-    <p class="small muted">Kural tabanlı öneri: yalnız senin çözüm verinden çıkar. Ölçülmüş bir etki ya da eğitmen onayı değildir.</p></section>`;
+  if (o.zayif && o.q >= 30) { const z = o.zayif; b = `${SUBJ[z.s].n}: ${z.t} · 10 soru çöz`; n = `Dayanak: ${z.t} konusunda kaydettiğin ${z.n} sorunun %${z.acc}'i doğru; en düşük konun bu.`; btn = `<button type="button" class="btn pri" data-a="topicStart" data-s="${esc(z.s)}" data-t="${esc(z.t)}">Çöz</button>`; }
+  else if (o.bugunQ < o.hedef) { b = `Bugünkü hedefe ${o.hedef - o.bugunQ} soru kaldı`; n = o.q < 30 ? `Dayanak: günlük hedefin ${o.hedef}, bugün ${o.bugunQ} soru çözdün. Henüz az kayıt var; konu önerisi daha çok soruyla çıkar.` : `Dayanak: günlük hedefin ${o.hedef}, bugün ${o.bugunQ} soru çözdün.`; btn = `<button type="button" class="btn pri" data-a="quick" data-k="mix">Soru çöz</button>`; }
+  else if (!o.denemeSayi) { b = "İlk denemeni çöz"; n = "Dayanak: kayıtlı denemen yok; net geçmişin ilk denemeyle başlar."; btn = `<a class="btn pri" href="#deneme">Deneme çöz</a>`; }
+  else { b = "Bugünkü hedefin tamam"; n = "Dayanak: bugünkü hedefini tamamladın. Yeni öneri, yeni soru çözdükçe çıkar."; }
+  return `<section class="card gel-oneri" aria-labelledby="gel-oneri-b"><span class="eyebrow">Şimdi ne yapmalıyım?</span><h2 id="gel-oneri-b">${esc(b)}</h2><p class="muted">${esc(n)}</p>${btn ? `<div class="row">${btn}</div>` : ""}</section>`;
 }
 function gelDonemKart(o) {
   const y = (c, q) => q ? "%" + pct(c, q) : "–", nf = v => String(+v.toFixed(2)).replace(".", ",");

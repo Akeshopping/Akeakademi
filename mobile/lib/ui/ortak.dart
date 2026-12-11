@@ -7,6 +7,36 @@ import 'ake_tasarim.dart';
 import 'marka.dart';
 import 'tema.dart';
 
+/// Yatay menteşe / kat izi varken ortalanmış durum içeriğini (ikon, başlık, düğme) menteşe bandının ALTINA yerleştirir.
+/// Menteşe yoksa çocuğu olduğu gibi bırakır. Bandın konumu pencere koordinatlarında bildirilir; kutunun kendi üstü ölçülerek hesaplanır.
+class MentesedenAsagi extends StatefulWidget {
+  final Widget child;
+  const MentesedenAsagi({super.key, required this.child});
+  @override
+  State<MentesedenAsagi> createState() => _MentesedenAsagiDurumu();
+}
+
+class _MentesedenAsagiDurumu extends State<MentesedenAsagi> {
+  double _ust = 0;
+
+  void _olc() {
+    if (!mounted) return;
+    final h = yatayKatlama(context);
+    final ro = context.findRenderObject();
+    if (h == null || ro is! RenderBox || !ro.attached) return;
+    final top = ro.localToGlobal(Offset.zero).dy;
+    final yeni = h.alt > top ? h.alt - top + 16 : 0.0;
+    if ((yeni - _ust).abs() > 0.5) setState(() => _ust = yeni);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (yatayKatlama(context) == null) return widget.child;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _olc());
+    return Align(alignment: Alignment.topCenter, child: Padding(padding: EdgeInsets.only(top: _ust), child: widget.child));
+  }
+}
+
 /// Yükleniyor / boş / hata durumları için ortak parçalar.
 class Yukleniyor extends StatelessWidget {
   final String metin;
@@ -14,7 +44,7 @@ class Yukleniyor extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
-    return Center(
+    return MentesedenAsagi(child: Center(
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         const AmblemKutu(boyut: 44),
         const SizedBox(height: 18),
@@ -22,7 +52,7 @@ class Yukleniyor extends StatelessWidget {
         const SizedBox(height: 14),
         Text(metin, style: TextStyle(color: t.murekkep2)),
       ]),
-    );
+    ));
   }
 }
 
@@ -47,7 +77,7 @@ class DurumKutusu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
-    return Center(
+    return MentesedenAsagi(child: Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(28),
         child: ConstrainedBox(
@@ -74,7 +104,7 @@ class DurumKutusu extends StatelessWidget {
           ]),
         ),
       ),
-    );
+    ));
   }
 }
 

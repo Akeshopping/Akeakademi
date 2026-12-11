@@ -188,10 +188,21 @@ void main() {
           if (cam == 'berrak' && o == 1.0 && durum == 'var' && ad != 'kat-yatay-mentese') {
             // Ölçülen öğe önce üst çubuk (≈110 dp) ve alt gezinme (≈70 dp) ile ÇAKIŞMAYAN güvenli bölgeye kaydırılır; görüntü o durumda yeniden alınır.
             // (Önceki sürümde başlık üst çubuğun altında kalan bölgeden ölçülüp 2.14:1 çıkmıştı: ölçüm aracı hatası.)
-            for (final (oge, f) in [('tamamlananlar-baslik', find.byKey(const ValueKey('plan-tamamlananlar'))), ('bitmis-gorev', find.text('Paragraf: 25 soru')), ('haftayi-sifirla', find.text('Haftayı sıfırla'))]) {
-              if (f.evaluate().isEmpty) {
+            for (final (oge, f) in [('tamamlananlar-baslik', find.byKey(const ValueKey('plan-tamamlananlar'))), ('bitmis-gorev', find.text('Paragraf: 25 soru')), ('haftayi-sifirla', find.descendant(of: find.byKey(const ValueKey('plan-haftayi-sifirla')), matching: find.text('Haftayı sıfırla')))]) {
+              if (oge != 'haftayi-sifirla' && f.evaluate().isEmpty) {
                 _olcumler.add({'ad': etiket, 'oge': oge, 'tema': koyu ? 'koyu' : 'acik', 'olculemedi': 'öğe bulunamadı'});
                 continue;
+              }
+              // Uzun listelerde öğe tembel yapılır: önce görünür olana kadar kaydır.
+              if (oge == 'haftayi-sifirla') {
+                try {
+                  await t.dragUntilVisible(f, kay.first, const Offset(0, -300), maxIteration: 200);
+                  await t.pumpAndSettle();
+                } catch (_) {}
+                if (f.evaluate().isEmpty) {
+                  _olcumler.add({'ad': etiket, 'oge': oge, 'tema': koyu ? 'koyu' : 'acik', 'olculemedi': 'öğe kaydırmayla bulunamadı'});
+                  continue;
+                }
               }
               var r = t.getRect(f.first);
               final hedefY = h * 0.45;

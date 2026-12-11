@@ -1,5 +1,8 @@
 // GELİŞİM · durumlar, dürüst karşılaştırma, grafik metin karşılığı, tek eylem (SAHTE sunucu; widget render, emülatör/cihaz DEĞİL).
+import 'dart:ui' show DisplayFeature, DisplayFeatureState, DisplayFeatureType;
+
 import 'package:ake_akademi/durum/uygulama.dart' show MenuSayfasi;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -104,7 +107,17 @@ void main() {
       expect(find.textContaining('Hareket · 10 soru çöz'), findsOneWidget);
       expect(find.textContaining('%20'), findsWidgets);
       expect(find.byKey(const ValueKey('gelisim-oneri-dugme')), findsOneWidget);
-      expect(find.textContaining('eğitmen onayı değildir'), findsOneWidget);
+      expect(find.textContaining('Dayanak: Hareket konusunda kaydettiğin 30 sorunun %20'), findsOneWidget);
+      // Kural sınırı ("ölçülmüş etki/eğitmen onayı değildir") arayüzde YAZILMAZ; docs/tasarim-sistemi.md ve test raporunda tutulur.
+      expect(find.textContaining('eğitmen onayı'), findsNothing);
+      expect(find.textContaining('Ölçülmüş'), findsNothing);
+    });
+
+    testWidgets('yeterli kayıt yok (<30 soru): kişisel konu çıkarımı yapılmaz; genel başlangıç + dayanak', (t) async {
+      await _ac(t, stats: _stats(gun: {0: [6, 4]}, konu: {'mat|Türev': [4, 2]}));
+      expect(find.textContaining('Türev · 10 soru çöz'), findsNothing);
+      expect(find.text('Bugünkü hedefe 34 soru kaldı'), findsOneWidget);
+      expect(find.textContaining('Henüz az kayıt var'), findsOneWidget);
     });
 
     testWidgets('zayıf konu yok, günlük hedefin altındaysa: kalan soru sayısı', (t) async {
@@ -154,6 +167,30 @@ void main() {
     testWidgets('tablet 1180×820: kartlar iki sütun, taşma yok', (t) async {
       await _ac(t, stats: _stats(gun: {0: [50, 30], 1: [15, 9]}, konu: {'fizik|Hareket': [24, 6]}), w: 1180, h: 820);
       expect(find.byKey(const ValueKey('sayfa-iki-sutun')), findsOneWidget);
+      expect(t.takeException(), isNull);
+    });
+  });
+
+  group('Gelişim · yatay menteşe: bant içerik taşımaz', () {
+    const mentese = DisplayFeature(bounds: Rect.fromLTWH(0, 540, 800, 20), type: DisplayFeatureType.hinge, state: DisplayFeatureState.postureHalfOpened);
+    testWidgets('veri okunamadı: ikon, başlık ve düğme menteşe bandının altında', (t) async {
+      t.view.displayFeatures = [mentese];
+      addTearDown(t.view.resetDisplayFeatures);
+      await _ac(t, hata: true, w: 800, h: 1100);
+      await t.pumpAndSettle();
+      for (final f in [find.byIcon(Icons.cloud_off), find.text('İlerleme getirilemedi'), find.text('Tekrar dene')]) {
+        final r = t.getRect(f.first);
+        expect(r.top >= 560 || r.bottom <= 540, isTrue, reason: 'menteşe bandına biniyor: $r');
+      }
+      expect(t.takeException(), isNull);
+    });
+
+    testWidgets('dolu geçmiş: başlık, sayı kutuları ve tek eylem üst yarıda; bant boş', (t) async {
+      t.view.displayFeatures = [mentese];
+      addTearDown(t.view.resetDisplayFeatures);
+      await _ac(t, stats: _stats(gun: {0: [20, 14], 1: [15, 9], 8: [14, 7], 9: [10, 6]}, konu: {'mat|Türev': [30, 5], 'fizik|Hareket': [6, 24]}), denemeler: [_dn('a', 'TYT denemesi', 9, 28), _dn('b', 'TYT denemesi', 2, 33.5)], w: 800, h: 1100);
+      expect(t.getRect(find.byKey(const ValueKey('gelisim-oneri'))).bottom, lessThanOrEqualTo(540));
+      expect(t.getRect(find.byKey(const ValueKey('gelisim-oneri-dugme'))).bottom, lessThanOrEqualTo(540));
       expect(t.takeException(), isNull);
     });
   });

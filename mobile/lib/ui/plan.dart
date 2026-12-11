@@ -190,9 +190,26 @@ class _PlanSekmesiState extends State<PlanSekmesi> {
     await _degistir((l) => [...l, g]);
   }
 
+  /// "Haftayı sıfırla": YALNIZ Plan ekranında, listede en az bir TAMAMLANMIŞ görev varken görünür (yoksa sıfırlanacak bir şey yok).
+  /// Onaydan sonra yanlış dokunmaya karşı 6 sn "Geri al": sıfırlanan görevlerin "yapıldı" işareti aynı kimliklerle geri yazılır.
   Future<void> _sifirlaSor() async {
-    final onay = await _onay('Hafta sıfırlansın mı?', 'Tüm görevler “yapılmadı” olur. Görevler silinmez.', 'Sıfırla');
-    if (onay) await _degistir((l) => [for (final g in l) g.kopya(bitti: false)]);
+    final yapilan = {for (final g in _liste ?? const <GorevKaydi>[]) if (g.bitti) g.id};
+    if (yapilan.isEmpty) return;
+    final onay = await _onay('Hafta sıfırlansın mı?', '${yapilan.length} tamamlanan görev “yapılmadı” olur. Görevler silinmez. Hemen ardından geri alabilirsin.', 'Sıfırla');
+    if (!onay) return;
+    final ok = await _degistir((l) => [for (final g in l) g.kopya(bitti: false)]);
+    if (!ok || !mounted) return;
+    final m = ScaffoldMessenger.maybeOf(context);
+    m?.hideCurrentSnackBar();
+    m?.showSnackBar(SnackBar(
+      key: const ValueKey('plan-sifirlandi'),
+      duration: const Duration(seconds: 6),
+      content: Text('Hafta sıfırlandı (${yapilan.length} görev)'),
+      action: SnackBarAction(
+        label: 'Geri al',
+        onPressed: () => _degistir((l) => [for (final g in l) yapilan.contains(g.id) ? g.kopya(bitti: true) : g]),
+      ),
+    ));
   }
 
   Future<void> _temizleSor() async {
@@ -316,12 +333,20 @@ class _PlanSekmesiState extends State<PlanSekmesi> {
       // Odak odası: görevlerden sonra, kompakt kart (büyük sayaç görevleri aşağı itmesin)
       OdakKarti(model: widget.model, hesapBugunDk: _bugunFm, kompakt: true),
       const SizedBox(height: 14),
+      if (liste.any((g) => g.bitti)) ...[
+        // Alt alta, tam genişlik: yan yana iki yıkıcı düğme dar ekranda ve 2× yazıda yanlış dokunmaya açıktı.
+        Semantics(
+          hint: '${liste.where((g) => g.bitti).length} tamamlanan görev yapılmadı olur; hemen geri alınabilir',
+          child: AkeDugme('Haftayı sıfırla', key: const ValueKey('plan-haftayi-sifirla'), tur: DugmeTuru.cizgili, basinca: _kaydediliyor ? null : _sifirlaSor),
+        ),
+        const SizedBox(height: 10),
+      ],
       if (liste.isNotEmpty) ...[
-        Row(children: [
-          Expanded(child: AkeDugme('Haftayı sıfırla', tur: DugmeTuru.cizgili, basinca: _kaydediliyor ? null : _sifirlaSor)),
-          const SizedBox(width: 10),
-          Expanded(child: AkeDugme('Planı temizle', tur: DugmeTuru.cizgili, basinca: _kaydediliyor ? null : _temizleSor)),
-        ]),
+        const SizedBox(height: 14), // temizleme, sıfırlamadan görsel olarak ayrı
+        Semantics(
+          hint: 'Bütün görevleri siler; geri alınamaz',
+          child: AkeDugme('Planı temizle', key: const ValueKey('plan-temizle'), tur: DugmeTuru.cizgili, basinca: _kaydediliyor ? null : _temizleSor),
+        ),
         const SizedBox(height: 12),
       ],
       Text('Haftalık görevlerin sitedeki planla aynıdır; burada ekleyip işaretleyebilirsin.', style: TextStyle(color: t.murekkep2, height: 1.4)),

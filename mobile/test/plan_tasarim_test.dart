@@ -265,4 +265,49 @@ void main() {
       expect(find.byType(SayfaListesi), findsOneWidget);
     });
   });
+
+  group('Plan · "Haftayı sıfırla" (yalnız bu ekranda; web Plan'ında bu düğme yok)', () {
+    testWidgets('tamamlanan görev yoksa düğme görünmez; "Planı temizle" ayrı ve alt alta', (t) async {
+      await _planAc(t, [_g('a', 4, 'Türev tekrarı'), _g('b', 5, 'Geometri')], h: 2400);
+      expect(find.byKey(const ValueKey('plan-haftayi-sifirla')), findsNothing);
+      expect(find.byKey(const ValueKey('plan-temizle')), findsOneWidget);
+    });
+
+    testWidgets('yanlış dokunma: Vazgeç hiçbir şeyi değiştirmez; onay + "Geri al" işaretleri aynı kimliklerle geri getirir', (t) async {
+      final s = await _planAc(t, [_g('a', 4, 'Paragraf', bitti: true), _g('b', 5, 'Geometri', bitti: true), _g('c', 4, 'Türev')], h: 2400);
+      final yazmaOnce = s.veriYazmalari.length;
+      await gorunurDokun(t, find.byKey(const ValueKey('plan-haftayi-sifirla')));
+      expect(find.textContaining('2 tamamlanan görev'), findsOneWidget);
+      await t.tap(find.text('Vazgeç'));
+      await t.pumpAndSettle();
+      expect(s.veriYazmalari.length, yazmaOnce, reason: 'Vazgeç: yazma yok');
+      await gorunurDokun(t, find.byKey(const ValueKey('plan-haftayi-sifirla')));
+      await t.tap(find.byKey(const ValueKey('plan-onay')));
+      await t.pumpAndSettle();
+      List done() => ((s.veriYazmalari.last['plan'] as Map)['tasks'] as List).map((e) => (e as Map)['done']).toList();
+      expect(done(), [false, false, false]);
+      expect(find.byKey(const ValueKey('plan-sifirlandi')), findsOneWidget);
+      await t.tap(find.text('Geri al'));
+      await t.pumpAndSettle();
+      expect(done(), [true, true, false], reason: 'yalnız sıfırlanan görevler geri işaretlenir');
+      expect(find.byKey(const ValueKey('plan-haftayi-sifirla')), findsOneWidget);
+    });
+
+    for (final (w, hh, o) in [(320.0, 640.0, 1.0), (320.0, 640.0, 2.0), (390.0, 844.0, 1.0)]) {
+      testWidgets('düzen ${w.toInt()}×${hh.toInt()} yazı ×$o: iki düğme alt alta, ≥48 dp, birbirinden ayrı, ekran okuyucu adı ve ipucu var', (t) async {
+        final h = t.ensureSemantics();
+        await _planAc(t, [_g('a', 4, 'Paragraf', bitti: true), _g('b', 4, 'Türev')], w: w, h: hh, olcek: o);
+        await t.dragUntilVisible(find.byKey(const ValueKey('plan-temizle')), find.byType(Scrollable).first, const Offset(0, -300), maxIteration: 200);
+        final a = t.getRect(find.byKey(const ValueKey('plan-haftayi-sifirla'))), b = t.getRect(find.byKey(const ValueKey('plan-temizle')));
+        expect(a.height, greaterThanOrEqualTo(48));
+        expect(b.height, greaterThanOrEqualTo(48));
+        expect(b.top - a.bottom, greaterThanOrEqualTo(20), reason: 'yıkıcı düğme sıfırlamadan en az 20 dp uzakta');
+        expect((a.left - b.left).abs() < 1 && (a.width - b.width).abs() < 1, isTrue, reason: 'alt alta, aynı genişlik');
+        expect(find.bySemanticsLabel(RegExp('Haftayı sıfırla')), findsWidgets);
+        expect(find.byWidgetPredicate((x) => x is Semantics && (x.properties.hint ?? '').contains('hemen geri alınabilir')), findsOneWidget);
+        expect(t.takeException(), isNull);
+        h.dispose();
+      });
+    }
+  });
 }

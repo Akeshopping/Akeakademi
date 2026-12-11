@@ -63,7 +63,8 @@ const txt = p => p.evaluate(() => document.querySelector(".view").innerText);
   const { c, p } = await sayfa();
   const oneri = async d => { await kur(p, d); return p.evaluate(() => { const e = document.querySelector(".gel-oneri"); return e ? { b: e.querySelector("h2").innerText, btn: !!e.querySelector(".btn"), t: e.innerText } : null; }); };
   let o = await oneri("dolu"); ok(o && /Hareket · 10 soru çöz/.test(o.b) && o.btn, "zayıf konu (≥5 soru, <%70) → o konuda 10 soru: " + (o && o.b));
-  ok(/ölçülmüş bir etki ya da eğitmen onayı değildir/i.test(o.t), "öneri kartı ölçülmüş etki/eğitmen onayı iddiası taşımaz, bunu açıkça yazar");
+  ok(/Dayanak: Hareket konusunda kaydettiğin 30 sorunun %20'i doğru/.test(o.t) && !/ölçülmüş|eğitmen onayı/i.test(o.t), "öneri kartı kısa ve doğru DAYANAK yazar; 'ölçülmüş etki/eğitmen onayı' cümlesi arayüzde YOK (sınır docs'ta)");
+  o = await oneri("az"); ok(o && o.b === "Bugünkü hedefe 34 soru kaldı" && /Henüz az kayıt var/.test(o.t) && !/Türev/.test(o.t), "yeterli kayıt yok (<30 soru): kişisel konu çıkarımı yok, genel başlangıç + dayanak: " + (o && o.b));
   o = await oneri("hedef"); ok(o && o.b === "Bugünkü hedefe 28 soru kaldı", "zayıf konu yok + hedefin altı → kalan soru: " + (o && o.b));
   o = await oneri("deneme-yok"); ok(o && o.b === "İlk denemeni çöz", "hedef tamam + deneme yok → ilk deneme");
   o = await oneri("tamam"); ok(o && o.b === "Bugünkü hedefin tamam" && !o.btn, "hepsi tamam → eylem düğmesi yok");
@@ -110,7 +111,7 @@ async function olc(p, sel) {
 const tablo = [];
 for (const tema of ["light", "dark"]) for (const cam of ["opak", "berrak"]) {
   const { c, p } = await sayfa({ tema, cam, h: 900 }); await kur(p, "dolu"); const k = [];
-  for (const [ad, sel] of [["öneri başlığı", ".gel-oneri h2"], ["öneri açıklaması", ".gel-oneri p.muted"], ["öneri dipnotu", ".gel-oneri p.small"], ["dönem metni", ".gel-donem p"], ["grafik metni", ".gel-metin"], ["kutu etiketi", ".tile span"]]) {
+  for (const [ad, sel] of [["öneri başlığı", ".gel-oneri h2"], ["öneri dayanağı", ".gel-oneri p.muted"], ["dönem metni", ".gel-donem p"], ["grafik metni", ".gel-metin"], ["kutu etiketi", ".tile span"]]) {
     const r = await olc(p, sel); if (!r) { tablo.push([tema, cam, ad, "ölçülemedi", ""]); k.push(`${ad}: ölçülemedi`); continue; }
     tablo.push([tema, cam, ad, r.min, r.p5]); if (r.p5 < 4.5) k.push(`${ad}: p5 ${r.p5} < 4.5 (min ${r.min})`);
   }

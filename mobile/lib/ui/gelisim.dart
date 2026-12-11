@@ -76,6 +76,7 @@ class _GelisimSekmesiState extends State<GelisimSekmesi> {
           final liste = v.konular.where((k) => k.cozulen > 0).toList()..sort((a, b) => b.cozulen.compareTo(a.cozulen));
           return SayfaListesi(
             physics: const AlwaysScrollableScrollPhysics(),
+            yatayUstAdet: 6, // yatay menteşede: başlık + sayı kutuları + tek eylem kartı üst yarıda (ust listesinin tamamı)
             ust: [
               const Text('Gelişimim', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15)),
               const SizedBox(height: 14),
@@ -129,6 +130,9 @@ class _GelisimSekmesiState extends State<GelisimSekmesi> {
 }
 
 enum GelisimSeviyesi { bos, az, dolu }
+
+/// Kişisel konu önerisi için en az bu kadar kayıtlı soru gerekir; altında genel başlangıç eylemi sunulur.
+const int _kisiselEsik = 30;
 
 /// Gelişim ekranının gerçek veriden türettiği özet. Hiçbir değer uydurulmaz: veri yoksa null / false.
 class GelisimOzeti {
@@ -213,7 +217,8 @@ class _Bos extends StatelessWidget {
 }
 
 /// "Şimdi ne yapmalıyım?": YALNIZ kullanıcının kendi verisinden kural tabanlı tek eylem.
-/// Ölçülmüş etki ya da eğitmen onayı DEĞİLDİR; kartta bu açıkça yazar.
+/// Ölçülmüş etki ya da eğitmen onayı DEĞİLDİR (bu sınır kullanıcı arayüzünde değil, docs/tasarim-sistemi.md ve test raporunda tutulur).
+/// Kartta yalnız önerinin DAYANAĞI kısaca ve doğru yazılır. Yeterli kayıt yoksa (<30 soru) kişisel konu çıkarımı yapılmaz.
 class _OneriKarti extends StatelessWidget {
   final UygulamaModeli model;
   final GelisimOzeti ozet;
@@ -226,25 +231,25 @@ class _OneriKarti extends StatelessWidget {
     String baslik, neden;
     String? dugme;
     VoidCallback? calistir;
-    if (o.zayif != null) {
+    if (o.zayif != null && o.toplamSoru >= _kisiselEsik) {
       final z = o.zayif!;
       baslik = '${Katalog.dersAdi(z.ders)}: ${z.konu} · 10 soru çöz';
-      neden = '${z.cozulen} sorunun %${z.yuzde}\'i doğru; en düşük konun bu.';
+      neden = 'Dayanak: ${z.konu} konusunda kaydettiğin ${z.cozulen} sorunun %${z.yuzde}\'i doğru; en düşük konun bu.';
       dugme = 'Çöz';
       calistir = () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: model, ders: z.ders, konu: z.konu)));
     } else if (o.bugunSoru < o.hedef) {
       baslik = 'Bugünkü hedefe ${o.hedef - o.bugunSoru} soru kaldı';
-      neden = 'Bugün ${o.bugunSoru}/${o.hedef} soru çözdün.';
+      neden = o.toplamSoru < _kisiselEsik ? 'Dayanak: günlük hedefin ${o.hedef}, bugün ${o.bugunSoru} soru çözdün. Henüz az kayıt var; konu önerisi daha çok soruyla çıkar.' : 'Dayanak: günlük hedefin ${o.hedef}, bugün ${o.bugunSoru} soru çözdün.';
       dugme = 'Soru çöz';
       calistir = () => model.sekmeGit(1);
     } else if (o.denemeSayisi == 0) {
       baslik = 'İlk denemeni çöz';
-      neden = 'Net geçmişin ilk denemeyle başlar.';
+      neden = 'Dayanak: kayıtlı denemen yok; net geçmişin ilk denemeyle başlar.';
       dugme = 'Deneme çöz';
       calistir = () => model.sekmeGit(2);
     } else {
       baslik = 'Bugünkü hedefin tamam';
-      neden = 'Yeni bir öneri, yeni soru çözdükçe burada çıkar.';
+      neden = 'Dayanak: bugünkü hedefini tamamladın. Yeni öneri, yeni soru çözdükçe çıkar.';
     }
     return KartKutu(
       key: const ValueKey('gelisim-oneri'),
@@ -259,8 +264,6 @@ class _OneriKarti extends StatelessWidget {
           const SizedBox(height: 12),
           AkeDugme(dugme, key: const ValueKey('gelisim-oneri-dugme'), genis: false, basinca: calistir),
         ],
-        const SizedBox(height: 10),
-        Text('Kural tabanlı öneri: yalnız senin çözüm verinden çıkar. Ölçülmüş bir etki ya da eğitmen onayı değildir.', style: TextStyle(color: t.murekkep3, fontSize: 12, height: 1.35)),
       ]),
     );
   }

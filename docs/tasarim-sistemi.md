@@ -44,3 +44,13 @@ Bu belge web (`index.html`, `--ake-*` değişkenleri) ve Flutter (`mobile/lib/ui
 - Ayarlar: Berrak seçili ama cihaz hafif efekt modundaysa (hareket azaltma, veri tasarrufu, düşük bellek/çekirdek) etkin durum ve kısa neden yazılır.
 - 320 px aralıklı yatay taşma: kaynak belirme animasyonunun 3B dönüşümüydü (2× yazı + hafif efekt); `#main .view{overflow-x:clip}` ve `tests/tasma-320-web.mjs` (kare kare örnekleme) ile korunur.
 - Soru doğruluğu, hak ayırma, oturum ve cevap gönderme davranışı değişmedi (kayıt sayısı testlerle doğrulandı).
+
+## Plan ekranı (web + Flutter birlikte)
+
+- Yapı (iki platformda aynı): üstte "Planım/Çalışma planı" + sayaç + **Görev ekle**; 7 günlük şerit (gün adı, görev/tamam sayısı, seçili gün, "bugün" işareti); seçili günün **hero kartı** (ilerleme çubuğu, SIRADAKİ GÖREV, yarım görevler, "Tamamlananlar · n" sönük); diğer günler kartları; Odak odası (zamanlayıcı davranışı değişmedi).
+- Durumlar ayrı metin ve eylemle: görevli gün · bugünkü görevler tamam · bugün görev yok (plan dolu) · plan hiç yok ("Henüz planın yok / İlk görevini ekle") · başka gün seçili ("Bugüne dön") · yükleme hatası ("Planın yüklenemedi / Tekrar dene"; boş durum gibi görünmez) · çok uzun ad/çok görev.
+- Veri: görev saklama, kota, hesap belgesi (`plan.tasks`) ve sürüm çakışması davranışı DEĞİŞMEDİ. Tamamlama yalnız o görevin `done` alanını yazar; haftalık mini deneme günlük görev sayacına girmez.
+- Web yükleme durumu yalnız `cloud.state` (loading/slow/retry) üzerinden gösterilir; web'de plan yerel+bulut eşitlemeli olduğu için gerçek "yüklenemedi" nadirdir.
+- Flutter: şerit düğmeleri ≥44 dp yüksek, ≥36 dp geniş (320 dp'de 7 gün tek satır; `FittedBox`). Büyük yazıda (≥1.5×) Görev ekle 48 dp simge düğmesine döner. Başlık+sayaç tek satırda ölçeklenir; hero başlığı `Wrap`.
+- Tablet: yatayda iki sütun (görevler solda, Odak sağda); dikeyde (820×1180) ortak kural gereği tek sütun; dar pencere/kapak tek sütun. Dikey kat izi: `sayfa-kat-iki-sutun`. Yatay menteşe: `SayfaListesi(yatayUstAdet:)` üst yarı (başlık, şerit, hero) ve alt yarı (diğer günler, Odak) menteşenin iki yanına ayrı kaydırılır; üst yarı <200 dp ya da alt <240 dp ise eski tek düzen. Yatay menteşe yalnız Soru Çöz ve Plan'da işlenir.
+- Berrak: yalnız ölçülmüş değerler yazılır (web: ekran görüntüsü pikselleri, `tests/plan-web.mjs`; Flutter: `olcum-plan.json`). Hesaplanmış değer ölçüm sayılmaz.

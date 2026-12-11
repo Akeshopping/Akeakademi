@@ -1442,6 +1442,7 @@ html .vitrin,html .sc3-hero{background:linear-gradient(135deg,var(--ink-fixed) 0
 /* ---- Plan: gün şeridi, sıradaki görev, tamamlananlar ---- */
 .plan-gunler{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 @media (max-width:480px){.plan-glass .vhead p{display:none}}
+.gel-oneri{border-left:4px solid var(--form);display:flex;flex-direction:column;gap:8px}.gel-oneri h2{margin:0}.gel-oneri p{margin:0}.gel-metin{margin:8px 0 0;line-height:1.5;color:var(--muted)}.gel-donem p{margin:6px 0 0;line-height:1.5}.gel-donem h2{margin:0}
 .plan-gunler-alt{display:none}
 @media (max-width:359px){.plan-gunler{grid-template-columns:repeat(4,minmax(0,1fr))}.plan-gunler-ust{display:none}.plan-gunler-alt{display:grid;margin:10px 0}}
 .plan-gunler .pg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;padding:6px 0;min-width:0;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
@@ -8940,14 +8941,14 @@ function lineChart(series) { // [{n, pts:[{x(label), y}]}]
     return `<path d="${d}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linejoin="round"/>${s.pts.map((p, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${i === s.pts.length - 1 ? 4.5 : 3}" fill="${c}"/>`).join("")}`; }).join("");
   const longest = series.reduce((a, s) => s.pts.length > a.pts.length ? s : a, series[0]);
   const labels = longest.pts.map((p, i) => (i === 0 || i === longest.pts.length - 1) ? `<text x="${X(i)}" y="${H - 8}" text-anchor="${i === 0 && n > 1 ? "start" : "end"}">${esc(p.x)}</text>` : "").join("");
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Deneme netleri grafiği">${g}${lines}${labels}</svg>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Deneme netleri grafiği" aria-describedby="gel-net-metin">${g}${lines}${labels}</svg>`;
 }
 function barChart(days) {
   const W = 640, H = 180, pl = 30, pb = 26, pt = 10, max = Math.max(10, Math.ceil(Math.max(...days.map(d => d.v)) / 2) * 2), bw = (W - pl - 10) / days.length;
   let s = ""; for (let k = 0; k <= 2; k++) { const v = Math.round(max * k / 2), y = pt + (H - pt - pb) * (1 - v / max); s += `<line class="gl" x1="${pl}" x2="${W - 10}" y1="${y}" y2="${y}"/><text x="${pl - 6}" y="${y + 4}" text-anchor="end">${v}</text>`; }
   days.forEach((d, i) => { const h = (H - pt - pb) * d.v / max, x = pl + i * bw + bw * 0.18; s += `<rect x="${x.toFixed(1)}" y="${(H - pb - h).toFixed(1)}" width="${(bw * 0.64).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${i === days.length - 1 ? "var(--form)" : "var(--pencil)"}" opacity="${i === days.length - 1 ? 1 : 0.75}"/>`;
     if (i % 2 === (days.length - 1) % 2) s += `<text x="${(x + bw * 0.32).toFixed(1)}" y="${H - 8}" text-anchor="middle">${esc(d.l)}</text>`; });
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Son 14 günde çözülen soru sayısı">${s}</svg>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Son 14 günde çözülen soru sayısı" aria-describedby="gel-gun-metin">${s}</svg>`;
 }
 function ilkKullanim() {
   return `<section class="card ilk"><span class="eyebrow">Henüz veri yok</span><h2>Gelişimin ilk soruyla başlar</h2>
@@ -8955,21 +8956,58 @@ function ilkKullanim() {
     <ol class="ilk-adim"><li><b>10 soru çöz</b><span>Doğruluk ve ders dağılımı oluşur.</span></li><li><b>İlk denemeni çöz</b><span>Net grafiğin başlar.</span></li><li><b>Zayıf konularını gör</b><span>Planın buna göre şekillenir.</span></li></ol>
     <div class="row"><a class="btn pri" href="#studyo">İlk soruyu çöz</a><a class="btn" href="#deneme">Deneme çöz</a></div></section>`;
 }
+/* Gelişim: gerçek veriden türeyen özet. Veri yoksa null/false; sahte sıfır, ok ya da yükseliş gösterilmez. */
+function gelOzet() {
+  const tot = totals(), hedef = +S.profile.gunluk || 40, bugunQ = (S.daily[dayKey(new Date())] || { q: 0 }).q;
+  let son = { q: 0, c: 0, fm: 0 }, onc = { q: 0, c: 0 };
+  for (let i = 0; i < 14; i++) { const d = new Date(); d.setDate(d.getDate() - i); const x = S.daily[dayKey(d)] || { q: 0, c: 0 }; const h = i < 7 ? son : onc; h.q += x.q || 0; h.c += x.c || 0; if (i < 7) son.fm += x.fm || 0; }
+  const zayif = weakTopics(50).filter(w => w.n >= 5 && w.acc < 70)[0] || null;
+  const ex = S.exams.filter(e => typeof e.net === "number"); let sonD = null, oncD = null;
+  if (ex.length >= 2) { sonD = ex[ex.length - 1]; oncD = ex.slice(0, -1).reverse().find(e => (e.type || "?") === (sonD.type || "?")) || null; if (!oncD) sonD = null; }
+  const yukleniyor = !tot.q && !S.exams.length && ["loading", "slow", "retry"].includes(cloud.state);
+  const seviye = yukleniyor ? "yuk" : (!tot.q && !S.exams.length) ? "bos" : (tot.q < 30 && S.exams.length < 2) ? "az" : "dolu";
+  return { seviye, q: tot.q, oran: tot.q ? pct(tot.c, tot.q) : null, bugunQ, hedef, denemeSayi: S.exams.length, zayif, son, onc, sonD, oncD, karsilastir: son.q >= 10 && onc.q >= 10 };
+}
+function gelOneriKart(o) {
+  let b, n, btn = "";
+  if (o.zayif) { const z = o.zayif; b = `${SUBJ[z.s].n}: ${z.t} · 10 soru çöz`; n = `${z.n} sorunun %${z.acc}'i doğru; en düşük konun bu.`; btn = `<button type="button" class="btn pri" data-a="topicStart" data-s="${esc(z.s)}" data-t="${esc(z.t)}">Çöz</button>`; }
+  else if (o.bugunQ < o.hedef) { b = `Bugünkü hedefe ${o.hedef - o.bugunQ} soru kaldı`; n = `Bugün ${o.bugunQ}/${o.hedef} soru çözdün.`; btn = `<button type="button" class="btn pri" data-a="quick" data-k="mix">Soru çöz</button>`; }
+  else if (!o.denemeSayi) { b = "İlk denemeni çöz"; n = "Net geçmişin ilk denemeyle başlar."; btn = `<a class="btn pri" href="#deneme">Deneme çöz</a>`; }
+  else { b = "Bugünkü hedefin tamam"; n = "Yeni bir öneri, yeni soru çözdükçe burada çıkar."; }
+  return `<section class="card gel-oneri" aria-labelledby="gel-oneri-b"><span class="eyebrow">Şimdi ne yapmalıyım?</span><h2 id="gel-oneri-b">${esc(b)}</h2><p class="muted">${esc(n)}</p>${btn ? `<div class="row">${btn}</div>` : ""}
+    <p class="small muted">Kural tabanlı öneri: yalnız senin çözüm verinden çıkar. Ölçülmüş bir etki ya da eğitmen onayı değildir.</p></section>`;
+}
+function gelDonemKart(o) {
+  const y = (c, q) => q ? "%" + pct(c, q) : "–", nf = v => String(+v.toFixed(2)).replace(".", ",");
+  const l = [
+    o.karsilastir ? `Son 7 gün: ${o.son.q} soru, ${y(o.son.c, o.son.q)} doğru · Önceki 7 gün: ${o.onc.q} soru, ${y(o.onc.c, o.onc.q)} doğru.` : `Dönem karşılaştırması için son 7 günde ve önceki 7 günde en az 10'ar soru gerekir. Şimdi: son 7 gün ${o.son.q}, önceki 7 gün ${o.onc.q} soru.`,
+    o.sonD && o.oncD ? `Son net ${nf(o.sonD.net)} · bir önceki ${nf(o.oncD.net)} (aynı deneme türü).` : `Net karşılaştırması için aynı türden en az 2 deneme gerekir (${o.denemeSayi} deneme var).`,
+    o.son.fm > 0 ? `Odak odasında son 7 günde ${o.son.fm} dk çalıştın.` : "Odak odası süresi: son 7 günde kayıt yok."];
+  return `<section class="card gel-donem"><h2>Dönem karşılaştırması</h2>${l.map(x => `<p>${esc(x)}</p>`).join("")}</section>`;
+}
+function gelYukKart() {
+  const yav = cloud.state === "loading";
+  return `<section class="card gel-yuk" data-durum="yuk"><div class="durum ${yav ? "" : "warn"}" role="${yav ? "status" : "alert"}"><i aria-hidden="true">${yav ? "…" : "!"}</i><div><b>${yav ? "İlerlemen getiriliyor" : "İlerleme getirilemedi"}</b><p>${yav ? "Hesabın yüklenirken gelişimin burada görünür." : "Bu, hiç soru çözmediğin anlamına gelmez; kayıtların silinmedi."}</p>${yav ? "" : `<button type="button" class="btn sm" data-a="planYenile">Tekrar dene</button>`}</div></div></section>`;
+}
 function vProgress() {
   const tot = totals(), types = [...new Set(S.exams.map(e => e.type || "?"))];
   const series = types.map(t => ({ n: EXAMS[t] ? EXAMS[t].n : "Diğer", pts: S.exams.filter(e => (e.type || "?") === t).slice(-15).map(e => ({ x: new Date(e.date).toLocaleDateString("tr-TR", { day: "numeric", month: "short" }), y: Math.max(0, e.net) })) })).filter(s => s.pts.length);
-  const days = []; for (let i = 13; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = dayKey(d); days.push({ l: String(d.getDate()), v: (S.daily[k] || { q: 0 }).q }); }
+  const days = []; for (let i = 13; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = dayKey(d); days.push({ l: String(d.getDate()), t: d.toLocaleDateString("tr-TR", { day: "numeric", month: "short" }), v: (S.daily[k] || { q: 0 }).q }); }
   const bySub = {}; Object.entries(S.topic).forEach(([k, v]) => { const s = k.split("|")[0]; if (!SUBJ[s]) return; const b = bySub[s] || (bySub[s] = [0, 0, 0]); b[0] += v[0]; b[1] += v[1]; b[2] += v[2]; });
   const subs = Object.entries(bySub).map(([s, v]) => ({ s, n: v[0] + v[1] + v[2], acc: pct(v[0], v[0] + v[1] + v[2]) })).filter(x => x.n).sort((a, b) => b.n - a.n);
-  const weak = weakTopics(8), bos = !tot.q && !S.exams.length;
-  return `<div class="view"${bos ? ' data-bos="1"' : ""}>
+  const weak = weakTopics(8), bos = !tot.q && !S.exams.length, oz = gelOzet();
+  if (oz.seviye === "yuk") return `<div class="view" data-gel="yuk"><div class="vhead"><span class="eyebrow">Veriye bak, plana dön</span><h1>Gelişimim</h1></div>${hataKarti()}${gelYukKart()}</div>`;
+  const gunMetin = days.map(d => `${d.t}: ${d.v}`).join(", "), netMetin = series.map(x => `${x.n}: ${x.pts.map(p => `${p.x} ${nfx(p.y)}`).join(", ")}`).join(" · ");
+  return `<div class="view" data-gel="${oz.seviye}"${bos ? ' data-bos="1"' : ""}>
   <div class="vhead"><span class="eyebrow">Veriye bak, plana dön</span><h1>Gelişimim</h1></div>
+  ${bos ? "" : gelOneriKart(oz)}
   ${hataKarti()}
   ${kocToplam() >= 15 ? `<div class="card row"><div class="grow"><b>Sana özel çalışma</b><div class="small muted">Zayıf konuların için kişisel analiz, örnek ve test.</div></div><a class="btn pri sm" href="#koc">Aç</a></div>` : ""}
-  ${bos ? ilkKullanim() : `<div class="tiles">${tile(tot.q, "çözülen soru")}${tile("%" + pct(tot.c, tot.q), "doğruluk")}${tile(S.exams.length, "deneme")}${tile(S.exams.length ? nfx(S.exams[S.exams.length - 1].net) : "–", "son net")}</div>
+  ${bos ? ilkKullanim() : `<div class="tiles">${tile(tot.q, "çözülen soru")}${tile(tot.q ? "%" + pct(tot.c, tot.q) : "–", "doğruluk")}${tile(S.exams.length, "deneme")}${tile(S.exams.length ? nfx(S.exams[S.exams.length - 1].net) : "–", "son net")}</div>
   <div class="card"><div class="card-h"><h2>Deneme netleri</h2><div class="row small">${series.map((s, i) => `<span class="row" style="gap:6px"><i style="width:10px;height:10px;border-radius:50%;background:${["var(--form)", "var(--pencil)", "var(--ok)", "var(--warn)", "var(--bad)"][i % 5]}"></i>${esc(s.n)}</span>`).join("")}</div></div>
-    ${series.length ? lineChart(series) : `<div class="empty">İlk denemeni çözdüğünde net grafiğin burada oluşur.</div>`}</div>
-  <div class="card"><div class="card-h"><h2>Son 14 gün</h2><span class="small muted">günlük çözülen soru</span></div>${barChart(days)}</div>`}
+    ${series.length ? lineChart(series) + `<p class="small gel-metin" id="gel-net-metin">${esc(netMetin)}</p>` : `<div class="empty">İlk denemeni çözdüğünde net grafiğin burada oluşur.</div>`}</div>
+  ${gelDonemKart(oz)}
+  <div class="card"><div class="card-h"><h2>Son 14 gün</h2><span class="small muted">günlük çözülen soru</span></div>${barChart(days)}<p class="small gel-metin" id="gel-gun-metin">${esc(gunMetin)}</p></div>`}
   <div class="grid2">
     <div class="card"><h2 style="margin-bottom:10px">Ders bazında doğruluk</h2>${subs.length ? subs.map(x => `<div class="hbar"><span>${esc(SUBJ[x.s].n)}</span><span class="tr"><i style="width:${x.acc}%;background:${x.acc >= 70 ? "var(--ok)" : x.acc >= 50 ? "var(--warn)" : "var(--bad)"}"></i></span><span class="v">%${x.acc}</span></div>`).join("") : `<div class="empty">Henüz veri yok.</div>`}</div>
     <div class="card"><h2 style="margin-bottom:10px">Öncelikli konular</h2>${weak.length ? `<div class="list">${weak.map(w => `<div class="li"><div class="grow"><div class="t">${esc(w.t)}</div><div class="s">${esc(SUBJ[w.s].n)} · ${w.n} soru</div><div class="wbar ${w.acc < 50 ? "bad" : "warn"}" aria-hidden="true"><i style="width:${Math.max(4, Math.min(100, w.acc))}%"></i></div></div><span class="pill ${w.acc < 50 ? "bad" : w.acc < 70 ? "warn" : "ok"}">%${w.acc}</span><button class="btn sm" data-a="topicStart" data-s="${w.s}" data-t="${esc(w.t)}">Çalış</button></div>`).join("")}</div>` : `<div class="empty">Her konuda en az 3 soru çözünce sıralama oluşur.</div>`}</div>
@@ -11900,12 +11938,12 @@ function hataKarti() {
   hataValues().forEach(m => { if (!m.q || now - m.ts > hafta) return; const k = m.q.s + "|" + m.q.t; grup[k] = (grup[k] || 0) + 1; });
   const top = Object.entries(grup).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => { const [s, t] = k.split("|"); return { s, t, n }; }).filter(x => SUBJ[x.s]);
   if (q7 < 5 && !top.length) return "";
-  const acc = pct(c7, q7), onceki = q14 ? pct(c14, q14) : null, fark = onceki == null ? null : acc - onceki;
+  const acc = q7 ? pct(c7, q7) : null, onceki = q14 >= 10 && q7 >= 10 ? pct(c14, q14) : null, fark = onceki == null ? null : acc - onceki; // geçen hafta ile karşılaştırma yalnız iki haftada da ≥10 soru varsa (az veriyle sahte yükseliş yok)
   const acik = openMistakes().length;
   return `<section class="card stack"><div class="card-h" style="margin:0"><h2>Bu haftanın hata analizi</h2><span class="small muted">son 7 gün</span></div>
-    <p style="margin:0"><b>${q7}</b> soru çözdün, doğruluğun <b>%${acc}</b>${fark == null ? "" : fark === 0 ? ", geçen haftayla aynı" : fark > 0 ? `, geçen haftadan <b>%${fark}</b> yüksek` : `, geçen haftadan <b>%${-fark}</b> düşük`}.</p>
+    <p style="margin:0"><b>${q7}</b> soru çözdün${acc == null ? "" : `, doğruluğun <b>%${acc}</b>`}${fark == null ? "" : fark === 0 ? ", geçen haftayla aynı" : fark > 0 ? `, geçen haftadan <b>${fark} puan</b> yüksek` : `, geçen haftadan <b>${-fark} puan</b> düşük`}.</p>
     ${top.length ? `<div><p class="small muted" style="margin:0 0 6px">En çok yanlış yaptığın konular</p><div class="list">${top.map(x => `<div class="li"><div class="grow"><div class="t">${esc(x.t)}</div><div class="s">${esc(SUBJ[x.s].n)} · ${x.n} yanlış</div></div><button class="btn sm" data-a="topicStart" data-s="${x.s}" data-t="${esc(x.t)}">Çalış</button></div>`).join("")}</div></div>
-    <p class="small muted" style="margin:0">Önerim: önce <b>${esc(top[0].t)}</b> konusundan 10 soru çöz, sonra yanlış defterine dön.</p>` : `<p class="small muted" style="margin:0">Bu hafta belirgin bir zayıf konu çıkmadı. Böyle devam.</p>`}
+    ` : `<p class="small muted" style="margin:0">Bu hafta belirgin bir zayıf konu çıkmadı. Böyle devam.</p>`}
     ${acik ? `<div class="row"><a class="btn ghost" href="#yanlislar">Yanlış defterim (${acik})</a></div>` : ""}</section>`;
 }
 Object.assign(OZ_ACT, {

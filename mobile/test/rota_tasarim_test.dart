@@ -63,6 +63,7 @@ void main() {
       m.menuyeGit(MenuSayfasi.ayarlar);
       await t.pumpAndSettle();
       expect(m.cam, 'dengeli', reason: 'varsayılan');
+      await t.scrollUntilVisible(find.byKey(const ValueKey('cam-berrak')), 300, scrollable: find.byType(Scrollable).first);
       final palet = m.palet, tema = m.tema;
       await gorunurDokun(t, find.byKey(const ValueKey('cam-berrak')));
       expect(m.cam, 'berrak');

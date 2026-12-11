@@ -267,7 +267,7 @@ class _YanGezinme extends StatelessWidget {
     final t = context.ake;
     final w = genis ? 200.0 : 88.0;
     // Ayarlar → Şeffaflık (Opak/Dengeli/Berrak); yüksek karşıtlık ve hareket azaltmada zorla opak (camYuzeyiHesapla).
-    final y = camYuzeyiHesapla(context, cam);
+    final y = camYuzeyiHesapla(context, cam, yan: true);
     final saydam = y.cam;
     final pasif = y.cam ? AkeTok.uzerindeKoyu2 : AkeTok.uzerindeKoyu3;
     final kutu = Container(

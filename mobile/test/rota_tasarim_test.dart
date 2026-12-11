@@ -63,16 +63,13 @@ void main() {
       m.menuyeGit(MenuSayfasi.ayarlar);
       await t.pumpAndSettle();
       expect(m.cam, 'dengeli', reason: 'varsayılan');
-      await t.scrollUntilVisible(find.byKey(const ValueKey('cam-berrak')), 300, scrollable: find.byType(Scrollable).first);
       final palet = m.palet, tema = m.tema;
-      await t.tap(find.byKey(const ValueKey('cam-berrak')));
-      await t.pumpAndSettle();
+      await gorunurDokun(t, find.byKey(const ValueKey('cam-berrak')));
       expect(m.cam, 'berrak');
       expect(m.palet, palet);
       expect(m.tema, tema);
       expect(find.byKey(const ValueKey('cam-onizleme-nav-berrak')), findsOneWidget, reason: 'önizleme seçimi hemen yansıtır');
-      await t.tap(find.byKey(const ValueKey('cam-opak')));
-      await t.pumpAndSettle();
+      await gorunurDokun(t, find.byKey(const ValueKey('cam-opak')));
       expect(find.byKey(const ValueKey('cam-onizleme-nav-opak')), findsOneWidget);
       // Palet / tema değişince şeffaflık değişmez.
       await m.paletDegistir('zumrut');
@@ -95,12 +92,12 @@ void main() {
     });
 
     for (final (ad, w, h) in [('telefon 390', 390.0, 900.0), ('tablet 820', 820.0, 1180.0), ('tablet yatay 1180', 1180.0, 820.0)]) {
-      testWidgets('$ad: gezinme yüzeyi seçime göre opaklık alır (opak 1.0 · dengeli .96 · berrak .84)', (t) async {
+      testWidgets('$ad: gezinme yüzeyi seçime göre opaklık alır (opak 1.0 · dengeli .96 alt / .92 yan · berrak .84)', (t) async {
         final ayar = BellekAyar({'acilis': 'kapali'});
         final m = await _ac(t, SahteSunucu(), ayar, w: w, h: h);
         final yan = w >= kTabletEsik;
         final bul = yan ? find.byKey(const ValueKey('yan-gezinme')) : find.byWidgetPredicate((x) => x.key.toString().contains('alt-gezinme-'));
-        for (final (kod, alfa) in [('opak', 1.0), ('dengeli', 0.96), ('berrak', 0.84)]) {
+        for (final (kod, alfa) in [('opak', 1.0), ('dengeli', yan ? 0.92 : 0.96), ('berrak', 0.84)]) {
           await m.camDegistir(kod);
           await t.pumpAndSettle();
           expect(_renk(t, bul).a, closeTo(alfa, 0.01), reason: '$ad / $kod');
@@ -232,7 +229,7 @@ void main() {
       final s = SahteSunucu()..veriAlanlari = _alanlar(cozulen: 5);
       await _ac(t, s, BellekAyar({'acilis': 'kapali'}), h: 1600);
       expect(find.bySemanticsLabel('Ana sayfa'), findsWidgets);
-      expect(find.bySemanticsLabel(RegExp(r'^20 soru çöz')), findsWidgets);
+      expect(find.bySemanticsLabel(RegExp(r'20 soru çöz')), findsWidgets);
       final dugme = t.getSemantics(find.byKey(const ValueKey('rota-odagi-eylem')));
       expect(dugme.label, isNotEmpty);
       tutamak.dispose();

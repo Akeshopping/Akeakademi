@@ -35,12 +35,13 @@ const List<String> kCamDegerleri = ['opak', 'dengeli', 'berrak'];
 
 /// [cam]: 'opak' | 'dengeli' | 'berrak'. Koyu gezinme yüzeyinde en kötü arka plan (beyaz) üzerinde bile pasif etiket ≥ 4.5:1
 /// kalacak değerler (bkz. docs/tasarim-sistemi.md): Berrak %84 örtü, Dengeli %96.
-CamYuzeyi camYuzeyiHesapla(BuildContext context, String cam) {
+CamYuzeyi camYuzeyiHesapla(BuildContext context, String cam, {bool yan = false}) {
   final zorunlu = MediaQuery.highContrastOf(context) || MediaQuery.disableAnimationsOf(context);
   if (cam == 'opak') return const CamYuzeyi(1.0, 0);
   if (zorunlu) return const CamYuzeyi(1.0, 0, zorunluOpak: true);
   if (cam == 'berrak') return const CamYuzeyi(0.84, 22);
-  return const CamYuzeyi(0.96, 0);
+  // Dengeli: yan gezinme önceki varsayılanı korur (%92 + hafif bulanıklık); alt çubuğun arkasında içerik kaymadığı için düz kalır.
+  return yan ? const CamYuzeyi(0.92, 14) : const CamYuzeyi(0.96, 0);
 }
 
 /// Dikey kat izi / menteşe: pencere içindeki sol-sağ sınırı (pencere koordinatlarında). Yoksa null.

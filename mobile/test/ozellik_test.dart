@@ -787,7 +787,7 @@ void main() {
       final m = await ac(t, s, yukseklik: 2600);
       m.menuyeGit(MenuSayfasi.ayarlar);
       await t.pumpAndSettle();
-      await t.tap(find.byKey(const ValueKey('hesap-sil')));
+      await gorunurDokun(t, find.byKey(const ValueKey('hesap-sil')));
       await t.pumpAndSettle();
       expect(find.text('Hesabın silinsin mi?'), findsOneWidget);
       await t.tap(find.byKey(const ValueKey('sil-onay')), warnIfMissed: false);
@@ -810,7 +810,7 @@ void main() {
       final m = await ac(t, s, yukseklik: 2600);
       m.menuyeGit(MenuSayfasi.ayarlar);
       await t.pumpAndSettle();
-      await t.tap(find.byKey(const ValueKey('hesap-sil')));
+      await gorunurDokun(t, find.byKey(const ValueKey('hesap-sil')));
       await t.pumpAndSettle();
       await t.tap(find.text('Vazgeç'));
       await t.pumpAndSettle();

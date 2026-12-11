@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../durum/uygulama.dart';
 import '../veri/hesap_verisi.dart';
+import 'ake_tasarim.dart';
 import 'ana_sayfa.dart';
 import 'ai.dart';
 import 'deneme.dart';
@@ -109,12 +110,12 @@ class _AnaEkranState extends State<AnaEkran> {
               ]);
               if (!yan) return govde;
               return Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                _YanGezinme(secili: m.sekme, secince: m.sekmeGit, genis: genisYan),
+                _YanGezinme(secili: m.sekme, secince: m.sekmeGit, genis: genisYan, cam: m.cam),
                 Expanded(child: govde),
               ]);
             }(),
           ),
-          if (!yan) _AltGezinme(secili: m.sekme, secince: m.sekmeGit),
+          if (!yan) _AltGezinme(secili: m.sekme, secince: m.sekmeGit, cam: m.cam),
         ]),
       ),
       ),
@@ -207,13 +208,17 @@ class _UstCubuk extends StatelessWidget {
 class _AltGezinme extends StatelessWidget {
   final int secili;
   final ValueChanged<int> secince;
-  const _AltGezinme({required this.secili, required this.secince});
+  final String cam;
+  const _AltGezinme({required this.secili, required this.secince, this.cam = 'dengeli'});
 
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
-    return Container(
-      decoration: BoxDecoration(color: t.ustCubuk, border: Border(top: BorderSide(color: Colors.white.withValues(alpha: 0.08)))),
+    final y = camYuzeyiHesapla(context, cam);
+    final pasif = y.cam ? AkeTok.uzerindeKoyu2 : AkeTok.uzerindeKoyu3; // camda pasif etiket daha açık (en kötü arka planda ≥ 4.5:1)
+    final kutu = Container(
+      key: ValueKey('alt-gezinme-${y.cam ? 'berrak' : (y.alfa < 1 ? 'dengeli' : 'opak')}'),
+      decoration: BoxDecoration(color: t.ustCubuk.withValues(alpha: y.alfa), border: Border(top: BorderSide(color: Colors.white.withValues(alpha: y.cam ? 0.22 : 0.08)))),
       padding: EdgeInsets.fromLTRB(6, 6, 6, 6 + MediaQuery.paddingOf(context).bottom),
       child: Row(children: [
         for (var i = 0; i < _sekmeler.length; i++)
@@ -232,9 +237,9 @@ class _AltGezinme extends StatelessWidget {
                       // Sitedeki gibi: etkin sekmede üstte mercan çizgi, simge mercan; pasifte ince çizgili gri simge.
                       AnimatedContainer(duration: const Duration(milliseconds: 200), curve: Curves.easeOut, width: i == secili ? 32 : 0, height: 2.5, decoration: BoxDecoration(color: context.ake.mercanAcik, borderRadius: BorderRadius.circular(2))),
                       const SizedBox(height: 7),
-                      Icon(_sekmeler[i].simge, size: 22, color: i == secili ? context.ake.mercanAcik : AkeTok.uzerindeKoyu3),
+                      Icon(_sekmeler[i].simge, size: 22, color: i == secili ? context.ake.mercanAcik : pasif),
                       const SizedBox(height: 3),
-                      Text(_sekmeler[i].ad, maxLines: 1, overflow: TextOverflow.ellipsis, textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.2), style: TextStyle(fontSize: 11, fontWeight: i == secili ? FontWeight.w700 : FontWeight.w600, color: i == secili ? AkeTok.porselen : AkeTok.uzerindeKoyu3)),
+                      Text(_sekmeler[i].ad, maxLines: 1, overflow: TextOverflow.ellipsis, textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.2), style: TextStyle(fontSize: 11, fontWeight: i == secili ? FontWeight.w700 : FontWeight.w600, color: i == secili ? AkeTok.porselen : pasif)),
                     ]),
                   ),
                 ),
@@ -243,6 +248,7 @@ class _AltGezinme extends StatelessWidget {
           ),
       ]),
     );
+    return y.cam ? ClipRect(child: BackdropFilter(filter: ImageFilter.blur(sigmaX: y.bulaniklik, sigmaY: y.bulaniklik), child: kutu)) : kutu;
   }
 }
 
@@ -253,18 +259,21 @@ class _YanGezinme extends StatelessWidget {
   final int secili;
   final ValueChanged<int> secince;
   final bool genis;
-  const _YanGezinme({required this.secili, required this.secince, required this.genis});
+  final String cam;
+  const _YanGezinme({required this.secili, required this.secince, required this.genis, this.cam = 'dengeli'});
 
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
     final w = genis ? 200.0 : 88.0;
-    // Saydamlık yalnız gezinmede ve yüksek karşıtlık / azaltılmış şeffaflık açık DEĞİLKEN kullanılır (Flutter'da ayrı "şeffaflığı azalt" API'si yok; highContrast bu amaçla izlenir).
-    final saydam = !MediaQuery.highContrastOf(context);
+    // Ayarlar → Şeffaflık (Opak/Dengeli/Berrak); yüksek karşıtlık ve hareket azaltmada zorla opak (camYuzeyiHesapla).
+    final y = camYuzeyiHesapla(context, cam);
+    final saydam = y.cam;
+    final pasif = y.cam ? AkeTok.uzerindeKoyu2 : AkeTok.uzerindeKoyu3;
     final kutu = Container(
           key: const ValueKey('yan-gezinme'),
           width: w + MediaQuery.paddingOf(context).left,
-          decoration: BoxDecoration(color: t.ustCubuk.withValues(alpha: saydam ? 0.92 : 1.0), border: Border(right: BorderSide(color: Colors.white.withValues(alpha: 0.08)))),
+          decoration: BoxDecoration(color: t.ustCubuk.withValues(alpha: y.alfa), border: Border(right: BorderSide(color: Colors.white.withValues(alpha: saydam ? 0.22 : 0.08)))),
           padding: EdgeInsets.fromLTRB(8 + MediaQuery.paddingOf(context).left, 12, 8, 12 + MediaQuery.paddingOf(context).bottom),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             for (var i = 0; i < _sekmeler.length; i++)
@@ -284,14 +293,14 @@ class _YanGezinme extends StatelessWidget {
                         decoration: BoxDecoration(color: i == secili ? t.mercanAcik.withValues(alpha: 0.16) : Colors.transparent, borderRadius: BorderRadius.circular(14)),
                         child: genis
                             ? Row(children: [
-                                Icon(_sekmeler[i].simge, size: 24, color: i == secili ? t.mercanAcik : AkeTok.uzerindeKoyu3),
+                                Icon(_sekmeler[i].simge, size: 24, color: i == secili ? t.mercanAcik : pasif),
                                 const SizedBox(width: 14),
                                 Expanded(child: Text(_sekmeler[i].ad, maxLines: 1, overflow: TextOverflow.ellipsis, textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3), style: TextStyle(fontSize: 15, fontWeight: i == secili ? FontWeight.w700 : FontWeight.w600, color: i == secili ? AkeTok.porselen : AkeTok.uzerindeKoyu2))),
                               ])
                             : Column(mainAxisSize: MainAxisSize.min, children: [
-                                Icon(_sekmeler[i].simge, size: 24, color: i == secili ? t.mercanAcik : AkeTok.uzerindeKoyu3),
+                                Icon(_sekmeler[i].simge, size: 24, color: i == secili ? t.mercanAcik : pasif),
                                 const SizedBox(height: 4),
-                                Text(_sekmeler[i].ad, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.15), style: TextStyle(fontSize: 11, fontWeight: i == secili ? FontWeight.w700 : FontWeight.w600, color: i == secili ? AkeTok.porselen : AkeTok.uzerindeKoyu3)),
+                                Text(_sekmeler[i].ad, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.15), style: TextStyle(fontSize: 11, fontWeight: i == secili ? FontWeight.w700 : FontWeight.w600, color: i == secili ? AkeTok.porselen : pasif)),
                               ]),
                       ),
                     ),
@@ -300,6 +309,6 @@ class _YanGezinme extends StatelessWidget {
               ),
           ]),
         );
-    return ClipRect(child: saydam ? BackdropFilter(filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14), child: kutu) : kutu);
+    return ClipRect(child: saydam ? BackdropFilter(filter: ImageFilter.blur(sigmaX: y.bulaniklik, sigmaY: y.bulaniklik), child: kutu) : kutu);
   }
 }

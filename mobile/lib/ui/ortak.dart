@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../veri/api.dart';
+import 'ake_tasarim.dart';
 import 'marka.dart';
 import 'tema.dart';
 
@@ -236,10 +237,35 @@ class SayfaListesi extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, k) {
+      final mq = MediaQuery.of(context);
+      // Kat izi / menteşe: içerik penceresinin sağa yaslı olduğu varsayılır (solda gezinme olabilir); sütunlar izin iki yanına oturur,
+      // hiçbir içerik izin altında kalmaz. Cihaz adına değil, platformun bildirdiği görüntü özelliğine bakılır.
+      final kat = dikeyKatlama(context);
+      if (kat != null && sag.isNotEmpty) {
+        final icSol = mq.size.width - k.maxWidth;
+        final solGen = kat.sol - icSol - padding.left - 12;
+        final sagGen = k.maxWidth - (kat.sag - icSol) - padding.right - 12;
+        final en = enAzSutunGenisligi(context) * 0.9;
+        if (solGen >= en && sagGen >= en) {
+          return SingleChildScrollView(
+            key: const ValueKey('sayfa-kat-iki-sutun'),
+            physics: physics,
+            padding: EdgeInsets.fromLTRB(padding.left, padding.top, padding.right, padding.bottom),
+            // Tam genişlikli [ust] kartları sol sütuna alınır: hiçbir kart kat izinin üzerinden geçmez.
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              SizedBox(width: solGen, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [...ust, ...sol])),
+              SizedBox(width: kat.sag - kat.sol + 24),
+              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: sag)),
+            ]),
+          );
+        }
+      }
       final iki = sag.isNotEmpty && ikiSutunMu(context, k.maxWidth);
       final govde = iki ? kGenisIcerik : kOkumaSutunu;
       final yan = k.maxWidth > govde + 2 * padding.left ? (k.maxWidth - govde) / 2 : padding.left;
-      final p = EdgeInsets.fromLTRB(yan, padding.top, yan, padding.bottom);
+      // Çentik / kamera kesiği: sağ güvenli alan içeriği kesmesin (solda gezinme zaten kendi güvenli alanını alır).
+      final sagYan = yan < mq.padding.right + 8 ? mq.padding.right + 8 : yan;
+      final p = EdgeInsets.fromLTRB(yan, padding.top, sagYan, padding.bottom);
       if (!iki) {
         return ListView(key: const ValueKey('sayfa-tek-sutun'), physics: physics, padding: p, children: [...ust, ...sol, ...sag]);
       }

@@ -184,7 +184,7 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 50
     permissions:
-      contents: write   # yalnız iOS kanıt dalını yayınlamak için (kanit/pr43-ios-<sha>); main/Production'a yazılmaz
+      contents: write   # yalnız iOS kanıt dalını yayınlamak için (kanit/pr43-ios-<sha>-<koşu>-d<deneme>; benzersiz, eski dal ezilmez); main/Production'a yazılmaz
     defaults:
       run:
         working-directory: mobile
@@ -238,10 +238,10 @@ jobs:
           test -d ekran-kanit || exit 0
           rm -rf /tmp/ioskanit && mkdir -p /tmp/ioskanit/ekranlar && cp ekran-kanit/*.png /tmp/ioskanit/ekranlar/ && cp kanit/ios-* /tmp/ioskanit/ 2>/dev/null || true
           cd /tmp/ioskanit
-          git init -q -b "kanit/pr43-ios-${KANIT_SHA::7}"
+          git init -q -b "kanit/pr43-ios-${KANIT_SHA::7}-${GITHUB_RUN_ID}-d${GITHUB_RUN_ATTEMPT}"
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "iOS simülatör ekran kanıtı ${KANIT_SHA::7} [skip ci]"
-          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/kanit/pr43-ios-${KANIT_SHA::7}"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/kanit/pr43-ios-${KANIT_SHA::7}-${GITHUB_RUN_ID}-d${GITHUB_RUN_ATTEMPT}"
 
   ios-ipad:
     name: iPad · AYRI simülatör (iPad cihaz sınıfı; AI Studio kabul soruları + seçici)
@@ -354,10 +354,10 @@ jobs:
           test -d kanit || exit 0
           rm -rf /tmp/kanit && mkdir /tmp/kanit && cp -r kanit/. /tmp/kanit/
           cd /tmp/kanit
-          git init -q -b "kanit/pr43-${KANIT_SHA::7}"
+          git init -q -b "kanit/pr43-${KANIT_SHA::7}-${GITHUB_RUN_ID}-d${GITHUB_RUN_ATTEMPT}"
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "Emülatör ekran kanıtı ${KANIT_SHA::7} [skip ci]"
-          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/kanit/pr43-${KANIT_SHA::7}"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/kanit/pr43-${KANIT_SHA::7}-${GITHUB_RUN_ID}-d${GITHUB_RUN_ATTEMPT}"
 
   emulator-tablet:
     name: Tablet emülatör kanıtı (820/1180 dp, normal + büyük yazı)
@@ -428,10 +428,10 @@ jobs:
           test -d kanit || exit 0
           rm -rf /tmp/kanit && mkdir /tmp/kanit && cp -r kanit/. /tmp/kanit/
           cd /tmp/kanit
-          git init -q -b "kanit/pr43-tablet${{ matrix.genislik }}-x${{ matrix.olcek }}-${KANIT_SHA::7}"
+          git init -q -b "kanit/pr43-tablet${{ matrix.genislik }}-x${{ matrix.olcek }}-${KANIT_SHA::7}-${GITHUB_RUN_ID}-d${GITHUB_RUN_ATTEMPT}"
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "Tablet emülatör kanıtı ${KANIT_SHA::7} [skip ci]"
-          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/kanit/pr43-tablet${{ matrix.genislik }}-x${{ matrix.olcek }}-${KANIT_SHA::7}"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/kanit/pr43-tablet${{ matrix.genislik }}-x${{ matrix.olcek }}-${KANIT_SHA::7}-${GITHUB_RUN_ID}-d${GITHUB_RUN_ATTEMPT}"
 
   gorsel:
     name: Flutter widget görüntüleri (EMÜLATÖR/CİHAZ DEĞİL; 820/1180/390 dp, açık/koyu, 1×/2× yazı)
@@ -464,7 +464,7 @@ jobs:
           set -e
           test -d gorsel-cikti || exit 0
           cd gorsel-cikti
-          git init -q -b "kanit/gorsel-${KANIT_SHA::7}"
+          git init -q -b "kanit/gorsel-${KANIT_SHA::7}-${GITHUB_RUN_ID}-d${GITHUB_RUN_ATTEMPT}"
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "Flutter widget görüntüleri ${KANIT_SHA::7} (emülatör/cihaz değil) [skip ci]"
-          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/kanit/gorsel-${KANIT_SHA::7}"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/kanit/gorsel-${KANIT_SHA::7}-${GITHUB_RUN_ID}-d${GITHUB_RUN_ATTEMPT}"

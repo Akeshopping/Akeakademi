@@ -25,3 +25,17 @@ Bu belge web (`index.html`, `--ake-*` değişkenleri) ve Flutter (`mobile/lib/ui
 - Gezinme yüzeyi opaklığı: Opak 1.00 · Dengeli 0.96 · Berrak 0.84 + blur 22; Berrak'ta pasif etiket `uzerindeKoyu2` (en kötü arka planda hesapla ≥ 4.5:1).
 - Yüksek karşıtlık ve hareket azaltma açıkken Opak'a zorlanır (kullanıcının seçimi silinmez).
 - Düzen kararı pencere alanına göre: `kTabletEsik` (600 dp) yan gezinme; dikey kat izi/menteşe varsa iki sütun izin iki yanına oturur ve üst kartlar sol sütunda kalır; her iki yan en az sütun alt sınırı değilse tek sütun.
+- Berrak'ta gerçek içerik gezinmenin ARKASINDA kayar: `AltKatmanKabi` (içerik tam alan + alttaki çubuk üst katman), `AltKatman`/`AltinaTasan` kaydırma alanının sonuna çubuk yüksekliği kadar boşluk bırakır, böylece son öğe örtülmez. Opak/Dengeli eski Column düzeninde kalır. Yüksek karşıtlık / hareket azaltma → opak.
+- İkincil (çizgili) düğme Berrak'ta cam: %78 kart örtüsü, %58 mürekkep kenarlık, blur 14. Ana düğme ve cevap şıkları camlaşmaz.
+
+## Günlük program kuralı (web + Flutter)
+- Haftalık madde (mini deneme) listede kalır ama günlük sayaca ve "bugünkü adımlar tamam" kararına girmez; tamam kartı onu ayrıca söyler.
+- Hesap verisi **yüklenemedi** ≠ **henüz veri yok**: ilki başarılı boş durum göstermez, "Tekrar dene" + "Yine de soru çöz" sunar; ikincisi ilk adımı "Henüz çalışma verin yok" notuyla gösterir.
+- Misafirde "Başla" giriş açıyorsa düğme "Giriş yap ve başla" der.
+- `fx-lite` (hareket azaltma, veri tasarrufu, ≤2 GB bellek, ≤3 çekirdek) üst/alt çubuk bulanıklığını da kapatır; Berrak bu cihazlarda cam göstermez.
+
+## Soru Çöz
+- Telefon: tek sütun (≤720 dp), alt eylem çubuğu güvenli alanda, uzun soru / 2× yazıda son şık çubuğun altında kalmaz. Pasif "Cevapla"nın nedeni yazılır ("Cevaplamak için bir şık seç" / "Seçimin: C").
+- Geniş pencere (≥900 dp) ve dikey kat izi: iki panel — solda soru, sağda şıklar + açıklama; Cevapla sağ panelin hizasında. Paneller en az sütun genişliğinin %90'ı değilse tek sütun.
+- Web: sabit `.qnav` Berrak'ta cam (<900 px); Opak/Dengeli ve sistem "şeffaflığı azalt" açıkken opak.
+- Soru doğruluğu, hak ayırma, oturum ve cevap gönderme davranışı bu turda değişmedi.

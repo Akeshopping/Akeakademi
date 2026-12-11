@@ -184,16 +184,19 @@ void main() {
           }
           await t.pumpAndSettle();
           if (durum != 'karsilama' && durum != 'oturum-bitti') {
+            await t.ensureVisible(find.byKey(const ValueKey('giris-baslat')));
             await t.tap(find.byKey(const ValueKey('giris-baslat')));
             await t.pumpAndSettle();
           }
           if (durum == 'hata') {
             await t.enterText(find.byKey(const ValueKey('giris-eposta')), 'yanlis');
+            await t.ensureVisible(find.byKey(const ValueKey('giris-kod-gonder')));
             await t.tap(find.byKey(const ValueKey('giris-kod-gonder')));
             await t.pumpAndSettle();
           }
           if (durum == 'kod') {
             await t.enterText(find.byKey(const ValueKey('giris-eposta')), 'ogrenci@ornek.com');
+            await t.ensureVisible(find.byKey(const ValueKey('giris-kod-gonder')));
             await t.tap(find.byKey(const ValueKey('giris-kod-gonder')));
             await t.pumpAndSettle();
             await t.enterText(find.byKey(const ValueKey('giris-kod')), '1234');

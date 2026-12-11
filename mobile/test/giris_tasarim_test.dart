@@ -9,6 +9,7 @@ import 'package:ake_akademi/veri/api.dart';
 import 'package:ake_akademi/veri/ilerleme.dart';
 import 'package:ake_akademi/veri/oturum_deposu.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart' show SemanticsFlag;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'ozellik_test.dart' show ekran;
@@ -89,6 +90,7 @@ void main() {
       expect(find.text('Soru bankası, denemeler ve kişisel çalışma planı.'), findsNothing);
       expect(t.getSize(find.byKey(const ValueKey('giris-kahraman'))).height, lessThan(640 * 0.6));
       expect(t.getSize(find.byKey(const ValueKey('giris-baslat'))).height, greaterThanOrEqualTo(48));
+      await t.ensureVisible(find.byKey(const ValueKey('giris-baslat')));
       await t.tap(find.byKey(const ValueKey('giris-baslat')));
       await t.pumpAndSettle();
       expect(find.byKey(const ValueKey('giris-eposta')), findsOneWidget);
@@ -97,14 +99,17 @@ void main() {
 
     testWidgets('e-posta adımı: alan otomatik odaklı, geçersiz adres anlaşılır hata verir, "Geri" karşılamaya döner', (t) async {
       await _ac(t);
+      await t.ensureVisible(find.byKey(const ValueKey('giris-baslat')));
       await t.tap(find.byKey(const ValueKey('giris-baslat')));
       await t.pumpAndSettle();
       final alan = t.widget<TextField>(find.byKey(const ValueKey('giris-eposta')));
       expect(alan.autofocus, isTrue);
       await t.enterText(find.byKey(const ValueKey('giris-eposta')), 'yanlis');
+      await t.ensureVisible(find.byKey(const ValueKey('giris-kod-gonder')));
       await t.tap(find.byKey(const ValueKey('giris-kod-gonder')));
       await t.pump();
       expect(find.text('E-posta adresi geçerli görünmüyor.'), findsOneWidget);
+      await t.ensureVisible(find.byKey(const ValueKey('giris-geri')));
       await t.tap(find.byKey(const ValueKey('giris-geri')));
       await t.pumpAndSettle();
       expect(find.byKey(const ValueKey('giris-baslat')), findsOneWidget);
@@ -114,18 +119,22 @@ void main() {
     testWidgets('kod adımı: kısa kod hata verir; "Başka e-posta" e-posta adımına döner; başlıklar ekran okuyucuda başlık', (t) async {
       final sem = t.ensureSemantics();
       await _ac(t);
+      await t.ensureVisible(find.byKey(const ValueKey('giris-baslat')));
       await t.tap(find.byKey(const ValueKey('giris-baslat')));
       await t.pumpAndSettle();
       await t.enterText(find.byKey(const ValueKey('giris-eposta')), 'ogrenci@ornek.com');
+      await t.ensureVisible(find.byKey(const ValueKey('giris-kod-gonder')));
       await t.tap(find.byKey(const ValueKey('giris-kod-gonder')));
       await t.pumpAndSettle();
       expect(find.text('Kodunu gir'), findsOneWidget);
       expect(t.widget<TextField>(find.byKey(const ValueKey('giris-kod'))).autofocus, isTrue);
       expect(t.getSemantics(find.text('Kodunu gir')).hasFlag(SemanticsFlag.isHeader), isTrue);
       await t.enterText(find.byKey(const ValueKey('giris-kod')), '123');
+      await t.ensureVisible(find.byKey(const ValueKey('giris-dogrula')));
       await t.tap(find.byKey(const ValueKey('giris-dogrula')));
       await t.pump();
       expect(find.text('Kod 8 haneli.'), findsOneWidget);
+      await t.ensureVisible(find.byKey(const ValueKey('giris-baska-eposta')));
       await t.tap(find.byKey(const ValueKey('giris-baska-eposta')));
       await t.pumpAndSettle();
       expect(find.byKey(const ValueKey('giris-eposta')), findsOneWidget);

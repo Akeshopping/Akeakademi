@@ -9869,8 +9869,9 @@ function erisimSet(k, v) {
 if (window.matchMedia) try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (ERISIM.tema === "auto") render(); }); } catch (e) { }
 erisimUygula();
 
+const SEG_AD = { tema: "Tema", yazi: "Yazı boyutu", font: "Yazı tipi", hareket: "Hareket", cam: "Şeffaflık", acilis: "Açılış", pal: "Renk paleti", saydam: "Şeffaf kartlar", saydamSv: "Şeffaflık düzeyi" };
 function segSec(k, cur, opts) {
-  return `<div class="seg" role="group">${opts.map(([v, l]) => `<button type="button" data-a="erisim" data-k="${k}" data-v="${v}" class="${cur === v ? "on" : ""}" aria-pressed="${cur === v}">${l}</button>`).join("")}</div>`;
+  return `<div class="seg" role="group"${SEG_AD[k] ? ` aria-label="${SEG_AD[k]}"` : ""}>${opts.map(([v, l]) => `<button type="button" data-a="erisim" data-k="${k}" data-v="${v}" class="${cur === v ? "on" : ""}" aria-pressed="${cur === v}">${l}</button>`).join("")}</div>`;
 }
 function erisimKart() {
   const ses = !!window.speechSynthesis;

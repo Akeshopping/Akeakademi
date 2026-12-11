@@ -40,7 +40,7 @@ Future<UygulamaModeli> _ac(WidgetTester t, SahteSunucu s, BellekAyar ayar, {doub
   return m;
 }
 
-Map<String, dynamic> _alanlar({required int cozulen, bool gorevBitti = false, bool minyDeneme = false}) {
+Map<String, dynamic> _alanlar({required int cozulen, bool gorevBitti = false}) {
   final simdi = DateTime.now();
   return {
     'profile': {'_u': 1, 'profile': {'name': 'Test', 'alan': 'SAY', 'gunluk': 20}},

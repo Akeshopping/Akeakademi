@@ -56,3 +56,88 @@ CamYuzeyi camYuzeyiHesapla(BuildContext context, String cam, {bool yan = false})
   }
   return null;
 }
+
+/// Şeffaflık ayarını (opak | dengeli | berrak) ağaçta aşağı taşır; kök [MaterialApp] ve doğrudan açılan ekranlar sarar.
+/// Sarılmamış bir yerde 'dengeli' (varsayılan) sayılır, yani eski görünüm değişmez.
+class CamAlani extends InheritedWidget {
+  final String cam;
+  const CamAlani({super.key, required this.cam, required super.child});
+  static String of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<CamAlani>()?.cam ?? 'dengeli';
+  @override
+  bool updateShouldNotify(CamAlani eski) => eski.cam != cam;
+}
+
+/// Berrak modda alttaki çubuk (gezinme ya da "Cevapla" çubuğu) içeriğin ÜSTÜNE biner; içerik çubuğun arkasında kayar.
+/// Çubuğun ölçülen yüksekliğini aşağıya taşır: [AltSayfa] sayfayı çubuğun üstünde tutar, [AltinaTasan] seçen kaydırmalı sayfa
+/// kendini çubuğun arkasına uzatır ve liste payına [ekle] ile aynı yüksekliği ekler (son öğe çubuğun altında kalmaz).
+class AltKatman extends InheritedWidget {
+  final double yukseklik;
+  const AltKatman({super.key, required this.yukseklik, required super.child});
+  static double of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<AltKatman>()?.yukseklik ?? 0;
+  static EdgeInsets ekle(BuildContext context, EdgeInsets p) {
+    final h = of(context);
+    return h == 0 ? p : p.copyWith(bottom: p.bottom + h);
+  }
+
+  @override
+  bool updateShouldNotify(AltKatman eski) => eski.yukseklik != yukseklik;
+}
+
+/// Sayfayı alt çubuğun üstünde tutar (çubuk yokken ya da çubuk yer kaplıyorsa hiçbir şey yapmaz).
+class AltSayfa extends StatelessWidget {
+  final Widget child;
+  const AltSayfa({super.key, required this.child});
+  @override
+  Widget build(BuildContext context) {
+    // Yapı her zaman aynı kalır (h = 0 iken de Padding): Şeffaflık değişince alttaki sayfaların durumu (kaydırma) sıfırlanmaz.
+    return Padding(padding: EdgeInsets.only(bottom: AltKatman.of(context)), child: child);
+  }
+}
+
+/// Kaydırmalı sayfa kendini alt çubuğun arkasına uzatır ([AltSayfa]'nın bıraktığı boşluğu geri alır).
+class AltinaTasan extends StatelessWidget {
+  final Widget child;
+  const AltinaTasan({super.key, required this.child});
+  @override
+  Widget build(BuildContext context) {
+    final h = AltKatman.of(context);
+    return LayoutBuilder(
+      builder: (context, k) {
+        // Sınırsız yükseklikte (kaydırma içinde) uzatılacak bir alan yoktur.
+        if (!k.hasBoundedHeight) return child;
+        return OverflowBox(alignment: Alignment.topCenter, minHeight: k.maxHeight + h, maxHeight: k.maxHeight + h, child: child);
+      },
+    );
+  }
+}
+
+/// İçerik + üstüne binen alt çubuk. Çubuğun yüksekliği yerleşimden sonra ölçülür ve [AltKatman] ile aşağı verilir.
+class AltKatmanKabi extends StatefulWidget {
+  final Widget icerik;
+  final Widget cubuk;
+  const AltKatmanKabi({super.key, required this.icerik, required this.cubuk});
+  @override
+  State<AltKatmanKabi> createState() => _AltKatmanKabiState();
+}
+
+class _AltKatmanKabiState extends State<AltKatmanKabi> {
+  final GlobalKey _anahtar = GlobalKey();
+  double _h = 0;
+
+  void _olc() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final kutu = _anahtar.currentContext?.findRenderObject();
+      if (kutu is RenderBox && kutu.hasSize && (kutu.size.height - _h).abs() > 0.5) setState(() => _h = kutu.size.height);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    _olc();
+    return Stack(children: [
+      Positioned.fill(child: AltKatman(yukseklik: _h, child: widget.icerik)),
+      Positioned(left: 0, right: 0, bottom: 0, child: KeyedSubtree(key: _anahtar, child: widget.cubuk)),
+    ]);
+  }
+}

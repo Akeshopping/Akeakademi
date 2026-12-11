@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../durum/uygulama.dart';
+import 'ake_tasarim.dart';
 import 'ayarlar.dart';
 import 'gelisim.dart';
 import 'ortak.dart';
@@ -100,8 +101,8 @@ class _Liste extends StatelessWidget {
       );
     }
 
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),
+    return AltinaTasan(child: ListView(
+      padding: AltKatman.ekle(context, const EdgeInsets.fromLTRB(16, 14, 16, 24)),
       children: [
         const Text('Menü', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15)),
         const SizedBox(height: 14),
@@ -129,6 +130,6 @@ class _Liste extends StatelessWidget {
         const SizedBox(height: 8),
         Text('Mobilde henüz olmayanlar: bildirimler, arkadaş ligi ve Sınıfım, canlı deneme, yanlış defteri, kartlar. Paket satın alma yalnızca Google Play ve App Store üzerinden yapılır.', style: TextStyle(color: t.murekkep3, fontSize: 12.5, height: 1.4)),
       ],
-    );
+    ));
   }
 }

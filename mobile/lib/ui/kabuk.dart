@@ -40,6 +40,7 @@ class AnaEkran extends StatefulWidget {
 
 class _AnaEkranState extends State<AnaEkran> {
   final Set<int> _acilan = {0};
+  final GlobalKey _govdeAnahtari = GlobalKey(); // Şeffaflık değişince gövde ağaçta yer değiştirir; durum (kaydırma, açık ekran) korunur
   HesapVerisi? _veri; // üst çubuktaki kalan gün için (Ana sayfa yükleyince doldurur)
   UygulamaModeli get m => widget.model;
 
@@ -65,7 +66,7 @@ class _AnaEkranState extends State<AnaEkran> {
   }
 
   /// Okuma/etkileşim sayfaları (Soru çöz, Deneme, AI) tablette tek okuma sütununda kalır; Ana ve Menü kendi iki sütun kararını verir.
-  Widget _sayfa(int i) => (i >= 1 && i <= 3) ? OkumaSutunu(child: _sayfaGovde(i)) : _sayfaGovde(i);
+  Widget _sayfa(int i) => AltSayfa(child: (i >= 1 && i <= 3) ? OkumaSutunu(child: _sayfaGovde(i)) : _sayfaGovde(i));
 
   Widget _sayfaGovde(int i) {
     switch (i) {
@@ -89,6 +90,8 @@ class _AnaEkranState extends State<AnaEkran> {
     final boy = MediaQuery.sizeOf(context);
     final yan = boy.width >= kTabletEsik;
     final genisYan = yan && boy.width > boy.height && boy.width >= 900;
+    // Berrak (telefon, alt gezinme): çubuk içeriğin üstüne biner, içerik arkasında kayar. Yüksek karşıtlık/hareket azaltmada ve Opak/Dengeli'de eski düzen.
+    final camAlt = !yan && camYuzeyiHesapla(context, m.cam).cam;
     return PopScope(
       canPop: m.sekme == 0 && m.menuSayfasi == null,
       onPopInvokedWithResult: (didPop, _) {
@@ -105,9 +108,10 @@ class _AnaEkranState extends State<AnaEkran> {
           }(),
           Expanded(
             child: () {
-              final govde = IndexedStack(index: m.sekme, children: [
+              final govde = IndexedStack(key: _govdeAnahtari, index: m.sekme, children: [
                 for (var i = 0; i < _sekmeler.length; i++) _acilan.contains(i) ? _sayfa(i) : const SizedBox.shrink(),
               ]);
+              if (camAlt) return AltKatmanKabi(icerik: govde, cubuk: _AltGezinme(secili: m.sekme, secince: m.sekmeGit, cam: m.cam));
               if (!yan) return govde;
               return Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 _YanGezinme(secili: m.sekme, secince: m.sekmeGit, genis: genisYan, cam: m.cam),
@@ -115,7 +119,7 @@ class _AnaEkranState extends State<AnaEkran> {
               ]);
             }(),
           ),
-          if (!yan) _AltGezinme(secili: m.sekme, secince: m.sekmeGit, cam: m.cam),
+          if (!yan && !camAlt) _AltGezinme(secili: m.sekme, secince: m.sekmeGit, cam: m.cam),
         ]),
       ),
       ),

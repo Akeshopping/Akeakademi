@@ -3,8 +3,11 @@
 import 'dart:ui' show DisplayFeature, DisplayFeatureState, DisplayFeatureType;
 
 import 'package:ake_akademi/durum/uygulama.dart';
+import 'package:ake_akademi/ui/ake_tasarim.dart';
 import 'package:ake_akademi/ui/kok.dart';
-import 'package:ake_akademi/ui/ortak.dart' show kTabletEsik;
+import 'package:ake_akademi/ui/soru.dart';
+import 'package:ake_akademi/ui/tema.dart';
+import 'package:ake_akademi/ui/ortak.dart' show SayfaListesi, kTabletEsik;
 import 'package:ake_akademi/veri/api.dart';
 import 'package:ake_akademi/veri/ilerleme.dart';
 import 'package:ake_akademi/veri/oturum_deposu.dart';
@@ -53,6 +56,46 @@ Map<String, dynamic> _alanlar({required int cozulen, bool gorevBitti = false, bo
     if (denemeBugun) 'exams': {'_u': 1, 'exams': [{'id': 'd1', 'kind': 'exam', 'title': 'Mini TYT', 'date': simdi.millisecondsSinceEpoch, 'd': 10, 'y': 5, 'b': 5, 'net': 8.75}]},
   };
 }
+
+
+const _uzunSoruMetni =
+    'Bir okulda 9. sınıf öğrencileri sabah ve öğleden sonra olmak üzere iki ayrı grupta kütüphane çalışması yapıyor. Sabah grubunun sayısı öğleden sonra '
+    'grubunun sayısının üç katından beş eksiktir. Her iki gruptan ikişer öğrenci diğer gruba geçtiğinde sabah grubunun sayısı öğleden sonra grubunun '
+    'sayısının iki katına eşit oluyor. Buna göre başlangıçta sabah grubunda kaç öğrenci vardır? Çözümünüzü adım adım düşünerek ilerleyiniz ve işlem '
+    'hatası yapmamaya özen gösteriniz. Soruda verilen bütün bilgileri kullanmayı unutmayınız; yalnız tek bir doğru seçenek vardır.';
+
+/// Soru Çöz ekranını doğrudan açar (SAHTE sunucu, widget render). [sec]: bir şık seçilmiş başlar.
+Future<UygulamaModeli> _soruAc(WidgetTester t, {required double w, required double h, double olcek = 1, String cam = 'dengeli', bool uzun = false, double altGuvenli = 0, List<DisplayFeature> ozellik = const [], bool sec = true}) async {
+  t.platformDispatcher.textScaleFactorTestValue = olcek;
+  addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+  _ekran(t, w, h);
+  if (altGuvenli > 0) {
+    t.view.padding = FakeViewPadding(bottom: altGuvenli);
+    t.view.viewPadding = FakeViewPadding(bottom: altGuvenli);
+    addTearDown(t.view.resetPadding);
+    addTearDown(t.view.resetViewPadding);
+  }
+  if (ozellik.isNotEmpty) {
+    t.view.displayFeatures = ozellik;
+    addTearDown(t.view.resetDisplayFeatures);
+  }
+  final s = SahteSunucu();
+  if (uzun) {
+    s.sorular[0]['q'] = _uzunSoruMetni;
+    s.sorular[0]['o'] = [for (final h in ['Birinci', 'İkinci', 'Üçüncü', 'Dördüncü', 'Beşinci']) '$h seçenek: iki basamaklı bir sayıdır ve rakamları toplamı çifttir, ayrıca dokuza bölünmez.'];
+  }
+  final m = _model(s, BellekAyar({'acilis': 'kapali', 'cam': cam}));
+  await m.baslat();
+  await t.pumpWidget(MaterialApp(theme: akeTema(koyu: false), home: SoruEkrani(model: m, ders: 'mat', konu: 'Sayılar')));
+  await t.pumpAndSettle();
+  if (sec) {
+    await t.tap(uzun ? find.textContaining('Üçüncü').first : find.text('c'));
+    await t.pump();
+  }
+  return m;
+}
+
+Rect _kare(WidgetTester t, Finder f) => t.getRect(f);
 
 Color _renk(WidgetTester t, Finder f) => ((t.widget<Container>(f).decoration) as BoxDecoration).color!;
 
@@ -285,5 +328,157 @@ void main() {
         expect(t.takeException(), isNull);
       });
     }
+  });
+
+  group('Soru Çöz · tasarım kuralları (SAHTE sunucu; widget render, emülatör/cihaz değil)', () {
+    for (final (w, h, o, cam) in [(390.0, 844.0, 2.0, 'dengeli'), (390.0, 844.0, 2.0, 'berrak'), (320.0, 640.0, 2.0, 'opak'), (390.0, 844.0, 1.0, 'berrak')]) {
+      testWidgets('${w.toInt()}×${h.toInt()} yazı ×$o $cam, UZUN soru: Cevapla güvenli alanda; sona kaydırınca son şık örtülmez', (t) async {
+        await _soruAc(t, w: w, h: h, olcek: o, cam: cam, uzun: true, altGuvenli: 34);
+        await t.pumpAndSettle();
+        final dugme = find.ancestor(of: find.text('Cevapla'), matching: find.byType(AkeDugme)).first;
+        final b = _kare(t, dugme);
+        expect(b.bottom, lessThanOrEqualTo(h - 34 + 0.5), reason: 'Cevapla güvenli alanın (alt 34 dp) altında kalıyor: alt ${b.bottom}');
+        expect(b.height, greaterThanOrEqualTo(48));
+        final son = find.textContaining('Beşinci').last;
+        await t.scrollUntilVisible(son, 300, scrollable: find.ancestor(of: son, matching: find.byType(Scrollable)).first);
+        await t.pumpAndSettle();
+        expect(_kare(t, son).bottom, lessThanOrEqualTo(_kare(t, dugme).top + 0.5), reason: 'son şık Cevapla çubuğunun altında kalıyor');
+        expect(t.takeException(), isNull);
+      });
+    }
+
+    testWidgets('Berrak: çubuk cam (%84 + bulanıklık) ve içerik çubuğun ARKASINDA kayar; Opak/Dengeli: opak çubuk, içerik çubuğun üstünde biter', (t) async {
+      await _soruAc(t, w: 390, h: 844, uzun: true, cam: 'berrak');
+      final cubuk = find.byKey(const ValueKey('soru-alt-eylem-berrak'));
+      expect(cubuk, findsOneWidget);
+      expect(find.ancestor(of: cubuk, matching: find.byType(BackdropFilter)), findsOneWidget);
+      expect(_renk(t, cubuk).a, closeTo(0.84, 0.01));
+      expect(_kare(t, find.byKey(const ValueKey('soru-tek-panel'))).bottom, greaterThanOrEqualTo(_kare(t, cubuk).bottom - 0.5), reason: 'kaydırılan alan çubuğun altına uzanır (gerçek içerik arkada)');
+      await t.pumpWidget(const SizedBox());
+      for (final kod in ['opak', 'dengeli']) {
+        await _soruAc(t, w: 390, h: 844, uzun: true, cam: kod);
+        final c = find.byKey(const ValueKey('soru-alt-eylem'));
+        expect(c, findsOneWidget, reason: kod);
+        expect(find.ancestor(of: c, matching: find.byType(BackdropFilter)), findsNothing, reason: kod);
+        expect(_renk(t, c).a, 1.0, reason: '$kod: eski opak çubuk');
+        expect(_kare(t, find.byKey(const ValueKey('soru-tek-panel'))).bottom, lessThanOrEqualTo(_kare(t, c).top + 0.5), reason: '$kod: içerik çubuğun üstünde biter');
+        await t.pumpWidget(const SizedBox());
+      }
+    });
+
+    testWidgets('yüksek karşıtlık Berrak çubuğu okunur opak yüzeye düşürür', (t) async {
+      t.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(highContrast: true);
+      addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
+      await _soruAc(t, w: 390, h: 844, cam: 'berrak');
+      final c = find.byKey(const ValueKey('soru-alt-eylem'));
+      expect(c, findsOneWidget);
+      expect(_renk(t, c).a, 1.0);
+    });
+
+    testWidgets('pasif düğmenin nedeni söylenir; seçince "Seçimin", cevaplayınca ipucu kalkar ve Sonraki/Bitir çıkar (davranış aynı)', (t) async {
+      await _soruAc(t, w: 390, h: 844, sec: false);
+      expect(find.text('Cevaplamak için bir şık seç'), findsOneWidget);
+      await t.tap(find.text('c'));
+      await t.pump();
+      expect(find.textContaining('Seçimin:'), findsOneWidget);
+      expect(find.text('Cevaplamak için bir şık seç'), findsNothing);
+      await t.tap(find.text('Cevapla'));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('soru-ipucu')), findsNothing);
+      expect(find.text('Sonraki soru').evaluate().length + find.text('Bitir').evaluate().length, 1, reason: 'cevaptan sonra tek eylem: Sonraki soru ya da Bitir');
+    });
+
+    for (final (ad, w, h, o, beklenen) in [('1180×820', 1180.0, 820.0, 1.0, true), ('1180×820 yazı ×2', 1180.0, 820.0, 2.0, false), ('820×1180 dikey', 820.0, 1180.0, 1.0, false), ('390×844', 390.0, 844.0, 1.0, false)]) {
+      testWidgets('$ad: ${beklenen ? 'İKİ panel (solda soru, sağda şıklar), Cevapla sağ panelde' : 'tek sütun'}', (t) async {
+        await _soruAc(t, w: w, h: h, olcek: o, sec: false);
+        expect(find.byKey(const ValueKey('soru-iki-panel')).evaluate().isNotEmpty, beklenen);
+        expect(find.byKey(const ValueKey('soru-tek-panel')).evaluate().isNotEmpty, !beklenen);
+        if (beklenen) {
+          final sol = _kare(t, find.byKey(const ValueKey('soru-sol-panel'))), sag = _kare(t, find.byKey(const ValueKey('soru-sag-panel')));
+          expect(sol.right, lessThanOrEqualTo(sag.left));
+          expect(find.descendant(of: find.byKey(const ValueKey('soru-sag-panel')), matching: find.text('c')), findsOneWidget, reason: 'şıklar sağ panelde');
+          expect(find.descendant(of: find.byKey(const ValueKey('soru-sol-panel')), matching: find.text('c')), findsNothing);
+          final b = _kare(t, find.ancestor(of: find.text('Cevapla'), matching: find.byType(AkeDugme)).first);
+          expect(b.left, greaterThanOrEqualTo(sag.left - 0.5));
+          expect(b.right, lessThanOrEqualTo(sag.right + 0.5));
+        }
+      });
+    }
+
+    testWidgets('katlanabilir: dikey kat izi paneli ikiye ayırır; hiçbir içerik izin altında kalmaz, Cevapla sağ panelde', (t) async {
+      await _soruAc(t, w: 1200, h: 800, sec: false, ozellik: [DisplayFeature(bounds: const Rect.fromLTWH(590, 0, 20, 800), type: DisplayFeatureType.fold, state: DisplayFeatureState.postureFlat)]);
+      expect(find.byKey(const ValueKey('soru-iki-panel')), findsOneWidget);
+      final sol = _kare(t, find.byKey(const ValueKey('soru-sol-panel'))), sag = _kare(t, find.byKey(const ValueKey('soru-sag-panel')));
+      expect(sol.right, lessThanOrEqualTo(590));
+      expect(sag.left, greaterThanOrEqualTo(610));
+      final b = _kare(t, find.ancestor(of: find.text('Cevapla'), matching: find.byType(AkeDugme)).first);
+      expect(b.left, greaterThanOrEqualTo(610));
+    });
+
+    testWidgets('katlanabilir dar yarım pencere (kat izi var ama paneller dar): tek sütun, taşma yok', (t) async {
+      await _soruAc(t, w: 700, h: 800, sec: false, ozellik: [DisplayFeature(bounds: const Rect.fromLTWH(340, 0, 20, 800), type: DisplayFeatureType.fold, state: DisplayFeatureState.postureFlat)]);
+      expect(find.byKey(const ValueKey('soru-tek-panel')), findsOneWidget);
+      expect(t.takeException(), isNull);
+    });
+
+    testWidgets('Berrak ikincil düğme cam; Opak/Dengeli ve yüksek karşıtlıkta düz; ana düğme hiçbir modda camlaşmaz', (t) async {
+      Future<void> kur(String cam) => t.pumpWidget(MaterialApp(theme: akeTema(koyu: false), home: CamAlani(cam: cam, child: Scaffold(body: Column(children: [
+            AkeDugme('Ikincil', basinca: () {}, tur: DugmeTuru.cizgili),
+            AkeDugme('Ana', basinca: () {}),
+          ])))));
+      final ikincil = find.ancestor(of: find.text('Ikincil'), matching: find.byType(AkeDugme));
+      final ana = find.ancestor(of: find.text('Ana'), matching: find.byType(AkeDugme));
+      await kur('berrak');
+      expect(find.descendant(of: ikincil, matching: find.byType(BackdropFilter)), findsOneWidget);
+      expect(find.descendant(of: ana, matching: find.byType(BackdropFilter)), findsNothing);
+      for (final kod in ['dengeli', 'opak']) {
+        await kur(kod);
+        expect(find.descendant(of: ikincil, matching: find.byType(BackdropFilter)), findsNothing, reason: kod);
+      }
+      t.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(highContrast: true);
+      addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
+      await kur('berrak');
+      await t.pump();
+      expect(find.descendant(of: ikincil, matching: find.byType(BackdropFilter)), findsNothing, reason: 'yüksek karşıtlık');
+    });
+  });
+
+  group('Berrak · gerçek içerik gezinmenin arkasında kayar (telefon)', () {
+    testWidgets('Ana sayfa: kaydırılan alan gezinmenin altına uzanır; sona kaydırınca son kart gezinmeyi aşar (örtülmez); Opak\'ta eski düzen', (t) async {
+      final s = SahteSunucu()..veriAlanlari = _alanlar(cozulen: 5);
+      final m = await _ac(t, s, BellekAyar({'acilis': 'kapali', 'cam': 'berrak'}), h: 844);
+      final nav = find.byKey(const ValueKey('alt-gezinme-berrak'));
+      expect(nav, findsOneWidget);
+      expect(find.ancestor(of: nav, matching: find.byType(AltKatmanKabi)), findsOneWidget);
+      final liste = find.byType(SayfaListesi).first;
+      expect(_kare(t, liste).bottom, greaterThanOrEqualTo(_kare(t, nav).bottom - 0.5), reason: 'içerik gezinmenin arkasına uzanır');
+      await t.drag(liste, const Offset(0, -4000));
+      await t.pumpAndSettle();
+      final kartlar = find.descendant(of: liste, matching: find.byType(KartKutu)).evaluate().map((e) => t.getRect(find.byWidget(e.widget))).toList();
+      expect(kartlar, isNotEmpty);
+      final enAlt = kartlar.map((k) => k.bottom).reduce((x, y) => x > y ? x : y);
+      expect(enAlt, lessThanOrEqualTo(_kare(t, nav).top + 0.5), reason: 'sona kaydırınca son kart gezinmenin altında kalıyor');
+      await m.camDegistir('opak');
+      await t.pumpAndSettle();
+      final navOpak = find.byKey(const ValueKey('alt-gezinme-opak'));
+      expect(navOpak, findsOneWidget);
+      expect(find.byType(AltKatmanKabi), findsNothing, reason: 'Opak: eski Column düzeni');
+      expect(_kare(t, find.byType(SayfaListesi).first).bottom, lessThanOrEqualTo(_kare(t, navOpak).top + 0.5));
+    });
+
+    testWidgets('Ayarlar\'ta Şeffaflık değişince sayfa kaydırması ve açık ekran korunur (yer değiştirme durumu sıfırlamaz)', (t) async {
+      final m = await _ac(t, SahteSunucu(), BellekAyar({'acilis': 'kapali'}));
+      m.menuyeGit(MenuSayfasi.ayarlar);
+      await t.pumpAndSettle();
+      await t.scrollUntilVisible(find.byKey(const ValueKey('cam-berrak')), 300, scrollable: find.byType(Scrollable).first);
+      final kaydirma = t.state<ScrollableState>(find.byType(Scrollable).first);
+      final once = kaydirma.position.pixels;
+      expect(once, greaterThan(100));
+      await gorunurDokun(t, find.byKey(const ValueKey('cam-berrak')));
+      expect(find.byType(AltKatmanKabi), findsOneWidget, reason: 'Berrak: gezinme içeriğin üstüne biner');
+      final sonra = t.state<ScrollableState>(find.byType(Scrollable).first).position.pixels;
+      expect(sonra, closeTo(once, 40), reason: 'kaydırma korunur ($once → $sonra)');
+      expect(find.byKey(const ValueKey('cam-onizleme-nav-berrak')), findsOneWidget);
+    });
   });
 }

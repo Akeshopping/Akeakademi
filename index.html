@@ -1676,6 +1676,7 @@ html.fx-lite :is(.top,.tabbar,.cam-nav){-webkit-backdrop-filter:none;backdrop-fi
     html[data-cam="berrak"]:not(.fx-lite){--top-bg:rgba(40,35,44,.72)}
     html[data-cam="berrak"][data-theme="dark"]:not(.fx-lite){--top-bg:rgba(24,20,28,.70)}
     html[data-cam="berrak"]:not(.fx-lite) :is(.top,.tabbar,.cam-nav){-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.06)}
+    @media (max-width:899px){html[data-cam="berrak"]:not(.fx-lite) .run .qnav{background:color-mix(in srgb,var(--paper) 84%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}}
     html[data-cam="berrak"]:not(.fx-lite):root .btn:not(.pri):not(.acc):not(.ghost):not(:disabled):not(._1):not(._2):not(._3):not(._4){background:color-mix(in srgb,var(--card) 78%,transparent);border-color:color-mix(in srgb,var(--ink) 58%,transparent);color:var(--ink);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),var(--ake-golge-2)}
     html[data-cam="berrak"][data-theme="dark"]:not(.fx-lite):root .btn:not(.pri):not(.acc):not(.ghost):not(:disabled):not(._1):not(._2):not(._3):not(._4){border-color:color-mix(in srgb,var(--ink) 52%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),var(--ake-golge-2)}
   }
@@ -1685,7 +1686,8 @@ html.fx-lite :is(.top,.tabbar,.cam-nav){-webkit-backdrop-filter:none;backdrop-fi
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){
   html[data-cam][data-theme]:not(.x):not(.y){--top-bg:#28232C}
   html[data-cam][data-theme="dark"]:not(.x):not(.y){--top-bg:#1E1A21}
-  html[data-cam] :is(.top,.tabbar,.cam-nav,.btn){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  html[data-cam] :is(.top,.tabbar,.cam-nav,.btn,.run .qnav){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  html[data-cam] .run .qnav{background:var(--paper)!important}
   html[data-cam] .btn:not(.pri):not(.acc):not(.ghost):not(:disabled){background:var(--card)!important;border-color:var(--line-strong,var(--line))!important}
 }
 

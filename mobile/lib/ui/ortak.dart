@@ -157,11 +157,16 @@ class AkeSayfa extends StatelessWidget {
   final Widget? sag;
   final bool geriGoster;
   final PreferredSizeWidget? altCubuk;
-  const AkeSayfa({super.key, required this.baslik, required this.govde, this.alt, this.sag, this.geriGoster = true, this.altCubuk});
+  /// true: gövde 720 dp okuma sütununa sıkıştırılmaz (geniş pencerede sayfa kendi sütunlarını kurar).
+  final bool sinirsiz;
+  /// true: Şeffaflık Berrak ise [alt] çubuğu içeriğin üstüne biner (içerik çubuğun arkasında kayar); gövde [AltinaTasan] ile uzamalıdır.
+  final bool altKatman;
+  const AkeSayfa({super.key, required this.baslik, required this.govde, this.alt, this.sag, this.geriGoster = true, this.altCubuk, this.sinirsiz = false, this.altKatman = false});
 
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
+    final kat = alt != null && altKatman && camYuzeyiHesapla(context, CamAlani.of(context)).cam;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light.copyWith(statusBarColor: t.ustCubuk, systemNavigationBarColor: alt != null ? t.kart : t.kagit, systemNavigationBarIconBrightness: t.koyu ? Brightness.light : Brightness.dark),
       child: Scaffold(
@@ -192,14 +197,17 @@ class AkeSayfa extends StatelessWidget {
           if (altCubuk != null) altCubuk!,
           // Okuma satırı: geniş ekranda (tablet) gövde 720 dp'de sınırlanıp ortalanır; telefonda (≤720) değişmez.
           Expanded(
-            child: LayoutBuilder(
-              builder: (context, k) => Align(
-                alignment: Alignment.topCenter,
-                child: SizedBox(width: k.maxWidth < _okumaGenisligi ? k.maxWidth : _okumaGenisligi, height: k.maxHeight, child: govde),
-              ),
-            ),
+            child: () {
+              final icerik = LayoutBuilder(
+                builder: (context, k) => Align(
+                  alignment: Alignment.topCenter,
+                  child: SizedBox(width: (sinirsiz || k.maxWidth < _okumaGenisligi) ? k.maxWidth : _okumaGenisligi, height: k.maxHeight, child: kat ? AltSayfa(child: govde) : govde),
+                ),
+              );
+              return kat ? AltKatmanKabi(icerik: icerik, cubuk: alt!) : icerik;
+            }(),
           ),
-          if (alt != null) alt!,
+          if (alt != null && !kat) alt!,
         ]),
       ),
     );
@@ -236,7 +244,8 @@ class SayfaListesi extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, k) {
+    final padding = AltKatman.ekle(context, this.padding); // Berrak alt çubuğunun arkasında kayarken son öğe çubuğun altında kalmaz
+    return AltinaTasan(child: LayoutBuilder(builder: (context, k) {
       final mq = MediaQuery.of(context);
       // Kat izi / menteşe: içerik penceresinin sağa yaslı olduğu varsayılır (solda gezinme olabilir); sütunlar izin iki yanına oturur,
       // hiçbir içerik izin altında kalmaz. Cihaz adına değil, platformun bildirdiği görüntü özelliğine bakılır.
@@ -282,7 +291,7 @@ class SayfaListesi extends StatelessWidget {
           ]),
         ]),
       );
-    });
+    }));
   }
 }
 

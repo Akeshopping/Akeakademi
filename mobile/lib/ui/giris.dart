@@ -162,7 +162,7 @@ class _AcilisEkraniState extends State<AcilisEkrani> {
         const SizedBox(height: 16),
         AkeDugme(_mesgul ? 'Doğrulanıyor…' : 'Giriş yap', key: const ValueKey('giris-dogrula'), basinca: _mesgul ? null : _dogrula),
         const SizedBox(height: 6),
-        AkeDugme('Başka e-posta / yeni kod', key: const ValueKey('giris-baska-eposta'), tur: DugmeTuru.metin, basinca: _mesgul
+        AkeDugme('E-postayı değiştir', key: const ValueKey('giris-baska-eposta'), tur: DugmeTuru.metin, basinca: _mesgul
             ? null
             : () => setState(() {
                   _kodGitti = false;
@@ -199,7 +199,7 @@ class _Kahraman extends StatelessWidget {
         SizedBox(height: sikisik ? 8 : (kucuk ? 12 : 20)),
         const Text('YKS 2027', style: TextStyle(color: Color(0xFFF9A99D), fontWeight: FontWeight.w700, fontSize: 12, letterSpacing: 3.2)),
         const SizedBox(height: 8),
-        Semantics(header: true, child: Text('AKE Akademi', textAlign: TextAlign.center, style: TextStyle(color: AkeTok.porselen, fontSize: kucuk ? 26 : 34, fontWeight: FontWeight.w700, height: 1.05, letterSpacing: -0.3))),
+        Semantics(header: true, child: Text('AKE Akademi', textAlign: TextAlign.center, style: TextStyle(color: AkeTok.porselen, fontSize: (kucuk || sikisik) ? 26 : 34, fontWeight: FontWeight.w700, height: 1.05, letterSpacing: -0.3))),
         if (!kucuk && !sikisik) ...[
           const SizedBox(height: 10),
           const Text('Soru bankası, denemeler ve kişisel çalışma planı.', textAlign: TextAlign.center, style: TextStyle(color: AkeTok.uzerindeKoyu2, fontSize: 15, height: 1.4)),

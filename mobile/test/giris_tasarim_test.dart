@@ -116,7 +116,7 @@ void main() {
       expect(find.byKey(const ValueKey('giris-eposta')), findsNothing);
     });
 
-    testWidgets('kod adımı: kısa kod hata verir; "Başka e-posta" e-posta adımına döner; başlıklar ekran okuyucuda başlık', (t) async {
+    testWidgets('kod adımı: kısa kod hata verir; "E-postayı değiştir" e-posta adımına döner; başlıklar ekran okuyucuda başlık', (t) async {
       final sem = t.ensureSemantics();
       await _ac(t);
       await t.ensureVisible(find.byKey(const ValueKey('giris-baslat')));

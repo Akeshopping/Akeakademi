@@ -79,6 +79,11 @@ class _GelisimSekmesiState extends State<GelisimSekmesi> {
             ust: [
               const Text('Gelişimim', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15)),
               const SizedBox(height: 14),
+              // Büyük yazıda (≥1,5×) tek eylem sayı kutularından ÖNCE gelir: ilk bakışta "şimdi ne yapmalıyım" görünür.
+              if (MediaQuery.textScalerOf(context).scale(10) >= 15) ...[
+                _OneriKarti(model: widget.model, ozet: o),
+                const SizedBox(height: 14),
+              ],
               Row(children: [
                 Expanded(child: _Sayi(deger: '${o.toplamSoru}', ad: 'çözülen soru')),
                 const SizedBox(width: 10),
@@ -88,8 +93,10 @@ class _GelisimSekmesiState extends State<GelisimSekmesi> {
                 Expanded(child: _Sayi(deger: '${o.bugunSoru}', ad: 'bugün')),
               ]),
               const SizedBox(height: 14),
-              _OneriKarti(model: widget.model, ozet: o),
-              const SizedBox(height: 14),
+              if (MediaQuery.textScalerOf(context).scale(10) < 15) ...[
+                _OneriKarti(model: widget.model, ozet: o),
+                const SizedBox(height: 14),
+              ],
             ],
             sol: [
               _Donem(ozet: o),

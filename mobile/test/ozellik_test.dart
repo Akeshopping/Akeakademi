@@ -750,6 +750,7 @@ void main() {
       m.menuyeGit(MenuSayfasi.gelisim);
       await t.pumpAndSettle();
       expect(find.text('Henüz ilerleme yok'), findsNothing);
+      await t.dragUntilVisible(find.byKey(const ValueKey('deneme-gecmisi')), find.byType(Scrollable).first, const Offset(0, -300), maxIteration: 200);
       expect(find.byKey(const ValueKey('deneme-gecmisi')), findsOneWidget);
       expect(find.text('2 deneme'), findsOneWidget, reason: 'kind=exam olmayan kayıt sayılmaz');
       expect(find.byKey(const ValueKey('deneme-net-m:abc')), findsOneWidget);

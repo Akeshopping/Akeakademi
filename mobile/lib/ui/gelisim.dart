@@ -258,12 +258,13 @@ class _OneriKarti extends StatelessWidget {
         Text('ŞİMDİ NE YAPMALIYIM?', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: .8, color: t.murekkep2)),
         const SizedBox(height: 6),
         Text(baslik, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, height: 1.25)),
-        const SizedBox(height: 4),
-        Text(neden, style: TextStyle(color: t.murekkep2, height: 1.35)),
+        // Eylem önce, dayanak hemen altında: dar/büyük yazıda düğme ilk ekranda kalır, öneri nedenini yine açıklar.
         if (dugme != null) ...[
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           AkeDugme(dugme, key: const ValueKey('gelisim-oneri-dugme'), genis: false, basinca: calistir),
         ],
+        const SizedBox(height: 8),
+        Text(neden, style: TextStyle(color: t.murekkep2, height: 1.35)),
       ]),
     );
   }

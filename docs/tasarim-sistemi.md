@@ -54,3 +54,15 @@ Bu belge web (`index.html`, `--ake-*` değişkenleri) ve Flutter (`mobile/lib/ui
 - Flutter: şerit düğmeleri ≥44 dp yüksek, ≥36 dp geniş (320 dp'de 7 gün tek satır; `FittedBox`). Büyük yazıda (≥1.5×) Görev ekle 48 dp simge düğmesine döner. Başlık+sayaç tek satırda ölçeklenir; hero başlığı `Wrap`.
 - Tablet: yatayda iki sütun (görevler solda, Odak sağda); dikeyde (820×1180) ortak kural gereği tek sütun; dar pencere/kapak tek sütun. Dikey kat izi: `sayfa-kat-iki-sutun`. Yatay menteşe: `SayfaListesi(yatayUstAdet:)` üst yarı (başlık, şerit, hero) ve alt yarı (diğer günler, Odak) menteşenin iki yanına ayrı kaydırılır; üst yarı <200 dp ya da alt <240 dp ise eski tek düzen. Yatay menteşe yalnız Soru Çöz ve Plan'da işlenir.
 - Berrak: yalnız ölçülmüş değerler yazılır (web: ekran görüntüsü pikselleri, `tests/plan-web.mjs`; Flutter: `olcum-plan.json`). Hesaplanmış değer ölçüm sayılmaz.
+
+### Plan kapanışı (2× yazı, gün çipleri, silme)
+- Büyük yazıda (≥1,5×) üst başlık satırı kalkar: sıradaki görev + "Görev ekle" (48 dp yuvarlak düğme) ilk ekranda; gün şeridi sıradaki görevin ALTINA iner. Yazı küçültülmez, sıra/yükseklik değişir.
+- Gün çipleri: 7 sütun yalnız her çip ≥44 dp ise; değilse 4+3 iki satır (320 dp'de 69 dp genişlik). Web ≤359 px'te aynı.
+- Silme: web ve Flutter'da hemen yazılır + 6 sn "Geri al" (aynı yere geri koyar, çift kayıt olmaz).
+
+## Gelişim ekranı (web + Flutter birlikte)
+- Dört AYRI durum: veri okunamadı ("İlerleme getirilemedi" + Tekrar dene; "hiç soru çözmediğin anlamına gelmez") ≠ gerçek boş hesap ("Henüz ilerleme yok", tek eylem "İlk soruyu çöz") ≠ birkaç soru (<30 soru ve <2 deneme) ≠ dolu geçmiş.
+- Dürüst sayılar: soru yokken doğruluk "–" (asla %0); dönem karşılaştırması yalnız iki dönemde de ≥10 soru varsa; net karşılaştırması yalnız aynı türden ≥2 deneme varsa; yoksa nedeni yazılır. Odak süresi 0 ise yazılmaz. Deneme süresi verisi yok: "süre" yalnız odak dakikasıdır.
+- "Şimdi ne yapmalıyım?" TEK eylem, kural tabanlı: (1) ≥5 soruluk ve <%70 en zayıf konu → o konuda 10 soru; (2) günlük hedefe kalan; (3) deneme yoksa ilk deneme; (4) hepsi tamam → düğmesiz. Kartta "Ölçülmüş bir etki ya da eğitmen onayı değildir" yazar.
+- Grafiklerin yazılı karşılığı görünür (günlük değerler, deneme netleri); web'de `aria-describedby`, Flutter'da Semantics etiketi.
+- Büyük yazıda (≥1,5×) tek eylem sayı kutularından önce gelir.

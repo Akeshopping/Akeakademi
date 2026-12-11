@@ -139,8 +139,8 @@ class _PlanSekmesiState extends State<PlanSekmesi> {
     }
   }
 
-  Future<void> _degistir(List<GorevKaydi> Function(List<GorevKaydi>) f) async {
-    if (_kaydediliyor) return;
+  Future<bool> _degistir(List<GorevKaydi> Function(List<GorevKaydi>) f) async {
+    if (_kaydediliyor) return false;
     setState(() {
       _kaydediliyor = true;
       _islemHatasi = null;
@@ -148,11 +148,35 @@ class _PlanSekmesiState extends State<PlanSekmesi> {
     try {
       final yeni = await _depo.uygula(f);
       if (mounted) setState(() => _liste = yeni);
+      return true;
     } catch (e) {
       if (mounted) setState(() => _islemHatasi = 'Kaydedilemedi: ${hataMetni(e)}');
+      return false;
     } finally {
       if (mounted) setState(() => _kaydediliyor = false);
     }
+  }
+
+  /// Silme hemen yazılır (sunucu davranışı aynı); yanlış dokunmaya karşı 6 sn "Geri al": aynı kimlik, gün, metin ve sıra geri yazılır.
+  Future<void> _sil(String id) async {
+    final liste = _liste;
+    if (liste == null) return;
+    final sira = liste.indexWhere((g) => g.id == id);
+    if (sira < 0) return;
+    final silinen = liste[sira];
+    final ok = await _degistir((l) => l.where((x) => x.id != id).toList());
+    if (!ok || !mounted) return;
+    final m = ScaffoldMessenger.maybeOf(context);
+    m?.hideCurrentSnackBar();
+    m?.showSnackBar(SnackBar(
+      key: const ValueKey('plan-silindi'),
+      duration: const Duration(seconds: 6),
+      content: Text('Görev silindi: ${silinen.metin}', maxLines: 2, overflow: TextOverflow.ellipsis),
+      action: SnackBarAction(
+        label: 'Geri al',
+        onPressed: () => _degistir((l) => l.any((x) => x.id == id) ? l : [...l.take(sira), silinen, ...l.skip(sira)]),
+      ),
+    ));
   }
 
   Future<void> _ekle([int? gun]) async {
@@ -216,8 +240,25 @@ class _PlanSekmesiState extends State<PlanSekmesi> {
     final bitenSayi = liste.where((g) => g.bitti).length;
     // Seçili günden sonra: bugünden başlayan sıra; seçili gün ana kartta olduğu için tekrarlanmaz.
     final digerGunler = [for (var i = 0; i < 7; i++) (bugun + i) % 7].where((g) => g != gun && liste.any((p) => p.gun == g)).toList();
+    final ekleSimge = Semantics(
+      button: true,
+      label: 'Görev ekle',
+      child: ExcludeSemantics(
+        child: Material(
+          color: t.mercan,
+          shape: const CircleBorder(),
+          child: InkWell(
+            key: const ValueKey('plan-ekle'),
+            customBorder: const CircleBorder(),
+            onTap: _kaydediliyor ? null : () => _ekle(gun),
+            child: SizedBox(width: 48, height: 48, child: Icon(Icons.add_rounded, color: t.mercanUstu)),
+          ),
+        ),
+      ),
+    );
+    final seritW = _GunSeridi(liste: liste, secili: gun, bugun: bugun, sec: (g) => setState(() => _secili = g == bugun ? null : g));
     final ust = <Widget>[
-      Row(children: [
+      if (!kompakt) Row(children: [
         // Başlık + sayaç tek satırda ölçeklenir (dar ekran/büyük yazıda harf harf kırılmaz, düğmeyi ezmez).
         Expanded(
           child: Align(
@@ -233,32 +274,13 @@ class _PlanSekmesiState extends State<PlanSekmesi> {
           ),
         ),
         const SizedBox(width: 8),
-        if (kompakt)
-          Semantics(
-            button: true,
-            label: 'Görev ekle',
-            child: ExcludeSemantics(
-              child: Material(
-                color: t.mercan,
-                shape: const CircleBorder(),
-                child: InkWell(
-                  key: const ValueKey('plan-ekle'),
-                  customBorder: const CircleBorder(),
-                  onTap: _kaydediliyor ? null : () => _ekle(gun),
-                  child: SizedBox(width: 48, height: 48, child: Icon(Icons.add_rounded, color: t.mercanUstu)),
-                ),
-              ),
-            ),
-          )
-        else
-          AkeDugme('Görev ekle', key: const ValueKey('plan-ekle'), simge: Icons.add_rounded, kompakt: true, genis: false, basinca: _kaydediliyor ? null : () => _ekle(gun)),
+        AkeDugme('Görev ekle', key: const ValueKey('plan-ekle'), simge: Icons.add_rounded, kompakt: true, genis: false, basinca: _kaydediliyor ? null : () => _ekle(gun)),
       ]),
       if (_islemHatasi != null) ...[
         const SizedBox(height: 10),
         KartKutu(renk: t.uyariZemin, kenar: t.uyari, child: Text(_islemHatasi!, style: TextStyle(color: t.uyari))),
       ],
-      const SizedBox(height: 12),
-      _GunSeridi(liste: liste, secili: gun, bugun: bugun, sec: (g) => setState(() => _secili = g == bugun ? null : g)),
+      if (!kompakt) ...[const SizedBox(height: 12), seritW],
       const SizedBox(height: 12),
     ];
     final sol = <Widget>[
@@ -269,10 +291,13 @@ class _PlanSekmesiState extends State<PlanSekmesi> {
         gorevler: liste.where((p) => p.gun == gun).toList(),
         sonrakiGun: [for (var k = 1; k <= 7; k++) (gun + k) % 7].cast<int?>().firstWhere((d) => liste.any((p) => p.gun == d && !p.bitti), orElse: () => null),
         isaretle: (id, v) => _degistir((l) => [for (final x in l) x.id == id ? x.kopya(bitti: v) : x]),
-        sil: (id) => _degistir((l) => l.where((x) => x.id != id).toList()),
+        sil: _sil,
         ekle: () => _ekle(gun),
         bugune: () => setState(() => _secili = null),
         mesgul: _kaydediliyor,
+        kompaktUst: kompakt,
+        ekleSimge: ekleSimge,
+        serit: seritW,
       ),
       const SizedBox(height: 12),
       for (final g in digerGunler) ...[
@@ -281,7 +306,7 @@ class _PlanSekmesiState extends State<PlanSekmesi> {
           bugun: g == bugun,
           gorevler: liste.where((p) => p.gun == g).toList(),
           isaretle: (id, v) => _degistir((l) => [for (final x in l) x.id == id ? x.kopya(bitti: v) : x]),
-          sil: (id) => _degistir((l) => l.where((x) => x.id != id).toList()),
+          sil: _sil,
           mesgul: _kaydediliyor,
         ),
         const SizedBox(height: 12),
@@ -332,8 +357,9 @@ class _GunSeridi extends StatelessWidget {
     final t = context.ake;
     return LayoutBuilder(builder: (context, k) {
       const ara = 4.0;
-      // 7 gün tek satıra sığar (en dar 320 dp pencerede bile); chip ≥36 dp geniş × ≥52 dp yüksek (WCAG 2.5.8 ≥24 dp)
-      final sutun = ((k.maxWidth + ara) / (36 + ara)).floor().clamp(1, 7).toInt();
+      // 7 gün tek satırda her biri ≥44 dp geniş olabiliyorsa tek satır; olamıyorsa (320 dp telefon, kapak) 4+3 iki satır (yazı küçülmez).
+      final yediGen = (k.maxWidth - 6 * ara) / 7;
+      final sutun = yediGen >= 44 ? 7 : 4;
       final gen = (k.maxWidth - (sutun - 1) * ara) / sutun;
       return Wrap(spacing: ara, runSpacing: ara, children: [
         for (var i = 0; i < 7; i++)
@@ -386,7 +412,11 @@ class _GunKarti extends StatelessWidget {
   final VoidCallback ekle;
   final VoidCallback bugune;
   final bool mesgul;
-  const _GunKarti({required this.gun, required this.bugunMu, required this.planBos, required this.gorevler, required this.sonrakiGun, required this.isaretle, required this.sil, required this.ekle, required this.bugune, required this.mesgul});
+  /// Büyük yazı (≥1.5×): üst başlık satırı kalkar; Görev ekle bu kartın başlığında 48 dp simge, gün şeridi sıradaki görevin hemen altında.
+  final bool kompaktUst;
+  final Widget? ekleSimge;
+  final Widget? serit;
+  const _GunKarti({required this.gun, required this.bugunMu, required this.planBos, required this.gorevler, required this.sonrakiGun, required this.isaretle, required this.sil, required this.ekle, required this.bugune, required this.mesgul, this.kompaktUst = false, this.ekleSimge, this.serit});
 
   @override
   Widget build(BuildContext context) {
@@ -396,10 +426,17 @@ class _GunKarti extends StatelessWidget {
     final yarim = gorevler.where((g) => !g.bitti).toList();
     final String durum = planBos ? 'bos' : (gorevler.isEmpty ? 'gun-bos' : (yarim.isEmpty ? 'tamam' : 'var'));
     // Wrap: dar ekran/büyük yazıda sayaç alt satıra iner; gün adı harf harf kırılmaz.
-    final baslik = Wrap(spacing: 10, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
-      Text(ad, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, height: 1.2)),
-      if (gorevler.isNotEmpty) Hap('${bitti.length}/${gorevler.length} tamam'),
-    ]);
+    final Widget baslik = kompaktUst
+        ? Row(children: [
+            Expanded(child: Text(ad, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, height: 1.2))),
+            if (ekleSimge != null) ekleSimge!,
+          ])
+        // Wrap: dar ekranda sayaç alt satıra iner; gün adı harf harf kırılmaz.
+        : Wrap(spacing: 10, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            Text(ad, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, height: 1.2)),
+            if (gorevler.isNotEmpty) Hap('${bitti.length}/${gorevler.length} tamam'),
+          ]);
+    final Widget seritKutu = (kompaktUst && serit != null) ? Padding(padding: const EdgeInsets.fromLTRB(0, 8, 6, 4), child: serit) : const SizedBox.shrink();
     final List<Widget> donus = bugunMu ? const <Widget>[] : [const SizedBox(height: 8), Align(alignment: Alignment.centerLeft, child: AkeDugme('Bugüne dön', key: const ValueKey('plan-bugune-don'), tur: DugmeTuru.cizgili, kompakt: true, genis: false, basinca: bugune))];
     Widget bosKutu(String b, String a, String dugme, Key anahtar) => Padding(
           padding: const EdgeInsets.only(top: 10),
@@ -418,11 +455,13 @@ class _GunKarti extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Padding(padding: const EdgeInsets.only(right: 6), child: baslik),
         ...donus,
-        if (planBos)
-          bosKutu('Henüz görevin yok', 'İlk görevini yaz; bugünün görevleri burada, sıradaki en üstte görünür.', 'İlk görevini ekle', const ValueKey('plan-ilk-gorev'))
-        else if (gorevler.isEmpty)
-          bosKutu('${bugunMu ? 'Bugün' : gunAdlari[gun]} için görev yok', sonrakiGun != null ? 'Sıradaki görevin ${gunAdlari[sonrakiGun!]} günü.' : 'Bu günü boş bırakabilir ya da görev ekleyebilirsin.', 'Bu güne görev ekle', const ValueKey('plan-gun-ekle'))
-        else ...[
+        if (planBos) ...[
+          bosKutu('Henüz görevin yok', 'İlk görevini yaz; bugünün görevleri burada, sıradaki en üstte görünür.', 'İlk görevini ekle', const ValueKey('plan-ilk-gorev')),
+          seritKutu,
+        ] else if (gorevler.isEmpty) ...[
+          bosKutu('${bugunMu ? 'Bugün' : gunAdlari[gun]} için görev yok', sonrakiGun != null ? 'Sıradaki görevin ${gunAdlari[sonrakiGun!]} günü.' : 'Bu günü boş bırakabilir ya da görev ekleyebilirsin.', 'Bu güne görev ekle', const ValueKey('plan-gun-ekle')),
+          seritKutu,
+        ] else ...[
           const SizedBox(height: 10),
           Padding(
             padding: const EdgeInsets.only(right: 6),
@@ -431,8 +470,9 @@ class _GunKarti extends StatelessWidget {
               child: ExcludeSemantics(child: ClipRRect(borderRadius: BorderRadius.circular(6), child: LinearProgressIndicator(value: bitti.length / gorevler.length, minHeight: 8, color: t.dogru, backgroundColor: t.girinti))),
             ),
           ),
+          if (kompaktUst) Padding(padding: const EdgeInsets.only(top: 4), child: Text('${bitti.length}/${gorevler.length} tamam', style: TextStyle(color: t.murekkep2, fontSize: 13, fontWeight: FontWeight.w600))),
           const SizedBox(height: 6),
-          if (yarim.isEmpty)
+          if (yarim.isEmpty) ...[
             Padding(
               padding: const EdgeInsets.fromLTRB(0, 6, 6, 6),
               child: Row(children: [
@@ -441,6 +481,8 @@ class _GunKarti extends StatelessWidget {
                 Expanded(child: Text(bugunMu ? 'Bugünkü görevlerin tamam' : '${gunAdlari[gun]} görevleri tamam', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16))),
               ]),
             ),
+            seritKutu,
+          ],
           if (yarim.isNotEmpty) ...[
             Container(
               key: const ValueKey('plan-siradaki'),
@@ -452,6 +494,7 @@ class _GunKarti extends StatelessWidget {
                 _Gorev(g: yarim.first, isaretle: isaretle, sil: sil, mesgul: mesgul, ustCizgi: false),
               ]),
             ),
+            seritKutu,
             for (final g in yarim.skip(1)) _Gorev(g: g, isaretle: isaretle, sil: sil, mesgul: mesgul),
           ],
           if (bitti.isNotEmpty) ...[

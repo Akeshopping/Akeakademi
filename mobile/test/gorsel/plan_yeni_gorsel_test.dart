@@ -164,21 +164,49 @@ void main() {
             await t.tap(find.byKey(const ValueKey('plan-gun-5')));
             await t.pumpAndSettle();
           }
-          await _yaz(t, k, '$etiket-0-ust');
+          final rgba0 = await _yaz(t, k, '$etiket-0-ust');
+          if (ad == 'kat-yatay-mentese' && cam == 'opak') {
+            // Menteşe bandı (y 540–560): hiçbir metin/düğme pikseli olmamalı → band satırları tek renk (aynı satırda ≤2 farklı renk).
+            var bozuk = 0;
+            for (var y = 540; y < 560; y++) {
+              final renkler = <int>{};
+              for (var x = 0; x < w.toInt(); x++) {
+                final i = (y * w.toInt() + x) * 4;
+                renkler.add((rgba0[i] >> 2) << 16 | (rgba0[i + 1] >> 2) << 8 | (rgba0[i + 2] >> 2));
+              }
+              if (renkler.length > 2) bozuk++;
+            }
+            _olcumler.add({'ad': etiket, 'oge': 'mentese-bandi-tekduze', 'bozuk_satir': bozuk, 'satir': 20});
+          }
           // Sayfayı sona kaydır (gün kartları, Odak odası, düğmeler): görüntü + Berrak ölçümü
           final kay = find.byType(Scrollable);
           if (kay.evaluate().isNotEmpty) {
             await t.drag(kay.first, const Offset(0, -420), warnIfMissed: false);
             await t.pumpAndSettle();
           }
-          final rgba = await _yaz(t, k, '$etiket-1-orta');
+          await _yaz(t, k, '$etiket-1-orta');
           if (cam == 'berrak' && o == 1.0 && durum == 'var' && ad != 'kat-yatay-mentese') {
+            // Ölçülen öğe önce üst çubuk (≈110 dp) ve alt gezinme (≈70 dp) ile ÇAKIŞMAYAN güvenli bölgeye kaydırılır; görüntü o durumda yeniden alınır.
+            // (Önceki sürümde başlık üst çubuğun altında kalan bölgeden ölçülüp 2.14:1 çıkmıştı: ölçüm aracı hatası.)
             for (final (oge, f) in [('tamamlananlar-baslik', find.byKey(const ValueKey('plan-tamamlananlar'))), ('bitmis-gorev', find.text('Paragraf: 25 soru')), ('haftayi-sifirla', find.text('Haftayı sıfırla'))]) {
-              if (f.evaluate().isEmpty) continue;
-              final r = t.getRect(f.first);
-              if (r.top < 0 || r.bottom > h) continue;
+              if (f.evaluate().isEmpty) {
+                _olcumler.add({'ad': etiket, 'oge': oge, 'tema': koyu ? 'koyu' : 'acik', 'olculemedi': 'öğe bulunamadı'});
+                continue;
+              }
+              var r = t.getRect(f.first);
+              final hedefY = h * 0.45;
+              if (r.top < 150 || r.bottom > h - 110) {
+                await t.drag(kay.first, Offset(0, -(r.top - hedefY)), warnIfMissed: false);
+                await t.pumpAndSettle();
+                r = t.getRect(f.first);
+              }
+              if (r.top < 150 || r.bottom > h - 110) {
+                _olcumler.add({'ad': etiket, 'oge': oge, 'tema': koyu ? 'koyu' : 'acik', 'olculemedi': 'öğe güvenli bölgeye getirilemedi'});
+                continue;
+              }
+              final rgba = await _yaz(t, k, '$etiket-olc-$oge');
               final ol = _olc(rgba, w.toInt(), h.toInt(), r, _yaziRengi(t, f.first));
-              if (ol != null) _olcumler.add({'ad': etiket, 'oge': oge, 'tema': koyu ? 'koyu' : 'acik', ...ol});
+              _olcumler.add(ol == null ? {'ad': etiket, 'oge': oge, 'tema': koyu ? 'koyu' : 'acik', 'olculemedi': 'ölçüm bölgesi yetersiz'} : {'ad': etiket, 'oge': oge, 'tema': koyu ? 'koyu' : 'acik', ...ol});
             }
           }
           await t.drag(kay.first, const Offset(0, -4000), warnIfMissed: false);

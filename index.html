@@ -1361,6 +1361,7 @@ body{background:var(--paper)}
 .durum.kilit{background:var(--sunk);border-style:dashed;border-color:var(--line-strong)}
 .skel{display:block;border-radius:8px;background:linear-gradient(90deg,var(--line2) 0%,var(--line) 50%,var(--line2) 100%);background-size:200% 100%;animation:ritimSkel 1.4s linear infinite}
 @keyframes ritimSkel{from{background-position:200% 0}to{background-position:-200% 0}}
+.toast .toast-geri{margin-left:12px;min-height:44px;min-width:44px;padding:0 12px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
 .toast{background:var(--ink-fixed);color:var(--on-dark);border:1px solid rgba(248,245,240,.12)}
 
 /* ---- 13. hareket azaltma: dekoratif hareket tamamen kapalı ---- */
@@ -1441,6 +1442,8 @@ html .vitrin,html .sc3-hero{background:linear-gradient(135deg,var(--ink-fixed) 0
 /* ---- Plan: gün şeridi, sıradaki görev, tamamlananlar ---- */
 .plan-gunler{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 @media (max-width:480px){.plan-glass .vhead p{display:none}}
+.plan-gunler-alt{display:none}
+@media (max-width:359px){.plan-gunler{grid-template-columns:repeat(4,minmax(0,1fr))}.plan-gunler-ust{display:none}.plan-gunler-alt{display:grid;margin:10px 0}}
 .plan-gunler .pg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;padding:6px 0;min-width:0;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
 .plan-gunler .pg-ad{font-weight:650;font-size:13px;white-space:nowrap}
 .plan-gunler .pg-n{font-size:12px;color:var(--ink2);white-space:nowrap}
@@ -8512,7 +8515,8 @@ function modalHTML() {
 }
 function openModal(title, body, acts) { UI.modal = { title, body, acts: acts || [{ l: "Kapat", a: "modalClose" }] }; render(); }
 let toastT = null;
-function toast(t) { UI.toast = t; try { bildirimSesi(bsesTur(t)); } catch (e) { } render(); clearTimeout(toastT); toastT = setTimeout(() => { UI.toast = null; document.querySelectorAll(".toast,.run-toast").forEach(el => el.remove()); }, 3800); }
+function toastGeri(t, ms) { UI.toast = t; UI.toastGeri = 1; render(); clearTimeout(toastT); toastT = setTimeout(() => { UI.toast = null; UI.toastGeri = null; UI.undoTask = null; document.querySelectorAll(".toast,.run-toast").forEach(el => el.remove()); }, ms || 6000); }
+function toast(t) { UI.toastGeri = null; UI.toast = t; try { bildirimSesi(bsesTur(t)); } catch (e) { } render(); clearTimeout(toastT); toastT = setTimeout(() => { UI.toast = null; document.querySelectorAll(".toast,.run-toast").forEach(el => el.remove()); }, 3800); }
 const tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`;
 const subjOpts = (sel, all) => (all ? `<option value="">Tüm dersler</option>` : "") + Object.entries(SUBJ).map(([k, v]) => `<option value="${k}"${sel === k ? " selected" : ""}>${v.n}</option>`).join("");
 const defaultExam = () => ({ SAY: "SAY", EA: "EA", SOZ: "SOZ", DIL: "YDT" })[S.profile.alan] || "TYT";
@@ -8877,8 +8881,8 @@ const deckName = d => d === "mine" ? "Benim kartlarım" : (DECKS.find(x => x.id 
 /* ---------- Çalışma planım ---------- */
 const GUN_KISA = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
 /* Plan · gün şeridi: seçili gün (varsayılan bugün) aşağıdaki ana kartta görünür. Veri değişmez; yalnız görünüm. */
-function planGunSeridi(T, gi, ti) {
-  return `<div class="plan-gunler" role="group" aria-label="Gün seç">${DAYS.map((d, i) => {
+function planGunSeridi(T, gi, ti, alt) {
+  return `<div class="plan-gunler ${alt ? "plan-gunler-alt" : "plan-gunler-ust"}" role="group" aria-label="Gün seç">${DAYS.map((d, i) => {
     const ts = T.filter(t => t.day === i), dn = ts.filter(t => t.done).length;
     const etiket = `${d}${i === ti ? ", bugün" : ""}, ${ts.length ? `${ts.length} görev, ${dn} tamam` : "görev yok"}`;
     return `<button type="button" class="pg${i === gi ? " on" : ""}${i === ti ? " bugun" : ""}" data-a="planGun" data-v="${i}" aria-pressed="${i === gi}" aria-label="${etiket}"><span class="pg-ad" aria-hidden="true">${GUN_KISA[i]}</span><span class="pg-n" aria-hidden="true">${ts.length ? (dn === ts.length ? "✓" : `${dn}/${ts.length}`) : "–"}</span></button>`; }).join("")}</div>`;
@@ -8889,22 +8893,22 @@ function planGorev(t, sira) {
 function planBugun(T, gi, ti) {
   gi = gi == null ? ti : gi;
   const ts = T.filter(t => t.day === gi), dn = ts.filter(t => t.done).length, bu = gi === ti, ad = bu ? `Bugün · ${DAYS[gi]}` : DAYS[gi];
-  const ek = `<button type="button" class="btn sm" data-a="planIlkGorev">Görev ekle</button>`;
+  const ek = `<button type="button" class="btn sm" data-a="planIlkGorev">Görev ekle</button>`, altSerit = planGunSeridi(T, gi, ti, true);
   const baslik = `<div class="card-h"><h2>${ad}</h2><span class="row" style="gap:8px">${bu ? "" : `<button type="button" class="btn ghost sm" data-a="planGun" data-v="${ti}">Bugüne dön</button>`}${ts.length ? `<span class="small muted">${dn}/${ts.length} tamam</span>` : ""}${T.length ? ek : ""}</span></div>`;
   const yuk = !T.length && ["loading", "slow", "retry"].includes(cloud.state);
   if (yuk) {
     const yav = cloud.state === "loading";
     return `<section class="card plan-bugun" data-durum="yuk">${baslik}<div class="durum ${yav ? "" : "warn"}" role="${yav ? "status" : "alert"}"><i aria-hidden="true">${yav ? "…" : "!"}</i><div><b>${yav ? "Planın getiriliyor" : "Planın yüklenemedi"}</b><p>${yav ? "Hesabın yüklenirken görevlerin burada görünür." : "Hesabına ulaşılamadı; boş görünen plan gerçekten boş olmayabilir. Yeni görev eklemeden önce tekrar dene."}</p>${yav ? "" : `<button type="button" class="btn pri sm" data-a="planYenile">Tekrar dene</button>`}</div></div></section>`;
   }
-  if (!T.length) return `<section class="card plan-bugun" data-durum="bos">${baslik}<div class="durum bos"><b>Henüz planın yok</b><span>İlk görevini yaz ya da haftalık planını oluştur; bugünün görevleri burada görünür.</span><button type="button" class="btn pri ilk-gorev" data-a="planIlkGorev">İlk görevini ekle</button></div></section>`;
+  if (!T.length) return `<section class="card plan-bugun" data-durum="bos">${baslik}<div class="durum bos"><b>Henüz planın yok</b><span>İlk görevini yaz ya da haftalık planını oluştur; bugünün görevleri burada görünür.</span><button type="button" class="btn pri ilk-gorev" data-a="planIlkGorev">İlk görevini ekle</button></div>${altSerit}</section>`;
   if (!ts.length) {
     const sonraki = [1, 2, 3, 4, 5, 6, 7].map(k => (gi + k) % 7).find(d => T.some(t => t.day === d && !t.done));
-    return `<section class="card plan-bugun" data-durum="gun-bos">${baslik}<div class="durum bos"><b>${bu ? "Bugün" : DAYS[gi]} için görev yok</b><span>${sonraki != null ? `Sıradaki görevin ${DAYS[sonraki]} günü.` : "Bu günü boş bırakabilir ya da görev ekleyebilirsin."}</span><button type="button" class="btn pri ilk-gorev" data-a="planIlkGorev">Bu güne görev ekle</button></div></section>`;
+    return `<section class="card plan-bugun" data-durum="gun-bos">${baslik}<div class="durum bos"><b>${bu ? "Bugün" : DAYS[gi]} için görev yok</b><span>${sonraki != null ? `Sıradaki görevin ${DAYS[sonraki]} günü.` : "Bu günü boş bırakabilir ya da görev ekleyebilirsin."}</span><button type="button" class="btn pri ilk-gorev" data-a="planIlkGorev">Bu güne görev ekle</button></div>${altSerit}</section>`;
   }
   const yarim = ts.filter(t => !t.done), bitti = ts.filter(t => t.done), tamam = !yarim.length;
   return `<section class="card plan-bugun" data-durum="${tamam ? "tamam" : "var"}">${baslik}<div class="bar ok" role="img" aria-label="${dn}/${ts.length} tamam"><i style="width:${pct(dn, ts.length)}%"></i></div>
-    ${tamam ? `<div class="durum ok" role="status"><i aria-hidden="true">✓</i><div><b>${bu ? "Bugünkü görevlerin tamam" : `${DAYS[gi]} görevleri tamam`}</b><p>Yeni bir görev ekleyebilir ya da dinlenebilirsin.</p></div></div>` : ""}
-    <div class="list">${yarim.map((t, i) => planGorev(t, i === 0)).join("")}</div>
+    ${tamam ? `<div class="durum ok" role="status"><i aria-hidden="true">✓</i><div><b>${bu ? "Bugünkü görevlerin tamam" : `${DAYS[gi]} görevleri tamam`}</b><p>Yeni bir görev ekleyebilir ya da dinlenebilirsin.</p></div></div>` : ""}${tamam ? altSerit : ""}
+    <div class="list">${yarim.slice(0, 1).map(t => planGorev(t, true)).join("")}</div>${altSerit}${yarim.length > 1 ? `<div class="list">${yarim.slice(1).map(t => planGorev(t, false)).join("")}</div>` : ""}
     ${bitti.length ? `<div class="pg-bitti"><span class="small muted">Tamamlananlar · ${bitti.length}</span><div class="list">${bitti.map(t => planGorev(t, false)).join("")}</div></div>` : ""}</section>`;
 }
 function vPlan() {
@@ -9147,7 +9151,7 @@ function vRun() {
   return `<div class="run">
   <div class="runbar"><button class="btn sm ghost" data-a="runExit">${icon("back")} Çık</button><span class="ttl">${esc(R.title)}</span>
     <span class="timer" id="timer" title="${R.dur ? "Kalan süre" : "Geçen süre"}">${timerTxt}</span>${R.mode === "exam" ? `<button class="btn sm ghost" data-a="flag" aria-pressed="${!!R.flag[i]}">${icon("flag")} ${R.flag[i] ? "İşaretli" : "İşaretle"}</button>` : ""}<button class="btn sm pri" data-a="finishAsk">Bitir</button></div>
-  ${UI.toast ? `<div class="run-toast" role="status">${esc(UI.toast)}</div>` : ""}
+  ${UI.toast ? `<div class="run-toast" role="status">${esc(UI.toast)}${UI.toastGeri ? `<button type="button" class="toast-geri" data-a="taskUndo">Geri al</button>` : ""}</div>` : ""}
   <div class="rprog" role="progressbar" aria-label="Soru ilerlemesi" aria-valuemin="1" aria-valuemax="${R.qs.length}" aria-valuenow="${i + 1}">${R.qs.map((_, j) => `<i class="${j === i ? "cur" : R.ans[j] != null ? "dn" : ""}"></i>`).join("")}</div>
   <div class="rmain">
   <div class="qcard">
@@ -9489,7 +9493,7 @@ function vAdminShell() {
     <button class="btn sm" data-a="admExit" title="Öğrenci uygulamasına dön">${icon("home")}<span class="adm-hide">Uygulamaya dön</span></button></div></header>
   <div class="adm-wrap"><nav class="yn-tabs" aria-label="Yönetim bölümleri">${ADM_TABS.map(([k, l, ic]) => { const on = !ADM.sel && t === k; return `<button type="button" class="${on ? "on" : ""}" data-a="admTab" data-k="${k}"${on ? ' aria-current="page"' : ""}>${icon(ic)}<span>${l}</span></button>`; }).join("")}</nav>
   <main id="main" class="adm-main">${body}</main></div>
-  ${UI.modal ? modalHTML() : ""}${UI.toast ? `<div class="toast" role="status">${esc(UI.toast)}</div>` : ""}`;
+  ${UI.modal ? modalHTML() : ""}${UI.toast ? `<div class="toast" role="status">${esc(UI.toast)}${UI.toastGeri ? `<button type="button" class="toast-geri" data-a="taskUndo">Geri al</button>` : ""}</div>` : ""}`;
 }
 function admGuard(head) {
   if (!ADM.db) return `<div class="view">${head}<div class="empty">Paneli görmek için sayfayı Claude hesabınla açman gerekir.</div></div>`;
@@ -13003,14 +13007,14 @@ function render() {
   if (adminMode()) APP.innerHTML = vAdminShell();
   else if (r === "tanitim" && !(RUN && UI.inRun)) {
     let main; try { main = vTanitim(); } catch (e) { console.error(e); hataBildir("Görünüm (tanitim): " + (e && e.message), "", 0); main = `<div class="view"><div class="card"><h2>Tanıtım sayfası açılamadı</h2><p class="muted" style="margin-top:8px"><a href="#bugun">Uygulamaya geç</a></p></div></div>`; }
-    APP.innerHTML = `${main}${UI.modal ? modalHTML() : ""}${UI.toast ? `<div class="toast" role="status">${esc(UI.toast)}</div>` : ""}`;
+    APP.innerHTML = `${main}${UI.modal ? modalHTML() : ""}${UI.toast ? `<div class="toast" role="status">${esc(UI.toast)}${UI.toastGeri ? `<button type="button" class="toast-geri" data-a="taskUndo">Geri al</button>` : ""}</div>` : ""}`;
     setTimeout(atlKur, 0);
   }
   else {
   let main;
   try { main = (RUN && UI.inRun) ? vRun() : ROUTES[r](); }
   catch (e) { console.error(e); hataBildir("Görünüm (" + r + "): " + (e && e.message), e && e.stack ? String(e.stack).split("\n")[1] : "", 0); main = `<div class="view"><div class="card"><h2>Bu bölüm açılamadı</h2><p class="muted" style="margin-top:8px">Sayfayı yenilemeyi dene. Sorun sürerse ayarlardan yedek alıp verileri sıfırlayabilirsin.</p></div></div>`; }
-  APP.innerHTML = `${header()}<div class="shell"><aside class="side" aria-label="Bölümler">${navHTML(r)}</aside><main id="main">${(RUN && UI.inRun) ? "" : duyuruBanner()}${main}${(RUN && UI.inRun) ? "" : siteFoot()}</main></div>${tabbar(r)}${UI.menu ? menuSheet(r) : ""}${UI.modal ? modalHTML() : ""}${UI.toast ? `<div class="toast" role="status">${esc(UI.toast)}</div>` : ""}`;
+  APP.innerHTML = `${header()}<div class="shell"><aside class="side" aria-label="Bölümler">${navHTML(r)}</aside><main id="main">${(RUN && UI.inRun) ? "" : duyuruBanner()}${main}${(RUN && UI.inRun) ? "" : siteFoot()}</main></div>${tabbar(r)}${UI.menu ? menuSheet(r) : ""}${UI.modal ? modalHTML() : ""}${UI.toast ? `<div class="toast" role="status">${esc(UI.toast)}${UI.toastGeri ? `<button type="button" class="toast-geri" data-a="taskUndo">Geri al</button>` : ""}</div>` : ""}`;
   }
   if (!adminMode() && r !== "tanitim" && !(RUN && UI.inRun)) setTimeout(atl3dIlk, 0);
   if (aid) { const el = document.getElementById(aid); if (el && el !== document.activeElement) { el.focus({ preventScroll: true }); if (sel && el.setSelectionRange) try { el.setSelectionRange(sel[0], sel[1]); } catch (e) { } } }
@@ -13257,7 +13261,17 @@ Bu sonucu 6-10 satırda yorumla: güçlü yanı, en acil 3 konu ve gelecek hafta
   planClear() { S.plan.tasks = []; touch("plan"); UI.modal = null; render(); },
   planGun(d) { UI.planGun = +d.v === todayIdx() ? null : +d.v; render(); },
   planYenile() { if (!IN_CLAUDE && HESAP.user) hesapEsitle(); else toast("Hesaba şu an ulaşılamıyor; birazdan tekrar dene."); render(); },
-  taskDel(d) { S.plan.tasks = S.plan.tasks.filter(t => t.id !== d.id); touch("plan"); render(); },
+  taskDel(d) {
+    // Silme hemen yazılır (eşitleme akışı aynı); yanlış dokunmaya karşı 6 sn "Geri al": aynı kimlik, gün, metin ve sıra.
+    const idx = S.plan.tasks.findIndex(t => t.id === d.id); if (idx < 0) return;
+    const t0 = S.plan.tasks[idx]; S.plan.tasks = S.plan.tasks.filter(t => t.id !== d.id); UI.undoTask = { t: t0, idx }; touch("plan");
+    toastGeri(`Görev silindi: ${t0.text.length > 40 ? t0.text.slice(0, 40) + "…" : t0.text}`);
+  },
+  taskUndo() {
+    const u = UI.undoTask; UI.undoTask = null; UI.toast = null; UI.toastGeri = null;
+    if (u && !S.plan.tasks.some(t => t.id === u.t.id)) { S.plan.tasks.splice(Math.min(u.idx, S.plan.tasks.length), 0, u.t); touch("plan"); }
+    render();
+  },
   async exportData() {
     const data = JSON.stringify({ app: "ake-akademi", v: 1, date: new Date().toISOString(), state: S });
     let dl = null; try { dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null; } catch (e) { }

@@ -120,6 +120,24 @@ void main() {
       expect(find.byKey(const ValueKey('plan-hero-tamam')), findsOneWidget);
     });
 
+    testWidgets('silme: hemen yazılır; "Geri al" aynı kimlik/gün/metin/sırayla geri yazar; çift dokunuş ikilemez', (t) async {
+      final s = await _planAc(t, [_g('a', 4, 'Birinci'), _g('b', 4, 'İkinci'), _g('c', 5, 'Üçüncü', ders: 'geo')], h: 1400);
+      await t.tap(find.bySemanticsLabel('Görevi sil: İkinci'));
+      await t.pumpAndSettle();
+      var gor = ((s.veriYazmalari.last['plan'] as Map)['tasks'] as List).cast<Map>();
+      expect(gor.map((e) => e['id']).toList(), ['a', 'c'], reason: 'silme sunucuya hemen yazılır');
+      expect(find.text('Görev silindi: İkinci'), findsOneWidget);
+      expect(find.text('Geri al'), findsOneWidget);
+      await t.tap(find.text('Geri al'));
+      await t.pumpAndSettle();
+      gor = ((s.veriYazmalari.last['plan'] as Map)['tasks'] as List).cast<Map>();
+      expect(gor.map((e) => e['id']).toList(), ['a', 'b', 'c'], reason: 'aynı sıra');
+      expect(gor[1]['text'], 'İkinci');
+      expect(gor[1]['day'], 4);
+      expect(s.veriYazmalari, hasLength(2), reason: 'silme + geri alma = 2 yazma');
+      expect(find.text('Geri al'), findsNothing);
+    });
+
     testWidgets('görev ekleme formu seçili günle açılır; kaydedilen görev o güne yazılır', (t) async {
       final s = await _planAc(t, [_g('a', 4, 'Bugünün görevi')], h: 1400);
       await t.tap(find.byKey(const ValueKey('plan-gun-6')));
@@ -152,7 +170,7 @@ void main() {
         for (var i = 0; i < 7; i++) {
           final r = t.getRect(find.byKey(ValueKey('plan-gun-$i')));
           expect(r.height, greaterThanOrEqualTo(44), reason: 'gün $i yüksekliği');
-          expect(r.width, greaterThanOrEqualTo(36), reason: 'gün $i genişliği');
+          expect(r.width, greaterThanOrEqualTo(44), reason: 'gün $i genişliği');
           expect(r.right, lessThanOrEqualTo(w), reason: 'gün $i yatay taşıyor');
         }
         // son kart alt gezinmenin altında kalmaz
@@ -164,6 +182,23 @@ void main() {
         expect(t.takeException(), isNull);
       });
     }
+
+    testWidgets('büyük yazıda (2×) hiyerarşi: Görev ekle (başlıkta) → sıradaki görev → gün şeridi; üstte ayrı başlık satırı yok', (t) async {
+      await _planAc(t, [_g('a', 4, 'Türev tekrarı'), _g('b', 4, 'Paragraf', bitti: true)], w: 320, h: 640, olcek: 2.0);
+      final ekle = t.getRect(find.byKey(const ValueKey('plan-ekle'))), sira = t.getRect(find.byKey(const ValueKey('plan-siradaki'))), g0 = t.getRect(find.byKey(const ValueKey('plan-gun-0')));
+      expect(ekle.top, lessThan(sira.top));
+      expect(sira.top, lessThan(g0.top));
+      expect(find.text('Planım'), findsNothing, reason: '2× yazıda ayrı "Planım" satırı yok (üst çubuk zaten Plan der)');
+      expect(sira.top + 72, lessThanOrEqualTo(640 - 66.0), reason: 'sıradaki görev ilk ekranda');
+      expect(ekle.bottom, lessThanOrEqualTo(640 - 66.0), reason: 'Görev ekle ilk ekranda');
+      expect(ekle.width, greaterThanOrEqualTo(48));
+      for (var i = 0; i < 7; i++) {
+        final r = t.getRect(find.byKey(ValueKey('plan-gun-$i')));
+        expect(r.width, greaterThanOrEqualTo(44));
+        expect(r.height, greaterThanOrEqualTo(44));
+      }
+      expect(t.takeException(), isNull);
+    });
 
     testWidgets('ekran okuyucu: gün düğmeleri gün + görev durumu söyler; görev satırı "tamamlandı/tamamlanmadı" der; sil düğmesi görev adını söyler', (t) async {
       final h = t.ensureSemantics();

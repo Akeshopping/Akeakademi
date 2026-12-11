@@ -45,7 +45,7 @@ const durumOf = p => p.evaluate(() => (document.querySelector(".plan-bugun") || 
   await kur(p, "dolu"); const sira = await p.evaluate(() => [...document.querySelectorAll(".plan-bugun .pg-gorev")].map(e => (e.classList.contains("siradaki") ? "S:" : e.classList.contains("done") ? "D:" : "Y:") + e.querySelector(".tt").firstChild.textContent.trim()));
   ok(JSON.stringify(sira) === JSON.stringify(["S:Türev tekrarı", "Y:Hareket konu özeti", "D:Paragraf: 25 soru", "D:Kelime kartları"]), "sıradaki = ilk yarım görev; yarımlar önce, tamamlananlar altta: " + sira.join(" | "));
   await kur(p, "dolu", (new Date().getDay() + 6) % 7 === 0 ? 1 : 0);
-  const bd = await p.evaluate(() => ({ h: document.querySelector(".plan-bugun h2").textContent, don: !!document.querySelector('.plan-bugun [data-a="planGun"]'), on: document.querySelector(".pg.on").getAttribute("aria-pressed") }));
+  const bd = await p.evaluate(() => ({ h: document.querySelector(".plan-bugun h2").textContent, don: !![...document.querySelectorAll('.plan-bugun [data-a="planGun"]')].find(e => e.offsetParent), on: [...document.querySelectorAll(".pg.on")].find(e => e.offsetParent).getAttribute("aria-pressed") }));
   ok(!/Bugün/.test(bd.h) && bd.don, "başka gün seçili: başlık günü söyler, 'Bugüne dön' var (" + bd.h + ")");
   ok(hatalar.length === 0, "sayfa hatası yok"); await c.close();
 }
@@ -76,21 +76,50 @@ const durumOf = p => p.evaluate(() => (document.querySelector(".plan-bugun") || 
 // 3) Erişilebilirlik + klavye + dokunma hedefi
 {
   const { c, p, hatalar } = await sayfa({ dokun: true }); await kur(p, "dolu");
-  const a = await p.evaluate(() => ({ gun: [...document.querySelectorAll(".pg")].map(b => b.getAttribute("aria-label")), pr: [...document.querySelectorAll(".pg")].filter(b => b.getAttribute("aria-pressed") === "true").length,
+  const a = await p.evaluate(() => ({ gun: [...document.querySelectorAll(".pg")].filter(e => e.offsetParent).map(b => b.getAttribute("aria-label")), pr: [...document.querySelectorAll(".pg")].filter(e => e.offsetParent).filter(b => b.getAttribute("aria-pressed") === "true").length,
     sil: [...document.querySelectorAll(".week .task .x")].map(b => b.getAttribute("aria-label")), cb: [...document.querySelectorAll('.plan-bugun input[type=checkbox]')].map(i => i.closest("label").innerText.trim().slice(0, 18)) }));
   ok(a.gun.length === 7 && a.gun.every(l => /\d görev|görev yok/.test(l)) && a.gun.some(l => /bugün/.test(l)) && a.pr === 1, "gün düğmeleri gün + görev sayısı + seçili durumu söyler: " + a.gun[4]);
   ok(a.sil.length > 0 && a.sil.every(l => /^Görevi sil: .+/.test(l)), "sil düğmeleri görev adını söyler: " + a.sil[0]);
   ok(a.cb.every(t => t.length > 3), "her onay kutusunun adı görev metninden gelir (label içinde)");
-  const hd = await p.evaluate(() => { const r = s => [...document.querySelectorAll(s)].map(e => { const b = e.getBoundingClientRect(); return [Math.round(b.width), Math.round(b.height)]; }); return { pg: r(".pg"), x: r(".week .task .x"), tl: r(".plan-bugun .pg-gorev"), ek: r('.plan-bugun [data-a="planIlkGorev"]') }; });
-  ok(hd.pg.every(([w, h]) => h >= 44 && w >= 34), "gün düğmeleri ≥44 yüksek, ≥34 geniş (320'de 7 gün tek satır): " + JSON.stringify(hd.pg[0]));
+  const hd = await p.evaluate(() => { const r = s => [...document.querySelectorAll(s)].filter(e => e.offsetParent).map(e => { const b = e.getBoundingClientRect(); return [Math.round(b.width), Math.round(b.height)]; }); return { pg: r(".pg"), x: r(".week .task .x"), tl: r(".plan-bugun .pg-gorev"), ek: r('.plan-bugun [data-a="planIlkGorev"]') }; });
+  ok(hd.pg.every(([w, h]) => h >= 44 && w >= 44), "gün düğmeleri ≥44 yüksek VE ≥44 geniş (390): " + JSON.stringify(hd.pg[0]));
   ok(hd.x.every(([w, h]) => w >= 44 && h >= 44), "dokunmatikte sil düğmesi ≥44×44: " + JSON.stringify(hd.x[0]));
   ok(hd.tl.every(([w, h]) => h >= 44), "görev satırları ≥44 yüksek (tüm satır dokunma alanı)");
   // klavye: Tab ile gün düğmesine, Space ile seçilir; odak halkası görünür
-  await p.evaluate(() => document.querySelector(".pg").focus()); await p.keyboard.press("Space"); await p.waitForTimeout(250);
-  const kb = await p.evaluate(() => ({ on: document.querySelector(".pg.on").dataset.v, ae: document.activeElement && document.activeElement.className }));
+  await p.evaluate(() => [...document.querySelectorAll(".pg")].find(e => e.offsetParent).focus()); await p.keyboard.press("Space"); await p.waitForTimeout(250);
+  const kb = await p.evaluate(() => ({ on: [...document.querySelectorAll(".pg.on")].find(e => e.offsetParent).dataset.v, ae: document.activeElement && document.activeElement.className }));
   ok(kb.on === "0", "klavye: Space ile gün seçilir (pzt)");
   await kur(p, "dolu"); await p.evaluate(() => document.querySelector(".plan-bugun .siradaki input").focus()); await p.keyboard.press("Space"); await p.waitForTimeout(250);
   ok(await p.evaluate(() => S.plan.tasks.find(t => t.id === "b").done === true), "klavye: odaktaki sıradaki görev Space ile tamamlanır");
+  ok(hatalar.length === 0, "sayfa hatası yok"); await c.close();
+}
+// 3b) 320'de gün düğmeleri: 4+3 iki satır, hepsi ≥44×44, taşma yok
+for (const yazi of ["n", "xl"]) {
+  const { c, p } = await sayfa({ w: 320, h: 640, yazi, dokun: true }); await kur(p, "dolu");
+  const r = await p.evaluate(() => [...document.querySelectorAll(".pg")].filter(e => e.offsetParent).map(b => { const q = b.getBoundingClientRect(); return [Math.round(q.width), Math.round(q.height), Math.round(q.top), Math.round(q.right)]; }));
+  ok(r.length === 7 && r.every(([w, h, , sag]) => w >= 44 && h >= 44 && sag <= 320), `320 yazı=${yazi}: 7 gün düğmesi ≥44×44, taşmaz: ${JSON.stringify(r[0])}`);
+  await c.close();
+}
+// 3c) Silme: geri alma, kalıcılık, eşitleme işaretleri (touch/dirty)
+{
+  const { c, p, hatalar } = await sayfa({ dokun: true }); await kur(p, "dolu");
+  await p.evaluate(() => { window.__touch = []; const o = touch; touch = function (...a) { window.__touch.push(a.join(",")); return o.apply(this, a); }; });
+  const once = await p.evaluate(() => JSON.stringify(S.plan.tasks));
+  await p.click('.week .task .x >> nth=0'); await p.waitForTimeout(300);
+  const sil = await p.evaluate(() => ({ n: S.plan.tasks.length, toast: (document.querySelector(".toast") || {}).innerText || "", geri: !!document.querySelector(".toast .toast-geri"), t: window.__touch.slice(), dirty: dirty.has("plan") }));
+  ok(sil.n === 5 && /Görev silindi/.test(sil.toast) && sil.geri, "silince görev gider ve 'Geri al' görünür: " + sil.toast.replace(/\n/g, " "));
+  ok(sil.t.includes("plan") && sil.dirty, "silme eşitleme akışına yazılır (touch plan + dirty)");
+  const gb = await p.evaluate(() => { const b = document.querySelector(".toast .toast-geri").getBoundingClientRect(); return [b.width, b.height]; });
+  ok(gb[0] >= 44 && gb[1] >= 44, "Geri al düğmesi ≥44×44: " + gb.map(Math.round));
+  await p.click(".toast .toast-geri"); await p.waitForTimeout(300);
+  const geri = await p.evaluate(() => ({ s: JSON.stringify(S.plan.tasks), t: window.__touch.slice(), toast: !!document.querySelector(".toast") }));
+  ok(geri.s === once, "Geri al: aynı görev, aynı kimlik/gün/metin/sıra ile geri gelir");
+  ok(geri.t.filter(x => x === "plan").length === 2 && !geri.toast, "geri alma da eşitlenir (2 touch) ve ileti kapanır");
+  await p.click('.week .task .x >> nth=0'); await p.waitForTimeout(300); await p.click(".toast .toast-geri"); await p.click(".toast .toast-geri").catch(() => {});
+  ok(await p.evaluate(() => JSON.stringify(S.plan.tasks)) === once && await p.evaluate(() => S.plan.tasks.length) === 6, "çift Geri al dokunuşu görevi ikilemez (6 kalır)");
+  await p.click('.week .task .x >> nth=1'); await p.waitForTimeout(6600);
+  const son = await p.evaluate(() => ({ n: S.plan.tasks.length, toast: !!document.querySelector(".toast"), u: UI.undoTask }));
+  ok(son.n === 5 && !son.toast && !son.u, "6 sn sonra ileti kapanır, silme kalıcı, geri alma durumu temizlenir");
   ok(hatalar.length === 0, "sayfa hatası yok"); await c.close();
 }
 // 4) Yatay taşma, ilk ekran ve alt gezinme altında kalmama: 320/390 × normal/2× × durumlar

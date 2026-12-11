@@ -20,7 +20,7 @@ async function ac(w, h, { yazi = "n", cam = "dengeli", hareket = "no-preference"
   const c = await br.newContext({ viewport: { width: w, height: h }, serviceWorkers: "block", reducedMotion: hareket });
   await c.route(/https:\/\/(fonts\.|static\.cloudflare).*/, r => r.fulfill({ status: 200, body: "", contentType: "text/css" }));
   const p = await c.newPage(); const hatalar = []; p.on("pageerror", e => hatalar.push(String(e)));
-  await p.addInitScript(([guc, yazi, cam]) => { if (guc) Object.defineProperty(navigator, "hardwareConcurrency", { get: () => 8 }); localStorage.setItem("ake.intro", "1"); localStorage.setItem("ake.intro3d", "1"); localStorage.setItem("ake.acilis", "yok"); localStorage.setItem("ake.yazi", yazi);
+  await p.addInitScript(([guc, yazi, cam]) => { Object.defineProperty(navigator, "hardwareConcurrency", { get: () => (guc ? 8 : 2) }); localStorage.setItem("ake.intro", "1"); localStorage.setItem("ake.intro3d", "1"); localStorage.setItem("ake.acilis", "yok"); localStorage.setItem("ake.yazi", yazi);
     localStorage.setItem("ake.saydam", cam === "opak" ? "off" : "on"); localStorage.setItem("ake.saydamSv", cam === "berrak" ? "belirgin" : "dengeli"); }, [guc, yazi, cam]);
   await p.goto(`http://127.0.0.1:${PORT}/#bugun`); await p.waitForTimeout(3000);
   return { c, p, hatalar };

@@ -12,7 +12,7 @@ let kalan = 0; const ok = (c, m) => { console.log((c ? "ok   " : "KALDI ") + m);
 for (const dpr of [1, 2]) for (const yz of ["n", "xl"]) {
   const c = await br.newContext({ viewport: { width: 320, height: 640 }, deviceScaleFactor: dpr, isMobile: true, hasTouch: true, serviceWorkers: "block" });
   await c.route(/https:\/\/(fonts\.|static\.cloudflare).*/, r => r.fulfill({ status: 200, body: "", contentType: "text/css" }));
-  await c.addInitScript((yz) => { localStorage.setItem("ake.intro", "1"); localStorage.setItem("ake.intro3d", "1"); localStorage.setItem("ake.acilis", "yok"); localStorage.setItem("ake.yazi", yz);
+  await c.addInitScript((yz) => { Object.defineProperty(navigator, "hardwareConcurrency", { get: () => 2 }); localStorage.setItem("ake.intro", "1"); localStorage.setItem("ake.intro3d", "1"); localStorage.setItem("ake.acilis", "yok"); localStorage.setItem("ake.yazi", yz);
     window.__t = []; const f = () => { const W = document.documentElement.clientWidth, d = document.documentElement.scrollWidth - W; if (d > 0) window.__t.push(d); requestAnimationFrame(f); }; requestAnimationFrame(f); }, yz);
   const p = await c.newPage(); await p.goto(`http://127.0.0.1:${PORT}/#bugun`, { waitUntil: "commit" });
   for (const h of ["#ayarlar", "#plan", "#studyo", "#bugun"]) { await p.waitForTimeout(300); await p.evaluate(h => { location.hash = h; }, h); await p.waitForTimeout(1300); }

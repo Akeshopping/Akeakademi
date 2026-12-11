@@ -198,14 +198,14 @@ void main() {
       expect(await m.ayar.oku('acilis'), '1', reason: 'eski görüldü bayrağı yeni çalıştırmayı engellemez');
       await m.baslat();
       expect(m.acilisOynat, isFalse, reason: 'aynı süreçte tekrar dene animasyonu açmaz');
-      // Yeni süreç: aynı kalıcı ayarlarda yeni model açılışı yeniden oynatır.
+      // Yeni süreç: "görüldü" kaydı olduğu için tekrar gelen kullanıcı animasyonu beklemez.
+      expect(await m.ayar.oku('acilis_goruldu'), '1');
       final m2 = UygulamaModeli(m.api, m.senkron, ayar: m.ayar);
       await m2.baslat();
-      expect(m2.acilisOynat, isTrue);
-      m2.acilisBitti();
+      expect(m2.acilisOynat, isFalse);
     });
 
-    testWidgets('"Geç" hemen bitirir ve giriş ekranı kullanılabilir kalır', (t) async {
+    testWidgets('"Geç" hemen bitirir ve giriş ekranı kullanılabilir kalır (ve açılış görüldü sayılır)', (t) async {
       ekran(t, 320, yukseklik: 640);
       final s = SahteSunucu(), m = model(s, ayar: const <String, String>{});
       await m.baslat();
@@ -221,8 +221,7 @@ void main() {
       expect(find.byType(TextField), findsOneWidget);
       final m2 = UygulamaModeli(m.api, m.senkron, ayar: m.ayar);
       await m2.baslat();
-      expect(m2.acilisOynat, isTrue, reason: 'Geç yalnız bu çalıştırmayı atlar');
-      m2.acilisBitti();
+      expect(m2.acilisOynat, isFalse, reason: 'ilk açılış geçilse bile görüldü sayılır; sonraki çalıştırmada oynamaz');
     });
 
     testWidgets('hareketi azalt açıkken animasyon hiç oynamaz', (t) async {

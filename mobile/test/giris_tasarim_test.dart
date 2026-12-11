@@ -57,7 +57,7 @@ void main() {
     testWidgets('ilk açılışta "Geç" görünür; dokununca biter ve giriş ekranı kalır', (t) async {
       final m = await _ac(t, ayar: BellekAyar());
       expect(find.byType(AcilisKatmani), findsOneWidget);
-      expect(find.bySemanticsLabel('Animasyonu geç'), findsWidgets);
+      expect(find.text('Geç'), findsOneWidget);
       await t.tap(find.text('Geç'));
       await t.pump(const Duration(milliseconds: 400));
       await t.pump(const Duration(milliseconds: 400));

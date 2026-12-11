@@ -69,7 +69,7 @@ double _lum(int r, int g, int b) {
 double _kontrast(double a, double b) => (math.max(a, b) + 0.05) / (math.min(a, b) + 0.05);
 
 /// Yazı kutusu içindeki ARKA PLAN piksellerini yazı pikselinden ayırıp yazı rengiyle kontrastını ölçer.
-/// Yazı pikseli: yazı rengine, arka plan medyanından daha yakın olanlar. Kenar yumuşatma bandı (yazıya %70'ten yakın) dışarıda bırakılır.
+/// Yazı pikseli: yazı rengine, arka plan medyanından daha yakın olanlar. Kenar yumuşatma bandı (yazı rengine %90'dan yakın pikseller) dışarıda bırakılır.
 Map<String, Object?>? _olc(Uint8List rgba, int w, int h, Rect r, Color yazi) {
   final x0 = r.left.floor().clamp(0, w - 1).toInt(), x1 = r.right.ceil().clamp(1, w).toInt(), y0 = r.top.floor().clamp(0, h - 1).toInt(), y1 = r.bottom.ceil().clamp(1, h).toInt();
   final px = <List<int>>[];
@@ -91,7 +91,7 @@ Map<String, Object?>? _olc(Uint8List rgba, int w, int h, Rect r, Color yazi) {
   final yl = _lum(yr, yg, yb);
   final kont = <double>[];
   for (final p in px) {
-    if (dist(p) > 0.7 * aralik) kont.add(_kontrast(yl, _lum(p[0], p[1], p[2])));
+    if (dist(p) > 0.9 * aralik) kont.add(_kontrast(yl, _lum(p[0], p[1], p[2])));
   }
   if (kont.length < 10) return null;
   kont.sort();
@@ -148,6 +148,14 @@ void main() {
           await t.pumpAndSettle();
           await t.tap(sec);
           await t.pumpAndSettle();
+          if (cam == 'berrak') {
+            // Çubuğun arkasında gerçek içerik görünsün: kaydırmayı biraz geri al (kısa soruda kaydırılacak yer yoktur, düz kalır).
+            final tek = find.byKey(const ValueKey('soru-tek-panel'));
+            if (tek.evaluate().isNotEmpty) {
+              await t.drag(tek, const Offset(0, 180), warnIfMissed: false);
+              await t.pumpAndSettle();
+            }
+          }
           final rgba = await _yaz(t, k, '$etiket-1-secili');
           if (cam == 'berrak' && o == 1.0 && ad != 'kat-yatay-mentese') {
             final ip = find.byKey(const ValueKey('soru-ipucu'));

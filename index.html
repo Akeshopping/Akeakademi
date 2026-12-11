@@ -962,7 +962,8 @@ html.fx-on .vitrin::before{animation:vAur 11s ease-in-out infinite alternate}
 @keyframes aurGlow{0%{opacity:.55;transform:translateX(0)}100%{opacity:1;transform:translateX(-9vw)}}
 @media (prefers-reduced-motion:reduce){}
 /* derinlikli, katmanlı belirme */
-html.fx-on #main .view{perspective:1100px;perspective-origin:50% 0}
+html.fx-on #main .view{perspective:1100px;perspective-origin:50% 0;overflow-x:clip}
+/* 320 px'te aralıklı 2-3 px yatay taşmanın kaynağı: belirme animasyonunun 3B dönüşü (rotateX + translateZ) çok uzun kartın alt kenarını perspektifle büyütür; kare kare örnekleme ile bulundu. Dönüşüm görsel kalır, kaydırma genişliği artmaz. */
 html.fx-on .rvl{opacity:0;transform:translate3d(0,34px,-70px) rotateX(5deg) scale(.97);transform-origin:50% 0}
 html.fx-on .rvl.rvi{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*80ms)}
 .arc-run{stroke-width:3.4}

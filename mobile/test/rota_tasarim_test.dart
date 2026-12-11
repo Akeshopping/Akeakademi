@@ -441,7 +441,7 @@ void main() {
     });
 
     testWidgets('YATAY menteşe çok dar bir üst yarı bırakırsa tek sütun (içerik yine okunur)', (t) async {
-      await _soruAc(t, w: 800, h: 700, sec: false, ozellik: [DisplayFeature(bounds: const Rect.fromLTWH(0, 300, 800, 20), type: DisplayFeatureType.fold, state: DisplayFeatureState.postureFlat)]);
+      await _soruAc(t, w: 800, h: 700, sec: false, ozellik: [DisplayFeature(bounds: const Rect.fromLTWH(0, 200, 800, 20), type: DisplayFeatureType.fold, state: DisplayFeatureState.postureFlat)]);
       expect(find.byKey(const ValueKey('soru-yatay')), findsNothing);
       expect(t.takeException(), isNull);
     });

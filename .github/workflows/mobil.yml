@@ -470,7 +470,11 @@ jobs:
           yes | sdkmanager --licenses >/dev/null 2>&1 || true
           sdkmanager --install "system-images;android-34;google_apis;x86_64" "emulator" "platform-tools" >/dev/null
           echo no | avdmanager create avd -n tani -k "system-images;android-34;google_apis;x86_64" -d pixel_6 --force
-          printf 'hw.ramSize=4096\n' >> ~/.android/avd/tani.avd/config.ini
+          avdmanager list avd
+          CFG=$(find "$HOME" /root -name config.ini -path '*tani.avd*' 2>/dev/null | head -1)
+          echo "AVD config: ${CFG:-BULUNAMADI}"
+          test -n "$CFG"
+          printf 'hw.ramSize=4096\n' >> "$CFG"
           mkdir -p kanit
           nohup bash -c 'emulator -avd tani -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4 -no-snapshot -verbose > kanit/emulator-cikti.txt 2>&1; echo "EMULATOR_CIKIS_KODU=$?" > kanit/emulator-cikis.txt' >/dev/null 2>&1 &
           sleep 5; pgrep -f qemu-system || echo "uyarı: qemu henüz yok"

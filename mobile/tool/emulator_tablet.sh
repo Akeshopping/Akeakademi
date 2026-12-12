@@ -40,6 +40,9 @@ for OLCEK in ${2:?yazi olcegi}; do
       # İş günlüğüne özet (artifact indirilemese de nedeni gösterir): bellek örneğinin son hâli + logcat'te ölüm/bellek izleri.
       echo "--- BELLEK (son örnekler) ---"; tail -n 24 kanit/bellek-$G-x$OLCEK.txt 2>/dev/null
       echo "--- ANA BİLGİSAYAR: emülatör süreci şimdi ---"; ps -eo pid,pcpu,rss,etime,stat,comm 2>/dev/null | grep -iE "qemu|emulator" | grep -v grep || echo "emülatör süreci YOK (çöktü/öldü)"; free -m | head -3; sudo -n dmesg 2>/dev/null | tail -n 12; ls -la /tmp/android-runner 2>/dev/null | head -8
+      # Emülatör çökme veritabanı (Crashpad): dosyalar + okunur izler (artifact indirilemediği için iş günlüğüne).
+      find /tmp/android-runner -type f 2>/dev/null | head -n 12
+      for d in $(find /tmp/android-runner -type f \( -name '*.dmp' -o -name '*.txt' -o -name '*.log' \) 2>/dev/null | head -n 4); do echo "-- $d"; strings -n 8 "$d" 2>/dev/null | grep -aiE "signal|abort|assert|fatal|swiftshader|vulkan|gles|angle|qemu|crash|SIG" | head -n 12; done
       echo "--- LOGCAT (lmkd/öldürme/çökme/ANR/emülatör) ---"; grep -aiE "lmkd|lowmemory|low memory|killing|Fatal signal|FATAL EXCEPTION|ANR in|am_kill|process died|has died|SurfaceFlinger.*(error|fail)|qemu|goldfish.*(error|fail)" kanit/logcat-$G-x$OLCEK.txt 2>/dev/null | tail -n 25
       DRIVE_HATASI=1
     fi

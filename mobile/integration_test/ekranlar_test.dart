@@ -198,9 +198,7 @@ void main() {
     await dokun('Giriş kodu gönder');
     await t.pumpAndSettle(); // geçiş bitmeden dokunma: eski adımın düğmesi örtüyordu (1180×760 tabletle yakalandı)
     await t.enterText(find.byType(TextField), '12345678');
-    await t.pumpAndSettle();
     await dokun('Giriş yap');
-    await t.pumpAndSettle();
 
     Future<void> yuru(String tema) async {
       await sekme(0);

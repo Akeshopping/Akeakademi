@@ -48,6 +48,14 @@ Future<void> _ust(WidgetTester t) async {
   }
 }
 
+Future<void> _gor(WidgetTester t, Finder f) async {
+  if (f.evaluate().isEmpty) {
+    await t.dragUntilVisible(f, find.byType(Scrollable).first, const Offset(0, -150), maxIteration: 120);
+  }
+  await t.ensureVisible(f);
+  await t.pumpAndSettle();
+}
+
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -81,8 +89,7 @@ void main() {
           await t.pumpWidget(RepaintBoundary(key: k, child: MaterialApp(debugShowCheckedModeBanner: false, theme: akeTema(koyu: koyu), home: DenemeEkrani(model: m, plan: DenemePlani(adet: 3, ders: 'mat', sureDk: 4)))));
           await t.pumpAndSettle();
           if (durum != 'soru') {
-            await t.ensureVisible(find.byKey(const ValueKey('deneme-sik-1')));
-            await t.pumpAndSettle();
+            await _gor(t, find.byKey(const ValueKey('deneme-sik-1')));
             await t.tap(find.byKey(const ValueKey('deneme-sik-1'))); // soru 1: bir cevap
             await t.pumpAndSettle();
           }

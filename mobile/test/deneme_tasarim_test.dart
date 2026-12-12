@@ -41,6 +41,14 @@ Future<void> _ust(WidgetTester t) async {
   }
 }
 
+Future<void> _gor(WidgetTester t, Finder f) async {
+  if (f.evaluate().isEmpty) {
+    await t.dragUntilVisible(f, find.byType(Scrollable).first, const Offset(0, -150), maxIteration: 120);
+  }
+  await t.ensureVisible(f);
+  await t.pumpAndSettle();
+}
+
 void main() {
   for (final (w, h) in [(320.0, 640.0), (390.0, 844.0)]) {
     for (final olcek in [1.0, 2.0]) {
@@ -65,8 +73,7 @@ void main() {
           await t.pumpAndSettle();
           _temiz(t, 'adım 1');
           expect(find.text('Soru 2 / 2'), findsOneWidget);
-          await t.ensureVisible(find.byKey(const ValueKey('deneme-sik-2')));
-          await t.pumpAndSettle();
+          await _gor(t, find.byKey(const ValueKey('deneme-sik-2')));
           _temiz(t, 'adım 2');
           await t.tap(find.byKey(const ValueKey('deneme-sik-2')));
           await t.pumpAndSettle();

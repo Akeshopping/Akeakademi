@@ -434,7 +434,7 @@ jobs:
           git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/kanit/pr43-tablet${{ matrix.genislik }}-x${{ matrix.olcek }}-${KANIT_SHA::7}-${GITHUB_RUN_ID}-d${GITHUB_RUN_ATTEMPT}"
 
   emulator-tablet-tani:
-    name: Tablet emülatör TANI (820×1.0; elle başlatılan emülatör: çıkış kodu + çıktı yakalanır)
+    name: "Tablet emülatör TANI (820×1.0; elle başlatılan emülatör — çıkış kodu ve çıktı yakalanır)"
     needs: android
     runs-on: ubuntu-latest
     strategy:
@@ -463,7 +463,7 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      - name: Emülatörü kur ve ELLE başlat (çıkış kodu emulator-cikis.txt, çıktısı emulator-cikti.txt)
+      - name: "Emülatörü kur ve ELLE başlat (çıkış kodu emulator-cikis.txt, çıktısı emulator-cikti.txt)"
         run: |
           export ANDROID_HOME=${ANDROID_HOME:-/usr/local/lib/android/sdk}
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"

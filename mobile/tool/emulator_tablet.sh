@@ -18,8 +18,10 @@ for OLCEK in ${2:?yazi olcegi}; do
     rm -rf ekran-kanit
     flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/ekranlar_test.dart -d emulator-5554 \
       --dart-define=GENISLIK=$G 2>&1 | tee kanit/drive-$G-x$OLCEK.log
-    [ "${PIPESTATUS[0]}" = "0" ] || echo "TABLET_DRIVE_HATA_${G}_x$OLCEK" | tee -a kanit/cihaz.txt
+    if [ "${PIPESTATUS[0]}" != "0" ]; then echo "TABLET_DRIVE_HATA_${G}_x$OLCEK" | tee -a kanit/cihaz.txt; DRIVE_HATASI=1; fi
     for f in ekran-kanit/*.png; do [ -e "$f" ] && cp "$f" "kanit/ekranlar/x$OLCEK-$(basename "$f")"; done
   done
 done
 adb shell settings put system font_scale 1.0; adb shell wm size reset; adb shell wm density reset
+# Yürüyüş düşerse iş KIRMIZI olur (önceden yalnız cihaz.txt'ye yazılıyor, iş yeşil görünüyordu).
+[ "${DRIVE_HATASI:-0}" = "0" ] || { echo 'TABLET EKRAN YÜRÜYÜŞÜ BAŞARISIZ' >&2; exit 1; }

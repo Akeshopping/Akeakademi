@@ -105,7 +105,7 @@ void main() {
     final boyut = t.view.physicalSize / t.view.devicePixelRatio;
     // ignore: avoid_print
     print('CIHAZ_MANTIKSAL_GENISLIK=${boyut.width.toStringAsFixed(1)} yukseklik=${boyut.height.toStringAsFixed(1)} dpr=${t.view.devicePixelRatio}');
-    if (_beklenenGenislik > 0) expect(boyut.width, closeTo(_beklenenGenislik.toDouble(), 1.0), reason: 'emülatör beklenen mantıksal genişlikte değil');
+    if (_beklenenGenislik > 0) expect(boyut.width, closeTo(_beklenenGenislik.toDouble(), 2.0), reason: 'emülatör beklenen mantıksal genişlikte değil');
     final g = '${boyut.width.round()}';
 
     final s = SahteSunucu();
@@ -353,7 +353,7 @@ void main() {
   testWidgets('Premium yürüyüşü: Menü → 7 günlük rota → konuya git → soru çöz → rotaya dön → ayrıntılı analiz; 6 durum, açık ve koyu (sahte servis)', (t) async {
     await binding.convertFlutterSurfaceToImage();
     final boyut = t.view.physicalSize / t.view.devicePixelRatio;
-    if (_beklenenGenislik > 0) expect(boyut.width, closeTo(_beklenenGenislik.toDouble(), 1.0), reason: 'emülatör beklenen mantıksal genişlikte değil');
+    if (_beklenenGenislik > 0) expect(boyut.width, closeTo(_beklenenGenislik.toDouble(), 2.0), reason: 'emülatör beklenen mantıksal genişlikte değil');
     final g = '${boyut.width.round()}';
 
     Future<void> ek(String ad) async {

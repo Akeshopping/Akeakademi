@@ -60,6 +60,21 @@ Soru başına durum: `fabrika/ais/yeni400-durum.json` (kimlik, sınav, ders, bay
 - Geri alma: eklenen kimlikler `kaynak='ake-ais-04'` ile etiketli; geri alma = `DELETE FROM soru WHERE kaynak='ake-ais-04'` (yalnız o etiket) + statik dosyanın önceki sürüme dönmesi; V2 kapalı kaldığı sürece öğrenci görünürlüğü yok.
 - Production'a yazma, V2 açma, mağaza: **bu iş kapsamında yapılmadı**, açık onay beklenir.
 
+## 8. Özel eğitmen karar dosyası (2026-12-12)
+Yalnız 261–400 arası **140** aday için ÖZEL bir xlsx hazırlandı (depo dışı; tam soru, 5 şık, kaynak anahtarı, çözüm, ders/konu, gerekçe içerir; **bu depoya konmaz**). 001–260 önceki AIS partisinin birebir kopyasıdır, yeniden eklenmedi. Eğitmen karar sütunu: `kabul / düzelt / ret` (liste doğrulamalı).
+
+| Sayı | Değer |
+|---|---|
+| Aday | 140 (YDT 28, mat/fen 112) |
+| Gösterim bayrağı | 18 |
+| Benzerlik şüphesi | 6 |
+| Anahtar uyuşmazlığı | 1 (YDT-ING-295) |
+| Birden çok bayrağı olan | 1 (AYT-MAT-361: gösterim + benzerlik) |
+| Hiç bayrağı olmayan | 116 |
+| Eğitmen kararı: kabul / düzelt / ret / bekleyen | 0 / 0 / 0 / **140** |
+
+Bayraklar örtüşebilir; toplamları aday sayısı değildir. "139 anahtarla uyuştu" bir eğitmen onayı veya yayıma uygunluk değildir. Karar işleme: `python3 fabrika/ais/yeni400-karar-oku.py <doldurulmuş.xlsx>` yalnız kimlik + sayı üretir; hiçbir yere soru yazmaz (ne depo, ne D1, ne web/mobil).
+
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 https://claude.ai/code/session_01SDc7dc6b3oPevZA4Myd5sC

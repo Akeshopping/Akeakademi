@@ -27,9 +27,16 @@ for OLCEK in ${2:?yazi olcegi}; do
     DRIVE_KODU=${PIPESTATUS[0]}
     kill $BELLEK_PID $LOGCAT_PID 2>/dev/null || true
     NPNG=$(ls ekran-kanit/*.png 2>/dev/null | wc -l)
+    LOG=kanit/drive-$G-x$OLCEK.log
     if [ "$DRIVE_KODU" != "0" ]; then
-      echo "TABLET_DRIVE_HATA_${G}_x$OLCEK kod=$DRIVE_KODU alinan_ekran=$NPNG cihaz_durumu=$(adb get-state 2>&1 | tr -d '\r')" | tee -a kanit/cihaz.txt
-      if [ "$NPNG" = "0" ]; then echo "TANI: ilk ekran görüntüsünden ÖNCE düştü (açılış/erken yürüyüş)" | tee -a kanit/cihaz.txt; else echo "TANI: $NPNG ekran alındıktan SONRA düştü (yürüyüş sırasında)" | tee -a kanit/cihaz.txt; fi
+      echo "TABLET_DRIVE_HATA_${G}_x$OLCEK kod=$DRIVE_KODU cihaz_durumu=$(adb get-state 2>&1 | tr -d '\r')" | tee -a kanit/cihaz.txt
+      # Evre ayrımı LOG'dan (png sayısı güvenilmez: ekran görüntüleri sürücü bitince kopyalanır).
+      if grep -q "BUILD FAILED\|Gradle threw an error" "$LOG"; then FAZ="DERLEME (Gradle/ağ) — emülatör kusuru DEĞİL"
+      elif ! grep -q "CIHAZ_MANTIKSAL_GENISLIK" "$LOG"; then FAZ="UYGULAMA AÇILIRKEN (ilk yürüyüş çıktısından önce)"
+      elif grep -q "TASMA_TANI" "$LOG"; then FAZ="YÜRÜYÜŞ SIRASINDA — uygulama taşma/çizim hatası (cihaz yaşıyor mu: $(adb get-state 2>&1 | tr -d '\r'))"
+      elif grep -q "device offline\|Service has disappeared" "$LOG"; then FAZ="YÜRÜYÜŞ SIRASINDA — emülatör/uygulama bağlantısı koptu (cihaz offline)"
+      else FAZ="YÜRÜYÜŞ SIRASINDA — başka hata (log'a bak)"; fi
+      echo "TANI: $FAZ" | tee -a kanit/cihaz.txt
       DRIVE_HATASI=1
     fi
     for f in ekran-kanit/*.png; do [ -e "$f" ] && cp "$f" "kanit/ekranlar/x$OLCEK-$(basename "$f")"; done

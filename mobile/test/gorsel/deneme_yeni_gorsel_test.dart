@@ -79,6 +79,8 @@ void main() {
             await t.pumpAndSettle();
           }
           if (durum == 'bitir-onay' || durum == 'sonuc') {
+            await t.ensureVisible(find.byKey(const ValueKey('deneme-bitir')));
+            await t.pumpAndSettle();
             await t.tap(find.byKey(const ValueKey('deneme-bitir')));
             await t.pumpAndSettle();
           }

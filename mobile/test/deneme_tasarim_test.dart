@@ -50,6 +50,8 @@ void main() {
           expect(find.text('2 boş'), findsOneWidget);
           expect(find.byIcon(Icons.hourglass_bottom_rounded), findsOneWidget, reason: '4 dk plan → son 5 dk durumu');
           // Boşa dönüş: sıradaki boş soru
+          await t.ensureVisible(find.byKey(const ValueKey('deneme-siradaki-bos')));
+          await t.pumpAndSettle();
           await t.tap(find.byKey(const ValueKey('deneme-siradaki-bos')));
           await t.pumpAndSettle();
           _temiz(t, 'adım 1');
@@ -63,6 +65,8 @@ void main() {
           expect(find.text('1 cevaplandı'), findsOneWidget);
           expect(find.text('1 boş'), findsOneWidget);
           // Bitirme onayı: her zaman sorulur; boş soru numarasıyla görünür
+          await t.ensureVisible(find.byKey(const ValueKey('deneme-bitir')));
+          await t.pumpAndSettle();
           await t.tap(find.byKey(const ValueKey('deneme-bitir')));
           await t.pumpAndSettle();
           _temiz(t, 'adım 4');
@@ -85,6 +89,8 @@ void main() {
           _temiz(t, 'adım 6');
           expect(s.istekler.where((r) => r.url.path.contains('bitir')), isEmpty, reason: 'onaysız bitirme yok');
           // "Boş sorulara dön": bitirmeden soru 1'e gider
+          await t.ensureVisible(find.byKey(const ValueKey('deneme-bitir')));
+          await t.pumpAndSettle();
           await t.tap(find.byKey(const ValueKey('deneme-bitir')));
           await t.pumpAndSettle();
           _temiz(t, 'adım 7');
@@ -95,6 +101,8 @@ void main() {
           expect(find.text('Soru 1 / 2'), findsOneWidget);
           expect(s.istekler.where((r) => r.url.path.contains('bitir')), isEmpty);
           // Gerçekten bitir: soru 1 boş kalır
+          await t.ensureVisible(find.byKey(const ValueKey('deneme-bitir')));
+          await t.pumpAndSettle();
           await t.tap(find.byKey(const ValueKey('deneme-bitir')));
           await t.pumpAndSettle();
           _temiz(t, 'adım 9');

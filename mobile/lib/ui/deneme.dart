@@ -726,13 +726,9 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
     final secili = _cevaplar[soru.id];
     final bos = o.sorular.length - _cevaplar.length;
     final siradaki = _siradakiBos();
-    return Column(children: [
-      // Sabit durum şeridi: hangi soru, kaç cevap, kaç boş, boşa dönüş, bitirme; kaydırmayla kaybolmaz.
-      // Büyük yazıda şerit ekranın üçte birini aşmaz; aşarsa kendi içinde kayar (soru alanı daima görünür kalır).
-      ConstrainedBox(
-        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.3),
-        child: SingleChildScrollView(
-          child: Container(
+    // Büyük yazıda (≥1,5×) şerit sabit kalırsa soru alanını yer: orada listenin başına alınır (kaydırmayla ulaşılır); aksi halde sabit.
+    final sikisik = MediaQuery.textScalerOf(context).scale(10) >= 15;
+    final Widget serit = Container(
         key: const ValueKey('deneme-serit'),
         decoration: BoxDecoration(color: t.kart, border: Border(bottom: BorderSide(color: t.cizgi))),
         padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
@@ -766,13 +762,14 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
             ),
           ]),
         ]),
-          ),
-        ),
-      ),
+      );
+    return Column(children: [
+      if (!sikisik) serit,
       Expanded(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
           children: [
+            if (sikisik) ...[serit, const SizedBox(height: 12)],
             if (soru.paragraf != null) ...[
               SolSeritKutu(serit: t.mercanDeko, seritGenisligi: 3, renk: t.girinti, kenar: Colors.transparent, yaricap: 14, child: Text(soru.paragraf!, style: const TextStyle(fontFamily: AkeYazi.serif, fontFamilyFallback: AkeYazi.yedek, fontSize: 16.5, height: 1.55))),
               const SizedBox(height: 12),
@@ -1032,7 +1029,7 @@ class _SatirKarti extends StatelessWidget {
           Row(children: [
             Icon(bos ? Icons.remove_circle_outline : (dogru ? Icons.check_circle_rounded : Icons.cancel_rounded), color: renk, size: 20),
             const SizedBox(width: 8),
-            Text('Soru $no · ${Katalog.dersAdi(soru.ders)}', style: TextStyle(fontWeight: FontWeight.w700, color: t.murekkep2, fontSize: 13)),
+            Expanded(child: Text('Soru $no · ${Katalog.dersAdi(soru.ders)}', style: TextStyle(fontWeight: FontWeight.w700, color: t.murekkep2, fontSize: 13))),
           ]),
           const SizedBox(height: 8),
           MatMetin(soru.metin, maxLines: 4, overflow: TextOverflow.ellipsis, stil: const TextStyle(height: 1.4)),

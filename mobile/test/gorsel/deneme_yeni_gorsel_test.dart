@@ -40,6 +40,14 @@ Future<void> _yaz(WidgetTester t, GlobalKey k, String ad) async {
   });
 }
 
+Future<void> _ust(WidgetTester t) async {
+  final k = find.byType(Scrollable);
+  if (k.evaluate().isNotEmpty) {
+    await t.drag(k.first, const Offset(0, 5000), warnIfMissed: false);
+    await t.pumpAndSettle();
+  }
+}
+
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -79,6 +87,7 @@ void main() {
             await t.pumpAndSettle();
           }
           if (durum == 'bitir-onay' || durum == 'sonuc') {
+            await _ust(t);
             await t.ensureVisible(find.byKey(const ValueKey('deneme-bitir')));
             await t.pumpAndSettle();
             await t.tap(find.byKey(const ValueKey('deneme-bitir')));

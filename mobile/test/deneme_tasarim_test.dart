@@ -33,6 +33,14 @@ Future<void> _goster(WidgetTester t, Widget ekran, {bool koyu = false}) async {
 
 void _temiz(WidgetTester t, String adim) => expect(t.takeException(), isNull, reason: 'taşma/çizim hatası: $adim');
 
+Future<void> _ust(WidgetTester t) async {
+  final k = find.byType(Scrollable);
+  if (k.evaluate().isNotEmpty) {
+    await t.drag(k.first, const Offset(0, 5000), warnIfMissed: false);
+    await t.pumpAndSettle();
+  }
+}
+
 void main() {
   for (final (w, h) in [(320.0, 640.0), (390.0, 844.0)]) {
     for (final olcek in [1.0, 2.0]) {
@@ -50,6 +58,7 @@ void main() {
           expect(find.text('2 boş'), findsOneWidget);
           expect(find.byIcon(Icons.hourglass_bottom_rounded), findsOneWidget, reason: '4 dk plan → son 5 dk durumu');
           // Boşa dönüş: sıradaki boş soru
+          await _ust(t);
           await t.ensureVisible(find.byKey(const ValueKey('deneme-siradaki-bos')));
           await t.pumpAndSettle();
           await t.tap(find.byKey(const ValueKey('deneme-siradaki-bos')));
@@ -62,9 +71,11 @@ void main() {
           await t.tap(find.byKey(const ValueKey('deneme-sik-2')));
           await t.pumpAndSettle();
           _temiz(t, 'adım 3');
+          await _ust(t);
           expect(find.text('1 cevaplandı'), findsOneWidget);
           expect(find.text('1 boş'), findsOneWidget);
           // Bitirme onayı: her zaman sorulur; boş soru numarasıyla görünür
+          await _ust(t);
           await t.ensureVisible(find.byKey(const ValueKey('deneme-bitir')));
           await t.pumpAndSettle();
           await t.tap(find.byKey(const ValueKey('deneme-bitir')));
@@ -89,6 +100,7 @@ void main() {
           _temiz(t, 'adım 6');
           expect(s.istekler.where((r) => r.url.path.contains('bitir')), isEmpty, reason: 'onaysız bitirme yok');
           // "Boş sorulara dön": bitirmeden soru 1'e gider
+          await _ust(t);
           await t.ensureVisible(find.byKey(const ValueKey('deneme-bitir')));
           await t.pumpAndSettle();
           await t.tap(find.byKey(const ValueKey('deneme-bitir')));
@@ -101,6 +113,7 @@ void main() {
           expect(find.text('Soru 1 / 2'), findsOneWidget);
           expect(s.istekler.where((r) => r.url.path.contains('bitir')), isEmpty);
           // Gerçekten bitir: soru 1 boş kalır
+          await _ust(t);
           await t.ensureVisible(find.byKey(const ValueKey('deneme-bitir')));
           await t.pumpAndSettle();
           await t.tap(find.byKey(const ValueKey('deneme-bitir')));

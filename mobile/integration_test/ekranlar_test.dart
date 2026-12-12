@@ -196,7 +196,6 @@ void main() {
     await ek('02-giris-eposta-acik');
     await t.enterText(find.byType(TextField), 'ogrenci@ornek.com');
     await dokun('Giriş kodu gönder');
-    await t.pumpAndSettle(); // geçiş bitmeden dokunma: eski adımın düğmesi örtüyordu (1180×760 tabletle yakalandı)
     await t.enterText(find.byType(TextField), '12345678');
     await dokun('Giriş yap');
 

@@ -479,6 +479,7 @@ jobs:
           nohup bash -c 'emulator -avd tani -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4 -no-snapshot -verbose > kanit/emulator-cikti.txt 2>&1; echo "EMULATOR_CIKIS_KODU=$?" > kanit/emulator-cikis.txt' >/dev/null 2>&1 &
           sleep 5; pgrep -f qemu-system || echo "uyarı: qemu henüz yok"
       - name: Tanı koşusu (${{ matrix.kip }})
+        timeout-minutes: 30
         run: |
           export ANDROID_HOME=${ANDROID_HOME:-/usr/local/lib/android/sdk}
           ./tool/emulator_tani.sh ${{ matrix.kip }}

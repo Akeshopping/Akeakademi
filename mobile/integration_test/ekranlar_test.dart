@@ -160,8 +160,8 @@ void main() {
     }
 
     /// Gerçek cihazda ağ/çizim zamanı gerçek geçer: bulucu çıkana dek (en çok ~8 sn) kısa adımlarla bekler.
-    Future<void> bekleBul(Finder f) async {
-      for (var i = 0; i < 40 && f.evaluate().isEmpty; i++) {
+    Future<void> bekleBul(Finder f, {int en = 40}) async {
+      for (var i = 0; i < en && f.evaluate().isEmpty; i++) {
         await Future<void>.delayed(const Duration(milliseconds: 100));
         await t.pump(const Duration(milliseconds: 100));
       }
@@ -170,6 +170,10 @@ void main() {
     /// Uzun soru metninde şıklar liste (tembel) dışında kalır; havuzdaki soru her koşuda değişebilir → şık görünene dek kaydır.
     Future<void> sikGor() async {
       final f = find.byKey(const ValueKey('deneme-sik-1'));
+      // Soğuk emülatörde soru yükü 4 sn'den uzun sürebilir (Davey: 6-13 sn kare). En çok ~20 sn gerçek süre bekle; çıkmazsa AÇIK nedenle kır (hata yutulmaz).
+      await bekleBul(f, en: 200);
+      expect(f.evaluate().isNotEmpty || find.byType(Scrollable).evaluate().isNotEmpty, isTrue,
+          reason: 'Deneme sorusu 20 sn içinde çizilmedi (şık ve kaydırıcı yok)');
       if (f.evaluate().isEmpty) {
         await t.scrollUntilVisible(f, 200, scrollable: sayfaKaydirici().first);
       }

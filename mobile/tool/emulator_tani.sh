@@ -7,7 +7,14 @@ MOD=${1:?kip}
 export PATH="$ANDROID_HOME/platform-tools:$PATH"
 mkdir -p kanit ekran-kanit
 T() { date +%H:%M:%S; }
-adb wait-for-device
+if ! timeout 300 adb wait-for-device; then
+  echo "TANI: emülatör 300 sn içinde adb'ye bağlanmadı (AÇILMADI — başlatma/boot sorunu, uygulama değil)"
+  echo "--- emulator-cikis.txt ---"; cat kanit/emulator-cikis.txt 2>/dev/null || echo "(emülatör süreci hâlâ çalışıyor veya çıkış kodu yazılmadı)"
+  echo "--- emulator-cikti.txt (son 60 satır) ---"; tail -60 kanit/emulator-cikti.txt 2>/dev/null
+  echo "--- süreçler ---"; pgrep -af 'qemu|emulator' | cut -c1-200
+  echo "--- adb devices ---"; adb devices -l
+  exit 1
+fi
 for i in $(seq 1 180); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done
 echo "$(T) AÇILDI sys.boot_completed=$(adb shell getprop sys.boot_completed | tr -d '\r') qemu_pid=$(pgrep -f qemu-system | head -1)"
 adb shell input keyevent 82 || true

@@ -177,14 +177,18 @@ void main() {
       await bekleBul(f, en: 200);
       // scrollUntilVisible, soru yüklenirken kaydırıcı geçici kaybolursa "Bad state: No element" ile ölüyordu (320/390 emülatör, gerçek zamanlı yükleme).
       // Aynı kaydırmayı sınırlı döngüyle yapar; kaydırıcı yoksa kısa gerçek bekleme; sonunda şık yoksa AÇIK nedenle + ekran metniyle kırar.
-      for (var i = 0; i < 80 && f.evaluate().isEmpty; i++) {
-        if (find.byType(Scrollable).evaluate().isEmpty) {
-          await Future<void>.delayed(const Duration(milliseconds: 250));
+      // Liste önceki sorudan kalan kaydırma konumunda açılabilir (320/390: C-D-E görünür, A-B üstte kalıyordu) → önce aşağı, bulunamazsa yukarı da kaydır.
+      for (final yon in const [-200.0, 200.0, -200.0]) {
+        for (var i = 0; i < 60 && f.evaluate().isEmpty; i++) {
+          if (find.byType(Scrollable).evaluate().isEmpty) {
+            await Future<void>.delayed(const Duration(milliseconds: 250));
+            await t.pump(const Duration(milliseconds: 100));
+            continue;
+          }
+          await t.drag(sayfaKaydirici().first, Offset(0, yon), warnIfMissed: false);
           await t.pump(const Duration(milliseconds: 100));
-          continue;
         }
-        await t.drag(sayfaKaydirici().first, const Offset(0, -200), warnIfMissed: false);
-        await t.pump(const Duration(milliseconds: 100));
+        if (f.evaluate().isNotEmpty) break;
       }
       if (f.evaluate().isEmpty) {
         final metinler = t.widgetList<Text>(find.byType(Text)).map((x) => (x.data ?? x.textSpan?.toPlainText() ?? '').replaceAll('\n', ' ')).where((x) => x.trim().isNotEmpty).take(40).join(' | ');

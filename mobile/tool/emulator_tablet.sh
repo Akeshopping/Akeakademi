@@ -16,9 +16,22 @@ for OLCEK in ${2:?yazi olcegi}; do
     adb shell wm density 213; sleep 3
     echo "EKRAN $G dp yazi x$OLCEK: $(adb shell wm size | tr -d '\r' | tail -1)" | tee -a kanit/cihaz.txt
     rm -rf ekran-kanit
+    # TANI (hatayı gizlemez): emülatör uygulama AÇILIRKEN mi, yürüyüş SIRASINDA mı gidiyor? logcat + bellek örneği + düşme anındaki ekran sayısı.
+    adb logcat -c || true
+    adb logcat -v time > kanit/logcat-$G-x$OLCEK.txt 2>&1 &
+    LOGCAT_PID=$!
+    ( while :; do echo "== $(date +%T) cihaz=$(adb get-state 2>&1 | tr -d '\r') png=$(ls ekran-kanit/*.png 2>/dev/null | wc -l)"; adb shell 'grep -E "MemTotal|MemAvailable|SwapFree" /proc/meminfo' 2>&1 | tr -d '\r'; adb shell dumpsys meminfo -s 2>&1 | tr -d '\r' | grep -E "Total RAM|Free RAM|Lost RAM|Used RAM" ; sleep 10; done ) > kanit/bellek-$G-x$OLCEK.txt 2>&1 &
+    BELLEK_PID=$!
     flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/ekranlar_test.dart -d emulator-5554 \
       --dart-define=GENISLIK=$G 2>&1 | tee kanit/drive-$G-x$OLCEK.log
-    if [ "${PIPESTATUS[0]}" != "0" ]; then echo "TABLET_DRIVE_HATA_${G}_x$OLCEK" | tee -a kanit/cihaz.txt; DRIVE_HATASI=1; fi
+    DRIVE_KODU=${PIPESTATUS[0]}
+    kill $BELLEK_PID $LOGCAT_PID 2>/dev/null || true
+    NPNG=$(ls ekran-kanit/*.png 2>/dev/null | wc -l)
+    if [ "$DRIVE_KODU" != "0" ]; then
+      echo "TABLET_DRIVE_HATA_${G}_x$OLCEK kod=$DRIVE_KODU alinan_ekran=$NPNG cihaz_durumu=$(adb get-state 2>&1 | tr -d '\r')" | tee -a kanit/cihaz.txt
+      if [ "$NPNG" = "0" ]; then echo "TANI: ilk ekran görüntüsünden ÖNCE düştü (açılış/erken yürüyüş)" | tee -a kanit/cihaz.txt; else echo "TANI: $NPNG ekran alındıktan SONRA düştü (yürüyüş sırasında)" | tee -a kanit/cihaz.txt; fi
+      DRIVE_HATASI=1
+    fi
     for f in ekran-kanit/*.png; do [ -e "$f" ] && cp "$f" "kanit/ekranlar/x$OLCEK-$(basename "$f")"; done
   done
 done

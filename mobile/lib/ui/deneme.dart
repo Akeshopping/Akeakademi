@@ -903,6 +903,7 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
       if (!sikisik) serit,
       Expanded(
         child: ListView(
+          key: ValueKey('deneme-liste-${soru.id}'), // yeni soru üstten başlar (önceki sorunun kaydırma konumu taşınmaz)
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
           children: [
             if (sikisik) ...[serit, const SizedBox(height: 12)],

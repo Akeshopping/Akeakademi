@@ -222,6 +222,13 @@ void main() {
       await kisa();
       expect(t.takeException(), isNull);
       await binding.takeScreenshot('$g-46-deneme-soru-$tema');
+      await dokunKisa(find.byKey(const ValueKey('deneme-isaret'))); // Sonra bak (yalnız cihazda)
+      expect(t.takeException(), isNull);
+      await binding.takeScreenshot('$g-46b-deneme-isaretli-$tema');
+      await dokunKisa(find.byKey(const ValueKey('deneme-kagit'))); // Cevap kâğıdı
+      expect(find.textContaining('Cevap kâğıdı ·'), findsOneWidget);
+      await binding.takeScreenshot('$g-46c-deneme-kagit-$tema');
+      await dokunKisa(find.byKey(const ValueKey('kagit-0'))); // satıra dokun → kâğıt kapanır, 1. soruda kal
       await dokunKisa(find.text('Sonraki'));
       await bekleBul(find.byKey(const ValueKey('deneme-sik-1')));
       await t.tap(find.byKey(const ValueKey('deneme-sik-1')));

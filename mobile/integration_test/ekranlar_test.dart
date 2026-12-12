@@ -124,7 +124,7 @@ void main() {
         // Aralıklı iOS taşması (hesap-sil-onay-koyu 142/182 px) kök neden tanısı: tam hata metni (oluşturan widget zinciri) + ekran/yazı/klavye/güvenli alan.
         final v = t.view;
         // ignore: avoid_print
-        print('TASMA_TANI $ad | ${hata is FlutterError ? hata.toStringDeep() : hata} | mantiksal=${(v.physicalSize / v.devicePixelRatio)} dpr=${v.devicePixelRatio} '
+        print('TASMA_TANI $ad | ${hata is FlutterError ? hata.diagnostics.map((d) => d.toStringDeep()).join('\n') : hata} | mantiksal=${(v.physicalSize / v.devicePixelRatio)} dpr=${v.devicePixelRatio} '
             'yaziOlcek=${t.platformDispatcher.textScaleFactor} klavye(viewInsets.alt)=${v.viewInsets.bottom} guvenliAlan(alt/ust)=${v.padding.bottom}/${v.padding.top} '
             'parlaklik=${t.platformDispatcher.platformBrightness} azaltHareket=${t.platformDispatcher.accessibilityFeatures.disableAnimations}');
         await binding.takeScreenshot('$g-HATA-tasma-$ad');

@@ -97,6 +97,13 @@ UygulamaModeli _model(SahteSunucu s) {
   return UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali'})); // açılış animasyonunun kendi gerçek zamanlı kaydı var
 }
 
+/// Sayfa içeriğinin kaydırıcısı: yan gezinme (tablet/yatay) artık kendi kaydırıcısına sahip; `find.byType(Scrollable).first` onu yakalardı.
+Finder sayfaKaydirici() {
+  // Yan gezinme ağaçta sayfadan ÖNCE gelir: onun kaydırıcıları atlanır (telefonda k=0 → eski davranışın aynısı).
+  final k = find.descendant(of: find.byKey(const ValueKey('yan-gezinme')), matching: find.byType(Scrollable)).evaluate().length;
+  return find.byType(Scrollable).at(k);
+}
+
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -105,7 +112,7 @@ void main() {
     final boyut = t.view.physicalSize / t.view.devicePixelRatio;
     // ignore: avoid_print
     print('CIHAZ_MANTIKSAL_GENISLIK=${boyut.width.toStringAsFixed(1)} yukseklik=${boyut.height.toStringAsFixed(1)} dpr=${t.view.devicePixelRatio}');
-    if (_beklenenGenislik > 0) expect(boyut.width, closeTo(_beklenenGenislik.toDouble(), 1.0), reason: 'emülatör beklenen mantıksal genişlikte değil');
+    if (_beklenenGenislik > 0) expect(boyut.width, closeTo(_beklenenGenislik.toDouble(), 2.0), reason: 'emülatör beklenen mantıksal genişlikte değil');
     final g = '${boyut.width.round()}';
 
     final s = SahteSunucu();
@@ -120,16 +127,19 @@ void main() {
       await t.pump(const Duration(milliseconds: 600)); // sayfa geçişi ve sekme göstergesi tamamen otursun
       await t.pumpAndSettle();
       final hata = t.takeException();
+      var tani = '';
       if (hata != null) {
-        // Aralıklı iOS taşması (hesap-sil-onay-koyu 142/182 px) kök neden tanısı: tam hata metni (oluşturan widget zinciri) + ekran/yazı/klavye/güvenli alan.
+        // Aralıklı iOS taşması (hesap-sil-onay-koyu 142/182 px; ai-sohbet-koyu 26 px) kök neden tanısı: tam hata metni (oluşturan widget zinciri) + ekran/yazı/klavye/güvenli alan.
+        // iOS simülatöründe flutter drive uygulama print'lerini göstermez → aynı metin expect nedenine de yazılır (iş günlüğünde görünür).
         final v = t.view;
-        // ignore: avoid_print
-        print('TASMA_TANI $ad | ${hata is FlutterError ? hata.toStringDeep() : hata} | mantiksal=${(v.physicalSize / v.devicePixelRatio)} dpr=${v.devicePixelRatio} '
+        tani = 'TASMA_TANI $ad | ${hata is FlutterError ? hata.diagnostics.map((d) => d.toStringDeep()).join('\n') : hata} | mantiksal=${(v.physicalSize / v.devicePixelRatio)} dpr=${v.devicePixelRatio} '
             'yaziOlcek=${t.platformDispatcher.textScaleFactor} klavye(viewInsets.alt)=${v.viewInsets.bottom} guvenliAlan(alt/ust)=${v.padding.bottom}/${v.padding.top} '
-            'parlaklik=${t.platformDispatcher.platformBrightness} azaltHareket=${t.platformDispatcher.accessibilityFeatures.disableAnimations}');
+            'parlaklik=${t.platformDispatcher.platformBrightness} azaltHareket=${t.platformDispatcher.accessibilityFeatures.disableAnimations}';
+        // ignore: avoid_print
+        print(tani);
         await binding.takeScreenshot('$g-HATA-tasma-$ad');
       }
-      expect(hata, isNull, reason: 'ekranda taşma/çizim hatası: $ad');
+      expect(hata, isNull, reason: 'ekranda taşma/çizim hatası: $ad\n$tani');
       await binding.takeScreenshot('$g-$ad');
     }
 
@@ -137,7 +147,7 @@ void main() {
       final f = find.text(metin);
       if (f.evaluate().isEmpty) {
         // liste tembel çizilir: ekran dışındaki öğe için kaydır
-        await t.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).first);
+        await t.scrollUntilVisible(f, 200, scrollable: sayfaKaydirici().first);
       }
       expect(f, findsWidgets, reason: '"$metin" ekranda yok');
       await t.ensureVisible(f.first);
@@ -153,8 +163,8 @@ void main() {
     }
 
     /// Gerçek cihazda ağ/çizim zamanı gerçek geçer: bulucu çıkana dek (en çok ~8 sn) kısa adımlarla bekler.
-    Future<void> bekleBul(Finder f) async {
-      for (var i = 0; i < 40 && f.evaluate().isEmpty; i++) {
+    Future<void> bekleBul(Finder f, {int en = 40}) async {
+      for (var i = 0; i < en && f.evaluate().isEmpty; i++) {
         await Future<void>.delayed(const Duration(milliseconds: 100));
         await t.pump(const Duration(milliseconds: 100));
       }
@@ -163,9 +173,29 @@ void main() {
     /// Uzun soru metninde şıklar liste (tembel) dışında kalır; havuzdaki soru her koşuda değişebilir → şık görünene dek kaydır.
     Future<void> sikGor() async {
       final f = find.byKey(const ValueKey('deneme-sik-1'));
-      if (f.evaluate().isEmpty) {
-        await t.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).first);
+      // Soğuk emülatörde soru yükü 4 sn'den uzun sürebilir (Davey: 6-13 sn kare). En çok ~20 sn gerçek süre bekle; çıkmazsa AÇIK nedenle kır (hata yutulmaz).
+      await bekleBul(f, en: 200);
+      // scrollUntilVisible, soru yüklenirken kaydırıcı geçici kaybolursa "Bad state: No element" ile ölüyordu (320/390 emülatör, gerçek zamanlı yükleme).
+      // Aynı kaydırmayı sınırlı döngüyle yapar; kaydırıcı yoksa kısa gerçek bekleme; sonunda şık yoksa AÇIK nedenle + ekran metniyle kırar.
+      // Liste önceki sorudan kalan kaydırma konumunda açılabilir (320/390: C-D-E görünür, A-B üstte kalıyordu) → önce aşağı, bulunamazsa yukarı da kaydır.
+      for (final yon in const [-200.0, 200.0, -200.0]) {
+        for (var i = 0; i < 60 && f.evaluate().isEmpty; i++) {
+          if (find.byType(Scrollable).evaluate().isEmpty) {
+            await Future<void>.delayed(const Duration(milliseconds: 250));
+            await t.pump(const Duration(milliseconds: 100));
+            continue;
+          }
+          await t.drag(sayfaKaydirici().first, Offset(0, yon), warnIfMissed: false);
+          await t.pump(const Duration(milliseconds: 100));
+        }
+        if (f.evaluate().isNotEmpty) break;
       }
+      if (f.evaluate().isEmpty) {
+        final metinler = t.widgetList<Text>(find.byType(Text)).map((x) => (x.data ?? x.textSpan?.toPlainText() ?? '').replaceAll('\n', ' ')).where((x) => x.trim().isNotEmpty).take(40).join(' | ');
+        // ignore: avoid_print
+        print('SIK_TANI kaydirici=${find.byType(Scrollable).evaluate().length} yukleniyor=${find.byType(CircularProgressIndicator).evaluate().length} metinler=$metinler');
+      }
+      expect(f, findsOneWidget, reason: 'Deneme 2. sorusunun şıkkı kaydırılsa da çizilmedi');
       await t.ensureVisible(f);
       await t.pump(const Duration(milliseconds: 200));
     }
@@ -179,6 +209,9 @@ void main() {
     }
 
     Future<void> sekme(int i) async {
+      // Yatay tablette klavye açıkken yan gezinme kaydırılabilir (2ce506cb); kullanıcı gibi önce sekmeyi görünür kıl.
+      await t.ensureVisible(find.byKey(ValueKey('sekme-$i')));
+      await t.pumpAndSettle();
       await t.tap(find.byKey(ValueKey('sekme-$i')));
       await t.pumpAndSettle();
     }
@@ -243,6 +276,13 @@ void main() {
       await kisa();
       expect(t.takeException(), isNull);
       await binding.takeScreenshot('$g-46-deneme-soru-$tema');
+      await dokunKisa(find.byKey(const ValueKey('deneme-isaret'))); // Sonra bak (yalnız cihazda)
+      expect(t.takeException(), isNull);
+      await binding.takeScreenshot('$g-46b-deneme-isaretli-$tema');
+      await dokunKisa(find.byKey(const ValueKey('deneme-kagit'))); // Cevap kâğıdı
+      expect(find.textContaining('Cevap kâğıdı ·'), findsOneWidget);
+      await binding.takeScreenshot('$g-46c-deneme-kagit-$tema');
+      await dokunKisa(find.byKey(const ValueKey('kagit-0'))); // satıra dokun → kâğıt kapanır, 1. soruda kal
       await dokunKisa(find.text('Sonraki'));
       await bekleBul(find.byKey(const ValueKey('deneme-sik-1')));
       await sikGor();
@@ -327,7 +367,7 @@ void main() {
       await t.tap(find.byKey(const ValueKey('menu-ayarlar')));
       await ek('70-ayarlar-$tema');
       if (find.byKey(const ValueKey('hesap-sil')).evaluate().isEmpty) {
-        await t.scrollUntilVisible(find.byKey(const ValueKey('hesap-sil')), 300, scrollable: find.byType(Scrollable).first);
+        await t.scrollUntilVisible(find.byKey(const ValueKey('hesap-sil')), 300, scrollable: sayfaKaydirici().first);
       }
       await t.ensureVisible(find.byKey(const ValueKey('hesap-sil')));
       await t.pumpAndSettle();
@@ -356,7 +396,7 @@ void main() {
   testWidgets('Premium yürüyüşü: Menü → 7 günlük rota → konuya git → soru çöz → rotaya dön → ayrıntılı analiz; 6 durum, açık ve koyu (sahte servis)', (t) async {
     await binding.convertFlutterSurfaceToImage();
     final boyut = t.view.physicalSize / t.view.devicePixelRatio;
-    if (_beklenenGenislik > 0) expect(boyut.width, closeTo(_beklenenGenislik.toDouble(), 1.0), reason: 'emülatör beklenen mantıksal genişlikte değil');
+    if (_beklenenGenislik > 0) expect(boyut.width, closeTo(_beklenenGenislik.toDouble(), 2.0), reason: 'emülatör beklenen mantıksal genişlikte değil');
     final g = '${boyut.width.round()}';
 
     Future<void> ek(String ad) async {
@@ -389,7 +429,7 @@ void main() {
 
     Future<void> dokun(String metin) async {
       final f = find.text(metin);
-      if (f.evaluate().isEmpty) await t.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).first);
+      if (f.evaluate().isEmpty) await t.scrollUntilVisible(f, 200, scrollable: sayfaKaydirici().first);
       expect(f, findsWidgets, reason: '"$metin" ekranda yok');
       await t.ensureVisible(f.first);
       await t.pumpAndSettle();

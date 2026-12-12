@@ -64,7 +64,7 @@ void main() {
   for (final (ad, w, h, o, ozellik) in _cfgler) {
     final ciftler = ad == '390' ? [(false, 'opak'), (true, 'opak'), (false, 'berrak'), (true, 'berrak')] : [(false, 'opak'), (true, 'opak')];
     for (final (koyu, cam) in ciftler) {
-      for (final durum in ['soru', 'bos-donus', 'bitir-onay', 'sonuc']) {
+      for (final durum in ['soru', 'bos-donus', 'bitir-onay', 'sonuc', 'isaret', 'kagit']) {
         final etiket = 'dn-$ad-${koyu ? 'koyu' : 'acik'}-$cam-$durum';
         testWidgets('görüntü $etiket', (t) async {
           t.platformDispatcher.textScaleFactorTestValue = o;
@@ -91,6 +91,16 @@ void main() {
           if (durum != 'soru') {
             await _gor(t, find.byKey(const ValueKey('deneme-sik-1')));
             await t.tap(find.byKey(const ValueKey('deneme-sik-1'))); // soru 1: bir cevap
+            await t.pumpAndSettle();
+          }
+          if (durum == 'isaret' || durum == 'kagit') {
+            await _gor(t, find.byKey(const ValueKey('deneme-isaret')));
+            await t.tap(find.byKey(const ValueKey('deneme-isaret')));
+            await t.pumpAndSettle();
+            await _gor(t, find.byKey(const ValueKey('deneme-kagit')));
+          }
+          if (durum == 'kagit') {
+            await t.tap(find.byKey(const ValueKey('deneme-kagit')));
             await t.pumpAndSettle();
           }
           if (durum == 'bitir-onay' || durum == 'sonuc') {

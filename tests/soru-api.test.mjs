@@ -146,6 +146,32 @@ test("pratik /bitir: yalnız cevaplananların anahtarı; idempotent", async () =
   assert.equal((await api("cevap", { cookie, govde: { oturum: r.j.oturum, soru: q2.id, secim: 0 } })).s, 409);
 });
 
+/* ---- SÖZLEŞME: sınavda cevabı sil (secim:null) — ek, geriye uyumlu; pratikte kilitli kalır ---- */
+test("sınav: secim:null cevabı siler (idempotent, bitirde boş sayılır); pratikte 400; bittikten sonra 409", async () => {
+  const { cookie } = await giris(eposta()); T.premiumYap((DB.db.prepare("SELECT id FROM kullanici ORDER BY olusturma DESC LIMIT 1").get()).id);
+  const r = await api("oturum", { cookie, govde: { istek: yeniIstek(), mod: "exam", adet: 4, ders: "mat" } });
+  assert.equal(r.s, 200); const [q1, q2] = r.j.sorular, secim = id => DB.db.prepare("SELECT secim, cevap_zamani FROM soru_oturum_soru WHERE oturum = ? AND soru_id = ?").get(r.j.oturum, id);
+  assert.equal((await api("cevap", { cookie, govde: { oturum: r.j.oturum, soru: q1.id, secim: 2 } })).s, 200);
+  assert.equal(secim(q1.id).secim, 2);
+  const s1 = await api("cevap", { cookie, govde: { oturum: r.j.oturum, soru: q1.id, secim: null } });
+  assert.equal(s1.s, 200); assert.deepEqual(s1.j, { kaydedildi: true });
+  assert.equal(secim(q1.id).secim, null); assert.equal(secim(q1.id).cevap_zamani, null);
+  assert.equal((await api("cevap", { cookie, govde: { oturum: r.j.oturum, soru: q1.id, secim: null } })).s, 200);   // tekrar: çift kayıt/hata yok
+  assert.equal((await api("cevap", { cookie, govde: { oturum: r.j.oturum, soru: q1.id, secim: 3 } })).s, 200);     // silinen soru yeniden cevaplanabilir
+  assert.equal(secim(q1.id).secim, 3);
+  assert.equal((await api("cevap", { cookie, govde: { oturum: r.j.oturum, soru: q2.id, secim: 1 } })).s, 200);
+  await api("cevap", { cookie, govde: { oturum: r.j.oturum, soru: q2.id, secim: null } });
+  const ac = await api("devam", { cookie, govde: { oturum: r.j.oturum } });
+  assert.deepEqual(ac.j.cevaplar.map(c => c.soru), [q1.id]);   // silinen cevap devamda dönmez
+  const b = await api("bitir", { cookie, govde: { oturum: r.j.oturum } });
+  assert.equal(b.s, 200); assert.equal(b.j.bos, 3); assert.equal(b.j.dogru + b.j.yanlis, 1);
+  assert.equal((await api("cevap", { cookie, govde: { oturum: r.j.oturum, soru: q1.id, secim: null } })).s, 409);   // bitti
+  const p = await api("oturum", { cookie, govde: { istek: yeniIstek(), mod: "practice", adet: 3, ders: "mat" } });
+  assert.equal(p.s, 200);
+  assert.equal((await api("cevap", { cookie, govde: { oturum: p.j.oturum, soru: p.j.sorular[0].id, secim: null } })).s, 400);   // pratikte silinemez
+  assert.equal((await api("cevap", { cookie, govde: { oturum: p.j.oturum, soru: p.j.sorular[0].id, secim: "1" } })).s, 400);   // tür denetimi aynı
+});
+
 /* ---- 14-18 sınav ---- */
 test("14-18) sınav: cevapta anahtar yok; seçim değişebilir; bitirde sonuç+a/x; bitir idempotent; bittikten sonra değişmez", async () => {
   const { cookie } = await giris(eposta()); T.premiumYap((DB.db.prepare("SELECT id FROM kullanici ORDER BY olusturma DESC LIMIT 1").get()).id);

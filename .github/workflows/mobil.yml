@@ -475,6 +475,10 @@ jobs:
           echo "AVD config: ${CFG:-BULUNAMADI}"
           test -n "$CFG"
           printf 'hw.ramSize=4096\n' >> "$CFG"
+          export ANDROID_AVD_HOME="$(dirname "$(dirname "$CFG")")"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME"; ls "$ANDROID_AVD_HOME"
+          emulator -list-avds
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
           mkdir -p kanit
           nohup bash -c 'emulator -avd tani -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4 -no-snapshot -verbose > kanit/emulator-cikti.txt 2>&1; echo "EMULATOR_CIKIS_KODU=$?" > kanit/emulator-cikis.txt' >/dev/null 2>&1 &
           sleep 5; pgrep -f qemu-system || echo "uyarı: qemu henüz yok"

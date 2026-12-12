@@ -20,7 +20,7 @@ for OLCEK in ${2:?yazi olcegi}; do
     adb logcat -c || true
     adb logcat -v time > kanit/logcat-$G-x$OLCEK.txt 2>&1 &
     LOGCAT_PID=$!
-    ( while :; do echo "== $(date +%T) cihaz=$(adb get-state 2>&1 | tr -d '\r') png=$(ls ekran-kanit/*.png 2>/dev/null | wc -l)"; adb shell 'grep -E "MemTotal|MemAvailable|SwapFree" /proc/meminfo' 2>&1 | tr -d '\r'; adb shell dumpsys meminfo -s 2>&1 | tr -d '\r' | grep -E "Total RAM|Free RAM|Lost RAM|Used RAM" ; sleep 10; done ) > kanit/bellek-$G-x$OLCEK.txt 2>&1 &
+    ( while :; do echo "== $(date +%T) cihaz=$(adb get-state 2>&1 | tr -d '\r') png=$(ls ekran-kanit/*.png 2>/dev/null | wc -l)"; adb shell 'grep -E "MemTotal|MemAvailable|SwapFree" /proc/meminfo' 2>&1 | tr -d '\r'; adb shell dumpsys meminfo -s 2>&1 | tr -d '\r' | grep -E "Total RAM|Free RAM|Lost RAM|Used RAM"; echo "HOST $(uptime | sed 's/.*load/load/') | $(free -m | awk '/Mem:/{print "bos_MB="$7}')"; ps -eo pid,pcpu,rss,etime,stat,comm 2>/dev/null | grep -iE "qemu|emulator" | grep -v grep; sleep 5; done ) > kanit/bellek-$G-x$OLCEK.txt 2>&1 &
     BELLEK_PID=$!
     flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/ekranlar_test.dart -d emulator-5554 \
       --dart-define=GENISLIK=$G 2>&1 | tee kanit/drive-$G-x$OLCEK.log
@@ -38,7 +38,8 @@ for OLCEK in ${2:?yazi olcegi}; do
       else FAZ="YÜRÜYÜŞ SIRASINDA — başka hata (log'a bak)"; fi
       echo "TANI: $FAZ" | tee -a kanit/cihaz.txt
       # İş günlüğüne özet (artifact indirilemese de nedeni gösterir): bellek örneğinin son hâli + logcat'te ölüm/bellek izleri.
-      echo "--- BELLEK (son örnekler) ---"; tail -n 14 kanit/bellek-$G-x$OLCEK.txt 2>/dev/null
+      echo "--- BELLEK (son örnekler) ---"; tail -n 24 kanit/bellek-$G-x$OLCEK.txt 2>/dev/null
+      echo "--- ANA BİLGİSAYAR: emülatör süreci şimdi ---"; ps -eo pid,pcpu,rss,etime,stat,comm 2>/dev/null | grep -iE "qemu|emulator" | grep -v grep || echo "emülatör süreci YOK (çöktü/öldü)"; free -m | head -3; sudo -n dmesg 2>/dev/null | tail -n 12; ls -la /tmp/android-runner 2>/dev/null | head -8
       echo "--- LOGCAT (lmkd/öldürme/çökme/ANR/emülatör) ---"; grep -aiE "lmkd|lowmemory|low memory|killing|Fatal signal|FATAL EXCEPTION|ANR in|am_kill|process died|has died|SurfaceFlinger.*(error|fail)|qemu|goldfish.*(error|fail)" kanit/logcat-$G-x$OLCEK.txt 2>/dev/null | tail -n 25
       DRIVE_HATASI=1
     fi

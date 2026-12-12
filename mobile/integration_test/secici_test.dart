@@ -32,8 +32,9 @@ UygulamaModeli _model(SahteSunucu s) {
 
 /// Yan gezinmenin (tablet/yatay) kaydırıcısı hariç sayfa kaydırıcısı.
 Finder sayfaKaydirici() {
-  final nav = find.descendant(of: find.byKey(const ValueKey('yan-gezinme')), matching: find.byType(Scrollable)).evaluate().map((e) => e.widget).toSet();
-  return find.byWidgetPredicate((w) => w is Scrollable && !nav.contains(w));
+  // Yan gezinme ağaçta sayfadan ÖNCE gelir: onun kaydırıcıları atlanır (telefonda k=0 → eski davranışın aynısı).
+  final k = find.descendant(of: find.byKey(const ValueKey('yan-gezinme')), matching: find.byType(Scrollable)).evaluate().length;
+  return find.byType(Scrollable).at(k);
 }
 
 void main() {

@@ -288,7 +288,21 @@ textarea.in{min-height:92px;resize:vertical;line-height:1.5}
 .runbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:calc(58px + env(safe-area-inset-top,0px));z-index:20;background:var(--paper);padding-block:8px;border-bottom:1px solid var(--line)}
 .runbar .ttl{font:650 15px/1.2 var(--f-disp);min-width:0;flex:1}
 .timer{font:600 18px/1 var(--f-mono);padding:7px 11px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-variant-numeric:tabular-nums}
-.timer.low{color:var(--bad);border-color:var(--bad)}
+.timer.low{color:var(--bad);border-color:var(--bad);border-width:2px}
+.timer.low::before{content:"⏳ ";font-size:.8em}
+.qtools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.qtools .btn{min-height:44px}
+.run .qtools .btn.ghost,.run .qnav .btn:not(.pri){border-color:var(--line-strong);background:var(--card)}   /* kenar ≥3:1 (tests/deneme-kontrast-web.mjs) */
+.run>.rstat{margin-top:-6px;flex:0 0 auto}
+@media (max-width:480px){.runbar{gap:8px}.runbar .ttl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.runbar .timer{margin-inline-start:auto}}
+@media (min-width:900px){.run>.rstat{grid-column:1/-1}}
+.rstat{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;padding:0;font-size:13.5px;color:var(--ink2)}
+.rstat b{color:var(--ink);font-variant-numeric:tabular-nums}
+.rstat .btn{min-height:44px}
+.bosnolar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.bosnolar button{min-width:44px;min-height:44px;border-radius:10px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:700 13px var(--f-mono);cursor:pointer}
+.rvf{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.rvf button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 13.5px var(--f-ui,inherit);cursor:pointer}
+.rvf button[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
 .qmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line2);background:var(--sunk)}
 .qno{font:700 13px/1 var(--f-mono);color:var(--form-ink)}
@@ -8514,8 +8528,26 @@ function tabbar(r) {
 function menuSheet(r) { return `<div class="modal-bg" data-a="menuClose"><div class="modal menu-sheet" data-stop="1" role="dialog" aria-label="Tüm bölümler">${navHTML(r)}</div></div>`; }
 function modalHTML() {
   const m = UI.modal;
-  return `<div class="modal-bg" data-a="modalBg"><div class="modal" data-stop="1" role="dialog" aria-modal="true" aria-label="${esc(m.title)}"><h2>${esc(m.title)}</h2>${m.body || ""}<div class="acts">${(m.acts || []).map(a => `<button class="btn ${a.k || ""}" data-a="${a.a}"${a.d ? ` data-d="${esc(a.d)}"` : ""}>${esc(a.l)}</button>`).join("")}</div></div></div>`;
+  return `<div class="modal-bg" data-a="modalBg"><div class="modal" data-stop="1" role="dialog" aria-modal="true" tabindex="-1" aria-label="${esc(m.title)}"><h2>${esc(m.title)}</h2>${m.body || ""}<div class="acts">${(m.acts || []).map(a => `<button class="btn ${a.k || ""}" data-a="${a.a}"${a.d ? ` data-d="${esc(a.d)}"` : ""}>${esc(a.l)}</button>`).join("")}</div></div></div>`;
 }
+/* Modal klavye/odak: açılınca odak diyaloğa taşınır, Tab diyalog içinde döner, Escape dışarı tıklamayla aynı şekilde kapatır, kapanınca odak açan düğmeye döner. */
+let MODAL_ACIK = false, MODAL_ONCE_A = null;
+function modalOdak(acanA) {
+  const d = document.querySelector('.modal-bg [role="dialog"]');
+  if (!d) { if (MODAL_ACIK) { MODAL_ACIK = false; const a = MODAL_ONCE_A; MODAL_ONCE_A = null; const el = a ? document.querySelector(`[data-a="${a}"]`) : null; if (el) try { el.focus({ preventScroll: true }); } catch (e) { } } return; }
+  if (!MODAL_ACIK) { MODAL_ACIK = true; MODAL_ONCE_A = acanA || null; }
+  if (!d.contains(document.activeElement)) try { d.focus({ preventScroll: true }); } catch (e) { }
+}
+document.addEventListener("keydown", e => {
+  const d = document.querySelector('.modal-bg [role="dialog"]'); if (!d) return;
+  if (e.key === "Escape") { e.preventDefault(); const bg = document.querySelector(".modal-bg"); if (bg) bg.click(); return; }
+  if (e.key !== "Tab") return;
+  const f = [...d.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(x => x.offsetParent !== null);
+  if (!f.length) { e.preventDefault(); d.focus(); return; }
+  const ilk = f[0], son = f[f.length - 1], a = document.activeElement;
+  if (e.shiftKey && (a === ilk || a === d || !d.contains(a))) { e.preventDefault(); son.focus(); }
+  else if (!e.shiftKey && (a === son || !d.contains(a))) { e.preventDefault(); ilk.focus(); }
+});
 function openModal(title, body, acts) { UI.modal = { title, body, acts: acts || [{ l: "Kapat", a: "modalClose" }] }; render(); }
 let toastT = null;
 function toastGeri(t, ms) { UI.toast = t; UI.toastGeri = 1; render(); clearTimeout(toastT); toastT = setTimeout(() => { UI.toast = null; UI.toastGeri = null; UI.undoTask = null; UI.undoReset = null; document.querySelectorAll(".toast,.run-toast").forEach(el => el.remove()); }, ms || 6000); }
@@ -8670,7 +8702,7 @@ function vResult() {
   ${nkKart(R)}
   <div class="card stack"><div class="card-h" style="margin:0"><h2>AI değerlendirmesi</h2>${aiOn() ? `<button class="btn sm" data-a="aiResult" data-id="${R.id}" ${UI.ai[key] && UI.ai[key].busy ? "disabled" : ""}>${UI.ai[key] ? "Yeniden yorumla" : "Sonucumu yorumla"}</button>` : ""}</div>
     ${aiOn() ? aiBox(key, `<p class="small muted">AKE öğretmen, ders netlerine ve yanlış yaptığın konulara bakarak bir sonraki haftan için öneri yazar.</p>`) : premNote("AI değerlendirmesi için Claude'a izin vermen gerekir.", "Deneme sonucunun AI yorumu")}</div>
-  ${R.qs && R.qs.length ? `<div class="card stack"><h2>Soruları incele</h2>${R.qs.map((q, i) => reviewItem(q, i)).join("")}</div>` : `<p class="note">Eski denemelerin soru ayrıntıları yer kazanmak için saklanmaz; son üç denemenin soruları açılabilir.</p>`}
+  ${R.qs && R.qs.length ? (() => { const dur = q => q.your == null ? "b" : q.your === q.a ? "d" : "y", cnt = { all: R.qs.length, y: 0, b: 0, d: 0 }; R.qs.forEach(q => cnt[dur(q)]++); const f = UI.rvF || "all"; return `<div class="card stack"><h2>Soruları incele</h2><div class="rvf" role="group" aria-label="Soru süzgeci">${[["all", "Tümü"], ["y", "Yanlış"], ["b", "Boş"], ["d", "Doğru"]].map(([k, l]) => `<button type="button" data-a="rvFiltre" data-k="${k}" aria-pressed="${f === k}">${l} · ${cnt[k]}</button>`).join("")}</div>${cnt[f] ? R.qs.map((q, i) => f === "all" || dur(q) === f ? reviewItem(q, i) : "").join("") : `<p class="muted">Bu grupta soru yok.</p>`}</div>`; })() : `<p class="note">Eski denemelerin soru ayrıntıları yer kazanmak için saklanmaz; son üç denemenin soruları açılabilir.</p>`}
   <div class="row"><button class="btn pri" data-a="go" data-h="deneme">Yeni deneme</button>${R.kind === "exam" ? `<button class="btn" data-a="kartAc" data-t="deneme" data-id="${esc(R.id)}">Hikâyede paylaş</button>` : ""}<button class="btn" data-a="go" data-h="yanlislar">Yanlış defterim</button></div>
   </div>`;
 }
@@ -9189,18 +9221,18 @@ function vRun() {
   const timerTxt = R.dur ? fmtDur((R.start + R.dur * 1000 - Date.now()) / 1000) : fmtDur((Date.now() - R.start) / 1000);
   return `<div class="run">
   <div class="runbar"><button class="btn sm ghost" data-a="runExit">${icon("back")} Çık</button><span class="ttl">${esc(R.title)}</span>
-    <span class="timer" id="timer" title="${R.dur ? "Kalan süre" : "Geçen süre"}">${timerTxt}</span>${R.mode === "exam" ? `<button class="btn sm ghost" data-a="flag" aria-pressed="${!!R.flag[i]}">${icon("flag")} ${R.flag[i] ? "İşaretli" : "İşaretle"}</button>` : ""}<button class="btn sm pri" data-a="finishAsk">Bitir</button></div>
+    <span class="timer${R.dur && R.start + R.dur * 1000 - Date.now() < 300000 ? " low" : ""}" id="timer" title="${R.dur ? "Kalan süre" : "Geçen süre"}">${timerTxt}</span>${R.mode === "exam" ? `<button class="btn sm ghost" data-a="flag" title="İşaret yalnız bu cihazda tutulur" aria-pressed="${!!R.flag[i]}">${icon("flag")} ${R.flag[i] ? "İşaretli" : "İşaretle"}</button>` : ""}<button class="btn sm pri" data-a="finishAsk">Bitir</button></div>
+  <div class="rstat" id="rstat"><span><b>${answered}</b> cevaplandı</span><span><b>${R.qs.length - answered}</b> boş</span>${R.flag.some(Boolean) ? `<span title="İşaretler yalnız bu cihazda tutulur; başka cihazla eşitlenmez."><b>${R.flag.filter(Boolean).length}</b> işaretli · bu cihazda</span>` : ""}${(() => { const n = R.qs.length; for (let k = 1; k <= n; k++) { const j = (i + k) % n; if (R.ans[j] == null) return `<button class="btn sm ghost" data-a="siradakiBos">Sıradaki boş soru (${j + 1})</button>`; } return ""; })()}</div>
   ${UI.toast ? `<div class="run-toast" role="status">${esc(UI.toast)}${UI.toastGeri ? `<button type="button" class="toast-geri" data-a="taskUndo">Geri al</button>` : ""}</div>` : ""}
-  <div class="rprog" role="progressbar" aria-label="Soru ilerlemesi" aria-valuemin="1" aria-valuemax="${R.qs.length}" aria-valuenow="${i + 1}">${R.qs.map((_, j) => `<i class="${j === i ? "cur" : R.ans[j] != null ? "dn" : ""}"></i>`).join("")}</div>
+  <div class="rprog" role="progressbar" aria-label="Soru ilerlemesi" aria-valuemin="1" aria-valuemax="${R.qs.length}" aria-valuenow="${i + 1}" aria-valuetext="Soru ${i + 1} / ${R.qs.length}, ${answered} cevaplandı">${R.qs.map((_, j) => `<i class="${j === i ? "cur" : R.ans[j] != null ? "dn" : ""}"></i>`).join("")}</div>
   <div class="rmain">
   <div class="qcard">
     <div class="qmeta"><span class="qno">Soru ${i + 1}/${R.qs.length}</span>${R.secs.length > 1 && sec.n !== subj ? `<span class="pill">${esc(sec.n)}</span>` : ""}<span class="pill" data-g="${dg(q.s)}">${esc(subj)}</span>${sesBtn("sesSoru", "", "soru:" + q.id)}<span class="small muted">${esc(q.t)}${q.d ? " · " + DIFF[q.d] : ""}${q.src === "ai" ? " · AI" : ""}</span>
       ${R.kind === "para" ? `<span class="mono small" style="margin-left:auto" id="qtimer">${rev ? (R.times[i] || 0) + " sn" : Math.floor((Date.now() - R.qStart) / 1000) + " sn"}</span>` : ""}</div>
-    <div class="qbody">${q.p ? `<div class="passage">${fq(q.p)}</div>` : ""}${q.fig ? figSVG(q.fig) : ""}<div class="qtext">${fq(q.q)}</div><div class="opts" role="group" aria-label="Seçenekler">${opts}</div>${expl}</div>
+    <div class="qbody">${q.p ? `<div class="passage">${fq(q.p)}</div>` : ""}${q.fig ? figSVG(q.fig) : ""}<div class="qtext">${fq(q.q)}</div><div class="opts" role="group" aria-label="Seçenekler">${opts}</div>${R.mode === "exam" ? `<div class="qtools" role="group" aria-label="Soru araçları"><button class="btn ghost" data-a="flag" title="İşaret yalnız bu cihazda tutulur" aria-pressed="${!!R.flag[i]}">${icon("flag")} ${R.flag[i] ? "İşareti kaldır" : "Sonra bak"}</button>${sel != null ? `<button class="btn ghost" data-a="clearAns">Cevabı sil</button>` : ""}</div>` : ""}${expl}</div>
   </div>
   <div class="qnav"><button class="btn" data-a="prev"${i ? "" : " disabled"}>Önceki</button>
-    <div class="row">${R.mode === "exam" ? `<button class="btn ghost" data-a="flag">${icon("flag")} ${R.flag[i] ? "İşareti kaldır" : "Sonra bak"}</button>` : ""}${R.mode === "exam" && sel != null ? `<button class="btn ghost" data-a="clearAns">Cevabı sil</button>` : ""}
-    ${R.mode === "study" && sel != null && !R.rev[i] ? `<button class="btn pri" data-a="answer" aria-label="Cevapla, seçimin ${LET[perm.indexOf(sel)]}">Cevapla · ${LET[perm.indexOf(sel)]}</button>` : last ? `<button class="btn pri" data-a="finishAsk">Bitir<span class="qn-uz"> ve değerlendir</span></button>` : `<button class="btn pri" data-a="next">Sonraki</button>`}</div></div>
+    <div class="row">${R.mode === "study" && sel != null && !R.rev[i] ? `<button class="btn pri" data-a="answer" aria-label="Cevapla, seçimin ${LET[perm.indexOf(sel)]}">Cevapla · ${LET[perm.indexOf(sel)]}</button>` : last ? `<button class="btn pri" data-a="finishAsk">Bitir<span class="qn-uz"> ve değerlendir</span></button>` : `<button class="btn pri" data-a="next">Sonraki</button>`}</div></div>
   </div>
   <div class="sheet"><div class="sheet-h"><button class="btn sm ghost" data-a="sheetToggle" aria-expanded="${open}">Cevap kâğıdı ${open ? "▴" : "▾"}</button><span class="mono small">${answered}/${R.qs.length} işaretli</span></div>
     ${open ? `<div class="sheet-grid">${R.secs.map(s => `${R.secs.length > 1 ? `<div class="sec-lbl">${esc(s.n)}</div>` : ""}${R.qs.slice(s.from, s.to).map((qq, k) => sheetRow(s.from + k)).join("")}`).join("")}</div>` : ""}</div>
@@ -9262,7 +9294,7 @@ function finishRun(auto) {
     qs: R.qs.map((q, i) => Object.assign(snap(q), { your: R.ans[i] })) };
   memLog(R.kind, R.mode === "exam" ? `${R.title} · ${D} doğru, ${Y} yanlış, ${B} boş · ${nfx(result.net)} net` : `${R.title} · ${D} doğru / ${R.qs.length} soru`);
   if (R.kind === "exam" && R.mode === "exam" && D + Y >= 20) xpEkle("deneme");
-  if (R.kind === "exam") { S.exams.push(result); touch("exams"); UI.resultId = result.id; UI.lastResult = null; }
+  if (R.kind === "exam") { S.exams.push(result); touch("exams"); UI.resultId = result.id; UI.lastResult = null; UI.rvF = null; }
   else { UI.lastResult = result; UI.resultId = null; }
   RUN = null; saveRun(); UI.inRun = false; UI.modal = null;
   if (location.hash !== "#sonuc") location.hash = "#sonuc";
@@ -13044,6 +13076,7 @@ function chatScrollToLatest() {
   });
 }
 function render() {
+  const acanA = document.activeElement && document.activeElement.getAttribute ? document.activeElement.getAttribute("data-a") : null;
   const r = route(), act = document.activeElement, aid = act && act.id, sel = act && typeof act.selectionStart === "number" ? [act.selectionStart, act.selectionEnd] : null;
   sayfaBasligi(r);
   const guvenli = guvenliGorunum(); if (guvenli) { APP.innerHTML = guvenli; return; } /* sahip kontrolü bitmeden / hesap değişimi kilitliyken yerel ilerleme gösterilmez */
@@ -13065,6 +13098,7 @@ function render() {
   const ci = document.getElementById("chatIn"); if (ci) { ci.style.height = "auto"; ci.style.height = Math.min(160, ci.scrollHeight) + "px"; }
   if (UI.scrollChat) { UI.scrollChat = false; chatScrollToLatest(); }
   HRK.sync(r, !!(RUN && UI.inRun));
+  modalOdak(acanA);
   presSoon();
 }
 const go = h => { if (location.hash === "#" + h) render(); else location.hash = "#" + h; };
@@ -13170,7 +13204,7 @@ const ACT = {
   exMode(d) { UI.exam.mode = d.k; render(); },
   exStep(d) { const type = UI.exam.type || defaultExam(), r = examRows(type).find(x => x.key === d.k); if (!r) return; UI.exam.custom[d.k] = Math.max(0, Math.min(r.full, r.n + (+d.v))); render(); },
   startExam() { startExamFromUI(); },
-  openResult(d) { UI.resultId = d.id; UI.lastResult = null; go("sonuc"); },
+  openResult(d) { UI.rvF = null; UI.resultId = d.id; UI.lastResult = null; go("sonuc"); },
   resume() { UI.modal = null; UI.inRun = true; render(); window.scrollTo(0, 0); startTick(); },
   runReplace() { const c = UI.pendingRun; UI.pendingRun = null; RUN = null; saveRun(); if (c) startRun(Object.assign(c, { force: true })); },
   discardAsk() { openModal("Oturum silinsin mi?", `<p>"${esc(RUN.title)}" oturumundaki cevapların silinecek.</p>`, [{ l: "Vazgeç", a: "modalClose" }, { l: "Sil", a: "discard", k: "pri" }]); },
@@ -13190,12 +13224,17 @@ const ACT = {
   kotaOnayla() { const c = UI.kotaBekleyen; UI.kotaBekleyen = null; UI.modal = null; if (c) kotaIste(c); else render(); },
   runSaveExit() { UI.modal = null; UI.inRun = false; saveRun(); render(); window.scrollTo(0, 0); },
   finishAsk() {
-    const blank = RUN.mode === "exam" ? RUN.ans.filter(a => a == null).length : RUN.qs.length - RUN.rev.filter(Boolean).length;
-    if (!blank) { finishRun(false); return; }
-    openModal("Bitirmek istiyor musun?", `<p>${blank} soru ${RUN.mode === "exam" ? "boş" : "çözülmedi"}. ${RUN.mode === "exam" ? "Boş sorular net hesabında boş sayılır." : "Çözülmeyen sorular sonuçta boş görünür."}</p>`,
-      [{ l: "Devam et", a: "modalClose" }, { l: "Bitir", a: "finishGo", k: "pri" }]);
+    /* Bitirme HER ZAMAN onay ister (yanlışlıkla bitirme yok); boş sorular numaralarıyla görünür. Net/boş hesabı finishRun'da, değişmedi. */
+    const exam = RUN.mode === "exam", idx = RUN.qs.map((_, j) => j).filter(j => exam ? RUN.ans[j] == null : !RUN.rev[j]), blank = idx.length, done = RUN.qs.length - blank;
+    openModal("Bitirmek istiyor musun?", `<p><b>${done} ${exam ? "cevaplandı" : "çözüldü"} · ${blank} ${exam ? "boş" : "çözülmedi"}</b></p>
+      <p>${blank ? (exam ? "Boş sorular net hesabında boş sayılır." : "Çözülmeyen sorular sonuçta boş görünür.") : "Tüm sorular tamam."} Bitirince cevaplar değiştirilemez.</p>
+      ${blank ? `<div class="bosnolar" role="group" aria-label="Boş sorular">${idx.map(j => `<button type="button" data-a="bosaGit" data-i="${j}" aria-label="Boş soru ${j + 1}, bu soruya git">${j + 1}</button>`).join("")}</div>` : ""}`,
+      [...(blank ? [{ l: "Boş sorulara dön", a: "bosaGit", k: "pri" }] : []), { l: "Devam et", a: "modalClose", k: blank ? "" : "pri" }, { l: "Bitir", a: "finishGo" }]);
   },
+  bosaGit(d) { const exam = RUN.mode === "exam"; const j = d && d.i != null && d.i !== "" ? +d.i : RUN.qs.findIndex((_, k) => exam ? RUN.ans[k] == null : !RUN.rev[k]); UI.modal = null; if (j >= 0) moveTo(j); else render(); },
+  siradakiBos() { const n = RUN.qs.length; for (let k = 1; k <= n; k++) { const j = (RUN.cur + k) % n; if (RUN.ans[j] == null) { moveTo(j); return; } } },
   finishGo() { UI.modal = null; finishRun(false); },
+  rvFiltre(d) { UI.rvF = d.k; render(); },
   aiExplain() {
     const R = RUN, i = R.cur, q = R.qs[i], perm = R.perm[i], sel = R.ans[i];
     const opts = perm.map((oi, pos) => `${LET[pos]}) ${plainQ(q.o[oi])}`).join("\n");

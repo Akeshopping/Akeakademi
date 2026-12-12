@@ -119,7 +119,17 @@ void main() {
       await t.pumpAndSettle();
       await t.pump(const Duration(milliseconds: 600)); // sayfa geçişi ve sekme göstergesi tamamen otursun
       await t.pumpAndSettle();
-      expect(t.takeException(), isNull, reason: 'ekranda taşma/çizim hatası: $ad');
+      final hata = t.takeException();
+      if (hata != null) {
+        // Aralıklı iOS taşması (hesap-sil-onay-koyu 142/182 px) kök neden tanısı: tam hata metni (oluşturan widget zinciri) + ekran/yazı/klavye/güvenli alan.
+        final v = t.view;
+        // ignore: avoid_print
+        print('TASMA_TANI $ad | ${hata is FlutterError ? hata.toStringDeep() : hata} | mantiksal=${(v.physicalSize / v.devicePixelRatio)} dpr=${v.devicePixelRatio} '
+            'yaziOlcek=${t.platformDispatcher.textScaleFactor} klavye(viewInsets.alt)=${v.viewInsets.bottom} guvenliAlan(alt/ust)=${v.padding.bottom}/${v.padding.top} '
+            'parlaklik=${t.platformDispatcher.platformBrightness} azaltHareket=${t.platformDispatcher.accessibilityFeatures.disableAnimations}');
+        await binding.takeScreenshot('$g-HATA-tasma-$ad');
+      }
+      expect(hata, isNull, reason: 'ekranda taşma/çizim hatası: $ad');
       await binding.takeScreenshot('$g-$ad');
     }
 
@@ -148,6 +158,16 @@ void main() {
         await Future<void>.delayed(const Duration(milliseconds: 100));
         await t.pump(const Duration(milliseconds: 100));
       }
+    }
+
+    /// Uzun soru metninde şıklar liste (tembel) dışında kalır; havuzdaki soru her koşuda değişebilir → şık görünene dek kaydır.
+    Future<void> sikGor() async {
+      final f = find.byKey(const ValueKey('deneme-sik-1'));
+      if (f.evaluate().isEmpty) {
+        await t.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).first);
+      }
+      await t.ensureVisible(f);
+      await t.pump(const Duration(milliseconds: 200));
     }
 
     Future<void> dokunKisa(Finder f) async {
@@ -213,6 +233,7 @@ void main() {
       await dokun('Denemeyi başlat');
       await kisa();
       await bekleBul(find.byKey(const ValueKey('deneme-sik-1')));
+      await sikGor();
       if (find.byKey(const ValueKey('deneme-sik-1')).evaluate().isEmpty) {
         await binding.takeScreenshot('$g-HATA-deneme-baslamadi-$tema');
         // ignore: avoid_print
@@ -224,6 +245,7 @@ void main() {
       await binding.takeScreenshot('$g-46-deneme-soru-$tema');
       await dokunKisa(find.text('Sonraki'));
       await bekleBul(find.byKey(const ValueKey('deneme-sik-1')));
+      await sikGor();
       await t.tap(find.byKey(const ValueKey('deneme-sik-1')));
       await kisa(3);
       await dokunKisa(find.text('Bitir'));

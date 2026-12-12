@@ -97,6 +97,12 @@ UygulamaModeli _model(SahteSunucu s) {
   return UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali'})); // açılış animasyonunun kendi gerçek zamanlı kaydı var
 }
 
+/// Sayfa içeriğinin kaydırıcısı: yan gezinme (tablet/yatay) artık kendi kaydırıcısına sahip; `find.byType(Scrollable).first` onu yakalardı.
+Finder sayfaKaydirici() {
+  final nav = find.descendant(of: find.byKey(const ValueKey('yan-gezinme')), matching: find.byType(Scrollable)).evaluate().map((e) => e.widget).toSet();
+  return find.byWidgetPredicate((w) => w is Scrollable && !nav.contains(w));
+}
+
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -137,7 +143,7 @@ void main() {
       final f = find.text(metin);
       if (f.evaluate().isEmpty) {
         // liste tembel çizilir: ekran dışındaki öğe için kaydır
-        await t.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).first);
+        await t.scrollUntilVisible(f, 200, scrollable: sayfaKaydirici().first);
       }
       expect(f, findsWidgets, reason: '"$metin" ekranda yok');
       await t.ensureVisible(f.first);
@@ -164,7 +170,7 @@ void main() {
     Future<void> sikGor() async {
       final f = find.byKey(const ValueKey('deneme-sik-1'));
       if (f.evaluate().isEmpty) {
-        await t.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).first);
+        await t.scrollUntilVisible(f, 200, scrollable: sayfaKaydirici().first);
       }
       await t.ensureVisible(f);
       await t.pump(const Duration(milliseconds: 200));
@@ -334,7 +340,7 @@ void main() {
       await t.tap(find.byKey(const ValueKey('menu-ayarlar')));
       await ek('70-ayarlar-$tema');
       if (find.byKey(const ValueKey('hesap-sil')).evaluate().isEmpty) {
-        await t.scrollUntilVisible(find.byKey(const ValueKey('hesap-sil')), 300, scrollable: find.byType(Scrollable).first);
+        await t.scrollUntilVisible(find.byKey(const ValueKey('hesap-sil')), 300, scrollable: sayfaKaydirici().first);
       }
       await t.ensureVisible(find.byKey(const ValueKey('hesap-sil')));
       await t.pumpAndSettle();
@@ -396,7 +402,7 @@ void main() {
 
     Future<void> dokun(String metin) async {
       final f = find.text(metin);
-      if (f.evaluate().isEmpty) await t.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).first);
+      if (f.evaluate().isEmpty) await t.scrollUntilVisible(f, 200, scrollable: sayfaKaydirici().first);
       expect(f, findsWidgets, reason: '"$metin" ekranda yok');
       await t.ensureVisible(f.first);
       await t.pumpAndSettle();

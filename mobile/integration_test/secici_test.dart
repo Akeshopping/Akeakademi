@@ -30,6 +30,12 @@ UygulamaModeli _model(SahteSunucu s) {
   return UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali'}));
 }
 
+/// Yan gezinmenin (tablet/yatay) kaydırıcısı hariç sayfa kaydırıcısı.
+Finder sayfaKaydirici() {
+  final nav = find.descendant(of: find.byKey(const ValueKey('yan-gezinme')), matching: find.byType(Scrollable)).evaluate().map((e) => e.widget).toSet();
+  return find.byWidgetPredicate((w) => w is Scrollable && !nav.contains(w));
+}
+
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -56,8 +62,8 @@ void main() {
     await binding.takeScreenshot('$ad-2-soru-coz-5-secili');
     await t.tap(find.text('TYT'));
     await t.pumpAndSettle();
-    await t.scrollUntilVisible(find.text('Matematik'), 200, scrollable: find.byType(Scrollable).first);
-    await t.drag(find.byType(Scrollable).first, const Offset(0, -220)); // alt gezinme çubuğunun altında kalmasın
+    await t.scrollUntilVisible(find.text('Matematik'), 200, scrollable: sayfaKaydirici().first);
+    await t.drag(sayfaKaydirici().first, const Offset(0, -220)); // alt gezinme çubuğunun altında kalmasın
     await t.pumpAndSettle();
     await t.tap(find.text('Matematik'));
     await t.pumpAndSettle();

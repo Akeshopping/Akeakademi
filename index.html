@@ -291,6 +291,7 @@ textarea.in{min-height:92px;resize:vertical;line-height:1.5}
 .timer.low{color:var(--bad);border-color:var(--bad);border-width:2px}
 .timer.low::before{content:"⏳ ";font-size:.8em}
 .qtools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.qtools .btn{min-height:44px}
+.run .qtools .btn.ghost,.run .qnav .btn:not(.pri){border-color:var(--line-strong);background:var(--card)}   /* kenar ≥3:1 (tests/deneme-kontrast-web.mjs) */
 .run>.rstat{margin-top:-6px;flex:0 0 auto}
 @media (max-width:480px){.runbar{gap:8px}.runbar .ttl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.runbar .timer{margin-inline-start:auto}}
 @media (min-width:900px){.run>.rstat{grid-column:1/-1}}

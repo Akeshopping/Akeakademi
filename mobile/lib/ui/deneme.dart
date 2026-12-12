@@ -1076,7 +1076,7 @@ class _DenemeSonucEkraniState extends State<DenemeSonucEkrani> {
             const SizedBox(height: 14),
             _DersDers(plan: plan, sorular: sorular, satirlar: satirlar),
           ],
-          if (oturum != null) ...[const SizedBox(height: 14), NetKurtarmaKarti(model: model, oturum: oturum!)],
+          if (widget.oturum != null) ...[const SizedBox(height: 14), NetKurtarmaKarti(model: model, oturum: widget.oturum!)],
           const SizedBox(height: 16),
           Semantics(header: true, child: const Text('Soru soru çözümler', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700))),
           const SizedBox(height: 8),

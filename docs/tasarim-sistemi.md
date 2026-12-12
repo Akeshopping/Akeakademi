@@ -102,3 +102,9 @@ Ayrı dal `tasarim/ake-rotasi-deneme`; **taban `tasarim/ake-rotasi` (#73, `d37d3
 - **Sonuç:** net, D/Y/B (değişmedi), Ders ders, soru listesi için Tümü/Yanlış/Boş/Doğru süzgeci (yalnız görünüm).
 - **Platform farkları (kalan):** web'de "Sonra bak/işaret" ve "Cevabı sil" var, Flutter'da yok (özellik farkı; bu dilimde eklenmedi, ürün kararı gerekir). Flutter'da cevap sunucuya anında yazılır ve silinemez; web'de yerel tutulur, bitişte gönderilir.
 - **"Boş soruları gözden geçir" pilotu:** mevcut işlev ya da kanıtlanmış başarı DEĞİLDİR. Burada yalnız uygulanabilir taslak çözüm (boş sayısı + numaralı dönüş) vardır; etkisi ölçülmemiştir, ürün kararı (ör. ayrı gözden geçirme sayfası, süre eşiği) ayrıca kaydedilmelidir.
+
+### Deneme — ek ayrıntılar (73246cf)
+- Yazı ≥1,5× iken durum şeridi sabit çubuk olmaz, listenin ilk öğesi olur (sabit çubuklar görünümün büyük kısmını kaplamasın); alt eylemler (Önceki/Sonraki) alt alta tam genişlikte olur; süre hapsi yazısı en çok 1,3×.
+- Gerekçe: 320 dp ve 2× yazıda "Deneme", "Önceki", "Sonraki" kelimenin ortasından bölünüyordu (CI görüntüsünde görüldü).
+- Kalan kusur: web'de 320 dp 2× yazıda sabit çubuklar görünümün ~%51'ini kaplar; web alt çubukta "Sonra bak / Cevabı sil / Sonraki" 390 dp 2× yazıda kalabalıktır (önceden vardı, bu dilimde çözülmedi).
+- Temizlik: kullanılmayan dosya silinmedi (temizlik listesi ayrı PR).

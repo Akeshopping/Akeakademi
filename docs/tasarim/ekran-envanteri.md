@@ -2,7 +2,7 @@
 
 Kaynak: kodun bu HEAD'deki hâli (`index.html` rotaları, `mobile/lib/ui/*`) ve testlerin kapsadığı ekranlar. "Rota" = AKE Rotası tasarım sistemi
 (şeffaflık Opak/Dengeli/Berrak, mercan palet, tek-eylem kartı, büyük yazı ≥1,5× kuralı, yatay menteşe/katlama uyarlaması) uygulanmış demektir.
-**Uygulamanın tamamı bitmedi:** Ana, Soru Çöz, Plan, Gelişim ve (bu turla) Giriş/Açılış Rota'ya taşındı; geri kalanı eski görünümde.
+**Uygulamanın tamamı bitmedi:** Ana, Soru Çöz, Plan, Gelişim, Giriş/Açılış ve (taslak dilimle, #74) Deneme Rota'ya taşındı; geri kalanı eski görünümde.
 
 | # | Ekran | Web (rota) | Flutter (dosya) | Durum | Platform farkı | Öncelik |
 |---|-------|------------|-----------------|-------|----------------|---------|
@@ -13,7 +13,7 @@ Kaynak: kodun bu HEAD'deki hâli (`index.html` rotaları, `mobile/lib/ui/*`) ve 
 | 5 | Soru Çöz (konu seçimi + çözüm) | `#banka` çözüm akışı, `#studyo` | `soru.dart`, `secim.dart` | **Rota** | Web'de ders/konu seçimi `vBank` içinde (eski görünüm, aşağıya bak) | Bitti (çözüm akışı) |
 | 6 | Soru arama / banka listesi | `#banka` (`vBank`) | `soru.dart` içinde liste | **Eski** | Web daha zengin filtre | Yüksek |
 | 7 | Paragraf | `#paragraf` (`vPara`) | ayrı ekran yok (`soru.dart` dersi olarak) | **Eski** | Yalnız web ayrı sayfa | Orta |
-| 8 | Deneme | `#deneme` (`vExam`), `#sonuc` | `deneme.dart` | **Eski** (menteşe uyarlaması yok) | Web canlı deneme + sonuç sayfası | Yüksek |
+| 8 | Deneme | `#deneme` (`vExam`, `vRun`), `#sonuc` | `deneme.dart` | **Rota (taslak dilim, PR #74; #73 üstünde)**: durum şeridi, boşa dönüş, her zaman onaylı bitirme, son 5 dk, sonuç süzgeci | Web: "Sonra bak", "Cevabı sil", cevap kâğıdı, AI/Net Kurtarma kartı yalnız web; Flutter: cevap sunucuya anında yazılır, yatay menteşe uyarlaması henüz yok | Bitti (taslak; gerçek cihaz yok) |
 | 9 | Plan | `#plan` (`vPlan`) | `plan.dart` | **Rota** | "Haftayı sıfırla" yalnız Flutter'da | Bitti |
 | 10 | Gelişim | `#gelisim` (`vProgress`) | `gelisim.dart` | **Rota** | Aynı kurallar; Flutter'da menteşe uyarlaması | Bitti |
 | 11 | AI öğretmen | `#ogretmen` (`vTutor`) | `ai.dart` | **Eski** | Web sohbet geçmişi; Flutter tek ekran | Yüksek |
@@ -24,7 +24,7 @@ Kaynak: kodun bu HEAD'deki hâli (`index.html` rotaları, `mobile/lib/ui/*`) ve 
 | 16 | Lig, Sınıf, Koç, SSS, Hakkımızda, Yasal | `vLig`, `vSinif`, `vKoc`, `vSSS`, `vHakkimizda`, `vLegal` | yok | **Eski** | Yalnız web | Düşük |
 
 ## Öncelik sırası (öneri)
-1. Deneme + sonuç, 2. Soru arama (banka), 3. AI öğretmen, 4. Menü + Ayarlar düzeni, 5. Paragraf, 6. Tanıtım gövdesi, 7. Paket/ödeme (mağaza açılınca).
+1. Soru arama (banka), 2. AI öğretmen, 3. Menü + Ayarlar düzeni, 4. Paragraf, 5. Tanıtım gövdesi, 6. Paket/ödeme (mağaza açılınca).
 Her biri için kural: web ve Flutter birlikte; kontrast ekran pikseline karşı; 320/390/820/1180/katlama; 1× ve 2× yazı; Opak/Berrak; açık/koyu.
 
 ## Kanıt sınıfları (bu turda hiçbir şey gerçek cihazda sınanmadı)

@@ -172,11 +172,23 @@ void main() {
       final f = find.byKey(const ValueKey('deneme-sik-1'));
       // Soğuk emülatörde soru yükü 4 sn'den uzun sürebilir (Davey: 6-13 sn kare). En çok ~20 sn gerçek süre bekle; çıkmazsa AÇIK nedenle kır (hata yutulmaz).
       await bekleBul(f, en: 200);
-      expect(f.evaluate().isNotEmpty || find.byType(Scrollable).evaluate().isNotEmpty, isTrue,
-          reason: 'Deneme sorusu 20 sn içinde çizilmedi (şık ve kaydırıcı yok)');
-      if (f.evaluate().isEmpty) {
-        await t.scrollUntilVisible(f, 200, scrollable: sayfaKaydirici().first);
+      // scrollUntilVisible, soru yüklenirken kaydırıcı geçici kaybolursa "Bad state: No element" ile ölüyordu (320/390 emülatör, gerçek zamanlı yükleme).
+      // Aynı kaydırmayı sınırlı döngüyle yapar; kaydırıcı yoksa kısa gerçek bekleme; sonunda şık yoksa AÇIK nedenle + ekran metniyle kırar.
+      for (var i = 0; i < 80 && f.evaluate().isEmpty; i++) {
+        if (find.byType(Scrollable).evaluate().isEmpty) {
+          await Future<void>.delayed(const Duration(milliseconds: 250));
+          await t.pump(const Duration(milliseconds: 100));
+          continue;
+        }
+        await t.drag(sayfaKaydirici().first, const Offset(0, -200), warnIfMissed: false);
+        await t.pump(const Duration(milliseconds: 100));
       }
+      if (f.evaluate().isEmpty) {
+        final metinler = t.widgetList<Text>(find.byType(Text)).map((x) => (x.data ?? x.textSpan?.toPlainText() ?? '').replaceAll('\n', ' ')).where((x) => x.trim().isNotEmpty).take(40).join(' | ');
+        // ignore: avoid_print
+        print('SIK_TANI kaydirici=${find.byType(Scrollable).evaluate().length} yukleniyor=${find.byType(CircularProgressIndicator).evaluate().length} metinler=$metinler');
+      }
+      expect(f, findsOneWidget, reason: 'Deneme 2. sorusunun şıkkı kaydırılsa da çizilmedi');
       await t.ensureVisible(f);
       await t.pump(const Duration(milliseconds: 200));
     }

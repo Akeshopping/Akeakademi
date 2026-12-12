@@ -29,4 +29,6 @@ Durum: taslak (PR #75, base `tasarim/ake-rotasi-deneme`). Hiçbir şey Productio
 - Dağıtım sırası: önce sunucu (Pages), sonra istemci. Eski sunucuya `null` giden yeni istemci `400` alır; arayüz "Cevap silinemedi" gösterir ve cevabı olduğu gibi bırakır.
 
 ## 3. Net Kurtarma / AI kartı (eşdeğerlik durumu)
-Web sonuç ekranında Net Kurtarma ve AI kartı var; Flutter'da Net Kurtarma ayrı ekranda (`net_kurtarma`), AI kartı sonuç ekranında yok. Paket bağımlılığı: ikisi de Premium/paket denetimine bağlıdır (web `aiOn()`; Flutter ilgili ekranın paket kontrolü). Eşdeğer erişim bu dilimde SAĞLANMADI; envanterde açık kalır.
+- **Net Kurtarma**: web sonuç ekranında var; Flutter'da ayrı ekranın yanında artık Deneme sonucunda da `NetKurtarmaKarti` gösterilir (aynı `/api/soru/net-kurtarma?oturum=`; paket denetimini sunucu uygular, istemci yalnız yanıtı gösterir). Eşdeğer erişim: SAĞLANDI (widget testi ve CI; gerçek cihaz yok).
+- **AI kartı**: web sonuç ekranında var (`aiOn()` paket denetimi); Flutter Deneme sonucunda YOK. Eşdeğer erişim SAĞLANMADI; envanterde açık fark olarak durur. Bu yüzden 'tam platform eşliği' denmez.
+- **Kayıt zamanı farkı**: web yazmayı bitirmeye bırakır (`web-cevap` kuyruğu, ilk cevap kazanır); Flutter her seçimde yazar (son cevap kazanır). Bu PR değiştirmez.

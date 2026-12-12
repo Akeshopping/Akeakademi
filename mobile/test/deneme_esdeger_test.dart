@@ -59,6 +59,20 @@ Future<String> _oturum(UygulamaModeli m) async {
 }
 
 void main() {
+  testWidgets('Sonra bak: ekran okuyucu ipucu işaretin yalnız bu cihazda tutulduğunu söyler (işaretliyken de)', (t) async {
+    final h = t.ensureSemantics();
+    final s = SahteSunucu();
+    final m = await _kur(t, s, 390, 844, 1.0);
+    final oturum = await _oturum(m);
+    await _goster(t, DenemeEkrani(model: m, plan: DenemePlani(adet: 2, sureDk: 20, ders: 'mat'), devam: oturum));
+    final dugme = find.byKey(const ValueKey('deneme-isaret'));
+    expect(t.getSemantics(dugme).hint, contains('yalnız bu cihazda'), reason: 'işaretsizken ipucu okunur');
+    expect(t.getSemantics(dugme).hint, contains('eşitlenmez'));
+    await _dokun(t, dugme);
+    expect(t.getSemantics(dugme).hint, contains('yalnız bu cihazda'), reason: 'işaretliyken de ipucu okunur');
+    h.dispose();
+  });
+
   testWidgets('Sonra bak: işaretlenir, sayı/palet/kâğıt/bitirme onayında görünür; ekrandan çıkıp dönünce KORUNUR (cihazda)', (t) async {
     final h = t.ensureSemantics();
     final s = SahteSunucu();

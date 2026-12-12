@@ -26,7 +26,7 @@ Future<UygulamaModeli> _kur(WidgetTester t, SahteSunucu s, double w, double h, d
 }
 
 Future<void> _goster(WidgetTester t, Widget ekran) async {
-  await t.pumpWidget(MaterialApp(key: UniqueKey(), theme: akeTema(), home: ekran));
+  await t.pumpWidget(MaterialApp(key: UniqueKey(), theme: akeTema(koyu: false), home: ekran));
   await t.pumpAndSettle();
 }
 

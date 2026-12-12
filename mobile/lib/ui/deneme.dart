@@ -962,13 +962,13 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
               if (secili != null)
                 OutlinedButton(
                   key: const ValueKey('deneme-cevap-sil'),
-                  style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48), side: BorderSide(color: t.cizgi), foregroundColor: t.murekkep),
+                  style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48), side: BorderSide(color: t.cizgiGuclu), foregroundColor: t.murekkep),
                   onPressed: _kaydediliyor || _bitiyor ? null : _sil,
                   child: const Text('Cevabı sil'),
                 ),
               OutlinedButton(
                 key: const ValueKey('deneme-kagit'),
-                style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48), side: BorderSide(color: t.cizgi), foregroundColor: t.murekkep),
+                style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48), side: BorderSide(color: t.cizgiGuclu), foregroundColor: t.murekkep),
                 onPressed: _kagit,
                 child: const Text('Cevap kâğıdı'),
               ),

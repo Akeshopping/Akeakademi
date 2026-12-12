@@ -37,6 +37,9 @@ for OLCEK in ${2:?yazi olcegi}; do
       elif grep -q "device offline\|Service has disappeared" "$LOG"; then FAZ="YÜRÜYÜŞ SIRASINDA — emülatör/uygulama bağlantısı koptu (cihaz offline)"
       else FAZ="YÜRÜYÜŞ SIRASINDA — başka hata (log'a bak)"; fi
       echo "TANI: $FAZ" | tee -a kanit/cihaz.txt
+      # İş günlüğüne özet (artifact indirilemese de nedeni gösterir): bellek örneğinin son hâli + logcat'te ölüm/bellek izleri.
+      echo "--- BELLEK (son örnekler) ---"; tail -n 14 kanit/bellek-$G-x$OLCEK.txt 2>/dev/null
+      echo "--- LOGCAT (lmkd/öldürme/çökme/ANR/emülatör) ---"; grep -aiE "lmkd|lowmemory|low memory|killing|Fatal signal|FATAL EXCEPTION|ANR in|am_kill|process died|has died|SurfaceFlinger.*(error|fail)|qemu|goldfish.*(error|fail)" kanit/logcat-$G-x$OLCEK.txt 2>/dev/null | tail -n 25
       DRIVE_HATASI=1
     fi
     for f in ekran-kanit/*.png; do [ -e "$f" ] && cp "$f" "kanit/ekranlar/x$OLCEK-$(basename "$f")"; done

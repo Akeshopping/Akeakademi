@@ -119,7 +119,17 @@ void main() {
       await t.pumpAndSettle();
       await t.pump(const Duration(milliseconds: 600)); // sayfa geçişi ve sekme göstergesi tamamen otursun
       await t.pumpAndSettle();
-      expect(t.takeException(), isNull, reason: 'ekranda taşma/çizim hatası: $ad');
+      final hata = t.takeException();
+      if (hata != null) {
+        // Aralıklı iOS taşması (hesap-sil-onay-koyu 142/182 px) kök neden tanısı: tam hata metni (oluşturan widget zinciri) + ekran/yazı/klavye/güvenli alan.
+        final v = t.view;
+        // ignore: avoid_print
+        print('TASMA_TANI $ad | ${hata is FlutterError ? hata.toStringDeep() : hata} | mantiksal=${(v.physicalSize / v.devicePixelRatio)} dpr=${v.devicePixelRatio} '
+            'yaziOlcek=${t.platformDispatcher.textScaleFactor} klavye(viewInsets.alt)=${v.viewInsets.bottom} guvenliAlan(alt/ust)=${v.padding.bottom}/${v.padding.top} '
+            'parlaklik=${t.platformDispatcher.platformBrightness} azaltHareket=${t.platformDispatcher.accessibilityFeatures.disableAnimations}');
+        await binding.takeScreenshot('$g-HATA-tasma-$ad');
+      }
+      expect(hata, isNull, reason: 'ekranda taşma/çizim hatası: $ad');
       await binding.takeScreenshot('$g-$ad');
     }
 

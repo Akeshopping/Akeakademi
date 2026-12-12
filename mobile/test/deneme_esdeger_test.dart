@@ -69,7 +69,7 @@ void main() {
     await _dokun(t, find.byKey(const ValueKey('deneme-isaret')));
     expect(find.text('İşareti kaldır'), findsOneWidget);
     await _ust(t);
-    expect(find.text('1 işaretli'), findsOneWidget);
+    expect(find.text('1 işaretli · bu cihazda'), findsOneWidget);
     await _gor(t, find.byKey(const ValueKey('palet-0')));
     expect(find.bySemanticsLabel(RegExp('Soru 1, boş, işaretli')), findsOneWidget);
     expect(s.istekler.where((e) => e.url.path.contains('isaret')).length, 0, reason: 'işaret sunucuya gitmez');
@@ -77,7 +77,7 @@ void main() {
     await t.pumpWidget(const SizedBox());
     await _goster(t, DenemeEkrani(model: m, plan: DenemePlani(adet: 2, sureDk: 20, ders: 'mat'), devam: oturum));
     await _ust(t);
-    expect(find.text('1 işaretli'), findsOneWidget, reason: 'oturuma dönünce işaret korunur');
+    expect(find.text('1 işaretli · bu cihazda'), findsOneWidget, reason: 'oturuma dönünce işaret korunur');
     // işareti kaldır → kalıcı olarak da kalkar
     await _dokun(t, find.byKey(const ValueKey('deneme-isaret')));
     expect(await m.devamKaydi.isaretler(m.kullanici!.id, oturum), isEmpty);
@@ -160,6 +160,7 @@ void main() {
     await _dokun(t, find.byKey(const ValueKey('deneme-isaret')));
     await _dokun(t, find.byKey(const ValueKey('deneme-kagit')));
     expect(find.text('Cevap kâğıdı · 1/2 cevaplandı'), findsOneWidget);
+    expect(find.byKey(const ValueKey('kagit-sinir')), findsOneWidget, reason: 'işaretin yalnız bu cihazda kaldığı açık yazılı');
     expect(find.bySemanticsLabel(RegExp('Soru 1, şık C, işaretli, bu soruya git')), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('Soru 2, boş, bu soruya git')), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('kagit-1')));
@@ -169,7 +170,7 @@ void main() {
     await _ust(t);
     await t.tap(find.byKey(const ValueKey('deneme-bitir')));
     await t.pumpAndSettle();
-    expect(find.text('İşaretli sorular (sonra bak)'), findsOneWidget);
+    expect(find.text('İşaretli sorular (sonra bak · yalnız bu cihazda)'), findsOneWidget);
     expect(find.byKey(const ValueKey('deneme-isaretli-0')), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('deneme-isaretli-0')));
     await t.pumpAndSettle();

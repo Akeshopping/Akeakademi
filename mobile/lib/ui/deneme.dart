@@ -592,6 +592,7 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
                 child: Semantics(header: true, child: Text('Cevap kâğıdı · ${_cevaplar.length}/${o.sorular.length} cevaplandı', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700))),
               ),
+              Padding(padding: const EdgeInsets.fromLTRB(20, 0, 20, 8), child: Text('İşaretler yalnız bu cihazda tutulur; başka cihazla eşitlenmez.', key: const ValueKey('kagit-sinir'), style: TextStyle(color: t.murekkep2, fontSize: 13))),
               Flexible(
                 child: ListView(
                   key: const ValueKey('deneme-kagit-liste'),
@@ -693,7 +694,7 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
                 ],
                 if (isaretNo.isNotEmpty) ...[
                   const SizedBox(height: 12),
-                  Text('İşaretli sorular (sonra bak)', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w700, fontSize: 13)),
+                  Text('İşaretli sorular (sonra bak · yalnız bu cihazda)', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w700, fontSize: 13)),
                   const SizedBox(height: 8),
                   Wrap(spacing: 6, runSpacing: 6, children: [
                     for (final i in isaretNo)
@@ -871,7 +872,7 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
             Text('Soru ${_sira + 1} / ${o.sorular.length}', style: const TextStyle(fontWeight: FontWeight.w700)),
             Text('${_cevaplar.length} cevaplandı', style: TextStyle(color: t.murekkep2, fontSize: 13)),
             Text('$bos boş', key: const ValueKey('deneme-bos-sayi'), style: TextStyle(color: bos == 0 ? t.murekkep2 : t.murekkep, fontSize: 13, fontWeight: bos == 0 ? FontWeight.w400 : FontWeight.w700)),
-            if (_isaret.isNotEmpty) Text('${_isaret.length} işaretli', key: const ValueKey('deneme-isaret-sayi'), style: TextStyle(color: t.murekkep, fontSize: 13, fontWeight: FontWeight.w700)),
+            if (_isaret.isNotEmpty) Text('${_isaret.length} işaretli · bu cihazda', key: const ValueKey('deneme-isaret-sayi'), style: TextStyle(color: t.murekkep, fontSize: 13, fontWeight: FontWeight.w700)),
           ]),
           const SizedBox(height: 8),
           Semantics(
@@ -947,10 +948,11 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
                 button: true,
                 toggled: _isaret.contains(soru.id),
                 label: _isaret.contains(soru.id) ? 'İşareti kaldır' : 'Sonra bak, soruyu işaretle',
+                hint: 'İşaret yalnız bu cihazda tutulur, başka cihazla eşitlenmez',
                 excludeSemantics: true,
                 child: OutlinedButton(
                   key: const ValueKey('deneme-isaret'),
-                  style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48), side: BorderSide(color: _isaret.contains(soru.id) ? t.murekkep : t.cizgi, width: _isaret.contains(soru.id) ? 2 : 1), foregroundColor: t.murekkep),
+                  style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48), side: BorderSide(color: _isaret.contains(soru.id) ? t.murekkep : t.cizgiGuclu, width: _isaret.contains(soru.id) ? 2 : 1), foregroundColor: t.murekkep),
                   onPressed: _bitiyor ? null : _isaretle,
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
                     Icon(_isaret.contains(soru.id) ? Icons.flag_rounded : Icons.outlined_flag_rounded, size: 20),

@@ -203,7 +203,7 @@ class _AiSekmesiState extends State<AiSekmesi> {
     final t = context.ake;
     final kalan = d.aiMesajLimit - d.aiMesaj;
     const oneriler = ['Türevde zincir kuralını bir örnekle anlat', 'Paragraf sorularında nasıl hızlanırım?', 'Bugün ne çalışmalıyım?', 'Mol kavramını sıfırdan anlat', 'Divan edebiyatı nazım şekillerini özetle', 'Present perfect ile past simple farkı ne?'];
-    return Column(children: [
+    return LayoutBuilder(builder: (context, kisit) => Column(children: [
       Expanded(
         child: ListView(
           controller: _kaydirma,
@@ -253,10 +253,13 @@ class _AiSekmesiState extends State<AiSekmesi> {
           ],
         ),
       ),
-      Container(
+      // Yazı alanı alanın en çok yarısını alır, fazlası kendi içinde kayar: ekran klavyesi + büyük yazıda "RenderFlex taşması" olmaz.
+      ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: kisit.maxHeight * 0.5),
+        child: Container(
         decoration: BoxDecoration(color: t.kart, border: Border(top: BorderSide(color: t.cizgi))),
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
+        child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
           Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
           Expanded(
             child: TextField(
@@ -284,8 +287,8 @@ class _AiSekmesiState extends State<AiSekmesi> {
               padding: const EdgeInsets.only(top: 6),
               child: Align(alignment: Alignment.centerLeft, child: Text('Bu ay ${kalan < 0 ? 0 : kalan} mesaj hakkın kaldı. Soru sorduğunda kullanılır.', key: const ValueKey('ai-kota-notu'), style: TextStyle(color: t.murekkep3, fontSize: 12.5))),
             ),
-        ]),
-      ),
-    ]);
+        ])),
+      )),
+    ]));
   }
 }

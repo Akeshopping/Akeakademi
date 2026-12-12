@@ -290,6 +290,10 @@ textarea.in{min-height:92px;resize:vertical;line-height:1.5}
 .timer{font:600 18px/1 var(--f-mono);padding:7px 11px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-variant-numeric:tabular-nums}
 .timer.low{color:var(--bad);border-color:var(--bad);border-width:2px}
 .timer.low::before{content:"⏳ ";font-size:.8em}
+.qtools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.qtools .btn{min-height:44px}
+.run>.rstat{margin-top:-6px;flex:0 0 auto}
+@media (max-width:480px){.runbar{gap:8px}.runbar .ttl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.runbar .timer{margin-inline-start:auto}}
+@media (min-width:900px){.run>.rstat{grid-column:1/-1}}
 .rstat{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;padding:0;font-size:13.5px;color:var(--ink2)}
 .rstat b{color:var(--ink);font-variant-numeric:tabular-nums}
 .rstat .btn{min-height:44px}
@@ -9198,18 +9202,18 @@ function vRun() {
   const timerTxt = R.dur ? fmtDur((R.start + R.dur * 1000 - Date.now()) / 1000) : fmtDur((Date.now() - R.start) / 1000);
   return `<div class="run">
   <div class="runbar"><button class="btn sm ghost" data-a="runExit">${icon("back")} Çık</button><span class="ttl">${esc(R.title)}</span>
-    <span class="timer${R.dur && R.start + R.dur * 1000 - Date.now() < 300000 ? " low" : ""}" id="timer" title="${R.dur ? "Kalan süre" : "Geçen süre"}">${timerTxt}</span>${R.mode === "exam" ? `<button class="btn sm ghost" data-a="flag" aria-pressed="${!!R.flag[i]}">${icon("flag")} ${R.flag[i] ? "İşaretli" : "İşaretle"}</button>` : ""}<button class="btn sm pri" data-a="finishAsk">Bitir</button><div class="rstat" id="rstat"><span><b>${answered}</b> cevaplandı</span><span><b>${R.qs.length - answered}</b> boş</span>${R.flag.some(Boolean) ? `<span><b>${R.flag.filter(Boolean).length}</b> işaretli</span>` : ""}${(() => { const n = R.qs.length; for (let k = 1; k <= n; k++) { const j = (i + k) % n; if (R.ans[j] == null) return `<button class="btn sm ghost" data-a="siradakiBos">Sıradaki boş soru (${j + 1})</button>`; } return ""; })()}</div></div>
+    <span class="timer${R.dur && R.start + R.dur * 1000 - Date.now() < 300000 ? " low" : ""}" id="timer" title="${R.dur ? "Kalan süre" : "Geçen süre"}">${timerTxt}</span>${R.mode === "exam" ? `<button class="btn sm ghost" data-a="flag" aria-pressed="${!!R.flag[i]}">${icon("flag")} ${R.flag[i] ? "İşaretli" : "İşaretle"}</button>` : ""}<button class="btn sm pri" data-a="finishAsk">Bitir</button></div>
+  <div class="rstat" id="rstat"><span><b>${answered}</b> cevaplandı</span><span><b>${R.qs.length - answered}</b> boş</span>${R.flag.some(Boolean) ? `<span><b>${R.flag.filter(Boolean).length}</b> işaretli</span>` : ""}${(() => { const n = R.qs.length; for (let k = 1; k <= n; k++) { const j = (i + k) % n; if (R.ans[j] == null) return `<button class="btn sm ghost" data-a="siradakiBos">Sıradaki boş soru (${j + 1})</button>`; } return ""; })()}</div>
   ${UI.toast ? `<div class="run-toast" role="status">${esc(UI.toast)}${UI.toastGeri ? `<button type="button" class="toast-geri" data-a="taskUndo">Geri al</button>` : ""}</div>` : ""}
   <div class="rprog" role="progressbar" aria-label="Soru ilerlemesi" aria-valuemin="1" aria-valuemax="${R.qs.length}" aria-valuenow="${i + 1}" aria-valuetext="Soru ${i + 1} / ${R.qs.length}, ${answered} cevaplandı">${R.qs.map((_, j) => `<i class="${j === i ? "cur" : R.ans[j] != null ? "dn" : ""}"></i>`).join("")}</div>
   <div class="rmain">
   <div class="qcard">
     <div class="qmeta"><span class="qno">Soru ${i + 1}/${R.qs.length}</span>${R.secs.length > 1 && sec.n !== subj ? `<span class="pill">${esc(sec.n)}</span>` : ""}<span class="pill" data-g="${dg(q.s)}">${esc(subj)}</span>${sesBtn("sesSoru", "", "soru:" + q.id)}<span class="small muted">${esc(q.t)}${q.d ? " · " + DIFF[q.d] : ""}${q.src === "ai" ? " · AI" : ""}</span>
       ${R.kind === "para" ? `<span class="mono small" style="margin-left:auto" id="qtimer">${rev ? (R.times[i] || 0) + " sn" : Math.floor((Date.now() - R.qStart) / 1000) + " sn"}</span>` : ""}</div>
-    <div class="qbody">${q.p ? `<div class="passage">${fq(q.p)}</div>` : ""}${q.fig ? figSVG(q.fig) : ""}<div class="qtext">${fq(q.q)}</div><div class="opts" role="group" aria-label="Seçenekler">${opts}</div>${expl}</div>
+    <div class="qbody">${q.p ? `<div class="passage">${fq(q.p)}</div>` : ""}${q.fig ? figSVG(q.fig) : ""}<div class="qtext">${fq(q.q)}</div><div class="opts" role="group" aria-label="Seçenekler">${opts}</div>${R.mode === "exam" ? `<div class="qtools" role="group" aria-label="Soru araçları"><button class="btn ghost" data-a="flag" aria-pressed="${!!R.flag[i]}">${icon("flag")} ${R.flag[i] ? "İşareti kaldır" : "Sonra bak"}</button>${sel != null ? `<button class="btn ghost" data-a="clearAns">Cevabı sil</button>` : ""}</div>` : ""}${expl}</div>
   </div>
   <div class="qnav"><button class="btn" data-a="prev"${i ? "" : " disabled"}>Önceki</button>
-    <div class="row">${R.mode === "exam" ? `<button class="btn ghost" data-a="flag">${icon("flag")} ${R.flag[i] ? "İşareti kaldır" : "Sonra bak"}</button>` : ""}${R.mode === "exam" && sel != null ? `<button class="btn ghost" data-a="clearAns">Cevabı sil</button>` : ""}
-    ${R.mode === "study" && sel != null && !R.rev[i] ? `<button class="btn pri" data-a="answer" aria-label="Cevapla, seçimin ${LET[perm.indexOf(sel)]}">Cevapla · ${LET[perm.indexOf(sel)]}</button>` : last ? `<button class="btn pri" data-a="finishAsk">Bitir<span class="qn-uz"> ve değerlendir</span></button>` : `<button class="btn pri" data-a="next">Sonraki</button>`}</div></div>
+    <div class="row">${R.mode === "study" && sel != null && !R.rev[i] ? `<button class="btn pri" data-a="answer" aria-label="Cevapla, seçimin ${LET[perm.indexOf(sel)]}">Cevapla · ${LET[perm.indexOf(sel)]}</button>` : last ? `<button class="btn pri" data-a="finishAsk">Bitir<span class="qn-uz"> ve değerlendir</span></button>` : `<button class="btn pri" data-a="next">Sonraki</button>`}</div></div>
   </div>
   <div class="sheet"><div class="sheet-h"><button class="btn sm ghost" data-a="sheetToggle" aria-expanded="${open}">Cevap kâğıdı ${open ? "▴" : "▾"}</button><span class="mono small">${answered}/${R.qs.length} işaretli</span></div>
     ${open ? `<div class="sheet-grid">${R.secs.map(s => `${R.secs.length > 1 ? `<div class="sec-lbl">${esc(s.n)}</div>` : ""}${R.qs.slice(s.from, s.to).map((qq, k) => sheetRow(s.from + k)).join("")}`).join("")}</div>` : ""}</div>

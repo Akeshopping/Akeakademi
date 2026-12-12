@@ -54,7 +54,9 @@ for (const [w, h] of [[320, 640], [390, 844], [820, 1180], [1280, 800]]) for (co
   await p.click('.runbar [data-a="finishAsk"]'); await p.waitForTimeout(250);
   await p.click('.bosnolar button >> nth=2'); await p.waitForTimeout(250); d = await durum(p); ok(d.cur === 3 && !d.bitti && d.modal === null, `${e}: boş soru numarası → o soruya gider, bitmez`);
   ok(await tasma(p) <= 0, `${e}: yatay taşma yok`);
-  { const bh = await p.evaluate(() => { const r = document.querySelector('.runbar').getBoundingClientRect(); const q = document.querySelector('.qnav').getBoundingClientRect(); return [r.height, q.height, innerHeight]; }); ok(bh[0] + bh[1] <= bh[2] * 0.6, `${e}: sabit üst çubuk (${Math.round(bh[0])}) + alt çubuk (${Math.round(bh[1])}) görünümün %60'ını aşmaz (${bh[2]})`); }
+  { await p.evaluate(() => scrollTo(0, 300)); const bh = await p.evaluate(() => { const r = document.querySelector('.runbar').getBoundingClientRect(); const q = document.querySelector('.qnav').getBoundingClientRect(); return [r.bottom, q.height, innerHeight]; });
+    const kul = bh[2] - bh[0] - bh[1]; console.log(`ALAN ${e}: kullanılabilir soru alanı ${Math.round(kul)} / ${bh[2]} px (%${Math.round(100 * kul / bh[2])}); sabit üst ${Math.round(bh[0])} + alt ${Math.round(bh[1])}`);
+    ok(kul >= bh[2] * 0.55, `${e}: kullanılabilir soru alanı görünümün %55'inden az değil (${Math.round(kul)}/${bh[2]})`); }
   await p.click('.runbar [data-a="finishAsk"]'); await p.waitForTimeout(250);
   await p.click('[data-a="finishGo"]'); await p.waitForFunction(() => !RUN && !!UI.resultId, null, { timeout: 8000 }).catch(() => { }); await p.waitForTimeout(400);
   ok(await p.evaluate(() => !RUN && !!UI.resultId), `${e}: Bitir → sonuç`);

@@ -210,6 +210,7 @@ void main() {
 
     Future<void> sekme(int i) async {
       // Yatay tablette klavye açıkken yan gezinme kaydırılabilir (2ce506cb); kullanıcı gibi önce sekmeyi görünür kıl.
+      await bekleBul(find.byKey(ValueKey('sekme-$i')), en: 200); // giriş geçişi gerçek zamanda uzayabilir (1180×1.5: sekme henüz çizilmemişti)
       await t.ensureVisible(find.byKey(ValueKey('sekme-$i')));
       await t.pumpAndSettle();
       await t.tap(find.byKey(ValueKey('sekme-$i')));

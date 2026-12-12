@@ -31,6 +31,8 @@ Future<void> _goster(WidgetTester t, Widget ekran, {bool koyu = false}) async {
   await t.pumpAndSettle();
 }
 
+void _temiz(WidgetTester t, String adim) => expect(t.takeException(), isNull, reason: 'taşma/çizim hatası: $adim');
+
 void main() {
   for (final (w, h) in [(320.0, 640.0), (390.0, 844.0)]) {
     for (final olcek in [1.0, 2.0]) {
@@ -50,16 +52,20 @@ void main() {
           // Boşa dönüş: sıradaki boş soru
           await t.tap(find.byKey(const ValueKey('deneme-siradaki-bos')));
           await t.pumpAndSettle();
+          _temiz(t, 'adım 1');
           expect(find.text('Soru 2 / 2'), findsOneWidget);
           await t.ensureVisible(find.byKey(const ValueKey('deneme-sik-2')));
           await t.pumpAndSettle();
+          _temiz(t, 'adım 2');
           await t.tap(find.byKey(const ValueKey('deneme-sik-2')));
           await t.pumpAndSettle();
+          _temiz(t, 'adım 3');
           expect(find.text('1 cevaplandı'), findsOneWidget);
           expect(find.text('1 boş'), findsOneWidget);
           // Bitirme onayı: her zaman sorulur; boş soru numarasıyla görünür
           await t.tap(find.byKey(const ValueKey('deneme-bitir')));
           await t.pumpAndSettle();
+          _temiz(t, 'adım 4');
           expect(t.takeException(), isNull, reason: 'onay penceresi taşmaz');
           expect(find.text('Denemeyi bitir?'), findsOneWidget);
           expect(find.byKey(const ValueKey('deneme-bitir-ozet')), findsOneWidget);
@@ -67,6 +73,7 @@ void main() {
           final kay = find.byKey(const ValueKey('deneme-bitir-kaydirma'));
           await t.dragUntilVisible(find.byKey(const ValueKey('deneme-bitir-onay')), kay, const Offset(0, -120), maxIteration: 80);
           await t.pumpAndSettle();
+          _temiz(t, 'adım 5');
           final don = t.getRect(find.byKey(const ValueKey('deneme-bosa-don'))), bit = t.getRect(find.byKey(const ValueKey('deneme-bitir-onay')));
           expect(don.height, greaterThanOrEqualTo(48));
           expect(bit.height, greaterThanOrEqualTo(48));
@@ -75,27 +82,33 @@ void main() {
           await t.dragUntilVisible(find.text('Devam et'), kay, const Offset(0, 120), maxIteration: 80);
           await t.tap(find.text('Devam et'));
           await t.pumpAndSettle();
+          _temiz(t, 'adım 6');
           expect(s.istekler.where((r) => r.url.path.contains('bitir')), isEmpty, reason: 'onaysız bitirme yok');
           // "Boş sorulara dön": bitirmeden soru 1'e gider
           await t.tap(find.byKey(const ValueKey('deneme-bitir')));
           await t.pumpAndSettle();
+          _temiz(t, 'adım 7');
           await t.dragUntilVisible(find.byKey(const ValueKey('deneme-bosa-don')), kay, const Offset(0, 120), maxIteration: 80);
           await t.tap(find.byKey(const ValueKey('deneme-bosa-don')));
           await t.pumpAndSettle();
+          _temiz(t, 'adım 8');
           expect(find.text('Soru 1 / 2'), findsOneWidget);
           expect(s.istekler.where((r) => r.url.path.contains('bitir')), isEmpty);
           // Gerçekten bitir: soru 1 boş kalır
           await t.tap(find.byKey(const ValueKey('deneme-bitir')));
           await t.pumpAndSettle();
+          _temiz(t, 'adım 9');
           await t.dragUntilVisible(find.byKey(const ValueKey('deneme-bitir-onay')), kay, const Offset(0, -120), maxIteration: 80);
           await t.tap(find.byKey(const ValueKey('deneme-bitir-onay')));
           await t.pumpAndSettle();
+          _temiz(t, 'adım 10');
           expect(find.byKey(const ValueKey('deneme-net')), findsOneWidget);
           expect(find.textContaining('doğru ·'), findsOneWidget);
           // Sonuç süzgeci: Boş → yalnız boş kart
           await t.dragUntilVisible(find.byKey(const ValueKey('deneme-filtre-bos')), find.byType(Scrollable).first, const Offset(0, -150), maxIteration: 80);
           await t.tap(find.byKey(const ValueKey('deneme-filtre-bos')));
           await t.pumpAndSettle();
+          _temiz(t, 'adım 11');
           expect(find.textContaining('Boş bıraktın'), findsOneWidget);
           expect(t.takeException(), isNull);
           await t.pumpWidget(const SizedBox());

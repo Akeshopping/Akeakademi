@@ -728,7 +728,11 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
     final siradaki = _siradakiBos();
     return Column(children: [
       // Sabit durum şeridi: hangi soru, kaç cevap, kaç boş, boşa dönüş, bitirme; kaydırmayla kaybolmaz.
-      Container(
+      // Büyük yazıda şerit ekranın üçte birini aşmaz; aşarsa kendi içinde kayar (soru alanı daima görünür kalır).
+      ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.3),
+        child: SingleChildScrollView(
+          child: Container(
         key: const ValueKey('deneme-serit'),
         decoration: BoxDecoration(color: t.kart, border: Border(bottom: BorderSide(color: t.cizgi))),
         padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
@@ -748,12 +752,11 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
           const SizedBox(height: 4),
           Wrap(spacing: 8, children: [
             if (siradaki != null)
-              TextButton.icon(
+              TextButton(
                 key: const ValueKey('deneme-siradaki-bos'),
                 style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
                 onPressed: () => setState(() => _sira = siradaki),
-                icon: const Icon(Icons.skip_next_rounded, size: 20),
-                label: Text('Sıradaki boş soru (${siradaki + 1})'),
+                child: Text('Sıradaki boş soru (${siradaki + 1})'),
               ),
             TextButton(
               key: const ValueKey('deneme-bitir'),
@@ -763,6 +766,8 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
             ),
           ]),
         ]),
+          ),
+        ),
       ),
       Expanded(
         child: ListView(

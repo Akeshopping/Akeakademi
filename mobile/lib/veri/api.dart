@@ -274,6 +274,13 @@ class AkeApi {
     if (y['kaydedildi'] != true) throw const ApiHata(HataTuru.sunucu, mesaj: 'Cevap kaydedilemedi.');
   }
 
+  /// Sınavda cevabı siler (boş bırakır). SÖZLEŞME EKİ: `secim:null` yalnız deneme oturumunda; eski sunucu 400 döner
+  /// (arayüz "silinemedi" der, cevap olduğu gibi kalır). Bkz. docs/tasarim/deneme-veri-sozlesmesi.md
+  Future<void> sinavCevabiSil({required String oturum, required String soru}) async {
+    final y = await _istek('POST', '/api/soru/cevap', govde: {'oturum': oturum, 'soru': soru, 'secim': null});
+    if (y['kaydedildi'] != true) throw const ApiHata(HataTuru.sunucu, mesaj: 'Cevap silinemedi.');
+  }
+
   Future<OturumSonucu> bitir(String oturum) async =>
       OturumSonucu.fromJson(await _istek('POST', '/api/soru/bitir', govde: {'oturum': oturum}));
 

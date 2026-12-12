@@ -91,6 +91,7 @@ class SahteSunucu {
   bool odakHata = false;
   bool veriHata = false; // true: /api/hesap/veri GET 500 döner (Ana sayfa gerçek 'veri yok' durumu)
   String? sonModu;
+  bool eskiSunucu = false; // true: `secim:null` (cevabı sil) henüz desteklenmiyor → 400
   final Map<String, List<(String soru, int secim)>> sinavCevaplari = {};
   // ---- devam (GET /acik · POST /devam): sözleşme docs/soru-bankasi-api.md ----
   final Map<String, String> oturumModu = {}; // oturum -> practice | exam
@@ -387,8 +388,9 @@ class SahteSunucu {
       if (yol == '/api/soru/cevap' && sonModu == 'exam') {
         cevapSayisi++;
         final l = sinavCevaplari.putIfAbsent(b['oturum'] as String, () => []);
+        if (b['secim'] == null && eskiSunucu) return _y(400, {'error': 'secim', 'message': 'secim 0-4 arasında tamsayı olmalı.'}); // sözleşme eki yokken
         l.removeWhere((e) => e.$1 == b['soru']);
-        l.add((b['soru'] as String, b['secim'] as int));
+        if (b['secim'] != null) l.add((b['soru'] as String, b['secim'] as int)); // null = cevabı sil (sınavda)
         return _y(200, {'kaydedildi': true}); // sınav: anahtar YOK
       }
       if (yol == '/api/soru/cevap') {

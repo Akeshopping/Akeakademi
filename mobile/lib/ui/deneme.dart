@@ -693,13 +693,16 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
                     // Sürekli anons YOK: liveRegion kapalı; okuyucu süreyi ancak odak gelince okur.
                     label: _plan.sureDk == 0 ? 'Geçen süre ${sureMetni(_kalanSn)}' : 'Kalan süre ${sureMetni(_kalanSn)}${_sureAzaldi ? ', son 5 dakika' : ''}',
                     child: ExcludeSemantics(
-                      child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      child: MediaQuery(
+                        data: MediaQuery.of(context).copyWith(textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3)),
+                        child: Row(mainAxisSize: MainAxisSize.min, children: [
                         if (_sureAzaldi) ...[
                           Icon(Icons.hourglass_bottom_rounded, size: 16, color: context.ake.mercanAcik),
                           const SizedBox(width: 4),
                         ],
                         Text(sureMetni(_kalanSn), style: rakamStili(_sureAzaldi ? context.ake.mercanAcik : AkeTok.porselen, 15, agirlik: FontWeight.w700)),
                       ]),
+                      ),
                     ),
                   ),
                 ),
@@ -719,6 +722,18 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
                 : _icerik(t, o),
       ),
     );
+  }
+
+  /// Önceki / Sonraki (Bitir). Yazı ≥1,5× iken düğmeler alt alta ve tam genişlikte: etiket kelimenin ortasından bölünmez.
+  Widget _altEylemler(OturumYaniti o) {
+    final onceki = AkeDugme('Önceki', tur: DugmeTuru.cizgili, basinca: _sira == 0 ? null : () => setState(() => _sira--));
+    final sonraki = _sira + 1 < o.sorular.length
+        ? AkeDugme('Sonraki', basinca: () => setState(() => _sira++))
+        : AkeDugme(_bitiyor ? 'Bitiriliyor…' : 'Bitir', basinca: _bitiyor ? null : _bitirSor);
+    if (MediaQuery.textScalerOf(context).scale(10) >= 15) {
+      return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [sonraki, const SizedBox(height: 8), onceki]);
+    }
+    return Row(children: [Expanded(child: onceki), const SizedBox(width: 10), Expanded(child: sonraki)]);
   }
 
   Widget _icerik(AkeTok t, OturumYaniti o) {
@@ -839,15 +854,7 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
       Container(
         decoration: BoxDecoration(color: t.kart, border: Border(top: BorderSide(color: t.cizgi))),
         padding: EdgeInsets.fromLTRB(16, 10, 16, 10 + MediaQuery.paddingOf(context).bottom),
-        child: Row(children: [
-          Expanded(child: AkeDugme('Önceki', tur: DugmeTuru.cizgili, basinca: _sira == 0 ? null : () => setState(() => _sira--))),
-          const SizedBox(width: 10),
-          Expanded(
-            child: _sira + 1 < o.sorular.length
-                ? AkeDugme('Sonraki', basinca: () => setState(() => _sira++))
-                : AkeDugme(_bitiyor ? 'Bitiriliyor…' : 'Bitir', basinca: _bitiyor ? null : _bitirSor),
-          ),
-        ]),
+        child: _altEylemler(o),
       ),
     ]);
   }

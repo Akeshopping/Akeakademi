@@ -65,6 +65,10 @@ void main() {
           expect(find.text('0 cevaplandı'), findsOneWidget);
           expect(find.text('2 boş'), findsOneWidget);
           expect(find.byIcon(Icons.hourglass_bottom_rounded), findsOneWidget, reason: '4 dk plan → son 5 dk durumu');
+          // Alt eylemler ve başlık kelimenin ortasından bölünmez (tek satır): yükseklik 1,8 satırı aşmaz.
+          for (final e in ['Önceki', 'Sonraki', 'Deneme']) {
+            expect(t.getSize(find.text(e).first).height, lessThan(16 * olcek * 1.8), reason: '$e tek satır');
+          }
           // Boşa dönüş: sıradaki boş soru
           await _ust(t);
           await t.ensureVisible(find.byKey(const ValueKey('deneme-siradaki-bos')));

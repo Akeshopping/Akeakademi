@@ -8528,8 +8528,26 @@ function tabbar(r) {
 function menuSheet(r) { return `<div class="modal-bg" data-a="menuClose"><div class="modal menu-sheet" data-stop="1" role="dialog" aria-label="Tüm bölümler">${navHTML(r)}</div></div>`; }
 function modalHTML() {
   const m = UI.modal;
-  return `<div class="modal-bg" data-a="modalBg"><div class="modal" data-stop="1" role="dialog" aria-modal="true" aria-label="${esc(m.title)}"><h2>${esc(m.title)}</h2>${m.body || ""}<div class="acts">${(m.acts || []).map(a => `<button class="btn ${a.k || ""}" data-a="${a.a}"${a.d ? ` data-d="${esc(a.d)}"` : ""}>${esc(a.l)}</button>`).join("")}</div></div></div>`;
+  return `<div class="modal-bg" data-a="modalBg"><div class="modal" data-stop="1" role="dialog" aria-modal="true" tabindex="-1" aria-label="${esc(m.title)}"><h2>${esc(m.title)}</h2>${m.body || ""}<div class="acts">${(m.acts || []).map(a => `<button class="btn ${a.k || ""}" data-a="${a.a}"${a.d ? ` data-d="${esc(a.d)}"` : ""}>${esc(a.l)}</button>`).join("")}</div></div></div>`;
 }
+/* Modal klavye/odak: açılınca odak diyaloğa taşınır, Tab diyalog içinde döner, Escape dışarı tıklamayla aynı şekilde kapatır, kapanınca odak açan düğmeye döner. */
+let MODAL_ACIK = false, MODAL_ONCE_A = null;
+function modalOdak(acanA) {
+  const d = document.querySelector('.modal-bg [role="dialog"]');
+  if (!d) { if (MODAL_ACIK) { MODAL_ACIK = false; const a = MODAL_ONCE_A; MODAL_ONCE_A = null; const el = a ? document.querySelector(`[data-a="${a}"]`) : null; if (el) try { el.focus({ preventScroll: true }); } catch (e) { } } return; }
+  if (!MODAL_ACIK) { MODAL_ACIK = true; MODAL_ONCE_A = acanA || null; }
+  if (!d.contains(document.activeElement)) try { d.focus({ preventScroll: true }); } catch (e) { }
+}
+document.addEventListener("keydown", e => {
+  const d = document.querySelector('.modal-bg [role="dialog"]'); if (!d) return;
+  if (e.key === "Escape") { e.preventDefault(); const bg = document.querySelector(".modal-bg"); if (bg) bg.click(); return; }
+  if (e.key !== "Tab") return;
+  const f = [...d.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(x => x.offsetParent !== null);
+  if (!f.length) { e.preventDefault(); d.focus(); return; }
+  const ilk = f[0], son = f[f.length - 1], a = document.activeElement;
+  if (e.shiftKey && (a === ilk || a === d || !d.contains(a))) { e.preventDefault(); son.focus(); }
+  else if (!e.shiftKey && (a === son || !d.contains(a))) { e.preventDefault(); ilk.focus(); }
+});
 function openModal(title, body, acts) { UI.modal = { title, body, acts: acts || [{ l: "Kapat", a: "modalClose" }] }; render(); }
 let toastT = null;
 function toastGeri(t, ms) { UI.toast = t; UI.toastGeri = 1; render(); clearTimeout(toastT); toastT = setTimeout(() => { UI.toast = null; UI.toastGeri = null; UI.undoTask = null; UI.undoReset = null; document.querySelectorAll(".toast,.run-toast").forEach(el => el.remove()); }, ms || 6000); }
@@ -13058,6 +13076,7 @@ function chatScrollToLatest() {
   });
 }
 function render() {
+  const acanA = document.activeElement && document.activeElement.getAttribute ? document.activeElement.getAttribute("data-a") : null;
   const r = route(), act = document.activeElement, aid = act && act.id, sel = act && typeof act.selectionStart === "number" ? [act.selectionStart, act.selectionEnd] : null;
   sayfaBasligi(r);
   const guvenli = guvenliGorunum(); if (guvenli) { APP.innerHTML = guvenli; return; } /* sahip kontrolü bitmeden / hesap değişimi kilitliyken yerel ilerleme gösterilmez */
@@ -13079,6 +13098,7 @@ function render() {
   const ci = document.getElementById("chatIn"); if (ci) { ci.style.height = "auto"; ci.style.height = Math.min(160, ci.scrollHeight) + "px"; }
   if (UI.scrollChat) { UI.scrollChat = false; chatScrollToLatest(); }
   HRK.sync(r, !!(RUN && UI.inRun));
+  modalOdak(acanA);
   presSoon();
 }
 const go = h => { if (location.hash === "#" + h) render(); else location.hash = "#" + h; };

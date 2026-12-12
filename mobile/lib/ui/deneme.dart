@@ -384,7 +384,7 @@ class _Secenek extends StatelessWidget {
             decoration: BoxDecoration(
               color: secili ? t.murekkep : t.kart,
               borderRadius: BorderRadius.circular(999),
-              border: Border.all(color: secili ? t.murekkep : t.cizgi),
+              border: Border.all(color: secili ? t.murekkep : t.cizgiGuclu),
             ),
             child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
               Flexible(child: Text(ad, textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: secili ? t.kart : t.murekkep2))),
@@ -926,7 +926,7 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
                       decoration: BoxDecoration(
                         color: secili == i ? t.girinti : t.kart,
                         borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: secili == i ? t.murekkep : t.cizgi, width: secili == i ? 2 : 1),
+                        border: Border.all(color: secili == i ? t.murekkep : t.cizgiGuclu, width: secili == i ? 2 : 1),
                       ),
                       child: Row(children: [
                         Container(width: 30, height: 30, alignment: Alignment.center, decoration: BoxDecoration(shape: BoxShape.circle, color: secili == i ? t.murekkep : t.girinti), child: Text(_harfler[i], style: TextStyle(fontWeight: FontWeight.w700, color: secili == i ? t.kart : t.murekkep2))),
@@ -992,7 +992,7 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
                         decoration: BoxDecoration(
                           color: i == _sira ? t.murekkep : (_cevaplar.containsKey(o.sorular[i].id) ? t.mercanYumusak : t.kart),
                           borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: i == _sira ? t.murekkep : (_cevaplar.containsKey(o.sorular[i].id) ? t.mercan : t.cizgi)),
+                          border: Border.all(color: i == _sira ? t.murekkep : (_cevaplar.containsKey(o.sorular[i].id) ? t.mercan : t.cizgiGuclu)),
                         ),
                         child: Stack(alignment: Alignment.center, children: [
                           Text('${i + 1}', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: i == _sira ? t.kart : t.murekkep)),
@@ -1094,7 +1094,7 @@ class _DenemeSonucEkraniState extends State<DenemeSonucEkrani> {
                       constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
                       padding: const EdgeInsets.symmetric(horizontal: 14),
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(color: _filtre == k ? t.murekkep : t.kart, borderRadius: BorderRadius.circular(999), border: Border.all(color: _filtre == k ? t.murekkep : t.cizgi)),
+                      decoration: BoxDecoration(color: _filtre == k ? t.murekkep : t.kart, borderRadius: BorderRadius.circular(999), border: Border.all(color: _filtre == k ? t.murekkep : t.cizgiGuclu)),
                       child: Text('$ad · ${adet[k]}', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: _filtre == k ? t.kart : t.murekkep)),
                     ),
                   ),

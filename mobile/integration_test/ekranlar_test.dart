@@ -150,6 +150,16 @@ void main() {
       }
     }
 
+    /// Uzun soru metninde şıklar liste (tembel) dışında kalır; havuzdaki soru her koşuda değişebilir → şık görünene dek kaydır.
+    Future<void> sikGor() async {
+      final f = find.byKey(const ValueKey('deneme-sik-1'));
+      if (f.evaluate().isEmpty) {
+        await t.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).first);
+      }
+      await t.ensureVisible(f);
+      await t.pump(const Duration(milliseconds: 200));
+    }
+
     Future<void> dokunKisa(Finder f) async {
       await bekleBul(f);
       await t.ensureVisible(f);
@@ -213,6 +223,7 @@ void main() {
       await dokun('Denemeyi başlat');
       await kisa();
       await bekleBul(find.byKey(const ValueKey('deneme-sik-1')));
+      await sikGor();
       if (find.byKey(const ValueKey('deneme-sik-1')).evaluate().isEmpty) {
         await binding.takeScreenshot('$g-HATA-deneme-baslamadi-$tema');
         // ignore: avoid_print
@@ -231,6 +242,7 @@ void main() {
       await dokunKisa(find.byKey(const ValueKey('kagit-0'))); // satıra dokun → kâğıt kapanır, 1. soruda kal
       await dokunKisa(find.text('Sonraki'));
       await bekleBul(find.byKey(const ValueKey('deneme-sik-1')));
+      await sikGor();
       await t.tap(find.byKey(const ValueKey('deneme-sik-1')));
       await kisa(3);
       await dokunKisa(find.text('Bitir'));

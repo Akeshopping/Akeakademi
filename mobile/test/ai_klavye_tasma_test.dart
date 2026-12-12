@@ -14,8 +14,6 @@ void main() {
         testWidgets('AI sohbet · klavye 0→336 taşma yok · 402×874 yazı ×$olcek ${koyu ? 'koyu' : 'açık'} ${mesajVar ? 'mesajlı' : 'boş'}', (t) async {
           t.platformDispatcher.platformBrightnessTestValue = koyu ? Brightness.dark : Brightness.light;
           addTearDown(t.platformDispatcher.clearPlatformBrightnessTestValue);
-          t.platformDispatcher.textScaleFactorTestValue = olcek;
-          addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
           await ac(t, SahteSunucu(), genislik: 402, yukseklik: 874);
           t.view.padding = const FakeViewPadding(top: 62, bottom: 34);
           t.view.viewPadding = const FakeViewPadding(top: 62, bottom: 34);
@@ -27,6 +25,10 @@ void main() {
           await t.tap(find.text('Kodu bağla'));
           await t.pumpAndSettle();
           expect(find.byKey(const ValueKey('ai-girdi')), findsOneWidget);
+          // Yazı ölçeği kod bağlandıktan SONRA uygulanır (×2'de "Kodu bağla" düğmesi ekran dışına düşüp test kurulumunu bozuyordu).
+          t.platformDispatcher.textScaleFactorTestValue = olcek;
+          addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+          await t.pumpAndSettle();
           if (mesajVar) {
             await t.enterText(find.byKey(const ValueKey('ai-girdi')), 'Asal sayı nedir?');
             await t.tap(find.byKey(const ValueKey('ai-gonder')));

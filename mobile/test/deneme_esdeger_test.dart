@@ -60,6 +60,7 @@ Future<String> _oturum(UygulamaModeli m) async {
 
 void main() {
   testWidgets('Sonra bak: işaretlenir, sayı/palet/kâğıt/bitirme onayında görünür; ekrandan çıkıp dönünce KORUNUR (cihazda)', (t) async {
+    final h = t.ensureSemantics();
     final s = SahteSunucu();
     final m = await _kur(t, s, 390, 844, 1.0);
     final oturum = await _oturum(m);
@@ -69,6 +70,7 @@ void main() {
     expect(find.text('İşareti kaldır'), findsOneWidget);
     await _ust(t);
     expect(find.text('1 işaretli'), findsOneWidget);
+    await _gor(t, find.byKey(const ValueKey('palet-0')));
     expect(find.bySemanticsLabel(RegExp('Soru 1, boş, işaretli')), findsOneWidget);
     expect(s.istekler.where((e) => e.url.path.contains('isaret')).length, 0, reason: 'işaret sunucuya gitmez');
     // ekrandan çık, aynı oturuma dön
@@ -84,6 +86,7 @@ void main() {
     expect(await m.devamKaydi.isaretler(m.kullanici!.id, 'baska-oturum'), isEmpty);
     expect(await m.devamKaydi.isaretler('baska-hesap', oturum), isEmpty);
     await t.pumpWidget(const SizedBox());
+    h.dispose();
   });
 
   testWidgets('Cevabı sil: sunucuda silinir, soru boşa döner, oturuma dönünce cevap GELMEZ; silinen soru yeniden cevaplanır', (t) async {
@@ -148,6 +151,7 @@ void main() {
   });
 
   testWidgets('Cevap kâğıdı: şık/boş/işaretli listesi; satıra dokununca o soruya gider; bitirme onayında işaretli numaralar', (t) async {
+    final h = t.ensureSemantics();
     final s = SahteSunucu();
     final m = await _kur(t, s, 390, 844, 1.0);
     final oturum = await _oturum(m);
@@ -172,6 +176,7 @@ void main() {
     await _ust(t);
     expect(find.text('Soru 1 / 2'), findsOneWidget, reason: 'işaretliye dokununca o soruya döner, deneme bitmez');
     await t.pumpWidget(const SizedBox());
+    h.dispose();
   });
 
   testWidgets('Sonuç ekranında Net Kurtarma kartı (sunucu hesaplar); bitirme sonrası cihazdaki işaretler temizlenir', (t) async {

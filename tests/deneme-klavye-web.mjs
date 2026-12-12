@@ -60,6 +60,8 @@ for (const [w, h] of [[390, 844], [320, 640]]) {
   // Escape diyaloğu kapatır
   await p.focus('.runbar [data-a="finishAsk"]'); await p.keyboard.press("Enter"); await p.waitForTimeout(300); await p.keyboard.press("Escape"); await p.waitForTimeout(300);
   const esc = await p.evaluate(() => !document.querySelector('[role=dialog]'));
+  const geri = await p.evaluate(() => document.activeElement && document.activeElement.getAttribute("data-a"));
+  ok(geri === "finishAsk", `${E}: Escape sonrası odak Bitir düğmesine döner (${geri})`);
   ok(esc, `${E}: Escape bitirme onayını kapatır (bitirme yapılmadı: ${await p.evaluate(() => !!RUN && !RUN.done)})`);
   ok(hatalar.length === 0, `${E}: sayfa hatası yok ${hatalar.join("|")}`);
   await c.close();

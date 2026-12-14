@@ -1,0 +1,71 @@
+Running Gradle task 'assembleDebug'...                          
+
+FAILURE: Build failed with an exception.
+
+* Where:
+Settings file '/home/runner/work/Akeakademi/Akeakademi/mobile/android/settings.gradle.kts' line: 20
+
+* What went wrong:
+Error resolving plugin [id: 'dev.flutter.flutter-plugin-loader', version: '1.0.0']
+> A problem occurred configuring project ':gradle'.
+   > Could not resolve all artifacts for configuration 'classpath'.
+      > Could not find org.jetbrains.kotlin:kotlin-gradle-plugin-idea:2.3.20.
+        Searched in the following locations:
+          - https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea/2.3.20/kotlin-gradle-plugin-idea-2.3.20.pom
+        Required by:
+            buildscript of project ':gradle' > org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.2.20 > org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.20
+      > Could not find org.jetbrains.kotlin:kotlin-gradle-plugin-idea-proto:2.3.20.
+        Searched in the following locations:
+          - https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea-proto/2.3.20/kotlin-gradle-plugin-idea-proto-2.3.20.pom
+        Required by:
+            buildscript of project ':gradle' > org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.2.20 > org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.20
+      > Could not find org.jetbrains.kotlin:kotlin-klib-commonizer-api:2.3.20.
+        Searched in the following locations:
+          - https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-klib-commonizer-api/2.3.20/kotlin-klib-commonizer-api-2.3.20.pom
+        Required by:
+            buildscript of project ':gradle' > org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.2.20 > org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.20
+      > Could not find org.jetbrains.kotlin:abi-tools-api:2.3.20.
+        Searched in the following locations:
+          - https://plugins.gradle.org/m2/org/jetbrains/kotlin/abi-tools-api/2.3.20/abi-tools-api-2.3.20.pom
+        Required by:
+            buildscript of project ':gradle' > org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.2.20 > org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.20
+      > Could not find org.jetbrains.kotlin:kotlin-compiler-runner:2.3.20.
+        Searched in the following locations:
+          - https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-compiler-runner/2.3.20/kotlin-compiler-runner-2.3.20.pom
+        Required by:
+            buildscript of project ':gradle' > org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.2.20 > org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.20
+      > Could not find org.jetbrains.kotlin:kotlin-gradle-plugin-annotations:2.3.20.
+        Searched in the following locations:
+          - https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugin-annotations/2.3.20/kotlin-gradle-plugin-annotations-2.3.20.pom
+        Required by:
+            buildscript of project ':gradle' > org.gradle.kotlin.kotlin-dsl:org.gradle.kotlin.kotlin-dsl.gradle.plugin:6.5.7 > org.gradle.kotlin:gradle-kotlin-dsl-plugins:6.5.7 > org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.3.20
+            buildscript of project ':gradle' > org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.2.20 > org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.20 > org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.3.20
+      > Could not find org.jetbrains.kotlin:kotlin-native-utils:2.3.20.
+        Searched in the following locations:
+          - https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-native-utils/2.3.20/kotlin-native-utils-2.3.20.pom
+        Required by:
+            buildscript of project ':gradle' > org.gradle.kotlin.kotlin-dsl:org.gradle.kotlin.kotlin-dsl.gradle.plugin:6.5.7 > org.gradle.kotlin:gradle-kotlin-dsl-plugins:6.5.7 > org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.3.20
+            buildscript of project ':gradle' > org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.2.20 > org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.20 > org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.3.20
+      > Could not find org.jetbrains.kotlin:kotlin-tooling-core:2.3.20.
+        Searched in the following locations:
+          - https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-tooling-core/2.3.20/kotlin-tooling-core-2.3.20.pom
+        Required by:
+            buildscript of project ':gradle' > org.gradle.kotlin.kotlin-dsl:org.gradle.kotlin.kotlin-dsl.gradle.plugin:6.5.7 > org.gradle.kotlin:gradle-kotlin-dsl-plugins:6.5.7 > org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.3.20
+            buildscript of project ':gradle' > org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.2.20 > org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.20 > org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.3.20
+      > Could not find org.jetbrains.kotlin:kotlin-util-io:2.3.20.
+        Searched in the following locations:
+          - https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-util-io/2.3.20/kotlin-util-io-2.3.20.pom
+        Required by:
+            buildscript of project ':gradle' > org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.2.20 > org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.20 > org.jetbrains.kotlin:kotlin-util-klib-metadata:2.3.20
+            buildscript of project ':gradle' > org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.2.20 > org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.20 > org.jetbrains.kotlin:kotlin-util-klib-metadata:2.3.20 > org.jetbrains.kotlin:kotlin-util-klib:2.3.20
+
+* Try:
+> If the artifact you are trying to retrieve can be found in the repository but without metadata in 'Maven POM' format, you need to adjust the 'metadataSources { ... }' of the repository declaration.
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 42s
+Running Gradle task 'assembleDebug'...                             43.7s
+Gradle task assembleDebug failed with exit code 1

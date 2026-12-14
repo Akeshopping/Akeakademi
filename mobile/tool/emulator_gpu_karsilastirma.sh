@@ -1,0 +1,40 @@
+#!/bin/bash
+# Kontrollü karşılaştırma: AYNI HEAD, AYNI AVD, AYNI 820×1.0 Deneme/ekran yürüyüşü; tek değişken = emülatör grafik modu.
+# Tek runner'da ARDIŞIK (kaynak rekabeti yok), kipler tur başına iç içe: kontrol,A,B,kontrol,A,B,... (runner sapması dengelenir).
+# Her koşu: yeni emülatör (soğuk açılış, -no-snapshot), çıkış kodu, son ulaşılan ekran, çökme özeti → kanit/karsilastirma.tsv ve iş günlüğünde tek tablo.
+# Hata gizlenmez: herhangi bir koşu kırmızıysa iş kırmızı biter (tablo yine basılır).
+cd "$(dirname "$0")/.." || exit 1
+KIPLER=${KIPLER:-"swiftshader_indirect swangle_indirect guest"}   # ilk kip = KONTROL (şu anki CI ayarı)
+TUR=${TUR:-3}
+mkdir -p kanit
+SURUM=$(emulator -version 2>/dev/null | grep -m1 -iE "emulator version|Android emulator" | sed 's/^ *//' | cut -c1-90)
+echo "EMULATOR_SURUMU $SURUM"
+printf 'tur\tkip\tgpu\tsonuc\tsurucu_kod\temulator_cikis\tson_ekran\tsure_sn\tcokme_ozeti\n' > kanit/karsilastirma.tsv
+fail=0
+for tur in $(seq 1 "$TUR"); do
+ for gpu in $KIPLER; do
+  id="t${tur}-${gpu}"; echo "######## KOŞU $id $(date -u +%T) ########"
+  adb emu kill >/dev/null 2>&1; pkill -f qemu-system >/dev/null 2>&1; sleep 5
+  rm -f kanit/emulator-cikis.txt kanit/emulator-cikti.txt
+  nohup bash -c "emulator -avd tablet -no-window -gpu $gpu -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4 -no-snapshot -verbose > kanit/emulator-cikti.txt 2>&1; echo \"EMULATOR_CIKIS_KODU=\$?\" > kanit/emulator-cikis.txt" >/dev/null 2>&1 &
+  if ! timeout 300 adb wait-for-device; then echo "AÇILMADI $id"; fi
+  for i in $(seq 1 240); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done
+  b0=$(date +%s)
+  timeout 1500 ./tool/emulator_tablet.sh 820 1.0 > "kanit/kos-$id.log" 2>&1; kod=$?
+  sure=$(( $(date +%s) - b0 ))
+  sleep 8   # emülatör kendiliğinden çıktıysa çıkış kodu dosyası yazılsın
+  cik=$(cat kanit/emulator-cikis.txt 2>/dev/null | sed 's/EMULATOR_CIKIS_KODU=//'); [ -z "$cik" ] && cik="calisiyor"
+  son=$(grep -o "EKRAN_ADIM [^ ]*" "kanit/kos-$id.log" | tail -1 | sed 's/EKRAN_ADIM //'); [ -z "$son" ] && son="(hiç ekran adımı yok)"
+  ozet=$(grep -iE "crash info|segv|signal 11|fatal|assert|abort|vk_error|gfxstream.*(fail|error)" kanit/emulator-cikti.txt 2>/dev/null | head -3 | cut -c1-110 | tr '\n\t' ' | ')
+  if [ "$kod" = 0 ] && grep -q "All tests passed" "kanit/kos-$id.log"; then sonuc=GECTI; else sonuc=KIRMIZI; fail=1; fi
+  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$tur" "$id" "$gpu" "$sonuc" "$kod" "$cik" "$son" "$sure" "${ozet:--}" >> kanit/karsilastirma.tsv
+  cp kanit/emulator-cikti.txt "kanit/emulator-cikti-$id.txt" 2>/dev/null
+  echo "KOŞU_SONU $id sonuc=$sonuc surucu=$kod emulator_cikis=$cik son_ekran=$son"
+ done
+done
+adb emu kill >/dev/null 2>&1
+echo; echo "================ KARŞILAŞTIRMA TABLOSU ($SURUM) ================"
+column -t -s$'\t' kanit/karsilastirma.tsv | cut -c1-260
+echo "---- GPU kipi başına ----"
+awk -F'\t' 'NR>1{n[$3]++; if($4=="GECTI")g[$3]++} END{for(k in n) printf "%-22s %d/%d geçti\n", k, g[k]+0, n[k]}' kanit/karsilastirma.tsv
+[ "$fail" = 0 ] || { echo "KARŞILAŞTIRMADA KIRMIZI KOŞU VAR (gizlenmedi)" >&2; exit 1; }

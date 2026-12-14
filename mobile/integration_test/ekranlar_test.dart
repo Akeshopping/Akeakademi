@@ -123,6 +123,8 @@ void main() {
     await t.pumpAndSettle();
 
     Future<void> ek(String ad) async {
+      // ignore: avoid_print
+      print('EKRAN_ADIM $ad'); // emülatör çökerse "testin son ulaştığı ekran" buradan okunur
       await t.pumpAndSettle();
       await t.pump(const Duration(milliseconds: 600)); // sayfa geçişi ve sekme göstergesi tamamen otursun
       await t.pumpAndSettle();

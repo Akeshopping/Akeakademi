@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.." || exit 1
 KIPLER=${KIPLER:-"swiftshader_indirect swangle_indirect guest"}   # ilk kip = KONTROL (şu anki CI ayarı)
 TUR=${TUR:-3}
 mkdir -p kanit
-SURUM=$(emulator -version 2>&1 | grep -iE "version" | head -2 | tr '\n' ' ' | sed 's/  */ /g' | cut -c1-140); [ -z "$SURUM" ] && SURUM="(sürüm okunamadı)"
+SURUM=$(grep -E "^Pkg.Revision" "${ANDROID_HOME:-/usr/local/lib/android/sdk}/emulator/source.properties" 2>/dev/null | sed 's/Pkg.Revision=/emulator /'); [ -z "$SURUM" ] && SURUM="(sürüm okunamadı)"  # 'emulator -version' runner'da libpulse eksikliğinden çalışmıyor
 echo "EMULATOR_SURUMU $SURUM"
 printf 'tur\tkip\tgpu\tsonuc\tsurucu_kod\temulator_cikis\tson_ekran\tsure_sn\tcokme_ozeti\n' > kanit/karsilastirma.tsv
 fail=0

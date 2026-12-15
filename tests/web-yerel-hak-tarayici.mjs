@@ -15,6 +15,8 @@ const YEREL = yayim.filter(id => /^AKE-MAT-200-TYT-\d{3}$/.test(id) && !KAR.has(
 const OK = Array.from({ length: 40 }, (_, i) => `ok-${i}`);
 
 const T = await kur(), { giris, DB } = T; await T.hazirla();
+{ const tk = await giris("yerel-tarayici-tohum@ornek.com"); await T.api("web-calisma", { cookie: tk.cookie, govde: {} }); }   // lazy şemayı oluşturur
+for (const q of readFileSync(new URL("../migrations/0005_web_calisma_imza.sql", import.meta.url), "utf8").split("\n").filter(l => /^ALTER/.test(l))) DB.db.exec(q);   // migration 0005 (taslak) uygulanmış D1
 tohumla(DB, 40, { onek: "ok", s: "mat", konular: ["A", "B"] });
 const hesapMod = await import(pathToFileURL(resolve("functions/api/hesap/[[yol]].js")).href), soruMod = await import(pathToFileURL(resolve("functions/api/soru/[[yol]].js")).href);
 const ORIGIN = "https://akeakademi.test";
@@ -103,6 +105,7 @@ const yeni = async (premium) => { const k = await giris(`ty${++no}@ornek.com`); 
   const cid1 = s.kayitlar[0].calisma;
   const r2 = await baslat(s.p, ids.slice().reverse());   // aynı kimlikler (sıra farklı)
   t("3b yeniden denemede AYNI çalışma kimliği kullanıldı", s.kayitlar.length === 2 && s.kayitlar[1].calisma === cid1, JSON.stringify(s.kayitlar.map(x => x.calisma)));
+  t("3b2 yeniden denemede ilk gönderilen liste BİREBİR (aynı sırayla) tekrar gönderildi → sunucu 409 vermez", JSON.stringify(s.kayitlar[1].sorular) === JSON.stringify(s.kayitlar[0].sorular) && s.kayitlar[1].mod === s.kayitlar[0].mod, JSON.stringify(s.kayitlar.map(x => x.sorular.slice(0, 2))));
   t("3c ikinci hak ayrılmadı: sayaç hâlâ 20, kayıt 1; test açıldı", await kullanim(k) === 20 && kayitSay(k) === 1 && r2 && r2.n === 20, JSON.stringify({ hak: await kullanim(k), kayit: kayitSay(k), r2 }));
   t("3d bekleyen kimlik temizlendi (başarıdan sonra)", (await s.p.evaluate(() => localStorage.getItem("ake.wcbek"))) === null);
   const baska = await baslat(s.p, YEREL.slice(60, 65));   // farklı seçim: yeni çalışma, yeni hak (meşru)

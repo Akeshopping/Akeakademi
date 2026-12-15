@@ -9196,6 +9196,7 @@ async function kotaAl(tur, adet, cal) {   /* cal: {c, m, ids} — web çalışma
         wcEkle(h, cal.c, cal.m, [], true, undefined, yer);
         WC_SON = { c: cal.c, izin: sun ? sun.concat(yer) : null, yerel: yer, elenen: j.elenen | 0 };
       }
+      else if (r.status === 409 && j && j.error === "calisma_degisti") { WC_SON = null; wcBekSil(); toast("Bu çalışma daha önce başka bir soru listesiyle açılmıştı. Hakkın değişmedi; testi yeniden başlat."); return -1; }   /* kayıtlı bekleyen kimlik silinir: bir sonraki başlatma yeni kimlikle */
       else if (r.status === 422 && j && j.error === "uygun_soru_yok") { WC_SON = null; toast("Seçtiğin soruların hiçbiri hesap bankasında yok; hak harcanmadı."); return -1; }
     }
     if (!r) ({ r, j } = await hesapIstek("kota", { method: "POST", body: JSON.stringify({ tur, adet }) }));
@@ -9212,13 +9213,15 @@ const WC_BEK = "ake.wcbek", WC_BEK_MS = 20 * 60000;
 function wcBekImza(cfg, exam) { let h = 5381; const m = (exam ? "e|" : "p|") + cfg.qs.map(q => String(q.id).slice(0, 100)).sort().join(","); for (let i = 0; i < m.length; i++) h = ((h * 33) ^ m.charCodeAt(i)) >>> 0; return h.toString(36) + "." + m.length; }
 function wcBekCid(cfg, exam) {
   const h = hesapKimlik(), im = wcBekImza(cfg, exam); let k = null; try { k = JSON.parse(LS.get(WC_BEK) || "null"); } catch (e) { }
-  if (k && k.h === h && k.i === im && Date.now() - k.t < WC_BEK_MS && typeof k.c === "string") return k.c;
-  const c = uid(); try { LS.set(WC_BEK, JSON.stringify({ h, i: im, c, t: Date.now() })); } catch (e) { } return c;
+  const ids = cfg.qs.map(q => String(q.id).slice(0, 100)).slice(0, 500);
+  /* sunucu çalışma kimliğinin anlamını SABİTLER (aynı hesap + aynı kimlik = aynı mod ve AYNI SIRALI liste): yeniden denemede ilk gönderilen liste birebir (sırasıyla) tekrar gönderilir */
+  if (k && k.h === h && k.i === im && Date.now() - k.t < WC_BEK_MS && typeof k.c === "string") return { c: k.c, ids: Array.isArray(k.l) && k.l.length === ids.length ? k.l : ids };
+  const c = uid(); try { LS.set(WC_BEK, JSON.stringify({ h, i: im, c, l: ids, t: Date.now() })); } catch (e) { } return { c, ids };
 }
 const wcBekSil = () => { try { LS.del(WC_BEK); } catch (e) { } };
 async function kotaIste(cfg) {
-  const exam = cfg.mode === "exam", cid = cfg.cid || wcBekCid(cfg, exam);
-  const v = await kotaAl(exam ? "deneme" : "soru", exam ? 1 : cfg.qs.length, { c: cid, m: exam ? "exam" : "practice", ids: cfg.qs.map(q => String(q.id).slice(0, 100)) });
+  const exam = cfg.mode === "exam", bek = cfg.cid ? { c: cfg.cid, ids: cfg.qs.map(q => String(q.id).slice(0, 100)) } : wcBekCid(cfg, exam), cid = bek.c;
+  const v = await kotaAl(exam ? "deneme" : "soru", exam ? 1 : cfg.qs.length, { c: cid, m: exam ? "exam" : "practice", ids: bek.ids });
   if (v < 0) { render(); return; }   /* kimlik saklı kalır: yeniden denemede aynı çalışma kimliği → ikinci hak ayrılmaz */
   wcBekSil();
   if (v === 0) { kotaLimitModal(exam); return; }

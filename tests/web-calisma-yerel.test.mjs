@@ -18,6 +18,8 @@ const YEREL_TUM = yayim.filter(id => !KARS.has(id) && /^AKE-MAT-200-TYT-\d{3}$/.
 
 const T = await kur(), { giris, api, DB } = T;
 await T.hazirla();
+{ const tohum = await giris("yerel-tohum@ornek.com"); await api("web-calisma", { cookie: tohum.cookie, govde: {} }); }   // lazy şemayı oluşturur
+for (const q of readFileSync(new URL("../migrations/0005_web_calisma_imza.sql", import.meta.url), "utf8").split("\n").filter(l => /^ALTER/.test(l))) DB.db.exec(q);   // migration 0005 (taslak) uygulanmış D1
 tohumla(DB, 60, { onek: "ok", s: "mat", konular: ["A", "B", "C"] });   // sunucu bankasında uygun
 tohumla(DB, 5, { onek: "tas", s: "mat", durum: "taslak" });
 tohumla(DB, 2, { onek: "gx", s: "mat", durum: "geri_cekildi" });
@@ -106,18 +108,14 @@ test("Y7) AYNI çalışma kimliğiyle tekrar: ikinci ücretlendirme yok, aynı l
   assert.equal(oturumSay(k), 1); assert.equal(satirSay(k), 10);
 });
 
-test("Y8) DEĞİŞMİŞ gövdeyle tekrar: hak artmaz, kayıtlı sunucu listesi değişmez, yerel sayısı ilk kayıttaki sayıyı AŞMAZ", async () => {
+test("Y8) DEĞİŞMİŞ gövdeyle tekrar: 409 calisma_degisti; hak ve kayıt hiç değişmez (ayrıntı: web-calisma-kimlik-sabit.test.mjs)", async () => {
   const k = await yeni(), c = cid();
   const a = await kayit(k, [...yr(10), ...ok(10)], { calisma: c });
-  const b = await kayit(k, [...yr(60), ...ok(40), ...KAR], { calisma: c });   // daha büyük, karantinalı gövde
-  assert.equal(b.s, 200); assert.equal(b.j.tekrar, true);
-  assert.equal(await kullanim(k), 20);
-  assert.deepEqual(b.j.sunucuIdler, a.j.sunucuIdler, "kayıtlı sunucu listesi değişti");
-  assert.equal(b.j.yerelIdler.length, 10, "yerel sayısı genişledi: " + b.j.yerelIdler.length);
-  for (const id of KAR) assert.ok(!b.j.yerelIdler.includes(id));
-  assert.equal(satirSay(k), 10); assert.equal(oturumSay(k), 1);
-  const c2 = await kayit(k, yr(3), { calisma: c });   // daha küçük gövde: kayıtlı sayının altında
-  assert.equal(c2.j.yerelIdler.length, 3); assert.equal(await kullanim(k), 20);
+  const b = await kayit(k, [...yr(60), ...ok(40), ...KAR], { calisma: c });
+  assert.equal(b.s, 409, JSON.stringify(b.j)); assert.equal(b.j.error, "calisma_degisti");
+  assert.equal(await kullanim(k), 20); assert.equal(satirSay(k), 10); assert.equal(oturumSay(k), 1);
+  const ayni = await kayit(k, [...yr(10), ...ok(10)], { calisma: c });
+  assert.equal(ayni.s, 200); assert.deepEqual(ayni.j.sunucuIdler, a.j.sunucuIdler); assert.deepEqual(ayni.j.yerelIdler, a.j.yerelIdler);
 });
 
 test("Y9) FARKLI hesap: kayıtlar ve haklar ayrı; başkasının çalışma kimliğiyle cevap yazılamaz", async () => {

@@ -22,13 +22,26 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node --import ./tests/yardim/ag-kapali.mjs --test tests/karantina-ayrisma-engeli.test.mjs tests/web-karantina.test.mjs tests/mat200-kaynak-listesi.test.mjs tests/ais-kabul-esitligi.test.mjs tests/ais-karar-uygula.test.mjs
+  # ÇÖZÜM (ölçüme dayalı): tek iş = Playwright kurulumu (20 sn – 11 dk, çok değişken) + ~13-14 dk test → bazı koşularda 25 dk'yı aştı (iptal ≠ test hatası). Şimdi:
+  # (1) testler 3 PARÇAYA bölünür (her parça ~4-5 dk; tests/tarayici-parca.test.mjs hiçbir dosyanın düşmediğini/çoğalmadığını kanıtlar),
+  # (2) Playwright tarayıcı ikilisi önbelleğe alınır, (3) kurulum adımının kendi sınırı vardır (takılırsa hızlı ve açıkça kırmızı olur; iş sınırı 25 dk'ya geri döndü).
   tarayici-regresyonlari:
+    name: tarayici-regresyonlari (${{ matrix.parca }}/3)
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        parca: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install --no-save --no-package-lock playwright@1.63.0
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-1.63.0-chromium-${{ runner.os }}
       - run: npx playwright install --with-deps chromium
-      - run: bash tests/tarayici-calistir.sh
+        timeout-minutes: 15
+      - run: bash tests/tarayici-calistir.sh ${{ matrix.parca }} 3

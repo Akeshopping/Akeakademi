@@ -263,6 +263,12 @@ void main() {
       await t.pumpAndSettle();
     }
 
+    // Yazarken sayım 400 ms bekletmeli: zamanlayıcıyı gerçekten ilerlet, sonra yerleş.
+    Future<void> sayim() async {
+      await t.pump(const Duration(milliseconds: 600));
+      await t.pumpAndSettle();
+    }
+
     Future<void> yuru(String tema) async {
       await sekme(0);
       await ek('10-ana-$tema');
@@ -275,6 +281,7 @@ void main() {
       await goster('ara-girdi');
       await t.enterText(find.byKey(const ValueKey('ara-girdi')), 'asal sayı');
       await t.pumpAndSettle();
+      await sayim();
       expect(find.textContaining('soru eşleşiyor'), findsOneWidget, reason: 'yazarken eşleşen soru sayısı görünmedi\n${durum()}');
       expect(sunucu.sonModu, isNull, reason: 'yazarken oturum açılmamalı');
       await ek('41-soru-ara-yazildi-$tema');
@@ -294,6 +301,7 @@ void main() {
       await goster('ara-girdi');
       await t.enterText(find.byKey(const ValueKey('ara-girdi')), 'zzzxq');
       await t.pumpAndSettle();
+      await sayim();
       expect(find.text('Eşleşen soru yok. Başka bir kelime dene.'), findsOneWidget, reason: 'sonuç yok durumu görünmedi\n${durum()}');
       await ek('43-soru-ara-sonuc-yok-$tema');
       expect(t.widget<AkeDugme>(find.byKey(const ValueKey('ara-baslat'))).basinca, isNull, reason: 'eşleşen yokken eylem pasif olmalı');

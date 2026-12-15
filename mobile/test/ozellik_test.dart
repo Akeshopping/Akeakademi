@@ -61,6 +61,12 @@ Future<void> benBekle(WidgetTester t, SahteSunucu s, int adet) async {
   expect(s.benTutulan.length, adet, reason: 'sunucu $adet /ben isteği tutuyor olmalı');
 }
 
+/// Yazarken sayım 400 ms bekletmelidir; pumpAndSettle zamanlayıcıyı ilerletmez (kare yoksa) → önce süreyi ilerlet.
+Future<void> sayimBekle(WidgetTester t) async {
+  await t.pump(const Duration(milliseconds: 500));
+  await t.pumpAndSettle();
+}
+
 Future<void> gorunurDokun(WidgetTester t, Finder f) async {
   await t.ensureVisible(f);
   await t.pumpAndSettle();
@@ -130,6 +136,7 @@ void main() {
       expect(t.widget<AkeDugme>(find.byKey(const ValueKey('ara-baslat'))).basinca, isNull, reason: 'kelime yokken pasif');
       await t.enterText(find.byKey(const ValueKey('ara-girdi')), '  asal   sayı ');
       await t.pumpAndSettle();
+      await sayimBekle(t);
       expect(s.sonModu, isNull, reason: 'yazarken oturum açılmaz');
       expect(s.kotaKullanilan, 0, reason: 'yazarken hak ayrılmaz');
       expect(s.araSayimIstekleri.last['ara'], 'asal sayı');
@@ -151,7 +158,7 @@ void main() {
       await t.scrollUntilVisible(find.byKey(const ValueKey('ara-oner-mol')), 200, scrollable: find.byType(Scrollable).first);
       await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('ara-oner-mol')));
-      await t.pumpAndSettle();
+      await sayimBekle(t);
       expect(t.widget<TextField>(find.byKey(const ValueKey('ara-girdi'))).controller!.text, 'mol');
       expect(t.widget<AkeDugme>(find.byKey(const ValueKey('ara-baslat'))).basinca, isNotNull, reason: 'çip geçerli kelime yazar');
       await t.tap(find.byKey(const ValueKey('ara-temizle')));
@@ -173,7 +180,7 @@ void main() {
         await t.enterText(find.byKey(const ValueKey('ara-girdi')), k);
         await t.pump(const Duration(milliseconds: 100));
       }
-      await t.pumpAndSettle();
+      await sayimBekle(t);
       expect(s.araSayimIstekleri.length - once, 1, reason: 'son yazıdan sonra tek istek');
       expect(s.araSayimIstekleri.last['ara'], 'asal');
       expect(s.sonModu, isNull);
@@ -188,6 +195,7 @@ void main() {
       await t.pumpAndSettle();
       await t.enterText(find.byKey(const ValueKey('ara-girdi')), 'zzzxq');
       await t.pumpAndSettle();
+      await sayimBekle(t);
       expect(find.text('Eşleşen soru yok. Başka bir kelime dene.'), findsOneWidget);
       expect(t.widget<AkeDugme>(find.byKey(const ValueKey('ara-baslat'))).basinca, isNull);
       expect(s.sonModu, isNull);
@@ -203,6 +211,7 @@ void main() {
       expect(t.widget<Text>(find.byKey(const ValueKey('ara-kapsam'))).data, startsWith('Tüm derslerde aranır · bankada '));
       await t.enterText(find.byKey(const ValueKey('ara-girdi')), 'zzzxq');
       await t.pumpAndSettle();
+      await sayimBekle(t);
       expect(find.textContaining('Eşleşme sayısı şu an alınamadı'), findsOneWidget);
       await t.tap(find.byKey(const ValueKey('ara-baslat')));
       await t.pumpAndSettle();
@@ -228,6 +237,7 @@ void main() {
         await t.scrollUntilVisible(find.byKey(const ValueKey('ara-girdi')), 200, scrollable: find.byType(Scrollable).first);
         await t.enterText(find.byKey(const ValueKey('ara-girdi')), 'asal');
         await t.pumpAndSettle();
+      await sayimBekle(t);
         final dugme = find.byKey(const ValueKey('ara-baslat'));
         final cip = find.byKey(const ValueKey('ara-oner-asal'));
         await t.scrollUntilVisible(cip, 200, scrollable: find.byType(Scrollable).first);
@@ -250,7 +260,9 @@ void main() {
       await t.pumpAndSettle();
       await t.enterText(find.byKey(const ValueKey('ara-girdi')), 'asal');
       await t.pumpAndSettle();
+      await sayimBekle(t);
       expect(t.widget<AkeDugme>(find.byKey(const ValueKey('ara-baslat'))).basinca, isNull);
+      await t.scrollUntilVisible(find.byKey(const ValueKey('ara-hak-bitti')), 200, scrollable: find.byType(Scrollable).first);
       expect(find.byKey(const ValueKey('ara-hak-bitti')), findsOneWidget);
       expect(s.sonModu, isNull, reason: 'hak 0: sunucuya oturum isteği gitmez');
     });

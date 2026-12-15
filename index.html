@@ -8166,7 +8166,7 @@ async function wcKayitAc(e) {   /* tembel kayıt (Premium / hak ayrılmadan baş
   let r; try { r = await fetch("/api/soru/web-calisma", Object.assign({ body: JSON.stringify({ calisma: e.c, mod: e.m, sorular: e.ids, basla: e.b }) }, wcAyar)); } catch (x) { return "ag"; }
   if (r.status === 404) { let j = null; try { j = await r.json(); } catch (x) { } return j && j.error === "yok" ? "kapali" : "red"; }
   if (r.ok) { wcYaz(wcOku().map(x => x.h === e.h && x.c === e.c ? { h: x.h, c: x.c, m: x.m, ok: true } : x)); return "ok"; }
-  return r.status === 400 || r.status === 402 || r.status === 403 || r.status === 409 ? "red" : "bekle";   /* 401, 429, 5xx: sonra yeniden */
+  return r.status === 400 || r.status === 402 || r.status === 403 || r.status === 409 || r.status === 422 ? "red" : "bekle";   /* 401, 429, 5xx: sonra yeniden */
 }
 async function wqGonder() {
   if (wqUcusta || wqKapali) return; const h = hesapKimlik();

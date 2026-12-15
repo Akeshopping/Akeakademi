@@ -1,0 +1,219 @@
+{
+ "id": "tyt-mat-uslu-sayilar",
+ "sinav": "TYT",
+ "ders": "mat",
+ "konu": "Üslü sayılar",
+ "altKonu": "Temel kurallar, sıfır ve negatif üs",
+ "sira": 1,
+ "kazanimKimligi": null,
+ "kazanimDurumu": "kaynak_bekliyor",
+ "guncelle2027": true,
+ "surum": 1,
+ "durum": "taslak",
+ "kisa": {
+  "sureSn": 60,
+  "metin": "Üslü sayı, aynı sayının tekrarlı çarpımının kısa yazımıdır: aⁿ = a·a·…·a (n tane). Aynı tabanlı çarpmada üsler toplanır, bölmede çıkarılır, üssün üssünde çarpılır. a sıfırdan farklıyken a⁰ = 1 ve a⁻ⁿ = 1/aⁿ olur. Negatif sayının çift kuvveti pozitif, tek kuvveti negatiftir. Tabanlar çarpılmaz: 2³·2⁴ = 2⁷ olur, 4⁷ olmaz.",
+  "maddeler": [
+   "aᵐ·aⁿ = aᵐ⁺ⁿ",
+   "aᵐ ÷ aⁿ = aᵐ⁻ⁿ",
+   "(aᵐ)ⁿ = aᵐⁿ",
+   "a⁰ = 1 (a ≠ 0)",
+   "a⁻ⁿ = 1/aⁿ"
+  ]
+ },
+ "tam": {
+  "bolumler": [
+   {
+    "id": "b1",
+    "baslik": "Tanım ve temel kurallar",
+    "govde": "aⁿ yazımında a tabana, n üsse denir. 2⁵ = 2·2·2·2·2 = 32. Aynı tabanlı iki üslü sayıyı çarparken tabanı aynen yazar, üsleri toplarsın: 2³·2⁴ = 2⁷. Bölmede üsleri çıkarırsın: 3⁶ ÷ 3⁴ = 3². Üssün üssünde üsleri çarparsın: (3²)³ = 3⁶."
+   },
+   {
+    "id": "b2",
+    "baslik": "Sıfır ve negatif üs",
+    "govde": "Sıfırdan farklı her sayının sıfırıncı kuvveti 1'dir: 7⁰ = 1. Negatif üs, sayının tersini alır: 2⁻³ = 1/2³ = 1/8. Üs eksi ise sonuç küçülmez, kesre dönüşür."
+   },
+   {
+    "id": "b3",
+    "baslik": "Taban eşitleme",
+    "govde": "Farklı tabanlı ifadeleri aynı tabana getirmek çözümü kolaylaştırır: 4² = (2²)² = 2⁴, 9 = 3². Önce tabanları asal çarpanlarla yaz, sonra üs kurallarını uygula."
+   },
+   {
+    "id": "b4",
+    "baslik": "İşaret ve parantez",
+    "govde": "Negatif sayının çift kuvveti pozitiftir: (−3)² = 9. Tek kuvveti negatiftir: (−2)³ = −8. Parantez önemlidir: (−3)² = 9 iken −3² = −9 olur, çünkü üs yalnız 3'e bağlıdır."
+   },
+   {
+    "id": "b5",
+    "baslik": "Ortak çarpan parantezi",
+    "govde": "Toplam ya da farklı olan üslü terimlerde en küçük üssü ortak çarpan yap: 2ˣ⁺¹ − 2ˣ = 2ˣ·(2 − 1) = 2ˣ. Bu, 'x kaçtır' sorularının en sık kullanılan adımıdır."
+   }
+  ],
+  "ornekler": [
+   {
+    "id": "o1",
+    "soru": "2ˣ⁺¹ − 2ˣ = 16 ise x kaçtır?",
+    "adimlar": [
+     {
+      "metin": "2ˣ⁺¹ = 2·2ˣ olduğundan eşitlik 2·2ˣ − 2ˣ = 16 olur."
+     },
+     {
+      "metin": "2ˣ ortak çarpan: 2ˣ·(2 − 1) = 2ˣ = 16."
+     },
+     {
+      "metin": "16 = 2⁴ olduğundan x = 4.",
+      "hesapRef": "h1"
+     }
+    ],
+    "sonuc": "x = 4"
+   },
+   {
+    "id": "o2",
+    "soru": "(3²)³ ÷ 3⁴ işleminin sonucu kaçtır?",
+    "adimlar": [
+     {
+      "metin": "(3²)³ = 3⁶."
+     },
+     {
+      "metin": "3⁶ ÷ 3⁴ = 3² = 9.",
+      "hesapRef": "h2"
+     }
+    ],
+    "sonuc": "9"
+   }
+  ],
+  "yayginHatalar": [
+   {
+    "hata": "2³·2⁴ işleminde tabanları çarpıp 4⁷ yazmak.",
+    "duzeltme": "Tabanlar aynıysa taban korunur, üsler toplanır: 2⁷ = 128."
+   },
+   {
+    "hata": "(−2)⁴ ile −2⁴ aynı sanılır.",
+    "duzeltme": "(−2)⁴ = 16, −2⁴ = −16. Parantez üssün kime bağlı olduğunu belirler."
+   },
+   {
+    "hata": "aᵐ + aⁿ toplamını aᵐ⁺ⁿ yazmak.",
+    "duzeltme": "Toplamada üsler toplanmaz; ortak çarpan paranteziyle çalış."
+   }
+  ]
+ },
+ "yoklama": [
+  {
+   "id": "y1",
+   "soru": "5² · 5³ işleminin sonucu aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "5⁵",
+    "5⁶",
+    "25⁵",
+    "10⁵",
+    "25⁶"
+   ],
+   "dogru": 0,
+   "aciklama": "Aynı tabanlı çarpmada üsler toplanır: 5²·5³ = 5⁵.",
+   "hesapRef": "h3",
+   "bolumRef": "b1"
+  },
+  {
+   "id": "y2",
+   "soru": "(−3)² − 3² işleminin sonucu kaçtır?",
+   "secenekler": [
+    "0",
+    "−18",
+    "18",
+    "−9",
+    "9"
+   ],
+   "dogru": 0,
+   "aciklama": "(−3)² = 9 ve 3² = 9 olduğundan 9 − 9 = 0.",
+   "hesapRef": "h4",
+   "bolumRef": "b4"
+  },
+  {
+   "id": "y3",
+   "soru": "2⁻³ aşağıdakilerden hangisine eşittir?",
+   "secenekler": [
+    "−8",
+    "−6",
+    "1/8",
+    "1/6",
+    "8"
+   ],
+   "dogru": 2,
+   "aciklama": "Negatif üs tersi alır: 2⁻³ = 1/2³ = 1/8.",
+   "hesapRef": "h5",
+   "bolumRef": "b2"
+  }
+ ],
+ "ilgiliSoru": {
+  "ders": "mat",
+  "konular": [
+   "Üslü sayılar",
+   "Üslü ve köklü sayılar"
+  ],
+  "adet": 3
+ },
+ "tekrarAdimi": {
+  "baslik": "Üslü sayılar · 5 soruluk tekrar",
+  "sureDk": 15,
+  "aralikGun": [
+   1,
+   3,
+   7
+  ]
+ },
+ "kontrol": {
+  "hesaplar": [
+   {
+    "id": "h1",
+    "ifade": "2**4",
+    "beklenen": 16
+   },
+   {
+    "id": "h2",
+    "ifade": "(3**2)**3/3**4",
+    "beklenen": 9
+   },
+   {
+    "id": "h3",
+    "ifade": "5**2*5**3",
+    "beklenen": 3125
+   },
+   {
+    "id": "h4",
+    "ifade": "(-3)**2-3**2",
+    "beklenen": 0
+   },
+   {
+    "id": "h5",
+    "ifade": "2**(-3)",
+    "beklenen": 0.125
+   }
+  ],
+  "tarihler": [],
+  "birimler": [],
+  "dilOrnekleri": []
+ },
+ "kaynaklar": [
+  {
+   "tur": "resmi-cerceve",
+   "ad": "MEB TTKB · 2026 YKS konu ve kazanımlar (çerçeve; metin kopyalanmadı)",
+   "url": "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf",
+   "okundu": false,
+   "not": "Kazanım kodları belgeden aktarılana kadar kazanimKimligi boş; 2027 belgesi yayımlanınca güncelle."
+  },
+  {
+   "tur": "ozgun",
+   "ad": "AI Studio taslağı · özgün anlatım, kitaptan/ÖSYM'den kopya yok",
+   "kopyalandi": false
+  }
+ ],
+ "inceleme": {
+  "uretici": "AI Studio (Gemini) taslağı + Claude düzeni; otomatik kontrol: fabrika/konu/dogrula.mjs",
+  "egitmen": {
+   "onay": false,
+   "kim": null,
+   "tarih": null,
+   "not": ""
+  }
+ }
+}

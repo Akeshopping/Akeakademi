@@ -1,0 +1,36 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "ake/konu-anlatimi/1",
+ "title": "AKE Akademi · Konu Anlatımı (AI Studio çıktısı + eğitmen incelemesi)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["id", "sinav", "ders", "konu", "sira", "kazanimKimligi", "kazanimDurumu", "surum", "durum", "kisa", "tam", "yoklama", "ilgiliSoru", "tekrarAdimi", "kontrol", "kaynaklar", "inceleme"],
+ "properties": {
+  "id": { "type": "string", "pattern": "^(tyt|ayt|ydt)-[a-z0-9]+(-[a-z0-9]+)*$", "description": "Kararlı kimlik; sınav-ders-konu. Yayımlandıktan sonra DEĞİŞMEZ (ilerleme bu kimliğe bağlıdır)." },
+  "sinav": { "enum": ["TYT", "AYT", "YDT"] },
+  "ders": { "type": "string", "description": "index.html SUBJ anahtarı (turkce, mat, tarih, …)" },
+  "konu": { "type": "string", "description": "Soru bankasındaki konu adıyla (V2 /api/soru/ozet) eşleşir ya da eşleme tablosunda açıkça belirtilir." },
+  "altKonu": { "type": "string" },
+  "sira": { "type": "integer", "minimum": 1, "description": "Ders içi sıra (öğrenme sırası)." },
+  "kazanimKimligi": { "type": ["string", "null"], "description": "Resmî MEB/TTKB kazanım kodu. Belge okunup eşlenene kadar null." },
+  "kazanimDurumu": { "enum": ["kaynak_bekliyor", "eslendi", "dogrulandi"] },
+  "guncelle2027": { "type": "boolean", "description": "2027 kılavuzu/kazanım belgesiyle yeniden bakılacak." },
+  "surum": { "type": "integer", "minimum": 1 },
+  "durum": { "enum": ["taslak", "incelemede", "egitmen_onayli", "yayinda"], "description": "YAPAY ZEKÂ en çok 'incelemede' yazabilir; 'egitmen_onayli' ve 'yayinda' yalnız eğitmen onayıyla." },
+  "kisa": { "type": "object", "required": ["sureSn", "metin", "maddeler"], "properties": { "sureSn": { "const": 60 }, "metin": { "type": "string", "maxLength": 900 }, "maddeler": { "type": "array", "maxItems": 6, "items": { "type": "string" } } } },
+  "tam": { "type": "object", "required": ["bolumler", "ornekler", "yayginHatalar"], "properties": {
+    "bolumler": { "type": "array", "minItems": 3, "maxItems": 8, "items": { "type": "object", "required": ["id", "baslik", "govde"], "properties": { "id": { "type": "string" }, "baslik": { "type": "string" }, "govde": { "type": "string" } } } },
+    "ornekler": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["id", "soru", "adimlar", "sonuc"], "properties": { "id": { "type": "string" }, "soru": { "type": "string" }, "adimlar": { "type": "array", "minItems": 2, "items": { "type": "object", "required": ["metin"], "properties": { "metin": { "type": "string" }, "hesapRef": { "type": "string" }, "tarihRef": { "type": "string" } } } }, "sonuc": { "type": "string" } } } },
+    "yayginHatalar": { "type": "array", "minItems": 2, "items": { "type": "object", "required": ["hata", "duzeltme"], "properties": { "hata": { "type": "string" }, "duzeltme": { "type": "string" } } } } } },
+  "yoklama": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "object", "required": ["id", "soru", "secenekler", "dogru", "aciklama"], "properties": { "id": { "type": "string" }, "soru": { "type": "string" }, "secenekler": { "type": "array", "minItems": 4, "maxItems": 5, "items": { "type": "string" } }, "dogru": { "type": "integer", "minimum": 0, "maximum": 4 }, "aciklama": { "type": "string" }, "hesapRef": { "type": "string" }, "bolumRef": { "type": "string", "description": "Yanlış cevapta tekrar edilecek tam anlatım bölümü (Premium kişisel tekrar)." } } } },
+  "ilgiliSoru": { "type": "object", "required": ["ders", "konular", "adet"], "properties": { "ders": { "type": "string" }, "konular": { "type": "array", "minItems": 1, "items": { "type": "string" } }, "adet": { "type": "integer", "minimum": 1, "maximum": 10 } }, "description": "Soru kimlikleri YAZILMAZ; sunucu yalnız uygun (banka/onayli) sorulardan seçer. Mevcut soru kuyruğu ile KARIŞMAZ." },
+  "tekrarAdimi": { "type": "object", "required": ["baslik", "sureDk", "aralikGun"], "properties": { "baslik": { "type": "string" }, "sureDk": { "type": "integer", "minimum": 5, "maximum": 60 }, "aralikGun": { "type": "array", "items": { "type": "integer", "minimum": 1 } } } },
+  "kontrol": { "type": "object", "required": ["hesaplar", "tarihler", "birimler", "dilOrnekleri"], "properties": {
+    "hesaplar": { "type": "array", "items": { "type": "object", "required": ["id", "ifade", "beklenen"], "properties": { "id": { "type": "string" }, "ifade": { "type": "string", "pattern": "^[0-9+\\-*/().\\s]+$" }, "beklenen": { "type": "number" } } }, "description": "Matematik işlemleri KODLA hesaplanır; metindeki sayı elle yazılmış sayılmaz." },
+    "tarihler": { "type": "array", "items": { "type": "object", "required": ["id", "iddia", "yil", "dogrulandi"], "properties": { "id": { "type": "string" }, "iddia": { "type": "string" }, "yil": { "type": "integer" }, "ay": { "type": "integer" }, "gun": { "type": "integer" }, "dogrulandi": { "type": "boolean", "description": "Yalnız eğitmen, resmî/ders kitabı kaynağıyla karşılaştırınca true yapar." } } }, "description": "Metindeki HER yıl bu listede olmalı." },
+    "birimler": { "type": "array", "items": { "type": "object", "required": ["id", "deger", "birim"], "properties": { "id": { "type": "string" }, "deger": { "type": "number" }, "birim": { "enum": ["m", "kg", "s", "A", "K", "mol", "N", "J", "W", "Pa", "Hz", "C", "V", "ohm", "m/s", "m/s²", "kg·m/s", "g", "L", "°C"] } } } },
+    "dilOrnekleri": { "type": "array", "items": { "type": "object", "required": ["id", "kok", "ek", "sonuc", "olay"], "properties": { "id": { "type": "string" }, "kok": { "type": "string" }, "ek": { "type": "string" }, "sonuc": { "type": "string" }, "olay": { "type": "string" } } } } } },
+  "kaynaklar": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["tur", "ad"], "properties": { "tur": { "enum": ["resmi-cerceve", "ders-kitabi", "ozgun"] }, "ad": { "type": "string" }, "url": { "type": "string" }, "okundu": { "type": "boolean" }, "kopyalandi": { "const": false }, "not": { "type": "string" } } } },
+  "inceleme": { "type": "object", "required": ["uretici", "egitmen"], "properties": { "uretici": { "type": "string" }, "egitmen": { "type": "object", "required": ["onay", "kim", "tarih", "not"], "properties": { "onay": { "type": "boolean" }, "kim": { "type": ["string", "null"] }, "tarih": { "type": ["string", "null"] }, "not": { "type": "string" } } } } }
+ }
+}

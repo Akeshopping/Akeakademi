@@ -1,0 +1,268 @@
+{
+ "id": "tyt-turkce-ses-olaylari",
+ "sinav": "TYT",
+ "ders": "turkce",
+ "konu": "Ses Olayları",
+ "altKonu": "Ünsüz yumuşaması, benzeşmesi, ünlü düşmesi, daralması",
+ "sira": 1,
+ "kazanimKimligi": null,
+ "kazanimDurumu": "kaynak_bekliyor",
+ "guncelle2027": true,
+ "surum": 1,
+ "durum": "taslak",
+ "kisa": {
+  "sureSn": 60,
+  "metin": "Ses olayları, sözcüklere ek gelince ya da sözcükler birleşince seslerin değişmesidir. Sınavda en çok şunlar sorulur: ünsüz yumuşaması (kitap → kitabı), ünsüz benzeşmesi (çiçek + ci → çiçekçi), ünlü düşmesi (burun → burnu), ünlü daralması (ağla + yor → ağlıyor) ve ünsüz ikizleşmesi (hak → hakkı). Önce sözcüğün kökünü bul, sonra hangi sesin değiştiğine bak.",
+  "maddeler": [
+   "Yumuşama: p, ç, t, k → b, c, d, ğ",
+   "Benzeşme: sert ünsüzden sonra ek sert başlar",
+   "Ünlü düşmesi: ikinci hecedeki ünlü düşer",
+   "Daralma: a, e → ı, i",
+   "İkizleşme: son ünsüz iki kez yazılır"
+  ]
+ },
+ "tam": {
+  "bolumler": [
+   {
+    "id": "b1",
+    "baslik": "Ünsüz yumuşaması",
+    "govde": "Çok heceli sözcüklerin sonundaki p, ç, t, k ünsüzleri, ünlüyle başlayan bir ek gelince yumuşar: kitap → kitabı, ağaç → ağacı, kanat → kanadı, çiçek → çiçeği. Tek heceli sözcüklerin çoğunda yumuşama olmaz: at → atı, süt → sütü, ip → ipi."
+   },
+   {
+    "id": "b2",
+    "baslik": "Ünsüz benzeşmesi",
+    "govde": "Sert ünsüzle (f, s, t, k, ç, ş, h, p) biten sözcüğe c, d, g ile başlayan ek gelirse ek sert ünsüzle başlar: sokak + da → sokakta, çiçek + ci → çiçekçi, kitap + cı → kitapçı."
+   },
+   {
+    "id": "b3",
+    "baslik": "Ünlü düşmesi",
+    "govde": "Bazı sözcüklerin ikinci hecesindeki dar ünlü, ünlüyle başlayan ek gelince düşer: burun → burnu, ağız → ağzı, omuz → omzu, gönül → gönlü, oğul → oğlu."
+   },
+   {
+    "id": "b4",
+    "baslik": "Ünlü daralması",
+    "govde": "Sonu a ya da e ile biten fiil kökü, 'yor' ekini alınca ünlü daralır: ağla + yor → ağlıyor, bekle + yor → bekliyor, de + yor → diyor."
+   },
+   {
+    "id": "b5",
+    "baslik": "Ünsüz ikizleşmesi",
+    "govde": "Bazı sözcüklerin son ünsüzü, ünlüyle başlayan ek gelince ikilenir: hak → hakkı, sır → sırrı, af → affı, zan → zannı."
+   }
+  ],
+  "ornekler": [
+   {
+    "id": "o1",
+    "soru": "'kanadı' sözcüğünde hangi ses olayı vardır?",
+    "adimlar": [
+     {
+      "metin": "Kökü bul: kanat + ı."
+     },
+     {
+      "metin": "t sesi ünlüyle başlayan ek yüzünden d olmuş: kanat → kanadı."
+     },
+     {
+      "metin": "Bu, ünsüz yumuşamasıdır."
+     }
+    ],
+    "sonuc": "Ünsüz yumuşaması"
+   },
+   {
+    "id": "o2",
+    "soru": "'sokakta' sözcüğünde hangi ses olayı vardır?",
+    "adimlar": [
+     {
+      "metin": "Kökü bul: sokak + da."
+     },
+     {
+      "metin": "k sert ünsüzdür; ek d yerine t ile başlamıştır: sokakta."
+     },
+     {
+      "metin": "Bu, ünsüz benzeşmesidir."
+     }
+    ],
+    "sonuc": "Ünsüz benzeşmesi"
+   }
+  ],
+  "yayginHatalar": [
+   {
+    "hata": "Tek heceli sözcüklerde de yumuşama aramak (at → adı).",
+    "duzeltme": "'at' + ı = 'atı' olur; 'adı' başka bir sözcüktür (ad + ı). Tek heceli sözcüklerin çoğu yumuşamaz."
+   },
+   {
+    "hata": "'ağzı' sözcüğünü yumuşama sanmak.",
+    "duzeltme": "ağız → ağzı'nda ünlü düşmüştür; ünsüz değişmemiştir."
+   },
+   {
+    "hata": "'çiçekçi' sözcüğünde yumuşama aramak.",
+    "duzeltme": "Burada ek ci → çi olmuştur; bu benzeşmedir. Yumuşamada kökün sonundaki ünsüz değişir."
+   }
+  ]
+ },
+ "yoklama": [
+  {
+   "id": "y1",
+   "soru": "'kitap → kitabı' değişiminde hangi ses olayı vardır?",
+   "secenekler": [
+    "Ünsüz yumuşaması",
+    "Ünsüz benzeşmesi",
+    "Ünlü düşmesi",
+    "Ünlü daralması",
+    "Ünsüz ikizleşmesi"
+   ],
+   "dogru": 0,
+   "aciklama": "Kökteki p ünsüzü, ünlüyle başlayan ek yüzünden b olmuştur.",
+   "bolumRef": "b1"
+  },
+  {
+   "id": "y2",
+   "soru": "Aşağıdaki sözcüklerden hangisinde ünlü düşmesi vardır?",
+   "secenekler": [
+    "burnu",
+    "kitabı",
+    "sokakta",
+    "ağlıyor",
+    "affı"
+   ],
+   "dogru": 0,
+   "aciklama": "burun → burnu: ikinci hecedeki ünlü (u) düşmüştür.",
+   "bolumRef": "b3"
+  },
+  {
+   "id": "y3",
+   "soru": "Aşağıdaki sözcüklerden hangisinde ünsüz benzeşmesi vardır?",
+   "secenekler": [
+    "çiçekçi",
+    "ağacı",
+    "omzu",
+    "hakkı",
+    "diyor"
+   ],
+   "dogru": 0,
+   "aciklama": "çiçek + ci → çiçekçi: sert ünsüzden sonra ek ç ile başlamıştır.",
+   "bolumRef": "b2"
+  }
+ ],
+ "ilgiliSoru": {
+  "ders": "turkce",
+  "konular": [
+   "Ses Olayları"
+  ],
+  "adet": 3
+ },
+ "tekrarAdimi": {
+  "baslik": "Ses olayları · 5 soruluk tekrar",
+  "sureDk": 15,
+  "aralikGun": [
+   1,
+   3,
+   7
+  ]
+ },
+ "kontrol": {
+  "hesaplar": [],
+  "tarihler": [],
+  "birimler": [],
+  "dilOrnekleri": [
+   {
+    "id": "d1",
+    "kok": "kitap",
+    "ek": "ı",
+    "sonuc": "kitabı",
+    "olay": "unsuz-yumusamasi"
+   },
+   {
+    "id": "d2",
+    "kok": "ağaç",
+    "ek": "ı",
+    "sonuc": "ağacı",
+    "olay": "unsuz-yumusamasi"
+   },
+   {
+    "id": "d3",
+    "kok": "kanat",
+    "ek": "ı",
+    "sonuc": "kanadı",
+    "olay": "unsuz-yumusamasi"
+   },
+   {
+    "id": "d4",
+    "kok": "çiçek",
+    "ek": "i",
+    "sonuc": "çiçeği",
+    "olay": "unsuz-yumusamasi"
+   },
+   {
+    "id": "d5",
+    "kok": "at",
+    "ek": "ı",
+    "sonuc": "atı",
+    "olay": "yok"
+   },
+   {
+    "id": "d6",
+    "kok": "sokak",
+    "ek": "da",
+    "sonuc": "sokakta",
+    "olay": "unsuz-benzesmesi"
+   },
+   {
+    "id": "d7",
+    "kok": "çiçek",
+    "ek": "ci",
+    "sonuc": "çiçekçi",
+    "olay": "unsuz-benzesmesi"
+   },
+   {
+    "id": "d8",
+    "kok": "burun",
+    "ek": "u",
+    "sonuc": "burnu",
+    "olay": "unlu-dusmesi"
+   },
+   {
+    "id": "d9",
+    "kok": "ağız",
+    "ek": "ı",
+    "sonuc": "ağzı",
+    "olay": "unlu-dusmesi"
+   },
+   {
+    "id": "d10",
+    "kok": "ağla",
+    "ek": "yor",
+    "sonuc": "ağlıyor",
+    "olay": "unlu-daralmasi"
+   },
+   {
+    "id": "d11",
+    "kok": "hak",
+    "ek": "ı",
+    "sonuc": "hakkı",
+    "olay": "unsuz-ikizlesmesi"
+   }
+  ]
+ },
+ "kaynaklar": [
+  {
+   "tur": "resmi-cerceve",
+   "ad": "MEB TTKB · 2026 YKS konu ve kazanımlar (çerçeve; metin kopyalanmadı)",
+   "url": "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf",
+   "okundu": false,
+   "not": "Kazanım kodları belgeden aktarılana kadar kazanimKimligi boş; 2027 belgesi yayımlanınca güncelle."
+  },
+  {
+   "tur": "ozgun",
+   "ad": "AI Studio taslağı · özgün anlatım, kitaptan/ÖSYM'den kopya yok",
+   "kopyalandi": false
+  }
+ ],
+ "inceleme": {
+  "uretici": "AI Studio (Gemini) taslağı + Claude düzeni; otomatik kontrol: fabrika/konu/dogrula.mjs",
+  "egitmen": {
+   "onay": false,
+   "kim": null,
+   "tarih": null,
+   "not": ""
+  }
+ }
+}

@@ -44,14 +44,14 @@ const yerel = p => p.evaluate(() => bankFiltered().length);
   ok(govdeler.length === 1 && govdeler[0].ara === "asal" && Object.keys(govdeler[0]).join() === "ara", `art arda yazma tek sayım isteği (${govdeler.length}) ve gövde yalnız {ara}`);
   ok(L.diger.length === 0, `yazarken oturum/hak/çalışma isteği YOK (${L.diger.length})`);
   const y = await yerel(p), t = await srv_(p);
-  ok(/5 soru/.test(t) && (y === 5 || /farklı olabilir/.test(t)), `fark açıkça anlatılır: "${t}" (yerel ${y})`);
+  ok(new RegExp(`Bu cihazdaki liste: ${y} soru · Hesap bankası \\(mobil uygulama\\): 5 soru`).test(t) && !/aynı sayı/.test(t), `iki ayrı etiketli sayı: "${t}" (yerel ${y})`);
   await c.close(); }
-{ // 3) sayı yerelle aynıysa "aynı sayı" denir
+{ // 3) sayı yerelle EŞİTSE bile "aynı liste/aynı sayı" denmez (kimlik kümesi bilinmiyor): yine iki ayrı etiketli sayı + uyarı
   const { c, p } = await sayfa({ w: 390 }); const L = await istekler(c);
   await girisli(p); const y = await p.evaluate(() => { UI.bank.q = "asal"; return bankFiltered().length; });
   await c.route(/ara-ozet/, r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ eslesen: y, dersler: {}, havuz: "sunucu" }) }));
   await p.fill("#bankQin", "asal"); await p.waitForTimeout(800);
-  ok(/aynı sayı/.test(await srv_(p)), `eşit sayı: "${await srv_(p)}"`);
+  const t3 = await srv_(p); ok(t3.includes(`Bu cihazdaki liste: ${y} soru · Hesap bankası (mobil uygulama): ${y} soru`) && /aynı olduğu anlamına gelmez/.test(t3) && !/aynı sayı:/.test(t3), `eşit sayıda da aynılık iddia edilmez: "${t3}"`);
   await c.close(); }
 { // 4) sunucu 404 (V2 kapalı) / ağ hatası: satır boş, liste yerelden çalışmaya devam eder, sunucuda olmayan soru "varmış gibi" yazılmaz
   for (const mod of ["404", "ag"]) {
@@ -68,5 +68,18 @@ const yerel = p => p.evaluate(() => bankFiltered().length);
   await p.click("#bankQx"); await p.waitForTimeout(300); ok((await srv_(p)) === "", "temizleyince satır silinir");
   const once = n; await p.evaluate(() => { UI.bank.st = "wrong"; }); await p.fill("#bankQin", "mol"); await p.waitForTimeout(700);
   ok(n === once && (await srv_(p)) === "", "kapsamı sunucuda temsil edilemeyen süzgeçte (durum) sayı istenmez");
+  await c.close(); }
+{ // 9) yavaş eski yanıt yeni aramayı EZMEZ: "asal" yanıtı tutulur, "asal sayı" hızlı döner, sonra eskisi bırakılır
+  const { c, p } = await sayfa({ w: 390 }); await istekler(c); let birak; const tut = new Promise(r => birak = r);
+  await c.route(/ara-ozet/, async r => { const g = JSON.parse(r.request().postData()); if (g.ara === "asal") { await tut; return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ eslesen: 111, dersler: {}, havuz: "sunucu" }) }); }
+    r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ eslesen: 7, dersler: {}, havuz: "sunucu" }) }); });
+  await girisli(p); await p.fill("#bankQin", "asal"); await p.waitForTimeout(600); await p.fill("#bankQin", "asal sayı"); await p.waitForTimeout(700);
+  birak(); await p.waitForTimeout(500); const t9 = await srv_(p);
+  ok(/Hesap bankası \(mobil uygulama\): 7 soru/.test(t9) && !/111/.test(t9), `yavaş eski yanıt yenisini ezmedi: "${t9}"`);
+  await c.close(); }
+{ // 10) boş arama (1 karakter / boşluk): sayım istenmez, satır boş
+  const { c, p } = await sayfa({ w: 390 }); await istekler(c); let n = 0; await c.route(/ara-ozet/, r => { n++; r.fulfill({ status: 200, contentType: "application/json", body: "{\"eslesen\":3}" }); });
+  await girisli(p); await p.fill("#bankQin", "a"); await p.waitForTimeout(700); await p.fill("#bankQin", "   "); await p.waitForTimeout(700);
+  ok(n === 0 && (await srv_(p)) === "", `boş/1 karakter: istek yok (${n}), satır boş`);
   await c.close(); }
 await br.close(); srv.close(); process.exit(kalan);

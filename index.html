@@ -8757,7 +8757,7 @@ function bankHakSatiri() { if (!ucretsizMi()) return ""; const h = ucretsizHak()
 /* Ortak arama sözleşmesi (web tarafı): bu liste cihazdaki soru havuzundan gelir; mobil uygulama ise sunucu bankasında arar. Girişli hesapta sunucunun eşleşme SAYISI sorulur
    (POST /api/soru/ara-ozet: oturum açmaz, hak ayırmaz, yalnız sayı) ve fark varsa açıkça söylenir. Sunucuda olmayan soru "varmış gibi" gösterilmez; sunucu yoksa/kapalıysa satır boş kalır. */
 const BANK_SRV = { t: 0, s: 0 };
-function bankSrvMetin(n) { const y = bankFiltered().length; return n === y ? `Hesap bankasıyla (mobil uygulama) aynı sayı: ${n} soru.` : `Hesap bankasında (mobil uygulama) ${n} soru eşleşiyor; bu liste bu cihazdaki ${y} soruluk havuzdan geliyor, iki liste farklı olabilir.`; }
+function bankSrvMetin(n) { const y = bankFiltered().length; return `Bu cihazdaki liste: ${y} soru · Hesap bankası (mobil uygulama): ${n} soru. İki sayı farklı soru kümelerini sayabilir; eşit olması listelerin aynı olduğu anlamına gelmez.`; }
 function bankSunucuSay() {
   clearTimeout(BANK_SRV.t); const el = () => document.getElementById("bankSrv"); if (!el()) return;
   const B = UI.bank, k = B.q.trim().replace(/\s+/g, " ");

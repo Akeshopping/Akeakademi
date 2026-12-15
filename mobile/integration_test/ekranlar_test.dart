@@ -223,11 +223,12 @@ void main() {
       await t.pumpAndSettle();
       // Arama akışı: yaz → (sonuç: oturum açılır) → temizle → sonuç yok. Sunucu SahteSunucu (gerçek API/D1 DEĞİL).
       await goster('ara-girdi');
+      final oncekiOturum = sunucu.sonOturumGovdesi; // önceki adımlarda (ör. sınav) oturum açılmış olabilir
       await t.enterText(find.byKey(const ValueKey('ara-girdi')), 'asal sayı');
       await t.pumpAndSettle();
       await sayim();
       expect(find.textContaining('soru eşleşiyor'), findsOneWidget, reason: 'yazarken eşleşen soru sayısı görünmedi\n${durum()}');
-      expect(sunucu.sonModu, isNull, reason: 'yazarken oturum açılmamalı');
+      expect(sunucu.sonOturumGovdesi, oncekiOturum, reason: 'yazarken yeni oturum açılmamalı');
       await ek('41-soru-ara-yazildi-$tema');
       await goster('ara-baslat');
       await t.tap(find.byKey(const ValueKey('ara-baslat')));

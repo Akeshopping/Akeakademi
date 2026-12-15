@@ -130,6 +130,10 @@ void main() {
       expect(t.widget<AkeDugme>(find.byKey(const ValueKey('ara-baslat'))).basinca, isNull, reason: 'kelime yokken pasif');
       await t.enterText(find.byKey(const ValueKey('ara-girdi')), '  asal   sayı ');
       await t.pumpAndSettle();
+      expect(s.sonModu, isNull, reason: 'yazarken oturum açılmaz');
+      expect(s.kotaKullanilan, 0, reason: 'yazarken hak ayrılmaz');
+      expect(s.araSayimIstekleri.last['ara'], 'asal sayı');
+      expect(t.widget<Text>(find.byKey(const ValueKey('ara-eslesen'))).data, startsWith('7 soru eşleşiyor'));
       await t.tap(find.byKey(const ValueKey('ara-baslat')));
       await t.pumpAndSettle();
       expect(s.sonModu, 'practice');
@@ -154,10 +158,44 @@ void main() {
       await t.pumpAndSettle();
       expect(t.widget<TextField>(find.byKey(const ValueKey('ara-girdi'))).controller!.text, '');
       expect(t.widget<AkeDugme>(find.byKey(const ValueKey('ara-baslat'))).basinca, isNull);
+      expect(s.sonModu, isNull);
+      expect(s.kotaKullanilan, 0, reason: 'çip/temizle oturum açmaz, hak ayırmaz');
     });
 
-    testWidgets('Soru ara: kapsam satırı sunucu özetindeki toplamı yazar; sonuç yoksa "Soru bulunamadı" ve geri dön', (t) async {
+    testWidgets('Soru ara: art arda yazma tek sayım isteği yapar (bekletme); oturum/hak yok', (t) async {
+      final s = SahteSunucu();
+      await ac(t, s);
+      await sekme(t, 1);
+      await t.tap(find.byKey(const ValueKey('soru-sekme-1')));
+      await t.pumpAndSettle();
+      final once = s.araSayimIstekleri.length;
+      for (final k in ['as', 'asa', 'asal']) {
+        await t.enterText(find.byKey(const ValueKey('ara-girdi')), k);
+        await t.pump(const Duration(milliseconds: 100));
+      }
+      await t.pumpAndSettle();
+      expect(s.araSayimIstekleri.length - once, 1, reason: 'son yazıdan sonra tek istek');
+      expect(s.araSayimIstekleri.last['ara'], 'asal');
+      expect(s.sonModu, isNull);
+      expect(s.kotaKullanilan, 0);
+    });
+
+    testWidgets('Soru ara: sunucu eşleşen yok derse "Eşleşen soru yok", eylem pasif, oturum açılmaz', (t) async {
       final s = SahteSunucu()..aramaBos = true;
+      await ac(t, s);
+      await sekme(t, 1);
+      await t.tap(find.byKey(const ValueKey('soru-sekme-1')));
+      await t.pumpAndSettle();
+      await t.enterText(find.byKey(const ValueKey('ara-girdi')), 'zzzxq');
+      await t.pumpAndSettle();
+      expect(find.text('Eşleşen soru yok. Başka bir kelime dene.'), findsOneWidget);
+      expect(t.widget<AkeDugme>(find.byKey(const ValueKey('ara-baslat'))).basinca, isNull);
+      expect(s.sonModu, isNull);
+      expect(s.kotaKullanilan, 0);
+    });
+
+    testWidgets('Soru ara: sayı alınamazsa (404/V2 kapalı) bunu söyler, arama yine başlar; kapsam satırı sunucu toplamını yazar; sonuç yoksa "Soru bulunamadı" ve geri dön', (t) async {
+      final s = SahteSunucu()..aramaBos = true..araSayisiKapali = true;
       await ac(t, s);
       await sekme(t, 1);
       await t.tap(find.byKey(const ValueKey('soru-sekme-1')));
@@ -165,6 +203,7 @@ void main() {
       expect(t.widget<Text>(find.byKey(const ValueKey('ara-kapsam'))).data, startsWith('Tüm derslerde aranır · bankada '));
       await t.enterText(find.byKey(const ValueKey('ara-girdi')), 'zzzxq');
       await t.pumpAndSettle();
+      expect(find.textContaining('Eşleşme sayısı şu an alınamadı'), findsOneWidget);
       await t.tap(find.byKey(const ValueKey('ara-baslat')));
       await t.pumpAndSettle();
       expect(find.text('Soru bulunamadı'), findsOneWidget);

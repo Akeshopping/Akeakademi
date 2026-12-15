@@ -3,6 +3,7 @@
 // Çalıştırma: flutter drive --driver=test_driver/integration_test.dart --target=integration_test/ekranlar_test.dart -d <emülatör> --dart-define=GENISLIK=390
 import 'package:ake_akademi/durum/uygulama.dart';
 import 'package:ake_akademi/ui/kok.dart';
+import 'package:ake_akademi/ui/tema.dart';
 import 'package:ake_akademi/veri/api.dart';
 import 'package:ake_akademi/veri/ilerleme.dart';
 import 'package:ake_akademi/veri/oturum_deposu.dart';
@@ -218,6 +219,8 @@ void main() {
       await goster('ara-girdi');
       await t.enterText(find.byKey(const ValueKey('ara-girdi')), 'asal sayı');
       await t.pumpAndSettle();
+      expect(find.textContaining('soru eşleşiyor'), findsOneWidget, reason: 'yazarken eşleşen soru sayısı görünmedi\n${durum()}');
+      expect(sunucu.sonModu, isNull, reason: 'yazarken oturum açılmamalı');
       await ek('41-soru-ara-yazildi-$tema');
       await goster('ara-baslat');
       await t.tap(find.byKey(const ValueKey('ara-baslat')));
@@ -235,13 +238,9 @@ void main() {
       await goster('ara-girdi');
       await t.enterText(find.byKey(const ValueKey('ara-girdi')), 'zzzxq');
       await t.pumpAndSettle();
-      await goster('ara-baslat');
-      await t.tap(find.byKey(const ValueKey('ara-baslat')));
-      await t.pumpAndSettle();
-      expect(find.text('Soru bulunamadı'), findsOneWidget, reason: 'sonuç yok durumu görünmedi\n${durum()}');
+      expect(find.text('Eşleşen soru yok. Başka bir kelime dene.'), findsOneWidget, reason: 'sonuç yok durumu görünmedi\n${durum()}');
       await ek('43-soru-ara-sonuc-yok-$tema');
-      await t.tap(find.text('Geri dön'));
-      await t.pumpAndSettle();
+      expect(t.widget<AkeDugme>(find.byKey(const ValueKey('ara-baslat'))).basinca, isNull, reason: 'eşleşen yokken eylem pasif olmalı');
       sunucu.aramaBos = false;
       await goster('ara-temizle');
       await t.tap(find.byKey(const ValueKey('ara-temizle')));

@@ -231,6 +231,16 @@ class AkeApi {
   // ---------- soru bankası (sunucu tarafı oturum; cevap anahtarı yalnızca cevaptan sonra gelir) ----------
   Future<Ozet> ozet() async => Ozet.fromJson(await _istek('GET', '/api/soru/ozet'));
 
+  /// Ortak arama sözleşmesi: oturum AÇMAZ, hak AYIRMAZ; yalnız bu hesabın oturumda çekebileceği eşleşme SAYISI (kimlik/metin/cevap yok).
+  Future<int> araEslesen({required String ara, int? zorluk}) async {
+    final g = <String, dynamic>{'ara': ara};
+    if (zorluk != null) g['zorluk'] = zorluk;
+    final y = await _istek('POST', '/api/soru/ara-ozet', govde: g);
+    final n = y['eslesen'];
+    if (n is! int || n < 0) throw const ApiHata(HataTuru.sunucu, mesaj: 'Arama sayısı okunamadı.');
+    return n;
+  }
+
   Future<OturumYaniti> oturumOlustur({required String istek, required int adet, String? ders, String? konu, int? zorluk, String? ara, bool sinav = false, List<Map<String, dynamic>>? bolumler, String? tur, String? uzunluk, bool yeni = false, int? sure}) async {
     final g = <String, dynamic>{'istek': istek, 'mod': sinav ? 'exam' : 'practice', 'adet': adet};
     if (sinav && sure != null) g['sure'] = sure; // deneme süresi (dk) sunucuda saklanır: cihazdan plan silinse de süre kaybolmaz

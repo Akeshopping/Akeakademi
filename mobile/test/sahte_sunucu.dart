@@ -27,6 +27,9 @@ class SahteSunucu {
   bool oturumGecerli = true;
   bool soruServisiAcik = true;
   bool limitDoldu = false;
+  bool araSayisiKapali = false; // true: /api/soru/ara-ozet 404 döner (V2 kapalı / sayı alınamıyor) — sayı olmadan da arama başlatılabilmeli
+  int araSayisi = 7; // /api/soru/ara-ozet eslesen
+  final List<Map<String, dynamic>> araSayimIstekleri = []; // ara-ozet gövdeleri (oturum/hak DEĞİL)
   bool aramaBos = false; // true: `ara` filtreli oturum isteğine eşleşen soru YOK (boş sorular) döner — 'sonuç yok' durumu için
   bool agYok = false;
   String aciklama = 'Açıklama metni'; // cevaptan sonra dönen açıklama (uzun açıklama testi için değiştirilebilir)
@@ -343,6 +346,11 @@ class SahteSunucu {
         if (odakHata) return _y(503, {'error': 'gecici'});
         if (odakTurlari.add('${b['tur']}')) odakFm += 25; // aynı tur ikinci kez sayılmaz (sunucu gibi)
         return _y(200, {'fm': odakFm});
+      }
+      if (yol == '/api/soru/ara-ozet') {
+        araSayimIstekleri.add(b);
+        if (araSayisiKapali) return _y(404, {'error': 'yok'});
+        return _y(200, {'eslesen': aramaBos ? 0 : araSayisi, 'dersler': {}, 'havuz': 'sunucu'}); // oturum açmaz, hak ayırmaz
       }
       if (yol == '/api/soru/oturum') {
         sonOturumGovdesi = r.body;

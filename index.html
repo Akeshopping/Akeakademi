@@ -9167,6 +9167,7 @@ function kotaGirisModal() {
   openModal("Devam etmek için ücretsiz giriş yap", `<p>Ücretsiz hakların hesabına bağlıdır; böylece hakların her cihazda aynı kalır ve ilerlemen kaybolmaz. Giriş ücretsiz, e-posta ya da Google ile bir dakikada olur.</p><div class="row"><a class="btn pri" href="#hesap" data-a="modalClose">Giriş yap</a></div>`, [{ l: "Vazgeç", a: "modalClose" }]);
 }
 /* hak ayır: tur "soru" (adet kadar) ya da "deneme". Başarılıysa verilen adedi, olmazsa 0 döner. */
+let WC_SON = null;   /* son web-calisma yanıtı: sunucunun UYGUN bulduğu kimlikler (hak yalnız bunlara ayrılır) */
 async function kotaAl(tur, adet, cal) {   /* cal: {c, m, ids} — web çalışma kaydı hak ayırmayla AYNI sunucu işleminde açılır */
   if (!sunucuKota()) {
     const h = ucretsizHak(); if (tur === "deneme") { if (h.kalanDeneme < 1) return 0; h.d.d = (h.d.d || 0) + 1; h.kaydet(); return 1; }
@@ -9185,7 +9186,8 @@ async function kotaAl(tur, adet, cal) {   /* cal: {c, m, ids} — web çalışma
     if (cal && !wqKapali) {
       r = await fetch("/api/soru/web-calisma", Object.assign({ body: JSON.stringify({ calisma: cal.c, mod: cal.m, sorular: cal.ids.slice(0, 500) }) }, wcAyar)); j = {}; try { j = await r.json(); } catch (e) { }
       if (r.status === 404) { wqKapali = true; r = null; }   /* sunucu soru API'si bu ortamda kapalı/yok: eski hak ayırma yolu (çalışma kaydı yok) */
-      else if (r.ok) { wcEkle(h, cal.c, cal.m, [], true); }
+      else if (r.ok) { wcEkle(h, cal.c, cal.m, [], true); WC_SON = { c: cal.c, izin: Array.isArray(j.izinliIdler) ? j.izinliIdler : null, elenen: j.elenen | 0 }; }
+      else if (r.status === 422 && j && j.error === "uygun_soru_yok") { WC_SON = null; toast("Seçtiğin soruların hiçbiri hesap bankasında yok; hak harcanmadı."); return -1; }
     }
     if (!r) ({ r, j } = await hesapIstek("kota", { method: "POST", body: JSON.stringify({ tur, adet }) }));
     if (r.status === 401) { HESAP.user = null; HESAP.ucr = null; kotaGirisModal(); return -1; }
@@ -9201,7 +9203,10 @@ async function kotaIste(cfg) {
   if (v < 0) { render(); return; }
   if (v === 0) { kotaLimitModal(exam); return; }
   cfg = Object.assign({}, cfg, { cid });
-  if (!exam && cfg.qs.length > v) { cfg = Object.assign({}, cfg, { qs: cfg.qs.slice(0, v) }); toast("Ücretsiz pakette bugün " + v + " soru hakkın kaldı."); }   /* sunucudaki izinli liste de ilk v soru */
+  if (WC_SON && WC_SON.c === cid && WC_SON.izin && (WC_SON.elenen > 0 || cfg.qs.length > v) && !exam) {   /* sunucu izinli listeyi KIMLIKLE bildirir: istemci aynı kimliklerle çalışır (ilk v soru değil) */
+    const izin = new Set(WC_SON.izin), once = cfg.qs.length; cfg = Object.assign({}, cfg, { qs: cfg.qs.filter(q => izin.has(String(q.id).slice(0, 100))) });
+    toast(WC_SON.elenen > 0 ? (once - cfg.qs.length) + " soru hesap bankasında olmadığı için bu çalışmaya alınmadı; hak yalnız " + cfg.qs.length + " soruya ayrıldı." : "Ücretsiz pakette bugün " + v + " soru hakkın kaldı.");
+  } else if (!exam && cfg.qs.length > v) { cfg = Object.assign({}, cfg, { qs: cfg.qs.slice(0, v) }); toast("Ücretsiz pakette bugün " + v + " soru hakkın kaldı."); }   /* eski yol (izinli kimlik listesi yok) */
   baslatRun(cfg);
 }
 function baslatRun(cfg) {

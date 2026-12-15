@@ -23,9 +23,9 @@ class KonuDersi {
 
 class KonuKatalogu {
   final List<KonuDersi> dersler;
-  final int toplam, taslak, egitmenOnayli, yayinda;
+  final int toplam, taslak, onayli, yayinda;
   final KonuKilidi? limit;
-  const KonuKatalogu({required this.dersler, required this.toplam, required this.taslak, required this.egitmenOnayli, required this.yayinda, this.limit});
+  const KonuKatalogu({required this.dersler, required this.toplam, required this.taslak, required this.onayli, required this.yayinda, this.limit});
   factory KonuKatalogu.fromJson(Map<String, dynamic> j) {
     final d = _m(j['dersler']), s = _m(j['sayac']);
     int n(String k) => (s[k] as num?)?.toInt() ?? 0;
@@ -34,7 +34,7 @@ class KonuKatalogu {
         for (final e in d.entries)
           KonuDersi(kod: e.key, ad: '${_m(e.value)['ad']}', sinav: '${_m(e.value)['sinav']}', adayKonu: (_m(e.value)['adayKonu'] as num?)?.toInt() ?? 0, hazir: (_m(e.value)['hazir'] as num?)?.toInt() ?? 0, bos: '${_m(e.value)['bos'] ?? ''}', konular: _l(_m(e.value)['konular'], KonuOzeti.fromJson))
       ],
-      toplam: n('toplam'), taslak: n('taslak'), egitmenOnayli: n('egitmenOnayli'), yayinda: n('yayinda'),
+      toplam: n('toplam'), taslak: n('taslak'), onayli: n('onayli'), yayinda: n('yayinda'),
       limit: j['limit'] is Map ? KonuKilidi.fromJson(_m(j['limit'])) : null);
   }
 }

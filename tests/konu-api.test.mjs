@@ -30,7 +30,7 @@ test("1) bayraklar kapalıyken her uç 404 ve DB'ye hiç dokunulmaz; sorgu/çere
 test("2) yalnız AKE_KONU=1 iken taslak konular GÖRÜNMEZ (eğitmen onayı olmadan hiçbir konu yayında değil); katalog sayıları dürüst", async () => {
   env.AKE_KONU = "1"; env.AKE_KONU_TASLAK = undefined;
   const k = await api("katalog"); assert.equal(k.s, 200);
-  assert.deepEqual(k.j.sayac, { toplam: k.j.sayac.toplam, taslak: 3, incelemede: 0, egitmenOnayli: 0, yayinda: 0 });
+  assert.deepEqual(k.j.sayac, { toplam: k.j.sayac.toplam, taslak: 3, incelemede: 0, onayli: 0, yayinda: 0 });
   assert.ok(k.j.sayac.toplam > 100);
   assert.equal(Object.values(k.j.dersler).reduce((a, d) => a + d.hazir, 0), 0);
   assert.match(k.j.dersler.mat.bos, /henüz hazır değil/);

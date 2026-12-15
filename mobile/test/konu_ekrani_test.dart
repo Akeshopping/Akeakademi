@@ -25,7 +25,7 @@ class _Sunucu {
     if (kapali) return _y(404, {'error': 'bulunamadi'});
     final y = r.url.path.replaceFirst('/api/konu/', '');
     if (y == 'katalog') {
-      return _y(200, {'dersler': {'mat': {'ad': 'Matematik', 'sinav': 'TYT', 'adayKonu': 45, 'hazir': 1, 'bos': '', 'konular': [{..._ozet, 'erisim': {'tam': true}}]}, 'turkce': {'ad': 'Türkçe', 'sinav': 'TYT', 'adayKonu': 17, 'hazir': 0, 'bos': 'Bu ders için konu anlatımı henüz hazır değil.', 'konular': []}}, 'sayac': {'toplam': 387, 'taslak': 3, 'incelemede': 0, 'egitmenOnayli': 0, 'yayinda': 0}, 'giris': true, 'plan': null, 'limit': _kilit});
+      return _y(200, {'dersler': {'mat': {'ad': 'Matematik', 'sinav': 'TYT', 'adayKonu': 45, 'hazir': 1, 'bos': '', 'konular': [{..._ozet, 'erisim': {'tam': true}}]}, 'turkce': {'ad': 'Türkçe', 'sinav': 'TYT', 'adayKonu': 17, 'hazir': 0, 'bos': 'Bu ders için konu anlatımı henüz hazır değil.', 'konular': []}}, 'sayac': {'toplam': 387, 'taslak': 3, 'incelemede': 0, 'onayli': 0, 'yayinda': 0}, 'giris': true, 'plan': null, 'limit': _kilit});
     }
     if (y == 'tyt-mat-x/kisa') return _y(200, {'konu': {..._ozet, 'kisa': _kisa}});
     if (y == 'tyt-mat-x/tam') {
@@ -72,7 +72,7 @@ void main() {
     await _ekran(t, await _model(_Sunucu()));
     expect(find.text('TYT'), findsOneWidget);
     expect(find.textContaining('henüz hazır değil'), findsOneWidget);
-    expect(find.textContaining('taslak 3 · eğitmen onaylı 0 · yayında 0'), findsOneWidget);
+    expect(find.textContaining('taslak 3 · onaylı 0 · yayında 0'), findsOneWidget);
   });
 
   testWidgets('akış: özet → tam → kontrol (sunucuda puanlanır) → bitir; kilit görünür, satın alma kapalıyken "Paketleri gör" YOK', (t) async {

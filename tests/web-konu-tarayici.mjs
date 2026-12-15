@@ -39,7 +39,7 @@ env.AKE_KONU_TASLAK = "1";
 const ikinci = { ...MAT, id: "tyt-mat-ikinci-test", sira: 2, konu: "Üslü sayılar II" }; KONULAR.push(ikinci);
 { const { c, p, hata, istekler } = await sayfa();
   let m = await metin(p);
-  t("2a liste: TYT/AYT/YDT, ders bazlı, TASLAK etiketi, hazır olmayan ders için dürüst mesaj", /TYT/.test(m) && /TASLAK — eğitmen incelemesi bekliyor/.test(m) && /henüz hazır değil/.test(m) && /taslak 4 · eğitmen onaylı 0 · yayında 0/.test(m), m.slice(0, 400));
+  t("2a liste: TYT/AYT/YDT, ders bazlı, TASLAK etiketi, hazır olmayan ders için dürüst mesaj", /TYT/.test(m) && /TASLAK — eğitmen incelemesi bekliyor/.test(m) && /henüz hazır değil/.test(m) && /taslak 4 · onaylı 0 · yayında 0/.test(m), m.slice(0, 400));
   await p.click('[data-a="konuAc"][data-id="tyt-mat-uslu-sayilar"]'); await p.waitForTimeout(400); m = await metin(p);
   t("2b özet açık, tam metin henüz YOK (ağ ve ekran)", m.includes(MAT.kisa.metin.slice(0, 40)) && !m.includes(MAT.tam.bolumler[0].govde.slice(0, 40)) && !istekler.includes("/api/konu/tyt-mat-uslu-sayilar/tam"));
   await p.click('[data-a="konuTam"]'); await p.waitForTimeout(500); m = await metin(p);

@@ -105,6 +105,7 @@ void main() {
     await _goster(t, find.text('Konuyu bitir'));
     await t.tap(find.text('Konuyu bitir'));
     await t.pumpAndSettle();
+    await _goster(t, find.text('Sonraki konular kilitli'));
     expect(find.text('Sonraki konular kilitli'), findsOneWidget);
     expect(find.text('Satın alma henüz açılmadı.'), findsOneWidget);
     expect(find.text('Paketleri gör'), findsNothing);
@@ -121,6 +122,7 @@ void main() {
     await _goster(t, find.text('Konuyu bitir'));
     await t.tap(find.text('Konuyu bitir'));
     await t.pumpAndSettle();
+    await _goster(t, find.text('Paketleri gör'));
     expect(find.text('Paketleri gör'), findsOneWidget);
   });
 
@@ -130,6 +132,7 @@ void main() {
         await _ekran(t, await _model(_Sunucu()), boyut: b, yazi: 2.0, koyu: koyu);
         await t.tap(find.text('Deneme konusu'));
         await t.pumpAndSettle();
+        await _goster(t, find.text('Tam anlatımı aç'));
         await t.tap(find.text('Tam anlatımı aç'));
         await t.pumpAndSettle();
         expect(t.takeException(), isNull);

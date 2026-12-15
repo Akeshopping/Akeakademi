@@ -86,3 +86,16 @@ Yerel soruların SORU BAZINDA cevap kaydı hesaba yazılmaz (Premium analiz ve m
 
 ## CI süre nedeni (Tur G)
 Koşu 49630538195 (iptal): `playwright install --with-deps` **11 dk 23 sn** + testler ~14 dk → 25 dk sınırı aşıldı. Diğer koşularda kurulum 20–235 sn, testler 774–863 sn. Kök neden: kurulumun yüksek değişkenliği + tek işte seri ~14 dk test. Çözüm: 3 parça (matris), tarayıcı önbelleği, kurulum adımına 15 dk sınır, iş sınırı 25 dk; `tests/tarayici-parca.test.mjs` parçaların tüm dosyaları tam bir kez kapsadığını kanıtlar. (40 dk sınırı tek başına çözüm sayılmadı.)
+
+## Preview uygulama planı — somut (UYGULANMADI; onay bekliyor)
+**Bağlama (önceki turlarda doğrulandı):** #83 Preview alias `https://duzeltme-web-calisma-yerel-h.akeakademi.pages.dev` → D1 `akeakademi-preview-test` (`2b62c1d6-63a1-4abe-8d5a-4313af30e789`). Production D1 `a91fc553-…` bu planda YOK.
+**Önceki Preview denemesi ≠ son davranışın kanıtı:** 15 Aralık'taki Preview doğrulaması 0005'siz D1 ile, eski (0005 öncesi) kodla yapıldı; son davranış (409, kayıttan aynen dönüş) Preview'da HENÜZ kanıtlanmadı. Yerel kanıt: `tests/migration-0005-yerel.test.mjs` (5 test: önce / uygulama / geri dönüş), `tests/web-calisma-kimlik-sabit.test.mjs` (12 test).
+**Başlangıç görüntüsü (16 Aralık 01:35, yalnız SELECT):** kullanici 9 · oturum 37 · soru_oturum 31 · soru_oturum_soru 195 · ucretsiz_kimlik 1 · soru 1429 · `soru_oturum` sütunları `id,kid,mod,durum,olusturma,sona_erme,bitis,adet,kota_tur,kota_verilen,istek,filtre,sure_dk` (govde_imza/yerel_idler YOK).
+**Adımlar (her biri ayrı; hata → dur):**
+1. Yedek: `wrangler d1 export akeakademi-preview-test --remote --output yedek-preview-0005.sql`; satır sayıları yukarıdaki tabloyla eşleşmeli.
+2. Uygulama: `wrangler d1 execute akeakademi-preview-test --remote --file migrations/0005_web_calisma_imza.sql`. Beklenen: 2 ALTER, `rows_written` ≈ 0 veri satırı.
+3. Doğrulama sorguları: `SELECT group_concat(name) FROM pragma_table_info('soru_oturum')` (iki yeni sütun); `SELECT COUNT(*), SUM(govde_imza IS NOT NULL), SUM(yerel_idler IS NOT NULL) FROM soru_oturum` → 31 / 0 / 0.
+4. Sentetik hesaplarla (`uzz-1216-yerel-a/b/c`, `google` = NULL, oturum = sha256(token)): 20 yerel → 200; aynı gövde → `tekrar:true` ve AYNI listeler; sırası değişmiş / farklı mod / farklı `basla` → 409, hak sayacı değişmez; 10+10; eşzamanlı 6 aynı gövde (tek ücret); eşzamanlı farklı gövdeler (tek kazanan); yanıt kaybı = aynı gövde tekrarı. Her adımdan sonra: `SELECT adet FROM ucretsiz_kimlik …`, `SELECT COUNT(*) FROM soru_oturum WHERE kid IN (…)`, `soru_oturum_soru` yerel satır sayısı = 0, `govde_imza` 64 hane, `yerel_idler` JSON.
+5. Temizlik (hedefli): `soru_oturum_soru` → `soru_oturum` → `oturum` → `kullanici` (`uzz-1216-yerel-%`) ve bu hesapların `ucretsiz_kimlik` satırı (korunan: `7dae26af…ab888`). Son sayım = başlangıç görüntüsü (kullanici 9 / oturum 37 / soru_oturum 31 / soru_oturum_soru 195 / ucretsiz_kimlik 1 / soru 1429).
+6. Geri dönüş (gerekirse): `ALTER TABLE soru_oturum DROP COLUMN yerel_idler; ALTER TABLE soru_oturum DROP COLUMN govde_imza;` ardından 3. adımın sütun sorgusu.
+**Production:** hiçbir adım yok; V2 açılışıyla birlikte ayrı onay.

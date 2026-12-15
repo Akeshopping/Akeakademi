@@ -109,6 +109,7 @@ void main() {
     final g = '${boyut.width.round()}';
 
     final s = SahteSunucu();
+    final sunucu = s;
     _sunucuHazirla(s, uzunAciklama: true);
     final m = _model(s);
     await m.baslat();
@@ -123,13 +124,38 @@ void main() {
       await binding.takeScreenshot('$g-$ad');
     }
 
+    /// Gerçek ekran durumu: kaydırılabilir alan sayısı, alan/anahtar varlığı, görünen metinler, klavye. Hata nedenine ve GIRIS_GECIS satırına yazılır.
+    String durum() {
+      final yazilar = find.byType(Text).evaluate().map((e) => (e.widget as Text).data ?? '').where((x) => x.isNotEmpty).take(14).join(' | ');
+      final ekranBoy = t.view.physicalSize / t.view.devicePixelRatio;
+      return 'kaydirilabilir=${find.byType(Scrollable).evaluate().length} textfield=${find.byType(TextField).evaluate().length} '
+          'giris-eposta=${find.byKey(const ValueKey('giris-eposta')).evaluate().isNotEmpty} giris-kod=${find.byKey(const ValueKey('giris-kod')).evaluate().isNotEmpty} '
+          'giris-dogrula=${find.byKey(const ValueKey('giris-dogrula')).evaluate().isNotEmpty} ilerleme=${find.byType(CircularProgressIndicator).evaluate().length} '
+          'klavye=${t.view.viewInsets.bottom / t.view.devicePixelRatio} boyut=${ekranBoy.width.round()}x${ekranBoy.height.round()} metinler=[$yazilar]';
+    }
+
+    /// Uygulamanın kendi durum geçişini (ör. e-posta adımı → kod adımı; sunucu yanıtı gerçek zamanda gelir) GÖZLENEN koşula göre bekler.
+    /// Ne kadar beklendiği GIRIS_GECIS satırına yazılır; koşul oluşmazsa gerçek ekran durumuyla başarısız olur (süreyi uzatıp geçmez: tavan sabit 20 sn).
+    Future<void> gecisBekle(Finder f, String ad) async {
+      final b0 = DateTime.now();
+      while (f.evaluate().isEmpty && DateTime.now().difference(b0).inMilliseconds < 20000) {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        await t.pump(const Duration(milliseconds: 100));
+      }
+      await t.pumpAndSettle();
+      // ignore: avoid_print
+      print('GIRIS_GECIS $ad bekleme_ms=${DateTime.now().difference(b0).inMilliseconds} bulundu=${f.evaluate().isNotEmpty} durum: ${durum()}');
+      expect(f, findsOneWidget, reason: 'geçiş tamamlanmadı: $ad\n${durum()}');
+    }
+
     Future<void> dokun(String metin) async {
       final f = find.text(metin);
       if (f.evaluate().isEmpty) {
-        // liste tembel çizilir: ekran dışındaki öğe için kaydır
+        // liste tembel çizilir: ekran dışındaki öğe için kaydır — kaydırılabilir alan yoksa gerçek durumu söyleyerek düş
+        expect(find.byType(Scrollable), findsWidgets, reason: '"$metin" ekranda yok ve kaydırılabilir alan da yok\n${durum()}');
         await t.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).first);
       }
-      expect(f, findsWidgets, reason: '"$metin" ekranda yok');
+      expect(f, findsWidgets, reason: '"$metin" ekranda yok\n${durum()}');
       await t.ensureVisible(f.first);
       await t.pumpAndSettle();
       await t.tap(f.first);
@@ -169,8 +195,16 @@ void main() {
     await ek('02-giris-eposta-acik');
     await t.enterText(find.byType(TextField), 'ogrenci@ornek.com');
     await dokun('Giriş kodu gönder');
-    await t.enterText(find.byType(TextField), '12345678');
+    await gecisBekle(find.byKey(const ValueKey('giris-kod')), 'e-posta adımı → kod adımı');
+    await t.enterText(find.byKey(const ValueKey('giris-kod')), '12345678');
     await dokun('Giriş yap');
+
+    // Tembel listede alan/düğme yapılmamış olabilir: önce gerçekten kaydırarak görünür yap (bekleme uzatılmaz, adım atlanmaz).
+    Future<void> goster(String anahtar) async {
+      await t.scrollUntilVisible(find.byKey(ValueKey(anahtar)), 200,
+          scrollable: find.byType(Scrollable).first);
+      await t.pumpAndSettle();
+    }
 
     Future<void> yuru(String tema) async {
       await sekme(0);
@@ -180,9 +214,38 @@ void main() {
       // Soru çöz → Soru ara sekmesi
       await t.tap(find.byKey(const ValueKey('soru-sekme-1')));
       await t.pumpAndSettle();
+      // Arama akışı: yaz → (sonuç: oturum açılır) → temizle → sonuç yok. Sunucu SahteSunucu (gerçek API/D1 DEĞİL).
+      await goster('ara-girdi');
       await t.enterText(find.byKey(const ValueKey('ara-girdi')), 'asal sayı');
       await t.pumpAndSettle();
-      await ek('41-soru-ara-$tema');
+      await ek('41-soru-ara-yazildi-$tema');
+      await goster('ara-baslat');
+      await t.tap(find.byKey(const ValueKey('ara-baslat')));
+      await t.pumpAndSettle();
+      expect(find.textContaining('araması'), findsWidgets, reason: 'arama sonucu oturumu açılmadı\n${durum()}');
+      await ek('44-soru-ara-sonuc-$tema');
+      Navigator.of(t.element(find.byKey(const ValueKey('ara-girdi'), skipOffstage: false))).pop();
+      await t.pumpAndSettle();
+      await goster('ara-temizle');
+      await t.tap(find.byKey(const ValueKey('ara-temizle')));
+      await t.pumpAndSettle();
+      expect(t.widget<TextField>(find.byKey(const ValueKey('ara-girdi'))).controller!.text, '', reason: 'temizle aramayı boşaltmadı');
+      await ek('42-soru-ara-temiz-$tema');
+      sunucu.aramaBos = true;
+      await goster('ara-girdi');
+      await t.enterText(find.byKey(const ValueKey('ara-girdi')), 'zzzxq');
+      await t.pumpAndSettle();
+      await goster('ara-baslat');
+      await t.tap(find.byKey(const ValueKey('ara-baslat')));
+      await t.pumpAndSettle();
+      expect(find.text('Soru bulunamadı'), findsOneWidget, reason: 'sonuç yok durumu görünmedi\n${durum()}');
+      await ek('43-soru-ara-sonuc-yok-$tema');
+      await t.tap(find.text('Geri dön'));
+      await t.pumpAndSettle();
+      sunucu.aramaBos = false;
+      await goster('ara-temizle');
+      await t.tap(find.byKey(const ValueKey('ara-temizle')));
+      await t.pumpAndSettle();
       // Klavye açıkken liste kaydı; sekme satırı görünene dek yukarı çek (TestAyari paneli üstü uzattı).
       await t.drag(find.byType(ListView).first, const Offset(0, 900));
       await t.pumpAndSettle();

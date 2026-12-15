@@ -27,6 +27,7 @@ class SahteSunucu {
   bool oturumGecerli = true;
   bool soruServisiAcik = true;
   bool limitDoldu = false;
+  bool aramaBos = false; // true: `ara` filtreli oturum isteğine eşleşen soru YOK (boş sorular) döner — 'sonuç yok' durumu için
   bool agYok = false;
   String aciklama = 'Açıklama metni'; // cevaptan sonra dönen açıklama (uzun açıklama testi için değiştirilebilir)
   /// Emülatör ekran kanıtı için: doluysa /api/hesap/veri bunu 'alanlar' olarak döndürür (profil/istatistik/plan test verisi).
@@ -346,6 +347,7 @@ class SahteSunucu {
       if (yol == '/api/soru/oturum') {
         sonOturumGovdesi = r.body;
         sonModu = '${b['mod']}';
+        if (aramaBos && b['ara'] != null) return _y(200, {'oturum': 'o${'0'.padLeft(47, '0')}', 'mod': '${b['mod']}', 'adet': 0, 'sonaErme': 0, 'sorular': [], 'kota': {'tur': 'soru', 'limit': 30, 'kalan': 30 - kotaKullanilan}});
         final anahtarIstek = '$hesapId|${b['istek']}';
         var oturum = istekOturum[anahtarIstek];
         if (oturum == null) {

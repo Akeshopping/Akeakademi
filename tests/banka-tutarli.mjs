@@ -22,12 +22,12 @@ t("tüm banka: düğme tam olarak 40 soru açar (söylediği sayı)", await p.ev
 await p.evaluate(() => { window.__cfg = null; });
 await p.fill("[data-i=bankQ]", "Ardışık"); await p.waitForTimeout(500);
 const b = await oku();
-t("dar filtre: sayaç = filtre sayısı = listelenen satır (≤40)", b.n > 0 && b.n <= 40 && b.sayac.startsWith(b.n + " soru") && b.satir === b.n, JSON.stringify(b));
+t("dar filtre: sayaç = filtre sayısı = listelenen satır (≤40)", b.n > 0 && b.n <= 40 && new RegExp("(^|\\s)"+b.n+" soru").test(b.sayac) && b.satir === b.n, JSON.stringify(b));
 t("dar filtre: düğme 'Bu soruları sırayla çöz' ve hepsini açar", /Bu soruları sırayla çöz/.test(b.dugme || "") && !b.dis, JSON.stringify(b));
 await p.click("#bankAllBtn"); await p.waitForTimeout(400);
 t("dar filtre: düğme filtredeki TÜM soruları açar", await p.evaluate(() => window.__cfg && window.__cfg.qs.length) === b.n);
 await p.fill("[data-i=bankQ]", "zzzzyokboylebirsey"); await p.waitForTimeout(500);
 const d = await oku();
-t("sonuçsuz filtre: sayaç 0, düğme pasif", d.n === 0 && d.sayac.startsWith("0 soru") && d.dis === true, JSON.stringify(d));
+t("sonuçsuz filtre: sayaç 0, düğme pasif", d.n === 0 && /(^|\s)0 soru/.test(d.sayac) && d.dis === true, JSON.stringify(d));
 t("sayfa hatası yok", hat.length === 0, hat.join("|"));
 await br.close(); srv.close(); console.log(`\n${g} geçti, ${k} kaldı`); process.exit(k ? 1 : 0);

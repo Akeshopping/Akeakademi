@@ -43,7 +43,7 @@ class _KonuEkraniState extends State<KonuEkrani> {
       setState(() { _kat = KonuKatalogu.fromJson(j); _yukleniyor = false; });
     } on ApiHata catch (e) {
       if (!mounted) return;
-      setState(() { _yukleniyor = false; if (e.tur == HataTuru.kapali) { _kapali = true; } else { _hata = e.tur == HataTuru.ag ? 'Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.' : 'Konu listesi şu an alınamadı.'; } });
+      setState(() { _yukleniyor = false; if (e.tur == HataTuru.kapali || e.durum == 404) { _kapali = true; } else { _hata = e.tur == HataTuru.ag ? 'Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.' : 'Konu listesi şu an alınamadı.'; } });
     }
   }
 

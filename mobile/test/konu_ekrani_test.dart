@@ -60,6 +60,12 @@ Future<void> _ekran(WidgetTester t, UygulamaModeli m, {Size boyut = const Size(3
   await t.pumpAndSettle();
 }
 
+/// ListView tembel kurulur: hedef ekranda değilse önce kaydır.
+Future<void> _goster(WidgetTester t, Finder f) async {
+  await t.scrollUntilVisible(f, 300, scrollable: find.byType(Scrollable).first);
+  await t.pump();
+}
+
 void main() {
   testWidgets('bayrak kapalıyken dürüst boş durum, sahte içerik yok', (t) async {
     final s = _Sunucu()..kapali = true;
@@ -87,16 +93,16 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('Birinci bölüm gövdesi'), findsOneWidget);
     for (var i = 0; i < 3; i++) {
-      await t.ensureVisible(find.byKey(ValueKey('konu-sec-$i-0')));
+      await _goster(t, find.byKey(ValueKey('konu-sec-$i-0')));
       await t.tap(find.byKey(ValueKey('konu-sec-$i-0')));
       await t.pump();
     }
-    await t.ensureVisible(find.text('Kontrol et'));
+    await _goster(t, find.text('Kontrol et'));
     await t.tap(find.text('Kontrol et'));
     await t.pumpAndSettle();
     expect(find.textContaining('3/3 doğru'), findsOneWidget);
     expect(find.textContaining('Premium ile açılır'), findsOneWidget);
-    await t.ensureVisible(find.text('Konuyu bitir'));
+    await _goster(t, find.text('Konuyu bitir'));
     await t.tap(find.text('Konuyu bitir'));
     await t.pumpAndSettle();
     expect(find.text('Sonraki konular kilitli'), findsOneWidget);
@@ -112,7 +118,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.text('Tam anlatımı aç'));
     await t.pumpAndSettle();
-    await t.ensureVisible(find.text('Konuyu bitir'));
+    await _goster(t, find.text('Konuyu bitir'));
     await t.tap(find.text('Konuyu bitir'));
     await t.pumpAndSettle();
     expect(find.text('Paketleri gör'), findsOneWidget);

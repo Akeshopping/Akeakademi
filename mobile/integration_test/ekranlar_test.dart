@@ -215,7 +215,7 @@ void main() {
       await t.pumpAndSettle();
       expect(find.textContaining('araması'), findsWidgets, reason: 'arama sonucu oturumu açılmadı\n${durum()}');
       await ek('44-soru-ara-sonuc-$tema');
-      Navigator.of(t.element(find.byKey(const ValueKey('ara-girdi')), skipOffstage: false)).pop();
+      Navigator.of(t.element(find.byKey(const ValueKey('ara-girdi'), skipOffstage: false))).pop();
       await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('ara-temizle')));
       await t.pumpAndSettle();

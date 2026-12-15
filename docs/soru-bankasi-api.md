@@ -74,3 +74,8 @@ Gövde: `{ ara (2-60 karakter), ders?, konu?, zorluk? }`; başka alan 400. Bayra
 Sayı, `/oturum`un aynı filtreyle çekebileceği havuzla birebir aynıdır (`secimKosulu`: UYGUN, kopya yok, hesabın bildirdiği sorular hariç).
 Aranan alanlar: soru metni (q), paragraf (p), konu adı (t). Seçenekler, cevap anahtarı (a), çözüm (x) ve JSON anahtarları aranmaz.
 Bilinen fark: SQLite `LOWER` yalnız ASCII; web `toLocaleLowerCase("tr")` kullanır. Web listesi cihazdaki soru havuzundan gelir; arayüz farkı açıkça söyler.
+
+## Ortak arama kuralı (web ve sunucu)
+
+`aramaKosulu` ve web `bankFiltered` aynı katlama tablosunu kullanır: büyük/küçük harf ve Türkçe harf farkı yok sayılır (İ/I/ı/i→i, Ç/ç→c, Ğ/ğ→g, Ö/ö→o, Ş/ş→s, Ü/ü→u). Böylece `ILK`, `İlk` ve `ılk` aynı sonucu verir. Bilinçli bir ödünleşimdir: `ısı` ile `isi` ayrı sözcük olsa da aynı sonucu bulur. Tablo `tests/ortak-arama-kurali.test.mjs` ile iki tarafta birebir denetlenir.
+Bu kural yalnız ARAMA KURALIDIR. Hangi soruların bulunduğunu belirleyen VERİ (web'de cihaz paketi, mobilde sunucu bankası) ayrıdır; ikisi aynı soru kümesi değildir.

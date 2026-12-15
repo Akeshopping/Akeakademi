@@ -8743,11 +8743,14 @@ function nkKart(R) {
 }
 
 /* ---------- Soru bankası ---------- */
+/* Ortak arama kuralı: sunucudaki ARA_KATLA ile (lib klasöründeki arama modülü) AYNI tablo (tests/ortak-arama-kurali.test.mjs eşitliği denetler). Büyük/küçük harf ve Türkçe harf farkı yok sayılır. */
+const ARA_KATLA = { "İ": "i", "I": "i", "ı": "i", "Ç": "c", "ç": "c", "Ğ": "g", "ğ": "g", "Ö": "o", "ö": "o", "Ş": "s", "ş": "s", "Ü": "u", "ü": "u" };
+const araKatla = s => Array.from(String(s), ch => ARA_KATLA[ch] || ch.toLowerCase()).join("");
 function bankFiltered() {
-  const B = UI.bank, needle = B.q.trim().toLocaleLowerCase("tr");
+  const B = UI.bank, needle = araKatla(B.q.trim());
   return allQ().filter(q => (!B.s || q.s === B.s) && (!B.t || q.t === B.t) && (!B.d || q.d === B.d) && (!B.src || (B.src === "ai" ? q.src === "ai" : q.src !== "ai"))
     && (!B.st || (B.st === "new" ? !S.ans[q.id] : B.st === "wrong" ? (S.ans[q.id] && S.ans[q.id][4] !== 1) : (S.ans[q.id] && S.ans[q.id][4] === 1)))
-    && (!needle || (q.q + " " + (q.p || "") + " " + q.t).toLocaleLowerCase("tr").includes(needle)));
+    && (!needle || araKatla(q.q + " " + (q.p || "") + " " + q.t).includes(needle)));
 }
 /* Düğme, sayaçta yazan sayıyı değil GERÇEKTE açacağı sayıyı söyler (bankAll en çok BANK_SET soru açar). */
 const BANK_SET = 40;

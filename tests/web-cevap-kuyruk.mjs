@@ -176,4 +176,12 @@ for (const [ad, web, hata, kuyrukBos, arsivN, neden] of [["404 yok (özellik kap
   await s.p.waitForTimeout(2800);
   t("11 günün sorusu: gs- çalışma kaydı + 1 cevap", s.kayitlar.length === 1 && /^gs-/.test(s.kayitlar[0].g.calisma) && s.kayitlar[0].g.sorular.join() === "GSQ-1" && tum(s.web).length === 1, JSON.stringify({ k: s.kayitlar, w: s.web })); await s.c.close(); }
 
+/* 12) Sunucu kaydı 422 (uygun_soru_yok: yalnız-web sorular) reddederse kayıt SONSUZ yeniden denenmez; cevaplar silinmez, arşive alınır ve bildirilir */
+{ const d = { kullanici: K1(), paket: PAKET, kayit: 422 }; const s = await sayfa(d);
+  await s.p.evaluate(async () => { RUN = null; UI.modal = null; const qs = BANK.filter(x => !x.p && x.o && x.o.length >= 4).slice(0, 3).map((x, i) => Object.assign({}, x, { id: "AKE-MAT-200-TYT-00" + (i + 1) })); startRun({ kind: "practice", title: "Test", mode: "study", qs, secs: [{ n: "T", from: 0, to: 3 }], dur: 0 }); for (let i = 0; i < 40 && !RUN; i++) await new Promise(r => setTimeout(r, 100)); wqEkle(RUN.qs[0], 1, RUN.id); });
+  for (let i = 0; i < 3; i++) { await s.p.waitForTimeout(1500); await s.p.evaluate(() => wqPlanla(10)); }
+  await s.p.waitForTimeout(1500);
+  const k = await s.p.evaluate(() => ({ kuyruk: wqOku().length, arsiv: wqOkuA(WQ_ESKI).length }));
+  t("12 kayıt 422 (yalnız-web): tek istek, cevap arşivde, kuyruk boş (sonsuz deneme yok)", s.kayitlar.length === 1 && k.kuyruk === 0 && k.arsiv === 1, JSON.stringify({ istek: s.kayitlar.length, k })); await s.c.close(); }
+
 console.log(`\n${gecen} geçti, ${kalan} kaldı`); await b.close(); srv.close(); process.exit(kalan ? 1 : 0);

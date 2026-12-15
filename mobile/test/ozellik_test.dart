@@ -144,6 +144,8 @@ void main() {
       await t.tap(find.byKey(const ValueKey('soru-sekme-1')));
       await t.pumpAndSettle();
       expect(find.byKey(const ValueKey('ara-temizle')), findsNothing, reason: 'boş aramada temizle düğmesi yok');
+      await t.scrollUntilVisible(find.byKey(const ValueKey('ara-oner-mol')), 200, scrollable: find.byType(Scrollable).first);
+      await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('ara-oner-mol')));
       await t.pumpAndSettle();
       expect(t.widget<TextField>(find.byKey(const ValueKey('ara-girdi'))).controller!.text, 'mol');
@@ -184,10 +186,12 @@ void main() {
         await sekme(t, 1);
         await t.tap(find.byKey(const ValueKey('soru-sekme-1')));
         await t.pumpAndSettle();
+        await t.scrollUntilVisible(find.byKey(const ValueKey('ara-girdi')), 200, scrollable: find.byType(Scrollable).first);
         await t.enterText(find.byKey(const ValueKey('ara-girdi')), 'asal');
         await t.pumpAndSettle();
         final dugme = find.byKey(const ValueKey('ara-baslat'));
         final cip = find.byKey(const ValueKey('ara-oner-asal'));
+        await t.scrollUntilVisible(cip, 200, scrollable: find.byType(Scrollable).first);
         await t.ensureVisible(dugme);
         await t.pumpAndSettle();
         final d = t.getRect(dugme), c = t.getRect(cip);

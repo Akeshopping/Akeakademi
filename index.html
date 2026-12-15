@@ -8137,8 +8137,10 @@ const wqYazA = (k, a) => { try { if (a.length) LS.set(k, JSON.stringify(a)); els
 const wqOku = () => wqOkuA(WQ_ANAHTAR), wqYaz = a => wqYazA(WQ_ANAHTAR, a);
 const wcOku = () => wqOkuA(WC_ANAHTAR), wcYaz = a => wqYazA(WC_ANAHTAR, a);
 const wcBul = (h, c) => wcOku().find(x => x.h === h && x.c === c) || null;
-function wcEkle(h, c, m, ids, ok, b) {   /* çalışma kaydı: ok=true sunucuda açıldı; ok=false tembel açılacak (ids saklanır) */
-  const a = wcOku().filter(x => !(x.h === h && x.c === c)); a.push(ok ? { h, c, m, ok: true } : { h, c, m, ok: false, ids: ids.slice(0, 500), b: b || Date.now() }); wcYaz(a.slice(-WC_MAKS));
+const wcYerel = y => Array.isArray(y) ? y.filter(x => typeof x === "string").slice(0, 500) : [];
+function wcEkle(h, c, m, ids, ok, b, y) {   /* çalışma kaydı: ok=true sunucuda açıldı; ok=false tembel açılacak (ids saklanır). y: sunucunun "yerel" saydığı kimlikler (cevapları sunucuya GİTMEZ) */
+  const a = wcOku().filter(x => !(x.h === h && x.c === c)), yy = wcYerel(y);
+  a.push(ok ? Object.assign({ h, c, m, ok: true }, yy.length ? { y: yy } : {}) : { h, c, m, ok: false, ids: ids.slice(0, 500), b: b || Date.now() }); wcYaz(a.slice(-WC_MAKS));
 }
 function wqBildir(n, neden) { try { toast(`${neden === "eski-surum" ? "Güncelleme öncesi " : "Bazı "}${n} cevap Premium analizine işlenemedi. İlerleme istatistiğin etkilenmedi.`); } catch (e) { } }
 function wqArsivle(girdiler, neden, ertele) {   /* sunucunun kabul etmediği cevaplar: silinmez, arşive taşınır ve bildirilir */
@@ -8156,6 +8158,7 @@ function wqEkle(q, chosen, ctx) {
   const h = hesapKimlik(); if (!h || !ctx || wqKapali || HESAP.yok) return;
   if (!q || q.gen || typeof q.id !== "string" || !q.id || !Number.isInteger(chosen) || chosen < 0 || chosen > 4) return;
   const g = { v: 2, h, c: ctx, s: q.id, o: chosen, t: Date.now() };
+  { const w = wcBul(h, ctx); if (w && Array.isArray(w.y) && w.y.includes(q.id)) return; }   /* yerel soru: cevap sunucuya yazılmaz (kasıtlı); kuyruğa da, "kayıtsız" arşivine de girmez */
   if (!wcBul(h, ctx)) { if (!wqUyarildi[ctx]) { wqUyarildi[ctx] = 1; wqArsivle([g], "kayitsiz"); } else wqYazA(WQ_ESKI, wqOkuA(WQ_ESKI).concat([Object.assign({}, g, { n: "kayitsiz" })]).slice(-WQ_MAKS)); return; }   /* kaydı olmayan çalışma (ör. güncelleme öncesi başlayan test) */
   wqYaz(wqOku().concat([g]).slice(-WQ_MAKS)); wqPlanla();
 }
@@ -8165,7 +8168,7 @@ const wcAyar = { method: "POST", credentials: "same-origin", headers: { "content
 async function wcKayitAc(e) {   /* tembel kayıt (Premium / hak ayrılmadan başlayan test). Dönüş: ok | ag | bekle | red | kapali */
   let r; try { r = await fetch("/api/soru/web-calisma", Object.assign({ body: JSON.stringify({ calisma: e.c, mod: e.m, sorular: e.ids, basla: e.b }) }, wcAyar)); } catch (x) { return "ag"; }
   if (r.status === 404) { let j = null; try { j = await r.json(); } catch (x) { } return j && j.error === "yok" ? "kapali" : "red"; }
-  if (r.ok) { wcYaz(wcOku().map(x => x.h === e.h && x.c === e.c ? { h: x.h, c: x.c, m: x.m, ok: true } : x)); return "ok"; }
+  if (r.ok) { let j = null; try { j = await r.json(); } catch (x) { } const yy = wcYerel(j && j.yerelIdler); wcYaz(wcOku().map(x => x.h === e.h && x.c === e.c ? Object.assign({ h: x.h, c: x.c, m: x.m, ok: true }, yy.length ? { y: yy } : {}) : x)); if (yy.length) { try { toast(yy.length + " soru yalnız bu cihazda çözülür: cevapları hesabındaki soru kaydına yazılmaz; Premium analiz ve mobil uygulamada soru bazında görünmez."); } catch (x) { } } return "ok"; }
   return r.status === 400 || r.status === 402 || r.status === 403 || r.status === 409 || r.status === 422 ? "red" : "bekle";   /* 401, 429, 5xx: sonra yeniden */
 }
 async function wqGonder() {
@@ -8176,7 +8179,7 @@ async function wqGonder() {
     for (let tur = 0; tur < 40; tur++) {
       if (hesapKimlik() !== h) break;   /* hesap değişti: bu hesabın cevapları ancak kendi oturumunda gider */
       const benim = wqOku().filter(x => x.h === h); if (!benim.length) break;
-      const c = benim[0].c, hepsi = benim.filter(x => x.c === c), parti = hepsi.slice(0, WQ_PARTI), anahtar = x => x.h + "|" + x.c + "|" + x.s;
+      const c = benim[0].c, hepsi = benim.filter(x => x.c === c); let parti = hepsi.slice(0, WQ_PARTI); const anahtar = x => x.h + "|" + x.c + "|" + x.s;
       const cikar = k => { const at = new Set(k.map(anahtar)); wqYaz(wqOku().filter(x => !at.has(anahtar(x)))); };
       let e = wcBul(h, c);
       if (!e) { cikar(hepsi); wqArsivle(hepsi, "kayitsiz"); continue; }
@@ -8186,6 +8189,7 @@ async function wqGonder() {
         if (d === "red") { cikar(hepsi); wqArsivle(hepsi, "kayit-reddedildi"); continue; }
         if (d !== "ok") break;
       }
+      { const yy = new Set((wcBul(h, c) || {}).y || []); if (yy.size) { const yerelC = parti.filter(x => yy.has(x.s)); if (yerelC.length) { cikar(yerelC); parti = parti.filter(x => !yy.has(x.s)); if (!parti.length) continue; } } }   /* yerel soru cevapları sunucuya GİTMEZ (izinsiz diye arşive de düşmez) */
       let r; try { r = await fetch("/api/soru/web-cevap", Object.assign({ body: JSON.stringify({ calisma: c, cevaplar: parti.map(x => ({ soru: x.s, secim: x.o, ts: x.t })) }) }, wcAyar)); } catch (x) { break; }
       let j = null; try { j = await r.json(); } catch (x) { }
       if (r.status === 404 && j && j.error === "yok") { wqKapali = true; wqTemizle(h); break; }   /* özellik bu ortamda kapalı */
@@ -8685,6 +8689,7 @@ function vResult() {
     <p class="small muted" style="margin-top:10px">Net = doğru − yanlış ÷ 4. ${R.kind === "exam" ? "Yanlış ve boş soruların yanlış defterine eklendi." : ""}</p></div>
   ${R.sections && R.sections.length > 1 ? `<div class="card"><h2 style="margin-bottom:10px">Ders ders</h2><div class="tbl-wrap"><table class="sectbl"><thead><tr><th>Bölüm</th><th style="text-align:right">D</th><th style="text-align:right">Y</th><th style="text-align:right">B</th><th style="text-align:right">Net</th></tr></thead><tbody>
     ${R.sections.map(s => `<tr><td>${esc(s.n)}</td><td class="n">${s.d}</td><td class="n">${s.y}</td><td class="n">${s.b}</td><td class="n"><b>${nfx(s.net)}</b></td></tr>`).join("")}</tbody></table></div></div>` : ""}
+  ${UI.yerelNot && UI.yerelNot.id === R.id ? `<div class="card" id="yerel-not"><p class="small"><b>${UI.yerelNot.n} soru yalnız bu cihazda çözüldü.</b> Bu soruların cevap kaydı hesabındaki soru geçmişine yazılmadı; Premium analiz ve mobil uygulamada soru bazında görünmez. Hakkın bu sorular için de düştü.</p></div>` : ""}
   ${nkKart(R)}
   <div class="card stack"><div class="card-h" style="margin:0"><h2>AI değerlendirmesi</h2>${aiOn() ? `<button class="btn sm" data-a="aiResult" data-id="${R.id}" ${UI.ai[key] && UI.ai[key].busy ? "disabled" : ""}>${UI.ai[key] ? "Yeniden yorumla" : "Sonucumu yorumla"}</button>` : ""}</div>
     ${aiOn() ? aiBox(key, `<p class="small muted">AKE öğretmen, ders netlerine ve yanlış yaptığın konulara bakarak bir sonraki haftan için öneri yazar.</p>`) : premNote("AI değerlendirmesi için Claude'a izin vermen gerekir.", "Deneme sonucunun AI yorumu")}</div>
@@ -9167,7 +9172,7 @@ function kotaGirisModal() {
   openModal("Devam etmek için ücretsiz giriş yap", `<p>Ücretsiz hakların hesabına bağlıdır; böylece hakların her cihazda aynı kalır ve ilerlemen kaybolmaz. Giriş ücretsiz, e-posta ya da Google ile bir dakikada olur.</p><div class="row"><a class="btn pri" href="#hesap" data-a="modalClose">Giriş yap</a></div>`, [{ l: "Vazgeç", a: "modalClose" }]);
 }
 /* hak ayır: tur "soru" (adet kadar) ya da "deneme". Başarılıysa verilen adedi, olmazsa 0 döner. */
-let WC_SON = null;   /* son web-calisma yanıtı: sunucunun UYGUN bulduğu kimlikler (hak yalnız bunlara ayrılır) */
+let WC_SON = null;   /* son web-calisma yanıtı: sunucunun izinli bulduğu kimlikler — sunucu (cevap sunucuya yazılır) ve yerel (hak ayrılır, cevap YAZILMAZ) AYRI; hak yalnız bunlara ayrılır */
 async function kotaAl(tur, adet, cal) {   /* cal: {c, m, ids} — web çalışma kaydı hak ayırmayla AYNI sunucu işleminde açılır */
   if (!sunucuKota()) {
     const h = ucretsizHak(); if (tur === "deneme") { if (h.kalanDeneme < 1) return 0; h.d.d = (h.d.d || 0) + 1; h.kaydet(); return 1; }
@@ -9186,7 +9191,11 @@ async function kotaAl(tur, adet, cal) {   /* cal: {c, m, ids} — web çalışma
     if (cal && !wqKapali) {
       r = await fetch("/api/soru/web-calisma", Object.assign({ body: JSON.stringify({ calisma: cal.c, mod: cal.m, sorular: cal.ids.slice(0, 500) }) }, wcAyar)); j = {}; try { j = await r.json(); } catch (e) { }
       if (r.status === 404) { wqKapali = true; r = null; }   /* sunucu soru API'si bu ortamda kapalı/yok: eski hak ayırma yolu (çalışma kaydı yok) */
-      else if (r.ok) { wcEkle(h, cal.c, cal.m, [], true); WC_SON = { c: cal.c, izin: Array.isArray(j.izinliIdler) ? j.izinliIdler : null, elenen: j.elenen | 0 }; }
+      else if (r.ok) {
+        const sun = Array.isArray(j.sunucuIdler) ? j.sunucuIdler : (Array.isArray(j.izinliIdler) ? j.izinliIdler : null), yer = wcYerel(j.yerelIdler);
+        wcEkle(h, cal.c, cal.m, [], true, undefined, yer);
+        WC_SON = { c: cal.c, izin: sun ? sun.concat(yer) : null, yerel: yer, elenen: j.elenen | 0 };
+      }
       else if (r.status === 422 && j && j.error === "uygun_soru_yok") { WC_SON = null; toast("Seçtiğin soruların hiçbiri hesap bankasında yok; hak harcanmadı."); return -1; }
     }
     if (!r) ({ r, j } = await hesapIstek("kota", { method: "POST", body: JSON.stringify({ tur, adet }) }));
@@ -9197,24 +9206,40 @@ async function kotaAl(tur, adet, cal) {   /* cal: {c, m, ids} — web çalışma
   } catch (e) { toast("Bağlantı kurulamadı. Birazdan tekrar dene."); return -1; }
   finally { UI.kotaBusy = false; }
 }
+/* Yanıt kaybı / bağlantı kopması: sunucu hakkı ayırmış ama istemci yanıtı alamamış olabilir. Aynı soru kimlikleriyle yeniden başlatılırsa AYNI çalışma kimliği kullanılır;
+   sunucu aynı kimlikle ikinci kez hak ayırmaz (tekrar: true). Hesaba bağlı, 20 dakika geçerli, başarıyla (ya da hak bitti diye) sonuçlanınca silinir. */
+const WC_BEK = "ake.wcbek", WC_BEK_MS = 20 * 60000;
+function wcBekImza(cfg, exam) { let h = 5381; const m = (exam ? "e|" : "p|") + cfg.qs.map(q => String(q.id).slice(0, 100)).sort().join(","); for (let i = 0; i < m.length; i++) h = ((h * 33) ^ m.charCodeAt(i)) >>> 0; return h.toString(36) + "." + m.length; }
+function wcBekCid(cfg, exam) {
+  const h = hesapKimlik(), im = wcBekImza(cfg, exam); let k = null; try { k = JSON.parse(LS.get(WC_BEK) || "null"); } catch (e) { }
+  if (k && k.h === h && k.i === im && Date.now() - k.t < WC_BEK_MS && typeof k.c === "string") return k.c;
+  const c = uid(); try { LS.set(WC_BEK, JSON.stringify({ h, i: im, c, t: Date.now() })); } catch (e) { } return c;
+}
+const wcBekSil = () => { try { LS.del(WC_BEK); } catch (e) { } };
 async function kotaIste(cfg) {
-  const exam = cfg.mode === "exam", cid = cfg.cid || uid();
+  const exam = cfg.mode === "exam", cid = cfg.cid || wcBekCid(cfg, exam);
   const v = await kotaAl(exam ? "deneme" : "soru", exam ? 1 : cfg.qs.length, { c: cid, m: exam ? "exam" : "practice", ids: cfg.qs.map(q => String(q.id).slice(0, 100)) });
-  if (v < 0) { render(); return; }
+  if (v < 0) { render(); return; }   /* kimlik saklı kalır: yeniden denemede aynı çalışma kimliği → ikinci hak ayrılmaz */
+  wcBekSil();
   if (v === 0) { kotaLimitModal(exam); return; }
   cfg = Object.assign({}, cfg, { cid });
+  const yerelSon = WC_SON && WC_SON.c === cid ? WC_SON.yerel : [];
   if (WC_SON && WC_SON.c === cid && WC_SON.izin && (WC_SON.elenen > 0 || cfg.qs.length > v) && !exam) {   /* sunucu izinli listeyi KIMLIKLE bildirir: istemci aynı kimliklerle çalışır (ilk v soru değil) */
     const izin = new Set(WC_SON.izin), once = cfg.qs.length; cfg = Object.assign({}, cfg, { qs: cfg.qs.filter(q => izin.has(String(q.id).slice(0, 100))) });
-    toast(WC_SON.elenen > 0 ? (once - cfg.qs.length) + " soru hesap bankasında olmadığı için bu çalışmaya alınmadı; hak yalnız " + cfg.qs.length + " soruya ayrıldı." : "Ücretsiz pakette bugün " + v + " soru hakkın kaldı.");
+    toast(WC_SON.elenen > 0 ? (once - cfg.qs.length) + " soru çalışmaya uygun olmadığı için alınmadı; hak yalnız " + cfg.qs.length + " soruya ayrıldı." : "Ücretsiz pakette bugün " + v + " soru hakkın kaldı.");
   } else if (!exam && cfg.qs.length > v) { cfg = Object.assign({}, cfg, { qs: cfg.qs.slice(0, v) }); toast("Ücretsiz pakette bugün " + v + " soru hakkın kaldı."); }   /* eski yol (izinli kimlik listesi yok) */
+  if (yerelSon && yerelSon.length) { const ys = new Set(yerelSon); cfg = Object.assign({}, cfg, { yerel: cfg.qs.map(q => String(q.id).slice(0, 100)).filter(id => ys.has(id)) }); }   /* yerel kimlikler: RUN'a işlenir (sonuç notu) */
   baslatRun(cfg);
+  if (cfg.yerel && cfg.yerel.length) setTimeout(() => toast(yerelMetin(cfg.yerel.length, cfg.qs.length)), 400);
 }
+/* yalnız-web (yerel) sorular: hak ayrılır ama cevabı sunucuya YAZILMAZ. Metin bunu açıkça söyler; "kaydedildi/eşitlendi" denmez. */
+const yerelMetin = (n, top) => n + " soru yalnız bu cihazda çözülür" + (n < top ? " (" + (top - n) + " soru hesap bankasında)" : "") + ": bu soruların cevabı hesabındaki soru kaydına yazılmaz; Premium analiz ve mobil uygulamada soru bazında görünmez. Günlük hakkından düştü.";
 function baslatRun(cfg) {
   const qs = cfg.qs.map(q => snap(q));
   RUN = { id: cfg.cid || uid(), kind: cfg.kind, type: cfg.type || null, title: cfg.title, mode: cfg.mode || "study", qs,
     perm: qs.map(q => (q.fix || sabitSira(q)) ? [0, 1, 2, 3, 4] : shuffle([0, 1, 2, 3, 4])),
     ans: qs.map(() => null), rev: [], flag: [], times: [], start: Date.now(), dur: Math.round((cfg.dur || 0) * 60), cur: 0, qStart: Date.now(),
-    secs: cfg.secs || [{ n: cfg.title, from: 0, to: qs.length }], canli: cfg.canli || null };
+    secs: cfg.secs || [{ n: cfg.title, from: 0, to: qs.length }], canli: cfg.canli || null, yerel: Array.isArray(cfg.yerel) ? cfg.yerel.slice(0, 500) : [] };
   markSeen(qs);
   if (!cfg.canli) { const h = hesapKimlik(); if (h && !wqKapali && !wcBul(h, RUN.id)) wcEkle(h, RUN.id, RUN.mode === "exam" ? "exam" : "practice", qs.map(x => String(x.id).slice(0, 100)), false, RUN.start); }   /* Premium: kayıt ilk cevapla tembel açılır */
   UI.inRun = true; UI.modal = null; UI.sheetOpen = null; saveRun(); render(); window.scrollTo(0, 0); startTick();
@@ -9312,6 +9337,7 @@ function finishRun(auto) {
     qs: R.qs.map((q, i) => Object.assign(snap(q), { your: R.ans[i] })) };
   memLog(R.kind, R.mode === "exam" ? `${R.title} · ${D} doğru, ${Y} yanlış, ${B} boş · ${nfx(result.net)} net` : `${R.title} · ${D} doğru / ${R.qs.length} soru`);
   if (R.kind === "exam" && R.mode === "exam" && D + Y >= 20) xpEkle("deneme");
+  UI.yerelNot = R.yerel && R.yerel.length ? { id: result.id, n: R.yerel.length, top: R.qs.length } : null;   /* yalnız bu oturumda gösterilir; hesap belgesine (S.exams) yazılmaz */
   if (R.kind === "exam") { S.exams.push(result); touch("exams"); UI.resultId = result.id; UI.lastResult = null; }
   else { UI.lastResult = result; UI.resultId = null; }
   RUN = null; saveRun(); UI.inRun = false; UI.modal = null;

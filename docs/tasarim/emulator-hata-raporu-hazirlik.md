@@ -12,9 +12,9 @@ Bu dosya yalnız emülatör/CI çıktısı içerir; soru metni veya cevap anahta
 ## Gözlemler (aynı kod, aynı AVD)
 | Kip | Sonuç | Emülatör çıkış kodu | Son ekran |
 |---|---|---|---|
-| swiftshader_indirect (mevcut) | 7 koşuda KIRMIZI, 1 koşuda GEÇTİ (04bb8b0e, 554 sn, son ekran 71-hesap-sil-onay-koyu) | 139 (SIGSEGV) × 7 | 61-gelisim-acik, 40-sonuc-acik/koyu, 45-deneme-baslangic-koyu/acik |
-| swangle_indirect | 4/4 KIRMIZI | 132 (SIGILL), ~80–103 sn | ekran yok |
-| guest | 4/4 KIRMIZI | 124 (sürücü zaman aşımı) × 3, 132 × 1 | ekran yok |
+| swiftshader_indirect (mevcut) | 6 koşuda KIRMIZI, 1 koşuda GEÇTİ (04bb8b0e, 554 sn, son ekran 71-hesap-sil-onay-koyu) | 139 (SIGSEGV) × 6 | 61-gelisim-acik, 40-sonuc-acik/koyu, 45-deneme-baslangic-koyu/acik |
+| swangle_indirect | 6/6 KIRMIZI | 132 (SIGILL), ~80–103 sn | ekran yok |
+| guest | 5/5 KIRMIZI | 124 (sürücü zaman aşımı) × 4, 132 × 1 | ekran yok |
 | swiftshader_indirect + `-feature -Vulkan` | SONUÇSUZ: açılıştan sonra 78 dk çıktı yok, iş sınırında iptal | yakalanamadı | yok |
 
 Mevcut kipte çökme kesin değildir (aralıklı).

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../durum/uygulama.dart';
@@ -28,6 +29,12 @@ class _SoruCozSekmesiState extends State<SoruCozSekmesi> {
   int _sekme = 0; // 0 Konular · 1 Soru ara · 2 Paragraf
   int? _zorluk; // arama ve paragraf için (null = karışık)
   final TextEditingController _ara = TextEditingController();
+  // Yazarken eşleşen soru sayısı (ortak arama sözleşmesi: sunucu yalnız SAYI verir; oturum açılmaz, hak ayrılmaz).
+  Timer? _sayimZamani;
+  int _sayimSurumu = 0;
+  bool _sayiyor = false;
+  int? _eslesen; // null: bilinmiyor
+  bool _sayiHatasi = false;
 
   @override
   void initState() {
@@ -46,8 +53,44 @@ class _SoruCozSekmesiState extends State<SoruCozSekmesi> {
     if (mounted) setState(() => _hak = d);
   }
 
+  void _sayimIste() {
+    _sayimZamani?.cancel();
+    final k = _ara.text.trim().replaceAll(RegExp(r'\s+'), ' ');
+    final surum = ++_sayimSurumu;
+    if (k.length < 2) {
+      setState(() {
+        _eslesen = null;
+        _sayiyor = false;
+        _sayiHatasi = false;
+      });
+      return;
+    }
+    setState(() {
+      _sayiyor = true;
+      _sayiHatasi = false;
+    });
+    _sayimZamani = Timer(const Duration(milliseconds: 400), () async {
+      try {
+        final n = await widget.model.api.araEslesen(ara: k, zorluk: _zorluk);
+        if (!mounted || surum != _sayimSurumu) return; // eski yanıt yeni yazıyı ezmesin
+        setState(() {
+          _eslesen = n;
+          _sayiyor = false;
+        });
+      } catch (_) {
+        if (!mounted || surum != _sayimSurumu) return;
+        setState(() {
+          _eslesen = null;
+          _sayiyor = false;
+          _sayiHatasi = true; // sayı alınamadı: arama yine de başlatılabilir (sunucu kararı verir)
+        });
+      }
+    });
+  }
+
   @override
   void dispose() {
+    _sayimZamani?.cancel();
     _ara.dispose();
     super.dispose();
   }
@@ -131,6 +174,8 @@ class _SoruCozSekmesiState extends State<SoruCozSekmesi> {
     final t = context.ake;
     final gecerli = _ara.text.trim().length >= 2;
     final hakBitti = testHakBitti(_hak);
+    final sonucYok = gecerli && !_sayiyor && _eslesen == 0; // sunucu saydı: eşleşen yok → oturum açılmaz
+    final baslatabilir = gecerli && !hakBitti && !sonucYok;
     return [
       Text('Soru metninde geçen bir kelimeyi yaz; eşleşen sorulardan, yukarıda seçtiğin uzunlukta oturum açılır.', style: TextStyle(color: t.murekkep2, height: 1.4)),
       const SizedBox(height: 6),
@@ -154,17 +199,41 @@ class _SoruCozSekmesiState extends State<SoruCozSekmesi> {
                   key: const ValueKey('ara-temizle'),
                   tooltip: 'Aramayı temizle',
                   icon: const Icon(Icons.close_rounded),
-                  onPressed: () => setState(_ara.clear),
+                  onPressed: () {
+                    setState(_ara.clear);
+                    _sayimIste();
+                  },
                 ),
         ),
-        onChanged: (_) => setState(() {}),
-        onSubmitted: (_) => gecerli && !hakBitti ? _araBaslat(m) : null,
+        onChanged: (_) {
+          setState(() {});
+          _sayimIste();
+        },
+        onSubmitted: (_) => baslatabilir ? _araBaslat(m) : null,
       ),
+      if (gecerli)
+        Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Text(
+            _sayiyor
+                ? 'Eşleşen sorular sayılıyor…'
+                : _sayiHatasi
+                    ? 'Eşleşme sayısı şu an alınamadı; yine de arayabilirsin.'
+                    : sonucYok
+                        ? 'Eşleşen soru yok. Başka bir kelime dene.'
+                        : '${_eslesen ?? 0} soru eşleşiyor · testte en çok ${(_eslesen ?? 0) < m.testAdedi ? (_eslesen ?? 0) : m.testAdedi} soru çözülür',
+            key: const ValueKey('ara-eslesen'),
+            style: TextStyle(color: sonucYok ? t.uyari : t.murekkep3, fontSize: 12.5, height: 1.35),
+          ),
+        ),
       const SizedBox(height: 12),
-      _ZorlukSecici(secili: _zorluk, degisti: (z) => setState(() => _zorluk = z)),
+      _ZorlukSecici(secili: _zorluk, degisti: (z) {
+        setState(() => _zorluk = z);
+        _sayimIste();
+      }),
       const SizedBox(height: 14),
       // Birincil eylem alanın hemen altında: öneri çipleri ondan SONRA gelir, eylemi aşağı itemez (320 dp, 2× yazıda da).
-      AkeDugme('Ara ve çöz', key: const ValueKey('ara-baslat'), simge: Icons.search_rounded, basinca: gecerli && !hakBitti ? () => _araBaslat(m) : null),
+      AkeDugme('Ara ve çöz', key: const ValueKey('ara-baslat'), simge: Icons.search_rounded, basinca: baslatabilir ? () => _araBaslat(m) : null),
       if (hakBitti)
         Padding(padding: const EdgeInsets.only(top: 8), child: Text('Bugünkü ücretsiz soru hakkın bitti; arama testi başlatılamaz.', key: const ValueKey('ara-hak-bitti'), style: TextStyle(color: t.uyari, fontSize: 12.5, height: 1.35)))
       else if (!gecerli)
@@ -176,10 +245,13 @@ class _SoruCozSekmesiState extends State<SoruCozSekmesi> {
           ActionChip(
             key: ValueKey('ara-oner-$k'),
             label: Text(k),
-            onPressed: () => setState(() {
-              _ara.text = k;
-              _ara.selection = TextSelection.collapsed(offset: k.length);
-            }),
+            onPressed: () {
+              setState(() {
+                _ara.text = k;
+                _ara.selection = TextSelection.collapsed(offset: k.length);
+              });
+              _sayimIste();
+            },
           ),
       ]),
     ];

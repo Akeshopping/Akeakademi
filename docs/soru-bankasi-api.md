@@ -66,3 +66,11 @@ Doğrulama: yerel SQLite kabuğunda (iç içe geçen istekler, her noktada hata 
 - Web `finishRun()` ile aynı iki sonuç: (1) her soru `stats`'a (doğru/yanlış; **boş** yalnız `topic[2]`, günlük sayaca girmez); (2) `exams` belgesine tek özet kaydı `{id:"m:<oturum>", kind:"exam", mode:"exam", src:"mobil", d, y, b, net, sections, ...}` (`qs` yok; en çok 60 kayıt).
 - **Çift sayım koruması:** özet kaydı kimliği oturuma bağlıdır; stats ile `ilerleme_olay` (boşlar dahil tüm sorular) tek batch'te "stats gerçekten değişti" şartıyla yazılır; özet yazılamazsa stats'a dokunulmaz. Kısmi hata sonrası yeniden denemede özet çiftlenmez, stats bir kez işlenir. Oturumsuz çağrı (süpürme) bitmiş ama işlenmemiş denemeleri toparlar.
 - Testler: `tests/mobil-deneme-gelisim.test.mjs` (gerçek sunucu kodu, node:sqlite).
+
+## POST /api/soru/ara-ozet — ortak arama sözleşmesi (web + Flutter)
+
+Yazarken eşleşen soru **sayısı**. Oturum açmaz, hak ayırmaz, hiçbir tabloya yazmaz; yanıt yalnız `{ eslesen, dersler: {ders: n}, havuz: "sunucu" }` (soru kimliği, metin, cevap, çözüm YOK → ücretsiz hesap bu uçla soru okuyamaz).
+Gövde: `{ ara (2-60 karakter), ders?, konu?, zorluk? }`; başka alan 400. Bayrak kapalıyken diğer uçlar gibi 404.
+Sayı, `/oturum`un aynı filtreyle çekebileceği havuzla birebir aynıdır (`secimKosulu`: UYGUN, kopya yok, hesabın bildirdiği sorular hariç).
+Aranan alanlar: soru metni (q), paragraf (p), konu adı (t). Seçenekler, cevap anahtarı (a), çözüm (x) ve JSON anahtarları aranmaz.
+Bilinen fark: SQLite `LOWER` yalnız ASCII; web `toLocaleLowerCase("tr")` kullanır. Web listesi cihazdaki soru havuzundan gelir; arayüz farkı açıkça söyler.

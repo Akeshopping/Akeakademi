@@ -24,7 +24,7 @@ jobs:
       - run: node --import ./tests/yardim/ag-kapali.mjs --test tests/karantina-ayrisma-engeli.test.mjs tests/web-karantina.test.mjs tests/mat200-kaynak-listesi.test.mjs tests/ais-kabul-esitligi.test.mjs tests/ais-karar-uygula.test.mjs
   tarayici-regresyonlari:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

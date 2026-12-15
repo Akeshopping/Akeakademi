@@ -15,18 +15,19 @@ for tur in $(seq 1 "$TUR"); do
  for gpu in $KIPLER; do
   kip="$gpu"; gpu="${kip%%+*}"; ek=""; [ "$kip" != "$gpu" ] && ek="-feature -Vulkan"   # kip adı 'gpu+novulkan' → ek bayrak: Android'in belgelediği -feature -Vulkan
   id="t${tur}-${kip}"; echo "######## KOŞU $id $(date -u +%T) ########"
-  adb emu kill >/dev/null 2>&1; pkill -f qemu-system >/dev/null 2>&1; sleep 5
+  timeout 20 adb emu kill >/dev/null 2>&1; pkill -f qemu-system >/dev/null 2>&1; sleep 5
   rm -f kanit/emulator-cikis.txt kanit/emulator-cikti.txt
   nohup bash -c "emulator -avd tablet -no-window -gpu $gpu $ek -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4 -no-snapshot -verbose > kanit/emulator-cikti.txt 2>&1; echo \"EMULATOR_CIKIS_KODU=\$?\" > kanit/emulator-cikis.txt" >/dev/null 2>&1 &
   if ! timeout 300 adb wait-for-device; then echo "AÇILMADI $id"; fi
-  for i in $(seq 1 240); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done
+  for i in $(seq 1 240); do [ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done
+  echo "AÇILIŞ_BİTTİ $id $(date -u +%T) boot_completed=$(timeout 10 adb shell getprop sys.boot_completed 2>&1 | tr -d "\r")"   # takılma tanısı: açılış mı, yürüyüş mü
   b0=$(date +%s)
   timeout ${KOSU_SINIR:-900} ./tool/emulator_tablet.sh 820 1.0 > "kanit/kos-$id.log" 2>&1; kod=$?
   sure=$(( $(date +%s) - b0 ))
   sleep 8   # emülatör kendiliğinden çıktıysa çıkış kodu dosyası yazılsın
   cik=$(cat kanit/emulator-cikis.txt 2>/dev/null | sed 's/EMULATOR_CIKIS_KODU=//'); [ -z "$cik" ] && cik="calisiyor"
   son=$(grep -o "EKRAN_ADIM [^ ]*" "kanit/kos-$id.log" | tail -1 | sed 's/EKRAN_ADIM //'); [ -z "$son" ] && son="(hiç ekran adımı yok)"
-  arka=$(adb logcat -d 2>/dev/null | grep -iE "impeller|rendering backend|Vulkan" | grep -iE "impeller|backend" | head -1 | cut -c1-140)
+  arka=$(timeout 20 adb logcat -d 2>/dev/null | grep -iE "impeller|rendering backend|Vulkan" | grep -iE "impeller|backend" | head -1 | cut -c1-140)
   ozet=$(grep -iE "crash info|segv|signal 11|fatal|assert|abort|vk_error|gfxstream.*(fail|error)" kanit/emulator-cikti.txt 2>/dev/null | head -3 | cut -c1-110 | tr '\n\t' ' | ')
   if [ "$kod" = 0 ] && grep -q "All tests passed" "kanit/kos-$id.log"; then sonuc=GECTI; else sonuc=KIRMIZI; fail=1; fi
   printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$tur" "$id" "$gpu${ek:+ $ek}" "$sonuc" "$kod" "$cik" "$son" "$sure" "${ozet:--} | arka-uç: ${arka:--}" >> kanit/karsilastirma.tsv

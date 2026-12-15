@@ -82,4 +82,10 @@ const yerel = p => p.evaluate(() => bankFiltered().length);
   await girisli(p); await p.fill("#bankQin", "a"); await p.waitForTimeout(700); await p.fill("#bankQin", "   "); await p.waitForTimeout(700);
   ok(n === 0 && (await srv_(p)) === "", `boş/1 karakter: istek yok (${n}), satır boş`);
   await c.close(); }
+{ // 11) ortak kural: Türkçe harf/büyük-küçük farkı yok sayılır (sunucu aynı tabloyu kullanır; tests/ortak-arama-kurali.test.mjs eşitliği denetler)
+  const { c, p } = await sayfa({ w: 390 });
+  const say = k => p.evaluate(k => { UI.bank.q = k; return bankFiltered().length; }, k);
+  const a = await say("çember"), b = await say("ÇEMBER"), d = await say("cember"), e = await say("ilk"), f = await say("İLK"), g = await say("ILK"), h = await say("ısı"), i = await say("ISI");
+  ok(a > 0 && a === b && b === d, `çember/ÇEMBER/cember aynı (${a}/${b}/${d})`); ok(e > 0 && e === f && f === g, `ilk/İLK/ILK aynı (${e}/${f}/${g})`); ok(h > 0 && h === i, `ısı/ISI aynı (${h}/${i})`);
+  await c.close(); }
 await br.close(); srv.close(); process.exit(kalan);

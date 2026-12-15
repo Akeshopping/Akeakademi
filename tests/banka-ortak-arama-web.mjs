@@ -84,8 +84,12 @@ const yerel = p => p.evaluate(() => bankFiltered().length);
   await c.close(); }
 { // 11) ortak kural: Türkçe harf/büyük-küçük farkı yok sayılır (sunucu aynı tabloyu kullanır; tests/ortak-arama-kurali.test.mjs eşitliği denetler)
   const { c, p } = await sayfa({ w: 390 });
-  const say = k => p.evaluate(k => { UI.bank.q = k; return bankFiltered().length; }, k);
-  const a = await say("çember"), b = await say("ÇEMBER"), d = await say("cember"), e = await say("ilk"), f = await say("İLK"), g = await say("ILK"), h = await say("ısı"), i = await say("ISI");
-  ok(a > 0 && a === b && b === d, `çember/ÇEMBER/cember aynı (${a}/${b}/${d})`); ok(e > 0 && e === f && f === g, `ilk/İLK/ILK aynı (${e}/${f}/${g})`); ok(h > 0 && h === i, `ısı/ISI aynı (${h}/${i})`);
+  const say = (k, genis) => p.evaluate(([k, genis]) => { UI.bank.q = k; UI.bank.genis = !!genis; const n = bankFiltered().length; UI.bank.genis = false; return n; }, [k, genis]);
+  const a = await say("çember"), b = await say("ÇEMBER"), d = await say("cember"), e = await say("ilk"), f = await say("İLK"), g = await say("ILK"), h = await say("ısı"), i = await say("ISI"), j = await say("isi");
+  ok(a > 0 && a === b, `çember/ÇEMBER aynı (${a}/${b}); büyük-küçük farkı yok sayılır`); ok(e > 0 && e === f, `ilk/İLK aynı (${e}/${f})`); ok(h > 0 && h === i, `ısı/ISI aynı (${h}/${i})`);
+  ok(d !== a && g !== e && j !== h, `ANA kural katı Türkçe: cember(${d})≠çember(${a}), ILK(${g})≠ilk(${e}), isi(${j})≠ısı(${h})`);
+  const gc = await say("cember", true), gi = await say("ISI", true), gj = await say("isi", true);
+  ok(gc === (await say("çember", true)) && gc >= a && gi === gj && gi >= h + j, `GENİŞ eşleşme ayrı: cember=çember (${gc}), ısı≈isi (${gi}/${gj})`);
+  const metin = await p.evaluate(() => { UI.bank.q = "ısı"; return bankGenisMetni(); }); ok(/Geniş eşleşmeyi göster/.test(metin) && /Tam harfle \d+ soru/.test(metin), "geniş eşleşme önerisi ana sonuçtan AYRI satır: " + metin.replace(/<[^>]+>/g, "").slice(0, 90));
   await c.close(); }
 await br.close(); srv.close(); process.exit(kalan);

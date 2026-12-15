@@ -1,0 +1,299 @@
+name: Mobil TANI (elle tetiklenen deneysel işler; zorunlu kapıların parçası DEĞİL)
+
+# Bu akış yalnız elle başlatılır. Zorunlu Android tablet yürüyüşü (mobil.yml · emulator-tablet) ve iPad işi
+# (mobil.yml · ios-ipad) burada DEĞİL; kırmızı sonuçları orada görünür kalır. Buradaki sonuçlar o kanıtların yerine geçmez.
+on:
+  # Yeni akış dosyası main'de kayıtlı olmadığından API ile elle tetiklenemez (main'e birleştirme yasak). Elle tetik = 'tani/<iş>-…' adlı dal itmek
+  # (tani/vulkan-*, tani/ipad-*, tani/tablet-tani-*, tani/tablet-aksiyon-*, tani/gpu-dokuz-*). PR/normal itmelerde BU AKIŞ KOŞMAZ.
+  push:
+    branches: ['tani/**']
+  workflow_dispatch:
+    inputs:
+      is:
+        description: 'Koşturulacak tek deneysel iş'
+        required: false
+        type: choice
+        options: [vulkan, ipad-baslangic, tablet-tani, tablet-aksiyon, gpu-dokuz-kosu]
+        default: vulkan
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobil-tani-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  emulator-vulkan-karsilastirma:
+    name: "Android emülatör: mevcut kip vs -feature -Vulkan (820×1.0; TEK kontrollü koşu)"
+    if: ${{ inputs.is == 'vulkan' || startsWith(github.ref_name, 'tani/vulkan') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Platform klasörleri (kur.sh)
+        run: ./kur.sh
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: AVD kur (tüm kiplerde AYNI AVD; emülatör her koşuda betikte başlatılır)
+        run: |
+          export ANDROID_HOME=${ANDROID_HOME:-/usr/local/lib/android/sdk}
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager --install "system-images;android-34;google_apis;x86_64" "emulator" "platform-tools" >/dev/null
+          echo no | avdmanager create avd -n tablet -k "system-images;android-34;google_apis;x86_64" -d pixel_6 --force
+          CFG=$(find "$HOME" -name config.ini -path '*tablet.avd*' 2>/dev/null | head -1)
+          test -n "$CFG"
+          printf 'hw.ramSize=4096\n' >> "$CFG"
+          echo "ANDROID_AVD_HOME=$(dirname "$(dirname "$CFG")")" >> "$GITHUB_ENV"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"; echo "$ANDROID_HOME/emulator" >> "$GITHUB_PATH"; echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          emulator -version | head -3
+      - name: Kontrollü karşılaştırma (kontrol = swiftshader_indirect; değişken = GPU kipi)
+        env:
+          TUR: '1'
+          KIPLER: 'swiftshader_indirect swiftshader_indirect+novulkan'
+          KOSU_SINIR: '600'
+        run: ./tool/emulator_gpu_karsilastirma.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ake-emulator-vulkan-karsilastirma
+          path: |
+            mobile/kanit/karsilastirma.tsv
+            mobile/kanit/kos-*.log
+            mobile/kanit/cokme-*
+            mobile/kanit/emulator-cikti-*.txt
+          retention-days: 7
+
+  ipad-baslangic-tani:
+    name: "iPad: surucu-ais-soru başlangıcı TEK seferlik (zaman çizelgesi + simülatör/süreç durumu; kör yeniden koşu yok)"
+    if: ${{ inputs.is == 'ipad-baslangic' || startsWith(github.ref_name, 'tani/ipad') }}
+    runs-on: macos-latest
+    timeout-minutes: 50
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - name: Preview API adresi
+        shell: bash
+        working-directory: .
+        run: |
+          dal="${{ github.ref_name }}"
+          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Platform klasörleri (kur.sh)
+        run: ./kur.sh
+      - name: surucu-ais-soru başlangıcı (900 sn sessizlik = İPTAL/KIRMIZI, açık bırakılır)
+        timeout-minutes: 40
+        run: ./tool/ipad_baslangic_tani.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ipad-baslangic-tani
+          path: mobile/kanit/*
+          retention-days: 14
+
+  emulator-tablet-tani:
+    name: "Tablet emülatör TANI (820×1.0; elle başlatılan emülatör — çıkış kodu ve çıktı yakalanır)"
+    if: ${{ inputs.is == 'tablet-tani' || startsWith(github.ref_name, 'tani/tablet-tani') }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        kip: [bos, bos-flutter, yuruyus]   # bos = yalnız emülatör; bos-flutter = düz uygulama + flutter drive; yuruyus = CI'daki gerçek ekran yürüyüşü
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Platform klasörleri (kur.sh)
+        run: ./kur.sh
+      - name: Sürücü derlemesi için temiz başlangıç
+        run: flutter pub get
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: "Emülatörü kur ve ELLE başlat (çıkış kodu emulator-cikis.txt, çıktısı emulator-cikti.txt)"
+        run: |
+          export ANDROID_HOME=${ANDROID_HOME:-/usr/local/lib/android/sdk}
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager --install "system-images;android-34;google_apis;x86_64" "emulator" "platform-tools" >/dev/null
+          echo no | avdmanager create avd -n tani -k "system-images;android-34;google_apis;x86_64" -d pixel_6 --force
+          avdmanager list avd
+          CFG=$(find "$HOME" /root -name config.ini -path '*tani.avd*' 2>/dev/null | head -1)
+          echo "AVD config: ${CFG:-BULUNAMADI}"
+          test -n "$CFG"
+          printf 'hw.ramSize=4096\n' >> "$CFG"
+          export ANDROID_AVD_HOME="$(dirname "$(dirname "$CFG")")"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME"; ls "$ANDROID_AVD_HOME"
+          emulator -list-avds
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          mkdir -p kanit
+          nohup bash -c 'emulator -avd tani -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4 -no-snapshot -verbose > kanit/emulator-cikti.txt 2>&1; echo "EMULATOR_CIKIS_KODU=$?" > kanit/emulator-cikis.txt' >/dev/null 2>&1 &
+          sleep 5; pgrep -f qemu-system || echo "uyarı: qemu henüz yok"
+      - name: Tanı koşusu (${{ matrix.kip }})
+        timeout-minutes: 30
+        run: |
+          export ANDROID_HOME=${ANDROID_HOME:-/usr/local/lib/android/sdk}
+          ./tool/emulator_tani.sh ${{ matrix.kip }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ake-emulator-tani-${{ matrix.kip }}
+          path: mobile/kanit
+          retention-days: 7
+
+  emulator-tablet-aksiyon:
+    name: "Tablet emülatör KARŞILAŞTIRMA (reactivecircus action ile başlatılan; yalnız 820×1.0)"
+    if: ${{ inputs.is == 'tablet-aksiyon' || startsWith(github.ref_name, 'tani/tablet-aksiyon') }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        genislik: [820]
+        olcek: ['1.0']
+    timeout-minutes: 60
+    permissions:
+      contents: write   # yalnız kanıt dalını yayınlamak için (kanit/pr43-<sha>); main/Production'a yazılmaz
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - name: Preview API adresi (bu PR dalının Cloudflare Pages takma adı; #53 için eski adresle aynı)
+        shell: bash
+        working-directory: .
+        run: |
+          dal="${{ github.head_ref || github.ref_name }}"
+          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev" >> "$GITHUB_ENV"
+          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev"
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Platform klasörleri (kur.sh)
+        run: ./kur.sh
+      - name: Sürücü derlemesi için temiz başlangıç
+        run: flutter pub get
+      - name: KVM ve ffmpeg
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Emülatörde ekran yürüyüşü + açılış kaydı
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          ram-size: 4096M
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4
+          working-directory: ./mobile
+          script: ./tool/emulator_tablet.sh ${{ matrix.genislik }} ${{ matrix.olcek }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ake-emulator-tablet-aksiyon-kanit-${{ matrix.genislik }}-${{ matrix.olcek }}
+          path: mobile/kanit
+          retention-days: 14
+      - name: Kanıtı ayrı dalda yayınla (PR ve push; main/Production'a dokunmaz, [skip ci])
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          KANIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}   # PR çalışmasında GITHUB_SHA birleşme commit'idir; kanıt, dal başının commit'ine yazılır
+        run: |
+          set -e
+          test -d kanit || exit 0
+          rm -rf /tmp/kanit && mkdir /tmp/kanit && cp -r kanit/. /tmp/kanit/
+          cd /tmp/kanit
+          git init -q -b "kanit/pr43-aksiyon-tablet${{ matrix.genislik }}-x${{ matrix.olcek }}-${KANIT_SHA::7}-${GITHUB_RUN_ID}-d${GITHUB_RUN_ATTEMPT}"
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Tablet emülatör kanıtı ${KANIT_SHA::7} [skip ci]"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/kanit/pr43-aksiyon-tablet${{ matrix.genislik }}-x${{ matrix.olcek }}-${KANIT_SHA::7}-${GITHUB_RUN_ID}-d${GITHUB_RUN_ATTEMPT}"
+
+  emulator-gpu-dokuz-kosu:
+    name: "Emülatör GPU kipi KONTROLLÜ karşılaştırma ESKİ 3-kip, bir daha koşulmaz (820×1.0 yürüyüşü; tek runner, ardışık, kipler iç içe)"
+    if: ${{ inputs.is == 'gpu-dokuz-kosu' || startsWith(github.ref_name, 'tani/gpu-dokuz') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Platform klasörleri (kur.sh)
+        run: ./kur.sh
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: AVD kur (tüm kiplerde AYNI AVD; emülatör her koşuda betikte başlatılır)
+        run: |
+          export ANDROID_HOME=${ANDROID_HOME:-/usr/local/lib/android/sdk}
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager --install "system-images;android-34;google_apis;x86_64" "emulator" "platform-tools" >/dev/null
+          echo no | avdmanager create avd -n tablet -k "system-images;android-34;google_apis;x86_64" -d pixel_6 --force
+          CFG=$(find "$HOME" -name config.ini -path '*tablet.avd*' 2>/dev/null | head -1)
+          test -n "$CFG"
+          printf 'hw.ramSize=4096\n' >> "$CFG"
+          echo "ANDROID_AVD_HOME=$(dirname "$(dirname "$CFG")")" >> "$GITHUB_ENV"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"; echo "$ANDROID_HOME/emulator" >> "$GITHUB_PATH"; echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          emulator -version | head -3
+      - name: Kontrollü karşılaştırma (kontrol = swiftshader_indirect; değişken = GPU kipi)
+        env:
+          TUR: '1'
+          KOSU_SINIR: '600'
+        run: ./tool/emulator_gpu_karsilastirma.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ake-emulator-gpu-karsilastirma
+          path: |
+            mobile/kanit/karsilastirma.tsv
+            mobile/kanit/kos-*.log
+            mobile/kanit/emulator-cikti-*.txt
+          retention-days: 7
+

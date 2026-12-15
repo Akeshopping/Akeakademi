@@ -11,6 +11,7 @@ import '../veri/modeller.dart';
 import '../veri/hesap_verisi.dart';
 import 'gelisim.dart' show DenemeGecmisiKarti;
 import 'mat_metin.dart';
+import 'net_kurtarma.dart';
 import 'ortak.dart';
 import 'tema.dart';
 
@@ -412,6 +413,7 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
   bool _yukleniyor = true;
   int _sira = 0;
   final Map<String, int> _cevaplar = {}; // yalnız sunucuya KAYDEDİLEN cevaplar
+  final Set<String> _isaret = {}; // "Sonra bak": yalnız bu cihazda (DevamKaydi); sunucuya gitmez
   bool _kaydediliyor = false;
   bool _bitiyor = false;
   Object? _cevapHatasi;
@@ -481,6 +483,8 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
           ? (sunucuSure == null ? kayit : DenemePlani(tur: kayit.tur, uzunluk: kayit.uzunluk, satirlar: kayit.satirlar, ders: kayit.ders, adet: kayit.adet, sureDk: sunucuSure))
           : DenemePlani(adet: o.adet, sureDk: sunucuSure ?? denemeSuresiDk(o.adet));
       final verilen = {for (final c in y.cevaplar) c.soru: c.secim};
+      final kayitliIsaret = await widget.model.devamKaydi.isaretler(_hesapId, o.oturum);
+      if (!mounted) return;
       var sira = o.sorular.indexWhere((q) => !verilen.containsKey(q.id));
       if (sira < 0) sira = 0;
       setState(() {
@@ -489,6 +493,9 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
         _cevaplar
           ..clear()
           ..addAll(verilen);
+        _isaret
+          ..clear()
+          ..addAll(kayitliIsaret.where((id) => o.sorular.any((q) => q.id == id)));
         _sira = sira;
         _baslangic = DateTime.now().subtract(Duration(seconds: y.gecenSn));
         _kalanSn = plan.sureDk == 0 ? y.gecenSn : plan.sureDk * 60 - y.gecenSn;
@@ -540,6 +547,90 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
     }
   }
 
+  /// Cevabı siler (boş bırakır). Sunucu yazamazsa (ağ yok / eski sunucu) cevap OLDUĞU GİBİ kalır ve hata gösterilir.
+  Future<void> _sil() async {
+    final o = _oturum;
+    if (o == null || _kaydediliyor || _bitiyor) return;
+    final soru = o.sorular[_sira];
+    if (!_cevaplar.containsKey(soru.id)) return;
+    setState(() {
+      _kaydediliyor = true;
+      _cevapHatasi = null;
+    });
+    try {
+      await _api.sinavCevabiSil(oturum: o.oturum, soru: soru.id);
+      if (mounted) setState(() => _cevaplar.remove(soru.id));
+    } catch (e) {
+      if (mounted) setState(() => _cevapHatasi = e);
+    } finally {
+      if (mounted) setState(() => _kaydediliyor = false);
+    }
+  }
+
+  void _isaretle() {
+    final o = _oturum;
+    if (o == null) return;
+    final id = o.sorular[_sira].id;
+    setState(() => _isaret.contains(id) ? _isaret.remove(id) : _isaret.add(id));
+    unawaited(widget.model.devamKaydi.isaretKaydet(_hesapId, o.oturum, Set<String>.of(_isaret)));
+  }
+
+  /// Cevap kâğıdı: her sorunun durumu (şık harfi / boş / işaretli); satıra dokununca o soruya gider.
+  Future<void> _kagit() async {
+    final o = _oturum;
+    if (o == null) return;
+    final i = await showModalBottomSheet<int>(
+      context: context,
+      isScrollControlled: true,
+      builder: (c) {
+        final t = c.ake;
+        return SafeArea(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(c).height * 0.8),
+            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+                child: Semantics(header: true, child: Text('Cevap kâğıdı · ${_cevaplar.length}/${o.sorular.length} cevaplandı', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700))),
+              ),
+              Padding(padding: const EdgeInsets.fromLTRB(20, 0, 20, 8), child: Text('İşaretler yalnız bu cihazda tutulur; başka cihazla eşitlenmez.', key: const ValueKey('kagit-sinir'), style: TextStyle(color: t.murekkep2, fontSize: 13))),
+              Flexible(
+                child: ListView(
+                  key: const ValueKey('deneme-kagit-liste'),
+                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                  shrinkWrap: true,
+                  children: [
+                    for (var k = 0; k < o.sorular.length; k++)
+                      Semantics(
+                        button: true,
+                        label: 'Soru ${k + 1}, ${_cevaplar.containsKey(o.sorular[k].id) ? 'şık ${_harfler[_cevaplar[o.sorular[k].id]!]}' : 'boş'}${_isaret.contains(o.sorular[k].id) ? ', işaretli' : ''}, bu soruya git',
+                        child: ExcludeSemantics(
+                          child: InkWell(
+                            key: ValueKey('kagit-$k'),
+                            onTap: () => Navigator.of(c).pop(k),
+                            child: Container(
+                              constraints: const BoxConstraints(minHeight: 48),
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                              decoration: BoxDecoration(border: Border(bottom: BorderSide(color: t.cizgi))),
+                              child: Wrap(spacing: 12, runSpacing: 2, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                                Text('Soru ${k + 1}', style: TextStyle(fontWeight: k == _sira ? FontWeight.w800 : FontWeight.w600)),
+                                Text(_cevaplar.containsKey(o.sorular[k].id) ? 'Şık ${_harfler[_cevaplar[o.sorular[k].id]!]}' : 'Boş', style: TextStyle(color: _cevaplar.containsKey(o.sorular[k].id) ? t.murekkep : t.murekkep2, fontWeight: FontWeight.w700)),
+                                if (_isaret.contains(o.sorular[k].id)) Row(mainAxisSize: MainAxisSize.min, children: [Icon(Icons.flag_rounded, size: 16, color: t.murekkep), const SizedBox(width: 4), Text('işaretli', style: TextStyle(color: t.murekkep, fontWeight: FontWeight.w700))]),
+                              ]),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ]),
+          ),
+        );
+      },
+    );
+    if (i != null && mounted) setState(() => _sira = i);
+  }
+
   int? _siradakiBos() {
     final o = _oturum;
     if (o == null) return null;
@@ -558,6 +649,7 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
     if (o == null) return;
     final bosNo = [for (var i = 0; i < o.sorular.length; i++) if (!_cevaplar.containsKey(o.sorular[i].id)) i];
     final bos = bosNo.length;
+    final isaretNo = [for (var i = 0; i < o.sorular.length; i++) if (_isaret.contains(o.sorular[i].id)) i];
     final sonuc = await showDialog<Object>(
       context: context,
       builder: (c) {
@@ -594,6 +686,34 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
                               alignment: Alignment.center,
                               decoration: BoxDecoration(color: t.kart, borderRadius: BorderRadius.circular(10), border: Border.all(color: t.murekkep, width: 1.5)),
                               child: Text('${i + 1}', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ]),
+                ],
+                if (isaretNo.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  Text('İşaretli sorular (sonra bak · yalnız bu cihazda)', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w700, fontSize: 13)),
+                  const SizedBox(height: 8),
+                  Wrap(spacing: 6, runSpacing: 6, children: [
+                    for (final i in isaretNo)
+                      Semantics(
+                        button: true,
+                        label: 'İşaretli soru ${i + 1}, bu soruya git',
+                        child: ExcludeSemantics(
+                          child: AkeDokun(
+                            basinca: () => Navigator.of(c).pop(i),
+                            child: Container(
+                              key: ValueKey('deneme-isaretli-$i'),
+                              width: 44,
+                              height: 44,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(color: t.kart, borderRadius: BorderRadius.circular(10), border: Border.all(color: t.murekkep, width: 1.5)),
+                              child: Stack(alignment: Alignment.center, children: [
+                                Text('${i + 1}', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                                Positioned(top: 2, right: 3, child: Icon(Icons.flag_rounded, size: 12, color: t.murekkep)),
+                              ]),
                             ),
                           ),
                         ),
@@ -638,7 +758,7 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
       }
       if (!mounted) return;
       _zamanlayici?.cancel();
-      await Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => DenemeSonucEkrani(model: widget.model, sonuc: s, sorular: o.sorular, sureDoldu: sureDoldu, harcananSn: DateTime.now().difference(_baslangic).inSeconds, plan: _plan)));
+      await Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => DenemeSonucEkrani(model: widget.model, sonuc: s, sorular: o.sorular, sureDoldu: sureDoldu, harcananSn: DateTime.now().difference(_baslangic).inSeconds, plan: _plan, oturum: o.oturum)));
     } catch (e) {
       if (mounted) {
         setState(() {
@@ -752,6 +872,7 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
             Text('Soru ${_sira + 1} / ${o.sorular.length}', style: const TextStyle(fontWeight: FontWeight.w700)),
             Text('${_cevaplar.length} cevaplandı', style: TextStyle(color: t.murekkep2, fontSize: 13)),
             Text('$bos boş', key: const ValueKey('deneme-bos-sayi'), style: TextStyle(color: bos == 0 ? t.murekkep2 : t.murekkep, fontSize: 13, fontWeight: bos == 0 ? FontWeight.w400 : FontWeight.w700)),
+            if (_isaret.isNotEmpty) Text('${_isaret.length} işaretli · bu cihazda', key: const ValueKey('deneme-isaret-sayi'), style: TextStyle(color: t.murekkep, fontSize: 13, fontWeight: FontWeight.w700)),
           ]),
           const SizedBox(height: 8),
           Semantics(
@@ -782,6 +903,7 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
       if (!sikisik) serit,
       Expanded(
         child: ListView(
+          key: ValueKey('deneme-liste-${soru.id}'), // yeni soru üstten başlar (önceki sorunun kaydırma konumu taşınmaz)
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
           children: [
             if (sikisik) ...[serit, const SizedBox(height: 12)],
@@ -821,14 +943,47 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
             ],
             if (_cevapHatasi != null)
               KartKutu(renk: t.uyariZemin, kenar: t.uyari, child: Text(hataMetni(_cevapHatasi!), style: TextStyle(color: t.uyari))),
-            const SizedBox(height: 8),
-            Text('Soru paleti · dolu: cevaplandı, çerçeve: şu anki soru', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w700, fontSize: 13)),
+            const SizedBox(height: 4),
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              Semantics(
+                button: true,
+                toggled: _isaret.contains(soru.id),
+                label: _isaret.contains(soru.id) ? 'İşareti kaldır' : 'Sonra bak, soruyu işaretle',
+                hint: 'İşaret yalnız bu cihazda tutulur, başka cihazla eşitlenmez',
+                excludeSemantics: true,
+                child: OutlinedButton(
+                  key: const ValueKey('deneme-isaret'),
+                  style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48), side: BorderSide(color: _isaret.contains(soru.id) ? t.murekkep : t.cizgiGuclu, width: _isaret.contains(soru.id) ? 2 : 1), foregroundColor: t.murekkep),
+                  onPressed: _bitiyor ? null : _isaretle,
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Icon(_isaret.contains(soru.id) ? Icons.flag_rounded : Icons.outlined_flag_rounded, size: 20),
+                    const SizedBox(width: 6),
+                    Flexible(child: Text(_isaret.contains(soru.id) ? 'İşareti kaldır' : 'Sonra bak')),
+                  ]),
+                ),
+              ),
+              if (secili != null)
+                OutlinedButton(
+                  key: const ValueKey('deneme-cevap-sil'),
+                  style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48), side: BorderSide(color: t.cizgiGuclu), foregroundColor: t.murekkep),
+                  onPressed: _kaydediliyor || _bitiyor ? null : _sil,
+                  child: const Text('Cevabı sil'),
+                ),
+              OutlinedButton(
+                key: const ValueKey('deneme-kagit'),
+                style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48), side: BorderSide(color: t.cizgiGuclu), foregroundColor: t.murekkep),
+                onPressed: _kagit,
+                child: const Text('Cevap kâğıdı'),
+              ),
+            ]),
+            const SizedBox(height: 12),
+            Text('Soru paleti · dolu: cevaplandı, çerçeve: şu anki soru, bayrak: işaretli', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w700, fontSize: 13)),
             const SizedBox(height: 8),
             Wrap(spacing: 6, runSpacing: 6, children: [
               for (var i = 0; i < o.sorular.length; i++)
                 Semantics(
                   button: true,
-                  label: 'Soru ${i + 1}${_cevaplar.containsKey(o.sorular[i].id) ? ', cevaplandı' : ', boş'}${i == _sira ? ', şu anki soru' : ''}',
+                  label: 'Soru ${i + 1}${_cevaplar.containsKey(o.sorular[i].id) ? ', cevaplandı, şık ${_harfler[_cevaplar[o.sorular[i].id]!]}' : ', boş'}${_isaret.contains(o.sorular[i].id) ? ', işaretli' : ''}${i == _sira ? ', şu anki soru' : ''}',
                   child: ExcludeSemantics(
                     child: AkeDokun(
                       basinca: () => setState(() => _sira = i),
@@ -842,7 +997,10 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(color: i == _sira ? t.murekkep : (_cevaplar.containsKey(o.sorular[i].id) ? t.mercan : t.cizgiGuclu)),
                         ),
-                        child: Text('${i + 1}', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: i == _sira ? t.kart : t.murekkep)),
+                        child: Stack(alignment: Alignment.center, children: [
+                          Text('${i + 1}', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: i == _sira ? t.kart : t.murekkep)),
+                          if (_isaret.contains(o.sorular[i].id)) Positioned(top: 2, right: 3, child: Icon(Icons.flag_rounded, size: 12, color: i == _sira ? t.kart : t.murekkep)),
+                        ]),
                       ),
                     ),
                   ),
@@ -868,7 +1026,8 @@ class DenemeSonucEkrani extends StatefulWidget {
   final bool sureDoldu;
   final int harcananSn;
   final DenemePlani plan;
-  const DenemeSonucEkrani({super.key, required this.model, required this.sonuc, required this.sorular, required this.sureDoldu, required this.harcananSn, required this.plan});
+  final String? oturum; // Net Kurtarma kartı için (sunucu hesaplar, paketi sunucu uygular)
+  const DenemeSonucEkrani({super.key, required this.model, required this.sonuc, required this.sorular, required this.sureDoldu, required this.harcananSn, required this.plan, this.oturum});
 
   @override
   State<DenemeSonucEkrani> createState() => _DenemeSonucEkraniState();
@@ -920,6 +1079,7 @@ class _DenemeSonucEkraniState extends State<DenemeSonucEkrani> {
             const SizedBox(height: 14),
             _DersDers(plan: plan, sorular: sorular, satirlar: satirlar),
           ],
+          if (widget.oturum != null) ...[const SizedBox(height: 14), NetKurtarmaKarti(model: model, oturum: widget.oturum!)],
           const SizedBox(height: 16),
           Semantics(header: true, child: const Text('Soru soru çözümler', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700))),
           const SizedBox(height: 8),

@@ -9,7 +9,7 @@ Bir satıra dokununca iki şey gerekir: (1) metni göstermek, (2) testi güvenle
 | Küme | Bugün (Preview) | Satır etiketi | Test nasıl başlar |
 |---|---|---|---|
 | A. Webde de sunucuda da | 1331 | "Hesap bankasında" | `web-calisma` (kayıt + hak, #80) |
-| B. Yalnız webde (180 `AKE-MAT-200-TYT-*`) | 180 | "Yalnız bu cihazda" | yerel çalışma; hak ve sunucu kaydı YOK (#80 sonrası bunlara hak ayrılmaz) |
+| B. Yalnız webde (180 `AKE-MAT-200-TYT-*`) | 180 | "Yalnız bu cihazda" | KARAR BEKLİYOR. main: hak ayrılır, run açılır, cevap sunucuya yazılmaz. #80: run AÇILMAZ (422). Hak/kayıt yolu netleşmeden `ara-liste` uygulanmaz |
 | C. Yalnız sunucuda | 0 | "Hesap bankasında (bu cihazda yok)" | sunucu oturumu, aşağıda |
 | D. Karantina (web 20) | 20 | gösterilmez; sayaçta "karantinada N" | başlatılamaz |
 
@@ -17,7 +17,7 @@ Sayaç satırı: `Bu cihazda N · Hesap bankasında M · ortak K`. "Aynı sayı"
 
 ## Satıra dokununca
 1. A (yerel metin var): bugünkü yol. Web yerel metni açar; test `web-calisma` ile başlar; sunucu `izinliIdler` ile uyuşmayan kimlik varsa kullanıcıya sayı söylenir (#80).
-2. B: yerel açılır, "Bu soru hesap kaydına yazılmaz" uyarısı gösterilir; hak düşmez.
+2. B: yol henüz belli değil (#80 PR açıklamasındaki A/B/C seçenekleri). Karar verilene kadar webdeki mevcut erişim (main davranışı) KALDIRILMAZ; satır görünür ve etiketlidir.
 3. C (yerel metin yok): güvenli yol mevcut sunucu oturumudur (cevap anahtarı ve çözüm ASLA gelmez; cevap `/cevap` ile doğrulanır). Eksik olan: `POST /api/soru/oturum`a **kimlik listesiyle başlatma** (`kimlikler`, en çok 50). Kurallar: her kimlik `UYGUN` olmalı (hak ayrılmadan önce denetlenir, #80 ile aynı ilke), hak = uygun kimlik sayısı, kota ve atomiklik mevcut oturum yoluyla aynı, bildirilen sorular elenir. Onay ekranı: "N soru, N hak ayrılacak".
 4. Metadata satırı kendi başına metin göstermez; ücretsiz hesapta metin yalnız oturum açıldıktan sonra gelir (içerik sızmaz).
 

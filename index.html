@@ -8689,7 +8689,7 @@ function vResult() {
     <p class="small muted" style="margin-top:10px">Net = doğru − yanlış ÷ 4. ${R.kind === "exam" ? "Yanlış ve boş soruların yanlış defterine eklendi." : ""}</p></div>
   ${R.sections && R.sections.length > 1 ? `<div class="card"><h2 style="margin-bottom:10px">Ders ders</h2><div class="tbl-wrap"><table class="sectbl"><thead><tr><th>Bölüm</th><th style="text-align:right">D</th><th style="text-align:right">Y</th><th style="text-align:right">B</th><th style="text-align:right">Net</th></tr></thead><tbody>
     ${R.sections.map(s => `<tr><td>${esc(s.n)}</td><td class="n">${s.d}</td><td class="n">${s.y}</td><td class="n">${s.b}</td><td class="n"><b>${nfx(s.net)}</b></td></tr>`).join("")}</tbody></table></div></div>` : ""}
-  ${UI.yerelNot && UI.yerelNot.id === R.id ? `<div class="card" id="yerel-not"><p class="small"><b>${UI.yerelNot.n} soru yalnız bu cihazda çözüldü.</b> Bu soruların cevap kaydı hesabındaki soru geçmişine yazılmadı; Premium analiz ve mobil uygulamada soru bazında görünmez. Hakkın bu sorular için de düştü.</p></div>` : ""}
+  ${UI.yerelNot && UI.yerelNot.id === R.id ? `<div class="card" id="yerel-not"><p class="small"><b>${UI.yerelNot.n} soru yalnız bu cihazda çözüldü.</b> Bu soruların cevap kaydı hesabındaki soru geçmişine yazılmadı; Premium analiz ve mobil uygulamada soru bazında görünmez. Toplam çözülen/doğru sayın ve yanlış defterin ise hesabınla birlikte gider. Hakkın bu sorular için de düştü.</p></div>` : ""}
   ${nkKart(R)}
   <div class="card stack"><div class="card-h" style="margin:0"><h2>AI değerlendirmesi</h2>${aiOn() ? `<button class="btn sm" data-a="aiResult" data-id="${R.id}" ${UI.ai[key] && UI.ai[key].busy ? "disabled" : ""}>${UI.ai[key] ? "Yeniden yorumla" : "Sonucumu yorumla"}</button>` : ""}</div>
     ${aiOn() ? aiBox(key, `<p class="small muted">AKE öğretmen, ders netlerine ve yanlış yaptığın konulara bakarak bir sonraki haftan için öneri yazar.</p>`) : premNote("AI değerlendirmesi için Claude'a izin vermen gerekir.", "Deneme sonucunun AI yorumu")}</div>
@@ -9206,6 +9206,7 @@ async function kotaAl(tur, adet, cal) {   /* cal: {c, m, ids} — web çalışma
         wcEkle(h, cal.c, cal.m, [], true, undefined, yer);
         WC_SON = { c: cal.c, izin: sun ? sun.concat(yer) : null, yerel: yer, elenen: j.elenen | 0 };
       }
+      else if (r.status === 409 && j && j.error === "calisma_degisti") { WC_SON = null; wcBekSil(); toast("Bu çalışma daha önce başka bir soru listesiyle açılmıştı. Hakkın değişmedi; testi yeniden başlat."); return -1; }   /* kayıtlı bekleyen kimlik silinir: bir sonraki başlatma yeni kimlikle */
       else if (r.status === 422 && j && j.error === "uygun_soru_yok") { WC_SON = null; toast("Seçtiğin soruların hiçbiri hesap bankasında yok; hak harcanmadı."); return -1; }
     }
     if (!r) ({ r, j } = await hesapIstek("kota", { method: "POST", body: JSON.stringify({ tur, adet }) }));
@@ -9222,13 +9223,15 @@ const WC_BEK = "ake.wcbek", WC_BEK_MS = 20 * 60000;
 function wcBekImza(cfg, exam) { let h = 5381; const m = (exam ? "e|" : "p|") + cfg.qs.map(q => String(q.id).slice(0, 100)).sort().join(","); for (let i = 0; i < m.length; i++) h = ((h * 33) ^ m.charCodeAt(i)) >>> 0; return h.toString(36) + "." + m.length; }
 function wcBekCid(cfg, exam) {
   const h = hesapKimlik(), im = wcBekImza(cfg, exam); let k = null; try { k = JSON.parse(LS.get(WC_BEK) || "null"); } catch (e) { }
-  if (k && k.h === h && k.i === im && Date.now() - k.t < WC_BEK_MS && typeof k.c === "string") return k.c;
-  const c = uid(); try { LS.set(WC_BEK, JSON.stringify({ h, i: im, c, t: Date.now() })); } catch (e) { } return c;
+  const ids = cfg.qs.map(q => String(q.id).slice(0, 100)).slice(0, 500);
+  /* sunucu çalışma kimliğinin anlamını SABİTLER (aynı hesap + aynı kimlik = aynı mod ve AYNI SIRALI liste): yeniden denemede ilk gönderilen liste birebir (sırasıyla) tekrar gönderilir */
+  if (k && k.h === h && k.i === im && Date.now() - k.t < WC_BEK_MS && typeof k.c === "string") return { c: k.c, ids: Array.isArray(k.l) && k.l.length === ids.length ? k.l : ids };
+  const c = uid(); try { LS.set(WC_BEK, JSON.stringify({ h, i: im, c, l: ids, t: Date.now() })); } catch (e) { } return { c, ids };
 }
 const wcBekSil = () => { try { LS.del(WC_BEK); } catch (e) { } };
 async function kotaIste(cfg) {
-  const exam = cfg.mode === "exam", cid = cfg.cid || wcBekCid(cfg, exam);
-  const v = await kotaAl(exam ? "deneme" : "soru", exam ? 1 : cfg.qs.length, { c: cid, m: exam ? "exam" : "practice", ids: cfg.qs.map(q => String(q.id).slice(0, 100)) });
+  const exam = cfg.mode === "exam", bek = cfg.cid ? { c: cfg.cid, ids: cfg.qs.map(q => String(q.id).slice(0, 100)) } : wcBekCid(cfg, exam), cid = bek.c;
+  const v = await kotaAl(exam ? "deneme" : "soru", exam ? 1 : cfg.qs.length, { c: cid, m: exam ? "exam" : "practice", ids: bek.ids });
   if (v < 0) { render(); return; }   /* kimlik saklı kalır: yeniden denemede aynı çalışma kimliği → ikinci hak ayrılmaz */
   wcBekSil();
   if (v === 0) { kotaLimitModal(exam); return; }

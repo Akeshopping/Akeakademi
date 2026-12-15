@@ -830,6 +830,20 @@ label.check{min-height:44px;align-items:center}
 .check input[type=checkbox],.check input[type=radio]{width:22px;height:22px;flex:none}
 .side-info a{display:flex;align-items:center;min-height:44px;min-width:44px}
 .srow{min-height:44px;align-items:center}
+
+/* Soru ara (banka): arama alanı + örnek çipleri */
+.bk-ara{display:flex;flex-direction:column;gap:8px}
+.bk-box{position:relative;display:flex;align-items:center}
+.bk-box .bk-ic{position:absolute;left:12px;color:var(--ink3,var(--ink2));pointer-events:none}
+.bk-in{padding-left:38px!important;padding-right:42px!important;min-height:44px}
+.bk-x{position:absolute;right:4px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--ink2);font:600 22px/1 var(--f-body,inherit);cursor:pointer}
+.bk-x:hover{background:var(--sunk)}.bk-x:focus-visible,.bk-c:focus-visible{outline:2px solid var(--form,currentColor);outline-offset:2px}
+.bk-in::-webkit-search-cancel-button,.bk-in::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.bk-oner{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.bk-ol{font-size:12px;color:var(--ink2)}
+.bk-c{min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--sunk);color:var(--ink);font:600 13px var(--f-body,inherit);cursor:pointer}
+.bk-c:hover{border-color:var(--form,currentColor)}
+@media (prefers-reduced-motion:no-preference){.bk-c,.bk-x{transition:background-color .15s,border-color .15s}}
 </style>
 
 <style>
@@ -8755,7 +8769,11 @@ function vBank() {
       <label class="f">Durum<select class="in" data-c="bank" data-k="st">${[["", "Tüm sorular"], ["new", "Henüz çözmediklerim"], ["wrong", "Yanlış ve boşlarım"], ["right", "Doğru çözdüklerim"]].map(([k, l]) => `<option value="${k}"${B.st === k ? " selected" : ""}>${l}</option>`).join("")}</select></label>
       ${ai ? `<label class="f">Kaynak<select class="in" data-c="bank" data-k="src"><option value="">Hepsi</option><option value="own"${B.src === "own" ? " selected" : ""}>Özgün sorular</option><option value="ai"${B.src === "ai" ? " selected" : ""}>AI soruları</option></select></label>` : ""}
     </div>
-    <label class="f">Ara<input class="in" type="search" data-i="bankQ" placeholder="Soru metninde ya da konuda ara" value="${esc(B.q)}"></label>
+    <div class="bk-ara"><label class="f" for="bankQin">Ara</label>
+      <div class="bk-box"><svg class="bk-ic" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input class="in bk-in" id="bankQin" type="search" data-i="bankQ" placeholder="Soru metninde ya da konuda ara" value="${esc(B.q)}" autocomplete="off">
+        <button type="button" class="bk-x" id="bankQx" data-a="bankQClear" aria-label="Aramayı temizle"${B.q ? "" : " hidden"}>×</button></div>
+      <div class="bk-oner" role="group" aria-label="Örnek aramalar"><span class="bk-ol">Örnek:</span>${["asal", "paragraf", "mol", "türev", "fiil"].map(k => `<button type="button" class="bk-c" data-a="bankQSet" data-q="${k}">${k}</button>`).join("")}</div></div>
     <div class="row" style="justify-content:space-between"><span class="small muted" id="bankCount">${list.length} soru</span><button class="btn pri" id="bankAllBtn" data-a="bankAll" ${list.length ? "" : "disabled"}>${bankAllEtiket(list.length)}</button></div>
   </div>
   <div class="card" id="bankList">${bankList()}</div>
@@ -13269,6 +13287,8 @@ Bu sonucu 6-10 satırda yorumla: güçlü yanı, en acil 3 konu ve gelecek hafta
   },
   bankOne(d) { const list = bankFiltered(), i = Math.max(0, list.findIndex(q => q.id === d.id)); startRun({ kind: "practice", title: "Soru bankası", mode: "study", qs: list.slice(i, i + 30) }); },
   bankAll() { startRun({ kind: "practice", title: "Soru bankası", mode: "study", qs: bankFiltered().slice(0, BANK_SET) }); },
+  bankQSet(d) { const g = document.getElementById("bankQin"); if (g) { g.value = d.q || ""; INP.bankQ(g); g.focus(); } },
+  bankQClear() { const g = document.getElementById("bankQin"); if (g) { g.value = ""; INP.bankQ(g); g.focus(); } },
   bankMore() { UI.bank.lim += 40; const el = document.getElementById("bankList"); if (el) el.innerHTML = bankList(); },
   genSolve() { const ids = (UI.gen.res && UI.gen.res.ids) || []; startRun({ kind: "practice", title: "AI soruları", mode: "study", qs: ids.map(id => S.aiQs.find(q => q.id === id)).filter(Boolean) }); },
   paraStart() {
@@ -13393,7 +13413,7 @@ const CHG = {
   importFile(el) { const f = el.files && el.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { const ta = document.getElementById("impTxt"); if (ta) ta.value = String(r.result || ""); }; r.readAsText(f); }
 };
 const INP = {
-  bankQ(el) { UI.bank.q = el.value; UI.bank.lim = 40; const l = document.getElementById("bankList"), c = document.getElementById("bankCount"); if (l) l.innerHTML = bankList(); const n = bankFiltered().length; if (c) c.textContent = n + " soru"; const bt = document.getElementById("bankAllBtn"); if (bt) { bt.textContent = bankAllEtiket(n); bt.disabled = !n; } },
+  bankQ(el) { const x = document.getElementById("bankQx"); if (x) x.hidden = !el.value; UI.bank.q = el.value; UI.bank.lim = 40; const l = document.getElementById("bankList"), c = document.getElementById("bankCount"); if (l) l.innerHTML = bankList(); const n = bankFiltered().length; if (c) c.textContent = n + " soru"; const bt = document.getElementById("bankAllBtn"); if (bt) { bt.textContent = bankAllEtiket(n); bt.disabled = !n; } },
   chatDraft(el) { UI.chatDraft = el.value; el.style.height = "auto"; el.style.height = Math.min(160, el.scrollHeight) + "px"; },
   paraDraft(el) { UI.paraDraft[el.dataset.id] = el.value; }
 };

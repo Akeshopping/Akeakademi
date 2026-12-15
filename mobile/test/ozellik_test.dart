@@ -137,6 +137,23 @@ void main() {
       expect(find.textContaining('araması'), findsWidgets);
     });
 
+    testWidgets('Soru ara: örnek çipi aramayı doldurur, temizle düğmesi boşaltır (yalnız ekran davranışı; sunucuya gitmez)', (t) async {
+      final s = SahteSunucu();
+      await ac(t, s);
+      await sekme(t, 1);
+      await t.tap(find.byKey(const ValueKey('soru-sekme-1')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('ara-temizle')), findsNothing, reason: 'boş aramada temizle düğmesi yok');
+      await t.tap(find.byKey(const ValueKey('ara-oner-mol')));
+      await t.pumpAndSettle();
+      expect(t.widget<TextField>(find.byKey(const ValueKey('ara-girdi'))).controller!.text, 'mol');
+      expect(t.widget<AkeDugme>(find.byKey(const ValueKey('ara-baslat'))).basinca, isNotNull, reason: 'çip geçerli kelime yazar');
+      await t.tap(find.byKey(const ValueKey('ara-temizle')));
+      await t.pumpAndSettle();
+      expect(t.widget<TextField>(find.byKey(const ValueKey('ara-girdi'))).controller!.text, '');
+      expect(t.widget<AkeDugme>(find.byKey(const ValueKey('ara-baslat'))).basinca, isNull);
+    });
+
     testWidgets('Paragraf sekmesi: Türkçe/Paragraf konusuyla oturum açar', (t) async {
       final s = SahteSunucu();
       await ac(t, s);

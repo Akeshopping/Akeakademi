@@ -138,10 +138,37 @@ class _SoruCozSekmesiState extends State<SoruCozSekmesi> {
         controller: _ara,
         maxLength: 60,
         textInputAction: TextInputAction.search,
-        decoration: const InputDecoration(labelText: 'Aranacak kelime', hintText: 'Örn. asal, paragraf, mol', border: OutlineInputBorder(), counterText: ''),
+        decoration: InputDecoration(
+          labelText: 'Aranacak kelime',
+          hintText: 'Örn. asal, paragraf, mol',
+          border: const OutlineInputBorder(),
+          counterText: '',
+          prefixIcon: const Icon(Icons.search_rounded),
+          suffixIcon: _ara.text.isEmpty
+              ? null
+              : IconButton(
+                  key: const ValueKey('ara-temizle'),
+                  tooltip: 'Aramayı temizle',
+                  icon: const Icon(Icons.close_rounded),
+                  onPressed: () => setState(_ara.clear),
+                ),
+        ),
         onChanged: (_) => setState(() {}),
         onSubmitted: (_) => gecerli ? _araBaslat(m) : null,
       ),
+      const SizedBox(height: 10),
+      Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+        Text('Örnek:', style: TextStyle(color: t.murekkep3, fontSize: 12.5)),
+        for (final k in const ['asal', 'paragraf', 'mol', 'türev', 'fiil'])
+          ActionChip(
+            key: ValueKey('ara-oner-$k'),
+            label: Text(k),
+            onPressed: () => setState(() {
+              _ara.text = k;
+              _ara.selection = TextSelection.collapsed(offset: k.length);
+            }),
+          ),
+      ]),
       const SizedBox(height: 12),
       _ZorlukSecici(secili: _zorluk, degisti: (z) => setState(() => _zorluk = z)),
       const SizedBox(height: 14),

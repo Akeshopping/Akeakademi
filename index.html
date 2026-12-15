@@ -854,7 +854,7 @@ label.check{min-height:44px;align-items:center}
 .bk-x:hover{background:var(--sunk)}.bk-x:focus-visible,.bk-c:focus-visible{outline:2px solid var(--form,currentColor);outline-offset:2px}
 .bk-in::-webkit-search-cancel-button,.bk-in::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
 .bk-bos{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left}.bk-bos span{color:var(--ink2);font-size:13px}
-.bk-hak{margin:0}.bk-hak.bad{color:var(--bad,#b3261e);font-weight:600}
+.bk-srv{margin:6px 0 0}.bk-srv:empty{display:none}.bk-hak{margin:0}.bk-hak.bad{color:var(--bad,#b3261e);font-weight:600}
 .li .grow{min-width:0}.li .s{overflow-wrap:anywhere}.li .t{overflow-wrap:anywhere}
 .bk-eylem{flex-wrap:wrap;gap:8px}
 .bk-oner{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
@@ -8786,6 +8786,21 @@ const BANK_SET = 40;
 const bankSayiMetni = n => { const k = UI.bank.q.trim(); return k ? `“${k.length > 24 ? k.slice(0, 24) + "…" : k}” için ${n} soru` : `${n} soru`; };
 /* Ücretsiz hesapta bugünkü soru hakkı: Flutter 'Bugün kalan hakkın' satırıyla aynı kaynak (HESAP.ucr / yerel sayaç). Davranışı DEĞİŞTİRMEZ, yalnız bilgi verir. */
 function bankHakSatiri() { if (!ucretsizMi()) return ""; const h = ucretsizHak(); return h.kalanSoru < 1 ? `<p class="small bk-hak bad" id="bankHak" role="status">Bugünkü ücretsiz soru hakkın bitti; yeni test başlatılamaz. Hak yarın yenilenir.</p>` : `<p class="small muted bk-hak" id="bankHak">Bugün kalan hakkın: ${h.kalanSoru} soru</p>`; }
+/* Ortak arama sözleşmesi (web tarafı): bu liste cihazdaki soru havuzundan gelir; mobil uygulama ise sunucu bankasında arar. Girişli hesapta sunucunun eşleşme SAYISI sorulur
+   (POST /api/soru/ara-ozet: oturum açmaz, hak ayırmaz, yalnız sayı) ve fark varsa açıkça söylenir. Sunucuda olmayan soru "varmış gibi" gösterilmez; sunucu yoksa/kapalıysa satır boş kalır. */
+const BANK_SRV = { t: 0, s: 0 };
+function bankSrvMetin(n) { const y = bankFiltered().length; return n === y ? `Hesap bankasıyla (mobil uygulama) aynı sayı: ${n} soru.` : `Hesap bankasında (mobil uygulama) ${n} soru eşleşiyor; bu liste bu cihazdaki ${y} soruluk havuzdan geliyor, iki liste farklı olabilir.`; }
+function bankSunucuSay() {
+  clearTimeout(BANK_SRV.t); const el = () => document.getElementById("bankSrv"); if (!el()) return;
+  const B = UI.bank, k = B.q.trim().replace(/\s+/g, " ");
+  if (k.length < 2 || B.src || B.st || !sunucuKota() || !HESAP.user || !HESAP.hazir || HESAP.hata) { el().textContent = ""; return; }
+  const g = { ara: k }; if (B.s) g.ders = B.s; if (B.t) g.konu = B.t; if (B.d) g.zorluk = +B.d;
+  const sr = ++BANK_SRV.s;
+  BANK_SRV.t = setTimeout(async () => {
+    try { const r = await fetch("/api/soru/ara-ozet", Object.assign({ body: JSON.stringify(g) }, wcAyar)); if (!r.ok) throw 0; const j = await r.json(); if (sr !== BANK_SRV.s || !el()) return; el().textContent = typeof j.eslesen === "number" ? bankSrvMetin(j.eslesen) : ""; }
+    catch (e) { if (sr === BANK_SRV.s && el()) el().textContent = ""; }
+  }, 400);
+}
 const bankAllEtiket = n => n > BANK_SET ? `İlk ${BANK_SET} soruyu sırayla çöz` : "Bu soruları sırayla çöz";
 function bankList() {
   const list = bankFiltered(), shown = list.slice(0, UI.bank.lim);
@@ -8813,6 +8828,7 @@ function vBank() {
         <input class="in bk-in" id="bankQin" type="search" data-i="bankQ" placeholder="Soru metninde ya da konuda ara" value="${esc(B.q)}" autocomplete="off">
         <button type="button" class="bk-x" id="bankQx" data-a="bankQClear" aria-label="Aramayı temizle"${B.q ? "" : " hidden"}>×</button></div></div>
     <div class="row bk-eylem" style="justify-content:space-between"><span class="small muted" id="bankCount" role="status" aria-live="polite">${bankSayiMetni(list.length)}</span><button class="btn pri" id="bankAllBtn" data-a="bankAll" ${list.length ? "" : "disabled"}>${bankAllEtiket(list.length)}</button></div>
+    <p class="small muted bk-srv" id="bankSrv" role="status" aria-live="polite"></p>
     ${bankHakSatiri()}
     <div class="bk-oner" role="group" aria-label="Örnek aramalar"><span class="bk-ol">Örnek:</span>${["asal", "paragraf", "mol", "türev", "fiil"].map(k => `<button type="button" class="bk-c" data-a="bankQSet" data-q="${k}">${k}</button>`).join("")}</div>
   </div>
@@ -13460,7 +13476,7 @@ const CHG = {
   importFile(el) { const f = el.files && el.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { const ta = document.getElementById("impTxt"); if (ta) ta.value = String(r.result || ""); }; r.readAsText(f); }
 };
 const INP = {
-  bankQ(el) { const x = document.getElementById("bankQx"); if (x) x.hidden = !el.value; UI.bank.q = el.value; UI.bank.lim = 40; const l = document.getElementById("bankList"), c = document.getElementById("bankCount"); if (l) l.innerHTML = bankList(); const n = bankFiltered().length; if (c) c.textContent = bankSayiMetni(n); const bt = document.getElementById("bankAllBtn"); if (bt) { bt.textContent = bankAllEtiket(n); bt.disabled = !n; } },
+  bankQ(el) { const x = document.getElementById("bankQx"); if (x) x.hidden = !el.value; UI.bank.q = el.value; UI.bank.lim = 40; const l = document.getElementById("bankList"), c = document.getElementById("bankCount"); if (l) l.innerHTML = bankList(); const n = bankFiltered().length; if (c) c.textContent = bankSayiMetni(n); const bt = document.getElementById("bankAllBtn"); if (bt) { bt.textContent = bankAllEtiket(n); bt.disabled = !n; } bankSunucuSay(); },
   chatDraft(el) { UI.chatDraft = el.value; el.style.height = "auto"; el.style.height = Math.min(160, el.scrollHeight) + "px"; },
   paraDraft(el) { UI.paraDraft[el.dataset.id] = el.value; }
 };

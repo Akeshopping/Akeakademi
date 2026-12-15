@@ -199,6 +199,13 @@ void main() {
     await t.enterText(find.byKey(const ValueKey('giris-kod')), '12345678');
     await dokun('Giriş yap');
 
+    // Tembel listede alan/düğme yapılmamış olabilir: önce gerçekten kaydırarak görünür yap (bekleme uzatılmaz, adım atlanmaz).
+    Future<void> goster(String anahtar) async {
+      await t.scrollUntilVisible(find.byKey(ValueKey(anahtar)), 200,
+          scrollable: find.byType(Scrollable).first);
+      await t.pumpAndSettle();
+    }
+
     Future<void> yuru(String tema) async {
       await sekme(0);
       await ek('10-ana-$tema');
@@ -208,22 +215,27 @@ void main() {
       await t.tap(find.byKey(const ValueKey('soru-sekme-1')));
       await t.pumpAndSettle();
       // Arama akışı: yaz → (sonuç: oturum açılır) → temizle → sonuç yok. Sunucu SahteSunucu (gerçek API/D1 DEĞİL).
+      await goster('ara-girdi');
       await t.enterText(find.byKey(const ValueKey('ara-girdi')), 'asal sayı');
       await t.pumpAndSettle();
       await ek('41-soru-ara-yazildi-$tema');
+      await goster('ara-baslat');
       await t.tap(find.byKey(const ValueKey('ara-baslat')));
       await t.pumpAndSettle();
       expect(find.textContaining('araması'), findsWidgets, reason: 'arama sonucu oturumu açılmadı\n${durum()}');
       await ek('44-soru-ara-sonuc-$tema');
       Navigator.of(t.element(find.byKey(const ValueKey('ara-girdi'), skipOffstage: false))).pop();
       await t.pumpAndSettle();
+      await goster('ara-temizle');
       await t.tap(find.byKey(const ValueKey('ara-temizle')));
       await t.pumpAndSettle();
       expect(t.widget<TextField>(find.byKey(const ValueKey('ara-girdi'))).controller!.text, '', reason: 'temizle aramayı boşaltmadı');
       await ek('42-soru-ara-temiz-$tema');
       sunucu.aramaBos = true;
+      await goster('ara-girdi');
       await t.enterText(find.byKey(const ValueKey('ara-girdi')), 'zzzxq');
       await t.pumpAndSettle();
+      await goster('ara-baslat');
       await t.tap(find.byKey(const ValueKey('ara-baslat')));
       await t.pumpAndSettle();
       expect(find.text('Soru bulunamadı'), findsOneWidget, reason: 'sonuç yok durumu görünmedi\n${durum()}');
@@ -231,6 +243,7 @@ void main() {
       await t.tap(find.text('Geri dön'));
       await t.pumpAndSettle();
       sunucu.aramaBos = false;
+      await goster('ara-temizle');
       await t.tap(find.byKey(const ValueKey('ara-temizle')));
       await t.pumpAndSettle();
       // Klavye açıkken liste kaydı; sekme satırı görünene dek yukarı çek (TestAyari paneli üstü uzattı).

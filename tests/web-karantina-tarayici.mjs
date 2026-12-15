@@ -58,12 +58,12 @@ const gorunen = (p) => p.evaluate(ids => { const h = new Set(allQ().map(q => q.i
   t("1c sayaç = allQ = bağımsız beklenen (BANK tekil − karantina)", BEKLENEN_GIZLI ? sayac.soruSayisi === beklenen && sayac.allQ === beklenen : true, JSON.stringify({ sayac, beklenen }));
   const dom = await s.p.evaluate(() => ({ adet: document.querySelector("#bankCount").textContent.trim(), baslik: document.querySelector(".vhead p").textContent.trim().slice(0, 40) }));
   t("1d ekrandaki sayaç ('N soru' ve başlık) görünen havuzla aynı", dom.adet === sayac.soruSayisi + " soru" && dom.baslik.startsWith(sayac.soruSayisi + " özgün"), JSON.stringify(dom));
-  /* arama: karantinadaki 3 sorunun soru metninden ayırt edici parça → sonuç listesinde yok; kontrol sorusu bulunur */
+  /* arama (satırlar yalnız .li; "sonuç yok" metni kullanıcının yazdığı kelimeyi yankılar, bu soru metni sızıntısı değildir): karantinadaki 3 sorunun soru metninden ayırt edici parça → sonuç listesinde yok; kontrol sorusu bulunur */
   for (const i of [0, 9, 19]) { const q = kar_q[i], parca = q.q.trim().slice(0, 48);
     await s.p.fill('[data-i="bankQ"]', parca); await s.p.waitForTimeout(250);
-    const r = await s.p.evaluate(() => ({ liste: document.querySelector("#bankList").innerText, adet: document.querySelector("#bankCount").textContent.trim() }));
+    const r = await s.p.evaluate(() => ({ liste: [...document.querySelectorAll("#bankList .li")].map(e => e.innerText).join("\n"), adet: document.querySelector("#bankCount").textContent.trim() }));
     const var_ = r.liste.includes(parca.slice(0, 30));
-    BEKLENEN_GIZLI ? t(`1e arama: ${q.id} sonuçta yok (sayaç "${r.adet}")`, !var_ && r.adet === "0 soru", JSON.stringify({ var_, adet: r.adet })) : console.log(`ÖLÇÜM  1e arama ${q.id}: sonuçta ${var_ ? "VAR" : "yok"}, sayaç ${r.adet}`); }
+    BEKLENEN_GIZLI ? t(`1e arama: ${q.id} sonuçta yok (sayaç "${r.adet}")`, !var_ && /(^|\s)0 soru$/.test(r.adet), JSON.stringify({ var_, adet: r.adet })) : console.log(`ÖLÇÜM  1e arama ${q.id}: sonuçta ${var_ ? "VAR" : "yok"}, sayaç ${r.adet}`); }
   { const parca = normal.q.trim().slice(0, 48); await s.p.fill('[data-i="bankQ"]', parca); await s.p.waitForTimeout(250);
     const r = await s.p.evaluate(() => document.querySelector("#bankList").innerText); t("1f kontrol: karantinada olmayan mat-200 sorusu aramada bulunur", r.includes(parca.slice(0, 30))); }
   await s.p.fill('[data-i="bankQ"]', ""); await s.p.waitForTimeout(150);

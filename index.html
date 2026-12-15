@@ -8743,14 +8743,23 @@ function nkKart(R) {
 }
 
 /* ---------- Soru bankası ---------- */
-/* Ortak arama kuralı: sunucudaki ARA_KATLA ile (lib klasöründeki arama modülü) AYNI tablo (tests/ortak-arama-kurali.test.mjs eşitliği denetler). Büyük/küçük harf ve Türkçe harf farkı yok sayılır. */
+/* Ortak arama kuralı (ANA = KATI TÜRKÇE; lib klasöründeki arama modülüyle AYNI, tests/ortak-arama-kurali.test.mjs eşitliği denetler): yalnız BÜYÜK/küçük harf farkı yok sayılır; ısı ≠ isi, şu ≠ su.
+   Küçültme Türkçe kuralıyla: İ→i, I→ı. GENİŞ eşleşme (ARA_KATLA: ısı≈isi) ana sonuçtan AYRIDIR ve yalnız kullanıcı "Harf farkını yok say" derse uygulanır. */
 const ARA_KATLA = { "İ": "i", "I": "i", "ı": "i", "Ç": "c", "ç": "c", "Ğ": "g", "ğ": "g", "Ö": "o", "ö": "o", "Ş": "s", "ş": "s", "Ü": "u", "ü": "u" };
 const araKatla = s => Array.from(String(s), ch => ARA_KATLA[ch] || ch.toLowerCase()).join("");
-function bankFiltered() {
-  const B = UI.bank, needle = araKatla(B.q.trim());
+const araKucuk = s => String(s).replace(/İ/g, "i").replace(/I/g, "ı").toLowerCase();
+function bankFiltered(genis) {
+  const B = UI.bank, g = genis === undefined ? !!B.genis : genis, kural = g ? araKatla : araKucuk, needle = kural(B.q.trim());
   return allQ().filter(q => (!B.s || q.s === B.s) && (!B.t || q.t === B.t) && (!B.d || q.d === B.d) && (!B.src || (B.src === "ai" ? q.src === "ai" : q.src !== "ai"))
     && (!B.st || (B.st === "new" ? !S.ans[q.id] : B.st === "wrong" ? (S.ans[q.id] && S.ans[q.id][4] !== 1) : (S.ans[q.id] && S.ans[q.id][4] === 1)))
-    && (!needle || araKatla(q.q + " " + (q.p || "") + " " + q.t).includes(needle)));
+    && (!needle || kural(q.q + " " + (q.p || "") + " " + q.t).includes(needle)));
+}
+/* Geniş eşleşme önerisi: ana (katı) sonuçtan AYRI satır. Yalnız fark varsa görünür; seçilince liste geniş kurala geçer ve etiket bunu söyler. */
+function bankGenisMetni() {
+  const B = UI.bank; if (!B.q.trim()) return "";
+  const kati = bankFiltered(false).length, genis = bankFiltered(true).length;
+  if (B.genis) return `<span>Harf farkı yok sayılıyor (ısı≈isi): ${genis} soru.</span> <button type="button" class="btn sm" data-a="bankGenis">Yalnız tam harfle ara (${kati})</button>`;
+  return genis > kati ? `<span>Tam harfle ${kati} soru. Harf farkı yok sayılırsa (ısı≈isi) ${genis - kati} soru daha:</span> <button type="button" class="btn sm" data-a="bankGenis">Geniş eşleşmeyi göster</button>` : "";
 }
 /* Düğme, sayaçta yazan sayıyı değil GERÇEKTE açacağı sayıyı söyler (bankAll en çok BANK_SET soru açar). */
 const BANK_SET = 40;
@@ -8768,7 +8777,7 @@ function bankSunucuSay() {
   const g = { ara: k }; if (B.s) g.ders = B.s; if (B.t) g.konu = B.t; if (B.d) g.zorluk = +B.d;
   const sr = ++BANK_SRV.s;
   BANK_SRV.t = setTimeout(async () => {
-    try { const r = await fetch("/api/soru/ara-ozet", Object.assign({ body: JSON.stringify(g) }, wcAyar)); if (!r.ok) throw 0; const j = await r.json(); if (sr !== BANK_SRV.s || !el()) return; el().textContent = typeof j.eslesen === "number" ? bankSrvMetin(j.eslesen) : ""; }
+    try { const r = await fetch("/api/soru/ara-ozet", Object.assign({ body: JSON.stringify(g) }, wcAyar)); if (!r.ok) throw 0; const j = await r.json(); if (sr !== BANK_SRV.s || !el()) return; const sn = UI.bank.genis && typeof j.genisEslesen === "number" ? j.genisEslesen : j.eslesen; el().textContent = typeof sn === "number" ? bankSrvMetin(sn) : ""; }
     catch (e) { if (sr === BANK_SRV.s && el()) el().textContent = ""; }
   }, 400);
 }
@@ -8800,6 +8809,7 @@ function vBank() {
         <button type="button" class="bk-x" id="bankQx" data-a="bankQClear" aria-label="Aramayı temizle"${B.q ? "" : " hidden"}>×</button></div></div>
     <div class="row bk-eylem" style="justify-content:space-between"><span class="small muted" id="bankCount" role="status" aria-live="polite">${bankSayiMetni(list.length)}</span><button class="btn pri" id="bankAllBtn" data-a="bankAll" ${list.length ? "" : "disabled"}>${bankAllEtiket(list.length)}</button></div>
     <p class="small muted bk-srv" id="bankSrv" role="status" aria-live="polite"></p>
+    <p class="small muted bk-genis" id="bankGenis" role="status" aria-live="polite">${bankGenisMetni()}</p>
     ${bankHakSatiri()}
     <div class="bk-oner" role="group" aria-label="Örnek aramalar"><span class="bk-ol">Örnek:</span>${["asal", "paragraf", "mol", "türev", "fiil"].map(k => `<button type="button" class="bk-c" data-a="bankQSet" data-q="${k}">${k}</button>`).join("")}</div>
   </div>
@@ -13315,6 +13325,7 @@ Bu sonucu 6-10 satırda yorumla: güçlü yanı, en acil 3 konu ve gelecek hafta
   bankOne(d) { const list = bankFiltered(), i = Math.max(0, list.findIndex(q => q.id === d.id)); startRun({ kind: "practice", title: "Soru bankası", mode: "study", qs: list.slice(i, i + 30) }); },
   bankAll() { startRun({ kind: "practice", title: "Soru bankası", mode: "study", qs: bankFiltered().slice(0, BANK_SET) }); },
   bankQSet(d) { const g = document.getElementById("bankQin"); if (g) { g.value = d.q || ""; INP.bankQ(g); g.focus(); } },
+  bankGenis() { UI.bank.genis = !UI.bank.genis; UI.bank.lim = 40; const l = document.getElementById("bankList"), c = document.getElementById("bankCount"), ge = document.getElementById("bankGenis"); if (l) l.innerHTML = bankList(); const n = bankFiltered().length; if (c) c.textContent = bankSayiMetni(n); const bt = document.getElementById("bankAllBtn"); if (bt) { bt.textContent = bankAllEtiket(n); bt.disabled = !n; } if (ge) ge.innerHTML = bankGenisMetni(); bankSunucuSay(); },
   bankQClear() { const g = document.getElementById("bankQin"); if (g) { g.value = ""; INP.bankQ(g); g.focus(); } },
   bankMore() { UI.bank.lim += 40; const el = document.getElementById("bankList"); if (el) el.innerHTML = bankList(); },
   genSolve() { const ids = (UI.gen.res && UI.gen.res.ids) || []; startRun({ kind: "practice", title: "AI soruları", mode: "study", qs: ids.map(id => S.aiQs.find(q => q.id === id)).filter(Boolean) }); },
@@ -13440,7 +13451,7 @@ const CHG = {
   importFile(el) { const f = el.files && el.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { const ta = document.getElementById("impTxt"); if (ta) ta.value = String(r.result || ""); }; r.readAsText(f); }
 };
 const INP = {
-  bankQ(el) { const x = document.getElementById("bankQx"); if (x) x.hidden = !el.value; UI.bank.q = el.value; UI.bank.lim = 40; const l = document.getElementById("bankList"), c = document.getElementById("bankCount"); if (l) l.innerHTML = bankList(); const n = bankFiltered().length; if (c) c.textContent = bankSayiMetni(n); const bt = document.getElementById("bankAllBtn"); if (bt) { bt.textContent = bankAllEtiket(n); bt.disabled = !n; } bankSunucuSay(); },
+  bankQ(el) { const x = document.getElementById("bankQx"); if (x) x.hidden = !el.value; UI.bank.q = el.value; UI.bank.lim = 40; const l = document.getElementById("bankList"), c = document.getElementById("bankCount"); if (l) l.innerHTML = bankList(); const n = bankFiltered().length; if (c) c.textContent = bankSayiMetni(n); const bt = document.getElementById("bankAllBtn"); if (bt) { bt.textContent = bankAllEtiket(n); bt.disabled = !n; } bankSunucuSay(); const ge = document.getElementById("bankGenis"); if (ge) ge.innerHTML = bankGenisMetni(); },
   chatDraft(el) { UI.chatDraft = el.value; el.style.height = "auto"; el.style.height = Math.min(160, el.scrollHeight) + "px"; },
   paraDraft(el) { UI.paraDraft[el.dataset.id] = el.value; }
 };

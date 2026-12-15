@@ -21,7 +21,7 @@ test("1) ücretsiz hesap sayı alır; oturum ve hak oluşmaz; yanıtta kimlik/me
   const r = await ozet(k.cookie, { ara: "mol kavramı" });
   assert.equal(r.s, 200); assert.equal(r.j.havuz, "sunucu");
   assert.ok(r.j.eslesen >= 1);
-  assert.deepEqual(Object.keys(r.j).sort(), ["dersler", "eslesen", "havuz"]);
+  assert.deepEqual(Object.keys(r.j).sort(), ["dersler", "eslesen", "genisEslesen", "havuz"]);
   assert.deepEqual(sizintiBul(r.j), []);
   assert.ok(!JSON.stringify(r.j).includes("k-3") && !JSON.stringify(r.j).includes("COZUM"));
   assert.equal(say(), once, "oturum açılmadı");
@@ -72,4 +72,15 @@ test("6) yazarken arama: art arda çağrılar hiçbir tabloya yazmaz (oturum, ko
   const once = topla();
   for (const a of ["as", "asa", "asal", "asal s"]) await ozet(k.cookie, { ara: a });
   assert.equal(topla(), once);
+});
+test("ana sayı KATI Türkçe, geniş sayı AYRI: ısı ≠ isi; genisEslesen her ikisini kapsar; kimlik/metin yok", async () => {
+  const k = await T.giris("genis-say@ornek.com");
+  T.DB.db.prepare("INSERT INTO soru (id, s, t, d, json, durum, tarih, karar, kaynak, rk, h, govde, a, x, kopya_of) VALUES (?, 'mat', 'K', 1, NULL, 'banka', 0, 0, 'gomulu', 1, ?, ?, 0, 'x', NULL)")
+    .run("gn-1", "h-gn-1", JSON.stringify({ q: "ısı ve sıcaklık sınavı", o: ["a", "b", "c", "d", "e"] }));
+  T.DB.db.prepare("INSERT INTO soru (id, s, t, d, json, durum, tarih, karar, kaynak, rk, h, govde, a, x, kopya_of) VALUES (?, 'mat', 'K', 1, NULL, 'banka', 0, 0, 'gomulu', 2, ?, ?, 0, 'x', NULL)")
+    .run("gn-2", "h-gn-2", JSON.stringify({ q: "isi kelimesi burada", o: ["a", "b", "c", "d", "e"] }));
+  const a = await T.api("ara-ozet", { cookie: k.cookie, govde: { ara: "ısı" } }), b = await T.api("ara-ozet", { cookie: k.cookie, govde: { ara: "isi" } });
+  assert.equal(a.s, 200); assert.ok(a.j.eslesen >= 1 && b.j.eslesen >= 1);
+  assert.ok(a.j.genisEslesen >= a.j.eslesen + 1, "geniş sayı ana sayıdan fazla (isi satırı da girer)"); assert.equal(a.j.genisEslesen, b.j.genisEslesen);
+  assert.deepEqual(Object.keys(a.j).sort(), ["dersler", "eslesen", "genisEslesen", "havuz"]);
 });

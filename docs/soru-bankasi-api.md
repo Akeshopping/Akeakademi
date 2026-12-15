@@ -77,5 +77,6 @@ Bilinen fark: SQLite `LOWER` yalnız ASCII; web `toLocaleLowerCase("tr")` kullan
 
 ## Ortak arama kuralı (web ve sunucu)
 
-`aramaKosulu` ve web `bankFiltered` aynı katlama tablosunu kullanır: büyük/küçük harf ve Türkçe harf farkı yok sayılır (İ/I/ı/i→i, Ç/ç→c, Ğ/ğ→g, Ö/ö→o, Ş/ş→s, Ü/ü→u). Böylece `ILK`, `İlk` ve `ılk` aynı sonucu verir. Bilinçli bir ödünleşimdir: `ısı` ile `isi` ayrı sözcük olsa da aynı sonucu bulur. Tablo `tests/ortak-arama-kurali.test.mjs` ile iki tarafta birebir denetlenir.
+ANA kural KATI TÜRKÇEDİR: yalnız büyük/küçük harf farkı yok sayılır, Türkçe harfler ayrı harftir (`ısı` ≠ `isi`, `şu` ≠ `su`, `çok` ≠ `cok`). Küçültme Türkçe kuralıyla yapılır (İ→i, I→ı). Web `bankFiltered` ve sunucu `aramaKosulu(ara)` aynı kuralı uygular; sunucuda SQL `REPLACE` zinciri + `LOWER` kullanılır, yeni sütun veya göç GEREKMEZ (Preview D1'de katı sorgu 11,8 ms, yalnız LOWER 5,6 ms; ikisi de 1334 satır okur).
+GENİŞ eşleşme (harf farkı yok sayılır: İ/I/ı→i, Ç→c, Ğ→g, Ö→o, Ş→s, Ü→u) ana sonuçtan AYRIDIR: `aramaKosulu(ara, true)`; `ara-ozet` yanıtında ayrı `genisEslesen` sayısı, webde ayrı "Geniş eşleşmeyi göster" düğmesi. Ana `eslesen` hiçbir zaman geniş kuralla sayılmaz. Tablolar `tests/ortak-arama-kurali.test.mjs` ile iki tarafta birebir denetlenir.
 Bu kural yalnız ARAMA KURALIDIR. Hangi soruların bulunduğunu belirleyen VERİ (web'de cihaz paketi, mobilde sunucu bankası) ayrıdır; ikisi aynı soru kümesi değildir.

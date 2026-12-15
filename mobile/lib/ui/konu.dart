@@ -133,7 +133,7 @@ class _KonuEkraniState extends State<KonuEkrani> {
             Text(d.ad, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
             if (d.konular.isEmpty) Text('${d.bos} (soru bankasında ${d.adayKonu} konu adı var)', style: TextStyle(color: t.murekkep2, fontSize: 13)),
             for (final o in d.konular)
-              ListTile(contentPadding: EdgeInsets.zero, title: Text(o.konu), subtitle: Text([if (o.etiket != null) o.etiket!, o.altKonu].where((x) => x.isNotEmpty).join(' · ')), trailing: const Icon(Icons.chevron_right_rounded), onTap: () => _ac(o)),
+              Material(type: MaterialType.transparency, child: ListTile(contentPadding: EdgeInsets.zero, title: Text(o.konu), subtitle: Text([if (o.etiket != null) o.etiket!, o.altKonu].where((x) => x.isNotEmpty).join(' · ')), trailing: const Icon(Icons.chevron_right_rounded), onTap: () => _ac(o))),
           ])),
       ],
     ]));
@@ -161,7 +161,7 @@ class _KonuEkraniState extends State<KonuEkrani> {
               Semantics(
                 inMutuallyExclusiveGroup: true,
                 checked: _sec[i] == j,
-                child: ListTile(
+                child: Material(type: MaterialType.transparency, child: ListTile(
                   key: ValueKey('konu-sec-$i-$j'),
                   dense: true,
                   contentPadding: EdgeInsets.zero,
@@ -169,7 +169,7 @@ class _KonuEkraniState extends State<KonuEkrani> {
                   leading: Icon(_sec[i] == j ? Icons.radio_button_checked_rounded : Icons.radio_button_unchecked_rounded, color: _sec[i] == j ? t.mercan : t.murekkep3),
                   title: Text(k.yoklama[i].secenekler[j]),
                   onTap: _sonuc != null ? null : () => setState(() => _sec[i] = j),
-                ),
+                )),
               ),
             if (_sonuc != null) Semantics(liveRegion: true, child: Text(_sonuc!.maddeler[i].dogru ? 'Doğru. ${_sonuc!.maddeler[i].aciklama}' : 'Yanlış. Doğru seçenek: ${k.yoklama[i].secenekler[_sonuc!.maddeler[i].dogruSecenek]}. ${_sonuc!.maddeler[i].aciklama}')),
           ])),

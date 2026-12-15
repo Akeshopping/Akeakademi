@@ -1,0 +1,93 @@
+/// Konu anlatımı modelleri (sunucu sözleşmesi: lib/konu-api.js). Ücretli tam metin yalnız erişimi olan hesapta gelir; cevap anahtarı yoklama gönderilince döner.
+Map<String, dynamic> _m(Object? v) => v is Map ? Map<String, dynamic>.from(v) : const {};
+List<T> _l<T>(Object? v, T Function(Map<String, dynamic>) f) => v is List ? [for (final e in v) if (e is Map) f(Map<String, dynamic>.from(e))] : <T>[];
+List<String> _s(Object? v) => v is List ? [for (final e in v) '$e'] : <String>[];
+
+class KonuOzeti {
+  final String id, sinav, ders, konu, altKonu, durum;
+  final String? etiket, kazanimNotu;
+  final int sira;
+  final bool tamErisim;
+  const KonuOzeti({required this.id, required this.sinav, required this.ders, required this.konu, required this.altKonu, required this.durum, required this.sira, this.etiket, this.kazanimNotu, this.tamErisim = false});
+  factory KonuOzeti.fromJson(Map<String, dynamic> j) => KonuOzeti(
+        id: '${j['id']}', sinav: '${j['sinav']}', ders: '${j['ders']}', konu: '${j['konu']}', altKonu: '${j['altKonu'] ?? ''}', durum: '${j['durum']}',
+        sira: (j['sira'] as num?)?.toInt() ?? 0, etiket: j['etiket'] as String?, kazanimNotu: j['kazanimNotu'] as String?, tamErisim: _m(j['erisim'])['tam'] == true);
+}
+
+class KonuDersi {
+  final String kod, ad, sinav, bos;
+  final int adayKonu, hazir;
+  final List<KonuOzeti> konular;
+  const KonuDersi({required this.kod, required this.ad, required this.sinav, required this.adayKonu, required this.hazir, required this.konular, required this.bos});
+}
+
+class KonuKatalogu {
+  final List<KonuDersi> dersler;
+  final int toplam, taslak, egitmenOnayli, yayinda;
+  final KonuKilidi? limit;
+  const KonuKatalogu({required this.dersler, required this.toplam, required this.taslak, required this.egitmenOnayli, required this.yayinda, this.limit});
+  factory KonuKatalogu.fromJson(Map<String, dynamic> j) {
+    final d = _m(j['dersler']), s = _m(j['sayac']);
+    int n(String k) => (s[k] as num?)?.toInt() ?? 0;
+    return KonuKatalogu(
+      dersler: [
+        for (final e in d.entries)
+          KonuDersi(kod: e.key, ad: '${_m(e.value)['ad']}', sinav: '${_m(e.value)['sinav']}', adayKonu: (_m(e.value)['adayKonu'] as num?)?.toInt() ?? 0, hazir: (_m(e.value)['hazir'] as num?)?.toInt() ?? 0, bos: '${_m(e.value)['bos'] ?? ''}', konular: _l(_m(e.value)['konular'], KonuOzeti.fromJson))
+      ],
+      toplam: n('toplam'), taslak: n('taslak'), egitmenOnayli: n('egitmenOnayli'), yayinda: n('yayinda'),
+      limit: j['limit'] is Map ? KonuKilidi.fromJson(_m(j['limit'])) : null);
+  }
+}
+
+/// Ücretsiz sınır bilgisi. satinAlmaAcik=false iken ekran "Satın al" düğmesi GÖSTERMEZ (yalnız kod girişi).
+class KonuKilidi {
+  final String mesaj, gerekli;
+  final bool satinAlmaAcik, kodVar;
+  const KonuKilidi({required this.mesaj, required this.gerekli, required this.satinAlmaAcik, required this.kodVar});
+  factory KonuKilidi.fromJson(Map<String, dynamic> j) => KonuKilidi(mesaj: '${j['mesaj'] ?? ''}', gerekli: '${j['gerekli'] ?? ''}', satinAlmaAcik: j['satinAlmaAcik'] == true, kodVar: j['kodVar'] == true);
+}
+
+class KonuBolum { final String baslik, govde; const KonuBolum(this.baslik, this.govde); }
+class KonuOrnek { final String soru, sonuc; final List<String> adimlar; const KonuOrnek(this.soru, this.adimlar, this.sonuc); }
+class KonuHata { final String hata, duzeltme; const KonuHata(this.hata, this.duzeltme); }
+class KonuYoklama { final String id, soru; final List<String> secenekler; const KonuYoklama(this.id, this.soru, this.secenekler); }
+
+class KonuTam {
+  final KonuOzeti ozet;
+  final String kisaMetin;
+  final List<String> kisaMaddeler;
+  final List<KonuBolum> bolumler;
+  final List<KonuOrnek> ornekler;
+  final List<KonuHata> hatalar;
+  final List<KonuYoklama> yoklama;
+  final String tekrarBaslik;
+  final int tekrarDakika;
+  final List<int> tekrarGunleri;
+  final String ilgiliDers;
+  const KonuTam({required this.ozet, required this.kisaMetin, required this.kisaMaddeler, this.bolumler = const [], this.ornekler = const [], this.hatalar = const [], this.yoklama = const [], this.tekrarBaslik = '', this.tekrarDakika = 0, this.tekrarGunleri = const [], this.ilgiliDers = ''});
+  bool get tamAcik => bolumler.isNotEmpty;
+  factory KonuTam.fromJson(Map<String, dynamic> j) {
+    final k = _m(j['kisa']), t = _m(j['tam']), tk = _m(j['tekrarAdimi']);
+    return KonuTam(
+      ozet: KonuOzeti.fromJson(j), kisaMetin: '${k['metin'] ?? ''}', kisaMaddeler: _s(k['maddeler']),
+      bolumler: _l(t['bolumler'], (e) => KonuBolum('${e['baslik']}', '${e['govde']}')),
+      ornekler: _l(t['ornekler'], (e) => KonuOrnek('${e['soru']}', _l(e['adimlar'], (a) => '${a['metin']}'), '${e['sonuc']}')),
+      hatalar: _l(t['yayginHatalar'], (e) => KonuHata('${e['hata']}', '${e['duzeltme']}')),
+      yoklama: _l(j['yoklama'], (e) => KonuYoklama('${e['id']}', '${e['soru']}', _s(e['secenekler']))),
+      tekrarBaslik: '${tk['baslik'] ?? ''}', tekrarDakika: (tk['sureDk'] as num?)?.toInt() ?? 0, tekrarGunleri: [for (final g in (tk['aralikGun'] as List? ?? const [])) (g as num).toInt()],
+      ilgiliDers: '${_m(j['ilgiliSoru'])['ders'] ?? ''}');
+  }
+}
+
+class YoklamaSonucu {
+  final int skor, toplam;
+  final List<({bool dogru, int dogruSecenek, String aciklama})> maddeler;
+  final String? kisiselMesaj;
+  const YoklamaSonucu(this.skor, this.toplam, this.maddeler, this.kisiselMesaj);
+  factory YoklamaSonucu.fromJson(Map<String, dynamic> j) {
+    final kt = _m(j['kisiselTekrar']);
+    return YoklamaSonucu((j['skor'] as num?)?.toInt() ?? 0, (j['toplam'] as num?)?.toInt() ?? 0,
+        [for (final e in (j['sonuclar'] as List? ?? const [])) (dogru: _m(e)['dogru'] == true, dogruSecenek: (_m(e)['dogruSecenek'] as num?)?.toInt() ?? 0, aciklama: '${_m(e)['aciklama'] ?? ''}')],
+        kt['kilitli'] == true ? '${kt['mesaj'] ?? ''}' : null);
+  }
+}

@@ -123,3 +123,13 @@ test("10) güvenlik: başka origin POST reddedilir; kısa özet önbelleğe alı
   for (const y of ["../lib/x/tam", "TYT-MAT/tam", "tyt-yok-konu/tam", "tyt-mat-uslu-sayilar/silme"]) assert.equal((await api(y, { cookie })).s, 404, y);
   assert.equal((await api(MAT.id + "/kisa", { m: "DELETE" })).s, 405);
 });
+
+test("11) mobil: Bearer ile gelen POST (Origin yok) kabul edilir; çerezle gelen Origin'siz POST reddedilir (CSRF)", async () => {
+  taslak(); const { kid } = await giris(eposta());
+  const { oturumAc } = await import("../lib/ortak.js");
+  const sc = await oturumAc(env, kid), belirtec = decodeURIComponent(sc.split(";")[0].split("=")[1]);
+  const r = await konuApi(new Request(KOK + "/api/konu/" + MAT.id + "/bitir", { method: "POST", headers: { authorization: "Bearer " + belirtec, "content-type": "application/json" }, body: "{}" }), env, { yol: [MAT.id, "bitir"] });
+  assert.equal(r.status, 200);
+  const r2 = await konuApi(new Request(KOK + "/api/konu/" + MAT.id + "/bitir", { method: "POST", headers: { cookie: "ake_s=" + belirtec, "content-type": "application/json" }, body: "{}" }), env, { yol: [MAT.id, "bitir"] });
+  assert.equal(r2.status, 403);
+});

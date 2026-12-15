@@ -1,0 +1,194 @@
+import 'package:flutter/material.dart';
+
+import '../durum/uygulama.dart';
+import '../veri/api.dart';
+import '../veri/konu.dart';
+import 'ortak.dart';
+import 'tema.dart';
+
+/// Konu anlatımı (TASLAK dalı). İçerik ve erişim kuralı SUNUCUDA (/api/konu); web ile aynı içerik, aynı kural.
+/// Ekran yalnız sunucunun verdiğini gösterir: ücretli metin uygulamada gömülü değildir, "Satın al" yalnız sunucu satinAlmaAcik derse görünür.
+/// Telefon (320–430), katlanabilir/tablet (600–1200) ve iPad aynı kodu kullanır: içerik OkumaSutunu ile okunaklı genişlikte tutulur.
+class KonuEkrani extends StatefulWidget {
+  final UygulamaModeli model;
+  const KonuEkrani({super.key, required this.model});
+  @override
+  State<KonuEkrani> createState() => _KonuEkraniState();
+}
+
+class _KonuEkraniState extends State<KonuEkrani> {
+  AkeApi get _api => widget.model.api;
+  KonuKatalogu? _kat;
+  String? _hata;
+  bool _kapali = false, _yukleniyor = true;
+  KonuTam? _konu;
+  KonuKilidi? _kilit;
+  bool _tamYukleniyor = false;
+  final Map<int, int> _sec = {};
+  YoklamaSonucu? _sonuc;
+  KonuKilidi? _sonrakiKilit;
+  bool _bitti = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _katalogYukle();
+  }
+
+  Future<void> _katalogYukle() async {
+    setState(() { _yukleniyor = true; _hata = null; _kapali = false; });
+    try {
+      final j = await _api.konuIstek('GET', 'katalog');
+      if (!mounted) return;
+      setState(() { _kat = KonuKatalogu.fromJson(j); _yukleniyor = false; });
+    } on ApiHata catch (e) {
+      if (!mounted) return;
+      setState(() { _yukleniyor = false; if (e.tur == HataTuru.kapali) { _kapali = true; } else { _hata = e.tur == HataTuru.ag ? 'Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.' : 'Konu listesi şu an alınamadı.'; } });
+    }
+  }
+
+  Future<void> _ac(KonuOzeti k) async {
+    setState(() { _konu = null; _kilit = null; _sec.clear(); _sonuc = null; _sonrakiKilit = null; _bitti = false; _tamYukleniyor = true; });
+    try {
+      final j = await _api.konuIstek('GET', '${k.id}/kisa');
+      if (!mounted) return;
+      setState(() { _konu = KonuTam.fromJson(_m(j['konu'])); _tamYukleniyor = false; });
+    } on ApiHata {
+      if (!mounted) return;
+      setState(() => _tamYukleniyor = false);
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Bu konu için anlatım henüz hazır değil.')));
+    }
+  }
+
+  Map<String, dynamic> _m(Object? v) => v is Map ? Map<String, dynamic>.from(v) : const {};
+
+  Future<void> _tamAc() async {
+    final k = _konu;
+    if (k == null) return;
+    if (!_api.girisli) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Tam anlatım için önce giriş yap.')));
+      return;
+    }
+    setState(() => _tamYukleniyor = true);
+    try {
+      final j = await _api.konuIstek('GET', '${k.ozet.id}/tam');
+      if (!mounted) return;
+      setState(() { _konu = KonuTam.fromJson(_m(j['konu'])); _tamYukleniyor = false; });
+    } on ApiHata catch (e) {
+      if (!mounted) return;
+      setState(() { _tamYukleniyor = false; if (e.tur == HataTuru.limit) { _kilit = KonuKilidi.fromJson(e.govde); } });
+      if (e.tur != HataTuru.limit) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Tam anlatım şu an açılamadı.')));
+    }
+  }
+
+  Future<void> _kontrol() async {
+    final k = _konu;
+    if (k == null || _sec.length != k.yoklama.length) return;
+    try {
+      final j = await _api.konuIstek('POST', '${k.ozet.id}/yoklama', govde: {'cevaplar': [for (var i = 0; i < k.yoklama.length; i++) _sec[i]]});
+      if (!mounted) return;
+      setState(() => _sonuc = YoklamaSonucu.fromJson(j));
+    } on ApiHata {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Kontrol gönderilemedi.')));
+    }
+  }
+
+  Future<void> _bitir() async {
+    final k = _konu;
+    if (k == null) return;
+    try {
+      final j = await _api.konuIstek('POST', '${k.ozet.id}/bitir', govde: const {});
+      if (!mounted) return;
+      final s = _m(j['sonraki']);
+      setState(() { _bitti = true; _sonrakiKilit = s['limit'] is Map ? KonuKilidi.fromJson(_m(s['limit'])) : null; });
+    } on ApiHata {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Konu işaretlenemedi.')));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.ake;
+    return Scaffold(
+      appBar: AppBar(title: Text(_konu == null ? 'Konu anlatımı' : _konu!.ozet.konu), leading: BackButton(onPressed: () { if (_konu != null) { setState(() => _konu = null); } else { Navigator.of(context).maybePop(); } })),
+      body: _govde(t),
+    );
+  }
+
+  Widget _govde(AkeTok t) {
+    if (_yukleniyor || (_tamYukleniyor && _konu == null)) return const Center(child: CircularProgressIndicator());
+    if (_kapali) return const DurumKutusu(simge: Icons.menu_book_rounded, baslik: 'Konu anlatımı henüz açık değil', aciklama: 'Hazırlanan konular eğitmen onayından geçmeden yayımlanmaz.');
+    if (_hata != null) return DurumKutusu(simge: Icons.wifi_off_rounded, baslik: 'Konular alınamadı', aciklama: _hata!, dugme: 'Tekrar dene', basinca: _katalogYukle);
+    final k = _konu;
+    if (k != null) return _konuSayfasi(t, k);
+    final c = _kat!;
+    return OkumaSutunu(child: ListView(padding: const EdgeInsets.fromLTRB(16, 12, 16, 24), children: [
+      Semantics(container: true, child: Text('Konu durumu: toplam ${c.toplam} aday konu adı · taslak ${c.taslak} · eğitmen onaylı ${c.egitmenOnayli} · yayında ${c.yayinda}. Resmî kazanım listesi henüz aktarılmadı.', style: TextStyle(color: t.murekkep2, fontSize: 13))),
+      for (final sn in const ['TYT', 'AYT', 'YDT']) ...[
+        Padding(padding: const EdgeInsets.only(top: 16, bottom: 6), child: Text(sn, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700))),
+        for (final d in c.dersler.where((d) => d.sinav == sn))
+          KartKutu(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(d.ad, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+            if (d.konular.isEmpty) Text('${d.bos} (soru bankasında ${d.adayKonu} konu adı var)', style: TextStyle(color: t.murekkep2, fontSize: 13)),
+            for (final o in d.konular)
+              ListTile(contentPadding: EdgeInsets.zero, title: Text(o.konu), subtitle: Text([if (o.etiket != null) o.etiket!, o.altKonu].where((x) => x.isNotEmpty).join(' · ')), trailing: const Icon(Icons.chevron_right_rounded), onTap: () => _ac(o)),
+          ])),
+      ],
+    ]));
+  }
+
+  Widget _konuSayfasi(AkeTok t, KonuTam k) {
+    return OkumaSutunu(child: ListView(padding: const EdgeInsets.fromLTRB(16, 12, 16, 32), children: [
+      if (k.ozet.etiket != null) KartKutu(child: Semantics(liveRegion: true, child: Text('${k.ozet.etiket}${k.ozet.kazanimNotu != null ? '\n${k.ozet.kazanimNotu}' : ''}', style: const TextStyle(fontWeight: FontWeight.w700)))),
+      KartKutu(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Text('1 dakikalık özet', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+        const SizedBox(height: 6), Text(k.kisaMetin, style: const TextStyle(height: 1.5)),
+        for (final m in k.kisaMaddeler) Text('• $m'),
+      ])),
+      if (!k.tamAcik && _kilit == null) Padding(padding: const EdgeInsets.only(top: 12), child: AkeDugme(_tamYukleniyor ? 'Açılıyor…' : 'Tam anlatımı aç', basinca: _tamYukleniyor ? null : _tamAc)),
+      if (_kilit != null) _kilitKutusu(t, _kilit!),
+      if (k.tamAcik) ...[
+        for (var i = 0; i < k.bolumler.length; i++) KartKutu(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('${i + 1}. ${k.bolumler[i].baslik}', style: const TextStyle(fontWeight: FontWeight.w700)), const SizedBox(height: 4), Text(k.bolumler[i].govde, style: const TextStyle(height: 1.5))])),
+        for (final o in k.ornekler) KartKutu(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text('Çözümlü örnek', style: TextStyle(fontWeight: FontWeight.w700)), Text(o.soru, style: const TextStyle(fontWeight: FontWeight.w600)), for (var i = 0; i < o.adimlar.length; i++) Text('${i + 1}. ${o.adimlar[i]}'), Text('Sonuç: ${o.sonuc}')])),
+        KartKutu(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text('Sık yapılan hatalar', style: TextStyle(fontWeight: FontWeight.w700)), for (final h in k.hatalar) Padding(padding: const EdgeInsets.only(top: 6), child: Text('Hata: ${h.hata}\nDoğrusu: ${h.duzeltme}'))])),
+        KartKutu(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Text('3 soruluk kontrol', style: TextStyle(fontWeight: FontWeight.w700)),
+          for (var i = 0; i < k.yoklama.length; i++) Semantics(container: true, label: '${i + 1}. soru', child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Padding(padding: const EdgeInsets.only(top: 10), child: Text('${i + 1}. ${k.yoklama[i].soru}', style: const TextStyle(fontWeight: FontWeight.w600))),
+            for (var j = 0; j < k.yoklama[i].secenekler.length; j++)
+              Semantics(
+                inMutuallyExclusiveGroup: true,
+                checked: _sec[i] == j,
+                child: ListTile(
+                  key: ValueKey('konu-sec-$i-$j'),
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  minVerticalPadding: 12,
+                  leading: Icon(_sec[i] == j ? Icons.radio_button_checked_rounded : Icons.radio_button_unchecked_rounded, color: _sec[i] == j ? t.mercan : t.murekkep3),
+                  title: Text(k.yoklama[i].secenekler[j]),
+                  onTap: _sonuc != null ? null : () => setState(() => _sec[i] = j),
+                ),
+              ),
+            if (_sonuc != null) Semantics(liveRegion: true, child: Text(_sonuc!.maddeler[i].dogru ? 'Doğru. ${_sonuc!.maddeler[i].aciklama}' : 'Yanlış. Doğru seçenek: ${k.yoklama[i].secenekler[_sonuc!.maddeler[i].dogruSecenek]}. ${_sonuc!.maddeler[i].aciklama}')),
+          ])),
+          const SizedBox(height: 10),
+          if (_sonuc == null) AkeDugme('Kontrol et', basinca: _sec.length == k.yoklama.length ? _kontrol : null) else Semantics(liveRegion: true, child: Text('${_sonuc!.skor}/${_sonuc!.toplam} doğru. ${_sonuc!.kisiselMesaj ?? ''}', style: const TextStyle(fontWeight: FontWeight.w700))),
+        ])),
+        KartKutu(child: Text('Tekrar adımı: ${k.tekrarBaslik} (${k.tekrarDakika} dk). Plana ekleme şimdilik web sürümünde; mobil plan yazımı sonraki adımda eklenecek.', style: TextStyle(color: t.murekkep2, fontSize: 13))),
+        AkeDugme('Konuyu bitir', basinca: _bitir),
+        if (_bitti) Padding(padding: const EdgeInsets.only(top: 12), child: Semantics(liveRegion: true, child: const Text('Konu tamamlandı.', style: TextStyle(fontWeight: FontWeight.w700)))),
+        if (_bitti && _sonrakiKilit != null) _kilitKutusu(t, _sonrakiKilit!),
+      ],
+    ]));
+  }
+
+  Widget _kilitKutusu(AkeTok t, KonuKilidi l) => KartKutu(child: Semantics(container: true, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Text('Sonraki konular kilitli', style: TextStyle(fontWeight: FontWeight.w700)),
+        const SizedBox(height: 4), Text(l.mesaj),
+        const SizedBox(height: 8),
+        // "Satın al" yalnız sunucu satın almanın çalıştığını bildirirse; aksi hâlde işlevsiz düğme gösterilmez. Mobilde satın alma yalnız mağaza (Paketler) üzerinden.
+        if (l.satinAlmaAcik) AkeDugme('Paketleri gör', basinca: () { Navigator.of(context).maybePop(); widget.model.menuyeGit(MenuSayfasi.paket); }) else Text('Satın alma henüz açılmadı.', style: TextStyle(color: t.murekkep2, fontSize: 13)),
+      ])));
+}

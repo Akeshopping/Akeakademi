@@ -130,8 +130,10 @@ void main() {
     for (final koyu in const [false, true]) {
       testWidgets('düzen ${b.width.toInt()}x${b.height.toInt()} ${koyu ? "koyu" : "açık"} 2x yazı: taşma/istisna yok', (t) async {
         await _ekran(t, await _model(_Sunucu()), boyut: b, yazi: 2.0, koyu: koyu);
+        await _goster(t, find.text('Deneme konusu'));
         await t.tap(find.text('Deneme konusu'));
         await t.pumpAndSettle();
+        expect(find.text('Kısa özet metni'), findsOneWidget);
         await _goster(t, find.text('Tam anlatımı aç'));
         await t.tap(find.text('Tam anlatımı aç'));
         await t.pumpAndSettle();

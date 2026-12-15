@@ -52,3 +52,37 @@ Yerel soruların SORU BAZINDA cevap kaydı hesaba yazılmaz (Premium analiz ve m
 ## Testler
 `tests/web-calisma-yerel.test.mjs` (Y0–Y17, gerçek sunucu kodu + node:sqlite) · `tests/web-yerel-hak-tarayici.mjs` (gerçek Chromium + gerçek `index.html` + gerçek sunucu işleyicilerine köprü) ·
 `tests/web-calisma-hak.test.mjs` (#80, korunur) · `tests/web-cevap-kuyruk.mjs` (#80, korunur).
+
+## Çalışma kimliğinin anlamı sabit (Tur G)
+
+**Sözleşme:** aynı hesap + aynı çalışma kimliği = TEK, değişmez istek. İlk isteğin özeti (`mod` + SIRALI `sorular` + `basla`) kayıtta saklanır.
+
+| İkinci istek | Sonuç |
+|---|---|
+| ilkiyle birebir aynı | `200`, `tekrar:true`, kayıttaki sunucu ve yerel kimlikler AYNEN (aynı sıra) |
+| farklı sıra / eksik / fazla / farklı kimlik / farklı mod / farklı `basla` | `409 calisma_degisti`; hak, çalışma kaydı, sunucu satırları, açılan soru kümesi DEĞİŞMEZ |
+| eşzamanlı, aynı gövde | tek ücret, hepsi aynı küme |
+| eşzamanlı, farklı gövdeler | tek kazanan; kazananla aynı olanlar `200`, diğerleri `409` |
+| başka hesap, aynı kimlik | ayrı kayıt (karışmaz) |
+| Premium, yalnız-yerel | kayıt/hak yok, kimlik anlamı taşımaz (belgelenmiş istisna) |
+
+**Şema (TASLAK, uygulanmadı):** `migrations/0005_web_calisma_imza.sql` → `soru_oturum.govde_imza` (SHA-256 özeti) ve `soru_oturum.yerel_idler` (onaylanan yerel kimlikler, JSON). Mevcut tabloda ilk isteği güvenle karşılaştıracak bilgi yoktu (yerel kimlikler için satır yazılmıyor; `adet` yalnız sayı). Gövde değişimi sessizce kabul edilmez.
+
+**Sütunlar yokken güvenli kapalı:** yerel kimlikler onaylanmaz (#80 davranışı; hak ayrılmaz, yerel soru açılmaz); sunucu soruları çalışır. Sütun varlığı her istekte denetlenir (önbellek yok), yani migration geri alınırsa bir sonraki istek hemen güvenli kapalıya döner. Migration öncesi oluşmuş kayıtlar (imza `NULL`) tekrarda yalnız kayıttaki sunucu satırlarını döndürür; yerel genişlemez.
+
+**Preview planı (onay bekliyor, UYGULANMADI):**
+1. Önce yedek: `wrangler d1 export akeakademi-preview-test --remote --output yedek-preview.sql`.
+2. Taban sayımlar (`soru_oturum`, `soru_oturum_soru`, `ucretsiz_kimlik`, `kullanici`, `oturum`) kaydedilir.
+3. `wrangler d1 execute akeakademi-preview-test --remote --file migrations/0005_web_calisma_imza.sql`.
+4. Yalnız sentetik hesapla doğrulama: 20 yerel; 10+10; aynı gövde tekrarı; değişmiş gövde → 409; eşzamanlı; yanıt kaybı. Hedefli temizlik, son sayımlar tabanla karşılaştırılır.
+5. Geri dönüş: dosyadaki `DROP COLUMN` satırları (kod sütunsuz da güvenli çalışır).
+**Production D1'e uygulanmaz.** Production'da `AKE_SORU_V2` kapalı olduğundan web, eski `/api/hesap/kota` yoluna düşer; bu migration V2 açılışıyla birlikte ayrı onaya bağlıdır.
+
+## Cihazlar arası gerçek akış (ölçüldü)
+`tests/web-yerel-cihazlar-arasi.mjs`: iki ayrı Chromium bağlamı = iki cihaz, aynı hesap, `/api/hesap/veri` DAHİL gerçek sunucu koduna köprülü. A'da 20 yalnız-web soru çözüldü (6 yanlış). Sonuç:
+- **Eşitlenir (hesap verisi yolu):** bugünkü toplam sayaç (20 çözülen / 14 doğru) ve yanlış defteri (6 kimlik) B cihazında da görünür.
+- **Eşitlenmez (soru bazında kayıt):** `soru_oturum_soru` satırı yok, `web-cevap` isteği yok; Premium analiz/mobil soru bazında göremez. Sonuç notu ikisini de söyler.
+- Bu bir iki-Chromium kanıtıdır; gerçek telefon/tablet ya da mobil uygulamanın bu veriyi nasıl okuduğu bu testle KANITLANMADI.
+
+## CI süre nedeni (Tur G)
+Koşu 49630538195 (iptal): `playwright install --with-deps` **11 dk 23 sn** + testler ~14 dk → 25 dk sınırı aşıldı. Diğer koşularda kurulum 20–235 sn, testler 774–863 sn. Kök neden: kurulumun yüksek değişkenliği + tek işte seri ~14 dk test. Çözüm: 3 parça (matris), tarayıcı önbelleği, kurulum adımına 15 dk sınır, iş sınırı 25 dk; `tests/tarayici-parca.test.mjs` parçaların tüm dosyaları tam bir kez kapsadığını kanıtlar. (40 dk sınırı tek başına çözüm sayılmadı.)

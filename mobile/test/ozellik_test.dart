@@ -130,6 +130,8 @@ void main() {
       expect(t.widget<AkeDugme>(find.byKey(const ValueKey('ara-baslat'))).basinca, isNull, reason: 'kelime yokken pasif');
       await t.enterText(find.byKey(const ValueKey('ara-girdi')), '  asal   sayı ');
       await t.pumpAndSettle();
+      await t.ensureVisible(find.byKey(const ValueKey('ara-baslat')));   // örnek çipleri düğmeyi aşağı itti
+      await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('ara-baslat')));
       await t.pumpAndSettle();
       expect(s.sonModu, 'practice');

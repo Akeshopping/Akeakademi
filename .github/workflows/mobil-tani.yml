@@ -3,11 +3,15 @@ name: Mobil TANI (elle tetiklenen deneysel işler; zorunlu kapıların parçası
 # Bu akış yalnız elle başlatılır. Zorunlu Android tablet yürüyüşü (mobil.yml · emulator-tablet) ve iPad işi
 # (mobil.yml · ios-ipad) burada DEĞİL; kırmızı sonuçları orada görünür kalır. Buradaki sonuçlar o kanıtların yerine geçmez.
 on:
+  # Yeni akış dosyası main'de kayıtlı olmadığından API ile elle tetiklenemez (main'e birleştirme yasak). Elle tetik = 'tani/<iş>-…' adlı dal itmek
+  # (tani/vulkan-*, tani/ipad-*, tani/tablet-tani-*, tani/tablet-aksiyon-*, tani/gpu-dokuz-*). PR/normal itmelerde BU AKIŞ KOŞMAZ.
+  push:
+    branches: ['tani/**']
   workflow_dispatch:
     inputs:
       is:
         description: 'Koşturulacak tek deneysel iş'
-        required: true
+        required: false
         type: choice
         options: [vulkan, ipad-baslangic, tablet-tani, tablet-aksiyon, gpu-dokuz-kosu]
         default: vulkan
@@ -22,7 +26,7 @@ concurrency:
 jobs:
   emulator-vulkan-karsilastirma:
     name: "Android emülatör: mevcut kip vs -feature -Vulkan (820×1.0; TEK kontrollü koşu)"
-    if: ${{ inputs.is == 'vulkan' }}
+    if: ${{ inputs.is == 'vulkan' || startsWith(github.ref_name, 'tani/vulkan') }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     defaults:
@@ -76,7 +80,7 @@ jobs:
 
   ipad-baslangic-tani:
     name: "iPad: surucu-ais-soru başlangıcı TEK seferlik (zaman çizelgesi + simülatör/süreç durumu; kör yeniden koşu yok)"
-    if: ${{ inputs.is == 'ipad-baslangic' }}
+    if: ${{ inputs.is == 'ipad-baslangic' || startsWith(github.ref_name, 'tani/ipad') }}
     runs-on: macos-latest
     timeout-minutes: 50
     defaults:
@@ -108,7 +112,7 @@ jobs:
 
   emulator-tablet-tani:
     name: "Tablet emülatör TANI (820×1.0; elle başlatılan emülatör — çıkış kodu ve çıktı yakalanır)"
-    if: ${{ inputs.is == 'tablet-tani' }}
+    if: ${{ inputs.is == 'tablet-tani' || startsWith(github.ref_name, 'tani/tablet-tani') }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -169,7 +173,7 @@ jobs:
 
   emulator-tablet-aksiyon:
     name: "Tablet emülatör KARŞILAŞTIRMA (reactivecircus action ile başlatılan; yalnız 820×1.0)"
-    if: ${{ inputs.is == 'tablet-aksiyon' }}
+    if: ${{ inputs.is == 'tablet-aksiyon' || startsWith(github.ref_name, 'tani/tablet-aksiyon') }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -243,7 +247,7 @@ jobs:
 
   emulator-gpu-dokuz-kosu:
     name: "Emülatör GPU kipi KONTROLLÜ karşılaştırma ESKİ 3-kip, bir daha koşulmaz (820×1.0 yürüyüşü; tek runner, ardışık, kipler iç içe)"
-    if: ${{ inputs.is == 'gpu-dokuz-kosu' }}
+    if: ${{ inputs.is == 'gpu-dokuz-kosu' || startsWith(github.ref_name, 'tani/gpu-dokuz') }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     defaults:

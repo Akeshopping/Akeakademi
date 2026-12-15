@@ -130,8 +130,6 @@ void main() {
       expect(t.widget<AkeDugme>(find.byKey(const ValueKey('ara-baslat'))).basinca, isNull, reason: 'kelime yokken pasif');
       await t.enterText(find.byKey(const ValueKey('ara-girdi')), '  asal   sayı ');
       await t.pumpAndSettle();
-      await t.ensureVisible(find.byKey(const ValueKey('ara-baslat')));   // örnek çipleri düğmeyi aşağı itti
-      await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('ara-baslat')));
       await t.pumpAndSettle();
       expect(s.sonModu, 'practice');
@@ -154,6 +152,64 @@ void main() {
       await t.pumpAndSettle();
       expect(t.widget<TextField>(find.byKey(const ValueKey('ara-girdi'))).controller!.text, '');
       expect(t.widget<AkeDugme>(find.byKey(const ValueKey('ara-baslat'))).basinca, isNull);
+    });
+
+    testWidgets('Soru ara: kapsam satırı sunucu özetindeki toplamı yazar; sonuç yoksa "Soru bulunamadı" ve geri dön', (t) async {
+      final s = SahteSunucu()..aramaBos = true;
+      await ac(t, s);
+      await sekme(t, 1);
+      await t.tap(find.byKey(const ValueKey('soru-sekme-1')));
+      await t.pumpAndSettle();
+      expect(t.widget<Text>(find.byKey(const ValueKey('ara-kapsam'))).data, startsWith('Tüm derslerde aranır · bankada '));
+      await t.enterText(find.byKey(const ValueKey('ara-girdi')), 'zzzxq');
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('ara-baslat')));
+      await t.pumpAndSettle();
+      expect(find.text('Soru bulunamadı'), findsOneWidget);
+      await t.tap(find.text('Geri dön'));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('ara-girdi')), findsOneWidget, reason: 'geri dönünce arama alanı yerinde');
+    });
+
+    for (final genislik in [320.0, 390.0]) {
+      testWidgets('Soru ara: ${genislik.round()} dp ve 2× yazıda birincil eylem öneri çiplerinin ÜSTÜNDE; çipler eylemi aşağı itmez', (t) async {
+        final s = SahteSunucu();
+        ekran(t, genislik, yukseklik: 800);
+        t.platformDispatcher.textScaleFactorTestValue = 2.0;
+        addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+        final m = model(s);
+        await m.baslat();
+        await t.pumpWidget(AkeUygulamasi(model: m));
+        await t.pumpAndSettle();
+        await sekme(t, 1);
+        await t.tap(find.byKey(const ValueKey('soru-sekme-1')));
+        await t.pumpAndSettle();
+        await t.enterText(find.byKey(const ValueKey('ara-girdi')), 'asal');
+        await t.pumpAndSettle();
+        final dugme = find.byKey(const ValueKey('ara-baslat'));
+        final cip = find.byKey(const ValueKey('ara-oner-asal'));
+        await t.ensureVisible(dugme);
+        await t.pumpAndSettle();
+        final d = t.getRect(dugme), c = t.getRect(cip);
+        expect(d.bottom, lessThanOrEqualTo(c.top), reason: 'çipler birincil eylemin altında olmalı (eylem ${d.bottom}, çip ${c.top})');
+        expect(d.bottom, lessThanOrEqualTo(800.0), reason: 'eylem ekranda');
+        expect(d.left, greaterThanOrEqualTo(0));
+        expect(d.right, lessThanOrEqualTo(genislik));
+        expect(t.takeException(), isNull);
+      });
+    }
+
+    testWidgets('Soru ara: günlük hak 0 → eylem pasif, sebep satırı görünür, hiçbir oturum isteği gitmez', (t) async {
+      final s = SahteSunucu()..kalanSoruHak = 0;
+      await ac(t, s);
+      await sekme(t, 1);
+      await t.tap(find.byKey(const ValueKey('soru-sekme-1')));
+      await t.pumpAndSettle();
+      await t.enterText(find.byKey(const ValueKey('ara-girdi')), 'asal');
+      await t.pumpAndSettle();
+      expect(t.widget<AkeDugme>(find.byKey(const ValueKey('ara-baslat'))).basinca, isNull);
+      expect(find.byKey(const ValueKey('ara-hak-bitti')), findsOneWidget);
+      expect(s.sonModu, isNull, reason: 'hak 0: sunucuya oturum isteği gitmez');
     });
 
     testWidgets('Paragraf sekmesi: Türkçe/Paragraf konusuyla oturum açar', (t) async {

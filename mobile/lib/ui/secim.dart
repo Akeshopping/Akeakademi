@@ -87,7 +87,7 @@ class _SoruCozSekmesiState extends State<SoruCozSekmesi> {
               degisti: (a) => setState(() => m.testAdedi = a),
             ),
             const SizedBox(height: 16),
-            if (_sekme == 1) ..._araGovdesi(context, m)
+            if (_sekme == 1) ..._araGovdesi(context, m, ozet)
             else if (_sekme == 2) ..._paragrafGovdesi(context, m, ozet)
             else ...[
             const _AdimBasligi(1, 'Hangi sınava çalışıyorsun?'),
@@ -127,11 +127,15 @@ class _SoruCozSekmesiState extends State<SoruCozSekmesi> {
     );
   }
 
-  List<Widget> _araGovdesi(BuildContext context, UygulamaModeli m) {
+  List<Widget> _araGovdesi(BuildContext context, UygulamaModeli m, Ozet ozet) {
     final t = context.ake;
     final gecerli = _ara.text.trim().length >= 2;
+    final hakBitti = testHakBitti(_hak);
     return [
       Text('Soru metninde geçen bir kelimeyi yaz; eşleşen sorulardan, yukarıda seçtiğin uzunlukta oturum açılır.', style: TextStyle(color: t.murekkep2, height: 1.4)),
+      const SizedBox(height: 6),
+      // Kapsam bilgisi: arama bütün derslerde yapılır; sayı sunucunun soru özetindeki toplamdır (eşleşen sayısı oturum açılınca belli olur).
+      Text('Tüm derslerde aranır · bankada ${ozet.toplam} soru', key: const ValueKey('ara-kapsam'), style: TextStyle(color: t.murekkep3, fontSize: 12.5)),
       const SizedBox(height: 12),
       TextField(
         key: const ValueKey('ara-girdi'),
@@ -154,9 +158,18 @@ class _SoruCozSekmesiState extends State<SoruCozSekmesi> {
                 ),
         ),
         onChanged: (_) => setState(() {}),
-        onSubmitted: (_) => gecerli ? _araBaslat(m) : null,
+        onSubmitted: (_) => gecerli && !hakBitti ? _araBaslat(m) : null,
       ),
-      const SizedBox(height: 10),
+      const SizedBox(height: 12),
+      _ZorlukSecici(secili: _zorluk, degisti: (z) => setState(() => _zorluk = z)),
+      const SizedBox(height: 14),
+      // Birincil eylem alanın hemen altında: öneri çipleri ondan SONRA gelir, eylemi aşağı itemez (320 dp, 2× yazıda da).
+      AkeDugme('Ara ve çöz', key: const ValueKey('ara-baslat'), simge: Icons.search_rounded, basinca: gecerli && !hakBitti ? () => _araBaslat(m) : null),
+      if (hakBitti)
+        Padding(padding: const EdgeInsets.only(top: 8), child: Text('Bugünkü ücretsiz soru hakkın bitti; arama testi başlatılamaz.', key: const ValueKey('ara-hak-bitti'), style: TextStyle(color: t.uyari, fontSize: 12.5, height: 1.35)))
+      else if (!gecerli)
+        Padding(padding: const EdgeInsets.only(top: 8), child: Text('En az 2 karakter yaz.', style: TextStyle(color: t.murekkep3, fontSize: 12.5))),
+      const SizedBox(height: 12),
       Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
         Text('Örnek:', style: TextStyle(color: t.murekkep3, fontSize: 12.5)),
         for (final k in const ['asal', 'paragraf', 'mol', 'türev', 'fiil'])
@@ -169,11 +182,6 @@ class _SoruCozSekmesiState extends State<SoruCozSekmesi> {
             }),
           ),
       ]),
-      const SizedBox(height: 12),
-      _ZorlukSecici(secili: _zorluk, degisti: (z) => setState(() => _zorluk = z)),
-      const SizedBox(height: 14),
-      AkeDugme('Ara ve çöz', key: const ValueKey('ara-baslat'), simge: Icons.search_rounded, basinca: gecerli && !testHakBitti(_hak) ? () => _araBaslat(m) : null),
-      if (!gecerli) Padding(padding: const EdgeInsets.only(top: 8), child: Text('En az 2 karakter yaz.', style: TextStyle(color: t.murekkep3, fontSize: 12.5))),
     ];
   }
 

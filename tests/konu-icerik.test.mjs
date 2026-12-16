@@ -79,13 +79,6 @@ test("12) HERKESE AÇIK DEPO KURALI: izlenen konu JSON'ları yalnız taslak/ince
     assert.ok(["taslak", "incelemede"].includes(k.durum), `${f}: durum '${k.durum}' — onaylı/yayında içerik herkese açık depoya girmez (docs/konu-ozel-depo.md)`);
   }
 });
-test("13) depo SQL üretici: sha256 içerikle eşleşir, SQL ÜRETİR ama çalıştırmaz", () => {
-  const f = path.join(KOK, "fabrika/konu/taslak/tyt-mat-uslu-sayilar.json");
-  const cikti = execFileSync("node", [path.join(KOK, "fabrika/konu/depo-sql-uret.mjs"), f, "--kim", "test"], { encoding: "utf8" });
-  const k = JSON.parse(fs.readFileSync(f, "utf8")), h = createHash("sha256").update(JSON.stringify(k)).digest("hex");
-  assert.ok(cikti.includes(h)); assert.match(cikti, /ÜRETİLDİ, UYGULANMADI/); assert.match(cikti, /INSERT INTO konu_icerik /);
-});
-
 test("14) MEB eşleme şablonu: belge okunmadıkça HİÇBİR kazanım kodu/sayfa dolu olamaz; taslaklar kaynak_bekliyor kalır", () => {
   const m = JSON.parse(fs.readFileSync(path.join(KOK, "fabrika/konu/kaynak/meb-eslesme.json"), "utf8"));
   if (!m.belge.sha256) for (const e of m.esleme) { assert.equal(e.doldu, false); assert.equal(e.kazanimKimligi, null); assert.equal(e.belgeSayfasi, null); }

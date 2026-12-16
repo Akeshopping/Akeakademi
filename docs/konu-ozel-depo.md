@@ -16,18 +16,36 @@
 
 ## 2) Seçilen yol: D1 özel depo (A)
 - Depoda **yalnız**: şema (`migrations/taslak/0006_konu.sql`), doğrulayıcı, SQL üretici, `lib/konu-depo.js`, sentetik testler. Tam metin, cevap anahtarı, `kontrol` blokları **yok**.
-- İçerik, ortama özel D1'de. Sunucu yetki denetimini (bayrak → oturum → paket) yaptıktan sonra `depoKonulari` ile okur; istemciye giden DTO'lar (`kisaDto`/`tamDto`) cevap anahtarını zaten ayıklar.
-- Yükleme: `node fabrika/konu/depo-sql-uret.mjs <konu.json> --kim <ad>` SQL **üretir** (çalıştırmaz; çıktı `fabrika/konu/depo-cikti/` altında, `.gitignore`'da). Çalıştırma sahibin onayıyla, önce Preview.
-- Bütünlük: her kayıtta `sha256`; okumada yeniden hesaplanır, uyuşmazsa içerik **sunulmaz**.
-- Bayrak: `AKE_KONU_DEPO=1`. Kapalıyken depo tablosuna **hiç dokunulmaz**.
-- Kural (otomatik test): izlenen `fabrika/konu/taslak/*.json` dosyaları yalnız `taslak`/`incelemede` olabilir; `egitmen_onayli`/`yayinda` içerik depoya girerse test kırılır.
+- **Okuma iki aşamalı** (`lib/konu-api.js` + `lib/konu-depo.js`): (1) yalnız ÜST VERİ (`id, ders, sinav, konu, sıra, durum…`; `icerik` sütunu yok): katalog tek sorgu, tek konu isteği `WHERE id = ?`. (2) Bayrak → oturum → paket kararı verildikten SONRA yalnız o konunun etkin sürümü. Anonim `tam` 401, ücretsiz `tam` 402, Atılım'a `kisisel` 402 iken **içerik sorgusu hiç çalışmaz**.
+- Bütünlük: içerik okunurken `sha256` yeniden hesaplanır ve üst veriyle karşılaştırılır; ders/durum/sıra içerikle uyuşmazsa sunulmaz.
 
-## 3) Sentetik test kanıtı (`tests/konu-depo.test.mjs`, 7 test)
-Bayrak kapalıyken DB dokunulmaz · v1→v2→geri alma→v1, satırlar silinmez · oturumsuz özet, ücretsiz kullanıcı 402 (metin yok), Atılım tam metin, cevap anahtarı hiçbirinde yok · çerezli (web) ve Bearer'lı (mobil) istek **aynı** `konu` nesnesini alır · taslak yalnız önizleyene · elle değiştirilen kayıt sunulmaz · tablo yokken çökmez · sentetik gizli metin `git grep` ile **hiçbir izlenen dosyada yok**.
+### Kapalı başarısızlık (`AKE_KONU_DEPO=1`)
+| Durum | Yanıt | Günlük satırı (başka bir şey yazılmaz) |
+|---|---|---|
+| Depo tabloları yok | 503 `depo_hazir_degil` | `[konu-depo] konu=<id|-> kod=tablo_yok` |
+| Sorgu hatası | 503 `icerik_dogrulanamadi` | `kod=okunamadi` |
+| Etkin gösterge var, sürüm satırı yok | 503 (tek konu); katalogda görünmez | `kod=surum_yok` |
+| sha256 uyuşmuyor | 503 | `kod=ozet_uyusmuyor` |
+| JSON bozuk | 503 | `kod=icerik_bozuk` |
+| Üst veri içerikle uyuşmuyor | 503 | `kod=ust_veri_uyusmuyor` |
+| Konu depoda yok, gömülü kopya **taslak/incelemede** | gömülü taslak sunulur (zaten public) | — |
+| Konu depoda yok, gömülü kopya **onaylı/yayında** | 404 (gömülü kopyaya **dönülmez**) | — |
+Hata iletileri JSON ayrıştırıcısının iletisini kullanmaz (içerikten parça taşıyabilir); yalnız sabit kod. Testlerde yanıt ve `console.error` çıktısında sentetik gizli metin/cevap aranır, bulunmaz.
+
+### Yükleme talimatı (ücretli konu, gelecek)
+1. İçerik JSON'u **depo dışında** ya da `fabrika/konu/depo-girdi/` (git'in yok saydığı) altında tutulur; asla `fabrika/konu/taslak/`'a konmaz.
+2. `node fabrika/konu/depo-sql-uret.mjs --girdi <json> --cikti fabrika/konu/depo-cikti/<id>.sql --kim "<ad>"` — ekrana metin basmaz; depo içinde izlenen/ignore edilmeyen yola yazmayı ve izlenen ücretli girdiyi reddeder; dosya 0600.
+3. SQL **önce Preview**'a, sahip onayıyla uygulanır (`wrangler d1 execute … --file`). Komutu CI'da ya da günlüğü kayda geçen bir ortamda çalıştırma; dosyayı PR'a, artefakta, sohbete yükleme.
+4. Commit'te `git add` **yalnız adı belirtilen yollarla**; `git add -A`/`.` kullanma. `.gitignore` ikinci savunmadır, tek savunma değildir.
+**Sınır:** `git grep`/`git ls-files` denetimleri yalnız **izlenen** dosyaları kapsar; izlenmeyen ya da yok sayılan dosyada, CI artefaktında, sohbet/panoda, D1 dışa aktarımlarında içerik olup olmadığını **görmez**.
+
+## 3) Sentetik test kanıtı
+`tests/konu-depo.test.mjs` (9): bayrak kapalıyken depo tablolarına dokunulmaz · sürüm/geri alma · **sorgu tablosu** (anonim/ücretsiz/Atılım/Premium) · 300 konulu ölçüm · taslak önizleme · tablo yok ve bozuk içerik senaryoları (yanıt+günlük taraması) · `git grep` ile izlenen dosyada sızıntı yok. `tests/konu-depo-sql.test.mjs` (7): üretici ekrana metin basmaz, yol kuralları, üretilen SQL yerel D1'e yüklenir ve doğrulamalı okunur. `tests/konu-0006-prova.test.mjs`: önce/uygula/geri al.
+Ölçüm (SENTETİK, yerel SQLite — D1 ağ gecikmesi yok, bu yüzden süreler yalnız **oransal** okunmalı): 301 etkin konu, 7,3 MB içerik. Katalog 1 sorgu, içerik okunmaz; tek konu 2 sorgu (~20 KB); eski yol (tüm içeriği oku) 7,3 MB.
 
 ## 4) Bilinen sınırlar (dürüst)
-1. **Verimlilik:** `depoKonulari` her istekte etkin sürümlerin **tamamını** okur. Pilot/birkaç konu için yeterli; yüzlerce konuda katalog için meta tablosu + konu başına okuma + önbellek şart. Yapılmadı; toplu üretimden **önce** yapılmalı.
-2. Yedek/Time Travel süresi bu oturumda Cloudflare'den doğrulanmadı; Production'a geçmeden doğrulanmalı.
-3. Yazma yalnız betik/CLI ile; yönetici paneli yok (sürüm onayı, kim/ne zaman kaydı `kim`, `olusturma`, `not_` alanlarında).
-4. 0006 göçü **uygulanmadı**. Production D1'e dokunulmadı.
-5. Üç pilot depoda durmaya devam ediyor (ücretsiz önizleme taslağı); onaylandıklarında depo yoluna taşınması ve repo kopyasının kaldırılması ayrı karardır — geçmiş yine açık kalır.
+1. Katalog hâlâ **tüm etkin konuların üst verisini** tek yanıtta döndürür (301 konuda ~121 KB). Binlerce konuda sayfalama/önbellek gerekir; yüzlerce konu için kabul edilebilir.
+2. Cloudflare yedek/Time Travel saklama süresi bu oturumda doğrulanmadı; kesin süre yazılmadı.
+3. Yazma yalnız betik/CLI ile; yönetici paneli yok.
+4. 0006 **uygulanmadı** (yalnız yerel prova). Production D1'e dokunulmadı. Plan: `docs/konu-0006-preview-plani.md`.
+5. Üç pilot gömülü modülde ve Git geçmişinde (`ec0fa225` ve sonrası) **herkese açık** duruyor; bu belge geçmişi değiştirmez ve "silindi" demez. Onay sonrası ücretli hâle gelirlerse yalnız depo yolundan sunulur; gömülü kopyaları geçmişte kalır (yeniden yazma önerilmez).

@@ -82,9 +82,10 @@ test("16) V2 uyumu: yeni kanonik AI soru /api/soru/oturum ile seçilir; payload'
   assert.equal(r.s, 200, r.t); assert.deepEqual(sizintiBul(r.j), []);
   const idler = JSON.stringify(r.j); assert.ok(idler.includes(k.id)); assert.ok(!idler.includes(kop.id));
 });
-test("legacy /api/sorular yeni dual-write satırı okur (json içinde a/x var)", async () => {
+test("legacy /api/sorular yeni dual-write satırı okur: V2 açıkken a/x ÇIKMAZ; yalnız bilinçli geri dönüş (AKE_ESKI_ANAHTARLI_UC=1) eski anahtarlı davranışı verir", async () => {
   temizle(); const k = await soruYazKanonik(T.env, aday(80));
   const mod = await import("../functions/api/sorular.js");
-  const r = await mod.onRequest({ request: new Request("https://akeakademi.com/api/sorular"), env: T.env }); const j = await r.json(); const L = Array.isArray(j) ? j : (j.sorular || []);
-  const q = L.find(x => x.id === k.id); assert.ok(q); assert.equal(q.a, aday(80).a); assert.ok(q.x);
+  const oku = async env => { const r = await mod.onRequest({ request: new Request("https://akeakademi.com/api/sorular"), env }); const j = await r.json(); return Array.isArray(j) ? j : (j.sorular || []); };
+  const q0 = (await oku(T.env)).find(x => x.id === k.id); assert.ok(q0, "soru listede"); assert.ok(!("a" in q0) && !("x" in q0), "V2 açık: anahtar yok");
+  const q = (await oku({ ...T.env, AKE_ESKI_ANAHTARLI_UC: "1" })).find(x => x.id === k.id); assert.ok(q); assert.equal(q.a, aday(80).a); assert.ok(q.x);
 });

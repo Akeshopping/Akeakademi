@@ -22,3 +22,21 @@ Web istemci tarafı puanlıyor ve çevrimdışı çalışıyor; `a/x` kaldırıl
 
 ## 4. Değişmeyenler
 Production D1, V2/mağaza bayrakları, `main` ve öğrenciye açık soru kümesi bu PR'da değişmez. Eğitmen onaylı soru sayısı: 0 (Preview `fabrika_uzman` 0; Production'da tablo yok).
+
+## Web anahtarsız akış (taslak, V2 açıkken)
+
+Bu bölüm kod davranışını anlatır; soru metni, anahtar veya çözüm içermez. Üretimde V2 kapalı olduğundan canlıda hiçbiri etkin değildir.
+
+| Kanal | V2 açık | V2 kapalı / `AKE_ESKI_ANAHTARLI_UC=1` |
+|---|---|---|
+| `/sorular/*.json` | 404 + no-store (`functions/_middleware.js`, kodlu / çift eğik çizgi biçimleri dahil) | eski davranış (dosya sunulur) |
+| `/api/sorular` | `a`/`x` silinir, `anahtarsiz:1` eklenir | eski davranış |
+| `GET /api/soru/web-banka` | yalnız kimlik, ders, konu, zorluk, kök, şıklar (sayfa 200) | 404 `{error:"yok"}` |
+| `POST /api/soru/web-cevap` pratik | cevap sunucuda kaydedilince YALNIZ o soruların `a`/`x` değeri döner (idempotent) | eski davranış |
+| `POST /api/soru/web-cevap` sınav | anahtar dönmez; `web-bitir` sonrası cevap 409 | — |
+| `POST /api/soru/web-bitir` | sınavda anahtarı bitişte verir; tekrar çağrı aynı yanıt, hak/kayıt değişmez | 404 |
+| service worker | sürüm `ake-s3` (eski anahtarlı önbellek silinir), `/sorular/` hiç önbelleğe alınmaz | aynı |
+
+Hâlâ sızdıran (bu PR kapatmaz): `index.html` içine gömülü 728 soru ve istemci üreteçleriyle yapılan sorular. Bunlar istemcide anahtarlıdır; kapatmak için D1'e alınıp `web-banka` üzerinden verilmeleri gerekir (üretim D1 yazımı ayrı talimat ister).
+
+Geçiş notları: eski web sürümü `a` tamsayısı olmayan soruyu sessizce eler (yenileyince `ake-s3` service worker devralır). Mobil istemci zaten `/api/soru/*` kullanır, etkilenmez. Üretimde önce V2 + statik soruların D1'e alınması gerekir; yoksa statik dosyalar kapanınca bu sorular webden kaybolur.

@@ -4,10 +4,11 @@ import assert from "node:assert/strict";
 import { kur, tohumla, sizintiBul } from "./yardim/soru-v2.mjs";
 import { konuApi, ETIKET_TASLAK } from "../lib/konu-api.js";
 import { KONULAR } from "../lib/konu-icerik/index.js";
+import { konuSemaKur } from "./yardim/konu-sema.mjs";
 
 const T = await kur({ bayrak: null });
 const { DB, env, giris, premiumYap } = T;
-await T.hazirla();
+await T.hazirla(); konuSemaKur(DB);
 tohumla(DB, 12, { onek: "m", s: "mat", konular: ["Üslü sayılar"], zorluklar: [1, 2] });
 const KOK = "https://akeakademi.com";
 let e = 0; const eposta = () => `konu${++e}@ornek.com`;
@@ -109,9 +110,16 @@ test("7) yoklama sunucuda puanlanır; geçersiz giriş 400; ilerleme kaydedilir;
 test("8) ilgili sorular yalnız SAYI döner (soru kimliği/gövde/cevap anahtarı yok); mevcut soru kuyruğu tablosuna yazılmaz", async () => {
   taslak(); const { cookie } = await giris(eposta());
   const once = DB.db.prepare("SELECT COUNT(*) n FROM soru").get().n;
-  const r = await api(MAT.id + "/ilgili", { cookie }); assert.equal(r.s, 200); assert.equal(r.j.uygunSayi, 12);
-  assert.deepEqual(Object.keys(r.j).sort(), ["adet", "ders", "konular", "soruCoz", "uygunSayi"]);
-  assert.equal(DB.db.prepare("SELECT COUNT(*) n FROM soru").get().n, once);
+  /* konu adıyla eşleşen 12 sıradan soru var; ama İNCELENEN kimliklerden yalnız 2'si bankada → sayı 2 olmalı (etiket sayacı 12 sunulmaz) */
+  const ins = DB.db.prepare("INSERT INTO soru (id, s, t, d, json, durum, tarih, karar, kaynak, rk, h, govde, a, x, kopya_of) VALUES (?, 'mat', 'Üslü sayılar', 1, NULL, 'banka', 0, 0, 'gomulu', 1, ?, ?, 0, 'COZUM-x', NULL)");
+  for (const id of ["f1-mat-001", "mat-13"]) ins.run(id, "h-" + id, JSON.stringify({ q: "Soru " + id, o: ["a", "b", "c", "d", "e"] }));
+  const once2 = DB.db.prepare("SELECT COUNT(*) n FROM soru").get().n;
+  const r = await api(MAT.id + "/ilgili", { cookie }); assert.equal(r.s, 200); assert.equal(r.j.uygunSayi, 2);
+  assert.match(r.j.etiket, /eğitmen incelemesi bekliyor/); assert.equal(r.j.kimlikDurumu, "ai-onerisi");
+  assert.deepEqual(Object.keys(r.j).sort(), ["ders", "etiket", "kimlikDurumu", "konular", "soruCoz", "uygunSayi"]);
+  assert.equal(r.t.includes("f1-mat-001"), false, "incelenen soru kimlikleri istemciye dönmez");
+  DB.db.exec("DELETE FROM soru WHERE id IN ('f1-mat-001','mat-13')");
+  assert.equal(DB.db.prepare("SELECT COUNT(*) n FROM soru").get().n, once); assert.equal(once2, once + 2);
   assert.equal(r.t.includes("COZUM-"), false);
 });
 test("9) yayinda yolu: AKE_KONU=1 + durum yayinda → etiket yok, kısa özet görünür; taslak etiketi yalnız taslakta", async () => {

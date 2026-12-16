@@ -21,11 +21,20 @@ class KonuDersi {
   const KonuDersi({required this.kod, required this.ad, required this.sinav, required this.adayKonu, required this.hazir, required this.konular, required this.bos});
 }
 
+/// Sunucunun verdiği erişim açıklaması (ücretsiz özet / her dersin bir tam konusu / Atılım / Premium). Satın alma eylemi YOK; yalnız metin.
+class KonuErisimKurali {
+  final String baslik, metin, ek;
+  final bool sende;
+  const KonuErisimKurali({required this.baslik, required this.metin, required this.ek, required this.sende});
+  factory KonuErisimKurali.fromJson(Map<String, dynamic> j) => KonuErisimKurali(baslik: '${j['baslik'] ?? ''}', metin: '${j['metin'] ?? ''}', ek: '${j['not'] ?? ''}', sende: j['sende'] == true);
+}
+
 class KonuKatalogu {
   final List<KonuDersi> dersler;
   final int toplam, taslak, onayli, yayinda;
   final KonuKilidi? limit;
-  const KonuKatalogu({required this.dersler, required this.toplam, required this.taslak, required this.onayli, required this.yayinda, this.limit});
+  final List<KonuErisimKurali> erisim;
+  const KonuKatalogu({required this.dersler, required this.toplam, required this.taslak, required this.onayli, required this.yayinda, this.limit, this.erisim = const []});
   factory KonuKatalogu.fromJson(Map<String, dynamic> j) {
     final d = _m(j['dersler']), s = _m(j['sayac']);
     int n(String k) => (s[k] as num?)?.toInt() ?? 0;
@@ -35,7 +44,8 @@ class KonuKatalogu {
           KonuDersi(kod: e.key, ad: '${_m(e.value)['ad']}', sinav: '${_m(e.value)['sinav']}', adayKonu: (_m(e.value)['adayKonu'] as num?)?.toInt() ?? 0, hazir: (_m(e.value)['hazir'] as num?)?.toInt() ?? 0, bos: '${_m(e.value)['bos'] ?? ''}', konular: _l(_m(e.value)['konular'], KonuOzeti.fromJson))
       ],
       toplam: n('toplam'), taslak: n('taslak'), onayli: n('onayli'), yayinda: n('yayinda'),
-      limit: j['limit'] is Map ? KonuKilidi.fromJson(_m(j['limit'])) : null);
+      limit: j['limit'] is Map ? KonuKilidi.fromJson(_m(j['limit'])) : null,
+      erisim: _l(j['erisimKurallari'], KonuErisimKurali.fromJson));
   }
 }
 

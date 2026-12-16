@@ -10372,7 +10372,8 @@ function vKonuSayfa() {
     h.push(`<article class="card"><h3>Sık yapılan hatalar</h3><ul>${K2.tam.yayginHatalar.map(x => `<li><b>Hata:</b> ${esc(x.hata)}<br><b>Doğrusu:</b> ${esc(x.duzeltme)}</li>`).join("")}</ul></article></section>`);
     const S2 = KONU.sonuc;
     h.push(`<form class="card" data-s="konuKontrol"><h3>3 soruluk kontrol</h3>${K2.yoklama.map((y, i) => `<fieldset><legend>${i + 1}. ${esc(y.soru)}</legend>${y.secenekler.map((o, j) => `<label class="opt"><input type="radio" name="y${i}" value="${j}" data-c="konuSec" data-i="${i}"${KONU.sec[i] === j ? " checked" : ""}${S2 ? " disabled" : ""}> ${esc(o)}</label>`).join("")}${S2 ? `<p class="small" role="status">${S2.sonuclar[i].dogru ? "Doğru." : `Yanlış. Doğru seçenek: ${esc(y.secenekler[S2.sonuclar[i].dogruSecenek])}.`} ${esc(S2.sonuclar[i].aciklama)}</p>` : ""}</fieldset>`).join("")}${S2 ? `<p role="status"><b>${S2.skor}/${S2.toplam}</b> doğru. ${S2.kisiselTekrar && S2.kisiselTekrar.kilitli ? esc(S2.kisiselTekrar.mesaj) : ""}</p>` : `<button class="btn pri" type="submit"${Object.keys(KONU.sec).length === K2.yoklama.length ? "" : " disabled"}>Kontrol et</button>`}</form>`);
-    h.push(`<div class="row"><button class="btn" data-a="konuSoru" data-s="${esc(K2.ilgiliSoru.ders)}">Bu dersten soru çöz${KONU.ilgili ? ` (${KONU.ilgili.uygunSayi} soru)` : ""}</button><button class="btn" data-a="konuPlan">Tekrarı planıma ekle</button><button class="btn pri" data-a="konuBitir">Konuyu bitir</button></div>`);
+    if (KONU.ilgili && KONU.ilgili.uygunSayi !== null && KONU.ilgili.uygunSayi !== undefined) h.push(`<p class="small muted" role="note">${esc(KONU.ilgili.etiket || "İncelenen sorular")}: ${KONU.ilgili.uygunSayi} soru. Bu sayı konu adından değil, tek tek incelenen soru kimliklerinden gelir.</p>`);
+    h.push(`<div class="row"><button class="btn" data-a="konuSoru" data-s="${esc(K2.ilgiliSoru.ders)}">Bu dersten soru çöz</button><button class="btn" data-a="konuPlan">Tekrarı planıma ekle</button><button class="btn pri" data-a="konuBitir">Konuyu bitir</button></div>`);
     if (KONU.bitti) h.push(`<div class="card" role="status"><b>Konu tamamlandı.</b> ${KONU.bitti.sonraki ? (KONU.bitti.sonraki.limit ? "" : `Sıradaki konu: ${esc(KONU.bitti.sonraki.konu)}.`) : "Bu dersin hazır konuları bitti."}</div>${KONU.bitti.sonraki && KONU.bitti.sonraki.limit ? konuKilitHtml(KONU.bitti.sonraki.limit) : ""}`);
   }
   return h.join("");
@@ -10391,7 +10392,7 @@ const KONU_ACT = {
     if (!HESAP.user) { toast("Tam anlatım için önce giriş yap."); go("hesap"); return; }
     try {
       const r = await konuIste(KONU.id + "/tam");
-      if (r.s === 200) { KONU.tam = r.j; konuIste(KONU.id + "/ilgili").then(x => { if (x.s === 200) { KONU.ilgili = x.j; render(); } }).catch(() => { }); }
+      if (r.s === 200) { KONU.tam = r.j; konuIste(KONU.id + "/ac", { method: "POST", body: "{}" }).catch(() => { }); konuIste(KONU.id + "/ilgili").then(x => { if (x.s === 200) { KONU.ilgili = x.j; render(); } }).catch(() => { }); }
       else if (r.s === 402) KONU.tamKilit = r.j; else if (r.s === 401) { toast("Önce giriş yap."); go("hesap"); return; } else KONU.tamHata = "Tam anlatım şu an açılamadı.";
     } catch (e) { KONU.tamHata = "Bağlantı kurulamadı. Tekrar dene."; }
     render();

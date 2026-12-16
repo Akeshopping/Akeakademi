@@ -74,6 +74,8 @@ class _KonuEkraniState extends State<KonuEkrani> {
       final j = await _api.konuIstek('GET', '${k.ozet.id}/tam');
       if (!mounted) return;
       setState(() { _konu = KonuTam.fromJson(_m(j['konu'])); _tamYukleniyor = false; });
+      // Açılış kaydı açık kullanıcı eylemidir (GET yazmaz): sessiz; başarısızlığı ekranı bozmaz.
+      _api.konuIstek('POST', '${k.ozet.id}/ac', govde: const {}).then((_) {}, onError: (_) {});
     } on ApiHata catch (e) {
       if (!mounted) return;
       setState(() { _tamYukleniyor = false; if (e.tur == HataTuru.limit) { _kilit = KonuKilidi.fromJson(e.govde); } });
@@ -126,6 +128,11 @@ class _KonuEkraniState extends State<KonuEkrani> {
     final c = _kat!;
     return OkumaSutunu(child: ListView(padding: const EdgeInsets.fromLTRB(16, 12, 16, 24), children: [
       Semantics(container: true, child: Text('Konu durumu: toplam ${c.toplam} aday konu adı · taslak ${c.taslak} · onaylı ${c.onayli} · yayında ${c.yayinda}. Resmî kazanım listesi henüz aktarılmadı.', style: TextStyle(color: t.murekkep2, fontSize: 13))),
+      if (c.erisim.isNotEmpty)
+        Padding(padding: const EdgeInsets.only(top: 12), child: KartKutu(child: Semantics(container: true, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Text('Ne açık, ne kapalı?', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+          for (final e in c.erisim) Padding(padding: const EdgeInsets.only(top: 6), child: Text('${e.baslik}${e.sende ? ' · sende açık' : ''}: ${e.metin}${e.ek.isEmpty ? '' : ' ${e.ek}'}', style: const TextStyle(fontSize: 14))),
+        ])))),
       for (final sn in const ['TYT', 'AYT', 'YDT']) ...[
         Padding(padding: const EdgeInsets.only(top: 16, bottom: 6), child: Text(sn, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700))),
         for (final d in c.dersler.where((d) => d.sinav == sn))

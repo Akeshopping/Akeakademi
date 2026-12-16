@@ -4,7 +4,8 @@ import { createRequire } from "module"; import http from "node:http"; import { r
 const require = createRequire(process.cwd() + "/"); const pw = require("playwright");
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { kur } = await import("./yardim/soru-v2.mjs"); const { konuApi } = await import("../lib/konu-api.js"); const { KONULAR } = await import("../lib/konu-icerik/index.js");
-const T = await kur({ bayrak: null }); await T.hazirla(); const { env } = T; const oturumlu = await T.giris("konu-tarayici@ornek.com");
+const { konuSemaKur } = await import("./yardim/konu-sema.mjs");
+const T = await kur({ bayrak: null }); await T.hazirla(); konuSemaKur(T.DB); const { env } = T; const oturumlu = await T.giris("konu-tarayici@ornek.com");
 const MAT = KONULAR.find(k => k.id === "tyt-mat-uslu-sayilar");
 const srv = http.createServer(async (q, r) => { const f = decodeURIComponent(q.url.split("?")[0]);
   if (f === "/" || f === "/index.html") { r.setHeader("content-type", "text/html; charset=utf-8"); return r.end(readFileSync(KOK + "/index.html")); }
@@ -51,7 +52,7 @@ const ikinci = { ...MAT, id: "tyt-mat-ikinci-test", sira: 2, konu: "Üslü sayı
   await p.click('button[type=submit]'); await p.waitForTimeout(500); m = await metin(p);
   t("2f kontrol sunucuda puanlandı: 3/3, kişisel tekrar Premium'a bağlı mesaj", /3\/3/.test(m) && /Premium/.test(m));
   t("2g erişilebilirlik: fieldset+legend, sonuç role=status", (await p.locator("fieldset legend").count()) === 3 && (await p.locator('[role=status]').count()) >= 3);
-  t("2h ilgili soru sayısı gösterildi (yalnız sayı)", /Bu dersten soru çöz/.test(m));
+  t("2h ilgili soru: sayı konu adından değil incelenen kimliklerden; etiket \"eğitmen incelemesi bekliyor\" (sahte onay yok)", /Önerilen sorular — eğitmen incelemesi bekliyor: \d+ soru/.test(m) && /Bu dersten soru çöz/.test(m), m.slice(-400));
   await p.click('[data-a="konuPlan"]'); await p.waitForTimeout(200);
   const plan = await p.evaluate(() => S.plan.tasks.filter(x => /5 soruluk tekrar/.test(x.text)).length); t("2i tekrar adımı plana eklendi (bir kez)", plan === 1);
   await p.click('[data-a="konuPlan"]'); await p.waitForTimeout(200); t("2j ikinci tıklama çift görev eklemez", (await p.evaluate(() => S.plan.tasks.filter(x => /5 soruluk tekrar/.test(x.text)).length)) === 1);

@@ -1,4 +1,6 @@
-# Konu Anlatımı · eğitmen karar listesi (3 pilot) — 2026-12-16
+# Konu Anlatımı · eğitmen karar listesi (3 pilot) — 2026-12-16 (güncel: HEAD sonrası düzeltmelerle)
+
+> **Bu turda düzeltilenler (otomatik/elle):** Üslü: "farklı"→"fark biçimindeki"; ilgili soru artık konu adı sayacı değil, **elle incelenen 6 kimlik** (mat-28, PILOT-021 ve iki "köklü" soru dışarıda). Ses Olayları: yumuşama kuralı "çoğunda" + istisna (devlet/sanat/millet); `ağzı'nda` düzeltildi; ölçülmeyen **daralma ve ikizleşme bölümleri taslaktan çıkarıldı**; ilgili 5 soru işaretli. Tarih: 16 sorudan yalnız **7 kimlik** hazırlık dönemiyle ilişkili görüldü. Aşağıdaki "kimlikler" yapay zekâ önerisidir (`ai-onerisi`); **eğitmen onayı 0**. Aşağıdaki eski maddelerden düzeltilenler "→ düzeltildi" diye işaretlidir; **tarih ve kazanım eşlemesi eğitmene bırakıldı.**
 
 Durum: **387 aday konu adı · 3 taslak · 0 eğitmen onaylı · 0 yayımlanmış.** Bu liste onay DEĞİLDİR; otomatik doğrulamanın yakalayamadığı kararları eğitmene bırakır. Soru kuyruğu sayaçları (204 teknik kabul · 395 eğitmen bekleyen · 1 ret · 0 eğitmen onayı) ayrıdır, karıştırılmaz.
 

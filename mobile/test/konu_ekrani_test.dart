@@ -25,7 +25,7 @@ class _Sunucu {
     if (kapali) return _y(404, {'error': 'bulunamadi'});
     final y = r.url.path.replaceFirst('/api/konu/', '');
     if (y == 'katalog') {
-      return _y(200, {'dersler': {'mat': {'ad': 'Matematik', 'sinav': 'TYT', 'adayKonu': 45, 'hazir': 1, 'bos': '', 'konular': [{..._ozet, 'erisim': {'tam': true}}]}, 'turkce': {'ad': 'Türkçe', 'sinav': 'TYT', 'adayKonu': 17, 'hazir': 0, 'bos': 'Bu ders için konu anlatımı henüz hazır değil.', 'konular': []}}, 'sayac': {'toplam': 387, 'taslak': 3, 'incelemede': 0, 'onayli': 0, 'yayinda': 0}, 'giris': true, 'plan': null, 'limit': _kilit});
+      return _y(200, {'erisimKurallari': [{'kod': 'ozet', 'baslik': 'Ücretsiz özet', 'metin': 'Her konunun 1 dakikalık özeti herkese açık; giriş gerekmez.', 'sende': true}, {'kod': 'ilk-konu', 'baslik': 'Her dersin bir tam konusu', 'metin': 'Giriş yaptığında seçilmiş bir tam konuyu ücretsiz okursun.', 'sende': false}, {'kod': 'atilim', 'baslik': 'Atılım', 'metin': 'Tüm konuların tam anlatımı.', 'sende': false, 'not': 'Satın alma henüz açılmadı; erişim kodun varsa girebilirsin.'}, {'kod': 'premium', 'baslik': 'Premium', 'metin': 'Kişisel tekrar.', 'sende': false}], 'dersler': {'mat': {'ad': 'Matematik', 'sinav': 'TYT', 'adayKonu': 45, 'hazir': 1, 'bos': '', 'konular': [{..._ozet, 'erisim': {'tam': true}}]}, 'turkce': {'ad': 'Türkçe', 'sinav': 'TYT', 'adayKonu': 17, 'hazir': 0, 'bos': 'Bu ders için konu anlatımı henüz hazır değil.', 'konular': []}}, 'sayac': {'toplam': 387, 'taslak': 3, 'incelemede': 0, 'onayli': 0, 'yayinda': 0}, 'giris': true, 'plan': null, 'limit': _kilit});
     }
     if (y == 'tyt-mat-x/kisa') return _y(200, {'konu': {..._ozet, 'kisa': _kisa}});
     if (y == 'tyt-mat-x/tam') {
@@ -36,6 +36,7 @@ class _Sunucu {
       final c = (jsonDecode(r.body)['cevaplar'] as List).cast<int>();
       return _y(200, {'skor': c.where((e) => e == 0).length, 'toplam': 3, 'sonuclar': [for (final e in c) {'id': 'y', 'secilen': e, 'dogru': e == 0, 'dogruSecenek': 0, 'aciklama': 'Açıklama'}], 'kisiselTekrar': {'kilitli': true, 'mesaj': 'Yanlışlarına göre kişisel tekrar Premium ile açılır.'}});
     }
+    if (y == 'tyt-mat-x/ac') return _y(200, {'ok': true});
     if (y == 'tyt-mat-x/bitir') return _y(200, {'bitti': true, 'tekrarAdimi': {}, 'sonraki': {'id': 'tyt-mat-y', 'limit': _kilit}});
     return _y(404, {'error': 'bulunamadi'});
   });
@@ -141,4 +142,21 @@ void main() {
       });
     }
   }
+
+  testWidgets('erişim açıklaması listede görünür (web ile aynı dört sınır), satın alma eylemi yok; tam anlatım açılınca açılış kaydı POST ile gider (GET yazmaz)', (t) async {
+    final s = _Sunucu();
+    await _ekran(t, await _model(s));
+    expect(find.text('Ne açık, ne kapalı?'), findsOneWidget);
+    expect(find.textContaining('Ücretsiz özet'), findsOneWidget);
+    expect(find.textContaining('Her dersin bir tam konusu'), findsOneWidget);
+    expect(find.textContaining('Atılım'), findsOneWidget);
+    expect(find.textContaining('Premium'), findsOneWidget);
+    expect(find.text('Paketleri gör'), findsNothing);
+    await t.tap(find.text('Deneme konusu'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Tam anlatımı aç'));
+    await t.pumpAndSettle();
+    expect(s.istekler, contains('POST /api/konu/tyt-mat-x/ac'));
+    expect(s.istekler.where((e) => e.startsWith('GET') && e.endsWith('/ac')), isEmpty);
+  });
 }

@@ -1,10 +1,9 @@
 # Konu Anlatımı · yayın öncesi denetim (taslak dalı) — 2026-12-16
 
-## A) 🚫 YAYIN ENGELİ: ücretli tam metin KAMUYA AÇIK depoda
-- `Akeshopping/Akeakademi` deposu **public** (GitHub API: `private=false`).
-- Tam anlatım, kontrol sorusu cevap anahtarı ve `kontrol` blokları şu izlenen dosyalarda düz metin: `lib/konu-icerik/index.js`, `fabrika/konu/taslak/*.json`. Site bu yolları 404'ler (`lib/yol-koruma.js`), ancak **GitHub üzerinden herkes okuyabilir**.
-- Bugünkü 3 taslak yapay zekâ üretimi, ücretsiz önizleme niteliğinde ve onaysızdır; sorun **tasarımdadır**: ücretli (Atılım) tam metin bu yapıyla depoda tutulamaz.
-- **Karar:** ücretli tam metin yayımlanmadan önce depodan çıkmalı. Yön: depoda yalnız şema + doğrulayıcı + içerik özeti (sha256) kalsın; metin D1 (Preview/Production ayrı) ya da özel depo/R2'den dağıtımda yüklensin. Bu PR'da **uygulanmadı**; yeni konu eklemek bu karar verilene dek durmalı. Ücretli konu eklenmeden önce otomatik test (`konu-icerik` test 10 yalnız site yollarını denetler) depo görünürlüğünü de denetleyecek şekilde genişletilmeli.
+## A) Ücretli içerik ve herkese açık depo (ayrıntı: `docs/konu-ozel-depo.md`)
+- Depo **public**; üç pilot taslak **#84 Git geçmişinde `ec0fa225` ile açıkça görünür**. Silmek geçmişi kaldırmaz.
+- Üç taslak ücretli/korunan içerik **değildir** (yapay zekâ taslağı, onaysız, yayında değil). **Ücretli konular** için özel D1 deposu tasarlandı ve sentetik içerikle test edildi; izlenen konu JSON'ları yalnız taslak/incelemede olabilir (test 12).
+- **Yayın engeli devam ediyor:** özel depo + 0006 göçü Preview'da uygulanıp doğrulanmadan ve eğitmen onaylı ilk ücretli konu gelmeden hiçbir ücretli metin depoya konmaz.
 
 ## B) Anonim erişim denetimi (yerel kanıt; canlı sayfalara kabuktan erişim yok)
 | Yol | Sonuç |
@@ -25,22 +24,15 @@ Canlı (Preview/Production) yanıtları **ben ölçemedim** (ağ erişimi yok); 
 2. Açma sırası (onayınızla): önce 0006'yı Preview D1'e uygula → `AKE_KONU_ONIZLEYEN=<yalnız yönetici e-postası>` → `AKE_KONU_TASLAK=1` → anonim/ücretsiz/Atılım/Premium dört hesapla yanıt tablosu.
 3. Geri alma: bayrakları sil (anında 404); `DROP TABLE konu_ilerleme` yalnız Preview'da.
 
-## D) `konu_ilerleme` — hangi GET yazıyor?
-| İstek | Tabloyu oluşturur | Satır yazar |
+## D) `konu_ilerleme` — testle gösterildi (`tests/konu-ilerleme-get.test.mjs`)
+Önceki HEAD `482d844c` davranışı: `GET ilerleme`, `GET <id>/kisisel`, `GET <id>/tam` tabloyu **oluşturuyor**; `GET <id>/tam` ayrıca **satır yazıyordu**. `katalog`, `kisa`, `ilgili` yazmıyordu.
+Taslak değişiklik (bu HEAD): tembel `CREATE TABLE` kaldırıldı; **hiçbir GET yazmaz/oluşturmaz** (test: SQL kaydı); açılış kaydı açık eylemle `POST <id>/ac`; tablo yoksa GET'ler boş döner, yazan uçlar 503 `hazir_degil`. Şema `migrations/taslak/0006_konu.sql` (**uygulanmadı**; `migrations/` altında olmadığı için göç çalıştırıcısı almaz). Geri alma satırı dosyada. Preview/Production D1'e uygulama **yok**; web ve mobil POST `ac`'yi çağırır, bu yüzden 0006 uygulanmadan "açılış zamanı" kaydı tutulmaz (ekran etkilenmez).
+
+## E) Platform eşliği: web ↔ mobil
+| Davranış | Web | Mobil (Flutter) |
 |---|---|---|
-| GET `katalog`, `<id>/kisa`, `<id>/ilgili` | hayır | hayır |
-| GET `ilerleme` | **evet** (`CREATE TABLE IF NOT EXISTS`) | hayır |
-| GET `<id>/kisisel` | **evet** | hayır |
-| GET `<id>/tam` | **evet** | **evet** (ilk_acilis/guncelleme UPSERT) |
-| POST `<id>/yoklama`, `<id>/bitir` | evet | evet (tasarım gereği) |
-
-Sorun: GET'in yazması (önbellek/ön-yükleme/tarayıcı önceden getirme aynı kaydı değiştirir) ve çalışma anında şema değişikliği. **Kontrollü plan (uygulanmadı):**
-```sql
--- 0006_konu_ilerleme.sql  (önce Preview, onayla)
-CREATE TABLE IF NOT EXISTS konu_ilerleme (kid TEXT NOT NULL, konu TEXT NOT NULL, ilk_acilis INTEGER, skor INTEGER, toplam INTEGER, yanlis TEXT, bitis INTEGER, guncelleme INTEGER NOT NULL, PRIMARY KEY (kid, konu)) WITHOUT ROWID;
--- GERİ ALMA (yalnız Preview): DROP TABLE konu_ilerleme;
-```
-Kod değişikliği (göç uygulandıktan sonra ayrı PR): `sema()` kaldır; `GET <id>/tam` yazmasın (ilk açılış `POST <id>/ac` ile); tablo yoksa 503 + "hazır değil". Bu PR'da kodu değiştirmedim; yeni sürümü tabloyu sessizce oluşturmaya devam eder, bu yüzden bayrak kapalı kalmalıdır.
-
-## E) Platform eşliği
-Web: dört erişim sınırı paneli, tekrar adımını plana ekleme var. **Mobil (Flutter): panel ve "plana ekle" yok** — tam web/mobil eşlik **iddia edilmez**.
+| Dört erişim sınırı metni (özet / bir tam konu / Atılım / Premium) | var | **eklendi (bu HEAD)**; widget testi var, CI sonucu bekleniyor |
+| Satın alma eylemi | yok (kapalı) | yok |
+| Açılış kaydı `POST ac` | var | **eklendi** (aynı uç) |
+| İncelenen ilgili soru etiketi ("eğitmen incelemesi bekliyor") | var | **YOK** (mobil `ilgili` ucunu çağırmıyor) |
+| **Tekrarı plana ekle** | var (web planına görev) | **YOK** — mobil plan yazımı (`plan.dart`/hesap verisi) için ayrı iş; ekran bunu açıkça söylüyor |

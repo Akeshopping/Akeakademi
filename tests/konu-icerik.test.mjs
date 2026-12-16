@@ -1,5 +1,6 @@
 // Konu Anlatımı içerik hattı: şema + ayrı kontroller + onay kapıları + üretilen modülün güncelliği + herkese açık yolda sızıntı yok.
 import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs"; import path from "node:path"; import { execFileSync } from "node:child_process"; import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 import { dogrulaKonu, hepsiniOku, DERSLER } from "../fabrika/konu/dogrula.mjs";
 import { KORUNAN_KLASORLER } from "../lib/yol-koruma.js";
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -69,4 +70,25 @@ test("11) ücretsiz tam konu: ders başına AÇIK kimlik; kimlik gerçek bir kon
     assert.ok(son && son.konu === id, ders + ": değişiklik kaydının son satırı haritayla aynı olmalı");
   }
   for (const d of UCRETSIZ_DEGISIKLIK) assert.ok(d.tarih && d.neden && d.karar);
+});
+
+test("12) HERKESE AÇIK DEPO KURALI: izlenen konu JSON'ları yalnız taslak/incelemede olabilir; onaylı/yayında (ücretli) içerik depoya girmez — özel depoya (D1 konu_icerik) yüklenir", () => {
+  const dir = path.join(KOK, "fabrika/konu/taslak");
+  for (const f of fs.readdirSync(dir).filter(x => x.endsWith(".json"))) {
+    const k = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+    assert.ok(["taslak", "incelemede"].includes(k.durum), `${f}: durum '${k.durum}' — onaylı/yayında içerik herkese açık depoya girmez (docs/konu-ozel-depo.md)`);
+  }
+});
+test("13) depo SQL üretici: sha256 içerikle eşleşir, SQL ÜRETİR ama çalıştırmaz", () => {
+  const f = path.join(KOK, "fabrika/konu/taslak/tyt-mat-uslu-sayilar.json");
+  const cikti = execFileSync("node", [path.join(KOK, "fabrika/konu/depo-sql-uret.mjs"), f, "--kim", "test"], { encoding: "utf8" });
+  const k = JSON.parse(fs.readFileSync(f, "utf8")), h = createHash("sha256").update(JSON.stringify(k)).digest("hex");
+  assert.ok(cikti.includes(h)); assert.match(cikti, /ÜRETİLDİ, UYGULANMADI/); assert.match(cikti, /INSERT INTO konu_icerik /);
+});
+
+test("14) MEB eşleme şablonu: belge okunmadıkça HİÇBİR kazanım kodu/sayfa dolu olamaz; taslaklar kaynak_bekliyor kalır", () => {
+  const m = JSON.parse(fs.readFileSync(path.join(KOK, "fabrika/konu/kaynak/meb-eslesme.json"), "utf8"));
+  if (!m.belge.sha256) for (const e of m.esleme) { assert.equal(e.doldu, false); assert.equal(e.kazanimKimligi, null); assert.equal(e.belgeSayfasi, null); }
+  for (const e of m.esleme) { const k = JSON.parse(fs.readFileSync(path.join(KOK, "fabrika/konu/taslak", e.konu + ".json"), "utf8")); if (!e.doldu) { assert.equal(k.kazanimKimligi, null); assert.equal(k.kazanimDurumu, "kaynak_bekliyor"); } assert.equal(k.inceleme.egitmen.onay, false); }
+  execFileSync("node", [path.join(KOK, "fabrika/konu/kaynak/meb-isle.mjs"), "--kontrol"], { encoding: "utf8" });
 });

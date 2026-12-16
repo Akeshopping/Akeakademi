@@ -44,6 +44,7 @@ export function dogrulaKonu(k, { kayitliSiralar } = {}) {
   if (!DERSLER[k.ders]) h.push(`ders '${k.ders}' SUBJ'da yok`); else if (DERSLER[k.ders].sinav !== k.sinav) h.push(`ders ${k.ders} sınavı ${DERSLER[k.ders].sinav}, konuda ${k.sinav}`);
   if (!k.id.startsWith(k.sinav.toLowerCase() + "-")) h.push("id sınav önekiyle başlamalı");
   if (k.ilgiliSoru.ders !== k.ders) h.push("ilgiliSoru.ders konunun dersiyle aynı olmalı");
+  { const ki = k.ilgiliSoru.kimlikler || []; if (new Set(ki).size !== ki.length) h.push("ilgiliSoru.kimlikler yinelenen kimlik içeriyor"); if (k.ilgiliSoru.kimlikDurumu === "egitmen-onayli" && !(k.inceleme && k.inceleme.egitmen && k.inceleme.egitmen.onay)) h.push("ilgiliSoru.kimlikDurumu egitmen-onayli ancak eğitmen onayı yok"); if (ki.length && !k.ilgiliSoru.kimlikDurumu) h.push("ilgiliSoru.kimlikler için kimlikDurumu şart"); }
   const idler = [...k.tam.bolumler, ...k.tam.ornekler, ...k.yoklama].map(x => x.id); if (new Set(idler).size !== idler.length) h.push("yinelenen bölüm/örnek/yoklama id'si");
   const bolumId = new Set(k.tam.bolumler.map(b => b.id));
   for (const y of k.yoklama) {

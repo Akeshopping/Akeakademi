@@ -20,6 +20,7 @@ async function sayfa({ genislik = 1280, koyu = false, girisli = true } = {}) {
   const p = await c.newPage(), hata = [], istekler = []; p.on("pageerror", e => hata.push(String(e)));
   await p.route("**/api/**", async r => {
     const u = new URL(r.request().url()), y = u.pathname; istekler.push(y);
+    if (AC_MOD && r.request().method() === "POST" && y.endsWith("/ac")) { if (AC_MOD === "kes") return r.abort("internetdisconnected"); return r.fulfill(J({ error: "hazir_degil" }, 503)); }
     if (y.startsWith("/api/konu/")) { const yol = y.replace("/api/konu/", "").split("/"); const h = { "content-type": "application/json", origin: u.origin, ...(girisli ? { cookie: oturumlu.cookie } : {}) };
       const res = await konuApi(new Request(u.origin + y, { method: r.request().method(), headers: h, body: r.request().method() === "GET" ? undefined : r.request().postData() || "{}" }), env, { yol });
       return r.fulfill({ status: res.status, contentType: "application/json", body: await res.text() }); }
@@ -28,6 +29,7 @@ async function sayfa({ genislik = 1280, koyu = false, girisli = true } = {}) {
   });
   await p.goto(URL0 + "#konu"); await p.waitForTimeout(700); return { c, p, hata, istekler };
 }
+let AC_MOD = null; // null | 'kes' (ağ kesildi) | '503' (sunucu tablo hazır değil)
 const metin = p => p.evaluate(() => document.body.innerText);
 const tasma = p => p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
@@ -56,9 +58,28 @@ const ikinci = { ...MAT, id: "tyt-mat-ikinci-test", sira: 2, konu: "Üslü sayı
   await p.click('[data-a="konuPlan"]'); await p.waitForTimeout(200);
   const plan = await p.evaluate(() => S.plan.tasks.filter(x => /5 soruluk tekrar/.test(x.text)).length); t("2i tekrar adımı plana eklendi (bir kez)", plan === 1);
   await p.click('[data-a="konuPlan"]'); await p.waitForTimeout(200); t("2j ikinci tıklama çift görev eklemez", (await p.evaluate(() => S.plan.tasks.filter(x => /5 soruluk tekrar/.test(x.text)).length)) === 1);
+  t("2i2 düğme açıkça 'İlk tekrarı planıma ekle'; yalnız ilk tekrar eklendiği ve 3./7. gün için tarihli tekrar olmadığı yazıyor", /İlk tekrarı planıma ekle/.test(m) && /yalnız İLK tekrar/.test(m) && /tarihli tekrar henüz yok/.test(m) && !/Tekrarı planıma ekle/.test(m));
+  const gunler = await p.evaluate(() => [konuPlanGunu(6, { aralikGun: [1, 3, 7] }), konuPlanGunu(5, { aralikGun: [1, 3, 7] }), konuPlanGunu(0, { aralikGun: [0] }), konuPlanGunu(2, { aralikGun: [3] }), konuPlanGunu(4, {})]);
+  t("2i3 gün hesabı: Pazar→Pazartesi (6→0), Cumartesi→Pazar, ilk aralık 0 ise 1 gün, boşsa 1 gün", JSON.stringify(gunler) === JSON.stringify([0, 6, 1, 5, 5]), JSON.stringify(gunler));
+  const eklenenGun = await p.evaluate(() => S.plan.tasks.find(x => /5 soruluk tekrar/.test(x.text)).day); t("2i4 eklenen görevin günü = bugün + 1", eklenenGun === await p.evaluate(() => (todayIdx() + 1) % 7), String(eklenenGun));
+  const metinler = await p.evaluate(() => [konuPlanMetni("Üslü sayılar", { baslik: "Üslü sayılar · 5 soruluk tekrar" }), konuPlanMetni("Köklü sayılar", { baslik: "5 soruluk tekrar" }), konuPlanMetni("Üslü sayılar", { baslik: "5 soruluk tekrar" })]);
+  t("2i5 aynı başlığı taşıyan farklı konular farklı görev metni alır (birbirini engellemez); konu adı zaten başlıktaysa değişmez", metinler[0] === "Üslü sayılar · 5 soruluk tekrar" && metinler[1] !== metinler[2] && /^Köklü sayılar — /.test(metinler[1]), JSON.stringify(metinler));
+  await p.evaluate(() => { S.plan.tasks.filter(x => /5 soruluk tekrar/.test(x.text)).forEach(x => x.done = true); });
+  await p.click('[data-a="konuPlan"]'); await p.waitForTimeout(200);
+  const sonra = await p.evaluate(() => S.plan.tasks.filter(x => /5 soruluk tekrar/.test(x.text)).map(x => x.done)); t("2i6 tamamlanmış görevden sonra dokunmak YENİ (yapılmamış) bir tekrar ekler; tamamlanan silinmez", JSON.stringify(sonra) === JSON.stringify([true, false]), JSON.stringify(sonra));
+  await p.click('[data-a="konuPlan"]'); await p.waitForTimeout(200); t("2i7 yeni görev varken tekrar dokunmak yine çift görev eklemez", (await p.evaluate(() => S.plan.tasks.filter(x => /5 soruluk tekrar/.test(x.text)).length)) === 2);
   await p.click('[data-a="konuBitir"]'); await p.waitForTimeout(500); m = await metin(p);
   t("2k bitir → ücretsiz limit görünür: 'Sonraki konular kilitli', 'Erişim kodum var'; satın alma kapalıyken 'Paketleri gör' YOK", /Sonraki konular kilitli/.test(m) && /Erişim kodum var/.test(m) && !/Paketleri gör/.test(m) && /Satın alma henüz açılmadı/.test(m), m.slice(-500));
   t("2l hata yok", hata.length === 0, hata); await c.close(); }
+/* 2m) AÇILIŞ KAYDI başarısız: ağ kesildi / sunucu 503 → öğrenci açıkça bilgilenir, "kaydedildi" izlenimi yok; tekrar deneyince kaybolur */
+for (const mod of ["kes", "503"]) {
+  AC_MOD = mod; const { c, p, hata } = await sayfa();
+  await p.click('[data-a="konuAc"][data-id="tyt-mat-uslu-sayilar"]'); await p.waitForTimeout(300); await p.click('[data-a="konuTam"]'); await p.waitForTimeout(700); let m = await metin(p);
+  t("2m-" + mod + " tam anlatım okunur (okuma engellenmez) AMA uyarı: 'ilerlemene kaydedilemedi'; 'kaydedildi' denmez", m.includes(MAT.tam.bolumler[0].govde.slice(0, 40)) && /açılışı ilerlemene kaydedilemedi/.test(m) && !/kaydedildi/i.test(m) && (await p.locator('[role=alert]').count()) >= 1, m.slice(0, 300));
+  AC_MOD = null; await p.click('[data-a="konuAcTekrar"]'); await p.waitForTimeout(500); m = await metin(p);
+  t("2m-" + mod + " 'Kaydı tekrar dene' başarılı olunca uyarı kalkar (ayrıca 'kaydedildi' rozeti yok)", !/kaydedilemedi/.test(m) && !/kaydedildi/i.test(m) && hata.length === 0, hata);
+  await c.close();
+}
 /* 3) satın alma açıkken düğme görünür; kilitli konuya doğrudan istek 402 (arayüz değil sunucu karar verir) */
 env.AKE_KONU_SATIN_ALMA = "1";
 { const { c, p } = await sayfa(); await p.click('[data-a="konuAc"][data-id="tyt-mat-ikinci-test"]'); await p.waitForTimeout(300); await p.click('[data-a="konuTam"]'); await p.waitForTimeout(500); const m = await metin(p);

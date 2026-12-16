@@ -43,3 +43,7 @@ Taslak değişiklik (bu HEAD): tembel `CREATE TABLE` kaldırıldı; **hiçbir GE
 | **Tekrarı plana ekle** | var (web planına görev) | **eklendi (bu HEAD)**: yalnız düğmeye dokununca yazar (konu açmak/GET yazmaz); web ile aynı gün/metin kuralı; önce okur, aynı metin+gün+yapılmamış görev varsa HİÇ yazmaz; 409'da yeniden okuyup dener; yazım sürerken düğme kapalı. Widget testleri var (tek yazma, tekrar dokunuş, hızlı çift dokunuş, 409, başka cihazda zaten var); **CI sonucu bekleniyor, gerçek cihazda denenmedi** |
 
 Not: simülatör/emülatör ekran yürüyüşleri bu turda GÜNCELLENMEDİ (konu ekranını gezen bir yürüyüş yok; yeni davranış yalnız widget testiyle kapsanıyor). Flutter bu ortamda kurulu değil: mobil değişiklik yalnız CI ile doğrulanır.
+
+### E2) Tekrar planı sözü ve açılış kaydı (sonraki HEAD)
+- Düğme **"İlk tekrarı planıma ekle"** (web + Flutter); yalnız ilk tekrar (bugün + `aralikGun[0]`) eklenir, 3./7. gün için tarihli tekrar YOK ve ekranda yazıyor. Tarihli tekrar tasarımı: `docs/konu-tekrar-plani-onerisi.md` (plan şeması değişmedi).
+- Açılış kaydı (`POST ac`) hatası artık yutulmuyor: ağ kesilince veya sunucu 503 verince "Bu konunun açılışı ilerlemene kaydedilemedi" uyarısı + "Kaydı tekrar dene"; başarıda ayrıca "kaydedildi" denmez. Okuma engellenmez. Web Chromium testi 35/35 (ağ kesintisi ve 503 dahil); Flutter widget testleri CI ile doğrulanır.

@@ -32,6 +32,7 @@ class _KonuEkraniState extends State<KonuEkrani> {
   KonuKilidi? _sonrakiKilit;
   bool _bitti = false;
   KonuIlgili? _ilgili;
+  bool _acHata = false; // açılış kaydı (POST ac) başarısız: öğrenciye açıkça söylenir; başarıda ayrıca 'kaydedildi' denmez
   bool _planYaziyor = false; // çift dokunma / yarış: bir plan yazımı bitmeden ikincisi başlamaz
 
   @override
@@ -53,7 +54,7 @@ class _KonuEkraniState extends State<KonuEkrani> {
   }
 
   Future<void> _ac(KonuOzeti k) async {
-    setState(() { _konu = null; _kilit = null; _sec.clear(); _sonuc = null; _sonrakiKilit = null; _bitti = false; _ilgili = null; _planYaziyor = false; _tamYukleniyor = true; });
+    setState(() { _konu = null; _kilit = null; _sec.clear(); _sonuc = null; _sonrakiKilit = null; _bitti = false; _ilgili = null; _acHata = false; _planYaziyor = false; _tamYukleniyor = true; });
     try {
       final j = await _api.konuIstek('GET', '${k.id}/kisa');
       if (!mounted) return;
@@ -80,7 +81,7 @@ class _KonuEkraniState extends State<KonuEkrani> {
       if (!mounted) return;
       setState(() { _konu = KonuTam.fromJson(_m(j['konu'])); _tamYukleniyor = false; });
       // Açılış kaydı açık kullanıcı eylemidir (GET yazmaz): sessiz; başarısızlığı ekranı bozmaz.
-      _api.konuIstek('POST', '${k.ozet.id}/ac', govde: const {}).then((_) {}, onError: (_) {});
+      _acKaydet(k.ozet.id);
       // İlgili soru sayısı (web ile aynı): yalnız sayı; başarısızlık sessiz, etiket hiç gösterilmez (sahte sayı yok).
       final id = k.ozet.id;
       _api.konuIstek('GET', '$id/ilgili').then((r) { if (mounted && _konu?.ozet.id == id) setState(() => _ilgili = KonuIlgili.fromJson(r)); }, onError: (_) {});
@@ -91,16 +92,27 @@ class _KonuEkraniState extends State<KonuEkrani> {
     }
   }
 
-  /// "Tekrarı planıma ekle": YALNIZ bu düğmeye dokunulunca plan yazılır (konu açmak/GET plan yazmaz). Web ile aynı kural:
+  /// Açılış kaydı: sonucu YOK SAYILMAZ. Başarısızsa (ağ, 503 vb.) uyarı kartı çıkar; okuma engellenmez. Sunucu uç noktası idempotenttir (tekrar denemek güvenli).
+  Future<void> _acKaydet(String id) async {
+    if (mounted && _konu?.ozet.id == id && _acHata) setState(() => _acHata = false);
+    bool hata = false;
+    try {
+      await _api.konuIstek('POST', '$id/ac', govde: const {});
+    } catch (_) {
+      hata = true;
+    }
+    if (mounted && _konu?.ozet.id == id) setState(() => _acHata = hata);
+  }
+
+  /// "İlk tekrarı planıma ekle": YALNIZ bu düğmeye dokunulunca plan yazılır (konu açmak/GET plan yazmaz). Web ile aynı kural:
   /// gün = bugün + ilk aralık günü (0 ise 1), metin ≤140; aynı metin + aynı gün + yapılmamış görev varsa EKLENMEZ (tekrar eden istek çift görev yapmaz).
   /// Koşullu yazma 409 verirse PlanDeposu yeniden okuyup aynı denetimle yeniden dener; yanıt kaybolup kullanıcı tekrar dokunursa da aynı denetim çift görevi engeller.
   Future<void> _planaEkle() async {
     final k = _konu;
     if (k == null || _planYaziyor || k.tekrarBaslik.isEmpty) return;
     setState(() => _planYaziyor = true);
-    final ilk = k.tekrarGunleri.isEmpty || k.tekrarGunleri.first == 0 ? 1 : k.tekrarGunleri.first;
-    final gun = ((widget.model.saat().weekday - 1) + ilk) % 7;
-    final metin = k.tekrarBaslik.length > 140 ? k.tekrarBaslik.substring(0, 140) : k.tekrarBaslik;
+    final gun = konuPlanGunu(widget.model.saat().weekday - 1, k.tekrarGunleri);
+    final metin = konuPlanMetni(k.ozet.konu, k.tekrarBaslik);
     var eklendi = false;
     String ileti;
     try {
@@ -114,7 +126,7 @@ class _KonuEkraniState extends State<KonuEkrani> {
         eklendi = true;
         return [...l, GorevKaydi(id: yeniGorevKimligi(), gun: gun, metin: metin, ders: k.ozet.ders, dakika: k.tekrarDakika.clamp(0, 600).toInt(), bitti: false)];
       });
-      ileti = eklendi ? 'Tekrar adımı planına eklendi.' : 'Bu tekrar zaten planında.';
+      ileti = eklendi ? 'İlk tekrar planına eklendi.' : 'Bu tekrar zaten planında.';
     } on _ZatenVar {
       ileti = 'Bu tekrar zaten planında.';
     } catch (e) {
@@ -225,12 +237,22 @@ class _KonuEkraniState extends State<KonuEkrani> {
           const SizedBox(height: 10),
           if (_sonuc == null) AkeDugme('Kontrol et', basinca: _sec.length == k.yoklama.length ? _kontrol : null) else Semantics(liveRegion: true, child: Text('${_sonuc!.skor}/${_sonuc!.toplam} doğru. ${_sonuc!.kisiselMesaj ?? ''}', style: const TextStyle(fontWeight: FontWeight.w700))),
         ])),
+        if (_acHata)
+          KartKutu(child: Semantics(liveRegion: true, container: true, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Text('Bu konunun açılışı ilerlemene kaydedilemedi.', style: TextStyle(fontWeight: FontWeight.w700)),
+            const SizedBox(height: 4),
+            const Text('Okumaya devam edebilirsin; ilerleme sayfanda bu konu görünmeyebilir. Bağlantını kontrol edip tekrar dene.'),
+            const SizedBox(height: 8),
+            AkeDugme('Kaydı tekrar dene', basinca: () => _acKaydet(k.ozet.id)),
+          ]))),
         if (_ilgili != null && _ilgili!.gorunur)
           Semantics(container: true, child: Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text('${_ilgili!.etiket}: ${_ilgili!.uygunSayi} soru. Bu sayı konu adından değil, tek tek incelenen soru kimliklerinden gelir.', style: TextStyle(color: t.murekkep2, fontSize: 13)))),
         if (k.tekrarBaslik.isNotEmpty) KartKutu(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('Tekrar adımı: ${k.tekrarBaslik} (${k.tekrarDakika} dk)', style: const TextStyle(fontSize: 14)),
           const SizedBox(height: 8),
-          AkeDugme(_planYaziyor ? 'Ekleniyor…' : 'Tekrarı planıma ekle', basinca: _planYaziyor ? null : _planaEkle),
+          AkeDugme(_planYaziyor ? 'Ekleniyor…' : 'İlk tekrarı planıma ekle', basinca: _planYaziyor ? null : _planaEkle),
+          const SizedBox(height: 6),
+          Text('Plana yalnız İLK tekrar (${k.tekrarGunleri.isEmpty || k.tekrarGunleri.first == 0 ? 1 : k.tekrarGunleri.first}. gün sonrası) eklenir.${k.tekrarGunleri.length > 1 ? ' Sonraki tekrarlar (${k.tekrarGunleri.skip(1).join('. ve ')}. gün) için tarihli tekrar henüz yok.' : ''}', style: TextStyle(color: t.murekkep2, fontSize: 13)),
         ])),
         AkeDugme('Konuyu bitir', basinca: _bitir),
         if (_bitti) Padding(padding: const EdgeInsets.only(top: 12), child: Semantics(liveRegion: true, child: const Text('Konu tamamlandı.', style: TextStyle(fontWeight: FontWeight.w700)))),

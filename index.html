@@ -10328,7 +10328,7 @@ function vKisa() {
 }
 
 /* ===== Konu anlatımı (TASLAK dalı) · içerik ve erişim kuralı SUNUCUDA: /api/konu/*. Bu sayfa yalnız sunucunun verdiğini gösterir; ücretli metin bu dosyada yoktur. ===== */
-const KONU = { kat: null, yuk: false, kapali: false, hata: "", id: null, kisa: null, tam: null, tamKilit: null, tamHata: "", sec: {}, sonuc: null, bitti: null, ilgili: null, yuk2: false };
+const KONU = { kat: null, yuk: false, kapali: false, hata: "", id: null, kisa: null, tam: null, tamKilit: null, tamHata: "", sec: {}, sonuc: null, bitti: null, ilgili: null, yuk2: false, acDurum: "" };
 async function konuIste(yol, opt) {
   const r = await fetch("/api/konu/" + yol, Object.assign({ credentials: "same-origin", headers: { "content-type": "application/json" } }, opt || {}));
   let j = null; try { j = await r.json(); } catch (e) { } return { s: r.status, j: j || {} };
@@ -10339,7 +10339,11 @@ async function konuKatalog() {
   catch (e) { KONU.hata = "Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene."; }
   KONU.yuk = false; render();
 }
-const konuSifirla = () => Object.assign(KONU, { id: null, kisa: null, tam: null, tamKilit: null, tamHata: "", sec: {}, sonuc: null, bitti: null, ilgili: null });
+const konuSifirla = () => Object.assign(KONU, { id: null, kisa: null, tam: null, tamKilit: null, tamHata: "", sec: {}, sonuc: null, bitti: null, ilgili: null, acDurum: "" });
+/* Tekrar planı günü: bugünün haftadaki sırası (0=Pzt … 6=Paz) + ilk tekrar aralığı (0 ya da yoksa 1 gün). Pazar(6)+1 → Pazartesi(0). Saf fonksiyon: testte doğrudan çağrılır. */
+const konuPlanGunu = (bugunIdx, T) => (bugunIdx + ((T && T.aralikGun && T.aralikGun[0]) || 1)) % 7;
+/* Plan görev metni: aynı başlığı taşıyan FARKLI konular birbirini engellemesin diye başlıkta konu adı yoksa başa eklenir (şema değişmez; yalnız metin). */
+const konuPlanMetni = (konu, T) => { const b = String(T.baslik), ad = String(konu || ""); return (ad && !b.includes(ad) ? ad + " — " + b : b).slice(0, 140); };
 const konuKilitHtml = l => `<div class="card" role="status"><h3>Sonraki konular kilitli</h3><p>${esc(l.mesaj || "")}</p><div class="row"><button class="btn pri" data-a="konuKodum">Erişim kodum var</button>${l.satinAlmaAcik ? `<a class="btn" href="#premium">Paketleri gör</a>` : `<span class="small muted">Satın alma henüz açılmadı.</span>`}</div></div>`;
 function vKonu() {
   if (!KONU.kat && !KONU.kapali && !KONU.hata) konuKatalog();
@@ -10372,8 +10376,9 @@ function vKonuSayfa() {
     h.push(`<article class="card"><h3>Sık yapılan hatalar</h3><ul>${K2.tam.yayginHatalar.map(x => `<li><b>Hata:</b> ${esc(x.hata)}<br><b>Doğrusu:</b> ${esc(x.duzeltme)}</li>`).join("")}</ul></article></section>`);
     const S2 = KONU.sonuc;
     h.push(`<form class="card" data-s="konuKontrol"><h3>3 soruluk kontrol</h3>${K2.yoklama.map((y, i) => `<fieldset><legend>${i + 1}. ${esc(y.soru)}</legend>${y.secenekler.map((o, j) => `<label class="opt"><input type="radio" name="y${i}" value="${j}" data-c="konuSec" data-i="${i}"${KONU.sec[i] === j ? " checked" : ""}${S2 ? " disabled" : ""}> ${esc(o)}</label>`).join("")}${S2 ? `<p class="small" role="status">${S2.sonuclar[i].dogru ? "Doğru." : `Yanlış. Doğru seçenek: ${esc(y.secenekler[S2.sonuclar[i].dogruSecenek])}.`} ${esc(S2.sonuclar[i].aciklama)}</p>` : ""}</fieldset>`).join("")}${S2 ? `<p role="status"><b>${S2.skor}/${S2.toplam}</b> doğru. ${S2.kisiselTekrar && S2.kisiselTekrar.kilitli ? esc(S2.kisiselTekrar.mesaj) : ""}</p>` : `<button class="btn pri" type="submit"${Object.keys(KONU.sec).length === K2.yoklama.length ? "" : " disabled"}>Kontrol et</button>`}</form>`);
+    if (KONU.acDurum === "hata") h.push(`<div class="card" role="alert"><b>Bu konunun açılışı ilerlemene kaydedilemedi.</b><p class="small">Okumaya devam edebilirsin; ilerleme sayfanda bu konu görünmeyebilir. Bağlantını kontrol edip tekrar dene.</p><button class="btn sm" data-a="konuAcTekrar">Kaydı tekrar dene</button></div>`);
     if (KONU.ilgili && KONU.ilgili.uygunSayi !== null && KONU.ilgili.uygunSayi !== undefined) h.push(`<p class="small muted" role="note">${esc(KONU.ilgili.etiket || "İncelenen sorular")}: ${KONU.ilgili.uygunSayi} soru. Bu sayı konu adından değil, tek tek incelenen soru kimliklerinden gelir.</p>`);
-    h.push(`<div class="row"><button class="btn" data-a="konuSoru" data-s="${esc(K2.ilgiliSoru.ders)}">Bu dersten soru çöz</button><button class="btn" data-a="konuPlan">Tekrarı planıma ekle</button><button class="btn pri" data-a="konuBitir">Konuyu bitir</button></div>`);
+    h.push(`<div class="row"><button class="btn" data-a="konuSoru" data-s="${esc(K2.ilgiliSoru.ders)}">Bu dersten soru çöz</button><button class="btn" data-a="konuPlan">İlk tekrarı planıma ekle</button><button class="btn pri" data-a="konuBitir">Konuyu bitir</button></div><p class="small muted">Plana yalnız İLK tekrar (${esc(String(K2.tekrarAdimi.aralikGun[0] || 1))}. gün sonrası) eklenir. ${K2.tekrarAdimi.aralikGun.length > 1 ? "Sonraki tekrarlar (" + esc(K2.tekrarAdimi.aralikGun.slice(1).join(". ve ")) + ". gün) için tarihli tekrar henüz yok." : ""}</p>`);
     if (KONU.bitti) h.push(`<div class="card" role="status"><b>Konu tamamlandı.</b> ${KONU.bitti.sonraki ? (KONU.bitti.sonraki.limit ? "" : `Sıradaki konu: ${esc(KONU.bitti.sonraki.konu)}.`) : "Bu dersin hazır konuları bitti."}</div>${KONU.bitti.sonraki && KONU.bitti.sonraki.limit ? konuKilitHtml(KONU.bitti.sonraki.limit) : ""}`);
   }
   return h.join("");
@@ -10392,7 +10397,7 @@ const KONU_ACT = {
     if (!HESAP.user) { toast("Tam anlatım için önce giriş yap."); go("hesap"); return; }
     try {
       const r = await konuIste(KONU.id + "/tam");
-      if (r.s === 200) { KONU.tam = r.j; konuIste(KONU.id + "/ac", { method: "POST", body: "{}" }).catch(() => { }); konuIste(KONU.id + "/ilgili").then(x => { if (x.s === 200) { KONU.ilgili = x.j; render(); } }).catch(() => { }); }
+      if (r.s === 200) { KONU.tam = r.j; KONU_ACT.konuAcKaydet(); konuIste(KONU.id + "/ilgili").then(x => { if (x.s === 200) { KONU.ilgili = x.j; render(); } }).catch(() => { }); }
       else if (r.s === 402) KONU.tamKilit = r.j; else if (r.s === 401) { toast("Önce giriş yap."); go("hesap"); return; } else KONU.tamHata = "Tam anlatım şu an açılamadı.";
     } catch (e) { KONU.tamHata = "Bağlantı kurulamadı. Tekrar dene."; }
     render();
@@ -10403,10 +10408,19 @@ const KONU_ACT = {
   },
   konuPlan() {
     const T = KONU.tam && KONU.tam.konu.tekrarAdimi; if (!T) return;
-    const gun = (todayIdx() + (T.aralikGun[0] || 1)) % 7, metin = String(T.baslik).slice(0, 140);
+    const gun = konuPlanGunu(todayIdx(), T), metin = konuPlanMetni(KONU.tam.konu.konu, T);
+    /* Aynı konu + aynı gün + YAPILMAMIŞ görev varsa eklenmez. Tamamlanmış görevden sonra dokunmak YENİ bir tekrar ekler (açık kullanıcı eylemi). */
     if (S.plan.tasks.some(x => x.text === metin && x.day === gun && !x.done)) { toast("Bu tekrar zaten planında."); return; }
-    S.plan.tasks.push({ id: uid(), day: gun, text: metin, s: KONU.tam.konu.ders, min: T.sureDk, done: false }); touch("plan"); toast("Tekrar adımı planına eklendi."); render();
-  }
+    S.plan.tasks.push({ id: uid(), day: gun, text: metin, s: KONU.tam.konu.ders, min: T.sureDk, done: false }); touch("plan"); toast("İlk tekrar planına eklendi."); render();
+  },
+  /* Açılış kaydı (POST ac): arka planda gider ama sonucu YOK SAYILMAZ. Başarısızlıkta öğrenciye açıkça söylenir; başarıda ayrıca "kaydedildi" denmez. */
+  async konuAcKaydet() {
+    const id = KONU.id; KONU.acDurum = "";
+    try { const r = await konuIste(id + "/ac", { method: "POST", body: "{}" }); if (KONU.id === id) KONU.acDurum = r.s === 200 ? "" : "hata"; }
+    catch (e) { if (KONU.id === id) KONU.acDurum = "hata"; }
+    if (KONU.id === id) render();
+  },
+  konuAcTekrar() { return KONU_ACT.konuAcKaydet(); }
 };
 const KONU_CHG = { konuSec(el) { KONU.sec[+el.dataset.i] = +el.value; render(); } };
 const KONU_SUB = {

@@ -113,3 +113,13 @@ class KonuIlgili {
   String get etiket => bekleyenEtiket;
   factory KonuIlgili.fromJson(Map<String, dynamic> j) => KonuIlgili(uygunSayi: (j['uygunSayi'] as num?)?.toInt());
 }
+
+/// Tekrar planı günü (haftanın günü, 0 = Pazartesi … 6 = Pazar): bugün + ilk tekrar aralığı (yoksa ya da 0 ise 1 gün). Pazar(6)+1 → Pazartesi(0). Web `konuPlanGunu` ile aynı kural.
+int konuPlanGunu(int bugunIdx, List<int> aralikGun) => (bugunIdx + (aralikGun.isEmpty || aralikGun.first == 0 ? 1 : aralikGun.first)) % 7;
+
+/// Plan görev metni (≤140): başlıkta konu adı yoksa başa eklenir; aynı başlığı taşıyan farklı konular birbirini "zaten planında" diye engellemesin. Şema değişmez. Web `konuPlanMetni` ile aynı.
+String konuPlanMetni(String konu, String baslik) {
+  final m = konu.isNotEmpty && !baslik.contains(konu) ? '$konu — $baslik' : baslik;
+  return m.length > 140 ? m.substring(0, 140) : m;
+}
+

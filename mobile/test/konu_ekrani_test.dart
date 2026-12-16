@@ -15,6 +15,7 @@ import 'package:http/testing.dart';
 /// Kanıt sınıfı: widget (Flutter widget render). Emülatör/simülatör/gerçek cihaz DEĞİL.
 class _Sunucu {
   bool kapali = false, satinAlmaAcik = false;
+  String? acModu; // null | 'kes' (bağlantı kesildi) | '503' (tablo hazır değil)
   /// /ilgili yanıtı: uygunSayi null → etiket yok. Sunucu etiketi "Bu konuya bağlı sorular" dese bile kimlikDurumu ai-onerisi ise mobil bekleyen etiketini gösterir.
   int? uygunSayi = 6;  // düzen testlerinde de aynı değer: 6
   String kimlikDurumu = 'ai-onerisi', ilgiliEtiket = 'Önerilen sorular — eğitmen incelemesi bekliyor';
@@ -54,6 +55,8 @@ class _Sunucu {
       return _y(200, {'skor': c.where((e) => e == 0).length, 'toplam': 3, 'sonuclar': [for (final e in c) {'id': 'y', 'secilen': e, 'dogru': e == 0, 'dogruSecenek': 0, 'aciklama': 'Açıklama'}], 'kisiselTekrar': {'kilitli': true, 'mesaj': 'Yanlışlarına göre kişisel tekrar Premium ile açılır.'}});
     }
     if (y == 'tyt-mat-x/ilgili') return _y(200, {'ders': 'mat', 'konular': ['Deneme konusu'], 'uygunSayi': uygunSayi, 'kimlikDurumu': kimlikDurumu, 'etiket': uygunSayi == null ? null : ilgiliEtiket, 'soruCoz': {'ders': 'mat', 'konu': 'Deneme konusu'}});
+    if (y == 'tyt-mat-x/ac' && acModu == 'kes') throw http.ClientException('bağlantı kesildi');
+    if (y == 'tyt-mat-x/ac' && acModu == '503') return _y(503, {'error': 'hazir_degil'});
     if (y == 'tyt-mat-x/ac') return _y(200, {'ok': true});
     if (y == 'tyt-mat-x/bitir') return _y(200, {'bitti': true, 'tekrarAdimi': {}, 'sonraki': {'id': 'tyt-mat-y', 'limit': _kilit}});
     return _y(404, {'error': 'bulunamadi'});
@@ -158,8 +161,8 @@ void main() {
         await t.pumpAndSettle();
         await _goster(t, find.textContaining('Önerilen sorular — eğitmen incelemesi bekliyor: 6 soru'));
         expect(find.textContaining('Önerilen sorular — eğitmen incelemesi bekliyor: 6 soru'), findsOneWidget);
-        await _goster(t, find.text('Tekrarı planıma ekle'));
-        expect(find.text('Tekrarı planıma ekle'), findsOneWidget);
+        await _goster(t, find.text('İlk tekrarı planıma ekle'));
+        expect(find.text('İlk tekrarı planıma ekle'), findsOneWidget);
         expect(t.takeException(), isNull);
       });
     }
@@ -216,27 +219,27 @@ void main() {
     await _tamaKadar(t, s);
     expect(s.yazmalar, isEmpty);
     expect(s.gorevler, isEmpty);
-    await _goster(t, find.text('Tekrarı planıma ekle'));
-    await t.tap(find.text('Tekrarı planıma ekle'));
+    await _goster(t, find.text('İlk tekrarı planıma ekle'));
+    await t.tap(find.text('İlk tekrarı planıma ekle'));
     await t.pumpAndSettle();
     expect(s.yazmalar, hasLength(1));
     expect(s.gorevler, hasLength(1));
-    expect(s.gorevler.first['text'], 'Tekrar adımı');
+    expect(s.gorevler.first['text'], 'Deneme konusu — Tekrar adımı');
     expect(s.gorevler.first['day'], 3); // Çarşamba(2) + 1 gün = Perşembe(3)
     expect(s.gorevler.first['min'], 15);
     expect(s.gorevler.first['s'], 'mat');
     expect(s.gorevler.first['done'], false);
-    expect(find.text('Tekrar adımı planına eklendi.'), findsOneWidget);
+    expect(find.text('İlk tekrar planına eklendi.'), findsOneWidget);
   });
 
   testWidgets('plan: aynı isteğin tekrarı çift görev oluşturmaz (ikinci dokunuş: "zaten planında", ek yazma yok)', (t) async {
     final s = _Sunucu();
     await _tamaKadar(t, s);
-    await _goster(t, find.text('Tekrarı planıma ekle'));
-    await t.tap(find.text('Tekrarı planıma ekle'));
+    await _goster(t, find.text('İlk tekrarı planıma ekle'));
+    await t.tap(find.text('İlk tekrarı planıma ekle'));
     await t.pumpAndSettle();
     await t.pump(const Duration(seconds: 5));
-    await t.tap(find.text('Tekrarı planıma ekle'));
+    await t.tap(find.text('İlk tekrarı planıma ekle'));
     await t.pumpAndSettle();
     expect(s.gorevler, hasLength(1));
     expect(s.yazmalar, hasLength(1));
@@ -246,8 +249,8 @@ void main() {
   testWidgets('plan: art arda hızlı iki dokunuş tek görev yazar (düğme yazım bitene dek kapalı)', (t) async {
     final s = _Sunucu();
     await _tamaKadar(t, s);
-    await _goster(t, find.text('Tekrarı planıma ekle'));
-    await t.tap(find.text('Tekrarı planıma ekle'));
+    await _goster(t, find.text('İlk tekrarı planıma ekle'));
+    await t.tap(find.text('İlk tekrarı planıma ekle'));
     await t.pump(); // yazım sürüyor: ikinci dokunuş
     final ikinci = find.text('Ekleniyor…');
     if (ikinci.evaluate().isNotEmpty) await t.tap(ikinci, warnIfMissed: false);
@@ -258,20 +261,91 @@ void main() {
   testWidgets('plan: koşullu yazma 409 verirse yeniden okuyup bir kez yazar; sonuçta yine tek görev', (t) async {
     final s = _Sunucu()..veriCakismasi = 1;
     await _tamaKadar(t, s);
-    await _goster(t, find.text('Tekrarı planıma ekle'));
-    await t.tap(find.text('Tekrarı planıma ekle'));
+    await _goster(t, find.text('İlk tekrarı planıma ekle'));
+    await t.tap(find.text('İlk tekrarı planıma ekle'));
     await t.pumpAndSettle();
     expect(s.yazmalar, hasLength(2)); // 1. deneme 409, 2. deneme başarılı
     expect(s.gorevler, hasLength(1));
   });
 
   testWidgets('plan: aynı konu başka bir cihazda zaten eklenmişse (planda var) hiç yazılmaz', (t) async {
-    final s = _Sunucu()..gorevler = [{'id': 'baska', 'day': 3, 'text': 'Tekrar adımı', 's': 'mat', 'min': 15, 'done': false}];
+    final s = _Sunucu()..gorevler = [{'id': 'baska', 'day': 3, 'text': 'Deneme konusu — Tekrar adımı', 's': 'mat', 'min': 15, 'done': false}];
     await _tamaKadar(t, s);
-    await _goster(t, find.text('Tekrarı planıma ekle'));
-    await t.tap(find.text('Tekrarı planıma ekle'));
+    await _goster(t, find.text('İlk tekrarı planıma ekle'));
+    await t.tap(find.text('İlk tekrarı planıma ekle'));
     await t.pumpAndSettle();
     expect(s.yazmalar, isEmpty);
     expect(s.gorevler, hasLength(1));
+  });
+
+  testWidgets('plan: Pazar → Pazartesi geçişi (Pazar + 1 gün = gün 0)', (t) async {
+    final s = _Sunucu();
+    await _tamaKadar(t, s, saat: DateTime(2026, 12, 20, 10)); // Pazar
+    await _goster(t, find.text('İlk tekrarı planıma ekle'));
+    await t.tap(find.text('İlk tekrarı planıma ekle'));
+    await t.pumpAndSettle();
+    expect(s.gorevler.single['day'], 0);
+  });
+
+  test('konuPlanGunu / konuPlanMetni: saf kurallar (web ile aynı)', () {
+    expect(konuPlanGunu(6, [1, 3, 7]), 0);
+    expect(konuPlanGunu(5, [1, 3, 7]), 6);
+    expect(konuPlanGunu(0, [0]), 1);
+    expect(konuPlanGunu(4, []), 5);
+    expect(konuPlanMetni('Üslü sayılar', 'Üslü sayılar · 5 soruluk tekrar'), 'Üslü sayılar · 5 soruluk tekrar');
+    expect(konuPlanMetni('Köklü sayılar', '5 soruluk tekrar'), isNot(konuPlanMetni('Üslü sayılar', '5 soruluk tekrar')));
+    expect(konuPlanMetni('K', 'x' * 200).length, 140);
+  });
+
+  testWidgets('plan: aynı başlıklı BAŞKA konunun görevi bu konunun eklenmesini engellemez', (t) async {
+    final s = _Sunucu()..gorevler = [{'id': 'baska', 'day': 3, 'text': 'Tekrar adımı', 's': 'mat', 'min': 15, 'done': false}];
+    await _tamaKadar(t, s);
+    await _goster(t, find.text('İlk tekrarı planıma ekle'));
+    await t.tap(find.text('İlk tekrarı planıma ekle'));
+    await t.pumpAndSettle();
+    expect(s.gorevler, hasLength(2));
+  });
+
+  testWidgets('plan: tamamlanmış görevden sonra dokunmak YENİ tekrar ekler, tamamlanan silinmez; sonra tekrar dokunmak çift eklemez', (t) async {
+    final s = _Sunucu()..gorevler = [{'id': 'bitmis', 'day': 3, 'text': 'Deneme konusu — Tekrar adımı', 's': 'mat', 'min': 15, 'done': true}];
+    await _tamaKadar(t, s);
+    await _goster(t, find.text('İlk tekrarı planıma ekle'));
+    await t.tap(find.text('İlk tekrarı planıma ekle'));
+    await t.pumpAndSettle();
+    expect(s.gorevler.map((g) => g['done']).toList(), [true, false]);
+    await t.pump(const Duration(seconds: 5));
+    await t.tap(find.text('İlk tekrarı planıma ekle'));
+    await t.pumpAndSettle();
+    expect(s.gorevler, hasLength(2));
+  });
+
+  testWidgets('plan düğmesi dürüst: yalnız İLK tekrar eklenir, 3./7. gün için tarihli tekrar henüz yok', (t) async {
+    await _tamaKadar(t, _Sunucu());
+    await _goster(t, find.text('İlk tekrarı planıma ekle'));
+    expect(find.textContaining('Plana yalnız İLK tekrar (1. gün sonrası) eklenir.'), findsOneWidget);
+    expect(find.textContaining('tarihli tekrar henüz yok'), findsOneWidget);
+    expect(find.text('Tekrarı planıma ekle'), findsNothing);
+  });
+
+  for (final mod in const ['kes', '503']) {
+    testWidgets('açılış kaydı başarısız ($mod): okuma sürer, "ilerlemene kaydedilemedi" uyarısı; "kaydedildi" denmez; tekrar deneyince uyarı kalkar', (t) async {
+      final s = _Sunucu()..acModu = mod;
+      await _tamaKadar(t, s);
+      expect(find.text('Birinci bölüm gövdesi'), findsOneWidget);
+      expect(find.text('Bu konunun açılışı ilerlemene kaydedilemedi.'), findsOneWidget);
+      expect(find.textContaining('kaydedildi'), findsNothing);
+      s.acModu = null;
+      await _goster(t, find.text('Kaydı tekrar dene'));
+      await t.tap(find.text('Kaydı tekrar dene'));
+      await t.pumpAndSettle();
+      expect(find.text('Bu konunun açılışı ilerlemene kaydedilemedi.'), findsNothing);
+      expect(find.textContaining('kaydedildi'), findsNothing);
+      expect(s.istekler.where((e) => e == 'POST /api/konu/tyt-mat-x/ac').length, 2);
+    });
+  }
+
+  testWidgets('açılış kaydı başarılıysa uyarı yok', (t) async {
+    await _tamaKadar(t, _Sunucu());
+    expect(find.text('Bu konunun açılışı ilerlemene kaydedilemedi.'), findsNothing);
   });
 }

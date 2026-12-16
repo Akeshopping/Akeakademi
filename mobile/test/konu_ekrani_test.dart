@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:ake_akademi/durum/uygulama.dart';
 import 'package:ake_akademi/ui/konu.dart';
+import 'package:ake_akademi/veri/konu.dart';
 import 'package:ake_akademi/ui/tema.dart';
 import 'package:ake_akademi/veri/api.dart';
 import 'package:ake_akademi/veri/ilerleme.dart';

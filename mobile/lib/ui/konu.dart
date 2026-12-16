@@ -217,10 +217,11 @@ class _KonuEkraniState extends State<KonuEkrani> {
       if (_acHata)
         KartKutu(child: Semantics(liveRegion: true, container: true, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Text('Bu konunun açılışı ilerlemene kaydedilemedi.', style: TextStyle(fontWeight: FontWeight.w700)),
-          const SizedBox(height: 4),
-          const Text('Okumaya devam edebilirsin. Bağlantını kontrol edip tekrar dene.'),
-          const SizedBox(height: 8),
+          const SizedBox(height: 6),
+          // Eylem başlığın hemen altında: büyük yazı/320 dp'de de ilk görünümde kalır; ipucu eylemin ALTINDA.
           AkeDugme('Kaydı tekrar dene', basinca: () => _acKaydet(k.ozet.id)),
+          const SizedBox(height: 6),
+          const Text('Okumaya devam edebilirsin.', style: TextStyle(fontSize: 13)),
         ]))),
       if (k.ozet.etiket != null) KartKutu(child: Semantics(liveRegion: true, child: Text('${k.ozet.etiket}${k.ozet.kazanimNotu != null ? '\n${k.ozet.kazanimNotu}' : ''}', style: const TextStyle(fontWeight: FontWeight.w700)))),
       KartKutu(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

@@ -1,0 +1,1232 @@
+[
+ {
+  "id": "kp1-mat-001",
+  "taslak": "O1",
+  "konu": "Olasılık",
+  "d": 2,
+  "beceri": "sıralı çiftlerde koşullu sayma (geri koymadan çekiliş)",
+  "kurgu": "numaralı kartlar; ilk kart 3'ün katı, ikinci kart ilkinden küçük",
+  "zor": "İki koşulun birlikte izlenmesi ve 'ikinci kart küçük' olma sayısının ilk karta göre değişmesi gerekir; ama tek aşamalı sayma olduğundan orta.",
+  "ikinciYontem": "Python: 1–9 arası tüm sıralı (i, j), i≠j çiftlerinin tam taraması.",
+  "dogruHarf": "D",
+  "dogru": "5/24",
+  "siklar": [
+   {
+    "harf": "A",
+    "deger": "1/8",
+    "dogru": false,
+    "hata": "'Küçük' yerine 'büyük' koşulunu saymak"
+   },
+   {
+    "harf": "B",
+    "deger": "1/6",
+    "dogru": false,
+    "hata": "İkinci kartın küçük olma olasılığını her zaman 1/2 sanmak (kartın sayısı değiştikçe seçenek sayısı da değişir)"
+   },
+   {
+    "harf": "C",
+    "deger": "5/27",
+    "dogru": false,
+    "hata": "Kartları geri koyarak çekilmiş gibi 9·9 = 81 sıralı çift almak"
+   },
+   {
+    "harf": "D",
+    "deger": "5/24",
+    "dogru": true,
+    "hata": null
+   },
+   {
+    "harf": "E",
+    "deger": "5/12",
+    "dogru": false,
+    "hata": "Paydada sıralı çift yerine sırasız çift sayısı C(9,2) = 36 almak"
+   }
+  ],
+  "cozum": [
+   "Sıralı çiftlerin sayısı 9·8 = 72.",
+   "Birinci kart 3 ise ikinci kart 1 ya da 2 olabilir: 2 durum; 6 ise 5 durum; 9 ise 8 durum.",
+   "İstenen durum sayısı 2 + 5 + 8 = 15.",
+   "Olasılık = 15/72 = 5/24."
+  ]
+ },
+ {
+  "id": "kp1-mat-002",
+  "taslak": "P1",
+  "konu": "Permütasyon ve Kombinasyon",
+  "d": 2,
+  "beceri": "bölünebilme koşuluyla rakam sayma",
+  "kurgu": "1–6 rakamlarıyla, rakamları farklı üç basamaklı sayılar; 4'e bölünebilme",
+  "zor": "4'e bölünebilme için son iki basamak çiftleri bulunup ilk basamak seçilir; bilinen tek kalıp, koşullar ardışık uygulanır. Kalıp bilindiğinde rutin olduğundan orta. (İlk yazımda zor adayı etiketliydi; ‘şablon dışı içgörü veya birbirini etkileyen koşul’ ölçütüne uymadığı için düşürüldü.)",
+  "ikinciYontem": "Python: 100–999 arası her sayının rakam kümesi, farklılık ve 4'e bölünebilme açısından taranması.",
+  "dogruHarf": "A",
+  "dogru": "32",
+  "siklar": [
+   {
+    "harf": "A",
+    "deger": "32",
+    "dogru": true,
+    "hata": null
+   },
+   {
+    "harf": "B",
+    "deger": "36",
+    "dogru": false,
+    "hata": "Son iki basamak olarak 44 gibi rakamı tekrarlı çifti de saymak"
+   },
+   {
+    "harf": "C",
+    "deger": "40",
+    "dogru": false,
+    "hata": "İlk basamağı seçerken yalnızca son basamaktaki rakamı dışlayıp ikinci basamaktakini unutmak (8·5)"
+   },
+   {
+    "harf": "D",
+    "deger": "48",
+    "dogru": false,
+    "hata": "Rakamların farklı olması koşulunu ilk basamak için uygulamamak (8·6)"
+   },
+   {
+    "harf": "E",
+    "deger": "60",
+    "dogru": false,
+    "hata": "4'e bölünmeyi 'çift sayı olma' ile karıştırmak: son rakam çift ise 3·5·4"
+   }
+  ],
+  "cozum": [
+   "Bir sayı, son iki basamağından oluşan sayı 4'ün katıysa 4'e bölünür.",
+   "Rakamları farklı ve 1–6 rakamlarından oluşan 4'ün katı çiftler: 12, 16, 24, 32, 36, 52, 56, 64 → 8 çift.",
+   "Her çift için yüzler basamağına kalan 4 rakamdan biri gelir: 8·4 = 32."
+  ]
+ },
+ {
+  "id": "kp1-mat-003",
+  "taslak": "F1",
+  "konu": "Fonksiyonlar",
+  "d": 1,
+  "beceri": "özyinelemeli tanımı adım adım uygulamak",
+  "kurgu": "f(x+1)=2f(x)−3, f(1)=5; f(4)",
+  "zor": "Üç ardışık mekanik adım; kavramsal içgörü ve tuzak yok, yalnızca adım sayısı hatası olası. Kolay. (İlk etiket orta; ölçüte göre kolay adayı.)",
+  "ikinciYontem": "Python: özyinelemeyi döngüyle çalıştırma ve kapalı biçim f(n)=2^n+3 ile ayrı denetleme.",
+  "dogruHarf": "B",
+  "dogru": "19",
+  "siklar": [
+   {
+    "harf": "A",
+    "deger": "11",
+    "dogru": false,
+    "hata": "Bir adım eksik uygulamak (f(3) değerini vermek); fonksiyonu doğrusal sanıp aynı farkla (+2) ilerlemek de aynı sonucu verir"
+   },
+   {
+    "harf": "B",
+    "deger": "19",
+    "dogru": true,
+    "hata": null
+   },
+   {
+    "harf": "C",
+    "deger": "22",
+    "dogru": false,
+    "hata": "Son adımda 3'ü çıkarmayı unutmak"
+   },
+   {
+    "harf": "D",
+    "deger": "35",
+    "dogru": false,
+    "hata": "Bir adım fazla uygulamak (f(5) değerini vermek)"
+   },
+   {
+    "harf": "E",
+    "deger": "37",
+    "dogru": false,
+    "hata": "−3'ü yalnız bir kez çıkarmak: 2³·5 − 3"
+   }
+  ],
+  "cozum": [
+   "f(2) = 2·5 − 3 = 7.",
+   "f(3) = 2·7 − 3 = 11.",
+   "f(4) = 2·11 − 3 = 19."
+  ]
+ },
+ {
+  "id": "kp1-mat-004",
+  "taslak": "M3",
+  "konu": "Mutlak değer",
+  "d": 2,
+  "beceri": "iki mutlak değer koşulundan tüm değer çiftlerini sayma",
+  "kurgu": "|x−3|=5, |y+2|=4; x·y değerlerinin toplamı",
+  "zor": "Her değişkenin iki değerinin dört çarpımı da bulunmalı; işlem sayısı çok ama kavram tek, bu yüzden orta.",
+  "ikinciYontem": "Python: x ve y için −50…50 tam sayı taraması; tüm geçerli çiftlerin çarpımlarının toplanması.",
+  "dogruHarf": "B",
+  "dogru": "−24",
+  "siklar": [
+   {
+    "harf": "A",
+    "deger": "−32",
+    "dogru": false,
+    "hata": "x için yalnız x = 8 değerini almak"
+   },
+   {
+    "harf": "B",
+    "deger": "−24",
+    "dogru": true,
+    "hata": null
+   },
+   {
+    "harf": "C",
+    "deger": "12",
+    "dogru": false,
+    "hata": "y için yalnız y = 2 değerini almak"
+   },
+   {
+    "harf": "D",
+    "deger": "24",
+    "dogru": false,
+    "hata": "|y + 2| = 4 için y = −2 ± 4 yerine y = 2 ± 4 almak (işaret hatası): (8 − 2)(6 − 2)"
+   },
+   {
+    "harf": "E",
+    "deger": "28",
+    "dogru": false,
+    "hata": "Negatif çarpımları unutup yalnız pozitif olanları toplamak"
+   }
+  ],
+  "cozum": [
+   "|x − 3| = 5 → x = 8 ya da x = −2; |y + 2| = 4 → y = 2 ya da y = −6.",
+   "Çarpımlar: 8·2 = 16, 8·(−6) = −48, (−2)·2 = −4, (−2)·(−6) = 12 (dördü de farklı).",
+   "Toplam: 16 − 48 − 4 + 12 = -24."
+  ]
+ },
+ {
+  "id": "kp1-mat-005",
+  "taslak": "H1",
+  "konu": "Hareket Problemleri",
+  "d": 2,
+  "beceri": "zıt ve aynı yönde geçiş süresi ve boy toplamı",
+  "kurgu": "iki tren; zıt yönde 12 s, aynı yönde 60 s; yavaş trenin hızı (km/sa)",
+  "zor": "Her iki durumda yol olarak boyların toplamı alınmalı, iki denklem birlikte çözülmeli ve m/s ↔ km/sa dönüşümü yapılmalı; yine de standart iki denklemli kurgu olduğundan orta.",
+  "ikinciYontem": "Python: tam sayı m/s hız çiftlerinin taranması (0–200).",
+  "dogruHarf": "C",
+  "dogru": "36",
+  "siklar": [
+   {
+    "harf": "A",
+    "deger": "10",
+    "dogru": false,
+    "hata": "Hızı m/s olarak bırakıp km/sa'ye çevirmemek"
+   },
+   {
+    "harf": "B",
+    "deger": "18",
+    "dogru": false,
+    "hata": "Hızlar farkını vermek"
+   },
+   {
+    "harf": "C",
+    "deger": "36",
+    "dogru": true,
+    "hata": null
+   },
+   {
+    "harf": "D",
+    "deger": "54",
+    "dogru": false,
+    "hata": "Yavaş yerine hızlı trenin hızını vermek"
+   },
+   {
+    "harf": "E",
+    "deger": "90",
+    "dogru": false,
+    "hata": "İki trenin hızları toplamını (zıt yön hızını) vermek"
+   }
+  ],
+  "cozum": [
+   "Her iki durumda alınan yol, iki trenin boyları toplamı olan 300 m'dir.",
+   "Zıt yönde: v₁ + v₂ = 300/12 = 25 m/s. Aynı yönde: v₁ − v₂ = 300/60 = 5 m/s.",
+   "v₁ = 15 m/s, v₂ = 10 m/s. Yavaş trenin hızı 10·3,6 = 36 km/sa."
+  ]
+ },
+ {
+  "id": "kp1-mat-006",
+  "taslak": "I1",
+  "konu": "İş problemleri",
+  "d": 2,
+  "beceri": "kısmi çalışma süresi ve kalan işi ayrı hesaplama",
+  "kurgu": "A 20 gün, B 30 gün; birlikte başlayıp A ayrılıyor, B kalan işi 10 günde bitiriyor",
+  "zor": "İşin iki aşamaya ayrılması ve ortak çalışma hızının kullanılması gerekir; orta.",
+  "ikinciYontem": "Python: A'nın çalıştığı gün sayısının 1/10 adımla kesin kesir taraması.",
+  "dogruHarf": "A",
+  "dogru": "8",
+  "siklar": [
+   {
+    "harf": "A",
+    "deger": "8",
+    "dogru": true,
+    "hata": null
+   },
+   {
+    "harf": "B",
+    "deger": "10",
+    "dogru": false,
+    "hata": "A'nın da B'nin kalan çalıştığı kadar (10 gün) çalıştığını sanmak"
+   },
+   {
+    "harf": "C",
+    "deger": "12",
+    "dogru": false,
+    "hata": "A ve B'nin işi birlikte bitirme süresini (12 gün) vermek"
+   },
+   {
+    "harf": "D",
+    "deger": "40/3",
+    "dogru": false,
+    "hata": "Birlikte yapılan işi yalnız A'nın hızına bölmek"
+   },
+   {
+    "harf": "E",
+    "deger": "20",
+    "dogru": false,
+    "hata": "Birlikte yapılan işi yalnız B'nin hızına bölmek"
+   }
+  ],
+  "cozum": [
+   "A'nın hızı 1/20, B'nin hızı 1/30; birlikte 1/12 iş/gün.",
+   "B'nin son 10 günde yaptığı iş 10/30 = 1/3; birlikte yapılan iş 1 − 1/3 = 2/3.",
+   "A'nın çalıştığı süre: (2/3) ÷ (1/12) = 8 gün."
+  ]
+ },
+ {
+  "id": "kp1-mat-007",
+  "taslak": "A1",
+  "konu": "Ortalama",
+  "d": 2,
+  "beceri": "ortalamadan toplam bulup uç değerleri ayırmak",
+  "kurgu": "8 puan, ortalama 62; uçlar çıkınca ortalama 60; fark 24; en düşük puan",
+  "zor": "Toplamlardan iki ucun toplamı bulunup farkla birleştirilmeli; iki adım, orta.",
+  "ikinciYontem": "Python: en düşük puanın 0–100 taranması; ortadaki altı puanın tümü 60 alınarak ortalama koşullarının denetlenmesi.",
+  "dogruHarf": "A",
+  "dogru": "56",
+  "siklar": [
+   {
+    "harf": "A",
+    "deger": "56",
+    "dogru": true,
+    "hata": null
+   },
+   {
+    "harf": "B",
+    "deger": "62",
+    "dogru": false,
+    "hata": "Genel ortalamayı en düşük puan sanmak"
+   },
+   {
+    "harf": "C",
+    "deger": "68",
+    "dogru": false,
+    "hata": "İki ucun ortalamasını (en düşük puan sanmak)"
+   },
+   {
+    "harf": "D",
+    "deger": "80",
+    "dogru": false,
+    "hata": "En düşük yerine en yüksek puanı vermek"
+   },
+   {
+    "harf": "E",
+    "deger": "112",
+    "dogru": false,
+    "hata": "(Toplam − fark) değerini ikiye bölmeyi unutmak"
+   }
+  ],
+  "cozum": [
+   "Tüm puanların toplamı 8·62 = 496; ortadaki altı puanın toplamı 6·60 = 360.",
+   "İki ucun toplamı 496 − 360 = 136.",
+   "En düşük x ise en yüksek x + 24: 2x + 24 = 136 → x = 56."
+  ]
+ },
+ {
+  "id": "kp1-mat-008",
+  "taslak": "K2",
+  "konu": "Kümeler",
+  "d": 1,
+  "beceri": "belirli elemanı içeren ve içermeyen alt kümeleri saymak",
+  "kurgu": "A={1,…,8}; 4 elemanlı alt kümelerden 1'i içeren, 8'i içermeyenler",
+  "zor": "Bir eleman içeride, biri dışarıda; kalan elemanlardan seçim tek adım. Kolay. (İlk etiket orta; ölçüte göre kolay adayı.)",
+  "ikinciYontem": "Python: 8 elemanlı kümenin 70 tane 4 elemanlı alt kümesinin tek tek incelenmesi.",
+  "dogruHarf": "C",
+  "dogru": "20",
+  "siklar": [
+   {
+    "harf": "A",
+    "deger": "10",
+    "dogru": false,
+    "hata": "Kalan eleman sayısını 5 sanmak (2 eleman daha dışlamak)"
+   },
+   {
+    "harf": "B",
+    "deger": "15",
+    "dogru": false,
+    "hata": "Kalan 6 elemandan 3 yerine 4 eleman seçmek"
+   },
+   {
+    "harf": "C",
+    "deger": "20",
+    "dogru": true,
+    "hata": null
+   },
+   {
+    "harf": "D",
+    "deger": "35",
+    "dogru": false,
+    "hata": "8'i dışlama koşulunu dikkate almadan kalan 7 elemandan 3 seçmek"
+   },
+   {
+    "harf": "E",
+    "deger": "56",
+    "dogru": false,
+    "hata": "1'in içerilmesini sayıp kalan 8 elemandan 3 seçmek"
+   }
+  ],
+  "cozum": [
+   "1 mutlaka içeride, 8 mutlaka dışarıda; geriye {2, 3, 4, 5, 6, 7} kalan 6 eleman var.",
+   "Alt kümede 3 eleman daha gerekir: C(6,3) = 20."
+  ]
+ },
+ {
+  "id": "kp1-mat-009",
+  "taslak": "O2",
+  "konu": "Olasılık",
+  "d": 2,
+  "beceri": "bağımsız olaylarda 'en az iki' için durum ayırma",
+  "kurgu": "üç cihaz farklı çalışma olasılıkları; en az ikisi çalışıyor",
+  "zor": "Üç bağımsız olayda dört durumun (tam iki için üç kol + üçü birden) çarpım toplamı; bilinen kalıp, içgörü gerekmez, yalnız dikkatli sayım. Orta. (İlk etiket zor adayıydı; ölçüte uymadığı için düşürüldü.)",
+  "ikinciYontem": "Python: 2³ = 8 çalışma/çalışmama sonucunun kesin kesirlerle tam taraması.",
+  "dogruHarf": "D",
+  "dogru": "17/24",
+  "siklar": [
+   {
+    "harf": "A",
+    "deger": "1/4",
+    "dogru": false,
+    "hata": "Yalnız üç cihazın birden çalışma olasılığını vermek"
+   },
+   {
+    "harf": "B",
+    "deger": "11/24",
+    "dogru": false,
+    "hata": "'En az iki' yerine yalnız 'tam iki cihaz çalışır' durumunu hesaplamak (üçünün de çalıştığı durumu unutmak)"
+   },
+   {
+    "harf": "C",
+    "deger": "23/36",
+    "dogru": false,
+    "hata": "Olasılıkların aritmetik ortalamasını almak"
+   },
+   {
+    "harf": "D",
+    "deger": "17/24",
+    "dogru": true,
+    "hata": null
+   },
+   {
+    "harf": "E",
+    "deger": "23/24",
+    "dogru": false,
+    "hata": "'En az bir cihaz çalışır' olasılığını hesaplamak (1 − hiçbiri)"
+   }
+  ],
+  "cozum": [
+   "Üç cihaz için çalışma olasılıkları 1/2, 2/3, 3/4; çalışmama olasılıkları 1/2, 1/3, 1/4.",
+   "Üçü de çalışır: 1/4.",
+   "Tam ikisi çalışır: (1/2·2/3·1/4) + (1/2·1/3·3/4) + (1/2·2/3·3/4) = 1/12 + 1/8 + 1/4 = 11/24.",
+   "En az iki: 1/4 + 11/24 = 17/24."
+  ]
+ },
+ {
+  "id": "kp1-mat-010",
+  "taslak": "U2",
+  "konu": "Üslü sayılar",
+  "d": 2,
+  "beceri": "çarpanlara ayırıp iki üs koşulunu birlikte sağlamak (yukarı yuvarlama)",
+  "kurgu": "20^n sayısı 2^15·5^9 ile bölünebilir; en küçük n",
+  "zor": "İki ayrı üs koşulundan birinin tam sayı olmayan alt sınır vermesi (7,5) ve diğerinin baskın çıkması izlenmeli; orta.",
+  "ikinciYontem": "Python: n = 1…40 için 20^n sayısının 2^15·5^9'a bölünebilirliğinin büyük tam sayıyla denetlenmesi.",
+  "dogruHarf": "C",
+  "dogru": "9",
+  "siklar": [
+   {
+    "harf": "A",
+    "deger": "7",
+    "dogru": false,
+    "hata": "Yalnız 2'nin üssünü dikkate alıp 7,5'i aşağı yuvarlamak"
+   },
+   {
+    "harf": "B",
+    "deger": "8",
+    "dogru": false,
+    "hata": "Yalnız 2'nin üssünü dikkate almak (7,5 yukarı yuvarlanır → 8)"
+   },
+   {
+    "harf": "C",
+    "deger": "9",
+    "dogru": true,
+    "hata": null
+   },
+   {
+    "harf": "D",
+    "deger": "15",
+    "dogru": false,
+    "hata": "Üslerden en büyüğünü (15) doğrudan n sanmak"
+   },
+   {
+    "harf": "E",
+    "deger": "24",
+    "dogru": false,
+    "hata": "İki üssü toplamak"
+   }
+  ],
+  "cozum": [
+   "20^n = (2²·5)^n = 2^(2n)·5^n.",
+   "2'nin üssü için 2n ≥ 15 → n ≥ 7,5 → n ≥ 8; 5'in üssü için n ≥ 9.",
+   "İki koşul birlikte sağlanmalı: n ≥ 9; en küçük n = 9."
+  ]
+ },
+ {
+  "id": "kp1-mat-011",
+  "taslak": "P3",
+  "konu": "Permütasyon ve Kombinasyon",
+  "d": 1,
+  "beceri": "koşullu seçimde doğrusal noktaları dışlama",
+  "kurgu": "9 nokta, 4'ü doğrusal; oluşan üçgen sayısı",
+  "zor": "Tek fikir: doğrusal üçlüler üçgen vermez, C(9,3) − C(4,3). Kolay. (İlk etiket orta; ölçüte göre kolay adayı.)",
+  "ikinciYontem": "Python: koordinatlı 9 nokta kurulup 84 üçlünün alanının tek tek hesaplanması (varlık denetimi dahil).",
+  "dogruHarf": "E",
+  "dogru": "80",
+  "siklar": [
+   {
+    "harf": "A",
+    "deger": "40",
+    "dogru": false,
+    "hata": "Yalnız iki köşesi doğrusal dışı, biri doğrusal noktalardan olan üçgenleri saymak: C(5,2)·4"
+   },
+   {
+    "harf": "B",
+    "deger": "50",
+    "dogru": false,
+    "hata": "Üçgenleri durumlara ayırırken iki köşesi doğrusal noktalardan olanları unutmak: C(5,3) + 4·C(5,2)"
+   },
+   {
+    "harf": "C",
+    "deger": "70",
+    "dogru": false,
+    "hata": "Üç köşesi de doğrusal dışı olan üçgenleri (C(5,3)) saymayı unutmak"
+   },
+   {
+    "harf": "D",
+    "deger": "78",
+    "dogru": false,
+    "hata": "Doğrusal dörtlüden C(4,3) yerine C(4,2) = 6 çıkarmak"
+   },
+   {
+    "harf": "E",
+    "deger": "80",
+    "dogru": true,
+    "hata": null
+   }
+  ],
+  "cozum": [
+   "9 noktadan 3 nokta seçmenin yolu C(9,3) = 84.",
+   "Aynı doğru üzerindeki 4 noktadan seçilen üçlüler üçgen oluşturmaz: C(4,3) = 4.",
+   "Üçgen sayısı 84 − 4 = 80.",
+   "(Doğrulama: C(5,3) + 4·C(5,2) + C(4,2)·5 = 10 + 40 + 30 = 80.)"
+  ]
+ },
+ {
+  "id": "kp1-mat-012",
+  "taslak": "F2",
+  "konu": "Fonksiyonlar",
+  "d": 3,
+  "beceri": "parçalı fonksiyonun bileşkesi ve dal koşulu denetimi",
+  "kurgu": "iki kollu f; f(f(x))=7 köklerinin toplamı",
+  "zor": "İç ve dış fonksiyonda hangi kolun geçerli olduğu iki aşamada denetlenmeli; ara değerin (3) hangi kola düştüğü ve her iki iç değerin kendi koşulunu sağlaması gerekir.",
+  "ikinciYontem": "Python: x değerlerinin ince ızgarada (1/6 adım) kesin kesirle taranması.",
+  "dogruHarf": "C",
+  "dogru": "2/3",
+  "siklar": [
+   {
+    "harf": "A",
+    "deger": "−5/3",
+    "dogru": false,
+    "hata": "Toplam yerine çarpımı vermek"
+   },
+   {
+    "harf": "B",
+    "deger": "−1",
+    "dogru": false,
+    "hata": "Yalnız alt kolu (x < 1) kullanmak: x + 8 = 7"
+   },
+   {
+    "harf": "C",
+    "deger": "2/3",
+    "dogru": true,
+    "hata": null
+   },
+   {
+    "harf": "D",
+    "deger": "5/3",
+    "dogru": false,
+    "hata": "Yalnız üst kolu (x ≥ 1) kullanmak: 9x − 8 = 7"
+   },
+   {
+    "harf": "E",
+    "deger": "11/3",
+    "dogru": false,
+    "hata": "Ara değer y = 3'ü de x çözümlerine eklemek"
+   }
+  ],
+  "cozum": [
+   "f(y) = 7 için: y < 1 ise y + 4 = 7 → y = 3 (koşula uymaz); y ≥ 1 ise 3y − 2 = 7 → y = 3 (uyar). Yani f(x) = 3 olmalı.",
+   "f(x) = 3: x < 1 ise x + 4 = 3 → x = −1 (uyar); x ≥ 1 ise 3x − 2 = 3 → x = 5/3 (uyar).",
+   "Toplam: −1 + 5/3 = 2/3."
+  ]
+ },
+ {
+  "id": "kp1-mat-013",
+  "taslak": "M4",
+  "konu": "Mutlak değer",
+  "d": 2,
+  "beceri": "mutlak değerlerin toplamının en küçük değerini kritik noktaların konumuyla bulmak",
+  "kurgu": "|x−3|+|x+5|+|x−9| en küçük değeri; ortadaki kritik noktada minimum",
+  "zor": "Üç terimli toplamda minimumun üç kritik noktanın ortancasında olduğu görülmeli; aralık aralık açmadan da, açarak da çözülebildiği için orta.",
+  "ikinciYontem": "Python: x'in [−20, 20] aralığında 1/6 adımlı kesin kesir taraması ve her aralıkta doğrusal parçaların uç değerlerinin ayrı hesabı.",
+  "dogruHarf": "B",
+  "dogru": "14",
+  "siklar": [
+   {
+    "harf": "A",
+    "deger": "8",
+    "dogru": false,
+    "hata": "Yalnız ilk iki terimin en küçük değerini (8) almak, üçüncü terimi unutmak"
+   },
+   {
+    "harf": "B",
+    "deger": "14",
+    "dogru": true,
+    "hata": null
+   },
+   {
+    "harf": "C",
+    "deger": "50/3",
+    "dogru": false,
+    "hata": "x'i üç kritik noktanın aritmetik ortalaması (1/3) alıp değeri hesaplamak"
+   },
+   {
+    "harf": "D",
+    "deger": "20",
+    "dogru": false,
+    "hata": "En sağdaki kritik nokta x = 9'da en küçük değerin oluştuğunu sanmak"
+   },
+   {
+    "harf": "E",
+    "deger": "22",
+    "dogru": false,
+    "hata": "En soldaki kritik nokta x = −5'te en küçük değerin oluştuğunu sanmak"
+   }
+  ],
+  "cozum": [
+   "Kritik noktalar −5, 3, 9. Toplam her aralıkta doğrusaldır; eğim x < −5'te −3, −5 < x < 3'te −1, 3 < x < 9'da +1, x > 9'da +3.",
+   "Eğim işaret değiştirdiği nokta x = 3'tür (ortadaki kritik nokta): |3 − 3| + |3 + 5| + |3 − 9| = 0 + 8 + 6 = 14.",
+   "Karşılaştırma: x = −5'te 22, x = 9'da 20; en küçük değer 14."
+  ]
+ },
+ {
+  "id": "kp1-mat-014",
+  "taslak": "H3",
+  "konu": "Hareket Problemleri",
+  "d": 3,
+  "beceri": "periyodik kalkışlarda karşılaşma sayısını uç durumları dışlayarak saymak",
+  "kurgu": "A–B hattında her 20 dakikada kalkan otobüsler; 3 saatlik yolculukta karşıdan gelenlerle karşılaşma sayısı (terminaller hariç)",
+  "zor": "Karşılaşılan otobüslerin kalkış zamanı aralığı (−180, +180) dakika olarak kurulmalı, uç noktalar (terminalde buluşma) dışlanmalı ve aralıktaki 20'nin katları doğru sayılmalıdır; formül yok, uç durum denetimi gerekir.",
+  "ikinciYontem": "Python: kalkış zamanı 20k dakika olan otobüsler için karşılaşma anının kesin kesirle bulunup 0 < an < 180 ve otobüsün yolda olma koşulunun denetlenmesi (k = −100…100).",
+  "dogruHarf": "D",
+  "dogru": "17",
+  "siklar": [
+   {
+    "harf": "A",
+    "deger": "9",
+    "dogru": false,
+    "hata": "Yalnız yolculuk süresince kalkan otobüsleri sayıp (180 ÷ 20) yolda zaten bulunanları unutmak"
+   },
+   {
+    "harf": "B",
+    "deger": "10",
+    "dogru": false,
+    "hata": "Yolculuk süresince kalkan 9 otobüse kalkış anındakini ekleyip (10) yolda zaten bulunanları yine unutmak"
+   },
+   {
+    "harf": "C",
+    "deger": "16",
+    "dogru": false,
+    "hata": "İki yandaki 8'er otobüsü sayıp tam karşılaşma anında kalkan otobüsü unutmak"
+   },
+   {
+    "harf": "D",
+    "deger": "17",
+    "dogru": true,
+    "hata": null
+   },
+   {
+    "harf": "E",
+    "deger": "18",
+    "dogru": false,
+    "hata": "Bir kentteki buluşmayı (terminalde) da karşılaşma saymak"
+   }
+  ],
+  "cozum": [
+   "Yolculuk 180 dakika sürer. B'den kalkış anı 20k dakika (yolcunun kalkışı t = 0) olan otobüs, yolcuyla t = 90 + 10k dakikada karşılaşır (iki araç birlikte 180 dakikalık yolu kat eder).",
+   "Karşılaşma yolculuk sırasında (0 < t < 180) olmalı: −9 < k < 9 → k = −8, −7, …, 8. Bu aralıkta otobüs de yoldadır.",
+   "k = ±9 değerlerinde karşılaşma terminalde (kalkış veya varış kentinde) olur ve sayılmaz. Toplam 17 otobüs."
+  ]
+ },
+ {
+  "id": "kp1-mat-015",
+  "taslak": "A2",
+  "konu": "Ortalama",
+  "d": 3,
+  "beceri": "ortalama, medyan ve sıralama kısıtlarını birlikte kullanarak uç değer bulmak",
+  "kurgu": "farklı 5 pozitif tam sayı; ortalama 12, medyan 11, en büyük 20; en küçük sayı en çok",
+  "zor": "Ortalama toplam kısıtı, medyan ve farklı pozitif tam sayı koşulları ile sıra kısıtları (b<11<d<20) birlikte yönetilmeli; en büyük a'yı bulmak için diğerlerinin sınırları ayarlanmalı.",
+  "ikinciYontem": "Python: a<b<c<d<e sıralı tüm tam sayı beşlilerinin (e=20, c=11, toplam 60) taranması.",
+  "dogruHarf": "C",
+  "dogru": "8",
+  "siklar": [
+   {
+    "harf": "A",
+    "deger": "5",
+    "dogru": false,
+    "hata": "Toplamı 5·12 yerine medyanla 5·11 = 55 almak (ortalama–medyan karışıklığı)"
+   },
+   {
+    "harf": "B",
+    "deger": "7",
+    "dogru": false,
+    "hata": "Ayrık ve geçerli bir çözümü (a = 7) en büyük sanmak"
+   },
+   {
+    "harf": "C",
+    "deger": "8",
+    "dogru": true,
+    "hata": null
+   },
+   {
+    "harf": "D",
+    "deger": "9",
+    "dogru": false,
+    "hata": "d > 11 koşulunu unutup a = 9, b = 10 almak (d = 10 çıkar, medyandan küçük)"
+   },
+   {
+    "harf": "E",
+    "deger": "10",
+    "dogru": false,
+    "hata": "a'yı yalnız c = 11'den küçük olacak şekilde 10 sanmak"
+   }
+  ],
+  "cozum": [
+   "Toplam 5·12 = 60; c = 11, e = 20 → a + b + d = 29.",
+   "Kısıtlar: a < b < 11, 11 < d < 20 (tam sayı), hepsi pozitif.",
+   "a'yı büyütmek için b = a + 1 alınır: 2a + 1 + d = 29 → d = 28 − 2a ve d ≥ 12 → a ≤ 8. a = 8, b = 9, d = 12 sağlar (8 < 9 < 11 < 12 < 20).",
+   "a = 9 ise b = 10 olur, d = 10 çıkar ve d > 11 koşulu bozulur. En büyük a = 8."
+  ]
+ },
+ {
+  "id": "kp1-mat-016",
+  "taslak": "V1",
+  "konu": "Veri analizi",
+  "d": 1,
+  "beceri": "daire grafiğinin merkez açılarından sayıya geçmek",
+  "kurgu": "720 öğrenci; 9. sınıf 120°, 10. sınıf 90°; 11. sınıf 12. sınıfın 2 katı; 12. sınıf sayısı",
+  "zor": "Açıdan öğrenci sayısına geçiş ve oranla paylaştırma; üç basit adım. Kolay. (İlk etiket orta; ölçüte göre kolay adayı.)",
+  "ikinciYontem": "Python: 12. sınıfın merkez açısının 0–150 tam sayı taraması.",
+  "dogruHarf": "A",
+  "dogru": "100",
+  "siklar": [
+   {
+    "harf": "A",
+    "deger": "100",
+    "dogru": true,
+    "hata": null
+   },
+   {
+    "harf": "B",
+    "deger": "150",
+    "dogru": false,
+    "hata": "Kalan açıyı iki sınıfa eşit (75°) bölmek"
+   },
+   {
+    "harf": "C",
+    "deger": "180",
+    "dogru": false,
+    "hata": "10. sınıfın öğrenci sayısını vermek"
+   },
+   {
+    "harf": "D",
+    "deger": "200",
+    "dogru": false,
+    "hata": "12. sınıf yerine 11. sınıfın öğrenci sayısını vermek"
+   },
+   {
+    "harf": "E",
+    "deger": "300",
+    "dogru": false,
+    "hata": "11. ve 12. sınıfın toplamını (150°'ye karşılık gelen sayıyı) vermek"
+   }
+  ],
+  "cozum": [
+   "Okulda yalnız bu dört sınıf var; tam daire 360°: 11. ve 12. sınıfa kalan açı 360 − 120 − 90 = 150°.",
+   "12. sınıfın açısı x ise 11. sınıfınki 2x: 3x = 150 → x = 50°.",
+   "720 öğrenci 360°'ye karşılık gelir: 1° = 2 öğrenci. 12. sınıf 50·2 = 100 öğrenci."
+  ]
+ },
+ {
+  "id": "kp1-mat-017",
+  "taslak": "K1",
+  "konu": "Kümeler",
+  "d": 2,
+  "beceri": "üç kümede kapsama-dışlama ve yalnız-bir-kümede sayısı",
+  "kurgu": "s(A)=20, s(B)=18, s(C)=15; ikili ve üçlü kesişimler; yalnız bir kümede olanlar",
+  "zor": "Üç kümede yedi bölgenin standart Venn çözümü; bilinen kalıp, işlem sayısı çok ama içgörü yok. Orta. (İlk etiket zor adayıydı; düşürüldü.)",
+  "ikinciYontem": "Python: yedi bölge büyüklüklerinin tam taraması (yalnız A, yalnız B, yalnız C, AB, BC, AC, ABC) ve verilen yedi sayıyla tutarlılık denetimi.",
+  "dogruHarf": "D",
+  "dogru": "29",
+  "siklar": [
+   {
+    "harf": "A",
+    "deger": "9",
+    "dogru": false,
+    "hata": "'Tam iki kümede olanları' sayıp yalnız birde olanlarla karıştırmak"
+   },
+   {
+    "harf": "B",
+    "deger": "15",
+    "dogru": false,
+    "hata": "İkili kesişimlerin toplamını (6 + 5 + 4) vermek"
+   },
+   {
+    "harf": "C",
+    "deger": "23",
+    "dogru": false,
+    "hata": "İkili kesişimleri iki kez çıkarıp üçlü kesişimi eklememek"
+   },
+   {
+    "harf": "D",
+    "deger": "29",
+    "dogru": true,
+    "hata": null
+   },
+   {
+    "harf": "E",
+    "deger": "40",
+    "dogru": false,
+    "hata": "Yalnız bir kümedekiler yerine A ∪ B ∪ C'nin eleman sayısını vermek"
+   }
+  ],
+  "cozum": [
+   "Yalnız A: 20 − 6 − 4 + 2 = 12; yalnız B: 18 − 6 − 5 + 2 = 9; yalnız C: 15 − 5 − 4 + 2 = 8.",
+   "Toplam: 12 + 9 + 8 = 29.",
+   "(Doğrulama: tam iki kümede 4 + 3 + 2 = 9, üçünde 2; birleşim 40.)"
+  ]
+ },
+ {
+  "id": "kp1-mat-018",
+  "taslak": "R2",
+  "konu": "Köklü sayılar",
+  "d": 2,
+  "beceri": "eşlenikle sadeleştirilen terimlerin teleskopik toplamı",
+  "kurgu": "1/(√1+√2)+…+1/(√15+√16)",
+  "zor": "Eşlenikle sadeleştirip teleskopik toplama bağlama tek bilinen hile; hile görüldüğünde bir adımda çözülür. Orta. (İlk etiket zor adayıydı; tek şablon-hile olduğu için düşürüldü.)",
+  "ikinciYontem": "Python: 50 basamaklı ondalık aritmetikle 15 terimin sayısal toplamı ve kesin değerle karşılaştırma.",
+  "dogruHarf": "A",
+  "dogru": "3",
+  "siklar": [
+   {
+    "harf": "A",
+    "deger": "3",
+    "dogru": true,
+    "hata": null
+   },
+   {
+    "harf": "B",
+    "deger": "4",
+    "dogru": false,
+    "hata": "İlk terimin katkısı olan −√1'i unutup yalnız √16'yı almak"
+   },
+   {
+    "harf": "C",
+    "deger": "5",
+    "dogru": false,
+    "hata": "Eşlenik farkı yerine toplam alıp √16 + √1 bulmak"
+   },
+   {
+    "harf": "D",
+    "deger": "15/2",
+    "dogru": false,
+    "hata": "Her terimi 1/2 sanıp 15 terimi toplamak"
+   },
+   {
+    "harf": "E",
+    "deger": "15",
+    "dogru": false,
+    "hata": "Her terimi 1 sanıp terim sayısını vermek"
+   }
+  ],
+  "cozum": [
+   "1/(√k + √(k+1)) = √(k+1) − √k (eşlenikle).",
+   "Terimler ardışık sadeleşir: (√2 − √1) + (√3 − √2) + … + (√16 − √15) = √16 − √1.",
+   "Toplam 4 − 1 = 3."
+  ]
+ },
+ {
+  "id": "kp1-mat-019",
+  "taslak": "O3",
+  "konu": "Olasılık",
+  "d": 2,
+  "beceri": "kapsama-dışlama ile tümleyen olasılığı",
+  "kurgu": "1–40 kartlar; 4'ün katı ya da 9'un katı olmama",
+  "zor": "Ortak elemanın (36) iki kez sayılmaması gerekir; ancak tek adımlı kapsama-dışlama olduğundan orta.",
+  "ikinciYontem": "Python: 1–40 sayılarının tek tek taranması.",
+  "dogruHarf": "E",
+  "dogru": "27/40",
+  "siklar": [
+   {
+    "harf": "A",
+    "deger": "1/40",
+    "dogru": false,
+    "hata": "Yalnız hem 4'ün hem 9'un katı olan kartın (36) olasılığını vermek"
+   },
+   {
+    "harf": "B",
+    "deger": "13/40",
+    "dogru": false,
+    "hata": "Olasılık yerine 'en az birinin katı olma' olasılığını vermek"
+   },
+   {
+    "harf": "C",
+    "deger": "7/20",
+    "dogru": false,
+    "hata": "Birleşimi sayarken kesişimi çıkarmamak"
+   },
+   {
+    "harf": "D",
+    "deger": "13/20",
+    "dogru": false,
+    "hata": "Ortak eleman 36'yı iki kez çıkarmak (kesişimi eklememek)"
+   },
+   {
+    "harf": "E",
+    "deger": "27/40",
+    "dogru": true,
+    "hata": null
+   }
+  ],
+  "cozum": [
+   "4'ün katları: 10 tane; 9'un katları: 4 tane; her ikisinin de katı (36'nın katı): 1 tane.",
+   "4'ün ya da 9'un katı olan: 10 + 4 − 1 = 13 tane.",
+   "İstenen: 27 tane; olasılık 27/40."
+  ]
+ },
+ {
+  "id": "kp1-mat-020",
+  "taslak": "P2",
+  "konu": "Permütasyon ve Kombinasyon",
+  "d": 2,
+  "beceri": "aralarında sabit sayıda kişi bulunan sıralama",
+  "kurgu": "8 kişi bir sıra; Ayşe ile Burak arasında tam iki kişi",
+  "zor": "Aradaki kişi sayısı sabit sıralama için bilinen kalıp: konum çifti × yer değiştirme × kalanların sıralanışı. Orta. (İlk etiket zor adayıydı; düşürüldü.)",
+  "ikinciYontem": "Python: 8 kişinin 40.320 permütasyonunun tamamının taranması.",
+  "dogruHarf": "D",
+  "dogru": "7200",
+  "siklar": [
+   {
+    "harf": "A",
+    "deger": "10",
+    "dogru": false,
+    "hata": "Yalnız konum çiftini ve yer değiştirmeyi sayıp kalan altı kişinin sıralanışını unutmak"
+   },
+   {
+    "harf": "B",
+    "deger": "240",
+    "dogru": false,
+    "hata": "Kalan altı kişiyi 6! yerine 4! ile sıralamak"
+   },
+   {
+    "harf": "C",
+    "deger": "3600",
+    "dogru": false,
+    "hata": "Ayşe ile Burak'ın kendi aralarındaki sırayı (2!) unutmak"
+   },
+   {
+    "harf": "D",
+    "deger": "7200",
+    "dogru": true,
+    "hata": null
+   },
+   {
+    "harf": "E",
+    "deger": "8640",
+    "dogru": false,
+    "hata": "'Arada iki kişi' yerine 'arada bir kişi' gibi konum çifti saymak (6 konum çifti)"
+   }
+  ],
+  "cozum": [
+   "Ayşe ve Burak arasında 2 kişi varsa konumları arasındaki fark 3'tür: (1,4), (2,5), (3,6), (4,7), (5,8) → 5 konum çifti.",
+   "Her konum çiftinde Ayşe ile Burak 2 biçimde yer değiştirir.",
+   "Kalan 6 kişi kalan 6 yere 6! = 720 biçimde sıralanır.",
+   "Toplam 5·2·720 = 7200."
+  ]
+ },
+ {
+  "id": "kp1-mat-021",
+  "taslak": "F3",
+  "konu": "Fonksiyonlar",
+  "d": 2,
+  "beceri": "fonksiyonel denklemden denklem sistemi kurmak",
+  "kurgu": "f(x)+2f(1−x)=3x+1; f(0)",
+  "zor": "x yerine 1−x yazma hilesi tek bilinen kalıptır; iki denklemli sistem kurulur. Orta. (İlk etiket zor adayıydı; tek hile olduğu için düşürüldü.)",
+  "ikinciYontem": "Python: f(x) = 7/3 − 3x kapalı biçiminin birçok x değerinde denklemi sağladığının kesin kesirle denetlenmesi ve (f(0), f(1)) ikilisinin ızgara taraması.",
+  "dogruHarf": "E",
+  "dogru": "7/3",
+  "siklar": [
+   {
+    "harf": "A",
+    "deger": "−7/3",
+    "dogru": false,
+    "hata": "Denklem sistemini çözerken işaret hatası yapmak"
+   },
+   {
+    "harf": "B",
+    "deger": "−2/3",
+    "dogru": false,
+    "hata": "Sorulan f(0) yerine f(1) değerini vermek"
+   },
+   {
+    "harf": "C",
+    "deger": "1/3",
+    "dogru": false,
+    "hata": "f(0) = f(1) sanıp x = 0 denkleminden 3·f(0) = 1 bulmak"
+   },
+   {
+    "harf": "D",
+    "deger": "4/3",
+    "dogru": false,
+    "hata": "f(0) = f(1) sanıp x = 1 denkleminden 3·f(0) = 4 bulmak"
+   },
+   {
+    "harf": "E",
+    "deger": "7/3",
+    "dogru": true,
+    "hata": null
+   }
+  ],
+  "cozum": [
+   "x = 0 için f(0) + 2f(1) = 1; x = 1 için f(1) + 2f(0) = 4.",
+   "İkinci denklemden f(1) = 4 − 2f(0); birincide yerine yazılırsa f(0) + 8 − 4f(0) = 1 → f(0) = 7/3.",
+   "(Doğrulama: f(1) = −2/3.)"
+  ]
+ },
+ {
+  "id": "kp1-mat-022",
+  "taslak": "M2",
+  "konu": "Mutlak değer",
+  "d": 3,
+  "beceri": "parametreli eşitsizlikte tam sayı çözüm sayısı ve uç noktaların tam sayı olması",
+  "kurgu": "|2x−m|<7 ve tam 7 tam sayı çözüm; m çift değerleri",
+  "zor": "Açık aralığın uç noktalarının tam sayı olup olmamasına göre çözüm sayısının değiştiği fark edilmeli (m tek ise 6, m çift ise 7 tam sayı); koşulu sağlayan m değerleri sayılmalı.",
+  "ikinciYontem": "Python: −7 < m < 12 aralığındaki her tam sayı m için tam sayı çözümlerin tek tek sayılması.",
+  "dogruHarf": "A",
+  "dogru": "18",
+  "siklar": [
+   {
+    "harf": "A",
+    "deger": "18",
+    "dogru": true,
+    "hata": null
+   },
+   {
+    "harf": "B",
+    "deger": "24",
+    "dogru": false,
+    "hata": "Alt sınıra yakın m = −6 değerini dışarıda bırakmak"
+   },
+   {
+    "harf": "C",
+    "deger": "27",
+    "dogru": false,
+    "hata": "Uç noktalar tam sayıyken (m tek) 7 çözüm bulunduğunu sanmak: tek m değerlerini toplamak"
+   },
+   {
+    "harf": "D",
+    "deger": "30",
+    "dogru": false,
+    "hata": "m < 12 koşulunu gözden kaçırıp m = 12'yi de eklemek"
+   },
+   {
+    "harf": "E",
+    "deger": "45",
+    "dogru": false,
+    "hata": "Çözüm sayısı koşulunu hiç kullanmayıp aralıktaki tüm m değerlerini toplamak"
+   }
+  ],
+  "cozum": [
+   "|2x − m| < 7 ⇔ (m − 7)/2 < x < (m + 7)/2; aralığın uzunluğu 7.",
+   "m tek ise uç noktalar tam sayıdır ve açık aralıkta 6 tam sayı bulunur; m çift ise uç noktalar yarım tam sayıdır ve 7 tam sayı bulunur.",
+   "Bu yüzden m çift olmalı: -6, -4, -2, 0, 2, 4, 6, 8, 10.",
+   "Toplam 18."
+  ]
+ },
+ {
+  "id": "kp1-mat-023",
+  "taslak": "I3",
+  "konu": "İş problemleri",
+  "d": 3,
+  "beceri": "dönüşümlü çalışmada tam turları ve son günün kısmi katkısını ayırmak",
+  "kurgu": "A 6 gün, B 20 gün; günlük dönüşümlü (A, B, A, …); işin biteceği gün",
+  "zor": "Günlük iki günlük tur hızı, kalan işin hangi işçiye düştüğü ve son günde işin yalnız bir kısmının yapılması birlikte izlenmeli; sıra değişince sonuç değişir (A önce 9, B önce 10).",
+  "ikinciYontem": "Python: gün gün kesin kesir simülasyonu; A önce ve B önce sonuçlarının ayrı hesaplanması.",
+  "dogruHarf": "E",
+  "dogru": "9",
+  "siklar": [
+   {
+    "harf": "A",
+    "deger": "4",
+    "dogru": false,
+    "hata": "Ortak çalışma süresi 60/13 ≈ 4,6 günü aşağı yuvarlayıp 4 gün sanmak"
+   },
+   {
+    "harf": "B",
+    "deger": "5",
+    "dogru": false,
+    "hata": "Ortak çalışma süresi 60/13 ≈ 4,6 günü yukarı yuvarlayıp gün sayısı sanmak"
+   },
+   {
+    "harf": "C",
+    "deger": "6",
+    "dogru": false,
+    "hata": "Yalnız A'nın tek başına bitirme süresini (6 gün) vermek"
+   },
+   {
+    "harf": "D",
+    "deger": "8",
+    "dogru": false,
+    "hata": "Yalnız tam turları (iki günlük) sayıp kalan işi unutmak"
+   },
+   {
+    "harf": "E",
+    "deger": "9",
+    "dogru": true,
+    "hata": null
+   }
+  ],
+  "cozum": [
+   "A'nın günlük işi 1/6, B'nin 1/20. İki günlük tur: 1/6 + 1/20 = 13/60.",
+   "4 tur (8 gün) sonunda 4·13/60 = 13/15 yapılır; kalan 2/15.",
+   "9. gün A çalışır ve 1/6 ≥ 2/15 olduğundan iş 9. günde biter. (B ile başlansaydı 9. günde yalnız 1/20 yapılır ve iş 10. günde biterdi.)"
+  ]
+ },
+ {
+  "id": "kp1-mat-024",
+  "taslak": "U3",
+  "konu": "Üslü sayılar",
+  "d": 2,
+  "beceri": "üslü denklemi 2^x cinsinden ikinci dereceye indirip kök toplamını bulmak",
+  "kurgu": "4^x − 5·2^(x+1) + 16 = 0; köklerin toplamı",
+  "zor": "2^(x+1) = 2·2^x yazımı, değişken değiştirme, ikinci derece çözümü ve t değerlerinden x'e dönüş gerekir; bilinen tek kalıp olduğundan orta.",
+  "ikinciYontem": "Python: x tam sayı taraması + t² − 10t + 16 ayırtacı (kesin) ile kök sayısının üst sınırı denetimi; Vieta ile 2^(x₁+x₂) = 16.",
+  "dogruHarf": "B",
+  "dogru": "4",
+  "siklar": [
+   {
+    "harf": "A",
+    "deger": "3",
+    "dogru": false,
+    "hata": "Kökler toplamı yerine çarpımını vermek"
+   },
+   {
+    "harf": "B",
+    "deger": "4",
+    "dogru": true,
+    "hata": null
+   },
+   {
+    "harf": "C",
+    "deger": "8",
+    "dogru": false,
+    "hata": "Yalnız büyük 2^x değerini (8) almak"
+   },
+   {
+    "harf": "D",
+    "deger": "10",
+    "dogru": false,
+    "hata": "2^x değerlerinin toplamını (10) x kökleri toplamı sanmak"
+   },
+   {
+    "harf": "E",
+    "deger": "16",
+    "dogru": false,
+    "hata": "2^x değerlerinin çarpımını (16) x kökleri toplamı sanmak"
+   }
+  ],
+  "cozum": [
+   "2^(x+1) = 2·2^x; t = 2^x > 0 alınırsa t² − 10t + 16 = 0 → (t − 2)(t − 8) = 0 → t = 2 ya da t = 8.",
+   "2^x = 2 → x = 1; 2^x = 8 → x = 3.",
+   "x₁ + x₂ = 4. (Doğrulama: 2^(x₁+x₂) = t₁·t₂ = 16 → x₁ + x₂ = 4.)"
+  ]
+ },
+ {
+  "id": "kp1-mat-025",
+  "taslak": "R3",
+  "konu": "Köklü sayılar",
+  "d": 2,
+  "beceri": "kök içini tam kare yapan çarpan yapısını bulup sınır içinde saymak",
+  "kurgu": "√(12n) tam sayı olan 100'den küçük n sayısı; n = 3k²",
+  "zor": "12n'nin tam kare olması için n'nin 3·(tam kare) olması gerektiği çıkarılmalı ve sınır değer sayılmalı; tek ilişki, orta.",
+  "ikinciYontem": "Python: n = 1…99 için 12n'nin tam kare olup olmadığının tek tek denetimi.",
+  "dogruHarf": "B",
+  "dogru": "5",
+  "siklar": [
+   {
+    "harf": "A",
+    "deger": "2",
+    "dogru": false,
+    "hata": "n = 12k² alıp yalnız 12 ve 48'i bulmak"
+   },
+   {
+    "harf": "B",
+    "deger": "5",
+    "dogru": true,
+    "hata": null
+   },
+   {
+    "harf": "C",
+    "deger": "6",
+    "dogru": false,
+    "hata": "Sınırı aşan n = 108 değerini de saymak (n < 100 koşulunu denetlememek)"
+   },
+   {
+    "harf": "D",
+    "deger": "9",
+    "dogru": false,
+    "hata": "√n'nin tam sayı olması gerektiğini sanıp n = k² (k = 1…9) saymak"
+   },
+   {
+    "harf": "E",
+    "deger": "33",
+    "dogru": false,
+    "hata": "n'nin 3'ün katı olmasının yeterli olduğunu sanmak"
+   }
+  ],
+  "cozum": [
+   "12n = 4·3·n; tam kare olması için n = 3k² olmalıdır (k pozitif tam sayı).",
+   "3k² < 100 → k² < 33,3 → k = 1, 2, 3, 4, 5 (n = 3, 12, 27, 48, 75).",
+   "k = 6 için n = 108 ≥ 100 olduğundan sayılmaz. Toplam 5 değer."
+  ]
+ }
+]

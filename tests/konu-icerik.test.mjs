@@ -58,3 +58,15 @@ test("10) SIZINTI: tam metin yalnız korunan klasörlerde; herkese açık izlene
   for (const f of acik) { const ic = fs.readFileSync(path.join(KOK, f), "utf8"); for (const s of imzalar) assert.equal(ic.includes(s), false, `${f}: tam metin herkese açık yolda`); }
   assert.ok(acik.length > 20);
 });
+
+test("11) ücretsiz tam konu: ders başına AÇIK kimlik; kimlik gerçek bir konuya işaret eder, ders eşleşir, değişiklik kaydı haritayla birebir (sıraya bağlı değil)", async () => {
+  const { UCRETSIZ_TAM_KONU, UCRETSIZ_DEGISIKLIK } = await import("../lib/konu-ucretsiz.js");
+  const { KONULAR } = await import("../lib/konu-icerik/index.js");
+  for (const [ders, id] of Object.entries(UCRETSIZ_TAM_KONU)) {
+    const k = KONULAR.find(x => x.id === id);
+    assert.ok(k, id + " konusu yok"); assert.equal(k.ders, ders);
+    const son = UCRETSIZ_DEGISIKLIK.filter(d => d.ders === ders).pop();
+    assert.ok(son && son.konu === id, ders + ": değişiklik kaydının son satırı haritayla aynı olmalı");
+  }
+  for (const d of UCRETSIZ_DEGISIKLIK) assert.ok(d.tarih && d.neden && d.karar);
+});

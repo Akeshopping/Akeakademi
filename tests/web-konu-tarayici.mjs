@@ -35,11 +35,12 @@ env.AKE_KONU = undefined; env.AKE_KONU_TASLAK = undefined;
 { const { c, p, hata } = await sayfa(); const m = await metin(p); t("1 bayrak kapalı: 'henüz açık değil' + sahte içerik yok", /henüz açık değil/.test(m) && !m.includes(MAT.kisa.metin) && hata.length === 0, m.slice(0, 200) + hata); await c.close(); }
 
 /* 2) taslak önizleme: liste → özet → tam → kontrol → soru sayısı → plan → bitir */
-env.AKE_KONU_TASLAK = "1";
+env.AKE_KONU_TASLAK = "1"; env.AKE_KONU_ONIZLEYEN = "konu-tarayici@ornek.com";
 const ikinci = { ...MAT, id: "tyt-mat-ikinci-test", sira: 2, konu: "Üslü sayılar II" }; KONULAR.push(ikinci);
 { const { c, p, hata, istekler } = await sayfa();
   let m = await metin(p);
   t("2a liste: TYT/AYT/YDT, ders bazlı, TASLAK etiketi, hazır olmayan ders için dürüst mesaj", /TYT/.test(m) && /TASLAK — eğitmen incelemesi bekliyor/.test(m) && /henüz hazır değil/.test(m) && /taslak 4 · onaylı 0 · yayında 0/.test(m), m.slice(0, 400));
+  t("2a2 dört erişim sınırı öğrenciye düz metinle: ücretsiz özet, her dersin bir tam konusu, Atılım, Premium; satın alma eylemi YOK (satın alma kapalı)", /Ücretsiz özet/.test(m) && /Her dersin bir tam konusu/.test(m) && /Atılım:/.test(m) && /Premium:/.test(m) && /Satın alma henüz açılmadı/.test(m) && !/Paketleri gör/.test(m), m.slice(0, 700));
   await p.click('[data-a="konuAc"][data-id="tyt-mat-uslu-sayilar"]'); await p.waitForTimeout(400); m = await metin(p);
   t("2b özet açık, tam metin henüz YOK (ağ ve ekran)", m.includes(MAT.kisa.metin.slice(0, 40)) && !m.includes(MAT.tam.bolumler[0].govde.slice(0, 40)) && !istekler.includes("/api/konu/tyt-mat-uslu-sayilar/tam"));
   await p.click('[data-a="konuTam"]'); await p.waitForTimeout(500); m = await metin(p);
@@ -62,8 +63,11 @@ env.AKE_KONU_SATIN_ALMA = "1";
 { const { c, p } = await sayfa(); await p.click('[data-a="konuAc"][data-id="tyt-mat-ikinci-test"]'); await p.waitForTimeout(300); await p.click('[data-a="konuTam"]'); await p.waitForTimeout(500); const m = await metin(p);
   t("3a ikinci konu kilitli; tam metin yok; satın alma AÇIKKEN 'Paketleri gör' görünür", /Sonraki konular kilitli/.test(m) && /Paketleri gör/.test(m) && !m.includes(MAT.tam.bolumler[0].govde.slice(0, 40))); await c.close(); }
 env.AKE_KONU_SATIN_ALMA = undefined;
-/* 4) oturumsuz: tam anlatım giriş ister, içerik gelmez */
-{ const { c, p } = await sayfa({ girisli: false }); await p.click('[data-a="konuAc"][data-id="tyt-mat-uslu-sayilar"]'); await p.waitForTimeout(300); const m = await metin(p); t("4 oturumsuz: özet var, tam yok", m.includes(MAT.kisa.metin.slice(0, 40)) && !m.includes(MAT.tam.bolumler[0].govde.slice(0, 40))); await c.close(); }
+/* 4) oturumsuz: taslak HİÇ görünmez (yalnız önizleyen görür); yayında olsaydı özet var, tam giriş ister */
+{ const { c, p } = await sayfa({ girisli: false }); const m = await metin(p); t("4a oturumsuz ziyaretçi taslağı görmez (konu yok, metin yok)", (await p.locator('[data-a="konuAc"]').count()) === 0 && !m.includes(MAT.kisa.metin.slice(0, 40)), m.slice(0, 200)); await c.close(); }
+{ const eski = MAT.durum; MAT.durum = "yayinda"; env.AKE_KONU = "1"; env.AKE_KONU_TASLAK = undefined; env.AKE_KONU_ONIZLEYEN = undefined;
+  const { c, p } = await sayfa({ girisli: false }); await p.click('[data-a="konuAc"][data-id="tyt-mat-uslu-sayilar"]'); await p.waitForTimeout(300); const m = await metin(p); t("4b yayında + oturumsuz: özet var, tam yok", m.includes(MAT.kisa.metin.slice(0, 40)) && !m.includes(MAT.tam.bolumler[0].govde.slice(0, 40))); await c.close();
+  MAT.durum = eski; env.AKE_KONU = undefined; env.AKE_KONU_TASLAK = "1"; env.AKE_KONU_ONIZLEYEN = "konu-tarayici@ornek.com"; }
 /* 5) ekran ölçüleri: 320/390 telefon, 820/1180 tablet; 2× metin; koyu tema; yatay taşma yok */
 for (const w of [320, 390, 820, 1180]) for (const koyu of [false, true]) {
   const { c, p } = await sayfa({ genislik: w, koyu }); await p.click('[data-a="konuAc"][data-id="tyt-mat-uslu-sayilar"]'); await p.waitForTimeout(300); await p.click('[data-a="konuTam"]'); await p.waitForTimeout(500);

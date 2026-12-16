@@ -19,7 +19,7 @@ class _Sunucu {
   http.Response _y(int d, Map<String, dynamic> g) => http.Response(jsonEncode(g), d, headers: {'content-type': 'application/json; charset=utf-8'});
   Map<String, dynamic> get _ozet => {'id': 'tyt-mat-x', 'sinav': 'TYT', 'ders': 'mat', 'konu': 'Deneme konusu', 'altKonu': 'Alt konu', 'sira': 1, 'durum': 'taslak', 'etiket': 'TASLAK — eğitmen incelemesi bekliyor', 'kazanimNotu': 'Resmî kazanım eşlemesi bekliyor.', 'surum': 1, 'guncelle2027': true};
   Map<String, dynamic> get _kisa => {'sureSn': 60, 'metin': 'Kısa özet metni', 'maddeler': ['Madde bir', 'Madde iki']};
-  Map<String, dynamic> get _kilit => {'gerekli': 'atilim', 'satinAlmaAcik': satinAlmaAcik, 'kodVar': true, 'mesaj': 'Bu dersin ilk tam anlatımı ücretsizdir. Sonraki konular Atılım paketiyle açılır.'};
+  Map<String, dynamic> get _kilit => {'gerekli': 'atilim', 'satinAlmaAcik': satinAlmaAcik, 'kodVar': true, 'mesaj': 'Her dersin seçilmiş bir ücretsiz tam konusu vardır. Diğer konular Atılım paketiyle açılır.'};
   late final MockClient istemci = MockClient((r) async {
     istekler.add('${r.method} ${r.url.path}');
     if (kapali) return _y(404, {'error': 'bulunamadi'});

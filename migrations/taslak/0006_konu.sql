@@ -1,6 +1,6 @@
 -- TASLAK (UYGULANMADI) · Konu Anlatımı: ilerleme tablosu + özel içerik deposu. Önce Preview D1'de, eğitmen/sahip onayıyla; Production ayrı karar.
 -- Bu dosya migrations/ klasöründe DEĞİL, migrations/taslak/ altındadır: göç çalıştırıcıları (wrangler d1 migrations) yalnız migrations/*.sql dosyalarını alır.
--- GERİ ALMA (yalnız Preview): DROP TABLE konu_ilerleme; DROP TABLE konu_icerik_aktif; DROP TABLE konu_icerik;
+-- GERİ ALMA (yalnız Preview, YALNIZ üç tablo da BOŞSA — önce SELECT COUNT(*) ile doğrula, bkz. docs/konu-0006-preview-plani.md; doluysa DROP YOK): DROP TABLE konu_ilerleme; DROP TABLE konu_icerik_aktif; DROP TABLE konu_icerik;
 
 CREATE TABLE IF NOT EXISTS konu_ilerleme (
   kid TEXT NOT NULL, konu TEXT NOT NULL, ilk_acilis INTEGER, skor INTEGER, toplam INTEGER, yanlis TEXT, bitis INTEGER, guncelleme INTEGER NOT NULL,

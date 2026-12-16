@@ -15,6 +15,13 @@ import 'package:http/testing.dart';
 /// Kanıt sınıfı: widget (Flutter widget render). Emülatör/simülatör/gerçek cihaz DEĞİL.
 class _Sunucu {
   bool kapali = false, satinAlmaAcik = false;
+  /// /ilgili yanıtı: uygunSayi null → etiket yok. Sunucu etiketi "Bu konuya bağlı sorular" dese bile kimlikDurumu ai-onerisi ise mobil bekleyen etiketini gösterir.
+  int? uygunSayi = 6;  // düzen testlerinde de aynı değer: 6
+  String kimlikDurumu = 'ai-onerisi', ilgiliEtiket = 'Önerilen sorular — eğitmen incelemesi bekliyor';
+  /// Hesap planı (sunucu belgesi + sürüm): PUT koşullu; veriCakismasi>0 → ilk N yazma 409 'eski'.
+  List<Map<String, dynamic>> gorevler = [];
+  int surum = 1, veriCakismasi = 0;
+  final yazmalar = <Map<String, dynamic>>[];
   final istekler = <String>[];
   http.Response _y(int d, Map<String, dynamic> g) => http.Response(jsonEncode(g), d, headers: {'content-type': 'application/json; charset=utf-8'});
   Map<String, dynamic> get _ozet => {'id': 'tyt-mat-x', 'sinav': 'TYT', 'ders': 'mat', 'konu': 'Deneme konusu', 'altKonu': 'Alt konu', 'sira': 1, 'durum': 'taslak', 'etiket': 'TASLAK — eğitmen incelemesi bekliyor', 'kazanimNotu': 'Resmî kazanım eşlemesi bekliyor.', 'surum': 1, 'guncelle2027': true};
@@ -23,6 +30,16 @@ class _Sunucu {
   late final MockClient istemci = MockClient((r) async {
     istekler.add('${r.method} ${r.url.path}');
     if (kapali) return _y(404, {'error': 'bulunamadi'});
+    if (r.url.path == '/api/hesap/veri' && r.method == 'GET') return _y(200, {'alanlar': {'plan': {'plan': {'tasks': gorevler}}}, 'u': {'plan': surum}});
+    if (r.url.path == '/api/hesap/veri/plan' && r.method == 'PUT') {
+      final g = jsonDecode(r.body) as Map<String, dynamic>;
+      yazmalar.add(g);
+      if (veriCakismasi > 0) { veriCakismasi--; surum++; return _y(409, {'error': 'eski', 'u': surum}); }
+      if (g['_b'] != surum) return _y(409, {'error': 'eski', 'u': surum});
+      gorevler = [for (final t in (g['plan']['tasks'] as List)) Map<String, dynamic>.from(t as Map)];
+      surum++;
+      return _y(200, {'ok': true, 'u': surum});
+    }
     final y = r.url.path.replaceFirst('/api/konu/', '');
     if (y == 'katalog') {
       return _y(200, {'erisimKurallari': [{'kod': 'ozet', 'baslik': 'Ücretsiz özet', 'metin': 'Her konunun 1 dakikalık özeti herkese açık; giriş gerekmez.', 'sende': true}, {'kod': 'ilk-konu', 'baslik': 'Her dersin bir tam konusu', 'metin': 'Giriş yaptığında seçilmiş bir tam konuyu ücretsiz okursun.', 'sende': false}, {'kod': 'atilim', 'baslik': 'Atılım', 'metin': 'Tüm konuların tam anlatımı.', 'sende': false, 'not': 'Satın alma henüz açılmadı; erişim kodun varsa girebilirsin.'}, {'kod': 'premium', 'baslik': 'Premium', 'metin': 'Kişisel tekrar.', 'sende': false}], 'dersler': {'mat': {'ad': 'Matematik', 'sinav': 'TYT', 'adayKonu': 45, 'hazir': 1, 'bos': '', 'konular': [{..._ozet, 'erisim': {'tam': true}}]}, 'turkce': {'ad': 'Türkçe', 'sinav': 'TYT', 'adayKonu': 17, 'hazir': 0, 'bos': 'Bu ders için konu anlatımı henüz hazır değil.', 'konular': []}}, 'sayac': {'toplam': 387, 'taslak': 3, 'incelemede': 0, 'onayli': 0, 'yayinda': 0}, 'giris': true, 'plan': null, 'limit': _kilit});
@@ -36,6 +53,7 @@ class _Sunucu {
       final c = (jsonDecode(r.body)['cevaplar'] as List).cast<int>();
       return _y(200, {'skor': c.where((e) => e == 0).length, 'toplam': 3, 'sonuclar': [for (final e in c) {'id': 'y', 'secilen': e, 'dogru': e == 0, 'dogruSecenek': 0, 'aciklama': 'Açıklama'}], 'kisiselTekrar': {'kilitli': true, 'mesaj': 'Yanlışlarına göre kişisel tekrar Premium ile açılır.'}});
     }
+    if (y == 'tyt-mat-x/ilgili') return _y(200, {'ders': 'mat', 'konular': ['Deneme konusu'], 'uygunSayi': uygunSayi, 'kimlikDurumu': kimlikDurumu, 'etiket': uygunSayi == null ? null : ilgiliEtiket, 'soruCoz': {'ders': 'mat', 'konu': 'Deneme konusu'}});
     if (y == 'tyt-mat-x/ac') return _y(200, {'ok': true});
     if (y == 'tyt-mat-x/bitir') return _y(200, {'bitti': true, 'tekrarAdimi': {}, 'sonraki': {'id': 'tyt-mat-y', 'limit': _kilit}});
     return _y(404, {'error': 'bulunamadi'});
@@ -138,6 +156,10 @@ void main() {
         await _goster(t, find.text('Tam anlatımı aç'));
         await t.tap(find.text('Tam anlatımı aç'));
         await t.pumpAndSettle();
+        await _goster(t, find.textContaining('Önerilen sorular — eğitmen incelemesi bekliyor: 6 soru'));
+        expect(find.textContaining('Önerilen sorular — eğitmen incelemesi bekliyor: 6 soru'), findsOneWidget);
+        await _goster(t, find.text('Tekrarı planıma ekle'));
+        expect(find.text('Tekrarı planıma ekle'), findsOneWidget);
         expect(t.takeException(), isNull);
       });
     }
@@ -158,5 +180,98 @@ void main() {
     await t.pumpAndSettle();
     expect(s.istekler, contains('POST /api/konu/tyt-mat-x/ac'));
     expect(s.istekler.where((e) => e.startsWith('GET') && e.endsWith('/ac')), isEmpty);
+  });
+
+  Future<void> _tamaKadar(WidgetTester t, _Sunucu s, {DateTime? saat}) async {
+    final api = AkeApi(taban: 'https://test.ake', istemci: s.istemci, depo: BellekDeposu('a' * 48));
+    await api.anahtariYukle();
+    final m = UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali'}), saat: () => saat ?? DateTime(2026, 12, 16, 10)); // Çarşamba
+    await _ekran(t, m);
+    await t.tap(find.text('Deneme konusu'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Tam anlatımı aç'));
+    await t.pumpAndSettle();
+  }
+
+  testWidgets('ilgili soru: "Önerilen sorular — eğitmen incelemesi bekliyor" + sayı; sunucu etiketi onaylı dese de kimlikDurumu ai-onerisi iken onaylı gibi görünmez; kimlik/gövde yok', (t) async {
+    final s = _Sunucu()..ilgiliEtiket = 'Bu konuya bağlı sorular';
+    await _tamaKadar(t, s);
+    await _goster(t, find.textContaining('eğitmen incelemesi bekliyor: 6 soru'));
+    expect(find.textContaining('Önerilen sorular — eğitmen incelemesi bekliyor: 6 soru'), findsOneWidget);
+    expect(find.textContaining('Bu konuya bağlı sorular'), findsNothing);
+    expect(find.textContaining('tek tek incelenen soru kimliklerinden'), findsOneWidget);
+    expect(s.istekler, contains('GET /api/konu/tyt-mat-x/ilgili'));
+  });
+
+  testWidgets('ilgili soru: incelenmiş kimlik yoksa (uygunSayi null) hiçbir etiket ya da sayı gösterilmez', (t) async {
+    final s = _Sunucu()..uygunSayi = null;
+    await _tamaKadar(t, s);
+    await _goster(t, find.text('Konuyu bitir'));
+    expect(find.textContaining('Önerilen sorular'), findsNothing);
+    expect(find.textContaining('soru. Bu sayı'), findsNothing);
+  });
+
+  testWidgets('plan: konu açmak/tam anlatım plan YAZMAZ; yalnız düğmeye dokununca 1 görev yazılır (gün = bugün + ilk aralık, 15 dk, yapılmadı)', (t) async {
+    final s = _Sunucu();
+    await _tamaKadar(t, s);
+    expect(s.yazmalar, isEmpty);
+    expect(s.gorevler, isEmpty);
+    await _goster(t, find.text('Tekrarı planıma ekle'));
+    await t.tap(find.text('Tekrarı planıma ekle'));
+    await t.pumpAndSettle();
+    expect(s.yazmalar, hasLength(1));
+    expect(s.gorevler, hasLength(1));
+    expect(s.gorevler.first['text'], 'Tekrar adımı');
+    expect(s.gorevler.first['day'], 3); // Çarşamba(2) + 1 gün = Perşembe(3)
+    expect(s.gorevler.first['min'], 15);
+    expect(s.gorevler.first['s'], 'mat');
+    expect(s.gorevler.first['done'], false);
+    expect(find.text('Tekrar adımı planına eklendi.'), findsOneWidget);
+  });
+
+  testWidgets('plan: aynı isteğin tekrarı çift görev oluşturmaz (ikinci dokunuş: "zaten planında", ek yazma yok)', (t) async {
+    final s = _Sunucu();
+    await _tamaKadar(t, s);
+    await _goster(t, find.text('Tekrarı planıma ekle'));
+    await t.tap(find.text('Tekrarı planıma ekle'));
+    await t.pumpAndSettle();
+    await t.pump(const Duration(seconds: 5));
+    await t.tap(find.text('Tekrarı planıma ekle'));
+    await t.pumpAndSettle();
+    expect(s.gorevler, hasLength(1));
+    expect(s.yazmalar, hasLength(1));
+    expect(find.text('Bu tekrar zaten planında.'), findsOneWidget);
+  });
+
+  testWidgets('plan: art arda hızlı iki dokunuş tek görev yazar (düğme yazım bitene dek kapalı)', (t) async {
+    final s = _Sunucu();
+    await _tamaKadar(t, s);
+    await _goster(t, find.text('Tekrarı planıma ekle'));
+    await t.tap(find.text('Tekrarı planıma ekle'));
+    await t.pump(); // yazım sürüyor: ikinci dokunuş
+    final ikinci = find.text('Ekleniyor…');
+    if (ikinci.evaluate().isNotEmpty) await t.tap(ikinci, warnIfMissed: false);
+    await t.pumpAndSettle();
+    expect(s.gorevler, hasLength(1));
+  });
+
+  testWidgets('plan: koşullu yazma 409 verirse yeniden okuyup bir kez yazar; sonuçta yine tek görev', (t) async {
+    final s = _Sunucu()..veriCakismasi = 1;
+    await _tamaKadar(t, s);
+    await _goster(t, find.text('Tekrarı planıma ekle'));
+    await t.tap(find.text('Tekrarı planıma ekle'));
+    await t.pumpAndSettle();
+    expect(s.yazmalar, hasLength(2)); // 1. deneme 409, 2. deneme başarılı
+    expect(s.gorevler, hasLength(1));
+  });
+
+  testWidgets('plan: aynı konu başka bir cihazda zaten eklenmişse (planda var) hiç yazılmaz', (t) async {
+    final s = _Sunucu()..gorevler = [{'id': 'baska', 'day': 3, 'text': 'Tekrar adımı', 's': 'mat', 'min': 15, 'done': false}];
+    await _tamaKadar(t, s);
+    await _goster(t, find.text('Tekrarı planıma ekle'));
+    await t.tap(find.text('Tekrarı planıma ekle'));
+    await t.pumpAndSettle();
+    expect(s.yazmalar, isEmpty);
+    expect(s.gorevler, hasLength(1));
   });
 }

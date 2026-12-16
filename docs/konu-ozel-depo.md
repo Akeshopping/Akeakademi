@@ -41,7 +41,7 @@ Hata iletileri JSON ayrıştırıcısının iletisini kullanmaz (içerikten par�
 
 ## 3) Sentetik test kanıtı
 `tests/konu-depo.test.mjs` (9): bayrak kapalıyken depo tablolarına dokunulmaz · sürüm/geri alma · **sorgu tablosu** (anonim/ücretsiz/Atılım/Premium) · 300 konulu ölçüm · taslak önizleme · tablo yok ve bozuk içerik senaryoları (yanıt+günlük taraması) · `git grep` ile izlenen dosyada sızıntı yok. `tests/konu-depo-sql.test.mjs` (7): üretici ekrana metin basmaz, yol kuralları, üretilen SQL yerel D1'e yüklenir ve doğrulamalı okunur. `tests/konu-0006-prova.test.mjs`: önce/uygula/geri al.
-Ölçüm (SENTETİK, yerel SQLite — D1 ağ gecikmesi yok, bu yüzden süreler yalnız **oransal** okunmalı): 301 etkin konu, 7,3 MB içerik. Katalog 1 sorgu, içerik okunmaz; tek konu 2 sorgu (~20 KB); eski yol (tüm içeriği oku) 7,3 MB.
+Ölçüm (SENTETİK, **yalnız yerel SQLite**; uzak D1 performansı hakkında HİÇBİR iddia değildir — ağ gecikmesi, D1 sorgu süresi ve eşzamanlılık ölçülmedi; 5 ms / 1 ms gibi süreler yalnız yerel işlemin süresidir; sorgu SAYISI ise D1'e de aynen yansır): 301 etkin konu, 7,3 MB içerik. Katalog 1 sorgu, içerik okunmaz; tek konu 2 sorgu (~20 KB); eski yol (tüm içeriği oku) 7,3 MB.
 
 ## 4) Bilinen sınırlar (dürüst)
 1. Katalog hâlâ **tüm etkin konuların üst verisini** tek yanıtta döndürür (301 konuda ~121 KB). Binlerce konuda sayfalama/önbellek gerekir; yüzlerce konu için kabul edilebilir.
@@ -49,3 +49,8 @@ Hata iletileri JSON ayrıştırıcısının iletisini kullanmaz (içerikten par�
 3. Yazma yalnız betik/CLI ile; yönetici paneli yok.
 4. 0006 **uygulanmadı** (yalnız yerel prova). Production D1'e dokunulmadı. Plan: `docs/konu-0006-preview-plani.md`.
 5. Üç pilot gömülü modülde ve Git geçmişinde (`ec0fa225` ve sonrası) **herkese açık** duruyor; bu belge geçmişi değiştirmez ve "silindi" demez. Onay sonrası ücretli hâle gelirlerse yalnız depo yolundan sunulur; gömülü kopyaları geçmişte kalır (yeniden yazma önerilmez).
+
+## 5) Test kapsamı: gizlilik iddiaları ve sınırları
+- **Ücretli tam metin üç pilottan gelmez.** Depo testlerinin tamamı SENTETİK içerik kullanır (kod içinde yazılı olmayan, çalışma anında birleştirilen işaretler). Üç pilotun metni testte yalnız yapı şablonu olarak okunur ve D1'e yazılmaz. Üç pilot ücretli/korunan içerik değildir (yapay zekâ taslağı, eğitmen onayı 0) ve Git geçmişinde herkese açıktır.
+- **Bozulan özel depo eski gömülü metne dönmez.** Kapsam: tablo yok (katalog + tek konu), sha256 uyuşmaz, JSON bozuk, üst veri uyuşmaz, etkin sürüm eksik → 503; gömülü kopyası "yayında" işaretlenmiş bir konunun depoda olmaması → 404 ve katalogda yok; yanıt ve günlük sızıntı taraması (`tests/konu-depo.test.mjs` 6–8).
+- **Kapsam dışı:** gerçek D1 (yalnız yerel SQLite), gerçek ağ, eşzamanlı yazma yarışları, D1 yedekleme/geri dönüş, gerçek ücretli içerik (henüz yok).

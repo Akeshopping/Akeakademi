@@ -101,3 +101,17 @@ class YoklamaSonucu {
         kt['kilitli'] == true ? '${kt['mesaj'] ?? ''}' : null);
   }
 }
+
+/// Konunun "ilgili soru" sayısı (sunucu /ilgili): yalnız konunun kazanımına göre İNCELENEN soru kimliklerinin sayısı; kimlik/gövde/cevap gelmez.
+/// [kimlikDurumu] 'egitmen-onayli' DEĞİLSE (bugün üç pilotun hepsi) etiket her zaman "eğitmen incelemesi bekliyor" gösterilir; sunucunun etiketi onaylı gibi gelse bile.
+class KonuIlgili {
+  static const bekleyenEtiket = 'Önerilen sorular — eğitmen incelemesi bekliyor';
+  final int? uygunSayi;
+  final String? kimlikDurumu, sunucuEtiketi;
+  const KonuIlgili({this.uygunSayi, this.kimlikDurumu, this.sunucuEtiketi});
+  bool get gorunur => uygunSayi != null;
+  bool get onayli => kimlikDurumu == 'egitmen-onayli';
+  String get etiket => onayli ? (sunucuEtiketi ?? 'Bu konuya bağlı sorular') : bekleyenEtiket;
+  factory KonuIlgili.fromJson(Map<String, dynamic> j) => KonuIlgili(uygunSayi: (j['uygunSayi'] as num?)?.toInt(), kimlikDurumu: j['kimlikDurumu'] as String?, sunucuEtiketi: j['etiket'] as String?);
+}
+

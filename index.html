@@ -7887,7 +7887,7 @@ let EKQ = (() => { try { const a = JSON.parse(LS.get("ake.ek") || "[]"); return 
    Aynı kimlik iki kaynaktan geliyorsa: içerik özeti (soru+şıklar+cevap+çözüm) aynıysa bir kez sayılır ve çözülür;
    özet FARKLIYSA kaynaklardan biri sessizce seçilmez: kimliğin iki sürümü de havuzdan çıkarılır ve çatışma raporuna yazılır. */
 const icerikOzeti = q => {
-  const s = JSON.stringify([String(q.q || "").trim(), (q.o || []).map(x => String(x).trim()), q.a, String(q.x || "").trim()]);
+  const s = JSON.stringify(q.sv ? [String(q.q || "").trim(), (q.o || []).map(x => String(x).trim())] : [String(q.q || "").trim(), (q.o || []).map(x => String(x).trim()), q.a, String(q.x || "").trim()]);
   let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
   return h.toString(16).padStart(8, "0") + "-" + s.length;
 };
@@ -7914,7 +7914,7 @@ const havuzRaporu = () => { const h = havuzKur(); return { tekilSoru: h.sayi, yi
 function findQ(id) { return allQ().find(q => q.id === id) || (S.mistakes[id] && S.mistakes[id].q) || null; }
 /* Daha önce görülen üretilmiş soruları hatırla; aynı soru tekrar gelmesin */
 const SEEN = (() => { try { return new Set(JSON.parse(LS.get("ake.seen") || "[]")); } catch (e) { return new Set(); } })();
-function hashQ(q) { const s = (q.p || "") + "|" + q.q + "|" + q.o[q.a] + "|" + (q.fig ? JSON.stringify(q.fig) : ""); let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+function hashQ(q) { const s = (q.p || "") + "|" + q.q + "|" + (q.a == null ? "" : q.o[q.a]) + "|" + (q.fig ? JSON.stringify(q.fig) : ""); let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
 function markSeen(qs) {
   let add = false; qs.forEach(q => { if (q.gen) { SEEN.add(hashQ(q)); add = true; } });
   if (!add) return;
@@ -8078,7 +8078,7 @@ async function wqGonder() {
 window.addEventListener("online", () => wqPlanla(300));
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") wqPlanla(300); });
 try { wqGocEt(); } catch (e) { }   /* açılışta, ilk gönderimden ÖNCE: çalışma kaydı olmayan eski kuyruk gönderilmeye çalışılmaz */
-function snap(q) { const o = { id: q.id, s: q.s, t: q.t, d: q.d, q: q.q, o: q.o, a: q.a, x: q.x }; if (q.p) o.p = q.p; if (q.fig) o.fig = q.fig; if (q.gen) o.gen = q.gen; if (q.fix) o.fix = 1; if (q.src) o.src = q.src; return o; }
+function snap(q) { const o = { id: q.id, s: q.s, t: q.t, d: q.d, q: q.q, o: q.o, a: q.a, x: q.x }; if (q.p) o.p = q.p; if (q.fig) o.fig = q.fig; if (q.gen) o.gen = q.gen; if (q.fix) o.fix = 1; if (q.src) o.src = q.src; if (q.sv) { o.sv = 1; if (q.a == null) { delete o.a; delete o.x; } } return o; }
 function addMistake(q, chosen) {
   const m = S.mistakes[q.id];
   S.mistakes[q.id] = { q: snap(q), n: (m ? m.n : 0) + 1, ts: Date.now(), ok: 0, learned: false, last: chosen == null ? -1 : chosen, dk: gunSonra(TEKRAR_GUN[0]) };
@@ -9028,6 +9028,11 @@ function pickAnswer(o) {
   const R = RUN, i = R.cur, q = R.qs[i];
   if (R.mode === "exam") { R.ans[i] = R.ans[i] === o ? null : o; saveRun(); render(); return; }
   if (R.rev[i]) return;
+  if (q.sv && q.a == null) {   /* anahtarsız sunucu sorusu: cevap ÖNCE sunucuya kaydedilir; anahtar/çözüm ancak onun yanıtıyla gelir */
+    if (R.srvBusy) return; R.srvBusy = true;
+    srvAcikla(q, o, R.id).then(d => { R.srvBusy = false; if (RUN !== R) return; if (d === "ok") { if (R.cur === i) pickAnswer(o); else render(); } else toast(srvMesaj(d)); });
+    return;
+  }
   R.ans[i] = o; R.rev[i] = true;
   const secs = Math.max(1, Math.round((Date.now() - R.qStart) / 1000)); R.times[i] = secs;
   const res = o === q.a ? 1 : 0, m0 = S.mistakes[q.id], ok0 = m0 && !m0.learned ? (m0.ok || 0) : null;
@@ -9044,12 +9049,49 @@ function moveTo(i) {
   saveRun(); render();
   const qc = document.querySelector(".qcard"); if (qc) { const top = qc.getBoundingClientRect().top + window.scrollY - 130; if (window.scrollY > top) window.scrollTo(0, Math.max(0, top)); }
 }
+const srvMesaj = d => d === "ag" ? "Bu soruyu görmek için bağlantı gerekli. Bağlanınca tekrar dene." : d === "kayitsiz" ? "Bu çalışma sunucuda kayıtlı değil; yeni bir test başlat." : "Bu cevap sunucuya kaydedilemedi.";
+async function srvAcikla(q, secim, ctx) {
+  const h = hesapKimlik(); if (!h || wqKapali) return "red";
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return "ag";
+  const e = wcBul(h, ctx); if (!e) return "kayitsiz";
+  if (!e.ok) { const d = await wcKayitAc(e); if (d !== "ok") return d === "ag" || d === "bekle" ? "ag" : "red"; }
+  let r; try { r = await fetch("/api/soru/web-cevap", Object.assign({ body: JSON.stringify({ calisma: ctx, cevaplar: [{ soru: q.id, secim, ts: Date.now() }] }) }, wcAyar)); } catch (x) { return "ag"; }
+  if (!r.ok) return r.status === 401 || r.status === 429 || r.status >= 500 ? "ag" : "red";
+  const j = await r.json().catch(() => null), k = j && Array.isArray(j.sonuc) ? j.sonuc.find(z => z && z.soru === q.id) : null;
+  if (!k || !Number.isInteger(k.a)) return "red";
+  q.a = k.a; q.x = String(k.x || ""); return "ok";
+}
+/* Sınav: anahtar bitişten ÖNCE gelmez. Cevaplar sunucuya gönderilir, sonra web-bitir anahtarı verir; ağ yoksa bitiş ertelenir (cevaplar cihazda kalır). */
+async function srvBitir(R) {
+  const h = hesapKimlik(); if (!h || wqKapali) return "red";
+  const e = wcBul(h, R.id); if (!e) return "kayitsiz";
+  if (!e.ok) { const d = await wcKayitAc(e); if (d !== "ok") return "ag"; }
+  const lst = R.qs.map((q, i) => ({ q, i })).filter(x => x.q.sv && R.ans[x.i] != null);
+  try {
+    for (let k = 0; k < lst.length; k += 50) {
+      const r = await fetch("/api/soru/web-cevap", Object.assign({ body: JSON.stringify({ calisma: R.id, cevaplar: lst.slice(k, k + 50).map(x => ({ soru: x.q.id, secim: R.ans[x.i], ts: Date.now() })) }) }, wcAyar));
+      if (!r.ok && r.status !== 409) return r.status === 401 || r.status === 429 || r.status >= 500 ? "ag" : "red";   /* 409: bu çalışma zaten bitirilmiş (yeniden deneme) */
+    }
+    const r = await fetch("/api/soru/web-bitir", Object.assign({ body: JSON.stringify({ calisma: R.id }) }, wcAyar));
+    if (!r.ok) return r.status === 401 || r.status === 429 || r.status >= 500 ? "ag" : "red";
+    const j = await r.json().catch(() => null); if (!j || !Array.isArray(j.sonuc)) return "red";
+    const m = new Map(j.sonuc.map(z => [z.soru, z]));
+    lst.forEach(x => { const k = m.get(x.q.id); if (k && Number.isInteger(k.a)) { x.q.a = k.a; x.q.x = String(k.x || ""); } });
+    return "ok";
+  } catch (x) { return "ag"; }
+}
 function finishRun(auto) {
+  const R = RUN; if (!R) return;
+  if (R.canli || R.mode !== "exam" || !R.qs.some((q, i) => q.sv && q.a == null && R.ans[i] != null)) { finishRunIc(auto); return; }
+  if (R.srvBusy || Date.now() < (R.srvDene || 0)) return; R.srvBusy = true;
+  srvBitir(R).then(d => { R.srvBusy = false; if (RUN !== R) return; if (d === "ok") finishRunIc(auto); else { R.srvDene = Date.now() + 8000; toast("Sonucu almak için bağlantı gerekli. Cevapların cihazında duruyor; bağlanınca Bitir'e tekrar dokun."); } });
+}
+function finishRunIc(auto) {
   const R = RUN; if (!R) return;
   if (R.canli) { canliBitir(R, auto); return; }
   const per = R.secs.map(s => ({ n: s.n, d: 0, y: 0, b: 0 }));
   R.qs.forEach((q, i) => {
-    const a = R.ans[i], res = a == null ? -1 : (a === q.a ? 1 : 0), si = Math.max(0, R.secs.findIndex(s => i >= s.from && i < s.to));
+    const a = R.ans[i], res = a == null || q.a == null ? -1 : (a === q.a ? 1 : 0), si = Math.max(0, R.secs.findIndex(s => i >= s.from && i < s.to));
     if (R.mode === "study" && !R.rev[i]) { per[si].b++; return; }
     if (res === 1) per[si].d++; else if (res === 0) per[si].y++; else per[si].b++;
     if (R.mode === "exam") record(q, res, a, R.id);
@@ -10585,9 +10627,27 @@ Object.assign(OZ_ACT, {
 Object.assign(OZ_CHG, { yonPaket(el) { YON.dpaket = el.value; }, yonEposta(el) { YON.deposta = el.value.trim(); } });
 
 /* ===== Onaylı ek sorular: sunucudan al (web) ===== */
-const ekGecerli = q => q && typeof q.id === "string" && SUBJ[q.s] && typeof q.t === "string" && typeof q.q === "string" && Array.isArray(q.o) && q.o.length === 5 && Number.isInteger(q.a) && q.a >= 0 && q.a <= 4;
+const ekGecerli = q => q && typeof q.id === "string" && SUBJ[q.s] && typeof q.t === "string" && typeof q.q === "string" && Array.isArray(q.o) && q.o.length === 5 && ((Number.isInteger(q.a) && q.a >= 0 && q.a <= 4) || (q.sv === 1 && q.a == null));
+/* Sunucu havuzu (anahtarsız): V2 açıkken web soruları /api/soru/web-banka'dan alır: yalnız kimlik, kök, şıklar. a/x cevap SUNUCUDA kaydedilince gelir (srvAcikla / srvBitir). */
+const SRV = { durum: "bilinmiyor", busy: false };   /* acik: anahtarsız sunucu havuzu | kapali: V2 yok/oturum yok → eski yol */
+async function srvBankaYukle() {
+  if (IN_CLAUDE || HESAP.yok || SRV.busy) return false; SRV.busy = true;
+  try {
+    const yeni = []; let sonra = "";
+    for (let i = 0; i < 80; i++) {
+      const r = await fetch("/api/soru/web-banka" + (sonra ? "?sonra=" + encodeURIComponent(sonra) : ""), { credentials: "same-origin" });
+      if (r.status === 404 || r.status === 401 || r.status === 403) { SRV.durum = "kapali"; return false; }
+      if (!r.ok) return SRV.durum === "acik";
+      const j = await r.json().catch(() => null); if (!j || !Array.isArray(j.sorular)) return SRV.durum === "acik";
+      j.sorular.forEach(q => { if (!q || typeof q.q !== "string" || "a" in q || "x" in q) return; q.sv = 1; try { q.t = KONU_ESLE(q.s, q.t); } catch (e) { } if (ekGecerli(q)) yeni.push(q); });
+      if (!j.sonraki) break; sonra = j.sonraki;
+    }
+    SRV.durum = "acik"; const once = EKQ.length; EKQ = yeni; LS.set("ake.ek", JSON.stringify(yeni)); if (yeni.length !== once) render(); return true;
+  } catch (e) { return SRV.durum === "acik"; } finally { SRV.busy = false; }
+}
 async function ekSorularYukle() {
   if (IN_CLAUDE || HESAP.yok) return;
+  if (await srvBankaYukle()) return;   /* anahtarsız sunucu havuzu açıksa eski /api/sorular yoluna GİDİLMEZ */
   try {
     const r = await fetch("/api/sorular", { credentials: "same-origin" }); if (!r.ok) return;
     const j = await r.json(), l = (j.sorular || []).filter(ekGecerli).slice(-3000).map(q => { try { q.t = KONU_ESLE(q.s, q.t); } catch (e) { } return q; });
@@ -10598,6 +10658,7 @@ async function ekSorularYukle() {
 
 /* ===== Soru fabrikası: /sorular/liste.json içindeki dosyalar soru bankasına eklenir (yeni turlar yalnızca bu klasöre yüklenir) ===== */
 async function fabrikaYukle() {
+  if (SRV.durum === "acik") return;   /* anahtarsız sunucu havuzu: anahtarlı statik dosyalar istenmez */
   try {
     const r = await fetch("/sorular/liste.json", { cache: "no-cache" }); if (!r.ok) return;
     const dosyalar = await r.json(); if (!Array.isArray(dosyalar)) return;

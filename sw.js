@@ -2,7 +2,7 @@
    Kural: ağ başarılıysa her zaman ağdaki sürüm kullanılır; önbellek yalnızca ağ yokken (ya da sunucu 5xx verirken) devreye girer.
    Önbellek "son başarılı sürüm" olarak her başarılı yanıtta yenilenir; bu yüzden eski sürüm kullanıcıda takılı kalmaz.
    V, önbellek düzeni değiştiğinde artırılır: etkinleşirken V ve fontlar dışındaki bütün önbellekler silinir. */
-const V = "ake-s2", FONTS = "ake-fonts";
+const V = "ake-s3", FONTS = "ake-fonts";
 const SHELL = ["/", "/ayar.js", "/manifest.webmanifest", "/icons/apple-touch-icon.png", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/favicon-32.png"];
 const ESKI_MS = 30 * 86400000; /* ziyaret edilmeyen eski kayıtlar bu süreden sonra temizlenir */
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())); });
@@ -37,7 +37,7 @@ self.addEventListener("fetch", e => {
   const r = e.request; if (r.method !== "GET") return;
   const u = new URL(r.url);
   if (u.origin === location.origin) {
-    if (u.pathname.startsWith("/api/")) return; /* sunucu istekleri (hesap, kota, AI, ödeme, yönetim) asla önbelleğe alınmaz */
+    if (u.pathname.startsWith("/api/") || u.pathname.startsWith("/sorular/")) return; /* sunucu istekleri (hesap, kota, AI, ödeme, yönetim) asla önbelleğe alınmaz */
     if (r.headers.has("range")) return; /* kısmi istekler (medya) doğrudan ağa */
     if (r.mode === "navigate") {
       /* uygulama kabuğu "/" ; ayrı sayfalar (/sss/, /matematik-yks-sorulari/ ...) kendi adresiyle saklanır ve kabuğu ezmez.

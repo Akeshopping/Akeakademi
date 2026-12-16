@@ -39,7 +39,7 @@ Taslak değişiklik (bu HEAD): tembel `CREATE TABLE` kaldırıldı; **hiçbir GE
 | Dört erişim sınırı metni (özet / bir tam konu / Atılım / Premium) | var | **eklendi (bu HEAD)**; widget testi var, CI sonucu bekleniyor |
 | Satın alma eylemi | yok (kapalı) | yok |
 | Açılış kaydı `POST ac` | var | **eklendi** (aynı uç) |
-| İncelenen ilgili soru etiketi ("Önerilen sorular — eğitmen incelemesi bekliyor") | var | **eklendi (bu HEAD)**: `ilgili` ucu çağrılır; `kimlikDurumu` egitmen-onayli değilse sunucu etiketi onaylı dese bile bekleyen etiketi gösterilir; incelenmiş kimlik yoksa hiçbir etiket/sayı yok. Widget testi var; **CI sonucu bekleniyor** |
+| İncelenen ilgili soru etiketi ("Önerilen sorular — eğitmen incelemesi bekliyor") | var | **eklendi (bu HEAD)**: `ilgili` ucu çağrılır; etiket HER ZAMAN "eğitmen incelemesi bekliyor" (sunucu başka etiket dese bile); onaylı etiket mobilde yok; incelenmiş kimlik yoksa hiçbir etiket/sayı yok. Widget testi var; **CI sonucu bekleniyor** |
 | **Tekrarı plana ekle** | var (web planına görev) | **eklendi (bu HEAD)**: yalnız düğmeye dokununca yazar (konu açmak/GET yazmaz); web ile aynı gün/metin kuralı; önce okur, aynı metin+gün+yapılmamış görev varsa HİÇ yazmaz; 409'da yeniden okuyup dener; yazım sürerken düğme kapalı. Widget testleri var (tek yazma, tekrar dokunuş, hızlı çift dokunuş, 409, başka cihazda zaten var); **CI sonucu bekleniyor, gerçek cihazda denenmedi** |
 
 Not: simülatör/emülatör ekran yürüyüşleri bu turda GÜNCELLENMEDİ (konu ekranını gezen bir yürüyüş yok; yeni davranış yalnız widget testiyle kapsanıyor). Flutter bu ortamda kurulu değil: mobil değişiklik yalnız CI ile doğrulanır.

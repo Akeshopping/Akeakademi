@@ -10359,7 +10359,7 @@ function vKonu() {
   }).join("");
   const c = K.sayac;
   const erisimHtml = (K.erisimKurallari || []).length ? `<section class="card" aria-label="Ne açık, ne kapalı"><h3>Ne açık, ne kapalı?</h3><ul>${K.erisimKurallari.map(e => `<li><b>${esc(e.baslik)}${e.sende ? " · sende açık" : ""}:</b> ${esc(e.metin)}${e.not ? ` <span class="small muted">${esc(e.not)}</span>` : ""}</li>`).join("")}</ul></section>` : "";
-  return `<div class="view">${baslik}${erisimHtml}<p class="small muted" role="note">Konu durumu: toplam ${c.toplam} aday konu adı · taslak ${c.taslak} · onaylı ${c.onayli} · yayında ${c.yayinda}. Konu adları soru bankasından; resmî kazanım listesi henüz aktarılmadı.</p>${sinavlar}</div>`;
+  return `<div class="view">${baslik}${erisimHtml}<p class="small muted" role="note">Konu durumu: toplam ${c.toplam} aday konu adı · taslak ${c.taslak} · onaylı ${c.onayli} · yayında ${c.yayinda}. Konu adları soru bankasından; resmî kazanım eşlemeleri eğitmen doğrulaması bekliyor.</p>${sinavlar}</div>`;
 }
 function vKonuSayfa() {
   const k = KONU.kisa; if (!k) return `<div class="empty" role="status">Yükleniyor…</div>`;

@@ -130,7 +130,7 @@
     "konular": [
       "Kurtuluş Savaşı"
     ],
-    "adet": 3,
+    "adet": 7,
     "kimlikDurumu": "ai-onerisi",
     "kimlikler": [
       "tarih-4",
@@ -141,7 +141,7 @@
       "tarih-71",
       "tarih-72"
     ],
-    "kapsamDisi": "Kurtuluş Savaşı etiketli 16 sorudan yalnız bu 7'si hazırlık dönemi (Mondros–Sivas) ile ilgili görüldü. tarih-13-80 kısmen ilgili (Sakarya seçeneği başka dönem). Misak-ı Millî, Sakarya, Başkomutanlık, Mudanya, Lozan soruları başka kazanımdır. Eğitmen onayı yok."
+    "kapsamDisi": "Kurtuluş Savaşı etiketli 16 sorudan yalnız bu 7 kimlik Mondros–Sivas anlatımıyla ilgili görüldü; adet = yapay zekâ önerisi kimlik sayısı (7); hiçbiri eğitmen onaylı değil. Öğrenciye gösterilen sayı bundan değil, sunucudaki /ilgili ucunun bankada bulunan uygun kimliklerden hesapladığı uygunSayi'dir. tarih-13-80 kısmen ilgili (Sakarya seçeneği başka dönem). MEB PDF (2026) s.104: Misak-ı Millî Kararları 2.1 kazanımının İÇİNDEDİR (2.1-f); bu taslağın bölümleri onu işlemediği için Misak-ı Millî soruları bu listede yok ve eğitmen incelemesine bırakıldı (inceleme.incelemeListesi). Sakarya/Büyük Taarruz (2.5-f), Mudanya (2.5, 2.6-a) ve Lozan (2.6) soruları PDF'te başka kazanımlardadır (s.104). Eğitmen onayı yok."
   },
   "tekrarAdimi": {
     "baslik": "Millî Mücadele hazırlık dönemi · 5 soruluk tekrar",
@@ -212,8 +212,8 @@
       "tur": "resmi-cerceve",
       "ad": "MEB TTKB · 2026 YKS konu ve kazanımlar (çerçeve; metin kopyalanmadı)",
       "url": "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf",
-      "okundu": false,
-      "not": "Kazanım kodları belgeden aktarılana kadar kazanimKimligi boş; 2027 belgesi yayımlanınca güncelle."
+      "okundu": true,
+      "not": "MEB 2026 PDF'i okundu: ilgili sayfalar PDF s.103 (Mondros 1.4) ve s.104 (Millî Mücadele 2.1), basılı sayfa numaraları aynı; AYRI referanslar, ayrıntı meb-eslesme.json. Eşleme 'inceleme bekliyor'dur, doğrulanmış DEĞİLDİR (kazanimDurumu kaynak_bekliyor). PDF tarih vermez; kontrol.tarihler PDF ile doğrulanmadı (dogrulandi=false). PDF'te 2027'ye dair ifade yok. okundu=true yalnızca belgenin incelendiğini söyler; eğitmen onayı değildir (eğitmen onayı 0)."
     },
     {
       "tur": "ozgun",
@@ -228,6 +228,74 @@
       "kim": null,
       "tarih": null,
       "not": ""
+    },
+    "incelemeListesi": {
+      "kaynak": "MEB 2026 YKS kazanım PDF'i, PDF s.103–104 (basılı s.103–104). Yalnız başlık/öğe adları kendi sözümüzle; belge metni kopyalanmadı.",
+      "durum": "inceleme_bekliyor",
+      "dogrulamaUyarisi": "PDF bu taslaktaki hiçbir tarihi vermez ve Bristol/Harbord raporlarının içeriğini anlatmaz (yalnız işgallerin haksızlığına değinmeyi ister). Bu ayrıntılar PDF ile doğrulanmış sayılmaz; kontrol.tarihler hepsi dogrulandi=false.",
+      "taslaktaEksikOgeler": [
+        {
+          "belgeKazanimNo": "2.1",
+          "pdfSayfasi": 104,
+          "oge": "Kuvay-ı Millîye hareketinin oluşumu ve İzmir'in işgaline tepkiler (2.1-a)"
+        },
+        {
+          "belgeKazanimNo": "2.1",
+          "pdfSayfasi": 104,
+          "oge": "Millî cemiyetler ve millî varlığa düşman cemiyetler, Pontus Meselesi kısaca (2.1-c); taslakta yalnız bir cümle"
+        },
+        {
+          "belgeKazanimNo": "2.1",
+          "pdfSayfasi": 104,
+          "oge": "Havza Genelgesi (2.1-ç)"
+        },
+        {
+          "belgeKazanimNo": "2.1",
+          "pdfSayfasi": 104,
+          "oge": "Yerel kongreler (2.1-ç)"
+        },
+        {
+          "belgeKazanimNo": "2.1",
+          "pdfSayfasi": 104,
+          "oge": "Erzurum ve Sivas'ın millî hâkimiyet ve millî birlik açısından önemi (2.1-ç); taslak yalnız niteleme ve olay anlatıyor"
+        },
+        {
+          "belgeKazanimNo": "2.1",
+          "pdfSayfasi": 104,
+          "oge": "Amiral Bristol ve General Harbord raporları (2.1-d)"
+        },
+        {
+          "belgeKazanimNo": "2.1",
+          "pdfSayfasi": 104,
+          "oge": "Amasya Görüşmeleri (2.1-e)"
+        },
+        {
+          "belgeKazanimNo": "2.1",
+          "pdfSayfasi": 104,
+          "oge": "Misak-ı Millî Kararları ve önemi (2.1-f)"
+        },
+        {
+          "belgeKazanimNo": "2.1",
+          "pdfSayfasi": 104,
+          "oge": "Süreç sınırı: BMM'nin açılışına kadar (2.2 ayrı kazanım, s.104)"
+        },
+        {
+          "belgeKazanimNo": "1.4",
+          "pdfSayfasi": 103,
+          "oge": "Mondros'un uygulanması; İstanbul Hükûmeti, Mustafa Kemal ve halkın tutumu (1.4-a, b)"
+        },
+        {
+          "belgeKazanimNo": "1.4",
+          "pdfSayfasi": 103,
+          "oge": "İtilaf işgalleri ile Wilson İlkeleri arasındaki çelişki (1.4-c)"
+        },
+        {
+          "belgeKazanimNo": "1.4",
+          "pdfSayfasi": 103,
+          "oge": "Paris Barış Konferansı (1.4-ç)"
+        }
+      ],
+      "dersAdi": "PDF bu içeriği 'T.C. İnkılap Tarihi ve Atatürkçülük' programında verir; uygulamadaki ders 'tarih' YALNIZ PDF başlığına bakılarak değiştirilmedi (karar sahibe/eğitmene aittir)."
     }
   }
 }

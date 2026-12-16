@@ -192,7 +192,7 @@ class _KonuEkraniState extends State<KonuEkrani> {
     if (k != null) return _konuSayfasi(t, k);
     final c = _kat!;
     return OkumaSutunu(child: ListView(padding: const EdgeInsets.fromLTRB(16, 12, 16, 24), children: [
-      Semantics(container: true, child: Text('Konu durumu: toplam ${c.toplam} aday konu adı · taslak ${c.taslak} · onaylı ${c.onayli} · yayında ${c.yayinda}. Resmî kazanım listesi henüz aktarılmadı.', style: TextStyle(color: t.murekkep2, fontSize: 13))),
+      Semantics(container: true, child: Text('Konu durumu: toplam ${c.toplam} aday konu adı · taslak ${c.taslak} · onaylı ${c.onayli} · yayında ${c.yayinda}. Resmî kazanım eşlemeleri eğitmen doğrulaması bekliyor.', style: TextStyle(color: t.murekkep2, fontSize: 13))),
       if (c.erisim.isNotEmpty)
         Padding(padding: const EdgeInsets.only(top: 12), child: KartKutu(child: Semantics(container: true, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Text('Ne açık, ne kapalı?', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),

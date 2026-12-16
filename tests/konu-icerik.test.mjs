@@ -32,9 +32,13 @@ test("5) fen birimi kapalı listeden olmalı; şema ihlalleri (bilinmeyen alan, 
   assert.ok(kopya(MAT, k => { k.kisa.metin = "a".repeat(901); }).hata.length > 0);
   assert.ok(kopya(MAT, k => { k.yoklama[0].secenekler[1] = "Hiçbiri"; }).hata.some(x => /hepsi|hiçbiri/i.test(x)));
 });
-test("6) ONAY KAPISI: yapay zekâ çıktısı yayinda/egitmen_onayli olamaz; eğitmen onayı + doğrulanmış tarihler + doğrulanmış kazanım + okunmuş resmî kaynak şart", () => {
-  for (const d of ["egitmen_onayli", "yayinda"]) { const r = kopya(TAR, k => { k.durum = d; }); assert.ok(r.hata.some(x => /eğitmen onayı/.test(x)) && r.hata.some(x => /tarihler/.test(x)) && r.hata.some(x => /kazanım/.test(x)) && r.hata.some(x => /resmî kaynak/.test(x)), r.hata.join("|")); }
-  const tam = kopya(TAR, k => { k.durum = "yayinda"; k.inceleme.egitmen = { onay: true, kim: "Eğitmen", tarih: "2026-12-20", not: "" }; k.kontrol.tarihler.forEach(t => { t.dogrulandi = true; }); k.kazanimDurumu = "dogrulandi"; k.kazanimKimligi = "TYT.TAR.1"; k.kaynaklar.forEach(s => { if (s.okundu === false) s.okundu = true; }); });
+test("6) ONAY KAPISI: yapay zekâ çıktısı yayinda/egitmen_onayli olamaz; eğitmen onayı + doğrulanmış tarihler + doğrulanmış kazanım şart; 'okundu' (belge incelendi) bunların yerine GEÇMEZ", () => {
+  /* okundu = resmî belge incelendi. Onay değildir: okundu=true iken de eğitmen onayı, tarih ve kazanım hataları sürer. */
+  for (const d of ["egitmen_onayli", "yayinda"]) { const r = kopya(TAR, k => { k.durum = d; }); assert.ok(r.hata.some(x => /eğitmen onayı/.test(x)) && r.hata.some(x => /tarihler/.test(x)) && r.hata.some(x => /kazanım/.test(x)), r.hata.join("|")); assert.ok(!r.hata.some(x => /resmî kaynak okunmuş/.test(x)), "belge okunduğu için bu hata yok"); }
+  /* belge okunmamışsa (okundu=false) ayrıca hata verir */
+  const okunmamis = kopya(TAR, k => { k.durum = "yayinda"; k.kaynaklar.forEach(s => { if (s.tur === "resmi-cerceve") s.okundu = false; }); });
+  assert.ok(okunmamis.hata.some(x => /resmî kaynak okunmuş/.test(x)), okunmamis.hata.join("|"));
+  const tam = kopya(TAR, k => { k.durum = "yayinda"; k.inceleme.egitmen = { onay: true, kim: "Eğitmen", tarih: "2026-12-20", not: "" }; k.kontrol.tarihler.forEach(t => { t.dogrulandi = true; }); k.kazanimDurumu = "dogrulandi"; k.kazanimKimligi = "TYT.TAR.1"; });
   assert.deepEqual(tam.hata, []);
 });
 test("7) kopya koruması: referans metinle 12 kelimelik ortak dizi yasak (referans klasörü varken)", () => {
@@ -79,9 +83,55 @@ test("12) HERKESE AÇIK DEPO KURALI: izlenen konu JSON'ları yalnız taslak/ince
     assert.ok(["taslak", "incelemede"].includes(k.durum), `${f}: durum '${k.durum}' — onaylı/yayında içerik herkese açık depoya girmez (docs/konu-ozel-depo.md)`);
   }
 });
-test("14) MEB eşleme şablonu: belge okunmadıkça HİÇBİR kazanım kodu/sayfa dolu olamaz; taslaklar kaynak_bekliyor kalır", () => {
+test("14) MEB eşleme: belge özeti + üç pilot 'eşlendi/inceleme bekliyor'; kimlik atanmaz, taslak kaynak_bekliyor kalır, onay yok, 2027 iddiası yok", () => {
   const m = JSON.parse(fs.readFileSync(path.join(KOK, "fabrika/konu/kaynak/meb-eslesme.json"), "utf8"));
-  if (!m.belge.sha256) for (const e of m.esleme) { assert.equal(e.doldu, false); assert.equal(e.kazanimKimligi, null); assert.equal(e.belgeSayfasi, null); }
-  for (const e of m.esleme) { const k = JSON.parse(fs.readFileSync(path.join(KOK, "fabrika/konu/taslak", e.konu + ".json"), "utf8")); if (!e.doldu) { assert.equal(k.kazanimKimligi, null); assert.equal(k.kazanimDurumu, "kaynak_bekliyor"); } assert.equal(k.inceleme.egitmen.onay, false); }
+  assert.match(m.belge.sha256, /^[0-9a-f]{64}$/); assert.equal(m.belge.sayfaSayisi, 581); assert.equal(m.belge.kaynakSurumu, 2026);
+  assert.equal(m.esleme.length, 3);
+  for (const e of m.esleme) {
+    // Taslağa OTOMATİK işlenmesin: doldu=false, kimlik atanmadı, eski belgeSayfasi boş (PDF/basılı sayfa ayrı alanlarda)
+    assert.equal(e.doldu, false); assert.equal(e.kazanimKimligi, null); assert.equal(e.belgeSayfasi, null);
+    assert.ok(["eslendi_inceleme_bekliyor", "belgede_bulunamadi_inceleme_bekliyor"].includes(e.durum), `${e.konu}: durum`);
+    assert.ok(!/dogrulandi|birebir doğrulandı|onaylandı/i.test(e.durum));
+    for (const r of e.referanslar) { assert.ok(Number.isInteger(r.pdfSayfasi) && Number.isInteger(r.basiliSayfa), `${e.konu}: pdfSayfasi ve basiliSayfa ayrı alan`); assert.ok(r.pdfSayfasi <= m.belge.sayfaSayisi); assert.ok(r.belgeKazanimNo); }
+    const k = JSON.parse(fs.readFileSync(path.join(KOK, "fabrika/konu/taslak", e.konu + ".json"), "utf8"));
+    assert.equal(k.kazanimKimligi, null); assert.equal(k.kazanimDurumu, "kaynak_bekliyor"); assert.equal(k.inceleme.egitmen.onay, false); assert.equal(k.durum, "taslak");
+    for (const b of k.tam.bolumler) assert.ok(e.bolumEslesmesi[b.id], `${e.konu}: ${b.id} bölüm eşlemesi/bulunamadı kaydı yok`);
+  }
+  const ses = m.esleme.find(e => e.konu === "tyt-turkce-ses-olaylari");
+  assert.equal(ses.referanslar.length, 0); assert.match(ses.eslemeNotu, /kazanım bulunamadı/); assert.match(ses.eslemeNotu, /YKS kapsamı dışı olduğu anlamına GELMEZ/);
+  const uslu = m.esleme.find(e => e.konu === "tyt-mat-uslu-sayilar"); assert.match(uslu.eslemeNotu, /birebir doğrulandı.*değildir/);
+  const tar = m.esleme.find(e => e.konu === "tyt-tarih-milli-mucadele-hazirlik");
+  assert.deepEqual(tar.referanslar.map(r => r.belgeKazanimNo), ["2.1", "1.4"]); // Millî Mücadele 2.1 ve Mondros 1.4 AYRI referanslar
+  assert.equal(JSON.parse(fs.readFileSync(path.join(KOK, "fabrika/konu/taslak/tyt-tarih-milli-mucadele-hazirlik.json"), "utf8")).ders, "tarih"); // ders adı PDF başlığına bakılarak değiştirilmedi
+  assert.ok(!/2027 kapsamı (içinde|dahil|var)/i.test(JSON.stringify(m)));
   execFileSync("node", [path.join(KOK, "fabrika/konu/kaynak/meb-isle.mjs"), "--kontrol"], { encoding: "utf8" });
+});
+test("15) Pilot 3: Misak-ı Millî 'başka kazanım' denmez (PDF s.104 2.1-f), adet=kimlik sayısı, eksik başlıklar inceleme listesinde, tarihler doğrulanmış gösterilmez", () => {
+  const k = JSON.parse(fs.readFileSync(path.join(KOK, "fabrika/konu/taslak/tyt-tarih-milli-mucadele-hazirlik.json"), "utf8"));
+  assert.equal(k.ilgiliSoru.adet, k.ilgiliSoru.kimlikler.length);
+  assert.equal(k.ilgiliSoru.kimlikDurumu, "ai-onerisi");
+  assert.ok(!/Misak-ı Millî[^.]*başka kazanım/.test(k.ilgiliSoru.kapsamDisi), "Misak-ı Millî 2.1-f içindedir");
+  assert.match(k.ilgiliSoru.kapsamDisi, /2\.1-f/);
+  const l = k.inceleme.incelemeListesi, tum = JSON.stringify(l.taslaktaEksikOgeler);
+  assert.equal(l.durum, "inceleme_bekliyor");
+  for (const a of ["Havza", "Yerel kongreler", "Bristol", "Amasya Görüşmeleri", "Misak-ı Millî", "Wilson", "Paris Barış"]) assert.ok(tum.includes(a), `inceleme listesinde ${a} yok`);
+  for (const o of l.taslaktaEksikOgeler) { assert.ok([103, 104].includes(o.pdfSayfasi)); assert.ok(["1.4", "2.1"].includes(o.belgeKazanimNo)); }
+  assert.ok(k.kontrol.tarihler.every(t => t.dogrulandi === false), "PDF tarih vermez: hiçbiri doğrulanmış gösterilemez");
+  assert.equal(k.inceleme.egitmen.onay, false); assert.equal(k.durum, "taslak"); assert.equal(k.kazanimDurumu, "kaynak_bekliyor");
+  const kay = k.kaynaklar.find(x => x.tur === "resmi-cerceve");
+  assert.equal(kay.okundu, true); assert.match(kay.not, /eğitmen onayı değildir/);
+});
+test("16) üç pilotta ilgiliSoru.adet = yapay zekâ önerisi kimlik sayısı; kapsamDisi bunu ve sunucu sayısını söyler; okundu eğitmen onayı değildir; istemci adet'i göstermez", () => {
+  for (const id of [MAT, TRK, TAR]) {
+    const k = JSON.parse(fs.readFileSync(path.join(KOK, `fabrika/konu/taslak/${id}.json`), "utf8"));
+    assert.equal(k.ilgiliSoru.adet, k.ilgiliSoru.kimlikler.length, id);
+    assert.equal(k.ilgiliSoru.kimlikDurumu, "ai-onerisi", id);
+    assert.match(k.ilgiliSoru.kapsamDisi, /adet = yapay zekâ önerisi kimlik sayısı/, id);
+    assert.match(k.ilgiliSoru.kapsamDisi, /uygunSayi/, id);
+    const kay = k.kaynaklar.find(x => x.tur === "resmi-cerceve");
+    assert.equal(kay.okundu, true, id); assert.match(kay.not, /eğitmen onayı değildir/, id);
+    assert.equal(k.inceleme.egitmen.onay, false, id); assert.equal(k.kazanimDurumu, "kaynak_bekliyor", id);
+  }
+  assert.ok(kopya(MAT, k => { k.ilgiliSoru.adet = 3; }).hata.some(x => /adet/.test(x)), "adet kimlik sayısıyla uyuşmazsa doğrulayıcı reddeder");
+  for (const f of ["index.html", "mobile/lib/ui/konu.dart", "mobile/lib/veri/konu.dart"]) assert.ok(!/ilgiliSoru\s*[\.\[]\s*['"]?adet|ilgiliSoru\W+adet/.test(fs.readFileSync(path.join(KOK, f), "utf8")), `${f} ilgiliSoru.adet göstermemeli`);
 });

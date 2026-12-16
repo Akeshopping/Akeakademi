@@ -47,7 +47,7 @@ test("3) taslak önizleme: konular etiketle görünür; kısa özet herkese ücr
   { const kt = (await api("katalog", { cookie: siradan.cookie })).j; assert.equal(Object.values(kt.dersler).reduce((x, d) => x + d.hazir, 0), 0, "katalog listesinde taslak yok"); assert.equal(kt.sayac.yayinda, 0); }
   const oz = await giris(eposta());
   const r = await api(MAT.id + "/kisa", { cookie: oz.cookie }); assert.equal(r.s, 200);
-  assert.equal(r.j.konu.etiket, ETIKET_TASLAK); assert.ok(r.j.konu.kazanimNotu); assert.equal(r.j.konu.guncelle2027, true);
+  assert.equal(r.j.konu.etiket, ETIKET_TASLAK); assert.ok(r.j.konu.kazanimNotu); assert.doesNotMatch(r.j.konu.kazanimNotu, /aktarılmadı/); assert.match(r.j.konu.kazanimNotu, /eğitmen tarafından doğrulanmadı/); assert.equal(r.j.konu.guncelle2027, true);
   assert.equal(r.j.konu.kisa.sureSn, 60);
   for (const kapali of ["bolumler", "yoklama", "ornekler", "yayginHatalar", "kontrol", "inceleme", "dogru", "aciklama"]) assert.equal(r.t.includes(`"${kapali}"`), false, kapali);
   for (const b of MAT.tam.bolumler) assert.equal(r.t.includes(b.govde), false);
@@ -114,7 +114,7 @@ test("8) ilgili sorular yalnız SAYI döner (soru kimliği/gövde/cevap anahtar�
   const ins = DB.db.prepare("INSERT INTO soru (id, s, t, d, json, durum, tarih, karar, kaynak, rk, h, govde, a, x, kopya_of) VALUES (?, 'mat', 'Üslü sayılar', 1, NULL, 'banka', 0, 0, 'gomulu', 1, ?, ?, 0, 'COZUM-x', NULL)");
   for (const id of ["f1-mat-001", "mat-13"]) ins.run(id, "h-" + id, JSON.stringify({ q: "Soru " + id, o: ["a", "b", "c", "d", "e"] }));
   const once2 = DB.db.prepare("SELECT COUNT(*) n FROM soru").get().n;
-  const r = await api(MAT.id + "/ilgili", { cookie }); assert.equal(r.s, 200); assert.equal(r.j.uygunSayi, 2);
+  const r = await api(MAT.id + "/ilgili", { cookie }); assert.equal(r.s, 200); assert.equal(r.j.uygunSayi, 2); assert.notEqual(r.j.uygunSayi, MAT.ilgiliSoru.adet, "gösterilen sayı taslaktaki adet değil, sunucudaki bankadan sayılan uygunSayi");
   assert.match(r.j.etiket, /eğitmen incelemesi bekliyor/); assert.equal(r.j.kimlikDurumu, "ai-onerisi");
   assert.deepEqual(Object.keys(r.j).sort(), ["ders", "etiket", "kimlikDurumu", "konular", "soruCoz", "uygunSayi"]);
   assert.equal(r.t.includes("f1-mat-001"), false, "incelenen soru kimlikleri istemciye dönmez");

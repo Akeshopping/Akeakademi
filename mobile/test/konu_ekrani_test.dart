@@ -359,10 +359,14 @@ void main() {
         await api.anahtariYukle();
         final m = UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali'}));
         await _ekran(t, m, boyut: b, yazi: yazi);
+        // Gezinme: katalog listesinde konuya ve "Tam anlatımı aç"a ulaşmak için kaydırma gerekebilir (küçük ekran/2x yazı). UYARI için kaydırma YOK:
+        await _goster(t, find.text('Deneme konusu'));
         await t.tap(find.text('Deneme konusu'));
         await t.pumpAndSettle();
+        await _goster(t, find.text('Tam anlatımı aç'));
         await t.tap(find.text('Tam anlatımı aç'));
         await t.pumpAndSettle();
+        // Açılış kaydı başarısız oldu; liste uyarıyı göstermek için en üste döner. Bundan sonra HİÇ kaydırma yok:
         expect(find.text('Bu konunun açılışı ilerlemene kaydedilemedi.').hitTestable(), findsOneWidget);
         expect(find.text('Kaydı tekrar dene').hitTestable(), findsOneWidget);
         expect(t.takeException(), isNull);

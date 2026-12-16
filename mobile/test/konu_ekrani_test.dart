@@ -332,12 +332,13 @@ void main() {
     testWidgets('açılış kaydı başarısız ($mod): okuma sürer, "ilerlemene kaydedilemedi" uyarısı; "kaydedildi" denmez; tekrar deneyince uyarı kalkar', (t) async {
       final s = _Sunucu()..acModu = mod;
       await _tamaKadar(t, s);
+      // İLK GÖRÜNÜM: kaydırma YOK; uyarı ve düğme ekranda ve dokunulabilir. Okuma engellenmez (tam anlatım kuruldu).
+      expect(find.text('Bu konunun açılışı ilerlemene kaydedilemedi.').hitTestable(), findsOneWidget);
+      expect(find.text('Kaydı tekrar dene').hitTestable(), findsOneWidget);
       expect(find.text('Birinci bölüm gövdesi'), findsOneWidget);
-      expect(find.text('Bu konunun açılışı ilerlemene kaydedilemedi.'), findsOneWidget);
       expect(find.textContaining('kaydedildi'), findsNothing);
       s.acModu = null;
-      await _goster(t, find.text('Kaydı tekrar dene'));
-      await t.tap(find.text('Kaydı tekrar dene'));
+      await t.tap(find.text('Kaydı tekrar dene')); // kaydırmadan
       await t.pumpAndSettle();
       expect(find.text('Bu konunun açılışı ilerlemene kaydedilemedi.'), findsNothing);
       expect(find.textContaining('kaydedildi'), findsNothing);
@@ -349,4 +350,23 @@ void main() {
     await _tamaKadar(t, _Sunucu());
     expect(find.text('Bu konunun açılışı ilerlemene kaydedilemedi.'), findsNothing);
   });
+
+  for (final b in const [Size(320, 640), Size(390, 844), Size(673, 841), Size(820, 1180)]) {
+    for (final yazi in const [1.0, 2.0]) {
+      testWidgets('açılış kaydı uyarısı ilk görünümde erişilebilir ${b.width.toInt()}x${b.height.toInt()} ${yazi}x yazı (kaydırmadan), taşma yok', (t) async {
+        final s = _Sunucu()..acModu = 'kes';
+        final api = AkeApi(taban: 'https://test.ake', istemci: s.istemci, depo: BellekDeposu('a' * 48));
+        await api.anahtariYukle();
+        final m = UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali'}));
+        await _ekran(t, m, boyut: b, yazi: yazi);
+        await t.tap(find.text('Deneme konusu'));
+        await t.pumpAndSettle();
+        await t.tap(find.text('Tam anlatımı aç'));
+        await t.pumpAndSettle();
+        expect(find.text('Bu konunun açılışı ilerlemene kaydedilemedi.').hitTestable(), findsOneWidget);
+        expect(find.text('Kaydı tekrar dene').hitTestable(), findsOneWidget);
+        expect(t.takeException(), isNull);
+      });
+    }
+  }
 }

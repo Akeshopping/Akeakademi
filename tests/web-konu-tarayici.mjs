@@ -76,10 +76,16 @@ for (const mod of ["kes", "503"]) {
   AC_MOD = mod; const { c, p, hata } = await sayfa();
   await p.click('[data-a="konuAc"][data-id="tyt-mat-uslu-sayilar"]'); await p.waitForTimeout(300); await p.click('[data-a="konuTam"]'); await p.waitForTimeout(700); let m = await metin(p);
   t("2m-" + mod + " tam anlatım okunur (okuma engellenmez) AMA uyarı: 'ilerlemene kaydedilemedi'; 'kaydedildi' denmez", m.includes(MAT.tam.bolumler[0].govde.slice(0, 40)) && /açılışı ilerlemene kaydedilemedi/.test(m) && !/kaydedildi/i.test(m) && (await p.locator('[role=alert]').count()) >= 1, m.slice(0, 300));
+  const kon = await p.evaluate(() => { const r = document.querySelector("[data-konu-ac-uyari]").getBoundingClientRect(), b = document.querySelector('[data-a="konuAcTekrar"]').getBoundingClientRect(), ilk = document.querySelector("h2").getBoundingClientRect(); return { ust: r.top, alt: r.bottom, dugmeAlt: b.bottom, h: window.innerHeight, kaydirma: window.scrollY, h2Alt: ilk.bottom }; });
+  t("2m-" + mod + " uyarı ve 'Kaydı tekrar dene' görünür alanda (viewport içinde), konu başlığının hemen altında (uzun anlatımın ÜSTÜNDE)", kon.ust >= 0 && kon.dugmeAlt <= kon.h && kon.ust >= kon.h2Alt - 1, JSON.stringify(kon));
   AC_MOD = null; await p.click('[data-a="konuAcTekrar"]'); await p.waitForTimeout(500); m = await metin(p);
   t("2m-" + mod + " 'Kaydı tekrar dene' başarılı olunca uyarı kalkar (ayrıca 'kaydedildi' rozeti yok)", !/kaydedilemedi/.test(m) && !/kaydedildi/i.test(m) && hata.length === 0, hata);
   await c.close();
 }
+{ AC_MOD = "kes"; const { c, p } = await sayfa({ genislik: 360 }); await p.setViewportSize({ width: 360, height: 640 });
+  await p.click('[data-a="konuAc"][data-id="tyt-mat-uslu-sayilar"]'); await p.waitForTimeout(300); await p.click('[data-a="konuTam"]'); await p.waitForTimeout(700);
+  const k = await p.evaluate(() => { const b = document.querySelector('[data-a="konuAcTekrar"]').getBoundingClientRect(); return { ust: b.top, alt: b.bottom, h: window.innerHeight, y: window.scrollY, tasma: document.documentElement.scrollWidth - window.innerWidth }; });
+  t("2n 360x640 (sayfa aşağı kaydırılmışken de): 'Kaydı tekrar dene' görünür alanda, yatay taşma yok", k.ust >= 0 && k.alt <= k.h && k.tasma <= 0, JSON.stringify(k)); AC_MOD = null; await c.close(); }
 /* 3) satın alma açıkken düğme görünür; kilitli konuya doğrudan istek 402 (arayüz değil sunucu karar verir) */
 env.AKE_KONU_SATIN_ALMA = "1";
 { const { c, p } = await sayfa(); await p.click('[data-a="konuAc"][data-id="tyt-mat-ikinci-test"]'); await p.waitForTimeout(300); await p.click('[data-a="konuTam"]'); await p.waitForTimeout(500); const m = await metin(p);

@@ -10364,6 +10364,8 @@ function vKonu() {
 function vKonuSayfa() {
   const k = KONU.kisa; if (!k) return `<div class="empty" role="status">Yükleniyor…</div>`;
   const t = KONU.tam, h = [`<button class="btn sm ghost" data-a="konuGeri">‹ Konu listesi</button>`, `<h2>${esc(k.konu)}</h2>`];
+  /* Açılış kaydı uyarısı EN ÜSTTE: uzun anlatımı kaydırmadan görünür. Okumayı engellemez. */
+  if (KONU.acDurum === "hata") h.push(`<div class="card" role="alert" data-konu-ac-uyari><b>Bu konunun açılışı ilerlemene kaydedilemedi.</b><p class="small">Okumaya devam edebilirsin; ilerleme sayfanda bu konu görünmeyebilir. Bağlantını kontrol edip tekrar dene.</p><button class="btn sm" data-a="konuAcTekrar">Kaydı tekrar dene</button></div>`);
   if (k.etiket) h.push(`<div class="card" role="note"><b>${esc(k.etiket)}</b>${k.kazanimNotu ? `<p class="small">${esc(k.kazanimNotu)}</p>` : ""}</div>`);
   h.push(`<article class="card"><h3>1 dakikalık özet</h3><p>${esc(k.kisa.metin)}</p><ul>${k.kisa.maddeler.map(x => `<li>${esc(x)}</li>`).join("")}</ul></article>`);
   if (KONU.tamKilit) h.push(konuKilitHtml(KONU.tamKilit));
@@ -10376,7 +10378,6 @@ function vKonuSayfa() {
     h.push(`<article class="card"><h3>Sık yapılan hatalar</h3><ul>${K2.tam.yayginHatalar.map(x => `<li><b>Hata:</b> ${esc(x.hata)}<br><b>Doğrusu:</b> ${esc(x.duzeltme)}</li>`).join("")}</ul></article></section>`);
     const S2 = KONU.sonuc;
     h.push(`<form class="card" data-s="konuKontrol"><h3>3 soruluk kontrol</h3>${K2.yoklama.map((y, i) => `<fieldset><legend>${i + 1}. ${esc(y.soru)}</legend>${y.secenekler.map((o, j) => `<label class="opt"><input type="radio" name="y${i}" value="${j}" data-c="konuSec" data-i="${i}"${KONU.sec[i] === j ? " checked" : ""}${S2 ? " disabled" : ""}> ${esc(o)}</label>`).join("")}${S2 ? `<p class="small" role="status">${S2.sonuclar[i].dogru ? "Doğru." : `Yanlış. Doğru seçenek: ${esc(y.secenekler[S2.sonuclar[i].dogruSecenek])}.`} ${esc(S2.sonuclar[i].aciklama)}</p>` : ""}</fieldset>`).join("")}${S2 ? `<p role="status"><b>${S2.skor}/${S2.toplam}</b> doğru. ${S2.kisiselTekrar && S2.kisiselTekrar.kilitli ? esc(S2.kisiselTekrar.mesaj) : ""}</p>` : `<button class="btn pri" type="submit"${Object.keys(KONU.sec).length === K2.yoklama.length ? "" : " disabled"}>Kontrol et</button>`}</form>`);
-    if (KONU.acDurum === "hata") h.push(`<div class="card" role="alert"><b>Bu konunun açılışı ilerlemene kaydedilemedi.</b><p class="small">Okumaya devam edebilirsin; ilerleme sayfanda bu konu görünmeyebilir. Bağlantını kontrol edip tekrar dene.</p><button class="btn sm" data-a="konuAcTekrar">Kaydı tekrar dene</button></div>`);
     if (KONU.ilgili && KONU.ilgili.uygunSayi !== null && KONU.ilgili.uygunSayi !== undefined) h.push(`<p class="small muted" role="note">${esc(KONU.ilgili.etiket || "İncelenen sorular")}: ${KONU.ilgili.uygunSayi} soru. Bu sayı konu adından değil, tek tek incelenen soru kimliklerinden gelir.</p>`);
     h.push(`<div class="row"><button class="btn" data-a="konuSoru" data-s="${esc(K2.ilgiliSoru.ders)}">Bu dersten soru çöz</button><button class="btn" data-a="konuPlan">İlk tekrarı planıma ekle</button><button class="btn pri" data-a="konuBitir">Konuyu bitir</button></div><p class="small muted">Plana yalnız İLK tekrar (${esc(String(K2.tekrarAdimi.aralikGun[0] || 1))}. gün sonrası) eklenir. ${K2.tekrarAdimi.aralikGun.length > 1 ? "Sonraki tekrarlar (" + esc(K2.tekrarAdimi.aralikGun.slice(1).join(". ve ")) + ". gün) için tarihli tekrar henüz yok." : ""}</p>`);
     if (KONU.bitti) h.push(`<div class="card" role="status"><b>Konu tamamlandı.</b> ${KONU.bitti.sonraki ? (KONU.bitti.sonraki.limit ? "" : `Sıradaki konu: ${esc(KONU.bitti.sonraki.konu)}.`) : "Bu dersin hazır konuları bitti."}</div>${KONU.bitti.sonraki && KONU.bitti.sonraki.limit ? konuKilitHtml(KONU.bitti.sonraki.limit) : ""}`);
@@ -10418,7 +10419,11 @@ const KONU_ACT = {
     const id = KONU.id; KONU.acDurum = "";
     try { const r = await konuIste(id + "/ac", { method: "POST", body: "{}" }); if (KONU.id === id) KONU.acDurum = r.s === 200 ? "" : "hata"; }
     catch (e) { if (KONU.id === id) KONU.acDurum = "hata"; }
-    if (KONU.id === id) render();
+    if (KONU.id === id) {
+      render();
+      /* Uyarı ekranın dışında kalmasın (sayfa aşağıda kaydırılmış olabilir): görünür değilse en yakın kenara getirilir; zaten görünürse hiç kaydırılmaz. */
+      if (KONU.acDurum === "hata") requestAnimationFrame(() => { const el = document.querySelector("[data-konu-ac-uyari]"); if (el && el.scrollIntoView) el.scrollIntoView({ block: "nearest" }); });
+    }
   },
   konuAcTekrar() { return KONU_ACT.konuAcKaydet(); }
 };

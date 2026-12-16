@@ -32,8 +32,15 @@ class _KonuEkraniState extends State<KonuEkrani> {
   KonuKilidi? _sonrakiKilit;
   bool _bitti = false;
   KonuIlgili? _ilgili;
+  final ScrollController _kaydirma = ScrollController(); // konu sayfası listesi: uyarı çıkınca en üste (uyarının olduğu yer) dönmek için
   bool _acHata = false; // açılış kaydı (POST ac) başarısız: öğrenciye açıkça söylenir; başarıda ayrıca 'kaydedildi' denmez
   bool _planYaziyor = false; // çift dokunma / yarış: bir plan yazımı bitmeden ikincisi başlamaz
+
+  @override
+  void dispose() {
+    _kaydirma.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -101,7 +108,11 @@ class _KonuEkraniState extends State<KonuEkrani> {
     } catch (_) {
       hata = true;
     }
-    if (mounted && _konu?.ozet.id == id) setState(() => _acHata = hata);
+    if (mounted && _konu?.ozet.id == id) {
+      setState(() => _acHata = hata);
+      // Uyarı listenin en üstünde: öğrenci aşağı kaydırmışsa kaçırmasın.
+      if (hata && _kaydirma.hasClients && _kaydirma.offset > 0) _kaydirma.jumpTo(0);
+    }
   }
 
   /// "İlk tekrarı planıma ekle": YALNIZ bu düğmeye dokunulunca plan yazılır (konu açmak/GET plan yazmaz). Web ile aynı kural:
@@ -201,7 +212,16 @@ class _KonuEkraniState extends State<KonuEkrani> {
   }
 
   Widget _konuSayfasi(AkeTok t, KonuTam k) {
-    return OkumaSutunu(child: ListView(padding: const EdgeInsets.fromLTRB(16, 12, 16, 32), children: [
+    return OkumaSutunu(child: ListView(controller: _kaydirma, padding: const EdgeInsets.fromLTRB(16, 12, 16, 32), children: [
+      // Açılış kaydı uyarısı EN ÜSTTE: uzun anlatımı kaydırmadan görünür; okumayı engellemez.
+      if (_acHata)
+        KartKutu(child: Semantics(liveRegion: true, container: true, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Text('Bu konunun açılışı ilerlemene kaydedilemedi.', style: TextStyle(fontWeight: FontWeight.w700)),
+          const SizedBox(height: 4),
+          const Text('Okumaya devam edebilirsin. Bağlantını kontrol edip tekrar dene.'),
+          const SizedBox(height: 8),
+          AkeDugme('Kaydı tekrar dene', basinca: () => _acKaydet(k.ozet.id)),
+        ]))),
       if (k.ozet.etiket != null) KartKutu(child: Semantics(liveRegion: true, child: Text('${k.ozet.etiket}${k.ozet.kazanimNotu != null ? '\n${k.ozet.kazanimNotu}' : ''}', style: const TextStyle(fontWeight: FontWeight.w700)))),
       KartKutu(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         const Text('1 dakikalık özet', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
@@ -237,14 +257,6 @@ class _KonuEkraniState extends State<KonuEkrani> {
           const SizedBox(height: 10),
           if (_sonuc == null) AkeDugme('Kontrol et', basinca: _sec.length == k.yoklama.length ? _kontrol : null) else Semantics(liveRegion: true, child: Text('${_sonuc!.skor}/${_sonuc!.toplam} doğru. ${_sonuc!.kisiselMesaj ?? ''}', style: const TextStyle(fontWeight: FontWeight.w700))),
         ])),
-        if (_acHata)
-          KartKutu(child: Semantics(liveRegion: true, container: true, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('Bu konunun açılışı ilerlemene kaydedilemedi.', style: TextStyle(fontWeight: FontWeight.w700)),
-            const SizedBox(height: 4),
-            const Text('Okumaya devam edebilirsin; ilerleme sayfanda bu konu görünmeyebilir. Bağlantını kontrol edip tekrar dene.'),
-            const SizedBox(height: 8),
-            AkeDugme('Kaydı tekrar dene', basinca: () => _acKaydet(k.ozet.id)),
-          ]))),
         if (_ilgili != null && _ilgili!.gorunur)
           Semantics(container: true, child: Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text('${_ilgili!.etiket}: ${_ilgili!.uygunSayi} soru. Bu sayı konu adından değil, tek tek incelenen soru kimliklerinden gelir.', style: TextStyle(color: t.murekkep2, fontSize: 13)))),
         if (k.tekrarBaslik.isNotEmpty) KartKutu(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

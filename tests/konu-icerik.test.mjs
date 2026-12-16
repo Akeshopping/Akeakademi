@@ -135,3 +135,32 @@ test("16) üç pilotta ilgiliSoru.adet = yapay zekâ önerisi kimlik sayısı; k
   assert.ok(kopya(MAT, k => { k.ilgiliSoru.adet = 3; }).hata.some(x => /adet/.test(x)), "adet kimlik sayısıyla uyuşmazsa doğrulayıcı reddeder");
   for (const f of ["index.html", "mobile/lib/ui/konu.dart", "mobile/lib/veri/konu.dart"]) assert.ok(!/ilgiliSoru\s*[\.\[]\s*['"]?adet|ilgiliSoru\W+adet/.test(fs.readFileSync(path.join(KOK, f), "utf8")), `${f} ilgiliSoru.adet göstermemeli`);
 });
+test("17) önerilen soru kimlikleri gerçekten var: statik banka (index.html) ∪ sorular/*.json; ders ve konu etiketi uyuyor (tarih-71/72 → tarih-11-71/72 hatası)", async () => {
+  const vm = await import("node:vm");
+  const L = fs.readFileSync(path.join(KOK, "index.html"), "utf8").split("\n");
+  const bas = L.findIndex(l => l.startsWith("const BANK = [];"));
+  assert.ok(bas >= 0, "BANK başlangıcı bulunamadı");
+  let banka = null;
+  for (let i = bas + 1; i < L.length; i++) {
+    if (!/^\}\)\(\);/.test(L[i])) continue;
+    try { banka = vm.runInNewContext(L.slice(bas, i + 1).join("\n") + ";BANK", {}, { timeout: 5000 }); } catch (e) { break; }   // banka bloklarından sonra sayfa kodu (document) başlar
+  }
+  assert.ok(banka && banka.length > 500, "statik banka yüklenemedi");
+  const kayit = new Map(banka.map(b => [b.id, b]));
+  const dizin = path.join(KOK, "sorular");
+  for (const f of fs.readdirSync(dizin).filter(x => x.endsWith(".json"))) {
+    let d; try { d = JSON.parse(fs.readFileSync(path.join(dizin, f), "utf8")); } catch (e) { continue; }
+    for (const q of Array.isArray(d) ? d : []) if (q && q.id && !kayit.has(q.id)) kayit.set(q.id, q);
+  }
+  for (const id of [MAT, TRK, TAR]) {
+    const k = JSON.parse(fs.readFileSync(path.join(KOK, `fabrika/konu/taslak/${id}.json`), "utf8"));
+    for (const kid of k.ilgiliSoru.kimlikler) {
+      const q = kayit.get(kid);
+      assert.ok(q, `${id}: "${kid}" kimliği soru bankasında yok (yanlış yazılmış kimlik, sunucu sayısını düşürür)`);
+      assert.equal(q.s, k.ilgiliSoru.ders, `${id}/${kid}: ders uyuşmuyor`);
+      assert.ok(k.ilgiliSoru.konular.includes(q.t), `${id}/${kid}: konu etiketi "${q.t}" ilgiliSoru.konular içinde değil`);
+    }
+  }
+  const tar = JSON.parse(fs.readFileSync(path.join(KOK, `fabrika/konu/taslak/${TAR}.json`), "utf8")).ilgiliSoru.kimlikler;
+  assert.ok(tar.includes("tarih-11-71") && tar.includes("tarih-11-72") && !tar.includes("tarih-71") && !tar.includes("tarih-72"));
+});

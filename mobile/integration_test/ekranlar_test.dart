@@ -158,6 +158,32 @@ void main() {
       await kisa(3);
     }
 
+    /// Klavye/yerleşim animasyonu bitmeden dokunmayı önler: düğme dokunulabilir (hitTestable) ve
+    /// konumu art arda 5 çerçeve değişmeyene dek gerçek zamanda bekler. Süre yetmezse test AÇIKÇA düşer (adım atlanmaz).
+    Future<void> dokunSabit(Finder f, String ad) async {
+      await bekleBul(f);
+      expect(f, findsOneWidget, reason: '"$ad" ekranda yok');
+      Offset? onceki;
+      var sabit = 0;
+      for (var i = 0; i < 100 && sabit < 5; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        await t.pump(const Duration(milliseconds: 100));
+        if (f.evaluate().isEmpty) {
+          sabit = 0;
+          onceki = null;
+          continue;
+        }
+        await t.ensureVisible(f);
+        final p = t.getCenter(f);
+        final dokunulabilir = f.hitTestable().evaluate().isNotEmpty;
+        sabit = (dokunulabilir && onceki != null && (p - onceki).distance < 0.5) ? sabit + 1 : 0;
+        onceki = p;
+      }
+      expect(sabit, greaterThanOrEqualTo(5), reason: '"$ad" düğmesi dokunulabilir ve yerinde sabit olmadı (klavye/yerleşim)');
+      await t.tap(f);
+      await t.pumpAndSettle();
+    }
+
     Future<void> sekme(int i) async {
       await t.tap(find.byKey(ValueKey('sekme-$i')));
       await t.pumpAndSettle();
@@ -167,10 +193,14 @@ void main() {
     await ek('01-giris-acik');
     await dokun('Ücretsiz başla');
     await ek('02-giris-eposta-acik');
-    await t.enterText(find.byType(TextField), 'ogrenci@ornek.com');
+    await t.enterText(find.byKey(const ValueKey('giris-eposta')), 'ogrenci@ornek.com');
     await dokun('Giriş kodu gönder');
-    await t.enterText(find.byType(TextField), '12345678');
-    await dokun('Giriş yap');
+    // Kod adımı sahte sunucudan gerçek zamanda gelir; çıkmadan yazmaya çalışma.
+    await bekleBul(find.byKey(const ValueKey('giris-kod')));
+    expect(find.byKey(const ValueKey('giris-kod')), findsOneWidget, reason: 'kod adımı açılmadı');
+    await t.enterText(find.byKey(const ValueKey('giris-kod')), '12345678');
+    await dokunSabit(find.byKey(const ValueKey('giris-dogrula')), 'Giriş yap');
+    await bekleBul(find.byKey(const ValueKey('sekme-0'))); // oturum açılıp kabuk çizilene dek (gerçek zaman)
 
     Future<void> yuru(String tema) async {
       await sekme(0);

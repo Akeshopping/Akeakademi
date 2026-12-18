@@ -280,8 +280,23 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
           echo "IPAD_SIMULATOR $(xcrun simctl list devices | grep "$UDID" | head -1 | sed 's/^ *//')" | tee kanit/ipad-cihaz.txt
           grep -q "IPAD_SIMULATOR iPad" kanit/ipad-cihaz.txt
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+      # Önceki tur: Xcode derlemesi bitti, sonra 38 dk çıktısız takıldı ve iş 50 dk'da iptal oldu. Her sürüş ayrı adım + kendi
+      # zaman aşımı: takılırsa 15 dk'da KIRMIZI (iptal değil) olur, günlük ve simülatör durumu kanıta yazılır; adım atlanmaz.
+      - name: iPad · AI Studio kabul soruları sürüşü
+        timeout-minutes: 15
+        run: |
           flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/ais_soru_test.dart -d "$UDID" 2>&1 | tee kanit/ipad-ais-soru-drive.log
+      - name: iPad · seçici sürüşü
+        timeout-minutes: 15
+        run: |
           flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/secici_test.dart -d "$UDID" 2>&1 | tee kanit/ipad-secici-drive.log
+      - name: iPad · takılma tanısı (yalnız başarısızlıkta)
+        if: failure() || cancelled()
+        run: |
+          mkdir -p kanit
+          { date -u; xcrun simctl list devices | head -20; ps aux | grep -Ei "simctl|xcodebuild|flutter|Runner" | grep -v grep | head -20; } > kanit/ipad-takilma-tani.txt 2>&1 || true
+          xcrun simctl spawn "$UDID" log show --last 15m --style compact 2>/dev/null | tail -150 >> kanit/ipad-takilma-tani.txt || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -455,6 +455,14 @@ jobs:
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "Tablet emülatör kanıtı ${KANIT_SHA::7} [skip ci]"
           git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/kanit/pr43-tablet${{ matrix.genislik }}-x${{ matrix.olcek }}-${KANIT_SHA::7}-${GITHUB_RUN_ID}-d${GITHUB_RUN_ATTEMPT}"
+      # Betiğin çıkış kodu zaten işi kırmızı yapar; bu adım ikinci güvence: kanıt dosyasında hata işareti varsa ya da
+      # "TAMAM" kaydı yoksa (betik hiç bitmediyse) iş yine KIRMIZI olur. (Eskiden sürüş düşüyor, iş yeşil görünüyordu.)
+      - name: Kanıt denetimi (TABLET_ hata işareti ya da eksik TAMAM kaydı işi kırmızı yapar)
+        if: always()
+        run: |
+          test -f kanit/cihaz.txt || { echo "kanit/cihaz.txt yok: kanıt üretilmedi" >&2; exit 1; }
+          if grep -qE "^TABLET_(DRIVE_HATA|EKRAN_EKSIK|EKRAN_AYARI_OTURMADI)" kanit/cihaz.txt; then grep -E "^TABLET_" kanit/cihaz.txt >&2; exit 1; fi
+          grep -q "^TABLET_TAMAM_${{ matrix.genislik }}" kanit/cihaz.txt || { echo "TABLET_TAMAM_${{ matrix.genislik }} kaydı yok: betik sonuna ulaşmadı" >&2; exit 1; }
 
   gorsel:
     name: Flutter widget görüntüleri (EMÜLATÖR/CİHAZ DEĞİL; 820/1180/390 dp, açık/koyu, 1×/2× yazı)

@@ -1,25 +1,88 @@
 #!/usr/bin/env bash
 # Yalnız TABLET ekran kanıtı (CI emülatörü; GERÇEK tablet değil): 820×1180 dikey ve 1180×820 yatay, normal ve büyük yazı (font_scale 1.5).
+# Kullanım: emulator_tablet.sh <820|1180> "<yazı ölçeği...>"
+#
+# Çıkış kodu SÖZLEŞMESİ: Flutter sürüşü düşerse, emülatör ayarı beklenen mantıksal ölçüye oturmazsa ya da zorunlu ekran
+# görüntüsü eksikse betik 1 ile çıkar. (Eskiden son komutun, yani `wm density reset`in 0'ını döndürüyordu; iş yeşil görünüyordu.)
+# Temizlik (yazı ölçeği/ekran boyutu/yoğunluk sıfırlama) EXIT tuzağında çalışır: hata olsa da atlanmaz, çıkış kodunu değiştirmez.
 set -uo pipefail
 cd "$(dirname "$0")/.."
+ADB=${ADB:-adb}
+FLUTTER=${FLUTTER:-flutter}
+# Yoğunluk (dpi) 8'in katı seçilir: 820×D/160 ve 1180×D/160 TAM sayı piksel verir, böylece mantıksal genişlik tam 820/1180 dp olur.
+# 208 dpi (1 dp = 1,3 piksel). Önceki 213 dpi 1093 px = 821,03 dp ve 1573 px = 1181,60 dp veriyordu (test toleransı ±1 dp).
+# Piksel sayısı da azalır (1066×1534); yazılım GPU'lu emülatör 1640×2360'ta düşüyordu.
+YOGUNLUK=${EMU_YOGUNLUK:-208}
+GENEL_HATA=0
+
+temizle() {
+  $ADB shell settings put system font_scale 1.0 || true
+  $ADB shell wm size reset || true
+  $ADB shell wm density reset || true
+}
+trap temizle EXIT
+
+hata() { echo "$*" | tee -a kanit/cihaz.txt >&2; GENEL_HATA=1; }
+
 mkdir -p kanit/ekranlar
-adb wait-for-device
-adb shell input keyevent 82 || true
-for A in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $A 1 || true; done
-adb shell getprop ro.product.model | tr -d '\r' | sed 's/^/EMULATOR_MODEL=/' | tee kanit/cihaz.txt
+: > kanit/cihaz.txt
+$ADB wait-for-device || { echo "EMULATOR_YOK: adb cihaz bulamadı" >&2; exit 1; }
+$ADB shell input keyevent 82 || true
+for A in window_animation_scale transition_animation_scale animator_duration_scale; do $ADB shell settings put global $A 1 || true; done
+$ADB shell getprop ro.product.model | tr -d '\r' | sed 's/^/EMULATOR_MODEL=/' | tee -a kanit/cihaz.txt
 G=${1:?genislik}
-for OLCEK in ${2:?yazi olcegi}; do
-  adb shell settings put system font_scale $OLCEK
-  for _ in 1; do
-    # 213 dpi (1 dp = 1,33 piksel): aynı mantıksal ölçü, %56 az piksel; 1640×2360 ekran görüntüleri yazılım GPU'lu emülatörü düşürüyordu
-    case $G in 820) adb shell wm size 1093x1573;; 1180) adb shell wm size 1573x1093;; esac
-    adb shell wm density 213; sleep 3
-    echo "EKRAN $G dp yazi x$OLCEK: $(adb shell wm size | tr -d '\r' | tail -1)" | tee -a kanit/cihaz.txt
-    rm -rf ekran-kanit
-    flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/ekranlar_test.dart -d emulator-5554 \
-      --dart-define=GENISLIK=$G 2>&1 | tee kanit/drive-$G-x$OLCEK.log
-    [ "${PIPESTATUS[0]}" = "0" ] || echo "TABLET_DRIVE_HATA_${G}_x$OLCEK" | tee -a kanit/cihaz.txt
-    for f in ekran-kanit/*.png; do [ -e "$f" ] && cp "$f" "kanit/ekranlar/x$OLCEK-$(basename "$f")"; done
+YAZI_OLCEKLERI=${2:?yazi olcegi}
+
+case $G in
+  820) EN=820; BOY=1180;;   # dikey
+  1180) EN=1180; BOY=820;;  # yatay
+  *) echo "DESTEKLENMEYEN_GENISLIK_$G (820 ya da 1180)" | tee -a kanit/cihaz.txt >&2; exit 1;;
+esac
+if [ $(( (EN * YOGUNLUK) % 160 )) -ne 0 ] || [ $(( (BOY * YOGUNLUK) % 160 )) -ne 0 ]; then
+  echo "YOGUNLUK_UYUMSUZ: ${YOGUNLUK} dpi ile ${EN}x${BOY} dp tam piksele denk gelmiyor" | tee -a kanit/cihaz.txt >&2
+  exit 1
+fi
+PX_EN=$(( EN * YOGUNLUK / 160 )); PX_BOY=$(( BOY * YOGUNLUK / 160 ))
+
+# Zorunlu ekran görüntüleri: ekranlar_test.dart'taki koşulsuz ek()/takeScreenshot adları (dosya adı "<genişlik>-<ad>.png").
+ZORUNLU=(01-giris-acik 02-giris-eposta-acik)
+for TEMA in acik koyu; do
+  for AD in 10-ana 20-soru-sec-sinav 40-sonuc 46-deneme-soru 61-gelisim 70-ayarlar 80-premium-20-alti 90-premium-baglanti-hatasi; do
+    ZORUNLU+=("$AD-$TEMA")
   done
 done
-adb shell settings put system font_scale 1.0; adb shell wm size reset; adb shell wm density reset
+
+for OLCEK in $YAZI_OLCEKLERI; do
+  ETIKET="${G}_x$OLCEK"
+  $ADB shell settings put system font_scale $OLCEK
+  $ADB shell wm size ${PX_EN}x${PX_BOY}
+  $ADB shell wm density $YOGUNLUK; sleep "${EMU_BEKLE:-3}"
+  BOYUT=$($ADB shell wm size | tr -d '\r'); YOG=$($ADB shell wm density | tr -d '\r')
+  echo "EKRAN $G dp yazi x$OLCEK: $(echo "$BOYUT" | tail -1) | $(echo "$YOG" | tail -1) | beklenen ${PX_EN}x${PX_BOY} px @ ${YOGUNLUK} dpi" | tee -a kanit/cihaz.txt
+  # Ayarın gerçekten oturduğunu doğrula; oturmadıysa sürüşü ÇALIŞTIRMA (yanlış ölçüde alınan kanıt kanıt sayılmaz).
+  if ! grep -q "Override size: ${PX_EN}x${PX_BOY}\$" <<<"$BOYUT" || ! grep -q "Override density: ${YOGUNLUK}\$" <<<"$YOG"; then
+    hata "TABLET_EKRAN_AYARI_OTURMADI_$ETIKET"
+    continue
+  fi
+  rm -rf ekran-kanit
+  $FLUTTER drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/ekranlar_test.dart -d emulator-5554 \
+    --dart-define=GENISLIK=$G 2>&1 | tee kanit/drive-$G-x$OLCEK.log
+  DRIVE_KODU=${PIPESTATUS[0]}   # tee'nin değil flutter'ın çıkış kodu; hemen okunmalı
+  if [ "$DRIVE_KODU" != "0" ]; then
+    hata "TABLET_DRIVE_HATA_$ETIKET kod=$DRIVE_KODU"
+  elif grep -q "Some tests failed" kanit/drive-$G-x$OLCEK.log; then
+    hata "TABLET_DRIVE_HATA_$ETIKET kod=0 ama günlükte 'Some tests failed'"
+  fi
+  for f in ekran-kanit/*.png; do [ -e "$f" ] && cp "$f" "kanit/ekranlar/x$OLCEK-$(basename "$f")"; done
+  EKSIK=""
+  for AD in "${ZORUNLU[@]}"; do [ -s "ekran-kanit/$G-$AD.png" ] || EKSIK="$EKSIK $AD"; done
+  if [ -n "$EKSIK" ]; then
+    hata "TABLET_EKRAN_EKSIK_$ETIKET:$EKSIK"
+  fi
+done
+
+if [ "$GENEL_HATA" != "0" ]; then
+  echo "TABLET EKRAN YÜRÜYÜŞÜ BAŞARISIZ (ayrıntı: kanit/cihaz.txt)" >&2
+  exit 1
+fi
+echo "TABLET_TAMAM_$G" | tee -a kanit/cihaz.txt

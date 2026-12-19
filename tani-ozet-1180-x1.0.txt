@@ -1,0 +1,128 @@
+================ TABLET TANI ÖZETİ 1180-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_sekme-2 
+son I/flutter satırı (logcat): 12-19 20:05:29.211 I/flutter ( 6074): DOKUNMA_DURUMU_sekme-2 (bu koşudan ölçüldü): hedefUst=237.8 hedefAlt=293.8 dokunulabilir=true kaydirici pixels=0.0 max=0.0 gorunenYukseklik=634.2 boyut=1180.0x760
+emülatör sarmalı: 19:59:12 SARMAL_BASLADI pid=4194 ppid=1 argc=15
+emülatör çıkış kodu: EMULATOR_CIKIS_KODU=139 zaman=20:06:38
+ilk kayıp örneği: 20:06:39 qemu_pid=YOK durum=- rss_kB=- thread=- adb=error: device offline host_bos_MB=9591 swap_kullanilan_MB=2289 yuk=2.62 disk_bos_MB=73161
+kayıptan önceki son sağlıklı örnek:
+20:06:38 qemu_pid=4198 durum=I rss_kB=7544216 thread=113 adb=device host_bos_MB=2008 swap_kullanilan_MB=2347 yuk=2.62 disk_bos_MB=64049
+--- kayıp kanıtı (tani-kayip-1180-x1.0.txt) ---
+=== ILK_KAYIP 20:06:39 (etiket 1180-x1.0) ===
+--- kayıptan önceki son 3 örnek ---
+20:06:32 qemu_pid=4198 durum=I rss_kB=7544216 thread=113 adb=device host_bos_MB=2012 swap_kullanilan_MB=2347 yuk=2.76 disk_bos_MB=64650
+20:06:35 qemu_pid=4198 durum=I rss_kB=7544216 thread=113 adb=device host_bos_MB=2007 swap_kullanilan_MB=2347 yuk=2.76 disk_bos_MB=64300
+20:06:38 qemu_pid=4198 durum=I rss_kB=7544216 thread=113 adb=device host_bos_MB=2008 swap_kullanilan_MB=2347 yuk=2.62 disk_bos_MB=64049
+--- şimdiki durum ---
+20:06:39 qemu_pid=YOK durum=- rss_kB=- thread=- adb=error: device offline host_bos_MB=9591 swap_kullanilan_MB=2288 yuk=2.62 disk_bos_MB=73161
+--- ilgili süreçler (yalnız comm) ---
+    PID    PPID STAT   RSS     ELAPSED COMMAND
+   4300       1 Ssl   3812       07:17 adb
+--- adb devices ---
+List of devices attached
+emulator-5554          offline product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:1
+
+--- bellek (free -m) ---
+               total        used        free      shared  buff/cache   available
+Mem:           15700        6109        9308          24         642        9591
+Swap:           3071        2288         783
+--- bellek baskısı (PSI) ---
+some avg10=0.07 avg60=1.35 avg300=0.90 total=5328305
+full avg10=0.07 avg60=1.33 avg300=0.88 total=5151090
+--- emülatör çıkış kodu (sarmal) ---
+EMULATOR_CIKIS_KODU=139 zaman=20:06:38
+--- sarmal başladı mı ---
+19:59:12 SARMAL_BASLADI pid=4194 ppid=1 argc=15
+--- emülatör çıktısı son 40 satır ---
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAB9cIzAh4GqKhsND+SB3zfdMdkDykzdjnOzWk8n7wrdcs38g/a0YojaLOvb89hBfRVhnjN2n7pCMt6oJkRajyDFVK9vFGDwNJ9XxvtboXvAXtBBgNsTVhof44GbGSq85Mp4Qz6IIVXoRL5XWLi45VjKbC+9yYRpiem5IzRzzGBJ
+INFO         |   androidboot.qemu.avd_name=test
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f82f4e01000 as it is in the protected range from 0x7f8174e00000 to 0x7f82f5000000
+pc_memory_init: above 4g size: c0000000
+INFO         | Monitoring duration of emulator setup.
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 32207 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+--- çekirdek günlüğü: oom/öldürme/segfault/kvm ---
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000001] kvm-clock: using sched offset of 6707727721 cycles
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.0.txt) ---
+core_pattern=|/usr/lib/systemd/systemd-coredump %P %u %g %s %t %c %h %d %F
+--- emülatör çıktısındaki grafik/bellek hata sayıları ---
+--- .dmp dosyaları (son 120 dk) ---
+--- crashpad dizin içeriği (ad listesi) ---
+/tmp/android-runner
+/tmp/android-runner/netsimd
+/tmp/android-runner/netsimd/netsim_stderr.log
+/tmp/android-runner/netsimd/netsim_session_stats.json
+/tmp/android-runner/netsimd/netsim_artifacts_2026-12-19-20-06-38.zip
+/tmp/android-runner/netsimd/netsim_stdout.log
+/tmp/android-runner/emu-crash-37.3.10.db
+/tmp/android-runner/emu-crash-37.3.10.db/settings.dat
+/tmp/android-runner/emu-crash-37.3.10.db/pending
+/tmp/android-runner/emu-crash-37.3.10.db/new
+/tmp/android-runner/emu-crash-37.3.10.db/attachments
+/tmp/android-runner/emu-crash-37.3.10.db/completed
+(çözümlenecek .dmp bulunamadı: çöküş izi YAKALANAMADI)
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-19 20:05:23.310 I/DialerOmtpVvmCarrierConfigHelper( 3049): com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.isCarrierAppInstalled:637 carrier app not installed in this device [CONTEXT ratelimi
+12-19 20:05:23.315 W/Settings( 3049): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-19 20:05:23.315 I/DialerVoicemailStatusDataServiceImpl( 3049): com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged s
+12-19 20:05:23.496 D/EGL_emulation( 6074): app_time_stats: avg=143.86ms min=13.23ms max=616.94ms count=9
+12-19 20:05:23.637 D/EGL_emulation( 6074): app_time_stats: avg=1303.70ms min=1303.70ms max=1303.70ms count=1
+12-19 20:05:24.008 D/StatusBarIconController(  902): ignoring old pipeline callback because the new wifi icon is enabled
+12-19 20:05:24.535 D/EGL_emulation( 6074): app_time_stats: avg=74.20ms min=16.13ms max=217.99ms count=14
+12-19 20:05:25.338 E/FrameTracker( 6074): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+12-19 20:05:25.339 W/FrameTracker( 6074): Missed App frame:UNKNOWN: 88, 28836, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+12-19 20:05:25.339 W/FrameTracker( 6074): Missed SF frame:UNKNOWN: 88, 28836, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+12-19 20:05:25.339 W/FrameTracker( 6074): Missed App frame:UNKNOWN: 74, 28916, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+12-19 20:05:25.339 W/FrameTracker( 6074): Missed SF frame:UNKNOWN: 74, 28916, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+12-19 20:05:25.339 W/FrameTracker( 6074): Missed App frame:UNKNOWN: 74, 28960, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+12-19 20:05:25.339 W/FrameTracker( 6074): Missed SF frame:UNKNOWN: 74, 28960, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+12-19 20:05:25.339 W/FrameTracker( 6074): Missed App frame:UNKNOWN: 74, 28996, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+12-19 20:05:25.339 W/FrameTracker( 6074): Missed SF frame:UNKNOWN: 74, 28996, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+12-19 20:05:25.340 V/PerfettoTrigger( 6074): Triggering /system/bin/trigger_perfetto com.android.telemetry.interaction-jank-monitor-69
+12-19 20:05:25.518 D/EGL_emulation( 6074): app_time_stats: avg=1880.84ms min=1880.84ms max=1880.84ms count=1
+12-19 20:05:25.718 D/EGL_emulation( 6074): app_time_stats: avg=236.06ms min=113.50ms max=616.58ms count=5
+12-19 20:05:26.798 D/EGL_emulation( 6074): app_time_stats: avg=134.93ms min=40.06ms max=617.98ms count=8
+12-19 20:05:26.936 D/EGL_emulation( 6074): app_time_stats: avg=709.02ms min=298.26ms max=1119.78ms count=2
+12-19 20:05:27.445 D/OomAdjuster(  543): Not killing cached processes
+12-19 20:05:27.865 D/EGL_emulation( 6074): app_time_stats: avg=133.35ms min=72.31ms max=201.96ms count=8
+12-19 20:05:28.307 I/DialerTaskExecutor( 3049): com.android.voicemail.impl.scheduling.TaskExecutor.lambda$new$0:152 Stopping service [CONTEXT enable_persistent_logger=true ]
+12-19 20:05:28.308 I/DialerTaskExecutor( 3049): com.android.voicemail.impl.scheduling.TaskExecutor.finishJobAsync:461 finishing Job [CONTEXT enable_persistent_logger=true ]
+12-19 20:05:28.308 I/DialerTaskSchedulerJobService( 3049): com.android.voicemail.impl.scheduling.TaskSchedulerJobService.finishAsync:195 finishing job [CONTEXT enable_persistent_logger=true ]
+12-19 20:05:28.310 I/DialerTaskExecutor( 3049): com.android.voicemail.impl.scheduling.TaskExecutor$JobFinishedPoller.run:189 JobFinishedPoller.run Job finished [CONTEXT enable_persistent_logger=true ]
+12-19 20:05:28.310 I/DialerTaskExecutor( 3049): com.android.voicemail.impl.scheduling.TaskExecutor.terminate:287 terminated [CONTEXT enable_persistent_logger=true ]
+12-19 20:05:29.058 D/EGL_emulation( 6074): app_time_stats: avg=198.93ms min=109.63ms max=222.70ms count=6
+12-19 20:05:29.211 I/flutter ( 6074): DOKUNMA_DURUMU_sekme-2 (bu koşudan ölçüldü): hedefUst=237.8 hedefAlt=293.8 dokunulabilir=true kaydirici pixels=0.0 max=0.0 gorunenYukseklik=634.2 boyut=1180.0x760

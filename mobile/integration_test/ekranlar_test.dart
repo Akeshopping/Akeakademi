@@ -126,6 +126,19 @@ void main() {
           'klavye(viewInsets.bottom)=${d(k.bottom)} dp guvenliAlan(ust/alt/sol/sag)=${d(p.top)}/${d(p.bottom)}/${d(p.left)}/${d(p.right)} dp';
     }
 
+    /// Dokunma hedefinin o andaki durumu: konumu, dokunulabilir mi, en yakın kaydırıcının konumu/sınırı/görünür yüksekliği, klavye ve güvenli alan.
+    /// Hata yakalanmaz; yalnız kanıt yazar.
+    String durum(Finder f) {
+      if (f.evaluate().isEmpty) return 'bulucu bos; ${olcuMetni()}';
+      final el = f.evaluate().first;
+      final k = Scrollable.maybeOf(el);
+      final r = t.getRect(f);
+      final kay = k == null
+          ? 'kaydirici yok'
+          : 'kaydirici pixels=${k.position.pixels.toStringAsFixed(1)} max=${k.position.maxScrollExtent.toStringAsFixed(1)} gorunenYukseklik=${k.position.viewportDimension.toStringAsFixed(1)}';
+      return 'hedefUst=${r.top.toStringAsFixed(1)} hedefAlt=${r.bottom.toStringAsFixed(1)} dokunulabilir=${f.hitTestable().evaluate().isNotEmpty} $kay ${olcuMetni()}';
+    }
+
     Future<void> ek(String ad) async {
       await t.pumpAndSettle();
       await t.pump(const Duration(milliseconds: 600)); // sayfa geçişi ve sekme göstergesi tamamen otursun
@@ -199,14 +212,19 @@ void main() {
         sabit = (dokunulabilir && onceki != null && (p - onceki).distance < 0.5) ? sabit + 1 : 0;
         onceki = p;
       }
-      expect(sabit, greaterThanOrEqualTo(5), reason: '"$ad" düğmesi dokunulabilir ve yerinde sabit olmadı (klavye/yerleşim)');
+      // ignore: avoid_print
+      print('DOKUNMA_DURUMU_$ad (bu koşudan ölçüldü): ${durum(f)}');
+      expect(sabit, greaterThanOrEqualTo(5), reason: '"$ad" düğmesi dokunulabilir ve yerinde sabit olmadı (klavye/yerleşim): ${durum(f)}');
       await t.tap(f);
       await t.pumpAndSettle();
     }
 
     Future<void> sekme(int i) async {
-      await t.tap(find.byKey(ValueKey('sekme-$i')));
+      // Önceki adımda yazı alanı odaktaysa klavye açıktır ve yan menü/alt çubuk daralır; kullanıcı gibi önce klavyeyi kapat,
+      // sonra sekme görünür + dokunulabilir + yerinde sabit olana dek (açık hatayla, sessiz atlamadan) bekle.
+      FocusManager.instance.primaryFocus?.unfocus();
       await t.pumpAndSettle();
+      await dokunSabit(find.byKey(ValueKey('sekme-$i')), 'sekme-$i');
     }
 
     // giriş (açık tema; sistem teması açık)
@@ -214,7 +232,7 @@ void main() {
     await dokun('Ücretsiz başla');
     await ek('02-giris-eposta-acik');
     await t.enterText(find.byKey(const ValueKey('giris-eposta')), 'ogrenci@ornek.com');
-    await dokun('Giriş kodu gönder');
+    await dokunSabit(find.byKey(const ValueKey('giris-kod-gonder')), 'Giriş kodu gönder'); // klavye açıkken düğme kaydırılıp dokunulabilir olana dek
     // Kod adımı sahte sunucudan gerçek zamanda gelir; çıkmadan yazmaya çalışma.
     await bekleBul(find.byKey(const ValueKey('giris-kod')));
     expect(find.byKey(const ValueKey('giris-kod')), findsOneWidget, reason: 'kod adımı açılmadı');

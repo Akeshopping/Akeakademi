@@ -13,8 +13,8 @@ const a = html.indexOf("const icerikOzeti = q => {"), bitis = "function findQ(id
 const b = html.indexOf("\n", html.indexOf(bitis, a));
 const t0 = html.indexOf("function topicsOf(s) {"), t1 = html.indexOf("\n}\n", t0) + 3;
 assert.ok(a > 0 && b > a && t0 > 0, "sayfadaki havuz kodu bulunamadı");
-const kur = ({ bank, ekq = [], mistakes = {} }) => new Function("BANK", "EKQ", "S", "GENS",
-  html.slice(a, b + 1) + "\n" + html.slice(t0, t1) + "\nreturn { allQ, soruSayisi, findQ, havuzRaporu, topicsOf, hataEntries, hataValues, KARANTINA };")(bank, ekq, { aiQs: [], mistakes }, []);
+const kur = ({ bank, ekq = [], mistakes = {} }) => new Function("BANK", "EKQ", "S", "GENS", "gensAcik",
+  html.slice(a, b + 1) + "\n" + html.slice(t0, t1) + "\nreturn { allQ, soruSayisi, findQ, havuzRaporu, topicsOf, hataEntries, hataValues, KARANTINA };")(bank, ekq, { aiQs: [], mistakes }, [], () => []);
 const kopya = l => l.map(q => ({ ...q }));
 
 test("sayfadaki KARANTINA, fabrika/karantina.json ile (göç karantinasıyla) birebir aynı 20 kimlik", () => {

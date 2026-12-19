@@ -1909,6 +1909,11 @@ function strChoices(c, cands, sort) {
 
 const GENS = [];
 function G(id, subs, t, d, fn) { GENS.push({ id, subs, t, d, fn }); }
+/* GEN (istemcide üretilen) sorular İLK YAYIN SÜRÜMÜNDE KAPALI: cevapları istemci kodunda olduğundan sunucu kotasına/oturumuna bağlanamaz.
+   Kaynak (G(...) kalıpları) SİLİNMEDİ. Sunucu kontrollü üretim hazır olunca GEN_ACIK=true yapılır (yalnız bu bayrak + sunucu üretim ucu gerekir).
+   Kapalıyken: genQ boş döner, gensOf/osymKalip boş, sayaçlar 0 kalıp gösterir (gensAcik); testler yalnız merkezi havuzdan kurulur. */
+const GEN_ACIK = false;
+const gensAcik = () => GEN_ACIK ? GENS : [];
 
 /* ---------- TYT MATEMATİK ---------- */
 G("yuzde", ["mat"], "Yüzde problemleri", 1, () => {
@@ -6002,6 +6007,7 @@ const SIRALI_RE = /^(Yalnız |I{1,3}V?(\s|,|$)|IV(\s|,|$)|Hiçbiri|Hepsi|Tümü)
 const sabitSira = q => isNumOpts(q) || q.o.some(o => SIRALI_RE.test(String(o).trim()));
 /* Üretilen sorularda doğru cevap her şıkka eşit sıklıkla düşsün: hedef şık rastgele seçilir, sıralı seçenekli sorularda o şıkka denk gelen örnek aranır */
 function genQ(g, subj, used) {
+  if (!GEN_ACIK || !g) return null;
   let last = null, yedek = null; const hedef = Math.floor(Math.random() * 5);
   for (let i = 0; i < 30; i++) {
     const r = g.fn(); if (!r) continue;
@@ -6023,7 +6029,7 @@ function poolOf(s, o) {
   o = o || {};
   return allQ().filter(q => q.s === s && (!o.topic || q.t === o.topic) && (!o.diff || q.d === o.diff) && !S.reports[q.id] && (!o.src || (o.src === "ai" ? q.src === "ai" : q.src !== "ai")));
 }
-function gensOf(s, topic) { return GENS.filter(g => g.subs.includes(s) && (!topic || g.t === topic)); }
+function gensOf(s, topic) { return gensAcik().filter(g => g.subs.includes(s) && (!topic || g.t === topic)); }
 /* Seçim sırası: hiç çözülmemiş özgün sorular → yeni üretilen sorular → en uzun süredir görülmeyen özgün sorular */
 function buildSet(parts, o) {
   o = o || {}; const out = [], warn = [], used = new Set();
@@ -6055,7 +6061,7 @@ function buildSet(parts, o) {
 function topicsOf(s) {
   const m = new Map();
   allQ().filter(q => q.s === s).forEach(q => { const e = m.get(q.t) || { t: q.t, n: 0, g: 0 }; e.n++; m.set(q.t, e); });
-  GENS.filter(g => g.subs.includes(s)).forEach(g => { const e = m.get(g.t) || { t: g.t, n: 0, g: 0 }; e.g++; m.set(g.t, e); });
+  gensAcik().filter(g => g.subs.includes(s)).forEach(g => { const e = m.get(g.t) || { t: g.t, n: 0, g: 0 }; e.g++; m.set(g.t, e); });
   return [...m.values()].sort((a, b) => a.t.localeCompare(b.t, "tr"));
 }
 
@@ -6528,7 +6534,7 @@ function toast(t) { UI.toastGeri = null; UI.toast = t; try { bildirimSesi(bsesTu
 const tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`;
 const subjOpts = (sel, all) => (all ? `<option value="">Tüm dersler</option>` : "") + Object.entries(SUBJ).map(([k, v]) => `<option value="${k}"${sel === k ? " selected" : ""}>${v.n}</option>`).join("");
 const defaultExam = () => ({ SAY: "SAY", EA: "EA", SOZ: "SOZ", DIL: "YDT" })[S.profile.alan] || "TYT";
-function openMistakes() { return hataEntries().filter(([, m]) => !m.learned); }
+function openMistakes() { return hataEntries().filter(([, m]) => !m.learned && (GEN_ACIK || !(m.q && m.q.gen))); }   /* gen kapalıyken eski gen yanlışları tekrar listesine girmez (sunucu kotası dışında çözülemez) */
 function resumeBanner() {
   if (!RUN || UI.inRun) return "";
   const left = RUN.dur ? Math.max(0, RUN.start + RUN.dur * 1000 - Date.now()) : 0;
@@ -8089,7 +8095,7 @@ function soruMetni(q, perm) {
 function benzerSorular(q, n) {
   n = n || 3;
   const used = new Set([hashQ(q)]), out = [];
-  const g = q.gen && GENS.find(x => x.id === q.gen);
+  const g = GEN_ACIK && q.gen && GENS.find(x => x.id === q.gen);
   if (g) for (let i = 0; i < n * 4 && out.length < n; i++) { const nq = genQ(g, q.s, used); if (nq) { delete nq.stale; if (!out.some(y => hashQ(y) === hashQ(nq))) out.push(nq); } }
   if (out.length < n && SUBJ[q.s]) {
     const r = buildSet([[q.s, n - out.length + 1]], { topic: q.t });
@@ -8176,8 +8182,8 @@ function dersBilgi(s) {
   if (DERS_BILGI[s]) return DERS_BILGI[s];
   const T = new Set(); let n = 0;
   BANK.forEach(q => { if (q.s === s) { T.add(String(q.t).split(" · ")[0]); n++; } });
-  GENS.forEach(g => { if ((g.subs || []).includes(s)) T.add(String(g.t).split(" · ")[0]); });
-  return (DERS_BILGI[s] = { konu: T.size, soru: n, kalip: GENS.some(g => (g.subs || []).includes(s)) });
+  gensAcik().forEach(g => { if ((g.subs || []).includes(s)) T.add(String(g.t).split(" · ")[0]); });
+  return (DERS_BILGI[s] = { konu: T.size, soru: n, kalip: gensAcik().some(g => (g.subs || []).includes(s)) });
 }
 function konuOzet(s, t) { const v = S.topic[s + "|" + t], n = v ? v[0] + v[1] + v[2] : 0; return { n, acc: n ? pct(v[0], n) : null }; }
 const isiSinif = acc => acc == null ? "h0" : acc < 40 ? "h1" : acc < 55 ? "h2" : acc < 70 ? "h3" : acc < 85 ? "h4" : "h5";
@@ -9360,7 +9366,7 @@ function canliYonetim() {
   const Y = UI.cy || (UI.cy = { tur: "TYT", boy: "full" }), { adet, dk } = cyHesap(Y);
   const C = SOS.canli && SOS.canli.denemeler || [];
   return pazarYonetim() + `<div class="card stack"><h2>Canlı deneme planla</h2>
-    <p class="small muted">Sorular şimdi bankadan ve soru kalıplarından seçilir, sunucuya kaydedilir. Başlangıç saatinde herkes aynı soruları çözer; cevap anahtarı deneme bitene kadar kimseye gönderilmez.</p>
+    <p class="small muted">Sorular şimdi merkezi banka havuzundan seçilir, sunucuya kaydedilir. Başlangıç saatinde herkes aynı soruları çözer; cevap anahtarı deneme bitene kadar kimseye gönderilmez.</p>
     <form class="stack" data-s="canliPlanla">
       <div class="fields"><label class="f">Başlık<input class="in" name="baslik" maxlength="40" required placeholder="Örn. Pazar TYT kampı" value="${esc(sf("planla", "baslik"))}"></label>
         <label class="f">Sınav<select class="in" name="tur" data-c="cyTur">${Object.entries(EXAMS).map(([k, v]) => `<option value="${k}"${k === Y.tur ? " selected" : ""}>${esc(v.n)}</option>`).join("")}</select></label>
@@ -9670,7 +9676,7 @@ function yolHaritasi() {
 
 /* ---------- Hakkımızda ve veri uyarısı ---------- */
 function vHakkimizda() {
-  const konu = new Set(); BANK.forEach(q => konu.add(q.s + "|" + String(q.t).split(" · ")[0])); GENS.forEach(g => (g.subs || []).forEach(s => konu.add(s + "|" + String(g.t).split(" · ")[0])));
+  const konu = new Set(); BANK.forEach(q => konu.add(q.s + "|" + String(q.t).split(" · ")[0])); gensAcik().forEach(g => (g.subs || []).forEach(s => konu.add(s + "|" + String(g.t).split(" · ")[0])));
   return `<div class="view">
   <div class="vhead"><span class="eyebrow">Biz kimiz</span><h1>Hakkımızda</h1><p>AKE Akademi, YKS'ye hazırlanan öğrenciler için tek kişi tarafından geliştirilen, bağımsız bir çalışma platformudur.</p></div>
   <div class="card stack"><h2>Arkadaki kişi</h2>
@@ -9680,7 +9686,7 @@ function vHakkimizda() {
     <p>Soru havuzu sitenin kalbi; bu yüzden nasıl dolduğunu açıkça yazıyoruz:</p>
     <div class="hak-grid">
       <div class="card sunk"><b class="num" style="font-size:28px">${fmtN(soruSayisi())}</b><div class="small muted">elle yazılmış, çözümlü soru</div></div>
-      <div class="card sunk"><b class="num" style="font-size:28px">${fmtN(GENS.length)}</b><div class="small muted">sayıları her seferinde değişen soru kalıbı</div></div>
+      ${GEN_ACIK ? `<div class="card sunk"><b class="num" style="font-size:28px">${fmtN(GENS.length)}</b><div class="small muted">sayıları her seferinde değişen soru kalıbı</div></div>` : ""}
       <div class="card sunk"><b class="num" style="font-size:28px">${fmtN(konu.size)}</b><div class="small muted">konu başlığı</div></div></div>
     <ul class="small" style="margin:0;padding-left:18px;line-height:1.7"><li>Her soru, ÖSYM'nin güncel sınav yapısına ve mevcut lise müfredatına göre yazılır; her birinin açıklamalı çözümü vardır.</li>
       <li>Sayısal soruların cevapları kodla bağımsız olarak yeniden hesaplanır; uyuşmayan soru siteye alınmaz.</li>
@@ -10301,7 +10307,7 @@ Object.assign(OZ_ACT, {
 UI.osym = { e: "TYT", s: "", n: 10, mode: "study" };
 const OSYM_DK = { TYT: 1.4, AYT: 2.2, YDT: 1.5 }; /* soru başına önerilen dakika (resmî oturumlara yakın) */
 const osymDersler = e => Object.keys(SUBJ).filter(k => SUBJ[k].e === e);
-const osymKalip = s => GENS.filter(g => g.subs.includes(s) && (g.d >= 3 || /^paragraf-/.test(g.id) || /^zor-/.test(g.id)));
+const osymKalip = s => gensAcik().filter(g => g.subs.includes(s) && (g.d >= 3 || /^paragraf-/.test(g.id) || /^zor-/.test(g.id)));
 const osymElle = s => allQ().filter(q => q.s === s && q.os && !S.reports[q.id]);
 function osymSet(e, s, n) {
   const dersler = s && SUBJ[s] ? [s] : osymDersler(e);
@@ -10342,7 +10348,7 @@ function vOsym() {
     <div><h3 style="margin-bottom:8px">Çalışma biçimi</h3><div class="seg">${[["study", "Çözümlü çalışma"], ["exam", "Sınav modu · " + dk + " dk"]].map(([k, l]) => `<button type="button" data-a="osymM" data-k="${k}" class="${O.mode === k ? "on" : ""}">${l}</button>`).join("")}</div>
       <p class="small muted" style="margin-top:8px">${O.mode === "exam" ? "Süre dolunca deneme otomatik değerlendirilir; cevaplar bitişte açılır." : "Her sorudan sonra doğru cevap ve çözüm hemen gösterilir."}</p></div>
     <button class="btn pri wide" data-a="osymBasla"${ders.length ? "" : " disabled"}>${O.n} soruluk ÖSYM tarzı seti başlat</button>
-    <p class="xs muted">${fmtN(elle)} elle yazılmış ÖSYM tarzı soru + ${fmtN(kalip)} zor soru kalıbı (sayıları her seferinde değişir). Kalıp soruları koddan doğrulanır; elle yazılanlar için öğretmen onayı önerilir.</p>
+    <p class="xs muted">${fmtN(elle)} elle yazılmış ÖSYM tarzı soru${kalip ? ` + ${fmtN(kalip)} zor soru kalıbı (sayıları her seferinde değişir). Kalıp soruları koddan doğrulanır; elle yazılanlar için öğretmen onayı önerilir.` : "; set, bu sorular ve aynı dersin orta/zor havuz sorularıyla tamamlanır."}</p>
   </div></div>`;
 }
 Object.assign(OZ_ACT, {
@@ -11406,8 +11412,8 @@ Bu sonucu 6-10 satırda yorumla: güçlü yanı, en acil 3 konu ve gelecek hafta
   bankMore() { UI.bank.lim += 40; const el = document.getElementById("bankList"); if (el) el.innerHTML = bankList(); },
   genSolve() { const ids = (UI.gen.res && UI.gen.res.ids) || []; startRun({ kind: "practice", title: "AI soruları", mode: "study", qs: ids.map(id => S.aiQs.find(q => q.id === id)).filter(Boolean) }); },
   paraStart() {
-    const own = shuffle(allQ().filter(q => q.s === "turkce" && q.p && !S.reports[q.id] && !S.ans[q.id])).slice(0, 8), gens = GENS.filter(g => g.id.startsWith("paragraf-")), used = new Set(), qs = own.slice();
-    let guard = 0; while (qs.length < 20 && guard++ < 80) { const q = genQ(pick(gens), "turkce", used); if (q) qs.push(q); }
+    const own = shuffle(allQ().filter(q => q.s === "turkce" && q.p && !S.reports[q.id] && !S.ans[q.id])).slice(0, 8), gens = gensAcik().filter(g => g.id.startsWith("paragraf-")), used = new Set(), qs = own.slice();
+    let guard = 0; while (gens.length && qs.length < 20 && guard++ < 80) { const q = genQ(pick(gens), "turkce", used); if (q) qs.push(q); }
     startRun({ kind: "para", title: "Paragraf antrenmanı", mode: "study", qs: shuffle(qs) });
   },
   paraOne(d) { const P = allQ().filter(q => q.s === "turkce" && q.p), i = Math.max(0, P.findIndex(q => q.id === d.id)); startRun({ kind: "para", title: "Paragraf antrenmanı", mode: "study", qs: P.slice(i).concat(P.slice(0, i)) }); },

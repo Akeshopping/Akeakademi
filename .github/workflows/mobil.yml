@@ -2,10 +2,18 @@ name: Mobil (Flutter) + sunucu testleri
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
     paths: ['mobile/**', 'lib/**', 'functions/**', 'tests/**', 'migrations/**', 'index.html', 'docs/tasarim/**', '.github/workflows/mobil.yml']
   push:
-    branches: ['mobil/**']
+    branches: ['mobil/**', 'main']
     paths: ['mobile/**', 'lib/**', 'functions/**', 'tests/**', 'migrations/**', 'index.html', 'docs/tasarim/**', '.github/workflows/mobil.yml']
+  workflow_dispatch:   # elle tam koşu: Actions → Mobil → Run workflow (yayın öncesi zorunlu tam regresyon)
+
+# MALİYET POLİTİKASI (docs/ci-maliyet-politikasi.md):
+#  - node (ucuz, Linux) her tetiklemede çalışır.
+#  - mobil kod/iş akışı değişmediyse mobil işleri (android, widget, yan gezinme) atlanır.
+#  - PAHALI işler (macOS iOS/iPad, emülatörler, AAB) YALNIZ: elle tetikleme, main'e push, `tam-ci` etiketi, ya da taslak OLMAYAN PR'da mobil kod değişince çalışır.
+#  - Taslak PR'da küçük commit'ler pahalı iş başlatmaz. Yayın öncesi: `tam-ci` etiketi ya da elle tetikleme ZORUNLU.
 
 permissions:
   contents: read
@@ -21,6 +29,34 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  sinyal:
+    name: Hangi işler gerekli? (maliyet kapısı)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      mobil: ${{ steps.k.outputs.mobil }}
+      agir: ${{ steps.k.outputs.agir }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - id: k
+        env:
+          OLAY: ${{ github.event_name }}
+          TASLAK: ${{ github.event.pull_request.draft }}
+          ETIKET: ${{ contains(github.event.pull_request.labels.*.name, 'tam-ci') }}
+          TABAN: ${{ github.base_ref }}
+        run: |
+          mobil=false; agir=false
+          if [ "$OLAY" = "workflow_dispatch" ] || [ "$OLAY" = "push" ] || [ "$ETIKET" = "true" ]; then mobil=true; agir=true
+          else
+            degisen=$(git diff --name-only "origin/${TABAN}...HEAD" 2>/dev/null || true)
+            if [ -z "$degisen" ]; then mobil=true   # fark okunamadı: güvenli taraf (çalıştır)
+            elif echo "$degisen" | grep -qE '^(mobile/|\.github/workflows/mobil\.yml)'; then mobil=true; fi
+            if [ "$mobil" = true ] && [ "$TASLAK" != "true" ]; then agir=true; fi
+          fi
+          echo "mobil=$mobil" >> "$GITHUB_OUTPUT"; echo "agir=$agir" >> "$GITHUB_OUTPUT"
+          echo "olay=$OLAY taslak=$TASLAK etiket=$ETIKET => mobil=$mobil agir=$agir"
   node:
     name: Node sunucu testleri (tüm takım)
     runs-on: ubuntu-latest
@@ -36,6 +72,8 @@ jobs:
 
   android:
     name: pub get · analyze · test · Android debug APK
+    needs: [sinyal]
+    if: needs.sinyal.outputs.mobil == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     defaults:
@@ -105,10 +143,12 @@ jobs:
           path: |
             mobile/build/app/outputs/flutter-apk/app-debug.apk
             mobile/apk-kayit/derleme-kaydi.txt
-          retention-days: 14
+          retention-days: 7
 
   yan-gezinme-karsilastirma:
     name: Yan gezinme ESKİ/YENİ karşılaştırması (widget testi; emülatör DEĞİL)
+    needs: [sinyal]
+    if: needs.sinyal.outputs.mobil == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:
@@ -170,10 +210,12 @@ jobs:
           name: yan-gezinme-karsilastirma
           path: mobile/kanit-yan
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 3
 
   aab:
     name: Release AAB (Play kapalı test yolu; yükleme anahtarı yoksa İMZASIZ)
+    needs: [sinyal]
+    if: needs.sinyal.outputs.agir == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     defaults:
@@ -234,7 +276,7 @@ jobs:
           path: |
             mobile/aab-kayit/ake-akademi-release.aab
             mobile/aab-kayit/aab-kaydi.txt
-          retention-days: 14
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         if: steps.anahtar.outputs.imzali != 'evet'
         with:
@@ -242,10 +284,12 @@ jobs:
           path: |
             mobile/aab-kayit/ake-akademi-release.aab
             mobile/aab-kayit/aab-kaydi.txt
-          retention-days: 14
+          retention-days: 7
 
   ios:
     name: iOS · macOS derleme + test (imzasız; mağaza/TestFlight değil)
+    needs: [sinyal]
+    if: needs.sinyal.outputs.agir == 'true'
     runs-on: macos-latest
     timeout-minutes: 50
     permissions:
@@ -300,7 +344,7 @@ jobs:
           path: |
             mobile/ekran-kanit/*.png
             mobile/kanit/*
-          retention-days: 14
+          retention-days: 3
       - name: iOS kanıtını kanıt dalına yayınla (ekran görüntüleri + günlük)
         if: always()
         env:
@@ -318,6 +362,8 @@ jobs:
 
   ios-ipad:
     name: iPad · AYRI simülatör (iPad cihaz sınıfı; AI Studio kabul soruları + seçici)
+    needs: [sinyal]
+    if: needs.sinyal.outputs.agir == 'true'
     runs-on: macos-latest
     timeout-minutes: 50
     defaults:
@@ -369,11 +415,12 @@ jobs:
           path: |
             mobile/ekran-kanit/*.png
             mobile/kanit/*
-          retention-days: 14
+          retention-days: 3
 
   emulator:
     name: Emülatör ekran kanıtı (320/390 dp ekran yürüyüşü + gerçek zamanlı açılış kaydı)
-    needs: android
+    needs: [sinyal, android]
+    if: needs.sinyal.outputs.agir == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
@@ -431,7 +478,7 @@ jobs:
         with:
           name: ake-emulator-kanit
           path: mobile/kanit
-          retention-days: 14
+          retention-days: 3
       - name: Kanıtı ayrı dalda yayınla (PR ve push; main/Production'a dokunmaz, [skip ci])
         if: always()
         env:
@@ -449,7 +496,8 @@ jobs:
 
   emulator-tablet:
     name: Tablet emülatör kanıtı (820/1180 dp, normal + büyük yazı)
-    needs: android
+    needs: [sinyal, android]
+    if: needs.sinyal.outputs.agir == 'true'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -507,7 +555,7 @@ jobs:
         with:
           name: ake-emulator-tablet-kanit-${{ matrix.genislik }}-${{ matrix.olcek }}
           path: mobile/kanit
-          retention-days: 14
+          retention-days: 3
       - name: Kanıtı ayrı dalda yayınla (PR ve push; main/Production'a dokunmaz, [skip ci])
         if: always()
         env:
@@ -533,6 +581,8 @@ jobs:
 
   gorsel:
     name: Flutter widget görüntüleri (EMÜLATÖR/CİHAZ DEĞİL; 820/1180/390 dp, açık/koyu, 1×/2× yazı)
+    needs: [sinyal]
+    if: needs.sinyal.outputs.mobil == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:

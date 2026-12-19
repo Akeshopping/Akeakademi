@@ -11,7 +11,7 @@ const dogru = id => DB.db.prepare("SELECT a FROM soru WHERE id = ?").get(id).a;
 const yanlis = id => (dogru(id) + 1) % 5;
 const idler = n => DB.db.prepare("SELECT id FROM soru ORDER BY id LIMIT ?").all(n).map(r => r.id);
 let k = 0; const kul = async (premium) => { const g = await giris(`wa${++k}@ornek.com`); if (premium) premiumYap(g.kid); return g; };
-const kayit = (c, calisma, sorular, mod = "practice") => api("web-calisma", { cookie: c.cookie, govde: { calisma, sorular, mod } });
+const kayit = (c, calisma, sorular, mod = "practice") => api("web-calisma", { cookie: c.cookie, govde: { calisma, sorular, mod, ...(mod === "exam" ? { surum: 2 } : {}) } });
 const gonder = (c, calisma, cevaplar) => api("web-cevap", { cookie: c.cookie, govde: { calisma, cevaplar } });
 const bitir = (c, calisma) => api("web-bitir", { cookie: c.cookie, govde: { calisma } });
 const COZUM = id => "COZUM-" + id;
@@ -83,4 +83,21 @@ test("ÜCRETSİZ: hak kadar soru izinli; hak dışı sorunun anahtarı hiçbir y
   assert.equal(r.s, 200); const izinli = r.j.izinli; assert.ok(izinli > 0 && izinli < 60, "ücretsiz hak sınırı uygulanmalı: " + izinli);
   const dis = tum[59], g = await gonder(c, "calisma-ucretsiz-01", [{ soru: dis, secim: 0 }]);
   assert.equal(g.j.izinsiz, 1); assert.ok(!g.t.includes(COZUM(dis)));
+});
+
+test("UYUM: surum göndermeyen ESKİ istemcinin deneme kaydı eski davranışta kalır (ilk cevap kilitli, doğruluk hemen, bitir ucu anahtar vermez)", async () => {
+  const c = await kul(true), [s1] = idler(1);
+  const r = await api("web-calisma", { cookie: c.cookie, govde: { calisma: "calisma-eski-000001", sorular: [s1], mod: "exam" } });
+  assert.equal(r.s, 200);
+  const g = await gonder(c, "calisma-eski-000001", [{ soru: s1, secim: yanlis(s1) }]);
+  assert.equal(g.s, 200); assert.equal(g.j.kaydedilen, 1);
+  assert.equal(DB.db.prepare("SELECT dogru FROM soru_oturum_soru q JOIN soru_oturum o ON o.id = q.oturum WHERE o.kid = ?").get(c.kid).dogru, 0);
+  const k = await gonder(c, "calisma-eski-000001", [{ soru: s1, secim: dogru(s1) }]);
+  assert.equal(k.j.kaydedilen, 0);
+});
+
+test("surum yalnız 2 olabilir; bilinmeyen alan hâlâ reddedilir", async () => {
+  const c = await kul(true), [s1] = idler(1);
+  assert.equal((await api("web-calisma", { cookie: c.cookie, govde: { calisma: "calisma-surum-00001", sorular: [s1], surum: 3 } })).s, 400);
+  assert.equal((await api("web-calisma", { cookie: c.cookie, govde: { calisma: "calisma-surum-00002", sorular: [s1], baska: 1 } })).s, 400);
 });

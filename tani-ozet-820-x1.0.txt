@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_sekme-4 
+son I/flutter satırı (logcat): 12-19 17:55:55.505 I/flutter ( 6001): 03:09 +3: All tests passed!
+emülatör sarmalı: 17:46:48 SARMAL_BASLADI pid=4044 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+17:56:00 qemu_pid=4048 durum=S rss_kB=7451836 thread=120 adb=device host_bos_MB=2410 swap_kullanilan_MB=98 yuk=4.58 disk_bos_MB=71691
+--- kayıp kanıtı (tani-kayip-820-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-19 17:56:00.066 W/A       ( 1911): 	at com.google.android.apps.search.googleapp.discover.w.ax.invoke(PG:1)
+12-19 17:56:00.066 W/A       ( 1911): 	at kotlinx.coroutines.f.b.a(PG:1)
+12-19 17:56:00.066 W/A       ( 1911): 	at kotlinx.coroutines.m.a(PG:11)
+12-19 17:56:00.066 W/A       ( 1911): 	at com.google.android.apps.search.googleapp.discover.w.bb.c(PG:2)
+12-19 17:56:00.066 W/A       ( 1911): 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:5)
+12-19 17:56:00.066 W/A       ( 1911): 	at com.google.android.apps.search.googleapp.discover.v.am.invoke(PG:1)
+12-19 17:56:00.066 W/A       ( 1911): 	at kotlinx.coroutines.f.b.a(PG:1)
+12-19 17:56:00.066 W/A       ( 1911): 	at kotlinx.coroutines.m.a(PG:11)
+12-19 17:56:00.066 W/A       ( 1911): 	at com.google.android.apps.search.googleapp.discover.v.al.invokeSuspend(PG:4)
+12-19 17:56:00.066 W/A       ( 1911): 	... 9 more
+12-19 17:56:00.086 D/EGL_emulation(  913): app_time_stats: avg=41505.07ms min=41505.07ms max=41505.07ms count=1
+12-19 17:56:00.089 W/PageIndicator(  913): Total number of pages invalid: 0. Assuming 1 page.
+12-19 17:56:00.091 I/DropBoxManagerService(  551): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 17:56:00.097 W/View    ( 1911): requestLayout() improperly called by android.widget.FrameLayout{b9cd4ac V.E...... ......ID 0,0-1066,260 #7f0b0fee app:id/googleapp_discover_header_container} duri
+12-19 17:56:00.103 I/Choreographer( 1179): Skipped 62 frames!  The application may be doing too much work on its main thread.
+12-19 17:56:00.107 D/b/260135164( 1179): updateIconAlphaForHome - setIconsAlpha(1), isTaskbarPresent: true
+12-19 17:56:00.117 E/TaskPersister(  551): File error accessing recents directory (directory doesn't exist?).
+12-19 17:56:00.118 I/A       ( 1911): Successfully updated last shown time for signed out error.
+12-19 17:56:00.119 I/DropBoxManagerService(  551): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 17:56:00.119 I/DropBoxManagerService(  551): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 17:56:00.126 I/DropBoxManagerService(  551): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 17:56:00.127 I/DropBoxManagerService(  551): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 17:56:00.127 I/DropBoxManagerService(  551): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 17:56:00.127 I/DropBoxManagerService(  551): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 17:56:00.130 I/OpenGLRenderer( 1179): Davey! duration=1114ms; Flags=0, FrameTimelineVsyncId=58096, IntendedVsync=548491207428, Vsync=548591207424, InputEventId=0, HandleInputStart=548598651319, 
+12-19 17:56:00.137 E/AppOps  (  551): attributionTag VCN not declared in manifest of android
+12-19 17:56:00.148 W/WifiService(  551): Couldn't get PackageInfo for package:com.akeakademi.ake_akademi
+12-19 17:56:00.149 D/WifiService(  551): Remove settings for package:com.akeakademi.ake_akademi
+12-19 17:56:00.149 D/WifiConfigManager(  551): Remove all networks for app ApplicationInfo{50832d com.akeakademi.ake_akademi}
+12-19 17:56:00.162 D/CarrierSvcBindHelper( 1138): onPackageRemoved: com.akeakademi.ake_akademi

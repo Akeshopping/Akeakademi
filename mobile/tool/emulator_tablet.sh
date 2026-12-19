@@ -68,6 +68,9 @@ for OLCEK in $YAZI_OLCEKLERI; do
   $FLUTTER drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/ekranlar_test.dart -d emulator-5554 \
     --dart-define=GENISLIK=$G 2>&1 | tee kanit/drive-$G-x$OLCEK.log
   DRIVE_KODU=${PIPESTATUS[0]}   # tee'nin değil flutter'ın çıkış kodu; hemen okunmalı
+  # Bu koşudan ÖLÇÜLEN değerler (ekran, yazı ölçeği, klavye, güvenli alan) ve varsa tam taşma ayrıntısı kanıt dosyasına da kopyalanır.
+  grep -hE "CIHAZ_MANTIKSAL|OLCU_41" kanit/drive-$G-x$OLCEK.log | sed 's/^.*flutter *([0-9]*): //' >> kanit/cihaz.txt || true
+  grep -hA80 "TASMA_AYRINTI_" kanit/drive-$G-x$OLCEK.log | sed 's/^.*flutter *([0-9]*): //' > kanit/tasma-$G-x$OLCEK.txt || true
   if [ "$DRIVE_KODU" != "0" ]; then
     hata "TABLET_DRIVE_HATA_$ETIKET kod=$DRIVE_KODU"
   elif grep -q "Some tests failed" kanit/drive-$G-x$OLCEK.log; then

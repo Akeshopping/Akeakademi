@@ -14,6 +14,8 @@ import '../test/sahte_sunucu.dart';
 
 const _beklenenGenislik = int.fromEnvironment('GENISLIK', defaultValue: 0);
 
+String _ayrinti(Object? e) => e is FlutterError ? e.diagnostics.map((d) => d.toStringDeep()).join('\n') : '$e';
+
 String _gun(DateTime d) => '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
 Map<String, dynamic> _veri() {
@@ -115,11 +117,29 @@ void main() {
     await t.pumpWidget(AkeUygulamasi(model: m));
     await t.pumpAndSettle();
 
+    String olcuMetni() {
+      final dpr = t.view.devicePixelRatio;
+      final b = t.view.physicalSize / dpr;
+      final k = t.view.viewInsets, p = t.view.padding;
+      String d(double v) => (v / dpr).toStringAsFixed(1);
+      return 'boyut=${b.width.toStringAsFixed(1)}x${b.height.toStringAsFixed(1)} dp dpr=$dpr yaziOlcegi=${t.platformDispatcher.textScaleFactor} '
+          'klavye(viewInsets.bottom)=${d(k.bottom)} dp guvenliAlan(ust/alt/sol/sag)=${d(p.top)}/${d(p.bottom)}/${d(p.left)}/${d(p.right)} dp';
+    }
+
     Future<void> ek(String ad) async {
       await t.pumpAndSettle();
       await t.pump(const Duration(milliseconds: 600)); // sayfa geçişi ve sekme göstergesi tamamen otursun
       await t.pumpAndSettle();
-      expect(t.takeException(), isNull, reason: 'ekranda taşma/çizim hatası: $ad');
+      final hata = t.takeException();
+      // 41-soru-ara: ölçüler HER koşuda bu koşudan ÖLÇÜLÜR ve yazılır (taşma olsun olmasın). Başka kaynaktan gelen değer burada yoktur.
+      // ignore: avoid_print
+      if (ad.startsWith('41-soru-ara')) print('OLCU_$ad (bu koşudan ölçüldü): ${olcuMetni()}');
+      if (hata != null) {
+        // Hata YAKALANIP geçirilmez: tam Flutter ayrıntısı (taşan RenderFlex, kısıtlar, oluşturucu zinciri) ve ölçüler yazılır, sonra test düşer.
+        // ignore: avoid_print
+        print('TASMA_AYRINTI_$ad: ${olcuMetni()}\n${_ayrinti(hata)}');
+      }
+      expect(hata, isNull, reason: 'ekranda taşma/çizim hatası: $ad\n${_ayrinti(hata)}');
       await binding.takeScreenshot('$g-$ad');
     }
 

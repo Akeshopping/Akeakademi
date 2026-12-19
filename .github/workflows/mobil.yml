@@ -107,6 +107,71 @@ jobs:
             mobile/apk-kayit/derleme-kaydi.txt
           retention-days: 14
 
+  yan-gezinme-karsilastirma:
+    name: Yan gezinme ESKİ/YENİ karşılaştırması (widget testi; emülatör DEĞİL)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter --version
+      - run: flutter pub get
+      # AYNI test dosyası (mobile/test/tablet_yatay_klavye_test.dart) iki kabuk.dart sürümüyle çalışır. Kanıt kuralı: ESKİ kodda test
+      # derleme/Finder hatasıyla değil, RenderFlex taşmasıyla düşmeli ve taşan widget zinciri günlükte görünmeli; YENİ kodda tümü geçmeli.
+      - name: ESKİ kod (dd38582 kabuk.dart) — yalnız taşma taraması; RenderFlex taşması BEKLENİR
+        shell: bash
+        run: |
+          set +e
+          mkdir -p kanit-yan
+          git show dd38582bfc43ab736ea8b24a01c32cc14f46bbea:mobile/lib/ui/kabuk.dart > lib/ui/kabuk.dart
+          git diff --stat -- lib/ui/kabuk.dart | tee kanit-yan/eski-kabuk-fark.txt
+          flutter test test/tablet_yatay_klavye_test.dart --name "TASMA-TARAMASI" --reporter expanded > kanit-yan/eski.log 2>&1
+          KOD=$?
+          echo "ESKI_KOD_FLUTTER_CIKIS=$KOD" | tee kanit-yan/ozet.txt
+          if [ "$KOD" = "0" ]; then echo "ESKI_SONUC=TASMA_URETILEMEDI (test eski kodda geçti)" | tee -a kanit-yan/ozet.txt
+          elif grep -qE "Compilation failed|Failed to load|Error: |No tests match|No tests ran|Bad state: No element|exactly one matching" kanit-yan/eski.log && ! grep -q "RenderFlex overflowed by" kanit-yan/eski.log; then
+            echo "ESKI_SONUC=DERLEME_VEYA_FINDER_HATASI (kanıt DEĞİL)" | tee -a kanit-yan/ozet.txt
+          elif grep -q "RenderFlex overflowed by" kanit-yan/eski.log; then
+            echo "ESKI_SONUC=RENDERFLEX_TASMASI" | tee -a kanit-yan/ozet.txt
+          else
+            echo "ESKI_SONUC=BELIRSIZ_HATA (kanıt DEĞİL)" | tee -a kanit-yan/ozet.txt
+          fi
+          echo "===== ESKİ KOD: taşma ayrıntısı (ilk 120 satır) ====="
+          grep -n -B3 -A45 "RenderFlex overflowed by" kanit-yan/eski.log | head -120 | tee kanit-yan/eski-tasma-ayrinti.txt
+          echo "===== ESKİ KOD: test özeti ====="
+          grep -E "^[0-9:+ -]*(\+[0-9]+)?.*(TASMA-TARAMASI)" kanit-yan/eski.log | tail -12
+          exit 0
+      - name: YENİ kod (düzeltilmiş kabuk.dart) — yeni dosyadaki TÜM testler GEÇMELİ
+        shell: bash
+        run: |
+          mkdir -p kanit-yan
+          git checkout -- lib/ui/kabuk.dart
+          grep -q "yan-gezinme-kaydir" lib/ui/kabuk.dart || { echo "HATA: düzeltilmiş kabuk.dart geri yüklenemedi"; exit 1; }
+          flutter test test/tablet_yatay_klavye_test.dart --reporter expanded 2>&1 | tee kanit-yan/yeni.log
+      - name: "Karşılaştırma kararı (ESKİ kodda gerçek RenderFlex taşması görülmediyse iş KIRMIZI; neden kanıtlanmış sayılmaz)"
+        if: always()
+        shell: bash
+        run: |
+          cat kanit-yan/ozet.txt
+          grep -q "^ESKI_SONUC=RENDERFLEX_TASMASI" kanit-yan/ozet.txt || { echo "HATA: eski kodda RenderFlex taşması yeniden üretilemedi/doğrulanamadı; yan gezinme nedeni KANITLANMADI"; exit 1; }
+          grep -q "kabuk.dart" kanit-yan/eski-tasma-ayrinti.txt || echo "UYARI: taşan widget zincirinde kabuk.dart görünmüyor (taşan widget yan gezinme olmayabilir); zincir kanit-yan/eski-tasma-ayrinti.txt"
+      - name: Kanıtları yükle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yan-gezinme-karsilastirma
+          path: mobile/kanit-yan
+          if-no-files-found: warn
+          retention-days: 14
+
   aab:
     name: Release AAB (Play kapalı test yolu; yükleme anahtarı yoksa İMZASIZ)
     runs-on: ubuntu-latest

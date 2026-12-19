@@ -1,0 +1,40 @@
+================ TABLET TANI ÖZETİ 820-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_Giriş yap 
+son I/flutter satırı (logcat): 12-19 17:00:07.446 I/flutter ( 6096): DOKUNMA_DURUMU_Giriş yap (bu koşudan ölçüldü): hedefUst=414.2 hedefAlt=466.2 dokunulabilir=true kaydirici pixels=0.0 max=0.0 gorunenYukseklik=552.2 boyut=820.0x11
+emülatör sarmalı: 16:55:13 SARMAL_BASLADI pid=4189 ppid=1 argc=15
+emülatör çıkış kodu: EMULATOR_CIKIS_KODU=139 zaman=17:01:16
+ilk kayıp örneği: 17:01:16 qemu_pid=YOK durum=- rss_kB=- thread=- adb=error: device offline host_bos_MB=10525 swap_kullanilan_MB=1982 yuk=3.36 disk_bos_MB=73324
+kayıptan önceki son sağlıklı örnek:
+17:01:15 qemu_pid=4193 durum=I rss_kB=6812304 thread=109 adb=device host_bos_MB=3366 swap_kullanilan_MB=2549 yuk=3.36 disk_bos_MB=64466
+--- kayıp kanıtı (tani-kayip-820-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-19 17:00:07.779 D/FlutterJNI( 6096): Sending viewport metrics to the engine.
+12-19 17:00:07.780 W/TooltipLifecycleManager( 1670): TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+12-19 17:00:07.785 I/BpBinder(  426): onLastStrongRef automatically unlinking death recipients: 
+12-19 17:00:07.927 W/WindowOnBackDispatcher( 6096): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@30609701 Callback=android.window.IOnBackInvokedCallback$Stub$Pr
+12-19 17:00:07.928 D/CoreBackPreview(  550): Window{fa6457e u0 com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.wi
+12-19 17:00:07.945 D/FlutterJNI( 6096): Sending viewport metrics to the engine.
+12-19 17:00:08.535 D/EGL_emulation( 1181): app_time_stats: avg=2060.90ms min=74.93ms max=5576.31ms count=3
+12-19 17:00:08.536 I/Choreographer( 1181): Skipped 35 frames!  The application may be doing too much work on its main thread.
+12-19 17:00:08.563 D/EGL_emulation( 6096): app_time_stats: avg=717.88ms min=42.69ms max=4281.60ms count=7
+12-19 17:00:08.571 I/Choreographer( 6096): Skipped 36 frames!  The application may be doing too much work on its main thread.
+12-19 17:00:08.573 D/FlutterJNI( 6096): Sending viewport metrics to the engine.
+12-19 17:00:08.602 I/OpenGLRenderer( 1181): Davey! duration=779ms; Flags=0, FrameTimelineVsyncId=13226, IntendedVsync=292556068252, Vsync=292556068252, InputEventId=0, HandleInputStart=292556792368, A
+12-19 17:00:08.602 I/OpenGLRenderer( 6096): Davey! duration=800ms; Flags=0, FrameTimelineVsyncId=13204, IntendedVsync=292539401586, Vsync=292539401586, InputEventId=0, HandleInputStart=292542393609, A
+12-19 17:00:08.611 D/FlutterJNI( 6096): Sending viewport metrics to the engine.
+12-19 17:00:08.650 D/FlutterJNI( 6096): Sending viewport metrics to the engine.
+12-19 17:00:08.696 D/FlutterJNI( 6096): Sending viewport metrics to the engine.
+12-19 17:00:08.756 D/FlutterJNI( 6096): Sending viewport metrics to the engine.
+12-19 17:00:08.876 I/ImeTracker( 6096): com.akeakademi.ake_akademi:6b52d4a1: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-19 17:00:08.877 I/ImeTracker(  550): com.akeakademi.ake_akademi:6b52d4a1: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 17:00:08.878 I/ImeTracker( 6096): com.akeakademi.ake_akademi:fe91a1d5: onHidden
+12-19 17:00:08.878 D/FlutterJNI( 6096): Sending viewport metrics to the engine.
+12-19 17:00:08.879 D/FlutterJNI( 6096): Sending viewport metrics to the engine.
+12-19 17:00:08.882 D/FlutterJNI( 6096): Sending viewport metrics to the engine.
+12-19 17:00:08.905 I/GoogleInputMethodService( 1670): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIF
+12-19 17:00:08.906 I/GoogleInputMethodService( 1670): GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-19 17:00:08.906 I/GoogleInputMethodService( 1670): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-19 17:00:08.906 W/SessionManager( 1670): SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-19 17:00:08.907 I/HardKeyTracker( 1670): HardKeyTracker.registerKeySequence():62 Register key sequence hox{callback=eac@820a794, lastModifier=0, keyCodes=[57, 57], actions=[1, 0]}
+12-19 17:00:08.907 I/HardKeyTracker( 1670): HardKeyTracker.registerKeySequence():62 Register key sequence hox{callback=eac@46f5383, lastModifier=0, keyCodes=[58, 58], actions=[1, 0]}
+12-19 17:00:09.358 D/EGL_emulation( 6096): app_time_stats: avg=553.89ms min=215.72ms max=1901.49ms count=5

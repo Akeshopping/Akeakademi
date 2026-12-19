@@ -188,7 +188,7 @@ export async function onRequest({ request, env, params }) {
        Yeni sürüm sunucuda atanır (>= b+1) ve belgenin _u alanına yazılır. "_b" yoksa eski (son-yazan-kazanır, _u karşılaştırmalı) davranış sürer. */
     if (o && typeof o === "object" && Object.prototype.hasOwnProperty.call(o, "_b")) {
       const b = o._b; if (!Number.isSafeInteger(b) || b < 0) return fail(400, "_b");
-      const yeni = Math.max(Date.now(), b + 1); delete o._b; o._u = yeni;
+      const simdiB = Date.now(), yeni = b > simdiB + 600000 ? simdiB : Math.max(simdiB, b + 1); delete o._b;   /* ileri tarihli (bozuk) sürüm yayılmaz: sınırın üstündeki b yerine sunucu saati */ o._u = yeni;
       const ham2 = JSON.stringify(o); if (ham2.length > 262144) return fail(413, "buyuk");
       const yaz = b === 0
         ? await env.DB.prepare("INSERT INTO veri (kid, alan, json, u) VALUES (?, ?, ?, ?) ON CONFLICT (kid, alan) DO NOTHING").bind(u.id, alan, ham2, yeni).run()
@@ -201,7 +201,8 @@ export async function onRequest({ request, env, params }) {
     const yeniU = Math.min(Number(o && o._u) || Date.now(), Date.now() + 600000);
     /* Daha yeni kayıt varsa üzerine yazma (iki cihaz aynı anda). Karşılaştırma ve yazma TEK atomik komuttur (önce oku, sonra yaz yarışı yok):
        eşzamanlı iki yazmadan eskisi, sıralama ne olursa olsun yenisinin üstüne yazamaz. Etkilenen satır 0 ise daha yeni kayıt vardır → 409. */
-    const yaz = await env.DB.prepare("INSERT INTO veri (kid, alan, json, u) VALUES (?, ?, ?, ?) ON CONFLICT (kid, alan) DO UPDATE SET json = excluded.json, u = excluded.u WHERE veri.u <= excluded.u").bind(u.id, alan, ham1, yeniU).run();
+    /* KURTARMA: kayıtlı sürüm sınırın ÜSTÜNDEYSE (eski sürümün ya da yanlış saatin bıraktığı bozuk kayıt) yazma kabul edilir; yoksa hesap kalıcı 409'da kalırdı. */
+    const yaz = await env.DB.prepare("INSERT INTO veri (kid, alan, json, u) VALUES (?, ?, ?, ?) ON CONFLICT (kid, alan) DO UPDATE SET json = excluded.json, u = excluded.u WHERE veri.u <= excluded.u OR veri.u > ?").bind(u.id, alan, ham1, yeniU, Date.now() + 600000).run();
     if (!degisti(yaz)) { const var_ = await env.DB.prepare("SELECT u FROM veri WHERE kid = ? AND alan = ?").bind(u.id, alan).first(); return json(409, { error: "eski", u: var_ ? var_.u : 0 }); }
     return json(200, { ok: true });
   }

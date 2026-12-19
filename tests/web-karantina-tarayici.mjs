@@ -3,6 +3,7 @@
 // sunucu (EKQ) ve yerel önbellek (ake.ek) yolundan da girememeli; öğrencinin yerel yanlış kaydı silinmemeli.
 // Çalıştırma: CHROME_YOLU=/usr/bin/google-chrome node tests/web-karantina-tarayici.mjs   (INDEX_DOSYASI=... ile başka bir index.html denenebilir: karşılaştırma için)
 import { createRequire } from "module"; import http from "node:http"; import { readFileSync, existsSync } from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+import { anahtarEnjekte } from "./yardimci/web-sahte.mjs";
 const require = createRequire(process.cwd() + "/"); const pw = require("playwright");
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const INDEX = process.env.INDEX_DOSYASI || KOK + "/index.html";
@@ -40,6 +41,7 @@ async function sayfa({ sunucuSorulari = [], sunucuHata = false, ekOnbellek = nul
     if (a === "kota" && r.request().method() === "POST") { const g = JSON.parse(r.request().postData() || "{}"); cagri.kota.push(g); const v = Math.min(g.adet, d.kalanSoru); d.kalanSoru -= v; return r.fulfill(J({ ...d, verildi: v })); }
     return r.fulfill(J({}, a === "veri" ? 200 : 404));
   });
+  await anahtarEnjekte(p);
   await p.goto(URL0 + "#banka", { waitUntil: "load" }); await p.waitForFunction(() => typeof HESAP !== "undefined" && HESAP.hazir, null, { timeout: 8000 });
   await p.waitForFunction(() => BANK.length > 1000, null, { timeout: 8000 }); await p.waitForTimeout(500);   /* statik dosyalar (fabrikaYukle) bekle */
   return { c, p, hata, cagri };

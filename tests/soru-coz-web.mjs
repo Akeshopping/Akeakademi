@@ -2,6 +2,7 @@
 // hareket azaltmada/yüksek karşıtlıkta opak. Gerçek Chromium + gerçek index.html + SENTETİK arka uç. Gerçek cihaz DEĞİL.
 // Soru doğruluğu / hak / oturum davranışı değiştirilmez: yalnız görünüm ölçülür.
 import { createRequire } from "module"; import http from "node:http"; import { readFileSync } from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+import { anahtarEnjekte } from "./yardimci/web-sahte.mjs";
 const require = createRequire(process.cwd() + "/"); const pw = require("playwright");
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), INDEX = readFileSync(process.env.INDEX_YOLU || KOK + "/index.html");
 const SORULAR = JSON.parse(readFileSync(KOK + "/sorular/ake-mat-200.json", "utf8"));
@@ -22,6 +23,7 @@ async function ac(w, h, { yazi = "n", cam = "dengeli", hareket = "no-preference"
   const p = await c.newPage(); const hatalar = []; p.on("pageerror", e => hatalar.push(String(e)));
   await p.addInitScript(([guc, yazi, cam]) => { Object.defineProperty(navigator, "hardwareConcurrency", { get: () => (guc ? 8 : 2) }); localStorage.setItem("ake.intro", "1"); localStorage.setItem("ake.intro3d", "1"); localStorage.setItem("ake.acilis", "yok"); localStorage.setItem("ake.yazi", yazi);
     localStorage.setItem("ake.saydam", cam === "opak" ? "off" : "on"); localStorage.setItem("ake.saydamSv", cam === "berrak" ? "belirgin" : "dengeli"); }, [guc, yazi, cam]);
+  await anahtarEnjekte(p);
   await p.goto(`http://127.0.0.1:${PORT}/#bugun`); await p.waitForTimeout(3000);
   return { c, p, hatalar };
 }

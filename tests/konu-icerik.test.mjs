@@ -137,14 +137,12 @@ test("16) üç pilotta ilgiliSoru.adet = yapay zekâ önerisi kimlik sayısı; k
 });
 test("17) önerilen soru kimlikleri gerçekten var: statik banka (index.html) ∪ sorular/*.json; ders ve konu etiketi uyuyor (tarih-71/72 → tarih-11-71/72 hatası)", async () => {
   const vm = await import("node:vm");
-  const L = fs.readFileSync(path.join(KOK, "index.html"), "utf8").split("\n");
-  const bas = L.findIndex(l => l.startsWith("const BANK = [];"));
-  assert.ok(bas >= 0, "BANK başlangıcı bulunamadı");
-  let banka = null;
-  for (let i = bas + 1; i < L.length; i++) {
-    if (!/^\}\)\(\);/.test(L[i])) continue;
-    try { banka = vm.runInNewContext(L.slice(bas, i + 1).join("\n") + ";BANK", {}, { timeout: 5000 }); } catch (e) { break; }   // banka bloklarından sonra sayfa kodu (document) başlar
-  }
+  /* gömülü banka artık index.html'de cevapsız bir literal (WEB_BANKA işaretleri arasında); kimlik/ders/konu denetimi için yeterli */
+  const H = fs.readFileSync(path.join(KOK, "index.html"), "utf8"), b0 = H.indexOf("/* WEB_BANKA_BASLA"), b1 = H.indexOf("/* WEB_BANKA_BITIS */");
+  assert.ok(b0 >= 0 && b1 > b0, "WEB_BANKA işaretleri bulunamadı");
+  const k0 = H.indexOf("/* ===== Konu adlarını tek tipe getir"), k1 = H.indexOf("GENS.forEach(g => { g.t = KONU_ESLE((g.subs || [])[0], g.t); });\n})();", k0);
+  assert.ok(k0 > b1 && k1 > k0, "KONU_ESLE bloğu bulunamadı");
+  const banka = vm.runInNewContext(H.slice(b0, b1) + "\nconst GENS = [];\n" + H.slice(k0, k1) + "GENS.forEach(g => { g.t = KONU_ESLE((g.subs || [])[0], g.t); });\n})();\n;BANK", {}, { timeout: 5000 });   // sayfanın kendi konu eşlemesi (tarayıcı gerektirmez)
   assert.ok(banka && banka.length > 500, "statik banka yüklenemedi");
   const kayit = new Map(banka.map(b => [b.id, b]));
   const dizin = path.join(KOK, "sorular");

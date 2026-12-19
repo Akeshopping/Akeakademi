@@ -30,8 +30,8 @@ t("1 temel: sayaç = tekil çözülebilir soru sayısı", base.n === base.tekil 
 await s0.close();
 /* 1) sunucu: BANK[0] ile AYNI içerik (yinelenen), BANK[1] ile aynı kimlik FARKLI cevap/çözüm (çatışma), 1 yepyeni soru */
 const ayni = JSON.parse(JSON.stringify(base.ornek));
-const catisan = JSON.parse(JSON.stringify(base.ornek2)); catisan.a = (catisan.a + 1) % 5; catisan.x = String(catisan.x) + " (sunucu sürümü farklı)";
-const yeni = { id: "sunucu-yeni-1", s: base.ornek.s, t: base.ornek.t, d: 2, q: "Sentetik tekil soru: 2 + 3 kaçtır?", o: ["1", "2", "3", "4", "5"], a: 4, x: "2 + 3 = 5" };
+const catisan = JSON.parse(JSON.stringify(base.ornek2)); catisan.q = String(catisan.q) + " (sunucu sürümü farklı)";   /* cevap/çözüm artık sayfaya gelmez; çatışma metin/şık farkıyla sınanır */
+const yeni = { id: "sunucu-yeni-1", s: base.ornek.s, t: base.ornek.t, d: 2, q: "Sentetik tekil soru: 2 + 3 kaçtır?", o: ["1", "2", "3", "4", "5"] };
 const s1 = await sayfa([ayni, catisan, yeni]);
 const r1 = await s1.evaluate(() => {
   const ids = allQ().map(q => q.id), say = id => ids.filter(x => x === id).length;

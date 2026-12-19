@@ -20,13 +20,14 @@ const t = (ad, ok, ek = "") => { ok ? gecen++ : kalan++; console.log(ok ? "GEÇT
 const J = (o, st = 200) => ({ status: st, contentType: "application/json", body: JSON.stringify(o) });
 const KULLANICI = { id: kul.kid, eposta: "tarayici@ornek.com", ad: "T" }, PAKET = { plan: "premium", bitis: "2099-01-01", kod: "T" };
 
-const durum = { ag: false };
+const durum = { ag: false, kapali: false };
 const c = await b.newContext({ viewport: { width: 1200, height: 900 }, serviceWorkers: "block", reducedMotion: "reduce" }), p = await c.newPage();
 const istekler = [], govdeler = [], hatalar = []; p.on("pageerror", e => hatalar.push(e.message));
 p.on("response", async r => { try { govdeler.push({ u: r.url(), t: await r.text() }); } catch (e) { } });
 await p.route("**/api/**", async r => {
   const u = new URL(r.request().url()), y = u.pathname;
   if (y.startsWith("/api/soru/")) {
+    if (durum.kapali) return r.fulfill(J({ error: "yok" }, 404));
     const ad = y.replace("/api/soru/", ""), g = JSON.parse(r.request().postData() || "{}"); istekler.push({ ad, g });
     if (durum.ag && (ad === "web-cevap" || ad === "web-bitir")) return r.abort("failed");
     const s = await T.api(ad, { m: r.request().method(), govde: g, cookie: kul.cookie }); return r.fulfill({ status: s.s, contentType: "application/json", body: s.t });
@@ -88,6 +89,11 @@ const baslat = (mod, ids) => p.evaluate(([mod, ids]) => {
   const ad = istekler.map(i => i.ad); t("3f sunucu sırası: web-calisma(surum 2) → web-cevap → web-bitir", ad.includes("web-calisma") && ad.includes("web-cevap") && ad.includes("web-bitir") && ad.lastIndexOf("web-bitir") > ad.indexOf("web-cevap") && istekler.find(i => i.ad === "web-calisma").g.surum === 2, JSON.stringify(ad));
   await p.waitForTimeout(1500); t("3g bitişte kuyruk tekrar gönderim yapmadı (çift bildirim yok)", (await p.evaluate(() => wqOku().length + wqOkuA(WQ_ESKI).length)) === 0, "kuyruk/arşiv dolu");
 }
-/* 4) hesap girişi yok: çözüm açılmaz, anlaşılır mesaj */
+/* 4) AKE_SORU_V2 KAPALI (sunucu /api/soru/* → 404 yok): çözüm açılmaz, sayfa çökmez, cevap korunur, anlaşılır mesaj (yayın bağımlılığı: web, V2 açıkken yayınlanmalı) */
+{ durum.kapali = true; const ids = KIM.slice(20, 22); await baslat("study", ids);
+  await p.evaluate(() => { pickAnswer(1); ACT.answer(); }); await p.waitForTimeout(1500);
+  const s = await p.evaluate(() => ({ rev: !!RUN.rev[0], a: RUN.qs[0].a, ans: RUN.ans[0], toast: UI.toast || "" }));
+  t("4a V2 kapalıyken çözüm açılmadı, seçim korundu, kullanıcıya mesaj verildi", !s.rev && s.a === undefined && s.ans === 1 && /servis|bağlantı|açılamadı/i.test(s.toast), JSON.stringify(s));
+  durum.kapali = false; }
 t("4 sayfa hatası yok", hatalar.length === 0, hatalar.join(" | "));
 await b.close(); srv.close(); console.log(`\n${gecen} geçti, ${kalan} kaldı`); process.exit(kalan ? 1 : 0);

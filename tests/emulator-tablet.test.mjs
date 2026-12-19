@@ -22,9 +22,13 @@ function calistir(genislik, olcekler, env = {}) {
   mkdirSync(join(d, 'mobile', 'tool'), { recursive: true });
   copyFileSync(BETIK, join(d, 'mobile', 'tool', 'emulator_tablet.sh'));
   copyFileSync(TANI, join(d, 'mobile', 'tool', 'emulator_tani_tablet.sh'));
+  // İZOLASYON: gerçek pgrep CI makinesindeki ilgisiz 'qemu-system' süreçlerini görüp sahte "emülatör kayboldu" üretebiliyordu
+  // (run 50525701759, test 49). Bu testler sahte adb/flutter ile çalışır; qemu yok => sahte pgrep hiçbir şey bulmaz.
+  const izole = join(d, 'izole-bin'); mkdirSync(izole, { recursive: true });
+  writeFileSync(join(izole, 'pgrep'), '#!/usr/bin/env bash\nexit 1\n'); chmodSync(join(izole, 'pgrep'), 0o755);
   const r = spawnSync('bash', [join(d, 'mobile', 'tool', 'emulator_tablet.sh'), String(genislik), olcekler], {
     cwd: d, encoding: 'utf8',
-    env: { ...process.env, ADB: join(SAHTE, 'adb'), FLUTTER: join(SAHTE, 'flutter'), STUB_DIR: join(d, 'stub'), EMU_BEKLE: '0', ...env },
+    env: { ...process.env, PATH: `${izole}:${process.env.PATH}`, ADB: join(SAHTE, 'adb'), FLUTTER: join(SAHTE, 'flutter'), STUB_DIR: join(d, 'stub'), EMU_BEKLE: '0', ...env },
   });
   const oku = (...y) => { const f = join(d, ...y); return existsSync(f) ? readFileSync(f, 'utf8') : ''; };
   return { kod: r.status, cikti: r.stdout + r.stderr, cihaz: oku('mobile', 'kanit', 'cihaz.txt'), adb: oku('stub', 'adb.log'), flutter: oku('stub', 'flutter.log'), d };

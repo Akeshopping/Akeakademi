@@ -85,15 +85,15 @@ test("ÜCRETSİZ: hak kadar soru izinli; hak dışı sorunun anahtarı hiçbir y
   assert.equal(g.j.izinsiz, 1); assert.ok(!g.t.includes(COZUM(dis)));
 });
 
-test("UYUM: surum göndermeyen ESKİ istemcinin deneme kaydı eski davranışta kalır (ilk cevap kilitli, doğruluk hemen, bitir ucu anahtar vermez)", async () => {
+test("GÜVENLİK: surum göndermeyen (eski/kurcalanmış) istemcinin deneme kaydı da yeni deneme kuralına tabidir (anahtar yok, doğruluk bitişte, şık değişebilir)", async () => {
   const c = await kul(true), [s1] = idler(1);
   const r = await api("web-calisma", { cookie: c.cookie, govde: { calisma: "calisma-eski-000001", sorular: [s1], mod: "exam" } });
   assert.equal(r.s, 200);
   const g = await gonder(c, "calisma-eski-000001", [{ soru: s1, secim: yanlis(s1) }]);
-  assert.equal(g.s, 200); assert.equal(g.j.kaydedilen, 1);
-  assert.equal(DB.db.prepare("SELECT dogru FROM soru_oturum_soru q JOIN soru_oturum o ON o.id = q.oturum WHERE o.kid = ?").get(c.kid).dogru, 0);
+  assert.equal(g.s, 200); assert.equal(g.j.kaydedilen, 1); assert.deepEqual(g.j.anahtarlar, []);
+  assert.equal(DB.db.prepare("SELECT dogru FROM soru_oturum_soru q JOIN soru_oturum o ON o.id = q.oturum WHERE o.kid = ?").get(c.kid).dogru, null);
   const k = await gonder(c, "calisma-eski-000001", [{ soru: s1, secim: dogru(s1) }]);
-  assert.equal(k.j.kaydedilen, 0);
+  assert.equal(k.j.kaydedilen, 1); assert.deepEqual(k.j.anahtarlar, []);
 });
 
 test("surum yalnız 2 olabilir; bilinmeyen alan hâlâ reddedilir", async () => {

@@ -1,0 +1,40 @@
+================ TABLET TANI ÖZETİ 1180-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_sekme-4 
+son I/flutter satırı (logcat): 12-19 17:03:42.964 I/flutter ( 6487): 02:24 +2 -1: Some tests failed.
+emülatör sarmalı: 16:54:45 SARMAL_BASLADI pid=4240 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+17:03:46 qemu_pid=4244 durum=S rss_kB=7484048 thread=103 adb=device host_bos_MB=2730 swap_kullanilan_MB=205 yuk=4.25 disk_bos_MB=71780
+--- kayıp kanıtı (tani-kayip-1180-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-19 17:03:45.740 D/ActivityManager(  549): sync unfroze 2239 com.google.process.gapps for 7
+12-19 17:03:45.745 E/TaskPersister(  549): File error accessing recents directory (directory doesn't exist?).
+12-19 17:03:45.762 I/ActivityManager(  549): Force stopping com.akeakademi.ake_akademi appid=10192 user=0: pkg removed
+12-19 17:03:45.796 I/DropBoxManagerService(  549): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 17:03:45.822 I/DropBoxManagerService(  549): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 17:03:45.850 I/DropBoxManagerService(  549): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 17:03:45.852 I/DropBoxManagerService(  549): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 17:03:45.853 I/DropBoxManagerService(  549): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 17:03:45.854 I/DropBoxManagerService(  549): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 17:03:45.858 I/DropBoxManagerService(  549): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 17:03:45.860 I/DropBoxManagerService(  549): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 17:03:45.861 I/DropBoxManagerService(  549): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 17:03:45.863 D/CarrierSvcBindHelper( 1133): onPackageRemoved: com.akeakademi.ake_akademi
+12-19 17:03:45.865 D/CarrierSvcBindHelper( 1133): No carrier app for: 0
+12-19 17:03:45.865 E/TaskPersister(  549): File error accessing recents directory (directory doesn't exist?).
+12-19 17:03:45.867 W/Looper  (  549): Drained
+12-19 17:03:45.871 I/DropBoxManagerService(  549): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 17:03:45.871 V/MediaPlayerList( 1118): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_REMOVED
+12-19 17:03:45.872 V/MediaPlayerList( 1118): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_REMOVED
+12-19 17:03:45.873 W/WifiService(  549): Couldn't get PackageInfo for package:com.akeakademi.ake_akademi
+12-19 17:03:45.873 D/WifiService(  549): Remove settings for package:com.akeakademi.ake_akademi
+12-19 17:03:45.873 D/WifiConfigManager(  549): Remove all networks for app ApplicationInfo{187ccf com.akeakademi.ake_akademi}
+12-19 17:03:45.875 V/StorageManagerService(  549): Package com.akeakademi.ake_akademi does not have legacy storage
+12-19 17:03:45.884 E/AppOps  (  549): attributionTag VCN not declared in manifest of android
+12-19 17:03:45.890 D/WifiConfigStore(  549): Writing to stores completed in 12 ms.
+12-19 17:03:45.890 I/PasspointManager(  549): No app ops listener found for com.akeakademi.ake_akademi
+12-19 17:03:45.896 D/ActivityManager(  549): sync unfroze 1134 com.android.settings for 10
+12-19 17:03:45.897 D/ActivityManager(  549): sync unfroze 3840 com.android.dynsystem:dynsystem for 10
+12-19 17:03:45.899 D/ActivityManager(  549): sync unfroze 3798 com.android.dynsystem for 10
+12-19 17:03:45.899 D/ActivityManager(  549): sync unfroze 2088 com.android.keychain for 10

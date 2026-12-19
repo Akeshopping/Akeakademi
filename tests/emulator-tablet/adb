@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Sahte adb (yalnız betik testi için): wm size/density durumunu STUB_DIR/durum altında tutar.
+D=${STUB_DIR:?}; mkdir -p "$D/durum"; echo "adb $*" >> "$D/adb.log"
+[ "${1:-}" = shell ] && shift
+case "$1" in
+  wait-for-device) exit 0;;
+  getprop) echo "sdk_gphone64_x86_64"; exit 0;;
+  settings) [ "$2" = put ] && [ "$4" = font_scale ] && echo "$5" > "$D/durum/font"; exit 0;;
+  input) exit 0;;
+  get-state) echo device; exit 0;;
+  wm)
+    [ "${STUB_WM_YOK:-0}" = 1 ] && [ -n "${3:-}" ] && [ "${3:-}" != reset ] && exit 0   # ayar oturmuyor (sahte arıza)
+    case "$2" in
+      size) if [ "${3:-}" = reset ]; then rm -f "$D/durum/size"; elif [ -n "${3:-}" ]; then echo "$3" > "$D/durum/size"; else echo "Physical size: 1080x2400"; [ -f "$D/durum/size" ] && echo "Override size: $(cat "$D/durum/size")"; fi;;
+      density) if [ "${3:-}" = reset ]; then rm -f "$D/durum/density"; elif [ -n "${3:-}" ]; then echo "$3" > "$D/durum/density"; else echo "Physical density: 420"; [ -f "$D/durum/density" ] && echo "Override density: $(cat "$D/durum/density")"; fi;;
+    esac; exit 0;;
+esac
+exit 0

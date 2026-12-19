@@ -10,9 +10,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
+import '../test/destek/kaydirici_secici.dart';
 import '../test/sahte_sunucu.dart';
 
 const _beklenenGenislik = int.fromEnvironment('GENISLIK', defaultValue: 0);
+
+String _ayrinti(Object? e) => e is FlutterError ? e.diagnostics.map((d) => d.toStringDeep()).join('\n') : '$e';
 
 String _gun(DateTime d) => '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
@@ -115,11 +118,42 @@ void main() {
     await t.pumpWidget(AkeUygulamasi(model: m));
     await t.pumpAndSettle();
 
+    String olcuMetni() {
+      final dpr = t.view.devicePixelRatio;
+      final b = t.view.physicalSize / dpr;
+      final k = t.view.viewInsets, p = t.view.padding;
+      String d(double v) => (v / dpr).toStringAsFixed(1);
+      return 'boyut=${b.width.toStringAsFixed(1)}x${b.height.toStringAsFixed(1)} dp dpr=$dpr yaziOlcegi=${t.platformDispatcher.textScaleFactor} '
+          'klavye(viewInsets.bottom)=${d(k.bottom)} dp guvenliAlan(ust/alt/sol/sag)=${d(p.top)}/${d(p.bottom)}/${d(p.left)}/${d(p.right)} dp';
+    }
+
+    /// Dokunma hedefinin o andaki durumu: konumu, dokunulabilir mi, en yakın kaydırıcının konumu/sınırı/görünür yüksekliği, klavye ve güvenli alan.
+    /// Hata yakalanmaz; yalnız kanıt yazar.
+    String durum(Finder f) {
+      if (f.evaluate().isEmpty) return 'bulucu bos; ${olcuMetni()}';
+      final el = f.evaluate().first;
+      final k = Scrollable.maybeOf(el);
+      final r = t.getRect(f);
+      final kay = k == null
+          ? 'kaydirici yok'
+          : 'kaydirici pixels=${k.position.pixels.toStringAsFixed(1)} max=${k.position.maxScrollExtent.toStringAsFixed(1)} gorunenYukseklik=${k.position.viewportDimension.toStringAsFixed(1)}';
+      return 'hedefUst=${r.top.toStringAsFixed(1)} hedefAlt=${r.bottom.toStringAsFixed(1)} dokunulabilir=${f.hitTestable().evaluate().isNotEmpty} $kay ${olcuMetni()}';
+    }
+
     Future<void> ek(String ad) async {
       await t.pumpAndSettle();
       await t.pump(const Duration(milliseconds: 600)); // sayfa geçişi ve sekme göstergesi tamamen otursun
       await t.pumpAndSettle();
-      expect(t.takeException(), isNull, reason: 'ekranda taşma/çizim hatası: $ad');
+      final hata = t.takeException();
+      // 41-soru-ara: ölçüler HER koşuda bu koşudan ÖLÇÜLÜR ve yazılır (taşma olsun olmasın). Başka kaynaktan gelen değer burada yoktur.
+      // ignore: avoid_print
+      if (ad.startsWith('41-soru-ara')) print('OLCU_$ad (bu koşudan ölçüldü): ${olcuMetni()}');
+      if (hata != null) {
+        // Hata YAKALANIP geçirilmez: tam Flutter ayrıntısı (taşan RenderFlex, kısıtlar, oluşturucu zinciri) ve ölçüler yazılır, sonra test düşer.
+        // ignore: avoid_print
+        print('TASMA_AYRINTI_$ad: ${olcuMetni()}\n${_ayrinti(hata)}');
+      }
+      expect(hata, isNull, reason: 'ekranda taşma/çizim hatası: $ad\n${_ayrinti(hata)}');
       await binding.takeScreenshot('$g-$ad');
     }
 
@@ -127,7 +161,7 @@ void main() {
       final f = find.text(metin);
       if (f.evaluate().isEmpty) {
         // liste tembel çizilir: ekran dışındaki öğe için kaydır
-        await t.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).first);
+        await t.scrollUntilVisible(f, 200, scrollable: sayfaKaydiriciIlk());
       }
       expect(f, findsWidgets, reason: '"$metin" ekranda yok');
       await t.ensureVisible(f.first);
@@ -158,19 +192,54 @@ void main() {
       await kisa(3);
     }
 
-    Future<void> sekme(int i) async {
-      await t.tap(find.byKey(ValueKey('sekme-$i')));
+    /// Klavye/yerleşim animasyonu bitmeden dokunmayı önler: düğme dokunulabilir (hitTestable) ve
+    /// konumu art arda 5 çerçeve değişmeyene dek gerçek zamanda bekler. Süre yetmezse test AÇIKÇA düşer (adım atlanmaz).
+    Future<void> dokunSabit(Finder f, String ad) async {
+      await bekleBul(f);
+      expect(f, findsOneWidget, reason: '"$ad" ekranda yok');
+      Offset? onceki;
+      var sabit = 0;
+      for (var i = 0; i < 100 && sabit < 5; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        await t.pump(const Duration(milliseconds: 100));
+        if (f.evaluate().isEmpty) {
+          sabit = 0;
+          onceki = null;
+          continue;
+        }
+        await t.ensureVisible(f);
+        final p = t.getCenter(f);
+        final dokunulabilir = f.hitTestable().evaluate().isNotEmpty;
+        sabit = (dokunulabilir && onceki != null && (p - onceki).distance < 0.5) ? sabit + 1 : 0;
+        onceki = p;
+      }
+      // ignore: avoid_print
+      print('DOKUNMA_DURUMU_$ad (bu koşudan ölçüldü): ${durum(f)}');
+      expect(sabit, greaterThanOrEqualTo(5), reason: '"$ad" düğmesi dokunulabilir ve yerinde sabit olmadı (klavye/yerleşim): ${durum(f)}');
+      await t.tap(f);
       await t.pumpAndSettle();
+    }
+
+    Future<void> sekme(int i) async {
+      // Önceki adımda yazı alanı odaktaysa klavye açıktır ve yan menü/alt çubuk daralır; kullanıcı gibi önce klavyeyi kapat,
+      // sonra sekme görünür + dokunulabilir + yerinde sabit olana dek (açık hatayla, sessiz atlamadan) bekle.
+      FocusManager.instance.primaryFocus?.unfocus();
+      await t.pumpAndSettle();
+      await dokunSabit(find.byKey(ValueKey('sekme-$i')), 'sekme-$i');
     }
 
     // giriş (açık tema; sistem teması açık)
     await ek('01-giris-acik');
     await dokun('Ücretsiz başla');
     await ek('02-giris-eposta-acik');
-    await t.enterText(find.byType(TextField), 'ogrenci@ornek.com');
-    await dokun('Giriş kodu gönder');
-    await t.enterText(find.byType(TextField), '12345678');
-    await dokun('Giriş yap');
+    await t.enterText(find.byKey(const ValueKey('giris-eposta')), 'ogrenci@ornek.com');
+    await dokunSabit(find.byKey(const ValueKey('giris-kod-gonder')), 'Giriş kodu gönder'); // klavye açıkken düğme kaydırılıp dokunulabilir olana dek
+    // Kod adımı sahte sunucudan gerçek zamanda gelir; çıkmadan yazmaya çalışma.
+    await bekleBul(find.byKey(const ValueKey('giris-kod')));
+    expect(find.byKey(const ValueKey('giris-kod')), findsOneWidget, reason: 'kod adımı açılmadı');
+    await t.enterText(find.byKey(const ValueKey('giris-kod')), '12345678');
+    await dokunSabit(find.byKey(const ValueKey('giris-dogrula')), 'Giriş yap');
+    await bekleBul(find.byKey(const ValueKey('sekme-0'))); // oturum açılıp kabuk çizilene dek (gerçek zaman)
 
     Future<void> yuru(String tema) async {
       await sekme(0);
@@ -305,7 +374,9 @@ void main() {
       await t.tap(find.byKey(const ValueKey('menu-ayarlar')));
       await ek('70-ayarlar-$tema');
       if (find.byKey(const ValueKey('hesap-sil')).evaluate().isEmpty) {
-        await t.scrollUntilVisible(find.byKey(const ValueKey('hesap-sil')), 300, scrollable: find.byType(Scrollable).first);
+        // ignore: avoid_print
+        print('KAYDIRICI_ENVANTERI_hesap-sil (bu koşudan ölçüldü): ${kaydiriciEnvanteri()}');
+        await t.scrollUntilVisible(find.byKey(const ValueKey('hesap-sil')), 300, scrollable: sayfaKaydiriciIlk());
       }
       await t.ensureVisible(find.byKey(const ValueKey('hesap-sil')));
       await t.pumpAndSettle();
@@ -367,7 +438,7 @@ void main() {
 
     Future<void> dokun(String metin) async {
       final f = find.text(metin);
-      if (f.evaluate().isEmpty) await t.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).first);
+      if (f.evaluate().isEmpty) await t.scrollUntilVisible(f, 200, scrollable: sayfaKaydiriciIlk());
       expect(f, findsWidgets, reason: '"$metin" ekranda yok');
       await t.ensureVisible(f.first);
       await t.pumpAndSettle();

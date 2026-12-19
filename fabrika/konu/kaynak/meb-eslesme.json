@@ -1,0 +1,162 @@
+{
+  "_aciklama": "MEB TTKB 2026 YKS kazanım PDF'i (26164023_2026_yks.pdf; sahibinin eklediği dosya) okundu ve üç pilot eşlendi. DURUM: 'eşlendi / inceleme bekliyor'. Bu dosya 'birebir doğrulandı' DEMEZ ve eğitmen onayı yerine geçmez. Belge 2026 sınavı içindir; belgede 2027'ye dair bir ifade yoktur ve 2027 kapsamı iddia edilmez. Kazanım numaraları BELGENİN KENDİ numaralarıdır (sınav/ÖSYM kodu değil). Belge metni kopyalanmaz: yalnız kazanım cümlesi, sayfa ve KENDİ cümlemizle kapsam sınırı yazılır.",
+  "_alanNotlari": {
+    "doldu": "false kalır: meb-isle.mjs --yaz bu kaydı taslağa (kazanimKimligi/kazanimDurumu) OTOMATİK işlemesin. Taslaklar kaynak_bekliyor kalır; işleme ayrı, açık bir adımdır.",
+    "kazanimKimligi": "null kalır: belge numarası referanslar[].belgeKazanimNo alanındadır, sistem kimliği olarak atanmadı.",
+    "belgeSayfasi": "eski alan; null bırakıldı. pdfSayfasi (dosyadaki sıra) ile basiliSayfa (sayfa altındaki rakam) AYRI alanlardadır.",
+    "durum": "eslendi_inceleme_bekliyor | belgede_bulunamadi_inceleme_bekliyor"
+  },
+  "belge": {
+    "dosyaAdi": "26164023_2026_yks.pdf",
+    "sha256": "f52502743b6372e5df7de42d741b02a0b18eec087eac785b50a1fe3dd4a6d536",
+    "sayfaSayisi": 581,
+    "kaynakSurumu": 2026,
+    "okunduTarih": "2026-12-16",
+    "okuyan": "Claude (sahibin sohbete eklediği dosyadan)",
+    "kapak": "Ortak derslere ait kazanım ve açıklamalar; 2026'da TYT, AYT ve YDT sınavlarına esas (PDF s.1). Hangi kazanımın hangi oturumda olduğu belgede yazmaz.",
+    "sayfaNumarasiNotu": "pdfSayfasi = dosyadaki sıra; basiliSayfa = sayfanın altındaki rakam. Bu belgede 103, 104 ve 128 için ikisi aynı çıktı; yine de iki ayrı alanda tutulur ve birbirinin yerine kullanılmaz.",
+    "ikinciYil": "Ders programı kapaklarında 2018 yazar. Belgede 2027'ye dair ifade yok."
+  },
+  "esleme": [
+    {
+      "konu": "tyt-mat-uslu-sayilar",
+      "doldu": false,
+      "kazanimKimligi": null,
+      "belgeSayfasi": null,
+      "durum": "eslendi_inceleme_bekliyor",
+      "eslemeNotu": "Bölüm bölüm kapsamı incelenecek eşleşme; 'birebir doğrulandı' değildir.",
+      "referanslar": [
+        {
+          "rol": "ana",
+          "ders": "Matematik Dersi Öğretim Programı, 9. sınıf",
+          "bolum": "9.3.4 Üslü İfadeler ve Denklemler",
+          "belgeKazanimNo": "9.3.4.1",
+          "kazanim": "Üslü ifadeleri içeren denklemleri çözer.",
+          "pdfSayfasi": 128,
+          "basiliSayfa": 128,
+          "kapsamSiniri": "Üslü ifade kavramı hatırlatılır; gerçek sayının tam sayı kuvveti ile uygulamalar yapılır; üslü ifadelerin özellikleri üzerinde durulur."
+        },
+        {
+          "rol": "komsu-ayri-kazanim",
+          "belgeKazanimNo": "9.3.4.2",
+          "kazanim": "Köklü ifadeleri içeren denklemleri çözer.",
+          "pdfSayfasi": 128,
+          "basiliSayfa": 128,
+          "not": "Köklü ve rasyonel kuvvet bu ayrı kazanımda; taslak kapsamına alınmadı."
+        },
+        {
+          "rol": "iliskili-ayri-kazanim",
+          "belgeKazanimNo": "12.1.1.1",
+          "pdfSayfasi": 144,
+          "basiliSayfa": 144,
+          "not": "Üstel fonksiyon; üslü ifadeler yalnız hatırlatılır. Aynı konu değil."
+        },
+        {
+          "rol": "iliskili-ayri-kazanim",
+          "belgeKazanimNo": "TD.12.1.1.1",
+          "pdfSayfasi": 152,
+          "basiliSayfa": 152,
+          "not": "12. sınıf temel düzey, üslü ve köklü ifadeli denklemler. Aynı konu değil."
+        }
+      ],
+      "bolumEslesmesi": {
+        "b1": "9.3.4.1 (özellikler, tam sayı kuvveti) — inceleme bekliyor",
+        "b2": "9.3.4.1 (tam sayı kuvveti içinde yorum) — belge sıfır/negatif üssü ayrıca yazmaz; inceleme bekliyor",
+        "b3": "9.3.4.1 (denklem çözme çerçevesi) — belge taban eşitlemeyi açıkça yazmaz; inceleme bekliyor",
+        "b4": "9.3.4.1 (özellikler, tam sayı kuvveti) — inceleme bekliyor",
+        "b5": "9.3.4.1 (denklem çözme çerçevesi) — belge ortak çarpan adımını açıkça yazmaz; inceleme bekliyor"
+      },
+      "kapsamDisiOgeler": [
+        "köklü/rasyonel kuvvet (9.3.4.2, ayrı kazanım)"
+      ],
+      "uyusmayanNoktalar": [
+        "Belge başlığı 'üslü ifadeler ve denklemler'; taslak adı 'Üslü sayılar'.",
+        "Taslağın 'sıfır ve negatif üs' bölümü belgede ayrıca yazılı değil; tam sayı kuvveti içinde eğitmen yorumu gerekir.",
+        "Taban eşitleme ve ortak çarpan adımları belgede açıkça yazılı değil."
+      ]
+    },
+    {
+      "konu": "tyt-turkce-ses-olaylari",
+      "doldu": false,
+      "kazanimKimligi": null,
+      "belgeSayfasi": null,
+      "durum": "belgede_bulunamadi_inceleme_bekliyor",
+      "eslemeNotu": "Bu belgede kazanım bulunamadı. Bu, konunun YKS kapsamı dışı olduğu anlamına GELMEZ; yalnız bu PDF'te karşılığı yoktur.",
+      "referanslar": [],
+      "arananAlan": "Türk Dili ve Edebiyatı programı, PDF s.4–50 (okuma/yazma/sözlü iletişim kazanımları ve 9–12. sınıf ünite tabloları); terimler tüm belgede de arandı.",
+      "arananTerimler": [
+        "ses olayları",
+        "ünsüz yumuşaması",
+        "ünsüz benzeşmesi",
+        "ünlü düşmesi",
+        "ünlü daralması",
+        "ünsüz ikizleşmesi",
+        "ses bilgisi",
+        "ünlü/ünsüz uyumu"
+      ],
+      "bulunanYakinIfadeler": "Yalnız 'Dil Bilgisi Konuları' satırları: isim, sıfat, edat-bağlaç-ünlem, zamir, zarf, fiil, tamlamalar, cümle çeşitleri ve ögeleri, anlatım bozukluğu, kelimede ve paragrafta anlam, imla-noktalama. 'Yumuşama' yalnız Kimya/Biyoloji bölümlerinde (s.188, s.210), 'ses bilgisi' yalnız Rusça bölümünde (s.496–498); ilgisiz.",
+      "bolumEslesmesi": {
+        "b1": "bulunamadı",
+        "b2": "bulunamadı",
+        "b3": "bulunamadı"
+      },
+      "kapsamDisiOgeler": [],
+      "uyusmayanNoktalar": [
+        "Taslağın üç bölümünün hiçbiri için bu belgede karşılık yok."
+      ]
+    },
+    {
+      "konu": "tyt-tarih-milli-mucadele-hazirlik",
+      "doldu": false,
+      "kazanimKimligi": null,
+      "belgeSayfasi": null,
+      "durum": "eslendi_inceleme_bekliyor",
+      "eslemeNotu": "İki AYRI referans: Millî Mücadele 2.1 (ana) ve Mondros 1.4 (ayrı kazanım). Kısmi eşleşme; bölüm bölüm incelenecek.",
+      "referanslar": [
+        {
+          "rol": "ana",
+          "ders": "T.C. İnkılap Tarihi ve Atatürkçülük Dersi Öğretim Programı (ders başlığı PDF s.102 kapağında)",
+          "unite": "2. Ünite: Millî Mücadele",
+          "belgeKazanimNo": "2.1",
+          "kazanim": "Kuvay-ı Millîye hareketinin oluşumundan Büyük Millet Meclisinin açılışına kadar olan süreçte meydana gelen gelişmeleri açıklar.",
+          "pdfSayfasi": 104,
+          "basiliSayfa": 104,
+          "kapsamSiniri": "İzmir işgali ve tepkiler; Samsun'a çıkış; millî ve düşman cemiyetler; Havza ve Amasya Genelgeleri, yerel kongreler, Erzurum ve Sivas'ın önemi; Bristol-Harbord raporları; Amasya Görüşmeleri; Misak-ı Millî."
+        },
+        {
+          "rol": "ayri-referans",
+          "ders": "T.C. İnkılap Tarihi ve Atatürkçülük Dersi Öğretim Programı",
+          "unite": "1. Ünite: 20. Yüzyıl Başlarında Osmanlı Devleti ve Dünya",
+          "belgeKazanimNo": "1.4",
+          "kazanim": "I. Dünya Savaşı’nın sonuçlarını Osmanlı Devleti ve Batılı devletler açısından değerlendirir.",
+          "pdfSayfasi": 103,
+          "basiliSayfa": 103,
+          "kapsamSiniri": "Mondros Ateşkes Antlaşması ve uygulanması; antlaşmaya İstanbul Hükûmeti, Mustafa Kemal ve halkın tutumu; işgaller ile Wilson İlkeleri; Paris Barış Konferansı; diğer ittifak devletlerinin barışları."
+        }
+      ],
+      "bolumEslesmesi": {
+        "b1": "1.4 (Mondros; ayrı referans) + 2.1 (cemiyetler, kısmen) — inceleme bekliyor",
+        "b2": "2.1 (Samsun'a çıkış) — inceleme bekliyor",
+        "b3": "2.1 (Havza ve Amasya Genelgeleri; Havza taslakta yok) — inceleme bekliyor",
+        "b4": "2.1 (Erzurum Kongresi) — inceleme bekliyor",
+        "b5": "2.1 (Sivas Kongresi) — inceleme bekliyor"
+      },
+      "uyusmayanNoktalar": [
+        "Uygulamadaki ders 'tarih' (Tarih). Belgede bu içerik İnkılap Tarihi ve Atatürkçülük programında; Tarih programı bölümünde (PDF s.75–100) Samsun, Amasya, Erzurum, Sivas geçmez. Ders adı YALNIZ PDF başlığına bakılarak değiştirilmedi; karar sahibe/eğitmene aittir.",
+        "Belgede ünite adı 'Millî Mücadele'; taslak konu adı 'Kurtuluş Savaşı'.",
+        "Taslağın ilgili-soru notu Misak-ı Millî'yi 'başka kazanım' sayıyor; belgede 2.1'in içinde. Taslak dosyası bu işte değiştirilmedi.",
+        "Taslaktaki tarihler ve 'Erzurum bölgesel, Sivas ulusal' nitelemesi belgede yok; bu PDF ile doğrulanamaz."
+      ],
+      "taslaktaEksikOgeler": [
+        "Havza Genelgesi",
+        "yerel kongreler",
+        "İzmir'in işgali ve tepkiler",
+        "Kuvay-ı Millîye hareketinin oluşumu",
+        "Amiral Bristol ve General Harbord raporları",
+        "Amasya Görüşmeleri",
+        "Misak-ı Millî Kararları (belgede 2.1'in parçası)"
+      ],
+      "taslaktaEksikOgelerNotu": "Bunlar belgede 2.1 (s.104) veya 1.4 (s.103) İÇİNDE olup taslakta işlenmeyen öğelerdir; 'kapsam dışı' DEĞİLDİR. Taslaktaki karşılığı: inceleme.incelemeListesi."
+    }
+  ]
+}

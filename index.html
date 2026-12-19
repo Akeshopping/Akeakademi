@@ -8478,8 +8478,8 @@ const NAVG = [
   ["Hesap", [["premium", "Paketler ve Üyelik", "star"], ["ayarlar", "Ayarlar", "gear"]]]
 ];
 /* alt sayfalar hangi ana menüye ait */
-const NAVACT = { koc: "gelisim", banka: "studyo", paragraf: "studyo", osym: "studyo", uret: "studyo", kartlar: "yanlislar", kisa: "yanlislar", sonuc: "deneme", canli: "deneme" };
-const SORU_TABS = [["studyo", "Konular"], ["banka", "Soru ara"], ["osym", "ÖSYM tarzı"], ["paragraf", "Paragraf"], ["uret", "Konu özeti"]];
+const NAVACT = { koc: "gelisim", konu: "studyo", banka: "studyo", paragraf: "studyo", osym: "studyo", uret: "studyo", kartlar: "yanlislar", kisa: "yanlislar", sonuc: "deneme", canli: "deneme" };
+const SORU_TABS = [["studyo", "Konular"], ["konu", "Konu anlatımı"], ["banka", "Soru ara"], ["osym", "ÖSYM tarzı"], ["paragraf", "Paragraf"], ["uret", "Konu özeti"]];
 const TEKRAR_TABS = [["yanlislar", "Yanlışlarım"], ["kartlar", "Kartlar"], ["kisa", "Kısa dersler"]];
 const subTabs = (tabs, cur) => `<nav class="subtabs" aria-label="Bölüm">${tabs.map(([k, l]) => `<a href="#${k}" class="${k === cur ? "on" : ""}"${k === cur ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>`;
 function navHTML(r) {
@@ -10327,6 +10327,115 @@ function vKisa() {
   </div>`;
 }
 
+/* ===== Konu anlatımı (TASLAK dalı) · içerik ve erişim kuralı SUNUCUDA: /api/konu/*. Bu sayfa yalnız sunucunun verdiğini gösterir; ücretli metin bu dosyada yoktur. ===== */
+const KONU = { kat: null, yuk: false, kapali: false, hata: "", id: null, kisa: null, tam: null, tamKilit: null, tamHata: "", sec: {}, sonuc: null, bitti: null, ilgili: null, yuk2: false, acDurum: "" };
+async function konuIste(yol, opt) {
+  const r = await fetch("/api/konu/" + yol, Object.assign({ credentials: "same-origin", headers: { "content-type": "application/json" } }, opt || {}));
+  let j = null; try { j = await r.json(); } catch (e) { } return { s: r.status, j: j || {} };
+}
+async function konuKatalog() {
+  if (KONU.yuk) return; KONU.yuk = true;
+  try { const r = await konuIste("katalog"); if (r.s === 404) KONU.kapali = true; else if (r.s === 200) KONU.kat = r.j; else KONU.hata = "Konu listesi şu an alınamadı."; }
+  catch (e) { KONU.hata = "Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene."; }
+  KONU.yuk = false; render();
+}
+const konuSifirla = () => Object.assign(KONU, { id: null, kisa: null, tam: null, tamKilit: null, tamHata: "", sec: {}, sonuc: null, bitti: null, ilgili: null, acDurum: "" });
+/* Tekrar planı günü: bugünün haftadaki sırası (0=Pzt … 6=Paz) + ilk tekrar aralığı (0 ya da yoksa 1 gün). Pazar(6)+1 → Pazartesi(0). Saf fonksiyon: testte doğrudan çağrılır. */
+const konuPlanGunu = (bugunIdx, T) => (bugunIdx + ((T && T.aralikGun && T.aralikGun[0]) || 1)) % 7;
+/* Plan görev metni: aynı başlığı taşıyan FARKLI konular birbirini engellemesin diye başlıkta konu adı yoksa başa eklenir (şema değişmez; yalnız metin). */
+const konuPlanMetni = (konu, T) => { const b = String(T.baslik), ad = String(konu || ""); return (ad && !b.includes(ad) ? ad + " — " + b : b).slice(0, 140); };
+const konuKilitHtml = l => `<div class="card" role="status"><h3>Sonraki konular kilitli</h3><p>${esc(l.mesaj || "")}</p><div class="row"><button class="btn pri" data-a="konuKodum">Erişim kodum var</button>${l.satinAlmaAcik ? `<a class="btn" href="#premium">Paketleri gör</a>` : `<span class="small muted">Satın alma henüz açılmadı.</span>`}</div></div>`;
+function vKonu() {
+  if (!KONU.kat && !KONU.kapali && !KONU.hata) konuKatalog();
+  const baslik = `<div class="vhead"><h1>Konu anlatımı</h1><p>Her konunun 1 dakikalık özeti ücretsiz. Tam anlatım, örnek, kontrol ve tekrar adımı konu sayfasında.</p></div>${subTabs(SORU_TABS, "konu")}`;
+  if (KONU.kapali) return `<div class="view">${baslik}<div class="empty" role="status">Konu anlatımı henüz açık değil. Hazırlanan konular eğitmen onayından geçmeden yayımlanmaz.</div></div>`;
+  if (KONU.hata) return `<div class="view">${baslik}<div class="empty" role="alert">${esc(KONU.hata)} <button class="btn sm" data-a="konuYenile">Tekrar dene</button></div></div>`;
+  if (!KONU.kat) return `<div class="view">${baslik}<div class="empty" role="status">Yükleniyor…</div></div>`;
+  const K = KONU.kat;
+  if (KONU.id) return `<div class="view">${baslik}${vKonuSayfa()}</div>`;
+  const sinavlar = ["TYT", "AYT", "YDT"].map(sn => {
+    const ds = Object.entries(K.dersler).filter(([, d]) => d.sinav === sn);
+    return `<section><h2>${sn}</h2>${ds.map(([k, d]) => `<div class="card"><h3>${esc(d.ad)}</h3>${d.konular.length ? d.konular.map(t => `<div class="li"><div><b>${esc(t.konu)}</b>${t.etiket ? ` <span class="pill warn">${esc(t.etiket)}</span>` : ""}<div class="small muted">${esc(t.altKonu)}</div></div><button class="btn sm pri" data-a="konuAc" data-id="${esc(t.id)}">Aç</button></div>`).join("") : `<p class="small muted">${esc(d.bos)} (soru bankasında ${d.adayKonu} konu adı var)</p>`}</div>`).join("")}</section>`;
+  }).join("");
+  const c = K.sayac;
+  const erisimHtml = (K.erisimKurallari || []).length ? `<section class="card" aria-label="Ne açık, ne kapalı"><h3>Ne açık, ne kapalı?</h3><ul>${K.erisimKurallari.map(e => `<li><b>${esc(e.baslik)}${e.sende ? " · sende açık" : ""}:</b> ${esc(e.metin)}${e.not ? ` <span class="small muted">${esc(e.not)}</span>` : ""}</li>`).join("")}</ul></section>` : "";
+  return `<div class="view">${baslik}${erisimHtml}<p class="small muted" role="note">Konu durumu: toplam ${c.toplam} aday konu adı · taslak ${c.taslak} · onaylı ${c.onayli} · yayında ${c.yayinda}. Konu adları soru bankasından; resmî kazanım eşlemeleri eğitmen doğrulaması bekliyor.</p>${sinavlar}</div>`;
+}
+function vKonuSayfa() {
+  const k = KONU.kisa; if (!k) return `<div class="empty" role="status">Yükleniyor…</div>`;
+  const t = KONU.tam, h = [`<button class="btn sm ghost" data-a="konuGeri">‹ Konu listesi</button>`, `<h2>${esc(k.konu)}</h2>`];
+  /* Açılış kaydı uyarısı EN ÜSTTE: uzun anlatımı kaydırmadan görünür. Okumayı engellemez. */
+  if (KONU.acDurum === "hata") h.push(`<div class="card" role="alert" data-konu-ac-uyari><b>Bu konunun açılışı ilerlemene kaydedilemedi.</b><p class="small">Okumaya devam edebilirsin; ilerleme sayfanda bu konu görünmeyebilir. Bağlantını kontrol edip tekrar dene.</p><button class="btn sm" data-a="konuAcTekrar">Kaydı tekrar dene</button></div>`);
+  if (k.etiket) h.push(`<div class="card" role="note"><b>${esc(k.etiket)}</b>${k.kazanimNotu ? `<p class="small">${esc(k.kazanimNotu)}</p>` : ""}</div>`);
+  h.push(`<article class="card"><h3>1 dakikalık özet</h3><p>${esc(k.kisa.metin)}</p><ul>${k.kisa.maddeler.map(x => `<li>${esc(x)}</li>`).join("")}</ul></article>`);
+  if (KONU.tamKilit) h.push(konuKilitHtml(KONU.tamKilit));
+  else if (KONU.tamHata) h.push(`<div class="empty" role="alert">${esc(KONU.tamHata)}</div>`);
+  else if (!t) h.push(`<button class="btn pri" data-a="konuTam">Tam anlatımı aç</button>`);
+  if (t) {
+    const K2 = t.konu;
+    h.push(`<section aria-label="Tam anlatım">${K2.tam.bolumler.map((b, i) => `<article class="card"><h3>${i + 1}. ${esc(b.baslik)}</h3><p>${esc(b.govde)}</p></article>`).join("")}`);
+    h.push(K2.tam.ornekler.map(o => `<article class="card"><h3>Çözümlü örnek</h3><p><b>${esc(o.soru)}</b></p><ol>${o.adimlar.map(a => `<li>${esc(a.metin)}</li>`).join("")}</ol><p><b>Sonuç:</b> ${esc(o.sonuc)}</p></article>`).join(""));
+    h.push(`<article class="card"><h3>Sık yapılan hatalar</h3><ul>${K2.tam.yayginHatalar.map(x => `<li><b>Hata:</b> ${esc(x.hata)}<br><b>Doğrusu:</b> ${esc(x.duzeltme)}</li>`).join("")}</ul></article></section>`);
+    const S2 = KONU.sonuc;
+    h.push(`<form class="card" data-s="konuKontrol"><h3>3 soruluk kontrol</h3>${K2.yoklama.map((y, i) => `<fieldset><legend>${i + 1}. ${esc(y.soru)}</legend>${y.secenekler.map((o, j) => `<label class="opt"><input type="radio" name="y${i}" value="${j}" data-c="konuSec" data-i="${i}"${KONU.sec[i] === j ? " checked" : ""}${S2 ? " disabled" : ""}> ${esc(o)}</label>`).join("")}${S2 ? `<p class="small" role="status">${S2.sonuclar[i].dogru ? "Doğru." : `Yanlış. Doğru seçenek: ${esc(y.secenekler[S2.sonuclar[i].dogruSecenek])}.`} ${esc(S2.sonuclar[i].aciklama)}</p>` : ""}</fieldset>`).join("")}${S2 ? `<p role="status"><b>${S2.skor}/${S2.toplam}</b> doğru. ${S2.kisiselTekrar && S2.kisiselTekrar.kilitli ? esc(S2.kisiselTekrar.mesaj) : ""}</p>` : `<button class="btn pri" type="submit"${Object.keys(KONU.sec).length === K2.yoklama.length ? "" : " disabled"}>Kontrol et</button>`}</form>`);
+    if (KONU.ilgili && KONU.ilgili.uygunSayi !== null && KONU.ilgili.uygunSayi !== undefined) h.push(`<p class="small muted" role="note">${esc(KONU.ilgili.etiket || "İncelenen sorular")}: ${KONU.ilgili.uygunSayi} soru. Bu sayı konu adından değil, tek tek incelenen soru kimliklerinden gelir.</p>`);
+    h.push(`<div class="row"><button class="btn" data-a="konuSoru" data-s="${esc(K2.ilgiliSoru.ders)}">Bu dersten soru çöz</button><button class="btn" data-a="konuPlan">İlk tekrarı planıma ekle</button><button class="btn pri" data-a="konuBitir">Konuyu bitir</button></div><p class="small muted">Plana yalnız İLK tekrar (${esc(String(K2.tekrarAdimi.aralikGun[0] || 1))}. gün sonrası) eklenir. ${K2.tekrarAdimi.aralikGun.length > 1 ? "Sonraki tekrarlar (" + esc(K2.tekrarAdimi.aralikGun.slice(1).join(". ve ")) + ". gün) için tarihli tekrar henüz yok." : ""}</p>`);
+    if (KONU.bitti) h.push(`<div class="card" role="status"><b>Konu tamamlandı.</b> ${KONU.bitti.sonraki ? (KONU.bitti.sonraki.limit ? "" : `Sıradaki konu: ${esc(KONU.bitti.sonraki.konu)}.`) : "Bu dersin hazır konuları bitti."}</div>${KONU.bitti.sonraki && KONU.bitti.sonraki.limit ? konuKilitHtml(KONU.bitti.sonraki.limit) : ""}`);
+  }
+  return h.join("");
+}
+const KONU_ACT = {
+  konuYenile() { KONU.hata = ""; KONU.kapali = false; KONU.kat = null; render(); },
+  konuGeri() { konuSifirla(); render(); },
+  konuKodum() { go("premium"); },
+  konuSoru(d) { if (SUBJ[d.s]) { UI.studio.s = d.s; go("studyo"); } },
+  async konuAc(d) {
+    konuSifirla(); KONU.id = d.id; render();
+    try { const r = await konuIste(d.id + "/kisa"); if (r.s === 200) KONU.kisa = r.j.konu; else { KONU.id = null; toast("Bu konu için anlatım henüz hazır değil."); } } catch (e) { KONU.id = null; toast("Bağlantı kurulamadı."); }
+    render();
+  },
+  async konuTam() {
+    if (!HESAP.user) { toast("Tam anlatım için önce giriş yap."); go("hesap"); return; }
+    try {
+      const r = await konuIste(KONU.id + "/tam");
+      if (r.s === 200) { KONU.tam = r.j; KONU_ACT.konuAcKaydet(); konuIste(KONU.id + "/ilgili").then(x => { if (x.s === 200) { KONU.ilgili = x.j; render(); } }).catch(() => { }); }
+      else if (r.s === 402) KONU.tamKilit = r.j; else if (r.s === 401) { toast("Önce giriş yap."); go("hesap"); return; } else KONU.tamHata = "Tam anlatım şu an açılamadı.";
+    } catch (e) { KONU.tamHata = "Bağlantı kurulamadı. Tekrar dene."; }
+    render();
+  },
+  async konuBitir() {
+    try { const r = await konuIste(KONU.id + "/bitir", { method: "POST", body: "{}" }); if (r.s === 200) KONU.bitti = r.j; else toast("Konu işaretlenemedi."); } catch (e) { toast("Bağlantı kurulamadı."); }
+    render();
+  },
+  konuPlan() {
+    const T = KONU.tam && KONU.tam.konu.tekrarAdimi; if (!T) return;
+    const gun = konuPlanGunu(todayIdx(), T), metin = konuPlanMetni(KONU.tam.konu.konu, T);
+    /* Aynı konu + aynı gün + YAPILMAMIŞ görev varsa eklenmez. Tamamlanmış görevden sonra dokunmak YENİ bir tekrar ekler (açık kullanıcı eylemi). */
+    if (S.plan.tasks.some(x => x.text === metin && x.day === gun && !x.done)) { toast("Bu tekrar zaten planında."); return; }
+    S.plan.tasks.push({ id: uid(), day: gun, text: metin, s: KONU.tam.konu.ders, min: T.sureDk, done: false }); touch("plan"); toast("İlk tekrar planına eklendi."); render();
+  },
+  /* Açılış kaydı (POST ac): arka planda gider ama sonucu YOK SAYILMAZ. Başarısızlıkta öğrenciye açıkça söylenir; başarıda ayrıca "kaydedildi" denmez. */
+  async konuAcKaydet() {
+    const id = KONU.id; KONU.acDurum = "";
+    try { const r = await konuIste(id + "/ac", { method: "POST", body: "{}" }); if (KONU.id === id) KONU.acDurum = r.s === 200 ? "" : "hata"; }
+    catch (e) { if (KONU.id === id) KONU.acDurum = "hata"; }
+    if (KONU.id === id) {
+      render();
+      /* Uyarı ekranın dışında kalmasın (sayfa aşağıda kaydırılmış olabilir): görünür değilse en yakın kenara getirilir; zaten görünürse hiç kaydırılmaz. */
+      if (KONU.acDurum === "hata") requestAnimationFrame(() => { const el = document.querySelector("[data-konu-ac-uyari]"); if (el && el.scrollIntoView) el.scrollIntoView({ block: "nearest" }); });
+    }
+  },
+  konuAcTekrar() { return KONU_ACT.konuAcKaydet(); }
+};
+const KONU_CHG = { konuSec(el) { KONU.sec[+el.dataset.i] = +el.value; render(); } };
+const KONU_SUB = {
+  async konuKontrol() {
+    const n = KONU.tam.konu.yoklama.length, c = Array.from({ length: n }, (_, i) => KONU.sec[i]); if (c.some(x => x == null)) return;
+    try { const r = await konuIste(KONU.id + "/yoklama", { method: "POST", body: JSON.stringify({ cevaplar: c }) }); if (r.s === 200) KONU.sonuc = r.j; else toast("Kontrol gönderilemedi."); } catch (e) { toast("Bağlantı kurulamadı."); }
+    render();
+  }
+};
+
 /* ===== Konu özeti (Soru çöz bölümünün sekmesi). Öğrenci başına AI soru üretimi kaldırıldı. ===== */
 function vUret() {
   const s = UI.studio.s || alanDersleri()[0] || "mat";
@@ -11810,7 +11919,7 @@ void main(){vec2 p=(gl_FragCoord.xy/R-.5)*2.*1.05;float s=ss(p);float e=.006;
 const HRK = (() => {
   const RM = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const lite = RM || !!(navigator.connection && navigator.connection.saveData) || (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 3);
-  const CALM = { studyo: 1, banka: 1, paragraf: 1, deneme: 1, yanlislar: 1, kartlar: 1, sonuc: 1, canli: 1, ogretmen: 1, kisa: 1, osym: 1, uret: 1, tanitim: 1 };
+  const CALM = { studyo: 1, konu: 1, banka: 1, paragraf: 1, deneme: 1, yanlislar: 1, kartlar: 1, sonuc: 1, canli: 1, ogretmen: 1, kisa: 1, osym: 1, uret: 1, tanitim: 1 };
   let aur = null, last = null, io = null, tick = false, safety = 0;
   const root = document.documentElement;
   const SD = !!(window.CSS && CSS.supports && CSS.supports("animation-timeline", "view()")); /* kaydırma-bağlı animasyonlar: ana iş parçacığına yük bindirmez */
@@ -13023,7 +13132,7 @@ function siteFoot() {
 
 /* ===== Yönlendirme, olaylar, yapay zekâ işlemleri, açılış ===== */
 const ROUTES = { bugun: vHome, ogretmen: vTutor, deneme: vExam, banka: vBank, studyo: vStudio, paragraf: vPara, osym: vOsym, tanitim: vTanitim, yanlislar: vMistakes, kartlar: vCards, plan: vPlan, gelisim: vProgress, ayarlar: vSettings, sonuc: vResult };
-Object.assign(ROUTES, { sss: vSSS, hakkimizda: vHakkimizda, premium: vPremium, yasal: vLegalIndex, uret: vUret, kisa: vKisa, hesap: vHesap, yonetim: vYonetim, lig: vLig, sinif: vSinif, canli: vCanli, koc: vKoc });
+Object.assign(ROUTES, { konu: vKonu, sss: vSSS, hakkimizda: vHakkimizda, premium: vPremium, yasal: vLegalIndex, uret: vUret, kisa: vKisa, hesap: vHesap, yonetim: vYonetim, lig: vLig, sinif: vSinif, canli: vCanli, koc: vKoc });
 LEGAL_ORDER.forEach(k => { ROUTES[k] = () => vLegal(k); });
 function route() { const h = decodeURIComponent((location.hash || "").slice(1)).split("?")[0]; return ROUTES[h] ? h : "bugun"; }
 const SAYFA_BASLIK = { koc: "Sana özel", bugun: "Ana sayfa", ogretmen: "AI öğretmen", deneme: "Denemeler", banka: "Soru bankası", studyo: "Stüdyo", paragraf: "Paragraf", osym: "ÖSYM tarzı", tanitim: "Tanıtım", yanlislar: "Yanlış defteri", kartlar: "Kartlar", plan: "Çalışma planı", gelisim: "Gelişim", ayarlar: "Hedefler ve ayarlar", sonuc: "Sonuç", sss: "Sık sorulan sorular", hakkimizda: "Hakkımızda", premium: "Paketler", yasal: "Yasal metinler", hesap: "Hesabım", lig: "Arkadaş ligi", sinif: "Sınıfım", canli: "Canlı Türkiye denemesi" };
@@ -13435,7 +13544,7 @@ Object.assign(SUB, {
 });
 ACT.aiKodSil = () => { openModal("Kod kaldırılsın mı?", "<p>Bu cihazda AI öğretmen kapanır. Kodunu tekrar girerek istediğin zaman açabilirsin.</p>", [{ l: "Vazgeç", a: "modalClose" }, { l: "Kaldır", a: "aiKodSilGo", k: "pri" }]); };
 ACT.aiKodSilGo = () => { webAIKapat(); UI.modal = null; render(); toast("Erişim kodu bu cihazdan kaldırıldı."); };
-Object.assign(ACT, ADM_ACT, OZ_ACT); Object.assign(CHG, ADM_CHG, OZ_CHG); Object.assign(SUB, HESAP_SUB, SOS_SUB, SSS_SUB); Object.assign(INP, ADM_INP); Object.assign(SUB, ADM_SUB);
+Object.assign(ACT, ADM_ACT, OZ_ACT, KONU_ACT); Object.assign(CHG, ADM_CHG, OZ_CHG, KONU_CHG); Object.assign(SUB, HESAP_SUB, SOS_SUB, SSS_SUB, KONU_SUB); Object.assign(INP, ADM_INP); Object.assign(SUB, ADM_SUB);
 
 /* ---------- olay bağlama ---------- */
 APP.addEventListener("click", e => {

@@ -228,6 +228,11 @@ class AkeApi {
     await _depo.sil();
   }
 
+  // ---------- konu anlatımı (TASLAK dalı; sunucu: functions/api/konu, erişim kuralı SUNUCUDA) ----------
+  /// Konu anlatımı uçları. Giriş varsa Bearer gider (erişim hesabın paketine göre sunucuda hesaplanır); yoksa kimliksiz (yalnız 1 dakikalık özet ücretsiz).
+  Future<Map<String, dynamic>> konuIstek(String yontem, String yol, {Map<String, dynamic>? govde}) =>
+      _istek(yontem, '/api/konu/$yol', govde: govde, kimlikli: _anahtar != null);
+
   // ---------- soru bankası (sunucu tarafı oturum; cevap anahtarı yalnızca cevaptan sonra gelir) ----------
   Future<Ozet> ozet() async => Ozet.fromJson(await _istek('GET', '/api/soru/ozet'));
 

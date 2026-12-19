@@ -279,7 +279,9 @@ class _YanGezinme extends StatelessWidget {
           width: w + MediaQuery.paddingOf(context).left,
           decoration: BoxDecoration(color: t.ustCubuk.withValues(alpha: y.alfa), border: Border(right: BorderSide(color: Colors.white.withValues(alpha: saydam ? 0.22 : 0.08)))),
           padding: EdgeInsets.fromLTRB(8 + MediaQuery.paddingOf(context).left, 12, 8, 12 + MediaQuery.paddingOf(context).bottom),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          // Klavye açıkken (yatay tablet) kalan yükseklik 5 sekmeye yetmeyebilir: yan menü KENDİ kaydırıcısıyla kaydırılır (taşma yok;
+          // normal durumda kaydırma görünmez). primary:false → sayfanın PrimaryScrollController'ını paylaşmaz (iki kaydırıcı karışmaz).
+          child: SingleChildScrollView(key: const ValueKey('yan-gezinme-kaydir'), primary: false, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             for (var i = 0; i < _sekmeler.length; i++)
               Padding(
                 padding: const EdgeInsets.only(bottom: 6),
@@ -311,7 +313,7 @@ class _YanGezinme extends StatelessWidget {
                   ),
                 ),
               ),
-          ]),
+          ])),
         );
     return ClipRect(child: saydam ? BackdropFilter(filter: ImageFilter.blur(sigmaX: y.bulaniklik, sigmaY: y.bulaniklik), child: kutu) : kutu);
   }

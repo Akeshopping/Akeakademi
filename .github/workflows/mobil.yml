@@ -23,6 +23,8 @@ env:
   # Eski dal adresi (ozellik-net-kurtarma) KULLANILMAZ; derleme kaydı onun gömülü olmadığını da doğrular.
   # Adres, PR'ın KENDİ dal takma adından türer (yayin/entegrasyon → yayin-entegrasyon). Eskiden sabit #53 adresiydi: entegrasyon APK'sı #53'ün sunucusuna bağlanıp B/#60 sunucu kodunu görmüyordu.
   AKE_API_ESKI_DAL: ozellik-net-kurtarma.akeakademi.pages.dev
+  # İzole test ortamı: GitHub > Settings > Variables > Actions > AKE_TEST_API (örn. https://akeakademi-test.pages.dev). Doluysa APK/AAB/iOS bu adrese bağlanır; boşsa dal Preview takma adı (eski davranış). Gizli bilgi DEĞİL, yalnız adres.
+  AKE_TEST_API: ${{ vars.AKE_TEST_API }}
 
 concurrency:
   group: mobil-${{ github.ref }}
@@ -85,6 +87,11 @@ jobs:
         working-directory: .
         run: |
           dal="${{ github.head_ref || github.ref_name }}"
+          if [ -n "${AKE_TEST_API:-}" ]; then
+            case "$AKE_TEST_API" in https://*.pages.dev|https://*.pages.dev/) ;; *) echo "HATA: AKE_TEST_API yalnız https://<ad>.pages.dev olabilir (Production adresi kabul edilmez)"; exit 1;; esac
+            case "$AKE_TEST_API" in https://akeakademi.pages.dev*|https://*.akeakademi.pages.dev*) echo "HATA: AKE_TEST_API mevcut Production/Preview projesinin adresi olamaz; ayrı Pages projesi gerekir"; exit 1;; esac
+            echo "AKE_API_PREVIEW=${AKE_TEST_API%/}" >> "$GITHUB_ENV"; echo "İzole test adresi: ${AKE_TEST_API%/}"; exit 0
+          fi
           echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev" >> "$GITHUB_ENV"
           echo "Preview adresi: https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev"
       - uses: actions/checkout@v5
@@ -227,6 +234,11 @@ jobs:
         working-directory: .
         run: |
           dal="${{ github.head_ref || github.ref_name }}"
+          if [ -n "${AKE_TEST_API:-}" ]; then
+            case "$AKE_TEST_API" in https://*.pages.dev|https://*.pages.dev/) ;; *) echo "HATA: AKE_TEST_API yalnız https://<ad>.pages.dev olabilir (Production adresi kabul edilmez)"; exit 1;; esac
+            case "$AKE_TEST_API" in https://akeakademi.pages.dev*|https://*.akeakademi.pages.dev*) echo "HATA: AKE_TEST_API mevcut Production/Preview projesinin adresi olamaz; ayrı Pages projesi gerekir"; exit 1;; esac
+            echo "AKE_API_PREVIEW=${AKE_TEST_API%/}" >> "$GITHUB_ENV"; echo "İzole test adresi: ${AKE_TEST_API%/}"; exit 0
+          fi
           echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev" >> "$GITHUB_ENV"
           echo "Preview adresi: https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev"
       - uses: actions/checkout@v5
@@ -303,6 +315,11 @@ jobs:
         working-directory: .
         run: |
           dal="${{ github.head_ref || github.ref_name }}"
+          if [ -n "${AKE_TEST_API:-}" ]; then
+            case "$AKE_TEST_API" in https://*.pages.dev|https://*.pages.dev/) ;; *) echo "HATA: AKE_TEST_API yalnız https://<ad>.pages.dev olabilir (Production adresi kabul edilmez)"; exit 1;; esac
+            case "$AKE_TEST_API" in https://akeakademi.pages.dev*|https://*.akeakademi.pages.dev*) echo "HATA: AKE_TEST_API mevcut Production/Preview projesinin adresi olamaz; ayrı Pages projesi gerekir"; exit 1;; esac
+            echo "AKE_API_PREVIEW=${AKE_TEST_API%/}" >> "$GITHUB_ENV"; echo "İzole test adresi: ${AKE_TEST_API%/}"; exit 0
+          fi
           echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev" >> "$GITHUB_ENV"
           echo "Preview adresi: https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev"
       - uses: actions/checkout@v5
@@ -375,6 +392,11 @@ jobs:
         working-directory: .
         run: |
           dal="${{ github.head_ref || github.ref_name }}"
+          if [ -n "${AKE_TEST_API:-}" ]; then
+            case "$AKE_TEST_API" in https://*.pages.dev|https://*.pages.dev/) ;; *) echo "HATA: AKE_TEST_API yalnız https://<ad>.pages.dev olabilir (Production adresi kabul edilmez)"; exit 1;; esac
+            case "$AKE_TEST_API" in https://akeakademi.pages.dev*|https://*.akeakademi.pages.dev*) echo "HATA: AKE_TEST_API mevcut Production/Preview projesinin adresi olamaz; ayrı Pages projesi gerekir"; exit 1;; esac
+            echo "AKE_API_PREVIEW=${AKE_TEST_API%/}" >> "$GITHUB_ENV"; echo "İzole test adresi: ${AKE_TEST_API%/}"; exit 0
+          fi
           echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev" >> "$GITHUB_ENV"
       - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
@@ -434,6 +456,11 @@ jobs:
         working-directory: .
         run: |
           dal="${{ github.head_ref || github.ref_name }}"
+          if [ -n "${AKE_TEST_API:-}" ]; then
+            case "$AKE_TEST_API" in https://*.pages.dev|https://*.pages.dev/) ;; *) echo "HATA: AKE_TEST_API yalnız https://<ad>.pages.dev olabilir (Production adresi kabul edilmez)"; exit 1;; esac
+            case "$AKE_TEST_API" in https://akeakademi.pages.dev*|https://*.akeakademi.pages.dev*) echo "HATA: AKE_TEST_API mevcut Production/Preview projesinin adresi olamaz; ayrı Pages projesi gerekir"; exit 1;; esac
+            echo "AKE_API_PREVIEW=${AKE_TEST_API%/}" >> "$GITHUB_ENV"; echo "İzole test adresi: ${AKE_TEST_API%/}"; exit 0
+          fi
           echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev" >> "$GITHUB_ENV"
           echo "Preview adresi: https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev"
       - uses: actions/checkout@v5
@@ -516,6 +543,11 @@ jobs:
         working-directory: .
         run: |
           dal="${{ github.head_ref || github.ref_name }}"
+          if [ -n "${AKE_TEST_API:-}" ]; then
+            case "$AKE_TEST_API" in https://*.pages.dev|https://*.pages.dev/) ;; *) echo "HATA: AKE_TEST_API yalnız https://<ad>.pages.dev olabilir (Production adresi kabul edilmez)"; exit 1;; esac
+            case "$AKE_TEST_API" in https://akeakademi.pages.dev*|https://*.akeakademi.pages.dev*) echo "HATA: AKE_TEST_API mevcut Production/Preview projesinin adresi olamaz; ayrı Pages projesi gerekir"; exit 1;; esac
+            echo "AKE_API_PREVIEW=${AKE_TEST_API%/}" >> "$GITHUB_ENV"; echo "İzole test adresi: ${AKE_TEST_API%/}"; exit 0
+          fi
           echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev" >> "$GITHUB_ENV"
           echo "Preview adresi: https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev"
       - uses: actions/checkout@v5

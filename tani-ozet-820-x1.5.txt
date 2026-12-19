@@ -1,0 +1,40 @@
+================ TABLET TANI ÖZETİ 820-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_Giriş yap 
+son I/flutter satırı (logcat): 12-19 17:01:06.253 I/flutter ( 6412): DOKUNMA_DURUMU_Giriş yap (bu koşudan ölçüldü): hedefUst=440.6 hedefAlt=500.6 dokunulabilir=true kaydirici pixels=0.0 max=0.0 gorunenYukseklik=594.6 boyut=820.0x11
+emülatör sarmalı: 16:54:26 SARMAL_BASLADI pid=4240 ppid=1 argc=15
+emülatör çıkış kodu: EMULATOR_CIKIS_KODU=139 zaman=17:02:17
+ilk kayıp örneği: 17:02:17 qemu_pid=YOK durum=- rss_kB=- thread=- adb=error: device offline host_bos_MB=11336 swap_kullanilan_MB=2309 yuk=3.87 disk_bos_MB=69713
+kayıptan önceki son sağlıklı örnek:
+17:02:16 qemu_pid=4244 durum=I rss_kB=7206328 thread=110 adb=device host_bos_MB=4106 swap_kullanilan_MB=2993 yuk=3.87 disk_bos_MB=60889
+--- kayıp kanıtı (tani-kayip-820-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-19 17:01:04.822 D/ContentCapturePerUserService(  550): Notified activity assist data for activity: Token{38c231f ActivityRecord{3806979 u0 com.akeakademi.ake_akademi/.MainActivity t8}} without a se
+12-19 17:01:04.925 I/ImeTracker( 6412): com.akeakademi.ake_akademi:befbc1a6: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-19 17:01:04.925 I/ImeTracker( 6412): com.akeakademi.ake_akademi:befbc1a6: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-19 17:01:04.925 W/InputMethodManager( 6412): Ignoring showSoftInput() as view=io.flutter.embedding.android.FlutterView{ac69082 VFE...... .F...... 0,0-1066,1456 #1 aid=1073741824} is not served.
+12-19 17:01:04.968 D/EGL_emulation( 6412): app_time_stats: avg=128.23ms min=32.64ms max=225.53ms count=8
+12-19 17:01:05.494 D/StatusBarIconController(  923): ignoring old pipeline callback because the new wifi icon is enabled
+12-19 17:01:06.039 D/EGL_emulation( 6412): app_time_stats: avg=214.13ms min=200.91ms max=220.64ms count=5
+12-19 17:01:06.167 D/StatusBarIconController(  923): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-19 17:01:06.253 I/flutter ( 6412): DOKUNMA_DURUMU_Giriş yap (bu koşudan ölçüldü): hedefUst=440.6 hedefAlt=500.6 dokunulabilir=true kaydirici pixels=0.0 max=0.0 gorunenYukseklik=594.6 boyut=820.0x11
+12-19 17:01:06.746 D/OomAdjuster(  550): Not killing cached processes
+12-19 17:01:06.903 D/CompatibilityChangeReporter(  550): Compat change id reported: 197654537; UID 10192; state: ENABLED
+12-19 17:01:06.906 I/ImeTracker( 6412): com.akeakademi.ake_akademi:bd3b4903: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-19 17:01:06.906 I/ImeTracker( 6412): com.akeakademi.ake_akademi:bd3b4903: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-19 17:01:06.911 D/FlutterJNI( 6412): Sending viewport metrics to the engine.
+12-19 17:01:07.296 I/resolv  (  360): GetAddrInfoHandler::run: {101 786533 101 983141 10128 0}
+12-19 17:01:07.296 I/resolv  (  360): res_nmkquery: (QUERY, IN, AAAA)
+12-19 17:01:07.299 I/resolv  (  360): res_nmkquery: (QUERY, IN, A)
+12-19 17:01:07.325 I/resolv  (  360): res_nsend: used send_dg 173 terrno: 0
+12-19 17:01:07.327 I/resolv  (  360): res_nsend: used send_dg 269 terrno: 0
+12-19 17:01:07.327 I/resolv  (  360): doQuery: rcode=0, ancount=8, return value=269
+12-19 17:01:07.328 I/resolv  (  360): doQuery: rcode=0, ancount=8, return value=173
+12-19 17:01:07.416 D/BoundBrokerSvc( 5640): onUnbind: Intent { act=com.google.android.gms.nearby.exposurenotification.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiSer
+12-19 17:01:07.563 D/BoundBrokerSvc( 5697): onUnbind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerS
+12-19 17:01:07.566 D/BoundBrokerSvc( 5640): onUnbind: Intent { act=com.google.android.contextmanager.service.ContextManagerService.START pkg=com.google.android.gms }
+12-19 17:01:07.918 D/EGL_emulation( 6412): app_time_stats: avg=2885.07ms min=906.32ms max=4863.83ms count=2
+12-19 17:01:07.937 I/OpenGLRenderer( 6412): Davey! duration=1017ms; Flags=0, FrameTimelineVsyncId=13842, IntendedVsync=398748659480, Vsync=398748659480, InputEventId=0, HandleInputStart=398751722359, 
+12-19 17:01:08.648 D/EGL_emulation( 6412): app_time_stats: avg=1304.64ms min=222.41ms max=2386.88ms count=2
+12-19 17:01:08.998 I/WorkerManager( 1930): dispose()
+12-19 17:01:08.999 W/A       ( 1930): Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-19 17:01:09.668 D/EGL_emulation( 6412): app_time_stats: avg=203.96ms min=166.97ms max=269.60ms count=5

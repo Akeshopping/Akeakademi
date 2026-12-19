@@ -196,7 +196,9 @@ export async function onRequest({ request, env, params }) {
       if (!degisti(yaz)) { const var_ = await env.DB.prepare("SELECT u FROM veri WHERE kid = ? AND alan = ?").bind(u.id, alan).first(); return json(409, { error: "eski", u: var_ ? var_.u : 0 }); }
       return json(200, { ok: true, u: yeni });
     }
-    const yeniU = Number(o && o._u) || Date.now();
+    /* İSTEMCİ SAATİ SINIRI: yanlış saatli (ya da kurcalanmış) cihaz _u'yu çok ileri yazarsa, sonraki tüm yazmalar "daha yeni kayıt var" diye 409 alıp hesap verisi kilitlenirdi.
+       Sürüm en çok sunucu saatinin 10 dakika ilerisine çekilir; geçmiş zaman damgaları olduğu gibi kalır (çevrimdışı yazılmış kayıtlar eski kalır). */
+    const yeniU = Math.min(Number(o && o._u) || Date.now(), Date.now() + 600000);
     /* Daha yeni kayıt varsa üzerine yazma (iki cihaz aynı anda). Karşılaştırma ve yazma TEK atomik komuttur (önce oku, sonra yaz yarışı yok):
        eşzamanlı iki yazmadan eskisi, sıralama ne olursa olsun yenisinin üstüne yazamaz. Etkilenen satır 0 ise daha yeni kayıt vardır → 409. */
     const yaz = await env.DB.prepare("INSERT INTO veri (kid, alan, json, u) VALUES (?, ?, ?, ?) ON CONFLICT (kid, alan) DO UPDATE SET json = excluded.json, u = excluded.u WHERE veri.u <= excluded.u").bind(u.id, alan, ham1, yeniU).run();

@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_sekme-4 
+son I/flutter satırı (logcat): 12-19 20:07:30.859 I/flutter ( 6325): 03:10 +3: All tests passed!
+emülatör sarmalı: 19:58:53 SARMAL_BASLADI pid=4030 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+20:07:35 qemu_pid=4034 durum=S rss_kB=7531252 thread=101 adb=device host_bos_MB=2532 swap_kullanilan_MB=0 yuk=3.16 disk_bos_MB=71627
+--- kayıp kanıtı (tani-kayip-820-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-19 20:07:34.803 W/A       ( 1971): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-19 20:07:34.803 W/A       ( 1971): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-19 20:07:34.803 W/A       ( 1971): 	at com.google.android.libraries.i.k.run(PG:2)
+12-19 20:07:34.803 W/A       ( 1971): 	at com.google.android.libraries.i.p.run(PG:4)
+12-19 20:07:34.803 W/A       ( 1971): 	at java.lang.Thread.run(Thread.java:1012)
+12-19 20:07:34.803 W/A       ( 1971): Caused by: DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@808256d)
+12-19 20:07:34.803 W/A       ( 1971): 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+12-19 20:07:34.803 W/A       ( 1971): 	at com.google.android.apps.search.googleapp.discover.w.ax.invokeSuspend(PG:5)
+12-19 20:07:34.803 W/A       ( 1971): 	at com.google.android.apps.search.googleapp.discover.w.ax.invoke(PG:1)
+12-19 20:07:34.803 W/A       ( 1971): 	at kotlinx.coroutines.f.b.a(PG:1)
+12-19 20:07:34.803 W/A       ( 1971): 	at kotlinx.coroutines.m.a(PG:11)
+12-19 20:07:34.803 W/A       ( 1971): 	at com.google.android.apps.search.googleapp.discover.w.bb.c(PG:2)
+12-19 20:07:34.803 W/A       ( 1971): 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:5)
+12-19 20:07:34.803 W/A       ( 1971): 	... 13 more
+12-19 20:07:34.814 W/View    ( 1971): requestLayout() improperly called by android.widget.FrameLayout{5583c02 V.E...... ......ID 0,0-1066,260 #7f0b0fee app:id/googleapp_discover_header_container} duri
+12-19 20:07:34.826 W/Looper  (  911): Slow dispatch took 31ms wmshell.anim h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@3173eba m=0
+12-19 20:07:34.836 I/ActivityManager(  549): Force stopping com.akeakademi.ake_akademi appid=10192 user=0: pkg removed
+12-19 20:07:34.837 I/WindowManager(  549):   Force removing ActivityRecord{e9b7f0 u0 com.akeakademi.ake_akademi/.MainActivity t8 f} isExiting}
+12-19 20:07:34.837 W/WindowManager(  549): removeAppToken=*** to remove non-existing token=*** ActivityRecord{e9b7f0 u0 com.akeakademi.ake_akademi/.MainActivity t8 f} isExiting}}
+12-19 20:07:34.846 I/DropBoxManagerService(  549): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 20:07:34.854 I/DropBoxManagerService(  549): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 20:07:34.854 I/DropBoxManagerService(  549): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 20:07:34.854 I/DropBoxManagerService(  549): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 20:07:34.855 I/DropBoxManagerService(  549): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 20:07:34.855 I/DropBoxManagerService(  549): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 20:07:34.855 I/DropBoxManagerService(  549): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 20:07:34.855 I/DropBoxManagerService(  549): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 20:07:34.855 I/DropBoxManagerService(  549): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 20:07:34.855 I/DropBoxManagerService(  549): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 20:07:34.868 E/TaskPersister(  549): File error accessing recents directory (directory doesn't exist?).

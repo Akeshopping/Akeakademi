@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_sekme-4 
+son I/flutter satırı (logcat): 12-19 19:05:37.110 I/flutter ( 6339): 03:14 +3: All tests passed!
+emülatör sarmalı: 18:55:50 SARMAL_BASLADI pid=4297 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+19:05:42 qemu_pid=4301 durum=S rss_kB=7510032 thread=104 adb=device host_bos_MB=2260 swap_kullanilan_MB=4 yuk=3.71 disk_bos_MB=71710
+--- kayıp kanıtı (tani-kayip-820-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-19 19:05:41.713 D/ConnectivityService(  548): [100 WIFI] validation passed
+12-19 19:05:41.714 D/b/260135164( 1196): updateIconAlphaForHome - setIconsAlpha(1), isTaskbarPresent: true
+12-19 19:05:41.716 D/PackageManager(  548): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-19 19:05:41.718 D/PackageManager(  548): Clear ephemeral installer activity
+12-19 19:05:41.732 I/DropBoxManagerService(  548): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 19:05:41.733 I/DropBoxManagerService(  548): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 19:05:41.733 I/DropBoxManagerService(  548): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 19:05:41.734 I/DropBoxManagerService(  548): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 19:05:41.734 I/DropBoxManagerService(  548): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 19:05:41.734 I/DropBoxManagerService(  548): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 19:05:41.734 I/DropBoxManagerService(  548): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 19:05:41.735 I/DropBoxManagerService(  548): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 19:05:41.735 I/DropBoxManagerService(  548): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 19:05:41.735 I/DropBoxManagerService(  548): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-19 19:05:41.741 I/ImeTracker(  548): com.google.android.apps.nexuslauncher:671a834: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-19 19:05:41.741 E/TaskPersister(  548): File error accessing recents directory (directory doesn't exist?).
+12-19 19:05:41.741 I/ImeTracker(  548): com.google.android.apps.nexuslauncher:671a834: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 19:05:41.742 I/GoogleInputMethodService( 1695): GoogleInputMethodService.onFinishInput():3227 
+12-19 19:05:41.744 I/GoogleInputMethodService( 1695): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-19 19:05:41.744 I/GoogleInputMethodService( 1695): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIF
+12-19 19:05:41.744 I/GoogleInputMethodService( 1695): GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-19 19:05:41.745 I/GoogleInputMethodService( 1695): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-19 19:05:41.763 I/OpenGLRenderer( 1196): Davey! duration=950ms; Flags=0, FrameTimelineVsyncId=58072, IntendedVsync=587957390393, Vsync=588874057023, InputEventId=0, HandleInputStart=588880637981, A
+12-19 19:05:41.767 D/BoundBrokerSvc( 5616): onBind: Intent { act=com.google.android.gms.auth.account.data.service.START pkg=com.google.android.gms }
+12-19 19:05:41.767 D/BoundBrokerSvc( 5616): Loading bound service for intent: Intent { act=com.google.android.gms.auth.account.data.service.START pkg=com.google.android.gms }
+12-19 19:05:41.774 D/ActivityManager(  548): sync unfroze 2237 com.google.process.gapps for 7
+12-19 19:05:41.778 D/CompatibilityChangeReporter(  548): Compat change id reported: 261072174; UID 10129; state: DISABLED
+12-19 19:05:41.795 I/OpenGLRenderer( 1196): Davey! duration=958ms; Flags=0, FrameTimelineVsyncId=58072, IntendedVsync=587957390393, Vsync=588874057023, InputEventId=0, HandleInputStart=588880637981, A
+12-19 19:05:41.801 I/ActivityManager(  548): Force stopping com.akeakademi.ake_akademi appid=10192 user=0: pkg removed
+12-19 19:05:41.839 I/system_server(  548): Background young concurrent copying GC freed 662272(23MB) AllocSpace objects, 54(1308KB) LOS objects, 40% free, 31MB/52MB, paused 43us,40us total 187.122ms

@@ -499,6 +499,8 @@ jobs:
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4
           working-directory: ./mobile
+          # TANI: emülatör AYNI sürüm/AVD/seçeneklerle başlar; yalnız çıkış kodunu yakalamak için ince bir sarmal konur (bkz. emulator_sarmal_kur.sh)
+          pre-emulator-launch-script: bash "$GITHUB_WORKSPACE/mobile/tool/emulator_sarmal_kur.sh" || true
           script: ./tool/emulator_tablet.sh ${{ matrix.genislik }} ${{ matrix.olcek }}
       - uses: actions/upload-artifact@v4
         if: always()

@@ -4,7 +4,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, copyFileSync, readFileSync, existsSync, readdirSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, copyFileSync, readFileSync, existsSync, readdirSync, writeFileSync, chmodSync } from 'node:fs';
+import { spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 const KOK = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SAHTE = join(KOK, 'tests', 'emulator-tablet');
 const BETIK = join(KOK, 'mobile', 'tool', 'emulator_tablet.sh');
+const TANI = join(KOK, 'mobile', 'tool', 'emulator_tani_tablet.sh');
 const TEST_DART = readFileSync(join(KOK, 'mobile', 'integration_test', 'ekranlar_test.dart'), 'utf8');
 const WORKFLOW = readFileSync(join(KOK, '.github', 'workflows', 'mobil.yml'), 'utf8');
 
@@ -19,6 +21,7 @@ function calistir(genislik, olcekler, env = {}) {
   const d = mkdtempSync(join(tmpdir(), 'tablet-'));
   mkdirSync(join(d, 'mobile', 'tool'), { recursive: true });
   copyFileSync(BETIK, join(d, 'mobile', 'tool', 'emulator_tablet.sh'));
+  copyFileSync(TANI, join(d, 'mobile', 'tool', 'emulator_tani_tablet.sh'));
   const r = spawnSync('bash', [join(d, 'mobile', 'tool', 'emulator_tablet.sh'), String(genislik), olcekler], {
     cwd: d, encoding: 'utf8',
     env: { ...process.env, ADB: join(SAHTE, 'adb'), FLUTTER: join(SAHTE, 'flutter'), STUB_DIR: join(d, 'stub'), EMU_BEKLE: '0', ...env },
@@ -97,4 +100,48 @@ test('İŞ AKIŞI: tablet işi kanıt denetimi adımı içerir (betik atlansa bi
   assert.match(blok, /Kanıt denetimi/);
   assert.ok(blok.includes('TABLET_(DRIVE_HATA|EKRAN_EKSIK|EKRAN_AYARI_OTURMADI)'));
   assert.match(blok, /TABLET_TAMAM_/);
+});
+
+test('TANI: qemu görülüp kaybolunca ilk kayıp ve kanıt yazılır, özet basılır, çıkış kodu 0 kalır; tabletin kırmızı/yeşil kararı değişmez', async () => {
+  const d = mkdtempSync(join(tmpdir(), 'tani-'));
+  mkdirSync(join(d, 'bin'), { recursive: true }); mkdirSync(join(d, 'kanit'), { recursive: true });
+  // Sahte pgrep: pid dosyasındaki süreç yaşıyorsa onu, yoksa hiçbir şey basmaz (qemu "kayboldu").
+  writeFileSync(join(d, 'bin', 'pgrep'), `#!/usr/bin/env bash\n[ -f "${d}/qemu.pid" ] && kill -0 "$(cat "${d}/qemu.pid")" 2>/dev/null && cat "${d}/qemu.pid"\nexit 0\n`);
+  chmodSync(join(d, 'bin', 'pgrep'), 0o755);
+  const sahteQemu = spawn('sleep', ['60'], { stdio: 'ignore' });
+  writeFileSync(join(d, 'qemu.pid'), String(sahteQemu.pid));
+  const env = { ...process.env, PATH: `${join(d, 'bin')}:${process.env.PATH}`, ADB: join(SAHTE, 'adb'), STUB_DIR: join(d, 'stub'), KANIT_DIZIN: join(d, 'kanit'), TANI_ARALIK: '1' };
+  const calis = (...a) => spawnSync('bash', [TANI, ...a], { cwd: d, encoding: 'utf8', env });
+  assert.equal(calis('basla', '1180', '1.5').status, 0);
+  await new Promise((r) => setTimeout(r, 2500)); // qemu yaşarken örnekler alınır
+  sahteQemu.kill('SIGKILL');
+  await new Promise((r) => setTimeout(r, 3000)); // kayıp görülür
+  const r = calis('bitir', '1180', '1.5');
+  assert.equal(r.status, 0);
+  assert.match(r.stdout, /TABLET TANI ÖZETİ 1180-x1\.5/);
+  assert.match(r.stdout, /YAKALANAMADI/, 'sarmal yokken çıkış kodu "kesin" yazılmamalı, eksik veri belirtilmeli');
+  const kayip = readFileSync(join(d, 'kanit', 'tani-kayip-1180-x1.5.txt'), 'utf8');
+  assert.match(kayip, /ILK_KAYIP/);
+  assert.match(kayip, /YOK: sarmal kurulmadı/);
+  assert.match(readFileSync(join(d, 'kanit', 'tani-ornek-1180-x1.5.txt'), 'utf8'), /qemu_pid=YOK/);
+});
+
+test('TANI: qemu hiç görülmezse sahte kayıp yazılmaz', () => {
+  const d = mkdtempSync(join(tmpdir(), 'tani-'));
+  mkdirSync(join(d, 'bin'), { recursive: true });
+  writeFileSync(join(d, 'bin', 'pgrep'), '#!/usr/bin/env bash\nexit 1\n'); chmodSync(join(d, 'bin', 'pgrep'), 0o755);
+  const env = { ...process.env, PATH: `${join(d, 'bin')}:${process.env.PATH}`, ADB: join(SAHTE, 'adb'), STUB_DIR: join(d, 'stub'), KANIT_DIZIN: join(d, 'kanit'), TANI_ARALIK: '1' };
+  spawnSync('bash', [TANI, 'basla', '820', '1.0'], { cwd: d, env });
+  spawnSync('sleep', ['2.5']);
+  const r = spawnSync('bash', [TANI, 'bitir', '820', '1.0'], { cwd: d, encoding: 'utf8', env });
+  assert.equal(r.status, 0);
+  assert.equal(readFileSync(join(d, 'kanit', 'tani-kayip-820-x1.0.txt'), 'utf8'), '');
+});
+
+test('İŞ AKIŞI: sarmal yalnız tablet işinde pre-emulator-launch-script ile kurulur; 208 dpi, AVD ve emülatör seçenekleri değişmez', () => {
+  const tablet = WORKFLOW.slice(WORKFLOW.indexOf('  emulator-tablet:'));
+  assert.match(tablet, /pre-emulator-launch-script: bash .*emulator_sarmal_kur\.sh/);
+  assert.match(tablet, /api-level: 34\n\s+arch: x86_64\n\s+target: google_apis\n\s+profile: pixel_6\n\s+ram-size: 6144M/);
+  assert.match(tablet, /emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4/);
+  assert.match(readFileSync(BETIK, 'utf8'), /YOGUNLUK=\$\{EMU_YOGUNLUK:-208\}/);
 });

@@ -65,9 +65,15 @@ for OLCEK in $YAZI_OLCEKLERI; do
     continue
   fi
   rm -rf ekran-kanit
+  # TANI (yalnız gözlem; çıkış kodunu ve akışı değiştirmez): qemu/adb/bellek örnekleyici + sınırlı logcat. Ayrıntı: tool/emulator_tani_tablet.sh
+  bash tool/emulator_tani_tablet.sh basla "$G" "$OLCEK" || true
   $FLUTTER drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/ekranlar_test.dart -d emulator-5554 \
     --dart-define=GENISLIK=$G 2>&1 | tee kanit/drive-$G-x$OLCEK.log
   DRIVE_KODU=${PIPESTATUS[0]}   # tee'nin değil flutter'ın çıkış kodu; hemen okunmalı
+  bash tool/emulator_tani_tablet.sh bitir "$G" "$OLCEK" || true   # özeti günlüğe basar; kanıt dosyaları kanit/tani-*
+  if grep -q "ILK_KAYIP" "kanit/tani-kayip-$G-x$OLCEK.txt" 2>/dev/null; then
+    hata "TABLET_EMULATOR_KAYBOLDU_$ETIKET (örnekleyici qemu/adb kaybı gördü; ayrıntı kanit/tani-ozet-$G-x$OLCEK.txt)"
+  fi
   # Bu koşudan ÖLÇÜLEN değerler (ekran, yazı ölçeği, klavye, güvenli alan) ve varsa tam taşma ayrıntısı kanıt dosyasına da kopyalanır.
   grep -hE "CIHAZ_MANTIKSAL|OLCU_41" kanit/drive-$G-x$OLCEK.log | sed 's/^.*flutter *([0-9]*): //' >> kanit/cihaz.txt || true
   grep -hA80 "TASMA_AYRINTI_" kanit/drive-$G-x$OLCEK.log | sed 's/^.*flutter *([0-9]*): //' > kanit/tasma-$G-x$OLCEK.txt || true

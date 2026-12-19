@@ -1,0 +1,128 @@
+================ TABLET TANI ÖZETİ 820-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_Giriş yap 
+son I/flutter satırı (logcat): 12-19 17:52:15.937 I/flutter ( 6248): DOKUNMA_DURUMU_Giriş yap (bu koşudan ölçüldü): hedefUst=440.6 hedefAlt=500.6 dokunulabilir=true kaydirici pixels=0.0 max=0.0 gorunenYukseklik=594.6 boyut=820.0x11
+emülatör sarmalı: 17:47:08 SARMAL_BASLADI pid=4034 ppid=1 argc=15
+emülatör çıkış kodu: EMULATOR_CIKIS_KODU=139 zaman=17:53:57
+ilk kayıp örneği: 17:53:57 qemu_pid=YOK durum=- rss_kB=- thread=- adb=error: device offline host_bos_MB=12325 swap_kullanilan_MB=2428 yuk=3.15 disk_bos_MB=69594
+kayıptan önceki son sağlıklı örnek:
+17:53:56 qemu_pid=4038 durum=I rss_kB=6943600 thread=110 adb=device host_bos_MB=5377 swap_kullanilan_MB=3023 yuk=3.15 disk_bos_MB=60701
+--- kayıp kanıtı (tani-kayip-820-x1.5.txt) ---
+=== ILK_KAYIP 17:53:57 (etiket 820-x1.5) ===
+--- kayıptan önceki son 3 örnek ---
+17:53:49 qemu_pid=4038 durum=I rss_kB=6943600 thread=110 adb=device host_bos_MB=5378 swap_kullanilan_MB=3026 yuk=3.25 disk_bos_MB=60915
+17:53:52 qemu_pid=4038 durum=I rss_kB=6943600 thread=110 adb=device host_bos_MB=5385 swap_kullanilan_MB=3026 yuk=3.25 disk_bos_MB=60702
+17:53:56 qemu_pid=4038 durum=I rss_kB=6943600 thread=110 adb=device host_bos_MB=5377 swap_kullanilan_MB=3023 yuk=3.15 disk_bos_MB=60701
+--- şimdiki durum ---
+17:53:57 qemu_pid=YOK durum=- rss_kB=- thread=- adb=error: device offline host_bos_MB=12338 swap_kullanilan_MB=2428 yuk=3.15 disk_bos_MB=69594
+--- ilgili süreçler (yalnız comm) ---
+    PID    PPID STAT   RSS     ELAPSED COMMAND
+   4201       1 Ssl   6368       06:38 adb
+--- adb devices ---
+List of devices attached
+emulator-5554          offline product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:1
+
+--- bellek (free -m) ---
+               total        used        free      shared  buff/cache   available
+Mem:           15983        3644       10417          29        2296       12338
+Swap:           3071        2428         643
+--- bellek baskısı (PSI) ---
+some avg10=0.16 avg60=5.68 avg300=3.08 total=12941033
+full avg10=0.16 avg60=5.44 avg300=2.95 total=12382593
+--- emülatör çıkış kodu (sarmal) ---
+EMULATOR_CIKIS_KODU=139 zaman=17:53:57
+--- sarmal başladı mı ---
+17:47:08 SARMAL_BASLADI pid=4034 ppid=1 argc=15
+--- emülatör çıktısı son 40 satır ---
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAALtYRb+N00R3ozJit0OiKX7E2sT6s4Di45TlYR7yOh3foKjlgfvYhaqG+IwAuJOFuI1pntYPyaByoGBzoVcWSAsxWjxci5mB6YGGMgTTWNQEM7NuQtW6DkTF0x34AAhIbSAD6/lIkPyE5Rsk3j/f61xrcCBvpotqQwG9b3G5yZM
+INFO         |   androidboot.qemu.avd_name=test
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f6fff001000 as it is in the protected range from 0x7f6e7f000000 to 0x7f6fff200000
+pc_memory_init: above 4g size: c0000000
+INFO         | Monitoring duration of emulator setup.
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 27847 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+--- çekirdek günlüğü: oom/öldürme/segfault/kvm ---
+[    0.451467] x86/fpu: Supporting XSAVE feature 0x1000: 'Control-flow Kernel registers (KVM only)'
+[    3.220746] kvm_amd: TSC scaling supported
+[    3.220753] kvm_amd: Nested Virtualization enabled
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.5.txt) ---
+core_pattern=|/usr/lib/systemd/systemd-coredump %P %u %g %s %t %c %h %d %F
+--- emülatör çıktısındaki grafik/bellek hata sayıları ---
+--- .dmp dosyaları (son 120 dk) ---
+--- crashpad dizin içeriği (ad listesi) ---
+/tmp/android-runner
+/tmp/android-runner/netsimd
+/tmp/android-runner/netsimd/netsim_artifacts_2026-12-19-17-53-19.zip
+/tmp/android-runner/netsimd/netsim_session_stats.json
+/tmp/android-runner/netsimd/netsim_stdout.log
+/tmp/android-runner/netsimd/netsim_stderr.log
+/tmp/android-runner/emu-crash-37.3.10.db
+/tmp/android-runner/emu-crash-37.3.10.db/attachments
+/tmp/android-runner/emu-crash-37.3.10.db/new
+/tmp/android-runner/emu-crash-37.3.10.db/settings.dat
+/tmp/android-runner/emu-crash-37.3.10.db/completed
+/tmp/android-runner/emu-crash-37.3.10.db/pending
+(çözümlenecek .dmp bulunamadı: çöküş izi YAKALANAMADI)
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-19 17:52:17.770 I/DialerActivationTask( 3083): com.android.voicemail.impl.ActivationTask.updateVoicemailsWithIccId:477 conversion disabled [CONTEXT enable_persistent_logger=true ]
+12-19 17:52:17.773 I/DialerOmtpVvmCarrierConfigHelper( 3083): com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_ACTIVATING PhoneAccountHandle: [ComponentName: com.
+12-19 17:52:17.774 I/DialerVoicemailStatus( 3083): com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-19 17:52:17.776 I/DialerVoicemailStatusDataServiceImpl( 3083): com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-19 17:52:17.906 I/ImeTracker( 6248): com.akeakademi.ake_akademi:20bbbbd: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-19 17:52:17.913 I/ImeTracker(  544): com.akeakademi.ake_akademi:20bbbbd: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 17:52:17.917 I/ImeTracker( 6248): com.akeakademi.ake_akademi:f2c2d22f: onHidden
+12-19 17:52:17.919 D/FlutterJNI( 6248): Sending viewport metrics to the engine.
+12-19 17:52:17.923 D/FlutterJNI( 6248): Sending viewport metrics to the engine.
+12-19 17:52:17.927 I/GoogleInputMethodService( 1666): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIF
+12-19 17:52:17.927 I/GoogleInputMethodService( 1666): GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-19 17:52:17.927 I/GoogleInputMethodService( 1666): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-19 17:52:17.927 W/SessionManager( 1666): SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-19 17:52:17.928 I/HardKeyTracker( 1666): HardKeyTracker.registerKeySequence():62 Register key sequence hox{callback=eac@fb09512, lastModifier=0, keyCodes=[57, 57], actions=[1, 0]}
+12-19 17:52:17.928 I/HardKeyTracker( 1666): HardKeyTracker.registerKeySequence():62 Register key sequence hox{callback=eac@620c599, lastModifier=0, keyCodes=[58, 58], actions=[1, 0]}
+12-19 17:52:17.932 W/Settings( 3083): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-19 17:52:17.932 I/DialerVoicemailStatusDataServiceImpl( 3083): com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged s
+12-19 17:52:17.933 D/FlutterJNI( 6248): Sending viewport metrics to the engine.
+12-19 17:52:17.945 I/DialerActivationTask( 3083): com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:339 sending an activation request [CONTEXT enable_persistent_logger=true ]
+12-19 17:52:17.958 D/SmsNumberUtils( 1144): enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-19 17:52:17.962 D/SmsNumberUtils( 1144): destAddr is not formatted.
+12-19 17:52:17.962 D/SmsNumberUtils( 1144): leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-19 17:52:17.989 I/DialerLogcatLoggingBindings( 3083): com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:46 Impression: CVVM_SEND_VVM_SMS
+12-19 17:52:18.120 I/OpenGLRenderer( 1187): Davey! duration=1301ms; Flags=0, FrameTimelineVsyncId=12515, IntendedVsync=306097522971, Vsync=306097522971, InputEventId=0, HandleInputStart=306098028125, 
+12-19 17:52:18.213 I/Choreographer( 1187): Skipped 39 frames!  The application may be doing too much work on its main thread.
+12-19 17:52:18.390 D/StatusBarIconController(  910): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-19 17:52:18.489 I/DialerStatusSmsFetcher( 3083): com.android.voicemail.impl.sms.StatusSmsFetcher.onReceive:106 Request SMS successfully sent [CONTEXT enable_persistent_logger=true ]
+12-19 17:52:18.701 I/OpenGLRenderer( 1187): Davey! duration=1365ms; Flags=0, FrameTimelineVsyncId=12638, IntendedVsync=306247522965, Vsync=307364189587, InputEventId=0, HandleInputStart=307378999262, 
+12-19 17:52:18.759 D/EGL_emulation( 6248): app_time_stats: avg=866.78ms min=213.55ms max=2818.43ms count=4
+12-19 17:52:19.240 D/BoundBrokerSvc( 5454): onUnbind: Intent { act=com.google.android.gms.nearby.exposurenotification.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiSer

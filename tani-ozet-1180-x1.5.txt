@@ -1,0 +1,128 @@
+================ TABLET TANI ÖZETİ 1180-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_sekme-4 
+son I/flutter satırı (logcat): 12-19 19:04:12.831 I/flutter ( 6344): 02:11 +1: Premium yürüyüşü: Menü → 7 günlük rota → konuya git → soru çöz → rotaya dön → ayrıntılı analiz; 6 durum, açık ve koyu (sahte servis)
+emülatör sarmalı: 18:56:19 SARMAL_BASLADI pid=4548 ppid=1 argc=15
+emülatör çıkış kodu: EMULATOR_CIKIS_KODU=139 zaman=19:06:28
+ilk kayıp örneği: 19:06:28 qemu_pid=YOK durum=- rss_kB=- thread=- adb=error: device offline host_bos_MB=11481 swap_kullanilan_MB=1721 yuk=2.26 disk_bos_MB=69498
+kayıptan önceki son sağlıklı örnek:
+19:06:26 qemu_pid=4552 durum=I rss_kB=7058628 thread=117 adb=device host_bos_MB=4475 swap_kullanilan_MB=2340 yuk=2.26 disk_bos_MB=60377
+--- kayıp kanıtı (tani-kayip-1180-x1.5.txt) ---
+=== ILK_KAYIP 19:06:28 (etiket 1180-x1.5) ===
+--- kayıptan önceki son 3 örnek ---
+19:06:20 qemu_pid=4552 durum=I rss_kB=7058628 thread=117 adb=device host_bos_MB=4477 swap_kullanilan_MB=2340 yuk=2.37 disk_bos_MB=60501
+19:06:23 qemu_pid=4552 durum=I rss_kB=7058628 thread=117 adb=device host_bos_MB=4464 swap_kullanilan_MB=2340 yuk=2.37 disk_bos_MB=60441
+19:06:26 qemu_pid=4552 durum=I rss_kB=7058628 thread=117 adb=device host_bos_MB=4475 swap_kullanilan_MB=2340 yuk=2.26 disk_bos_MB=60377
+--- şimdiki durum ---
+19:06:28 qemu_pid=YOK durum=- rss_kB=- thread=- adb=error: device offline host_bos_MB=11490 swap_kullanilan_MB=1721 yuk=2.26 disk_bos_MB=69498
+--- ilgili süreçler (yalnız comm) ---
+    PID    PPID STAT   RSS     ELAPSED COMMAND
+   4658       1 Ssl   6232       09:59 adb
+--- adb devices ---
+List of devices attached
+emulator-5554          offline product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:1
+
+--- bellek (free -m) ---
+               total        used        free      shared  buff/cache   available
+Mem:           15983        4472       10472          31        1414       11510
+Swap:           3071        1721        1350
+--- bellek baskısı (PSI) ---
+some avg10=0.00 avg60=3.96 avg300=3.28 total=15295427
+full avg10=0.00 avg60=3.81 avg300=3.15 total=14668534
+--- emülatör çıkış kodu (sarmal) ---
+EMULATOR_CIKIS_KODU=139 zaman=19:06:28
+--- sarmal başladı mı ---
+18:56:19 SARMAL_BASLADI pid=4548 ppid=1 argc=15
+--- emülatör çıktısı son 40 satır ---
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAPEFtuHvtBN6og+6kDRaSeYUKbCEuyICbC8N40xjl0f7kuv1LkwsxeaNRhsuQ/y97c8m35zzm2gzFYqtZLiNWXYn367IcqPuvyNyZ9Xhn3OV3hC8+7DQsKOQ5kvI85A8ElCKeXba/T3F52ZXTvGCXTa96+NWZbbjPN/wsfWaOAH
+INFO         |   androidboot.qemu.avd_name=test
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f57e6e01000 as it is in the protected range from 0x7f5666e00000 to 0x7f57e7000000
+pc_memory_init: above 4g size: c0000000
+INFO         | Monitoring duration of emulator setup.
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 33249 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+--- çekirdek günlüğü: oom/öldürme/segfault/kvm ---
+[    0.481004] x86/fpu: Supporting XSAVE feature 0x1000: 'Control-flow Kernel registers (KVM only)'
+[    3.851562] kvm_amd: TSC scaling supported
+[    3.851568] kvm_amd: Nested Virtualization enabled
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.5.txt) ---
+core_pattern=|/usr/lib/systemd/systemd-coredump %P %u %g %s %t %c %h %d %F
+--- emülatör çıktısındaki grafik/bellek hata sayıları ---
+--- .dmp dosyaları (son 120 dk) ---
+--- crashpad dizin içeriği (ad listesi) ---
+/tmp/android-runner
+/tmp/android-runner/netsimd
+/tmp/android-runner/netsimd/netsim_session_stats.json
+/tmp/android-runner/netsimd/netsim_artifacts_2026-12-19-19-05-23.zip
+/tmp/android-runner/netsimd/netsim_stdout.log
+/tmp/android-runner/netsimd/netsim_stderr.log
+/tmp/android-runner/emu-crash-37.3.10.db
+/tmp/android-runner/emu-crash-37.3.10.db/attachments
+/tmp/android-runner/emu-crash-37.3.10.db/new
+/tmp/android-runner/emu-crash-37.3.10.db/settings.dat
+/tmp/android-runner/emu-crash-37.3.10.db/completed
+/tmp/android-runner/emu-crash-37.3.10.db/pending
+(çözümlenecek .dmp bulunamadı: çöküş izi YAKALANAMADI)
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-19 19:04:11.898 D/FlutterJNI( 6344): Sending viewport metrics to the engine.
+12-19 19:04:11.917 W/FrameTracker( 6344): Missed SF frame:UNKNOWN: 66, 40534, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+12-19 19:04:11.917 W/FrameTracker( 6344): Missed App frame:UNKNOWN: 328, 40564, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+12-19 19:04:11.923 D/FlutterJNI( 6344): Sending viewport metrics to the engine.
+12-19 19:04:12.101 I/ImeTracker( 6344): com.akeakademi.ake_akademi:aa6e5c73: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-19 19:04:12.105 I/ImeTracker(  543): com.akeakademi.ake_akademi:aa6e5c73: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 19:04:12.107 I/ImeTracker( 6344): com.akeakademi.ake_akademi:afdb62cf: onHidden
+12-19 19:04:12.108 D/FlutterJNI( 6344): Sending viewport metrics to the engine.
+12-19 19:04:12.109 D/FlutterJNI( 6344): Sending viewport metrics to the engine.
+12-19 19:04:12.113 I/GoogleInputMethodService( 1652): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIF
+12-19 19:04:12.114 I/GoogleInputMethodService( 1652): GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-19 19:04:12.114 I/GoogleInputMethodService( 1652): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-19 19:04:12.114 W/SessionManager( 1652): SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-19 19:04:12.117 I/HardKeyTracker( 1652): HardKeyTracker.registerKeySequence():62 Register key sequence hox{callback=eac@28005e0, lastModifier=0, keyCodes=[57, 57], actions=[1, 0]}
+12-19 19:04:12.123 I/HardKeyTracker( 1652): HardKeyTracker.registerKeySequence():62 Register key sequence hox{callback=eac@e38cf3f, lastModifier=0, keyCodes=[58, 58], actions=[1, 0]}
+12-19 19:04:12.818 D/EGL_emulation( 6344): app_time_stats: avg=128.19ms min=84.84ms max=228.70ms count=8
+12-19 19:04:12.831 I/flutter ( 6344): 02:11 +1: Premium yürüyüşü: Menü → 7 günlük rota → konuya git → soru çöz → rotaya dön → ayrıntılı analiz; 6 durum, açık ve koyu (sahte servis)
+12-19 19:04:12.849 D/EGL_emulation( 6344): app_time_stats: avg=223.13ms min=28.69ms max=676.72ms count=6
+12-19 19:04:14.089 D/EGL_emulation( 6344): app_time_stats: avg=121.48ms min=76.51ms max=171.16ms count=10
+12-19 19:04:14.120 E/FrameTracker( 6344): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+12-19 19:04:15.260 D/EGL_emulation( 6344): app_time_stats: avg=167.25ms min=89.90ms max=616.62ms count=7
+12-19 19:04:15.405 D/EGL_emulation( 6344): app_time_stats: avg=850.42ms min=12.38ms max=2425.15ms count=3
+12-19 19:04:15.953 E/FrameTracker( 6344): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+12-19 19:04:16.268 D/EGL_emulation( 6344): app_time_stats: avg=124.74ms min=96.85ms max=143.85ms count=8
+12-19 19:04:17.751 D/EGL_emulation( 6344): app_time_stats: avg=148.27ms min=84.91ms max=560.59ms count=10
+12-19 19:04:17.893 D/EGL_emulation( 6344): app_time_stats: avg=2488.33ms min=2488.33ms max=2488.33ms count=1
+12-19 19:04:18.827 D/EGL_emulation( 6344): app_time_stats: avg=119.58ms min=9.57ms max=232.62ms count=9
+12-19 19:04:18.941 E/WifiStaIfaceAidlImpl(  543): installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-19 19:04:19.219 D/StatusBarIconController(  906): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-19 19:04:19.281 D/StatusBarIconController(  906): ignoring old pipeline callback because the new wifi icon is enabled

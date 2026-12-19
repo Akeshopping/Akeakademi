@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
+import '../test/destek/kaydirici_secici.dart';
 import '../test/sahte_sunucu.dart';
 
 const _beklenenGenislik = int.fromEnvironment('GENISLIK', defaultValue: 0);
@@ -160,7 +161,7 @@ void main() {
       final f = find.text(metin);
       if (f.evaluate().isEmpty) {
         // liste tembel çizilir: ekran dışındaki öğe için kaydır
-        await t.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).first);
+        await t.scrollUntilVisible(f, 200, scrollable: sayfaKaydiriciIlk());
       }
       expect(f, findsWidgets, reason: '"$metin" ekranda yok');
       await t.ensureVisible(f.first);
@@ -373,7 +374,9 @@ void main() {
       await t.tap(find.byKey(const ValueKey('menu-ayarlar')));
       await ek('70-ayarlar-$tema');
       if (find.byKey(const ValueKey('hesap-sil')).evaluate().isEmpty) {
-        await t.scrollUntilVisible(find.byKey(const ValueKey('hesap-sil')), 300, scrollable: find.byType(Scrollable).first);
+        // ignore: avoid_print
+        print('KAYDIRICI_ENVANTERI_hesap-sil (bu koşudan ölçüldü): ${kaydiriciEnvanteri()}');
+        await t.scrollUntilVisible(find.byKey(const ValueKey('hesap-sil')), 300, scrollable: sayfaKaydiriciIlk());
       }
       await t.ensureVisible(find.byKey(const ValueKey('hesap-sil')));
       await t.pumpAndSettle();
@@ -435,7 +438,7 @@ void main() {
 
     Future<void> dokun(String metin) async {
       final f = find.text(metin);
-      if (f.evaluate().isEmpty) await t.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).first);
+      if (f.evaluate().isEmpty) await t.scrollUntilVisible(f, 200, scrollable: sayfaKaydiriciIlk());
       expect(f, findsWidgets, reason: '"$metin" ekranda yok');
       await t.ensureVisible(f.first);
       await t.pumpAndSettle();

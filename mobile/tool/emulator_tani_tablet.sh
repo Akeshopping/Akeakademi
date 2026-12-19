@@ -47,6 +47,59 @@ kayip_topla() {
   } 2>&1 | sir >> "$KAYIP"
 }
 
+
+# Emülatör çöküş dökümü (Crashpad .dmp) varsa kanıta kopyalar ve çözümler: sinyal, hata adresi, adresin düştüğü modül.
+# Yalnız GÖZLEM; bulunamazsa ya da çözümlenemezse nedenini yazar, hiçbir şeyi uydurmaz.
+cokme_cozumle() {
+  local D="$K/cokme-$E" f n=0
+  mkdir -p "$D"
+  {
+    echo "core_pattern=$(cut -c1-80 /proc/sys/kernel/core_pattern 2>/dev/null)"
+    echo "--- emülatör çıktısındaki grafik/bellek hata sayıları ---"
+    grep -aoE "Failed to find ColorBuffer|Failed to bind to texture|invalid color buffer|GL_OUT_OF_MEMORY|out of memory|SIGSEGV|segmentation" "$K/emulator-cikti.txt" 2>/dev/null | sort | uniq -c | sort -rn | head -n 8
+    echo "--- .dmp dosyaları (son 120 dk) ---"
+    find /tmp/android-runner "$HOME/.android" /tmp -maxdepth 4 -name '*.dmp' -mmin -120 2>/dev/null | sort -u | head -n 5 | while read -r f; do
+      echo "$(stat -c '%s bayt %y' "$f" 2>/dev/null) $f"
+      if [ "$(stat -c %s "$f" 2>/dev/null || echo 999999999)" -le 31457280 ]; then cp "$f" "$D/" 2>/dev/null; fi
+    done
+    echo "--- crashpad dizin içeriği (ad listesi) ---"
+    find /tmp/android-runner -maxdepth 3 2>/dev/null | head -n 25
+  } 2>&1 | sir > "$K/tani-cokme-$E.txt"
+  if ls "$D"/*.dmp >/dev/null 2>&1; then
+    python3 -m pip install --quiet --user --break-system-packages minidump >/dev/null 2>&1 || python3 -m pip install --quiet --user minidump >/dev/null 2>&1 || true
+    python3 - "$D" >> "$K/tani-cokme-$E.txt" 2>&1 <<'PY' || true
+import glob, sys
+try:
+    from minidump.minidumpfile import MinidumpFile
+except Exception as e:
+    print("ÇÖZÜMLEME YAPILAMADI: minidump kütüphanesi yok:", e); sys.exit(0)
+for yol in sorted(glob.glob(sys.argv[1] + "/*.dmp"))[:3]:
+    print("=== DÖKÜM", yol.split("/")[-1])
+    try:
+        m = MinidumpFile.parse(yol)
+        mods = [(getattr(x, "baseaddress", 0), getattr(x, "size", 0), getattr(x, "name", "?")) for x in m.modules.modules]
+        def modul(a):
+            for b, sz, ad in mods:
+                if b <= a < b + sz: return "%s (+0x%x)" % (ad.split("/")[-1], a - b)
+            return "bilinmeyen modül"
+        try:
+            for r in m.exception.exception_records:
+                er = r.ExceptionRecord
+                kod = getattr(er, "ExceptionCode", None); adr = getattr(er, "ExceptionAddress", 0) or 0
+                print("istisna kodu/sinyal:", kod, "adres: 0x%x" % adr, "->", modul(adr))
+        except Exception as e:
+            print("istisna kaydı okunamadı:", e)
+        print("modül sayısı:", len(mods))
+        gr = [ad.split("/")[-1] for _, _, ad in mods if any(k in ad.lower() for k in ("gl", "vulkan", "swiftshader", "angle", "gfxstream", "emugl", "render"))]
+        print("grafik ile ilgili modüller:", ", ".join(sorted(set(gr)))[:400] or "(yok)")
+    except Exception as e:
+        print("döküm çözümlenemedi:", type(e).__name__, e)
+PY
+  else
+    echo "(çözümlenecek .dmp bulunamadı: çöküş izi YAKALANAMADI)" >> "$K/tani-cokme-$E.txt"
+  fi
+}
+
 case "$MOD" in
   basla)
     : > "$ORNEK"; : > "$KAYIP"
@@ -70,10 +123,13 @@ case "$MOD" in
     [ -f "$PID" ] && kill "$(cat "$PID")" 2>/dev/null
     [ -f "$PID.logcat" ] && kill "$(cat "$PID.logcat")" 2>/dev/null
     rm -f "$PID" "$PID.logcat"
+    # Kayıp, bitir'den önce örneklenemediyse (süreç iki örnek arasında öldü) kanıt şimdi toplanır; süreç yok ama dmesg/çökme izi/çıkış kodu hâlâ okunur.
+    ILK_KAYIP=$(awk '/qemu_pid=[0-9]/{g=1} g && (/qemu_pid=YOK/ || !/adb=device/){print; exit}' "$ORNEK" 2>/dev/null)   # yalnız qemu GÖRÜLDÜKTEN sonraki kayıp sayılır
+    if { [ -n "$ILK_KAYIP" ] || [ -f "$K/emulator-cikis.txt" ]; } && [ ! -s "$KAYIP" ]; then kayip_topla; fi
+    if [ -n "$ILK_KAYIP" ] || [ -f "$K/emulator-cikis.txt" ]; then cokme_cozumle; fi
     [ -s "$LOGC" ] && tail -n 3000 "$LOGC" | sir > "$K/tani-logcat-son-$E.txt"; rm -f "$LOGC"
     SON_FLUTTER=$(grep -a "I/flutter" "$K/tani-logcat-son-$E.txt" 2>/dev/null | tail -n 1 | cut -c1-200)
     SON_ADIM=$(grep -ahoE "(DOKUNMA_DURUMU_[^(]*|OLCU_[0-9A-Za-z-]*)" "$K/drive-$E.log" 2>/dev/null | tail -n 1)
-    ILK_KAYIP=$(grep -aE "qemu_pid=YOK|adb=(offline|unauthorized|no|error|bos)" "$ORNEK" | head -n 1)
     {
       echo "================ TABLET TANI ÖZETİ $E ================"
       echo "son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): ${SON_ADIM:-(yok)}"
@@ -83,6 +139,7 @@ case "$MOD" in
       echo "ilk kayıp örneği: ${ILK_KAYIP:-(örnekleyici kayıp görmedi)}"
       echo "kayıptan önceki son sağlıklı örnek:"; if [ -n "$ILK_KAYIP" ]; then grep -aB1 -F "$ILK_KAYIP" "$ORNEK" | head -n 1; else tail -n 1 "$ORNEK"; fi
       echo "--- kayıp kanıtı (tani-kayip-$E.txt) ---"; head -n 70 "$KAYIP" 2>/dev/null
+      echo "--- çöküş izi / grafik hata sayıları (tani-cokme-$E.txt) ---"; head -n 40 "$K/tani-cokme-$E.txt" 2>/dev/null
       echo "--- logcat (çökme belleği dahil) son 30 satır ---"; tail -n 30 "$K/tani-logcat-son-$E.txt" 2>/dev/null | cut -c1-200
     } 2>&1 | sir | tee "$K/tani-ozet-$E.txt"
     ;;

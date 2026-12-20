@@ -35,7 +35,7 @@ Tarayıcıda: `https://akeakademi-test.pages.dev/api/hesap/ben` → HTTP 200/401
 
 ## 5) APK ve iPad'i bu adrese bağlama
 - **GitHub:** Settings → Secrets and variables → Actions → **Variables** → New repository variable: `AKE_TEST_API` = `https://akeakademi-test.pages.dev`. (Secret değil, adres.) Bundan sonra APK/AAB/iOS bu adrese derlenir; iş akışı `*.akeakademi.pages.dev` ve Production adreslerini reddeder.
-- **iPad (MacBook):** `cd mobile && tool/ipad_xcode_hazirla.sh https://akeakademi-test.pages.dev` (betik Production benzeri adresi zaten reddeder).
+- **iPad (MacBook):** `cd mobile && tool/ipad_xcode_hazirla.sh https://icerik-konu-anlatimi.akeakademi-test.pages.dev` (betik Production benzeri adresi zaten reddeder).
 - Eski APK'yi kaldır, yenisini kur; APK içindeki adresi derleme adımı zaten doğruluyor.
 
 ## 6) Ben ne yaparım (sen 1–5'i bitirince, "hazır" demen yeter)

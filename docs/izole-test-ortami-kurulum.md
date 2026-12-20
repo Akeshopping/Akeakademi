@@ -63,3 +63,10 @@ Tarayıcıda: `https://akeakademi-test.pages.dev/api/hesap/ben` → HTTP 200/401
 - Sonuç: 1511 satır · 1511 benzersiz kimlik · eksik alan 0 · hepsi `durum=banka` · aynı komutun tekrarı değişiklik yapmadı (idempotent).
 - Not: geçici dalın eski Cloudflare dağıtımı (`gecici-izole-goc.akeakademi-test.pages.dev`) hâlâ yanıt verebilir; yalnız izole D1'e bağlıdır, tekrar çalıştırması zararsızdır. Panelden silinebilir.
 - Test hesapları (yalnız izole D1): `web-test@`, `android-test@`, `ipad-test@example.com`; tek kullanımlık kodlar sohbette iletildi, 7 gün geçerli.
+
+## Resend (e-posta giriş kodu) — izole test için hazırlık
+- Kod: `lib/ortak.js` yalnız `RESEND_API_KEY` (Secret), `AKE_GONDEREN` (gönderici; varsayılan `AKE <giris@akeakademi.com>`) ve `AKE_YANIT` değişkenlerini okur. Anahtar yoksa web e-posta formu gizlenir (`ayar.eposta=false`); şu an test hesapları tohumlanmış kodla giriyor.
+- Hesap girişi ve anahtar oluşturma SAHİBİNE aittir (sohbette anahtar istenmez): resend.com → API Keys → "Sending access" yetkili anahtar.
+- Alan adı doğrulanmadan test: gönderici `AKE Test <onboarding@resend.dev>` yalnız Resend hesabının kendi e-postasına gönderir (yeterli).
+- Cloudflare → akeakademi-test → Settings → **Preview** (ve Production) → Variables: `RESEND_API_KEY` (Secret), `AKE_GONDEREN`. Production projesine (`akeakademi`) EKLENMEZ/DEĞİŞTİRİLMEZ.
+- Sonra: kod gönder → e-postadaki kodla giriş → `/api/hesap/kod-gonder` 200 doğrulaması.

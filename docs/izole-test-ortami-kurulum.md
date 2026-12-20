@@ -55,3 +55,11 @@ Tarayıcıda: `https://akeakademi-test.pages.dev/api/hesap/ben` → HTTP 200/401
 - Bağlama (Production ve Preview ikisinde de): `DB` → `akeakademi-preview-izole-1219` (`17060134-b4ba-4d1f-8872-fecea4a3c790`). Doğrulama: ilk istekte tablolar bu veritabanında oluştu.
 - Değişken: `AKE_SORU_V2=1` (iki ortamda). `RESEND_API_KEY` yok → e-postayla kod gönderilmez. Rastgele `AKE_GIZLI` sonradan kaldırıldı: giriş kodu, izole D1'e önceden yazılan tek kullanımlık kayıtla yapılıyor (kod varsayılan anahtarla doğrulanır). Bu yalnız bu test projesi içindir.
 - `AKE_TEST_API` = `https://icerik-konu-anlatimi.akeakademi-test.pages.dev` (GitHub Actions değişkeni).
+
+## Kanonik havuz göçü (2026-12-20, yalnız izole D1)
+- Hedef: `akeakademi-preview-izole-1219` (17060134-b4ba-4d1f-8872-fecea4a3c790). Üretim (`akeakademi-db`, 166 soru) ve eski Preview (`akeakademi-preview-test`, 1429 soru) önce/sonra sayıldı: DEĞİŞMEDİ.
+- Dry-run (fabrika/soru-d1-migrate.mjs planı, boş şemada): kaynak 1511 (embedded 728, r01 99, pilot-100 100, ake-yks-02-200 200, ake-mat-200 180, ake-ais-01 37, ake-ais-03 167) · yeni 1511 · çakışma 0 · geçersiz 0 · kimlik çakışması 0. İzole D1'de gerçek ön durum: soru tablosu yok, 0 satır.
+- Uygulama: aracın ürettiği 1511 `INSERT … WHERE NOT EXISTS` ifadesi, 40'arlı batch ile, izole projenin D1 bağlamasından çalıştırıldı (geçici yürütücü dal `gecici/izole-goc`, işi bitince silindi; main/PR dalına girmedi). Cloudflare API anahtarı gerekmedi.
+- Sonuç: 1511 satır · 1511 benzersiz kimlik · eksik alan 0 · hepsi `durum=banka` · aynı komutun tekrarı değişiklik yapmadı (idempotent).
+- Not: geçici dalın eski Cloudflare dağıtımı (`gecici-izole-goc.akeakademi-test.pages.dev`) hâlâ yanıt verebilir; yalnız izole D1'e bağlıdır, tekrar çalıştırması zararsızdır. Panelden silinebilir.
+- Test hesapları (yalnız izole D1): `web-test@`, `android-test@`, `ipad-test@example.com`; tek kullanımlık kodlar sohbette iletildi, 7 gün geçerli.

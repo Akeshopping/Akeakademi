@@ -14,3 +14,12 @@ Dal: `yayin-adayi/2027-01` (taslak PR #87, taban `main` = f390054). Tek commit; 
 - **Aday dışı içerik, yeni özellik/içerik (Ocak'a alınmaz):** #86 (web anahtarsız merkezi akış), #85 (merkezi havuz sürüm defteri) — yeni mimari; #47, #48, #45 (soru fabrikası inceleme içeriği/pilot; temiz birleşir ama onaysız içerik), #33 (fabrika robotu), #10, #1 (eski dosya yüklemesi).
 - **Eski yığın zincirleri (tabanı main dışı):** #56–#58, #60–#65, #62, #44, #46, #70, #72, #76, #78–#83: ara dallara bağlı; içerikleri #59/#66 ve rotasi zincirinde. Tek tek birleştirilmez.
 - Not: #59'un tek eksik dosyası `docs/mat-200-sinav-etiket.md` (belge).
+
+## Göç provası (tests/gocu-prova-1677.test.mjs, 4 test, hepsi geçti)
+Canlıya BAĞLANMADAN: canlıya benzer yerel D1 (166 legacy onaylı satır: 89 `ok-*` yalnız json, 77 `ake-tyt-trk-*`; 2 hesap, 1 Premium, ilerleme verisi) + gerçek repo kaynakları (1511). Legacy metinler sentetiktir (canlı veri dışa aktarılmadı).
+- Dry-run yazmaz; beklenen 166 + 1511 = **1677**; onay/freeze/ön sayım/yedek/kurtarma manifesti eksikse apply RED (yazma 0); yanlış DB kimliği reddedilir.
+- Apply: 1677 benzersiz kimlik; 166 orijinal satır sütun sütun aynı; 1511 yeni `banka`; 89 gövde (`govde.q`, `govde.o`) json'dan eksiksiz; `h/rk/kaynak/a/x` boş 0; kullanıcı/Premium/veri/oturum tabloları özet (sha256) olarak aynı.
+- İkinci apply no-op (yeni 0, backfill 0, hiçbir satır değişmedi). 0004 iki kez: ikinci kez "duplicate column" (zararsız); 0006 iki kez uygulanabilir; oturum kayıtları aynı.
+- Parça hatası: yarım durumda da onaylı küme 166; yeniden deneme 1677'ye tamamlar, mükerrer 0. Geri dönüş (yerel eşdeğer): yedek 166 kimlik; eklenen 1511 satırın hepsi `banka` (öğrenciye hiç sunulmadı) → yalnız-ekleme izi.
+- Göçten sonra gerçek uygulama kodu: giriş aynı hesap kimliğiyle, Premium durur, soru oturumu açılır, 166 onaylı satırın tamamı sunulabilir (89 dahil), 1511 banka sunulmaz.
+- **Kanıtlanmayan:** Cloudflare Time Travel bookmark ve REST sürücüsü gerçek D1'e karşı (yalnız sahte fetch ile sınandı). Canlıda bugün (salt okunur, 21 Aralık): soru 166 / onayli 166 / gövde NULL 89 / kullanıcı 10 / V2 tabloları yok → **0004 canlıda şimdilik uygulanamaz** (`soru_oturum` yok); V2 tabloları kurulunca uygulanır. Canlı göç ve Time Travel provası ayrı onay + API belirteci ister.

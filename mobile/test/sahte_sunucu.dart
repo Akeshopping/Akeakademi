@@ -42,6 +42,7 @@ class SahteSunucu {
   // ---- paket / AI ----
   bool paketli = false;
   int kalanDeneme = 3;
+  int kalanSoruHak = 12; // /api/hesap/ben ücretsiz kalan soru hakkı (0 = bugünkü hak bitti)
   bool aiKotaDoldu = false;
   final List<List<Map<String, dynamic>>> aiIstekleri = [];
   bool silindi = false;
@@ -88,6 +89,7 @@ class SahteSunucu {
   final Set<String> odakTurlari = {};
   int odakFm = 0;
   bool odakHata = false;
+  bool veriHata = false; // true: /api/hesap/veri GET 500 döner (Ana sayfa gerçek 'veri yok' durumu)
   String? sonModu;
   final Map<String, List<(String soru, int secim)>> sinavCevaplari = {};
   // ---- devam (GET /acik · POST /devam): sözleşme docs/soru-bankasi-api.md ----
@@ -132,7 +134,7 @@ class SahteSunucu {
         'paket': paketli || magazaPaketAcik ? {'plan': 'premium', 'bitis': '2027-06-30'} : null,
         'kullanim': {'mesaj': aiIstekleri.length, 'guclu': 0},
         'limit': paketli ? {'mesaj': 500, 'guclu': 60} : null,
-        'ucretsiz': paketli ? {'sinirsiz': true} : {'sinirsiz': false, 'kalanSoru': 12, 'kalanDeneme': kalanDeneme},
+        'ucretsiz': paketli ? {'sinirsiz': true} : {'sinirsiz': false, 'kalanSoru': kalanSoruHak, 'kalanDeneme': kalanDeneme},
       });
       if (benTut) {
         final c = Completer<void>();
@@ -203,6 +205,7 @@ class SahteSunucu {
     }
     if (yol == '/api/hesap/cikis') return _y(200, {'ok': true});
     if (yol == '/api/hesap/veri' && r.method == 'GET') {
+      if (veriHata) return _y(500, {'error': 'sunucu_hatasi'});
       if (veriAlanlari != null) return _y(200, {'alanlar': veriAlanlari, 'u': {for (final k in veriAlanlari!.keys) k: _sur(k)}, 'hesap': hesapId});
       final t = ilerlemeler[hesapId];
       return _y(200, {'alanlar': {if (t != null) 'stats': {'topic': t}, ...belgeler}, 'u': {...surumler}, 'hesap': hesapId});

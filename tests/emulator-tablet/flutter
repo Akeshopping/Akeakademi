@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Sahte flutter drive: emülatörün mantıksal genişliğini wm size/density'den hesaplar, gerçek testteki ±1 dp denetimini uygular.
+D=${STUB_DIR:?}; echo "flutter $*" >> "$D/flutter.log"
+G=$(printf '%s\n' "$@" | sed -n 's/^--dart-define=GENISLIK=//p')
+S=$(cat "$D/durum/size" 2>/dev/null || echo 1080x2400); DN=$(cat "$D/durum/density" 2>/dev/null || echo 420)
+PXW=${S%x*}; GEN=$(awk -v p="$PXW" -v d="$DN" 'BEGIN{printf "%.4f", p/(d/160)}')
+echo "CIHAZ_MANTIKSAL_GENISLIK=$GEN"
+ok=$(awk -v g="$GEN" -v b="$G" 'BEGIN{d=g-b; if(d<0)d=-d; print (d<=1.0)?1:0}')
+if [ "$ok" != 1 ] || [ "${STUB_ZORLA_HATA:-0}" = 1 ]; then
+  echo "Expected: a numeric value within <1.0> of <$G.0>"; echo "00:01 +1 -2: Some tests failed."; exit 1
+fi
+mkdir -p ekran-kanit
+if [ "${STUB_PNG_YOK:-0}" != 1 ]; then
+  for n in 01-giris-acik 02-giris-eposta-acik; do [ "$n" = "${STUB_EKSIK:-}" ] || echo png > "ekran-kanit/$G-$n.png"; done
+  for t in acik koyu; do for n in 10-ana 20-soru-sec-sinav 40-sonuc 46-deneme-soru 61-gelisim 70-ayarlar 80-premium-20-alti 90-premium-baglanti-hatasi; do
+    [ "$n-$t" = "${STUB_EKSIK:-}" ] || echo png > "ekran-kanit/$G-$n-$t.png"; done; done
+fi
+echo "00:40 +3: All tests passed!"; exit 0

@@ -24,7 +24,7 @@ Xcode Run yerine terminalden: `flutter run -d <iPad-adı> --dart-define=AKE_API=
 
 ## Doğrulama (uygulama içinde)
 - Giriş: `ipad-test@example.com` + sana iletilen tek kullanımlık 8 haneli kod (7 gün geçerli). Kodu sohbetten/benden iste; yeniden üretilebilir.
-- Çıktıyı sat: Ayarlar'da sürüm/adres gösteriyorsa `icerik-konu-anlatimi.akeakademi-test.pages.dev` olmalı. Production adresi görürsen DUR.
+- Kontrol: Ayarlar'da sürüm/adres gösteriyorsa `icerik-konu-anlatimi.akeakademi-test.pages.dev` olmalı. Production adresi görürsen DUR.
 - Sonra `docs/gercek-cihaz-isaretlenebilir-liste.md` C ve D bölümü.
 
 ## Ortak hesapla üç platform eşitleme (D bölümü için tek hesap)

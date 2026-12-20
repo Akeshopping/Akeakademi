@@ -34,3 +34,13 @@ test("uygulama içi gizlilik/koşullar metni güncel: 'üyelik sistemi açıldı
   assert.ok(!h.includes("şifreni korumak"), "parolasız girişte şifre sorumluluğu yazmaz");
   assert.ok(h.includes('href="/hesap-silme/"') && h.includes('href="/gizlilik/"'));
 });
+test("gizlilik beyanı gerçek kodla uyumlu: dışarıdan yazı tipi yüklenmiyorsa 'Google Fonts' iddiası yok; AI içeriği (görsel + çalışma özeti) ve sağlayıcı açıkça yazılı", () => {
+  const dis = ["index.html", "sw.js", "gizlilik/index.html", "hesap-silme/index.html", "_headers"].some(f => /fonts\.(googleapis|gstatic)\.com/.test(oku(f)));
+  const metinler = oku("gizlilik/index.html") + oku("index.html");
+  if (!dis) assert.ok(!/Google Fonts/.test(metinler), "kodda dış yazı tipi yok ama metin Google Fonts diyor");
+  const g = oku("gizlilik/index.html");
+  assert.match(g, /soru fotoğrafı/); assert.match(g, /Anthropic/); assert.match(g, /deneme sonucun/); assert.match(g, /sunucumuzda saklanmaz/);
+  assert.ok(!/AI mesaj sayısı\.<\/li>[\s\S]{0,40}yalnız AI öğretmene yazdığın metin/.test(g));
+  /* kod tarafı: AI ucu görseli/metni D1'e yazmaz (yalnız sayaç ve gider) */
+  const ai = oku("functions/api/ai.js"); assert.ok(!/INSERT INTO [a-z_]*\s*\([^)]*(content|messages|image|data)/i.test(ai), "AI ucu içerik saklıyor olabilir");
+});

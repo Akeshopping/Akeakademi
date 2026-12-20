@@ -9,7 +9,7 @@ Ortam: yalnız **izole test ortamı** `https://icerik-konu-anlatimi.akeakademi-t
 - Ücretsiz hak: günde 20 soru, ayda 1 deneme (60 soru ≥ 3 günlük kota; kota senaryosu için yeterli).
 
 ## Hesap
-Tek sentetik hesap: giriş e-postası, izole Resend hesabının Apple gizli adresi (`v4tsvm6d2m@privaterelay.appleid.com`; resend.dev gönderici yalnız bu adrese yollayabilir). Kod normal e-posta akışıyla gelir; sohbette paylaşma. Üç cihazda da **aynı** adresle gir. Premium'u ben izole D1'den veririm/alırım (hesap ilk girişten sonra oluşur; giriş yapınca haber ver).
+Tek sentetik hesap: giriş e-postası, izole Resend hesabının Apple gizli adresi (`<izole-test-hesabı-gizli-adresi>`; resend.dev gönderici yalnız bu adrese yollayabilir). Kod normal e-posta akışıyla gelir; sohbette paylaşma. Üç cihazda da **aynı** adresle gir. Premium'u ben izole D1'den veririm/alırım (hesap ilk girişten sonra oluşur; giriş yapınca haber ver).
 
 ## Adımlar ve beklenen sonuç (her satır GEÇTİ/KALDI/ENGELLİ)
 1. **Web (MacBook Safari/Chrome)** → giriş. Hesabım: ücretsiz plan, Premium yok. Soru Çöz → ders mat → 5 soru çöz, 3'ünü doğru işaretle. Beklenen: yalnız `SENTETİK CİHAZ TESTİ` soruları çıkar, gerçek (banka) soru ASLA çıkmaz; 1 yanlışta yanlış defterine düşer.

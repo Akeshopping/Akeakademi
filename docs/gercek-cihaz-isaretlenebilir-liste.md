@@ -31,3 +31,10 @@ Ortam: yalnız izole test adresi (`docs/izole-test-ortami-kurulum.md`). Test e-p
 - [ ] D4 Hesap silme tüm platformlarda oturumu geçersiz kılar
 ## E · Yayın öncesi ayrı zorunlu madde (bu liste kapsamı dışı)
 - [ ] E1 Mağaza ödeme sandbox testleri (Play lisans test hesabı, App Store sandbox) — `docs/magaza-yayin-bagimliliklari.md`
+
+## Giriş yöntemi (kodlar sohbette paylaşılmaz)
+Ortak hesap: Resend test hesabının Apple gizli adresi. Üç platformda AYNI adresle giriş yap.
+1. Uygulamada/webde o adresi yaz → "kod gönder". Kod normal e-posta akışıyla gelir.
+2. Kod telefona/iPad'e ulaşmazsa (Apple yönlendirmesi gecikebilir): bilgisayarda Resend paneli → Emails → son e-postayı aç → kodu oku. Kod 10 dk geçerli, tek kullanımlıktır.
+3. Üç platform için ayrı kod gerekir (her istekte yeni kod). Çok sık isteme: hız sınırı vardır.
+4. Test bitince Ayarlar → Hesabımı sil (A11/D4).

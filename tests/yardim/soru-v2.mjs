@@ -82,7 +82,7 @@ export async function kur({ bayrak = "1", ekEnv = {}, kanonik = true } = {}) {
 }
 
 /* sentetik soru tohumu (gerçek banka metni YOK). cozum belirteci: "COZUM-<id>" (sızıntı aramaları için) */
-export function tohumla(DB, n, { onek = "t", s = "mat", konular = ["K1"], zorluklar = [1, 2, 3], durum = "banka", kopya = 0 } = {}) {
+export function tohumla(DB, n, { onek = "t", s = "mat", konular = ["K1"], zorluklar = [1, 2, 3], durum = "onayli", kopya = 0 } = {}) {
   const ins = DB.db.prepare("INSERT INTO soru (id, s, t, d, json, durum, tarih, karar, kaynak, rk, h, govde, a, x, kopya_of) VALUES (?, ?, ?, ?, NULL, ?, 0, 0, 'gomulu', ?, ?, ?, ?, ?, ?)");
   DB.db.exec("BEGIN");
   for (let i = 0; i < n; i++) {

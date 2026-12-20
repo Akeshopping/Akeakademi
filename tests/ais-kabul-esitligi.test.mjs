@@ -67,6 +67,12 @@ test("MOBİL ORTAK API: göçten sonra /api/soru her konu için YALNIZ kabul edi
   const plan = await planla({ kaynaklar: ks, beklenen: Object.fromEntries(KAYNAKLAR.map(k => [k.ad, BEKLENEN[k.ad]])) }); await uygula(T.DB.db, plan);
   /* göçle gelen satırlar 'banka' (V2 havuzu) durumunda olmalı */
   assert.equal(T.DB.db.prepare("SELECT COUNT(*) n FROM soru WHERE id LIKE 'AKE-AIS%'").get().n, kabul.idler.length);
+  /* KARAR 2026-12-20: göçle gelen 'banka' satırları eğitmen onayı olmadan öğrenciye SUNULMAZ (teknik kabul onay yerine geçmez) */
+  { const { cookie, kid } = await T.giris("ais-banka-kapali@ornek.com"); T.premiumYap(kid); const b0 = dosya[0];
+    const r0 = await T.api("oturum", { cookie, govde: { istek: T.yeniIstek(), mod: "practice", adet: 5, ders: b0.s, konu: b0.t } });
+    assert.equal(r0.s, 503, "onaysız (banka) soru sunuldu"); assert.equal(r0.j.error, "banka_yok"); }
+  /* eğitmen onayı simülasyonu: yalnız kabul edilen AIS kimlikleri 'onayli' olur; sonra API tam bunları ve statikle aynı gövdeyi verir */
+  T.DB.db.exec("UPDATE soru SET durum = 'onayli' WHERE id LIKE 'AKE-AIS%'");
   const konular = [...new Set(dosya.map(q => q.t))], gorulen = new Set(), say = new Map(dosya.map(q => [q.id, q]));
   let n = 0;
   for (const t of konular) {

@@ -13,23 +13,27 @@ export function cevapsiz(id, s, t, d, k) {
 }
 export async function onRequest({ request, env }) {
   if (request.method !== "GET") return fail(405, "method");
-  if (!env.DB) return json(200, { sorular: [], s: 0 });
+  if (!env.DB) return json(200, { sorular: [], izinli: [], s: 0 });
   await sema(env); await soruSema(env);
   let satirlar;
   try {   // kanonik şema (göç sonrası): uygun, kopya olmayan, gömülü olmayan; göç edilmemiş eski onaylı satırlar json'dan okunur
-    satirlar = (await env.DB.prepare("SELECT id, s, t, d, json, govde, a, x, kaynak, kopya_of, durum, karar FROM soru WHERE durum IN ('banka','onayli') ORDER BY karar ASC, id ASC LIMIT 20000").all()).results || [];
+    satirlar = (await env.DB.prepare("SELECT id, s, t, d, json, govde, a, x, kaynak, kopya_of, durum, karar FROM soru WHERE durum = 'onayli' ORDER BY karar ASC, id ASC LIMIT 20000").all()).results || [];
   } catch (e) {   // göç öncesi şema
     satirlar = (await env.DB.prepare("SELECT id, s, t, d, json, durum, karar FROM soru WHERE durum = 'onayli' ORDER BY karar ASC LIMIT 20000").all()).results || [];
   }
-  const sorular = []; let son = 0;
+  /* ÖĞRENCİYE YALNIZ eğitmen onaylı ('onayli') soru sunulur; 'banka' (inceleme kuyruğu) ve teknik kabul sunulmaz (karar 2026-12-20).
+     izinli: onaylı VE sunulabilir TÜM kimlikler (gömülü olanlar dahil, yalnız kimlik); web istemcisi sayfa paketindeki gömülü soruları bu listeyle süzer. */
+  const sorular = [], izinli = []; let son = 0;
   for (const r of satirlar) {
     let ham;
-    if (r.govde) { if (r.kopya_of || r.a == null || r.x == null || r.kaynak === "gomulu") continue; ham = r.govde; }
-    else { if (r.durum !== "onayli") continue; ham = r.json; }   // json içindeki a/x cevapsiz() ile ATILIR
+    if (r.durum !== "onayli") continue;
+    if (r.govde) { if (r.kopya_of || r.a == null || r.x == null) continue; ham = r.govde; }
+    else ham = r.json;   // json içindeki a/x cevapsiz() ile ATILIR
+    if (r.kaynak === "gomulu") { izinli.push(r.id); continue; }
     let k; try { k = JSON.parse(ham); } catch (e) { continue; }
     const q = cevapsiz(r.id, r.s, r.t, r.d, k); if (!q || numaraliBozukMu(q)) continue;
-    sorular.push(q); son = Math.max(son, r.karar || 0);
+    sorular.push(q); izinli.push(r.id); son = Math.max(son, r.karar || 0);
     if (sorular.length >= 5000) break;
   }
-  return json(200, { sorular, s: son }, { "cache-control": "public, max-age=300" });
+  return json(200, { sorular, izinli, s: son }, { "cache-control": "public, max-age=300" });
 }

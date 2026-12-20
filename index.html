@@ -5720,6 +5720,13 @@ const LS = {
   del(k) { try { localStorage.removeItem(k); } catch (e) { } }
 };
 
+/* ===== Eğitmen onayı kapısı (karar 2026-12-20): öğrenciye YALNIZ sunucunun "onaylı" bildirdiği sorular gösterilir =====
+   Sayfa paketindeki gömülü BANK'ın tamamı BANK_TUM'da bekler; BANK yalnız /api/sorular'ın `izinli` listesindeki kimlikleri içerir.
+   Liste bilinmiyorsa (ilk ziyaret, sunucu yok, eski sunucu) HİÇBİR gömülü soru gösterilmez (güvenli taraf). Son bilinen liste ake.izinli'de saklanır. */
+const BANK_TUM = BANK.slice();
+function izinUygula(ids) { const k = new Set((Array.isArray(ids) ? ids : []).filter(x => typeof x === "string")); BANK.length = 0; BANK_TUM.forEach(q => { if (k.has(q.id)) BANK.push(q); }); return k; }
+let IZINLI = (() => { try { return izinUygula(JSON.parse(LS.get("ake.izinli") || "[]")); } catch (e) { return izinUygula([]); } })();
+
 /* ---------- durum ---------- */
 function defState() {
   return { v: 1, upd: {}, profile: { name: "", alan: "SAY", hedef: "", gunluk: 40, examDate: EXAM_DEFAULT, ok: false },
@@ -5958,7 +5965,7 @@ function paintSave() { const el = document.getElementById("savest"); if (el) { c
 
 /* ---------- soru havuzu ---------- */
 /* Onaylı ek sorular (yönetimde AI ile üretilip onaylananlar), sunucudan gelir ve bu cihazda saklanır */
-let EKQ = (() => { try { const a = JSON.parse(LS.get("ake.ek") || "[]"); return Array.isArray(a) ? a.filter(q => q && typeof q === "object").map(q => { delete q.a; delete q.x; return q; }) : []; } catch (e) { return []; } })();
+let EKQ = (() => { try { const a = JSON.parse(LS.get("ake.ek") || "[]"); return Array.isArray(a) ? a.filter(q => q && typeof q === "object" && IZINLI.has(q.id)).map(q => { delete q.a; delete q.x; return q; }) : []; } catch (e) { return []; } })();
 /* ===== Soru havuzu: statik BANK + sunucu EKQ + yapay zekâ soruları, TEK kimlik = TEK soru =====
    Aynı kimlik iki kaynaktan geliyorsa: içerik özeti (soru+şıklar+cevap+çözüm) aynıysa bir kez sayılır ve çözülür;
    özet FARKLIYSA kaynaklardan biri sessizce seçilmez: kimliğin iki sürümü de havuzdan çıkarılır ve çatışma raporuna yazılır. */
@@ -8959,9 +8966,11 @@ async function ekSorularYukle() {
   if (IN_CLAUDE || HESAP.yok) return;
   try {
     const r = await fetch("/api/sorular", { credentials: "same-origin" }); if (!r.ok) return;
-    const j = await r.json(), l = (j.sorular || []).filter(ekGecerli).slice(-5000).map(q => { delete q.a; delete q.x; try { q.t = KONU_ESLE(q.s, q.t); } catch (e) { } return q; });
+    const j = await r.json(), onB = BANK.length;
+    if (Array.isArray(j.izinli)) { IZINLI = izinUygula(j.izinli); LS.set("ake.izinli", JSON.stringify([...IZINLI])); }   /* liste gelmediyse (eski sunucu/hata) son bilinen liste korunur; hiç yoksa gömülü soru gösterilmez */
+    const l = (j.sorular || []).filter(q => ekGecerli(q) && IZINLI.has(q.id)).slice(-5000).map(q => { delete q.a; delete q.x; try { q.t = KONU_ESLE(q.s, q.t); } catch (e) { } return q; });
     const once = EKQ.length; EKQ = l; LS.set("ake.ek", JSON.stringify(l));
-    if (l.length !== once) render();
+    if (l.length !== once || BANK.length !== onB) render();
   } catch (e) { }
 }
 

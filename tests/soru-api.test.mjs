@@ -94,7 +94,7 @@ test("filtreler doğru: ders, konu, zorluk (tekil/dizi) ve kopya_of/uygunsuz sat
   const K = T;   // ortak.js şema önbelleği modül düzeyinde: tek veritabanı, ders kodlarıyla ayrılır
   tohumla(K.DB, 90, { onek: "a", s: "turkce", konular: ["K1", "K2", "K3"], zorluklar: [1, 2, 3], kopya: 10 });
   tohumla(K.DB, 20, { onek: "o", s: "turkce", konular: ["K1"], durum: "bekliyor" });
-  K.DB.db.exec("INSERT INTO soru (id, s, t, d, durum, rk, govde, a, x) VALUES ('eksik-a','turkce','K1',1,'banka',5,'{\"q\":\"q\",\"o\":[\"1\",\"2\",\"3\",\"4\",\"5\"]}',NULL,'x')");
+  K.DB.db.exec("INSERT INTO soru (id, s, t, d, durum, rk, govde, a, x) VALUES ('eksik-a','turkce','K1',1,'onayli',5,'{\"q\":\"q\",\"o\":[\"1\",\"2\",\"3\",\"4\",\"5\"]}',NULL,'x')");
   const k = await K.giris("filtre@ornek.com"); K.premiumYap(k.kid);
   const al = async g => { const r = await K.api("oturum", { cookie: k.cookie, govde: { istek: K.yeniIstek(), mod: "practice", adet: 50, ...g } }); assert.equal(r.s, 200); K.DB.db.prepare("UPDATE soru_oturum SET durum = 'bitti' WHERE id = ?").run(r.j.oturum); return r.j.sorular; };
   const sat = id => K.DB.db.prepare("SELECT * FROM soru WHERE id = ?").get(id);
@@ -103,18 +103,22 @@ test("filtreler doğru: ders, konu, zorluk (tekil/dizi) ve kopya_of/uygunsuz sat
   const c = await al({ ders: "turkce", zorluk: [1, 3], konu: "K1" }); assert.ok(c.length > 0 && c.every(q => (q.d === 1 || q.d === 3) && q.t === "K1"));
   const hepsi = await al({ ders: "turkce" }); assert.equal(hepsi.length, 50);
   assert.equal(new Set(hepsi.map(q => q.id)).size, 50);                                  // tekrar yok
-  for (const q of [...a, ...b, ...c, ...hepsi]) { const r = sat(q.id); assert.equal(r.kopya_of, null); assert.equal(r.durum, "banka"); assert.notEqual(q.id, "eksik-a"); }
+  for (const q of [...a, ...b, ...c, ...hepsi]) { const r = sat(q.id); assert.equal(r.kopya_of, null); assert.equal(r.durum, "onayli"); assert.notEqual(q.id, "eksik-a"); }
   const yok = await K.api("oturum", { cookie: k.cookie, govde: { istek: K.yeniIstek(), mod: "practice", adet: 5, ders: "din" } });
   assert.equal(yok.s, 503); assert.equal(yok.j.error, "banka_yok");   // uygun soru yok → güvenli açık hata
 });
-test("onayli (D1 ok-*) satırları da havuza girer", async () => {
+test("YALNIZ eğitmen onaylı ('onayli') satırlar öğrenciye sunulur; 'banka' (inceleme kuyruğu) ve diğer durumlar asla", async () => {
   const K = T;
-  tohumla(K.DB, 30, { onek: "ok", s: "tarih", durum: "onayli" }); tohumla(K.DB, 30, { onek: "bk", s: "tarih", durum: "banka" });
+  tohumla(K.DB, 30, { onek: "ok", s: "tarih", durum: "onayli" }); tohumla(K.DB, 30, { onek: "bk", s: "tarih", durum: "banka" }); tohumla(K.DB, 10, { onek: "bl", s: "tarih", durum: "bekliyor" });
   const k = await K.giris("onayli@ornek.com"); K.premiumYap(k.kid);
   const r = await K.api("oturum", { cookie: k.cookie, govde: { istek: K.yeniIstek(), mod: "practice", adet: 50, ders: "tarih" } });
-  assert.equal(r.s, 200); assert.ok(r.j.sorular.some(q => q.id.startsWith("ok-")) && r.j.sorular.some(q => q.id.startsWith("bk-")));
+  assert.equal(r.s, 200); assert.equal(r.j.sorular.length, 30, "yalnız 30 onaylı soru var"); assert.ok(r.j.sorular.every(q => q.id.startsWith("ok-")), "banka/bekliyor satırı sunuldu");
   const oz = await K.api("ozet", { m: "GET", cookie: k.cookie });
-  assert.equal(oz.j.dersler.tarih.toplam, 60);
+  assert.equal(oz.j.dersler.tarih.toplam, 30, "özet banka satırını saymaz");
+  /* onay sonrası (eğitmen kararı simülasyonu) banka satırı sunulabilir olur */
+  K.DB.db.exec("UPDATE soru SET durum = 'onayli' WHERE id LIKE 'bk-%'");
+  assert.equal((await K.api("ozet", { m: "GET", cookie: k.cookie })).j.dersler.tarih.toplam, 60);
+  K.DB.db.exec("UPDATE soru SET durum = 'banka' WHERE id LIKE 'bk-%'");
 });
 
 /* ---- 11-13 pratik ---- */
@@ -217,7 +221,7 @@ test("34) ORDER BY RANDOM kodda yok; SELECT json / SELECT * yok; selecte a,x gir
 /* ---- 38 özet ---- */
 test("38) özet: yalnız sayılar (soru metni/şık/a/x yok), auth ister", async () => {
   const { cookie } = await giris(eposta()), r = await api("ozet", { m: "GET", cookie });
-  const say = ders => DB.db.prepare("SELECT COUNT(*) n FROM soru WHERE s = ? AND durum IN ('banka','onayli') AND kopya_of IS NULL AND govde IS NOT NULL AND a IS NOT NULL AND x IS NOT NULL").get(ders).n;
+  const say = ders => DB.db.prepare("SELECT COUNT(*) n FROM soru WHERE s = ? AND durum = 'onayli' AND kopya_of IS NULL AND govde IS NOT NULL AND a IS NOT NULL AND x IS NOT NULL").get(ders).n;
   assert.equal(r.s, 200); assert.equal(r.j.toplam, say("mat") + say("fizik") + say("turkce") + say("tarih"));
   assert.equal(r.j.dersler.mat.toplam, 400); assert.equal(r.j.dersler.fizik.konular.Kuvvet.zorluk[2], 60);
   assert.equal(r.j.dersler.mat.konular.Fonksiyonlar.toplam + r.j.dersler.mat.konular.Limit.toplam, 400);

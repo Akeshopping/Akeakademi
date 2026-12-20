@@ -14,12 +14,14 @@ export function fabrikaSorulari() {                      // sorular/*.json (ceva
   }
   return cikti;
 }
+import { readFileSync as _rf, readdirSync as _rd } from "node:fs";
+export const gomuluKimlik = () => [...new Set([...gomulu.map(q => q.id), ..._rd("sorular").filter(f => f.endsWith(".json") && f !== "liste.json").flatMap(f => { try { const j = JSON.parse(_rf("sorular/" + f, "utf8")); return (Array.isArray(j) ? j : j.sorular || []).map(q => q.id); } catch (e) { return []; } })])];
 export const tumSorular = () => gomulu.concat(fabrikaSorulari());
 export const anahtarHaritasi = () => Object.fromEntries(tumSorular().map(q => [q.id, { a: q.a, x: q.x }]));
 const cevapsiz = q => { const o = {}; for (const k of Object.keys(q)) if (k !== "a" && k !== "x") o[k] = q[k]; return o; };
 export async function sahteSorular(page, { ek = [] } = {}) {
   const liste = fabrikaSorulari().map(cevapsiz).concat(ek.map(cevapsiz));
-  await page.route("**/api/sorular", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ sorular: liste }) }));
+  await page.route("**/api/sorular", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ sorular: liste, izinli: gomulu.map(q => q.id).concat(liste.map(q => q.id)) }) }));
 }
 export async function anahtarEnjekte(page, { fabrika = true } = {}) {
   const K = anahtarHaritasi(), F = fabrika ? fabrikaSorulari() : [];
@@ -29,7 +31,7 @@ export async function anahtarEnjekte(page, { fabrika = true } = {}) {
       try {
         if (window.__FAB.length && typeof KONU_ESLE !== "undefined" && typeof BANK !== "undefined" && !window.__FABOK) {   /* sunucu havuzunun fabrika bölümü (hesapsız testlerde /api/sorular çağrılmaz) */
           window.__FABOK = true; const id = new Set(BANK.map(q => q.id));
-          window.__FAB.forEach(q => { if (!id.has(q.id)) { const c = Object.assign({}, q); delete c.a; delete c.x; try { c.t = KONU_ESLE(c.s, c.t); } catch (e) { } BANK.push(c); } });
+          window.__FAB.forEach(q => { if (!id.has(q.id)) { const c = Object.assign({}, q); delete c.a; delete c.x; try { c.t = KONU_ESLE(c.s, c.t); } catch (e) { } if (typeof BANK_TUM !== "undefined") BANK_TUM.push(c); if (typeof IZINLI === "undefined" || IZINLI.has(c.id)) BANK.push(c); } });   /* test sunucusu: fabrika soruları 'sunucu havuzu' gibi eklenir; onay kapısı (IZINLI) yine uygulanır */
           if (typeof render === "function") render();
         }
         [].concat(BANK, typeof EKQ !== "undefined" ? EKQ : []).forEach(q => { const k = window.__TESTKEY[q.id]; if (k && q.a === undefined) { q.a = k.a; q.x = k.x; } });

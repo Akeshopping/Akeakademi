@@ -3,7 +3,7 @@
 // sunucu (EKQ) ve yerel önbellek (ake.ek) yolundan da girememeli; öğrencinin yerel yanlış kaydı silinmemeli.
 // Çalıştırma: CHROME_YOLU=/usr/bin/google-chrome node tests/web-karantina-tarayici.mjs   (INDEX_DOSYASI=... ile başka bir index.html denenebilir: karşılaştırma için)
 import { createRequire } from "module"; import http from "node:http"; import { readFileSync, existsSync } from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
-import { anahtarEnjekte } from "./yardimci/web-sahte.mjs";
+import { anahtarEnjekte, gomuluKimlik } from "./yardimci/web-sahte.mjs";
 const require = createRequire(process.cwd() + "/"); const pw = require("playwright");
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const INDEX = process.env.INDEX_DOSYASI || KOK + "/index.html";
@@ -33,7 +33,7 @@ async function sayfa({ sunucuSorulari = [], sunucuHata = false, ekOnbellek = nul
   const p = await c.newPage(), hata = []; p.on("pageerror", e => hata.push(String(e))); const d = { sinirsiz: false, limit: { soru: 20, deneme: 1 }, kalanSoru: 1000000, kalanDeneme: 1 }, cagri = { kota: [] };
   await p.route("**/api/**", async r => {
     const y = new URL(r.request().url()).pathname;
-    if (y === "/api/sorular") return r.fulfill(sunucuHata ? J({}, 503) : J({ sorular: sunucuSorulari }));
+    if (y === "/api/sorular") return r.fulfill(sunucuHata ? J({}, 503) : J({ sorular: sunucuSorulari, izinli: gomuluKimlik().concat(sunucuSorulari.map(q => q.id)) }));
     if (y === "/api/soru/web-calisma") return r.fulfill(J({}, 404));
     if (!y.startsWith("/api/hesap/")) return r.fulfill(J({}, 404));
     const a = y.replace("/api/hesap/", "");

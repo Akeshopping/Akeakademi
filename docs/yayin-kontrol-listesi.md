@@ -27,7 +27,7 @@ Runbook: `docs/soru-bankasi-production-migration.md` (kilit → yedek/dry-run �
 Durum: depo PUBLIC. Değiştirilmedi.
 - [x] CI maliyet politikası uygulandı (`docs/ci-maliyet-politikasi.md`): macOS/emülatör işleri taslak PR'da kapalı.
 - [ ] (sende) Settings → Billing: kalan Actions dakikası, harcama limiti $0.
-- [ ] (sende) Artefakt/önbellek temizliği: ~611 MB vs ücretsiz private depolama 500 MB.
+- [ ] Artefakt depolama (GitHub API, salt okunur, 20 Aralık): süresi dolmamış artefaktlar sayfa toplamlarıyla ≈ 2,38 + 2,52 + 2,50 GB ≈ 7,4 GB (eski not 611 MB yanlış/eskiydi); ücretsiz private depolama 500 MB. Gizliye almadan önce temizlik/kısa saklama gerekir (silme = değişiklik, onayınla). Actions Secret adları ve fatura/dakika bu ortamdan okunamadı (proxy engelli; GitHub arayüzünde sende).
 - [ ] (sende) Cloudflare Pages GitHub bağlantısı bu depoyu "selected repositories"te içeriyor mu (buradan görülemiyor; private sonrası dağıtımlar kesilebilir).
 - [ ] Açık 30 PR taşınır; public'e özel ücretsiz özellikler kapanır.
 - [ ] Bilinen sınır: cevap anahtarları Git geçmişinde ve `sorular/*.json`'da. Gizliye almak eski klonları/önbellekleri geri almaz; geçmiş silinmeyecek (karar). Anahtarlar yeni soru üretilmeden güvenli sayılmaz.

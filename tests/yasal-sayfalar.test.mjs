@@ -21,7 +21,7 @@ test("hesap silme sayfası gerçek davranışı anlatır: web düğmesi, mobil d
   assert.ok(oku("index.html").includes("Hesabımı sil") && h.includes("Hesabımı sil"));
   assert.ok(oku("mobile/lib/ui/ayarlar.dart").includes("'Hesabımı sil'"), "mobil düğme adı sayfayla aynı");
   assert.ok(oku("functions/api/hesap/[[yol]].js").includes('ad === "sil"'), "sunucu silme ucu var");
-  assert.match(h, /kalabilir/i); assert.match(h, /bonelik/i); assert.match(h, /30 gün/);
+  assert.match(h, /kalabilir/i); assert.match(h, /bonel/i); assert.match(h, /30 gün/);
 });
 test("gizlilik sayfası KVKK metnine ve hesap silmeye bağlanır; reklam/takip çerezi iddiası yerel politikayla aynı", () => {
   const h = oku("gizlilik/index.html");

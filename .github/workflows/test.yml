@@ -6,6 +6,9 @@ on:
     branches: [main]
 permissions:
   contents: read
+concurrency:
+  group: testler-${{ github.ref }}
+  cancel-in-progress: true   # aynı dalda art arda push: eski koşu iptal (boşa dakika yanmaz)
 jobs:
   node-testleri:
     runs-on: ubuntu-latest

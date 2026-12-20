@@ -82,9 +82,9 @@ test("16) V2 uyumu: yeni kanonik AI soru /api/soru/oturum ile seçilir; payload'
   assert.equal(r.s, 200, r.t); assert.deepEqual(sizintiBul(r.j), []);
   const idler = JSON.stringify(r.j); assert.ok(idler.includes(k.id)); assert.ok(!idler.includes(kop.id));
 });
-test("legacy /api/sorular yeni dual-write satırı okur (json içinde a/x var)", async () => {
+test("/api/sorular dual-write satırını CEVAPSIZ döndürür (json içinde a/x olsa da çıkmaz)", async () => {
   temizle(); const k = await soruYazKanonik(T.env, aday(80));
   const mod = await import("../functions/api/sorular.js");
   const r = await mod.onRequest({ request: new Request("https://akeakademi.com/api/sorular"), env: T.env }); const j = await r.json(); const L = Array.isArray(j) ? j : (j.sorular || []);
-  const q = L.find(x => x.id === k.id); assert.ok(q); assert.equal(q.a, aday(80).a); assert.ok(q.x);
+  const q = L.find(x => x.id === k.id); assert.ok(q); assert.equal(q.a, undefined); assert.equal(q.x, undefined); assert.ok(!/"(a|x)"\s*:/.test(JSON.stringify(L)), "yanıtta a/x anahtarı yok");
 });

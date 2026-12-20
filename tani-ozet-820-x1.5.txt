@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_sekme-4 
+son I/flutter satırı (logcat): 12-20 11:32:38.185 I/flutter ( 6323): 03:22 +3: All tests passed!
+emülatör sarmalı: 11:22:46 SARMAL_BASLADI pid=4271 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+11:32:43 qemu_pid=4275 durum=S rss_kB=7442120 thread=108 adb=device host_bos_MB=2258 swap_kullanilan_MB=3 yuk=4.00 disk_bos_MB=71628
+--- kayıp kanıtı (tani-kayip-820-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-20 11:32:43.426 E/cr_CronetUrlRequestContext( 1906): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-20 11:32:43.426 E/cr_CronetUrlRequestContext( 1906): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-20 11:32:43.426 E/cr_CronetUrlRequestContext( 1906): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-20 11:32:43.426 E/cr_CronetUrlRequestContext( 1906): 	at java.lang.Thread.run(Thread.java:1012)
+12-20 11:32:43.426 E/cr_CronetUrlRequestContext( 1906): 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-20 11:32:43.459 I/NetworkRecognitionRnr( 1906): Using pair HTTP connection
+12-20 11:32:43.471 I/A       ( 1906): [Upload] Connected
+12-20 11:32:43.476 E/BpTransactionCompletedListener(  426): Failed to transact (-32)
+12-20 11:32:43.476 E/BpTransactionCompletedListener(  426): Failed to transact (-32)
+12-20 11:32:43.479 W/A       ( 1906): Failed to sync device settings.
+12-20 11:32:43.479 I/A       ( 1906): Retrying to sync device settings.
+12-20 11:32:43.487 I/DropBoxManagerService(  550): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-20 11:32:43.489 I/DropBoxManagerService(  550): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-20 11:32:43.489 I/DropBoxManagerService(  550): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-20 11:32:43.489 I/DropBoxManagerService(  550): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-20 11:32:43.489 I/DropBoxManagerService(  550): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-20 11:32:43.489 I/DropBoxManagerService(  550): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-20 11:32:43.490 I/DropBoxManagerService(  550): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-20 11:32:43.490 I/DropBoxManagerService(  550): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-20 11:32:43.490 I/DropBoxManagerService(  550): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-20 11:32:43.491 I/DropBoxManagerService(  550): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-20 11:32:43.513 V/WindowManager(  550): Finish Transition #10: created at 12-20 11:32:42.563 collect-started=0.06ms request-sent=0.185ms started=4.501ms ready=4.464ms sent=409.681ms finished=814.10
+12-20 11:32:43.526 W/system_server(  550): Long monitor contention with owner PackageManager (605) at int com.android.server.am.ActivityManagerService$LocalService.broadcastIntent(android.content.Inte
+12-20 11:32:43.530 W/ActivityManager(  550): setHasOverlayUi called on unknown pid: 6323
+12-20 11:32:43.541 E/TaskPersister(  550): File error accessing recents directory (directory doesn't exist?).
+12-20 11:32:43.542 W/JobScheduler(  550): Job didn't exist in JobStore: 4854cf #u0a131/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-20 11:32:43.564 D/CarrierSvcBindHelper( 1144): onPackageRemoved: com.akeakademi.ake_akademi
+12-20 11:32:43.569 W/WifiService(  550): Couldn't get PackageInfo for package:com.akeakademi.ake_akademi
+12-20 11:32:43.570 D/WifiService(  550): Remove settings for package:com.akeakademi.ake_akademi
+12-20 11:32:43.570 D/WifiConfigManager(  550): Remove all networks for app ApplicationInfo{d0462c3 com.akeakademi.ake_akademi}

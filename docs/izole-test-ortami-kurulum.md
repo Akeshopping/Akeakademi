@@ -48,3 +48,10 @@ Tarayıcıda: `https://akeakademi-test.pages.dev/api/hesap/ben` → HTTP 200/401
 - Mevcut Preview/Production bağlamaları değişmez; yeni proje ayrı sır ve ayrı D1 kullanır.
 - Gerçek cihazlar yalnız `akeakademi-test.pages.dev`'e yazar; eski ortak Preview veritabanına yazma testi yapılmaz.
 - Test bitince: projeyi silmek veya D1'i boşaltmak yeterli (başka ortamı etkilemez).
+
+---
+## Gerçekleşen kurulum (2026-12-20, Claude tarafından yapıldı)
+- Pages projesi `akeakademi-test` (aynı depo, **üretim dalı `main`**; Cloudflare arayüzü yeni projede üretim dalının değiştirilmesine izin vermiyor). Bu yüzden test adresi **dal takma adı**: `https://icerik-konu-anlatimi.akeakademi-test.pages.dev` (`icerik/konu-anlatimi` dalı). `main` üretim dağıtımı da bu projede ayrı ve izole D1'e bağlı; mevcut `akeakademi` projesiyle ilgisi yok.
+- Bağlama (Production ve Preview ikisinde de): `DB` → `akeakademi-preview-izole-1219` (`17060134-b4ba-4d1f-8872-fecea4a3c790`). Doğrulama: ilk istekte tablolar bu veritabanında oluştu.
+- Değişken: `AKE_SORU_V2=1` (iki ortamda). `RESEND_API_KEY` yok → e-postayla kod gönderilmez. Rastgele `AKE_GIZLI` sonradan kaldırıldı: giriş kodu, izole D1'e önceden yazılan tek kullanımlık kayıtla yapılıyor (kod varsayılan anahtarla doğrulanır). Bu yalnız bu test projesi içindir.
+- `AKE_TEST_API` = `https://icerik-konu-anlatimi.akeakademi-test.pages.dev` (GitHub Actions değişkeni).

@@ -28,3 +28,9 @@ test("gizlilik sayfası KVKK metnine ve hesap silmeye bağlanır; reklam/takip �
   assert.ok(h.includes("/#kvkk") && h.includes("/hesap-silme/"));
   assert.match(h, /Reklam veya takip çerezi kullanmıyoruz/); assert.match(oku("index.html"), /Site reklam veya takip çerezi kullanmaz/);
 });
+test("uygulama içi gizlilik/koşullar metni güncel: 'üyelik sistemi açıldığında/açılana kadar' ifadesi ve parola/şifre iddiası yok; hesap silme ve /gizlilik/ bağlantıları var", () => {
+  const h = oku("index.html");
+  assert.ok(!/Üyelik sistemi (açıldığında|açılana kadar)/.test(h), "eski ifade kalmadı");
+  assert.ok(!h.includes("şifreni korumak"), "parolasız girişte şifre sorumluluğu yazmaz");
+  assert.ok(h.includes('href="/hesap-silme/"') && h.includes('href="/gizlilik/"'));
+});

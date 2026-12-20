@@ -11081,10 +11081,12 @@ const LEGAL = {
   "cerez": { t: "Gizlilik ve Çerez Politikası", d: "Tarayıcı deposu, çerezler ve üçüncü taraf hizmetler", h: () => `
     <ul>
       <li>Site reklam veya takip çerezi kullanmaz.</li>
-      <li>Profilin, çözdüğün sorular, denemelerin ve planın tarayıcının yerel deposunda (localStorage) tutulur. Site'yi Claude hesabınla ve kayıt izniyle açtıysan aynı bilgiler hesabındaki sana ayrılmış alana da kaydedilir; çalışma özetinin yöneticiye nasıl göründüğü <a href="#kvkk">KVKK Aydınlatma Metni</a>'nde anlatılır. Tarayıcı verilerini silersen bu cihazdaki kopya da silinir; bu yüzden <a href="#ayarlar">Hedefler ve ayarlar</a> bölümünden düzenli yedek almanı öneririz.</li>
+      <li>Hesap açtığında e-posta adresin (Google ile girersen adın ve hesap kimliğin), çözdüğün sorular, denemelerin, yanlış defterin, planın ve kota sayaçların hesabına kaydedilir; böylece web ve mobil uygulamada aynı ilerlemeyi görürsün. Parolan yoktur: e-postana gelen tek kullanımlık kodla girersin. Çalışma özetinin yöneticiye nasıl göründüğü <a href="#kvkk">KVKK Aydınlatma Metni</a>'nde anlatılır. Bu cihazdaki kopya tarayıcının yerel deposunda (localStorage) da tutulur; tarayıcı verilerini silersen yalnız bu cihazdaki kopya silinir, hesabındaki veri durur.</li>
+      <li>AI öğretmene yazdığın metin, cevabı üretmek için yapay zekâ hizmet sağlayıcısına gönderilir. Ücretli planlarda ödeme Shopier, App Store veya Google Play üzerinden yapılır; kart bilgin bize ulaşmaz.</li>
       <li>Site ${ay("barindirma", "BARINDIRMA")} üzerinde çalışır. Güvenlik ve hizmetin çalışması için IP adresi gibi teknik kayıtlar bu sağlayıcı tarafından işlenebilir.</li>
       <li>Yazı tipleri Google Fonts üzerinden yüklenir; bu sırada IP adresin Google'a iletilebilir.</li>
-      <li>Üyelik sistemi açıldığında oturumunu açık tutmak için zorunlu çerezler kullanılacaktır. Analiz veya reklam çerezi eklenirse yalnızca onayınla çalışır ve bu metin güncellenir.</li>
+      <li>Oturumunu açık tutmak için zorunlu bir çerez kullanılır. Analiz veya reklam çerezi eklenirse yalnızca onayınla çalışır ve bu metin güncellenir.</li>
+      <li>Hesabını ve hesabına bağlı verileri istediğin zaman silebilirsin: <a href="/hesap-silme/">hesap silme sayfası</a>. Ayrıntılı politika: <a href="/gizlilik/">/gizlilik/</a>.</li>
       <li>Kişisel verilerinin işlenmesine ilişkin ayrıntılar <a href="#kvkk">KVKK Aydınlatma Metni</a>'nde yer alır.</li>
     </ul>` },
 
@@ -11092,8 +11094,8 @@ const LEGAL = {
     <ol>
       <li><b>Taraflar:</b> Bu koşullar ${ay("adSoyad", "AD SOYAD")} ("AKE Akademi") ile Site'yi kullanan kişi ("Kullanıcı") arasındadır. Site'yi kullanarak bu koşulları kabul etmiş olursun.</li>
       <li><b>Hizmet:</b> AKE Akademi, YKS'ye hazırlanan öğrencilere soru bankası, deneme sınavları, çalışma planı, ilerleme takibi ve yapay zekâ destekli çalışma araçları sunar. Ücretsiz bölümler herkese açıktır; Premium bölümler ücretli abonelikle kullanılır.</li>
-      <li><b>Verilerin:</b> Üyelik sistemi açılana kadar çalışma verilerin yalnızca kendi cihazında tutulur. Tarayıcı verilerini silersen ilerlemen kaybolabilir; düzenli yedek almanı öneririz.</li>
-      <li><b>Hesap:</b> Üyelik oluştururken doğru bilgi vermek ve şifreni korumak senin sorumluluğundadır. Hesap kişiseldir; başkalarıyla paylaşılamaz ve devredilemez. Hesap paylaşımı tespit edilirse hesap askıya alınabilir.</li>
+      <li><b>Verilerin:</b> Çalışma verilerin hesabına kaydedilir ve cihazların arasında eşitlenir; hesabını sildiğinde kalıcı olarak silinir (<a href="/hesap-silme/">ayrıntı</a>). Hesap açmadan kullandığında veriler yalnız bu cihazın tarayıcısında durur; tarayıcı verilerini silersen kaybolabilir, düzenli yedek almanı öneririz.</li>
+      <li><b>Hesap:</b> Üyelik oluştururken doğru bilgi vermek ve e-posta hesabına erişimini korumak (giriş kodu oraya gelir) senin sorumluluğundadır. Hesap kişiseldir; başkalarıyla paylaşılamaz ve devredilemez. Hesap paylaşımı tespit edilirse hesap askıya alınabilir.</li>
       <li><b>18 yaş altı:</b> 18 yaşından küçükler veli veya vasilerinin onayıyla üye olabilir. Ücretli abonelik ödemeleri veli veya vasi tarafından ya da onların onayıyla yapılmalıdır.</li>
       <li><b>Yapay zekâ:</b> AI öğretmenin cevapları yapay zekâ tarafından otomatik üretilir ve hata içerebilir. Önemli bilgileri ders kitabı ve resmî kaynaklardan kontrol et. AI kullanımı Atılım paketinde ayda ${ayN("aiOrta", "LİMİT")}, Premium pakette ayda ${ayN("aiPremium", "LİMİT")} mesajla sınırlıdır. Gelişmiş modelle soru çözümü bu mesaj hakkının içindedir (Atılım ayda ${ayN("cozumOrta", "LİMİT")}, Premium ayda ${ayN("cozumPremium", "LİMİT")} soru); bu hak bitince sorular standart modelle çözülmeye devam eder. Haklar her takvim ayının başında yenilenir.</li>
       <li><b>İçerik hakları:</b> Site'deki sorular, açıklamalar, metinler, görseller ve tasarım AKE Akademi'ye aittir. İzinsiz kopyalanamaz, çoğaltılamaz, satılamaz veya başka platformlarda paylaşılamaz.</li>

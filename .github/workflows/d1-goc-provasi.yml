@@ -2,7 +2,7 @@ name: D1 göç provası (GERÇEK REST; kendi geçici veritabanını kurar ve sil
 # PR #87'ye `d1-goc-provasi` etiketi eklenince başlar (yalnız aynı depodan PR). Jeton YALNIZ `d1-prova` Environment secret'ıdır (genel repo secret'ı DEĞİL);
 # Environment'ta "Required reviewers" (sahip) tanımlıdır: onay verilmeden iş jetonu göremez.
 # Jeton kapsamı: Cloudflare D1 jetonları HESAP düzeyindedir (tek veritabanına daraltılamaz). Bu yüzden prova ayrı, boş bir Cloudflare hesabında çalıştırılır;
-# betik Production hesap kimliğinde (f1120d30…) açık onay değişkeni olmadan DURUR.
+# betik Production hesap kimliğinde (f1120d30…) HİÇBİR seçenekle çalışmaz (kod 4).
 on:
   pull_request:
     types: [labeled]
@@ -26,7 +26,6 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_D1_PROVA_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CF_PROVA_ACCOUNT_ID }}
-          PROVA_OLUSTUR: "1"
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "HATA: Environment secret/değişken eksik (değer yazdırılmaz)"; exit 1; fi
           node fabrika/d1-rest-prova.mjs

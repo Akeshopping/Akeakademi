@@ -14,7 +14,7 @@ Cloudflare D1 jetonları HESAP düzeyindedir; tek veritabanına daraltılamaz. G
 4. "hazır" yaz; PR #87'ye `d1-goc-provasi` etiketini eklerim; sen çalıştırmayı **Review deployments → Approve** ile onaylarsın.
 Betik kendi geçici veritabanını kurar (166 sentetik satır), göç + Time Travel geri almayı dener ve veritabanını siler. Production hesap kimliğinde onay değişkeni olmadan kod 4 ile durur (kanıtlandı).
 5. Bitince: token'ı iptal et, Environment secret'ı sil (ben silemem; erişim yok).
-Yedek seçenek (hesap açmak istemezsen): `PROVA_URETIM_HESABI_ONAYI=evet` ile aynı hesapta; jeton Production D1'e de erişebilir → yalnız kısa ömürlü token + gözetimli çalıştırma.
+Production hesabında çalıştırma seçeneği YOKTUR (kod 4, hiçbir istek atılmaz). Geçici veritabanı yalnız bu koşuda oluşturulup kimliği/adı doğrulanırsa silinir; oluşturma başarısızsa hiçbir şey silinmez. Bookmark alınamazsa dry-run dahil hiçbir göç adımı başlamaz. Geri alma sonrası satır sayısı, şema ve tüm satırların SHA-256 özeti başlangıçla aynı olmalıdır.
 
 ## Canlı D1 için gereken en düşük yetki
 Yalnız okuma (SELECT + yer imi GET): **Account · D1 · Read**. Geri alma ve her yazma D1 Write/Edit ister; canlıda yazma onayına bağlıdır.

@@ -5,8 +5,11 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-const DB_ID = process.env.PROVA_DB_ID, DB_AD = process.env.PROVA_DB_AD || "", T = process.env.CLOUDFLARE_API_TOKEN || "", H = process.env.CLOUDFLARE_ACCOUNT_ID || "";
+let DB_ID = process.env.PROVA_DB_ID, DB_AD = process.env.PROVA_DB_AD || "", T = process.env.CLOUDFLARE_API_TOKEN || "", H = process.env.CLOUDFLARE_ACCOUNT_ID || "";
+const OLUSTUR = process.env.PROVA_OLUSTUR === "1", URETIM_HESAP = "f1120d30161d02db7852aadba899902a";
 const YASAK = ["a91fc553-154b-46a5-a8a5-ea7ca55bd561", "17060134-b4ba-4d1f-8872-fecea4a3c790"];   // üretim, izole test
+if (OLUSTUR) { DB_ID = DB_ID || "olusturulacak"; DB_AD = "ake-goc-prova-" + Date.now(); }
+if (OLUSTUR && H === URETIM_HESAP && process.env.PROVA_URETIM_HESABI_ONAYI !== "evet") { console.error("HARD STOP: jeton Production hesabına ait. Ayrı (boş) bir Cloudflare hesabı kullan ya da PROVA_URETIM_HESABI_ONAYI=evet ile açıkça onayla (jeton tüm D1 veritabanlarına erişir)."); process.exit(4); }
 if (!DB_ID || !T || !H) { console.error("PROVA_DB_ID / CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID eksik"); process.exit(2); }
 if (YASAK.includes(DB_ID) || !/^ake-goc-prova/.test(DB_AD)) { console.error("HARD STOP: yalnız 'ake-goc-prova*' adlı prova veritabanı; üretim/izole test reddedildi"); process.exit(3); }
 const gizle = s => String(s).split(T).join("[gizli]");
@@ -24,7 +27,17 @@ const apply = () => {
   const a = cli("--backup-file", yedek, "--apply", "--confirm", m[1], "--expect-pre-count", on[1], "--freeze-confirmed", "--recovery-manifest-out", kur);
   return { kod: a.kod, kur, c: a.c };
 };
+const hesapApi = async (yontem, ek, govde) => { const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${H}/d1/database${ek}`, { method: yontem, headers: { authorization: "Bearer " + T, "content-type": "application/json" }, body: govde ? JSON.stringify(govde) : undefined }); let j = {}; try { j = await r.json(); } catch {} return { http: r.status, j }; };
+const olustur = async () => {
+  const c = await hesapApi("POST", "", { name: DB_AD }); if (c.http !== 200 || !c.j.result) throw new Error("prova veritabanı oluşturulamadı HTTP " + c.http);
+  DB_ID = c.j.result.uuid;
+  await sorgu("CREATE TABLE soru (id TEXT PRIMARY KEY, s TEXT, t TEXT, d INTEGER, json TEXT, durum TEXT, tarih INTEGER, karar INTEGER)");
+  const v = []; for (let i = 1; i <= 166; i++) { const id = i <= 89 ? "ok-sent" + i : "ake-tyt-trk-sent" + (i - 89); v.push(`('${id}','mat','SENTETIK',1,'{"q":"SENTETIK-KOK-${i}","o":["A","B","C","D","E"],"a":${i % 5},"x":"SENTETIK-COZUM-${i}"}','onayli',0,0)`); }
+  await sorgu("INSERT INTO soru (id,s,t,d,json,durum,tarih,karar) VALUES " + v.join(","));
+};
+const temizle = async () => { if (OLUSTUR && DB_ID && DB_ID !== "olusturulacak") { const r = await hesapApi("DELETE", "/" + DB_ID); console.log("prova veritabanı silindi: HTTP " + r.http); } };
 (async () => {
+  if (OLUSTUR) await olustur();
   const kimlik = await api("GET", "");
   kontrol("gerçek REST: veritabanı kimliği/adı eşleşir", kimlik.http === 200 && kimlik.j.result && kimlik.j.result.uuid === DB_ID && kimlik.j.result.name === DB_AD, `HTTP ${kimlik.http}`);
   if (sonuc.kaldi.length) process.exit(1);
@@ -41,5 +54,6 @@ const apply = () => {
   const cols = (await sorgu("PRAGMA table_info(soru)")).map(c => c.name); kontrol("restore şemayı da geri aldı (govde kolonu yok)", !cols.includes("govde"), `(${cols.length} kolon)`);
   const b = apply(); kontrol("restore sonrası TEKRAR apply (yeniden çalıştırılabilirlik)", !!b && b.kod === 0 && (await say()) === sonra, `(${await say()})`);
   console.log(sonuc.kaldi.length ? "SONUÇ: KALDI → " + sonuc.kaldi.join(" | ") : "SONUÇ: TÜM KONTROLLER TAMAM");
+  await temizle();
   process.exit(sonuc.kaldi.length ? 1 : 0);
-})().catch(e => { console.error("HATA: " + gizle(e.message)); process.exit(1); });
+})().catch(async e => { console.error("HATA: " + gizle(e.message)); try { await temizle(); } catch {} process.exit(1); });

@@ -6,9 +6,15 @@ Gerçek `cloudflareSurucu` kodu, gerçek HTTP üzerinden yerel sahte D1 REST sun
 ## Kanıtlanmadı (gerçek Cloudflare gerekir)
 Gerçek REST yanıtları ve Time Travel **geri alma**. Göç aracında geri alma YOK (yalnız yer imi okur); geri alma `fabrika/d1-rest-prova.mjs` ile (`POST …/time_travel/restore?bookmark=`) veya `wrangler d1 time-travel restore` ile yapılır.
 
-## Gerçek prova (hazır, çalıştırılmadı)
-Prova veritabanı: `ake-goc-prova-1221` (166 sentetik satır; Production ve izole test D1'inden ayrı). `d1-goc-provasi.yml` yalnız bu kimliğe ve `ake-goc-prova` adına izin verir, başka veritabanında kod 3 ile durur.
-Senin işin (anahtarı sohbete yazma): Cloudflare → Profil → API Tokens → özel token, **Account · D1 · Edit**, yalnız bu hesap → GitHub → Settings → Secrets → Actions → `CF_D1_PROVA_TOKEN`. Sonra bana "token hazır" yaz; PR #87'ye `d1-goc-provasi` etiketini ben eklerim. Bitince token'ı sil.
+## Gerçek prova (hazır, çalıştırılmadı) — güvenli kurulum
+Cloudflare D1 jetonları HESAP düzeyindedir; tek veritabanına daraltılamaz. Genel D1 Edit jetonu Production D1'e de yazabilir, bu yüzden:
+1. **Ayrı, boş Cloudflare hesabı** (ücretsiz plan yeter; yalnız bu prova için). Production hesabındaki `ake-goc-prova-1221` kullanılmaz.
+2. O hesapta özel token: **Account · D1 · Edit**, yalnız o hesap, **bitiş süresi 1 gün**.
+3. GitHub → Settings → Environments → **New environment `d1-prova`** → *Required reviewers* = sen → Environment secret `CF_D1_PROVA_TOKEN`, Environment variable `CF_PROVA_ACCOUNT_ID` (o hesabın kimliği). Genel repo secret'ı KULLANMA.
+4. "hazır" yaz; PR #87'ye `d1-goc-provasi` etiketini eklerim; sen çalıştırmayı **Review deployments → Approve** ile onaylarsın.
+Betik kendi geçici veritabanını kurar (166 sentetik satır), göç + Time Travel geri almayı dener ve veritabanını siler. Production hesap kimliğinde onay değişkeni olmadan kod 4 ile durur (kanıtlandı).
+5. Bitince: token'ı iptal et, Environment secret'ı sil (ben silemem; erişim yok).
+Yedek seçenek (hesap açmak istemezsen): `PROVA_URETIM_HESABI_ONAYI=evet` ile aynı hesapta; jeton Production D1'e de erişebilir → yalnız kısa ömürlü token + gözetimli çalıştırma.
 
 ## Canlı D1 için gereken en düşük yetki
 Yalnız okuma (SELECT + yer imi GET): **Account · D1 · Read**. Geri alma ve her yazma D1 Write/Edit ister; canlıda yazma onayına bağlıdır.

@@ -2,10 +2,18 @@ name: Mobil (Flutter) + sunucu testleri
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
     paths: ['mobile/**', 'lib/**', 'functions/**', 'tests/**', 'migrations/**', 'index.html', 'docs/tasarim/**', '.github/workflows/mobil.yml']
   push:
-    branches: ['mobil/**']
+    branches: ['mobil/**', 'main']
     paths: ['mobile/**', 'lib/**', 'functions/**', 'tests/**', 'migrations/**', 'index.html', 'docs/tasarim/**', '.github/workflows/mobil.yml']
+  workflow_dispatch:   # elle tam koşu: Actions → Mobil → Run workflow (yayın öncesi zorunlu tam regresyon)
+
+# MALİYET POLİTİKASI (docs/ci-maliyet-politikasi.md):
+#  - node (ucuz, Linux) her tetiklemede çalışır.
+#  - mobil kod/iş akışı değişmediyse mobil işleri (android, widget, yan gezinme) atlanır.
+#  - PAHALI işler (macOS iOS/iPad, emülatörler, AAB) YALNIZ: elle tetikleme, main'e push, `tam-ci` etiketi, ya da taslak OLMAYAN PR'da mobil kod değişince çalışır.
+#  - Taslak PR'da küçük commit'ler pahalı iş başlatmaz. Yayın öncesi: `tam-ci` etiketi ya da elle tetikleme ZORUNLU.
 
 permissions:
   contents: read
@@ -15,12 +23,44 @@ env:
   # Eski dal adresi (ozellik-net-kurtarma) KULLANILMAZ; derleme kaydı onun gömülü olmadığını da doğrular.
   # Adres, PR'ın KENDİ dal takma adından türer (yayin/entegrasyon → yayin-entegrasyon). Eskiden sabit #53 adresiydi: entegrasyon APK'sı #53'ün sunucusuna bağlanıp B/#60 sunucu kodunu görmüyordu.
   AKE_API_ESKI_DAL: ozellik-net-kurtarma.akeakademi.pages.dev
+  # İzole test ortamı: GitHub > Settings > Variables > Actions > AKE_TEST_API (örn. https://akeakademi-test.pages.dev). Doluysa APK/AAB/iOS bu adrese bağlanır; boşsa dal Preview takma adı (eski davranış). Gizli bilgi DEĞİL, yalnız adres.
+  # Yayın adayı dalında (yayin-adayi/*) APK/AAB/iOS, izole projenin AYNI dal takma adına bağlanır: dağıtılan web = derlenen uygulama = bu commit.
+  # Diğer dallar eskisi gibi vars.AKE_TEST_API kullanır. Adres yalnız izole *.akeakademi-test.pages.dev olabilir (aşağıdaki kontroller aynen geçerli).
+  AKE_TEST_API: ${{ startsWith(github.head_ref || github.ref_name, 'yayin-adayi/') && 'https://yayin-adayi-2027-01.akeakademi-test.pages.dev' || vars.AKE_TEST_API }}
 
 concurrency:
   group: mobil-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  sinyal:
+    name: Hangi işler gerekli? (maliyet kapısı)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      mobil: ${{ steps.k.outputs.mobil }}
+      agir: ${{ steps.k.outputs.agir }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - id: k
+        env:
+          OLAY: ${{ github.event_name }}
+          TASLAK: ${{ github.event.pull_request.draft }}
+          ETIKET: ${{ contains(github.event.pull_request.labels.*.name, 'tam-ci') }}
+          TABAN: ${{ github.base_ref }}
+        run: |
+          mobil=false; agir=false
+          if [ "$OLAY" = "workflow_dispatch" ] || [ "$OLAY" = "push" ] || [ "$ETIKET" = "true" ]; then mobil=true; agir=true
+          else
+            degisen=$(git diff --name-only "origin/${TABAN}...HEAD" 2>/dev/null || true)
+            if [ -z "$degisen" ]; then mobil=true   # fark okunamadı: güvenli taraf (çalıştır)
+            elif echo "$degisen" | grep -qE '^(mobile/|\.github/workflows/mobil\.yml)'; then mobil=true; fi
+            if [ "$mobil" = true ] && [ "$TASLAK" != "true" ]; then agir=true; fi
+          fi
+          echo "mobil=$mobil" >> "$GITHUB_OUTPUT"; echo "agir=$agir" >> "$GITHUB_OUTPUT"
+          echo "olay=$OLAY taslak=$TASLAK etiket=$ETIKET => mobil=$mobil agir=$agir"
   node:
     name: Node sunucu testleri (tüm takım)
     runs-on: ubuntu-latest
@@ -36,6 +76,8 @@ jobs:
 
   android:
     name: pub get · analyze · test · Android debug APK
+    needs: [sinyal]
+    if: needs.sinyal.outputs.mobil == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     defaults:
@@ -47,8 +89,13 @@ jobs:
         working-directory: .
         run: |
           dal="${{ github.head_ref || github.ref_name }}"
-          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev" >> "$GITHUB_ENV"
-          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev"
+          if [ -n "${AKE_TEST_API:-}" ]; then
+            case "$AKE_TEST_API" in https://*.pages.dev|https://*.pages.dev/) ;; *) echo "HATA: AKE_TEST_API yalnız https://<ad>.pages.dev olabilir (Production adresi kabul edilmez)"; exit 1;; esac
+            case "$AKE_TEST_API" in https://akeakademi.pages.dev*|https://*.akeakademi.pages.dev*) echo "HATA: AKE_TEST_API mevcut Production/Preview projesinin adresi olamaz; ayrı Pages projesi gerekir"; exit 1;; esac
+            echo "AKE_API_PREVIEW=${AKE_TEST_API%/}" >> "$GITHUB_ENV"; echo "İzole test adresi: ${AKE_TEST_API%/}"; exit 0
+          fi
+          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev" >> "$GITHUB_ENV"
+          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev"
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with:
@@ -105,10 +152,79 @@ jobs:
           path: |
             mobile/build/app/outputs/flutter-apk/app-debug.apk
             mobile/apk-kayit/derleme-kaydi.txt
-          retention-days: 14
+          retention-days: 7
+
+  yan-gezinme-karsilastirma:
+    name: Yan gezinme ESKİ/YENİ karşılaştırması (widget testi; emülatör DEĞİL)
+    needs: [sinyal]
+    if: needs.sinyal.outputs.mobil == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter --version
+      - run: flutter pub get
+      # AYNI test dosyası (mobile/test/tablet_yatay_klavye_test.dart) iki kabuk.dart sürümüyle çalışır. Kanıt kuralı: ESKİ kodda test
+      # derleme/Finder hatasıyla değil, RenderFlex taşmasıyla düşmeli ve taşan widget zinciri günlükte görünmeli; YENİ kodda tümü geçmeli.
+      - name: ESKİ kod (dd38582 kabuk.dart) — yalnız taşma taraması; RenderFlex taşması BEKLENİR
+        shell: bash
+        run: |
+          set +e
+          mkdir -p kanit-yan
+          git show dd38582bfc43ab736ea8b24a01c32cc14f46bbea:mobile/lib/ui/kabuk.dart > lib/ui/kabuk.dart
+          git diff --stat -- lib/ui/kabuk.dart | tee kanit-yan/eski-kabuk-fark.txt
+          flutter test test/tablet_yatay_klavye_test.dart --name "TASMA-TARAMASI" --reporter expanded > kanit-yan/eski.log 2>&1
+          KOD=$?
+          echo "ESKI_KOD_FLUTTER_CIKIS=$KOD" | tee kanit-yan/ozet.txt
+          if [ "$KOD" = "0" ]; then echo "ESKI_SONUC=TASMA_URETILEMEDI (test eski kodda geçti)" | tee -a kanit-yan/ozet.txt
+          elif grep -qE "Compilation failed|Failed to load|Error: |No tests match|No tests ran|Bad state: No element|exactly one matching" kanit-yan/eski.log && ! grep -q "RenderFlex overflowed by" kanit-yan/eski.log; then
+            echo "ESKI_SONUC=DERLEME_VEYA_FINDER_HATASI (kanıt DEĞİL)" | tee -a kanit-yan/ozet.txt
+          elif grep -q "RenderFlex overflowed by" kanit-yan/eski.log; then
+            echo "ESKI_SONUC=RENDERFLEX_TASMASI" | tee -a kanit-yan/ozet.txt
+          else
+            echo "ESKI_SONUC=BELIRSIZ_HATA (kanıt DEĞİL)" | tee -a kanit-yan/ozet.txt
+          fi
+          echo "===== ESKİ KOD: taşma ayrıntısı (ilk 120 satır) ====="
+          grep -n -B3 -A45 "RenderFlex overflowed by" kanit-yan/eski.log | head -120 | tee kanit-yan/eski-tasma-ayrinti.txt
+          echo "===== ESKİ KOD: test özeti ====="
+          grep -E "^[0-9:+ -]*(\+[0-9]+)?.*(TASMA-TARAMASI)" kanit-yan/eski.log | tail -12
+          exit 0
+      - name: YENİ kod (düzeltilmiş kabuk.dart) — yeni dosyadaki TÜM testler GEÇMELİ
+        shell: bash
+        run: |
+          mkdir -p kanit-yan
+          git checkout -- lib/ui/kabuk.dart
+          grep -q "yan-gezinme-kaydir" lib/ui/kabuk.dart || { echo "HATA: düzeltilmiş kabuk.dart geri yüklenemedi"; exit 1; }
+          flutter test test/tablet_yatay_klavye_test.dart --reporter expanded 2>&1 | tee kanit-yan/yeni.log
+      - name: "Karşılaştırma kararı (ESKİ kodda gerçek RenderFlex taşması görülmediyse iş KIRMIZI; neden kanıtlanmış sayılmaz)"
+        if: always()
+        shell: bash
+        run: |
+          cat kanit-yan/ozet.txt
+          grep -q "^ESKI_SONUC=RENDERFLEX_TASMASI" kanit-yan/ozet.txt || { echo "HATA: eski kodda RenderFlex taşması yeniden üretilemedi/doğrulanamadı; yan gezinme nedeni KANITLANMADI"; exit 1; }
+          grep -q "kabuk.dart" kanit-yan/eski-tasma-ayrinti.txt || echo "UYARI: taşan widget zincirinde kabuk.dart görünmüyor (taşan widget yan gezinme olmayabilir); zincir kanit-yan/eski-tasma-ayrinti.txt"
+      - name: Kanıtları yükle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yan-gezinme-karsilastirma
+          path: mobile/kanit-yan
+          if-no-files-found: warn
+          retention-days: 3
 
   aab:
     name: Release AAB (Play kapalı test yolu; yükleme anahtarı yoksa İMZASIZ)
+    needs: [sinyal]
+    if: needs.sinyal.outputs.agir == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     defaults:
@@ -120,8 +236,13 @@ jobs:
         working-directory: .
         run: |
           dal="${{ github.head_ref || github.ref_name }}"
-          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev" >> "$GITHUB_ENV"
-          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev"
+          if [ -n "${AKE_TEST_API:-}" ]; then
+            case "$AKE_TEST_API" in https://*.pages.dev|https://*.pages.dev/) ;; *) echo "HATA: AKE_TEST_API yalnız https://<ad>.pages.dev olabilir (Production adresi kabul edilmez)"; exit 1;; esac
+            case "$AKE_TEST_API" in https://akeakademi.pages.dev*|https://*.akeakademi.pages.dev*) echo "HATA: AKE_TEST_API mevcut Production/Preview projesinin adresi olamaz; ayrı Pages projesi gerekir"; exit 1;; esac
+            echo "AKE_API_PREVIEW=${AKE_TEST_API%/}" >> "$GITHUB_ENV"; echo "İzole test adresi: ${AKE_TEST_API%/}"; exit 0
+          fi
+          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev" >> "$GITHUB_ENV"
+          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev"
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with:
@@ -169,7 +290,7 @@ jobs:
           path: |
             mobile/aab-kayit/ake-akademi-release.aab
             mobile/aab-kayit/aab-kaydi.txt
-          retention-days: 14
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         if: steps.anahtar.outputs.imzali != 'evet'
         with:
@@ -177,14 +298,16 @@ jobs:
           path: |
             mobile/aab-kayit/ake-akademi-release.aab
             mobile/aab-kayit/aab-kaydi.txt
-          retention-days: 14
+          retention-days: 7
 
   ios:
     name: iOS · macOS derleme + test (imzasız; mağaza/TestFlight değil)
+    needs: [sinyal]
+    if: needs.sinyal.outputs.agir == 'true'
     runs-on: macos-latest
     timeout-minutes: 50
     permissions:
-      contents: write   # yalnız iOS kanıt dalını yayınlamak için (kanit/pr43-ios-<sha>); main/Production'a yazılmaz
+      contents: write   # yalnız iOS kanıt dalını yayınlamak için (kanit/pr43-ios-<sha>-<koşu>-d<deneme>; benzersiz, eski dal ezilmez); main/Production'a yazılmaz
     defaults:
       run:
         working-directory: mobile
@@ -194,8 +317,13 @@ jobs:
         working-directory: .
         run: |
           dal="${{ github.head_ref || github.ref_name }}"
-          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev" >> "$GITHUB_ENV"
-          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev"
+          if [ -n "${AKE_TEST_API:-}" ]; then
+            case "$AKE_TEST_API" in https://*.pages.dev|https://*.pages.dev/) ;; *) echo "HATA: AKE_TEST_API yalnız https://<ad>.pages.dev olabilir (Production adresi kabul edilmez)"; exit 1;; esac
+            case "$AKE_TEST_API" in https://akeakademi.pages.dev*|https://*.akeakademi.pages.dev*) echo "HATA: AKE_TEST_API mevcut Production/Preview projesinin adresi olamaz; ayrı Pages projesi gerekir"; exit 1;; esac
+            echo "AKE_API_PREVIEW=${AKE_TEST_API%/}" >> "$GITHUB_ENV"; echo "İzole test adresi: ${AKE_TEST_API%/}"; exit 0
+          fi
+          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev" >> "$GITHUB_ENV"
+          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev"
       - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with:
@@ -210,14 +338,24 @@ jobs:
       - name: Derleme özeti
         run: ls -l build/ios/iphoneos/Runner.app | head -5
       - name: iOS simülatöründe ekran yürüyüşü (giriş → alt gezinme → soru akışı → Gelişim/Plan/Ayarlar; test verisi = sahte sunucu)
+        # Her komut AYRI günlük + başlama/bitiş + çıkış kodu + adım sınırı (kanit/ios-tani.tsv). Sessizlik/zaman aşımında simülatör/süreç durumu yazılır.
+        # Hata gizlenmez: biri başarısız/zaman aşımı olsa da sonrakiler denenir (hangi çağrıya gelindiği görünsün), adım sonunda KIRMIZI biter.
+        # Sınırlar (geçmiş başarılı koşu a68bcf4d: önyükleme ~5 dk, ekranlar ~13 dk, seçici ~4 dk, ais_soru ~4 dk): 10 / 25 / 12 / 12 dk.
+        # Toplam bütçe adım başlangıcından 38 dk; iş sınırı (50 dk) DEĞİŞMEDİ.
         run: |
-          set -o pipefail
           mkdir -p kanit
+          TANI="python3 tool/komut-tani.py"
+          BUTCE="--butce-bitis $(( $(date +%s) + 38*60 ))"
+          SONUC=0
+          trap 'echo; echo "== iOS yürüyüş tanı özeti =="; cat kanit/ios-tani.tsv 2>/dev/null | tee -a "$GITHUB_STEP_SUMMARY"' EXIT
           UDID=$(xcrun simctl list devices available -j | python3 -c "import sys,json; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
           xcrun simctl boot "$UDID" || true
-          xcrun simctl bootstatus "$UDID" -b
+          $TANI 01-simulator-onyukleme 10 kanit/ios-01-onyukleme.log kanit/ios-tani.tsv $BUTCE -- xcrun simctl bootstatus "$UDID" -b || SONUC=1
           echo "IOS_SIMULATOR $(xcrun simctl list devices | grep "$UDID" | head -1 | sed 's/^ *//')" | tee kanit/ios-cihaz.txt
-          flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/ekranlar_test.dart -d "$UDID" 2>&1 | tee kanit/ios-drive.log
+          $TANI 02-flutter-drive-ekranlar 25 kanit/ios-drive.log kanit/ios-tani.tsv $BUTCE -- flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/ekranlar_test.dart -d "$UDID" || SONUC=1
+          $TANI 03-flutter-drive-secici 12 kanit/ios-secici-drive.log kanit/ios-tani.tsv $BUTCE -- flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/secici_test.dart -d "$UDID" || SONUC=1
+          $TANI 04-flutter-drive-ais-soru 12 kanit/ios-ais-soru-drive.log kanit/ios-tani.tsv $BUTCE -- flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/ais_soru_test.dart -d "$UDID" || SONUC=1
+          exit $SONUC
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -225,7 +363,7 @@ jobs:
           path: |
             mobile/ekran-kanit/*.png
             mobile/kanit/*
-          retention-days: 14
+          retention-days: 3
       - name: iOS kanıtını kanıt dalına yayınla (ekran görüntüleri + günlük)
         if: always()
         env:
@@ -236,14 +374,78 @@ jobs:
           test -d ekran-kanit || exit 0
           rm -rf /tmp/ioskanit && mkdir -p /tmp/ioskanit/ekranlar && cp ekran-kanit/*.png /tmp/ioskanit/ekranlar/ && cp kanit/ios-* /tmp/ioskanit/ 2>/dev/null || true
           cd /tmp/ioskanit
-          git init -q -b "kanit/pr43-ios-${KANIT_SHA::7}"
+          git init -q -b "kanit/pr43-ios-${KANIT_SHA::7}-${GITHUB_RUN_ID}-d${GITHUB_RUN_ATTEMPT}"
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "iOS simülatör ekran kanıtı ${KANIT_SHA::7} [skip ci]"
-          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/kanit/pr43-ios-${KANIT_SHA::7}"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/kanit/pr43-ios-${KANIT_SHA::7}-${GITHUB_RUN_ID}-d${GITHUB_RUN_ATTEMPT}"
+
+  ios-ipad:
+    name: iPad · AYRI simülatör (iPad cihaz sınıfı; AI Studio kabul soruları + seçici)
+    needs: [sinyal]
+    if: needs.sinyal.outputs.agir == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 50
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - name: Preview API adresi (iOS işiyle aynı kural)
+        shell: bash
+        working-directory: .
+        run: |
+          dal="${{ github.head_ref || github.ref_name }}"
+          if [ -n "${AKE_TEST_API:-}" ]; then
+            case "$AKE_TEST_API" in https://*.pages.dev|https://*.pages.dev/) ;; *) echo "HATA: AKE_TEST_API yalnız https://<ad>.pages.dev olabilir (Production adresi kabul edilmez)"; exit 1;; esac
+            case "$AKE_TEST_API" in https://akeakademi.pages.dev*|https://*.akeakademi.pages.dev*) echo "HATA: AKE_TEST_API mevcut Production/Preview projesinin adresi olamaz; ayrı Pages projesi gerekir"; exit 1;; esac
+            echo "AKE_API_PREVIEW=${AKE_TEST_API%/}" >> "$GITHUB_ENV"; echo "İzole test adresi: ${AKE_TEST_API%/}"; exit 0
+          fi
+          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Platform klasörlerini üret (kur.sh; flutter pub get dahil)
+        run: ./kur.sh
+      - name: iPad simülatöründe gerçek soru ekranı (iPhone DEĞİL; cihaz adı kanıt dosyasına yazılır, iPad değilse iş KIRMIZI)
+        run: |
+          mkdir -p kanit ekran-kanit
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import sys,json; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPad')))")
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          echo "IPAD_SIMULATOR $(xcrun simctl list devices | grep "$UDID" | head -1 | sed 's/^ *//')" | tee kanit/ipad-cihaz.txt
+          grep -q "IPAD_SIMULATOR iPad" kanit/ipad-cihaz.txt
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+      # Önceki tur: Xcode derlemesi bitti, sonra 38 dk çıktısız takıldı ve iş 50 dk'da iptal oldu. Her sürüş ayrı adım + kendi
+      # zaman aşımı: takılırsa 15 dk'da KIRMIZI (iptal değil) olur, günlük ve simülatör durumu kanıta yazılır; adım atlanmaz.
+      - name: iPad · AI Studio kabul soruları sürüşü
+        timeout-minutes: 15
+        run: |
+          flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/ais_soru_test.dart -d "$UDID" 2>&1 | tee kanit/ipad-ais-soru-drive.log
+      - name: iPad · seçici sürüşü
+        timeout-minutes: 15
+        run: |
+          flutter drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/secici_test.dart -d "$UDID" 2>&1 | tee kanit/ipad-secici-drive.log
+      - name: iPad · takılma tanısı (yalnız başarısızlıkta)
+        if: failure() || cancelled()
+        run: |
+          mkdir -p kanit
+          { date -u; xcrun simctl list devices | head -20; ps aux | grep -Ei "simctl|xcodebuild|flutter|Runner" | grep -v grep | head -20; } > kanit/ipad-takilma-tani.txt 2>&1 || true
+          xcrun simctl spawn "$UDID" log show --last 15m --style compact 2>/dev/null | tail -150 >> kanit/ipad-takilma-tani.txt || true
+          echo '===== iPad takılma tanısı (iş günlüğüne de yazıldı; artefakt indirilemese de okunur) ====='; head -c 6000 kanit/ipad-takilma-tani.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ipad-simulator-kanit
+          path: |
+            mobile/ekran-kanit/*.png
+            mobile/kanit/*
+          retention-days: 3
 
   emulator:
     name: Emülatör ekran kanıtı (320/390 dp ekran yürüyüşü + gerçek zamanlı açılış kaydı)
-    needs: android
+    needs: [sinyal, android]
+    if: needs.sinyal.outputs.agir == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
@@ -257,8 +459,13 @@ jobs:
         working-directory: .
         run: |
           dal="${{ github.head_ref || github.ref_name }}"
-          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev" >> "$GITHUB_ENV"
-          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev"
+          if [ -n "${AKE_TEST_API:-}" ]; then
+            case "$AKE_TEST_API" in https://*.pages.dev|https://*.pages.dev/) ;; *) echo "HATA: AKE_TEST_API yalnız https://<ad>.pages.dev olabilir (Production adresi kabul edilmez)"; exit 1;; esac
+            case "$AKE_TEST_API" in https://akeakademi.pages.dev*|https://*.akeakademi.pages.dev*) echo "HATA: AKE_TEST_API mevcut Production/Preview projesinin adresi olamaz; ayrı Pages projesi gerekir"; exit 1;; esac
+            echo "AKE_API_PREVIEW=${AKE_TEST_API%/}" >> "$GITHUB_ENV"; echo "İzole test adresi: ${AKE_TEST_API%/}"; exit 0
+          fi
+          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev" >> "$GITHUB_ENV"
+          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev"
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with:
@@ -301,7 +508,7 @@ jobs:
         with:
           name: ake-emulator-kanit
           path: mobile/kanit
-          retention-days: 14
+          retention-days: 3
       - name: Kanıtı ayrı dalda yayınla (PR ve push; main/Production'a dokunmaz, [skip ci])
         if: always()
         env:
@@ -312,14 +519,17 @@ jobs:
           test -d kanit || exit 0
           rm -rf /tmp/kanit && mkdir /tmp/kanit && cp -r kanit/. /tmp/kanit/
           cd /tmp/kanit
-          git init -q -b "kanit/pr43-${KANIT_SHA::7}"
+          git init -q -b "kanit/pr43-${KANIT_SHA::7}-${GITHUB_RUN_ID}-d${GITHUB_RUN_ATTEMPT}"
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "Emülatör ekran kanıtı ${KANIT_SHA::7} [skip ci]"
-          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/kanit/pr43-${KANIT_SHA::7}"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/kanit/pr43-${KANIT_SHA::7}-${GITHUB_RUN_ID}-d${GITHUB_RUN_ATTEMPT}"
 
   emulator-tablet:
     name: Tablet emülatör kanıtı (820/1180 dp, normal + büyük yazı)
-    needs: android
+    needs: [sinyal, android]
+    # Yayın adayında ATLANIR (bilerek, kanıtlı): aynı yapılandırma aynı kodla bir koşuda geçip diğerinde SIGSEGV (139) veriyor (Tur 27 ve 50617923864:
+    # geçen/kalan yapılandırmalar yer değiştirdi) = aralıklı emülatör altyapı sorunu. Kör yeniden koşu yeni bilgi vermez; Android tablet doğrulanmış SAYILMAZ (gerçek cihaz gerekir).
+    if: needs.sinyal.outputs.agir == 'true' && !startsWith(github.head_ref || github.ref_name, 'yayin-adayi/')
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -338,8 +548,13 @@ jobs:
         working-directory: .
         run: |
           dal="${{ github.head_ref || github.ref_name }}"
-          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev" >> "$GITHUB_ENV"
-          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev"
+          if [ -n "${AKE_TEST_API:-}" ]; then
+            case "$AKE_TEST_API" in https://*.pages.dev|https://*.pages.dev/) ;; *) echo "HATA: AKE_TEST_API yalnız https://<ad>.pages.dev olabilir (Production adresi kabul edilmez)"; exit 1;; esac
+            case "$AKE_TEST_API" in https://akeakademi.pages.dev*|https://*.akeakademi.pages.dev*) echo "HATA: AKE_TEST_API mevcut Production/Preview projesinin adresi olamaz; ayrı Pages projesi gerekir"; exit 1;; esac
+            echo "AKE_API_PREVIEW=${AKE_TEST_API%/}" >> "$GITHUB_ENV"; echo "İzole test adresi: ${AKE_TEST_API%/}"; exit 0
+          fi
+          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev" >> "$GITHUB_ENV"
+          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev"
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with:
@@ -369,13 +584,15 @@ jobs:
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4
           working-directory: ./mobile
+          # TANI: emülatör AYNI sürüm/AVD/seçeneklerle başlar; yalnız çıkış kodunu yakalamak için ince bir sarmal konur (bkz. emulator_sarmal_kur.sh)
+          pre-emulator-launch-script: bash "$GITHUB_WORKSPACE/mobile/tool/emulator_sarmal_kur.sh" || true
           script: ./tool/emulator_tablet.sh ${{ matrix.genislik }} ${{ matrix.olcek }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ake-emulator-tablet-kanit-${{ matrix.genislik }}-${{ matrix.olcek }}
           path: mobile/kanit
-          retention-days: 14
+          retention-days: 3
       - name: Kanıtı ayrı dalda yayınla (PR ve push; main/Production'a dokunmaz, [skip ci])
         if: always()
         env:
@@ -386,13 +603,23 @@ jobs:
           test -d kanit || exit 0
           rm -rf /tmp/kanit && mkdir /tmp/kanit && cp -r kanit/. /tmp/kanit/
           cd /tmp/kanit
-          git init -q -b "kanit/pr43-tablet${{ matrix.genislik }}-x${{ matrix.olcek }}-${KANIT_SHA::7}"
+          git init -q -b "kanit/pr43-tablet${{ matrix.genislik }}-x${{ matrix.olcek }}-${KANIT_SHA::7}-${GITHUB_RUN_ID}-d${GITHUB_RUN_ATTEMPT}"
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "Tablet emülatör kanıtı ${KANIT_SHA::7} [skip ci]"
-          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/kanit/pr43-tablet${{ matrix.genislik }}-x${{ matrix.olcek }}-${KANIT_SHA::7}"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/kanit/pr43-tablet${{ matrix.genislik }}-x${{ matrix.olcek }}-${KANIT_SHA::7}-${GITHUB_RUN_ID}-d${GITHUB_RUN_ATTEMPT}"
+      # Betiğin çıkış kodu zaten işi kırmızı yapar; bu adım ikinci güvence: kanıt dosyasında hata işareti varsa ya da
+      # "TAMAM" kaydı yoksa (betik hiç bitmediyse) iş yine KIRMIZI olur. (Eskiden sürüş düşüyor, iş yeşil görünüyordu.)
+      - name: Kanıt denetimi (TABLET_ hata işareti ya da eksik TAMAM kaydı işi kırmızı yapar)
+        if: always()
+        run: |
+          test -f kanit/cihaz.txt || { echo "kanit/cihaz.txt yok: kanıt üretilmedi" >&2; exit 1; }
+          if grep -qE "^TABLET_(DRIVE_HATA|EKRAN_EKSIK|EKRAN_AYARI_OTURMADI)" kanit/cihaz.txt; then grep -E "^TABLET_" kanit/cihaz.txt >&2; exit 1; fi
+          grep -q "^TABLET_TAMAM_${{ matrix.genislik }}" kanit/cihaz.txt || { echo "TABLET_TAMAM_${{ matrix.genislik }} kaydı yok: betik sonuna ulaşmadı" >&2; exit 1; }
 
   gorsel:
     name: Flutter widget görüntüleri (EMÜLATÖR/CİHAZ DEĞİL; 820/1180/390 dp, açık/koyu, 1×/2× yazı)
+    needs: [sinyal]
+    if: needs.sinyal.outputs.mobil == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -411,7 +638,7 @@ jobs:
       - name: Görüntüleri üret
         env:
           GORSEL_DIZIN: ${{ github.workspace }}/gorsel-cikti
-        run: flutter test test/gorsel/gorsel_uret_test.dart --reporter expanded
+        run: flutter test test/gorsel/gorsel_uret_test.dart test/gorsel/soru_yeni_gorsel_test.dart test/gorsel/plan_yeni_gorsel_test.dart test/gorsel/gelisim_yeni_gorsel_test.dart test/gorsel/giris_yeni_gorsel_test.dart --reporter expanded
       - name: Görüntüleri kanıt dalına yayınla
         if: always()
         env:
@@ -422,7 +649,7 @@ jobs:
           set -e
           test -d gorsel-cikti || exit 0
           cd gorsel-cikti
-          git init -q -b "kanit/gorsel-${KANIT_SHA::7}"
+          git init -q -b "kanit/gorsel-${KANIT_SHA::7}-${GITHUB_RUN_ID}-d${GITHUB_RUN_ATTEMPT}"
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "Flutter widget görüntüleri ${KANIT_SHA::7} (emülatör/cihaz değil) [skip ci]"
-          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/kanit/gorsel-${KANIT_SHA::7}"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/kanit/gorsel-${KANIT_SHA::7}-${GITHUB_RUN_ID}-d${GITHUB_RUN_ATTEMPT}"

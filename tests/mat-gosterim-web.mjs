@@ -3,6 +3,7 @@
 // Çalıştırma: CHROME_YOLU=/usr/bin/google-chrome node tests/mat-gosterim-web.mjs
 // SHOT_DIR=klasör: ek olarak gerçek soru ekranından 320/390/820 px, açık/koyu ekran görüntüsü alır (önce/sonra kanıtı; INDEX_YOLU ile eski sürüm).
 import { createRequire } from "module"; import http from "node:http"; import { readFileSync, mkdirSync } from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+import { anahtarEnjekte } from "./yardimci/web-sahte.mjs";
 const require = createRequire(process.cwd() + "/"); const pw = require("playwright");
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), INDEX = readFileSync(process.env.INDEX_YOLU || KOK + "/index.html");
 const SORULAR = JSON.parse(readFileSync(process.env.SORU_YOLU || KOK + "/sorular/ake-mat-200.json", "utf8"));
@@ -21,6 +22,7 @@ const c = await br.newContext({ viewport: { width: 1280, height: 900 } });
 await c.route(/https:\/\/(fonts\.|static\.cloudflare).*/, r => r.fulfill({ status: 200, body: "", contentType: "text/css" }));
 const sf = await c.newPage(); const hatalar = []; sf.on("pageerror", e => hatalar.push(String(e)));
 await sf.addInitScript(() => { localStorage.setItem("ake.intro", "1"); localStorage.setItem("ake.intro3d", "1"); });
+  await anahtarEnjekte(sf);
 await sf.goto(`http://127.0.0.1:${PORT}/`); await sf.waitForTimeout(2500);
 
 const sonuc = await sf.evaluate(metinler => {
@@ -38,8 +40,9 @@ t(`1 ${sonuc.n} metinde (200 soru × soru+5 şık+çözüm) ham işaretleme kalm
 t("2 görünen metin = işaretlemesi çıkarılmış özgün metin (anlam/harf kaybı yok)", sonuc.farkSay === 0, JSON.stringify(sonuc.fark));
 const madde = await sf.evaluate(() => fq("Şunlar bilinir:\n* x irrasyonel\n* y rasyonel\n3 * 4 = 12"));
 t("3 satır başı '* ' madde işareti '•' olur, satır ortası yıldıza dokunulmaz", madde.includes("• x irrasyonel<br>• y rasyonel") && madde.includes("3 * 4 = 12"), madde);
-const yuklu = await sf.evaluate(() => !!findQ("AKE-MAT-200-YKS-005"));
-t("4 gerçek 200'lük dosya sayfada yüklü (ekran kanıtı için)", yuklu);
+/* 200'lük dosya yüklenir (BANK'ta 200 kimlik); etiketi onay bekleyen 20'si web KARANTİNASINDA olduğundan havuzda (findQ/allQ) 180'i görünür (tests/web-karantina*.mjs) */
+const yuklu = await sf.evaluate(() => ({ dosya: new Set(BANK.filter(q => q.id.startsWith("AKE-MAT-200-")).map(q => q.id)).size, havuz: allQ().filter(q => q.id.startsWith("AKE-MAT-200-")).length, kontrol: (() => { const i = BANK.map(q => q.id).find(x => x.startsWith("AKE-MAT-200-") && !KARANTINA.has(x)); return !!findQ(i); })(), k005: findQ("AKE-MAT-200-YKS-005") }));
+t("4 gerçek 200'lük dosya sayfada yüklü (200 kimlik) ve karantina dışındaki 180'i havuzda", yuklu.dosya === 200 && yuklu.havuz === 180 && yuklu.kontrol && yuklu.k005 === null, JSON.stringify(yuklu));
 
 if (process.env.SHOT_DIR) {
   mkdirSync(process.env.SHOT_DIR, { recursive: true });

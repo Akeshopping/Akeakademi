@@ -2,6 +2,7 @@
 // test motorunda (yazılım çizimi, gerçek AkeSans yazı tipleri) çizilmiş halidir. Yalnız GORSEL_DIZIN verilirse çalışır.
 import 'dart:io';
 import 'dart:ui' as ui;
+import 'dart:ui' show DisplayFeature, DisplayFeatureState, DisplayFeatureType;
 
 import 'package:ake_akademi/durum/uygulama.dart';
 import 'package:ake_akademi/ui/kok.dart';
@@ -134,4 +135,69 @@ void main() {
       }, skip: _dizin == null);
     }
   }
+
+  // AKE Rotası: Ana sayfa durumları (sıradaki / gün tamam / devam eden test / veri yok) ve Şeffaflık ayarı, açık+koyu.
+  for (final (ad, w, h) in [('390', 390.0, 1500.0), ('820', 820.0, 1180.0)]) {
+    for (final koyu in [false, true]) {
+      final etiket = '$ad-${koyu ? 'koyu' : 'acik'}';
+      for (final durum in ['siradaki', 'tamam', 'devam', 'veriyok']) {
+        testWidgets('görüntü rota $etiket ana-$durum', (t) async {
+          ekran(t, w, yukseklik: h);
+          final simdi = DateTime.now();
+          final gun = '${simdi.year}-${simdi.month.toString().padLeft(2, '0')}-${simdi.day.toString().padLeft(2, '0')}';
+          final tamam = durum == 'tamam';
+          final s = SahteSunucu()
+            ..veriHata = durum == 'veriyok'
+            ..veriAlanlari = {
+              'profile': {'_u': 1, 'profile': {'name': 'Test', 'alan': 'SAY', 'gunluk': 20}},
+              'stats': {'_u': 1, 'daily': {gun: {'q': tamam ? 20 : 5, 'c': 3, 'tp': {}}}, 'topic': {}},
+              'plan': {'_u': 1, 'plan': {'tasks': [{'id': 'g1', 'day': simdi.weekday - 1, 'text': 'Hareket konu tekrarı', 's': 'fizik', 'min': 40, 'done': tamam}]}},
+            };
+          final m = model(s);
+          await m.baslat();
+          if (durum == 'devam') {
+            final o = await m.api.oturumOlustur(istek: 'i1', adet: 4, ders: 'mat', konu: 'Sayılar');
+            await m.api.cevapVer(oturum: o.oturum, soru: 'q1', secim: 2);
+          }
+          await m.temaDegistir(koyu ? ThemeMode.dark : ThemeMode.light);
+          final k = GlobalKey();
+          await t.pumpWidget(RepaintBoundary(key: k, child: AkeUygulamasi(model: m)));
+          await t.pumpAndSettle();
+          await _yaz(t, k, '$etiket-rota-ana-$durum');
+          await t.pumpWidget(const SizedBox());
+        }, skip: _dizin == null);
+      }
+      for (final cam in ['opak', 'dengeli', 'berrak']) {
+        testWidgets('görüntü rota $etiket ayarlar-cam-$cam', (t) async {
+          ekran(t, w, yukseklik: 1900);
+          final m = model(_sunucu());
+          await m.baslat();
+          await m.temaDegistir(koyu ? ThemeMode.dark : ThemeMode.light);
+          await m.camDegistir(cam);
+          final k = GlobalKey();
+          await t.pumpWidget(RepaintBoundary(key: k, child: AkeUygulamasi(model: m)));
+          await t.pumpAndSettle();
+          m.menuyeGit(MenuSayfasi.ayarlar);
+          await t.pumpAndSettle();
+          await _yaz(t, k, '$etiket-rota-ayarlar-cam-$cam');
+          await t.pumpWidget(const SizedBox());
+        }, skip: _dizin == null);
+      }
+    }
+  }
+  testWidgets('görüntü rota katlanabilir 1000x1100 kat izi (widget render, cihaz değil)', (t) async {
+    ekran(t, 1000, yukseklik: 1100);
+    t.view.displayFeatures = [const DisplayFeature(bounds: Rect.fromLTWH(540, 0, 20, 1100), type: DisplayFeatureType.fold, state: DisplayFeatureState.unknown)];
+    addTearDown(t.view.resetDisplayFeatures);
+    final m = model(_sunucu());
+    await m.baslat();
+    final k = GlobalKey();
+    await t.pumpWidget(RepaintBoundary(key: k, child: AkeUygulamasi(model: m)));
+    await t.pumpAndSettle();
+    await _yaz(t, k, 'katlanabilir-1000-ana');
+    m.menuyeGit(MenuSayfasi.ayarlar);
+    await t.pumpAndSettle();
+    await _yaz(t, k, 'katlanabilir-1000-ayarlar');
+    await t.pumpWidget(const SizedBox());
+  }, skip: _dizin == null);
 }

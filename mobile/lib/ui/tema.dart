@@ -1,6 +1,9 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 
+import 'ake_tasarim.dart';
 import 'palet.dart';
 
 /// AKE Ritmi — site tasarım token'larının (docs/tasarim/tokens.css) mobil karşılığı. Açık ve koyu tema aynı adlarla.
@@ -287,6 +290,7 @@ class AkeDugme extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.ake;
     final aktif = basinca != null;
+    final camli = tur == DugmeTuru.cizgili && aktifCam(context) && aktif;
     Color zemin, yazi, kenar;
     switch (tur) {
       case DugmeTuru.dolu:
@@ -297,6 +301,11 @@ class AkeDugme extends StatelessWidget {
         zemin = Colors.transparent;
         yazi = aktif ? t.murekkep : t.murekkep3;
         kenar = aktif ? t.cizgiGuclu : t.cizgi;
+        if (camli) {
+          // Berrak: ikincil düğme cam yüzey (web ile aynı değerler: %78 kart örtüsü, %58 mürekkep kenarlık). Ana eylem ve cevap şıkları camlaşmaz.
+          zemin = t.kart.withValues(alpha: 0.78);
+          kenar = t.murekkep.withValues(alpha: 0.58);
+        }
       case DugmeTuru.metin:
         zemin = Colors.transparent;
         yazi = aktif ? t.mercan : t.murekkep3;
@@ -311,8 +320,12 @@ class AkeDugme extends StatelessWidget {
         Flexible(child: Text(etiket, textAlign: TextAlign.center, style: TextStyle(color: yazi, fontSize: kompakt ? 14 : 16, fontWeight: FontWeight.w700))),
       ]),
     );
-    return AkeDokun(basinca: basinca, child: govde);
+    final yuzey = camli ? ClipRRect(borderRadius: BorderRadius.circular(12), child: BackdropFilter(filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14), child: govde)) : govde;
+    return AkeDokun(basinca: basinca, child: yuzey);
   }
+
+  /// Berrak ve sistem tercihi opak zorlamıyorsa true.
+  static bool aktifCam(BuildContext context) => camYuzeyiHesapla(context, CamAlani.of(context)).cam;
 }
 
 /// Kart: beyaz/koyu yüzey, ince çizgi, 16 dp yarıçap. [basinca] verilirse dokunulabilir kart olur.

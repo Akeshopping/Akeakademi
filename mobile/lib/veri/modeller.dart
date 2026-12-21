@@ -273,20 +273,54 @@ class Ozet {
   final int toplam;
   /// ders anahtarı → (konu adı → soru sayısı)
   final Map<String, Map<String, int>> konular;
-  const Ozet({required this.toplam, required this.konular});
+  /// ders → konu → zorluk (1 kolay · 2 orta · 3 zor) → soru sayısı. Sunucu özeti zorluk kırılımı vermediyse boştur (stok bilinmez).
+  final Map<String, Map<String, Map<int, int>>> zorlukStoku;
+  const Ozet({required this.toplam, required this.konular, this.zorlukStoku = const {}});
   factory Ozet.fromJson(Map<String, dynamic> j) {
     final k = <String, Map<String, int>>{};
+    final z = <String, Map<String, Map<int, int>>>{};
     final dersler = j['dersler'] is Map ? Map<String, dynamic>.from(j['dersler'] as Map) : const <String, dynamic>{};
     dersler.forEach((ders, v) {
       final konular = (v is Map && v['konular'] is Map) ? Map<String, dynamic>.from(v['konular'] as Map) : const <String, dynamic>{};
       final m = <String, int>{};
+      final zm = <String, Map<int, int>>{};
       konular.forEach((konu, kv) {
         final n = (kv is Map && kv['toplam'] is num) ? (kv['toplam'] as num).toInt() : 0;
         if (n > 0) m[konu] = n;
+        if (n > 0 && kv is Map && kv['zorluk'] is Map) {
+          final d = <int, int>{};
+          Map<String, dynamic>.from(kv['zorluk'] as Map).forEach((zk, zv) {
+            final zi = int.tryParse(zk);
+            if (zi != null && zv is num) d[zi] = zv.toInt();
+          });
+          if (d.isNotEmpty) zm[konu] = d;
+        }
       });
       if (m.isNotEmpty) k[ders] = m;
+      if (zm.isNotEmpty) z[ders] = zm;
     });
-    return Ozet(toplam: (j['toplam'] as num?)?.toInt() ?? 0, konular: k);
+    return Ozet(toplam: (j['toplam'] as num?)?.toInt() ?? 0, konular: k, zorlukStoku: z);
   }
   int dersToplami(String ders) => (konular[ders] ?? const <String, int>{}).values.fold(0, (a, b) => a + b);
+
+  /// Seçime (ders, isteğe bağlı konu, isteğe bağlı zorluk) uyan çözülebilir soru sayısı. Zorluk seçildiyse ve sunucu özeti
+  /// o kırılımı vermediyse null (bilinmez); seçimde hiç soru yoksa 0.
+  int? stok(String ders, {String? konu, int? zorluk}) {
+    final genel = konu == null ? dersToplami(ders) : (konular[ders]?[konu] ?? 0);
+    if (genel == 0) return 0;
+    if (zorluk == null) return genel;
+    final dz = zorlukStoku[ders];
+    if (dz == null) return null;
+    if (konu != null) {
+      final kz = dz[konu];
+      return kz == null ? null : (kz[zorluk] ?? 0);
+    }
+    var t = 0;
+    for (final ad in konular[ders]!.keys) {
+      final kz = dz[ad];
+      if (kz == null) return null;
+      t += kz[zorluk] ?? 0;
+    }
+    return t;
+  }
 }

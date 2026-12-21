@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../durum/uygulama.dart';
+import 'ake_tasarim.dart';
 import 'ayarlar.dart';
 import 'gelisim.dart';
+import 'konu.dart';
 import 'ortak.dart';
 import 'paket.dart';
 import 'plan.dart';
@@ -100,8 +102,8 @@ class _Liste extends StatelessWidget {
       );
     }
 
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),
+    return AltinaTasan(child: ListView(
+      padding: AltKatman.ekle(context, const EdgeInsets.fromLTRB(16, 14, 16, 24)),
       children: [
         const Text('Menü', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15)),
         const SizedBox(height: 14),
@@ -124,11 +126,37 @@ class _Liste extends StatelessWidget {
           satir('rota', Icons.route_rounded, '7 günlük rota', 'Zayıf konularından kişisel çalışma rotası', MenuSayfasi.rota),
           satir('analiz', Icons.analytics_outlined, 'Ayrıntılı analiz', 'Deneme, yanlış ve zayıf konu analizi', MenuSayfasi.analiz),
         ],
+        Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Semantics(
+            button: true,
+            label: 'Konu anlatımı, 1 dakikalık özetler ve tam konu anlatımı',
+            child: ExcludeSemantics(
+              child: AkeDokun(
+                basinca: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => KonuEkrani(model: model))),
+                child: KartKutu(
+                  key: const ValueKey('menu-konu'),
+                  padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+                  child: Row(children: [
+                    Container(width: 42, height: 42, decoration: BoxDecoration(color: t.mercanYumusak, borderRadius: BorderRadius.circular(12)), child: Icon(Icons.menu_book_rounded, color: t.mercan, size: 22)),
+                    const SizedBox(width: 14),
+                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      const Text('Konu anlatımı', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                      const SizedBox(height: 2),
+                      Text('1 dakikalık özetler ve tam anlatım', style: TextStyle(color: t.murekkep2, fontSize: 13, height: 1.3)),
+                    ])),
+                    Icon(Icons.chevron_right_rounded, color: t.murekkep3),
+                  ]),
+                ),
+              ),
+            ),
+          ),
+        ),
         satir('paket', Icons.workspace_premium_rounded, 'Paketler', 'Aylık ya da yıllık abonelik', MenuSayfasi.paket),
         satir('ayarlar', Icons.tune_rounded, 'Ayarlar ve hesap', 'Profil, hedef, görünüm, paket, hesabı sil', MenuSayfasi.ayarlar),
         const SizedBox(height: 8),
         Text('Mobilde henüz olmayanlar: bildirimler, arkadaş ligi ve Sınıfım, canlı deneme, yanlış defteri, kartlar. Paket satın alma yalnızca Google Play ve App Store üzerinden yapılır.', style: TextStyle(color: t.murekkep3, fontSize: 12.5, height: 1.4)),
       ],
-    );
+    ));
   }
 }

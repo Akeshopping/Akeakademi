@@ -13,7 +13,7 @@
 - Önceki APK (2026-12-05, commit `2da40ec`, run 47553411801) ağ hatası düzeltmesinden ÖNCEKİ sürümdür; testte kullanma.
 
 ## 2) Telefonda senin yapacağın sıra (Android, debug APK, Preview)
-Hazırlık (sen): bilgisayarda GitHub'a girip zip'i indir, içinden `app-debug.apk`'yı telefona aktar, "bilinmeyen kaynaklardan yüklemeye" izin ver, kur. Test için yeni sentetik adres kullan: `alikaaneren13+zz-p49-5@gmail.com`. Kodu e-postandan kendin gir, bana yazma.
+Hazırlık (sen): bilgisayarda GitHub'a girip zip'i indir, içinden `app-debug.apk`'yı telefona aktar, "bilinmeyen kaynaklardan yüklemeye" izin ver, kur. Test için yeni sentetik adres kullan: `sentetik-hesap-p49-5@ornek.test`. Kodu e-postandan kendin gir, bana yazma.
 
 1. **Giriş:** Uygulama → e-posta → kod. Beklenen: giriş olur, Ayarlar'da e-posta `-5`.
 2. **Başlangıç hakkı:** Soru çöz ekranında günlük hak **20** görünmeli. Farklıysa dur, ekran görüntüsü al.

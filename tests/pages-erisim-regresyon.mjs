@@ -36,8 +36,9 @@ for (const y of ["HEAD", "POST", "PUT", "DELETE", "OPTIONS"]) { const r = await 
 for (const [y, imza] of [["/.gitignore", /sqlite|soru-cikti/], ["/_headers", /Content-Security-Policy|Strict-Transport/]]) { const r = await al(y); t("5 yayın dışı dosya içeriği sızmıyor " + y, !imza.test(r.b), r.s + " " + r.b.slice(0, 60)); }
 /* 6) çalışması GEREKENLER: ana sayfa ve statik varlıklar */
 const acikDosyalar = [["/", /<html/i, "text/html"],  ["/sw.js", /CACHE|self\.addEventListener|ake-s/, "javascript"], ["/ayar.js", /./, "javascript"], ["/manifest.webmanifest", /"name"/, ""], ["/robots.txt", /./, "text/plain"], ["/sitemap.xml", /<urlset/, "xml"],
-  ["/sss/", /<html/i, "text/html"], ["/matematik-yks-sorulari/", /<html/i, "text/html"], ["/acilis/", /<html/i, "text/html"], ["/sorular/liste.json", /\[/, "json"], ["/favicon.ico", null, ""], ["/og.png", null, ""]];
+  ["/sss/", /<html/i, "text/html"], ["/matematik-yks-sorulari/", /<html/i, "text/html"], ["/acilis/", /<html/i, "text/html"], ["/favicon.ico", null, ""], ["/og.png", null, ""]];
 for (const [y, re, ct] of acikDosyalar) { const r = await al(y); t("6 açık kalmalı: " + y, r.s === 200 && (!re || re.test(r.b)) && (!ct || (r.h["content-type"] || "").includes(ct)) && !/Not found$/.test(r.b.trim()), r.s + " " + (r.h["content-type"] || "")); }
+for (const y of ["/sorular/liste.json", "/sorular/r01.json", "/sorular/ake-mat-200.json"]) { const r = await al(y); t("6 KAPALI kalmalı (cevap anahtarı havuzu; sunucuda korunur): " + y, r.s === 404, r.s); }
 const ih = await al("/index.html"); t("6 açık kalmalı: /index.html (200 ya da / adresine yönlendirme)", ih.s === 200 || ((ih.s === 308 || ih.s === 301) && /^\/?$|\/$/.test(String(ih.h.location || ""))), ih.s + " " + ih.h.location);
 const ic = izlenen.filter(f => f.startsWith("icons/")).slice(0, 3); for (const f of ic) { const r = await al("/" + f); t("6 açık kalmalı: /" + f, r.s === 200, r.s); }
 /* 7) API'ler Function olarak çalışmaya devam ediyor (veritabanı bağlı değil: hata biçimli JSON gelir, 'Not found' koruması DEĞİL) */

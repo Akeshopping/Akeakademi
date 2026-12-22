@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ pencere-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): OLCU_9
+son I/flutter satırı (logcat): 12-22 23:12:20.513 I/flutter ( 7197): 01:32 +2: All tests passed!
+emülatör sarmalı: 23:07:05 SARMAL_BASLADI pid=5308 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+23:12:36 qemu_pid=5312 durum=S rss_kB=3429524 thread=85 adb=device host_bos_MB=11661 swap_kullanilan_MB=0 yuk=6.03 disk_bos_MB=71516
+--- kayıp kanıtı (tani-kayip-pencere-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-pencere-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-22 23:12:23.085 V/MediaPlayerList( 1115): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_REMOVED
+12-22 23:12:23.089 D/ActivityManager(  551): sync unfroze 4081 com.android.dynsystem:dynsystem for 10
+12-22 23:12:23.090 D/ActivityManager(  551): sync unfroze 4029 com.android.dynsystem for 10
+12-22 23:12:23.092 D/ActivityManager(  551): sync unfroze 2239 com.android.localtransport for 10
+12-22 23:12:23.095 W/Looper  (  551): Slow dispatch took 153ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@cf81b2f m=0
+12-22 23:12:23.098 W/system_server(  551): Long monitor contention with owner ActivityManager (582) at void com.android.server.am.BroadcastQueueModernImpl.checkPendingColdStartValidity()(BroadcastQueu
+12-22 23:12:23.100 D/CarrierSvcBindHelper( 1144): onPackageRemoved: com.akeakademi.ake_akademi
+12-22 23:12:23.100 D/CarrierSvcBindHelper( 1144): No carrier app for: 0
+12-22 23:12:23.108 W/ActivityManager(  551): setHasOverlayUi called on unknown pid: 7197
+12-22 23:12:23.111 W/A       ( 1957): RenderableStreamDataSource#loadData - failed precheck
+12-22 23:12:23.111 W/A       ( 1957): DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@b1e2056)
+12-22 23:12:23.111 W/A       ( 1957): 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+12-22 23:12:23.111 W/A       ( 1957): 	at com.google.android.apps.search.googleapp.discover.w.ap.invokeSuspend(PG:5)
+12-22 23:12:23.111 W/A       ( 1957): 	at com.google.android.apps.search.googleapp.discover.w.ap.invoke(PG:1)
+12-22 23:12:23.111 W/A       ( 1957): 	at kotlinx.coroutines.f.b.a(PG:1)
+12-22 23:12:23.111 W/A       ( 1957): 	at kotlinx.coroutines.m.a(PG:11)
+12-22 23:12:23.111 W/A       ( 1957): 	at com.google.android.apps.search.googleapp.discover.v.bb.f(PG:2)
+12-22 23:12:23.111 W/A       ( 1957): 	at com.google.android.apps.search.googleapp.discover.v.bb.d(PG:15)
+12-22 23:12:23.111 W/A       ( 1957): 	at com.google.android.apps.search.googleapp.discover.v.an.invokeSuspend(PG:1)
+12-22 23:12:23.111 W/A       ( 1957): 	at i.c.b.a.a.resumeWith(PG:4)
+12-22 23:12:23.111 W/A       ( 1957): 	at kotlinx.coroutines.bk.run(PG:14)
+12-22 23:12:23.111 W/A       ( 1957): 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+12-22 23:12:23.111 W/A       ( 1957): 	at com.google.android.libraries.i.ae.run(PG:1)
+12-22 23:12:23.111 W/A       ( 1957): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-22 23:12:23.111 W/A       ( 1957): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-22 23:12:23.111 W/A       ( 1957): 	at com.google.android.libraries.i.k.run(PG:2)
+12-22 23:12:23.111 W/A       ( 1957): 	at com.google.android.libraries.i.p.run(PG:4)
+12-22 23:12:23.111 W/A       ( 1957): 	at java.lang.Thread.run(Thread.java:1012)
+12-22 23:12:23.131 I/A       ( 1957): StreamFragmentPeer#onPending
+12-22 23:12:23.131 I/A       ( 1957): #fetchAndStoreData() on surface MinusOne.

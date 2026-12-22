@@ -207,9 +207,9 @@ ThemeData akeTema({required bool koyu, String palet = 'mercan', Color? ozel}) {
       fillColor: t.kart,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       labelStyle: TextStyle(color: t.murekkep2),
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: t.cizgiGuclu)),
-      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: t.cizgiGuclu)),
-      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: t.mercan, width: 2)),
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide(color: t.cizgiGuclu)),
+      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide(color: t.cizgiGuclu)),
+      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide(color: t.mercan, width: 2)),
     ),
     textSelectionTheme: TextSelectionThemeData(cursorColor: t.mercan, selectionHandleColor: t.mercan),
     progressIndicatorTheme: ProgressIndicatorThemeData(color: t.mercan, linearTrackColor: t.cizgi),
@@ -276,7 +276,7 @@ class _AkeDokunState extends State<AkeDokun> {
 
 enum DugmeTuru { dolu, cizgili, metin }
 
-/// Site düğmeleri: dolu mercan, çizgili, metin. 52 dp yükseklik, 12 dp yarıçap.
+/// Site düğmeleri: dolu mercan, çizgili, metin. 52 dp yükseklik, 10 dp yarıçap (AKE Design System 1.0).
 class AkeDugme extends StatelessWidget {
   final String etiket;
   final VoidCallback? basinca;
@@ -314,13 +314,13 @@ class AkeDugme extends StatelessWidget {
     final govde = Container(
       constraints: BoxConstraints(minHeight: kompakt ? 48 : 52, minWidth: genis ? double.infinity : 0),
       padding: EdgeInsets.symmetric(horizontal: kompakt ? 16 : 20, vertical: kompakt ? 8 : 12),
-      decoration: BoxDecoration(color: zemin, borderRadius: BorderRadius.circular(12), border: Border.all(color: kenar)),
+      decoration: BoxDecoration(color: zemin, borderRadius: BorderRadius.circular(10), border: Border.all(color: kenar)),
       child: Row(mainAxisSize: genis ? MainAxisSize.max : MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
         if (simge != null) ...[Icon(simge, size: 20, color: yazi), const SizedBox(width: 8)],
         Flexible(child: Text(etiket, textAlign: TextAlign.center, style: TextStyle(color: yazi, fontSize: kompakt ? 14 : 16, fontWeight: FontWeight.w700))),
       ]),
     );
-    final yuzey = camli ? ClipRRect(borderRadius: BorderRadius.circular(12), child: BackdropFilter(filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14), child: govde)) : govde;
+    final yuzey = camli ? ClipRRect(borderRadius: BorderRadius.circular(10), child: BackdropFilter(filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14), child: govde)) : govde;
     return AkeDokun(basinca: basinca, child: yuzey);
   }
 
@@ -328,7 +328,7 @@ class AkeDugme extends StatelessWidget {
   static bool aktifCam(BuildContext context) => camYuzeyiHesapla(context, CamAlani.of(context)).cam;
 }
 
-/// Kart: beyaz/koyu yüzey, ince çizgi, 16 dp yarıçap. [basinca] verilirse dokunulabilir kart olur.
+/// Kart: beyaz/koyu yüzey, ince çizgi, 12 dp yarıçap. [basinca] verilirse dokunulabilir kart olur.
 class KartKutu extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry padding;
@@ -336,7 +336,7 @@ class KartKutu extends StatelessWidget {
   final Color? kenar;
   final VoidCallback? basinca;
   final double yaricap;
-  const KartKutu({super.key, required this.child, this.padding = const EdgeInsets.all(16), this.renk, this.kenar, this.basinca, this.yaricap = 16});
+  const KartKutu({super.key, required this.child, this.padding = const EdgeInsets.all(16), this.renk, this.kenar, this.basinca, this.yaricap = 12});
 
   @override
   Widget build(BuildContext context) {
@@ -348,7 +348,7 @@ class KartKutu extends StatelessWidget {
         color: renk ?? t.kart,
         borderRadius: BorderRadius.circular(yaricap),
         border: Border.all(color: kenar ?? t.cizgi),
-        boxShadow: t.koyu ? null : const [BoxShadow(color: Color(0x0D28232C), blurRadius: 2, offset: Offset(0, 1)), BoxShadow(color: Color(0x1428232C), blurRadius: 24, spreadRadius: -14, offset: Offset(0, 10))],
+        boxShadow: t.koyu ? null : const [BoxShadow(color: Color(0x0D28232C), blurRadius: 2, offset: Offset(0, 1))],
       ),
       child: child,
     );

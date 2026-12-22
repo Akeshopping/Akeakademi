@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ pencere-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): OLCU_9
+son I/flutter satırı (logcat): 12-22 22:33:14.355 I/flutter ( 7305): 01:30 +2: All tests passed!
+emülatör sarmalı: 22:22:59 SARMAL_BASLADI pid=4289 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+22:33:17 qemu_pid=4293 durum=S rss_kB=3453892 thread=99 adb=device host_bos_MB=6010 swap_kullanilan_MB=0 yuk=7.06 disk_bos_MB=71565
+--- kayıp kanıtı (tani-kayip-pencere-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-pencere-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-22 22:33:16.749 W/A       ( 1911): 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+12-22 22:33:16.749 W/A       ( 1911): 	at com.google.android.apps.search.googleapp.discover.w.ap.invokeSuspend(PG:5)
+12-22 22:33:16.749 W/A       ( 1911): 	at com.google.android.apps.search.googleapp.discover.w.ap.invoke(PG:1)
+12-22 22:33:16.749 W/A       ( 1911): 	at kotlinx.coroutines.f.b.a(PG:1)
+12-22 22:33:16.749 W/A       ( 1911): 	at kotlinx.coroutines.m.a(PG:11)
+12-22 22:33:16.749 W/A       ( 1911): 	at com.google.android.apps.search.googleapp.discover.v.bb.f(PG:2)
+12-22 22:33:16.749 W/A       ( 1911): 	at com.google.android.apps.search.googleapp.discover.v.bb.d(PG:15)
+12-22 22:33:16.749 W/A       ( 1911): 	at com.google.android.apps.search.googleapp.discover.v.an.invokeSuspend(PG:1)
+12-22 22:33:16.749 W/A       ( 1911): 	at i.c.b.a.a.resumeWith(PG:4)
+12-22 22:33:16.749 W/A       ( 1911): 	at kotlinx.coroutines.bk.run(PG:14)
+12-22 22:33:16.749 W/A       ( 1911): 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+12-22 22:33:16.749 W/A       ( 1911): 	at com.google.android.libraries.i.ae.run(PG:1)
+12-22 22:33:16.749 W/A       ( 1911): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-22 22:33:16.749 W/A       ( 1911): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-22 22:33:16.749 W/A       ( 1911): 	at com.google.android.libraries.i.k.run(PG:2)
+12-22 22:33:16.749 W/A       ( 1911): 	at com.google.android.libraries.i.p.run(PG:4)
+12-22 22:33:16.749 W/A       ( 1911): 	at java.lang.Thread.run(Thread.java:1012)
+12-22 22:33:16.771 D/PackageManager(  546): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-22 22:33:16.771 D/PackageManager(  546): Clear ephemeral installer activity
+12-22 22:33:16.784 E/TaskPersister(  546): File error accessing recents directory (directory doesn't exist?).
+12-22 22:33:16.977 E/OpenGLRenderer( 1911): Unable to match the desired swap behavior.
+12-22 22:33:17.113 I/ActivityManager(  546): Force stopping com.akeakademi.ake_akademi appid=10193 user=0: pkg removed
+12-22 22:33:17.161 I/DropBoxManagerService(  546): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-22 22:33:17.171 I/DropBoxManagerService(  546): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-22 22:33:17.171 I/DropBoxManagerService(  546): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-22 22:33:17.172 I/DropBoxManagerService(  546): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-22 22:33:17.277 E/TaskPersister(  546): File error accessing recents directory (directory doesn't exist?).
+12-22 22:33:17.324 W/Looper  (  546): Drained
+12-22 22:33:17.337 D/CompatibilityChangeReporter(  546): Compat change id reported: 151105954; UID 1000; state: ENABLED
+12-22 22:33:17.337 E/AppOps  (  546): attributionTag VCN not declared in manifest of android

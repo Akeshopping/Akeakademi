@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ pencere-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): OLCU_9
+son I/flutter satırı (logcat): 12-22 22:31:15.323 I/flutter ( 6487): 01:35 +2: All tests passed!
+emülatör sarmalı: 22:22:59 SARMAL_BASLADI pid=4289 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+22:31:18 qemu_pid=4293 durum=S rss_kB=3315060 thread=98 adb=device host_bos_MB=6218 swap_kullanilan_MB=0 yuk=6.90 disk_bos_MB=71683
+--- kayıp kanıtı (tani-kayip-pencere-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-pencere-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-22 22:31:17.535 W/A       ( 1911): Fetch failed. Renderable stream failure reason: USER_SIGNED_OUT
+12-22 22:31:17.535 W/A       ( 1911): DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@cd22ad)
+12-22 22:31:17.535 W/A       ( 1911): 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+12-22 22:31:17.535 W/A       ( 1911): 	at com.google.android.apps.search.googleapp.discover.w.ax.invokeSuspend(PG:5)
+12-22 22:31:17.535 W/A       ( 1911): 	at com.google.android.apps.search.googleapp.discover.w.ax.invoke(PG:1)
+12-22 22:31:17.535 W/A       ( 1911): 	at kotlinx.coroutines.f.b.a(PG:1)
+12-22 22:31:17.535 W/A       ( 1911): 	at kotlinx.coroutines.m.a(PG:11)
+12-22 22:31:17.535 W/A       ( 1911): 	at com.google.android.apps.search.googleapp.discover.w.bb.c(PG:2)
+12-22 22:31:17.535 W/A       ( 1911): 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:5)
+12-22 22:31:17.535 W/A       ( 1911): 	at com.google.android.apps.search.googleapp.discover.v.am.invoke(PG:1)
+12-22 22:31:17.535 W/A       ( 1911): 	at kotlinx.coroutines.f.b.a(PG:1)
+12-22 22:31:17.535 W/A       ( 1911): 	at kotlinx.coroutines.m.a(PG:11)
+12-22 22:31:17.535 W/A       ( 1911): 	at com.google.android.apps.search.googleapp.discover.v.al.invokeSuspend(PG:4)
+12-22 22:31:17.535 W/A       ( 1911): 	at i.c.b.a.a.resumeWith(PG:4)
+12-22 22:31:17.535 W/A       ( 1911): 	at kotlinx.coroutines.bk.run(PG:14)
+12-22 22:31:17.535 W/A       ( 1911): 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+12-22 22:31:17.535 W/A       ( 1911): 	at com.google.android.libraries.i.ae.run(PG:1)
+12-22 22:31:17.535 W/A       ( 1911): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-22 22:31:17.535 W/A       ( 1911): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-22 22:31:17.535 W/A       ( 1911): 	at com.google.android.libraries.i.k.run(PG:2)
+12-22 22:31:17.535 W/A       ( 1911): 	at com.google.android.libraries.i.p.run(PG:4)
+12-22 22:31:17.535 W/A       ( 1911): 	at java.lang.Thread.run(Thread.java:1012)
+12-22 22:31:17.536 V/WindowManager(  546): Sent Transition #26 createdAt=12-22 22:31:16.075 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRun
+12-22 22:31:17.536 V/WindowManager(  546):     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=*** taskFragmentOrganizer=null }
+12-22 22:31:17.537 V/WindowManager(  546):     info={id=26 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{8c2bdaf Task{30a9140 #8 type=standard I=com.akeakademi.ake_akademi/.MainActivity}}}
+12-22 22:31:17.588 V/MediaPlayerList( 1102): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_REMOVED
+12-22 22:31:17.591 I/RollbackManager(  546): broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=com.akeakademi.ake_akademi
+12-22 22:31:17.610 I/DropBoxManagerService(  546): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-22 22:31:17.650 V/StorageManagerService(  546): Package com.akeakademi.ake_akademi does not have legacy storage
+12-22 22:31:17.660 I/OpenGLRenderer( 1911): Davey! duration=1017ms; Flags=0, FrameTimelineVsyncId=35860, IntendedVsync=496932816049, Vsync=497549482691, InputEventId=0, HandleInputStart=497555035796, 

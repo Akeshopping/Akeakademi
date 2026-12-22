@@ -374,7 +374,9 @@ class _RotaOdagi extends StatelessWidget {
       calistir = m.calistir;
     }
     final g = veri;
-    final oran = g == null || g.gunlukHedef <= 0 ? 0.0 : (g.bugun(simdi).soru / g.gunlukHedef).clamp(0.0, 1.0).toDouble();
+    // İlerleme okunmadıysa (yükleniyor/hata) oran bilinmez: kapı çizilmez, "kapalı" gibi yanlış bir ilerleme gösterilmez.
+    final bilinen = durum == _OdakDurumu.veri || durum == _OdakDurumu.bos;
+    final double? oran = g == null || !bilinen || g.gunlukHedef <= 0 ? null : g.bugun(simdi).soru / g.gunlukHedef;
     return LayoutBuilder(builder: (context, k) => EsikKart(
       key: const ValueKey('rota-odagi'),
       oran: oran,

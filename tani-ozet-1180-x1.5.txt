@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): (yok)
+son I/flutter satırı (logcat): (yok)
+emülatör sarmalı: 22:23:15 SARMAL_BASLADI pid=4082 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+22:49:06 qemu_pid=4086 durum=S rss_kB=2884164 thread=75 adb=device host_bos_MB=8994 swap_kullanilan_MB=0 yuk=5.71 disk_bos_MB=70214
+--- kayıp kanıtı (tani-kayip-1180-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-22 22:48:12.510 E/SensorsMultiHal(  388): Dropping 1 events after blockingWrite failed.
+12-22 22:48:13.027 D/EGL_emulation( 1212): app_time_stats: avg=9124.81ms min=9124.81ms max=9124.81ms count=1
+12-22 22:48:13.210 W/A       ( 1770): One transmitter failed to send message
+12-22 22:48:13.210 W/A       ( 1770): DeadSystemException: The system died; earlier logs will point to the root cause
+12-22 22:48:17.110 E/IPCThreadState(  361): Binder transaction failure: 303220/29189/-3
+12-22 22:48:17.610 E/IPCThreadState(  361): Binder transaction failure: 303236/29189/-3
+12-22 22:48:17.693 E/SensorsMultiHal(  388): Dropping 1 events after blockingWrite failed.
+12-22 22:48:17.916 E/IPCThreadState(  361): Binder transaction failure: 303244/29189/-3
+12-22 22:48:18.192 E/IPCThreadState(  361): Binder transaction failure: 303246/29189/-3
+12-22 22:48:18.356 E/ErrorLoggingExecutor( 1770): Uncaught exception from runnable
+12-22 22:48:18.356 E/ErrorLoggingExecutor( 1770): android.os.DeadSystemRuntimeException: android.os.DeadSystemException
+12-22 22:48:18.356 E/ErrorLoggingExecutor( 1770): 	at android.app.ContextImpl.unbindService(ContextImpl.java:2173)
+12-22 22:48:18.356 E/ErrorLoggingExecutor( 1770): 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:923)
+12-22 22:48:18.356 E/ErrorLoggingExecutor( 1770): 	at com.google.apps.tiktok.account.data.manager.ce.run(PG:2)
+12-22 22:48:18.356 E/ErrorLoggingExecutor( 1770): 	at com.google.apps.tiktok.tracing.ei.run(PG:2)
+12-22 22:48:18.356 E/ErrorLoggingExecutor( 1770): 	at com.google.android.libraries.i.ae.run(PG:1)
+12-22 22:48:18.356 E/ErrorLoggingExecutor( 1770): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-22 22:48:18.356 E/ErrorLoggingExecutor( 1770): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-22 22:48:18.356 E/ErrorLoggingExecutor( 1770): 	at com.google.android.libraries.i.k.run(PG:2)
+12-22 22:48:18.356 E/ErrorLoggingExecutor( 1770): 	at com.google.android.libraries.i.p.run(PG:4)
+12-22 22:48:18.356 E/ErrorLoggingExecutor( 1770): 	at java.lang.Thread.run(Thread.java:1012)
+12-22 22:48:18.356 E/ErrorLoggingExecutor( 1770): Caused by: android.os.DeadSystemException
+12-22 22:48:18.356 E/ErrorLoggingExecutor( 1770): 	... 10 more
+12-22 22:48:18.590 E/IPCThreadState(  361): Binder transaction failure: 303253/29189/-3
+12-22 22:48:18.628 E/ErrorLoggingExecutor( 1770): Uncaught exception from runnable
+12-22 22:48:18.628 E/ErrorLoggingExecutor( 1770): DeadSystemException: The system died; earlier logs will point to the root cause
+12-22 22:48:18.779 I/Process ( 1770): Sending signal. PID: 1770 SIG: 9
+12-22 22:48:22.351 I/OpenGLRenderer( 1212): Davey! duration=12109ms; Flags=0, FrameTimelineVsyncId=12241, IntendedVsync=1478496160746, Vsync=1479579494036, InputEventId=0, HandleInputStart=14814056705
+12-22 22:48:22.869 E/SensorsMultiHal(  388): Dropping 1 events after blockingWrite failed.
+12-22 22:48:23.217 D/EGL_emulation( 1212): app_time_stats: avg=9968.22ms min=9968.22ms max=9968.22ms count=1

@@ -1,0 +1,73 @@
+=== ILK_KAYIP 19:44:54 (etiket 820-x1.0) ===
+--- kayıptan önceki son 3 örnek ---
+19:44:45 qemu_pid=4366 durum=I rss_kB=7209732 thread=140 adb=device host_bos_MB=4191 swap_kullanilan_MB=2522 yuk=2.97 disk_bos_MB=60099
+19:44:49 qemu_pid=4366 durum=I rss_kB=7209732 thread=140 adb=device host_bos_MB=4184 swap_kullanilan_MB=2521 yuk=2.98 disk_bos_MB=59993
+19:44:52 qemu_pid=4366 durum=I rss_kB=7209732 thread=140 adb=device host_bos_MB=4185 swap_kullanilan_MB=2521 yuk=2.90 disk_bos_MB=59993
+--- şimdiki durum ---
+19:44:54 qemu_pid=YOK durum=- rss_kB=- thread=- adb=error: device offline host_bos_MB=11354 swap_kullanilan_MB=1995 yuk=2.90 disk_bos_MB=69535
+--- ilgili süreçler (yalnız comm) ---
+    PID    PPID STAT   RSS     ELAPSED COMMAND
+   4470       1 Ssl   6200       12:00 adb
+--- adb devices ---
+List of devices attached
+emulator-5554          offline product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:1
+
+--- bellek (free -m) ---
+               total        used        free      shared  buff/cache   available
+Mem:           15982        4628       10485          29        1242       11353
+Swap:           3071        1995        1076
+--- bellek baskısı (PSI) ---
+some avg10=0.01 avg60=4.57 avg300=4.24 total=20074700
+full avg10=0.01 avg60=4.45 avg300=4.12 total=19431572
+--- emülatör çıkış kodu (sarmal) ---
+EMULATOR_CIKIS_KODU=139 zaman=19:44:54
+--- sarmal başladı mı ---
+19:32:44 SARMAL_BASLADI pid=4362 ppid=1 argc=15
+--- emülatör çıktısı son 40 satır ---
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAANGksHjPyykhh+kiJqWgwGvSthAKX7ZqVZVvSVIgOU56DexXp42Km2VbeaBR8RlpohfBykPnwPq/Cd1aF+jBdP9uBHTguQ8SaKG/SE0BaOCr+12Rwjwep50WcpbXF3SU4J6oH56/QtSxAnSAy10rhA/CTXAuer28Mz5l/vOP9il
+INFO         |   androidboot.qemu.avd_name=test
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f8592201000 as it is in the protected range from 0x7f8412200000 to 0x7f8592400000
+pc_memory_init: above 4g size: c0000000
+INFO         | Monitoring duration of emulator setup.
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 39138 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+ERROR        | Failed to find ColorBuffer: 259
+ERROR        | Failed to bind to texture: invalid color buffer.
+--- çekirdek günlüğü: oom/öldürme/segfault/kvm ---
+[    3.988688] kvm_intel: Using Hyper-V Enlightened VMCS
+[  821.632069] kvm: kvm [4366]: vcpu0, guest rIP: 0xffffffff90203a51 Unhandled WRMSR(0xc2) = 0xffff
+--- çökme izi adayları (yalnız ad listesi) ---
+/tmp/android-runner/emu-crash-37.3.10.db
+/var/crash
+ulimit -c = unlimited

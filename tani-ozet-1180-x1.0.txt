@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_sekme-4 
+son I/flutter satırı (logcat): 12-22 18:02:55.537 I/flutter ( 6401): 03:17 +3: All tests passed!
+emülatör sarmalı: 17:53:14 SARMAL_BASLADI pid=4217 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+18:02:59 qemu_pid=4221 durum=S rss_kB=7578484 thread=99 adb=device host_bos_MB=2328 swap_kullanilan_MB=91 yuk=4.18 disk_bos_MB=71685
+--- kayıp kanıtı (tani-kayip-1180-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-22 18:02:59.358 D/CarrierSvcBindHelper( 1150): onPackageRemoved: com.akeakademi.ake_akademi
+12-22 18:02:59.359 D/CarrierSvcBindHelper( 1150): No carrier app for: 0
+12-22 18:02:59.367 V/MediaPlayerList( 1122): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_REMOVED
+12-22 18:02:59.367 V/MediaPlayerList( 1122): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_REMOVED
+12-22 18:02:59.386 D/ActivityManager(  551): sync unfroze 3479 com.google.android.documentsui for 3
+12-22 18:02:59.387 D/CompatibilityChangeReporter( 3479): Compat change id reported: 150939131; UID 10099; state: ENABLED
+12-22 18:02:59.387 I/ProvidersCache( 3479): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-22 18:02:59.398 W/MediaProvider( 1807): WorkProfileOwnerApps cache is empty
+12-22 18:02:59.400 I/ProvidersCache( 3479): Updating roots due to change on user 0at content://com.android.externalstorage.documents/
+12-22 18:02:59.435 D/ActivityManager(  551): sync unfroze 2915 com.android.chrome for 3
+12-22 18:02:59.440 D/ActivityManager(  551): sync unfroze 1716 com.google.android.apps.wellbeing for 3
+12-22 18:02:59.446 W/WindowMagnificationMgr(  551): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 18:02:59.447 W/TimedProcessReaper( 1716): Memory state is: 300
+12-22 18:02:59.456 W/WifiService(  551): Couldn't get PackageInfo for package:com.akeakademi.ake_akademi
+12-22 18:02:59.456 D/WifiService(  551): Remove settings for package:com.akeakademi.ake_akademi
+12-22 18:02:59.456 D/WifiConfigManager(  551): Remove all networks for app ApplicationInfo{bcf29c com.akeakademi.ake_akademi}
+12-22 18:02:59.464 I/InputReader(  551): Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-22 18:02:59.474 V/StorageManagerService(  551): Package com.akeakademi.ake_akademi does not have legacy storage
+12-22 18:02:59.474 I/RollbackManager(  551): broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=com.akeakademi.ake_akademi
+12-22 18:02:59.482 D/ActivityManager(  551): sync unfroze 1151 com.android.settings for 10
+12-22 18:02:59.482 D/WifiConfigStore(  551): Writing to stores completed in 25 ms.
+12-22 18:02:59.483 I/PasspointManager(  551): No app ops listener found for com.akeakademi.ake_akademi
+12-22 18:02:59.484 D/ActivityManager(  551): sync unfroze 3970 com.android.dynsystem:dynsystem for 10
+12-22 18:02:59.485 D/ActivityManager(  551): sync unfroze 3947 com.android.dynsystem for 10
+12-22 18:02:59.490 D/ActivityManager(  551): sync unfroze 2593 com.android.localtransport for 10
+12-22 18:02:59.492 D/ActivityManager(  551): sync unfroze 1937 com.android.keychain for 10
+12-22 18:02:59.506 W/WifiService(  551): Couldn't get PackageInfo for package:com.akeakademi.ake_akademi
+12-22 18:02:59.508 E/AppOps  (  551): attributionTag VCN not declared in manifest of android
+12-22 18:02:59.509 D/WifiService(  551): Remove settings for package:com.akeakademi.ake_akademi
+12-22 18:02:59.509 D/WifiConfigManager(  551): Remove all networks for app ApplicationInfo{64c37b8 com.akeakademi.ake_akademi}

@@ -1756,6 +1756,11 @@ html.fx-lite :is(.top,.tabbar,.cam-nav){-webkit-backdrop-filter:none;backdrop-fi
 .task .duz{border:0;background:none;cursor:pointer;display:grid;place-items:center;flex:none;min-width:44px;min-height:44px;color:var(--ink2)}
 .task .duz svg{width:18px;height:18px}
 .btn.sil{margin-left:auto;color:var(--bad)}
+.sec-liste{display:grid;width:100%}
+.sec-liste button{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.sec-liste i{flex:none;width:20px;height:20px;border:2px solid var(--line-strong);border-radius:50%;background:var(--card)}
+.sec-liste [aria-pressed="true"] i{border:6px solid var(--coral)}
+.sec-liste small{margin-left:6px;color:var(--ink2)}
 .net-cizgi{display:block;width:100%;max-width:460px;font:500 12px var(--f-body)}
 .net-cizgi polyline{fill:none;stroke:var(--coral);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
 .net-cizgi circle{fill:var(--coral);stroke:var(--card);stroke-width:2}
@@ -7927,7 +7932,7 @@ Object.assign(ADM_ACT, {
 /* ===== Yeni özellikler: erişilebilirlik (15), sesli okuma, benzer soru üretici (11), yanlış defterinde aralıklı tekrar (2) ===== */
 
 /* ---------- 15 · Erişilebilirlik: tema, yazı boyutu, okuma dostu yazı tipi ---------- */
-const ERISIM = { tema: LS.get("ake.tema") || "auto", yazi: LS.get("ake.yazi") || "n", font: LS.get("ake.font") || "std", hareket: LS.get("ake.hareket") || "on", acilis: LS.get("ake.acilis") || "esik", pal: LS.get("ake.pal") || "mercan", saydam: LS.get("ake.saydam") === "off" ? "off" : "on", saydamSv: LS.get("ake.saydamSv") === "belirgin" ? "belirgin" : "dengeli" };
+const ERISIM = { tema: LS.get("ake.tema") || "auto", yazi: LS.get("ake.yazi") || "n", font: LS.get("ake.font") || "std", hareket: LS.get("ake.hareket") || "on", acilis: LS.get("ake.acilis") || "esik", siklik: LS.get("ake.acilisSiklik") || "ilk", pal: LS.get("ake.pal") || "mercan", saydam: LS.get("ake.saydam") === "off" ? "off" : "on", saydamSv: LS.get("ake.saydamSv") === "belirgin" ? "belirgin" : "dengeli" };
 const stOpt = () => ({ n: [3, 5, 10, 20, 30, 70, 80].includes(UI.studio.n) ? UI.studio.n : 10, d: [1, 2, 3].includes(UI.studio.d) ? UI.studio.d : 0 });
 function stBaslat(b, baslik, o) {
   if (!b.qs.length) { toast("Bu seçimde soru bulunamadı. Zorluğu 'Karışık' yap ya da başka bir konu seç."); return; }
@@ -8059,9 +8064,10 @@ function erisimUygula() {
 }
 function erisimSet(k, v) {
   if (k === "cam") { if (!["opak", "dengeli", "berrak"].includes(v)) return; ERISIM.saydam = v === "opak" ? "off" : "on"; ERISIM.saydamSv = v === "berrak" ? "belirgin" : "dengeli"; LS.set("ake.saydam", ERISIM.saydam); LS.set("ake.saydamSv", ERISIM.saydamSv); erisimUygula(); render(); return; }
-  const ok = { tema: ["auto", "light", "dark"], yazi: ["n", "l", "xl"], font: ["std", "okuma"], hareket: ["on", "off"], acilis: ["esik", "iz", "yogunlas", "sayfa"], pal: ["mercan", "zumrut", "lavanta", "bakir"], saydam: ["on", "off"], saydamSv: ["dengeli", "belirgin"] };
+  const ok = { tema: ["auto", "light", "dark"], yazi: ["n", "l", "xl"], font: ["std", "okuma"], hareket: ["on", "off"], acilis: ["esik", "iz", "yogunlas", "sayfa"], siklik: ["ilk", "gun", "her", "kapali"], pal: ["mercan", "zumrut", "lavanta", "bakir"], saydam: ["on", "off"], saydamSv: ["dengeli", "belirgin"] };
   if (!ok[k] || !ok[k].includes(v)) return;
-  ERISIM[k] = v; LS.set("ake." + k, v); erisimUygula(); render();
+  if (k === "siklik") atlGorulduYaz();   /* seçim anında oynatmaz; sıradaki uygun girişte geçerli olur */
+  ERISIM[k] = v; LS.set(k === "siklik" ? "ake.acilisSiklik" : "ake." + k, v); erisimUygula(); render();
 }
 if (window.matchMedia) try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (ERISIM.tema === "auto") render(); }); } catch (e) { }
 erisimUygula();
@@ -8084,6 +8090,7 @@ function erisimKart() {
       <div class="ake-acilis-secim" role="group" aria-label="Açılış animasyonu seçimi">
         ${[["esik", "Eşik Kapısı", "Sinematik yolculuk"], ["iz", "Işık İzi", "Logonun çizilişi"], ["yogunlas", "Ders Yörüngesi", "Renklerin birleşimi"], ["sayfa", "Sayfa Akışı", "Bilgiden logoya"]].map(([k, ad, aciklama]) => `<button type="button" class="ake-acilis-kart${ERISIM.acilis === k ? " on" : ""}" data-a="erisim" data-k="acilis" data-v="${k}" aria-pressed="${ERISIM.acilis === k}"><span class="ake-acilis-ikon" aria-hidden="true">${k === "esik" ? "◫" : k === "iz" ? "⌁" : k === "yogunlas" ? "◌" : "▤"}</span><span><strong>${ad}</strong><small>${aciklama}</small></span></button>`).join("")}
       </div><button type="button" class="btn sm" data-a="acilisOnizle">Seçili açılışı izle</button></div>
+    <div class="erisim-row ake-acilis-ayar"><b id="siklik-ad">Ne zaman oynasın?</b><div class="sec-liste" role="group" aria-labelledby="siklik-ad">${[["ilk", "Yalnızca ilk ziyaret"], ["gun", "Her gün ilk giriş"], ["her", "Her giriş"], ["kapali", "Animasyonu kapat"]].map(([k, ad]) => `<button type="button" data-a="erisim" data-k="siklik" data-v="${k}" aria-pressed="${acilisSiklik() === k}"><i aria-hidden="true"></i><span>${ad}${k === "ilk" ? ` <small>varsayılan</small>` : ""}</span></button>`).join("")}</div>${atlHareketAz() ? `<p class="small muted">Hareket kapalı olduğu için açılış şu an oynatılmaz; seçimin saklanır.</p>` : ""}</div>
     <p class="small muted">Otomatik tema, telefonunun ya da bilgisayarının açık/koyu ayarını izler. Okuma dostu yazı tipi, harflerin birbirine karışmaması için tasarlanmıştır.</p>
     ${bsesSatiri()}
     <div class="erisim-row"><b>Sesli okuma</b>${ses ? `<button type="button" class="btn sm" data-a="sesDene">${icon("ses")} Dene</button>` : `<span class="small muted">Bu tarayıcı sesli okumayı desteklemiyor.</span>`}</div>
@@ -10967,9 +10974,17 @@ function atlIntro(zorla) {
   raf = requestAnimationFrame(step);
 }
 /* ana sayfa dahil her sayfada: sayfa her yenilendiğinde 3B açılışı oynat */
-/* Açılış politikası: tam animasyon YALNIZ ilk ziyarette otomatik oynar; geri dönen ziyaretçi beklemez. Eski kayıtlar (ake.intro / ake.intro3d) da "görüldü" sayılır. "Önizle" (zorla) her zaman çalışır. */
-function atlGoruldu() { try { return !!(LS.get("ake.acilis.goruldu") || LS.get("ake.intro3d") || LS.get("ake.intro")); } catch (e) { return false; } }
-function atlGorulduYaz() { try { LS.set("ake.acilis.goruldu", "1"); } catch (e) { } }
+/* Açılış politikası: varsayılan YALNIZ ilk ziyaret; kullanıcı Ayarlar'dan "her gün ilk giriş", "her giriş" (sekme oturumunda bir kez; yenilemede tekrar etmez) ya da "kapalı" seçebilir. Eski kayıtlar (ake.intro / ake.intro3d) da "görüldü" sayılır. "Önizle" (zorla) her zaman çalışır. */
+const acilisSiklik = () => ["gun", "her", "kapali"].includes(ERISIM.siklik) ? ERISIM.siklik : "ilk";
+function atlGoruldu() {
+  try {
+    const k = acilisSiklik(); if (k === "kapali") return true;
+    if (k === "her") return sessionStorage.getItem("ake.acilisOturum") === "1";
+    if (k === "gun") return LS.get("ake.acilisGun") === dayKey();
+    return !!(LS.get("ake.acilis.goruldu") || LS.get("ake.intro3d") || LS.get("ake.intro"));
+  } catch (e) { return acilisSiklik() !== "ilk"; }
+}
+function atlGorulduYaz() { try { LS.set("ake.acilis.goruldu", "1"); LS.set("ake.acilisGun", dayKey()); sessionStorage.setItem("ake.acilisOturum", "1"); } catch (e) { } }
 function atl3dIlk() { if (window.__atl3d || document.getElementById("atlIntro") || atlHareketAz() || atlGoruldu()) return; atlGorulduYaz(); if (ERISIM.acilis !== "esik" && akeAlternatifAcilis(ERISIM.acilis)) return; atl3dAcilis(); }
 function atlKur() { if (route() !== "tanitim") return; ATLAS.mount(); atlIntro(false); }
 

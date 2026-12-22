@@ -1,0 +1,13 @@
+// Açılış animasyonunun sıklığı: varsayılan yalnız ilk ziyaret; gün/her/kapalı seçimleri; yenilemede ve seçim anında oynamaz; hareket azaltmada hiç oynamaz.
+import { sayfaAc, sonuc, t } from "./yardimci/sayfa.mjs";
+const oynadi = p => p.evaluate(() => !!document.getElementById("atlIntro") || !!window.__say), izle = c => c.addInitScript(() => { document.addEventListener("DOMContentLoaded", () => new MutationObserver(() => { if (document.getElementById("atlIntro")) window.__say = 1; }).observe(document.body, { childList: true })); });
+let son; const dene = async (ls, is) => { const s = await sayfaAc({ hareket: is && is.hareket || "no-preference", lsTam: { "ake.acilis": "iz", ...ls } }); son = s.kapat; await izle(s.c); return s; };
+const gir = async (s, yeniSekme) => { let p = s.p; if (yeniSekme) p = await s.c.newPage(); await p.goto(s.URL0 + (yeniSekme ? "" : "?y=" + Math.random()) + "#bugun"); await p.waitForTimeout(1100); return oynadi(p); };
+{ const s = await dene({}); t("varsayılan: ilk ziyarette oynar", await oynadi(s.p) || await s.p.evaluate(() => localStorage.getItem("ake.acilis.goruldu") === "1")); t("varsayılan: ikinci girişte oynamaz", !(await gir(s, true))); }
+{ const s = await dene({ "ake.acilis.goruldu": "1", "ake.acilisSiklik": "her" }); t("her giriş: aynı sekmede yenileme tekrar oynatmaz", !(await gir(s))); t("her giriş: yeni girişte oynar", await gir(s, true)); }
+{ const s = await dene({ "ake.acilis.goruldu": "1", "ake.acilisSiklik": "gun" }); t("her gün: aynı gün ikinci kez oynamaz", !(await gir(s, true))); await s.p.evaluate(() => localStorage.setItem("ake.acilisGun", "2020-01-01")); t("her gün: yeni günde oynar", await gir(s, true)); }
+{ const s = await dene({ "ake.acilisSiklik": "kapali" }); t("kapalı: ilk ziyarette bile oynamaz", !(await oynadi(s.p)) && !(await gir(s, true))); }
+{ const s = await dene({ "ake.acilisSiklik": "her" }, { hareket: "reduce" }); t("hareketi azalt: hiçbir seçimde oynamaz", !(await gir(s, true))); }
+{ const s = await dene({ "ake.acilis.goruldu": "1" }); await s.p.evaluate(() => { location.hash = "#ayarlar"; }); await s.p.waitForTimeout(300); const b = s.p.locator('[data-k="siklik"]'); t("dört seçenek, varsayılan seçili", (await b.count()) === 4 && (await b.nth(0).getAttribute("aria-pressed")) === "true");
+  await s.p.evaluate(() => { window.__say = 0; }); await b.nth(2).click(); await s.p.waitForTimeout(500); t("seçince hemen oynamaz, tercih saklanır", !(await s.p.evaluate(() => !!document.getElementById("atlIntro"))) && (await s.p.evaluate(() => localStorage.getItem("ake.acilisSiklik"))) === "her"); t("sayfa hatası yok", !s.hata.length, s.hata); }
+await son(); sonuc();

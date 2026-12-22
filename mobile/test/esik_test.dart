@@ -380,6 +380,7 @@ void main() {
       final m = await _ac(t, _hesap(), depo: depo);
       await t.pumpWidget(MaterialApp(theme: akeTema(koyu: false), home: OdakOdasi(model: m, hesapBugunDk: 0)));
       expect(find.byType(Image), findsNWidgets(2));
+      expect(find.byKey(const ValueKey('odak-oda-gecis')), findsOneWidget, reason: 'dikeyde saatin altında geçiş var');
       await t.tap(find.byKey(const ValueKey('odak-oda-isik')));
       await t.pump();
       expect(await depo.oku('odak_isik'), 'kapali');

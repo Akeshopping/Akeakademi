@@ -123,6 +123,12 @@ class _OdakOdasiState extends State<OdakOdasi> with WidgetsBindingObserver {
         backgroundColor: t.kagit,
         body: Stack(fit: StackFit.expand, children: [
           if (sahne) ...[kat(0), kat(1)],
+          // Dikeyde saat kemerin üstüne gelebilir: kâğıt renginden saydama yumuşak geçiş rakamları her palette okunur tutar.
+          if (sahne && !yatay)
+            DecoratedBox(
+              key: const ValueKey('odak-oda-gecis'),
+              decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, stops: const [0, 0.16, 0.36], colors: [t.kagit.withValues(alpha: 0.86), t.kagit.withValues(alpha: 0.86), t.kagit.withValues(alpha: 0)])),
+            ),
           SafeArea(
             child: Column(children: [
               Padding(

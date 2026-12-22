@@ -363,6 +363,17 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('gorev-kaydet')));
       await ek('64-plan-gorev-eklendi-$tema');
+      // Odak Odası: aynı sayaç, tam sayfa (sayaç başlatılmadan görüntülenir)
+      if (find.byKey(const ValueKey('odak-tam')).evaluate().isEmpty) {
+        await t.scrollUntilVisible(find.byKey(const ValueKey('odak-tam')), 250, scrollable: sayfaKaydiriciIlk());
+      }
+      await t.ensureVisible(find.byKey(const ValueKey('odak-tam')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('odak-tam')));
+      await ek('65-odak-odasi-$tema');
+      expect(find.byKey(const ValueKey('odak-odasi-sayfa')), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('odak-oda-geri')));
+      await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('menu-geri')));
       await t.pumpAndSettle();
       // Premium hesapta menüye iki giriş eklenir; dar ekranda Ayarlar kıvrımın altında kalabilir.

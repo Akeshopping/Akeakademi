@@ -154,7 +154,7 @@ class GelisimOzeti {
     final g14 = v.sonGunler(simdi, 14);
     final onceki = g14.take(7).toList(), son = g14.skip(7).toList();
     int topla(List<GunSayisi> l, int Function(GunSayisi) f) => l.fold(0, (a, g) => a + f(g));
-    final zayifListe = v.konular.where((k) => k.cozulen >= 5 && k.konu.isNotEmpty && k.yuzde < 70).toList()..sort((a, b) => a.yuzde != b.yuzde ? a.yuzde.compareTo(b.yuzde) : b.cozulen.compareTo(a.cozulen));
+    final zayifListe = zayifKonular(v.konular);
     DenemeKaydi? sonD, oncekiD;
     if (v.denemeler.length >= 2) {
       sonD = v.denemeler.last;

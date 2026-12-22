@@ -42,6 +42,17 @@ class KonuBasarisi {
   int get yuzde => cozulen == 0 ? 0 : (dogru * 100 / cozulen).round();
 }
 
+/// Zayıf konu kuralı (site ile AYNI): konuda en az 5 cevaplı soru ve doğru oranı %70'in ALTINDA. Karşılaştırma yuvarlanmamış oranla yapılır.
+const int kZayifEnAzSoru = 5;
+const double kZayifOran = 0.70;
+bool zayifMi(KonuBasarisi k) => k.konu.isNotEmpty && k.cozulen >= kZayifEnAzSoru && k.dogru / k.cozulen < kZayifOran;
+
+/// En zayıftan başlayarak; oran eşitse çok çözülen önce.
+List<KonuBasarisi> zayifKonular(List<KonuBasarisi> konular) {
+  double oran(KonuBasarisi k) => k.dogru / k.cozulen;
+  return konular.where(zayifMi).toList()..sort((a, b) => oran(a) != oran(b) ? oran(a).compareTo(oran(b)) : b.cozulen.compareTo(a.cozulen));
+}
+
 class HesapVerisi {
   final String ad;
   final String alan;

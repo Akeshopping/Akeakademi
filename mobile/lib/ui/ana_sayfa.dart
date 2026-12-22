@@ -95,7 +95,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
 
   (List<Widget>, List<Widget>) _icerik(HesapVerisi v) {
     final t = context.ake;
-    final zayif = v.konular.where((k) => k.cozulen >= 5).toList()..sort((a, b) => a.yuzde.compareTo(b.yuzde));
+    final zayif = zayifKonular(v.konular);
     return (<Widget>[
       const SizedBox(height: 14),
       _Program(model: widget.model, veri: v, gorevIsaretle: _gorevIsaretle, mesgul: _gorevMesgul),
@@ -106,12 +106,12 @@ class _AnaSayfaState extends State<AnaSayfa> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Text('Tekrar çözmeye değer', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
-          Text('En az 5 soru çözdüğün konulardan başarısı en düşük olanlar.', style: TextStyle(color: t.murekkep2, fontSize: 13, height: 1.4)),
+          Text('En az 5 soru çözdüğün ve doğru oranın %70\'in altında kalan konular.', style: TextStyle(color: t.murekkep2, fontSize: 13, height: 1.4)),
           const SizedBox(height: 6),
           if (zayif.isEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 14),
-              child: Text('Henüz yeterli çözümün yok. Birkaç konudan soru çözdükçe zayıf konuların burada görünür.', style: TextStyle(color: t.murekkep3, height: 1.4)),
+              child: Text(v.konular.any((k) => k.konu.isNotEmpty && k.cozulen >= kZayifEnAzSoru) ? 'Şu an %70\'in altında konun yok.' : 'Henüz yeterli çözümün yok. Bir konudan en az 5 soru çözünce burada değerlendirilir.', style: TextStyle(color: t.murekkep3, height: 1.4)),
             )
           else
             for (final k in zayif.take(3)) _KonuSatiri(konu: k, model: widget.model),
@@ -146,7 +146,7 @@ List<ProgramMaddesi> programMaddeleri(HesapVerisi v, DateTime simdi, {required U
     eylem: 'Çöz',
     calistir: () => model.sekmeGit(1),
   ));
-  final zayif = v.konular.where((k) => k.cozulen >= 3 && k.konu.isNotEmpty).toList()..sort((a, b) => a.yuzde != b.yuzde ? a.yuzde.compareTo(b.yuzde) : b.cozulen.compareTo(a.cozulen));
+  final zayif = zayifKonular(v.konular);
   for (final k in zayif.take(2)) {
     final n = bugun.konuSayisi['${k.ders}|${k.konu}'] ?? 0;
     cikti.add(ProgramMaddesi(

@@ -1,0 +1,131 @@
+================ TABLET TANI ÖZETİ 1180-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_sekme-3 
+son I/flutter satırı (logcat): 12-22 20:19:41.587 I/flutter ( 6243): DOKUNMA_DURUMU_sekme-3 (bu koşudan ölçüldü): hedefUst=279.8 hedefAlt=335.8 dokunulabilir=true kaydirici pixels=0.0 max=0.0 gorunenYukseklik=654.2 boyut=1180.0x760
+emülatör sarmalı: 20:12:28 SARMAL_BASLADI pid=4607 ppid=1 argc=15
+emülatör çıkış kodu: EMULATOR_CIKIS_KODU=139 zaman=20:20:55
+ilk kayıp örneği: 20:20:55 qemu_pid=YOK durum=- rss_kB=- thread=- adb=error: device offline host_bos_MB=11143 swap_kullanilan_MB=2337 yuk=2.84 disk_bos_MB=69536
+kayıptan önceki son sağlıklı örnek:
+20:20:53 qemu_pid=4611 durum=I rss_kB=7061152 thread=117 adb=device host_bos_MB=4095 swap_kullanilan_MB=2871 yuk=2.84 disk_bos_MB=60376
+--- kayıp kanıtı (tani-kayip-1180-x1.5.txt) ---
+=== ILK_KAYIP 20:20:55 (etiket 1180-x1.5) ===
+--- kayıptan önceki son 3 örnek ---
+20:20:47 qemu_pid=4611 durum=I rss_kB=7061152 thread=117 adb=device host_bos_MB=4091 swap_kullanilan_MB=2874 yuk=3.00 disk_bos_MB=60700
+20:20:50 qemu_pid=4611 durum=I rss_kB=7061152 thread=117 adb=device host_bos_MB=4098 swap_kullanilan_MB=2874 yuk=3.00 disk_bos_MB=60500
+20:20:53 qemu_pid=4611 durum=I rss_kB=7061152 thread=117 adb=device host_bos_MB=4095 swap_kullanilan_MB=2871 yuk=2.84 disk_bos_MB=60376
+--- şimdiki durum ---
+20:20:55 qemu_pid=YOK durum=- rss_kB=- thread=- adb=error: device offline host_bos_MB=11144 swap_kullanilan_MB=2337 yuk=2.84 disk_bos_MB=69536
+--- ilgili süreçler (yalnız comm) ---
+    PID    PPID STAT   RSS     ELAPSED COMMAND
+   4716       1 Ssl   7328       08:16 adb
+--- adb devices ---
+List of devices attached
+emulator-5554          offline product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:1
+
+--- bellek (free -m) ---
+               total        used        free      shared  buff/cache   available
+Mem:           15983        4818       10145          28        1393       11164
+Swap:           3071        2337         734
+--- bellek baskısı (PSI) ---
+some avg10=0.23 avg60=5.07 avg300=2.40 total=10358181
+full avg10=0.22 avg60=4.79 avg300=2.24 total=9591392
+--- emülatör çıkış kodu (sarmal) ---
+EMULATOR_CIKIS_KODU=139 zaman=20:20:55
+--- sarmal başladı mı ---
+20:12:28 SARMAL_BASLADI pid=4607 ppid=1 argc=15
+--- emülatör çıktısı son 40 satır ---
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAEFxBew/4V9bpbeHFdSi2yO4SIm2lxdUSogB9qenVjjCSC7tWSFD/wJmtfP9VGY5yOx0anNiq5VCk1BTRvH3v4KiOfH4lFTuxI44xaJnDQGfja54DABTOBRxaq/EtSdnZ4C2/OUc5ZvaCGESR61pEXcsmesvA3JDmYG4bQTxhKY
+INFO         |   androidboot.qemu.avd_name=test
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7efe38a01000 as it is in the protected range from 0x7efcb8a00000 to 0x7efe38c00000
+pc_memory_init: above 4g size: c0000000
+INFO         | Monitoring duration of emulator setup.
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 37279 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+ERROR        | Failed to find ColorBuffer: 272
+ERROR        | Failed to bind to texture: invalid color buffer.
+--- çekirdek günlüğü: oom/öldürme/segfault/kvm ---
+[    0.492645] x86/fpu: Supporting XSAVE feature 0x1000: 'Control-flow Kernel registers (KVM only)'
+[    4.192448] kvm_amd: TSC scaling supported
+[    4.192453] kvm_amd: Nested Virtualization enabled
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.5.txt) ---
+core_pattern=|/usr/lib/systemd/systemd-coredump %P %u %g %s %t %c %h %d %F
+--- emülatör çıktısındaki grafik/bellek hata sayıları ---
+      1 invalid color buffer
+      1 Failed to find ColorBuffer
+      1 Failed to bind to texture
+--- .dmp dosyaları (son 120 dk) ---
+--- crashpad dizin içeriği (ad listesi) ---
+/tmp/android-runner
+/tmp/android-runner/netsimd
+/tmp/android-runner/netsimd/netsim_artifacts_2026-12-22-20-20-55.zip
+/tmp/android-runner/netsimd/netsim_session_stats.json
+/tmp/android-runner/netsimd/netsim_stdout.log
+/tmp/android-runner/netsimd/netsim_stderr.log
+/tmp/android-runner/emu-crash-37.3.10.db
+/tmp/android-runner/emu-crash-37.3.10.db/attachments
+/tmp/android-runner/emu-crash-37.3.10.db/new
+/tmp/android-runner/emu-crash-37.3.10.db/settings.dat
+/tmp/android-runner/emu-crash-37.3.10.db/completed
+/tmp/android-runner/emu-crash-37.3.10.db/pending
+(çözümlenecek .dmp bulunamadı: çöküş izi YAKALANAMADI)
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-22 20:19:28.884 W/WindowOnBackDispatcher( 6243): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-22 20:19:29.321 D/EGL_emulation( 6243): app_time_stats: avg=173.16ms min=111.85ms max=238.16ms count=6
+12-22 20:19:30.390 D/EGL_emulation( 6243): app_time_stats: avg=133.60ms min=100.63ms max=210.15ms count=8
+12-22 20:19:31.279 D/EGL_emulation( 6243): app_time_stats: avg=3770.60ms min=3770.60ms max=3770.60ms count=1
+12-22 20:19:31.587 D/EGL_emulation( 6243): app_time_stats: avg=299.19ms min=124.89ms max=612.71ms count=4
+12-22 20:19:31.703 D/FlutterJNI( 6243): Sending viewport metrics to the engine.
+12-22 20:19:32.587 D/EGL_emulation( 6243): app_time_stats: avg=142.89ms min=13.74ms max=227.49ms count=7
+12-22 20:19:33.247 I/VoiceInputManagerWrapper( 1665): VoiceInputManagerWrapper.shutdownVoiceInternal():95 shutdownVoiceInternal()
+12-22 20:19:33.690 D/EGL_emulation( 6243): app_time_stats: avg=220.48ms min=215.12ms max=226.78ms count=5
+12-22 20:19:34.362 D/StatusBarIconController(  911): ignoring old pipeline callback because the new wifi icon is enabled
+12-22 20:19:34.793 D/EGL_emulation( 6243): app_time_stats: avg=137.90ms min=18.45ms max=231.03ms count=8
+12-22 20:19:35.462 D/EGL_emulation( 6243): app_time_stats: avg=2091.41ms min=435.14ms max=3747.68ms count=2
+12-22 20:19:35.738 D/ActivityManager(  546): freezing 5536 com.google.android.gms
+12-22 20:19:35.807 D/EGL_emulation( 6243): app_time_stats: avg=253.37ms min=215.80ms max=363.08ms count=4
+12-22 20:19:36.907 D/EGL_emulation( 6243): app_time_stats: avg=100.04ms min=14.83ms max=221.06ms count=11
+12-22 20:19:37.365 D/StatusBarIconController(  911): ignoring old pipeline callback because the new wifi icon is enabled
+12-22 20:19:38.012 D/EGL_emulation( 6243): app_time_stats: avg=138.04ms min=27.41ms max=217.52ms count=8
+12-22 20:19:38.252 D/audioserver(  414): FGS Logger Transaction failed
+12-22 20:19:38.252 D/audioserver(  414): -129
+12-22 20:19:38.301 D/AudioFlinger(  414): mixer(0x78fb064e3930) throttle end: throttle time(33)
+12-22 20:19:38.413 D/audioserver(  414): FGS Logger Transaction failed
+12-22 20:19:38.413 D/audioserver(  414): -129
+12-22 20:19:38.510 D/StatusBarIconController(  911): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-22 20:19:39.151 D/EGL_emulation( 6243): app_time_stats: avg=142.37ms min=58.47ms max=221.04ms count=8
+12-22 20:19:39.821 D/EGL_emulation( 6243): app_time_stats: avg=4359.08ms min=4359.08ms max=4359.08ms count=1
+12-22 20:19:40.053 D/FlutterJNI( 6243): Sending viewport metrics to the engine.
+12-22 20:19:40.269 D/EGL_emulation( 6243): app_time_stats: avg=186.23ms min=139.76ms max=218.60ms count=6
+12-22 20:19:41.291 D/android.hardware.audio@7.1-impl.ranchu(  362): threadLoop: entering standby, frames: 299200
+12-22 20:19:41.442 D/EGL_emulation( 6243): app_time_stats: avg=195.54ms min=94.34ms max=223.67ms count=6
+12-22 20:19:41.587 I/flutter ( 6243): DOKUNMA_DURUMU_sekme-3 (bu koşudan ölçüldü): hedefUst=279.8 hedefAlt=335.8 dokunulabilir=true kaydirici pixels=0.0 max=0.0 gorunenYukseklik=654.2 boyut=1180.0x760

@@ -67,11 +67,8 @@ for OLCEK in $YAZI_OLCEKLERI; do
   rm -rf ekran-kanit
   # TANI (yalnız gözlem; çıkış kodunu ve akışı değiştirmez): qemu/adb/bellek örnekleyici + sınırlı logcat. Ayrıntı: tool/emulator_tani_tablet.sh
   bash tool/emulator_tani_tablet.sh basla "$G" "$OLCEK" || true
-  # AKE_APK_DIZIN verilirse AYNI testin önceden derlenmiş APK'sı kullanılır (genislik-<G>.apk, aynı GENISLIK tanımıyla): emülatör çalışırken Gradle
-  # derlemesi bellek ve işlemciyi paylaşmaz, her işte yeniden bağımlılık indirilmez. Verilmezse eski yol (yerinde derleme) aynen çalışır.
-  DERLENMIS=(); [ -n "${AKE_APK_DIZIN:-}" ] && DERLENMIS=(--use-application-binary="$AKE_APK_DIZIN/genislik-$G.apk")
   $FLUTTER drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/ekranlar_test.dart -d emulator-5554 \
-    ${DERLENMIS[@]+"${DERLENMIS[@]}"} --dart-define=GENISLIK=$G 2>&1 | tee kanit/drive-$G-x$OLCEK.log
+    --dart-define=GENISLIK=$G 2>&1 | tee kanit/drive-$G-x$OLCEK.log
   DRIVE_KODU=${PIPESTATUS[0]}   # tee'nin değil flutter'ın çıkış kodu; hemen okunmalı
   bash tool/emulator_tani_tablet.sh bitir "$G" "$OLCEK" || true   # özeti günlüğe basar; kanıt dosyaları kanit/tani-*
   if grep -q "ILK_KAYIP" "kanit/tani-kayip-$G-x$OLCEK.txt" 2>/dev/null; then

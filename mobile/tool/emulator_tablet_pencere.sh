@@ -70,8 +70,7 @@ for OLCEK in ${1:-1.0}; do
       if [ -n "$I" ] && [ "$I" != "$GORULEN" ]; then GORULEN=$I; echo ">> $I"; uygula "${I##*_}"; fi
       sleep 1
     done ) & IZLE=$!
-  DERLENMIS=(); [ -n "${AKE_APK_DIZIN:-}" ] && DERLENMIS=(--use-application-binary="$AKE_APK_DIZIN/pencere.apk")
-  $FLUTTER drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/pencere_test.dart -d emulator-5554 ${DERLENMIS[@]+"${DERLENMIS[@]}"} 2>&1 | tee -a "$LOG"
+  $FLUTTER drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/pencere_test.dart -d emulator-5554 2>&1 | tee -a "$LOG"
   KOD=${PIPESTATUS[0]}
   kill $IZLE 2>/dev/null; wait $IZLE 2>/dev/null
   bash tool/emulator_tani_tablet.sh bitir $G "$OLCEK" || true
@@ -79,4 +78,5 @@ for OLCEK in ${1:-1.0}; do
   for f in ekran-kanit/*.png; do [ -e "$f" ] && cp "$f" "kanit/ekranlar/x$OLCEK-$(basename "$f")"; done
   if [ "$KOD" != 0 ] || grep -q "Some tests failed" "$LOG"; then yaz "TABLET_DRIVE_HATA_pencere_x$OLCEK kod=$KOD"; HATA=1; else yaz "TABLET_PENCERE_TAMAM_x$OLCEK"; fi
 done
+[ "$HATA" = 0 ] && yaz "TABLET_TAMAM_pencere"   # iş akışındaki kanıt denetimi bu satırı arar
 exit $HATA

@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_sekme-4 
+son I/flutter satırı (logcat): 12-22 20:04:12.587 I/flutter ( 6457): 03:24 +3: All tests passed!
+emülatör sarmalı: 19:54:05 SARMAL_BASLADI pid=4236 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+20:04:19 qemu_pid=4240 durum=S rss_kB=7034428 thread=97 adb=device host_bos_MB=1760 swap_kullanilan_MB=1053 yuk=5.29 disk_bos_MB=71667
+--- kayıp kanıtı (tani-kayip-820-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-22 20:04:19.042 E/AppOps  (  548): attributionTag VCN not declared in manifest of android
+12-22 20:04:19.043 I/InputReader(  548): Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-22 20:04:19.054 I/.gms.persistent( 5713): Background concurrent copying GC freed 80810(3697KB) AllocSpace objects, 2(328KB) LOS objects, 49% free, 12MB/24MB, paused 36us,48us total 151.006ms
+12-22 20:04:19.058 D/WifiConfigStore(  548): Writing to stores completed in 32 ms.
+12-22 20:04:19.058 I/PasspointManager(  548): No app ops listener found for com.akeakademi.ake_akademi
+12-22 20:04:19.063 I/system_server(  548): Background young concurrent copying GC freed 636120(22MB) AllocSpace objects, 54(1308KB) LOS objects, 37% free, 31MB/51MB, paused 97us,49us total 320.956ms
+12-22 20:04:19.075 D/StylusManager(  934): Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-22 20:04:19.075 I/RollbackManager(  548): broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=com.akeakademi.ake_akademi
+12-22 20:04:19.075 D/StylusManager(  934): Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-22 20:04:19.076 D/StylusManager(  934): Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-22 20:04:19.076 D/StylusManager(  934): Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-22 20:04:19.076 D/StylusManager(  934): Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-22 20:04:19.081 W/WifiService(  548): Couldn't get PackageInfo for package:com.akeakademi.ake_akademi
+12-22 20:04:19.081 D/WifiService(  548): Remove settings for package:com.akeakademi.ake_akademi
+12-22 20:04:19.088 D/WifiConfigManager(  548): Remove all networks for app ApplicationInfo{dcc5e64 com.akeakademi.ake_akademi}
+12-22 20:04:19.092 D/ActivityManager(  548): sync unfroze 3060 com.android.chrome for 3
+12-22 20:04:19.109 D/CompatibilityChangeReporter(  548): Compat change id reported: 135634846; UID 10119; state: DISABLED
+12-22 20:04:19.109 D/CompatibilityChangeReporter(  548): Compat change id reported: 177438394; UID 10119; state: DISABLED
+12-22 20:04:19.109 D/CompatibilityChangeReporter(  548): Compat change id reported: 135772972; UID 10119; state: DISABLED
+12-22 20:04:19.109 D/CompatibilityChangeReporter(  548): Compat change id reported: 135754954; UID 10119; state: ENABLED
+12-22 20:04:19.112 D/CompatibilityChangeReporter(  548): Compat change id reported: 143937733; UID 10119; state: ENABLED
+12-22 20:04:19.122 E/IPCThreadState( 3493): Binder transaction failure: 701285/29202/0
+12-22 20:04:19.122 E/JavaBinder( 3493): !!! FAILED BINDER TRANSACTION !!!  (parcel size = 332)
+12-22 20:04:19.124 I/ActivityThread( 3493): Removing dead content provider:android.content.ContentProviderProxy@b0b7f46
+12-22 20:04:19.131 D/ActivityManager(  548): sync unfroze 6115 com.android.settings for 10
+12-22 20:04:19.132 D/ActivityManager(  548): sync unfroze 3940 com.android.dynsystem:dynsystem for 10
+12-22 20:04:19.133 D/ActivityManager(  548): sync unfroze 3832 com.android.dynsystem for 10
+12-22 20:04:19.136 D/Zygote  (  360): Forked child process 6754
+12-22 20:04:19.136 D/ActivityManager(  548): sync unfroze 2093 com.android.keychain for 10
+12-22 20:04:19.141 D/ActivityManager(  548): sync unfroze 2703 com.android.localtransport for 10

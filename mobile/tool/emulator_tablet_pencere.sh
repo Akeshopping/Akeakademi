@@ -70,7 +70,8 @@ for OLCEK in ${1:-1.0}; do
       if [ -n "$I" ] && [ "$I" != "$GORULEN" ]; then GORULEN=$I; echo ">> $I"; uygula "${I##*_}"; fi
       sleep 1
     done ) & IZLE=$!
-  $FLUTTER drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/pencere_test.dart -d emulator-5554 2>&1 | tee -a "$LOG"
+  DERLENMIS=(); [ -n "${AKE_APK_DIZIN:-}" ] && DERLENMIS=(--use-application-binary="$AKE_APK_DIZIN/genislik-pencere.apk")
+  $FLUTTER drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/pencere_test.dart -d emulator-5554 ${DERLENMIS[@]+"${DERLENMIS[@]}"} 2>&1 | tee -a "$LOG"
   KOD=${PIPESTATUS[0]}
   kill $IZLE 2>/dev/null; wait $IZLE 2>/dev/null
   bash tool/emulator_tani_tablet.sh bitir $G "$OLCEK" || true

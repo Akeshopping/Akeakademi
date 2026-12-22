@@ -575,12 +575,21 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      # Derleme emülatörden ÖNCE biter: emülatör açıkken ~10 dk süren Gradle, Android'in sistem servisini aç bırakıp düşürüyordu (Watchdog; koşu 51183417444).
+      - name: Test APK'sı (emülatör açılmadan)
+        run: |
+          mkdir -p apk
+          case "${{ matrix.genislik }}" in pencere) HEDEF=integration_test/pencere_test.dart; TANIM="";; *) HEDEF=integration_test/ekranlar_test.dart; TANIM="--dart-define=GENISLIK=${{ matrix.genislik }}";; esac
+          flutter build apk --debug --no-pub --target-platform android-x64 --target=$HEDEF $TANIM
+          cp build/app/outputs/flutter-apk/app-debug.apk "apk/genislik-${{ matrix.genislik }}.apk"
+          (cd android && ./gradlew --stop) || true
       - name: Sistem imajı (indirme yarıda kesilirse yeniden denenir)
         run: |
           SM=$(ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | head -1)
           for i in 1 2 3; do (yes || true) | "$SM" --install 'system-images;android-34;google_apis;x86_64' > /dev/null && exit 0; echo "deneme $i olmadı"; sleep 10; done; exit 1
       - name: Emülatörde ekran yürüyüşü + açılış kaydı
         uses: reactivecircus/android-emulator-runner@v2
+        env: { AKE_APK_DIZIN: "${{ github.workspace }}/mobile/apk" }
         with:
           api-level: 34
           arch: x86_64

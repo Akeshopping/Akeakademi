@@ -28,6 +28,9 @@ Tarih: 23 Aralık 2026. Bu belge yalnız **CI emülatörünü** anlatır; gerçe
 | 3 | 51173941090 | 36.1.9 · guest / swiftshader 160 dpi | 6 işte 5 çöküş |
 | 4 | 51177069271 | 36.1.9 · **swangle_indirect** | **0 çöküş** (8 emülatör açıldı; 1 işte sistem imajı inmedi) |
 | 5 | 51179952379 | 36.1.9 · **swangle_indirect** | **0 çöküş, 9/9 iş geçti** |
+| 6 | 51183417444 | aynı ayar, asıl CI işinde (APK emülatör açıkken derleniyor) | Emülatör çökmedi; 1180 dp'lik 2 iş düştü: Gradle ~10 dk sürerken Android'in sistem servisi yanıt veremeyip kapandı (Watchdog), uygulama kurulamadı |
+
+6. turdan sonra asıl işte de APK, emülatör açılmadan derlenir (4. ve 5. turdaki sıra).
 
 4. turda çöküş bitince önceden görünmeyen üç konu ortaya çıktı ve 5. turdan önce düzeltildi:
 

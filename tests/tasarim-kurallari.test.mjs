@@ -3,7 +3,7 @@
 import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), html = fs.readFileSync(KOK + "/index.html", "utf8");
 const stiller = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]), css = stiller.join("\n").replace(/\/\*[\s\S]*?\*\//g, "");
-const SINIR = { stil: 18, onemli: 39, renk: 148, yazi: 24 };
+const SINIR = { stil: 17, onemli: 39, renk: 139, yazi: 20 };
 test("tek stil sistemi: yeni <style> bloğu eklenmez", () => assert.ok(stiller.length <= SINIR.stil, `${stiller.length} blok`));
 test("!important sayısı artmaz", () => { const n = (css.match(/!important/g) || []).length; assert.ok(n <= SINIR.onemli, `${n}`); });
 test("sabit renk sayısı artmaz (renk yalnız token'dan gelir)", () => { const n = new Set((css.match(/#[0-9a-fA-F]{3,8}\b/g) || []).map(x => x.toLowerCase())).size; assert.ok(n <= SINIR.renk, `${n}`); });

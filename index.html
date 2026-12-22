@@ -10630,7 +10630,7 @@ const ATLAS = (function () {
     nodes.forEach((n, i) => { ctx.globalAlpha = hiReg == null || hiReg === n.reg || i === hover ? .95 : .16; ctx.fillStyle = V.reg[n.reg].c; ctx.beginPath(); ctx.arc(n.x, n.y, n.r + (i === hover ? 3 : 0), 0, 7); ctx.fill(); });
     ctx.globalAlpha = 1;
   }
-  function pick(e) { const q = cv.getBoundingClientRect(), x = e.clientX - q.left, y = e.clientY - q.top, o = q.width / (cv.offsetWidth || q.width); let b = -1, bd = (e.pointerType === "touch" ? 22 : 14) ** 2; nodes.forEach((n, i) => { const d = (n.x - x) ** 2 + (n.y - y) ** 2; if (d < bd) { bd = d; b = i; } }); return b; }
+  function pick(e) { const q = cv.getBoundingClientRect(), x = e.clientX - q.left, y = e.clientY - q.top; let b = -1, bd = (e.pointerType === "touch" ? 22 : 14) ** 2; nodes.forEach((n, i) => { const d = (n.x - x) ** 2 + (n.y - y) ** 2; if (d < bd) { bd = d; b = i; } }); return b; }
   function tip(i) { const el = document.getElementById("atlTip"); if (!el) return; const n = nodes[i]; el.innerHTML = n ? `<b>${esc(n.t)}</b><span>${esc(SUBJ[n.s] ? SUBJ[n.s].n : "")}, ${fmtN(n.n)} soru${n.gn ? ", sayısı değişen kalıp" : ""}</span>` : `<b>Her nokta bir konu</b><span>Bir noktaya gel ya da dokun.</span>`; }
   function sec(i) { if (i === hover) return; hover = i; cv.style.cursor = i >= 0 ? "pointer" : ""; tip(i); draw(); }
   function bind(el) {

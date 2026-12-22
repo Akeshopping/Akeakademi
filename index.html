@@ -1752,6 +1752,11 @@ html.fx-lite :is(.top,.tabbar,.cam-nav){-webkit-backdrop-filter:none;backdrop-fi
 /* 35. 320 px: yıldız haritası kutusu min-yükseklik yüzünden taşıp kırpılmasın */
 @media (max-width:400px){.atl-core{min-height:0;width:100%}}
 
+.net-cizgi{display:block;width:100%;max-width:460px;font:500 12px var(--f-body)}
+.net-cizgi polyline{fill:none;stroke:var(--coral);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.net-cizgi circle{fill:var(--coral);stroke:var(--card);stroke-width:2}
+.net-cizgi text{fill:var(--ink2)}.net-cizgi .v{fill:var(--ink);font-weight:700}.net-cizgi .gl{stroke:var(--line)}
+
 .veri-uyari .btn{flex:none;padding-inline:16px;white-space:nowrap}
 @media (max-width:640px){.veri-uyari{flex-direction:column;align-items:flex-start}}
 
@@ -6554,15 +6559,27 @@ function aiBox(key, idle) {
 /* ---------- Çalışma alanım ---------- */
 const ARC_D = "M0 292 C 300 292, 540 246, 770 178 S 1070 46, 1200 22";
 const arcSVG = (id) => `<svg class="arc" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}a" x1="0" x2="1" y1="0" y2="0"><stop offset="0" style="stop-color:var(--coral-light)" stop-opacity="0"/><stop offset=".25" style="stop-color:var(--coral-deco)"/><stop offset=".7" style="stop-color:var(--coral-light)"/><stop offset="1" stop-color="#F8F5F0" stop-opacity=".25"/></linearGradient><filter id="${id}g" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="7"/></filter></defs><path d="${ARC_D}" fill="none" stroke="url(#${id}a)" stroke-width="7" opacity=".55" filter="url(#${id}g)" vector-effect="non-scaling-stroke"/><path d="${ARC_D}" fill="none" stroke="url(#${id}a)" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path class="arc-run" d="${ARC_D}" fill="none" stroke="url(#${id}r)" stroke-width="3.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+/* Net karşılaştırması yalnız aynı sınav türü VE aynı uzunluk içinde anlamlıdır: 31 soruluk mini TYT ile 21 soruluk AYT ya da tam TYT aynı çizgide gösterilmez. */
+function sinavGrubu(e) {
+  const t = e.type || "?", n = (e.d || 0) + (e.y || 0) + (e.b || 0), ad = EXAMS[t] ? EXAMS[t].n : "Diğer", tam = EXAMS[t] ? EXAMS[t].sec.reduce((a, x) => a + x.p.reduce((b, y) => b + y[1], 0), 0) : 0, o = tam ? n / tam : 0;
+  const boy = o >= .88 ? "tam" : Math.abs(o - .5) <= .06 ? "yarim" : Math.abs(o - .25) <= .04 ? "mini" : "n" + n;
+  return { k: t + "|" + boy, n, ad: boy === "tam" ? ad : boy === "yarim" ? "Yarım " + ad : boy === "mini" ? "Mini " + ad : `${ad}, ${n} soru` };
+}
+/* En son çözülen gruptan başlayarak, her grupta tarih sırasıyla denemeler */
+function netGruplari() {
+  const m = new Map(); S.exams.filter(e => typeof e.net === "number").sort((a, b) => b.date - a.date).forEach(e => { const g = sinavGrubu(e); if (!m.has(g.k)) m.set(g.k, { ...g, L: [] }); m.get(g.k).L.unshift(e); });
+  return [...m.values()];
+}
+const netTarih = e => new Date(e.date).toLocaleDateString("tr-TR", { day: "numeric", month: "short" });
+function netCizgi(g, ek) {
+  const L = g.L.slice(-10), W = 340, H = 124, P = 22, v = L.map(e => Math.max(0, e.net)), mx = Math.max(...v), mn = Math.min(...v), alt = Math.max(0, mn - Math.max(2, mx - mn) * 1.2), X = i => P + i * (W - 2 * P) / Math.max(1, L.length - 1), Y = y => 30 + (H - 60) * (1 - (y - alt) / Math.max(1, mx - alt)), son = L.length - 1, goster = i => L.length <= 4 || !i || i === son;
+  return `<svg class="chart net-cizgi" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(g.ad)} denemelerinin net grafiği: ${L.map(e => `${netTarih(e)} ${nfx(e.net)}`).join(", ")}"${ek || ""}><line class="gl" x1="6" x2="${W - 6}" y1="${H - 22}" y2="${H - 22}"/><polyline points="${v.map((y, i) => X(i).toFixed(1) + "," + Y(y).toFixed(1)).join(" ")}"/>${L.map((e, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(v[i]).toFixed(1)}" r="${i === son ? 5 : 3}"/>${goster(i) ? `<text class="v" x="${X(i).toFixed(1)}" y="${(Y(v[i]) - 10).toFixed(1)}" text-anchor="middle">${nfx(e.net)}</text><text x="${X(i).toFixed(1)}" y="${H - 6}" text-anchor="middle">${netTarih(e)}</text>` : ""}`).join("")}</svg>`;
+}
 function netGelisimKart() {
-  const L = S.exams.filter(e => typeof e.net === "number").slice(-10);
-  if (L.length < 2) return "";
-  const W = 300, H = 80, P = 8, mn = Math.min(...L.map(e => e.net)), mx = Math.max(...L.map(e => e.net)), r = (mx - mn) || 1;
-  const pts = L.map((e, k) => [P + k * (W - 2 * P) / (L.length - 1), H - P - (e.net - mn) / r * (H - 2 * P)]);
-  const fark = L[L.length - 1].net - L[0].net;
-  return `<section class="card"><div class="card-h"><h2>Net gelişimin</h2><span class="pill ${fark >= 0 ? "ok" : "bad"}">${fark >= 0 ? "+" : ""}${nfx(fark)} net</span></div>
-    <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Son ${L.length} denemenin net grafiği" style="display:block"><polyline fill="none" stroke="#B73F36" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(q => q[0].toFixed(1) + "," + q[1].toFixed(1)).join(" ")}"/>${pts.map(q => `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3.5" fill="#B73F36"/>`).join("")}</svg>
-    <p class="small muted" style="margin-top:6px">Son ${L.length} deneme · ilk ${nfx(L[0].net)} → son ${nfx(L[L.length - 1].net)} net</p></section>`;
+  const g = netGruplari().find(x => x.L.length >= 2); if (!g) return "";
+  const L = g.L.slice(-10), fark = L[L.length - 1].net - L[0].net;
+  return `<section class="card"><div class="card-h"><h2>${esc(g.ad)} netlerin</h2><span class="pill ${fark >= 0 ? "ok" : "bad"}">${fark >= 0 ? "+" : ""}${nfx(fark)} net</span></div>${netCizgi(g)}
+    <p class="small muted">${g.n} soru üzerinden, son ${L.length} deneme</p></section>`;
 }
 /* Giriş sonrası "Paketler ve Üyelik" erişimi: mevcut paket durumu + #premium sayfasına bağlantı (yeni fiyat/ödeme yok) */
 function uyelikKart() {
@@ -6949,17 +6966,6 @@ function vPlan() {
 }
 
 /* ---------- Gelişimim ---------- */
-function lineChart(series) { // [{n, pts:[{x(label), y}]}]
-  const W = 640, H = 230, pl = 36, pr = 14, pt = 14, pb = 30, all = series.flatMap(s => s.pts.map(p => p.y)), max = Math.max(8, Math.ceil(Math.max(...all) / 4) * 4);
-  const n = Math.max(...series.map(s => s.pts.length)), X = i => pl + (n <= 1 ? (W - pl - pr) / 2 : i * (W - pl - pr) / (n - 1)), Y = v => pt + (H - pt - pb) * (1 - v / max);
-  const cols = ["var(--form)", "var(--pencil)", "var(--ok)", "var(--warn)", "var(--bad)"];
-  let g = ""; for (let k = 0; k <= 4; k++) { const v = max * k / 4; g += `<line class="gl" x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${pl - 6}" y="${Y(v) + 4}" text-anchor="end">${Math.round(v)}</text>`; }
-  const lines = series.map((s, si) => { const c = cols[si % cols.length]; const d = s.pts.map((p, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(p.y).toFixed(1)).join(" ");
-    return `<path d="${d}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linejoin="round"/>${s.pts.map((p, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${i === s.pts.length - 1 ? 4.5 : 3}" fill="${c}"/>`).join("")}`; }).join("");
-  const longest = series.reduce((a, s) => s.pts.length > a.pts.length ? s : a, series[0]);
-  const labels = longest.pts.map((p, i) => (i === 0 || i === longest.pts.length - 1) ? `<text x="${X(i)}" y="${H - 8}" text-anchor="${i === 0 && n > 1 ? "start" : "end"}">${esc(p.x)}</text>` : "").join("");
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Deneme netleri grafiği" aria-describedby="gel-net-metin">${g}${lines}${labels}</svg>`;
-}
 function barChart(days) {
   const W = 640, H = 180, pl = 30, pb = 26, pt = 10, max = Math.max(10, Math.ceil(Math.max(...days.map(d => d.v)) / 2) * 2), bw = (W - pl - 10) / days.length;
   let s = ""; for (let k = 0; k <= 2; k++) { const v = Math.round(max * k / 2), y = pt + (H - pt - pb) * (1 - v / max); s += `<line class="gl" x1="${pl}" x2="${W - 10}" y1="${y}" y2="${y}"/><text x="${pl - 6}" y="${y + 4}" text-anchor="end">${v}</text>`; }
@@ -6980,7 +6986,7 @@ function gelOzet() {
   for (let i = 0; i < 14; i++) { const d = new Date(); d.setDate(d.getDate() - i); const x = S.daily[dayKey(d)] || { q: 0, c: 0 }; const h = i < 7 ? son : onc; h.q += x.q || 0; h.c += x.c || 0; if (i < 7) son.fm += x.fm || 0; }
   const zayif = weakTopics(1)[0] || null;
   const ex = S.exams.filter(e => typeof e.net === "number"); let sonD = null, oncD = null;
-  if (ex.length >= 2) { sonD = ex[ex.length - 1]; oncD = ex.slice(0, -1).reverse().find(e => (e.type || "?") === (sonD.type || "?")) || null; if (!oncD) sonD = null; }
+  if (ex.length >= 2) { sonD = ex[ex.length - 1]; oncD = ex.slice(0, -1).reverse().find(e => sinavGrubu(e).k === sinavGrubu(sonD).k) || null; if (!oncD) sonD = null; }
   const yukleniyor = !tot.q && !S.exams.length && ["loading", "slow", "retry"].includes(cloud.state);
   const seviye = yukleniyor ? "yuk" : (!tot.q && !S.exams.length) ? "bos" : (tot.q < 30 && S.exams.length < 2) ? "az" : "dolu";
   return { seviye, q: tot.q, oran: tot.q ? pct(tot.c, tot.q) : null, bugunQ, hedef, denemeSayi: S.exams.length, zayif, son, onc, sonD, oncD, karsilastir: son.q >= 10 && onc.q >= 10 };
@@ -6997,7 +7003,7 @@ function gelDonemKart(o) {
   const y = (c, q) => q ? "%" + pct(c, q) : "–", nf = v => String(+v.toFixed(2)).replace(".", ",");
   const l = [
     o.karsilastir ? `Son 7 gün: ${o.son.q} soru, ${y(o.son.c, o.son.q)} doğru · Önceki 7 gün: ${o.onc.q} soru, ${y(o.onc.c, o.onc.q)} doğru.` : `Dönem karşılaştırması için son 7 günde ve önceki 7 günde en az 10'ar soru gerekir. Şimdi: son 7 gün ${o.son.q}, önceki 7 gün ${o.onc.q} soru.`,
-    o.sonD && o.oncD ? `Son net ${nf(o.sonD.net)} · bir önceki ${nf(o.oncD.net)} (aynı deneme türü).` : `Net karşılaştırması için aynı türden en az 2 deneme gerekir (${o.denemeSayi} deneme var).`,
+    o.sonD && o.oncD ? `Son net ${nf(o.sonD.net)} · bir önceki ${nf(o.oncD.net)} (aynı deneme türü ve uzunluğu).` : `Net karşılaştırması için aynı türden ve uzunlukta en az 2 deneme gerekir (${o.denemeSayi} deneme var).`,
     o.son.fm > 0 ? `Odak odasında son 7 günde ${o.son.fm} dk çalıştın.` : "Odak odası süresi: son 7 günde kayıt yok."];
   return `<section class="card gel-donem"><h2>Dönem karşılaştırması</h2>${l.map(x => `<p>${esc(x)}</p>`).join("")}</section>`;
 }
@@ -7006,22 +7012,21 @@ function gelYukKart() {
   return `<section class="card gel-yuk" data-durum="yuk"><div class="durum ${yav ? "" : "warn"}" role="${yav ? "status" : "alert"}"><i aria-hidden="true">${yav ? "…" : "!"}</i><div><b>${yav ? "İlerlemen getiriliyor" : "İlerleme getirilemedi"}</b><p>${yav ? "Hesabın yüklenirken gelişimin burada görünür." : "Bu, hiç soru çözmediğin anlamına gelmez; kayıtların silinmedi."}</p>${yav ? "" : `<button type="button" class="btn sm" data-a="planYenile">Tekrar dene</button>`}</div></div></section>`;
 }
 function vProgress() {
-  const tot = totals(), types = [...new Set(S.exams.map(e => e.type || "?"))];
-  const series = types.map(t => ({ n: EXAMS[t] ? EXAMS[t].n : "Diğer", pts: S.exams.filter(e => (e.type || "?") === t).slice(-15).map(e => ({ x: new Date(e.date).toLocaleDateString("tr-TR", { day: "numeric", month: "short" }), y: Math.max(0, e.net) })) })).filter(s => s.pts.length);
+  const tot = totals(), gruplar = netGruplari(), secG = gruplar.find(g => g.k === UI.netGrup) || gruplar.find(g => g.L.length >= 2) || gruplar[0];
   const days = []; for (let i = 13; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = dayKey(d); days.push({ l: String(d.getDate()), t: d.toLocaleDateString("tr-TR", { day: "numeric", month: "short" }), v: (S.daily[k] || { q: 0 }).q }); }
   const bySub = {}; Object.entries(S.topic).forEach(([k, v]) => { const s = k.split("|")[0]; if (!SUBJ[s]) return; const b = bySub[s] || (bySub[s] = [0, 0, 0]); b[0] += v[0]; b[1] += v[1]; b[2] += v[2]; });
   const subs = Object.entries(bySub).map(([s, v]) => ({ s, n: v[0] + v[1] + v[2], acc: pct(v[0], v[0] + v[1] + v[2]) })).filter(x => x.n).sort((a, b) => b.n - a.n);
   const weak = weakTopics(8), bos = !tot.q && !S.exams.length, oz = gelOzet();
   if (oz.seviye === "yuk") return `<div class="view" data-gel="yuk"><div class="vhead"><span class="eyebrow">Veriye bak, plana dön</span><h1>Gelişimim</h1></div>${hataKarti()}${gelYukKart()}</div>`;
-  const gunMetin = days.map(d => `${d.t}: ${d.v}`).join(", "), netMetin = series.map(x => `${x.n}: ${x.pts.map(p => `${p.x} ${nfx(p.y)}`).join(", ")}`).join(" · ");
+  const gunMetin = days.map(d => `${d.t}: ${d.v}`).join(", "), netMetin = gruplar.map(g => `${g.ad}: ${g.L.slice(-10).map(e => `${netTarih(e)} ${nfx(e.net)}`).join(", ")}`).join(" · ");
   return `<div class="view" data-gel="${oz.seviye}"${bos ? ' data-bos="1"' : ""}>
   <div class="vhead"><span class="eyebrow">Veriye bak, plana dön</span><h1>Gelişimim</h1></div>
   ${bos ? "" : gelOneriKart(oz)}
   ${hataKarti()}
   ${kocToplam() >= 15 ? `<div class="card row"><div class="grow"><b>Sana özel çalışma</b><div class="small muted">Zayıf konuların için kişisel analiz, örnek ve test.</div></div><a class="btn pri sm" href="#koc">Aç</a></div>` : ""}
   ${bos ? ilkKullanim() : `<div class="tiles">${tile(tot.q, "çözülen soru")}${tile(tot.q ? "%" + pct(tot.c, tot.q) : "–", "doğruluk")}${tile(S.exams.length, "deneme")}${tile(S.exams.length ? nfx(S.exams[S.exams.length - 1].net) : "–", "son net")}</div>
-  <div class="card"><div class="card-h"><h2>Deneme netleri</h2><div class="row small">${series.map((s, i) => `<span class="row" style="gap:6px"><i style="width:10px;height:10px;border-radius:50%;background:${["var(--form)", "var(--pencil)", "var(--ok)", "var(--warn)", "var(--bad)"][i % 5]}"></i>${esc(s.n)}</span>`).join("")}</div></div>
-    ${series.length ? lineChart(series) + `<p class="small gel-metin" id="gel-net-metin">${esc(netMetin)}</p>` : `<div class="empty">İlk denemeni çözdüğünde net grafiğin burada oluşur.</div>`}</div>
+  <div class="card" id="gel-net"><h2>Deneme netleri</h2>
+    ${secG ? `${gruplar.length > 1 ? `<div class="seg" role="group" aria-label="Deneme türü ve uzunluğu">${gruplar.slice(0, 6).map(g => `<button type="button" data-a="netGrup" data-k="${esc(g.k)}" class="${g === secG ? "on" : ""}" aria-pressed="${g === secG}">${esc(g.ad)}</button>`).join("")}</div>` : ""}${secG.L.length >= 2 ? `<p class="small muted">${secG.n} soru üzerinden, son ${Math.min(10, secG.L.length)} deneme. Son denemede ${secG.L[secG.L.length - 1].net >= secG.L[secG.L.length - 2].net ? "+" : ""}${nfx(secG.L[secG.L.length - 1].net - secG.L[secG.L.length - 2].net)}.</p>${netCizgi(secG, ' aria-describedby="gel-net-metin"')}` : `<p class="muted">${esc(secG.ad)}: 1 deneme, ${nfx(secG.L[0].net)} net. Grafik için aynı türden ve uzunlukta bir deneme daha gerekir.</p>`}<p class="small gel-metin" id="gel-net-metin">${esc(netMetin)}</p>` : `<div class="empty">İlk denemeni çözdüğünde net grafiğin burada oluşur.</div>`}</div>
   ${gelDonemKart(oz)}
   <div class="card"><div class="card-h"><h2>Son 14 gün</h2><span class="small muted">günlük çözülen soru</span></div>${barChart(days)}<p class="small gel-metin" id="gel-gun-metin">${esc(gunMetin)}</p></div>`}
   <div class="grid2">
@@ -11454,6 +11459,7 @@ Bu sonucu 6-10 satırda yorumla: güçlü yanı, en acil 3 konu ve gelecek hafta
   planResetOnay() { const ids = S.plan.tasks.filter(t => t.done).map(t => t.id); if (!ids.length) { UI.modal = null; render(); return; } S.plan.tasks.forEach(t => { if (ids.includes(t.id)) t.done = false; }); touch("plan"); UI.modal = null; UI.undoTask = null; UI.undoReset = ids; toastGeri(`Hafta sıfırlandı (${ids.length} görev)`, 6000); },
   planClearAsk() { openModal("Plan silinsin mi?", "<p>Haftalık plandaki bütün görevler silinecek.</p>", [{ l: "Vazgeç", a: "modalClose" }, { l: "Sil", a: "planClear", k: "pri" }]); },
   planClear() { S.plan.tasks = []; touch("plan"); UI.modal = null; render(); },
+  netGrup(d) { UI.netGrup = d.k; render(); },
   planGun(d) { UI.planGun = +d.v === todayIdx() ? null : +d.v; render(); },
   planYenile() { if (!IN_CLAUDE && HESAP.user) hesapEsitle(); else toast("Hesaba şu an ulaşılamıyor; birazdan tekrar dene."); render(); },
   taskDel(d) {

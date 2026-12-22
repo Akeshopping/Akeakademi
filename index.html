@@ -379,8 +379,6 @@ textarea.in{min-height:92px;resize:vertical;line-height:1.5}
 .hm-cells button{width:22px;height:22px;border-radius:5px;border:0;cursor:pointer;padding:0}
 .hm-leg{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--ink2);align-items:center}
 .hm-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px}
-.pomo{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
-.pomo .clock{font:700 clamp(44px,10vw,64px)/1 var(--f-disp);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 /* ---------- sosyal: arkadaş ligi, canlı deneme, sınıf, odak odası ---------- */
 .canli-nokta{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:var(--c3);margin-right:9px;vertical-align:middle;animation:canliAtis 1.8s ease-out infinite}
 @keyframes canliAtis{0%{box-shadow:0 0 0 0 rgba(var(--coral-light-rgb),.55)}70%{box-shadow:0 0 0 9px rgba(var(--coral-light-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--coral-light-rgb),0)}}
@@ -470,14 +468,6 @@ html.krom body::after{display:none}
 .boxes i.on{background:var(--form)}
 
 /* ---------- plan ---------- */
-.week{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.day h3{display:flex;justify-content:space-between;align-items:center}
-.day.today{border-color:var(--form)}
-.task{display:flex;align-items:flex-start;gap:9px;padding:7px 0;border-bottom:1px solid var(--line2);font-size:14px}
-.task:last-child{border-bottom:0}
-.task .tt{flex:1;min-width:0;overflow-wrap:anywhere}
-.task input[type=checkbox]{width:18px;height:18px;accent-color:var(--form);margin:2px 0 0;flex:none}
-.task button.x{border:0;background:none;color:var(--ink3);cursor:pointer;font-size:16px;line-height:1;padding:2px 4px}
 
 /* ---------- grafikler ---------- */
 .chart{width:100%;height:auto;display:block}
@@ -635,7 +625,6 @@ select.in{appearance:none;-webkit-appearance:none;padding-right:36px;cursor:poin
 .in:focus,select.in:focus,textarea.in:focus{outline:none;border-color:var(--form);box-shadow:0 0 0 3px var(--form-soft)}
 .pf-i.on{background:var(--ok-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300a37e' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat;border-color:transparent}
 .foot{gap:12px}.foot nav{gap:8px 18px}.foot p{margin:0}
-.pomo .vhead,.pomo h2{align-self:flex-start;text-align:left}
 .empty{border-radius:16px}
 .giris-sayfa{display:grid;gap:20px;max-width:880px;margin:8px auto 0;grid-template-columns:1fr}
 @media (min-width:820px){.giris-sayfa{grid-template-columns:minmax(0,440px) 1fr;align-items:center;gap:40px;margin-top:40px}}
@@ -1065,6 +1054,7 @@ body{background:var(--paper)}
 .card-h h2::before{content:none}
 .pill{border-radius:6px}
 .vhead h1,h1{letter-spacing:-.015em}
+.vhead h1,.plan-ust h1{font-size:clamp(1.55rem,2.4vw,2rem)}
 .eyebrow{color:var(--ink2)}
 
 /* ---- 4. hero (koyu mürekkep yüzey, mercan vurgu) ---- */
@@ -1118,11 +1108,8 @@ html[data-kontrast="yuksek"] .seg{outline:1px solid var(--ink)}html[data-kontras
 
 /* ---- 10. günlük program: zaman çizelgesi ---- */
 /* haftalık plan: geciken görev */
-.task.late{border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:8px;padding-left:10px}
 .pill.warn{background:var(--warn-soft);color:var(--warn)}
 /* odak odası: mola yeşil, odak mürekkep */
-.pomo[data-mode="mola"] .clock{color:var(--ok-ink)}
-.pomo .clock{font-variant-numeric:tabular-nums;color:var(--ink)}
 
 /* ---- 11. rozetler / durum renkleri ---- */
 .pill.ok{background:var(--ok-soft);color:var(--ok-ink)}
@@ -1254,50 +1241,67 @@ body:has(.run) .top,body:has(.run) .tabbar,.shell:has(.run) .side{display:none}
 .giris-logo .logo-tile.lg5{width:56px;height:56px}
 @media (max-width:420px){.logo-tile.lg5{width:30px;height:30px}}
 
-/* ---- 18. plan: bugünün görevleri öne, odak odası kompakt ---- */
-.plan-hero{display:grid;gap:16px;align-items:start}
-.plan-hero .plan-bugun{order:1}.plan-hero .pomo{order:2}
-.plan-bugun .card-h{margin-bottom:10px}.plan-bugun .bar{margin-bottom:12px}
-.plan-bugun .list{display:flex;flex-direction:column;gap:2px}
-.plan-ozet{padding-block:14px}
-@media (min-width:900px){
-  .plan-hero{grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr)}
-  .plan-hero .pomo{position:sticky;top:132px}
-}
-.pomo{padding:18px 20px;gap:10px}
-.pomo h2{font-size:17px}
-.pomo .clock{font-size:clamp(40px,8vw,52px)}
-.pomo>.small.muted{max-width:34ch;margin-inline:auto;text-align:center}
-.durum.bos{display:flex;flex-direction:column;gap:4px;padding:18px;border:1px dashed var(--line);border-radius:var(--r);background:var(--sunk);color:var(--ink2);font-size:14px}
-.durum.bos b{color:var(--ink);font-size:15px}
-
-/* ---- Plan: gün şeridi, sıradaki görev, tamamlananlar ---- */
+/* ---- 18. Çalışma planı: haftalık takvim (≥900 px yedi sütun; telefonda Gün | Hafta), görev formu, Odak Odası kartı ---- */
+.task{display:flex;align-items:center;gap:10px}
+.task .tt{flex:1;min-width:0;overflow-wrap:anywhere}
+.task .tt small{display:block;font-size:14px;font-weight:600;color:var(--g,var(--ink2))}
+.task .duz,.task button.x{border:0;background:none;cursor:pointer;display:grid;place-items:center;flex:none;min-width:44px;min-height:44px;color:var(--ink2);font-size:20px;line-height:1}
+.task .duz svg{width:18px;height:18px}
+.plan-glass{display:flex;flex-direction:column;gap:14px}
+.plan-ust{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.plan-ust h1{flex:1 1 auto}
+.plan-ust .btn svg,.gun-ek svg{width:18px;height:18px}
+.plan-arac{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .plan-gunler{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-@media (max-width:480px){.plan-glass .vhead p{display:none}}
-.gel-oneri{border-left:4px solid var(--form);display:flex;flex-direction:column;gap:8px}.gel-oneri h2{margin:0}.gel-oneri p{margin:0}.gel-metin{margin:8px 0 0;line-height:1.5;color:var(--muted)}.gel-donem p{margin:6px 0 0;line-height:1.5}.gel-donem h2{margin:0}
 .plan-gunler-alt{display:none}
+.pg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:64px;min-width:0;padding:6px 0;border:1px solid var(--line);border-radius:var(--ake-kose-dugme);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.pg-ad{font-size:13px;color:var(--ink2)}.pg-n{font-weight:700;font-variant-numeric:tabular-nums}
+.pg-nokta{display:flex;gap:3px;height:6px}.pg-nokta i{width:6px;height:6px;border-radius:50%;background:var(--g,var(--line-strong))}
+.pg.bugun{border-color:var(--coral)}
+.pg.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}.pg.on .pg-ad{color:inherit}
+.pg.on .pg-nokta i{background:currentColor}
 @media (max-width:359px){.plan-gunler{grid-template-columns:repeat(4,minmax(0,1fr))}.plan-gunler-ust{display:none}.plan-gunler-alt{display:grid;margin:10px 0}}
-.plan-gunler .pg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;padding:6px 0;min-width:0;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
-.plan-gunler .pg-ad{font-weight:650;font-size:13px;white-space:nowrap}
-.plan-gunler .pg-n{font-size:12px;color:var(--ink2);white-space:nowrap}
-.plan-gunler .pg.bugun{border-color:var(--form)}
-.plan-gunler .pg.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.plan-gunler .pg.on .pg-n{color:inherit;opacity:.9}
-.plan-gunler .pg:focus-visible{outline:3px solid var(--form);outline-offset:2px}
 .plan-bugun .card-h{flex-wrap:wrap;gap:8px}
-.plan-bugun .pg-gorev{position:relative;min-height:48px;align-items:center;padding:10px 4px}
-.plan-bugun .pg-gorev input[type=checkbox]{width:24px;height:24px;margin:0}
-.plan-bugun .pg-gorev.siradaki{flex-wrap:wrap;border:1px solid var(--form);border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--form) 8%,var(--card));margin-bottom:6px}
-.plan-bugun .pg-sira{flex:0 0 100%;margin:0;font-size:12px;color:var(--ink2)}
-.plan-bugun .pg-dk{color:var(--ink2)}
-.plan-bugun .pg-gorev.done .tt{color:var(--ink2)}
-.plan-bugun .pg-bitti{display:grid;gap:4px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line2)}
-.plan-bugun .durum.ok{margin-bottom:10px}
-.plan-bugun .durum .btn{margin-top:8px}
-.week .task{align-items:center}
-.week .task .tl{display:flex;align-items:flex-start;gap:9px;flex:1;min-width:0;min-height:36px;cursor:pointer}
-.week .task.done .tt{color:var(--ink2)}
-@media (pointer:coarse){.week .task button.x{min-width:44px;min-height:44px;font-size:20px}.week .task .tl{min-height:44px;align-items:center}.week .task input[type=checkbox]{width:22px;height:22px}}
+.plan-bugun .list,.day .list{display:flex;flex-direction:column;gap:8px}
+.pg-gorev,.day .task{min-height:56px;padding:6px 4px 6px 12px;border-radius:var(--ake-kose-dugme);background:var(--gbg,var(--sunk))}
+.pg-gorev .tl,.day .task .tl{display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:44px;cursor:pointer}
+.pg-gorev .tt,.day .task .tt{font-weight:650;line-height:1.35}
+.task[data-g] input[type=checkbox]{border-color:var(--g)}.task[data-g] input[type=checkbox]:checked{background:var(--g);border-color:var(--g)}
+.pg-gorev.siradaki{flex-wrap:wrap;box-shadow:inset 0 0 0 2px var(--ink)}.pg-sira{flex:0 0 100%;margin:4px 0 -4px;font-size:12px;color:var(--ink2)}
+.pg-bitti{display:grid;gap:8px;margin-top:14px}.plan-bugun .list+.list{margin-top:8px}
+.plan-bugun .durum{margin-bottom:10px}.durum .btn{margin-top:8px}
+.durum.bos{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:0;border:0;background:none;color:var(--ink2)}.durum.bos b{color:var(--ink);font-size:17px}
+.week{display:grid;gap:12px}
+.day h3{font-size:17px}.day .gun-alt{margin:2px 0 10px;font-size:14px;color:var(--ink2)}
+.gun-ek{display:grid;place-items:center;width:100%;min-height:44px;margin-top:8px;border:1px dashed var(--line-strong);border-radius:8px;background:none;color:var(--ink2);cursor:pointer}
+.pill.warn{align-self:center}
+.plan-ozet .bar{margin:8px 0 12px}
+.plan-cam{display:grid;gap:10px;justify-items:start}
+@media (max-width:899px){
+  .plan-glass>*{order:2}.plan-glass>.plan-ust,.plan-glass>#gorevForm{order:0}.plan-alt,.plan-sol{display:contents}.plan-alt>*,.plan-ozet{order:3}.plan-alt>#gorevForm{order:1}.plan-cam{order:5}.plan-alt>.plan-yarin{order:4}
+  #gorevForm:not(.acik){display:none}
+  .plan-glass[data-aralik="hafta"]>:is(.plan-gunler,.plan-bugun),.plan-glass[data-aralik="gun"]>.week,.plan-glass[data-aralik="hafta"] .plan-yarin{display:none}
+}
+@media (min-width:900px){
+  .plan-arac,.plan-glass>.plan-gunler,.plan-bugun:not([data-durum="bos"]):not([data-durum="yuk"]),.plan-yarin,.plan-bugun .plan-gunler-alt{display:none}
+  .week{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:stretch}
+  .day{display:flex;flex-direction:column;padding:14px 10px 10px}.day .list{flex:1;gap:10px}.day.today{border-color:var(--coral);box-shadow:inset 0 0 0 1px var(--coral)}
+  .day .task{position:relative;flex-direction:column;align-items:stretch;gap:0;padding:8px 10px}.day .task .tl{flex:none;align-items:flex-start;flex-direction:row-reverse;gap:6px}
+  .day .task .tt{font-size:15px;hyphens:auto}.day .task .tt small{margin-top:4px;font-size:13px}
+  .day .task .g-arac{display:flex;justify-content:flex-end;margin:2px -8px -6px 0}
+  .day .task.sirada{box-shadow:inset 0 0 0 2px var(--ink)}
+  .plan-alt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}.plan-sol{display:grid;gap:14px}
+}
+@media (min-width:900px) and (hover:hover){.day .task .g-arac{position:absolute;right:8px;bottom:6px;margin:0;border-radius:8px;background:var(--card);box-shadow:var(--ake-golge-2);opacity:0}.day .task:hover .g-arac,.day .task:focus-within .g-arac{opacity:1}}
+@media (min-width:900px) and (max-width:1199px){.day{padding-inline:7px}.day h3{font-size:14px}.day .gun-alt{font-size:12px}.day .task{padding-inline:7px}.day .task .tt{font-size:14px}.plan-alt{grid-template-columns:1fr 1fr}.plan-alt>#gorevForm{grid-column:2;grid-row:1/3}.plan-alt>.pomo{grid-column:1}}
+/* Odak Odası kartı: aynı sahne, küçük */
+.pomo{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:250px;padding:18px}
+.pomo h2{font-size:17px}.pomo .clock{font:700 2.9rem/1 var(--f-disp);font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--ink)}
+.pomo .oda{margin:2px 0 0;max-width:24ch;font-size:13px;line-height:1.35;text-align:left;color:var(--ink)}.pomo .canli-nokta,.pomo .oda:not(.dolu){display:none}
+.pomo-dugme{display:flex;flex-wrap:wrap;gap:8px;width:100%;margin-top:auto}.pomo-dugme .tam{margin-left:auto;padding:0;width:44px}.pomo-dugme svg{width:20px;height:20px}
+.pomo .odak-sahne img{object-position:100% 72%}
+
+
+.gel-oneri{border-left:4px solid var(--form);display:flex;flex-direction:column;gap:8px}.gel-oneri h2{margin:0}.gel-oneri p{margin:0}.gel-metin{margin:8px 0 0;line-height:1.5;color:var(--muted)}.gel-donem p{margin:6px 0 0;line-height:1.5}.gel-donem h2{margin:0}
 
 /* ---- 19. gelişim: ilk kullanım durumu ---- */
 .ilk{display:flex;flex-direction:column;gap:14px;padding:24px;background:linear-gradient(180deg,var(--card),var(--sunk))}
@@ -1346,8 +1350,8 @@ html[data-kontrast="yuksek"] .kapi{display:none}html[data-kontrast="yuksek"] .ro
 .gtask.next{background:var(--sunk)}.gtask.next .ck{border-color:var(--coral)}
 .gtask .t{font-weight:650}.gtask .s{font-size:14px;color:var(--ink2)}
 .g-durum{font-size:14px;font-weight:650;color:var(--coral-ink)}.g-durum.ok{color:var(--ok-ink)}
-.today h3{margin:14px 0 2px;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
-.today .task{align-items:center;gap:10px;min-height:44px;padding:4px 0;border:0;cursor:pointer}
+.ana .today h3{margin:14px 0 2px;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+.ana .today .task{align-items:center;gap:10px;min-height:44px;padding:4px 0;border:0;cursor:pointer}
 .task input[type=checkbox],.zayif input{appearance:none;width:22px;height:22px;margin:0;flex:none;border:2px solid var(--line-strong);border-radius:6px;background:var(--card);cursor:pointer;display:grid;place-items:center}
 .task input[type=checkbox]:checked{background:var(--ok);border-color:var(--ok)}
 .task input[type=checkbox]:checked::after{content:"";width:10px;height:5px;margin-top:-3px;border:solid var(--card);border-width:0 0 2px 2px;transform:rotate(-45deg)}
@@ -1483,14 +1487,6 @@ html.fx-lite .pal-kart{transition:none}
 .sd-kart i{display:block;height:6px;border-radius:99px;margin-top:6px;background:linear-gradient(90deg,var(--ok) 40%,var(--line) 40%)}
 
 /* ---- 27. çalışma planı: sol ana sütun (bugün, ilerleme, görev ekle), sağ odak odası; hafta altta ---- */
-.plan-grid{display:grid;gap:16px;align-items:start}
-.plan-main{display:grid;gap:16px;min-width:0}
-.plan-side{min-width:0}
-.plan-bugun h2{font-size:20px}
-@media (min-width:900px){
-  .plan-grid{grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr)}
-  .plan-side{position:sticky;top:132px}
-}
 /* zemin derinliği: palete uyumlu, yavaş renk katmanı; kartların arkasında seçilir (yalnız plan; soru çözme etkilenmez).
    Hareket Kapalı, hareket azaltma ve düşük güçte aynı görünüm sabit kalır. */
 :root{--amb3-rgb:240,170,110}
@@ -1526,7 +1522,7 @@ html[data-saydam="belirgin"]{--cam-a:50%;--cam-blur:18px}
       border-color:color-mix(in srgb,var(--line-strong) 28%,transparent);
       -webkit-backdrop-filter:blur(var(--cam-blur)) saturate(1.2);backdrop-filter:blur(var(--cam-blur)) saturate(1.2)}
     /* yerel opak katman: yazı, form ve düğmeler hareketli ışığın üstünde bile okunur */
-    html:not([data-saydam="off"]) .plan-glass .card .task,html:not([data-saydam="off"]) .plan-glass .card .in{background:color-mix(in srgb,var(--card) 88%,transparent)}
+    html:not([data-saydam="off"]) .plan-glass .card .in{background:color-mix(in srgb,var(--card) 88%,transparent)}
     html.fx-lite:not([data-saydam="off"]) .plan-glass .card{background:var(--card);border-color:var(--line);-webkit-backdrop-filter:none;backdrop-filter:none}
   }
 }
@@ -1582,19 +1578,8 @@ html.fx-lite :is(.top,.tabbar,.cam-nav){-webkit-backdrop-filter:none;backdrop-fi
 }
 
 /* dar ekranda sıra: bugün → odak odası → ilerleme → görev ekle (masaüstünde iki sütun) */
-@media (max-width:899.98px){
-  .plan-main{display:contents}
-  .plan-main>.plan-bugun{order:1}.plan-side{order:2}.plan-main>.plan-ozet{order:3}.plan-main>form{order:4}
-}
 
 /* ---- 30. plan: boş durumda belirgin eylem; dar ekranda kompakt Odak odası (dokunma hedefleri 44 px kalır) ---- */
-.durum.bos .ilk-gorev{align-self:flex-start;margin-top:8px}
-@media (max-width:600px){
-  .pomo{padding:14px 16px;gap:8px}
-  .pomo .clock{font-size:44px;line-height:1.05}
-  .pomo .oda{margin:0;font-size:13px;line-height:1.4}
-  .pomo>.small.muted{max-width:none;margin:0;font-size:13px;line-height:1.45}
-}
 
 /* ---- 31. mevcut çalışma serisinin haftalık zinciri; yalnız kayıtlı günlük veriyi gösterir ---- */
 .seri-hafta{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding:12px 8px;border:1px solid var(--line);border-radius:16px;background:var(--sunk)}
@@ -1645,9 +1630,6 @@ html.fx-lite :is(.top,.tabbar,.cam-nav){-webkit-backdrop-filter:none;backdrop-fi
 /* 35. 320 px: yıldız haritası kutusu min-yükseklik yüzünden taşıp kırpılmasın */
 @media (max-width:400px){.atl-core{min-height:0;width:100%}}
 
-.pg-gorev .tl{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:44px;cursor:pointer}
-.task .duz{border:0;background:none;cursor:pointer;display:grid;place-items:center;flex:none;min-width:44px;min-height:44px;color:var(--ink2)}
-.task .duz svg{width:18px;height:18px}
 .btn.sil{margin-left:auto;color:var(--bad)}
 .sec-liste{display:grid;width:100%}
 .sec-liste button{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
@@ -6382,6 +6364,7 @@ const UI = {
 };
 
 const IC = {
+  arti: `<path d="M12 5v14M5 12h14"/>`,
   oynat: `<path d="M8 5.5v13l10-6.5z"/>`,
   kapat: `<path d="M6 6l12 12M18 6L6 18"/>`,
   tam: `<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>`,
@@ -6864,22 +6847,28 @@ const deckName = d => d === "mine" ? "Benim kartlarım" : (DECKS.find(x => x.id 
 
 /* ---------- Çalışma planım ---------- */
 const GUN_KISA = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
-/* Plan · gün şeridi: seçili gün (varsayılan bugün) aşağıdaki ana kartta görünür. Veri değişmez; yalnız görünüm. */
+/* Plan · yardımcılar: haftanın tarihleri, toplam süre, ders rengi. Veri değişmez; yalnız görünüm. */
+const planTarih = i => { const x = new Date(); x.setDate(x.getDate() - todayIdx() + i); return x; };
+const dkYaz = m => m < 60 ? `${m} dk` : `${Math.floor(m / 60)} sa${m % 60 ? ` ${m % 60} dk` : ""}`;
+const gunSure = ts => { const m = ts.reduce((a, t) => a + (+t.min || 0), 0); return m ? dkYaz(m) : ""; };
+const gorevAlt = t => [t.s && SUBJ[t.s] ? esc(SUBJ[t.s].n) : "", t.min ? `${t.min} dk` : ""].filter(Boolean).join(", ");
+const gorevYazi = t => `<span class="tt">${esc(t.text)}${gorevAlt(t) ? `<small>${gorevAlt(t)}</small>` : ""}</span>`;
+/* Gün şeridi: seçili gün (varsayılan bugün) aşağıdaki kartta görünür. */
 function planGunSeridi(T, gi, ti, alt) {
   return `<div class="plan-gunler ${alt ? "plan-gunler-alt" : "plan-gunler-ust"}" role="group" aria-label="Gün seç">${DAYS.map((d, i) => {
     const ts = T.filter(t => t.day === i), dn = ts.filter(t => t.done).length;
     const etiket = `${d}${i === ti ? ", bugün" : ""}, ${ts.length ? `${ts.length} görev, ${dn} tamam` : "görev yok"}`;
-    return `<button type="button" class="pg${i === gi ? " on" : ""}${i === ti ? " bugun" : ""}" data-a="planGun" data-v="${i}" aria-pressed="${i === gi}" aria-label="${etiket}"><span class="pg-ad" aria-hidden="true">${GUN_KISA[i]}</span><span class="pg-n" aria-hidden="true">${ts.length ? (dn === ts.length ? "✓" : `${dn}/${ts.length}`) : "–"}</span></button>`; }).join("")}</div>`;
+    return `<button type="button" class="pg${i === gi ? " on" : ""}${i === ti ? " bugun" : ""}" data-a="planGun" data-v="${i}" aria-pressed="${i === gi}" aria-label="${etiket}"><span class="pg-ad" aria-hidden="true">${GUN_KISA[i]}</span><span class="pg-n" aria-hidden="true">${planTarih(i).getDate()}</span><span class="pg-nokta" aria-hidden="true">${ts.slice(0, 4).map(t => `<i data-g="${dg(t.s)}"></i>`).join("")}</span></button>`; }).join("")}</div>`;
 }
 function planGorev(t, sira) {
-  return `<div class="task pg-gorev${sira ? " siradaki" : ""}${t.done ? " done" : ""}">${sira ? `<span class="eyebrow pg-sira">Sıradaki</span>` : ""}<label class="tl"><input type="checkbox" data-c="taskDone" data-id="${t.id}"${t.done ? " checked" : ""}><span class="tt">${esc(t.text)}${t.s && SUBJ[t.s] ? ` <span class="pill" data-g="${dg(t.s)}">${esc(SUBJ[t.s].n)}</span>` : ""}${t.min ? ` <span class="small pg-dk">${t.min} dk</span>` : ""}</span></label>${gorevDuzBtn(t)}</div>`;
+  return `<div class="task pg-gorev${sira ? " siradaki" : ""}${t.done ? " done" : ""}" data-g="${dg(t.s)}">${sira ? `<span class="pg-sira">Sıradaki</span>` : ""}<label class="tl"><input type="checkbox" data-c="taskDone" data-id="${t.id}"${t.done ? " checked" : ""}>${gorevYazi(t)}</label>${gorevDuzBtn(t)}</div>`;
 }
 const gorevDuzBtn = t => `<button type="button" class="duz" data-a="taskEdit" data-id="${t.id}" aria-label="Görevi düzenle: ${esc(t.text)}">${icon("kalem")}</button>`;
 /* Görev formu: ekleme ve düzenleme aynı alanlar, aynı sınırlar. Düzenlenen değerler UI.gDuz'da tutulur; arka planda yeniden çizim yazılanı silmez. */
 function gorevForm(gi) {
   const D = UI.gDuz && S.plan.tasks.some(t => t.id === UI.gDuz.id) ? UI.gDuz : null; if (!D) UI.gDuz = null;
   const g = D ? +D.day : gi, at = k => D ? ` data-i="gorevTaslak" data-k="${k}"` : "";
-  return `<form class="card stack" id="gorevForm" data-s="${D ? "editTask" : "addTask"}"><h2>${D ? "Görevi düzenle" : "Görev ekle"}</h2><div class="fields">
+  return `<form class="card stack${D || UI.gYeni ? " acik" : ""}" id="gorevForm" data-s="${D ? "editTask" : "addTask"}"><h2>${D ? "Görevi düzenle" : "Görev ekle"}</h2><div class="fields">
     <label class="f">Gün<select class="in" name="day"${at("day")}>${DAYS.map((d, i) => `<option value="${i}"${i === g ? " selected" : ""}>${d}</option>`).join("")}</select></label>
     <label class="f" style="grid-column:span 2">Görev<input class="in" name="text" required maxlength="140" placeholder="Örn. 40 paragraf sorusu"${at("text")} value="${D ? esc(D.text) : ""}"></label>
     <label class="f">Ders<select class="in" name="s"${at("s")}><option value="">Seçme</option>${subjOpts(D ? D.s : "")}</select></label>
@@ -6888,9 +6877,9 @@ function gorevForm(gi) {
 }
 function planBugun(T, gi, ti) {
   gi = gi == null ? ti : gi;
-  const ts = T.filter(t => t.day === gi), dn = ts.filter(t => t.done).length, bu = gi === ti, ad = bu ? `Bugün · ${DAYS[gi]}` : DAYS[gi];
-  const ek = `<button type="button" class="btn sm" data-a="planIlkGorev">Görev ekle</button>`, altSerit = planGunSeridi(T, gi, ti, true);
-  const baslik = `<div class="card-h"><h2>${ad}</h2><span class="row" style="gap:8px">${bu ? "" : `<button type="button" class="btn ghost sm" data-a="planGun" data-v="${ti}">Bugüne dön</button>`}${ts.length ? `<span class="small muted">${dn}/${ts.length} tamam</span>` : ""}${T.length ? ek : ""}</span></div>`;
+  const ts = T.filter(t => t.day === gi), dn = ts.filter(t => t.done).length, bu = gi === ti, ad = bu ? `Bugün, ${DAYS[gi]}` : DAYS[gi];
+  const altSerit = planGunSeridi(T, gi, ti, true);
+  const baslik = `<div class="card-h"><h2>${ad}</h2><span class="row" style="gap:8px">${bu ? "" : `<button type="button" class="btn ghost sm" data-a="planGun" data-v="${ti}">Bugüne dön</button>`}${ts.length ? `<span class="small muted">${dn}/${ts.length} tamam</span>` : ""}</span></div>`;
   const yuk = !T.length && ["loading", "slow", "retry"].includes(cloud.state);
   if (yuk) {
     const yav = cloud.state === "loading";
@@ -6902,23 +6891,28 @@ function planBugun(T, gi, ti) {
     return `<section class="card plan-bugun" data-durum="gun-bos">${baslik}<div class="durum bos"><b>${bu ? "Bugün" : DAYS[gi]} için görev yok</b><span>${sonraki != null ? `Sıradaki görevin ${DAYS[sonraki]} günü.` : "Bu günü boş bırakabilir ya da görev ekleyebilirsin."}</span><button type="button" class="btn pri ilk-gorev" data-a="planIlkGorev">Bu güne görev ekle</button></div>${altSerit}</section>`;
   }
   const yarim = ts.filter(t => !t.done), bitti = ts.filter(t => t.done), tamam = !yarim.length;
-  return `<section class="card plan-bugun" data-durum="${tamam ? "tamam" : "var"}">${baslik}<div class="bar ok" role="img" aria-label="${dn}/${ts.length} tamam"><i style="width:${pct(dn, ts.length)}%"></i></div>
+  return `<section class="card plan-bugun" data-durum="${tamam ? "tamam" : "var"}">${baslik}
     ${tamam ? `<div class="durum ok" role="status"><i aria-hidden="true">✓</i><div><b>${bu ? "Bugünkü görevlerin tamam" : `${DAYS[gi]} görevleri tamam`}</b><p>Yeni bir görev ekleyebilir ya da dinlenebilirsin.</p></div></div>` : ""}${tamam ? altSerit : ""}
-    <div class="list">${yarim.slice(0, 1).map(t => planGorev(t, true)).join("")}</div>${altSerit}${yarim.length > 1 ? `<div class="list">${yarim.slice(1).map(t => planGorev(t, false)).join("")}</div>` : ""}
+    <div class="list">${yarim.slice(0, 1).map(t => planGorev(t, true)).join("")}</div>${tamam ? "" : altSerit}${yarim.length > 1 ? `<div class="list">${yarim.slice(1).map(t => planGorev(t, false)).join("")}</div>` : ""}
     ${bitti.length ? `<div class="pg-bitti"><span class="small muted">Tamamlananlar · ${bitti.length}</span><div class="list">${bitti.map(t => planGorev(t, false)).join("")}</div></div>` : ""}</section>`;
 }
 function vPlan() {
-  const T = S.plan.tasks, done = T.filter(t => t.done).length, ti = todayIdx(), gi = UI.planGun == null ? ti : UI.planGun;
-  return `<div class="view plan-glass">
-  <div class="vhead"><span class="eyebrow">Haftalık düzen</span><h1>Çalışma planım</h1><p>Her gün için görev yaz ya da ${IN_CLAUDE ? "Claude" : "Premium'daki AI"} zayıf konularına ve alanına göre bir hafta hazırlasın.</p></div>
-  <div class="plan-grid"><div class="plan-main">${planGunSeridi(T, gi, ti)}${planBugun(T, gi, ti)}
-  <div class="card plan-ozet"><div class="row" style="justify-content:space-between"><div class="stack" style="gap:6px;flex:1;min-width:200px"><b>${done}/${T.length} görev tamam</b><div class="bar ok"><i style="width:${pct(done, T.length)}%"></i></div></div>
-    <div class="row">${aiOn() ? `<button class="btn pri" data-a="planAI" ${UI.planBusy ? "disabled" : ""}>${UI.planBusy ? "Plan hazırlanıyor…" : "AI ile haftalık plan"}</button>` : ""}${T.length ? `${done ? `<button class="btn" data-a="planReset">Haftayı sıfırla</button>` : ""}<button class="btn ghost" data-a="planClearAsk">Planı sil</button>` : ""}</div></div>
-    ${UI.planErr ? `<p class="small" style="color:var(--bad);margin-top:8px">${esc(UI.planErr)}</p>` : ""}</div>
-  ${gorevForm(gi)}</div>
-  <aside class="plan-side" aria-label="Odak odası">${pomoKart()}</aside></div>
-  <div class="week">${DAYS.map((d, i) => { const ts = T.filter(t => t.day === i); return `<div class="card day ${i === ti ? "today" : ""}"><h3>${d}${i === ti ? ` <span class="pill form">Bugün</span>` : ""}</h3><div class="list" style="margin-top:6px">${ts.length ? ts.map(t => `<div class="task ${t.done ? "done" : ""}${i < ti && !t.done ? " late" : ""}"><label class="tl"><input type="checkbox" data-c="taskDone" data-id="${t.id}"${t.done ? " checked" : ""} aria-label="${esc(t.text)}, tamamlandı"><span class="tt">${esc(t.text)}${t.s && SUBJ[t.s] ? ` <span class="pill" data-g="${dg(t.s)}">${esc(SUBJ[t.s].n)}</span>` : ""}${t.min ? ` <span class="faint small">${t.min} dk</span>` : ""}${i < ti && !t.done ? ` <span class="pill warn">Gecikti</span>` : ""}</span></label>${gorevDuzBtn(t)}<button class="x" data-a="taskDel" data-id="${t.id}" aria-label="Görevi sil: ${esc(t.text)}">×</button></div>`).join("") : `<p class="small faint" style="padding:6px 0">Boş gün</p>`}</div></div>`; }).join("")}</div>
-  </div>`;
+  const T = S.plan.tasks, done = T.filter(t => t.done).length, ti = todayIdx(), gi = UI.planGun == null ? ti : UI.planGun, yi = (gi + 1) % 7, yarin = T.filter(t => t.day === yi);
+  const kisa = d => d.toLocaleDateString("tr-TR", { day: "numeric", month: "short" }), sirada = (T.find(t => t.day === ti && !t.done) || {}).id, haftaAd = `${planTarih(0).toLocaleDateString("tr-TR", { day: "numeric", month: planTarih(0).getMonth() === planTarih(6).getMonth() ? undefined : "short" })}–${planTarih(6).toLocaleDateString("tr-TR", { day: "numeric", month: "long" })} haftası`;
+  return `<div class="view plan-glass" data-aralik="${UI.planAralik === "hafta" ? "hafta" : "gun"}">
+  <div class="plan-ust"><h1>Çalışma planım</h1><button type="button" class="btn${T.length ? " pri" : ""}" data-a="planIlkGorev">${icon("arti")}Görev ekle</button>${aiOn() ? `<button class="btn" data-a="planAI" ${UI.planBusy ? "disabled" : ""}>${icon("spark")}${UI.planBusy ? "Plan hazırlanıyor…" : "AI ile hafta hazırla"}</button>` : ""}</div>
+  ${UI.planErr ? `<p class="note" role="alert">${esc(UI.planErr)}</p>` : ""}
+  <div class="plan-arac"><b>Aralık</b><div class="seg" role="group" aria-label="Plan aralığı">${[["gun", "Gün"], ["hafta", "Hafta"]].map(([k, l]) => `<button type="button" data-a="planAralik" data-k="${k}" class="${(UI.planAralik || "gun") === k ? "on" : ""}" aria-pressed="${(UI.planAralik || "gun") === k}">${l}</button>`).join("")}</div></div>
+  ${planGunSeridi(T, gi, ti)}${planBugun(T, gi, ti)}
+  <div class="week">${DAYS.map((d, i) => { const ts = T.filter(t => t.day === i), sure = gunSure(ts); return `<section class="card day${i === ti ? " today" : ""}" aria-label="${d}${i === ti ? ", bugün" : ""}"><h3>${d}</h3><p class="gun-alt">${kisa(planTarih(i))}${sure ? `, ${sure}` : ""}</p><div class="list">${ts.map(t => `<div class="task${t.done ? " done" : ""}${t.id === sirada ? " sirada" : ""}" data-g="${dg(t.s)}"><label class="tl"><input type="checkbox" data-c="taskDone" data-id="${t.id}"${t.done ? " checked" : ""} aria-label="${esc(t.text)}, tamamlandı">${gorevYazi(t)}</label>${i < ti && !t.done ? `<span class="pill warn">Gecikti</span>` : ""}<span class="g-arac row" style="gap:0;flex-wrap:nowrap">${gorevDuzBtn(t)}<button class="x" data-a="taskDel" data-id="${t.id}" aria-label="Görevi sil: ${esc(t.text)}">×</button></span></div>`).join("")}</div><button type="button" class="gun-ek" data-a="planEkleGun" data-v="${i}" aria-label="${d} gününe görev ekle">${icon("arti")}</button></section>`; }).join("")}</div>
+  <div class="plan-alt">
+    <div class="plan-sol"><div class="card plan-ozet"><div class="row" style="justify-content:space-between"><b>${haftaAd}</b><span class="small muted">${done} / ${T.length} görev</span></div><div class="bar ok" role="img" aria-label="${done} / ${T.length} görev tamam"><i style="width:${pct(done, T.length)}%"></i></div>
+      <div class="row">${T.length ? `${done ? `<button class="btn" data-a="planReset">Haftayı sıfırla</button>` : ""}<button class="btn ghost" data-a="planClearAsk">Planı sil</button>` : `<span class="small muted">Henüz görev yok.</span>`}</div></div>
+    <div class="card plan-cam"><b>Şeffaflık</b>${segSec("cam", camDeger(), [["opak", "Opak"], ["dengeli", "Dengeli"], ["berrak", "Berrak"]])}</div></div>
+    ${gorevForm(UI.gYeni ? UI.gYeni.day : gi)}
+    ${pomoKart()}
+    ${yarin.length ? `<section class="card plan-yarin plan-bugunluk"><div class="card-h"><h2>${gi === ti ? "Yarın, " : ""}${DAYS[yi]}</h2><span class="small muted">${gunSure(yarin)}</span></div><div class="stack" style="gap:8px">${yarin.map(t => planGorev(t, false)).join("")}</div></section>` : ""}
+  </div></div>`;
 }
 
 /* ---------- Gelişimim ---------- */
@@ -8261,14 +8255,10 @@ function pomoTick() {
 }
 if (POMO.run) pomoTimer = setInterval(pomoTick, 1000);
 function pomoKart() {
-  const fm = (S.daily[dayKey()] || {}).fm || 0;
-  odaOku();
-  return `<div class="card pomo" data-mode="${POMO.mode}"><div class="card-h"><h2>Odak Odası</h2><a class="btn sm ghost" href="#odak" aria-label="Odak Odası'nı büyük aç">${icon("tam")}</a></div>
-    ${pomoSec()}
-    <div class="clock" id="pomoClock" role="timer">${fmtMS(pomoKalan())}</div>
-    <div class="row" style="justify-content:center">${pomoDugme()}<button class="btn ghost" data-a="pomoSifirla">Sıfırla</button></div>
-    ${odaSatir()}
-    <p class="small muted">Bugün odaklı çalışma: <b>${fm} dk</b>. Telefonu bırak, 25 dakika tek bir işe odaklan; sayaç bitince mola zamanı.</p></div>`;
+  const bas = POMO.kalan >= POMO_SURE[POMO.mode] && !POMO.run, diger = POMO.mode === "odak" ? "mola" : "odak"; odaOku();
+  return `<section class="card pomo" data-mode="${POMO.mode}" aria-label="Odak Odası">${odakSahne(true)}<h2>Odak Odası</h2>
+    <div class="clock" id="pomoClock" role="timer">${fmtMS(pomoKalan())}</div>${odaSatir()}
+    <div class="pomo-dugme">${pomoDugme()}${bas ? "" : `<button class="btn" data-a="pomoSifirla">Sıfırla</button>`}${POMO.run ? "" : `<button class="btn" data-a="pomoMod" data-k="${diger}">${diger === "mola" ? "Mola" : "Odak"}</button>`}<a class="btn tam" href="#odak" aria-label="Odak Odası'nı büyük aç" title="Büyük aç">${icon("tam")}</a></div></section>`;
 }
 
 /* ---------- Odak Odası (#odak): sade tam sayfa. Işık, geçen süreyle artar; tam ekran isteğe bağlıdır. Sayaç ve kayıt aynı POMO'dur. ---------- */
@@ -8276,8 +8266,8 @@ const esikGorsel = ad => `/icons/esik/${ad}${PALET[ERISIM.pal] && ERISIM.pal !==
 const odakIsikAcik = () => LS.get("ake.odakIsik") !== "off";
 /* 0 = tur başı (loş), 1 = tur sonu (aydınlık). Işık kapalı, hareket azaltılmış ya da moladaysa sabit. */
 function odakIsik() { if (!odakIsikAcik() || atlHareketAz()) return .6; if (POMO.mode === "mola") return 1; return Math.max(0, Math.min(1, 1 - pomoKalan() / POMO_SURE.odak)); }
-function odakSahne() {
-  const t = koyuMu() ? "koyu" : "acik", kat = i => `<picture${i ? ' class="isikli"' : ""}><source media="(max-width:640px) and (orientation:portrait)" srcset="${esikGorsel(`odak-dikey-${t}-${i}`)}"><img src="${esikGorsel(`odak-yatay-${t}-${i}`)}" alt="" decoding="async"></picture>`;
+function odakSahne(kart) {
+  const t = koyuMu() ? "koyu" : "acik", kat = i => `<picture${i ? ' class="isikli"' : ""}>${kart ? "" : `<source media="(max-width:640px) and (orientation:portrait)" srcset="${esikGorsel(`odak-dikey-${t}-${i}`)}">`}<img src="${esikGorsel(`odak-yatay-${t}-${i}`)}" alt="" decoding="async"></picture>`;
   return `<div class="odak-sahne" aria-hidden="true" style="--isik:${odakIsik().toFixed(3)}">${kat(0)}${kat(1)}</div>`;
 }
 const tamEkranVar = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled), tamEkranda = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
@@ -8309,8 +8299,10 @@ Object.assign(OZ_ACT, {
   renkAc() { UI.renkAcik = !UI.renkAcik; render(); },
   renkSec(d) { if (d.v === "pal") renkKaydet(d.k, null); else if (rkHex(d.v)) renkKaydet(d.k, "#" + rkHex(d.v)); render(); },
   renkSifirla() { ERISIM.pal = "mercan"; LS.set("ake.pal", "mercan"); LS.del("ake.ozel"); LS.del("ake.ozelcss"); renkUygula(); render(); toast("Renkler varsayılana döndü."); },
-  planIlkGorev() {
-    if (UI.gDuz) { UI.gDuz = null; render(); }
+  planIlkGorev() { OZ_ACT.planEkleGun({ v: UI.planGun == null ? todayIdx() : UI.planGun }); },
+  planAralik(d) { UI.planAralik = d.k === "hafta" ? "hafta" : "gun"; render(); },
+  planEkleGun(d) {
+    UI.gDuz = null; UI.gYeni = { day: Math.max(0, Math.min(6, +d.v || 0)) }; render();
     const f = document.querySelector('form[data-s="addTask"]'); if (!f) return;
     const az = matchMedia("(prefers-reduced-motion: reduce)").matches || ERISIM.hareket === "off";
     f.scrollIntoView({ block: "center", behavior: az ? "auto" : "smooth" });
@@ -11576,7 +11568,7 @@ const SUB = {
     UI.gDuz = null; if (!t) { render(); toast("Bu görev artık planında yok."); return; }
     Object.assign(t, gorevAlan(fd, text)); touch("plan"); toast("Görev güncellendi."); gorevOdak(t.id);
   },
-  addTask(fd, f) { const text = String(fd.get("text") || "").trim(); if (!text) return; S.plan.tasks.push({ id: uid(), ...gorevAlan(fd, text), done: false }); touch("plan"); render(); },
+  addTask(fd, f) { const text = String(fd.get("text") || "").trim(); if (!text) return; S.plan.tasks.push({ id: uid(), ...gorevAlan(fd, text), done: false }); UI.gYeni = null; touch("plan"); render(); },
   addCard(fd) { const f = String(fd.get("f") || "").trim(), b = String(fd.get("b") || "").trim(); if (!f || !b) return; S.myCards.push({ id: uid(), f, b }); touch("cards"); render(); toast("Kart \"Benim kartlarım\" destesine eklendi."); },
   summary(fd) { const s = fd.get("s"), t = String(fd.get("t") || "").trim(); if (!t || !SUBJ[s]) return; aiStream("sum", `${AI_RULES}\n\n${SUBJ[s].n} dersindeki "${t}" konusunu YKS'ye hazırlanan bir öğrenciye özetle: temel kavramlar, formüller ya da kurallar, ÖSYM'nin bu konuyu nasıl sorduğu, sık yapılan 2-3 hata ve kısa çözümlü bir örnek. En fazla 25 satır.`, { cache: { gcTime: 86400000 } }); }
 };

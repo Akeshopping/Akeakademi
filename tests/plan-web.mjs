@@ -28,7 +28,7 @@ async function kur(p, durum, gun = null) {
     if (d === "tamam") T = [g("a", ti, "Paragraf: 25 soru", "turkce", 30, true), g("b", ti, "Türev tekrarı", "mat", 45, true), g("e", (ti + 1) % 7, "Geometri: 20 soru", "geo", 40, false)];
     if (d === "gun-bos") T = [g("e", (ti + 1) % 7, "Geometri: 20 soru", "geo", 40, false)];
     if (d === "cok-uzun") { T = [g("u", ti, uz, "mat", 90, false)]; for (let i = 0; i < 11; i++) T.push(g("m" + i, ti, "Görev " + (i + 1), ["mat", "fizik", "turkce"][i % 3], 20 + i, i % 4 === 0)); T.push(g("z", (ti + 3) % 7, uz, "kimya", 60, false)); }
-    S.plan.tasks = T; cloud.state = d === "yuk-hata" ? "slow" : "local"; UI.planGun = gun == null ? null : gun; location.hash = "#plan"; render(); window.scrollTo(0, 0); }, [durum, gun]);
+    S.plan.tasks = T; cloud.state = d === "yuk-hata" ? "slow" : "local"; UI.planGun = gun == null ? null : gun; UI.planAralik = window.__hafta ? "hafta" : "gun"; UI.gYeni = UI.gDuz = null; location.hash = "#plan"; render(); window.scrollTo(0, 0); }, [durum, gun]);
   await p.waitForTimeout(500);
 }
 const durumOf = p => p.evaluate(() => (document.querySelector(".plan-bugun") || {}).dataset?.durum || "");
@@ -81,7 +81,7 @@ const durumOf = p => p.evaluate(() => (document.querySelector(".plan-bugun") || 
   ok(a.gun.length === 7 && a.gun.every(l => /\d görev|görev yok/.test(l)) && a.gun.some(l => /bugün/.test(l)) && a.pr === 1, "gün düğmeleri gün + görev sayısı + seçili durumu söyler: " + a.gun[4]);
   ok(a.sil.length > 0 && a.sil.every(l => /^Görevi sil: .+/.test(l)), "sil düğmeleri görev adını söyler: " + a.sil[0]);
   ok(a.cb.every(t => t.length > 3), "her onay kutusunun adı görev metninden gelir (label içinde)");
-  const hd = await p.evaluate(() => { const r = s => [...document.querySelectorAll(s)].filter(e => e.offsetParent).map(e => { const b = e.getBoundingClientRect(); return [Math.round(b.width), Math.round(b.height)]; }); return { pg: r(".pg"), x: r(".week .task .x"), tl: r(".plan-bugun .pg-gorev"), ek: r('.plan-bugun [data-a="planIlkGorev"]') }; });
+  const hd = await p.evaluate(() => { const r = s => [...document.querySelectorAll(s)].filter(e => e.offsetParent).map(e => { const b = e.getBoundingClientRect(); return [Math.round(b.width), Math.round(b.height)]; }); return { pg: r(".pg"), x: r(".week .task .x"), tl: r(".plan-bugun .pg-gorev"), ek: r('[data-a="planIlkGorev"]') }; }); await p.evaluate(() => { UI.planAralik = "hafta"; render(); }); hd.x = await p.evaluate(() => [...document.querySelectorAll(".week .task .x")].filter(e => e.offsetParent).map(e => { const b = e.getBoundingClientRect(); return [Math.round(b.width), Math.round(b.height)]; })); ok(hd.x.length > 0, "Hafta görünümünde sil düğmeleri görünür"); await p.evaluate(() => { UI.planAralik = "gun"; render(); });
   ok(hd.pg.every(([w, h]) => h >= 44 && w >= 44), "gün düğmeleri ≥44 yüksek VE ≥44 geniş (390): " + JSON.stringify(hd.pg[0]));
   ok(hd.x.every(([w, h]) => w >= 44 && h >= 44), "dokunmatikte sil düğmesi ≥44×44: " + JSON.stringify(hd.x[0]));
   ok(hd.tl.every(([w, h]) => h >= 44), "görev satırları ≥44 yüksek (tüm satır dokunma alanı)");
@@ -124,7 +124,7 @@ for (const yazi of ["n", "xl"]) {
 }
 // 3c) Silme: geri alma, kalıcılık, eşitleme işaretleri (touch/dirty)
 {
-  const { c, p, hatalar } = await sayfa({ dokun: true }); await kur(p, "dolu");
+  const { c, p, hatalar } = await sayfa({ dokun: true }); await p.evaluate(() => { window.__hafta = 1; }); await kur(p, "dolu");   /* silme: telefonda Hafta görünümünde ya da düzenleme formunda */
   await p.evaluate(() => { window.__touch = []; const o = touch; touch = function (...a) { window.__touch.push(a.join(",")); return o.apply(this, a); }; });
   const once = await p.evaluate(() => JSON.stringify(S.plan.tasks));
   await p.click('.week .task .x >> nth=0'); await p.waitForTimeout(300);
@@ -151,7 +151,7 @@ for (const [w, h] of [[320, 640], [390, 844]]) for (const yazi of ["n", "xl"]) {
     await kur(p, d); const o = await p.evaluate(() => ({ tasma: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
     if (o.tasma > 0) sorun.push(`${d}: taşma ${o.tasma}`);
     if (d === "dolu" || d === "cok-uzun") {
-      const r = await p.evaluate(() => { const s = document.querySelector(".plan-bugun .siradaki"), e = document.querySelector('.plan-bugun [data-a="planIlkGorev"]'); const q = x => x ? x.getBoundingClientRect() : null; return { s: q(s), e: q(e), nav: (document.querySelector("nav.tabbar, .tabbar, nav") || {}).getBoundingClientRect?.().top }; });
+      const r = await p.evaluate(() => { const s = document.querySelector(".plan-bugun .siradaki"), e = document.querySelector('[data-a="planIlkGorev"]'); const q = x => x ? x.getBoundingClientRect() : null; return { s: q(s), e: q(e), nav: (document.querySelector("nav.tabbar, .tabbar, nav") || {}).getBoundingClientRect?.().top }; });
       const sinir = r.nav && r.nav > 200 ? r.nav : h - 66;
       const ust = d === "cok-uzun"; // çok uzun tek görev adı 2× yazıda kartı büyütür: onay kutusu/başlık (üst kısım) ilk ekranda olmalı
       if (!r.s || (ust ? r.s.top + 70 : r.s.bottom) > sinir) sorun.push(`${d}: sıradaki görev ilk ekranda değil (${ust ? "üst " + (r.s && Math.round(r.s.top)) : "alt " + (r.s && Math.round(r.s.bottom))} > ${Math.round(sinir)})`);

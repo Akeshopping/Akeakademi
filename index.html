@@ -6595,6 +6595,12 @@ function uyelikKart() {
   return `<section class="card uyelik glass-d glow" aria-label="Paketler ve Üyelik"><div class="uy-i"><span class="eyebrow">Paketler ve Üyelik</span><b class="uy-ad">${esc(ad)} paket</b><span class="small uy-s">${pk ? (bit ? `Bitiş: ${esc(bit)}` : "Aktif") : "AI öğretmen ve daha yüksek haklar için paketleri incele"}</span></div><a class="btn ${pk ? "" : "pri"}" href="#premium">${pk ? "Üyeliği yönet" : "Paketleri gör"}</a></section>
   `;
 }
+/* Hedef kartının götüreceği çalışma: önce konu adımı (sorusu gerçekten varsa), sonra tekrar/kart, en son karışık test.
+   Yarım oturum varsa kart onu öne alır; başlatma her zaman startRun → kota/yetki yolundan geçer. */
+function siradakiCalisma(gunluk) {
+  const acik = gunluk.filter(x => !x.done), konu = x => x.a === "topicStart";
+  return acik.find(x => konu(x) && (poolOf(x.ds, { topic: x.dt }).length || gensOf(x.ds, x.dt).length)) || acik.find(x => !konu(x) && x.id !== "hedef") || acik.find(x => x.id === "hedef") || null;
+}
 /* AKE Rotası: Ana sayfanın tek odağı. Yalnız gerçek veriden beslenir; veri yoksa kişiselleştirme uydurmaz. */
 function rotaOdak(p, prog, done, today, goal, dateStr) {
   const gun = `${esc(dateStr)} · YKS 2027'ye <b>${daysLeft()}</b> gün`, ad = p.name ? esc(p.name) : "";
@@ -6605,12 +6611,12 @@ function rotaOdak(p, prog, done, today, goal, dateStr) {
   }
   const gunluk = prog.filter(x => !x.haftalik), hMini = prog.find(x => x.haftalik && !x.done);
   /* Günlük tamamlanma yalnız günlük maddelerle sayılır; haftalık mini deneme günü tamamlanmamış göstermez, ayrı bir madde olarak listede kalır. */
-  const sira = gunluk.find(x => !x.done);
+  const sira = siradakiCalisma(gunluk);
   const misafir = !CLAUDE_PANELI && HESAP.hazir && !HESAP.user && ucretsizMi();
   if (sira) {
     const at = sira.a === "topicStart" ? ` data-s="${sira.ds}" data-t="${esc(sira.dt)}"` : sira.a === "go" ? ` data-h="${sira.h}"` : sira.k ? ` data-k="${sira.k}"` : "";
     const ilk = done === 0 && !(today.q > 0);
-    return kafa(ilk ? "Bugünün ilk adımı" : "Bugün sıradaki adım", esc(sira.t), `${esc(sira.s)} · ${done}/${prog.length} adım tamam`, `<button class="btn pri" data-a="${sira.a}"${at}>${misafir && (sira.a === "quick" || sira.a === "topicStart") ? "Giriş yap ve başla" : "Başla"}</button>${misafir && (sira.a === "quick" || sira.a === "topicStart") ? `<p class="small muted rota-not">Soru çözmek için ücretsiz giriş gerekir; hakların hesabına bağlı.</p>` : ""}`, ilk ? "ilk" : "sirada");
+    return kafa(ilk ? "Bugünün ilk adımı" : "Bugün sıradaki adım", esc(sira.t), `${esc(sira.s)} · ${done}/${prog.length} adım tamam`, `<button class="btn pri" data-a="${sira.a}"${at}>${misafir && ["quick", "topicStart", "mistDue"].includes(sira.a) ? "Giriş yap ve başla" : "Başla"}</button>${misafir && ["quick", "topicStart", "mistDue"].includes(sira.a) ? `<p class="small muted rota-not">Soru çözmek için ücretsiz giriş gerekir; hakların hesabına bağlı.</p>` : ""}`, ilk ? "ilk" : "sirada");
   }
   if (gunluk.length) return kafa("Bugünkü adımlar tamam", `${gunluk.length}/${gunluk.length} adım bitti`, (today.q ? `Bugün ${today.q} soru çözdün.` : "İstersen bir konu daha çalışabilirsin.") + (hMini ? " Haftalık mini deneme de hazır; istersen aşağıdan başlat." : ""), `<a class="btn pri" href="#studyo">Soru çöz</a>`, "tamam");
   return kafa("Çalışmaya başla", "Bir konu seç, soru çöz", "Çalıştıkça burada sıradaki adımın görünür.", `<a class="btn pri" href="#studyo">Soru çöz</a>`, "bos");
@@ -6619,7 +6625,7 @@ function vHome() {
   const p = S.profile, goal = gunlukHedef(), today = S.daily[dayKey()] || { q: 0, c: 0 }, tot = totals(), last = S.exams[S.exams.length - 1];
   const ng = netGelisimKart(), prog = gunlukProgram(), gunluk = prog.filter(x => !x.haftalik), done = gunluk.filter(x => x.done).length, weak = weakTopics(3), tasks = S.plan.tasks.filter(t => t.day === todayIdx());
   /* Odak kartı sıradaki adımı gösterir; aşağıdaki liste onu tekrarlamaz (yarım test odaktaysa liste sırayı kendisi işaretler). */
-  const odakSira = (RUN && !UI.inRun) ? null : gunluk.find(x => !x.done), kalan = prog.filter(x => x !== odakSira), i0 = -1;   /* odak kartı tek öncelikli eylemi taşır; liste ikinci bir birincil düğme çıkarmaz */
+  const odakSira = (RUN && !UI.inRun) ? null : siradakiCalisma(gunluk), kalan = prog.filter(x => x !== odakSira), i0 = -1;   /* odak kartı tek öncelikli eylemi taşır; liste ikinci bir birincil düğme çıkarmaz */
   const dateStr = new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
   return `<div class="view">
   ${rotaOdak(p, prog, done, today, goal, dateStr)}

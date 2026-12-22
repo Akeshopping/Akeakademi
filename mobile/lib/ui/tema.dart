@@ -106,6 +106,37 @@ class AkeTok extends ThemeExtension<AkeTok> {
     ustMetin2: Color(0xFFD2CAD4),
   );
 
+  /// Yüksek kontrast: ikincil yazı ve çizgiler mürekkebe yaklaşır (site `data-kontrast="yuksek"` ile aynı oranlar). Durum ve vurgu renkleri değişmez.
+  AkeTok yuksekKontrast() {
+    Color k(double a) => Color.lerp(kagit, murekkep, a)!;
+    return AkeTok(
+      koyu: koyu,
+      kagit: kagit,
+      kart: kart,
+      girinti: girinti,
+      yukselen: yukselen,
+      murekkep: murekkep,
+      murekkep2: k(0.92),
+      murekkep3: k(0.84),
+      cizgi: k(0.66),
+      cizgiGuclu: murekkep,
+      mercan: mercan,
+      mercanUstu: mercanUstu,
+      mercanYumusak: mercanYumusak,
+      mercanDeko: mercanDeko,
+      mercanAcik: mercanAcik,
+      dogru: dogru,
+      dogruZemin: dogruZemin,
+      yanlis: yanlis,
+      yanlisZemin: yanlisZemin,
+      uyari: uyari,
+      uyariZemin: uyariZemin,
+      ustCubuk: ustCubuk,
+      ustMetin: ustMetin,
+      ustMetin2: ustMetin2,
+    );
+  }
+
   @override
   AkeTok copyWith() => this;
 
@@ -175,8 +206,10 @@ class AkeYazi {
 }
 
 /// [palet] ve [ozel]: Ayarlar → Görünüm seçimi (bkz. palet.dart). Varsayılan Mercan, özel renk yok = eski görünüm.
-ThemeData akeTema({required bool koyu, String palet = 'mercan', Color? ozel}) {
-  final t = akeJetonu(koyu: koyu, palet: palet, ozel: ozel);
+/// [kontrast]: yüksek kontrast. [hareket]: 'normal' | 'azalt' | 'kapali' (sayfa geçişi: kayma / yalnız solma / yok).
+ThemeData akeTema({required bool koyu, String palet = 'mercan', Color? ozel, bool kontrast = false, String hareket = 'normal'}) {
+  final taban = akeJetonu(koyu: koyu, palet: palet, ozel: ozel);
+  final t = kontrast ? taban.yuksekKontrast() : taban;
   final sema = ColorScheme(
     brightness: koyu ? Brightness.dark : Brightness.light,
     primary: t.mercan,
@@ -198,10 +231,12 @@ ThemeData akeTema({required bool koyu, String palet = 'mercan', Color? ozel}) {
     dividerColor: t.cizgi,
     splashFactory: NoSplash.splashFactory,
     highlightColor: Colors.transparent,
-    pageTransitionsTheme: const PageTransitionsTheme(builders: {
-      TargetPlatform.android: FadeUpwardsPageTransitionsBuilder(),
-      TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
-    }),
+    pageTransitionsTheme: hareket == 'normal'
+        ? const PageTransitionsTheme(builders: {
+            TargetPlatform.android: FadeUpwardsPageTransitionsBuilder(),
+            TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+          })
+        : PageTransitionsTheme(builders: {for (final p in TargetPlatform.values) p: _SadeGecis(solma: hareket == 'azalt')}),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: t.kart,
@@ -214,6 +249,14 @@ ThemeData akeTema({required bool koyu, String palet = 'mercan', Color? ozel}) {
     textSelectionTheme: TextSelectionThemeData(cursorColor: t.mercan, selectionHandleColor: t.mercan),
     progressIndicatorTheme: ProgressIndicatorThemeData(color: t.mercan, linearTrackColor: t.cizgi),
   );
+}
+
+/// Hareket Azaltılmış: sayfa yalnız solarak gelir. Kapalı: geçiş yok.
+class _SadeGecis extends PageTransitionsBuilder {
+  final bool solma;
+  const _SadeGecis({required this.solma});
+  @override
+  Widget buildTransitions<T>(PageRoute<T> route, BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, Widget child) => solma ? FadeTransition(opacity: animation, child: child) : child;
 }
 
 /// Basılınca hafifçe küçülen dokunma alanı (mikro etkileşim). Her zaman en az 48 dp yüksekliğinde kullanılmalıdır.
@@ -256,12 +299,12 @@ class _AkeDokunState extends State<AkeDokun> {
         onTapCancel: aktif ? () => _ayarla(false) : null,
         onTap: widget.basinca,
         child: AnimatedScale(
-          scale: _basili ? 0.97 : 1.0,
-          duration: const Duration(milliseconds: 120),
+          scale: _basili && !hareketAz(context) ? 0.97 : 1.0,
+          duration: gecisSuresi(context, const Duration(milliseconds: 120)),
           curve: Curves.easeOut,
           child: AnimatedOpacity(
             opacity: _basili ? 0.9 : 1.0,
-            duration: const Duration(milliseconds: 120),
+            duration: gecisSuresi(context, const Duration(milliseconds: 120), solma: true),
             child: DecoratedBox(
               position: DecorationPosition.foreground,
               decoration: BoxDecoration(borderRadius: widget.yaricap ?? BorderRadius.circular(14), border: _odak ? Border.all(color: context.ake.mercan, width: 2) : null),

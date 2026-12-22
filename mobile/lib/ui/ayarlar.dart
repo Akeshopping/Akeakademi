@@ -226,6 +226,8 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
                   ]),
                 ),
                 const SizedBox(height: 14),
+                _HareketVeErisim(model: model),
+                const SizedBox(height: 14),
                 KartKutu(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     const Text('Hesap', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
@@ -382,49 +384,108 @@ class _SilOnayiState extends State<_SilOnayi> {
   }
 }
 
+/// Tek seçimli ayar satırı: seçenekler içeriği kadar geniş, en az 48 dp; seçili durum renk + işaretle görünür.
+class _AyarSecimi extends StatelessWidget {
+  final String baslik;
+  final String? aciklama;
+  final String anahtar;
+  final String secili;
+  final List<(String, String)> secenekler; // (kod, ad)
+  final ValueChanged<String> sec;
+  const _AyarSecimi({required this.baslik, required this.anahtar, required this.secili, required this.secenekler, required this.sec, this.aciklama});
+  @override
+  Widget build(BuildContext context) {
+    final t = context.ake;
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(baslik, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+      if (aciklama != null) ...[const SizedBox(height: 4), Text(aciklama!, style: TextStyle(fontSize: 13, height: 1.4, color: t.murekkep2))],
+      const SizedBox(height: 8),
+      Wrap(spacing: 6, runSpacing: 6, children: [
+        for (final (kod, ad) in secenekler)
+          Semantics(
+            selected: kod == secili,
+            button: true,
+            label: '$baslik: $ad',
+            child: ExcludeSemantics(
+              child: AkeDokun(
+                key: ValueKey('$anahtar-$kod'),
+                basinca: () => sec(kod),
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: kod == secili ? t.mercanYumusak : t.kart,
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: kod == secili ? t.mercan : t.cizgiGuclu, width: kod == secili ? 2 : 1),
+                  ),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Flexible(child: Text(ad, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: kod == secili ? t.mercan : t.murekkep))),
+                    if (kod == secili) ...[const SizedBox(width: 6), Icon(Icons.check_rounded, size: 16, color: t.mercan)],
+                  ]),
+                ),
+              ),
+            ),
+          ),
+      ]),
+    ]);
+  }
+}
+
 class _TemaSecici extends StatelessWidget {
   final UygulamaModeli model;
   const _TemaSecici({required this.model});
   @override
+  Widget build(BuildContext context) => _AyarSecimi(
+        baslik: 'Tema',
+        anahtar: 'tema',
+        secili: model.tema.name,
+        secenekler: const [('light', 'Açık'), ('dark', 'Koyu'), ('system', 'Sistemle aynı')],
+        sec: (k) => model.temaDegistir(ThemeMode.values.byName(k)),
+      );
+}
+
+/// Kontrast, arayüz hareketleri ve açılış sıklığı. Her biri tek kayıt kullanır; birbirinin ve şeffaflığın seçimini değiştirmez.
+class _HareketVeErisim extends StatelessWidget {
+  final UygulamaModeli model;
+  const _HareketVeErisim({required this.model});
+  @override
   Widget build(BuildContext context) {
     final t = context.ake;
-    Widget secenek(String ad, IconData ic, ThemeMode m) {
-      final secili = model.tema == m;
-      return Expanded(
-        child: Semantics(
-          selected: secili,
-          button: true,
-          label: 'Tema: $ad',
-          child: ExcludeSemantics(
-            child: AkeDokun(
-              basinca: () => model.temaDegistir(m),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 180),
-                height: 52,
-                margin: const EdgeInsets.symmetric(horizontal: 3),
-                decoration: BoxDecoration(
-                  color: secili ? t.mercanYumusak : t.kart,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: secili ? t.mercan : t.cizgiGuclu, width: secili ? 2 : 1),
-                ),
-                child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Icon(ic, size: 18, color: secili ? t.mercan : t.murekkep2),
-                  const SizedBox(width: 6),
-                  Flexible(child: Text(ad, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: secili ? t.mercan : t.murekkep))),
-                  if (secili) ...[const SizedBox(width: 4), Icon(Icons.check_rounded, size: 16, color: t.mercan)],
-                ]),
-              ),
-            ),
-          ),
+    return KartKutu(
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Text('Erişilebilirlik ve hareket', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 12),
+        _AyarSecimi(
+          baslik: 'Kontrast',
+          aciklama: 'Yüksek kontrastta yüzeyler düz, yazı ve kenarlar belirgin olur.',
+          anahtar: 'kontrast',
+          secili: MediaQuery.highContrastOf(context) ? 'yuksek' : 'standart',
+          secenekler: const [('standart', 'Standart'), ('yuksek', 'Yüksek')],
+          sec: model.kontrastDegistir,
         ),
-      );
-    }
-
-    return Row(children: [
-      secenek('Sistem', Icons.brightness_auto_rounded, ThemeMode.system),
-      secenek('Açık', Icons.light_mode_outlined, ThemeMode.light),
-      secenek('Koyu', Icons.dark_mode_outlined, ThemeMode.dark),
-    ]);
+        const SizedBox(height: 16),
+        _AyarSecimi(
+          baslik: 'Arayüz hareketleri',
+          aciklama: 'Azaltılmışta kayan ve dönen hareketler durur, yumuşak solma kalır. Kapalıda hiçbir geçiş olmaz.',
+          anahtar: 'hareket',
+          secili: model.hareket,
+          secenekler: const [('normal', 'Normal'), ('azalt', 'Azaltılmış'), ('kapali', 'Kapalı')],
+          sec: model.hareketDegistir,
+        ),
+        const SizedBox(height: 16),
+        _AyarSecimi(
+          baslik: 'Açılış animasyonu ne zaman oynasın?',
+          anahtar: 'acilis',
+          secili: model.acilisSiklik,
+          secenekler: const [('ilk', 'Yalnızca ilk açılış'), ('gun', 'Her gün ilk giriş'), ('her', 'Her giriş'), ('kapali', 'Animasyonu kapat')],
+          sec: model.acilisSiklikDegistir,
+        ),
+        if (hareketAz(context)) ...[
+          const SizedBox(height: 8),
+          Text('Hareket azaltıldığı ya da kapatıldığı için açılış şu an oynatılmaz; seçimin saklanır.', key: const ValueKey('acilis-notu'), style: TextStyle(fontSize: 13, height: 1.4, color: t.murekkep2)),
+        ],
+      ]),
+    );
   }
 }
 

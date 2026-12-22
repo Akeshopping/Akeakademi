@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../durum/uygulama.dart';
 import '../veri/hesap_verisi.dart';
 import '../veri/katalog.dart';
+import 'ake_tasarim.dart';
 import 'ortak.dart';
 import 'soru.dart';
 import 'tema.dart';
@@ -360,7 +361,7 @@ class _SonGunler extends StatelessWidget {
                     Text(g.soru == 0 ? '' : '${g.soru}', textScaler: TextScaler.noScaling, style: rakamStili(t.murekkep2, 11, agirlik: FontWeight.w500)),
                     const SizedBox(height: 3),
                     AnimatedContainer(
-                      duration: const Duration(milliseconds: 360),
+                      duration: gecisSuresi(context, const Duration(milliseconds: 360)),
                       curve: Curves.easeOutCubic,
                       width: 20,
                       height: g.soru == 0 ? 4 : (8 + 72 * g.soru / enCok),

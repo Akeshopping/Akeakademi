@@ -671,10 +671,10 @@ class _GorevFormuState extends State<_GorevFormu> {
   Widget build(BuildContext context) {
     final t = context.ake;
     final bos = _metin.text.trim().isEmpty;
-    Widget chip(String ad, bool secili, VoidCallback f, {String? anahtar}) => Semantics(
+    Widget chip(String etiket, bool secili, VoidCallback f, {String? ad, String? anahtar}) => Semantics(
           button: true,
           selected: secili,
-          label: ad,
+          label: ad ?? etiket,
           child: ExcludeSemantics(
             child: AkeDokun(
               basinca: f,
@@ -682,9 +682,9 @@ class _GorevFormuState extends State<_GorevFormu> {
                 key: anahtar == null ? null : ValueKey(anahtar),
                 constraints: const BoxConstraints(minHeight: 44, minWidth: 52),
                 padding: const EdgeInsets.symmetric(horizontal: 12),
-                alignment: Alignment.center,
                 decoration: BoxDecoration(color: secili ? t.girinti : t.kart, borderRadius: BorderRadius.circular(12), border: Border.all(color: secili ? t.murekkep : t.cizgi, width: secili ? 1.6 : 1)),
-                child: Text(ad, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: secili ? t.murekkep : t.murekkep2)),
+                // Center'ın çarpanları: seçenek yazısı kadar yer kaplar, satıra birkaçı sığar.
+                child: Center(widthFactor: 1, heightFactor: 1, child: Text(etiket, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: secili ? t.murekkep : t.murekkep2))),
               ),
             ),
           ),
@@ -706,7 +706,7 @@ class _GorevFormuState extends State<_GorevFormu> {
           const SizedBox(height: 8),
           Text('Gün', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w700, fontSize: 13)),
           const SizedBox(height: 6),
-          Wrap(spacing: 6, runSpacing: 6, children: [for (var i = 0; i < 7; i++) chip(gunAdlari[i].substring(0, 3), _gun == i, () => setState(() => _gun = i), anahtar: 'gun-$i')]),
+          Wrap(spacing: 6, runSpacing: 6, children: [for (var i = 0; i < 7; i++) chip(_kisaGun[i], _gun == i, () => setState(() => _gun = i), ad: gunAdlari[i], anahtar: 'gun-$i')]),
           const SizedBox(height: 12),
           Text('Ders (isteğe bağlı)', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w700, fontSize: 13)),
           const SizedBox(height: 6),

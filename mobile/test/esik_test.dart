@@ -189,6 +189,19 @@ void main() {
       expect(t.takeException(), isNull);
     });
 
+    testWidgets('gün seçenekleri karışmaz (Cuma/Cumartesi, Pazartesi/Pazar) ve yan yana durur', (t) async {
+      final m = await _ac(t, _hesap(gorevler: [{'id': 'a', 'day': 1, 'text': 'Birinci', 's': 'mat', 'min': 25, 'done': false}]), saat: () => DateTime(2026, 12, 22, 10));
+      m.menuyeGit(MenuSayfasi.plan);
+      await t.pumpAndSettle();
+      await _dokun(t, 'gorev-duzenle-a');
+      String yazi(int i) => t.widget<Text>(find.descendant(of: find.byKey(ValueKey('gun-$i')), matching: find.byType(Text))).data!;
+      expect([for (var i = 0; i < 7; i++) yazi(i)], ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz']);
+      final ilk = t.getRect(find.byKey(const ValueKey('gun-0'))), ikinci = t.getRect(find.byKey(const ValueKey('gun-1')));
+      expect(ikinci.top, ilk.top, reason: 'seçenekler satırı tek başına kaplamaz');
+      expect(ilk.height, greaterThanOrEqualTo(44));
+      expect(t.takeException(), isNull);
+    });
+
     testWidgets('formu kapatmak hiçbir şey yazmaz; boş metin kaydedilemez', (t) async {
       final s = _hesap(gorevler: [{'id': 'a', 'day': 1, 'text': 'Birinci', 's': 'mat', 'min': 25, 'done': false}]);
       final m = await _ac(t, s, saat: () => DateTime(2026, 12, 22, 10));

@@ -100,7 +100,9 @@ class _OdakOdasiState extends State<OdakOdasi> with WidgetsBindingObserver {
       label: s.mod == 'odak' ? 'Odak sayacı' : 'Mola sayacı',
       child: FittedBox(fit: BoxFit.scaleDown, child: Text(odakSaati(s.kalanSn), key: const ValueKey('odak-oda-saat'), textScaler: TextScaler.noScaling, style: rakamStili(t.murekkep, 104))),
     );
-    final isi = Text(s.mod == 'mola' ? 'Mola zamanı' : (widget.gorev ?? 'Tek bir işe odaklan'), key: const ValueKey('odak-oda-is'), textAlign: yatay ? TextAlign.start : TextAlign.center, maxLines: 3, overflow: TextOverflow.ellipsis, style: TextStyle(color: t.murekkep, fontSize: 18, fontWeight: FontWeight.w700, height: 1.3));
+    final isiYazi = Text(s.mod == 'mola' ? 'Mola zamanı' : (widget.gorev ?? 'Tek bir işe odaklan'), key: const ValueKey('odak-oda-is'), textAlign: yatay ? TextAlign.start : TextAlign.center, maxLines: 3, overflow: TextOverflow.ellipsis, style: TextStyle(color: t.murekkep, fontSize: 18, fontWeight: FontWeight.w700, height: 1.3));
+    // Dar ekranda görev adı kapının üstüne gelir; sahne varken yazının altında zemin olur.
+    final isi = sahne ? Container(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5), decoration: BoxDecoration(color: t.kagit.withValues(alpha: 0.82), borderRadius: BorderRadius.circular(10)), child: isiYazi) : isiYazi;
     final modlar = Wrap(spacing: 8, runSpacing: 8, alignment: yatay ? WrapAlignment.start : WrapAlignment.center, children: [for (final (k, ad) in const [('odak', 'Odak 25 dk'), ('mola', 'Mola 5 dk')]) odakModSecenegi(context, s, k, ad, zemin: t.kart)]);
     final ana = s.calisiyor
         ? AkeDugme('Duraklat', key: const ValueKey('odak-oda-duraklat'), tur: DugmeTuru.cizgili, basinca: s.duraklat)

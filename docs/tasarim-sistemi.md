@@ -91,3 +91,20 @@ Yalnız Flutter Plan ekranında var, yalnız en az bir görev tamamlanmışsa g�
 - **Sorun:** ana sitedeki 3B açılış 5 sn'lik sahne + 3 sn'lik marka finali + çerçeve yükleme beklemesinden oluşuyordu; üstelik sahne ilerlemesi kare süresiyle (üst sınırlı) sayıldığından yavaş yazılım GL'de süre uzuyordu (aynı ölçüm düzeneğinde eski kod ≈19,4 sn'de kapandı; kullanıcının gördüğü ≈7 sn bu sürenin bir kesiti). Katman, kapanana kadar ilk eylemi (Başla / giriş) kapatıyordu.
 - **Tasarım:** (1) ana site modunda ilerleme GERÇEK saatle: yavaş cihazda kare atlanır, süre uzamaz; (2) sahne 5 → 3,2 sn, marka finali 3 → 1,9 sn (logo zaten 1,8 sn'de tamamlanıyor), kenar ışığı 2,2 → 1,5 sn; (3) çerçeve yüklendikten sonra hazır olmazsa 6 → 3 sn'de sessizce kapanır, tavan 30 → 9 sn; (4) "Animasyonu geç", Escape, sahne seçimi (`ERISIM.acilis`) ve azaltılmış hareket aynen kaldı; yalnız ilk ziyarette oynar (önceki tur).
 - **Kanıt sınıfı:** yalnız Chromium + yazılım GL (swiftshader). Eski kod 19,4 sn, yeni kod ≈3,7 sn katman ömrü (`tests/giris-web.mjs`, "ÖLÇÜM açılış"). **Gerçek cihaz/GPU ölçümü yoktur; gerçek cihazda performansın iyileştiği iddia edilmez**, yalnız toplam süre sınırı kısaldı ve süre artık kare hızına bağlı değil.
+
+## AKE Design System 1.0 · Eşik 2.1
+
+Onaylı görsel kimlik "Eşik 2.1"dir. Yeni tasarım ayrı bir CSS sistemi değildir: `index.html` içindeki `<style id="ake-ritmi">` katmanı yerinde düzenlenir, yerini aldığı kural silinir.
+
+| Parça | Kural |
+|---|---|
+| Kart | tek yüzey: `--card`, 1 px `--line`, köşe `--ake-kose-md` (12 px), iç boşluk 16 px telefon / 20 px masaüstü; kart içinde kart yok |
+| Düğme | ana 48 px, ikincil 44 px, köşe 10 px; ekranda tek ana (`.btn.pri`) düğme |
+| Seçim | seçili = mürekkep (`--ink`), eylem = palet vurgusu (`--coral`); durum renkleri (doğru, yanlış, uyarı) paletten bağımsız |
+| Sol menü | ≥900 px, tam yükseklik, sola yapışık; seçili satır vurgu zemini + `--on-coral` yazı |
+| Alt menü | telefonda beş sekme, opak zemin; Berrak seçilirse cam |
+| Kapı sahnesi | `kapiSahne()`; tek sayı `--k` (0 kapalı, 1 açık) = bugünkü soru / günlük hedef. Görseller `icons/esik/` (dört palet × iki tema). Dekoratiftir: `aria-hidden`, bilgi her zaman yazıyla da verilir |
+| Hareket | kapı yalnız `--k` değişince 1100 ms döner; Hareket Kapalı, `prefers-reduced-motion` ve `fx-lite` → geçişsiz. Soru çözerken dekoratif hareket yok |
+| Yüksek kontrast | `html[data-kontrast="yuksek"]`: ikincil yazı ve çizgiler mürekkebe yaklaşır, cam ve zemin ışığı kapanır |
+
+Denetim: `tests/tasarim-kurallari.test.mjs` (stil bloğu, `!important`, sabit renk, yazı boyutu, yinelenen animasyon ve sahipsiz düğme sayısı artamaz) ve `tests/islev-web.mjs` (59 işlev).

@@ -12,6 +12,7 @@ import 'package:ake_akademi/veri/oturum_deposu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'destek/kaydirici_secici.dart';
 import 'sahte_magaza.dart';
 import 'sahte_sunucu.dart';
 
@@ -788,6 +789,7 @@ void main() {
       final m = await ac(t, s, yukseklik: 2600);
       m.menuyeGit(MenuSayfasi.ayarlar);
       await t.pumpAndSettle();
+      await t.scrollUntilVisible(find.byKey(const ValueKey('hesap-sil')), 300, scrollable: sayfaKaydiriciIlk()); // sayfa sonunda: tembel listede kaydırılınca kurulur
       await gorunurDokun(t, find.byKey(const ValueKey('hesap-sil')));
       await t.pumpAndSettle();
       expect(find.text('Hesabın silinsin mi?'), findsOneWidget);
@@ -811,6 +813,7 @@ void main() {
       final m = await ac(t, s, yukseklik: 2600);
       m.menuyeGit(MenuSayfasi.ayarlar);
       await t.pumpAndSettle();
+      await t.scrollUntilVisible(find.byKey(const ValueKey('hesap-sil')), 300, scrollable: sayfaKaydiriciIlk()); // sayfa sonunda: tembel listede kaydırılınca kurulur
       await gorunurDokun(t, find.byKey(const ValueKey('hesap-sil')));
       await t.pumpAndSettle();
       await t.tap(find.text('Vazgeç'));

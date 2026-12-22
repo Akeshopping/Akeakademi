@@ -6202,9 +6202,11 @@ function addMistake(q, chosen) {
   S.mistakes[q.id] = { q: snap(q), n: (m ? m.n : 0) + 1, ts: Date.now(), ok: 0, learned: false, last: chosen == null ? -1 : chosen, dk: gunSonra(TEKRAR_GUN[0]) };
   touch("mistakes");
 }
+/* Zayıf konu kuralı (tek yer): en az 5 soru VE %70'in altında doğruluk. Az veriyle ya da iyi giderken "zayıf" denmez. */
+const ZAYIF_SORU = 5, ZAYIF_ORAN = 70;
 function weakTopics(limit) {
   return Object.entries(S.topic).map(([k, v]) => { const [s, t] = k.split("|"); const n = v[0] + v[1] + v[2]; return { s, t, n, acc: pct(v[0], n) }; })
-    .filter(x => x.n >= 3 && SUBJ[x.s]).sort((a, b) => a.acc - b.acc || b.n - a.n).slice(0, limit || 5);
+    .filter(x => x.n >= ZAYIF_SORU && x.acc < ZAYIF_ORAN && SUBJ[x.s]).sort((a, b) => a.acc - b.acc || b.n - a.n).slice(0, limit || 5);
 }
 /* Seri: haftada bir gün atlarsan seri bozulmaz (seri koruma; hafta Pazartesi başlar) */
 function haftaYerel(d) { const x = new Date(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return dayKey(x); }
@@ -6610,7 +6612,7 @@ function vHome() {
   ${veriUyari()}
   <div class="${ng ? "grid2" : ""}">${ng}
     <section class="card"><div class="card-h"><h2>Zayıf konuların</h2><a class="btn sm ghost" href="#gelisim">Gelişimim</a></div>
-      ${weak.length ? `<div class="list">${weak.map(w => `<div class="li"><div class="grow"><div class="t">${esc(w.t)}</div><div class="s">${esc(SUBJ[w.s].n)} · ${w.n} soru</div><div class="wbar ${w.acc < 50 ? "bad" : "warn"}" aria-hidden="true"><i style="width:${Math.max(4, Math.min(100, w.acc))}%"></i></div></div><span class="pill ${w.acc < 50 ? "bad" : "warn"}">%${w.acc}</span><button class="btn sm" data-a="topicStart" data-s="${w.s}" data-t="${esc(w.t)}">Çöz</button></div>`).join("")}</div>` : `<div class="empty">Her konuda en az 3 soru çözdükçe en çok zorlandığın konular burada listelenir.</div>`}</section>
+      ${weak.length ? `<div class="list">${weak.map(w => `<div class="li"><div class="grow"><div class="t">${esc(w.t)}</div><div class="s">${esc(SUBJ[w.s].n)} · ${w.n} soru</div><div class="wbar ${w.acc < 50 ? "bad" : "warn"}" aria-hidden="true"><i style="width:${Math.max(4, Math.min(100, w.acc))}%"></i></div></div><span class="pill ${w.acc < 50 ? "bad" : "warn"}">%${w.acc}</span><button class="btn sm" data-a="topicStart" data-s="${w.s}" data-t="${esc(w.t)}">Çöz</button></div>`).join("")}</div>` : `<div class="empty">${Object.keys(S.topic).length ? "Şu an zayıf görünen konun yok." : "Henüz çalışma verin yok."} Bir konuda en az 5 soru çözüp %70'in altında kaldığında burada listelenir.</div>`}</section>
   </div>
   <details class="card more" data-acik="more"${UI.acik && UI.acik.more ? " open" : ""}><summary><b>Daha fazla</b><span class="small muted">Günün sorusu, koç, ders seçimi, son deneme, istatistikler</span></summary><div class="more-b">
   ${kartGunSorusu()}${kartKoc()}${canliKart(true)}${ligMini()}
@@ -6976,7 +6978,7 @@ function gelOzet() {
   const tot = totals(), hedef = +S.profile.gunluk || 40, bugunQ = (S.daily[dayKey(new Date())] || { q: 0 }).q;
   let son = { q: 0, c: 0, fm: 0 }, onc = { q: 0, c: 0 };
   for (let i = 0; i < 14; i++) { const d = new Date(); d.setDate(d.getDate() - i); const x = S.daily[dayKey(d)] || { q: 0, c: 0 }; const h = i < 7 ? son : onc; h.q += x.q || 0; h.c += x.c || 0; if (i < 7) son.fm += x.fm || 0; }
-  const zayif = weakTopics(50).filter(w => w.n >= 5 && w.acc < 70)[0] || null;
+  const zayif = weakTopics(1)[0] || null;
   const ex = S.exams.filter(e => typeof e.net === "number"); let sonD = null, oncD = null;
   if (ex.length >= 2) { sonD = ex[ex.length - 1]; oncD = ex.slice(0, -1).reverse().find(e => (e.type || "?") === (sonD.type || "?")) || null; if (!oncD) sonD = null; }
   const yukleniyor = !tot.q && !S.exams.length && ["loading", "slow", "retry"].includes(cloud.state);
@@ -7024,7 +7026,7 @@ function vProgress() {
   <div class="card"><div class="card-h"><h2>Son 14 gün</h2><span class="small muted">günlük çözülen soru</span></div>${barChart(days)}<p class="small gel-metin" id="gel-gun-metin">${esc(gunMetin)}</p></div>`}
   <div class="grid2">
     <div class="card"><h2 style="margin-bottom:10px">Ders bazında doğruluk</h2>${subs.length ? subs.map(x => `<div class="hbar"><span>${esc(SUBJ[x.s].n)}</span><span class="tr"><i style="width:${x.acc}%;background:${x.acc >= 70 ? "var(--ok)" : x.acc >= 50 ? "var(--warn)" : "var(--bad)"}"></i></span><span class="v">%${x.acc}</span></div>`).join("") : `<div class="empty">Henüz veri yok.</div>`}</div>
-    <div class="card"><h2 style="margin-bottom:10px">Öncelikli konular</h2>${weak.length ? `<div class="list">${weak.map(w => `<div class="li"><div class="grow"><div class="t">${esc(w.t)}</div><div class="s">${esc(SUBJ[w.s].n)} · ${w.n} soru</div><div class="wbar ${w.acc < 50 ? "bad" : "warn"}" aria-hidden="true"><i style="width:${Math.max(4, Math.min(100, w.acc))}%"></i></div></div><span class="pill ${w.acc < 50 ? "bad" : w.acc < 70 ? "warn" : "ok"}">%${w.acc}</span><button class="btn sm" data-a="topicStart" data-s="${w.s}" data-t="${esc(w.t)}">Çalış</button></div>`).join("")}</div>` : `<div class="empty">Her konuda en az 3 soru çözünce sıralama oluşur.</div>`}</div>
+    <div class="card"><h2 style="margin-bottom:10px">Öncelikli konular</h2>${weak.length ? `<div class="list">${weak.map(w => `<div class="li"><div class="grow"><div class="t">${esc(w.t)}</div><div class="s">${esc(SUBJ[w.s].n)} · ${w.n} soru</div><div class="wbar ${w.acc < 50 ? "bad" : "warn"}" aria-hidden="true"><i style="width:${Math.max(4, Math.min(100, w.acc))}%"></i></div></div><span class="pill ${w.acc < 50 ? "bad" : w.acc < 70 ? "warn" : "ok"}">%${w.acc}</span><button class="btn sm" data-a="topicStart" data-s="${w.s}" data-t="${esc(w.t)}">Çalış</button></div>`).join("")}</div>` : `<div class="empty">Bir konuda en az 5 soru çözüp %70'in altında kaldığında burada listelenir.</div>`}</div>
   </div>${rozetKart()}${yolHaritasi()}${netTahminKart()}
   ${tot.q ? isiHaritasi() : `<div class="card stack"><h2>Konu ısı haritası</h2><p class="small muted">İlk sorunu çözdüğünde konu başarın burada görünmeye başlar.</p><a class="btn pri sm" style="align-self:flex-start" href="#studyo">İlk soruyu çöz</a></div>`}
   ${veliRaporKart()}

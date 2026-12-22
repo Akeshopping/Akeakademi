@@ -1,0 +1,80 @@
+=== ILK_KAYIP 21:19:23 (etiket 1180-x1.0) ===
+--- kayıptan önceki son 3 örnek ---
+21:19:15 qemu_pid=4032 durum=I rss_kB=6980120 thread=111 adb=device host_bos_MB=4645 swap_kullanilan_MB=2650 yuk=3.09 disk_bos_MB=60510
+21:19:18 qemu_pid=4032 durum=I rss_kB=6980120 thread=111 adb=device host_bos_MB=4643 swap_kullanilan_MB=2649 yuk=3.00 disk_bos_MB=60275
+21:19:21 qemu_pid=4032 durum=I rss_kB=6980120 thread=111 adb=device host_bos_MB=4646 swap_kullanilan_MB=2649 yuk=3.00 disk_bos_MB=60240
+--- şimdiki durum ---
+21:19:23 qemu_pid=YOK durum=- rss_kB=- thread=- adb=error: device offline host_bos_MB=11599 swap_kullanilan_MB=2044 yuk=2.84 disk_bos_MB=69356
+--- ilgili süreçler (yalnız comm) ---
+    PID    PPID STAT   RSS     ELAPSED COMMAND
+   4137       1 Ssl   6132       07:13 adb
+--- adb devices ---
+List of devices attached
+emulator-5554          offline product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:1
+
+--- bellek (free -m) ---
+               total        used        free      shared  buff/cache   available
+Mem:           15983        4383       10573          27        1399       11599
+Swap:           3071        2044        1027
+--- bellek baskısı (PSI) ---
+some avg10=0.16 avg60=6.55 avg300=3.56 total=14978543
+full avg10=0.16 avg60=6.33 avg300=3.44 total=14417135
+--- emülatör çıkış kodu (sarmal) ---
+EMULATOR_CIKIS_KODU=139 zaman=21:19:22
+--- sarmal başladı mı ---
+21:11:59 SARMAL_BASLADI pid=4028 ppid=1 argc=15
+--- emülatör çıktısı son 40 satır ---
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAKv27b39qy30a+lvFOkPLPWbTO5DxS5uyFDWkbZVIGqgNQUtDZetxKt/eu5LkXHJgaPfKlxuYpm5dsZHM18LI3kkhUf7ecHqUhedpai1doPnZe2K+TeoAzRaRv/jENC25ppOpEb865a+uYON9VNs2eUPg2zkNGeULgAqBD1DOcq
+INFO         |   androidboot.qemu.avd_name=test
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f9968201000 as it is in the protected range from 0x7f97e8200000 to 0x7f9968400000
+pc_memory_init: above 4g size: c0000000
+INFO         | Monitoring duration of emulator setup.
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 27815 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+--- çekirdek günlüğü: oom/öldürme/segfault/kvm ---
+[    0.466106] x86/fpu: Supporting XSAVE feature 0x1000: 'Control-flow Kernel registers (KVM only)'
+[    3.138583] kvm_amd: TSC scaling supported
+[    3.138593] kvm_amd: Nested Virtualization enabled
+[    3.138596] kvm_amd: Nested Paging enabled
+[    3.138604] kvm_amd: kvm_amd: Hyper-V enlightened NPT TLB flush enabled
+[    3.138606] kvm_amd: kvm_amd: Hyper-V Direct TLB Flush enabled
+[    3.138608] kvm_amd: Virtual VMLOAD VMSAVE supported
+[    3.138609] kvm_amd: PMU virtualization is disabled
+[  120.839704] kvm: kvm [4032]: vcpu0, guest rIP: 0xffffffffb9403a51 Unhandled WRMSR(0xc0010007) = 0xffff
+--- çökme izi adayları (yalnız ad listesi) ---
+/tmp/android-runner/emu-crash-37.3.10.db
+/var/crash
+ulimit -c = unlimited

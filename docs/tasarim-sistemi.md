@@ -47,7 +47,7 @@ Bu belge web (`index.html`, `--ake-*` değişkenleri) ve Flutter (`mobile/lib/ui
 
 ## Plan ekranı (web + Flutter birlikte)
 
-- Yapı (iki platformda aynı): üstte "Planım/Çalışma planı" + sayaç + **Görev ekle**; 7 günlük şerit (gün adı, görev/tamam sayısı, seçili gün, "bugün" işareti); seçili günün **hero kartı** (ilerleme çubuğu, SIRADAKİ GÖREV, yarım görevler, "Tamamlananlar · n" sönük); diğer günler kartları; Odak odası (zamanlayıcı davranışı değişmedi).
+- Yapı: (Eşik 2.1'de web Planı haftalık takvim oldu, aşağıda "Eşik 2.1 ekranları"; bu madde Flutter için geçerlidir.) Üstte "Planım/Çalışma planı" + sayaç + **Görev ekle**; 7 günlük şerit (gün adı, görev/tamam sayısı, seçili gün, "bugün" işareti); seçili günün **hero kartı** (ilerleme çubuğu, SIRADAKİ GÖREV, yarım görevler, "Tamamlananlar · n" sönük); diğer günler kartları; Odak odası (zamanlayıcı davranışı değişmedi).
 - Durumlar ayrı metin ve eylemle: görevli gün · bugünkü görevler tamam · bugün görev yok (plan dolu) · plan hiç yok ("Henüz planın yok / İlk görevini ekle") · başka gün seçili ("Bugüne dön") · yükleme hatası ("Planın yüklenemedi / Tekrar dene"; boş durum gibi görünmez) · çok uzun ad/çok görev.
 - Veri: görev saklama, kota, hesap belgesi (`plan.tasks`) ve sürüm çakışması davranışı DEĞİŞMEDİ. Tamamlama yalnız o görevin `done` alanını yazar; haftalık mini deneme günlük görev sayacına girmez.
 - Web yükleme durumu yalnız `cloud.state` (loading/slow/retry) üzerinden gösterilir; web'de plan yerel+bulut eşitlemeli olduğu için gerçek "yüklenemedi" nadirdir.
@@ -108,3 +108,27 @@ Onaylı görsel kimlik "Eşik 2.1"dir. Yeni tasarım ayrı bir CSS sistemi deği
 | Yüksek kontrast | `html[data-kontrast="yuksek"]`: ikincil yazı ve çizgiler mürekkebe yaklaşır, cam ve zemin ışığı kapanır |
 
 Denetim: `tests/tasarim-kurallari.test.mjs` (stil bloğu, `!important`, sabit renk, yazı boyutu, yinelenen animasyon ve sahipsiz düğme sayısı artamaz) ve `tests/islev-web.mjs` (59 işlev).
+
+### Eşik 2.1 ekranları (web)
+- Ana sayfa: Eşik kapılı hedef kartı (tek ana eylem), bu hafta, bugünün programı, zayıf konular, net çizgisi, "Daha fazla" (kendiliğinden kapanmaz).
+- Çalışma planı: masaüstünde haftalık takvim, Gün/Hafta seçici, ders renkli görevler, görev düzenleme, Odak Odası kartı.
+- Gelişim: öneri, dört sayı, üç sütun, ders ders ısı haritası.
+- Soru Çözüm Stüdyosu: soru, şık ve çözüm her zaman düz zeminde; telefon yatayda iki sütun.
+- Odak Odası (`#odak`): süreye bağlı ışık ve tam ekran isteğe bağlı.
+- AI Öğretmen: yanıt düz metin, soru sağda sade balon; araçlar ≥44 px.
+- Tanıtım: tam alan Eşik sahnesi; konu haritası kemerin içinde, kendi kendine dönmez. Dokunmada ilk dokunuş bilgiyi gösterir, ikincisi dersi açar.
+
+### Platform eşliği: yedi işlev
+Uygulamada olmayan işlev gerileme DEĞİLDİR; aşağıdaki "yok" satırları ayrı iş olarak durur.
+
+| İşlev | Web | Flutter |
+|---|---|---|
+| Görev düzenleme | var | yok (ekleme, işaretleme, silme ve geri alma var; menüdeki "düzenle" ifadesi bu yüzden eksik kalıyor) |
+| Açılış animasyonu sıklığı | ilk ziyaret / her gün / her giriş / kapalı | yalnız ilk açılış veya kapalı; sıklık seçimi yok |
+| Yüksek kontrast seçimi | Ayarlar'da var; sistem tercihine de uyar | sistem tercihine uyar (cam ve kapı sahnesi kapanır); Ayarlar'da seçim yok |
+| Odak Odası tam ekran + ışık | var | yok (zamanlayıcı var) |
+| Hedef kartından sıradaki çalışma | var; yarım kalan oturum önce | vardı ("Kaldığın yerden devam et" + sıradaki adım) |
+| Net grafiğinin türe ve uzunluğa ayrılması | var | net grafiği yok; karşılaştırma yalnız aynı başlıklı denemeler arasında |
+| Zayıf konu kuralı (≥5 soru ve <%70) | var | aynı kural (`zayifKonular`); ana sayfa, program ve Gelişim ortak kullanır |
+
+Flutter'daki Eşik kapısı (`mobile/lib/ui/esik.dart`) sitedeki sahnenin beş düz karesidir; dönme hareketi yoktur. Yazı ≥1,3× veya yüksek karşıtlıkta düz karta döner.

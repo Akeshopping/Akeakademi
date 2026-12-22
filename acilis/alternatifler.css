@@ -1,16 +1,5 @@
 @import url("/acilis/ritim-canli.css?v=5");
 /* AKE Ritmi: cihazda seçilebilen, sayfa üzerinde şeffaf açılışlar. */
-.ake-acilis-ayar{align-items:flex-start!important;flex-direction:column;gap:12px}
-.ake-acilis-ayar p{margin:5px 0 0;max-width:58ch}
-.ake-acilis-secim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
-.ake-acilis-kart{display:flex;align-items:center;gap:12px;text-align:left;min-height:70px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
-.ake-acilis-kart.on{border-color:var(--coral);box-shadow:inset 0 0 0 1px var(--coral);background:color-mix(in srgb,var(--coral) 6%,var(--card))}
-.ake-acilis-kart:hover{border-color:var(--coral)}
-.ake-acilis-kart:focus-visible,.ake-alt-atla:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
-.ake-acilis-kart strong,.ake-acilis-kart small{display:block}
-.ake-acilis-kart strong{font-size:14px}.ake-acilis-kart small{margin-top:4px;color:var(--ink2);font-size:12px}
-.ake-acilis-ikon{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--coral) 11%,var(--card));color:var(--coral);font-size:25px;line-height:1}
-@media(max-width:580px){.ake-acilis-secim{grid-template-columns:1fr}}
 
 .ake-alt-ov{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;pointer-events:none;background:transparent;opacity:1;transition:opacity .42s ease}
 .ake-alt-ov.out{opacity:0}

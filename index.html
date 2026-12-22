@@ -279,17 +279,7 @@ textarea.in{min-height:92px;resize:vertical;line-height:1.5}
 @media (max-width:520px){.sectbl .hv{display:none}.sectbl td,.sectbl th{padding-inline:6px}}
 
 /* ---------- soru ekranı ---------- */
-.run{display:flex;flex-direction:column;gap:14px;max-width:880px}
-.runbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:calc(58px + env(safe-area-inset-top,0px));z-index:20;background:var(--paper);padding-block:8px;border-bottom:1px solid var(--line)}
-.runbar .ttl{font:650 15px/1.2 var(--f-disp);min-width:0;flex:1}
-.timer{font:600 18px/1 var(--f-mono);padding:7px 11px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-variant-numeric:tabular-nums}
-.timer.low{color:var(--bad);border-color:var(--bad)}
-.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
-.qmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line2);background:var(--sunk)}
-.qno{font:700 13px/1 var(--f-mono);color:var(--form-ink)}
-.qbody{padding:18px;display:flex;flex-direction:column;gap:14px}
 .passage{padding:14px 16px;border-left:3px solid var(--form);background:var(--form-soft);border-radius:0 8px 8px 0;font-size:15px;line-height:1.65;overflow-wrap:anywhere}
-.qtext{font-size:16.5px;line-height:1.6;font-weight:500;overflow-wrap:anywhere}
 .fig{display:flex;justify-content:center;padding:4px 0;min-width:0}
 .fig svg{width:100%;max-width:440px;height:auto;overflow:visible;font-family:var(--f-body)}
 .fig .ln{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
@@ -315,36 +305,9 @@ textarea.in{min-height:92px;resize:vertical;line-height:1.5}
 .fig .p0{fill:var(--form)} .fig .p1{fill:var(--pencil)} .fig .p2{fill:var(--ok)} .fig .p3{fill:var(--warn)} .fig .p4{fill:var(--ink3)}
 .fig .pl{fill:var(--white);font-size:11.5px;font-weight:700}
 .opts{display:flex;flex-direction:column;gap:8px}
-.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:var(--card);cursor:pointer;font-size:15px;line-height:1.45}
-.opt:hover{border-color:var(--ink3)}
-.bub{flex:none;width:27px;height:27px;border-radius:50%;border:1.6px solid var(--form);display:grid;place-items:center;font:700 12.5px/1 var(--f-body);color:var(--form-ink);margin-top:-2px}
-.opt .ot{min-width:0;overflow-wrap:anywhere;padding-top:1px}
-.opt.sel{border-color:var(--pencil)}
-.opt.sel .bub{background:var(--pencil);border-color:var(--pencil);color:var(--paper)}
-.opt.right{border-color:var(--ok);background:var(--ok-soft)}
-.opt.right .bub{background:var(--ok);border-color:var(--ok);color:var(--white)}
-.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
-.opt.wrong .bub{background:var(--bad);border-color:var(--bad);color:var(--white)}
-.opt[disabled]{cursor:default}
-.expl{border-top:1px dashed var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px}
-.expl .res{font:700 15px var(--f-disp)}
-.expl .res.ok{color:var(--ok)} .expl .res.bad{color:var(--bad)}
 .ai-out{background:var(--sunk);border:1px solid var(--line2);border-radius:9px;padding:12px 14px;font-size:14.5px;line-height:1.6;overflow-wrap:anywhere}
 .ai-out p+p,.ai-out ul,.ai-out ol{margin-top:8px}
 .ai-out ul,.ai-out ol{padding-left:20px;margin-bottom:0}
-.qnav{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
-.sheet{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
-.sheet-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-.sheet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 14px}
-.srow{display:flex;align-items:center;gap:6px;padding:3px 4px;border-radius:6px;cursor:pointer;border:0;background:none;text-align:left}
-.srow:hover{background:var(--line2)}
-.srow.cur{background:var(--form-soft)}
-.srow .n{width:26px;font:600 11.5px var(--f-mono);color:var(--form-ink);text-align:right}
-.srow .bb{width:15px;height:15px;border-radius:50%;border:1.2px solid var(--form);display:grid;place-items:center;font:600 8px var(--f-mono);color:var(--form-ink)}
-.srow .bb.f{background:var(--pencil);border-color:var(--pencil);color:transparent}
-.srow .bb.ok{background:var(--ok);border-color:var(--ok);color:transparent}
-.srow .bb.no{background:var(--bad);border-color:var(--bad);color:transparent}
-.srow .fl{font-size:10px;color:var(--warn);margin-left:2px}
 .sec-lbl{grid-column:1/-1;font:600 11px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:8px 0 2px}
 
 /* ---------- sonuç ---------- */
@@ -728,33 +691,6 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.012em}
 .ake-acilis-kart .ake-acilis-ikon{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:var(--paper);font-size:18px}
 .ake-acilis-kart.on{border-color:var(--c1);box-shadow:inset 0 0 0 2px var(--c1)}
 @media (pointer:coarse){.btn.sm{min-height:44px}}
-/* soru çözme ekranı: ortalı okuma genişliği, geniş satır aralığı, rahat dokunma alanı */
-.run{max-width:780px;margin-inline:auto;width:100%}
-.qcard{border-radius:14px}
-.qbody{padding:clamp(18px,3vw,30px);gap:20px}
-.qtext{font-size:clamp(17.5px,1.7vw,19.5px);line-height:1.7;font-weight:500;max-width:64ch}
-.passage{font-size:clamp(16.5px,1.5vw,17.5px);line-height:1.8;max-width:68ch}
-.opts{gap:10px}
-.opt{min-height:52px;padding:13px 16px;border-radius:12px;font-size:clamp(16.5px,1.5vw,17.5px);line-height:1.5;transition:border-color .16s var(--ease),background .16s var(--ease),box-shadow .16s var(--ease)}
-.opt:hover:not([disabled]){border-color:var(--ink3);background:var(--card)}
-.opt.sel{box-shadow:inset 0 0 0 1px var(--pencil)}
-.bub{width:32px;height:32px;font-size:14px;margin-top:-3px}
-.runbar .ttl{font-weight:700}
-.timer{font-weight:700}
-
-/* Çözüm ekranı: ilerleme çubuğu + sağda cevap kâğıdı */
-.rprog{display:flex;gap:3px;height:6px}
-.rprog i{flex:1;min-width:2px;border-radius:3px;background:var(--line)}
-.rprog i.dn{background:var(--ink-fixed);opacity:.55}.rprog i.cur{background:var(--pencil,var(--ink-lift))}
-.rmain{display:flex;flex-direction:column;gap:14px;min-width:0}
-@media (min-width:900px){
- .run{display:grid;grid-template-columns:minmax(0,1fr) 300px;max-width:1080px;column-gap:20px;align-items:start}
- .run>.runbar,.run>.rprog{grid-column:1/-1}
- .run>.sheet{position:sticky;top:calc(130px + env(safe-area-inset-top,0px));max-height:calc(100vh - 160px);overflow:auto}
- .run .sheet-grid{grid-template-columns:1fr}
-}
-@media (max-width:899px){.qnav{position:sticky;bottom:0;background:var(--paper);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));z-index:15}}
-@media (max-width:899px){.runbar [data-a="flag"]{display:none}}
 
 .adm-tabs{padding-bottom:0;border-bottom:1px solid var(--line)}
 .adm-tabs button{border:0;border-radius:9px 9px 0 0;background:transparent;box-shadow:none}
@@ -772,15 +708,6 @@ body::after{background:var(--aura),radial-gradient(38vmax 38vmax at 50% -12%,rgb
 
 .stctl{display:flex;flex-wrap:wrap;gap:10px 16px;margin:6px 0 12px}
 .stctl .seg{flex-wrap:wrap}
-/* Mobil: cevap kâğıdı alttan açılan çekmece */
-@media (max-width:899px){
- .run>.sheet{position:fixed;left:0;right:0;bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:34;border-radius:16px 16px 0 0;box-shadow:0 -10px 30px -12px rgba(40,35,44,.35);padding:10px 14px;max-height:62vh;overflow:auto}
- .run>.sheet .sheet-grid{grid-template-columns:1fr 1fr}
- .run{padding-bottom:120px}
- body:has(.run) .tabbar{display:none}
- .qnav{bottom:0}
-}
-@media (min-width:600px) and (max-width:899px){.run>.sheet{padding:6px 14px}.run>.sheet .sheet-grid{grid-template-columns:repeat(4,1fr)}}
 /* ===== dokunma hedefi: en az 44×44 CSS px (görsel boyut gerektiğinde dolgu/arka plan kırpmasıyla korunur) ===== */
 .btn,.btn.sm,.btn.lg{min-height:44px}
 .btn.sm{min-width:44px;padding-top:5px;padding-bottom:5px}
@@ -798,7 +725,6 @@ input.in,select.in,textarea.in{min-height:44px}
 label.check{min-height:44px;align-items:center}
 .check input[type=checkbox],.check input[type=radio]{width:22px;height:22px;flex:none}
 .side-info a{display:flex;align-items:center;min-height:44px;min-width:44px}
-.srow{min-height:44px;align-items:center}
 </style>
 
 <style>
@@ -814,16 +740,6 @@ details.more .more-b{display:flex;flex-direction:column;gap:14px;padding:0 14px 
 
 <style>
 /* ÖSYM kitapçığı tadında soru okuma */
-.qcard .qbody{padding:22px 22px 24px;max-width:760px}
-.qtext,.passage{font-family:var(--f-serif)}
-.qtext{font-size:18px;line-height:1.7;font-weight:500;color:var(--ink)}
-.passage{font-size:16.5px;line-height:1.8;background:transparent;border-left:3px solid var(--gold);border-radius:0;padding:4px 0 4px 16px;color:var(--ink2)}
-.opt{min-height:56px;align-items:center;padding:12px 14px;font-size:16px}
-.opt:focus-visible,.srow:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.qnav{gap:12px}
-.qnav .btn.pri{min-width:132px}
-.rprog i.cur{background:var(--gold)}
-@media (max-width:640px){.qcard .qbody{padding:16px 14px 20px}.qtext{font-size:17px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 details.more>summary{flex-wrap:nowrap}
 details.more>summary .small{display:none}
@@ -889,7 +805,7 @@ html:not(.fx-on) .arc-run{display:none}
 .nav a.on svg{color:var(--gold-ink)}
 .bar i{background:linear-gradient(90deg,var(--ink-fixed) 0%,var(--coral) 70%,var(--coral-deco) 100%)}
 .card-h h2::before{content:"";display:inline-block;width:3px;height:.9em;margin-right:9px;border-radius:2px;background:var(--gold);vertical-align:-.1em}
-.rprog i.dn{background:var(--form)}html.fx-calm .vitrin::before{animation:none!important}
+html.fx-calm .vitrin::before{animation:none!important}
 @media (prefers-reduced-motion:reduce){.vitrin::before,.arc-run,.btn.pri::after{animation:none!important;transition:none!important}.arc-run{display:none}}
 </style>
 <style>
@@ -1169,7 +1085,6 @@ header.top .adm-in .btn:hover{background:rgba(248,245,240,.08)!important}
 <style id="koyu-duzeltme">
 /* Koyu tema: açık renge sabitlenmiş zeminler (beyaz üstüne açık yazı) düzeltildi */
 :root[data-theme="dark"] .btn.ghost:hover{background:rgba(248,245,240,.06)}
-:root[data-theme="dark"] .opt:hover:not([disabled]){background:var(--raised);border-color:var(--ink3)}
 :root[data-theme="dark"] .ob .in{background:var(--sunk);color:var(--ink)}
 :root[data-theme="dark"] .ob-chip.on{color:var(--ink-fixed)}
 :root[data-theme="dark"] .sc3-ex-m{color:var(--ink2)}
@@ -1321,31 +1236,84 @@ html .vitrin,html .sc3-hero{background:linear-gradient(135deg,var(--ink-fixed) 0
 .gtask{margin:0;border-radius:0}
 .tasks>.gtask:not(.done):first-child,.tasks>.gtask.done+.gtask:not(.done){background:none;box-shadow:none}
 
-/* ---- 15. soru çözme: sakin, yüksek kontrast, mercan yalnız eylemde ---- */
-.qcard{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
-.qmeta{background:var(--sunk);border-bottom:1px solid var(--line)}
-.qno{color:var(--ink);font-weight:700}
-.qtext{color:var(--ink);line-height:1.7}
-.opt{border:1px solid var(--line-strong);background:var(--card);color:var(--ink);transition:background var(--t-btn) var(--ease),border-color var(--t-btn) var(--ease)}
-.opt:hover:not([disabled]){background:var(--sunk);border-color:var(--ink)}
-.opt .bub{border:1.5px solid var(--ink2);color:var(--ink);background:var(--card)}
-.opt.sel{border-color:var(--ink);background:var(--sunk);box-shadow:inset 0 0 0 1px var(--ink)}
-.opt.sel .bub{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+/* ---- 15. Soru Çözüm Stüdyosu: sakin zemin, dekoratif hareket yok; tek tanım. Telefon tek sütun · yatay telefon iki sütun · ≥900 px soru | şıklar | cevap kâğıdı ---- */
+html:has(.run)::before,body:has(.run)::after{background:none}
+body:has(.run) .top,body:has(.run) .tabbar,.shell:has(.run) .side{display:none}
+.shell:has(.run){grid-template-columns:minmax(0,1fr);max-width:none;padding-inline:0}
+.shell:has(.run) #main{width:100%;max-width:1320px;margin-inline:auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.run{display:flex;flex-direction:column;gap:16px;width:100%;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.runbar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;align-items:center;gap:4px 8px;padding:calc(8px + env(safe-area-inset-top,0px)) 0 8px;background:var(--paper);border-bottom:1px solid var(--line)}
+.runbar .btn{min-width:44px;padding-inline:10px}.runbar .btn svg{width:20px;height:20px}
+.run-say{display:block;width:100%;min-height:44px;padding:4px 0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.run-say b{font-size:15px;font-variant-numeric:tabular-nums}.run-say .ttl{margin-left:10px;font-size:14px;color:var(--ink2)}
+.rprog{height:4px;margin-top:6px;border-radius:2px;background:var(--line);overflow:hidden}
+.rprog i{display:block;height:100%;background:var(--coral)}
+.timer{font:600 15px/1 var(--f-body);font-variant-numeric:tabular-nums;color:var(--ink2);padding-inline:4px}
+.timer.low{color:var(--bad)}
+.qcard{display:contents}
+.qsoru{display:flex;flex-direction:column;gap:14px;min-width:0}
+.qmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:28px;color:var(--ink2);font-size:14px}
+.passage{font-size:17px;line-height:1.75;max-width:68ch;color:var(--ink);overflow-wrap:anywhere}
+.qtext{font-size:19px;line-height:1.6;font-weight:600;max-width:64ch;color:var(--ink);overflow-wrap:anywhere}
+.opts{display:flex;flex-direction:column;gap:10px;min-width:0}
+.opt{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:stretch;width:100%;min-height:52px;padding:0;overflow:hidden;text-align:left;font-size:17px;line-height:1.45;cursor:pointer;border:1px solid var(--line-strong);border-radius:var(--ake-kose-dugme);background:var(--card);color:var(--ink);transition:border-color var(--t-btn) var(--ease)}
+.opt .bub{display:grid;place-items:center;background:var(--sunk);color:var(--ink);font:700 16px/1 var(--f-body)}
+.opt .ot{align-self:center;min-width:0;padding:12px 14px;overflow-wrap:anywhere}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt[disabled]{cursor:default}
+.opt.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt.sel .bub{background:var(--ink);color:var(--paper)}
 .opt.right{border-color:var(--ok);background:var(--ok-soft);box-shadow:inset 0 0 0 1px var(--ok)}
-.opt.right .bub{background:var(--ok);border-color:var(--ok);color:var(--paper)}
 .opt.wrong{border-color:var(--bad);background:var(--bad-soft);box-shadow:inset 0 0 0 1px var(--bad)}
-.opt.wrong .bub{background:var(--bad);border-color:var(--bad);color:var(--paper)}
-.opt.right::after,.opt.wrong::after{flex:none;margin-left:auto;align-self:center;font:700 16px/1 var(--f-body)}
-.opt.right::after{content:"✓";color:var(--ok-ink)}
-.opt.wrong::after{content:"✕";color:var(--bad)}
-.expl .res.ok{color:var(--ok-ink)}
-.rprog i{background:var(--line)}
-.rprog i.dn{background:var(--ink2);opacity:1}
-.rprog i.cur{background:var(--coral)}
-.srow.cur{background:var(--sunk);box-shadow:inset 3px 0 0 var(--ink)}
-.srow .n{color:var(--ink2)}
-.srow .bb{border-color:var(--ink3);color:var(--ink2)}
-.srow .bb.f{background:var(--ink);border-color:var(--ink)}
+.opt.right .bub{background:var(--ok);color:var(--paper)}.opt.wrong .bub{background:var(--bad);color:var(--paper)}
+.opt.right::after,.opt.wrong::after{align-self:center;padding-right:14px;font:700 16px/1 var(--f-body)}
+.opt.right::after{content:"✓";color:var(--ok-ink)}.opt.wrong::after{content:"✕";color:var(--bad)}
+.expl{display:flex;flex-direction:column;gap:10px;min-width:0;padding-top:14px;border-top:1px solid var(--line)}
+.expl p{line-height:1.65}
+.expl .res{font:700 17px var(--f-disp)}.expl .res.ok{color:var(--ok-ink)}.expl .res.bad{color:var(--bad)}
+.sheet{border-top:1px solid var(--line);padding-top:4px}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sheet-h .btn{padding-inline:0;color:var(--ink);font-size:15px}
+.sheet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px;padding-block:8px}
+.srow{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:44px;border:1px solid var(--line-strong);border-radius:8px;background:var(--card);color:var(--ink);font-size:14px;line-height:1;cursor:pointer;font-variant-numeric:tabular-nums}
+.srow small{font-size:11px;font-weight:700}
+.srow.f{background:var(--sunk);border-color:var(--line)}
+.srow.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok-ink)}.srow.no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.srow.cur{box-shadow:inset 0 0 0 1px var(--ink);border-color:var(--ink);font-weight:700}
+.srow .fl{position:absolute;top:3px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--warn)}
+.qnav{display:flex;gap:10px;align-items:stretch;position:sticky;bottom:0;z-index:15;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1px solid var(--line)}
+.qnav .btn{min-height:52px;padding-inline:14px}.qnav .geri{flex:none;width:52px;padding:0}.qnav .btn.pri{flex:1;font-size:17px}.qnav svg{width:20px;height:20px}
+@media (max-width:480px){.qnav .btn.ghost{padding-inline:8px;font-size:14px}.run-say .ttl,.qnav .qn-uz{display:none}}
+@media (max-width:899px){.run{min-height:100vh;min-height:100dvh;padding-bottom:0}.qnav{margin-top:auto}html:has(.run){scroll-padding-bottom:96px}}
+@media (min-width:900px){
+  .shell:has(.run) #main{padding-inline:32px}
+  .run{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:0 36px;grid-template-rows:auto auto auto auto auto 1fr;padding-bottom:40px}
+  .runbar,.run-toast{grid-column:1/-1;margin-bottom:28px}.runbar{column-gap:14px}
+  .qsoru{grid-column:1;grid-row:3/-1}.opts{grid-column:2;grid-row:3}.expl{grid-column:2;grid-row:4;margin-top:16px}
+  .qnav{grid-column:2;grid-row:5;position:static;margin-top:4px;border:0}
+  .sheet{grid-column:2;grid-row:6;align-self:start}
+}
+@media (min-width:1200px){
+  .run{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) 236px}
+  .sheet{grid-column:3;grid-row:3/-1;border:0;padding:0}
+  .sheet-grid{grid-template-columns:repeat(5,1fr);max-height:calc(100vh - 190px);overflow:auto;padding:2px}
+}
+/* yatay telefon: solda soru, sağda şıklar; ikisi aynı ekranda. Cevap kâğıdı üstteki "3 / 10" ile açılır. */
+@media (max-height:520px) and (min-width:600px) and (max-width:1023px) and (orientation:landscape){
+  .shell:has(.run) #main{padding:0}
+  .run{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) calc(66px + env(safe-area-inset-bottom,0px));gap:0;min-height:100vh;min-height:100dvh}
+  .run::before{content:"";grid-column:2;grid-row:1/-1;background:var(--card);border-left:1px solid var(--line)}
+  .runbar{grid-column:1;grid-row:1;margin:0;padding:4px 8px 4px max(12px,env(safe-area-inset-left,0px));border:0;align-self:start}
+  .run-say .ttl{display:none}
+  .run-toast{grid-column:2;grid-row:3;margin:0 12px}
+  .qsoru{grid-column:1;grid-row:2/-1;align-self:start;position:sticky;top:56px;max-height:calc(100vh - 56px);max-height:calc(100dvh - 56px);overflow:auto;gap:8px;padding:0 16px 14px max(18px,env(safe-area-inset-left,0px))}
+  .passage{font-size:16px;line-height:1.6}.qtext{font-size:17px;line-height:1.5}
+  .opts{grid-column:2;grid-row:1/3;gap:8px;padding:10px max(14px,env(safe-area-inset-right,0px)) 0 14px}.opt{min-height:48px;font-size:16px;line-height:1.35}.opt .ot{padding-block:8px}
+  .expl{grid-column:2;grid-row:4;margin:14px 14px 0}
+  .qnav{grid-column:2;grid-row:1/-1;align-self:end;position:sticky;margin:0 0 0 1px;padding:7px max(14px,env(safe-area-inset-right,0px)) calc(7px + env(safe-area-inset-bottom,0px)) 14px;background:var(--card);border-top:1px solid var(--line)}
+  .sheet{display:none}.sheet.acik{display:block;position:fixed;inset:auto 0 0 0;z-index:40;max-height:80vh;overflow:auto;padding:8px 18px 14px;background:var(--card);box-shadow:var(--ake-golge-3)}
+  .qnav .btn{min-height:50px}
+}
 /* odak halkası: açık ve koyu temada görünür (eski mürekkep halka koyu temada kayboluyordu) */
 .btn:focus-visible,.opt:focus-visible,.seg button:focus-visible,.srow:focus-visible,.ob-chip:focus-visible,.sc3-d:focus-visible,.sc3-opt:focus-visible{outline:3px solid var(--coral);outline-offset:2px;box-shadow:none}
 .top .btn:focus-visible,.side a:focus-visible,.tabbar a:focus-visible,.tabbar button:focus-visible,.vitrin .btn:focus-visible{outline-color:var(--coral-light)}
@@ -1427,14 +1395,6 @@ html .vitrin,html .sc3-hero{background:linear-gradient(135deg,var(--ink-fixed) 0
 .ob .btn.pri:hover{background:var(--ink2)}
 .card.today{box-shadow:var(--shadow);border-color:var(--line)}
 .card.today .card-h h2{font-size:22px}
-
-/* ---- 21. mobil soru çözme: cevap kâğıdı sayfa akışında; şıkları yalnızca tek yapışkan alt çubuk (Önceki/Sonraki) sınırlar ---- */
-@media (max-width:899px){
-  .run>.sheet{position:static;max-height:none;margin-top:14px;border-radius:var(--r);box-shadow:none;padding:10px 14px}
-  .run{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
-  .qnav{border-top:1px solid var(--line2);box-shadow:0 -8px 18px -14px rgba(40,35,44,.35)}
-  html:has(.run){scroll-padding-bottom:96px}
-}
 
 /* ---- 22. tanıtım üst çubuğu her iki temada koyu: Giriş yap düğmesi açık yazı ---- */
 .atl-top .atl-b.giris{background:rgba(248,245,240,.10);border-color:rgba(248,245,240,.32);color:var(--porcelain-fixed)}
@@ -1661,8 +1621,6 @@ html.fx-lite :is(.top,.tabbar,.cam-nav){-webkit-backdrop-filter:none;backdrop-fi
   html[data-cam] .btn:not(.pri):not(.acc):not(.ghost):not(:disabled){background:var(--card)!important;border-color:var(--line-strong,var(--line))!important}
 }
 
-/* Soru Çöz alt çubuğu: dar ekranda ve büyük yazıda tek satır (320 px + 2× yazıda 151 px → ~64 px); düğmeler ≥48 px kalır */
-@media (max-width:480px){.run .qnav{flex-wrap:nowrap;gap:8px;align-items:stretch;padding-top:6px}.run .qnav>.btn{flex:0 0 auto;min-height:48px;padding-inline:14px}.run .qnav>.row{flex:1 1 auto;min-width:0;justify-content:flex-end;flex-wrap:nowrap;gap:8px}.run .qnav .row .btn{min-height:48px;padding-inline:14px;flex:1 1 auto;min-width:0}.run .qnav .qn-uz{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 /* dar ekranda sıra: bugün → odak odası → ilerleme → görev ekle (masaüstünde iki sütun) */
 @media (max-width:899.98px){
   .plan-main{display:contents}
@@ -1796,10 +1754,6 @@ html[data-kontrast="yuksek"] #app::before,html[data-kontrast="yuksek"] #app::aft
   .side .side-info a{color:var(--on-dark-3)}.side .side-info a:hover{color:var(--on-dark)}
   #main{width:100%;padding:24px 32px 64px}
   .view{max-width:1160px;width:100%}
-  .shell:has(.run){grid-template-columns:minmax(0,1fr)}
-  .shell:has(.run) .side{display:none}
-  .shell:has(.run) #main{max-width:1240px;margin-inline:auto}
-  .run>.runbar{top:calc(58px + env(safe-area-inset-top,0px))}
 }
 @media (min-width:900px) and (max-width:1199px){.shell{grid-template-columns:204px minmax(0,1fr)}.side .nav a{font-size:14px;gap:10px;padding-inline:10px}#main{padding-inline:20px}}
 
@@ -6468,6 +6422,7 @@ const UI = {
 };
 
 const IC = {
+  kapat: `<path d="M6 6l12 12M18 6L6 18"/>`,
   tam: `<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>`,
   kucult: `<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>`,
   kalem: `<path d="M4 20l1-4.5L16.2 4.3a1.8 1.8 0 0 1 2.6 0l.9.9a1.8 1.8 0 0 1 0 2.6L8.5 19z"/><path d="M14.5 6l3.5 3.5"/>`,
@@ -7238,27 +7193,27 @@ function vRun() {
   const wide = window.matchMedia && window.matchMedia("(min-width:900px)").matches, open = UI.sheetOpen == null ? wide : UI.sheetOpen;
   const timerTxt = R.dur ? fmtDur((R.start + R.dur * 1000 - Date.now()) / 1000) : fmtDur((Date.now() - R.start) / 1000);
   return `<div class="run">
-  <div class="runbar"><button class="btn sm ghost" data-a="runExit">${icon("back")} Çık</button><span class="ttl">${esc(R.title)}</span>
-    <span class="timer" id="timer" title="${R.dur ? "Kalan süre" : "Geçen süre"}">${timerTxt}</span>${R.mode === "exam" ? `<button class="btn sm ghost" data-a="flag" aria-pressed="${!!R.flag[i]}">${icon("flag")} ${R.flag[i] ? "İşaretli" : "İşaretle"}</button>` : ""}<button class="btn sm pri" data-a="finishAsk">Bitir</button></div>
+  <div class="runbar"><button class="btn ghost" data-a="runExit" aria-label="Çık" title="Çık">${icon("kapat")}</button>
+    <button type="button" class="run-say" data-a="sheetToggle" aria-expanded="${open}" title="${esc(R.title)}"><b><span class="qno">Soru ${i + 1} / ${R.qs.length}</span></b><span class="ttl">${esc(R.title)}</span><span class="rprog" role="progressbar" aria-label="Soru ilerlemesi" aria-valuemin="1" aria-valuemax="${R.qs.length}" aria-valuenow="${i + 1}" style="display:block"><i style="width:${(i + 1) / R.qs.length * 100}%"></i></span></button>
+    <span class="timer" id="timer" title="${R.dur ? "Kalan süre" : "Geçen süre"}">${timerTxt}</span>${sesBtn("sesSoru", "", "soru:" + q.id)}<button class="btn ghost" data-a="finishAsk">Bitir</button></div>
   ${UI.toast ? `<div class="run-toast" role="status">${esc(UI.toast)}${UI.toastGeri ? `<button type="button" class="toast-geri" data-a="taskUndo">Geri al</button>` : ""}</div>` : ""}
-  <div class="rprog" role="progressbar" aria-label="Soru ilerlemesi" aria-valuemin="1" aria-valuemax="${R.qs.length}" aria-valuenow="${i + 1}">${R.qs.map((_, j) => `<i class="${j === i ? "cur" : R.ans[j] != null ? "dn" : ""}"></i>`).join("")}</div>
-  <div class="rmain">
   <div class="qcard">
-    <div class="qmeta"><span class="qno">Soru ${i + 1}/${R.qs.length}</span>${R.secs.length > 1 && sec.n !== subj ? `<span class="pill">${esc(sec.n)}</span>` : ""}<span class="pill" data-g="${dg(q.s)}">${esc(subj)}</span>${sesBtn("sesSoru", "", "soru:" + q.id)}<span class="small muted">${esc(q.t)}${q.d ? " · " + DIFF[q.d] : ""}${q.src === "ai" ? " · AI" : ""}</span>
-      ${R.kind === "para" ? `<span class="mono small" style="margin-left:auto" id="qtimer">${rev ? (R.times[i] || 0) + " sn" : Math.floor((Date.now() - R.qStart) / 1000) + " sn"}</span>` : ""}</div>
-    <div class="qbody">${q.p ? `<div class="passage">${fq(q.p)}</div>` : ""}${q.fig ? figSVG(q.fig) : ""}<div class="qtext">${fq(q.q)}</div><div class="opts" role="group" aria-label="Seçenekler">${opts}</div>${expl}</div>
+    <div class="qsoru"><div class="qmeta">${R.secs.length > 1 && sec.n !== subj ? `<span class="pill">${esc(sec.n)}</span>` : ""}<span class="pill" data-g="${dg(q.s)}">${esc(subj)}</span><span>${esc(q.t)}${q.d ? ", " + DIFF[q.d].toLocaleLowerCase("tr") : ""}${q.src === "ai" ? ", AI" : ""}</span>
+      ${R.kind === "para" ? `<span class="small" style="margin-left:auto" id="qtimer">${rev ? (R.times[i] || 0) + " sn" : Math.floor((Date.now() - R.qStart) / 1000) + " sn"}</span>` : ""}</div>
+      ${q.p ? `<div class="passage">${fq(q.p)}</div>` : ""}${q.fig ? figSVG(q.fig) : ""}<div class="qtext">${fq(q.q)}</div></div>
+    <div class="opts" role="group" aria-label="Seçenekler">${opts}</div>${expl}
   </div>
-  <div class="qnav"><button class="btn" data-a="prev"${i ? "" : " disabled"}>Önceki</button>
-    <div class="row">${R.mode === "exam" ? `<button class="btn ghost" data-a="flag">${icon("flag")} ${R.flag[i] ? "İşareti kaldır" : "Sonra bak"}</button>` : ""}${R.mode === "exam" && sel != null ? `<button class="btn ghost" data-a="clearAns">Cevabı sil</button>` : ""}
-    ${R.mode === "study" && sel != null && !R.rev[i] ? `<button class="btn pri" data-a="answer"${UI.anahtarBekle ? " disabled" : ""} aria-label="Cevapla, seçimin ${LET[perm.indexOf(sel)]}">${UI.anahtarBekle ? "Kontrol ediliyor…" : "Cevapla · " + LET[perm.indexOf(sel)]}</button>` : last ? `<button class="btn pri" data-a="finishAsk">Bitir<span class="qn-uz"> ve değerlendir</span></button>` : `<button class="btn pri" data-a="next">Sonraki</button>`}</div></div>
-  </div>
-  <div class="sheet"><div class="sheet-h"><button class="btn sm ghost" data-a="sheetToggle" aria-expanded="${open}">Cevap kâğıdı ${open ? "▴" : "▾"}</button><span class="mono small">${answered}/${R.qs.length} işaretli</span></div>
+  <div class="sheet${open ? " acik" : ""}"><div class="sheet-h"><button class="btn sm ghost" data-a="sheetToggle" aria-expanded="${open}">Cevap kâğıdı ${open ? "▴" : "▾"}</button><span class="small muted">${answered} / ${R.qs.length} cevaplandı</span></div>
     ${open ? `<div class="sheet-grid">${R.secs.map(s => `${R.secs.length > 1 ? `<div class="sec-lbl">${esc(s.n)}</div>` : ""}${R.qs.slice(s.from, s.to).map((qq, k) => sheetRow(s.from + k)).join("")}`).join("")}</div>` : ""}</div>
+  <div class="qnav"><button class="btn geri" data-a="prev"${i ? "" : " disabled"} aria-label="Önceki soru" title="Önceki">${icon("back")}</button>
+    ${R.mode === "exam" ? `<button class="btn ghost" data-a="flag">${icon("flag")} ${R.flag[i] ? "İşareti kaldır" : "Sonra bak"}</button>` : ""}${R.mode === "exam" && sel != null ? `<button class="btn ghost" data-a="clearAns">Cevabı sil</button>` : ""}
+    ${R.mode === "study" && sel != null && !R.rev[i] ? `<button class="btn pri" data-a="answer"${UI.anahtarBekle ? " disabled" : ""} aria-label="Cevapla, seçimin ${LET[perm.indexOf(sel)]}">${UI.anahtarBekle ? "Kontrol ediliyor…" : "Cevapla · " + LET[perm.indexOf(sel)]}</button>` : last ? `<button class="btn pri" data-a="finishAsk">Bitir<span class="qn-uz"> ve değerlendir</span></button>` : `<button class="btn pri" data-a="next">Sonraki</button>`}</div>
   </div>`;
 }
 function sheetRow(j) {
   const R = RUN, q = R.qs[j], a = R.ans[j], pos = a == null ? -1 : R.perm[j].indexOf(a), rv = R.mode === "study" && R.rev[j];
-  return `<button class="srow ${j === R.cur ? "cur" : ""}" data-a="jump" data-i="${j}" aria-label="Soru ${j + 1}"><span class="n">${j + 1}</span>${[0, 1, 2, 3, 4].map(p => `<span class="bb ${p === pos ? (rv ? (a === q.a ? "ok" : "no") : "f") : ""}">${LET[p]}</span>`).join("")}${R.flag[j] ? `<span class="fl">●</span>` : ""}</button>`;
+  const ok = rv ? a === q.a : null;
+  return `<button class="srow${j === R.cur ? " cur" : ""}${pos < 0 ? "" : ok == null ? " f" : ok ? " ok" : " no"}" data-a="jump" data-i="${j}"${j === R.cur ? ' aria-current="true"' : ""} aria-label="Soru ${j + 1}, ${pos < 0 ? "boş" : `cevap ${LET[pos]}${ok == null ? "" : ok ? ", doğru" : ", yanlış"}`}${R.flag[j] ? ", sonra bakılacak" : ""}"><span>${j + 1}</span>${pos < 0 ? "" : `<small>${LET[pos]}</small>`}${R.flag[j] ? `<i class="fl"></i>` : ""}</button>`;
 }
 function paraIdea(q) {
   const k = "pe:" + q.id;
@@ -7303,7 +7258,7 @@ function moveTo(i) {
   const R = RUN; if (i < 0 || i >= R.qs.length) return;
   sesDurdur(); R.cur = i; if (!R.rev[i]) R.qStart = Date.now();
   saveRun(); render();
-  const qc = document.querySelector(".qcard"); if (qc) { const top = qc.getBoundingClientRect().top + window.scrollY - 130; if (window.scrollY > top) window.scrollTo(0, Math.max(0, top)); }
+  const qc = document.querySelector(".qsoru"); if (qc) { const top = qc.getBoundingClientRect().top + window.scrollY - 130; if (window.scrollY > top) window.scrollTo(0, Math.max(0, top)); }
 }
 let BITIS_BEKLE = false, BITIS_SON = 0;
 async function finishRun(auto) {

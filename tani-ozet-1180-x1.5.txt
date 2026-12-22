@@ -1,0 +1,128 @@
+================ TABLET TANI ÖZETİ 1180-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_sekme-4 
+son I/flutter satırı (logcat): 12-22 18:00:50.686 I/flutter ( 6290): 01:58 +1: Premium yürüyüşü: Menü → 7 günlük rota → konuya git → soru çöz → rotaya dön → ayrıntılı analiz; 6 durum, açık ve koyu (sahte servis)
+emülatör sarmalı: 17:53:32 SARMAL_BASLADI pid=4018 ppid=1 argc=15
+emülatör çıkış kodu: EMULATOR_CIKIS_KODU=139 zaman=18:02:32
+ilk kayıp örneği: 18:02:32 qemu_pid=YOK durum=- rss_kB=- thread=- adb=error: device offline host_bos_MB=12059 swap_kullanilan_MB=2103 yuk=2.87 disk_bos_MB=69548
+kayıptan önceki son sağlıklı örnek:
+18:02:30 qemu_pid=4022 durum=I rss_kB=6568128 thread=111 adb=device host_bos_MB=5541 swap_kullanilan_MB=3043 yuk=2.87 disk_bos_MB=60511
+--- kayıp kanıtı (tani-kayip-1180-x1.5.txt) ---
+=== ILK_KAYIP 18:02:32 (etiket 1180-x1.5) ===
+--- kayıptan önceki son 3 örnek ---
+18:02:24 qemu_pid=4022 durum=I rss_kB=6568128 thread=111 adb=device host_bos_MB=5530 swap_kullanilan_MB=3044 yuk=2.93 disk_bos_MB=60758
+18:02:27 qemu_pid=4022 durum=I rss_kB=6568128 thread=111 adb=device host_bos_MB=5535 swap_kullanilan_MB=3044 yuk=2.86 disk_bos_MB=60542
+18:02:30 qemu_pid=4022 durum=I rss_kB=6568128 thread=111 adb=device host_bos_MB=5541 swap_kullanilan_MB=3043 yuk=2.87 disk_bos_MB=60511
+--- şimdiki durum ---
+18:02:32 qemu_pid=YOK durum=- rss_kB=- thread=- adb=error: device offline host_bos_MB=12075 swap_kullanilan_MB=2103 yuk=2.87 disk_bos_MB=69548
+--- ilgili süreçler (yalnız comm) ---
+    PID    PPID STAT   RSS     ELAPSED COMMAND
+   4128       1 Ssl   6416       08:49 adb
+--- adb devices ---
+List of devices attached
+emulator-5554          offline product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:1
+
+--- bellek (free -m) ---
+               total        used        free      shared  buff/cache   available
+Mem:           15983        3907       11115          23        1328       12075
+Swap:           3071        2103         968
+--- bellek baskısı (PSI) ---
+some avg10=0.22 avg60=7.51 avg300=4.16 total=17284910
+full avg10=0.21 avg60=7.36 avg300=4.08 total=16873909
+--- emülatör çıkış kodu (sarmal) ---
+EMULATOR_CIKIS_KODU=139 zaman=18:02:32
+--- sarmal başladı mı ---
+17:53:32 SARMAL_BASLADI pid=4018 ppid=1 argc=15
+--- emülatör çıktısı son 40 satır ---
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAAPczZxVUQMT7PnyPUoM7z/Yp3m3IGhG+GmNNV6zmCTXidU5GncQuKCJAfV24HjRqmwTDiFPNg6+aV9DagZHOGCPSIaX4dD41W6142G4ra+etYFN6oS6eFaw25Y/i3f4CNCwZEzal71XbheEXeB3gX/XpoiDHIr/2GjrffJf4fs
+INFO         |   androidboot.qemu.avd_name=test
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7fcf1b601000 as it is in the protected range from 0x7fcd9b600000 to 0x7fcf1b800000
+pc_memory_init: above 4g size: c0000000
+INFO         | Monitoring duration of emulator setup.
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 31851 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+--- çekirdek günlüğü: oom/öldürme/segfault/kvm ---
+[    0.463101] x86/fpu: Supporting XSAVE feature 0x1000: 'Control-flow Kernel registers (KVM only)'
+[    3.587453] kvm_amd: TSC scaling supported
+[    3.587463] kvm_amd: Nested Virtualization enabled
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.5.txt) ---
+core_pattern=|/usr/lib/systemd/systemd-coredump %P %u %g %s %t %c %h %d %F
+--- emülatör çıktısındaki grafik/bellek hata sayıları ---
+--- .dmp dosyaları (son 120 dk) ---
+--- crashpad dizin içeriği (ad listesi) ---
+/tmp/android-runner
+/tmp/android-runner/netsimd
+/tmp/android-runner/netsimd/netsim_session_stats.json
+/tmp/android-runner/netsimd/netsim_stdout.log
+/tmp/android-runner/netsimd/netsim_stderr.log
+/tmp/android-runner/netsimd/netsim_artifacts_2026-12-22-18-01-54.zip
+/tmp/android-runner/emu-crash-37.3.10.db
+/tmp/android-runner/emu-crash-37.3.10.db/attachments
+/tmp/android-runner/emu-crash-37.3.10.db/new
+/tmp/android-runner/emu-crash-37.3.10.db/settings.dat
+/tmp/android-runner/emu-crash-37.3.10.db/completed
+/tmp/android-runner/emu-crash-37.3.10.db/pending
+(çözümlenecek .dmp bulunamadı: çöküş izi YAKALANAMADI)
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-22 18:00:49.524 D/StylusManager(  908): Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-22 18:00:49.526 D/StylusManager(  908): Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-22 18:00:49.526 D/StylusManager(  908): Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-22 18:00:49.526 D/StylusManager(  908): Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-22 18:00:49.527 D/StylusManager(  908): Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-22 18:00:49.529 E/system_server(  543): No package ID 7f found for resource ID 0x7f080107.
+12-22 18:00:49.529 E/system_server(  543): No package ID 7f found for resource ID 0x7f150560.
+12-22 18:00:49.537 D/ImsResolver( 1140): maybeAddedImsService, packageName: com.google.android.contacts
+12-22 18:00:49.540 I/AiAiEcho( 1790): AppFetcherImpl onPackageChanged com.google.android.contacts.
+12-22 18:00:49.550 I/AiAiEcho( 1790): AppIndexer Package:[com.google.android.contacts] UserProfile:[0] Enabled:[true].
+12-22 18:00:49.551 I/AiAiEcho( 1790): AppFetcherImplV2 updateApps package:[com.google.android.contacts], userId:[0], reason:[package is updated.].
+12-22 18:00:49.733 I/ImeTracker( 6290): com.akeakademi.ake_akademi:ff9f737a: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-22 18:00:49.733 I/ImeTracker( 6290): com.akeakademi.ake_akademi:ff9f737a: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-22 18:00:49.798 D/EGL_emulation( 6290): app_time_stats: avg=207.09ms min=79.19ms max=571.73ms count=6
+12-22 18:00:49.978 I/Bugle   ( 4663): BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of bdxy@fa266da
+12-22 18:00:50.005 I/Fitness ( 5524): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.and
+12-22 18:00:50.030 I/Fitness ( 5524): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-22 18:00:50.053 W/ChimeraUtils( 5524): Module com.google.android.gms.nearby_en missing resource null(0)
+12-22 18:00:50.056 W/ChimeraUtils( 5524): Module com.google.android.gms.nearby_en missing resource null(0)
+12-22 18:00:50.128 I/Icing   ( 5625): Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-22 18:00:50.132 I/Icing   ( 5625): Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-22 18:00:50.159 I/Icing   ( 5625): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
+12-22 18:00:50.170 I/Icing   ( 5625): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-22 18:00:50.170 I/Icing   ( 5625): Indexing com.google.android.gms-apps from com.google.android.gms
+12-22 18:00:50.179 I/Icing   ( 5625): Indexing done com.google.android.gms-apps
+12-22 18:00:50.686 I/flutter ( 6290): 01:58 +1: Premium yürüyüşü: Menü → 7 günlük rota → konuya git → soru çöz → rotaya dön → ayrıntılı analiz; 6 durum, açık ve koyu (sahte servis)
+12-22 18:00:50.704 D/EGL_emulation( 6290): app_time_stats: avg=1188.46ms min=1188.46ms max=1188.46ms count=1
+12-22 18:00:50.758 D/StatusBarIconController(  908): ignoring old pipeline callback because the new wifi icon is enabled
+12-22 18:00:51.842 D/BoundBrokerSvc( 5625): onUnbind: Intent { act=com.google.android.gms.findmydevice.spot.service.management.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiS
+12-22 18:00:51.883 D/EGL_emulation( 6290): app_time_stats: avg=105.36ms min=78.90ms max=168.31ms count=11

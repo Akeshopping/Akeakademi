@@ -97,11 +97,24 @@ Future<void> pencereYuruyusu(WidgetTester t, {required Future<void> Function(Str
 
   // 2) Deneme sürerken böl ve döndür: cevap ve oturum aynı kalır.
   await git(DenemeEkrani(model: m, plan: DenemePlani(adet: 2, sureDk: 20)));
+  // Deneme sayfası tembel listedir: aranan satır ekranda değilse öğrenci gibi kaydırılır.
+  Future<void> kaydir(Finder f, double adim) async {
+    await t.scrollUntilVisible(f, adim, scrollable: find.descendant(of: find.byType(DenemeEkrani), matching: find.byType(Scrollable)).first);
+    await bekle(3);
+  }
+
+  Future<void> cevapDuruyor() async {
+    await kaydir(find.text('1 cevaplandı'), -150);
+    expect(find.text('1 cevaplandı'), findsOneWidget);
+    await kaydir(find.byKey(const ValueKey('deneme-sik-2')), 150);
+  }
+
+  await kaydir(find.byKey(const ValueKey('deneme-sik-2')), 150);
   await dokun(find.byKey(const ValueKey('deneme-sik-2')));
   await degistir('deneme', 'bolunmus');
-  expect(find.textContaining('1 cevaplandı'), findsOneWidget);
+  await cevapDuruyor();
   await degistir('deneme', 'dikey');
-  expect(find.textContaining('1 cevaplandı'), findsOneWidget);
+  await cevapDuruyor();
   expect(s.sinavCevaplari.values.single, [('pen-1', 2)]);
   expect(s.oturumSahibi.length, 2);
   await don();

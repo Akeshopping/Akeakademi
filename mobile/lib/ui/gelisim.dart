@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import '../durum/uygulama.dart';
 import '../veri/hesap_verisi.dart';
 import '../veri/katalog.dart';
-import 'ake_tasarim.dart';
+import '../veri/net_gruplari.dart';
+import 'net_grafik.dart';
 import 'ortak.dart';
 import 'soru.dart';
+import 'ake_tasarim.dart';
 import 'tema.dart';
 
 /// Gelişim: hesaptaki gerçek çözüm verisi (sunucudan okunur). Veri yoksa uydurma grafik çizilmez.
@@ -106,6 +108,8 @@ class _GelisimSekmesiState extends State<GelisimSekmesi> {
               _SonGunler(gunler: v.sonGunler(simdi, 7)),
               const SizedBox(height: 14),
               if (v.denemeler.isNotEmpty) ...[
+                NetGrafikKarti(denemeler: v.denemeler),
+                const SizedBox(height: 14),
                 DenemeGecmisiKarti(denemeler: v.denemeler),
                 const SizedBox(height: 14),
               ],
@@ -145,7 +149,7 @@ class GelisimOzeti {
   final int denemeSayisi;
   final KonuBasarisi? zayif; // ≥5 soru ve <%70 doğru olan en düşük konu
   final int son7Soru, onceki7Soru, son7Dogru, onceki7Dogru, son7OdakDk;
-  final DenemeKaydi? sonDeneme, oncekiDeneme; // aynı başlıklı son iki deneme (yoksa null)
+  final DenemeKaydi? sonDeneme, oncekiDeneme; // aynı tür ve uzunluktaki son iki deneme (yoksa null)
   const GelisimOzeti({required this.seviye, required this.toplamSoru, required this.oran, required this.bugunSoru, required this.hedef, required this.denemeSayisi, required this.zayif, required this.son7Soru, required this.onceki7Soru, required this.son7Dogru, required this.onceki7Dogru, required this.son7OdakDk, required this.sonDeneme, required this.oncekiDeneme});
 
   bool get donemKarsilastirilabilir => son7Soru >= 10 && onceki7Soru >= 10;
@@ -160,7 +164,7 @@ class GelisimOzeti {
     if (v.denemeler.length >= 2) {
       sonD = v.denemeler.last;
       for (final d in v.denemeler.reversed.skip(1)) {
-        if (d.baslik == sonD.baslik) {
+        if (sinavGrubu(d).kod == sinavGrubu(sonD).kod) {
           oncekiD = d;
           break;
         }
@@ -287,9 +291,9 @@ class _Donem extends StatelessWidget {
       else
         'Dönem karşılaştırması için son 7 günde ve önceki 7 günde en az 10\'ar soru gerekir. Şimdi: son 7 gün ${o.son7Soru}, önceki 7 gün ${o.onceki7Soru} soru.',
       if (o.sonDeneme != null && o.oncekiDeneme != null)
-        'Son net ${_net(o.sonDeneme!.net)} · bir önceki ${_net(o.oncekiDeneme!.net)} (aynı deneme: ${o.sonDeneme!.baslik}).'
+        'Son net ${_net(o.sonDeneme!.net)} · bir önceki ${_net(o.oncekiDeneme!.net)} (${sinavGrubu(o.sonDeneme!).ad}).'
       else
-        'Net karşılaştırması için aynı türden en az 2 deneme gerekir (${o.denemeSayisi} deneme var).',
+        'Net karşılaştırması için aynı türden ve uzunluktan en az 2 deneme gerekir (${o.denemeSayisi} deneme var).',
       o.son7OdakDk > 0 ? 'Odak odasında son 7 günde ${o.son7OdakDk} dk çalıştın.' : 'Odak odası süresi: son 7 günde kayıt yok.',
     ];
     return KartKutu(

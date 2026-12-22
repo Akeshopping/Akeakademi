@@ -23,13 +23,14 @@ class GunSayisi {
 class DenemeKaydi {
   final String id;
   final String baslik;
+  final String tur; // site sınav türü (TYT, SAY, EA, SOZ, YDT); kayıtta yoksa boş
   final int tarihMs;
   final int dogru;
   final int yanlis;
   final int bos;
   final double net;
   final bool mobil;
-  const DenemeKaydi({required this.id, required this.baslik, required this.tarihMs, required this.dogru, required this.yanlis, required this.bos, required this.net, required this.mobil});
+  const DenemeKaydi({required this.id, required this.baslik, this.tur = '', required this.tarihMs, required this.dogru, required this.yanlis, required this.bos, required this.net, required this.mobil});
 }
 
 class KonuBasarisi {
@@ -112,6 +113,7 @@ class HesapVerisi {
         denemeler.add(DenemeKaydi(
           id: '${m['id'] ?? ''}',
           baslik: '${m['title'] ?? 'Deneme'}',
+          tur: '${m['type'] ?? ''}',
           tarihMs: _i(m['date']),
           dogru: _i(m['d']),
           yanlis: _i(m['y']),

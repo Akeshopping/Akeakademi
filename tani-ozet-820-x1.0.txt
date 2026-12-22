@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_sekme-4 
+son I/flutter satırı (logcat): 12-22 21:21:51.955 I/flutter ( 6461): 03:19 +3: All tests passed!
+emülatör sarmalı: 21:11:54 SARMAL_BASLADI pid=4831 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+21:21:56 qemu_pid=4835 durum=S rss_kB=7661572 thread=104 adb=device host_bos_MB=3116 swap_kullanilan_MB=0 yuk=3.90 disk_bos_MB=71647
+--- kayıp kanıtı (tani-kayip-820-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-22 21:21:56.476 I/RoleService(  546): Granting default roles...
+12-22 21:21:56.499 V/WindowManager(  546): Finish Transition #10: created at 12-22 21:21:55.542 collect-started=0.036ms request-sent=0.135ms started=4.967ms ready=4.958ms sent=660.881ms finished=934.0
+12-22 21:21:56.501 W/WindowManager(  546): Exception thrown during dispatchAppVisibility Window{842aaf0 u0 com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity EXITING}
+12-22 21:21:56.501 W/WindowManager(  546): android.os.DeadObjectException
+12-22 21:21:56.501 W/WindowManager(  546): 	at android.os.BinderProxy.transactNative(Native Method)
+12-22 21:21:56.501 W/WindowManager(  546): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-22 21:21:56.501 W/WindowManager(  546): 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:546)
+12-22 21:21:56.501 W/WindowManager(  546): 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3271)
+12-22 21:21:56.501 W/WindowManager(  546): 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1221)
+12-22 21:21:56.501 W/WindowManager(  546): 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:409)
+12-22 21:21:56.501 W/WindowManager(  546): 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:6946)
+12-22 21:21:56.501 W/WindowManager(  546): 	at com.android.server.wm.ActivityRecord.postApplyAnimation(ActivityRecord.java:5637)
+12-22 21:21:56.501 W/WindowManager(  546): 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5580)
+12-22 21:21:56.501 W/WindowManager(  546): 	at com.android.server.wm.Transition.finishTransition(Transition.java:1151)
+12-22 21:21:56.501 W/WindowManager(  546): 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:868)
+12-22 21:21:56.501 W/WindowManager(  546): 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:396)
+12-22 21:21:56.501 W/WindowManager(  546): 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:286)
+12-22 21:21:56.501 W/WindowManager(  546): 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:181)
+12-22 21:21:56.501 W/WindowManager(  546): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-22 21:21:56.501 W/WindowManager(  546): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-22 21:21:56.501 I/Process (  546): Sending signal. PID: 6461 SIG: 9
+12-22 21:21:56.507 V/WindowManagerShell(  915): Track 0 became idle
+12-22 21:21:56.508 V/WindowManagerShell(  915): All active transition animations finished
+12-22 21:21:56.508 W/Looper  (  915): Slow dispatch took 34ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@b250d0e m=0
+12-22 21:21:56.508 D/ActivityManager(  546): sync unfroze 918 com.google.android.permissioncontroller for 6
+12-22 21:21:56.535 W/ActivityManager(  546): setHasOverlayUi called on unknown pid: 6461
+12-22 21:21:56.557 W/WindowMagnificationMgr(  546): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 21:21:56.574 D/StylusManager(  915): Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-22 21:21:56.598 E/BpTransactionCompletedListener(  426): Failed to transact (-32)
+12-22 21:21:56.598 E/BpTransactionCompletedListener(  426): Failed to transact (-32)

@@ -29,6 +29,7 @@ Tarih: 23 Aralık 2026. Bu belge yalnız **CI emülatörünü** anlatır; gerçe
 | 4 | 51177069271 | 36.1.9 · **swangle_indirect** | **0 çöküş** (8 emülatör açıldı; 1 işte sistem imajı inmedi) |
 | 5 | 51179952379 | 36.1.9 · **swangle_indirect** | **0 çöküş, 9/9 iş geçti** |
 | 6 | 51183417444 | aynı ayar, asıl CI işinde (APK emülatör açıkken derleniyor) | Emülatör çökmedi; 1180 dp'lik 2 iş düştü: Gradle ~10 dk sürerken Android'in sistem servisi yanıt veremeyip kapandı (Watchdog), uygulama kurulamadı |
+| 7 | 51191160843 | aynı ayar, asıl CI işinde, APK önceden derleniyor | **5/5 tablet işi geçti** (820/1180 × 1.0/1.5, döndürme ve bölünmüş ekran), iş süresi 12–21 dk |
 
 6. turdan sonra asıl işte de APK, emülatör açılmadan derlenir (4. ve 5. turdaki sıra).
 
@@ -38,9 +39,9 @@ Tarih: 23 Aralık 2026. Bu belge yalnız **CI emülatörünü** anlatır; gerçe
 - Döndürme isteği cihazda etkisiz kalıyordu. Betik artık ekranın döndüğünü sistemden okuyor, dönmediyse başka yol deniyor; pencere ölçüsü değişmezse test düşer.
 - Sistem imajı indirmesi bir kez yarıda kesildi; indirme en çok 3 kez denenir.
 
-## 5. turda doğrulananlar (emülatör)
+## 5. ve 7. turda doğrulananlar (emülatör)
 
-- Ekran yürüyüşü: 820 ve 1180 dp × yazı 1.0 ve 1.5, her biri iki ayrı işte.
+- Ekran yürüyüşü: 820 ve 1180 dp × yazı 1.0 ve 1.5, 5. turda her biri iki ayrı işte, 7. turda bir kez.
 - Döndürme ve gerçek bölünmüş ekran (yanında Ayarlar): dikey 820×1120, yatay 1180×760, bölünmüş 553×760 dp; yazı 1.0 ve 1.5. Soru seçimi, çözüm, süren deneme ve cevap sayısı pencere değişince korunuyor; cevap ikinci kez gönderilmiyor.
 
 ## Sınırlar

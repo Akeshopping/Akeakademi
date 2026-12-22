@@ -1,0 +1,139 @@
+INFO         | Android emulator version 36.1.9.0 (build_id 13823996) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+INFO         | Found systemPath /usr/local/lib/android/sdk/system-images/android-34/google_apis/x86_64/
+INFO         | Increasing RAM size to 2048MB
+##############################################################################
+##                        WARNING - ACTION REQUIRED                         ##
+##  Consider using the '-metrics-collection' flag to help improve the       ##
+##  emulator by sending anonymized usage data. Or use the '-no-metrics'     ##
+##  flag to bypass this warning and turn off the metrics collection.        ##
+##  In a future release this warning will turn into a one-time blocking     ##
+##  prompt to ask for explicit user input regarding metrics collection.     ##
+##                                                                          ##
+##  Please see '-help-metrics-collection' for more details. You can use     ##
+##  '-metrics-to-file' or '-metrics-to-console' flags to see what type of   ##
+##  data is being collected by emulator as part of usage statistics.        ##
+##############################################################################
+INFO         | Guest GLES Driver: Auto (ext controls)
+library_mode swangle_indirect gpu mode swangle_indirect
+INFO         | Checking system compatibility:
+INFO         |   Checking: hasSufficientDiskSpace
+INFO         |      Ok: Disk space requirements to run avd: `test` are met
+INFO         |   Checking: hasSufficientHwGpu
+INFO         |      Ok: Hardware GPU compatibility checks are not required
+INFO         |   Checking: hasSufficientSystem
+INFO         |      Ok: System requirements to run avd: `test` are met
+ERROR        | Unable to connect to adb daemon on port: 5037
+INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-36.1.9.db, detection is enabled for process: 4354
+INFO         | Initializing hardware OpenGLES emulation support
+I1222 22:22:52.907432    4354 opengles.cpp:291] android_startOpenglesRenderer: gpu info
+I1222 22:22:52.907483    4354 opengles.cpp:292] 
+INFO         | HealthMonitor disabled.
+INFO         | initIcdPaths: ICD set to 'swiftshader', using Swiftshader ICD
+INFO         | Setting ICD filenames for the loader = /usr/local/lib/android/sdk/emulator/lib64/vulkan/vk_swiftshader_icd.json
+INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so]
+INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so]: not found in map, open for the first time
+INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so] (posix): begin
+INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so] (posix,linux): call dlopen on [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so]
+INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so] failed (posix). dlerror: []
+INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so.1]
+INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so.1]: not found in map, open for the first time
+INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so.1] (posix): begin
+INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so.1] (posix,linux): call dlopen on [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so.1]
+INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so.1] failed (posix). dlerror: []
+INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so]
+INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so]: not found in map, open for the first time
+INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so] (posix): begin
+INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so] (posix,linux): call dlopen on [/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so]
+INFO         | SharedLibrary::open succeeded for [/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so].
+INFO         | Added library: /usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so
+INFO         | Selecting Vulkan device: SwiftShader Device (Subzero), Version: 1.3.0
+INFO         | Disabling sparse binding feature support
+INFO         | SharedLibrary::open for [libGLESv2.so]: not found in map, open for the first time
+INFO         | SharedLibrary::open for [libGLESv2.so] (posix): begin
+INFO         | SharedLibrary::open for [libGLESv2.so] (posix,linux): call dlopen on [libGLESv2.so]
+INFO         | SharedLibrary::open succeeded for [libGLESv2.so].
+INFO         | SharedLibrary::open for [libEGL.so]: not found in map, open for the first time
+INFO         | SharedLibrary::open for [libEGL.so] (posix): begin
+INFO         | SharedLibrary::open for [libEGL.so] (posix,linux): call dlopen on [libEGL.so]
+INFO         | SharedLibrary::open succeeded for [libEGL.so].
+INFO         | SharedLibrary::open for [libX11]
+INFO         | SharedLibrary::open for [libX11]: not found in map, open for the first time
+INFO         | SharedLibrary::open for [libX11] (posix): begin
+INFO         | SharedLibrary::open for [libX11] (posix,linux): call dlopen on [libX11.so]
+INFO         | SharedLibrary::open for [libX11] failed (posix). dlerror: []
+WARNING: could not open libX11.so, try libX11.so.6
+INFO         | SharedLibrary::open for [libX11.so.6]
+INFO         | SharedLibrary::open for [libX11.so.6]: not found in map, open for the first time
+INFO         | SharedLibrary::open for [libX11.so.6] (posix): begin
+INFO         | SharedLibrary::open for [libX11.so.6] (posix,linux): call dlopen on [libX11.so.6]
+INFO         | SharedLibrary::open succeeded for [libX11.so.6].
+INFO         | Initializing VkEmulation features:
+INFO         |     glInteropSupported: false
+INFO         |     useDeferredCommands: true
+INFO         |     createResourceWithRequirements: true
+INFO         |     useVulkanComposition: false
+INFO         |     useVulkanNativeSwapchain: false
+INFO         |     enable guestRenderDoc: false
+INFO         |     ASTC LDR emulation mode: Gpu
+INFO         |     enable ETC2 emulation: true
+INFO         |     enable Ycbcr emulation: false
+INFO         |     guestVulkanOnly: false
+INFO         |     useDedicatedAllocations: false
+INFO         | Graphics Adapter Vendor Google (Google Inc. (Google))
+INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))
+INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947))
+INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_OVR_multiview2 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 GL_EXT_draw_buffers_indexed GL_EXT_clip_cull_distance 
+INFO         | Graphics Device Extensions N/A
+E1222 22:22:52.983274    4354 FeatureControlImpl.cpp:463] Setting read-only feature 'GLAsyncSwap' to '0'
+I1222 22:22:52.983285    4354 FeatureControlImpl.cpp:374] Feature 'GLAsyncSwap' (50) is overridden to 'disabled'
+INFO         | Sending adb public key [QAAAAJsdWXFt/0O71uwoc5YpxyYeBEuUVmGjzZvcer1jEC7da/0ncumKChhw/A7CVkocalxOzueH1JRf/mS8DHdK0uH2VKD9ttMqjdnl/Rcx2VCoIrMKCVCDiXs0NuoKYEYqM8WcBoQ/GHVJgIVrOM7AkzFwqQWVnZtmDKW/y+q+WEL/taTL+9s5yP5WAO0G/a9jjw1/hsjGR2fxKL5hhZuFA3qwOC2FW80a0JE9Eh2diuIqvEr4IW55LZxRFD7zwoHw2eDIgipBJolBFzL9OtL8E3ZRq/RoV7ZC8HpOR2FKpeJd/sLtAyNmChixu4ymMHbE3b7gZ+FnJfbeYNGSpYfYIS/+09vIXE7nq/XH6j2cwyGZnm4RjcgTjqkPS5hWXT/83mJx9MSZrE1wxxmnH4DPQVA3f+sJilniDRmzqPiDOwc2nvPS3exfLRIyNcR3CZZgEuv1leThe7VVnd/xYK3CdPmrR6hUl0t3fydElLa3hltjZpPQqAn4Q/VaRYhnBVEOQrHDK54CTx/RwX9uCzAEX6cq0Jen/6nj1umVD5o89GTCUdf3kyzJar/d55lQ0f6UBeMeXfD/lD+vv3o0Uj7F47GcfDyzcEAOhr+mfVXpSz93vNkedZ9zgdj8Hl0YtFkkoyY66Tox+0DnApNEOLJdtI1fD+Bgop2QVtF/DPUJ4kF88M6lrAEAAQA= runner@unknown]
+I1222 22:22:52.983706    4354 userspace-boot-properties.cpp:766] Userspace boot properties:
+I1222 22:22:52.983711    4354 userspace-boot-properties.cpp:770]   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+I1222 22:22:52.983715    4354 userspace-boot-properties.cpp:770]   androidboot.dalvik.vm.heapsize=512m
+I1222 22:22:52.983717    4354 userspace-boot-properties.cpp:770]   androidboot.debug.hwui.renderer=skiagl
+I1222 22:22:52.983719    4354 userspace-boot-properties.cpp:770]   androidboot.debug.sf.nobootanimation=1
+I1222 22:22:52.983721    4354 userspace-boot-properties.cpp:770]   androidboot.hardware=ranchu
+I1222 22:22:52.983723    4354 userspace-boot-properties.cpp:770]   androidboot.hardware.gltransport=pipe
+I1222 22:22:52.983725    4354 userspace-boot-properties.cpp:770]   androidboot.hardware.vulkan=ranchu
+I1222 22:22:52.983727    4354 userspace-boot-properties.cpp:770]   androidboot.logcat=*:V
+I1222 22:22:52.983729    4354 userspace-boot-properties.cpp:770]   androidboot.opengles.version=196609
+I1222 22:22:52.983731    4354 userspace-boot-properties.cpp:770]   androidboot.qemu=1
+I1222 22:22:52.983733    4354 userspace-boot-properties.cpp:770]   androidboot.qemu.adb.pubkey=QAAAAJsdWXFt/0O71uwoc5YpxyYeBEuUVmGjzZvcer1jEC7da/0ncumKChhw/A7CVkocalxOzueH1JRf/mS8DHdK0uH2VKD9ttMqjdnl/Rcx2VCoIrMKCVCDiXs0NuoKYEYqM8WcBoQ/GHVJgIVrOM7AkzFwqQWVnZtmDKW/y+q+WEL/taTL+9s5yP5WAO0G/a9jjw1/hsjGR2fxKL5hhZuFA3qwOC2FW80a0JE9Eh2diuIqvEr4IW55LZxRFD7zwoHw2eDIgipBJolBFzL9OtL8E3ZRq/RoV7ZC8HpOR2FKpeJd/sLtAyNmChixu4ymMHbE3b7gZ+FnJfbeYNGSpYfYIS/+09vIXE7nq/XH6j2cwyGZnm4RjcgTjqkPS5hWXT/83mJx9MSZrE1wxxmnH4DPQVA3f+sJilniDRmzqPiDOwc2nvPS3exfLRIyNcR3CZZgEuv1leThe7VVnd/xYK3CdPmrR6hUl0t3fydElLa3hltjZpPQqAn4Q/VaRYhnBVEOQrHDK54CTx/RwX9uCzAEX6cq0Jen/6nj1umVD5o89GTCUdf3kyzJar/d55lQ0f6UBeMeXfD/lD+vv3o0Uj7F47GcfDyzcEAOhr+mfVXpSz93vNkedZ9zgdj8Hl0YtFkkoyY66Tox+0DnApNEOLJdtI1fD+Bgop2QVtF/DPUJ4kF88M6lrAEAAQA= runner@unknown
+I1222 22:22:52.983742    4354 userspace-boot-properties.cpp:770]   androidboot.qemu.avd_name=test
+I1222 22:22:52.983743    4354 userspace-boot-properties.cpp:770]   androidboot.qemu.camera_hq_edge_processing=0
+I1222 22:22:52.983745    4354 userspace-boot-properties.cpp:770]   androidboot.qemu.camera_protocol_ver=1
+I1222 22:22:52.983747    4354 userspace-boot-properties.cpp:770]   androidboot.qemu.cpuvulkan.version=4202496
+I1222 22:22:52.983749    4354 userspace-boot-properties.cpp:770]   androidboot.qemu.gltransport.drawFlushInterval=800
+I1222 22:22:52.983752    4354 userspace-boot-properties.cpp:770]   androidboot.qemu.gltransport.name=pipe
+I1222 22:22:52.983754    4354 userspace-boot-properties.cpp:770]   androidboot.qemu.hwcodec.avcdec=2
+I1222 22:22:52.983756    4354 userspace-boot-properties.cpp:770]   androidboot.qemu.hwcodec.hevcdec=2
+I1222 22:22:52.983758    4354 userspace-boot-properties.cpp:770]   androidboot.qemu.hwcodec.vpxdec=2
+I1222 22:22:52.983759    4354 userspace-boot-properties.cpp:770]   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+I1222 22:22:52.983762    4354 userspace-boot-properties.cpp:770]   androidboot.qemu.virtiowifi=1
+I1222 22:22:52.983764    4354 userspace-boot-properties.cpp:770]   androidboot.qemu.vsync=60
+I1222 22:22:52.983766    4354 userspace-boot-properties.cpp:770]   androidboot.serialno=EMULATOR36X1X9X0
+I1222 22:22:52.983768    4354 userspace-boot-properties.cpp:770]   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+I1222 22:22:52.983775    4354 userspace-boot-properties.cpp:770]   androidboot.vbmeta.hash_alg=sha256
+I1222 22:22:52.983777    4354 userspace-boot-properties.cpp:770]   androidboot.vbmeta.size=6656
+I1222 22:22:52.983779    4354 userspace-boot-properties.cpp:770]   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f8b4ea01000 as it is in the protected range from 0x7f8acea00000 to 0x7f8b4ec00000
+INFO         | Monitoring duration of emulator setup.
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig 0
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Boot completed in 35201 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+INFO         | Wait for emulator (pid 4354) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
+
+INFO         | Saving with gfxstream=1
+INFO         | Saving snapshot 'default_boot' using 2918 ms
+ERROR        | stop: Not implemented
+WARNING      | Emulator client has not yet been configured.. Call configure me first!

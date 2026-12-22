@@ -1,0 +1,128 @@
+================ TABLET TANI ÖZETİ 1180-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_sekme-3 
+son I/flutter satırı (logcat): 12-22 21:18:46.432 I/flutter ( 6328): DOKUNMA_DURUMU_sekme-3 (bu koşudan ölçüldü): hedefUst=279.8 hedefAlt=335.8 dokunulabilir=true kaydirici pixels=0.0 max=0.0 gorunenYukseklik=654.2 boyut=1180.0x760
+emülatör sarmalı: 21:11:57 SARMAL_BASLADI pid=4078 ppid=1 argc=15
+emülatör çıkış kodu: EMULATOR_CIKIS_KODU=139 zaman=21:20:13
+ilk kayıp örneği: 21:20:13 qemu_pid=YOK durum=- rss_kB=- thread=- adb=error: device offline host_bos_MB=9897 swap_kullanilan_MB=0 yuk=2.72 disk_bos_MB=69501
+kayıptan önceki son sağlıklı örnek:
+21:20:11 qemu_pid=4082 durum=I rss_kB=7638164 thread=124 adb=device host_bos_MB=2255 swap_kullanilan_MB=0 yuk=2.72 disk_bos_MB=60194
+--- kayıp kanıtı (tani-kayip-1180-x1.5.txt) ---
+=== ILK_KAYIP 21:20:14 (etiket 1180-x1.5) ===
+--- kayıptan önceki son 3 örnek ---
+21:20:05 qemu_pid=4082 durum=I rss_kB=7638164 thread=124 adb=device host_bos_MB=2256 swap_kullanilan_MB=0 yuk=2.79 disk_bos_MB=60579
+21:20:08 qemu_pid=4082 durum=I rss_kB=7638164 thread=124 adb=device host_bos_MB=2255 swap_kullanilan_MB=0 yuk=2.79 disk_bos_MB=60359
+21:20:11 qemu_pid=4082 durum=I rss_kB=7638164 thread=124 adb=device host_bos_MB=2255 swap_kullanilan_MB=0 yuk=2.72 disk_bos_MB=60194
+--- şimdiki durum ---
+21:20:14 qemu_pid=YOK durum=- rss_kB=- thread=- adb=error: device offline host_bos_MB=9900 swap_kullanilan_MB=0 yuk=2.72 disk_bos_MB=69501
+--- ilgili süreçler (yalnız comm) ---
+    PID    PPID STAT   RSS     ELAPSED COMMAND
+   4248       1 Ssl   7952       08:06 adb
+--- adb devices ---
+List of devices attached
+emulator-5554          offline product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:1
+
+--- bellek (free -m) ---
+               total        used        free      shared  buff/cache   available
+Mem:           15983        6082        8239          51        2061        9900
+Swap:           3071           0        3071
+--- bellek baskısı (PSI) ---
+some avg10=0.24 avg60=0.32 avg300=0.15 total=2208301
+full avg10=0.24 avg60=0.32 avg300=0.15 total=2058281
+--- emülatör çıkış kodu (sarmal) ---
+EMULATOR_CIKIS_KODU=139 zaman=21:20:13
+--- sarmal başladı mı ---
+21:11:57 SARMAL_BASLADI pid=4078 ppid=1 argc=15
+--- emülatör çıktısı son 40 satır ---
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAMuEucwdPypa5P+z2am6WlmDJW+24DCh7RpmfolXv3MsBVC0R2LZ+TzmAYRt63g6Bba+XdayhpRsg9FocI+Ol4wPT93oWqB9K8OQWsHFEZzyoiSoXuRBAnW4nIyEvGWJhL6plFitrVt09B/9X/so4Nv4DsL7ZgCGVpcwq/V6Xgm
+INFO         |   androidboot.qemu.avd_name=test
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f1a81801000 as it is in the protected range from 0x7f1901800000 to 0x7f1a81a00000
+pc_memory_init: above 4g size: c0000000
+INFO         | Monitoring duration of emulator setup.
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 30979 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+--- çekirdek günlüğü: oom/öldürme/segfault/kvm ---
+[    0.490200] x86/fpu: Supporting XSAVE feature 0x1000: 'Control-flow Kernel registers (KVM only)'
+[    3.548507] kvm_amd: TSC scaling supported
+[    3.548516] kvm_amd: Nested Virtualization enabled
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.5.txt) ---
+core_pattern=|/usr/lib/systemd/systemd-coredump %P %u %g %s %t %c %h %d %F
+--- emülatör çıktısındaki grafik/bellek hata sayıları ---
+--- .dmp dosyaları (son 120 dk) ---
+--- crashpad dizin içeriği (ad listesi) ---
+/tmp/android-runner
+/tmp/android-runner/netsimd
+/tmp/android-runner/netsimd/netsim_session_stats.json
+/tmp/android-runner/netsimd/netsim_stdout.log
+/tmp/android-runner/netsimd/netsim_stderr.log
+/tmp/android-runner/netsimd/netsim_artifacts_2026-12-22-21-19-53.zip
+/tmp/android-runner/emu-crash-37.3.10.db
+/tmp/android-runner/emu-crash-37.3.10.db/attachments
+/tmp/android-runner/emu-crash-37.3.10.db/new
+/tmp/android-runner/emu-crash-37.3.10.db/settings.dat
+/tmp/android-runner/emu-crash-37.3.10.db/completed
+/tmp/android-runner/emu-crash-37.3.10.db/pending
+(çözümlenecek .dmp bulunamadı: çöküş izi YAKALANAMADI)
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-22 21:18:43.390 D/audioserver(  420): -129
+12-22 21:18:44.085 D/EGL_emulation( 6328): app_time_stats: avg=134.87ms min=31.61ms max=220.76ms count=8
+12-22 21:18:44.501 D/BoundBrokerSvc( 5496): onUnbind: Intent { act=com.google.android.gms.pseudonymous.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-22 21:18:44.707 D/BoundBrokerSvc( 5496): onUnbind: Intent { act=com.google.android.gms.auth.account.workaccount.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiServic
+12-22 21:18:44.755 D/EGL_emulation( 6328): app_time_stats: avg=4199.06ms min=4199.06ms max=4199.06ms count=1
+12-22 21:18:44.842 D/BoundBrokerSvc( 5587): onUnbind: Intent { act=com.google.android.gms.checkin.START pkg=com.google.android.gms }
+12-22 21:18:44.905 D/BoundBrokerSvc( 5496): onUnbind: Intent { act=com.google.android.gms.clearcut.bootcount.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentBoundBr
+12-22 21:18:44.992 D/BoundBrokerSvc( 5587): onUnbind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/
+12-22 21:18:44.993 D/BoundBrokerSvc( 5587): onUnbind: Intent { act=com.google.android.mobstore.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-22 21:18:45.186 D/EGL_emulation( 6328): app_time_stats: avg=157.22ms min=99.45ms max=217.87ms count=7
+12-22 21:18:45.907 I/WorkerManager( 2089): dispose()
+12-22 21:18:46.095 D/BtGatt.ScanManager( 1119): regularScanTimeout - client scan time was too long
+12-22 21:18:46.095 W/BtGatt.ScanManager( 1119): Moving filtered scan client to downgraded scan (scannerId 2)
+12-22 21:18:46.096 D/BtGatt.ScanManager( 1119): configureRegularScanParams() - queue=3
+12-22 21:18:46.097 I/bt_stack( 1119): [INFO:le_scanning_manager.cc(168)] Scan in shim layer stopped
+12-22 21:18:46.097 I/bluetooth( 1119): packages/modules/Bluetooth/system/gd/hci/le_address_manager.cc:193 unregister_client: Client unregistered
+12-22 21:18:46.097 I/bluetooth( 1119): packages/modules/Bluetooth/system/gd/hci/le_address_manager.cc:197 unregister_client: Cancelled address rotation alarm
+12-22 21:18:46.098 D/BtGatt.ScanManager( 1119): Start gattClientScanNative with old scanMode 1 new scanMode 0 ( in MS: 1400 / 140, in scan unit: 2240 / 224 ) [ScanClient scanModeApp 1 scanModeUsed 0 [
+12-22 21:18:46.098 I/bt_stack( 1119): [INFO:le_scanning_manager.cc(346)] SetScanParameters in shim layer
+12-22 21:18:46.098 I/bt_stack( 1119): [INFO:le_scanning_manager.cc(168)] Scan in shim layer started
+12-22 21:18:46.098 I/bluetooth( 1119): packages/modules/Bluetooth/system/gd/hci/le_scanning_manager.cc:588 stop_scan: Scanning already stopped, return!
+12-22 21:18:46.098 D/BtGatt.GattService( 1119): onScanParamSetupCompleted : 0
+12-22 21:18:46.098 I/bluetooth( 1119): packages/modules/Bluetooth/system/gd/hci/le_address_manager.cc:175 register_client: Scheduled address rotation for first client registered
+12-22 21:18:46.098 I/bluetooth( 1119): packages/modules/Bluetooth/system/gd/hci/le_address_manager.cc:178 register_client: Client registered
+12-22 21:18:46.266 D/EGL_emulation( 6328): app_time_stats: avg=215.96ms min=211.03ms max=219.91ms count=5
+12-22 21:18:46.269 D/android.hardware.audio@7.1-impl.ranchu(  363): threadLoop: entering standby, frames: 596224
+12-22 21:18:46.281 D/OomAdjuster(  546): Not killing cached processes
+12-22 21:18:46.281 W/ProcessStats(  546): Tracking association SourceState{4c3fcba android.process.acore/10082 BFgs #14082} whose proc state 4 is better than process ProcessState{881ee5c com.google.an
+12-22 21:18:46.282 D/BoundBrokerSvc( 5587): onUnbind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerS
+12-22 21:18:46.432 I/flutter ( 6328): DOKUNMA_DURUMU_sekme-3 (bu koşudan ölçüldü): hedefUst=279.8 hedefAlt=335.8 dokunulabilir=true kaydirici pixels=0.0 max=0.0 gorunenYukseklik=654.2 boyut=1180.0x760

@@ -88,6 +88,7 @@ jobs:
           arch: x86_64
           target: google_apis
           profile: pixel_6
+          emulator-build: ${{ matrix.is.yapi }}   # sabit sürüm; boşsa en yeni
           ram-size: ${{ matrix.is.ram }}
           cores: ${{ matrix.is.cekirdek }}
           disable-animations: false

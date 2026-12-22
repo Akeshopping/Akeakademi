@@ -3,11 +3,12 @@
 // Çalıştırma: node tests/hesap-guvenli-yukleme.mjs
 import { sunucuBaslat, tarayici, bekle, oturumKur, sonuc } from "./yardimci/hesap-sentetik.mjs";
 const { t, bitir } = sonuc(); const sv = await sunucuBaslat(); const url = `http://127.0.0.1:${sv.port}/`;
+/* Tanık metin hem addır hem bugünün plan görevi: Eşik 2.1 ana sayfası adı yazmaz, plan görevini yazar (olumsuz kontroller boşa düşmesin). */
 /* init betikleri serileştirilir: dış değişken kullanamaz */
 const KUR = (sahip) => () => { const o = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (window.__hata && window.__hata(k)) throw new DOMException("Kota doldu", "QuotaExceededError"); return o.call(this, k, v); };
   if (window.top !== window) return; window.__g = []; setInterval(() => { try { window.__g.push(document.body ? document.body.innerText : ""); } catch (e) { } }, 40);
   if (sessionStorage.getItem("__eski")) return; sessionStorage.setItem("__eski", "1"); const n = Date.now();
-  localStorage.setItem("ake.state", JSON.stringify({ v: 1, upd: { profile: n - 1000, stats: n - 500 }, profile: { name: "ESKIAAA", alan: "SAY", hedef: "", gunluk: 40, examDate: "2027-06-19", ok: true }, ans: { "mat-1": { c: 1, ts: n - 500 } } }));
+  localStorage.setItem("ake.state", JSON.stringify({ v: 1, upd: { profile: n - 1000, stats: n - 500, plan: n - 500 }, plan: { tasks: [{ id: "g1", day: (new Date().getDay() + 6) % 7, text: "ESKIAAA görevi", s: "mat", min: 20, done: false }] }, profile: { name: "ESKIAAA", alan: "SAY", hedef: "", gunluk: 40, examDate: "2027-06-19", ok: true }, ans: { "mat-1": { c: 1, ts: n - 500 } } }));
   if (sahip) localStorage.setItem("ake.sahip", sahip); else localStorage.removeItem("ake.sahip"); };
 const baslat = async (sahip, kurulum) => { sv.veri = {}; sv.oturum = {}; sv.benGecikme = 0; sv.veriGecikme = 0; sv.benHata = false; sv.putSayisi = 0;
   const init = `(${KUR.toString()})(${JSON.stringify(sahip)})()`; const b = await tarayici(); await b.sf.addInitScript(init); if (kurulum) await kurulum(b); return b; };

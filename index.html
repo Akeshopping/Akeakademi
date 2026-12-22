@@ -6374,12 +6374,13 @@ const SORU_TABS = [["studyo", "Konular"], ["konu", "Konu anlatımı"], ["banka",
 const TEKRAR_TABS = [["yanlislar", "Yanlışlarım"], ["kartlar", "Kartlar"], ["kisa", "Kısa dersler"]];
 const subTabs = (tabs, cur) => `<nav class="subtabs" aria-label="Bölüm">${tabs.map(([k, l]) => `<a href="#${k}" class="${k === cur ? "on" : ""}"${k === cur ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>`;
 function navHTML(r) {
+  const konuda = r === "konu";   /* Konu anlatımı paket kurallarını kendi yazar (satın alma kapalı olabilir): menüde ayrıca "Paketleri gör" denmez */
   if (LEGAL[r]) r = "yasal";
   r = NAVACT[r] || r;
   const cnt = { yanlislar: tekrarBekleyen().length, kartlar: dueCount() };
   const groups = NAVG.map(g => [g[0], g[1].slice()]);
   if (!IN_CLAUDE && typeof HESAP !== "undefined" && HESAP.user && HESAP.user.yonetici) groups[2][1].unshift(["yonetim", "Yönetim", "inbox"]);
-  const paketli = !IN_CLAUDE && typeof HESAP !== "undefined" && HESAP.paket, premium = IN_CLAUDE ? "" : paketli
+  const paketli = !IN_CLAUDE && typeof HESAP !== "undefined" && HESAP.paket, premium = IN_CLAUDE || konuda ? "" : paketli
     ? `<a class="side-pro on-pro" href="#premium"><b>${esc(planAd(HESAP.paket.plan))} paket</b><span>Paketini yönet</span></a>`
     : `<a class="side-pro" href="#premium"><i>${icon("star")}</i><b>AKE Premium</b><span>AI öğretmen, daha fazla soru ve deneme</span><em>Paketleri gör</em></a>`;
   const bilgi = `<nav class="side-info" aria-label="Bilgi"><a href="#sss">Yardım ve SSS</a><a href="#hakkimizda">Hakkımızda</a><a href="#yasal">Yasal</a></nav>`;

@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): (yok)
+son I/flutter satırı (logcat): (yok)
+emülatör sarmalı: 22:23:10 SARMAL_BASLADI pid=4070 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+22:43:28 qemu_pid=4074 durum=S rss_kB=2869372 thread=69 adb=device host_bos_MB=8903 swap_kullanilan_MB=0 yuk=5.11 disk_bos_MB=70231
+--- kayıp kanıtı (tani-kayip-1180-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-22 22:41:34.893 W/Watchdog(  553): ActivityManager annotated stack trace:
+12-22 22:41:34.922 W/Watchdog(  553):     at com.android.server.am.PhantomProcessList.trimPhantomProcessesIfNecessary(PhantomProcessList.java:428)
+12-22 22:41:35.041 W/Watchdog(  553):     - waiting to lock <0x00fcd765> (a com.android.server.am.ActivityManagerProcLock)
+12-22 22:41:35.072 W/Watchdog(  553):     at com.android.server.am.ActivityManagerConstants$$ExternalSyntheticLambda2.run(R8$$SyntheticClass:0)
+12-22 22:41:35.072 W/Watchdog(  553):     at android.os.Handler.handleCallback(Handler.java:958)
+12-22 22:41:35.072 W/Watchdog(  553):     at android.os.Handler.dispatchMessage(Handler.java:99)
+12-22 22:41:35.072 W/Watchdog(  553):     at android.os.Looper.loopOnce(Looper.java:205)
+12-22 22:41:35.085 W/Watchdog(  553):     at android.os.Looper.loop(Looper.java:294)
+12-22 22:41:35.085 W/Watchdog(  553):     at android.os.HandlerThread.run(HandlerThread.java:67)
+12-22 22:41:35.085 W/Watchdog(  553):     at com.android.server.ServiceThread.run(ServiceThread.java:46)
+12-22 22:41:35.086 W/Watchdog(  553): *** GOODBYE!
+12-22 22:41:35.466 I/Process (  553): Sending signal. PID: 553 SIG: 9
+12-22 22:41:40.705 E/libunwindstack( 4780): Timeout waiting for thread to restart
+12-22 22:41:57.744 E/SensorsMultiHal(  380): Dropping 1 events after blockingWrite failed.
+12-22 22:42:02.859 E/SensorsMultiHal(  380): Dropping 1 events after blockingWrite failed.
+12-22 22:42:04.654 E/libunwindstack( 4780): Timeout waiting for unwind to complete
+12-22 22:42:07.951 E/SensorsMultiHal(  380): Dropping 1 events after blockingWrite failed.
+12-22 22:42:12.997 E/SensorsMultiHal(  380): Dropping 1 events after blockingWrite failed.
+12-22 22:42:16.131 E/libunwindstack( 4780): Timeout waiting for thread to restart
+12-22 22:42:16.158 D/CompatibilityChangeReporter( 5601): Compat change id reported: 194532703; UID 10139; state: ENABLED
+12-22 22:42:16.187 D/CompatibilityChangeReporter( 5601): Compat change id reported: 253665015; UID 10139; state: ENABLED
+12-22 22:42:18.047 E/SensorsMultiHal(  380): Dropping 1 events after blockingWrite failed.
+12-22 22:42:23.445 E/SensorsMultiHal(  380): Dropping 1 events after blockingWrite failed.
+12-22 22:42:24.821 I/adbd    (  437): adbd_auth: hit EOF on framework fd
+12-22 22:42:24.882 I/adbd    (  437): adbd_auth: received new framework fd -1 (current = 22)
+12-22 22:42:27.356 E/IPCThreadState(  370): Binder transaction failure: 314762/29189/-3
+12-22 22:42:28.616 E/SensorsMultiHal(  380): Dropping 1 events after blockingWrite failed.
+12-22 22:42:33.756 I/lowmemorykiller(  153): lmkd data connection dropped
+12-22 22:42:33.759 I/lowmemorykiller(  153): closing lmkd data connection
+12-22 22:42:33.770 E/SensorsMultiHal(  380): Dropping 1 events after blockingWrite failed.

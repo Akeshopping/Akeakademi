@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): (yok)
+son I/flutter satırı (logcat): (yok)
+emülatör sarmalı: 22:15:06 SARMAL_BASLADI pid=4169 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+22:16:37 qemu_pid=4173 durum=S rss_kB=6873572 thread=99 adb=device host_bos_MB=6667 swap_kullanilan_MB=0 yuk=5.56 disk_bos_MB=81304
+--- kayıp kanıtı (tani-kayip-1180-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-22 22:16:36.051 I/ConfigUpdater( 3963): doneInstall
+12-22 22:16:36.051 I/ConfigUpdateInstallReceiver(  551): Couldn't find current metadata, assuming first update
+12-22 22:16:36.051 I/ConfigUpdateInstallReceiver(  551): Failed to read current content, assuming first update!
+12-22 22:16:36.051 I/ConfigUpdateInstallReceiver(  551): Found new update, installing...
+12-22 22:16:36.054 V/DownloadManager( 2103): Deleting /data/data/com.android.providers.downloads/cache/en.model.metadata via provider delete
+12-22 22:16:36.055 W/ModernMediaScanner( 1823): Failed to visit /data/data/com.android.providers.downloads/cache/en.model.metadata: java.nio.file.NoSuchFileException: /data/data/com.android.providers.
+12-22 22:16:36.055 I/MediaProvider( 1823): Scanned internal due to REASON_DEMAND, found 0 items in 1ms, 0 inserts 0 updates 0 deletes
+12-22 22:16:36.056 V/DownloadManager( 2103): Deleting /data/data/com.android.providers.downloads/cache/en.model via provider delete
+12-22 22:16:36.061 W/ModernMediaScanner( 1823): Failed to visit /data/data/com.android.providers.downloads/cache/en.model: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads
+12-22 22:16:36.062 I/MediaProvider( 1823): Scanned internal due to REASON_DEMAND, found 0 items in 1ms, 0 inserts 0 updates 0 deletes
+12-22 22:16:36.087 I/ConfigUpdateInstallReceiver(  551): Installation successful
+12-22 22:16:36.132 I/Fitness ( 1521): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.and
+12-22 22:16:36.146 I/Fitness ( 1521): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-22 22:16:36.442 I/Bugle   ( 4611): BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of bdxy@cffeebc
+12-22 22:16:36.648 D/StatusBarIconController(  915): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-22 22:16:36.957 I/SuperDelight( 1673): SuperDelightMergingStrategy.merge():55 SuperDelightMergingStrategy#merge(): selected[[main_en_us_2022101700_1]] synced[[main_en_840_2022102600_1]]
+12-22 22:16:36.957 I/SP      ( 1673): Sync for delight succeeded in 3826 ms: {added: [main_en_840_2022102600_1], metadata: false
+12-22 22:16:36.970 I/SP      ( 1673): GC for 'delight' (10) with ttl of 0 ms took 0 ms (0/0/0)
+12-22 22:16:36.971 I/SuperDelight( 1673): SuperDelightManager$2.onSuccess():635 delight sync success, adding to data file manager
+12-22 22:16:36.971 I/DataFileManager( 1673): DataFileManager.addDataWithoutNotify():166 adding data en-840 delight
+12-22 22:16:36.971 I/DataFileManager( 1673): DataFileManager.addDataWithoutNotify():162 data en-US already exists
+12-22 22:16:37.157 I/Icing   ( 1576): Indexing com.google.android.gms-apps from com.google.android.gms
+12-22 22:16:37.160 I/Icing   ( 1576): Indexing done com.google.android.gms-apps
+12-22 22:16:37.166 I/Icing   ( 1576): Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-22 22:16:37.168 I/Icing   ( 1576): Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-22 22:16:37.398 I/BgTaskExecutorImpl( 2032): Starting EXCLUSIVE background task FETCH_LOCATION_REPORTING_STATE.
+12-22 22:16:37.411 W/JobScheduler(  551): Job didn't exist in JobStore: d1f41fe #u0a132/-45 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-22 22:16:37.463 D/BoundBrokerSvc( 1521): onUnbind: Intent { act=com.google.android.gms.semanticlocation.service.START_ODLH pkg=com.google.android.gms }
+12-22 22:16:37.466 D/BoundBrokerSvc( 1576): onUnbind: Intent { act=com.google.android.gms.wallet.service.BIND pkg=com.google.android.gms }
+12-22 22:16:37.524 D/BoundBrokerSvc( 1576): onUnbind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerS

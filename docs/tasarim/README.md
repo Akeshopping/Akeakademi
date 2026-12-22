@@ -1,11 +1,10 @@
 # docs/tasarim/ — AKE Ritmi görünüm üretim süreci
 
-`index.html` (görsel yenileme) elle yazılmaz; özgün taban (`870e057`, yenilemeden önceki main) `index.html`'inden bu klasördeki betikle **yeniden üretilir**. `main` artık üretilmiş dosyayı içerir: tabanı `main` yapmayın, `--base 870e057` (varsayılan) kullanın. Taban yeni bir özgün sürüme taşınırsa `--base` ile verin.
+> **Emekli (Aralık 2026).** `index.html` artık doğrudan düzenlenir. `uret.py` özgün eski tabandan (`870e057`) çalıştığı için üzerine yazsaydı sonraki bütün işlevler silinirdi; bu yüzden depo içine yazmayı reddeder. Klasör silinmedi: `tests/tasarim-uretici-taban.test.mjs` ve tasarım geçmişi ona bağlı.
 
-## Çalıştırma (Python 3, ek paket yok)
+## Karşılaştırma için çalıştırma (Python 3, ek paket yok)
 
-    python3 docs/tasarim/uret.py                 # tabanı origin/main (yoksa main), çıktıyı ./index.html yazar
-    python3 docs/tasarim/uret.py --base origin/main --out /tmp/yeni.html   # taban = bir git sürümü (dal/etiket/commit)
+    python3 docs/tasarim/uret.py --out /tmp/eski.html   # --out zorunlu ve depo dışında
 
 Yol sabit değildir; her şey bu klasöre göre bulunur. Aynı girdiyle aynı çıktı üretilir (kontrol: iki kez çalıştırıp `cmp`).
 

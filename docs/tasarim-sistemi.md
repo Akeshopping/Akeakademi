@@ -118,17 +118,23 @@ Denetim: `tests/tasarim-kurallari.test.mjs` (stil bloğu, `!important`, sabit re
 - AI Öğretmen: yanıt düz metin, soru sağda sade balon; araçlar ≥44 px.
 - Tanıtım: tam alan Eşik sahnesi; konu haritası kemerin içinde, kendi kendine dönmez. Dokunmada ilk dokunuş bilgiyi gösterir, ikincisi dersi açar.
 
-### Platform eşliği: yedi işlev
-Uygulamada olmayan işlev gerileme DEĞİLDİR; aşağıdaki "yok" satırları ayrı iş olarak durur.
+### Platform eşliği: yedi işlev ve yeni ayarlar
 
 | İşlev | Web | Flutter |
 |---|---|---|
-| Görev düzenleme | var | yok (ekleme, işaretleme, silme ve geri alma var; menüdeki "düzenle" ifadesi bu yüzden eksik kalıyor) |
-| Açılış animasyonu sıklığı | ilk ziyaret / her gün / her giriş / kapalı | yalnız ilk açılış veya kapalı; sıklık seçimi yok |
-| Yüksek kontrast seçimi | Ayarlar'da var; sistem tercihine de uyar | sistem tercihine uyar (cam ve kapı sahnesi kapanır); Ayarlar'da seçim yok |
-| Odak Odası tam ekran + ışık | var | yok (zamanlayıcı var) |
-| Hedef kartından sıradaki çalışma | var; yarım kalan oturum önce | vardı ("Kaldığın yerden devam et" + sıradaki adım) |
-| Net grafiğinin türe ve uzunluğa ayrılması | var | net grafiği yok; karşılaştırma yalnız aynı başlıklı denemeler arasında |
-| Zayıf konu kuralı (≥5 soru ve <%70) | var | aynı kural (`zayifKonular`); ana sayfa, program ve Gelişim ortak kullanır |
+| Görev düzenleme | var | var (kimlik, sıra ve "yapıldı" korunur) |
+| Açılış animasyonu sıklığı | `ake.acilisSiklik` | mevcut `acilis` kaydı: ilk / gun / her / kapali |
+| Yüksek kontrast seçimi | `ake.kontrast` | `kontrast`; seçim yoksa cihaz ayarı izlenir |
+| Odak Odası tam ekran + ışık | `#odak` | `OdakOdasi`; kartla aynı sayaç |
+| Hedef kartından sıradaki çalışma | var; yarım kalan oturum önce | var |
+| Net grafiği tür ve uzunluğa göre | `netGruplari` | `lib/veri/net_gruplari.dart`, aynı kural. Türü kayıtlı olmayan denemeler başlık + soru sayısıyla ayrılır |
+| Zayıf konu kuralı (≥5 soru ve <%70) | var | `zayifKonular`, aynı kural |
+| Tema: Açık / Koyu / Sistemle aynı | `ake.tema` light / dark / auto; hiç seçim yoksa açık | `tema` acik / koyu / sistem; hiç seçim yoksa sistem (önceki davranış) |
+| Hareket: Normal / Azaltılmış / Kapalı | `ake.hareket` on / az / off | `hareket` normal / azalt / kapali |
 
-Flutter'daki Eşik kapısı (`mobile/lib/ui/esik.dart`) sitedeki sahnenin beş düz karesidir; dönme hareketi yoktur. Yazı ≥1,3× veya yüksek karşıtlıkta düz karta döner.
+Hareket kuralı (iki platform): Azaltılmışta kayan, dönen ve süren hareket yok, yalnız solma ve renk geçişi kalır; kapı doğrudan yerindedir, Odak ışığı sabittir, açılış oynamaz. Kapalıda hiçbir geçiş yok. Bu seçim Şeffaflık ve sıklık seçimini değiştirmez. Cihazın kendi hareket azaltma ayarı her zaman geçerlidir.
+
+Eşik kapısı: bugünkü soru / günlük hedef. Flutter 21 kare (%5 adım) kullanır (`assets/esik/`). İlerleme okunmadıysa (yükleniyor, hata) kapı çizilmez; hedef dolmadan tam açık görünmez. Yazı ≥1,3× veya yüksek karşıtlıkta düz karta döner.
+
+### Uygulamada hâlâ olmayanlar (ayrı onay gerekir)
+Google ile giriş ve misafir gezinme; ilk tanışma soruları; günün sorusu ve koç; ÖSYM tarzı ayrı bölüm; sesli okuma; bölümlü tam deneme ve canlı deneme; yanlış defteri ve bilgi kartları; AI ile haftalık plan; rozetler, net tahmini, ısı haritası ve veli raporu; arkadaş ligi ve sınıf; bildirim ayarları; uygulama içinden yazı boyutu (telefon ayarı kullanılır); dört açılış sahnesinden seçim (tek sahne var); yedek alma ve geri yükleme.

@@ -1769,6 +1769,29 @@ html.fx-lite :is(.top,.tabbar,.cam-nav){-webkit-backdrop-filter:none;backdrop-fi
 .veri-uyari .btn{flex:none;padding-inline:16px;white-space:nowrap}
 @media (max-width:640px){.veri-uyari{flex-direction:column;align-items:flex-start}}
 
+/* ---- 38. Odak Odası (#odak): sahne sabit, yalnız ışık katmanının saydamlığı süreyle değişir ---- */
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.odak-oda{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));color:var(--ink);overflow:hidden}
+.odak-sahne{position:absolute;inset:0;z-index:-1;background:var(--sunk)}
+.odak-sahne img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 60%}
+.odak-sahne .isikli{opacity:var(--isik)}
+.odak-ust{display:flex;justify-content:space-between;align-items:center}
+.odak-ust .btn{color:var(--ink);min-width:44px;min-height:44px;gap:8px}.odak-ust .btn svg{width:20px;height:20px}
+.odak-ust [data-a="odakIsikDegis"][aria-pressed="false"]{opacity:.6}
+.odak-ic{display:flex;flex-direction:column;gap:14px;align-items:flex-start;width:min(100%,460px);margin:4vh 0 0 4vw}
+.odak-oda .clock{font:700 clamp(72px,12vw,148px)/.95 var(--f-disp);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.odak-is{margin:0;font-weight:650;font-size:var(--ake-yazi-lg);overflow-wrap:anywhere}
+.odak-dugme{display:flex;gap:10px;width:100%;max-width:440px}.odak-dugme .btn{min-height:52px;font-size:var(--ake-yazi-md)}.odak-dugme .btn:first-child{flex:1}
+.odak-not,.odak-oda .oda{margin:0;color:var(--ink)}
+@media (max-width:640px) and (orientation:portrait){
+  .odak-ic{margin:0;width:100%;flex:1;align-items:center;text-align:center}
+  .odak-ic .clock{order:-2;font-size:clamp(76px,25vw,112px)}.odak-ic .odak-is{order:-1;margin-bottom:auto}
+  .odak-ic .seg{background:var(--card);border-radius:var(--ake-kose-md);padding:4px}
+  .odak-not,.odak-oda .oda{background:color-mix(in srgb,var(--paper) 82%,transparent);border-radius:8px;padding:4px 10px}
+}
+@media (max-height:480px) and (orientation:landscape){.odak-ic{margin-top:0;gap:8px;width:min(48vw,380px)}.odak-oda .clock{font-size:4rem}.odak-oda .oda{display:none}.odak-is{font-size:var(--ake-yazi-md)}}
+html[data-kontrast="yuksek"] .odak-sahne img{display:none}
+
 /* ---- 37. yüksek kontrast (Ayarlar ya da cihaz ayarı): yalnız token değişir; her palet ve temada ikincil yazı ≥7:1, kenarlık ≥4,5:1 ---- */
 :root:root[data-kontrast="yuksek"][data-kontrast]{--ink2:color-mix(in srgb,var(--ink) 92%,var(--paper));--ink3:color-mix(in srgb,var(--ink) 84%,var(--paper));--line:color-mix(in srgb,var(--ink) 66%,var(--paper));--line2:color-mix(in srgb,var(--ink) 40%,var(--paper));--line-strong:var(--ink);--aura:none;--shadow:none}
 html[data-kontrast="yuksek"] .btn.pri,html[data-kontrast="yuksek"] .btn.acc{border:2px solid var(--ink)}
@@ -6470,6 +6493,8 @@ const UI = {
 };
 
 const IC = {
+  tam: `<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>`,
+  kucult: `<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>`,
   kalem: `<path d="M4 20l1-4.5L16.2 4.3a1.8 1.8 0 0 1 2.6 0l.9.9a1.8 1.8 0 0 1 0 2.6L8.5 19z"/><path d="M14.5 6l3.5 3.5"/>`,
   home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
   spark: '<path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z"/><path d="M19 3v4M17 5h4"/>',
@@ -6515,7 +6540,7 @@ const NAVG = [
   ["Hesap", [["premium", "Paketler ve Üyelik", "star"], ["ayarlar", "Ayarlar", "gear"]]]
 ];
 /* alt sayfalar hangi ana menüye ait */
-const NAVACT = { koc: "gelisim", konu: "studyo", banka: "studyo", paragraf: "studyo", osym: "studyo", uret: "studyo", kartlar: "yanlislar", kisa: "yanlislar", sonuc: "deneme", canli: "deneme" };
+const NAVACT = { odak: "plan", koc: "gelisim", konu: "studyo", banka: "studyo", paragraf: "studyo", osym: "studyo", uret: "studyo", kartlar: "yanlislar", kisa: "yanlislar", sonuc: "deneme", canli: "deneme" };
 const SORU_TABS = [["studyo", "Konular"], ["konu", "Konu anlatımı"], ["banka", "Soru ara"], ["osym", "ÖSYM tarzı"], ["paragraf", "Paragraf"], ["uret", "Konu özeti"]];
 const TEKRAR_TABS = [["yanlislar", "Yanlışlarım"], ["kartlar", "Kartlar"], ["kisa", "Kısa dersler"]];
 const subTabs = (tabs, cur) => `<nav class="subtabs" aria-label="Bölüm">${tabs.map(([k, l]) => `<a href="#${k}" class="${k === cur ? "on" : ""}"${k === cur ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>`;
@@ -8322,6 +8347,7 @@ const pomoKalan = () => POMO.run ? Math.max(0, Math.round((POMO.end - Date.now()
 const pomoKaydet = () => LS.set("ake.pomo", JSON.stringify(POMO));
 function pomoTick() {
   const k = pomoKalan(), el = document.getElementById("pomoClock"); if (el) el.textContent = fmtMS(k);
+  const sh = document.querySelector(".odak-sahne"); if (sh) sh.style.setProperty("--isik", odakIsik().toFixed(3));
   if (POMO.run && k <= 0) {
     POMO.run = false;
     if (POMO.mode === "odak") { const d = S.daily[dayKey()] || (S.daily[dayKey()] = { q: 0, c: 0 }); d.fm = (d.fm || 0) + 25; olayEkle({ e: olayId(), k: "f", g: dayKey(), ts: Date.now() }); touch("stats"); xpEkle("odak"); toast("25 dakikalık odak turu bitti. Şimdi 5 dakika mola."); POMO.mode = "mola"; }
@@ -8336,15 +8362,49 @@ if (POMO.run) pomoTimer = setInterval(pomoTick, 1000);
 function pomoKart() {
   const fm = (S.daily[dayKey()] || {}).fm || 0;
   odaOku();
-  return `<div class="card pomo" data-mode="${POMO.mode}"><h2>Odak odası</h2>
-    <div class="seg">${[["odak", "Odak 25 dk"], ["mola", "Mola 5 dk"]].map(([k, l]) => `<button type="button" data-a="pomoMod" data-k="${k}" class="${POMO.mode === k ? "on" : ""}"${POMO.run ? " disabled" : ""}>${l}</button>`).join("")}</div>
+  return `<div class="card pomo" data-mode="${POMO.mode}"><div class="card-h"><h2>Odak Odası</h2><a class="btn sm ghost" href="#odak" aria-label="Odak Odası'nı büyük aç">${icon("tam")}</a></div>
+    ${pomoSec()}
     <div class="clock" id="pomoClock" role="timer">${fmtMS(pomoKalan())}</div>
-    <div class="row" style="justify-content:center">${POMO.run ? `<button class="btn" data-a="pomoDur">Duraklat</button>` : `<button class="btn pri" data-a="pomoBasla">${POMO.kalan < POMO_SURE[POMO.mode] ? "Devam et" : "Başlat"}</button>`}<button class="btn ghost" data-a="pomoSifirla">Sıfırla</button></div>
+    <div class="row" style="justify-content:center">${pomoDugme()}<button class="btn ghost" data-a="pomoSifirla">Sıfırla</button></div>
     ${odaSatir()}
     <p class="small muted">Bugün odaklı çalışma: <b>${fm} dk</b>. Telefonu bırak, 25 dakika tek bir işe odaklan; sayaç bitince mola zamanı.</p></div>`;
 }
 
+/* ---------- Odak Odası (#odak): sade tam sayfa. Işık, geçen süreyle artar; tam ekran isteğe bağlıdır. Sayaç ve kayıt aynı POMO'dur. ---------- */
+const esikGorsel = ad => `/icons/esik/${ad}${PALET[ERISIM.pal] && ERISIM.pal !== "mercan" ? "-" + ERISIM.pal : ""}.webp`;
+const odakIsikAcik = () => LS.get("ake.odakIsik") !== "off";
+/* 0 = tur başı (loş), 1 = tur sonu (aydınlık). Işık kapalı, hareket azaltılmış ya da moladaysa sabit. */
+function odakIsik() { if (!odakIsikAcik() || atlHareketAz()) return .6; if (POMO.mode === "mola") return 1; return Math.max(0, Math.min(1, 1 - pomoKalan() / POMO_SURE.odak)); }
+function odakSahne() {
+  const t = koyuMu() ? "koyu" : "acik", kat = i => `<picture${i ? ' class="isikli"' : ""}><source media="(max-width:640px) and (orientation:portrait)" srcset="${esikGorsel(`odak-dikey-${t}-${i}`)}"><img src="${esikGorsel(`odak-yatay-${t}-${i}`)}" alt="" decoding="async"></picture>`;
+  return `<div class="odak-sahne" aria-hidden="true" style="--isik:${odakIsik().toFixed(3)}">${kat(0)}${kat(1)}</div>`;
+}
+const tamEkranVar = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled), tamEkranda = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+function tamEkranCik() { if (tamEkranda()) try { const r = (document.exitFullscreen || document.webkitExitFullscreen).call(document); if (r && r.catch) r.catch(() => { }); } catch (e) { } }
+["fullscreenchange", "webkitfullscreenchange"].forEach(o => document.addEventListener(o, () => { if (route() === "odak") render(); }));
+window.addEventListener("hashchange", () => { if (route() !== "odak") tamEkranCik(); });
+const pomoDugme = () => POMO.run ? `<button class="btn" data-a="pomoDur">Duraklat</button>` : `<button class="btn pri" data-a="pomoBasla">${POMO.kalan < POMO_SURE[POMO.mode] ? "Sürdür" : "Başlat"}</button>`;
+const pomoSec = () => `<div class="seg" role="group" aria-label="Süre">${[["odak", "Odak 25 dk"], ["mola", "Mola 5 dk"]].map(([k, l]) => `<button type="button" data-a="pomoMod" data-k="${k}" class="${POMO.mode === k ? "on" : ""}" aria-pressed="${POMO.mode === k}"${POMO.run ? " disabled" : ""}>${l}</button>`).join("")}</div>`;
+function vOdak() {
+  const fm = (S.daily[dayKey()] || {}).fm || 0, g = S.plan.tasks.find(t => t.day === todayIdx() && !t.done); odaOku();
+  return `<main id="main" class="odak-oda" data-mode="${POMO.mode}">${odakSahne()}
+    <header class="odak-ust"><a class="btn ghost" href="#plan">${icon("back")}<span>Odak Odası</span></a><div class="row">
+      <button type="button" class="btn ghost" data-a="odakIsikDegis" aria-pressed="${odakIsikAcik()}" aria-label="Süreye bağlı ışık">${icon("sun")}</button>
+      ${tamEkranVar() ? `<button type="button" class="btn ghost" data-a="tamEkran" aria-pressed="${tamEkranda()}" aria-label="${tamEkranda() ? "Tam ekrandan çık" : "Tam ekran"}">${icon(tamEkranda() ? "kucult" : "tam")}</button>` : ""}</div></header>
+    <section class="odak-ic" aria-labelledby="odak-b"><h1 id="odak-b" class="sr">Odak Odası</h1>${pomoSec()}
+      <div class="clock" id="pomoClock" role="timer">${fmtMS(pomoKalan())}</div>
+      <p class="odak-is">${POMO.mode === "mola" ? "Mola zamanı" : g ? esc(g.text) : "Tek bir işe odaklan"}</p>
+      <div class="odak-dugme">${pomoDugme()}<button class="btn" data-a="pomoSifirla">Sıfırla</button></div>
+      <p class="small odak-not">Bugün ${fm} dakika odaklandın.</p>${odaSatir()}</section></main>`;
+}
+
 Object.assign(OZ_ACT, {
+  odakIsikDegis() { LS.set("ake.odakIsik", odakIsikAcik() ? "off" : "on"); render(); toast(odakIsikAcik() ? "Işık, geçen süreyle artacak." : "Işık sabit kalacak."); },
+  tamEkran() {
+    if (tamEkranda()) { tamEkranCik(); return; }
+    const d = document.documentElement, f = d.requestFullscreen || d.webkitRequestFullscreen; if (!f) return;
+    try { const r = f.call(d); if (r && r.catch) r.catch(() => toast("Tam ekran bu cihazda açılamadı.")); } catch (e) { toast("Tam ekran bu cihazda açılamadı."); }
+  },
   renkAc() { UI.renkAcik = !UI.renkAcik; render(); },
   renkSec(d) { if (d.v === "pal") renkKaydet(d.k, null); else if (rkHex(d.v)) renkKaydet(d.k, "#" + rkHex(d.v)); render(); },
   renkSifirla() { ERISIM.pal = "mercan"; LS.set("ake.pal", "mercan"); LS.del("ake.ozel"); LS.del("ake.ozelcss"); renkUygula(); render(); toast("Renkler varsayılana döndü."); },
@@ -9987,7 +10047,7 @@ void main(){vec2 p=(gl_FragCoord.xy/R-.5)*2.*1.05;float s=ss(p);float e=.006;
 const HRK = (() => {
   const RM = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const lite = RM || !!(navigator.connection && navigator.connection.saveData) || (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 3);
-  const CALM = { studyo: 1, konu: 1, banka: 1, paragraf: 1, deneme: 1, yanlislar: 1, kartlar: 1, sonuc: 1, canli: 1, ogretmen: 1, kisa: 1, osym: 1, uret: 1, tanitim: 1 };
+  const CALM = { odak: 1, studyo: 1, konu: 1, banka: 1, paragraf: 1, deneme: 1, yanlislar: 1, kartlar: 1, sonuc: 1, canli: 1, ogretmen: 1, kisa: 1, osym: 1, uret: 1, tanitim: 1 };
   let aur = null, last = null, io = null, tick = false, safety = 0;
   const root = document.documentElement;
   const SD = !!(window.CSS && CSS.supports && CSS.supports("animation-timeline", "view()")); /* kaydırma-bağlı animasyonlar: ana iş parçacığına yük bindirmez */
@@ -11219,11 +11279,11 @@ function siteFoot() {
 }
 
 /* ===== Yönlendirme, olaylar, yapay zekâ işlemleri, açılış ===== */
-const ROUTES = { bugun: vHome, ogretmen: vTutor, deneme: vExam, banka: vBank, studyo: vStudio, paragraf: vPara, osym: vOsym, tanitim: vTanitim, yanlislar: vMistakes, kartlar: vCards, plan: vPlan, gelisim: vProgress, ayarlar: vSettings, sonuc: vResult };
+const ROUTES = { bugun: vHome, odak: vOdak, ogretmen: vTutor, deneme: vExam, banka: vBank, studyo: vStudio, paragraf: vPara, osym: vOsym, tanitim: vTanitim, yanlislar: vMistakes, kartlar: vCards, plan: vPlan, gelisim: vProgress, ayarlar: vSettings, sonuc: vResult };
 Object.assign(ROUTES, { konu: vKonu, sss: vSSS, hakkimizda: vHakkimizda, premium: vPremium, yasal: vLegalIndex, uret: vUret, kisa: vKisa, hesap: vHesap, yonetim: vYonetim, lig: vLig, sinif: vSinif, canli: vCanli, koc: vKoc });
 LEGAL_ORDER.forEach(k => { ROUTES[k] = () => vLegal(k); });
 function route() { const h = decodeURIComponent((location.hash || "").slice(1)).split("?")[0]; return ROUTES[h] ? h : "bugun"; }
-const SAYFA_BASLIK = { koc: "Sana özel", bugun: "Ana sayfa", ogretmen: "AI öğretmen", deneme: "Denemeler", banka: "Soru bankası", studyo: "Stüdyo", paragraf: "Paragraf", osym: "ÖSYM tarzı", tanitim: "Tanıtım", yanlislar: "Yanlış defteri", kartlar: "Kartlar", plan: "Çalışma planı", gelisim: "Gelişim", ayarlar: "Hedefler ve ayarlar", sonuc: "Sonuç", sss: "Sık sorulan sorular", hakkimizda: "Hakkımızda", premium: "Paketler", yasal: "Yasal metinler", hesap: "Hesabım", lig: "Arkadaş ligi", sinif: "Sınıfım", canli: "Canlı Türkiye denemesi" };
+const SAYFA_BASLIK = { odak: "Odak Odası", koc: "Sana özel", bugun: "Ana sayfa", ogretmen: "AI öğretmen", deneme: "Denemeler", banka: "Soru bankası", studyo: "Stüdyo", paragraf: "Paragraf", osym: "ÖSYM tarzı", tanitim: "Tanıtım", yanlislar: "Yanlış defteri", kartlar: "Kartlar", plan: "Çalışma planı", gelisim: "Gelişim", ayarlar: "Hedefler ve ayarlar", sonuc: "Sonuç", sss: "Sık sorulan sorular", hakkimizda: "Hakkımızda", premium: "Paketler", yasal: "Yasal metinler", hesap: "Hesabım", lig: "Arkadaş ligi", sinif: "Sınıfım", canli: "Canlı Türkiye denemesi" };
 function sayfaBasligi(r) { try { const t = SAYFA_BASLIK[r] || (LEGAL[r] && LEGAL[r].t) || ""; document.title = t && r !== "bugun" ? t + " · AKE Akademi" : "AKE Akademi · YKS 2027"; } catch (e) { } }
 const chatScroll = { pending: false, follow: true };
 function chatScrollToLatest() {
@@ -11246,6 +11306,7 @@ function render() {
   const guvenli = guvenliGorunum(); if (guvenli) { APP.innerHTML = guvenli; return; } /* sahip kontrolü bitmeden / hesap değişimi kilitliyken yerel ilerleme gösterilmez */
   if (r !== "bugun" && !(RUN && UI.inRun)) { GS_CUR = null; GS_A = null; }
   if (adminMode()) APP.innerHTML = vAdminShell();
+  else if (r === "odak" && !(RUN && UI.inRun)) APP.innerHTML = `${vOdak()}${UI.modal ? modalHTML() : ""}${UI.toast ? `<div class="toast" role="status">${esc(UI.toast)}</div>` : ""}`;
   else if (r === "tanitim" && !(RUN && UI.inRun)) {
     let main; try { main = vTanitim(); } catch (e) { console.error(e); hataBildir("Görünüm (tanitim): " + (e && e.message), "", 0); main = `<div class="view"><div class="card"><h2>Tanıtım sayfası açılamadı</h2><p class="muted" style="margin-top:8px"><a href="#bugun">Uygulamaya geç</a></p></div></div>`; }
     APP.innerHTML = `${main}${UI.modal ? modalHTML() : ""}${UI.toast ? `<div class="toast" role="status">${esc(UI.toast)}${UI.toastGeri ? `<button type="button" class="toast-geri" data-a="taskUndo">Geri al</button>` : ""}</div>` : ""}`;
@@ -11257,7 +11318,7 @@ function render() {
   catch (e) { console.error(e); hataBildir("Görünüm (" + r + "): " + (e && e.message), e && e.stack ? String(e.stack).split("\n")[1] : "", 0); main = `<div class="view"><div class="card"><h2>Bu bölüm açılamadı</h2><p class="muted" style="margin-top:8px">Sayfayı yenilemeyi dene. Sorun sürerse ayarlardan yedek alıp verileri sıfırlayabilirsin.</p></div></div>`; }
   APP.innerHTML = `${header()}<div class="shell"><aside class="side" aria-label="Bölümler">${navHTML(r)}</aside><main id="main">${(RUN && UI.inRun) ? "" : duyuruBanner()}${main}${(RUN && UI.inRun) ? "" : siteFoot()}</main></div>${tabbar(r)}${UI.menu ? menuSheet(r) : ""}${UI.modal ? modalHTML() : ""}${UI.toast ? `<div class="toast" role="status">${esc(UI.toast)}${UI.toastGeri ? `<button type="button" class="toast-geri" data-a="taskUndo">Geri al</button>` : ""}</div>` : ""}`;
   }
-  if (!adminMode() && r !== "tanitim" && !(RUN && UI.inRun)) setTimeout(atl3dIlk, 0);
+  if (!adminMode() && r !== "tanitim" && r !== "odak" && !(RUN && UI.inRun)) setTimeout(atl3dIlk, 0);
   if (aid) { const el = document.getElementById(aid); if (el && el !== document.activeElement) { el.focus({ preventScroll: true }); if (sel && el.setSelectionRange) try { el.setSelectionRange(sel[0], sel[1]); } catch (e) { } } }
   const ci = document.getElementById("chatIn"); if (ci) { ci.style.height = "auto"; ci.style.height = Math.min(160, ci.scrollHeight) + "px"; }
   if (UI.scrollChat) { UI.scrollChat = false; chatScrollToLatest(); }

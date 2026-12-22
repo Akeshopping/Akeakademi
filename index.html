@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="YKS 2027'ye hazırlanan öğrenciler için soru bankası, canlı TYT-AYT denemeleri, arkadaş ligi, kişisel AI öğretmen, yanlış defteri ve çalışma planı.">
-<script>try{var t=localStorage.getItem("ake.tema"),f=localStorage.getItem("ake.yazi"),d=document.documentElement;if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(f==="l"||f==="xl")d.setAttribute("data-fs",f);var p=localStorage.getItem("ake.pal");if(p==="zumrut"||p==="lavanta"||p==="bakir")d.setAttribute("data-pal",p);var sy=localStorage.getItem("ake.saydam"),sv=localStorage.getItem("ake.saydamSv");d.setAttribute("data-saydam",sy==="off"?"off":(sv==="belirgin"?"belirgin":"dengeli"));d.setAttribute("data-cam",sy==="off"?"opak":(sv==="belirgin"?"berrak":"dengeli"));var oc=JSON.parse(localStorage.getItem("ake.ozelcss")||"null");if(oc&&oc[t==="dark"?"d":"l"])d.style.cssText+=oc[t==="dark"?"d":"l"];}catch(e){}</script>
+<script>try{var t=localStorage.getItem("ake.tema"),f=localStorage.getItem("ake.yazi"),d=document.documentElement;if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(f==="l"||f==="xl")d.setAttribute("data-fs",f);var p=localStorage.getItem("ake.pal");if(p==="zumrut"||p==="lavanta"||p==="bakir")d.setAttribute("data-pal",p);var sy=localStorage.getItem("ake.saydam"),sv=localStorage.getItem("ake.saydamSv");d.setAttribute("data-saydam",sy==="off"?"off":(sv==="belirgin"?"belirgin":"dengeli"));d.setAttribute("data-cam",sy==="off"?"opak":(sv==="belirgin"?"berrak":"dengeli"));var kn=localStorage.getItem("ake.kontrast");if(kn==="yuksek"||(kn===null&&window.matchMedia&&matchMedia("(prefers-contrast: more)").matches))d.setAttribute("data-kontrast","yuksek");var oc=JSON.parse(localStorage.getItem("ake.ozelcss")||"null");if(oc&&oc[t==="dark"?"d":"l"])d.style.cssText+=oc[t==="dark"?"d":"l"];}catch(e){}</script>
 <meta name="theme-color" content="#28232C">
 <link rel="manifest" href="/manifest.webmanifest?v=ritim1">
 <link rel="icon" href="/favicon.ico?v=ritim1" sizes="any">
@@ -1768,6 +1768,13 @@ html.fx-lite :is(.top,.tabbar,.cam-nav){-webkit-backdrop-filter:none;backdrop-fi
 
 .veri-uyari .btn{flex:none;padding-inline:16px;white-space:nowrap}
 @media (max-width:640px){.veri-uyari{flex-direction:column;align-items:flex-start}}
+
+/* ---- 37. yüksek kontrast (Ayarlar ya da cihaz ayarı): yalnız token değişir; her palet ve temada ikincil yazı ≥7:1, kenarlık ≥4,5:1 ---- */
+:root:root[data-kontrast="yuksek"][data-kontrast]{--ink2:color-mix(in srgb,var(--ink) 92%,var(--paper));--ink3:color-mix(in srgb,var(--ink) 84%,var(--paper));--line:color-mix(in srgb,var(--ink) 66%,var(--paper));--line2:color-mix(in srgb,var(--ink) 40%,var(--paper));--line-strong:var(--ink);--aura:none;--shadow:none}
+html[data-kontrast="yuksek"] .btn.pri,html[data-kontrast="yuksek"] .btn.acc{border:2px solid var(--ink)}
+html[data-kontrast="yuksek"] .side .nav a.on,html[data-kontrast="yuksek"] .tabbar .on{outline:2px solid currentColor;outline-offset:-2px}
+html[data-kontrast="yuksek"] .muted,html[data-kontrast="yuksek"] .faint{color:var(--ink2);opacity:1}
+html[data-kontrast="yuksek"] #app::before,html[data-kontrast="yuksek"] #app::after{content:none}
 
 /* ---- 36. iskelet: ≥900 px sola yapışık, tam yükseklikte menü (tek tanım; acilis/ritim-canli.css yalnız ortam ışığını taşır) ---- */
 @media (min-width:900px){
@@ -7932,7 +7939,7 @@ Object.assign(ADM_ACT, {
 /* ===== Yeni özellikler: erişilebilirlik (15), sesli okuma, benzer soru üretici (11), yanlış defterinde aralıklı tekrar (2) ===== */
 
 /* ---------- 15 · Erişilebilirlik: tema, yazı boyutu, okuma dostu yazı tipi ---------- */
-const ERISIM = { tema: LS.get("ake.tema") || "auto", yazi: LS.get("ake.yazi") || "n", font: LS.get("ake.font") || "std", hareket: LS.get("ake.hareket") || "on", acilis: LS.get("ake.acilis") || "esik", siklik: LS.get("ake.acilisSiklik") || "ilk", pal: LS.get("ake.pal") || "mercan", saydam: LS.get("ake.saydam") === "off" ? "off" : "on", saydamSv: LS.get("ake.saydamSv") === "belirgin" ? "belirgin" : "dengeli" };
+const ERISIM = { tema: LS.get("ake.tema") || "auto", yazi: LS.get("ake.yazi") || "n", font: LS.get("ake.font") || "std", hareket: LS.get("ake.hareket") || "on", acilis: LS.get("ake.acilis") || "esik", siklik: LS.get("ake.acilisSiklik") || "ilk", kontrast: LS.get("ake.kontrast"), pal: LS.get("ake.pal") || "mercan", saydam: LS.get("ake.saydam") === "off" ? "off" : "on", saydamSv: LS.get("ake.saydamSv") === "belirgin" ? "belirgin" : "dengeli" };
 const stOpt = () => ({ n: [3, 5, 10, 20, 30, 70, 80].includes(UI.studio.n) ? UI.studio.n : 10, d: [1, 2, 3].includes(UI.studio.d) ? UI.studio.d : 0 });
 function stBaslat(b, baslik, o) {
   if (!b.qs.length) { toast("Bu seçimde soru bulunamadı. Zorluğu 'Karışık' yap ya da başka bir konu seç."); return; }
@@ -7991,7 +7998,8 @@ function renkUygula() {
   const d = document.documentElement, koyu = d.getAttribute("data-theme") === "dark", pk = PALET[ERISIM.pal] ? ERISIM.pal : "mercan", o = ozelOku();
   if (pk === "mercan") d.removeAttribute("data-pal"); else d.setAttribute("data-pal", pk);
   d.setAttribute("data-saydam", ERISIM.saydam === "off" ? "off" : ERISIM.saydamSv);
-  d.setAttribute("data-cam", camDeger());
+  if (kontrastDeger() === "yuksek") { d.setAttribute("data-kontrast", "yuksek"); d.setAttribute("data-saydam", "off"); } else d.removeAttribute("data-kontrast");
+  d.setAttribute("data-cam", kontrastDeger() === "yuksek" ? "opak" : camDeger());
   ["--coral", "--coral-hover", "--coral-deco", "--coral-light", "--coral-ink", "--coral-soft", "--on-coral", "--coral-deco-rgb", "--coral-light-rgb", "--baslik", "--baslik-light"].forEach(p => d.style.removeProperty(p));
   const v = ozelDeger(o, pk, koyu); Object.keys(v).forEach(p => d.style.setProperty(p, v[p]));
   const ar = acilisRengi(o, pk); d.style.setProperty("--acilis-isik", ar.isik); d.style.setProperty("--acilis-cizgi", ar.cizgi); d.style.setProperty("--acilis-rgb", rkRgb(ar.isik).join(","));
@@ -8025,6 +8033,8 @@ function renkBolumu() {
     ${acik ? `<div id="renkGel" class="renk-gel"><p class="small muted">Okunmayacak renkler kendiliğinden daha koyu ya da açık eşdeğeriyle değiştirilir. Soru ve gövde yazısı rengi değişmez.</p>${RENK_ALAN.map(satir).join("")}</div>` : ""}</div>`;
 }
 /* Şeffaflık modu: Opak / Dengeli / Berrak. Eski "Şeffaf kartlar" tercihleri (ake.saydam, ake.saydamSv) korunur: kapalı → Opak, Belirgin → Berrak. */
+/* Kontrast: kullanıcı seçmediyse cihazın "karşıtlığı artır" ayarı izlenir. Yüksek kontrastta yüzeyler opaktır; şeffaflık seçimi silinmez. */
+const kontrastDeger = () => ERISIM.kontrast === "yuksek" || ERISIM.kontrast === "standart" ? ERISIM.kontrast : (window.matchMedia && matchMedia("(prefers-contrast: more)").matches ? "yuksek" : "standart");
 const camDeger = () => ERISIM.saydam === "off" ? "opak" : (ERISIM.saydamSv === "belirgin" ? "berrak" : "dengeli");
 function camSistemOpak() { try { return !!(window.matchMedia && (matchMedia("(prefers-reduced-transparency: reduce)").matches || matchMedia("(prefers-contrast: more)").matches || matchMedia("(forced-colors: active)").matches)); } catch (e) { return false; } }
 function fxLiteNeden() {
@@ -8042,7 +8052,7 @@ function saydamBolumu() {
   return `<div class="erisim-blok" id="saydam"><h3 class="erisim-bas">Şeffaflık</h3>
     <div class="erisim-row"><div><b>Yüzey şeffaflığı</b><p class="small muted">Üst çubuk, alt gezinme ve ikincil düğmeler. Soru, pasaj, şık, çözüm ve form alanları her modda düz zeminde kalır; ana eylem düğmesi değişmez.</p></div>${segSec("cam", cm, [["opak", "Opak"], ["dengeli", "Dengeli"], ["berrak", "Berrak"]])}</div>
     ${hafif ? `<p class="small muted" id="cam-etkin" role="status">Berrak seçili, ama şu an <b>opak</b> uygulanıyor: ${hafif}. Seçimin silinmez; bu durum kalkınca cam geri gelir.</p>` : ""}
-    ${camSistemOpak() ? `<p class="small muted" role="status">Cihazının şeffaflığı azaltma ya da yüksek karşıtlık ayarı açık olduğu için yüzeyler okunur, opak gösteriliyor.</p>` : ""}
+    ${kontrastDeger() === "yuksek" ? `<p class="small muted" role="status">Yüksek kontrast açık olduğu için yüzeyler opak gösteriliyor. Şeffaflık seçimin silinmez.</p>` : camSistemOpak() ? `<p class="small muted" role="status">Cihazının şeffaflığı azaltma ya da yüksek karşıtlık ayarı açık olduğu için yüzeyler okunur, opak gösteriliyor.</p>` : ""}
     <div class="cam-onizleme" aria-label="Şeffaflık önizlemesi" role="group"><span class="cam-leke a" aria-hidden="true"></span><span class="cam-leke b" aria-hidden="true"></span><span class="cam-leke c" aria-hidden="true"></span>
       <div class="cam-nav"><span>Ana sayfa</span><span>Soru çöz</span><span>Deneme</span></div>
       <div class="cam-kart"><b>Bugün sıradaki adım</b><span class="small">20 soru çöz · 0/4 adım tamam</span><div class="cam-btnlar"><button type="button" class="btn pri">Başla</button><button type="button" class="btn">Plana bak</button></div></div></div></div>`;
@@ -8064,7 +8074,7 @@ function erisimUygula() {
 }
 function erisimSet(k, v) {
   if (k === "cam") { if (!["opak", "dengeli", "berrak"].includes(v)) return; ERISIM.saydam = v === "opak" ? "off" : "on"; ERISIM.saydamSv = v === "berrak" ? "belirgin" : "dengeli"; LS.set("ake.saydam", ERISIM.saydam); LS.set("ake.saydamSv", ERISIM.saydamSv); erisimUygula(); render(); return; }
-  const ok = { tema: ["auto", "light", "dark"], yazi: ["n", "l", "xl"], font: ["std", "okuma"], hareket: ["on", "off"], acilis: ["esik", "iz", "yogunlas", "sayfa"], siklik: ["ilk", "gun", "her", "kapali"], pal: ["mercan", "zumrut", "lavanta", "bakir"], saydam: ["on", "off"], saydamSv: ["dengeli", "belirgin"] };
+  const ok = { tema: ["auto", "light", "dark"], yazi: ["n", "l", "xl"], font: ["std", "okuma"], hareket: ["on", "off"], acilis: ["esik", "iz", "yogunlas", "sayfa"], siklik: ["ilk", "gun", "her", "kapali"], kontrast: ["standart", "yuksek"], pal: ["mercan", "zumrut", "lavanta", "bakir"], saydam: ["on", "off"], saydamSv: ["dengeli", "belirgin"] };
   if (!ok[k] || !ok[k].includes(v)) return;
   if (k === "siklik") atlGorulduYaz();   /* seçim anında oynatmaz; sıradaki uygun girişte geçerli olur */
   ERISIM[k] = v; LS.set(k === "siklik" ? "ake.acilisSiklik" : "ake." + k, v); erisimUygula(); render();
@@ -8072,7 +8082,7 @@ function erisimSet(k, v) {
 if (window.matchMedia) try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (ERISIM.tema === "auto") render(); }); } catch (e) { }
 erisimUygula();
 
-const SEG_AD = { tema: "Tema", yazi: "Yazı boyutu", font: "Yazı tipi", hareket: "Hareket", cam: "Şeffaflık", acilis: "Açılış", pal: "Renk paleti", saydam: "Şeffaf kartlar", saydamSv: "Şeffaflık düzeyi" };
+const SEG_AD = { tema: "Tema", yazi: "Yazı boyutu", font: "Yazı tipi", kontrast: "Kontrast", hareket: "Hareket", cam: "Şeffaflık", acilis: "Açılış", pal: "Renk paleti", saydam: "Şeffaf kartlar", saydamSv: "Şeffaflık düzeyi" };
 function segSec(k, cur, opts) {
   return `<div class="seg" role="group"${SEG_AD[k] ? ` aria-label="${SEG_AD[k]}"` : ""}>${opts.map(([v, l]) => `<button type="button" data-a="erisim" data-k="${k}" data-v="${v}" class="${cur === v ? "on" : ""}" aria-pressed="${cur === v}">${l}</button>`).join("")}</div>`;
 }
@@ -8083,6 +8093,7 @@ function erisimKart() {
     <div class="erisim-row"><b>Tema</b>${segSec("tema", ERISIM.tema === "dark" ? "dark" : "light", [["light", "Açık"], ["dark", "Koyu"]])}</div>
     <div class="erisim-row"><b>Yazı boyutu</b>${segSec("yazi", ERISIM.yazi, [["n", "Normal"], ["l", "Büyük"], ["xl", "Çok büyük"]])}</div>
     <div class="erisim-row"><b>Yazı tipi</b>${segSec("font", ERISIM.font, [["std", "Standart"], ["okuma", "Okuma dostu"]])}</div>
+    <div class="erisim-row"><div><b>Kontrast</b><p class="small muted">Yüksek kontrastta yüzeyler düz, kenarlar ve yazılar belirgin olur.</p></div>${segSec("kontrast", kontrastDeger(), [["standart", "Standart"], ["yuksek", "Yüksek"]])}</div>
     <div class="erisim-row"><b>Animasyonlar</b>${segSec("hareket", ERISIM.hareket, [["on", "Açık"], ["off", "Kapalı"]])}</div>
     ${renkBolumu()}${saydamBolumu()}
     <h3 class="erisim-bas">Açılış</h3>

@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-22 23:16:17.966 I/flutter ( 2776): 07:55 +3: All tests passed!
+emülatör sarmalı: 23:06:39 SARMAL_BASLADI pid=5058 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+23:16:31 qemu_pid=5062 durum=S rss_kB=3194316 thread=100 adb=device host_bos_MB=13521 swap_kullanilan_MB=0 yuk=6.71 disk_bos_MB=69509
+--- kayıp kanıtı (tani-kayip-820-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-22 23:16:30.048 I/ActivityManager(  555): Force stopping com.akeakademi.ake_akademi appid=10192 user=0: pkg removed
+12-22 23:16:30.072 I/Choreographer( 1209): Skipped 41 frames!  The application may be doing too much work on its main thread.
+12-22 23:16:30.095 I/WindowManager(  555):   Force removing ActivityRecord{3319496 u0 com.akeakademi.ake_akademi/.MainActivity t8 f} isExiting}
+12-22 23:16:30.095 W/WindowManager(  555): removeAppToken=*** to remove non-existing token=*** ActivityRecord{3319496 u0 com.akeakademi.ake_akademi/.MainActivity t8 f} isExiting}}
+12-22 23:16:30.238 W/Looper  (  935): Drained
+12-22 23:16:30.238 W/Looper  (  935): Slow dispatch took 94ms wmshell.anim h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@609792a m=0
+12-22 23:16:30.239 V/WindowManagerShell(  935): Transition animation finished (aborted=false), notifying core (#14)android.os.BinderProxy@63d2b55@0
+12-22 23:16:30.265 I/OpenGLRenderer( 1209): Davey! duration=2797ms; Flags=0, FrameTimelineVsyncId=47933, IntendedVsync=587460613360, Vsync=589543946610, InputEventId=0, HandleInputStart=589549765643, 
+12-22 23:16:30.266 W/.android.dialer( 3999): Suspending all threads took: 29.028ms
+12-22 23:16:30.274 V/WindowManager(  555): Finish Transition #14: created at 12-22 23:16:26.953 collect-started=0.307ms request-sent=4.173ms started=127.434ms ready=127.42ms sent=2793.439ms finished=3
+12-22 23:16:30.306 W/WindowManager(  555): Exception thrown during dispatchAppVisibility Window{ac8d707 u0 com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity EXITING}
+12-22 23:16:30.306 W/WindowManager(  555): android.os.DeadObjectException
+12-22 23:16:30.306 W/WindowManager(  555): 	at android.os.BinderProxy.transactNative(Native Method)
+12-22 23:16:30.306 W/WindowManager(  555): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-22 23:16:30.306 W/WindowManager(  555): 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:546)
+12-22 23:16:30.306 W/WindowManager(  555): 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3271)
+12-22 23:16:30.306 W/WindowManager(  555): 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1221)
+12-22 23:16:30.306 W/WindowManager(  555): 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:409)
+12-22 23:16:30.306 W/WindowManager(  555): 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:6946)
+12-22 23:16:30.306 W/WindowManager(  555): 	at com.android.server.wm.ActivityRecord.postApplyAnimation(ActivityRecord.java:5637)
+12-22 23:16:30.306 W/WindowManager(  555): 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5580)
+12-22 23:16:30.306 W/WindowManager(  555): 	at com.android.server.wm.Transition.finishTransition(Transition.java:1151)
+12-22 23:16:30.306 W/WindowManager(  555): 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:868)
+12-22 23:16:30.306 W/WindowManager(  555): 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:396)
+12-22 23:16:30.306 W/WindowManager(  555): 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:286)
+12-22 23:16:30.306 W/WindowManager(  555): 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:181)
+12-22 23:16:30.306 W/WindowManager(  555): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-22 23:16:30.306 W/WindowManager(  555): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-22 23:16:30.307 I/Process (  555): Sending signal. PID: 2776 SIG: 9
+12-22 23:16:30.325 D/StatusBarIconController(  935): ignoring old pipeline callback because the new wifi icon is enabled

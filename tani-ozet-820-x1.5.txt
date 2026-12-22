@@ -1,0 +1,128 @@
+================ TABLET TANI ÖZETİ 820-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_sekme-1 
+son I/flutter satırı (logcat): 12-22 19:28:51.977 I/flutter ( 6233): DOKUNMA_DURUMU_sekme-1 (bu koşudan ölçüldü): hedefUst=201.1 hedefAlt=263.1 dokunulabilir=true kaydirici pixels=0.0 max=0.0 gorunenYukseklik=974.9 boyut=820.0x1120
+emülatör sarmalı: 19:24:08 SARMAL_BASLADI pid=4495 ppid=1 argc=15
+emülatör çıkış kodu: EMULATOR_CIKIS_KODU=139 zaman=19:30:15
+ilk kayıp örneği: 19:30:15 qemu_pid=4499 durum=Z rss_kB=- thread=2 adb=error: device offline host_bos_MB=4313 swap_kullanilan_MB=0 yuk=2.54 disk_bos_MB=69593
+kayıptan önceki son sağlıklı örnek:
+19:30:13 qemu_pid=4499 durum=I rss_kB=7477300 thread=109 adb=device host_bos_MB=2395 swap_kullanilan_MB=0 yuk=2.54 disk_bos_MB=60699
+--- kayıp kanıtı (tani-kayip-820-x1.5.txt) ---
+=== ILK_KAYIP 19:30:15 (etiket 820-x1.5) ===
+--- kayıptan önceki son 3 örnek ---
+19:30:07 qemu_pid=4499 durum=I rss_kB=7477300 thread=109 adb=device host_bos_MB=2407 swap_kullanilan_MB=0 yuk=2.59 disk_bos_MB=61110
+19:30:10 qemu_pid=4499 durum=I rss_kB=7477300 thread=109 adb=device host_bos_MB=2394 swap_kullanilan_MB=0 yuk=2.59 disk_bos_MB=60872
+19:30:13 qemu_pid=4499 durum=I rss_kB=7477300 thread=109 adb=device host_bos_MB=2395 swap_kullanilan_MB=0 yuk=2.54 disk_bos_MB=60699
+--- şimdiki durum ---
+19:30:15 qemu_pid=4499 durum=Z rss_kB=- thread=2 adb=error: device offline host_bos_MB=9773 swap_kullanilan_MB=0 yuk=2.54 disk_bos_MB=69593
+--- ilgili süreçler (yalnız comm) ---
+    PID    PPID STAT   RSS     ELAPSED COMMAND
+   4499    4495 Zl       0       06:06 qemu-system-x86
+   4600       1 Ssl   7820       05:56 adb
+--- adb devices ---
+List of devices attached
+emulator-5554          offline product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:1
+
+--- bellek (free -m) ---
+               total        used        free      shared  buff/cache   available
+Mem:           15983        6079        8293          51        2006        9903
+Swap:           3071           0        3071
+--- bellek baskısı (PSI) ---
+some avg10=0.03 avg60=0.24 avg300=0.14 total=2007412
+full avg10=0.03 avg60=0.23 avg300=0.13 total=1870481
+--- emülatör çıkış kodu (sarmal) ---
+EMULATOR_CIKIS_KODU=139 zaman=19:30:15
+--- sarmal başladı mı ---
+19:24:08 SARMAL_BASLADI pid=4495 ppid=1 argc=15
+--- emülatör çıktısı son 40 satır ---
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAOHXg27fU0kNiVLZK2+3DE1yuzRry98KrAlSyUffwJZFTtNVh0BJ8qE8sthhUaPGoADFED5XR13t/T4uQf95hD/topuT4TAqFAMNfNI0tBJFGl5i8AHrz+8fQDLUrFv8teewRpuf4XUzskLeWwWlkvq3VtDlLn+90kvEpNKc9zg
+INFO         |   androidboot.qemu.avd_name=test
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7fc94a001000 as it is in the protected range from 0x7fc7ca000000 to 0x7fc94a200000
+pc_memory_init: above 4g size: c0000000
+INFO         | Monitoring duration of emulator setup.
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+INFO         | Loading snapshot 'default_boot'...
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Device 'cache' does not have the requested snapshot 'default_boot'
+
+WARNING      | Failed to load snapshot 'default_boot'
+USER_INFO    | The emulator is performing a cold boot without a saved state because there's no snapshot and you have configured it not to save on exit.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 27104 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+--- çekirdek günlüğü: oom/öldürme/segfault/kvm ---
+[    0.452332] x86/fpu: Supporting XSAVE feature 0x1000: 'Control-flow Kernel registers (KVM only)'
+[    3.123845] kvm_amd: TSC scaling supported
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.5.txt) ---
+core_pattern=|/usr/lib/systemd/systemd-coredump %P %u %g %s %t %c %h %d %F
+--- emülatör çıktısındaki grafik/bellek hata sayıları ---
+--- .dmp dosyaları (son 120 dk) ---
+--- crashpad dizin içeriği (ad listesi) ---
+/tmp/android-runner
+/tmp/android-runner/netsimd
+/tmp/android-runner/netsimd/netsim_session_stats.json
+/tmp/android-runner/netsimd/netsim_artifacts_2026-12-22-19-29-57.zip
+/tmp/android-runner/netsimd/netsim_stdout.log
+/tmp/android-runner/netsimd/netsim_stderr.log
+/tmp/android-runner/emu-crash-37.3.10.db
+/tmp/android-runner/emu-crash-37.3.10.db/attachments
+/tmp/android-runner/emu-crash-37.3.10.db/new
+/tmp/android-runner/emu-crash-37.3.10.db/settings.dat
+/tmp/android-runner/emu-crash-37.3.10.db/completed
+/tmp/android-runner/emu-crash-37.3.10.db/pending
+(çözümlenecek .dmp bulunamadı: çöküş izi YAKALANAMADI)
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-22 19:28:47.107 I/OpenGLRenderer( 1185): Davey! duration=887ms; Flags=0, FrameTimelineVsyncId=12694, IntendedVsync=275729025556, Vsync=275729025556, InputEventId=0, HandleInputStart=275729412868, A
+12-22 19:28:47.188 D/FlutterJNI( 6233): Sending viewport metrics to the engine.
+12-22 19:28:47.208 D/FlutterJNI( 6233): Sending viewport metrics to the engine.
+12-22 19:28:47.225 I/ImeTracker( 6233): com.akeakademi.ake_akademi:405f367d: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-22 19:28:47.226 I/ImeTracker(  548): com.akeakademi.ake_akademi:405f367d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-22 19:28:47.226 I/ImeTracker( 6233): com.akeakademi.ake_akademi:5358101c: onHidden
+12-22 19:28:47.231 D/FlutterJNI( 6233): Sending viewport metrics to the engine.
+12-22 19:28:47.233 D/FlutterJNI( 6233): Sending viewport metrics to the engine.
+12-22 19:28:47.235 D/FlutterJNI( 6233): Sending viewport metrics to the engine.
+12-22 19:28:47.237 I/GoogleInputMethodService( 1674): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIF
+12-22 19:28:47.237 I/GoogleInputMethodService( 1674): GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-22 19:28:47.237 I/GoogleInputMethodService( 1674): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-22 19:28:47.237 W/SessionManager( 1674): SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-22 19:28:47.237 I/HardKeyTracker( 1674): HardKeyTracker.registerKeySequence():62 Register key sequence hox{callback=eac@97b881b, lastModifier=0, keyCodes=[57, 57], actions=[1, 0]}
+12-22 19:28:47.237 I/HardKeyTracker( 1674): HardKeyTracker.registerKeySequence():62 Register key sequence hox{callback=eac@87e36f6, lastModifier=0, keyCodes=[58, 58], actions=[1, 0]}
+12-22 19:28:47.563 D/OomAdjuster(  548): Not killing cached processes
+12-22 19:28:47.722 D/EGL_emulation( 6233): app_time_stats: avg=643.86ms min=215.80ms max=1920.09ms count=4
+12-22 19:28:48.509 D/StatusBarIconController(  909): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-22 19:28:48.822 D/EGL_emulation( 6233): app_time_stats: avg=157.08ms min=84.26ms max=224.95ms count=7
+12-22 19:28:49.391 I/flutter ( 6233): DOKUNMA_DURUMU_sekme-0 (bu koşudan ölçüldü): hedefUst=133.1 hedefAlt=195.1 dokunulabilir=true kaydirici pixels=0.0 max=0.0 gorunenYukseklik=974.9 boyut=820.0x1120
+12-22 19:28:49.820 D/CompatibilityChangeReporter(  548): Compat change id reported: 261072174; UID 10128; state: DISABLED
+12-22 19:28:50.082 D/BoundBrokerSvc( 5446): onUnbind: Intent { act=com.google.android.contextmanager.service.ContextManagerService.START pkg=com.google.android.gms }
+12-22 19:28:50.244 D/BoundBrokerSvc( 5446): onUnbind: Intent { act=com.google.android.gms.nearby.exposurenotification.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiSer
+12-22 19:28:50.344 D/EGL_emulation( 6233): app_time_stats: avg=190.25ms min=72.56ms max=586.88ms count=8
+12-22 19:28:50.491 D/EGL_emulation( 6233): app_time_stats: avg=433.45ms min=19.38ms max=3080.55ms count=8
+12-22 19:28:51.389 D/EGL_emulation( 6233): app_time_stats: avg=208.99ms min=136.03ms max=260.24ms count=5
+12-22 19:28:51.425 D/ActivityManager(  548): freezing 6308 com.android.settings
+12-22 19:28:51.977 I/flutter ( 6233): DOKUNMA_DURUMU_sekme-1 (bu koşudan ölçüldü): hedefUst=201.1 hedefAlt=263.1 dokunulabilir=true kaydirici pixels=0.0 max=0.0 gorunenYukseklik=974.9 boyut=820.0x1120
+12-22 19:28:52.054 W/WindowOnBackDispatcher( 6233): OnBackInvokedCallback is not enabled for the application.
+12-22 19:28:52.054 W/WindowOnBackDispatcher( 6233): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.

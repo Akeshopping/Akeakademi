@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 """AKE Ritmi görsel katmanını yeniden üretir: main'deki index.html -> tasarım dalındaki index.html.
 
-Kullanım (depo kökünden):  python3 docs/tasarim/uret.py [--base origin/main] [--out index.html]
+EMEKLİ: site dosyasını üretmez, yalnız eski görünümle karşılaştırma için depo DIŞINA yazar.
+Kullanım (depo kökünden):  python3 docs/tasarim/uret.py --out /tmp/eski.html [--base 870e057]
 Taban sürüm (--base) varsayılan olarak 870e057 (görsel yenilemeden önceki özgün main); o yoksa origin/main, main. NOT: main artık üretilmiş dosyayı içerir, tabanı main yapmayın (çift uygulanır). Başka hiçbir yere yazmaz.
 Sabit yerel yol yok: betik kendi klasörünü (docs/tasarim/) ve iki üst klasörü (depo kökü) kullanır.
 Ayrıntı: docs/tasarim/README.md"""
 import re,subprocess,sys,pathlib,os,argparse
 T=pathlib.Path(__file__).resolve().parent
-ap=argparse.ArgumentParser(); ap.add_argument('--base'); ap.add_argument('--out',default='index.html'); ap.add_argument('--repo',default=str(T.parent.parent)); A=ap.parse_args()
+ap=argparse.ArgumentParser(); ap.add_argument('--base'); ap.add_argument('--out'); ap.add_argument('--repo',default=str(T.parent.parent)); A=ap.parse_args()
 W=pathlib.Path(A.repo).resolve()
+# ---- 0. GÜVENLİK: index.html artık elle geliştirilir. Bu betik eski tabandan ürettiği için site dosyasının üzerine YAZAMAZ (sonraki bütün işlevler silinirdi).
+if not A.out: sys.exit('HATA: --out zorunlu. Bu betik yalnız karşılaştırma içindir; depo dışında bir dosya verin (örn. --out /tmp/eski.html).')
+_cikti=(W/A.out).resolve()
+if _cikti.is_relative_to(W) or _cikti.is_relative_to(T.parent.parent) or _cikti.is_symlink():
+    sys.exit('HATA: çıktı depo içinde olamaz ('+str(_cikti)+'). index.html bu betikle üretilmez; doğrudan düzenlenir.')
 def _ref():
     for r in ([A.base] if A.base else [])+['870e057','origin/main','main']:
         if subprocess.run(['git','rev-parse','--verify','-q',r+':index.html'],cwd=W,capture_output=True).returncode==0: return r
@@ -157,6 +163,6 @@ src=re.sub(r'(<style[^>]*>)(.*?)(</style>)',_stil_rgb,src,flags=re.S)
 src=src.replace('?v=cb84d327ff','?v=ritim1')
 for _f in ('jsedits_acilis.py','jsedits_renk.py','jsedits_video.py','jsedits_tanitim.py','jsedits_studyo.py','jsedits_senkron.py'):
     if (T/_f).exists(): exec((T/_f).read_text(encoding='utf8'))
-(W/A.out).write_bytes((src.replace('\n','\r\n') if CRLF else src).encode('utf8'))
+_cikti.write_bytes((src.replace('\n','\r\n') if CRLF else src).encode('utf8'))
 print('taban:',REF,'| mapped hex',stats['hex'],'rgba',stats['rgba'],'size',len(src))
 

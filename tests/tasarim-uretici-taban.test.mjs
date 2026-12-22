@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -33,4 +33,12 @@ test("üretici: özgün taban (870e057) varsa çıktı main ile aynı kalır", {
     assert.equal(r.status, 0, r.stderr);
     assert.equal(existsSync(cikti), true);
   } finally { rmSync(d, { recursive: true, force: true }); }
+});
+
+test("üretici: depo içine yazmayı reddeder; index.html değişmez", { skip: !pyVar || !existsSync(betik) }, () => {
+  const once = readFileSync(join(kok, "index.html"));
+  for (const a of [[], ["--out", "index.html"], ["--out", join(kok, "index.html")], ["--out", "docs/../index.html"], ["--out", "yeni.html"]]) {
+    const r = py(...a); assert.notEqual(r.status, 0, a.join(" ")); assert.match(r.stderr + r.stdout, /HATA: (--out zorunlu|çıktı depo içinde olamaz)/); }
+  assert.equal(existsSync(join(kok, "yeni.html")), false);
+  assert.ok(readFileSync(join(kok, "index.html")).equals(once));
 });

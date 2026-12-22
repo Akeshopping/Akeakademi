@@ -248,11 +248,6 @@ textarea.in{min-height:92px;resize:vertical;line-height:1.5}
 .bar{height:8px;border-radius:99px;background:var(--line2);overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(180deg,var(--coral-light) 0%,var(--ink-fixed) 100%);border-radius:99px;box-shadow:0 0 10px rgba(40,35,44,.35)}
 .bar.ok i{background:var(--ok)}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-@media (max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
-.tile b{display:block;font:700 24px/1.1 var(--f-disp);font-variant-numeric:tabular-nums}
-.tile span{font-size:12.5px;color:var(--ink2)}
 .qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media (max-width:520px){.qa{grid-template-columns:minmax(0,1fr)}}
 .qa button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:13px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);cursor:pointer}
@@ -361,7 +356,6 @@ textarea.in{min-height:92px;resize:vertical;line-height:1.5}
 .ders small{font-size:12px;color:var(--ink2)}
 .dbar{height:5px;border-radius:3px;background:var(--line2);overflow:hidden}
 .dbar i{display:block;height:100%;border-radius:3px}
-.h0{background:var(--line)}.h1{background:#e0485f}.h2{background:#ef8a3a}.h3{background:#d6b02a}.h4{background:#57b36b}.h5{background:#1f9a62}
 .subj-chips{display:flex;flex-direction:column;gap:10px}
 .subj-chips .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .subj-chips .grp>span{font-size:12px;font-weight:700;color:var(--ink3);width:40px}
@@ -371,14 +365,6 @@ textarea.in{min-height:92px;resize:vertical;line-height:1.5}
 .topic-row .grow{flex:1;min-width:0}
 .topic-row .t{font-weight:600}
 .topic-row .s{font-size:12.5px;color:var(--ink2)}
-.heatmap{display:flex;flex-direction:column;gap:12px}
-.hm-row{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:center}
-@media (max-width:520px){.hm-row{grid-template-columns:1fr}}
-.hm-row b{font-size:13.5px;font-weight:600}
-.hm-cells{display:flex;flex-wrap:wrap;gap:4px}
-.hm-cells button{width:22px;height:22px;border-radius:5px;border:0;cursor:pointer;padding:0}
-.hm-leg{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--ink2);align-items:center}
-.hm-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px}
 /* ---------- sosyal: arkadaş ligi, canlı deneme, sınıf, odak odası ---------- */
 .canli-nokta{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:var(--c3);margin-right:9px;vertical-align:middle;animation:canliAtis 1.8s ease-out infinite}
 @keyframes canliAtis{0%{box-shadow:0 0 0 0 rgba(var(--coral-light-rgb),.55)}70%{box-shadow:0 0 0 9px rgba(var(--coral-light-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--coral-light-rgb),0)}}
@@ -418,7 +404,6 @@ code.kod{font:700 14px/1 var(--f-mono);letter-spacing:.14em;background:var(--for
 .kisa h2{font-size:24px}
 .kisa ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.5}
 .kisa .k-alt{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.rapor{white-space:pre-wrap;font-size:14px;line-height:1.6;background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:14px}
 .mic.on{color:var(--white);background:var(--bad);border-color:var(--bad)}
 .btn.google{background:var(--card);border:1px solid var(--line);color:var(--ink);justify-content:center;gap:10px;font-weight:600;min-height:44px}
 .btn.google svg{width:18px;height:18px}
@@ -470,13 +455,6 @@ html.krom body::after{display:none}
 /* ---------- plan ---------- */
 
 /* ---------- grafikler ---------- */
-.chart{width:100%;height:auto;display:block}
-.chart text{fill:var(--ink2);font:500 11px var(--f-body)}
-.chart .gl{stroke:var(--line2)}
-.hbar{display:grid;grid-template-columns:minmax(90px,140px) minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:13.5px;padding:4px 0}
-.hbar .tr{height:10px;background:var(--line2);border-radius:99px;overflow:hidden}
-.hbar .tr i{display:block;height:100%;border-radius:99px;background:var(--form)}
-.hbar .v{font-family:var(--f-mono);text-align:right;font-size:12.5px}
 
 /* ---------- katmanlar ---------- */
 .modal-bg{position:fixed;inset:0;z-index:60;background:rgba(40,35,44,.45);display:flex;align-items:flex-end;justify-content:center;padding:16px}
@@ -598,16 +576,6 @@ main.adm-main{padding-block:18px calc(48px + env(safe-area-inset-bottom,0px))}
 @media (max-width:640px){.vitrin{padding:20px 18px;border-radius:16px}.vitrin .arc{top:auto;bottom:0;height:46%}}
 
 /* ---- rozetler, seri, paylaşım kartı ---- */
-.seri-satir{display:flex;align-items:center;gap:16px}
-.seri-no{display:flex;flex-direction:column;align-items:center;min-width:84px;padding:10px 14px;border-radius:18px;background:var(--form-soft);color:var(--form-ink)}
-.seri-no b{font-size:34px;line-height:1} .seri-no span{font-size:12px;font-weight:600}
-.rz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
-.rz{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px 8px;border-radius:16px;border:1px solid var(--line);opacity:.5;filter:grayscale(1)}
-.rz.on{opacity:1;filter:none;background:var(--glass);border-color:var(--glass-line)}
-.rz:not(.on){opacity:1;border-style:dashed}
-.rz-m{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:var(--white);background:linear-gradient(135deg,var(--ink-fixed),var(--coral-deco));box-shadow:0 6px 16px -6px rgba(40,35,44,.6)}
-.rz:not(.on) .rz-m{background:var(--line2);color:var(--ink2);box-shadow:none}
-.rz b{font-size:13px} .rz small{font-size:11px;color:var(--ink2);line-height:1.3}
 .kart-on{display:flex;justify-content:center;margin-bottom:10px} .kart-on img{max-height:56vh;max-width:100%;border-radius:18px;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
 
 /* ---- dar ekran güvenliği: giriş düğmesi ve sayaç logo yazısının üstüne binmesin ---- */
@@ -695,7 +663,6 @@ input.in,select.in,textarea.in{min-height:44px}
 .atl-ic{width:44px;height:44px}
 .atl-nav button,.atl-nav a,.atl-leg button{min-height:44px}
 .atl-link{display:inline-flex;align-items:center;min-height:44px}
-.hm-cells{gap:0}.hm-cells button{width:44px;height:44px;padding:11px;background-clip:content-box;border-radius:16px}
 label.check{min-height:44px;align-items:center}
 .check input[type=checkbox],.check input[type=radio]{width:22px;height:22px;flex:none}
 .side-info a{display:flex;align-items:center;min-height:44px;min-width:44px}
@@ -1301,18 +1268,45 @@ body:has(.run) .top,body:has(.run) .tabbar,.shell:has(.run) .side{display:none}
 .pomo .odak-sahne img{object-position:100% 72%}
 
 
-.gel-oneri{border-left:4px solid var(--form);display:flex;flex-direction:column;gap:8px}.gel-oneri h2{margin:0}.gel-oneri p{margin:0}.gel-metin{margin:8px 0 0;line-height:1.5;color:var(--muted)}.gel-donem p{margin:6px 0 0;line-height:1.5}.gel-donem h2{margin:0}
 
-/* ---- 19. gelişim: ilk kullanım durumu ---- */
-.ilk{display:flex;flex-direction:column;gap:14px;padding:24px;background:linear-gradient(180deg,var(--card),var(--sunk))}
-.ilk h2{font-size:24px;letter-spacing:-.015em;margin:0}
-.ilk p{margin:0;max-width:56ch}
-.ilk-adim{list-style:none;margin:4px 0;padding:0;display:grid;gap:10px;counter-reset:ad}
-.ilk-adim li{counter-increment:ad;display:grid;grid-template-columns:32px 1fr;column-gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
-.ilk-adim li::before{content:counter(ad);grid-row:1/3;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--coral-soft);color:var(--coral-ink);font:700 14px var(--f-disp)}
-.ilk-adim li b{font-size:15px}.ilk-adim li span{font-size:13.5px;color:var(--ink2)}
-@media (min-width:760px){.ilk-adim{grid-template-columns:repeat(3,1fr)}.ilk-adim li{grid-template-columns:1fr;row-gap:6px}.ilk-adim li::before{grid-row:auto}}
-[data-bos] .grid2{display:none}
+/* ---- 19. Gelişim: öneri + dört sayı, üç sütun (telefonda tek), ısı haritası ders ders ---- */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{padding:14px}.tile b{display:block;font:700 1.55rem/1.15 var(--f-disp);font-variant-numeric:tabular-nums}.tile span{font-size:14px;color:var(--ink2);line-height:1.3}
+.card.tiles{gap:14px 20px}.card.tiles .tile{padding:0;border:0;box-shadow:none;background:none}
+.satir-ic .tile{background:none}
+.gel,.gel-kol{display:flex;flex-direction:column;gap:14px;min-width:0}
+.gel-bas,.gel-alt{display:grid;gap:14px}
+.gel .card>h2{margin-bottom:10px}.gel .stack>h2{margin:0}
+.gel-oneri{--ink:var(--on-dark);--ink2:var(--on-dark-2);--coral:var(--coral-light);--on-coral:var(--ink-fixed);display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--ink-fixed);border-color:var(--ink-fixed);color:var(--on-dark)}
+:root[data-theme="dark"] .gel-oneri{background:var(--raised)}
+.gel-oneri .muted{color:var(--on-dark-2)}.gel-oneri .btn{margin-top:6px}
+.gel .gel-oneri h2{margin:0}.gel-metin{margin:8px 0 0;line-height:1.5;color:var(--ink2)}.gel-donem p{margin:6px 0 0;line-height:1.5}
+.chart{display:block;width:100%;height:auto}.chart text{fill:var(--ink2);font:500 12px var(--f-body)}.chart .gl{stroke:var(--line2)}
+.gun-cubuk{max-width:460px}.gun-cubuk rect{fill:var(--line-strong)}.gun-cubuk .bugun{fill:var(--coral)}.gun-cubuk .hedef{stroke:var(--ink2);stroke-width:1;stroke-dasharray:3 4}.gun-cubuk .hd{fill:var(--ink)}
+.tahmin{display:flex;align-items:center;gap:14px}.tahmin b{font:700 2.1rem/1 var(--f-disp)}.tahmin small{display:block;color:var(--ink2)}
+.hbar{display:grid;grid-template-columns:minmax(92px,.8fr) minmax(0,1.4fr) 48px;align-items:center;gap:12px;padding:6px 0}
+.hbar small{display:block;color:var(--ink2)}.hbar .bar{display:block;height:8px}.hbar .bar i{background:var(--g,var(--coral))}.hbar b{text-align:right}
+.seri-hafta{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.seri-gun{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--ink2)}
+.seri-isaret{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sunk);color:var(--ink2);font-size:14px}
+.seri-gun.tam .seri-isaret{background:var(--coral);color:var(--on-coral)}.seri-gun.kor .seri-isaret,.seri-gun.bugun .seri-isaret{box-shadow:inset 0 0 0 2px var(--coral)}
+.rz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.rz{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;text-align:center;border-radius:8px;background:var(--sunk)}.rz:not(.on){background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.rz-m{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink-fixed);color:var(--on-dark);font-weight:700;font-size:14px}.rz:not(.on) .rz-m{background:var(--sunk);color:var(--ink2)}
+.rz b{font-size:13px}.rz small{font-size:12px;line-height:1.3;color:var(--ink2)}
+.h0{background:var(--sunk)}.h1{background:color-mix(in srgb,var(--bad) 28%,var(--card))}.h2{background:color-mix(in srgb,var(--bad) 58%,var(--card))}.h3{background:color-mix(in srgb,var(--warn) 62%,var(--card))}.h4{background:color-mix(in srgb,var(--ok) 58%,var(--card))}.h5{background:var(--ok)}
+.hm-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}.hm-cells button{min-width:44px;height:44px;border:0;border-radius:6px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent);cursor:pointer}
+.hm-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 6px;font-size:13px;color:var(--ink2)}.hm-leg i{display:inline-block;width:14px;height:14px;margin-right:6px;border-radius:3px;vertical-align:-2px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent)}
+.ozel{width:100%}
+.isi-kart select.in{width:auto;max-width:60%}
+.rapor{white-space:pre-wrap;font-size:14px;line-height:1.55;color:var(--ink2)}
+.ilk{display:flex;flex-direction:column;gap:14px}.ilk h2{font-size:1.4rem;margin:0}.ilk p{margin:0;max-width:56ch}
+.ilk-adim{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:ad}.ilk-adim li{counter-increment:ad;display:grid;grid-template-columns:32px 1fr;column-gap:12px;align-items:center}
+.ilk-adim li::before{content:counter(ad);grid-row:1/3;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sunk);font-weight:700}.ilk-adim span{font-size:14px;color:var(--ink2)}
+@media (min-width:700px){.card.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.ilk-adim{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:900px){.gel,.gel-kol,.gel-alt,.gel-bas{gap:18px}.gel-alt{grid-template-columns:1fr 1fr;align-items:start}.gel-alt>.gel-kol:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:start}}
+@media (min-width:1200px){.gel-bas{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:stretch}.gel-bas .gel-oneri{order:2}.gel-bas .tiles{align-content:center}.gel-alt{grid-template-columns:repeat(3,minmax(0,1fr))}.gel-alt>.gel-kol:nth-child(3){grid-column:auto;display:flex}}
+
 
 /* ---- 20. ana sayfa: hedef kartı (Eşik kapısı), hafta, program, zayıf konular, net, daha fazla ---- */
 .rota-odak{container-type:size;position:relative;overflow:hidden;height:212px;border-radius:var(--ake-kose-md);background:var(--sahne);color:var(--ink);box-shadow:var(--ake-golge-1),var(--ake-golge-2)}
@@ -1581,15 +1575,6 @@ html.fx-lite :is(.top,.tabbar,.cam-nav){-webkit-backdrop-filter:none;backdrop-fi
 
 /* ---- 30. plan: boş durumda belirgin eylem; dar ekranda kompakt Odak odası (dokunma hedefleri 44 px kalır) ---- */
 
-/* ---- 31. mevcut çalışma serisinin haftalık zinciri; yalnız kayıtlı günlük veriyi gösterir ---- */
-.seri-hafta{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding:12px 8px;border:1px solid var(--line);border-radius:16px;background:var(--sunk)}
-.seri-gun{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;color:var(--ink2);font-size:11px;font-weight:650}
-.seri-gun:not(:last-child)::after{content:"";position:absolute;top:16px;left:calc(50% + 16px);width:calc(100% - 30px);height:2px;background:var(--line-strong)}
-.seri-isaret{position:relative;z-index:1;display:grid;place-items:center;width:32px;height:32px;border:2px solid var(--line-strong);border-radius:50%;background:var(--card);color:var(--ink2);font-size:14px;line-height:1}
-.seri-gun.tam .seri-isaret{border-color:var(--coral);background:var(--coral);color:var(--on-coral);box-shadow:0 4px 12px -6px var(--coral)}
-.seri-gun.kor .seri-isaret{border-style:dashed;border-color:var(--coral);color:var(--coral-ink)}
-.seri-gun.bugun .seri-isaret{border-color:var(--coral)}
-@media (max-width:360px){.seri-hafta{padding:12px 3px}.seri-gun{font-size:10px}}
 
 /* 32. dar telefon: Giriş yap düğmesi görünür kalsın, marka yazısı kırpılmasın (logo kutusu aynı) */
 @media (max-width:430px){.top-in .brand .wm span{display:none}}
@@ -6916,12 +6901,9 @@ function vPlan() {
 }
 
 /* ---------- Gelişimim ---------- */
-function barChart(days) {
-  const W = 640, H = 180, pl = 30, pb = 26, pt = 10, max = Math.max(10, Math.ceil(Math.max(...days.map(d => d.v)) / 2) * 2), bw = (W - pl - 10) / days.length;
-  let s = ""; for (let k = 0; k <= 2; k++) { const v = Math.round(max * k / 2), y = pt + (H - pt - pb) * (1 - v / max); s += `<line class="gl" x1="${pl}" x2="${W - 10}" y1="${y}" y2="${y}"/><text x="${pl - 6}" y="${y + 4}" text-anchor="end">${v}</text>`; }
-  days.forEach((d, i) => { const h = (H - pt - pb) * d.v / max, x = pl + i * bw + bw * 0.18; s += `<rect x="${x.toFixed(1)}" y="${(H - pb - h).toFixed(1)}" width="${(bw * 0.64).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${i === days.length - 1 ? "var(--form)" : "var(--pencil)"}" opacity="${i === days.length - 1 ? 1 : 0.75}"/>`;
-    if (i % 2 === (days.length - 1) % 2) s += `<text x="${(x + bw * 0.32).toFixed(1)}" y="${H - 8}" text-anchor="middle">${esc(d.l)}</text>`; });
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Son 14 günde çözülen soru sayısı" aria-describedby="gel-gun-metin">${s}</svg>`;
+function barChart(days, hedef) {
+  const W = 340, H = 128, alt = 22, ust = 14, max = Math.max(10, hedef || 0, ...days.map(d => d.v)), bw = W / days.length, Y = v => ust + (H - ust - alt) * (1 - v / max);
+  return `<svg class="chart gun-cubuk" viewBox="0 0 ${W} ${H}" role="img" aria-label="Son 14 günde çözülen soru sayısı" aria-describedby="gel-gun-metin">${days.map((d, i) => `<rect class="${i === days.length - 1 ? "bugun" : ""}" x="${(i * bw + bw * .12).toFixed(1)}" y="${Y(d.v).toFixed(1)}" width="${(bw * .76).toFixed(1)}" height="${(H - alt - Y(d.v)).toFixed(1)}" rx="3"/>${i % 2 === (days.length - 1) % 2 ? `<text x="${(i * bw + bw / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle">${esc(d.l)}</text>` : ""}`).join("")}${hedef ? `<line class="hedef" x1="0" x2="${W}" y1="${Y(hedef).toFixed(1)}" y2="${Y(hedef).toFixed(1)}"/><text class="hd" x="${W}" y="${(Y(hedef) - 4).toFixed(1)}" text-anchor="end">hedef ${hedef}</text>` : ""}</svg>`;
 }
 function ilkKullanim() {
   return `<section class="card ilk"><span class="eyebrow">Henüz veri yok</span><h2>Gelişimin ilk soruyla başlar</h2>
@@ -6947,7 +6929,7 @@ function gelOneriKart(o) {
   else if (o.bugunQ < o.hedef) { b = `Bugünkü hedefe ${o.hedef - o.bugunQ} soru kaldı`; n = o.q < 30 ? `Dayanak: günlük hedefin ${o.hedef}, bugün ${o.bugunQ} soru çözdün. Henüz az kayıt var; konu önerisi daha çok soruyla çıkar.` : `Dayanak: günlük hedefin ${o.hedef}, bugün ${o.bugunQ} soru çözdün.`; btn = `<button type="button" class="btn pri" data-a="quick" data-k="mix">Soru çöz</button>`; }
   else if (!o.denemeSayi) { b = "İlk denemeni çöz"; n = "Dayanak: kayıtlı denemen yok; net geçmişin ilk denemeyle başlar."; btn = `<a class="btn pri" href="#deneme">Deneme çöz</a>`; }
   else { b = "Bugünkü hedefin tamam"; n = "Dayanak: bugünkü hedefini tamamladın. Yeni öneri, yeni soru çözdükçe çıkar."; }
-  return `<section class="card gel-oneri" aria-labelledby="gel-oneri-b"><span class="eyebrow">Şimdi ne yapmalıyım?</span><h2 id="gel-oneri-b">${esc(b)}</h2><p class="muted">${esc(n)}</p>${btn ? `<div class="row">${btn}</div>` : ""}</section>`;
+  return `<section class="card gel-oneri" aria-labelledby="gel-oneri-b"><h2 id="gel-oneri-b">${esc(b)}</h2><p class="muted">${esc(n)}</p>${btn ? `<div class="row">${btn}</div>` : ""}</section>`;
 }
 function gelDonemKart(o) {
   const y = (c, q) => q ? "%" + pct(c, q) : "–", nf = v => String(+v.toFixed(2)).replace(".", ",");
@@ -6955,7 +6937,7 @@ function gelDonemKart(o) {
     o.karsilastir ? `Son 7 gün: ${o.son.q} soru, ${y(o.son.c, o.son.q)} doğru · Önceki 7 gün: ${o.onc.q} soru, ${y(o.onc.c, o.onc.q)} doğru.` : `Dönem karşılaştırması için son 7 günde ve önceki 7 günde en az 10'ar soru gerekir. Şimdi: son 7 gün ${o.son.q}, önceki 7 gün ${o.onc.q} soru.`,
     o.sonD && o.oncD ? `Son net ${nf(o.sonD.net)} · bir önceki ${nf(o.oncD.net)} (aynı deneme türü ve uzunluğu).` : `Net karşılaştırması için aynı türden ve uzunlukta en az 2 deneme gerekir (${o.denemeSayi} deneme var).`,
     o.son.fm > 0 ? `Odak odasında son 7 günde ${o.son.fm} dk çalıştın.` : "Odak odası süresi: son 7 günde kayıt yok."];
-  return `<section class="card gel-donem"><h2>Dönem karşılaştırması</h2>${l.map(x => `<p>${esc(x)}</p>`).join("")}</section>`;
+  return `<div class="gel-donem">${l.map(x => `<p>${esc(x)}</p>`).join("")}</div>`;
 }
 function gelYukKart() {
   const yav = cloud.state === "loading";
@@ -6966,25 +6948,25 @@ function vProgress() {
   const days = []; for (let i = 13; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = dayKey(d); days.push({ l: String(d.getDate()), t: d.toLocaleDateString("tr-TR", { day: "numeric", month: "short" }), v: (S.daily[k] || { q: 0 }).q }); }
   const bySub = {}; Object.entries(S.topic).forEach(([k, v]) => { const s = k.split("|")[0]; if (!SUBJ[s]) return; const b = bySub[s] || (bySub[s] = [0, 0, 0]); b[0] += v[0]; b[1] += v[1]; b[2] += v[2]; });
   const subs = Object.entries(bySub).map(([s, v]) => ({ s, n: v[0] + v[1] + v[2], acc: pct(v[0], v[0] + v[1] + v[2]) })).filter(x => x.n).sort((a, b) => b.n - a.n);
-  const weak = weakTopics(8), bos = !tot.q && !S.exams.length, oz = gelOzet();
+  const weak = weakTopics(5), bos = !tot.q && !S.exams.length, oz = gelOzet();
   if (oz.seviye === "yuk") return `<div class="view" data-gel="yuk"><div class="vhead"><span class="eyebrow">Veriye bak, plana dön</span><h1>Gelişimim</h1></div>${hataKarti()}${gelYukKart()}</div>`;
   const gunMetin = days.map(d => `${d.t}: ${d.v}`).join(", "), netMetin = gruplar.map(g => `${g.ad}: ${g.L.slice(-10).map(e => `${netTarih(e)} ${nfx(e.net)}`).join(", ")}`).join(" · ");
-  return `<div class="view" data-gel="${oz.seviye}"${bos ? ' data-bos="1"' : ""}>
-  <div class="vhead"><span class="eyebrow">Veriye bak, plana dön</span><h1>Gelişimim</h1></div>
-  ${bos ? "" : gelOneriKart(oz)}
-  ${hataKarti()}
-  ${kocToplam() >= 15 ? `<div class="card row"><div class="grow"><b>Sana özel çalışma</b><div class="small muted">Zayıf konuların için kişisel analiz, örnek ve test.</div></div><a class="btn pri sm" href="#koc">Aç</a></div>` : ""}
-  ${bos ? ilkKullanim() : `<div class="tiles">${tile(tot.q, "çözülen soru")}${tile(tot.q ? "%" + pct(tot.c, tot.q) : "–", "doğruluk")}${tile(S.exams.length, "deneme")}${tile(S.exams.length ? nfx(S.exams[S.exams.length - 1].net) : "–", "son net")}</div>
+  const si = streakInfo(), sonG = gruplar[0], sonNet = sonG && sonG.L[sonG.L.length - 1];
+  const ozel = kocToplam() >= 15 ? `<div class="card row ozel"><div class="grow"><b>Sana özel çalışma</b><div class="small muted">Zayıf konuların için analiz, örnek ve test</div></div><a class="btn" href="#koc">Aç</a></div>` : "";
+  const dersKart = `<section class="card"><h2>Derslere göre doğruluk</h2>${subs.length ? subs.map(x => `<div class="hbar" data-g="${dg(x.s)}"><span>${esc(SUBJ[x.s].n)}<small>${x.n} soru</small></span><span class="bar" aria-hidden="true"><i style="width:${x.acc}%"></i></span><b class="num">%${x.acc}</b></div>`).join("") : `<p class="muted">Henüz veri yok.</p>`}</section>`;
+  const oncelik = `<section class="card"><h2>Öncelikli konular</h2>${zayifListe(weak)}</section>`;
+  if (bos) return `<div class="view gel" data-gel="${oz.seviye}" data-bos="1"><div class="vhead"><h1>Gelişimim</h1></div>${ilkKullanim()}<div class="gel-alt"><div class="gel-kol">${rozetKart()}</div><div class="gel-kol">${yolHaritasi()}</div><div class="gel-kol">${netTahminKart()}${veliRaporKart()}</div></div></div>`;
+  return `<div class="view gel" data-gel="${oz.seviye}">
+  <div class="vhead"><h1>Gelişimim</h1></div>
+  <div class="gel-bas">${gelOneriKart(oz)}<div class="card tiles">${tile(sonNet ? nfx(sonNet.net) : "–", sonNet ? `son net, ${sonG.ad} (${sonG.n} soru)` : "son net")}${tile(tot.q, "çözülen soru")}${tile(tot.q ? "%" + pct(tot.c, tot.q) : "–", "doğruluk")}${tile(si.n + " gün", "çalışma serisi")}</div></div>
+  <div class="gel-alt"><div class="gel-kol">
   <div class="card" id="gel-net"><h2>Deneme netleri</h2>
     ${secG ? `${gruplar.length > 1 ? `<div class="seg" role="group" aria-label="Deneme türü ve uzunluğu">${gruplar.slice(0, 6).map(g => `<button type="button" data-a="netGrup" data-k="${esc(g.k)}" class="${g === secG ? "on" : ""}" aria-pressed="${g === secG}">${esc(g.ad)}</button>`).join("")}</div>` : ""}${secG.L.length >= 2 ? `<p class="small muted">${secG.n} soru üzerinden, son ${Math.min(10, secG.L.length)} deneme. Son denemede ${secG.L[secG.L.length - 1].net >= secG.L[secG.L.length - 2].net ? "+" : ""}${nfx(secG.L[secG.L.length - 1].net - secG.L[secG.L.length - 2].net)}.</p>${netCizgi(secG, ' aria-describedby="gel-net-metin"')}` : `<p class="muted">${esc(secG.ad)}: 1 deneme, ${nfx(secG.L[0].net)} net. Grafik için aynı türden ve uzunlukta bir deneme daha gerekir.</p>`}<p class="small gel-metin" id="gel-net-metin">${esc(netMetin)}</p>` : `<div class="empty">İlk denemeni çözdüğünde net grafiğin burada oluşur.</div>`}</div>
-  ${gelDonemKart(oz)}
-  <div class="card"><div class="card-h"><h2>Son 14 gün</h2><span class="small muted">günlük çözülen soru</span></div>${barChart(days)}<p class="small gel-metin" id="gel-gun-metin">${esc(gunMetin)}</p></div>`}
-  <div class="grid2">
-    <div class="card"><h2 style="margin-bottom:10px">Ders bazında doğruluk</h2>${subs.length ? subs.map(x => `<div class="hbar"><span>${esc(SUBJ[x.s].n)}</span><span class="tr"><i style="width:${x.acc}%;background:${x.acc >= 70 ? "var(--ok)" : x.acc >= 50 ? "var(--warn)" : "var(--bad)"}"></i></span><span class="v">%${x.acc}</span></div>`).join("") : `<div class="empty">Henüz veri yok.</div>`}</div>
-    <div class="card"><h2 style="margin-bottom:10px">Öncelikli konular</h2>${weak.length ? `<div class="list">${weak.map(w => `<div class="li"><div class="grow"><div class="t">${esc(w.t)}</div><div class="s">${esc(SUBJ[w.s].n)} · ${w.n} soru</div><div class="wbar ${w.acc < 50 ? "bad" : "warn"}" aria-hidden="true"><i style="width:${Math.max(4, Math.min(100, w.acc))}%"></i></div></div><span class="pill ${w.acc < 50 ? "bad" : w.acc < 70 ? "warn" : "ok"}">%${w.acc}</span><button class="btn sm" data-a="topicStart" data-s="${w.s}" data-t="${esc(w.t)}">Çalış</button></div>`).join("")}</div>` : `<div class="empty">Bir konuda en az 5 soru çözüp %70'in altında kaldığında burada listelenir.</div>`}</div>
-  </div>${rozetKart()}${yolHaritasi()}${netTahminKart()}
-  ${tot.q ? isiHaritasi() : `<div class="card stack"><h2>Konu ısı haritası</h2><p class="small muted">İlk sorunu çözdüğünde konu başarın burada görünmeye başlar.</p><a class="btn pri sm" style="align-self:flex-start" href="#studyo">İlk soruyu çöz</a></div>`}
-  ${veliRaporKart()}
+  <section class="card" id="gel-gun"><div class="card-h"><h2>Son 14 gün</h2><span class="small muted">günlük soru</span></div>${barChart(days, oz.hedef)}${gelDonemKart(oz)}<p class="small gel-metin" id="gel-gun-metin">${esc(gunMetin)}</p></section>
+  ${netTahminKart()}</div>
+  <div class="gel-kol">${hataKarti()}${dersKart}${yolHaritasi()}${veliRaporKart()}</div>
+  <div class="gel-kol">${oncelik}${ozel}${rozetKart()}</div></div>
+  ${tot.q ? isiHaritasi() : ""}
   </div>`;
 }
 
@@ -8154,11 +8136,10 @@ function konuOzet(s, t) { const v = S.topic[s + "|" + t], n = v ? v[0] + v[1] + 
 const isiSinif = acc => acc == null ? "h0" : acc < 40 ? "h1" : acc < 55 ? "h2" : acc < 70 ? "h3" : acc < 85 ? "h4" : "h5";
 const heatLegend = () => [["h0", "Çözülmedi"], ["h1", "%40 altı"], ["h2", "%40–55"], ["h3", "%55–70"], ["h4", "%70–85"], ["h5", "%85 ve üstü"]].map(([c, l]) => `<span><i class="${c}"></i>${l}</span>`).join("");
 function isiHaritasi() {
-  const al = alanDersleri(), ds = al.concat(Object.keys(SUBJ).filter(s => !al.includes(s) && dersOzet(s).n));
-  return `<div class="card"><div class="card-h"><h2>Konu ısı haritası</h2></div>
-    <p class="small muted" style="margin-bottom:12px">Her kare bir konu; renk o konudaki başarını gösterir. Bir kareye dokunursan o konudan 10 soru başlar.</p>
-    <div class="heatmap">${ds.map(s => `<div class="hm-row"><b>${esc(SUBJ[s].n)}</b><div class="hm-cells">${topicsOf(s).map(t => { const k = konuOzet(s, t.t), lbl = `${t.t}: ${k.n ? "%" + k.acc + ", " + k.n + " soru" : "henüz çözülmedi"}`; return `<button type="button" class="${isiSinif(k.acc)}" data-a="topicStart" data-s="${s}" data-t="${esc(t.t)}" aria-label="${esc(lbl)}" title="${esc(lbl)}"></button>`; }).join("")}</div></div>`).join("")}</div>
-    <div class="hm-leg" style="margin-top:14px">${heatLegend()}</div></div>`;
+  const al = alanDersleri(), ds = al.concat(Object.keys(SUBJ).filter(s => !al.includes(s) && dersOzet(s).n)), s = ds.includes(UI.isiDers) ? UI.isiDers : ds.slice().sort((a, b) => (dersOzet(b).n || 0) - (dersOzet(a).n || 0))[0];
+  return `<section class="card isi-kart"><div class="card-h"><h2>Konu ısı haritası</h2><select class="in" data-c="isiDers" aria-label="Ders seç">${ds.map(k => `<option value="${k}"${k === s ? " selected" : ""}>${esc(SUBJ[k].n)}</option>`).join("")}</select></div>
+    <div class="hm-cells">${topicsOf(s).map(t => { const k = konuOzet(s, t.t), lbl = `${t.t}: ${k.n ? "%" + k.acc + ", " + k.n + " soru" : "henüz çözülmedi"}`; return `<button type="button" class="${isiSinif(k.acc)}" data-a="topicStart" data-s="${s}" data-t="${esc(t.t)}" aria-label="${esc(lbl)}" title="${esc(lbl)}"></button>`; }).join("")}</div>
+    <div class="hm-leg">${heatLegend()}</div><p class="small muted">Her kare bir konu. Bir kareye dokun, o konudan 10 soru başlasın.</p></section>`;
 }
 
 /* ===== 3 · Her sabah yenilenen günlük program ===== */
@@ -8208,10 +8189,10 @@ function netTahmin() {
 }
 function netTahminKart() {
   const L = netTahmin();
-  return `<div class="card"><div class="card-h"><h2>Net tahmini</h2></div>
-    ${L.length ? `<div class="list">${L.map(x => `<div class="li"><div class="grow"><div class="t">${esc(EXAMS[x.t].n)}</div><div class="s">${x.n} deneme · şu anki seviyen tam sınava göre ~${nfx(x.simdi)} net · eğilim haftada ${x.hafta >= 0 ? "+" : ""}${nfx(x.hafta)} net</div></div><div class="net-big" style="text-align:right"><b class="num">~${Math.round(x.tahmin)}</b><span class="muted small">sınav günü tahmini</span></div></div>`).join("")}</div>
-      <p class="small muted" style="margin-top:10px">Tahmin, son denemelerindeki net oranının gidişatına dayanır; mini denemeler tam sınava oranlanır. Kesin sonuç değildir, düzenli deneme çözdükçe isabeti artar.</p>`
-      : `<div class="empty">Aynı türden en az 2 deneme çözdüğünde, gidişatına göre sınav günü netin burada tahmin edilir.</div>`}</div>`;
+  return `<section class="card stack"><h2>Net tahmini</h2>
+    ${L.length ? `${L.map(x => `<div class="tahmin"><b class="num">~${Math.round(x.simdi)}</b><span>${esc(EXAMS[x.t].n)}: bugünkü seviyen, ${x.full} soruluk tam sınava oranlandı<small>${x.n} deneme, eğilim haftada ${x.hafta >= 0 ? "+" : ""}${nfx(x.hafta)} net; bu gidişle sınav günü ~${Math.round(x.tahmin)}</small></span></div>`).join("")}
+      <p class="small muted">Mini denemelerin tam sınava çevrilerek hesaplanır. Kesin sonuç değildir.</p>`
+      : `<p class="muted">Aynı türden en az 2 deneme çözdüğünde, gidişatına göre netin burada tahmin edilir.</p>`}</section>`;
 }
 
 /* ===== 8 · Veli raporu ===== */
@@ -8230,7 +8211,7 @@ function veliRaporKart() {
   return `<div class="card stack"><div class="card-h" style="margin:0"><h2>Veli raporu</h2></div>
     <p class="small muted">Son 7 günün özeti. Haftada bir velinle ya da öğretmeninle paylaşabilirsin.</p>
     <div class="rapor">${esc(t)}</div>
-    <div class="row"><a class="btn pri" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">WhatsApp ile gönder</a><button class="btn" data-a="raporKopya">Kopyala</button></div></div>`;
+    <div class="row"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">WhatsApp ile gönder</a><button class="btn" data-a="raporKopya">Kopyala</button></div></div>`;
 }
 
 /* ===== 13 · Odak sayacı (25 dk odak, 5 dk mola) ===== */
@@ -9561,11 +9542,10 @@ function seriHafta(si) {
 function rozetKart() {
   const si = streakInfo(), kaz = ROZET.filter(r => S.badges[r.id]).length;
   return `<div class="card stack"><div class="card-h" style="margin:0"><h2>Rozetler ve seri</h2><span class="small muted">${kaz}/${ROZET.length} rozet</span></div>
-    <div class="seri-satir"><div class="seri-no"><b class="num">${si.n}</b><span>gün seri</span></div>
-      <p class="small muted" style="margin:0">Haftada <b>bir gün</b> çalışmayı atlasan seri bozulmaz (seri koruma). Bu hafta koruman: <b>${si.hazir ? "hazır" : "kullanıldı"}</b>.</p></div>
-    ${seriHafta(si)}
-    ${(() => { const az = !UI.rzHepsi && kaz === 0, lst = az ? ROZET.slice(0, 4) : ROZET; return `${az ? `<p class="small muted" style="margin:0">Sıradaki hedeflerin</p>` : ""}<div class="rz-grid">${lst.map(r => medal(r, !!S.badges[r.id])).join("")}</div>${kaz === 0 || UI.rzHepsi ? `<button type="button" class="btn sm ghost" data-a="rzHepsi" aria-expanded="${!az}">${az ? "Tüm rozetleri gör (" + ROZET.length + ")" : "Yalnız sıradaki hedefleri göster"}</button>` : ""}`; })()}
-    <div class="row"><button class="btn" data-a="kartAc" data-t="seri">Seri kartını paylaş</button>${S.exams.length ? `<button class="btn" data-a="kartAc" data-t="deneme" data-id="${esc(S.exams[S.exams.length - 1].id)}">Son denemeyi paylaş</button>` : ""}</div></div>`;
+    <p style="margin:0"><b>${si.n} gün</b> seri</p>${seriHafta(si)}
+    <p class="small muted" style="margin:0">Haftada bir gün atlasan seri bozulmaz. Bu haftanın koruması ${si.hazir ? "hazır" : "kullanıldı"}.</p>
+    ${(() => { const lst = UI.rzHepsi ? ROZET : ROZET.filter(r => S.badges[r.id]).slice(-1).concat(ROZET.filter(r => !S.badges[r.id])).slice(0, 3); return `<div class="rz-grid">${lst.map(r => medal(r, !!S.badges[r.id])).join("")}</div>`; })()}
+    <div class="row"><button type="button" class="btn" data-a="rzHepsi" aria-expanded="${!!UI.rzHepsi}">${UI.rzHepsi ? "Daha az göster" : `Tüm rozetler (${ROZET.length})`}</button><button class="btn" data-a="kartAc" data-t="seri">Seri kartını paylaş</button>${S.exams.length ? `<button class="btn" data-a="kartAc" data-t="deneme" data-id="${esc(S.exams[S.exams.length - 1].id)}">Son denemeyi paylaş</button>` : ""}</div></div>`;
 }
 
 /* ---------- paylaşılır sonuç kartı (1080×1920, hikâye boyutu) ---------- */
@@ -10073,9 +10053,9 @@ function hataKarti() {
   const acik = openMistakes().length;
   return `<section class="card stack"><div class="card-h" style="margin:0"><h2>Bu haftanın hata analizi</h2><span class="small muted">son 7 gün</span></div>
     <p style="margin:0"><b>${q7}</b> soru çözdün${acc == null ? "" : `, doğruluğun <b>%${acc}</b>`}${fark == null ? "" : fark === 0 ? ", geçen haftayla aynı" : fark > 0 ? `, geçen haftadan <b>${fark} puan</b> yüksek` : `, geçen haftadan <b>${-fark} puan</b> düşük`}.</p>
-    ${top.length ? `<div><p class="small muted" style="margin:0 0 6px">En çok yanlış yaptığın konular</p><div class="list">${top.map(x => `<div class="li"><div class="grow"><div class="t">${esc(x.t)}</div><div class="s">${esc(SUBJ[x.s].n)} · ${x.n} yanlış</div></div><button class="btn sm" data-a="topicStart" data-s="${x.s}" data-t="${esc(x.t)}">Çalış</button></div>`).join("")}</div></div>
+    ${top.length ? `<div class="list" aria-label="En çok yanlış yaptığın konular">${top.map(x => `<div class="zayif" data-g="${dg(x.s)}"><div class="z-ust"><b>${esc(x.t)}</b><b>${x.n} yanlış</b></div><div class="bar" aria-hidden="true"><i style="width:${Math.round(100 * x.n / top[0].n)}%"></i></div><span class="small muted">${esc(SUBJ[x.s].n)}</span><button class="btn sm" data-a="topicStart" data-s="${x.s}" data-t="${esc(x.t)}" aria-label="${esc(x.t)}: çöz">Çöz</button></div>`).join("")}</div>
     ` : `<p class="small muted" style="margin:0">Bu hafta belirgin bir zayıf konu çıkmadı. Böyle devam.</p>`}
-    ${acik ? `<div class="row"><a class="btn ghost" href="#yanlislar">Yanlış defterim (${acik})</a></div>` : ""}</section>`;
+    ${acik ? `<div class="row"><a class="btn" href="#yanlislar">Yanlışlarımı aç (${acik})</a></div>` : ""}</section>`;
 }
 Object.assign(OZ_ACT, {
   gsPick(d) {
@@ -11545,6 +11525,7 @@ const CHG = {
   exDur(el) { UI.exam.dur = el.value; },
   exUnsolved(el) { UI.exam.unsolved = el.checked; },
   bank(el) { const k = el.dataset.k; UI.bank[k] = k === "d" ? +el.value : el.value; if (k === "s") UI.bank.t = ""; UI.bank.lim = 40; render(); },
+  isiDers(el) { UI.isiDers = el.value; render(); },
   studioS(el) { UI.studio.s = el.value; UI.gen.s = el.value; render(); },
   mistS(el) { UI.mist.s = el.value; render(); },
   prof(el) { const k = el.dataset.k; S.profile[k] = k === "hedefPuan" ? Math.max(0, Math.min(500, Math.round(+el.value) || 0)) : k === "gunluk" ? Math.max(5, Math.min(500, Math.round(+el.value) || 40)) : (k === "examDate" ? (el.value || EXAM_DEFAULT) : el.value.trim()); S.profile.ok = true; touch("profile"); render(); },

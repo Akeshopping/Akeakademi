@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): (yok)
+son I/flutter satırı (logcat): (yok)
+emülatör sarmalı: 19:24:32 SARMAL_BASLADI pid=4171 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+19:26:07 qemu_pid=4175 durum=S rss_kB=6688416 thread=93 adb=device host_bos_MB=6943 swap_kullanilan_MB=0 yuk=5.40 disk_bos_MB=81322
+--- kayıp kanıtı (tani-kayip-1180-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-22 19:26:04.564 E/bwel    ( 5104): Phenotype registration failed [CONTEXT service_id=51 ]
+12-22 19:26:04.564 E/bwel    ( 5104): java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-22 19:26:04.564 E/bwel    ( 5104): 	at cfsz.o(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-22 19:26:04.564 E/bwel    ( 5104): 	at bwel.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):12)
+12-22 19:26:04.564 E/bwel    ( 5104): 	at com.google.android.gms.phenotype.sync.HeterodyneSyncTaskChimeraService.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-22 19:26:04.564 E/bwel    ( 5104): 	at com.google.android.gms.phenotype.sync.HeterodyneSyncTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):10)
+12-22 19:26:04.564 E/bwel    ( 5104): 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-22 19:26:04.564 E/bwel    ( 5104): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-22 19:26:04.564 E/bwel    ( 5104): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-22 19:26:04.564 E/bwel    ( 5104): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-22 19:26:04.564 E/bwel    ( 5104): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-22 19:26:04.564 E/bwel    ( 5104): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-22 19:26:04.564 E/bwel    ( 5104): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-22 19:26:04.564 E/bwel    ( 5104): 	at java.lang.Thread.run(Thread.java:1012)
+12-22 19:26:04.730 I/Icing   ( 5151): Indexing com.google.android.gms-apps from com.google.android.gms
+12-22 19:26:04.745 I/Icing   ( 5151): Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-22 19:26:04.751 I/Icing   ( 5151): Indexing done com.google.android.gms-apps
+12-22 19:26:04.752 I/Icing   ( 5151): Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-22 19:26:05.234 D/ActivityManager(  546): freezing 1142 com.android.settings
+12-22 19:26:05.326 D/BoundBrokerSvc( 5151): onUnbind: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
+12-22 19:26:05.686 W/BatteryExternalStatsWorker(  546): error reading Bluetooth stats: 11
+12-22 19:26:06.398 I/HeterodyneSyncScheduler( 5104): Scheduling Phenotype for a PhenotypeSyncImmediately(7, com.google.android.platform.runtime_native_boot) one off with window [1, 2] in seconds [CONT
+12-22 19:26:06.402 W/.gms.persistent( 5104): Long monitor contention with owner [com.google.android.gms.chimera.container.intentoperation.PersistentIntentOperationChimeraService-Executor] processing c
+12-22 19:26:06.514 I/HeterodyneSyncScheduler( 5104): Scheduling Phenotype for a PhenotypeSyncImmediately(6, com.google.android.gms.clearcut_client#com.google.android.webview) one off with window [1, 2
+12-22 19:26:06.516 I/HeterodyneSyncer( 5104): Removed 0 invalid users [CONTEXT service_id=51 ]
+12-22 19:26:06.571 D/BoundBrokerSvc( 5151): onUnbind: Intent { act=com.google.android.gms.languageprofile.service.START pkg=com.google.android.gms }
+12-22 19:26:06.591 D/ActivityManager(  546): freezing 2487 com.google.android.partnersetup
+12-22 19:26:06.625 W/OverlayManager(  546): service 'idmap' died
+12-22 19:26:06.731 D/ActivityManager(  546): freezing 2979 com.android.chrome
+12-22 19:26:07.256 D/OomAdjuster(  546): Not killing cached processes

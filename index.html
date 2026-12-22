@@ -1752,6 +1752,10 @@ html.fx-lite :is(.top,.tabbar,.cam-nav){-webkit-backdrop-filter:none;backdrop-fi
 /* 35. 320 px: yıldız haritası kutusu min-yükseklik yüzünden taşıp kırpılmasın */
 @media (max-width:400px){.atl-core{min-height:0;width:100%}}
 
+.pg-gorev .tl{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:44px;cursor:pointer}
+.task .duz{border:0;background:none;cursor:pointer;display:grid;place-items:center;flex:none;min-width:44px;min-height:44px;color:var(--ink2)}
+.task .duz svg{width:18px;height:18px}
+.btn.sil{margin-left:auto;color:var(--bad)}
 .net-cizgi{display:block;width:100%;max-width:460px;font:500 12px var(--f-body)}
 .net-cizgi polyline{fill:none;stroke:var(--coral);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
 .net-cizgi circle{fill:var(--coral);stroke:var(--card);stroke-width:2}
@@ -6454,6 +6458,7 @@ const UI = {
 };
 
 const IC = {
+  kalem: `<path d="M4 20l1-4.5L16.2 4.3a1.8 1.8 0 0 1 2.6 0l.9.9a1.8 1.8 0 0 1 0 2.6L8.5 19z"/><path d="M14.5 6l3.5 3.5"/>`,
   home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
   spark: '<path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z"/><path d="M19 3v4M17 5h4"/>',
   clock: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
@@ -6923,7 +6928,19 @@ function planGunSeridi(T, gi, ti, alt) {
     return `<button type="button" class="pg${i === gi ? " on" : ""}${i === ti ? " bugun" : ""}" data-a="planGun" data-v="${i}" aria-pressed="${i === gi}" aria-label="${etiket}"><span class="pg-ad" aria-hidden="true">${GUN_KISA[i]}</span><span class="pg-n" aria-hidden="true">${ts.length ? (dn === ts.length ? "✓" : `${dn}/${ts.length}`) : "–"}</span></button>`; }).join("")}</div>`;
 }
 function planGorev(t, sira) {
-  return `<label class="task pg-gorev${sira ? " siradaki" : ""}${t.done ? " done" : ""}">${sira ? `<span class="eyebrow pg-sira">Sıradaki</span>` : ""}<input type="checkbox" data-c="taskDone" data-id="${t.id}"${t.done ? " checked" : ""}><span class="tt">${esc(t.text)}${t.s && SUBJ[t.s] ? ` <span class="pill" data-g="${dg(t.s)}">${esc(SUBJ[t.s].n)}</span>` : ""}${t.min ? ` <span class="small pg-dk">${t.min} dk</span>` : ""}</span></label>`;
+  return `<div class="task pg-gorev${sira ? " siradaki" : ""}${t.done ? " done" : ""}">${sira ? `<span class="eyebrow pg-sira">Sıradaki</span>` : ""}<label class="tl"><input type="checkbox" data-c="taskDone" data-id="${t.id}"${t.done ? " checked" : ""}><span class="tt">${esc(t.text)}${t.s && SUBJ[t.s] ? ` <span class="pill" data-g="${dg(t.s)}">${esc(SUBJ[t.s].n)}</span>` : ""}${t.min ? ` <span class="small pg-dk">${t.min} dk</span>` : ""}</span></label>${gorevDuzBtn(t)}</div>`;
+}
+const gorevDuzBtn = t => `<button type="button" class="duz" data-a="taskEdit" data-id="${t.id}" aria-label="Görevi düzenle: ${esc(t.text)}">${icon("kalem")}</button>`;
+/* Görev formu: ekleme ve düzenleme aynı alanlar, aynı sınırlar. Düzenlenen değerler UI.gDuz'da tutulur; arka planda yeniden çizim yazılanı silmez. */
+function gorevForm(gi) {
+  const D = UI.gDuz && S.plan.tasks.some(t => t.id === UI.gDuz.id) ? UI.gDuz : null; if (!D) UI.gDuz = null;
+  const g = D ? +D.day : gi, at = k => D ? ` data-i="gorevTaslak" data-k="${k}"` : "";
+  return `<form class="card stack" id="gorevForm" data-s="${D ? "editTask" : "addTask"}"><h2>${D ? "Görevi düzenle" : "Görev ekle"}</h2><div class="fields">
+    <label class="f">Gün<select class="in" name="day"${at("day")}>${DAYS.map((d, i) => `<option value="${i}"${i === g ? " selected" : ""}>${d}</option>`).join("")}</select></label>
+    <label class="f" style="grid-column:span 2">Görev<input class="in" name="text" required maxlength="140" placeholder="Örn. 40 paragraf sorusu"${at("text")} value="${D ? esc(D.text) : ""}"></label>
+    <label class="f">Ders<select class="in" name="s"${at("s")}><option value="">Seçme</option>${subjOpts(D ? D.s : "")}</select></label>
+    <label class="f">Süre (dk)<input class="in" name="min" type="number" min="0" max="600" placeholder="60"${at("min")} value="${D && +D.min ? +D.min : ""}"></label></div>
+    ${D ? `<div class="row"><button class="btn pri" type="submit">Kaydet</button><button type="button" class="btn ghost" data-a="taskEditIptal">Vazgeç</button><button type="button" class="btn sil" data-a="taskEditSil" data-id="${D.id}">Sil</button></div>` : `<button class="btn" style="align-self:flex-start">Ekle</button>`}</form>`;
 }
 function planBugun(T, gi, ti) {
   gi = gi == null ? ti : gi;
@@ -6954,14 +6971,9 @@ function vPlan() {
   <div class="card plan-ozet"><div class="row" style="justify-content:space-between"><div class="stack" style="gap:6px;flex:1;min-width:200px"><b>${done}/${T.length} görev tamam</b><div class="bar ok"><i style="width:${pct(done, T.length)}%"></i></div></div>
     <div class="row">${aiOn() ? `<button class="btn pri" data-a="planAI" ${UI.planBusy ? "disabled" : ""}>${UI.planBusy ? "Plan hazırlanıyor…" : "AI ile haftalık plan"}</button>` : ""}${T.length ? `${done ? `<button class="btn" data-a="planReset">Haftayı sıfırla</button>` : ""}<button class="btn ghost" data-a="planClearAsk">Planı sil</button>` : ""}</div></div>
     ${UI.planErr ? `<p class="small" style="color:var(--bad);margin-top:8px">${esc(UI.planErr)}</p>` : ""}</div>
-  <form class="card stack" data-s="addTask"><h2>Görev ekle</h2><div class="fields">
-    <label class="f">Gün<select class="in" name="day">${DAYS.map((d, i) => `<option value="${i}"${i === gi ? " selected" : ""}>${d}</option>`).join("")}</select></label>
-    <label class="f" style="grid-column:span 2">Görev<input class="in" name="text" required maxlength="140" placeholder="Örn. 40 paragraf sorusu"></label>
-    <label class="f">Ders<select class="in" name="s"><option value="">Seçme</option>${subjOpts("")}</select></label>
-    <label class="f">Süre (dk)<input class="in" name="min" type="number" min="0" max="600" placeholder="60"></label></div>
-    <button class="btn" style="align-self:flex-start">Ekle</button></form></div>
+  ${gorevForm(gi)}</div>
   <aside class="plan-side" aria-label="Odak odası">${pomoKart()}</aside></div>
-  <div class="week">${DAYS.map((d, i) => { const ts = T.filter(t => t.day === i); return `<div class="card day ${i === ti ? "today" : ""}"><h3>${d}${i === ti ? ` <span class="pill form">Bugün</span>` : ""}</h3><div class="list" style="margin-top:6px">${ts.length ? ts.map(t => `<div class="task ${t.done ? "done" : ""}${i < ti && !t.done ? " late" : ""}"><label class="tl"><input type="checkbox" data-c="taskDone" data-id="${t.id}"${t.done ? " checked" : ""} aria-label="${esc(t.text)}, tamamlandı"><span class="tt">${esc(t.text)}${t.s && SUBJ[t.s] ? ` <span class="pill" data-g="${dg(t.s)}">${esc(SUBJ[t.s].n)}</span>` : ""}${t.min ? ` <span class="faint small">${t.min} dk</span>` : ""}${i < ti && !t.done ? ` <span class="pill warn">Gecikti</span>` : ""}</span></label><button class="x" data-a="taskDel" data-id="${t.id}" aria-label="Görevi sil: ${esc(t.text)}">×</button></div>`).join("") : `<p class="small faint" style="padding:6px 0">Boş gün</p>`}</div></div>`; }).join("")}</div>
+  <div class="week">${DAYS.map((d, i) => { const ts = T.filter(t => t.day === i); return `<div class="card day ${i === ti ? "today" : ""}"><h3>${d}${i === ti ? ` <span class="pill form">Bugün</span>` : ""}</h3><div class="list" style="margin-top:6px">${ts.length ? ts.map(t => `<div class="task ${t.done ? "done" : ""}${i < ti && !t.done ? " late" : ""}"><label class="tl"><input type="checkbox" data-c="taskDone" data-id="${t.id}"${t.done ? " checked" : ""} aria-label="${esc(t.text)}, tamamlandı"><span class="tt">${esc(t.text)}${t.s && SUBJ[t.s] ? ` <span class="pill" data-g="${dg(t.s)}">${esc(SUBJ[t.s].n)}</span>` : ""}${t.min ? ` <span class="faint small">${t.min} dk</span>` : ""}${i < ti && !t.done ? ` <span class="pill warn">Gecikti</span>` : ""}</span></label>${gorevDuzBtn(t)}<button class="x" data-a="taskDel" data-id="${t.id}" aria-label="Görevi sil: ${esc(t.text)}">×</button></div>`).join("") : `<p class="small faint" style="padding:6px 0">Boş gün</p>`}</div></div>`; }).join("")}</div>
   </div>`;
 }
 
@@ -8313,6 +8325,7 @@ Object.assign(OZ_ACT, {
   renkSec(d) { if (d.v === "pal") renkKaydet(d.k, null); else if (rkHex(d.v)) renkKaydet(d.k, "#" + rkHex(d.v)); render(); },
   renkSifirla() { ERISIM.pal = "mercan"; LS.set("ake.pal", "mercan"); LS.del("ake.ozel"); LS.del("ake.ozelcss"); renkUygula(); render(); toast("Renkler varsayılana döndü."); },
   planIlkGorev() {
+    if (UI.gDuz) { UI.gDuz = null; render(); }
     const f = document.querySelector('form[data-s="addTask"]'); if (!f) return;
     const az = matchMedia("(prefers-reduced-motion: reduce)").matches || ERISIM.hareket === "off";
     f.scrollIntoView({ block: "center", behavior: az ? "auto" : "smooth" });
@@ -11459,6 +11472,12 @@ Bu sonucu 6-10 satırda yorumla: güçlü yanı, en acil 3 konu ve gelecek hafta
   planResetOnay() { const ids = S.plan.tasks.filter(t => t.done).map(t => t.id); if (!ids.length) { UI.modal = null; render(); return; } S.plan.tasks.forEach(t => { if (ids.includes(t.id)) t.done = false; }); touch("plan"); UI.modal = null; UI.undoTask = null; UI.undoReset = ids; toastGeri(`Hafta sıfırlandı (${ids.length} görev)`, 6000); },
   planClearAsk() { openModal("Plan silinsin mi?", "<p>Haftalık plandaki bütün görevler silinecek.</p>", [{ l: "Vazgeç", a: "modalClose" }, { l: "Sil", a: "planClear", k: "pri" }]); },
   planClear() { S.plan.tasks = []; touch("plan"); UI.modal = null; render(); },
+  taskEdit(d) {
+    const t = S.plan.tasks.find(x => x.id === d.id); if (!t) return; UI.gDuz = { id: t.id, text: t.text, s: t.s || "", min: t.min || "", day: t.day }; render();
+    const f = document.getElementById("gorevForm"); if (f) { f.scrollIntoView({ block: "center" }); const g = f.querySelector('input[name="text"]'); if (g) g.focus({ preventScroll: true }); }
+  },
+  taskEditIptal() { const id = UI.gDuz && UI.gDuz.id; UI.gDuz = null; render(); gorevOdak(id); },
+  taskEditSil(d) { UI.gDuz = null; ACT.taskDel(d); },
   netGrup(d) { UI.netGrup = d.k; render(); },
   planGun(d) { UI.planGun = +d.v === todayIdx() ? null : +d.v; render(); },
   planYenile() { if (!IN_CLAUDE && HESAP.user) hesapEsitle(); else toast("Hesaba şu an ulaşılamıyor; birazdan tekrar dene."); render(); },
@@ -11549,13 +11568,21 @@ const CHG = {
 };
 const INP = {
   bankQ(el) { UI.bank.q = el.value; UI.bank.lim = 40; const l = document.getElementById("bankList"), c = document.getElementById("bankCount"); if (l) l.innerHTML = bankList(); const n = bankFiltered().length; if (c) c.textContent = n + " soru"; const bt = document.getElementById("bankAllBtn"); if (bt) { bt.textContent = bankAllEtiket(n); bt.disabled = !n; } },
+  gorevTaslak(el) { if (UI.gDuz) UI.gDuz[el.dataset.k] = el.value; },
   chatDraft(el) { UI.chatDraft = el.value; el.style.height = "auto"; el.style.height = Math.min(160, el.scrollHeight) + "px"; },
   paraDraft(el) { UI.paraDraft[el.dataset.id] = el.value; }
 };
+const gorevAlan = (fd, text) => ({ day: Math.max(0, Math.min(6, +fd.get("day") || 0)), text: text.slice(0, 140), s: fd.get("s") || "", min: Math.max(0, Math.min(600, Math.round(+fd.get("min")) || 0)) });
+const gorevOdak = id => { const b = [...document.querySelectorAll(`[data-a="taskEdit"]`)].find(x => x.dataset.id === id && x.offsetParent); if (b) b.focus({ preventScroll: true }); };
 const SUB = {
   onboard(fd) { S.profile.name = String(fd.get("name") || "").trim().slice(0, 40); S.profile.alan = fd.get("alan") || "SAY"; S.profile.gunluk = Math.max(5, Math.min(500, Math.round(+fd.get("gunluk")) || 40)); S.profile.ok = true; touch("profile"); render(); toast("Kaydedildi. İyi çalışmalar!"); },
   chat() { sendChat(UI.chatDraft); },
-  addTask(fd, f) { const text = String(fd.get("text") || "").trim(); if (!text) return; S.plan.tasks.push({ id: uid(), day: +fd.get("day") || 0, text: text.slice(0, 140), s: fd.get("s") || "", min: Math.max(0, Math.min(600, Math.round(+fd.get("min")) || 0)), done: false }); touch("plan"); render(); },
+  editTask(fd) {
+    const D = UI.gDuz, t = D && S.plan.tasks.find(x => x.id === D.id), text = String(fd.get("text") || "").trim(); if (!text) return;
+    UI.gDuz = null; if (!t) { render(); toast("Bu görev artık planında yok."); return; }
+    Object.assign(t, gorevAlan(fd, text)); touch("plan"); toast("Görev güncellendi."); gorevOdak(t.id);
+  },
+  addTask(fd, f) { const text = String(fd.get("text") || "").trim(); if (!text) return; S.plan.tasks.push({ id: uid(), ...gorevAlan(fd, text), done: false }); touch("plan"); render(); },
   addCard(fd) { const f = String(fd.get("f") || "").trim(), b = String(fd.get("b") || "").trim(); if (!f || !b) return; S.myCards.push({ id: uid(), f, b }); touch("cards"); render(); toast("Kart \"Benim kartlarım\" destesine eklendi."); },
   summary(fd) { const s = fd.get("s"), t = String(fd.get("t") || "").trim(); if (!t || !SUBJ[s]) return; aiStream("sum", `${AI_RULES}\n\n${SUBJ[s].n} dersindeki "${t}" konusunu YKS'ye hazırlanan bir öğrenciye özetle: temel kavramlar, formüller ya da kurallar, ÖSYM'nin bu konuyu nasıl sorduğu, sık yapılan 2-3 hata ve kısa çözümlü bir örnek. En fazla 25 satır.`, { cache: { gcTime: 86400000 } }); }
 };

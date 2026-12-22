@@ -87,13 +87,39 @@ void _sunucuHazirla(SahteSunucu s, {required bool uzunAciklama}) {
     ]);
   s.dogruSecenek
     ..clear()
-    ..addAll({'q1': 0, 'q2': 1});
-  s.aciklama = uzunAciklama
-      ? 'Parçada anlamın yalnızca sözcüklerde değil, sözcükler arasındaki ilişkide ve okurun yaşantısında oluştuğu söyleniyor. Bu nedenle doğru yargı, anlamı okurun katkısıyla tamamlanan bir süreç olarak gören seçenektir. '
-          'Diğer seçenekler parçadaki düşünceyle çelişir: sözcüklerin tek başına yeterli olduğunu, herkesin aynı yorumu yaptığını ya da yalnızca yazarın niyetinin belirleyici olduğunu savunmak, parçanın ana düşüncesine ters düşer. '
-          'Ayrıca paragrafların yaşantıdan bağımsız yazılması gerektiği düşüncesi parçada hiç geçmez. Bu tür sorularda önce ana düşünceyi tek cümleyle yaz, sonra her seçeneği bu cümleyle karşılaştır; çelişen seçenekleri eleyince doğru cevap kendiliğinden kalır.'
-      : 'x + y = 12 ve x · y = 35 olduğundan sayılar 5 ve 7’dir. |x − y| = 2 bulunur.';
+    ..addAll({'q1': 0, 'q2': 1, 'q4': 1});
+  // Çözüm sorunun kendisine aittir (gerçek sunucu da kendi kaydından döndürür).
+  s.aciklamalar.addAll({
+    'q1': uzunAciklama ? _uzunCozum : 'Okurun yaşantısı anlama katkı verir; doğru yargı budur.',
+    'q2': 'x + y = 12 ve x · y = 35 olduğundan sayılar 5 ve 7’dir. |x − y| = 2 bulunur.',
+    'q4': _denemeYaziCozumu,
+  });
 }
+
+const _uzunCozum = 'Parçada anlamın yalnızca sözcüklerde değil, sözcükler arasındaki ilişkide ve okurun yaşantısında oluştuğu söyleniyor. Bu nedenle doğru yargı, anlamı okurun katkısıyla tamamlanan bir süreç olarak gören seçenektir. '
+    'Diğer seçenekler parçadaki düşünceyle çelişir: sözcüklerin tek başına yeterli olduğunu, herkesin aynı yorumu yaptığını ya da yalnızca yazarın niyetinin belirleyici olduğunu savunmak, parçanın ana düşüncesine ters düşer. '
+    'Ayrıca paragrafların yaşantıdan bağımsız yazılması gerektiği düşüncesi parçada hiç geçmez. Bu tür sorularda önce ana düşünceyi tek cümleyle yaz, sonra her seçeneği bu cümleyle karşılaştır; çelişen seçenekleri eleyince doğru cevap kendiliğinden kalır.';
+const _denemeYaziCozumu = 'Parça, deneme yazarının kesin sonuç vermediğini, okuru birlikte düşünmeye çağırdığını söylüyor.';
+
+/// Gerçek sunucu gibi: Paragraf çalışmasında yalnız Paragraf soruları (q1, q4); denemede Türkçe ve Matematik (q1, q2).
+void _havuz(SahteSunucu s, {required bool paragraf}) {
+  final ilk = s.sorular.firstWhere((q) => q['id'] == 'q1');
+  s.sorular
+    ..clear()
+    ..addAll([ilk, paragraf ? Map.of(_paragraf2) : Map.of(_matSorusu)]);
+}
+
+const Map<String, dynamic> _paragraf2 = {
+  'id': 'q4', 's': 'turkce', 't': 'Paragraf', 'd': 1,
+  'p': 'Deneme yazarı kesin sonuçlar vermez; bir düşüncenin çevresinde dolaşır ve okuru birlikte düşünmeye çağırır.',
+  'q': 'Bu parçaya göre deneme yazarının amacı aşağıdakilerden hangisidir?',
+  'o': ['Bilimsel bir gerçeği kanıtlamak', 'Okuru birlikte düşünmeye çağırmak', 'Bir olayı sırasıyla anlatmak', 'Okura kurallar koymak', 'Kesin yargılara varmak'],
+};
+const Map<String, dynamic> _matSorusu = {
+  'id': 'q2', 's': 'mat', 't': 'Sayılar', 'd': 2,
+  'q': 'x ve y pozitif tam sayılardır. x + y = 12 ve x · y = 35 ise |x − y| kaçtır?',
+  'o': ['|x − y| = 1', '|x − y| = 2', '|x − y| = 3', '|x − y| = 4', '|x − y| = 5'],
+};
 
 UygulamaModeli _model(SahteSunucu s) {
   final api = AkeApi(taban: 'https://test.ake', istemci: s.istemci, depo: BellekDeposu());
@@ -261,6 +287,7 @@ void main() {
       await ek('21-soru-sec-ders-$tema');
       await dokun('Türkçe');
       await ek('22-soru-sec-konu-$tema');
+      _havuz(s, paragraf: true);
       await dokun('Paragraf');
       await ek('30-soru-okuma-$tema');
       await dokun('Sözcükler tek başına yeterli bir anlam taşır.'); // B: yanlış şık (doğru: A)
@@ -269,12 +296,16 @@ void main() {
       await ek('32-soru-yanlis-aciklama-$tema');
       await dokun('Sonraki soru');
       await ek('33-soru-2-$tema');
-      await dokun('|x – y| = 2'); // doğru şık (ekranda eksi işareti kısa çizgi olarak çizilir: MatMetin)
+      await dokun('Okuru birlikte düşünmeye çağırmak'); // doğru şık (B)
       await dokun('Cevapla');
+      // Ekrandaki doğru cevap ve çözüm bu soruya ait olmalı (22 Aralık'ta test verisi matematik cevabını paragraf çözümüyle gösteriyordu).
+      expect(find.textContaining('Doğru cevap: B) Okuru birlikte düşünmeye çağırmak'), findsOneWidget);
+      expect(find.textContaining(_denemeYaziCozumu, findRichText: true), findsWidgets);
       await ek('34-soru-dogru-$tema');
       await dokun('Bitir');
       await ek('40-sonuc-$tema');
       await dokun('Ana sayfaya dön');
+      _havuz(s, paragraf: false);
       // Deneme (süreli; zamanlayıcı çalıştığı için sabit bekleme yok)
       await sekme(2);
       await dokunKisa(find.byKey(const ValueKey('deneme-tur-TYT'))); // test havuzunda yalnız TYT dersleri var (profil alanı Sayısal olsa da)
@@ -363,6 +394,17 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('gorev-kaydet')));
       await ek('64-plan-gorev-eklendi-$tema');
+      // Odak Odası: aynı sayaç, tam sayfa (sayaç başlatılmadan görüntülenir)
+      if (find.byKey(const ValueKey('odak-tam')).evaluate().isEmpty) {
+        await t.scrollUntilVisible(find.byKey(const ValueKey('odak-tam')), 250, scrollable: sayfaKaydiriciIlk());
+      }
+      await t.ensureVisible(find.byKey(const ValueKey('odak-tam')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('odak-tam')));
+      await ek('65-odak-odasi-$tema');
+      expect(find.byKey(const ValueKey('odak-odasi-sayfa')), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('odak-oda-geri')));
+      await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('menu-geri')));
       await t.pumpAndSettle();
       // Premium hesapta menüye iki giriş eklenir; dar ekranda Ayarlar kıvrımın altında kalabilir.
@@ -557,6 +599,10 @@ SahteSunucu _premiumSunucu() {
   s.dogruSecenek
     ..clear()
     ..addAll({'q2': 1, 'q3': 0});
+  s.aciklamalar.addAll({
+    'q2': 'x + y = 12 ve x · y = 35 olduğundan sayılar 5 ve 7’dir. |x − y| = 2 bulunur.',
+    'q3': 'a + b = 9 ve a · b = 20 olduğundan sayılar 4 ve 5’tir. |a − b| = 1 bulunur.',
+  });
   return s;
 }
 

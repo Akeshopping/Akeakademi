@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../durum/uygulama.dart';
 import 'marka.dart';
 import 'ortak.dart';
+import 'ake_tasarim.dart';
 import 'tema.dart';
 
 /// Açılış + ücretsiz giriş. Giriş e-postaya gelen 8 haneli kodla yapılır (mevcut AKE hesabı; şifre yok).
@@ -184,7 +185,7 @@ class _Kahraman extends StatelessWidget {
   Widget build(BuildContext context) {
     final ust = MediaQuery.paddingOf(context).top;
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 260),
+      duration: gecisSuresi(context, const Duration(milliseconds: 260)),
       curve: Curves.easeOutCubic,
       padding: EdgeInsets.fromLTRB(24, ust + (sikisik ? 12 : (kucuk ? 22 : 44)), 24, sikisik ? 14 : (kucuk ? 24 : 40)),
       decoration: const BoxDecoration(
@@ -194,7 +195,7 @@ class _Kahraman extends StatelessWidget {
       child: Column(children: [
         Semantics(
           label: 'AKE Akademi amblemi',
-          child: AnimatedContainer(duration: const Duration(milliseconds: 260), curve: Curves.easeOutCubic, width: sikisik ? 40 : (kucuk ? 56 : 88), child: AkeAmblem(genislik: sikisik ? 40 : (kucuk ? 56 : 88))),
+          child: AnimatedContainer(duration: gecisSuresi(context, const Duration(milliseconds: 260)), curve: Curves.easeOutCubic, width: sikisik ? 40 : (kucuk ? 56 : 88), child: AkeAmblem(genislik: sikisik ? 40 : (kucuk ? 56 : 88))),
         ),
         SizedBox(height: sikisik ? 8 : (kucuk ? 12 : 20)),
         const Text('YKS 2027', style: TextStyle(color: Color(0xFFF9A99D), fontWeight: FontWeight.w700, fontSize: 12, letterSpacing: 3.2)),

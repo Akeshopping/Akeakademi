@@ -106,6 +106,37 @@ class AkeTok extends ThemeExtension<AkeTok> {
     ustMetin2: Color(0xFFD2CAD4),
   );
 
+  /// Yüksek kontrast: ikincil yazı ve çizgiler mürekkebe yaklaşır (site `data-kontrast="yuksek"` ile aynı oranlar). Durum ve vurgu renkleri değişmez.
+  AkeTok yuksekKontrast() {
+    Color k(double a) => Color.lerp(kagit, murekkep, a)!;
+    return AkeTok(
+      koyu: koyu,
+      kagit: kagit,
+      kart: kart,
+      girinti: girinti,
+      yukselen: yukselen,
+      murekkep: murekkep,
+      murekkep2: k(0.92),
+      murekkep3: k(0.84),
+      cizgi: k(0.66),
+      cizgiGuclu: murekkep,
+      mercan: mercan,
+      mercanUstu: mercanUstu,
+      mercanYumusak: mercanYumusak,
+      mercanDeko: mercanDeko,
+      mercanAcik: mercanAcik,
+      dogru: dogru,
+      dogruZemin: dogruZemin,
+      yanlis: yanlis,
+      yanlisZemin: yanlisZemin,
+      uyari: uyari,
+      uyariZemin: uyariZemin,
+      ustCubuk: ustCubuk,
+      ustMetin: ustMetin,
+      ustMetin2: ustMetin2,
+    );
+  }
+
   @override
   AkeTok copyWith() => this;
 
@@ -175,8 +206,10 @@ class AkeYazi {
 }
 
 /// [palet] ve [ozel]: Ayarlar → Görünüm seçimi (bkz. palet.dart). Varsayılan Mercan, özel renk yok = eski görünüm.
-ThemeData akeTema({required bool koyu, String palet = 'mercan', Color? ozel}) {
-  final t = akeJetonu(koyu: koyu, palet: palet, ozel: ozel);
+/// [kontrast]: yüksek kontrast. [hareket]: 'normal' | 'azalt' | 'kapali' (sayfa geçişi: kayma / yalnız solma / yok).
+ThemeData akeTema({required bool koyu, String palet = 'mercan', Color? ozel, bool kontrast = false, String hareket = 'normal'}) {
+  final taban = akeJetonu(koyu: koyu, palet: palet, ozel: ozel);
+  final t = kontrast ? taban.yuksekKontrast() : taban;
   final sema = ColorScheme(
     brightness: koyu ? Brightness.dark : Brightness.light,
     primary: t.mercan,
@@ -198,22 +231,32 @@ ThemeData akeTema({required bool koyu, String palet = 'mercan', Color? ozel}) {
     dividerColor: t.cizgi,
     splashFactory: NoSplash.splashFactory,
     highlightColor: Colors.transparent,
-    pageTransitionsTheme: const PageTransitionsTheme(builders: {
-      TargetPlatform.android: FadeUpwardsPageTransitionsBuilder(),
-      TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
-    }),
+    pageTransitionsTheme: hareket == 'normal'
+        ? const PageTransitionsTheme(builders: {
+            TargetPlatform.android: FadeUpwardsPageTransitionsBuilder(),
+            TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+          })
+        : PageTransitionsTheme(builders: {for (final p in TargetPlatform.values) p: _SadeGecis(solma: hareket == 'azalt')}),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: t.kart,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       labelStyle: TextStyle(color: t.murekkep2),
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: t.cizgiGuclu)),
-      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: t.cizgiGuclu)),
-      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: t.mercan, width: 2)),
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide(color: t.cizgiGuclu)),
+      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide(color: t.cizgiGuclu)),
+      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide(color: t.mercan, width: 2)),
     ),
     textSelectionTheme: TextSelectionThemeData(cursorColor: t.mercan, selectionHandleColor: t.mercan),
     progressIndicatorTheme: ProgressIndicatorThemeData(color: t.mercan, linearTrackColor: t.cizgi),
   );
+}
+
+/// Hareket Azaltılmış: sayfa yalnız solarak gelir. Kapalı: geçiş yok.
+class _SadeGecis extends PageTransitionsBuilder {
+  final bool solma;
+  const _SadeGecis({required this.solma});
+  @override
+  Widget buildTransitions<T>(PageRoute<T> route, BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, Widget child) => solma ? FadeTransition(opacity: animation, child: child) : child;
 }
 
 /// Basılınca hafifçe küçülen dokunma alanı (mikro etkileşim). Her zaman en az 48 dp yüksekliğinde kullanılmalıdır.
@@ -256,12 +299,12 @@ class _AkeDokunState extends State<AkeDokun> {
         onTapCancel: aktif ? () => _ayarla(false) : null,
         onTap: widget.basinca,
         child: AnimatedScale(
-          scale: _basili ? 0.97 : 1.0,
-          duration: const Duration(milliseconds: 120),
+          scale: _basili && !hareketAz(context) ? 0.97 : 1.0,
+          duration: gecisSuresi(context, const Duration(milliseconds: 120)),
           curve: Curves.easeOut,
           child: AnimatedOpacity(
             opacity: _basili ? 0.9 : 1.0,
-            duration: const Duration(milliseconds: 120),
+            duration: gecisSuresi(context, const Duration(milliseconds: 120), solma: true),
             child: DecoratedBox(
               position: DecorationPosition.foreground,
               decoration: BoxDecoration(borderRadius: widget.yaricap ?? BorderRadius.circular(14), border: _odak ? Border.all(color: context.ake.mercan, width: 2) : null),
@@ -276,7 +319,7 @@ class _AkeDokunState extends State<AkeDokun> {
 
 enum DugmeTuru { dolu, cizgili, metin }
 
-/// Site düğmeleri: dolu mercan, çizgili, metin. 52 dp yükseklik, 12 dp yarıçap.
+/// Site düğmeleri: dolu mercan, çizgili, metin. 52 dp yükseklik, 10 dp yarıçap (AKE Design System 1.0).
 class AkeDugme extends StatelessWidget {
   final String etiket;
   final VoidCallback? basinca;
@@ -314,13 +357,13 @@ class AkeDugme extends StatelessWidget {
     final govde = Container(
       constraints: BoxConstraints(minHeight: kompakt ? 48 : 52, minWidth: genis ? double.infinity : 0),
       padding: EdgeInsets.symmetric(horizontal: kompakt ? 16 : 20, vertical: kompakt ? 8 : 12),
-      decoration: BoxDecoration(color: zemin, borderRadius: BorderRadius.circular(12), border: Border.all(color: kenar)),
+      decoration: BoxDecoration(color: zemin, borderRadius: BorderRadius.circular(10), border: Border.all(color: kenar)),
       child: Row(mainAxisSize: genis ? MainAxisSize.max : MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
         if (simge != null) ...[Icon(simge, size: 20, color: yazi), const SizedBox(width: 8)],
         Flexible(child: Text(etiket, textAlign: TextAlign.center, style: TextStyle(color: yazi, fontSize: kompakt ? 14 : 16, fontWeight: FontWeight.w700))),
       ]),
     );
-    final yuzey = camli ? ClipRRect(borderRadius: BorderRadius.circular(12), child: BackdropFilter(filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14), child: govde)) : govde;
+    final yuzey = camli ? ClipRRect(borderRadius: BorderRadius.circular(10), child: BackdropFilter(filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14), child: govde)) : govde;
     return AkeDokun(basinca: basinca, child: yuzey);
   }
 
@@ -328,7 +371,7 @@ class AkeDugme extends StatelessWidget {
   static bool aktifCam(BuildContext context) => camYuzeyiHesapla(context, CamAlani.of(context)).cam;
 }
 
-/// Kart: beyaz/koyu yüzey, ince çizgi, 16 dp yarıçap. [basinca] verilirse dokunulabilir kart olur.
+/// Kart: beyaz/koyu yüzey, ince çizgi, 12 dp yarıçap. [basinca] verilirse dokunulabilir kart olur.
 class KartKutu extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry padding;
@@ -336,7 +379,7 @@ class KartKutu extends StatelessWidget {
   final Color? kenar;
   final VoidCallback? basinca;
   final double yaricap;
-  const KartKutu({super.key, required this.child, this.padding = const EdgeInsets.all(16), this.renk, this.kenar, this.basinca, this.yaricap = 16});
+  const KartKutu({super.key, required this.child, this.padding = const EdgeInsets.all(16), this.renk, this.kenar, this.basinca, this.yaricap = 12});
 
   @override
   Widget build(BuildContext context) {
@@ -348,7 +391,7 @@ class KartKutu extends StatelessWidget {
         color: renk ?? t.kart,
         borderRadius: BorderRadius.circular(yaricap),
         border: Border.all(color: kenar ?? t.cizgi),
-        boxShadow: t.koyu ? null : const [BoxShadow(color: Color(0x0D28232C), blurRadius: 2, offset: Offset(0, 1)), BoxShadow(color: Color(0x1428232C), blurRadius: 24, spreadRadius: -14, offset: Offset(0, 10))],
+        boxShadow: t.koyu ? null : const [BoxShadow(color: Color(0x0D28232C), blurRadius: 2, offset: Offset(0, 1))],
       ),
       child: child,
     );

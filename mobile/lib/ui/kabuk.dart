@@ -239,7 +239,7 @@ class _AltGezinme extends StatelessWidget {
                     height: 58,
                     child: Column(mainAxisAlignment: MainAxisAlignment.start, children: [
                       // Sitedeki gibi: etkin sekmede üstte mercan çizgi, simge mercan; pasifte ince çizgili gri simge.
-                      AnimatedContainer(duration: const Duration(milliseconds: 200), curve: Curves.easeOut, width: i == secili ? 32 : 0, height: 2.5, decoration: BoxDecoration(color: context.ake.mercanAcik, borderRadius: BorderRadius.circular(2))),
+                      AnimatedContainer(duration: gecisSuresi(context, const Duration(milliseconds: 200)), curve: Curves.easeOut, width: i == secili ? 32 : 0, height: 2.5, decoration: BoxDecoration(color: context.ake.mercanAcik, borderRadius: BorderRadius.circular(2))),
                       const SizedBox(height: 7),
                       Icon(_sekmeler[i].simge, size: 22, color: i == secili ? context.ake.mercanAcik : pasif),
                       const SizedBox(height: 3),

@@ -190,6 +190,19 @@ class _PlanSekmesiState extends State<PlanSekmesi> {
     await _degistir((l) => [...l, g]);
   }
 
+  /// Düzenleme: aynı kimlik, aynı sıra, aynı "yapıldı" durumu; yalnız metin, gün, ders ve süre değişir (site ile aynı).
+  Future<void> _duzenle(GorevKaydi eski) async {
+    final g = await showModalBottomSheet<GorevKaydi>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => _GorevFormu(ilkGun: eski.gun, eski: eski),
+    );
+    if (g == null) return;
+    // Araya başka cihazdan yazma girdiyse güncel "yapıldı" durumu korunur; görev orada silinmişse geri diriltilmez.
+    await _degistir((l) => [for (final x in l) x.id == eski.id ? GorevKaydi(id: x.id, gun: g.gun, metin: g.metin, ders: g.ders, dakika: g.dakika, bitti: x.bitti) : x]);
+  }
+
   /// "Haftayı sıfırla": YALNIZ Plan ekranında, listede en az bir TAMAMLANMIŞ görev varken görünür (yoksa sıfırlanacak bir şey yok).
   /// Onaydan sonra yanlış dokunmaya karşı 6 sn "Geri al": sıfırlanan görevlerin "yapıldı" işareti aynı kimliklerle geri yazılır.
   Future<void> _sifirlaSor() async {
@@ -309,6 +322,7 @@ class _PlanSekmesiState extends State<PlanSekmesi> {
         sonrakiGun: [for (var k = 1; k <= 7; k++) (gun + k) % 7].cast<int?>().firstWhere((d) => liste.any((p) => p.gun == d && !p.bitti), orElse: () => null),
         isaretle: (id, v) => _degistir((l) => [for (final x in l) x.id == id ? x.kopya(bitti: v) : x]),
         sil: _sil,
+        duzenle: _duzenle,
         ekle: () => _ekle(gun),
         bugune: () => setState(() => _secili = null),
         mesgul: _kaydediliyor,
@@ -324,6 +338,7 @@ class _PlanSekmesiState extends State<PlanSekmesi> {
           gorevler: liste.where((p) => p.gun == g).toList(),
           isaretle: (id, v) => _degistir((l) => [for (final x in l) x.id == id ? x.kopya(bitti: v) : x]),
           sil: _sil,
+          duzenle: _duzenle,
           mesgul: _kaydediliyor,
         ),
         const SizedBox(height: 12),
@@ -331,7 +346,7 @@ class _PlanSekmesiState extends State<PlanSekmesi> {
     ];
     final sag = <Widget>[
       // Odak odası: görevlerden sonra, kompakt kart (büyük sayaç görevleri aşağı itmesin)
-      OdakKarti(model: widget.model, hesapBugunDk: _bugunFm, kompakt: true),
+      OdakKarti(model: widget.model, hesapBugunDk: _bugunFm, kompakt: true, gorev: liste.where((g) => g.gun == bugun && !g.bitti).map((g) => g.metin).firstOrNull),
       const SizedBox(height: 14),
       if (liste.any((g) => g.bitti)) ...[
         // Alt alta, tam genişlik: yan yana iki yıkıcı düğme dar ekranda ve 2× yazıda yanlış dokunmaya açıktı.
@@ -349,7 +364,7 @@ class _PlanSekmesiState extends State<PlanSekmesi> {
         ),
         const SizedBox(height: 12),
       ],
-      Text('Haftalık görevlerin sitedeki planla aynıdır; burada ekleyip işaretleyebilirsin.', style: TextStyle(color: t.murekkep2, height: 1.4)),
+      Text('Haftalık görevlerin sitedeki planla aynıdır; burada ekleyip düzenleyebilir ve işaretleyebilirsin.', style: TextStyle(color: t.murekkep2, height: 1.4)),
       const SizedBox(height: 6),
       Text('AI ile plan hazırlama mobilde henüz yok.', style: TextStyle(color: t.murekkep2, fontSize: 12.5)),
     ];
@@ -434,6 +449,7 @@ class _GunKarti extends StatelessWidget {
   final int? sonrakiGun;
   final void Function(String id, bool bitti) isaretle;
   final void Function(String id) sil;
+  final void Function(GorevKaydi g) duzenle;
   final VoidCallback ekle;
   final VoidCallback bugune;
   final bool mesgul;
@@ -441,7 +457,7 @@ class _GunKarti extends StatelessWidget {
   final bool kompaktUst;
   final Widget? ekleSimge;
   final Widget? serit;
-  const _GunKarti({required this.gun, required this.bugunMu, required this.planBos, required this.gorevler, required this.sonrakiGun, required this.isaretle, required this.sil, required this.ekle, required this.bugune, required this.mesgul, this.kompaktUst = false, this.ekleSimge, this.serit});
+  const _GunKarti({required this.gun, required this.bugunMu, required this.planBos, required this.gorevler, required this.sonrakiGun, required this.isaretle, required this.sil, required this.duzenle, required this.ekle, required this.bugune, required this.mesgul, this.kompaktUst = false, this.ekleSimge, this.serit});
 
   @override
   Widget build(BuildContext context) {
@@ -516,16 +532,16 @@ class _GunKarti extends StatelessWidget {
               decoration: BoxDecoration(color: t.mercanYumusak, borderRadius: BorderRadius.circular(14), border: Border.all(color: t.mercan)),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('SIRADAKİ GÖREV', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: .8, color: t.murekkep2)),
-                _Gorev(g: yarim.first, isaretle: isaretle, sil: sil, mesgul: mesgul, ustCizgi: false),
+                _Gorev(g: yarim.first, isaretle: isaretle, sil: sil, duzenle: duzenle, mesgul: mesgul, ustCizgi: false),
               ]),
             ),
             seritKutu,
-            for (final g in yarim.skip(1)) _Gorev(g: g, isaretle: isaretle, sil: sil, mesgul: mesgul),
+            for (final g in yarim.skip(1)) _Gorev(g: g, isaretle: isaretle, sil: sil, duzenle: duzenle, mesgul: mesgul),
           ],
           if (bitti.isNotEmpty) ...[
             const SizedBox(height: 10),
             Text('Tamamlananlar · ${bitti.length}', key: const ValueKey('plan-tamamlananlar'), style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w700, fontSize: 13)),
-            for (final g in bitti) _Gorev(g: g, isaretle: isaretle, sil: sil, mesgul: mesgul),
+            for (final g in bitti) _Gorev(g: g, isaretle: isaretle, sil: sil, duzenle: duzenle, mesgul: mesgul),
           ],
         ],
       ]),
@@ -539,8 +555,9 @@ class _Gun extends StatelessWidget {
   final List<GorevKaydi> gorevler;
   final void Function(String id, bool bitti) isaretle;
   final void Function(String id) sil;
+  final void Function(GorevKaydi g) duzenle;
   final bool mesgul;
-  const _Gun({required this.gun, required this.bugun, required this.gorevler, required this.isaretle, required this.sil, required this.mesgul});
+  const _Gun({required this.gun, required this.bugun, required this.gorevler, required this.isaretle, required this.sil, required this.duzenle, required this.mesgul});
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
@@ -555,7 +572,7 @@ class _Gun extends StatelessWidget {
         ]),
         const SizedBox(height: 6),
         // yarım kalanlar önce, tamamlananlar sonra (sakin hiyerarşi); görev verisi ve sırası belgede değişmez
-        for (final g in [...gorevler.where((x) => !x.bitti), ...gorevler.where((x) => x.bitti)]) _Gorev(g: g, isaretle: isaretle, sil: sil, mesgul: mesgul),
+        for (final g in [...gorevler.where((x) => !x.bitti), ...gorevler.where((x) => x.bitti)]) _Gorev(g: g, isaretle: isaretle, sil: sil, duzenle: duzenle, mesgul: mesgul),
       ]),
     );
   }
@@ -565,9 +582,10 @@ class _Gorev extends StatelessWidget {
   final GorevKaydi g;
   final void Function(String id, bool bitti) isaretle;
   final void Function(String id) sil;
+  final void Function(GorevKaydi g) duzenle;
   final bool mesgul;
   final bool ustCizgi;
-  const _Gorev({required this.g, required this.isaretle, required this.sil, required this.mesgul, this.ustCizgi = true});
+  const _Gorev({required this.g, required this.isaretle, required this.sil, required this.duzenle, required this.mesgul, this.ustCizgi = true});
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
@@ -609,6 +627,14 @@ class _Gorev extends StatelessWidget {
         ),
         MergeSemantics(child: Semantics(
           button: true,
+          label: 'Görevi düzenle: ${g.metin}',
+          child: AkeDokun(
+            basinca: mesgul ? null : () => duzenle(g),
+            child: SizedBox(key: ValueKey('gorev-duzenle-${g.id}'), width: 48, height: 48, child: Icon(Icons.edit_outlined, color: t.murekkep3, size: 20)),
+          ),
+        )),
+        MergeSemantics(child: Semantics(
+          button: true,
           label: 'Görevi sil: ${g.metin}',
           child: AkeDokun(
             basinca: mesgul ? null : () => sil(g.id),
@@ -623,16 +649,17 @@ class _Gorev extends StatelessWidget {
 /// Görev ekleme formu (alt sayfa): metin, gün, ders, süre.
 class _GorevFormu extends StatefulWidget {
   final int ilkGun;
-  const _GorevFormu({required this.ilkGun});
+  final GorevKaydi? eski; // dolu ise düzenleme
+  const _GorevFormu({required this.ilkGun, this.eski});
   @override
   State<_GorevFormu> createState() => _GorevFormuState();
 }
 
 class _GorevFormuState extends State<_GorevFormu> {
-  final TextEditingController _metin = TextEditingController();
+  late final TextEditingController _metin = TextEditingController(text: widget.eski?.metin ?? '');
   late int _gun = widget.ilkGun;
-  String _ders = '';
-  int _dk = 30;
+  late String _ders = widget.eski?.ders ?? '';
+  late int _dk = widget.eski?.dakika ?? 30;
 
   @override
   void dispose() {
@@ -644,10 +671,10 @@ class _GorevFormuState extends State<_GorevFormu> {
   Widget build(BuildContext context) {
     final t = context.ake;
     final bos = _metin.text.trim().isEmpty;
-    Widget chip(String ad, bool secili, VoidCallback f, {String? anahtar}) => Semantics(
+    Widget chip(String etiket, bool secili, VoidCallback f, {String? ad, String? anahtar}) => Semantics(
           button: true,
           selected: secili,
-          label: ad,
+          label: ad ?? etiket,
           child: ExcludeSemantics(
             child: AkeDokun(
               basinca: f,
@@ -655,9 +682,9 @@ class _GorevFormuState extends State<_GorevFormu> {
                 key: anahtar == null ? null : ValueKey(anahtar),
                 constraints: const BoxConstraints(minHeight: 44, minWidth: 52),
                 padding: const EdgeInsets.symmetric(horizontal: 12),
-                alignment: Alignment.center,
                 decoration: BoxDecoration(color: secili ? t.girinti : t.kart, borderRadius: BorderRadius.circular(12), border: Border.all(color: secili ? t.murekkep : t.cizgi, width: secili ? 1.6 : 1)),
-                child: Text(ad, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: secili ? t.murekkep : t.murekkep2)),
+                // Center'ın çarpanları: seçenek yazısı kadar yer kaplar, satıra birkaçı sığar.
+                child: Center(widthFactor: 1, heightFactor: 1, child: Text(etiket, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: secili ? t.murekkep : t.murekkep2))),
               ),
             ),
           ),
@@ -666,7 +693,7 @@ class _GorevFormuState extends State<_GorevFormu> {
       padding: EdgeInsets.fromLTRB(16, 0, 16, 16 + MediaQuery.viewInsetsOf(context).bottom),
       child: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text('Yeni görev', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+          Text(widget.eski == null ? 'Yeni görev' : 'Görevi düzenle', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
           const SizedBox(height: 12),
           TextField(
             key: const ValueKey('gorev-metin'),
@@ -679,23 +706,24 @@ class _GorevFormuState extends State<_GorevFormu> {
           const SizedBox(height: 8),
           Text('Gün', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w700, fontSize: 13)),
           const SizedBox(height: 6),
-          Wrap(spacing: 6, runSpacing: 6, children: [for (var i = 0; i < 7; i++) chip(gunAdlari[i].substring(0, 3), _gun == i, () => setState(() => _gun = i), anahtar: 'gun-$i')]),
+          Wrap(spacing: 6, runSpacing: 6, children: [for (var i = 0; i < 7; i++) chip(_kisaGun[i], _gun == i, () => setState(() => _gun = i), ad: gunAdlari[i], anahtar: 'gun-$i')]),
           const SizedBox(height: 12),
           Text('Ders (isteğe bağlı)', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w700, fontSize: 13)),
           const SizedBox(height: 6),
           Wrap(spacing: 6, runSpacing: 6, children: [
             chip('Yok', _ders.isEmpty, () => setState(() => _ders = '')),
-            for (final d in ['turkce', 'mat', 'geo', 'fizik', 'kimya', 'biyoloji', 'tarih', 'cografya', 'edebiyat']) chip(Katalog.dersAdi(d), _ders == d, () => setState(() => _ders = d)),
+            // Sitede seçilmiş başka bir ders (ör. AYT dersi) düzenlemede kaybolmaz: listede yoksa eklenir.
+            for (final d in {'turkce', 'mat', 'geo', 'fizik', 'kimya', 'biyoloji', 'tarih', 'cografya', 'edebiyat', if ((widget.eski?.ders ?? '').isNotEmpty) widget.eski!.ders}) chip(Katalog.dersAdi(d), _ders == d, () => setState(() => _ders = d)),
           ]),
           const SizedBox(height: 12),
           Text('Süre', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w700, fontSize: 13)),
           const SizedBox(height: 6),
-          Wrap(spacing: 6, runSpacing: 6, children: [for (final d in [0, 15, 30, 45, 60, 90]) chip(d == 0 ? 'Süresiz' : '$d dk', _dk == d, () => setState(() => _dk = d))]),
+          Wrap(spacing: 6, runSpacing: 6, children: [for (final d in ({0, 15, 30, 45, 60, 90, if (widget.eski != null) widget.eski!.dakika}.toList()..sort())) chip(d == 0 ? 'Süresiz' : '$d dk', _dk == d, () => setState(() => _dk = d))]),
           const SizedBox(height: 16),
           AkeDugme(
-            'Ekle',
+            widget.eski == null ? 'Ekle' : 'Kaydet',
             key: const ValueKey('gorev-kaydet'),
-            basinca: bos ? null : () => Navigator.of(context).pop(GorevKaydi(id: yeniGorevKimligi(), gun: _gun, metin: _metin.text.trim(), ders: _ders, dakika: _dk, bitti: false)),
+            basinca: bos ? null : () => Navigator.of(context).pop(GorevKaydi(id: widget.eski?.id ?? yeniGorevKimligi(), gun: _gun, metin: _metin.text.trim(), ders: _ders, dakika: _dk, bitti: widget.eski?.bitti ?? false)),
           ),
         ]),
       ),

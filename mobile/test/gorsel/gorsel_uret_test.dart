@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'dart:ui' show DisplayFeature, DisplayFeatureState, DisplayFeatureType;
 
 import 'package:ake_akademi/durum/uygulama.dart';
+import 'package:ake_akademi/ui/esik.dart';
 import 'package:ake_akademi/ui/kok.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -12,7 +13,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ake_akademi/ui/soru.dart';
 import 'package:ake_akademi/ui/tema.dart';
+import 'package:ake_akademi/veri/hesap_verisi.dart';
 
+import '../destek/kaydirici_secici.dart';
 import '../ozellik_test.dart' show ekran, model;
 import '../sahte_sunucu.dart';
 import 'font_yukle.dart';
@@ -185,6 +188,78 @@ void main() {
       }
     }
   }
+  // Eşik 2.1: kapı ilerlemesi, Odak Odası, görev düzenleme, net grafiği ve yeni ayarlar (widget render, cihaz değil)
+  Future<void> resimler(WidgetTester t) async {
+    await t.runAsync(() async {
+      for (final e in find.byType(Image).evaluate().toList()) {
+        await precacheImage((e.widget as Image).image, e);
+      }
+    });
+    await t.pump(const Duration(milliseconds: 100));
+  }
+
+  for (final (ad, w, h, koyu, palet, soru) in <(String, double, double, bool, String, int)>[
+    ('390-acik', 390, 844, false, 'mercan', 10),
+    ('390-koyu', 390, 844, true, 'mercan', 26),
+    ('390-zumrut', 390, 844, false, 'zumrut', 40),
+    ('390-lavanta-koyu', 390, 844, true, 'lavanta', 0),
+    ('320-bakir', 320, 640, false, 'bakir', 16),
+    ('820-acik', 820, 1180, false, 'mercan', 26),
+    ('1180-koyu', 1180, 820, true, 'mercan', 26),
+    ('844-yatay', 844, 390, false, 'mercan', 26),
+  ]) {
+    testWidgets('görüntü esik $ad', (t) async {
+      ekran(t, w, yukseklik: h);
+      final simdi = DateTime.now();
+      final alan = doluHesapAlanlari(simdi);
+      ((alan['stats'] as Map)['daily'] as Map)[HesapVerisi.gunAnahtari(simdi)] = {'q': soru, 'c': soru ~/ 2, 'fm': 40, 'tp': {}};
+      for (final e in ((alan['exams'] as Map)['exams'] as List).cast<Map>()) {
+        e['type'] = 'TYT';
+      }
+      final m = model(SahteSunucu()..veriAlanlari = alan);
+      await m.baslat();
+      await m.temaDegistir(koyu ? ThemeMode.dark : ThemeMode.light);
+      await m.paletDegistir(palet);
+      final k = GlobalKey();
+      KapiSahnesi.sonKare = 0;
+      await t.pumpWidget(RepaintBoundary(key: k, child: AkeUygulamasi(model: m)));
+      await t.pumpAndSettle();
+      await resimler(t);
+      await _yaz(t, k, 'esik-$ad-ana');
+      m.menuyeGit(MenuSayfasi.gelisim);
+      await t.pumpAndSettle();
+      await t.dragUntilVisible(find.byKey(const ValueKey('net-grafik')), sayfaKaydiriciIlk(), const Offset(0, -200), maxIteration: 80);
+      await t.ensureVisible(find.byKey(const ValueKey('net-grafik')));
+      await t.pumpAndSettle();
+      await _yaz(t, k, 'esik-$ad-net');
+      m.menuyeGit(MenuSayfasi.ayarlar);
+      await t.pumpAndSettle();
+      await t.dragUntilVisible(find.byKey(const ValueKey('acilis-ilk')), sayfaKaydiriciIlk(), const Offset(0, -200), maxIteration: 80);
+      await t.ensureVisible(find.byKey(const ValueKey('acilis-ilk')));
+      await t.pumpAndSettle();
+      await _yaz(t, k, 'esik-$ad-ayarlar');
+      m.menuyeGit(MenuSayfasi.plan);
+      await t.pumpAndSettle();
+      await _yaz(t, k, 'esik-$ad-plan');
+      await t.dragUntilVisible(find.byKey(const ValueKey('gorev-duzenle-d1')), sayfaKaydiriciIlk(), const Offset(0, -150), maxIteration: 80);
+      await t.ensureVisible(find.byKey(const ValueKey('gorev-duzenle-d1')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('gorev-duzenle-d1')));
+      await t.pumpAndSettle();
+      await _yaz(t, k, 'esik-$ad-duzenle');
+      Navigator.of(t.element(find.byKey(const ValueKey('gorev-metin')))).pop();
+      await t.pumpAndSettle();
+      await t.dragUntilVisible(find.byKey(const ValueKey('odak-tam')), sayfaKaydiriciIlk(), const Offset(0, -150), maxIteration: 80);
+      await t.ensureVisible(find.byKey(const ValueKey('odak-tam')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('odak-tam')));
+      await t.pumpAndSettle();
+      await resimler(t);
+      await _yaz(t, k, 'esik-$ad-odak');
+      await t.pumpWidget(const SizedBox());
+    }, skip: _dizin == null);
+  }
+
   testWidgets('görüntü rota katlanabilir 1000x1100 kat izi (widget render, cihaz değil)', (t) async {
     ekran(t, 1000, yukseklik: 1100);
     t.view.displayFeatures = [const DisplayFeature(bounds: Rect.fromLTWH(540, 0, 20, 1100), type: DisplayFeatureType.fold, state: DisplayFeatureState.unknown)];

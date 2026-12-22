@@ -31,12 +31,30 @@ class CamYuzeyi {
   bool get cam => bulaniklik > 0;
 }
 
+/// Ayarlar → Hareket: 'normal' | 'azalt' | 'kapali'. Kök [MaterialApp] sarar; sarılmamış yerde yalnız cihaz ayarı geçerlidir.
+/// azalt: kayan, dönen ve süren hareket yok; kısa opaklık geçişleri kalır. kapali: hiçbir geçiş yok.
+class HareketAlani extends InheritedWidget {
+  final String hareket;
+  final bool sistemAz; // cihazın "hareketi azalt" ayarı
+  const HareketAlani({super.key, required this.hareket, required this.sistemAz, required super.child});
+  static HareketAlani? maybeOf(BuildContext context) => context.dependOnInheritedWidgetOfExactType<HareketAlani>();
+  @override
+  bool updateShouldNotify(HareketAlani eski) => eski.hareket != hareket || eski.sistemAz != sistemAz;
+}
+
+/// Kayan/dönen/süren hareket gösterilmesin mi (cihaz ayarı ya da uygulamadaki seçim)?
+bool hareketAz(BuildContext context) => MediaQuery.disableAnimationsOf(context) || (HareketAlani.maybeOf(context)?.hareket ?? 'normal') != 'normal';
+
+/// Geçiş süresi. Boyut/konum geçişleri Azaltılmış ve Kapalı'da sıfırdır; [solma] (yalnız opaklık) Azaltılmış'ta kalır.
+Duration gecisSuresi(BuildContext context, Duration d, {bool solma = false}) => (solma ? MediaQuery.disableAnimationsOf(context) : hareketAz(context)) ? Duration.zero : d;
+
 const List<String> kCamDegerleri = ['opak', 'dengeli', 'berrak'];
 
 /// [cam]: 'opak' | 'dengeli' | 'berrak'. Koyu gezinme yüzeyinde en kötü arka plan (beyaz) üzerinde bile pasif etiket ≥ 4.5:1
 /// kalacak değerler (bkz. docs/tasarim-sistemi.md): Berrak %84 örtü, Dengeli %96.
 CamYuzeyi camYuzeyiHesapla(BuildContext context, String cam, {bool yan = false}) {
-  final zorunlu = MediaQuery.highContrastOf(context) || MediaQuery.disableAnimationsOf(context);
+  // Yalnız CİHAZIN hareket azaltma ayarı opak yapar; uygulamadaki Hareket seçimi şeffaflık tercihini değiştirmez (site ile aynı).
+  final zorunlu = MediaQuery.highContrastOf(context) || (HareketAlani.maybeOf(context)?.sistemAz ?? MediaQuery.disableAnimationsOf(context));
   if (cam == 'opak') return const CamYuzeyi(1.0, 0);
   if (zorunlu) return const CamYuzeyi(1.0, 0, zorunluOpak: true);
   if (cam == 'berrak') return const CamYuzeyi(0.84, 22);

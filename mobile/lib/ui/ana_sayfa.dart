@@ -9,6 +9,7 @@ import '../veri/hesap_verisi.dart';
 import '../veri/modeller.dart';
 import '../veri/katalog.dart';
 import 'deneme.dart' show DenemeEkrani, denemeSuresiDk;
+import 'esik.dart';
 import 'ortak.dart';
 import 'plan.dart';
 import 'soru.dart';
@@ -95,7 +96,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
 
   (List<Widget>, List<Widget>) _icerik(HesapVerisi v) {
     final t = context.ake;
-    final zayif = v.konular.where((k) => k.cozulen >= 5).toList()..sort((a, b) => a.yuzde.compareTo(b.yuzde));
+    final zayif = zayifKonular(v.konular);
     return (<Widget>[
       const SizedBox(height: 14),
       _Program(model: widget.model, veri: v, gorevIsaretle: _gorevIsaretle, mesgul: _gorevMesgul),
@@ -106,12 +107,12 @@ class _AnaSayfaState extends State<AnaSayfa> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Text('Tekrar çözmeye değer', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
-          Text('En az 5 soru çözdüğün konulardan başarısı en düşük olanlar.', style: TextStyle(color: t.murekkep2, fontSize: 13, height: 1.4)),
+          Text('En az 5 soru çözdüğün ve doğru oranın %70\'in altında kalan konular.', style: TextStyle(color: t.murekkep2, fontSize: 13, height: 1.4)),
           const SizedBox(height: 6),
           if (zayif.isEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 14),
-              child: Text('Henüz yeterli çözümün yok. Birkaç konudan soru çözdükçe zayıf konuların burada görünür.', style: TextStyle(color: t.murekkep3, height: 1.4)),
+              child: Text(v.konular.any((k) => k.konu.isNotEmpty && k.cozulen >= kZayifEnAzSoru) ? 'Şu an %70\'in altında konun yok.' : 'Henüz yeterli çözümün yok. Bir konudan en az 5 soru çözünce burada değerlendirilir.', style: TextStyle(color: t.murekkep3, height: 1.4)),
             )
           else
             for (final k in zayif.take(3)) _KonuSatiri(konu: k, model: widget.model),
@@ -146,7 +147,7 @@ List<ProgramMaddesi> programMaddeleri(HesapVerisi v, DateTime simdi, {required U
     eylem: 'Çöz',
     calistir: () => model.sekmeGit(1),
   ));
-  final zayif = v.konular.where((k) => k.cozulen >= 3 && k.konu.isNotEmpty).toList()..sort((a, b) => a.yuzde != b.yuzde ? a.yuzde.compareTo(b.yuzde) : b.cozulen.compareTo(a.cozulen));
+  final zayif = zayifKonular(v.konular);
   for (final k in zayif.take(2)) {
     final n = bugun.konuSayisi['${k.ders}|${k.konu}'] ?? 0;
     cikti.add(ProgramMaddesi(
@@ -372,18 +373,29 @@ class _RotaOdagi extends StatelessWidget {
       eylem = m.eylem;
       calistir = m.calistir;
     }
-    return KartKutu(
+    final g = veri;
+    // İlerleme okunmadıysa (yükleniyor/hata) oran bilinmez: kapı çizilmez, "kapalı" gibi yanlış bir ilerleme gösterilmez.
+    final bilinen = durum == _OdakDurumu.veri || durum == _OdakDurumu.bos;
+    final double? oran = g == null || !bilinen || g.gunlukHedef <= 0 ? null : g.bugun(simdi).soru / g.gunlukHedef;
+    return LayoutBuilder(builder: (context, k) => EsikKart(
       key: const ValueKey('rota-odagi'),
+      oran: oran,
+      palet: model.palet,
+      altAlta: k.maxWidth < 480 && alt.length > 48,
       padding: EdgeInsets.all(kompakt ? 14 : 18),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(ust, style: TextStyle(color: t.mercan, fontSize: 10.5, fontWeight: FontWeight.w800, letterSpacing: 0.6)),
+      icerik: (context, sahnede) {
+        // Sahnenin üzerinde ikincil metin ve etiket daha koyu/açık tona geçer (duvar ve zemin tonlarında ≥4,5:1).
+        final ikincil = sahnede ? Color.lerp(t.murekkep2, t.murekkep, 0.6)! : t.murekkep2;
+        Widget dar(Widget w) => sahnede ? ConstrainedBox(constraints: BoxConstraints(maxWidth: k.maxWidth * 0.58 - 18), child: w) : w;
+        return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(ust, style: TextStyle(color: sahnede ? t.murekkep : t.mercan, fontSize: 10.5, fontWeight: FontWeight.w800, letterSpacing: 0.6)),
         const SizedBox(height: 4),
-        Text(baslik, maxLines: 3, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, height: 1.15)),
+        dar(Text(baslik, maxLines: 3, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, height: 1.15))),
         const SizedBox(height: 6),
-        Text(alt, style: TextStyle(color: t.murekkep2, fontSize: 14, height: 1.4)),
+        dar(Text(alt, style: TextStyle(color: ikincil, fontSize: 14, height: 1.4))),
         if (kalan != null) ...[
           const SizedBox(height: 4),
-          Text('YKS ${HesapVerisi.sinavYili(tarih!)} için $kalan gün', style: TextStyle(color: t.murekkep3, fontSize: 12.5)),
+          dar(Text('YKS ${HesapVerisi.sinavYili(tarih!)} için $kalan gün', style: TextStyle(color: sahnede ? ikincil : t.murekkep3, fontSize: 12.5))),
         ],
         if (eylem.isNotEmpty) ...[
           const SizedBox(height: 14),
@@ -392,8 +404,9 @@ class _RotaOdagi extends StatelessWidget {
             if (ikinci != null) AkeDugme(ikinci, key: const ValueKey('rota-odagi-ikinci'), basinca: ikinciEylem, genis: false, tur: DugmeTuru.cizgili),
           ]),
         ],
-      ]),
-    );
+      ]);
+      },
+    ));
   }
 }
 

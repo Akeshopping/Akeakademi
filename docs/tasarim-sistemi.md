@@ -47,7 +47,7 @@ Bu belge web (`index.html`, `--ake-*` değişkenleri) ve Flutter (`mobile/lib/ui
 
 ## Plan ekranı (web + Flutter birlikte)
 
-- Yapı (iki platformda aynı): üstte "Planım/Çalışma planı" + sayaç + **Görev ekle**; 7 günlük şerit (gün adı, görev/tamam sayısı, seçili gün, "bugün" işareti); seçili günün **hero kartı** (ilerleme çubuğu, SIRADAKİ GÖREV, yarım görevler, "Tamamlananlar · n" sönük); diğer günler kartları; Odak odası (zamanlayıcı davranışı değişmedi).
+- Yapı: (Eşik 2.1'de web Planı haftalık takvim oldu, aşağıda "Eşik 2.1 ekranları"; bu madde Flutter için geçerlidir.) Üstte "Planım/Çalışma planı" + sayaç + **Görev ekle**; 7 günlük şerit (gün adı, görev/tamam sayısı, seçili gün, "bugün" işareti); seçili günün **hero kartı** (ilerleme çubuğu, SIRADAKİ GÖREV, yarım görevler, "Tamamlananlar · n" sönük); diğer günler kartları; Odak odası (zamanlayıcı davranışı değişmedi).
 - Durumlar ayrı metin ve eylemle: görevli gün · bugünkü görevler tamam · bugün görev yok (plan dolu) · plan hiç yok ("Henüz planın yok / İlk görevini ekle") · başka gün seçili ("Bugüne dön") · yükleme hatası ("Planın yüklenemedi / Tekrar dene"; boş durum gibi görünmez) · çok uzun ad/çok görev.
 - Veri: görev saklama, kota, hesap belgesi (`plan.tasks`) ve sürüm çakışması davranışı DEĞİŞMEDİ. Tamamlama yalnız o görevin `done` alanını yazar; haftalık mini deneme günlük görev sayacına girmez.
 - Web yükleme durumu yalnız `cloud.state` (loading/slow/retry) üzerinden gösterilir; web'de plan yerel+bulut eşitlemeli olduğu için gerçek "yüklenemedi" nadirdir.
@@ -91,3 +91,50 @@ Yalnız Flutter Plan ekranında var, yalnız en az bir görev tamamlanmışsa g�
 - **Sorun:** ana sitedeki 3B açılış 5 sn'lik sahne + 3 sn'lik marka finali + çerçeve yükleme beklemesinden oluşuyordu; üstelik sahne ilerlemesi kare süresiyle (üst sınırlı) sayıldığından yavaş yazılım GL'de süre uzuyordu (aynı ölçüm düzeneğinde eski kod ≈19,4 sn'de kapandı; kullanıcının gördüğü ≈7 sn bu sürenin bir kesiti). Katman, kapanana kadar ilk eylemi (Başla / giriş) kapatıyordu.
 - **Tasarım:** (1) ana site modunda ilerleme GERÇEK saatle: yavaş cihazda kare atlanır, süre uzamaz; (2) sahne 5 → 3,2 sn, marka finali 3 → 1,9 sn (logo zaten 1,8 sn'de tamamlanıyor), kenar ışığı 2,2 → 1,5 sn; (3) çerçeve yüklendikten sonra hazır olmazsa 6 → 3 sn'de sessizce kapanır, tavan 30 → 9 sn; (4) "Animasyonu geç", Escape, sahne seçimi (`ERISIM.acilis`) ve azaltılmış hareket aynen kaldı; yalnız ilk ziyarette oynar (önceki tur).
 - **Kanıt sınıfı:** yalnız Chromium + yazılım GL (swiftshader). Eski kod 19,4 sn, yeni kod ≈3,7 sn katman ömrü (`tests/giris-web.mjs`, "ÖLÇÜM açılış"). **Gerçek cihaz/GPU ölçümü yoktur; gerçek cihazda performansın iyileştiği iddia edilmez**, yalnız toplam süre sınırı kısaldı ve süre artık kare hızına bağlı değil.
+
+## AKE Design System 1.0 · Eşik 2.1
+
+Onaylı görsel kimlik "Eşik 2.1"dir. Yeni tasarım ayrı bir CSS sistemi değildir: `index.html` içindeki `<style id="ake-ritmi">` katmanı yerinde düzenlenir, yerini aldığı kural silinir.
+
+| Parça | Kural |
+|---|---|
+| Kart | tek yüzey: `--card`, 1 px `--line`, köşe `--ake-kose-md` (12 px), iç boşluk 16 px telefon / 20 px masaüstü; kart içinde kart yok |
+| Düğme | ana 48 px, ikincil 44 px, köşe 10 px; ekranda tek ana (`.btn.pri`) düğme |
+| Seçim | seçili = mürekkep (`--ink`), eylem = palet vurgusu (`--coral`); durum renkleri (doğru, yanlış, uyarı) paletten bağımsız |
+| Sol menü | ≥900 px, tam yükseklik, sola yapışık; seçili satır vurgu zemini + `--on-coral` yazı |
+| Alt menü | telefonda beş sekme, opak zemin; Berrak seçilirse cam |
+| Kapı sahnesi | `kapiSahne()`; tek sayı `--k` (0 kapalı, 1 açık) = bugünkü soru / günlük hedef. Görseller `icons/esik/` (dört palet × iki tema). Dekoratiftir: `aria-hidden`, bilgi her zaman yazıyla da verilir |
+| Hareket | kapı yalnız `--k` değişince 1100 ms döner; Hareket Kapalı, `prefers-reduced-motion` ve `fx-lite` → geçişsiz. Soru çözerken dekoratif hareket yok |
+| Yüksek kontrast | `html[data-kontrast="yuksek"]`: ikincil yazı ve çizgiler mürekkebe yaklaşır, cam ve zemin ışığı kapanır |
+
+Denetim: `tests/tasarim-kurallari.test.mjs` (stil bloğu, `!important`, sabit renk, yazı boyutu, yinelenen animasyon ve sahipsiz düğme sayısı artamaz) ve `tests/islev-web.mjs` (59 işlev).
+
+### Eşik 2.1 ekranları (web)
+- Ana sayfa: Eşik kapılı hedef kartı (tek ana eylem), bu hafta, bugünün programı, zayıf konular, net çizgisi, "Daha fazla" (kendiliğinden kapanmaz).
+- Çalışma planı: masaüstünde haftalık takvim, Gün/Hafta seçici, ders renkli görevler, görev düzenleme, Odak Odası kartı.
+- Gelişim: öneri, dört sayı, üç sütun, ders ders ısı haritası.
+- Soru Çözüm Stüdyosu: soru, şık ve çözüm her zaman düz zeminde; telefon yatayda iki sütun.
+- Odak Odası (`#odak`): süreye bağlı ışık ve tam ekran isteğe bağlı.
+- AI Öğretmen: yanıt düz metin, soru sağda sade balon; araçlar ≥44 px.
+- Tanıtım: tam alan Eşik sahnesi; konu haritası kemerin içinde, kendi kendine dönmez. Dokunmada ilk dokunuş bilgiyi gösterir, ikincisi dersi açar.
+
+### Platform eşliği: yedi işlev ve yeni ayarlar
+
+| İşlev | Web | Flutter |
+|---|---|---|
+| Görev düzenleme | var | var (kimlik, sıra ve "yapıldı" korunur) |
+| Açılış animasyonu sıklığı | `ake.acilisSiklik` | mevcut `acilis` kaydı: ilk / gun / her / kapali |
+| Yüksek kontrast seçimi | `ake.kontrast` | `kontrast`; seçim yoksa cihaz ayarı izlenir |
+| Odak Odası tam ekran + ışık | `#odak` | `OdakOdasi`; kartla aynı sayaç |
+| Hedef kartından sıradaki çalışma | var; yarım kalan oturum önce | var |
+| Net grafiği tür ve uzunluğa göre | `netGruplari` | `lib/veri/net_gruplari.dart`, aynı kural. Türü kayıtlı olmayan denemeler başlık + soru sayısıyla ayrılır |
+| Zayıf konu kuralı (≥5 soru ve <%70) | var | `zayifKonular`, aynı kural |
+| Tema: Açık / Koyu / Sistemle aynı | `ake.tema` light / dark / auto; hiç seçim yoksa açık | `tema` acik / koyu / sistem; hiç seçim yoksa sistem (önceki davranış) |
+| Hareket: Normal / Azaltılmış / Kapalı | `ake.hareket` on / az / off | `hareket` normal / azalt / kapali |
+
+Hareket kuralı (iki platform): Azaltılmışta kayan, dönen ve süren hareket yok, yalnız solma ve renk geçişi kalır; kapı doğrudan yerindedir, Odak ışığı sabittir, açılış oynamaz. Kapalıda hiçbir geçiş yok. Bu seçim Şeffaflık ve sıklık seçimini değiştirmez. Cihazın kendi hareket azaltma ayarı her zaman geçerlidir.
+
+Eşik kapısı: bugünkü soru / günlük hedef. Flutter 21 kare (%5 adım) kullanır (`assets/esik/`). İlerleme okunmadıysa (yükleniyor, hata) kapı çizilmez; hedef dolmadan tam açık görünmez. Yazı ≥1,3× veya yüksek karşıtlıkta düz karta döner.
+
+### Uygulamada hâlâ olmayanlar (ayrı onay gerekir)
+Google ile giriş ve misafir gezinme; ilk tanışma soruları; günün sorusu ve koç; ÖSYM tarzı ayrı bölüm; sesli okuma; bölümlü tam deneme ve canlı deneme; yanlış defteri ve bilgi kartları; AI ile haftalık plan; rozetler, net tahmini, ısı haritası ve veli raporu; arkadaş ligi ve sınıf; bildirim ayarları; uygulama içinden yazı boyutu (telefon ayarı kullanılır); dört açılış sahnesinden seçim (tek sahne var); yedek alma ve geri yükleme.

@@ -37,6 +37,8 @@ class _AkeUygulamasiState extends State<AkeUygulamasi> {
     if (model.faz != Faz.ana) _gezgin.currentState?.popUntil((r) => r.isFirst);
   }
 
+  ThemeData _tema(bool koyu, bool kontrast) => akeTema(koyu: koyu, palet: model.palet, ozel: model.ozelRenk, kontrast: kontrast, hareket: model.hareket);
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -45,14 +47,28 @@ class _AkeUygulamasiState extends State<AkeUygulamasi> {
         navigatorKey: _gezgin,
         title: 'AKE Akademi',
         debugShowCheckedModeBanner: false,
-        theme: akeTema(koyu: false, palet: model.palet, ozel: model.ozelRenk),
-        darkTheme: akeTema(koyu: true, palet: model.palet, ozel: model.ozelRenk),
+        theme: _tema(false, model.kontrast == 'yuksek'),
+        darkTheme: _tema(true, model.kontrast == 'yuksek'),
+        // Cihazın karşıtlık ayarı açıkken: kullanıcı açıkça "Standart" seçmediyse yüksek kontrast.
+        highContrastTheme: _tema(false, model.kontrast != 'standart'),
+        highContrastDarkTheme: _tema(true, model.kontrast != 'standart'),
         themeMode: model.tema,
         // Her yeni çalıştırmada bir kez oynayan giriş animasyonu uygulamanın ÜSTÜNDE durur; altta uygulama aynı anda yüklenir.
-        builder: (context, child) => CamAlani(cam: model.cam, child: Stack(children: [
-          Positioned.fill(child: child ?? const SizedBox.shrink()),
-          if (model.acilisOynat) Positioned.fill(child: AcilisKatmani(bitti: model.acilisBitti)),
-        ])),
+        // Kontrast ve hareket seçimi tek yerde MediaQuery'ye işlenir; ekranlar cihaz ayarıyla aynı yoldan okur.
+        builder: (context, child) {
+          final mq = MediaQuery.of(context);
+          return HareketAlani(
+            hareket: model.hareket,
+            sistemAz: mq.disableAnimations,
+            child: MediaQuery(
+              data: mq.copyWith(highContrast: model.kontrast == null ? mq.highContrast : model.kontrast == 'yuksek', disableAnimations: mq.disableAnimations || model.hareket == 'kapali'),
+              child: CamAlani(cam: model.cam, child: Stack(children: [
+                Positioned.fill(child: child ?? const SizedBox.shrink()),
+                if (model.acilisOynat) Positioned.fill(child: AcilisKatmani(bitti: model.acilisBitti)),
+              ])),
+            ),
+          );
+        },
         home: Builder(builder: (context) {
           switch (model.faz) {
             case Faz.yukleniyor:

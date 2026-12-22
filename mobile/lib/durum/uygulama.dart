@@ -43,6 +43,13 @@ class UygulamaModeli extends ChangeNotifier {
   /// Şeffaflık: 'opak' | 'dengeli' | 'berrak'. Palet ve tema tercihlerinden BAĞIMSIZ, yalnız bu cihazda saklanır.
   String cam = 'dengeli';
   Color? ozelRenk;
+  /// Hareket: 'normal' | 'azalt' | 'kapali'. Kontrast: 'yuksek' | 'standart' | null (cihaz ayarı izlenir). Şeffaflık seçimini değiştirmezler.
+  String hareket = 'normal';
+  String? kontrast;
+  /// Açılış animasyonu sıklığı: 'ilk' | 'gun' | 'her' | 'kapali'. Mevcut 'acilis' kaydı kullanılır (eski 'kapali' aynen geçerli; eski '1' = 'ilk').
+  String acilisSiklik = 'ilk';
+  /// Odak Odası: süreye bağlı ışık açık mı (varsayılan açık).
+  bool odakIsik = true;
 
   /// Her yeni uygulama çalıştırıldığında bir kez oynayan giriş animasyonu.
   bool acilisOynat = false;
@@ -163,7 +170,20 @@ class UygulamaModeli extends ChangeNotifier {
       cam = (c == 'opak' || c == 'berrak') ? c! : 'dengeli';
       // Eski sürümlerin '1' (görüldü) kaydı artık açılışı engellemez.
       // Tam animasyon YALNIZ ilk açılışta; tekrar gelen kullanıcı beklemez (görüldü kaydı 'acilis_goruldu'). 'acilis'='kapali' her zaman kapatır.
-      acilisOynat = (await ayar.oku('acilis')) != 'kapali' && (await ayar.oku('acilis_goruldu')) == null;
+      final h = await ayar.oku('hareket');
+      hareket = (h == 'azalt' || h == 'kapali') ? h! : 'normal';
+      final k = await ayar.oku('kontrast');
+      kontrast = (k == 'yuksek' || k == 'standart') ? k : null;
+      final a = await ayar.oku('acilis');
+      acilisSiklik = const ['gun', 'her', 'kapali'].contains(a) ? a! : 'ilk';
+      odakIsik = (await ayar.oku('odak_isik')) != 'kapali';
+      acilisOynat = hareket == 'normal' &&
+          switch (acilisSiklik) {
+            'her' => true,
+            'gun' => (await ayar.oku('acilis_gun')) != HesapVerisi.gunAnahtari(saat()),
+            'kapali' => false,
+            _ => (await ayar.oku('acilis_goruldu')) == null,
+          };
     } catch (_) {
       // Ayar deposu okunamazsa bile o süreçte açılışın gösterilmesine izin ver.
     }
@@ -199,6 +219,47 @@ class UygulamaModeli extends ChangeNotifier {
     } catch (_) {}
   }
 
+  Future<void> hareketDegistir(String deger) async {
+    hareket = (deger == 'azalt' || deger == 'kapali') ? deger : 'normal';
+    notifyListeners();
+    try {
+      await ayar.yaz('hareket', hareket);
+    } catch (_) {}
+  }
+
+  Future<void> kontrastDegistir(String deger) async {
+    kontrast = deger == 'yuksek' ? 'yuksek' : 'standart';
+    notifyListeners();
+    try {
+      await ayar.yaz('kontrast', kontrast!);
+    } catch (_) {}
+  }
+
+  Future<void> odakIsikDegistir(bool acik) async {
+    odakIsik = acik;
+    notifyListeners();
+    try {
+      await ayar.yaz('odak_isik', acik ? 'acik' : 'kapali');
+    } catch (_) {}
+  }
+
+  /// Seçim anında oynatmaz; sıradaki uygun açılışta geçerli olur.
+  Future<void> acilisSiklikDegistir(String deger) async {
+    acilisSiklik = const ['gun', 'her', 'kapali'].contains(deger) ? deger : 'ilk';
+    notifyListeners();
+    try {
+      await ayar.yaz('acilis', acilisSiklik);
+    } catch (_) {}
+    await _acilisGoruldu();
+  }
+
+  Future<void> _acilisGoruldu() async {
+    try {
+      await ayar.yaz('acilis_goruldu', '1');
+      await ayar.yaz('acilis_gun', HesapVerisi.gunAnahtari(saat()));
+    } catch (_) {}
+  }
+
   /// [renk] null ise özel renk kaldırılır (seçili palet geçerli kalır).
   Future<void> ozelRenkAyarla(Color? renk) async {
     ozelRenk = renk;
@@ -212,7 +273,7 @@ class UygulamaModeli extends ChangeNotifier {
   void acilisBitti() {
     if (!acilisOynat) return;
     acilisOynat = false;
-    unawaited(ayar.yaz('acilis_goruldu', '1').catchError((_) {})); // ilk açılış görüldü; sonraki açılışlarda oynamaz
+    unawaited(_acilisGoruldu()); // görüldü; 'ilk' ve 'gun' sıklığında bir sonraki açılışta oynamaz
     notifyListeners();
   }
 

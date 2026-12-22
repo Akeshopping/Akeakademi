@@ -242,7 +242,7 @@ class _SinavKarti extends StatelessWidget {
         child: AkeDokun(
           basinca: bos ? null : basinca,
           child: AnimatedContainer(
-            duration: const Duration(milliseconds: 180),
+            duration: gecisSuresi(context, const Duration(milliseconds: 180)),
             constraints: const BoxConstraints(minHeight: 96),
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
@@ -511,7 +511,7 @@ class _SekmeSecici extends StatelessWidget {
                   basinca: () => degisti(i),
                   child: AnimatedContainer(
                     key: ValueKey('soru-sekme-$i'),
-                    duration: const Duration(milliseconds: 160),
+                    duration: gecisSuresi(context, const Duration(milliseconds: 160)),
                     height: 44,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(color: i == secili ? t.kart : Colors.transparent, borderRadius: BorderRadius.circular(11), border: Border.all(color: i == secili ? t.cizgi : Colors.transparent)),

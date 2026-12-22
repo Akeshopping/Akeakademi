@@ -230,7 +230,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final c = _geriBildirimAnahtari.currentContext;
       if (!mounted || c == null) return;
-      Scrollable.ensureVisible(c, alignment: 0.08, duration: const Duration(milliseconds: 320), curve: Curves.easeOutCubic);
+      Scrollable.ensureVisible(c, alignment: 0.08, duration: gecisSuresi(context, const Duration(milliseconds: 320)), curve: Curves.easeOutCubic);
     });
   }
 
@@ -250,7 +250,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
               preferredSize: const Size.fromHeight(4),
               child: TweenAnimationBuilder<double>(
                 tween: Tween(begin: 0, end: (_sira + (_sonuc != null ? 1 : 0)) / o.sorular.length),
-                duration: const Duration(milliseconds: 320),
+                duration: gecisSuresi(context, const Duration(milliseconds: 320)),
                 curve: Curves.easeOutCubic,
                 builder: (context, v, _) => LinearProgressIndicator(value: v, minHeight: 4, color: t.mercanDeko, backgroundColor: t.ustCubuk),
               ),
@@ -580,16 +580,16 @@ class _SecenekSatiri extends StatelessWidget {
           basinca: aktif ? basinca : null,
           child: AnimatedOpacity(
             opacity: soluk ? 0.78 : 1, // 0.62 iken koyu temada harf kontrastı 4,8:1 (silik); 0.78 ile 6,8:1
-            duration: const Duration(milliseconds: 200),
+            duration: gecisSuresi(context, const Duration(milliseconds: 200), solma: true),
             child: AnimatedContainer(
-              duration: const Duration(milliseconds: 180),
+              duration: gecisSuresi(context, const Duration(milliseconds: 180)),
               curve: Curves.easeOut,
               constraints: const BoxConstraints(minHeight: 56),
               padding: EdgeInsets.symmetric(horizontal: vurgulu ? 11 : 12, vertical: 10),
               decoration: BoxDecoration(color: zemin, borderRadius: BorderRadius.circular(14), border: Border.all(color: kenar, width: vurgulu ? 2 : 1)),
               child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
                 AnimatedContainer(
-                  duration: const Duration(milliseconds: 180),
+                  duration: gecisSuresi(context, const Duration(milliseconds: 180)),
                   width: 32,
                   height: 32,
                   alignment: Alignment.center,

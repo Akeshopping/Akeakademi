@@ -24,6 +24,10 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  # Eşik kapısı (21 kare × açık/koyu × 4 palet, ~620 KB) ve Odak Odası (loş/aydınlık × dikey/yatay × açık/koyu × 4 palet, ~380 KB): sitedeki sahneler
+  assets:
+    - assets/esik/
+    - assets/odak/
   # Yazı tipleri sitedeki gömülü yazı tiplerinin (AKE Sans = Atkinson Hyperlegible Next, AKE Serif = Newsreader, AKE Rakam = Inter rakamları;
   # üçü de SIL Open Font License) statik örnekleridir. Yaklaşık logo kullanılmaz: K amblemi lib/ui/marka.dart içinde gerçek path ile çizilir.
   fonts:

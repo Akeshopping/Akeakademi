@@ -23,13 +23,14 @@ class GunSayisi {
 class DenemeKaydi {
   final String id;
   final String baslik;
+  final String tur; // site sınav türü (TYT, SAY, EA, SOZ, YDT); kayıtta yoksa boş
   final int tarihMs;
   final int dogru;
   final int yanlis;
   final int bos;
   final double net;
   final bool mobil;
-  const DenemeKaydi({required this.id, required this.baslik, required this.tarihMs, required this.dogru, required this.yanlis, required this.bos, required this.net, required this.mobil});
+  const DenemeKaydi({required this.id, required this.baslik, this.tur = '', required this.tarihMs, required this.dogru, required this.yanlis, required this.bos, required this.net, required this.mobil});
 }
 
 class KonuBasarisi {
@@ -40,6 +41,17 @@ class KonuBasarisi {
   const KonuBasarisi(this.ders, this.konu, this.dogru, this.yanlis);
   int get cozulen => dogru + yanlis;
   int get yuzde => cozulen == 0 ? 0 : (dogru * 100 / cozulen).round();
+}
+
+/// Zayıf konu kuralı (site ile AYNI): konuda en az 5 cevaplı soru ve doğru oranı %70'in ALTINDA. Karşılaştırma yuvarlanmamış oranla yapılır.
+const int kZayifEnAzSoru = 5;
+const double kZayifOran = 0.70;
+bool zayifMi(KonuBasarisi k) => k.konu.isNotEmpty && k.cozulen >= kZayifEnAzSoru && k.dogru / k.cozulen < kZayifOran;
+
+/// En zayıftan başlayarak; oran eşitse çok çözülen önce.
+List<KonuBasarisi> zayifKonular(List<KonuBasarisi> konular) {
+  double oran(KonuBasarisi k) => k.dogru / k.cozulen;
+  return konular.where(zayifMi).toList()..sort((a, b) => oran(a) != oran(b) ? oran(a).compareTo(oran(b)) : b.cozulen.compareTo(a.cozulen));
 }
 
 class HesapVerisi {
@@ -101,6 +113,7 @@ class HesapVerisi {
         denemeler.add(DenemeKaydi(
           id: '${m['id'] ?? ''}',
           baslik: '${m['title'] ?? 'Deneme'}',
+          tur: '${m['type'] ?? ''}',
           tarihMs: _i(m['date']),
           dogru: _i(m['d']),
           yanlis: _i(m['y']),

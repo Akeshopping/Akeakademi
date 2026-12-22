@@ -26,7 +26,7 @@ async function sayfa(opts = {}, kur) {
 // 1) Günlük hedef bitti, hiç deneme yok: mini deneme haftalık madde; gün TAMAM sayılır, sayaç yalnız günlük maddeleri sayar.
 {
   const { c, p, hatalar } = await sayfa({}, async p => { await p.evaluate(() => { LS.set("ake.gp", ""); const g = gunlukHedef(); S.exams = []; S.plan.tasks = []; const tp = {}; gunlukProgram().forEach(x => { if (x.a === "topicStart") tp[x.ds + "|" + x.dt] = 10; }); S.daily[dayKey()] = { q: g, c: Math.round(g / 2), tp }; render(); }); await p.waitForTimeout(300); });
-  const d = await p.evaluate(() => { const gp = gunlukProgram(); const gunluk = gp.filter(x => !x.haftalik);
+  const d = await p.evaluate(() => { const gp = gunlukProgram(); const gunluk = gp.filter(x => !x.haftalik && x.id !== "hedef"); /* günlük hedef artık hedef kartında */
     return { durum: (document.querySelector(".rota-odak") || {}).dataset?.durum, metin: (document.querySelector(".rota-odak") || {}).textContent || "", sayac: (document.querySelector(".card.today .card-h .small") || {}).textContent, mini: gp.some(x => x.haftalik && !x.done), gunluk: gunluk.length, gunlukBitti: gunluk.every(x => x.done) }; });
   ok(d.mini, "mini deneme haftalık madde olarak programda (hiç deneme yok)");
   ok(d.gunlukBitti && d.durum === "tamam", `günlük maddeler bitince odak kartı 'tamam' (durum=${d.durum})`);

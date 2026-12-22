@@ -1,0 +1,105 @@
+name: Tablet emülatörü (ayrı çalışma)
+
+# Android tablet emülatörünün kararlılık çalışması. YALNIZ altyapi/tablet-emulatoru dalında ve yalnız aşağıdaki dosyalar değişince çalışır; tasarım PR'ının
+# ya da yayın adayının kapısı DEĞİLDİR, onlardaki tablet işini kaldırmaz, atlatmaz, zayıflatmaz. Denenecek ayarlar: .github/tablet-emulator.json.
+# Testler emulator_tablet.sh ile AYNIDIR (820/1180 dp, 1,0×/1,5× yazı, aynı zorunlu ekranlar, aynı çıkış kodu sözleşmesi). Düşen iş kırmızı kalır.
+# Maliyet: depo herkese açık, standart Linux makineleri; APK bir kez derlenir, bütün işler onu kullanır.
+on:
+  push:
+    branches: ['altyapi/tablet-emulatoru']
+    paths: ['.github/tablet-emulator.json', '.github/workflows/tablet-emulator.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tablet-emulator-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  derle:
+    name: Test APK'ları (bir kez)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      isler: ${{ steps.liste.outputs.isler }}
+      pencere: ${{ steps.liste.outputs.pencere }}
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@v5
+      - id: liste
+        working-directory: .
+        run: |
+          echo "isler=$(jq -c .yuruyus .github/tablet-emulator.json)" >> "$GITHUB_OUTPUT"
+          echo "pencere=$(jq -c .pencere .github/tablet-emulator.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: ./kur.sh
+      - name: Pencere değişimi widget testi (emülatörden önce, ucuz)
+        run: flutter test test/pencere_degisim_test.dart
+      - name: APK'lar
+        run: |
+          mkdir -p apk
+          for G in 820 1180; do
+            flutter build apk --debug --target-platform android-x64 --target=integration_test/ekranlar_test.dart --dart-define=GENISLIK=$G
+            cp build/app/outputs/flutter-apk/app-debug.apk apk/genislik-$G.apk
+          done
+          flutter build apk --debug --target-platform android-x64 --target=integration_test/pencere_test.dart
+          cp build/app/outputs/flutter-apk/app-debug.apk apk/pencere.apk; ls -l apk
+      - uses: actions/upload-artifact@v4
+        with: { name: tablet-test-apk, path: mobile/apk, retention-days: 1, compression-level: 0 }
+
+  yuruyus:
+    name: "Yürüyüş ${{ matrix.is.ad }} · ${{ matrix.is.genislik }} dp ×${{ matrix.is.olcek }} #${{ matrix.is.tekrar }}"
+    needs: derle
+    if: needs.derle.outputs.isler != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { is: "${{ fromJson(needs.derle.outputs.isler) }}" } }
+    defaults: { run: { working-directory: mobile } }
+    env: { AKE_APK_DIZIN: "${{ github.workspace }}/mobile/apk" }
+    steps: &emulator
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: ./kur.sh
+      - uses: actions/download-artifact@v4
+        with: { name: tablet-test-apk, path: mobile/apk }
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Emülatör
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          ram-size: ${{ matrix.is.ram }}
+          cores: ${{ matrix.is.cekirdek }}
+          disable-animations: false
+          emulator-options: -no-window -gpu ${{ matrix.is.gpu }} -noaudio -no-boot-anim -no-snapshot -camera-back none -camera-front none
+          working-directory: ./mobile
+          pre-emulator-launch-script: bash "$GITHUB_WORKSPACE/mobile/tool/emulator_sarmal_kur.sh" || true
+          script: ${{ matrix.is.betik }}
+      - name: Çöküş izi (emülatör çöktüyse nedeni; yalnız gözlem)
+        if: always()
+        run: |
+          cat kanit/cihaz.txt kanit/emulator-cikis.txt 2>/dev/null || true
+          grep -hE "emulator version|gles_mode_selected|Graphics Adapter|Graphics API|FATAL|panic|ERROR" kanit/emulator-cikti.txt | sort | uniq -c | cut -c1-240 | head -30 || true
+          sudo coredumpctl list --no-pager 2>&1 | tail -4 || true
+          sudo coredumpctl info --no-pager 2>&1 | grep -vE "^\s+Module " | head -90 | cut -c1-200 || true
+
+  pencere:
+    name: "Döndürme ve bölünmüş ekran ${{ matrix.is.ad }}"
+    needs: derle
+    if: needs.derle.outputs.pencere != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { is: "${{ fromJson(needs.derle.outputs.pencere) }}" } }
+    defaults: { run: { working-directory: mobile } }
+    env: { AKE_APK_DIZIN: "${{ github.workspace }}/mobile/apk" }
+    steps: *emulator

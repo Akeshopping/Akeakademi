@@ -246,6 +246,19 @@ void main() {
       await t.pumpAndSettle();
     }
 
+    /// Klavye açılma/kapanma animasyonu bitene dek (alt boşluk art arda 5 çerçeve aynı; en çok ~20 sn) gerçek zamanda bekler.
+    Future<void> klavyeOtursun() async {
+      double? onceki;
+      var sabit = 0;
+      for (var i = 0; i < 100 && sabit < 5; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        await t.pump(const Duration(milliseconds: 100));
+        final alt = t.view.viewInsets.bottom;
+        sabit = alt == onceki ? sabit + 1 : 0;
+        onceki = alt;
+      }
+    }
+
     Future<void> sekme(int i) async {
       // Önceki adımda yazı alanı odaktaysa klavye açıktır ve yan menü/alt çubuk daralır; kullanıcı gibi önce klavyeyi kapat,
       // sonra sekme görünür + dokunulabilir + yerinde sabit olana dek (açık hatayla, sessiz atlamadan) bekle.
@@ -278,11 +291,14 @@ void main() {
       await t.enterText(find.byKey(const ValueKey('ara-girdi')), 'asal sayı');
       await t.pumpAndSettle();
       await ek('41-soru-ara-$tema');
-      // Klavye açıkken liste kaydı; sekme satırı görünene dek yukarı çek (TestAyari paneli üstü uzattı).
-      await t.drag(find.byType(ListView).first, const Offset(0, 900));
-      await t.pumpAndSettle();
-      await t.tap(find.byKey(const ValueKey('soru-sekme-0')));
-      await t.pumpAndSettle();
+      // Klavye açıkken liste kaydı; sekme satırı görünene dek yukarı çek (TestAyari paneli üstü uzattı). Yavaş emülatörde klavye hâlâ açılıyor
+      // olabilir: önce yerleşim oturur, satır hâlâ yoksa yeniden çekilir (en çok 5 kez; bulunamazsa test düşer).
+      await klavyeOtursun();
+      for (var i = 0; i < 5 && (i == 0 || find.byKey(const ValueKey('soru-sekme-0')).evaluate().isEmpty); i++) {
+        await t.drag(find.byType(ListView).first, const Offset(0, 900));
+        await t.pumpAndSettle();
+      }
+      await dokunSabit(find.byKey(const ValueKey('soru-sekme-0')), 'soru-sekme-0');
       await dokun('TYT');
       await ek('21-soru-sec-ders-$tema');
       await dokun('Türkçe');
@@ -390,17 +406,13 @@ void main() {
       if (find.byKey(const ValueKey('gorev-kaydet')).evaluate().isEmpty) {
         await t.scrollUntilVisible(find.byKey(const ValueKey('gorev-kaydet')), 200, scrollable: find.byType(Scrollable).last);
       }
-      await t.ensureVisible(find.byKey(const ValueKey('gorev-kaydet')));
-      await t.pumpAndSettle();
-      await t.tap(find.byKey(const ValueKey('gorev-kaydet')));
+      await dokunSabit(find.byKey(const ValueKey('gorev-kaydet')), 'gorev-kaydet'); // klavye açılıp kapanırken yerleşim kayar
       await ek('64-plan-gorev-eklendi-$tema');
       // Odak Odası: aynı sayaç, tam sayfa (sayaç başlatılmadan görüntülenir)
       if (find.byKey(const ValueKey('odak-tam')).evaluate().isEmpty) {
         await t.scrollUntilVisible(find.byKey(const ValueKey('odak-tam')), 250, scrollable: sayfaKaydiriciIlk());
       }
-      await t.ensureVisible(find.byKey(const ValueKey('odak-tam')));
-      await t.pumpAndSettle();
-      await t.tap(find.byKey(const ValueKey('odak-tam')));
+      await dokunSabit(find.byKey(const ValueKey('odak-tam')), 'odak-tam'); // klavye açılıp kapanırken yerleşim kayar
       await ek('65-odak-odasi-$tema');
       expect(find.byKey(const ValueKey('odak-odasi-sayfa')), findsOneWidget);
       await t.tap(find.byKey(const ValueKey('odak-oda-geri')));

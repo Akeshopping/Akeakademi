@@ -9,7 +9,7 @@ PX=1066x1534; DPI=208   # 820x1180 dp (emulator_tablet.sh ile aynı)
 HATA=0
 mkdir -p kanit/ekranlar; touch kanit/cihaz.txt
 yaz() { echo "$*" | tee -a kanit/cihaz.txt; }
-temizle() { $ADB shell settings put system font_scale 1.0; $ADB shell settings put system user_rotation 0; $ADB shell wm size reset; $ADB shell wm density reset; } 
+temizle() { $ADB shell settings put system font_scale 1.0; $ADB shell wm fixed-to-user-rotation default; $ADB shell wm user-rotation lock 0; $ADB shell settings put system user_rotation 0; $ADB shell wm size reset; $ADB shell wm density reset; } 
 trap 'temizle >/dev/null 2>&1 || true' EXIT
 wmshell() { $ADB shell dumpsys activity service SystemUIService WMShell "$@" 2>&1 | tr -d '\r'; }
 gorev() { $ADB shell am stack list 2>/dev/null | tr -d '\r' | grep -oE "taskId=[0-9]+: $1/" | head -1 | grep -oE '[0-9]+' | head -1; }
@@ -34,10 +34,25 @@ bol() {   # uygulama + Ayarlar yan yana
   bolunmus_mu | cut -c1-160 | tee -a kanit/cihaz.txt
   wmshell splitscreen help 2>/dev/null | head -12
 }
+yon() { $ADB shell dumpsys window displays 2>/dev/null | tr -d '\r' | grep -oE "cur=[0-9]+x[0-9]+" | head -1 | sed 's/cur=//' | awk -Fx '{print ($1 > $2) ? "yatay" : "dikey"}'; }
+dondur() {   # $1=0 dikey, 1 yatay. Ekranın gerçekten döndüğü sistemden okunur; kullanılan yol kanıta yazılır.
+  local istenen=dikey yol son=zaten; [ "$1" = 1 ] && istenen=yatay
+  for yol in settings wm konsol; do
+    [ "$(yon)" = "$istenen" ] && { yaz "DONDURME $istenen: $son"; return 0; }
+    case $yol in
+      settings) $ADB shell settings put system accelerometer_rotation 0; $ADB shell settings put system user_rotation "$1";;
+      wm) $ADB shell wm fixed-to-user-rotation enabled 2>&1 | head -2; $ADB shell wm user-rotation lock "$1" 2>&1 | head -2;;
+      konsol) $ADB shell wm user-rotation free 2>&1 | head -2; $ADB emu rotate;;   # emülatör gövdesini çevirir (algılayıcı)
+    esac
+    son=$yol; sleep 3
+  done
+  [ "$(yon)" = "$istenen" ] && { yaz "DONDURME $istenen: $son"; return 0; }
+  yaz "DONDURME_OLMADI istenen=$istenen"; $ADB shell dumpsys window displays 2>/dev/null | grep -iE "rotation|cur=|orientation" | head -15 | cut -c1-200 | tee -a kanit/cihaz.txt
+}
 uygula() {
   case $1 in
-    dikey) birlestir; $ADB shell settings put system user_rotation 0;;
-    yatay|tam) birlestir; $ADB shell settings put system user_rotation 1;;
+    dikey) birlestir; dondur 0;;
+    yatay|tam) birlestir; dondur 1;;
     bolunmus) bol;;
   esac
 }
@@ -47,7 +62,7 @@ $ADB shell settings put system accelerometer_rotation 0; $ADB shell settings put
 $ADB shell settings put global force_resizable_activities 1
 $ADB shell wm size $PX; $ADB shell wm density $DPI; sleep 3
 for OLCEK in ${1:-1.0}; do
-  $ADB shell settings put system font_scale "$OLCEK"; $ADB shell settings put system user_rotation 0; sleep 2
+  $ADB shell settings put system font_scale "$OLCEK"; dondur 0; sleep 2
   G=pencere; LOG=kanit/drive-$G-x$OLCEK.log; : > "$LOG"; rm -rf ekran-kanit
   bash tool/emulator_tani_tablet.sh basla $G "$OLCEK" || true
   ( GORULEN=""; while :; do   # istekleri izle

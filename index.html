@@ -215,9 +215,6 @@ main{min-width:0;padding-block:24px 64px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 15px;border-radius:9px;border:1px solid var(--line);background:var(--card);
   font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;color:var(--ink);white-space:nowrap;transition:background .15s,border-color .15s}
 .btn:hover{border-color:var(--ink3)}
-.btn.pri{background:var(--grad);border-color:transparent;color:var(--on-pri);font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 20px -12px rgba(160,53,45,.6)}
-.btn.pri:hover{filter:brightness(1.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 26px -10px rgba(40,35,44,.85)}
-.btn.pri:active{transform:translateY(1px)}
 .btn.acc{background:var(--form);border-color:var(--form);color:var(--white)}
 .btn.ghost{border-color:transparent;background:transparent;color:var(--ink2)}
 .btn.ghost:hover{background:var(--line2);color:var(--ink)}
@@ -227,7 +224,6 @@ main{min-width:0;padding-block:24px 64px}
 .btn svg{width:16px;height:16px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:500;cursor:pointer;color:var(--ink2)}
-.seg button.on{background:var(--c1);border-color:var(--c1);color:var(--white)}
 .pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--line2);color:var(--ink2);white-space:nowrap}
 .pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.bad{background:var(--bad-soft);color:var(--bad)} .pill.form{background:var(--form-soft);color:var(--form-ink)} .pill.warn{background:var(--warn-soft);color:var(--warn)}
 
@@ -721,9 +717,6 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.012em}
 .btn:hover{border-color:var(--ink3);background:var(--card)}
 .btn:active{transform:translateY(1px)}
 .btn:focus-visible,.opt:focus-visible,.seg button:focus-visible{outline:none;box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink-fixed)}
-.btn.pri{background:var(--ink-lift);color:var(--white);border-color:transparent;box-shadow:0 1px 2px rgba(58,51,64,.18),0 10px 20px -12px rgba(58,51,64,.55)}
-.btn.pri:hover{background:var(--ink-lift);filter:none;box-shadow:0 1px 2px rgba(58,51,64,.2),0 14px 24px -12px rgba(58,51,64,.6)}
-.btn.pri:active{background:var(--ink-fixed);box-shadow:inset 0 2px 5px rgba(0,0,0,.35)}
 .btn.acc{background:var(--ink-lift);border-color:var(--ink-lift);color:var(--white)}
 .btn.acc:hover{background:var(--ink-lift)}
 :root[data-theme="dark"] .btn.acc{background:var(--grad);border-color:transparent;color:var(--ink-fixed)}
@@ -734,8 +727,6 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.012em}
 .ake-acilis-kart strong{display:block;font-weight:700;line-height:1.25}.ake-acilis-kart small{display:block;margin-top:2px;color:var(--ink2);font-size:12.5px;line-height:1.3}
 .ake-acilis-kart .ake-acilis-ikon{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:var(--paper);font-size:18px}
 .ake-acilis-kart.on{border-color:var(--c1);box-shadow:inset 0 0 0 2px var(--c1)}
-.seg button.on{background:var(--ink-lift);border-color:var(--ink-lift);color:var(--white)}
-:root[data-theme="dark"] .seg button.on{background:var(--porcelain-fixed);border-color:var(--porcelain-fixed);color:var(--ink-lift)}
 @media (pointer:coarse){.btn.sm{min-height:44px}}
 /* soru çözme ekranı: ortalı okuma genişliği, geniş satır aralığı, rahat dokunma alanı */
 .run{max-width:780px;margin-inline:auto;width:100%}
@@ -881,9 +872,6 @@ html:not(.fx-on) .arc-run{display:none}
 /* butonlar: ışık geçişi, basılma, durumlar */
 .btn{transition:transform .16s ease,box-shadow .2s ease,filter .2s ease,border-color .2s ease,background-color .2s ease}
 .btn.pri{position:relative;overflow:hidden;isolation:isolate}
-.btn.pri::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s ease}
-.btn.pri:hover::after{transform:translateX(120%)}
-.btn.pri:hover{transform:translateY(-1px)}
 .btn:active{transform:translateY(1px) scale(.985)}
 .btn:focus-visible,.nav a:focus-visible,.subtabs a:focus-visible,.seg button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .btn[aria-busy="true"],.btn.busy{pointer-events:none;color:transparent!important;position:relative}
@@ -896,7 +884,6 @@ html:not(.fx-on) .arc-run{display:none}
 .btn.ghost:hover{box-shadow:inset 0 -2px 0 var(--gold)}
 
 /* şampanya altını: seçili/aktif ayrıntılar */
-.seg button.on{box-shadow:inset 0 -3px 0 var(--gold)}
 .subtabs a.on{box-shadow:inset 0 -3px 0 var(--gold)}
 .nav a.on{box-shadow:inset 3px 0 0 var(--gold),var(--shadow)}
 .nav a.on svg{color:var(--gold-ink)}
@@ -907,11 +894,6 @@ html:not(.fx-on) .arc-run{display:none}
 </style>
 <style>
 /* birincil = şampanya yüzey + obsidyen metin; ikincil = orman yeşili; küçük satır içi "pri" koyu antrasit kalır */
-.btn.pri,.btn.pri:hover,.btn.pri:active{background:var(--grad);color:var(--on-pri);border-color:transparent}
-.btn.pri{box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 8px 20px -12px rgba(160,53,45,.65)}
-.btn.pri:hover{filter:brightness(1.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 12px 24px -12px rgba(160,53,45,.75)}
-.btn.pri:active{filter:brightness(.96);box-shadow:inset 0 2px 5px rgba(160,53,45,.4)}
-.btn.pri.sm,.btn.pri.sm:hover,.btn.pri.sm:active{background:var(--ink-lift);color:var(--white);filter:none}
 .btn.acc,:root[data-theme="dark"] .btn.acc{background:var(--ink-fixed);border-color:rgba(var(--coral-light-rgb),.45);color:var(--porcelain-fixed)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.acc{background:var(--ink-fixed);border-color:rgba(var(--coral-light-rgb),.45);color:var(--porcelain-fixed)}}
 </style>
@@ -1056,15 +1038,10 @@ html.fx-lite .vitrin{background:radial-gradient(70% 140% at 100% 0%,rgba(84,116,
 .plans .card.cur{border-color:var(--coral-deco);box-shadow:0 0 0 1px var(--coral-deco),var(--shadow)}
 .plans .card.cur .pill{background:rgba(var(--coral-light-rgb),.2);color:var(--coral-ink);border-color:rgba(var(--coral-deco-rgb),.6)}
 /* 4) Butonlar: ikincil = hafif cam + kenar ışığı + şampanya yansıması; birincil aynen kalır */
-.btn:not(.pri):not(.acc):not(.ghost):not(:disabled){background:linear-gradient(180deg,rgba(255,253,248,.78),rgba(251,248,241,.55));box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(var(--coral-light-rgb),.16),0 1px 2px rgba(40,35,44,.06);position:relative;overflow:hidden}
-.btn:not(.pri):not(.acc):not(.ghost):not(:disabled)::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s ease;
- background:radial-gradient(90px 60px at var(--bx,50%) var(--by,50%),rgba(226,198,140,.38),transparent 70%)}
-@media (hover:hover){.btn:not(.pri):not(.acc):not(.ghost):not(:disabled):hover::before{opacity:1}.btn:not(.pri):not(.acc):not(.ghost):not(:disabled):hover{border-color:rgba(var(--coral-light-rgb),.75)}}
 .top .btn:not(.pri):not(.acc),.vitrin .btn:not(.pri):not(.acc){-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 html.fx-lite .top .btn,html.fx-lite .vitrin .btn{-webkit-backdrop-filter:none;backdrop-filter:none}
 .btn:not(:disabled):active{transform:translateY(0) scale(.97)}
 /* birincil CTA: şampanya yansıması hafifçe artar */
-@media (hover:hover){.btn.pri:not(:disabled):hover{filter:brightness(1.04)}}
 /* klavye focus: belirgin, iki tonlu halka */
 :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--ink-fixed);outline-offset:2px;box-shadow:0 0 0 6px var(--coral-deco);border-radius:10px}
 .top :where(a,button):focus-visible,.glass-d :where(a,button):focus-visible,.vitrin :where(a,button):focus-visible,.tabbar :where(a,button):focus-visible{outline-color:var(--porcelain-fixed)}
@@ -1191,8 +1168,6 @@ header.top .adm-in .btn:hover{background:rgba(248,245,240,.08)!important}
 </style>
 <style id="koyu-duzeltme">
 /* Koyu tema: açık renge sabitlenmiş zeminler (beyaz üstüne açık yazı) düzeltildi */
-:root[data-theme="dark"] .btn:not(.pri):not(.acc):not(.ghost):not(:disabled){background:linear-gradient(180deg,rgba(52,50,45,.92),rgba(38,37,33,.86));box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 0 1px rgba(var(--coral-light-rgb),.18),0 1px 2px rgba(0,0,0,.35)}
-:root[data-theme="dark"] .btn:not(.pri):not(.acc):not(.ghost):not(:disabled):hover{background:linear-gradient(180deg,rgba(62,60,54,.95),rgba(46,45,40,.9));border-color:var(--ink3)}
 :root[data-theme="dark"] .btn.ghost:hover{background:rgba(248,245,240,.06)}
 :root[data-theme="dark"] .opt:hover:not([disabled]){background:var(--raised);border-color:var(--ink3)}
 :root[data-theme="dark"] .ob .in{background:var(--sunk);color:var(--ink)}
@@ -1232,9 +1207,11 @@ body{background:var(--paper)}
 .brand:active .logo-tile{transform:scale(.97)}
 
 /* ---- 3. kartlar, yüzeyler (cam yalnız üst çubuk, alt sekme, modal) ---- */
-.card,.tile{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.card,.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--ake-kose-md);box-shadow:var(--ake-golge-1)}
 .card.sunk{background:var(--sunk)}
+.card h2{font-size:18px;line-height:1.3}
 .card-h h2::before{content:none}
+.pill{border-radius:6px}
 .vhead h1,h1{letter-spacing:-.015em}
 .eyebrow{color:var(--ink2)}
 
@@ -1247,7 +1224,7 @@ body{background:var(--paper)}
 .vitrin .arc{opacity:.5}
 
 /* ---- 5. butonlar ---- */
-.btn{border-color:var(--line-strong);background:var(--card);color:var(--ink);transition:background var(--t-btn) var(--ease),border-color var(--t-btn) var(--ease),transform var(--t-btn) var(--ease)}
+.btn{border-color:var(--line-strong);border-radius:var(--ake-kose-dugme);background:var(--card);color:var(--ink);font-weight:650;transition:background var(--t-btn) var(--ease),border-color var(--t-btn) var(--ease),transform var(--t-btn) var(--ease)}
 .btn:hover{background:var(--sunk);border-color:var(--ink3)}
 .btn:active{transform:translateY(1px)}
 .btn.pri,.btn.acc,.btn.pri:hover,.btn.acc:hover{background:var(--coral);border-color:var(--coral);color:var(--on-coral);box-shadow:none;filter:none}
@@ -1255,16 +1232,19 @@ body{background:var(--paper)}
 .btn.ghost{border-color:transparent;background:transparent;color:var(--ink2)}
 .btn.ghost:hover{background:var(--line2);color:var(--ink)}
 .btn[disabled],.btn:disabled{background:var(--sunk);border-color:var(--line);color:var(--ink3);cursor:not-allowed;box-shadow:none;transform:none}
-.btn.pri::after{content:none}
 
 /* ---- 6. form alanları ---- */
 .in,select.in,textarea.in,.ob .in{background:var(--card);border:1px solid var(--line-strong);color:var(--ink)}
 .in::placeholder,textarea.in::placeholder{color:var(--ink3);opacity:1}
 .in:focus,select.in:focus,textarea.in:focus,.ob .in:focus{outline:2px solid var(--coral);outline-offset:1px;border-color:var(--coral)}
 
-/* ---- 7. seçim kutuları, sekmeler: seçili = mürekkep (mercan yalnız eylemde) ---- */
-.seg button{border-color:var(--line-strong);background:var(--card);color:var(--ink2)}
-.seg button.on{background:var(--ink);border-color:var(--ink);color:var(--paper);box-shadow:none}
+/* ---- 7. seçim kutuları: ortak bölmeli seçici; seçili = yükselen kart (mercan yalnız eylemde) ---- */
+.seg{display:flex;flex-wrap:wrap;gap:4px;width:fit-content;max-width:100%;padding:4px;border-radius:var(--ake-kose-md);background:var(--sunk)}
+.seg button{border:0;border-radius:var(--ake-kose-sm);background:transparent;color:var(--ink2);font-size:14px;font-weight:600;padding:7px 16px}
+.seg button:hover:not(:disabled){color:var(--ink)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--ake-golge-1)}
+:root[data-theme="dark"] .seg button.on{background:var(--raised);box-shadow:inset 0 0 0 1px var(--line-strong)}
+html[data-kontrast="yuksek"] .seg{outline:1px solid var(--ink)}html[data-kontrast="yuksek"] .seg button.on{background:var(--ink);color:var(--paper)}
 :root{--sc-sel:var(--ink);--sc-selbg:var(--sunk);--sc-on:var(--paper)}
 :root[data-theme="dark"]{--sc-sel:var(--ink);--sc-selbg:var(--raised);--sc-on:var(--paper)}
 .subtabs a.on,.subtabs .on{color:var(--ink);box-shadow:inset 0 -3px 0 var(--coral)}
@@ -1336,8 +1316,6 @@ body{background:var(--paper)}
 
 /* ---- 14. eski katmanlardan kalan çakışmaların giderilmesi ---- */
 html .vitrin,html .sc3-hero{background:linear-gradient(135deg,var(--ink-fixed) 0%,var(--ink-lift) 100%)!important;border:1px solid rgba(248,245,240,.08)}
-.btn.pri.sm,.btn.pri.sm:active{background:var(--coral);border-color:var(--coral);color:var(--on-coral)}
-.btn.pri.sm:hover{background:var(--coral-hover);border-color:var(--coral-hover);color:var(--on-coral)}
 .ob-chip{border:1px solid var(--line-strong);background:var(--card);color:var(--ink)}
 .ob-chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper);box-shadow:none}
 .gtask{margin:0;border-radius:0}
@@ -1634,9 +1612,6 @@ html[data-saydam="belirgin"]{--cam-a:50%;--cam-blur:18px}
 }
 @media (prefers-reduced-transparency:reduce){html .plan-glass .card{background:var(--card)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 
-/* ---- 29. ikincil düğmeler: eski sıcak gri degrade yerine palete bağlı düz yüzey (tüm paletlerde aynı dil) ---- */
-html:root .btn:not(.pri):not(.acc):not(.ghost):not(:disabled):not(._1):not(._2):not(._3):not(._4){background:var(--card);background-image:none}
-html:root .btn:not(.pri):not(.acc):not(.ghost):not(:disabled):not(._1):not(._2):not(._3):not(._4):hover{background:var(--sunk)}
 
 /* ===== AKE Rotası tasarım sistemi (web ↔ Flutter ortak roller; adlar docs/tasarim-sistemi.md ve mobile/lib/ui/ake_tasarim.dart ile aynı) ===== */
 :root{
@@ -1645,7 +1620,7 @@ html:root .btn:not(.pri):not(.acc):not(.ghost):not(:disabled):not(._1):not(._2):
   --ake-kose-sm:8px;--ake-kose-md:12px;--ake-kose-lg:18px;--ake-kose-hap:999px;--ake-kose-dugme:10px;
   --ake-hedef:44px;--ake-hedef-ana:48px;--ake-kenar:1px;--ake-odak-kalinlik:3px;
   --ake-dur-hizli:120ms;--ake-dur-orta:200ms;--ake-dur-yavas:320ms;--ake-ease:cubic-bezier(.2,.7,.2,1);
-  --ake-golge-1:0 1px 2px rgba(40,35,44,.10);--ake-golge-2:0 8px 22px -12px rgba(40,35,44,.35);--ake-golge-3:0 18px 40px -20px rgba(40,35,44,.45);
+  --ake-golge-1:0 1px 2px rgba(40,35,44,.08);--ake-golge-2:0 8px 22px -12px rgba(40,35,44,.35);--ake-golge-3:0 18px 40px -20px rgba(40,35,44,.45);
   --ake-odak:#1F1A24;
 }
 :root[data-theme="dark"]{--ake-odak:#F8F5F0;--ake-golge-1:0 1px 2px rgba(0,0,0,.4);--ake-golge-2:0 8px 22px -12px rgba(0,0,0,.6);--ake-golge-3:0 18px 40px -20px rgba(0,0,0,.7)}
@@ -1672,8 +1647,8 @@ html.fx-lite :is(.top,.tabbar,.cam-nav){-webkit-backdrop-filter:none;backdrop-fi
     html[data-cam="berrak"]:not(.fx-lite) .tabbar{background:var(--top-bg)}
     html[data-cam="berrak"]:not(.fx-lite) :is(.top,.tabbar,.cam-nav){-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.06)}
     @media (max-width:899px){html[data-cam="berrak"]:not(.fx-lite) .run .qnav{background:color-mix(in srgb,var(--paper) 84%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}}
-    html[data-cam="berrak"]:not(.fx-lite):root .btn:not(.pri):not(.acc):not(.ghost):not(:disabled):not(._1):not(._2):not(._3):not(._4){background:color-mix(in srgb,var(--card) 78%,transparent);border-color:color-mix(in srgb,var(--ink) 58%,transparent);color:var(--ink);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),var(--ake-golge-2)}
-    html[data-cam="berrak"][data-theme="dark"]:not(.fx-lite):root .btn:not(.pri):not(.acc):not(.ghost):not(:disabled):not(._1):not(._2):not(._3):not(._4){border-color:color-mix(in srgb,var(--ink) 52%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),var(--ake-golge-2)}
+    html[data-cam="berrak"]:not(.fx-lite):root .btn:not(.pri):not(.acc):not(.ghost):not(:disabled){background:color-mix(in srgb,var(--card) 78%,transparent);border-color:color-mix(in srgb,var(--ink) 58%,transparent);color:var(--ink);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),var(--ake-golge-2)}
+    html[data-cam="berrak"][data-theme="dark"]:not(.fx-lite):root .btn:not(.pri):not(.acc):not(.ghost):not(:disabled){border-color:color-mix(in srgb,var(--ink) 52%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),var(--ake-golge-2)}
   }
 }
 /* DENGELİ: mevcut görünüm (hafif cam çubuklar, düz düğmeler) */
@@ -1786,7 +1761,7 @@ html.fx-lite :is(.top,.tabbar,.cam-nav){-webkit-backdrop-filter:none;backdrop-fi
 @media (max-width:640px) and (orientation:portrait){
   .odak-ic{margin:0;width:100%;flex:1;align-items:center;text-align:center}
   .odak-ic .clock{order:-2;font-size:clamp(76px,25vw,112px)}.odak-ic .odak-is{order:-1;margin-bottom:auto}
-  .odak-ic .seg{background:var(--card);border-radius:var(--ake-kose-md);padding:4px}
+  .odak-ic .seg{background:var(--card)}
   .odak-not,.odak-oda .oda{background:color-mix(in srgb,var(--paper) 82%,transparent);border-radius:8px;padding:4px 10px}
 }
 @media (max-height:480px) and (orientation:landscape){.odak-ic{margin-top:0;gap:8px;width:min(48vw,380px)}.odak-oda .clock{font-size:4rem}.odak-oda .oda{display:none}.odak-is{font-size:var(--ake-yazi-md)}}

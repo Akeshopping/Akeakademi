@@ -10,17 +10,8 @@ html.fx-on.fx-home:not(.fx-lite) #app::before{
 }
 @keyframes akeOrtam{to{transform:translate3d(-4%,3%,0) scale(1.08)}}
 
-/* Tanıtım sahnesinde hareketsiz görünen ışığı okunurluğu bozmadan görünür yap. */
-:root:not([data-motion="off"]) .atl-hero::before{
-  background:radial-gradient(44% 58% at 58% 10%,rgba(var(--coral-deco-rgb,217,79,67),.38),transparent 72%),
-             radial-gradient(40% 55% at 93% 34%,rgba(var(--coral-light-rgb,242,125,109),.28),transparent 72%),
-             radial-gradient(34% 48% at 10% 58%,rgba(84,116,95,.18),transparent 72%);
-  animation-duration:24s;
-}
-
 @media (prefers-reduced-motion:reduce){
   html #app::before{animation:none!important}
-  .atl-hero::before{animation:none!important}
 }
 
 /* açık temada ana sayfa ışığı biraz daha görünür (kartlarla yarışmaz) */

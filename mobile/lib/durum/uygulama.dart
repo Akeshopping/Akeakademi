@@ -48,6 +48,8 @@ class UygulamaModeli extends ChangeNotifier {
   String? kontrast;
   /// Açılış animasyonu sıklığı: 'ilk' | 'gun' | 'her' | 'kapali'. Mevcut 'acilis' kaydı kullanılır (eski 'kapali' aynen geçerli; eski '1' = 'ilk').
   String acilisSiklik = 'ilk';
+  /// Odak Odası: süreye bağlı ışık açık mı (varsayılan açık).
+  bool odakIsik = true;
 
   /// Her yeni uygulama çalıştırıldığında bir kez oynayan giriş animasyonu.
   bool acilisOynat = false;
@@ -174,6 +176,7 @@ class UygulamaModeli extends ChangeNotifier {
       kontrast = (k == 'yuksek' || k == 'standart') ? k : null;
       final a = await ayar.oku('acilis');
       acilisSiklik = const ['gun', 'her', 'kapali'].contains(a) ? a! : 'ilk';
+      odakIsik = (await ayar.oku('odak_isik')) != 'kapali';
       acilisOynat = hareket == 'normal' &&
           switch (acilisSiklik) {
             'her' => true,
@@ -229,6 +232,14 @@ class UygulamaModeli extends ChangeNotifier {
     notifyListeners();
     try {
       await ayar.yaz('kontrast', kontrast!);
+    } catch (_) {}
+  }
+
+  Future<void> odakIsikDegistir(bool acik) async {
+    odakIsik = acik;
+    notifyListeners();
+    try {
+      await ayar.yaz('odak_isik', acik ? 'acik' : 'kapali');
     } catch (_) {}
   }
 

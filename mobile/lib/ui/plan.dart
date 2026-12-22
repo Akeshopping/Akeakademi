@@ -346,7 +346,7 @@ class _PlanSekmesiState extends State<PlanSekmesi> {
     ];
     final sag = <Widget>[
       // Odak odası: görevlerden sonra, kompakt kart (büyük sayaç görevleri aşağı itmesin)
-      OdakKarti(model: widget.model, hesapBugunDk: _bugunFm, kompakt: true),
+      OdakKarti(model: widget.model, hesapBugunDk: _bugunFm, kompakt: true, gorev: liste.where((g) => g.gun == bugun && !g.bitti).map((g) => g.metin).firstOrNull),
       const SizedBox(height: 14),
       if (liste.any((g) => g.bitti)) ...[
         // Alt alta, tam genişlik: yan yana iki yıkıcı düğme dar ekranda ve 2× yazıda yanlış dokunmaya açıktı.

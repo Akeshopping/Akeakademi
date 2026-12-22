@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="YKS 2027'ye hazırlanan öğrenciler için soru bankası, canlı TYT-AYT denemeleri, arkadaş ligi, kişisel AI öğretmen, yanlış defteri ve çalışma planı.">
-<script>try{var t=localStorage.getItem("ake.tema"),f=localStorage.getItem("ake.yazi"),d=document.documentElement;if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(f==="l"||f==="xl")d.setAttribute("data-fs",f);var p=localStorage.getItem("ake.pal");if(p==="zumrut"||p==="lavanta"||p==="bakir")d.setAttribute("data-pal",p);var sy=localStorage.getItem("ake.saydam"),sv=localStorage.getItem("ake.saydamSv");d.setAttribute("data-saydam",sy==="off"?"off":(sv==="belirgin"?"belirgin":"dengeli"));d.setAttribute("data-cam",sy==="off"?"opak":(sv==="belirgin"?"berrak":"dengeli"));var kn=localStorage.getItem("ake.kontrast");if(kn==="yuksek"||(kn===null&&window.matchMedia&&matchMedia("(prefers-contrast: more)").matches))d.setAttribute("data-kontrast","yuksek");var oc=JSON.parse(localStorage.getItem("ake.ozelcss")||"null");if(oc&&oc[t==="dark"?"d":"l"])d.style.cssText+=oc[t==="dark"?"d":"l"];}catch(e){}</script>
+<script>try{var t=localStorage.getItem("ake.tema"),f=localStorage.getItem("ake.yazi"),d=document.documentElement;t=t==="dark"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";d.setAttribute("data-theme",t);if(f==="l"||f==="xl")d.setAttribute("data-fs",f);var p=localStorage.getItem("ake.pal");if(p==="zumrut"||p==="lavanta"||p==="bakir")d.setAttribute("data-pal",p);var sy=localStorage.getItem("ake.saydam"),sv=localStorage.getItem("ake.saydamSv");d.setAttribute("data-saydam",sy==="off"?"off":(sv==="belirgin"?"belirgin":"dengeli"));d.setAttribute("data-cam",sy==="off"?"opak":(sv==="belirgin"?"berrak":"dengeli"));var kn=localStorage.getItem("ake.kontrast");if(kn==="yuksek"||(kn===null&&window.matchMedia&&matchMedia("(prefers-contrast: more)").matches))d.setAttribute("data-kontrast","yuksek");var oc=JSON.parse(localStorage.getItem("ake.ozelcss")||"null");if(oc&&oc[t==="dark"?"d":"l"])d.style.cssText+=oc[t==="dark"?"d":"l"];}catch(e){}</script>
 <meta name="theme-color" content="#28232C">
 <link rel="manifest" href="/manifest.webmanifest?v=ritim1">
 <link rel="icon" href="/favicon.ico?v=ritim1" sizes="any">
@@ -109,7 +109,10 @@
   color-scheme:dark}
 *{box-sizing:border-box}
 /* hareket sistemi: kapatılabilir */
-:root[data-motion="off"] *,:root[data-motion="off"] *::before,:root[data-motion="off"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+:root[data-motion] *,:root[data-motion] *::before,:root[data-motion] *::after{animation:none!important;scroll-behavior:auto!important}
+:root[data-motion="off"] *,:root[data-motion="off"] *::before,:root[data-motion="off"] *::after{transition:none!important}
+/* az: kayan, dönen ve süren hareket yok; yalnız yumuşak renk/opaklık geçişi kalır */
+:root[data-motion="az"] *,:root[data-motion="az"] *::before,:root[data-motion="az"] *::after{transition-property:opacity,color,background-color,border-color,box-shadow!important}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--paper);color:var(--ink);font:500 16px/1.55 var(--f-body);margin:0;min-height:100vh}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--top-bg)}
@@ -673,7 +676,6 @@ label.check{min-height:44px;align-items:center}
 
 <style>
 /* ÖSYM kitapçığı tadında soru okuma */
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 <style>
 /* ===== Signature hareket katmanı ===== */
@@ -1314,7 +1316,7 @@ body:has(.run) .top,body:has(.run) .tabbar,.shell:has(.run) .side{display:none}
 .kapi-kanat{position:absolute;left:68.46%;top:7.61%;width:23.93%;height:72.99%;transform-style:preserve-3d;transform-origin:calc(100% - var(--b) * .00171) 50% 0;transform:translateZ(calc(var(--b) * -.07692)) rotateY(calc((2.2 + 86 * var(--k)) * -1deg)) translateZ(calc(var(--b) * .00652))}
 .kapi-yuz{position:absolute;inset:0;overflow:hidden;border-radius:calc(var(--b) * .1188) 0 0 0}
 .kapi-tokmak{position:absolute;left:7.4%;top:51.6%;width:calc(var(--b) * .01197);height:calc(var(--b) * .01197);margin:-2% 0 0 -2%;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--tokmak-1),var(--tokmak-2) 60%);transform:translateZ(calc(var(--b) * .01068)) rotateY(calc((2.2 + 86 * var(--k)) * 1deg))}
-html[data-motion="off"] .kapi,html.fx-lite .kapi{transition:none}
+html[data-motion] .kapi,html.fx-lite .kapi{transition:none}
 @media (prefers-reduced-motion:reduce){.kapi{transition:none}}
 html[data-kontrast="yuksek"] .kapi{display:none}html[data-kontrast="yuksek"] .rota-odak{background:var(--card);border:1px solid var(--ink)}
 .hedef-ic{position:relative;display:flex;flex-direction:column;align-items:flex-start;height:100%;padding:16px 16px 16px 18px}
@@ -1462,7 +1464,7 @@ html:has(.run .run-toast) .toast{display:none}
 /* Ayarlardaki görsel seçimlerde kısa, sessiz geçişler. */
 .renk-gel{animation:akeAyarAc .2s ease-out both}
 @keyframes akeAyarAc{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-html[data-motion="off"] .renk-gel{animation:none}
+html[data-motion] .renk-gel{animation:none}
 html.fx-lite .renk-gel{animation:none}
 @media (prefers-reduced-motion:reduce){.renk-gel{animation:none}}
 
@@ -1486,8 +1488,8 @@ html.fx-lite .renk-gel{animation:none}
 :root[data-theme="dark"] #app:has(.plan-glass)::after{
   background:radial-gradient(30vmax 26vmax at 56% 80%,rgba(var(--amb3-rgb),.34),transparent 66%),
              radial-gradient(26vmax 22vmax at 90% 58%,rgba(var(--coral-light-rgb),.34),transparent 66%)}
-html.fx-on:not(.fx-lite):not([data-motion="off"]) #app:has(.plan-glass)::before{animation:akePlanA 42s ease-in-out infinite alternate}
-html.fx-on:not(.fx-lite):not([data-motion="off"]) #app:has(.plan-glass)::after{animation:akePlanB 56s ease-in-out infinite alternate}
+html.fx-on:not(.fx-lite):not([data-motion]) #app:has(.plan-glass)::before{animation:akePlanA 42s ease-in-out infinite alternate}
+html.fx-on:not(.fx-lite):not([data-motion]) #app:has(.plan-glass)::after{animation:akePlanB 56s ease-in-out infinite alternate}
 @keyframes akePlanA{to{transform:translate3d(-5%,4%,0) scale(1.1)}}
 @keyframes akePlanB{to{transform:translate3d(5%,-4%,0) scale(1.08)}}
 
@@ -7811,14 +7813,16 @@ Object.assign(ADM_ACT, {
 /* ===== Yeni özellikler: erişilebilirlik (15), sesli okuma, benzer soru üretici (11), yanlış defterinde aralıklı tekrar (2) ===== */
 
 /* ---------- 15 · Erişilebilirlik: tema, yazı boyutu, okuma dostu yazı tipi ---------- */
-const ERISIM = { tema: LS.get("ake.tema") || "auto", yazi: LS.get("ake.yazi") || "n", font: LS.get("ake.font") || "std", hareket: LS.get("ake.hareket") || "on", acilis: LS.get("ake.acilis") || "esik", siklik: LS.get("ake.acilisSiklik") || "ilk", kontrast: LS.get("ake.kontrast"), pal: LS.get("ake.pal") || "mercan", saydam: LS.get("ake.saydam") === "off" ? "off" : "on", saydamSv: LS.get("ake.saydamSv") === "belirgin" ? "belirgin" : "dengeli" };
+const ERISIM = { tema: LS.get("ake.tema") || "light", yazi: LS.get("ake.yazi") || "n", font: LS.get("ake.font") || "std", hareket: ["az", "off"].includes(LS.get("ake.hareket")) ? LS.get("ake.hareket") : "on", acilis: LS.get("ake.acilis") || "esik", siklik: LS.get("ake.acilisSiklik") || "ilk", kontrast: LS.get("ake.kontrast"), pal: LS.get("ake.pal") || "mercan", saydam: LS.get("ake.saydam") === "off" ? "off" : "on", saydamSv: LS.get("ake.saydamSv") === "belirgin" ? "belirgin" : "dengeli" };
 const stOpt = () => ({ n: [3, 5, 10, 20, 30, 70, 80].includes(UI.studio.n) ? UI.studio.n : 10, d: [1, 2, 3].includes(UI.studio.d) ? UI.studio.d : 0 });
 function stBaslat(b, baslik, o) {
   if (!b.qs.length) { toast("Bu seçimde soru bulunamadı. Zorluğu 'Karışık' yap ya da başka bir konu seç."); return; }
   if (b.qs.length < o.n) toast(`Bu seçimde ${b.qs.length} soru bulundu (istediğin ${o.n}). Test bu kadar soruyla başlıyor.`);
   startRun({ kind: "practice", title: baslik + (o.d ? " · " + DIFF[o.d] : ""), mode: "study", qs: b.qs, istenen: o.n });
 }
-const koyuMu = () => ERISIM.tema === "dark";
+/* Tema: light | dark | auto ("Sistemle aynı"). Hiç seçim yapmamış kullanıcıda görünüm bugünkü gibi açık kalır. */
+const sistemKoyu = () => { try { return matchMedia("(prefers-color-scheme: dark)").matches; } catch (e) { return false; } };
+const koyuMu = () => ERISIM.tema === "dark" || (ERISIM.tema === "auto" && sistemKoyu());
 /* ---------- renk paletleri · özel renk · şeffaf kartlar ---------- */
 /* lp/dp: açık/koyu sayfa zemini, dc: koyu kart, ik: sabit koyu yüzey (üst çubuk, hero), isik/cizgi: açılış ışığı */
 const PALET = {
@@ -7926,27 +7930,24 @@ function saydamBolumu() {
 }
 function erisimUygula() {
   const d = document.documentElement;
-  d.setAttribute("data-theme", ERISIM.tema === "dark" ? "dark" : "light");
+  d.setAttribute("data-theme", koyuMu() ? "dark" : "light");
   if (ERISIM.yazi === "l" || ERISIM.yazi === "xl") d.setAttribute("data-fs", ERISIM.yazi); else d.removeAttribute("data-fs");
   if (ERISIM.font === "okuma") {
     d.setAttribute("data-font", "okuma");
   } else d.removeAttribute("data-font");
-  if (ERISIM.hareket === "off") d.setAttribute("data-motion", "off"); else d.removeAttribute("data-motion");
+  if (ERISIM.hareket !== "on") d.setAttribute("data-motion", ERISIM.hareket); else d.removeAttribute("data-motion");
   renkUygula();
   /* telefon durum çubuğu rengi (web sürümünde) */
-  document.querySelectorAll('meta[name="theme-color"]').forEach(m => {
-    const med = m.getAttribute("media") || "", dflt = /dark/.test(med) ? "#28232C" : "#F8F5F0";
-    m.setAttribute("content", ERISIM.tema === "auto" ? dflt : (ERISIM.tema === "dark" ? "#28232C" : "#F8F5F0"));
-  });
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute("content", koyuMu() ? "#28232C" : "#F8F5F0"));
 }
 function erisimSet(k, v) {
   if (k === "cam") { if (!["opak", "dengeli", "berrak"].includes(v)) return; ERISIM.saydam = v === "opak" ? "off" : "on"; ERISIM.saydamSv = v === "berrak" ? "belirgin" : "dengeli"; LS.set("ake.saydam", ERISIM.saydam); LS.set("ake.saydamSv", ERISIM.saydamSv); erisimUygula(); render(); return; }
-  const ok = { tema: ["auto", "light", "dark"], yazi: ["n", "l", "xl"], font: ["std", "okuma"], hareket: ["on", "off"], acilis: ["esik", "iz", "yogunlas", "sayfa"], siklik: ["ilk", "gun", "her", "kapali"], kontrast: ["standart", "yuksek"], pal: ["mercan", "zumrut", "lavanta", "bakir"], saydam: ["on", "off"], saydamSv: ["dengeli", "belirgin"] };
+  const ok = { tema: ["auto", "light", "dark"], yazi: ["n", "l", "xl"], font: ["std", "okuma"], hareket: ["on", "az", "off"], acilis: ["esik", "iz", "yogunlas", "sayfa"], siklik: ["ilk", "gun", "her", "kapali"], kontrast: ["standart", "yuksek"], pal: ["mercan", "zumrut", "lavanta", "bakir"], saydam: ["on", "off"], saydamSv: ["dengeli", "belirgin"] };
   if (!ok[k] || !ok[k].includes(v)) return;
   if (k === "siklik") atlGorulduYaz();   /* seçim anında oynatmaz; sıradaki uygun girişte geçerli olur */
   ERISIM[k] = v; LS.set(k === "siklik" ? "ake.acilisSiklik" : "ake." + k, v); erisimUygula(); render();
 }
-if (window.matchMedia) try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (ERISIM.tema === "auto") render(); }); } catch (e) { }
+if (window.matchMedia) try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (ERISIM.tema === "auto") { erisimUygula(); render(); } }); } catch (e) { }
 erisimUygula();
 
 const SEG_AD = { tema: "Tema", yazi: "Yazı boyutu", font: "Yazı tipi", kontrast: "Kontrast", hareket: "Hareket", cam: "Şeffaflık", acilis: "Açılış", pal: "Renk paleti", saydam: "Şeffaf kartlar", saydamSv: "Şeffaflık düzeyi" };
@@ -7956,7 +7957,7 @@ function segSec(k, cur, opts) {
 const ACILIS_IK = { esik: `<path d="M7 20V9a5 5 0 0 1 5-5h5v16zM4 20h16"/>`, iz: `<path d="M4 18c5 0 5-12 9-12 3 0 3 4 7 4"/>`, yogunlas: `<ellipse cx="12" cy="12" rx="9" ry="4.5"/><circle cx="12" cy="12" r="1.6"/>`, sayfa: `<path d="M7 4h10v13H7zM10 20h10V8"/>` };
 /* Ayarlar: üç kart (Görünüm, Okuma ve erişilebilirlik, Hareket ve açılış) */
 function gorunumKart() { return `<section class="card ayar" id="erisim"><h2>Görünüm</h2>
-    <div class="erisim-row"><b>Tema</b>${segSec("tema", ERISIM.tema === "dark" ? "dark" : "light", [["light", "Açık"], ["dark", "Koyu"]])}</div>
+    <div class="erisim-row"><b>Tema</b>${segSec("tema", ERISIM.tema, [["light", "Açık"], ["dark", "Koyu"], ["auto", "Sistemle aynı"]])}</div>
     ${renkBolumu()}</section>`; }
 function okumaKart() { return `<section class="card ayar"><h2>Okuma ve erişilebilirlik</h2>
     <div class="erisim-row"><b>Yazı boyutu</b>${segSec("yazi", ERISIM.yazi, [["n", "Normal"], ["l", "Büyük"], ["xl", "Çok büyük"]])}</div>
@@ -7964,10 +7965,10 @@ function okumaKart() { return `<section class="card ayar"><h2>Okuma ve erişileb
     <div class="erisim-row"><div><b>Kontrast</b><p class="small muted">Yüksek kontrastta yüzeyler düz, kenarlar belirgin olur.</p></div>${segSec("kontrast", kontrastDeger(), [["standart", "Standart"], ["yuksek", "Yüksek"]])}</div>
     ${saydamBolumu()}</section>`; }
 function hareketKart() { return `<section class="card ayar"><h2>Hareket ve açılış</h2>
-    <div class="erisim-row"><div><b>Arayüz hareketleri</b><p class="small muted">Kapalıyken kaydırma, kapı ve ışık hareketleri durur.</p></div>${segSec("hareket", ERISIM.hareket, [["on", "Açık"], ["off", "Kapalı"]])}</div>
+    <div class="erisim-row"><div><b>Arayüz hareketleri</b><p class="small muted">Azaltılmışta kayan ve dönen hareketler durur, yumuşak renk geçişleri kalır. Kapalıda hiçbir geçiş olmaz.</p></div>${segSec("hareket", ERISIM.hareket, [["on", "Normal"], ["az", "Azaltılmış"], ["off", "Kapalı"]])}</div>
     <div class="erisim-blok"><b>Açılış animasyonu</b><div class="ake-acilis-secim" role="group" aria-label="Açılış animasyonu seçimi">${[["esik", "Eşik Kapısı", "Kapı aralanır"], ["iz", "Işık İzi", "Logo çizilir"], ["yogunlas", "Ders Yörüngesi", "Renkler birleşir"], ["sayfa", "Sayfa Akışı", "Bilgiden logoya"]].map(([k, ad, aciklama]) => `<button type="button" class="ake-acilis-kart${ERISIM.acilis === k ? " on" : ""}" data-a="erisim" data-k="acilis" data-v="${k}" aria-pressed="${ERISIM.acilis === k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ACILIS_IK[k]}</svg><span><strong>${ad}</strong><small>${aciklama}</small></span></button>`).join("")}</div>
       <div><button type="button" class="btn" data-a="acilisOnizle">${icon("oynat")}Önizle</button></div></div>
-    <div class="erisim-blok"><b id="siklik-ad">Ne zaman oynasın?</b><div class="sec-liste" role="group" aria-labelledby="siklik-ad">${[["ilk", "Yalnızca ilk ziyaret"], ["gun", "Her gün ilk giriş"], ["her", "Her giriş"], ["kapali", "Animasyonu kapat"]].map(([k, ad]) => `<button type="button" data-a="erisim" data-k="siklik" data-v="${k}" aria-pressed="${acilisSiklik() === k}"><i aria-hidden="true"></i><span>${ad}${k === "ilk" ? ` <small>varsayılan</small>` : ""}</span></button>`).join("")}</div>${atlHareketAz() ? `<p class="small muted">Hareket kapalı olduğu için açılış şu an oynatılmaz; seçimin saklanır.</p>` : ""}</div></section>`; }
+    <div class="erisim-blok"><b id="siklik-ad">Ne zaman oynasın?</b><div class="sec-liste" role="group" aria-labelledby="siklik-ad">${[["ilk", "Yalnızca ilk ziyaret"], ["gun", "Her gün ilk giriş"], ["her", "Her giriş"], ["kapali", "Animasyonu kapat"]].map(([k, ad]) => `<button type="button" data-a="erisim" data-k="siklik" data-v="${k}" aria-pressed="${acilisSiklik() === k}"><i aria-hidden="true"></i><span>${ad}${k === "ilk" ? ` <small>varsayılan</small>` : ""}</span></button>`).join("")}</div>${atlHareketAz() ? `<p class="small muted">Hareket azaltıldığı ya da kapatıldığı için açılış şu an oynatılmaz; seçimin saklanır.</p>` : ""}</div></section>`; }
 function sesKart() {
   const ses = !!window.speechSynthesis;
   return `<div class="card stack">${bsesSatiri()}
@@ -8250,7 +8251,7 @@ Object.assign(OZ_ACT, {
   planEkleGun(d) {
     UI.gDuz = null; UI.gYeni = { day: Math.max(0, Math.min(6, +d.v || 0)) }; render();
     const f = document.querySelector('form[data-s="addTask"]'); if (!f) return;
-    const az = matchMedia("(prefers-reduced-motion: reduce)").matches || ERISIM.hareket === "off";
+    const az = atlHareketAz();
     f.scrollIntoView({ block: "center", behavior: az ? "auto" : "smooth" });
     const g = f.querySelector('input[name="text"]'); if (g) setTimeout(() => g.focus({ preventScroll: true }), az ? 0 : 350);
   },
@@ -8439,7 +8440,7 @@ Object.assign(OZ_ACT, {
   stN(d) { UI.studio.n = +d.n || 10; render(); },
   stD(d) { UI.studio.d = +d.d || 0; render(); },
   stE(d) { if (!SC_EXAM.some(x => x[0] === d.k)) return; Object.assign(UI.studio, { e: d.k, s: null, t: "", seen: {} }); render(); },
-  stDers(d) { if (!SUBJ[d.s]) return; Object.assign(UI.studio, { s: d.s, t: "" }); UI.gen.s = d.s; render(); if (window.innerWidth < 1024) setTimeout(() => { const el = document.getElementById("sc3-s3"); if (el) el.scrollIntoView({ block: "start", behavior: ERISIM.hareket === "off" || matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); }, 40); },
+  stDers(d) { if (!SUBJ[d.s]) return; Object.assign(UI.studio, { s: d.s, t: "" }); UI.gen.s = d.s; render(); if (window.innerWidth < 1024) setTimeout(() => { const el = document.getElementById("sc3-s3"); if (el) el.scrollIntoView({ block: "start", behavior: atlHareketAz() ? "auto" : "smooth" }); }, 40); },
   stT(d) { UI.studio.t = d.t || ""; render(); },
   stBasla() { const St = UI.studio; if (!St.s || !SUBJ[St.s]) { toast("Önce bir ders seç."); return; } if (St.t) ACT.topicStart({ s: St.s, t: St.t }); else OZ_ACT.dersKarisik({ s: St.s }); },
   raporKopya() { const t = veliRaporMetni(); try { navigator.clipboard.writeText(t).then(() => toast("Rapor kopyalandı."), () => toast("Kopyalanamadı; metni seçip kopyalayabilirsin.")); } catch (e) { toast("Kopyalanamadı; metni seçip kopyalayabilirsin."); } },
@@ -10521,11 +10522,11 @@ const ATL_IC = {
   lig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>',
   ara: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>'
 };
-const ATL_TEMA = { auto: ["oto", "Tema: otomatik"], light: ["gun", "Tema: açık"], dark: ["ay", "Tema: koyu"] };
+const ATL_TEMA = { auto: ["oto", "Tema: sistemle aynı"], light: ["gun", "Tema: açık"], dark: ["ay", "Tema: koyu"] };
 
 function vTanitim() {
   const V = atlVeri(), q = tnSoru(), g = UI.tn.sec, harf = "ABCDE", gun = daysLeft(), T = totals();
-  const tema = ATL_TEMA[ERISIM.tema] || ATL_TEMA.auto, hareketOff = ERISIM.hareket === "off";
+  const tema = ATL_TEMA[ERISIM.tema] || ATL_TEMA.light, hareketOff = ERISIM.hareket !== "on";
   const sec = (id, eb, h, lead, body, cls) => `<section class="atl-sec${cls ? " " + cls : ""}" id="atl-${id}" aria-labelledby="atl-${id}-h"><div class="atl-w"><div class="atl-hd atl-rv"><div class="atl-eb">${eb}</div><h2 class="atl-h2" id="atl-${id}-h">${h}</h2>${lead ? `<p class="atl-lead">${lead}</p>` : ""}</div>${body}</div></section>`;
 
   /* 1 · nasıl çalışır */
@@ -10604,14 +10605,14 @@ function vTanitim() {
   </main>
   <footer class="atl-ft"><div class="atl-w">
     <nav aria-label="Alt bağlantılar"><a href="#hakkimizda">Hakkımızda</a><a href="#sss">SSS</a><a href="/matematik-yks-sorulari/">YKS matematik soruları</a><a href="#premium">Paketler</a><a href="#yasal">Yasal metinler</a><a href="#bugun">Uygulamaya geç</a></nav>
-    <div class="ctl"><button type="button" data-a="atlTema">${tema[1]}</button><button type="button" data-a="atlHareket" aria-pressed="${hareketOff}">Animasyonlar: ${hareketOff ? "kapalı" : "açık"}</button>${hareketOff ? "" : `<button type="button" data-a="atlIntro">Açılışı izle</button>`}</div>
+    <div class="ctl"><button type="button" data-a="atlTema">${tema[1]}</button><button type="button" data-a="atlHareket" aria-pressed="${hareketOff}">Animasyonlar: ${{ on: "açık", az: "azaltılmış", off: "kapalı" }[ERISIM.hareket]}</button>${hareketOff ? "" : `<button type="button" data-a="atlIntro">Açılışı izle</button>`}</div>
     <p>© ${new Date().getFullYear()} AKE Akademi · Sorular özgün olarak hazırlanır; ÖSYM ile bağlantısı yoktur. “ÖSYM tarzı” ifadesi yalnızca soru biçimini anlatır.</p>
   </div></footer>
 </div>`;
 }
 
 /* ---------- hareket tercihi ---------- */
-function atlHareketAz() { try { return ERISIM.hareket === "off" || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } }
+function atlHareketAz() { try { return ERISIM.hareket !== "on" || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } }
 function atlMobil() { return Math.min(innerWidth, innerHeight) < 600 || (navigator.hardwareConcurrency || 8) <= 4; }
 
 /* ---------- ATLAS CORE: 2.5D bilgi ağı (Canvas 2D, WebGL gerekmez) ---------- */
@@ -10765,10 +10766,10 @@ Object.assign(OZ_ACT, {
   tnGec() { try { LS.set("ake.tn", "1"); } catch (e) { } },
   atlKes(d) { const el = document.getElementById("atl-" + d.k); if (el) el.scrollIntoView({ behavior: atlHareketAz() ? "auto" : "smooth", block: "start" }); },
   atlDers(d) { if (SUBJ[d.k]) { UI.studio.s = d.k; go("studyo"); } },
-  atlTema() { const s = { auto: "light", light: "dark", dark: "auto" }; erisimSet("tema", s[ERISIM.tema] || "auto"); },
-  atlHareket() { erisimSet("hareket", ERISIM.hareket === "off" ? "on" : "off"); },
+  atlTema() { const s = { auto: "light", light: "dark", dark: "auto" }; erisimSet("tema", s[ERISIM.tema] || "dark"); },
+  atlHareket() { erisimSet("hareket", ERISIM.hareket === "on" ? "off" : "on"); },
   atlIntro() { atlIntro(true); },
-  acilisOnizle() { if (atlHareketAz()) { toast("Önizleme için animasyonları aç."); return; } atlIntro(true); }
+  acilisOnizle() { if (atlHareketAz()) { toast("Önizleme için arayüz hareketlerini Normal yap."); return; } atlIntro(true); }
 });
 /* ---------- site ayarları, Premium ve yasal metinler ---------- */
 const IN_CLAUDE = CLAUDE_PANELI;

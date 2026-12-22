@@ -536,6 +536,8 @@ jobs:
       matrix:
         genislik: [820, 1180]
         olcek: ['1.0', '1.5']
+        include:
+          - { genislik: pencere, olcek: '1.0-1.5' }   # döndürme ve gerçek bölünmüş ekran (iki yazı ölçeği tek işte)
     timeout-minutes: 60
     permissions:
       contents: write   # yalnız kanıt dalını yayınlamak için (kanit/pr43-<sha>); main/Production'a yazılmaz
@@ -573,20 +575,36 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      # Derleme emülatörden ÖNCE biter: emülatör açıkken ~10 dk süren Gradle, Android'in sistem servisini aç bırakıp düşürüyordu (Watchdog; koşu 51183417444).
+      - name: Test APK'sı (emülatör açılmadan)
+        run: |
+          mkdir -p apk
+          case "${{ matrix.genislik }}" in pencere) HEDEF=integration_test/pencere_test.dart; TANIM="";; *) HEDEF=integration_test/ekranlar_test.dart; TANIM="--dart-define=GENISLIK=${{ matrix.genislik }}";; esac
+          flutter build apk --debug --no-pub --target-platform android-x64 --target=$HEDEF $TANIM
+          cp build/app/outputs/flutter-apk/app-debug.apk "apk/genislik-${{ matrix.genislik }}.apk"
+          (cd android && ./gradlew --stop) || true
+      - name: Sistem imajı (indirme yarıda kesilirse yeniden denenir)
+        run: |
+          SM=$(ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | head -1)
+          for i in 1 2 3; do (yes || true) | "$SM" --install 'system-images;android-34;google_apis;x86_64' > /dev/null && exit 0; echo "deneme $i olmadı"; sleep 10; done; exit 1
       - name: Emülatörde ekran yürüyüşü + açılış kaydı
         uses: reactivecircus/android-emulator-runner@v2
+        env: { AKE_APK_DIZIN: "${{ github.workspace }}/mobile/apk" }
         with:
           api-level: 34
           arch: x86_64
           target: google_apis
           profile: pixel_6
+          # Sabit sürüm ve SwANGLE: varsayılan (swiftshader_indirect) eski GLES motoru tablet yürüyüşünde çöküyor, 37.x ise SwANGLE ile çöküyor
+          # (çekirdek dökümleri: docs/tablet-emulator-kararliligi.md). Yükseltmeden önce aynı koşu yeni sürümle denenmeli.
+          emulator-build: 13823996   # 36.1.9
           ram-size: 6144M
           disable-animations: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4
+          emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4
           working-directory: ./mobile
           # TANI: emülatör AYNI sürüm/AVD/seçeneklerle başlar; yalnız çıkış kodunu yakalamak için ince bir sarmal konur (bkz. emulator_sarmal_kur.sh)
           pre-emulator-launch-script: bash "$GITHUB_WORKSPACE/mobile/tool/emulator_sarmal_kur.sh" || true
-          script: ./tool/emulator_tablet.sh ${{ matrix.genislik }} ${{ matrix.olcek }}
+          script: ${{ matrix.genislik == 'pencere' && './tool/emulator_tablet_pencere.sh "1.0 1.5"' || format('./tool/emulator_tablet.sh {0} {1}', matrix.genislik, matrix.olcek) }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

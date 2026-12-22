@@ -1,0 +1,52 @@
+# Android tablet emülatörü: çökme nedeni ve kararlı yapılandırma
+
+Tarih: 23 Aralık 2026. Bu belge yalnız **CI emülatörünü** anlatır; gerçek Android tablet sonucu değildir.
+
+## Sonuç
+
+Çöken uygulama değil, emülatörün **ekran kartını yazılımla taklit eden katmanıydı**. Bellek ve çekirdek sayısı neden değildir.
+
+| | Eski | Yeni |
+|---|---|---|
+| Emülatör | her koşuda en yeni (37.3.10) | **36.1.9** (yapı 13823996), sabit |
+| Grafik | `-gpu swiftshader_indirect` (eski SwiftShader GLES 4.0.0.1) | **`-gpu swangle_indirect`** (ANGLE + SwiftShader Vulkan) |
+| Sistem | Android 14 (API 34) google_apis x86_64 | aynı |
+| Ekran | 820×1180 / 1180×820 dp, 208 dpi | aynı |
+
+İki ayrı hata vardı; yalnız birini düzeltmek yetmiyordu:
+
+1. **Eski SwiftShader GLES motoru.** Çıkış 139 (SIGSEGV). Bütün dökümlerde çöküş, motorun çalışırken ürettiği kodun aynı noktasında (`…d3e`). 36.1.9 ve 37.3.10'da aynı.
+2. **37.x emülatörünün GLES çözücüsü.** SwANGLE ile birkaç saniyede çıkış 132 (Illegal instruction); çekirdek dökümlerinde hep `libgfxstream_backend.so + 0x7e356b`. 36.1.9'da yok.
+
+## Denemeler (her satır CI günlüğünden)
+
+| Tur | Koşu | Emülatör · grafik | Sonuç |
+|---|---|---|---|
+| Önceki | (14 geçerli koşu) | 37.3.10 · swiftshader_indirect | 10 çöküş |
+| 1 | 51167320174 | 37.3.10 · swangle, lavapipe, swiftshader (4 GB, 2 çekirdek) | 13/13 çöküş |
+| 2 | 51170919565 | 36.1.9 · swiftshader_indirect | 9 işte 7 çöküş |
+| 3 | 51173941090 | 36.1.9 · guest / swiftshader 160 dpi | 6 işte 5 çöküş |
+| 4 | 51177069271 | 36.1.9 · **swangle_indirect** | **0 çöküş** (8 emülatör açıldı; 1 işte sistem imajı inmedi) |
+| 5 | 51179952379 | 36.1.9 · **swangle_indirect** | **0 çöküş, 9/9 iş geçti** |
+| 6 | 51183417444 | aynı ayar, asıl CI işinde (APK emülatör açıkken derleniyor) | Emülatör çökmedi; 1180 dp'lik 2 iş düştü: Gradle ~10 dk sürerken Android'in sistem servisi yanıt veremeyip kapandı (Watchdog), uygulama kurulamadı |
+| 7 | 51191160843 | aynı ayar, asıl CI işinde, APK önceden derleniyor | **5/5 tablet işi geçti** (820/1180 × 1.0/1.5, döndürme ve bölünmüş ekran), iş süresi 12–21 dk |
+
+6. turdan sonra asıl işte de APK, emülatör açılmadan derlenir (4. ve 5. turdaki sıra).
+
+4. turda çöküş bitince önceden görünmeyen üç konu ortaya çıktı ve 5. turdan önce düzeltildi:
+
+- Yürüyüş testi, klavye açılıp kapanırken kayan düğmeye dokunuyordu (2 iş). Test artık yerleşimin oturmasını bekliyor; hiçbir denetim kaldırılmadı, düğme bulunamazsa test yine düşer.
+- Döndürme isteği cihazda etkisiz kalıyordu. Betik artık ekranın döndüğünü sistemden okuyor, dönmediyse başka yol deniyor; pencere ölçüsü değişmezse test düşer.
+- Sistem imajı indirmesi bir kez yarıda kesildi; indirme en çok 3 kez denenir.
+
+## 5. ve 7. turda doğrulananlar (emülatör)
+
+- Ekran yürüyüşü: 820 ve 1180 dp × yazı 1.0 ve 1.5, 5. turda her biri iki ayrı işte, 7. turda bir kez.
+- Döndürme ve gerçek bölünmüş ekran (yanında Ayarlar): dikey 820×1120, yatay 1180×760, bölünmüş 553×760 dp; yazı 1.0 ve 1.5. Soru seçimi, çözüm, süren deneme ve cevap sayısı pencere değişince korunuyor; cevap ikinci kez gönderilmiyor.
+
+## Sınırlar
+
+- Yazılım grafikli emülatördür: akıcılık, dokunma hissi, kalem ve üretici arayüzleri (Samsung vb.) ölçülmez. Gerçek tablet testi ayrıca gerekir.
+- Telefon emülatörü işi değiştirilmedi (en yeni emülatör, swiftshader_indirect); bugüne dek çökmedi.
+- Emülatör sürümü yükseltilecekse önce bu iş yeni sürümle denenmeli.
+- Yayın adayı dalında tablet işi hâlâ atlanıyor (`mobil.yml`, gerekçesi eski çökme). Gerekçe ortadan kalktı; yeniden açmak ayrı karardır.

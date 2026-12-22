@@ -145,7 +145,11 @@ test('TANI: qemu hiç görülmezse sahte kayıp yazılmaz', () => {
 test('İŞ AKIŞI: sarmal yalnız tablet işinde pre-emulator-launch-script ile kurulur; 208 dpi, AVD ve emülatör seçenekleri değişmez', () => {
   const tablet = WORKFLOW.slice(WORKFLOW.indexOf('  emulator-tablet:'));
   assert.match(tablet, /pre-emulator-launch-script: bash .*emulator_sarmal_kur\.sh/);
-  assert.match(tablet, /api-level: 34\n\s+arch: x86_64\n\s+target: google_apis\n\s+profile: pixel_6\n\s+ram-size: 6144M/);
-  assert.match(tablet, /emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4/);
+  assert.match(tablet, /api-level: 34\n\s+arch: x86_64\n\s+target: google_apis\n\s+profile: pixel_6\n(\s+#.*\n)*\s+emulator-build: 13823996 .*\n\s+ram-size: 6144M/, 'emülatör sürümü sabit: docs/tablet-emulator-kararliligi.md');
+  assert.match(tablet, /emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4/);
+  assert.ok(tablet.indexOf('flutter build apk --debug') > 0 && tablet.indexOf('flutter build apk --debug') < tablet.indexOf('android-emulator-runner'), 'APK emülatör açılmadan derlenir');
+  assert.match(tablet, /AKE_APK_DIZIN: /);
+  assert.match(tablet, /genislik: pencere/, 'döndürme ve bölünmüş ekran işi korunur');
+  assert.match(tablet, /format\('\.\/tool\/emulator_tablet\.sh \{0\} \{1\}', matrix\.genislik, matrix\.olcek\)/);
   assert.match(readFileSync(BETIK, 'utf8'), /YOGUNLUK=\$\{EMU_YOGUNLUK:-208\}/);
 });

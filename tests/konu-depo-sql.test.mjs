@@ -34,11 +34,19 @@ test("4) git'in yok saydığı yol (fabrika/konu/depo-cikti/) kabul edilir; git 
   } finally { fs.rmSync(hedef, { force: true }); }
 });
 test("5) ücretli (yayında/onaylı) girdi depoda İZLENİYORSA reddedilir", () => {
-  const izl = path.join(KOK, "fabrika/konu/taslak/tyt-mat-uslu-sayilar.json"), eski = fs.readFileSync(izl, "utf8");
+  /* Gerçek konu dosyası DEĞİŞTİRİLMEZ: eşzamanlı çalışan konu testleri onu okur, yarıda kesilen koşu da dosyayı "yayinda" bırakırdı.
+     Aynı üretici, dosyanın izlendiği geçici bir git deposunda çalıştırılır. */
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "konu-depo-izlenen-")), git = (...a) => execFileSync("git", a, { cwd: d, encoding: "utf8" });
   try {
-    const k = JSON.parse(eski); k.durum = "yayinda"; fs.writeFileSync(izl, JSON.stringify(k));
-    const r = calistir("--girdi", izl, "--cikti", path.join(tmp, "x.sql"), "--kim", "t"); assert.equal(r.status, 1); assert.match(r.stderr, /İZLENİYOR/); assert.equal(fs.existsSync(path.join(tmp, "x.sql")), false);
-  } finally { fs.writeFileSync(izl, eski); }
+    fs.cpSync(path.join(KOK, "fabrika/konu"), path.join(d, "fabrika/konu"), { recursive: true });
+    const izl = path.join(d, "fabrika/konu/taslak/tyt-mat-uslu-sayilar.json"), k = JSON.parse(fs.readFileSync(izl, "utf8")); k.durum = "yayinda"; fs.writeFileSync(izl, JSON.stringify(k));
+    const cik = path.join(tmp, "x.sql"), kos = () => spawnSync("node", [path.join(d, "fabrika/konu/depo-sql-uret.mjs"), "--girdi", izl, "--cikti", cik, "--kim", "t"], { cwd: d, encoding: "utf8" });
+    git("init", "-q");
+    /* karşı deneme: aynı dosya izlenmiyorken "İZLENİYOR" gerekçesi çıkmaz; ret gerçekten izlenmeye bağlı */
+    assert.doesNotMatch(kos().stderr, /İZLENİYOR/); fs.rmSync(cik, { force: true });
+    git("add", "-f", "fabrika/konu/taslak/tyt-mat-uslu-sayilar.json");
+    const r = kos(); assert.equal(r.status, 1); assert.match(r.stderr, /İZLENİYOR/); assert.equal(fs.existsSync(cik), false);
+  } finally { fs.rmSync(d, { recursive: true, force: true }); }
 });
 test("6) üretilen SQL yerel D1'e yüklenir; sunucu bütünlük doğrulamalı okur; tırnaklı metin bozulmaz", async () => {
   const g = girdiYaz("e.json", "yayinda"), c = path.join(tmp, "e.sql"); assert.equal(calistir("--girdi", g, "--cikti", c, "--kim", "t").status, 0);

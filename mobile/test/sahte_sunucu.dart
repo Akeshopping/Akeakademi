@@ -29,6 +29,9 @@ class SahteSunucu {
   bool limitDoldu = false;
   bool agYok = false;
   String aciklama = 'Açıklama metni'; // cevaptan sonra dönen açıklama (uzun açıklama testi için değiştirilebilir)
+  /// Soruya özel çözüm (gerçek sunucu gibi: çözüm sorunun KENDİ kaydından gelir). Burada olmayan soruda [aciklama] döner.
+  final Map<String, String> aciklamalar = {};
+  String _cozum(Object? id) => aciklamalar['$id'] ?? aciklama;
   /// Emülatör ekran kanıtı için: doluysa /api/hesap/veri bunu 'alanlar' olarak döndürür (profil/istatistik/plan test verisi).
   Map<String, dynamic>? veriAlanlari;
   /// Doluysa /api/soru/ozet bunu döndürür (ders/konu listesi test verisi).
@@ -333,7 +336,7 @@ class SahteSunucu {
           if (oturumSure[id] != null) 'sure': oturumSure[id],
           'cevaplar': [
             for (final (soru, secim) in liste)
-              sinav ? {'soru': soru, 'secim': secim} : {'soru': soru, 'secim': secim, 'dogru': secim == dogruSecenek[soru], 'a': dogruSecenek[soru], 'x': aciklama}
+              sinav ? {'soru': soru, 'secim': secim} : {'soru': soru, 'secim': secim, 'dogru': secim == dogruSecenek[soru], 'a': dogruSecenek[soru], 'x': _cozum(soru)}
           ],
         });
       }
@@ -395,7 +398,7 @@ class SahteSunucu {
         cevapSayisi++;
         final dogru = dogruSecenek[b['soru']]!;
         (cevaplar[b['oturum'] as String] ??= []).add((b['soru'] as String, b['secim'] as int));
-        return _y(200, {'dogru': b['secim'] == dogru, 'a': dogru, 'x': aciklama});
+        return _y(200, {'dogru': b['secim'] == dogru, 'a': dogru, 'x': _cozum(b['soru'])});
       }
       if (yol == '/api/soru/bitir') oturumDurumu['${b['oturum']}'] = 'bitti';
       if (yol == '/api/soru/bitir' && sonModu == 'exam') {
@@ -406,11 +409,11 @@ class SahteSunucu {
           final c = l.where((e) => e.$1 == q['id']).toList();
           final a = dogruSecenek[q['id']]!;
           if (c.isEmpty) {
-            satirlar.add({'id': q['id'], 'secim': null, 'a': a, 'x': aciklama, 'dogru': null});
+            satirlar.add({'id': q['id'], 'secim': null, 'a': a, 'x': _cozum(q['id']), 'dogru': null});
           } else {
             final ok = c.first.$2 == a;
             ok ? d++ : y++;
-            satirlar.add({'id': q['id'], 'secim': c.first.$2, 'a': a, 'x': aciklama, 'dogru': ok});
+            satirlar.add({'id': q['id'], 'secim': c.first.$2, 'a': a, 'x': _cozum(q['id']), 'dogru': ok});
           }
         }
         return _y(200, {'oturum': b['oturum'], 'mod': 'exam', 'dogru': d, 'yanlis': y, 'bos': sorular.length - d - y, 'sorular': satirlar});

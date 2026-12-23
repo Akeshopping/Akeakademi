@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-23 17:42:04.085 I/flutter ( 5427): 04:48 +3: All tests passed!
+emülatör sarmalı: 17:35:27 SARMAL_BASLADI pid=5351 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+17:42:12 qemu_pid=5355 durum=S rss_kB=3240896 thread=83 adb=device host_bos_MB=11746 swap_kullanilan_MB=0 yuk=6.38 disk_bos_MB=71146
+--- kayıp kanıtı (tani-kayip-1180-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-23 17:42:11.335 W/GLSUser ( 5705): 	at jf.onSucceeded(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):0)
+12-23 17:42:11.335 W/GLSUser ( 5705): 	at ie.run(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):4)
+12-23 17:42:11.335 W/GLSUser ( 5705): 	... 6 more
+12-23 17:42:11.335 W/GLSUser ( 5705): Caused by: dzfz: Protocol message contained an invalid tag (zero).
+12-23 17:42:11.335 W/GLSUser ( 5705): 	at dzdb.k(:com.google.android.gms@231818047@23.18.18 (190800-535401451):13)
+12-23 17:42:11.335 W/GLSUser ( 5705): 	at dzha.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):47)
+12-23 17:42:11.335 W/GLSUser ( 5705): 	at dzha.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):45)
+12-23 17:42:11.335 W/GLSUser ( 5705): 	at dzfd.A(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-23 17:42:11.335 W/GLSUser ( 5705): 	at dzex.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-23 17:42:11.335 W/GLSUser ( 5705): 	at dzcx.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-23 17:42:11.335 W/GLSUser ( 5705): 	at dzcx.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-23 17:42:11.335 W/GLSUser ( 5705): 	at dzcx.n(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-23 17:42:11.335 W/GLSUser ( 5705): 	at avwn.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-23 17:42:11.335 W/GLSUser ( 5705): 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-23 17:42:11.335 W/GLSUser ( 5705): 	... 9 more
+12-23 17:42:11.344 I/NetworkScheduler.Stats( 5705): Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService finished executing. cause:7 result: 3 elapsed_millis: 493 
+12-23 17:42:11.361 D/EGL_emulation( 1191): app_time_stats: avg=1166.36ms min=773.39ms max=1559.34ms count=2
+12-23 17:42:11.396 I/resolv  (  359): GetAddrInfoHandler::run: {100 786532 100 983140 10128 0}
+12-23 17:42:11.396 I/resolv  (  359): res_nmkquery: (QUERY, IN, A)
+12-23 17:42:11.401 I/resolv  (  359): res_nmkquery: (QUERY, IN, AAAA)
+12-23 17:42:11.404 I/resolv  (  359): res_nsend: used send_dg 260 terrno: 0
+12-23 17:42:11.405 I/resolv  (  359): doQuery: rcode=0, ancount=8, return value=260
+12-23 17:42:11.405 I/resolv  (  359): res_nsend: used send_dg 164 terrno: 0
+12-23 17:42:11.405 I/resolv  (  359): doQuery: rcode=0, ancount=8, return value=164
+12-23 17:42:11.412 D/TrafficStats( 5705): tagSocket(207) with statsTag=0x1203, statsUid=10132
+12-23 17:42:11.448 I/NetworkScheduler.Stats( 5705): Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:5 exec_start_elapsed_seconds: 
+12-23 17:42:11.478 I/NetworkScheduler.Stats( 5705): Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:5 result: 1 elapsed_millis: 6
+12-23 17:42:11.515 I/AiAiEcho( 1852): EchoSearch: WidgetFetcherImpl is initialized with [28] widgets [reason=package removed for userId: 0]
+12-23 17:42:11.530 I/NetworkScheduler.Stats( 5705): Task com.google.android.gms/com.google.android.gms.languageprofile.GcmTaskService started execution. cause:5 exec_start_elapsed_seconds: 402 [CONTEX
+12-23 17:42:11.632 I/NetworkScheduler.Stats( 5705): Task com.google.android.gms/com.google.android.gms.languageprofile.GcmTaskService finished executing. cause:5 result: 1 elapsed_millis: 119 uptime_m

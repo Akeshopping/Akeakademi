@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/material.dart';
 
 import '../durum/uygulama.dart';
@@ -11,6 +12,7 @@ import '../veri/katalog.dart';
 import '../veri/yanlis_defteri.dart';
 import 'deneme.dart' show DenemeEkrani, denemeSuresiDk;
 import 'esik.dart';
+import 'gun_sorusu.dart';
 import 'ortak.dart';
 import 'plan.dart';
 import 'soru.dart';
@@ -35,6 +37,26 @@ class _AnaSayfaState extends State<AnaSayfa> {
   void initState() {
     super.initState();
     _f = _yukle();
+    _islenen = widget.model.senkron.islenen;
+    widget.model.senkron.addListener(_senkronDegisti);
+  }
+
+  @override
+  void dispose() {
+    widget.model.senkron.removeListener(_senkronDegisti);
+    super.dispose();
+  }
+
+  int _islenen = 0;
+
+  /// Çözülen test hesaba işlenince (site gibi) program, hedef ve tekrar sayısı kendiliğinden yenilenir; eski içerik yeni veri gelene kadar durur.
+  void _senkronDegisti() {
+    final n = widget.model.senkron.islenen;
+    if (n == _islenen) return;
+    _islenen = n;
+    _yukle().then((v) {
+      if (mounted) setState(() => _f = SynchronousFuture(v));
+    }).catchError((Object _) {}); // okunamazsa ekrandaki veri kalır; aşağı çekince yeniden denenir
   }
 
   Future<HesapVerisi> _yukle() async {
@@ -113,6 +135,8 @@ class _AnaSayfaState extends State<AnaSayfa> {
     return (<Widget>[
       const SizedBox(height: 14),
       _Program(model: widget.model, veri: v, gorevIsaretle: _gorevIsaretle, mesgul: _gorevMesgul),
+      const SizedBox(height: 14),
+      GunSorusuKarti(key: const ValueKey('gun-sorusu'), model: widget.model, veri: v),
       ], <Widget>[
       const SizedBox(height: 14),
       KartKutu(

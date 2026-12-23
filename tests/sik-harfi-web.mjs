@@ -1,5 +1,5 @@
 // Web: çözüm metni şıkkı harfle anlatır ("B'de …"). Alıştırmada ekrandaki harfler sorunun özgün harfleriyle aynı olmalı; yoksa çözüm başka şıkkı gösterir.
-// Denemede çözüm yalnız inceleme ekranında (özgün harflerle) görünür; orada karıştırma sürer. Gerçek Chromium + gerçek index.html + sentetik arka uç.
+// Kalıcı kural (lib/sik-sira.js): çözümü harf anan soru hiçbir yerde karışmaz; öbürleri alıştırmada ve denemede karışır, inceleme öğrencinin gördüğü sırayı gösterir. Gerçek Chromium + gerçek index.html + sentetik arka uç.
 // Çalıştırma: CHROME_YOLU=... node tests/sik-harfi-web.mjs   (KOK_YOLU=<başka çalışma kopyası> ile eski sürüm de ölçülebilir)
 import { createRequire } from "module"; import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const require = createRequire(process.cwd() + "/"), pw = require("playwright"), KOK = process.env.KOK_YOLU || path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -38,10 +38,12 @@ t("alıştırma: ekrandaki A-E, çözümün anlattığı A-E ile aynı şık (he
 const c = await p.evaluate(() => { RUN.cur = 0; const q = RUN.qs[0]; pickAnswer((q.a + 1) % 5); const c = document.querySelector('[data-a="answer"]'); if (c) c.click(); return q.a; });
 await p.waitForFunction(() => RUN.rev[0] === true && document.querySelector(".expl .res"));
 t("yanlış cevapta 'Doğru cevap' harfi özgün harf", (await p.evaluate(() => { moveTo(0); return document.querySelector(".expl .res").innerText; })).includes("Doğru cevap " + "ABCDE"[c]));
-const benzer = await p.evaluate(() => { const ek = BANK.filter(q => !sabitSira(q) && !RUN.qs.includes(q)).slice(0, 5); benzerYerlestir(ek); return RUN.perm.slice(RUN.cur + 1, RUN.cur + 6); });
-t("alıştırmaya eklenen benzer sorularda da harf sırası özgün", benzer.every(x => x.join("") === "01234"), benzer);
+const benzer = await p.evaluate(() => { const ek = BANK.filter(q => !sabitSira(q) && !RUN.qs.includes(q)).slice(0, 5); benzerYerlestir(ek); return ek.map((q, i) => [RUN.perm[RUN.cur + i].join(""), karisabilir(q)]); });
+t("alıştırmaya eklenen benzer sorularda yalnız uygun olanlar karışır", benzer.every(([s, k]) => k || s === "01234") && benzer.some(([s]) => s !== "01234"), benzer);
 const perm = []; for (let k = 0; k < 3; k++) { await ac("exam"); perm.push(...await p.evaluate(() => RUN.perm.map(x => x.join("")))); }
-t("denemede şık karıştırma sürüyor", perm.some(x => x !== "01234") && perm.every(x => [...x].sort().join("") === "01234"));
+t("çözümü harf anan soru denemede de karışmaz", perm.length > 0 && perm.every(x => x === "01234"), perm);
+const uygun = await p.evaluate(() => BANK.filter(q => karisabilir(q) && !q.p).slice(0, 12).map(q => q.id)); ids.splice(0, ids.length, ...uygun);
+await ac("exam"); const perm2 = await p.evaluate(() => RUN.perm.map(x => x.join(""))); t("uygun sorular denemede karışır", perm2.filter(x => x !== "01234").length >= 9 && perm2.every(x => [...x].sort().join("") === "01234"), perm2);
 /* Denemede şıklar karışıkken verilen cevap ÖZGÜN şık numarasıyla kaydedilir; inceleme ekranında harf, şık metni, "senin cevabın" ve çözüm aynı özgün sıradadır. */
 const inceleme = await p.evaluate(() => {
   const qs = RUN.qs, kotu = [], karisik = RUN.perm.filter(x => x.join("") !== "01234").length;
@@ -49,10 +51,10 @@ const inceleme = await p.evaluate(() => {
     moveTo(i);
     const dugme = [...document.querySelectorAll(".run .opt")], hedef = (q.a + 1 + i % 4) % 5;           // bilerek yanlış şık, ekrandaki düğmeye basılarak
     const b = dugme.find(e => e.querySelector(".ot").textContent === dugme.find(x => +x.dataset.o === hedef).querySelector(".ot").textContent); b.click();
-    const kutu = document.createElement("div"); kutu.innerHTML = reviewItem(Object.assign({}, q, { your: RUN.ans[i] }), i);
+    const kutu = document.createElement("div"); kutu.innerHTML = reviewItem(Object.assign({}, q, { your: RUN.ans[i], sr: RUN.perm[i].join("") }), i); const yer = o => "ABCDE"[RUN.perm[i].indexOf(o)];
     const satir = [...kutu.querySelectorAll(".opt")].map(e => [e.querySelector(".bub").textContent, e.querySelector(".ot").innerHTML, e.className]);
     const dogru = satir.find(x => /right/.test(x[2])), yanlis = satir.find(x => /wrong/.test(x[2]));
-    if (RUN.ans[i] !== hedef || !dogru || !yanlis || dogru[0] !== "ABCDE"[q.a] || dogru[1] !== fq(q.o[q.a]) || yanlis[0] !== "ABCDE"[hedef] || yanlis[1] !== fq(q.o[hedef]) || satir.some((x, j) => x[0] !== "ABCDE"[j])) kotu.push([q.id, RUN.perm[i].join(""), RUN.ans[i], hedef]);
+    if (RUN.ans[i] !== hedef || !dogru || !yanlis || dogru[0] !== yer(q.a) || dogru[1] !== fq(q.o[q.a]) || yanlis[0] !== yer(hedef) || yanlis[1] !== fq(q.o[hedef]) || satir.some((x, j) => x[0] !== "ABCDE"[j])) kotu.push([q.id, RUN.perm[i].join(""), RUN.ans[i], hedef]);
   });
   return { kotu, karisik, n: qs.length };
 });
@@ -60,10 +62,12 @@ t("deneme incelemesi: karışık şıklarda da doğru cevap, senin cevabın ve �
 /* düzeltmeden önce karışık sırayla kaydedilmiş yarım alıştırma: sayfa yenilenince özgün sıraya döner, verilen cevap ve konum aynı kalır; yarım deneme değişmez */
 for (const mod of ["study", "exam"]) {
   await ac(mod);
-  const once = await p.evaluate(() => { RUN.perm = RUN.perm.map(() => [2, 0, 4, 1, 3]); RUN.ans[0] = 3; RUN.cur = 1; saveRun(); return { a: RUN.ans.slice(0, 3), n: RUN.qs.length }; });
+  const once = await p.evaluate(() => { RUN.perm = RUN.perm.map(() => [2, 0, 4, 1, 3]); RUN.ans[0] = 3; RUN.cur = 1; delete RUN.sk; saveRun(); return { a: RUN.ans.slice(0, 3), n: RUN.qs.length }; });
   await p.reload(); await p.waitForFunction(ids => typeof HESAP !== "undefined" && HESAP.hazir && typeof RUN !== "undefined" && RUN && findQ(ids.at(-1)), ids, { timeout: 15000 });
   await doldur(p);
   const sonra = await p.evaluate(() => ({ a: RUN.ans.slice(0, 3), n: RUN.qs.length, cur: RUN.cur, mod: RUN.mode, perm: [...new Set(RUN.perm.map(x => x.join("")))] }));
   t(`yarım ${mod === "study" ? "alıştırma özgün sıraya çevrilir" : "deneme sırası korunur"}, cevap ve konum aynı`, JSON.stringify(sonra.a) === JSON.stringify(once.a) && sonra.n === once.n && sonra.cur === 1 && sonra.mod === mod && sonra.perm.join() === (mod === "study" ? "01234" : "20413"), sonra);
 }
+await ac("study"); const yeniSira = await p.evaluate(() => { RUN.ans[0] = 3; saveRun(); return JSON.stringify(RUN.perm); }); await p.reload(); await p.waitForFunction(ids => typeof HESAP !== "undefined" && HESAP.hazir && typeof RUN !== "undefined" && RUN && findQ(ids.at(-1)), ids, { timeout: 15000 });
+t("yeni kuralla başlamış yarım alıştırma yenileyince aynı sırada açılır", yeniSira === await p.evaluate(() => JSON.stringify(RUN.perm)) && /1,0|2,0|3,0|4,0/.test(yeniSira), yeniSira);
 t("sayfa hatası yok", !s.hata.length, s.hata); await s.kapat(); sonuc();

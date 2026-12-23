@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-23 15:27:18.381 I/flutter ( 4528): 08:10 +3: All tests passed!
+emülatör sarmalı: 15:16:15 SARMAL_BASLADI pid=5123 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+15:27:34 qemu_pid=5127 durum=S rss_kB=3171368 thread=94 adb=device host_bos_MB=13941 swap_kullanilan_MB=0 yuk=4.90 disk_bos_MB=69266
+--- kayıp kanıtı (tani-kayip-1180-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-23 15:27:33.618 D/WifiConfigStore(  547): Writing to stores completed in 18 ms.
+12-23 15:27:33.618 I/PasspointManager(  547): No app ops listener found for com.akeakademi.ake_akademi
+12-23 15:27:33.619 D/StylusManager(  924): Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-23 15:27:33.619 V/GraphicsEnvironment( 7348):   angle_gl_driver_selection_values=[]
+12-23 15:27:33.620 D/StylusManager(  924): Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-23 15:27:33.621 W/A       ( 3845): Couldn't calculate ClientInstanceId, no account name
+12-23 15:27:33.630 V/GraphicsEnvironment( 7348): ANGLE GameManagerService for com.google.android.dialer: false
+12-23 15:27:33.630 V/GraphicsEnvironment( 7348): com.google.android.dialer is not listed in per-application setting
+12-23 15:27:33.630 V/GraphicsEnvironment( 7348): Neither updatable production driver nor prerelease driver is supported.
+12-23 15:27:33.632 W/A       ( 3845): RenderableStreamDataSource#loadData - failed precheck
+12-23 15:27:33.632 W/A       ( 3845): DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@2810c6c)
+12-23 15:27:33.632 W/A       ( 3845): 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+12-23 15:27:33.632 W/A       ( 3845): 	at com.google.android.apps.search.googleapp.discover.w.ap.invokeSuspend(PG:5)
+12-23 15:27:33.632 W/A       ( 3845): 	at com.google.android.apps.search.googleapp.discover.w.ap.invoke(PG:1)
+12-23 15:27:33.632 W/A       ( 3845): 	at kotlinx.coroutines.f.b.a(PG:1)
+12-23 15:27:33.632 W/A       ( 3845): 	at kotlinx.coroutines.m.a(PG:11)
+12-23 15:27:33.632 W/A       ( 3845): 	at com.google.android.apps.search.googleapp.discover.v.bb.f(PG:2)
+12-23 15:27:33.632 W/A       ( 3845): 	at com.google.android.apps.search.googleapp.discover.v.bb.d(PG:15)
+12-23 15:27:33.632 W/A       ( 3845): 	at com.google.android.apps.search.googleapp.discover.v.an.invokeSuspend(PG:1)
+12-23 15:27:33.632 W/A       ( 3845): 	at i.c.b.a.a.resumeWith(PG:4)
+12-23 15:27:33.632 W/A       ( 3845): 	at kotlinx.coroutines.bk.run(PG:14)
+12-23 15:27:33.632 W/A       ( 3845): 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+12-23 15:27:33.632 W/A       ( 3845): 	at com.google.android.libraries.i.ae.run(PG:1)
+12-23 15:27:33.632 W/A       ( 3845): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-23 15:27:33.632 W/A       ( 3845): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-23 15:27:33.632 W/A       ( 3845): 	at com.google.android.libraries.i.k.run(PG:2)
+12-23 15:27:33.632 W/A       ( 3845): 	at com.google.android.libraries.i.p.run(PG:4)
+12-23 15:27:33.632 W/A       ( 3845): 	at java.lang.Thread.run(Thread.java:1012)
+12-23 15:27:33.655 D/ActivityManager(  547): sync unfroze 3632 com.google.android.apps.wellbeing for 3
+12-23 15:27:33.659 D/StylusManager(  924): Stylus InputDevice changed: 6 virtio_input_multi_touch_3

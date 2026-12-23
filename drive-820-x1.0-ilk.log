@@ -1,0 +1,39 @@
+Installing apk/genislik-820.apk...                                 33.9s
+W/emi.ake_akademi( 4536): Accessing hidden method Landroid/view/accessibility/AccessibilityNodeInfo;->getSourceNodeId()J (unsupported,test-api, reflection, allowed)
+W/emi.ake_akademi( 4536): Accessing hidden method Landroid/view/accessibility/AccessibilityRecord;->getSourceNodeId()J (unsupported, reflection, allowed)
+W/emi.ake_akademi( 4536): Accessing hidden field Landroid/view/accessibility/AccessibilityNodeInfo;->mChildNodeIds:Landroid/util/LongArray; (unsupported, reflection, allowed)
+W/emi.ake_akademi( 4536): Accessing hidden method Landroid/util/LongArray;->get(I)J (unsupported, reflection, allowed)
+D/AccessibilityBridge( 4536): Setting not found: accessibility_display_inversion_enabled, using default: 0
+D/FlutterRenderer( 4536): Width is zero. 0,0
+D/CompatibilityChangeReporter( 4536): Compat change id reported: 237531167; UID 10192; state: DISABLED
+W/OpenGLRenderer( 4536): Unknown dataspace 0
+I/Choreographer( 4536): Skipped 901 frames!  The application may be doing too much work on its main thread.
+D/FlutterRenderer( 4536): Width is zero. 0,0
+D/FlutterJNI( 4536): Sending viewport metrics to the engine.
+W/OpenGLRenderer( 4536): Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+W/OpenGLRenderer( 4536): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+I/Gralloc4( 4536): mapper 4.x is not supported
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:42831/8OOVnH8KpbM=/
+E/OpenGLRenderer( 4536): Unable to match the desired swap behavior.
+W/System  ( 4536): ClassLoader referenced unknown path: 
+D/nativeloader( 4536): Configuring clns-7 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~pL_dvtYyl55VIHi34O_rcQ==/com.akeakademi.ake_akademi-jwCAPWZFy6iQfccGSo0hqw==/lib/x86_64:/data/app/~~pL_dvtYyl55VIHi34O_rcQ==/com.akeakademi.ake_akademi-jwCAPWZFy6iQfccGSo0hqw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.akeakademi.ake_akademi
+VMServiceFlutterDriver: Isolate found with number: 312695805968439
+VMServiceFlutterDriver: Isolate 312695805968439 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+Unhandled exception:
+[Sentinel kind: Collected, valueAsString: <collected>] from resume()
+#0      new _OutstandingRequest (package:vm_service/src/vm_service.dart:280:34)
+#1      VmService._call.<anonymous closure> (package:vm_service/src/vm_service.dart:1962:25)
+#2      VmService._call (package:vm_service/src/vm_service.dart:1974:8)
+#3      VmService.resume (package:vm_service/src/vm_service.dart:1663:7)
+#4      VMServiceFlutterDriver.connect.resumeLeniently (package:flutter_driver/src/driver/vmservice_driver.dart:156:21)
+<asynchronous suspension>
+#5      VMServiceFlutterDriver.connect (package:flutter_driver/src/driver/vmservice_driver.dart:215:7)
+<asynchronous suspension>
+#6      integrationDriver (package:integration_test/integration_test_driver_extended.dart:83:14)
+<asynchronous suspension>
+#7      main (file:///home/runner/work/Akeakademi/Akeakademi/mobile/test_driver/integration_test.dart:7:3)
+<asynchronous suspension>
+W/WindowOnBackDispatcher( 4536): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@33237ec
+W/IntentUtils( 4536): Intent verification failed: The intent Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x30000000 cmp=com.akeakademi.ake_akademi/.MainActivity (has extras) } (with extras: android.util.MapCollections$KeySet@21803495) sent to com.akeakademi.ake_akademi/.MainActivity was not sent by this app. This intent will be IGNORED in release builds to prevent security vulnerabilities. If this launch was internal, see https://docs.flutter.dev/release/breaking-changes/stricter-android-entrypoint-intent-verification for migration options.

@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-23 17:46:12.027 I/flutter ( 5463): 07:51 +3: All tests passed!
+emülatör sarmalı: 17:33:54 SARMAL_BASLADI pid=5204 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+17:46:22 qemu_pid=5208 durum=S rss_kB=3262448 thread=83 adb=device host_bos_MB=13568 swap_kullanilan_MB=0 yuk=6.97 disk_bos_MB=72837
+--- kayıp kanıtı (tani-kayip-820-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-23 17:46:22.435 D/CompatibilityChangeReporter(  555): Compat change id reported: 143937733; UID 10098; state: ENABLED
+12-23 17:46:22.483 I/ConditionProviders(  555): Disallowing condition provider com.akeakademi.ake_akademi (userSet: true)
+12-23 17:46:22.499 I/OpenGLRenderer( 1227): Davey! duration=2234ms; Flags=0, FrameTimelineVsyncId=50757, IntendedVsync=743949588350, Vsync=745499588288, InputEventId=0, HandleInputStart=745518057877, 
+12-23 17:46:22.500 D/Zygote  (  362): Forked child process 7961
+12-23 17:46:22.501 W/ActivityManager(  555): Slow operation: 72ms so far, now at startProcess: returned from zygote!
+12-23 17:46:22.501 W/ActivityManager(  555): Slow operation: 72ms so far, now at startProcess: done updating battery stats
+12-23 17:46:22.502 W/ActivityManager(  555): Slow operation: 74ms so far, now at startProcess: building log message
+12-23 17:46:22.502 I/ActivityManager(  555): Start proc 7961:com.google.android.documentsui/u0a98 for broadcast {com.google.android.documentsui/com.android.documentsui.PackageReceiver}
+12-23 17:46:22.502 W/ActivityManager(  555): Slow operation: 74ms so far, now at startProcess: starting to update pids map
+12-23 17:46:22.503 W/ActivityManager(  555): Slow operation: 74ms so far, now at startProcess: done updating pids map
+12-23 17:46:22.549 W/Looper  (  555): Slow dispatch took 493ms main h=com.android.server.notification.NotificationManagerService$WorkerHandler c=null m=8
+12-23 17:46:22.580 D/AF::TrackHandle(  425): OpPlayAudio: track:55 usage:13 not muted
+12-23 17:46:22.585 D/AF::TrackHandle(  425): OpPlayAudio: track:55 usage:13 not muted
+12-23 17:46:22.585 D/AF::TrackHandle(  425): OpPlayAudio: track:55 usage:13 not muted
+12-23 17:46:22.585 D/AF::TrackHandle(  425): OpPlayAudio: track:55 usage:13 not muted
+12-23 17:46:22.585 D/AF::TrackHandle(  425): OpPlayAudio: track:55 usage:13 not muted
+12-23 17:46:22.585 D/AF::TrackHandle(  425): OpPlayAudio: track:55 usage:13 not muted
+12-23 17:46:22.585 D/AF::TrackHandle(  425): OpPlayAudio: track:55 usage:13 not muted
+12-23 17:46:22.585 D/AF::TrackHandle(  425): OpPlayAudio: track:55 usage:13 not muted
+12-23 17:46:22.585 D/AF::TrackHandle(  425): OpPlayAudio: track:55 usage:13 not muted
+12-23 17:46:22.585 D/AF::TrackHandle(  425): OpPlayAudio: track:55 usage:13 not muted
+12-23 17:46:22.585 D/AF::TrackHandle(  425): OpPlayAudio: track:55 usage:13 not muted
+12-23 17:46:22.585 D/AF::TrackHandle(  425): OpPlayAudio: track:55 usage:13 not muted
+12-23 17:46:22.585 D/AF::TrackHandle(  425): OpPlayAudio: track:55 usage:13 not muted
+12-23 17:46:22.586 D/AF::TrackHandle(  425): OpPlayAudio: track:55 usage:13 not muted
+12-23 17:46:22.586 D/AF::TrackHandle(  425): OpPlayAudio: track:55 usage:13 not muted
+12-23 17:46:22.586 D/AF::TrackHandle(  425): OpPlayAudio: track:55 usage:13 not muted
+12-23 17:46:22.588 I/oid.documentsui( 7961): Using CollectorTypeCC GC.
+12-23 17:46:22.602 W/oid.documentsui( 7961): Unexpected CPU variant for x86: x86_64.
+12-23 17:46:22.602 W/oid.documentsui( 7961): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default

@@ -22,6 +22,7 @@ function calistir(genislik, olcekler, env = {}) {
   mkdirSync(join(d, 'mobile', 'tool'), { recursive: true });
   copyFileSync(BETIK, join(d, 'mobile', 'tool', 'emulator_tablet.sh'));
   copyFileSync(TANI, join(d, 'mobile', 'tool', 'emulator_tani_tablet.sh'));
+  copyFileSync(join(KOK, 'mobile', 'tool', 'emulator_surus.sh'), join(d, 'mobile', 'tool', 'emulator_surus.sh'));
   // İZOLASYON: gerçek pgrep CI makinesindeki ilgisiz 'qemu-system' süreçlerini görüp sahte "emülatör kayboldu" üretebiliyordu
   // (run 50525701759, test 49). Bu testler sahte adb/flutter ile çalışır; qemu yok => sahte pgrep hiçbir şey bulmaz.
   const izole = join(d, 'izole-bin'); mkdirSync(izole, { recursive: true });

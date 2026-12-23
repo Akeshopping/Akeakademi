@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../durum/uygulama.dart';
 import '../veri/katalog.dart';
 import '../veri/yanlis_defteri.dart';
-import 'ake_tasarim.dart';
 import 'mat_metin.dart';
 import 'ortak.dart';
 import 'soru.dart';

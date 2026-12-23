@@ -19,14 +19,12 @@ bolunmus_mu() { $ADB shell dumpsys activity activities 2>/dev/null | tr -d '\r' 
 uygulama_bolunmus() { $ADB shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -E "[mM]ode=multi-window" | grep "$PAKET" | head -1; }   # yalnız uygulamanın kendi görevi: boş bölme kapları sistemde kalabilir
 birlestir() {   # bölünmüş ekrandan çık, uygulama öne. Çıkıldığı sistemden okunur: yavaş emülatörde tek komut sonuçsuz kalabiliyor (koşu 51355843647).
   local n; [ -n "$(uygulama_bolunmus)" ] || return 0
-  for n in 1 2 3; do
-    $ADB shell am force-stop com.android.settings; sleep 2
+  for n in 1 2 3 4; do
+    # Ayarlar kapandığı hâlde sistem bölmeyi kapatmadıysa (SystemUI kaydı: mainChildren=0 sideChildren=1, koşu 51363243975) boş bölmede Ayarlar yeniden açılıp
+    # yeniden kapatılır. Uygulama hiç arka plana alınmaz: ana ekrana dönmek testi donduruyordu (koşu 51371058291).
+    [ $n -gt 1 ] && { $ADB shell am start -W -n com.android.settings/.Settings >/dev/null 2>&1; sleep 3; }
+    $ADB shell am force-stop com.android.settings; sleep 3
     [ -z "$(uygulama_bolunmus)" ] && { yaz "BIRLESTIRME: deneme=$n"; return 0; }
-    # Ayarlar kapandı ama sistem bölmeyi kapatmadı (SystemUI kaydı: mainChildren=0 sideChildren=1, koşu 51363243975): uygulama yan bölmeden çıkarılır.
-    wmshell splitscreen removeFromSideStage "$(gorev "$PAKET")" | tail -2; sleep 3
-    [ -z "$(uygulama_bolunmus)" ] && { yaz "BIRLESTIRME: deneme=$n (removeFromSideStage)"; return 0; }
-    $ADB shell input keyevent KEYCODE_HOME; sleep 2; $ADB shell am start -W -n $PAKET/.MainActivity >/dev/null 2>&1; sleep 2   # ana ekrana dönüp uygulamaya yeniden girmek
-    [ -z "$(uygulama_bolunmus)" ] && { yaz "BIRLESTIRME: deneme=$n (ana ekran)"; return 0; }
   done
   yaz "BIRLESTIRME_OLMADI"
 }

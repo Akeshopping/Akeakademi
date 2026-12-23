@@ -28,7 +28,7 @@ function calistir(genislik, olcekler, env = {}) {
   writeFileSync(join(izole, 'pgrep'), '#!/usr/bin/env bash\nexit 1\n'); chmodSync(join(izole, 'pgrep'), 0o755);
   const r = spawnSync('bash', [join(d, 'mobile', 'tool', 'emulator_tablet.sh'), String(genislik), olcekler], {
     cwd: d, encoding: 'utf8',
-    env: { ...process.env, PATH: `${izole}:${process.env.PATH}`, ADB: join(SAHTE, 'adb'), FLUTTER: join(SAHTE, 'flutter'), STUB_DIR: join(d, 'stub'), EMU_BEKLE: '0', ...env },
+    env: { ...process.env, PATH: `${izole}:${process.env.PATH}`, ADB: join(SAHTE, 'adb'), FLUTTER: join(SAHTE, 'flutter'), STUB_DIR: join(d, 'stub'), EMU_BEKLE: '0', EMU_SAKIN_SN: '0', ...env },
   });
   const oku = (...y) => { const f = join(d, ...y); return existsSync(f) ? readFileSync(f, 'utf8') : ''; };
   return { kod: r.status, cikti: r.stdout + r.stderr, cihaz: oku('mobile', 'kanit', 'cihaz.txt'), adb: oku('stub', 'adb.log'), flutter: oku('stub', 'flutter.log'), d };
@@ -66,9 +66,10 @@ test('BAĞLANTI: sürücü uygulamaya hiç bağlanamazsa sürüş yalnız BİR k
   assert.equal(iki.kod, 1); assert.equal(surus(iki), 2, 'üçüncü deneme yok');
   assert.match(iki.cihaz, /TABLET_DRIVE_HATA_820_x1\.0 kod=1/);
   const test = calistir(820, '1.0', { STUB_ZORLA_HATA: '1' });
-  assert.equal(test.kod, 1); assert.equal(surus(test), 1, 'test hatası yinelenmez');
-  const yarida = calistir(820, '1.0', { STUB_BAGLANTI: '1', STUB_BAGLANTI_PNG: '1' });
-  assert.equal(yarida.kod, 1); assert.equal(surus(yarida), 1, 'ekran görüntüsü alındıysa yürüyüş başlamıştır: yinelenmez');
+  assert.equal(test.kod, 1); assert.equal(surus(test), 1, 'başlamış testin hatası yinelenmez');
+  const asili = calistir(820, '1.0', { STUB_BAGLANTI: '1', STUB_ASILI: '1', EMU_BAGLANTI_SN: '2' });
+  assert.equal(asili.kod, 0, asili.cikti); assert.equal(surus(asili), 2); // asılı kalan sürüş iş süresi dolana dek beklenmez
+  assert.match(asili.cikti, /TABLET_BAGLANTI_SURESI_DOLDU/);
 });
 
 test('EKSİK KANIT: sürüş geçse de zorunlu ekran görüntüsü yoksa iş başarısız', () => {

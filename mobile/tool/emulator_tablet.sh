@@ -52,6 +52,41 @@ for TEMA in acik koyu; do
   done
 done
 
+# Flutter sürüşünü çalıştırır; DRIVE_KODU = flutter'ın kendi çıkış kodu (tee'nin değil). Sürücü bağlanmaya başlayıp EMU_BAGLANTI_SN içinde bağlanamazsa
+# süreç durdurulur (eskiden iş süresi dolana dek, 50 dakika asılı kalıyordu). Bağlandıktan sonra süreye karışılmaz.
+surus() {
+  : > "$LOG"
+  $FLUTTER drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/ekranlar_test.dart -d emulator-5554 \
+    ${DERLENMIS[@]+"${DERLENMIS[@]}"} --dart-define=GENISLIK=$G > >(tee -a "$LOG") 2>&1 &
+  local P=$! BASLADI=0
+  while kill -0 $P 2>/dev/null; do
+    grep -q "Connected to Flutter app" "$LOG" && break
+    if grep -q "Connecting to Flutter application" "$LOG"; then
+      [ $BASLADI = 0 ] && BASLADI=$SECONDS
+      if [ $(( SECONDS - BASLADI )) -ge "${EMU_BAGLANTI_SN:-300}" ]; then
+        echo "TABLET_BAGLANTI_SURESI_DOLDU (${EMU_BAGLANTI_SN:-300} sn)" | tee -a "$LOG"
+        pkill -P $P 2>/dev/null; kill $P 2>/dev/null; break
+      fi
+    fi
+    sleep 1
+  done
+  wait $P; DRIVE_KODU=$?
+  sleep 1   # tee son satırları dosyaya yazsın
+}
+
+# Yeni açılan emülatörde sistem teması/ekran ayarı yerleşirken Android açık pencereyi yeniden kurar. Uygulama açılmadan önce sistem yapılandırmasının
+# EMU_SAKIN_SN saniye değişmemesi beklenir (en çok EMU_SAKIN_EN_COK saniye; dolarsa kanıta yazılır, sürüş yine yapılır).
+sakinles() {
+  local ONCE="" SIMDI SAKIN=$SECONDS BAS=$SECONDS
+  while [ $(( SECONDS - SAKIN )) -lt "${EMU_SAKIN_SN:-45}" ]; do
+    [ $(( SECONDS - BAS )) -ge "${EMU_SAKIN_EN_COK:-240}" ] && { echo "SISTEM_SAKINLESMEDI_$ETIKET" | tee -a kanit/cihaz.txt; return 0; }
+    SIMDI=$($ADB shell dumpsys activity activities 2>/dev/null | grep -m1 -iE "mGlobalConfig|CurrentConfiguration|mLastReportedConfiguration" | tr -d '\r')
+    [ "$SIMDI" != "$ONCE" ] && { ONCE=$SIMDI; SAKIN=$SECONDS; }
+    sleep 3
+  done
+  echo "SISTEM_SAKIN_$ETIKET $(( SECONDS - BAS )) sn" | tee -a kanit/cihaz.txt
+}
+
 for OLCEK in $YAZI_OLCEKLERI; do
   ETIKET="${G}_x$OLCEK"
   $ADB shell settings put system font_scale $OLCEK
@@ -65,23 +100,20 @@ for OLCEK in $YAZI_OLCEKLERI; do
     continue
   fi
   rm -rf ekran-kanit
+  sakinles
   # TANI (yalnız gözlem; çıkış kodunu ve akışı değiştirmez): qemu/adb/bellek örnekleyici + sınırlı logcat. Ayrıntı: tool/emulator_tani_tablet.sh
   bash tool/emulator_tani_tablet.sh basla "$G" "$OLCEK" || true
   # AKE_APK_DIZIN verilirse AYNI testin önceden derlenmiş APK'sı kullanılır (genislik-<G>.apk, aynı GENISLIK tanımıyla): emülatör çalışırken Gradle
   # derlemesi bellek ve işlemciyi paylaşmaz, her işte yeniden bağımlılık indirilmez. Verilmezse eski yol (yerinde derleme) aynen çalışır.
   DERLENMIS=(); [ -n "${AKE_APK_DIZIN:-}" ] && DERLENMIS=(--use-application-binary="$AKE_APK_DIZIN/genislik-$G.apk")
-  surus() {
-    $FLUTTER drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/ekranlar_test.dart -d emulator-5554 \
-      ${DERLENMIS[@]+"${DERLENMIS[@]}"} --dart-define=GENISLIK=$G 2>&1 | tee kanit/drive-$G-x$OLCEK.log
-    DRIVE_KODU=${PIPESTATUS[0]}   # tee'nin değil flutter'ın çıkış kodu; hemen okunmalı
-  }
+  LOG="kanit/drive-$G-x$OLCEK.log"
   surus
-  # YALNIZ sürücü uygulamaya hiç bağlanamadıysa (GetHealth yanıtı yok, tek ekran görüntüsü alınmadı, hiçbir test sonucu yok) sürüş BİR kez yinelenir ve
-  # kanıta yazılır (koşu 51341521708: yavaş açılan emülatörde bağlantı düştü, emülatör ayaktaydı). Başlamış bir testin hatası ASLA yinelenmez.
-  if [ "$DRIVE_KODU" != "0" ] && grep -q "Failed to fulfill GetHealth" "kanit/drive-$G-x$OLCEK.log" \
-    && ! grep -qE "Some tests failed|EXCEPTION CAUGHT|\[E\]" "kanit/drive-$G-x$OLCEK.log" && ! ls ekran-kanit/*.png >/dev/null 2>&1; then
-    echo "TABLET_BAGLANTI_TEKRAR_$ETIKET (sürücü uygulamaya bağlanamadı; test başlamadan bir kez yinelendi, ilk günlük: drive-$G-x$OLCEK-ilk.log)" | tee -a kanit/cihaz.txt
-    mv "kanit/drive-$G-x$OLCEK.log" "kanit/drive-$G-x$OLCEK-ilk.log"
+  # Sürücü uygulamaya HİÇ bağlanamadıysa (koşu 51341521708: Android açılıştan hemen sonra pencereyi yeniden kurdu, sürücü kapanan eski pencereye takılı kaldı)
+  # sürüş yalnız BİR kez yinelenir ve kanıta yazılır. "Connected to Flutter app" yazdıysa test başlamıştır: hiçbir hata yinelenmez.
+  if [ "$DRIVE_KODU" != "0" ] && grep -q "Connecting to Flutter application" "$LOG" && ! grep -qE "Connected to Flutter app|Some tests failed|EXCEPTION CAUGHT" "$LOG" \
+    && ! ls ekran-kanit/*.png >/dev/null 2>&1; then
+    echo "TABLET_BAGLANTI_TEKRAR_$ETIKET (sürücü uygulamaya bağlanamadı, test başlamadı; bir kez yinelendi, ilk günlük: drive-$G-x$OLCEK-ilk.log)" | tee -a kanit/cihaz.txt
+    mv "$LOG" "kanit/drive-$G-x$OLCEK-ilk.log"
     $ADB shell am force-stop com.akeakademi.ake_akademi || true; sleep "${EMU_BEKLE:-3}"
     surus
   fi

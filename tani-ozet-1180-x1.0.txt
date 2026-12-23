@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-23 16:51:35.521 I/flutter ( 5393): 04:31 +3: All tests passed!
+emülatör sarmalı: 16:45:19 SARMAL_BASLADI pid=5421 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+16:51:42 qemu_pid=5425 durum=S rss_kB=3412520 thread=82 adb=device host_bos_MB=11406 swap_kullanilan_MB=0 yuk=4.67 disk_bos_MB=71100
+--- kayıp kanıtı (tani-kayip-1180-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-23 16:51:41.797 D/StylusManager(  905): Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-23 16:51:41.798 D/StylusManager(  905): Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-23 16:51:41.800 D/StylusManager(  905): Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-23 16:51:41.803 D/StylusManager(  905): Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-23 16:51:41.811 D/StylusManager(  905): Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-23 16:51:41.811 D/StylusManager(  905): Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-23 16:51:41.811 D/StylusManager(  905): Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-23 16:51:41.823 E/ApplicationPropertiesBu( 1964): Error when converting version: messages.android_20230529_03_RC01_alldpi.x86_64.phone
+12-23 16:51:41.823 E/ApplicationPropertiesBu( 1964): java.lang.NumberFormatException: For input string: "messages"
+12-23 16:51:41.823 E/ApplicationPropertiesBu( 1964): 	at java.lang.Long.parseLong(Long.java:751)
+12-23 16:51:41.823 E/ApplicationPropertiesBu( 1964): 	at java.lang.Long.parseLong(Long.java:876)
+12-23 16:51:41.823 E/ApplicationPropertiesBu( 1964): 	at com.google.android.apps.gsa.staticplugins.ad.h.c(PG:3)
+12-23 16:51:41.823 E/ApplicationPropertiesBu( 1964): 	at com.google.android.apps.gsa.staticplugins.ad.h.g(PG:3)
+12-23 16:51:41.823 E/ApplicationPropertiesBu( 1964): 	at com.google.android.apps.gsa.staticplugins.ad.h.d(PG:267)
+12-23 16:51:41.823 E/ApplicationPropertiesBu( 1964): 	at com.google.android.apps.gsa.staticplugins.ad.h.a(PG:38)
+12-23 16:51:41.823 E/ApplicationPropertiesBu( 1964): 	at com.google.android.apps.gsa.staticplugins.ad.p.a(PG:1)
+12-23 16:51:41.823 E/ApplicationPropertiesBu( 1964): 	at com.google.android.libraries.gsa.k.a.f.a(PG:2)
+12-23 16:51:41.823 E/ApplicationPropertiesBu( 1964): 	at com.google.common.util.concurrent.dx.a(PG:1)
+12-23 16:51:41.823 E/ApplicationPropertiesBu( 1964): 	at com.google.common.util.concurrent.cv.run(PG:4)
+12-23 16:51:41.823 E/ApplicationPropertiesBu( 1964): 	at com.google.common.util.concurrent.dz.run(PG:1)
+12-23 16:51:41.823 E/ApplicationPropertiesBu( 1964): 	at com.google.android.libraries.i.ae.run(PG:1)
+12-23 16:51:41.823 E/ApplicationPropertiesBu( 1964): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-23 16:51:41.823 E/ApplicationPropertiesBu( 1964): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-23 16:51:41.823 E/ApplicationPropertiesBu( 1964): 	at com.google.android.libraries.i.k.run(PG:2)
+12-23 16:51:41.823 E/ApplicationPropertiesBu( 1964): 	at com.google.android.libraries.i.p.run(PG:4)
+12-23 16:51:41.823 E/ApplicationPropertiesBu( 1964): 	at java.lang.Thread.run(Thread.java:1012)
+12-23 16:51:41.825 D/PersistedStoragePackageUninstalledReceiver(  908): Received android.intent.action.PACKAGE_FULLY_REMOVED for com.akeakademi.ake_akademi for u0
+12-23 16:51:41.839 D/BoundBrokerSvc( 5526): onBind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerSer
+12-23 16:51:41.839 D/BoundBrokerSvc( 5526): Loading bound service for intent: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/
+12-23 16:51:41.845 W/gs.intelligence( 5095): Cleared Reference was only reachable from finalizer (only reported once)

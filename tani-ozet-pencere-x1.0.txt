@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ pencere-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): OLCU_9
+son I/flutter satırı (logcat): 12-23 17:42:17.859 I/flutter ( 4862): 04:42 +2: All tests passed!
+emülatör sarmalı: 17:34:02 SARMAL_BASLADI pid=5217 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+17:42:24 qemu_pid=5221 durum=S rss_kB=3251796 thread=97 adb=device host_bos_MB=13484 swap_kullanilan_MB=0 yuk=7.29 disk_bos_MB=73072
+--- kayıp kanıtı (tani-kayip-pencere-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-pencere-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-23 17:42:23.365 W/system_server(  552): Long monitor contention with owner PackageManagerBg (609) at void com.android.server.pm.permission.PermissionManagerServiceImpl.lambda$writeLegacyPermissionS
+12-23 17:42:23.368 D/OomAdjuster(  552): Not killing cached processes
+12-23 17:42:23.375 W/Looper  (  552): Slow dispatch took 373ms android.fg h=android.os.Handler c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@33694f4 m=0
+12-23 17:42:23.406 V/WindowManager(  552): Finish Transition #30: created at 12-23 17:42:20.195 collect-started=0.53ms request-sent=1.593ms started=60.451ms ready=60.439ms sent=1791.883ms finished=320
+12-23 17:42:23.408 W/WindowManager(  552): Exception thrown during dispatchAppVisibility Window{58ffe68 u0 com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity EXITING}
+12-23 17:42:23.408 W/WindowManager(  552): android.os.DeadObjectException
+12-23 17:42:23.408 W/WindowManager(  552): 	at android.os.BinderProxy.transactNative(Native Method)
+12-23 17:42:23.408 W/WindowManager(  552): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-23 17:42:23.408 W/WindowManager(  552): 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:546)
+12-23 17:42:23.408 W/WindowManager(  552): 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3271)
+12-23 17:42:23.408 W/WindowManager(  552): 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1221)
+12-23 17:42:23.408 W/WindowManager(  552): 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:409)
+12-23 17:42:23.408 W/WindowManager(  552): 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:6946)
+12-23 17:42:23.408 W/WindowManager(  552): 	at com.android.server.wm.ActivityRecord.postApplyAnimation(ActivityRecord.java:5637)
+12-23 17:42:23.408 W/WindowManager(  552): 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5580)
+12-23 17:42:23.408 W/WindowManager(  552): 	at com.android.server.wm.Transition.finishTransition(Transition.java:1151)
+12-23 17:42:23.408 W/WindowManager(  552): 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:868)
+12-23 17:42:23.408 W/WindowManager(  552): 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:396)
+12-23 17:42:23.408 W/WindowManager(  552): 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:286)
+12-23 17:42:23.408 W/WindowManager(  552): 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:181)
+12-23 17:42:23.408 W/WindowManager(  552): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-23 17:42:23.408 W/WindowManager(  552): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-23 17:42:23.423 I/Process (  552): Sending signal. PID: 4862 SIG: 9
+12-23 17:42:23.424 D/CompatibilityChangeReporter(  552): Compat change id reported: 151105954; UID 1000; state: ENABLED
+12-23 17:42:23.425 E/AppOps  (  552): attributionTag VCN not declared in manifest of android
+12-23 17:42:23.546 I/InputReader(  552): Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-23 17:42:23.616 I/RollbackManager(  552): broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=com.akeakademi.ake_akademi
+12-23 17:42:23.623 W/WifiService(  552): Couldn't get PackageInfo for package:com.akeakademi.ake_akademi
+12-23 17:42:23.649 I/OpenGLRenderer( 4065): Davey! duration=2029ms; Flags=1, FrameTimelineVsyncId=30603, IntendedVsync=496865263145, Vsync=498298596421, InputEventId=0, HandleInputStart=498303700604, 
+12-23 17:42:23.700 E/BpTransactionCompletedListener(  424): Failed to transact (-32)

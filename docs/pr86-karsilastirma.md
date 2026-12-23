@@ -72,6 +72,23 @@ Her koruma tek tek bozuldu ve testler yeniden çalıştırıldı; altısı da ya
 | Verilmiş alıştırma cevabının kilidi | 1 |
 | Hak kaydı olmayan çalışmanın reddi | 2 |
 
+## Kalıcılık denetimi
+
+Araçlar bugün yalnız taslak dallarda; **main'de henüz yok**. `tests/koruma-demirbas.test.mjs` main'e girdikten sonra da korumaları tutar:
+
+- araç, belge ya da test silinirse, test sayısı azalırsa ya da test atlanırsa kalır;
+- yedi korumayı geçici kopyada tek tek bozar; testler yakalamazsa kalır;
+- CI'da ayrı adımdır: dosyanın kendisi silinirse adım kalır.
+
+Bir eksik GitHub ayarında: `main-koruma` kuralı PR'ı zorunlu tutuyor ve main'in silinmesini, geçmişinin değişmesini engelliyor, ama testlerin geçmesini **zorunlu tutmuyor**. Kırmızı testle de birleştirme düğmesine basılabilir. "Testler" işleri zorunlu kontrol yapılana kadar koruma uyarı düzeyindedir.
+
+#85 ve #86 şu dört koşul sağlanmadan kapatılmaz:
+
+1. #87, #91 ve #97 main'de.
+2. `koruma-demirbas` main'in son commit'inde geçti.
+3. "Testler" işleri main için zorunlu kontrol.
+4. Sahibin ayrı onayı.
+
 ## Sonuç
 
-Kaybolan işlev ya da zayıflayan koruma bulunmadı. #85 ve #86, bu dal kabul edildikten sonra kapatılabilir. Dalları silinmez. Kapatma ayrıca sahibin onayını ister.
+Kaybolan işlev ya da zayıflayan koruma bulunmadı. #85 ve #86 yukarıdaki dört koşula kadar açık kalır. Kapatılsalar da dalları silinmez.

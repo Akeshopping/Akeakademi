@@ -1,0 +1,196 @@
+package com.akeakademi.ake_akademi;
+
+import android.app.Instrumentation;
+import android.app.UiAutomation;
+import android.content.Context;
+import android.os.ParcelFileDescriptor;
+import android.util.Log;
+import androidx.test.platform.app.InstrumentationRegistry;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+
+/**
+ * Dart testinin istediği GERÇEK cihaz hareketlerini yapar. İstek günlükten okunur (AKE_ISTE|no|komut), yanıt uygulamanın önbellek klasörüne yazılır.
+ * Yapılamayan hareket "YAPILMADI ..." döner; hiçbir durumda yapılmış gibi yanıt verilmez. Cihaz ayarları iş bitince eski hâline getirilir (testler finally ile ister).
+ */
+final class CihazSurucusu {
+  private static final String PAKET = "com.akeakademi.ake_akademi", ETIKET = "AKE_SURUCU", RESIM = "/sdcard/Download/ake";
+  private static boolean basladi;
+
+  static synchronized void baslat() {
+    if (basladi) return;
+    basladi = true;
+    Thread t = new Thread(CihazSurucusu::dinle, "ake-cihaz-surucusu");
+    t.setDaemon(true);
+    t.start();
+  }
+
+  private static UiAutomation ua() { return InstrumentationRegistry.getInstrumentation().getUiAutomation(); }
+
+  private static void dinle() {
+    try (ParcelFileDescriptor pfd = ua().executeShellCommand("logcat -v raw -T 1 -s flutter:V");
+         BufferedReader r = new BufferedReader(new InputStreamReader(new ParcelFileDescriptor.AutoCloseInputStream(pfd), StandardCharsets.UTF_8))) {
+      String s;
+      while ((s = r.readLine()) != null) {
+        int i = s.indexOf("AKE_ISTE|");
+        if (i < 0) continue;
+        String[] p = s.substring(i).trim().split("\\|", 3);
+        if (p.length < 3) continue;
+        String y;
+        try { y = yap(p[2]); } catch (Throwable e) { y = "YAPILMADI " + e; }
+        Log.i(ETIKET, p[2] + " -> " + y);
+        yanitla(p[1], y);
+      }
+      Log.e(ETIKET, "günlük akışı kapandı");
+    } catch (Throwable e) { Log.e(ETIKET, "sürücü durdu", e); }
+  }
+
+  private static void yanitla(String no, String y) throws Exception {
+    Context c = InstrumentationRegistry.getInstrumentation().getTargetContext();
+    for (File d : new File[] {c.getCacheDir(), c.getCodeCacheDir()}) {
+      File g = new File(d, "ake_gecici_" + no);
+      try (FileOutputStream o = new FileOutputStream(g)) { o.write(y.getBytes(StandardCharsets.UTF_8)); }
+      g.renameTo(new File(d, "ake_yanit_" + no));
+    }
+  }
+
+  private static String sh(String k) throws Exception {
+    StringBuilder b = new StringBuilder();
+    try (BufferedReader r = new BufferedReader(new InputStreamReader(new ParcelFileDescriptor.AutoCloseInputStream(ua().executeShellCommand(k)), StandardCharsets.UTF_8))) {
+      String s;
+      while ((s = r.readLine()) != null) b.append(s).append('\n');
+    }
+    return b.toString().trim();
+  }
+
+  private static void bekle(long ms) throws Exception { Thread.sleep(ms); }
+
+  private static String onde() throws Exception {
+    for (String s : sh("dumpsys activity activities").split("\n")) if (s.contains("ResumedActivity") && s.contains("/")) return s.trim();
+    return "";
+  }
+
+  private static boolean uygulamaOnde() throws Exception { return onde().contains(PAKET + "/"); }
+
+  private static String oneGetir() throws Exception {
+    for (int i = 0; i < 8; i++) {
+      if (uygulamaOnde()) return "";
+      sh("wm dismiss-keyguard");
+      sh("am start -W -n " + PAKET + "/.MainActivity -f 0x20020000");
+      bekle(1500);
+    }
+    return "YAPILMADI uygulama öne getirilemedi: " + onde();
+  }
+
+  private static boolean yatayMi() throws Exception {
+    java.util.regex.Matcher m = java.util.regex.Pattern.compile("cur=(\\d+)x(\\d+)").matcher(sh("dumpsys window displays"));
+    return m.find() && Integer.parseInt(m.group(1)) > Integer.parseInt(m.group(2));
+  }
+
+  private static String gorev(String paket) throws Exception {
+    java.util.regex.Matcher m = java.util.regex.Pattern.compile("taskId=(\\d+): " + java.util.regex.Pattern.quote(paket) + "/").matcher(sh("am stack list"));
+    return m.find() ? m.group(1) : "";
+  }
+
+  private static boolean bolunmus() throws Exception {
+    for (String s : sh("dumpsys activity activities").split("\n")) if (s.contains("ode=multi-window") && s.contains(PAKET)) return true;
+    return false;
+  }
+
+  private static String yap(String k) throws Exception {
+    String[] p = k.split("\\|");
+    String d = p.length > 1 ? p[1] : "";
+    switch (p[0]) {
+      case "cihaz": {
+        String donanim = sh("getprop ro.hardware") + " " + sh("getprop ro.kernel.qemu") + " " + sh("getprop ro.product.model");
+        boolean sanal = donanim.contains("ranchu") || donanim.contains("goldfish") || donanim.contains("sdk_gphone") || sh("getprop ro.boot.qemu").equals("1");
+        return (sanal ? "EMULATOR" : "FIZIKSEL") + " " + sh("getprop ro.product.manufacturer") + " " + sh("getprop ro.product.model") + " Android " + sh("getprop ro.build.version.release") + " (" + sh("getprop ro.build.fingerprint") + ")";
+      }
+      case "ekran":
+        sh("mkdir -p " + RESIM);
+        sh("screencap -p " + RESIM + "/" + d.replaceAll("[^A-Za-z0-9_-]", "_") + ".png");
+        return "tamam";
+      case "kilit": {
+        sh("input keyevent 223");
+        bekle(2000);
+        boolean uyudu = !sh("dumpsys power").contains("mWakefulness=Awake");
+        bekle(Math.max(0, Long.parseLong(d) * 1000 - 2000));
+        sh("input keyevent 224");
+        bekle(800);
+        String h = oneGetir();
+        return !h.isEmpty() ? h : uyudu ? "tamam" : "YAPILMADI ekran kapanmadı";
+      }
+      case "arka": {
+        sh("input keyevent 3");
+        bekle(1500);
+        boolean gitti = !uygulamaOnde();
+        bekle(Long.parseLong(d) * 1000);
+        String h = oneGetir();
+        return !h.isEmpty() ? h : gitti ? "tamam" : "YAPILMADI uygulama arka plana geçmedi";
+      }
+      case "yon": {
+        boolean istenen = d.equals("1");
+        for (int r : new int[] {UiAutomation.ROTATION_FREEZE_0, UiAutomation.ROTATION_FREEZE_90}) {
+          ua().setRotation(r);
+          for (int i = 0; i < 8; i++) { bekle(500); if (yatayMi() == istenen) return "tamam"; }
+        }
+        return "YAPILMADI sistem ekranı döndürmedi";
+      }
+      case "yazi":
+        sh("settings put system font_scale " + d);
+        bekle(1500);
+        return sh("settings get system font_scale").startsWith(d.substring(0, 1)) ? "tamam" : "YAPILMADI yazı boyutu değişmedi";
+      case "ucak":
+        sh("cmd connectivity airplane-mode " + (d.equals("1") ? "enable" : "disable"));
+        bekle(3000);
+        return sh("settings get global airplane_mode_on").equals(d) ? "tamam" : "YAPILMADI uçak modu değişmedi";
+      case "geri":
+        sh("input keyevent 4");
+        bekle(800);
+        return uygulamaOnde() ? "tamam" : "uygulama kapandi";
+      case "bol": {
+        if (d.equals("0")) {
+          sh("am force-stop com.android.settings");
+          for (int i = 0; i < 6 && bolunmus(); i++) bekle(1500);
+          for (int i = 0; i < 2 && bolunmus(); i++) { ua().setRotation(yatayMi() ? UiAutomation.ROTATION_FREEZE_0 : UiAutomation.ROTATION_FREEZE_90); bekle(2500); }
+          ua().setRotation(UiAutomation.ROTATION_FREEZE_0);
+          String h = oneGetir();
+          return h.isEmpty() ? "tamam" : h;
+        }
+        String benim = gorev(PAKET);
+        sh("am start -W -n com.android.settings/.Settings");
+        bekle(2000);
+        sh("dumpsys activity service SystemUIService WMShell splitscreen moveToSideStage " + benim + " 1");
+        bekle(2500);
+        if (!bolunmus()) {
+          sh("am start -W -n " + PAKET + "/.MainActivity");
+          bekle(1000);
+          sh("am start -W -f 0x18001000 -n com.android.settings/.Settings");
+          bekle(2500);
+        }
+        if (bolunmus()) return "tamam";
+        oneGetir();
+        return "YAPILMADI bu cihaz bölünmüş ekrana adb ile geçmedi";
+      }
+      case "paylasim": {
+        String son = "";
+        for (int i = 0; i < 40; i++) {
+          bekle(500);
+          son = onde();
+          if (!son.contains(PAKET + "/") && !son.isEmpty()) break;
+        }
+        boolean acildi = son.matches("(?i).*(chooser|resolver|share|intentresolver).*");
+        if (acildi) yap("ekran|B6-paylasim-penceresi");
+        for (int i = 0; i < 4 && !uygulamaOnde(); i++) { sh("input keyevent 4"); bekle(1200); }
+        String h = oneGetir();
+        return !h.isEmpty() ? h : acildi ? "ACILDI " + son : "ACILMADI " + son;
+      }
+      default:
+        return "YAPILMADI bilinmeyen komut " + k;
+    }
+  }
+}

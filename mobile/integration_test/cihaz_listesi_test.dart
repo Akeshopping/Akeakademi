@@ -1,0 +1,621 @@
+// Fiziksel cihaz listesinin (29 madde; uygulama bölümü) OTOMATİK hali + ek senaryolar. Android'de Instrumentation, iOS'ta XCTest içinde koşar; Firebase Test Lab aynı paketi çalıştırır.
+// Sunucu, uygulamanın içindeki bellek içi sahte sunucudur: gerçek hesap, öğrenci verisi ve ağ yazması YOKTUR. Tek gerçek ağ isteği (madde 7) oturumsuz bir okuma isteğidir.
+// Cihaz hareketleri (kilit, arka plan, döndürme, sistem yazı boyutu, uçak modu, geri tuşu, bölünmüş ekran) Android'de CihazSurucusu.java'dan istenir (cihaz_paketi/).
+// Sürücünün yapamadığı hareket "YAPILMADI" yazılır ve test atlanmış görünür; geçti sayılmaz.
+// Günlük satırı: AKE_MADDE|<kod>|GECTI ya da KALDI ya da YAPILMADI|<ad>|<ayrıntı>
+import 'dart:async';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:ake_akademi/durum/uygulama.dart';
+import 'package:ake_akademi/ui/ana_sayfa.dart';
+import 'package:ake_akademi/ui/deneme.dart';
+import 'package:ake_akademi/ui/esik.dart';
+import 'package:ake_akademi/ui/kok.dart';
+import 'package:ake_akademi/ui/palet.dart';
+import 'package:ake_akademi/ui/soru.dart';
+import 'package:ake_akademi/veri/api.dart';
+import 'package:ake_akademi/veri/deneme_plani.dart';
+import 'package:ake_akademi/veri/hesap_verisi.dart';
+import 'package:ake_akademi/veri/ilerleme.dart';
+import 'package:ake_akademi/veri/oturum_deposu.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:integration_test/integration_test.dart';
+
+import '../test/destek/kaydirici_secici.dart';
+import '../test/sahte_magaza.dart';
+import '../test/sahte_sunucu.dart';
+
+const _commit = String.fromEnvironment('AKE_COMMIT', defaultValue: 'yerel');
+const _surucuVar = bool.fromEnvironment('AKE_SURUCU');
+const _agAdresi = String.fromEnvironment('AKE_AG_ADRESI'); // yalnız https://*.akeakademi-test.pages.dev
+
+class _Yapilmadi implements Exception {
+  final String neden;
+  _Yapilmadi(this.neden);
+}
+
+void _yaz(String s) => print(s); // ignore: avoid_print
+
+int _istekNo = 0;
+
+/// Cihaz sürücüsünden bir hareket ister, yanıtını bekler. Uygulama arka plandayken kare çizilmez: burada `pump` KULLANILMAZ.
+Future<String> _surucu(String komut, {int sn = 45}) async {
+  if (!_surucuVar) throw _Yapilmadi('bu ortamda cihaz sürücüsü yok ($komut)');
+  final no = '${DateTime.now().millisecondsSinceEpoch}_${++_istekNo}';
+  _yaz('AKE_ISTE|$no|$komut');
+  final d = Directory.systemTemp.path;
+  final yerler = [File('$d/ake_yanit_$no'), File('${Directory.systemTemp.parent.path}/cache/ake_yanit_$no')];
+  for (var i = 0; i < sn * 5; i++) {
+    for (final f in yerler) {
+      if (f.existsSync()) {
+        final y = f.readAsStringSync().trim();
+        if (y.isEmpty) continue;
+        if (y.startsWith('YAPILMADI')) throw _Yapilmadi(y);
+        return y;
+      }
+    }
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+  }
+  throw _Yapilmadi('sürücü $sn sn içinde yanıt vermedi ($komut)');
+}
+
+void _madde(String kod, String ad, Future<void> Function(WidgetTester t) f) => testWidgets('$kod · $ad', (t) async {
+      try {
+        await f(t);
+        expect(t.takeException(), isNull, reason: 'taşma ya da çizim hatası');
+        _yaz('AKE_MADDE|$kod|GECTI|$ad|');
+      } on _Yapilmadi catch (y) {
+        _yaz('AKE_MADDE|$kod|YAPILMADI|$ad|${y.neden}');
+        markTestSkipped('YAPILMADI: ${y.neden}');
+      } catch (h) {
+        _yaz('AKE_MADDE|$kod|KALDI|$ad|${'$h'.replaceAll('\n', ' ').replaceAll('|', '/').characters.take(500)}');
+        if (_surucuVar) await _surucu('ekran|HATA-$kod', sn: 10).catchError((_) => '');
+        rethrow;
+      } finally {
+        AnaSayfa.tanismaAcik = false;
+        await t.pumpWidget(const SizedBox());
+        await t.pump();
+      }
+    });
+
+Finder _k(String k) => find.byKey(ValueKey(k));
+
+extension on WidgetTester {
+  /// Gerçek zamanda bekler; bulunamazsa açık mesajla düşer.
+  Future<void> gelsin(Finder f, {int sn = 12, String? ad}) async {
+    for (var i = 0; i < sn * 10 && f.evaluate().isEmpty; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      await pump(const Duration(milliseconds: 40));
+    }
+    expect(f, findsWidgets, reason: '${ad ?? f} ekrana gelmedi');
+  }
+
+  Future<void> otur([int adim = 6]) async {
+    for (var i = 0; i < adim; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 40));
+      await pump(const Duration(milliseconds: 80));
+    }
+  }
+
+  /// Öğrenci gibi: ekranda yoksa kaydırır, yerleşim sabitlenince dokunur.
+  Future<void> bas(Finder f, {String? ad}) async {
+    if (f.evaluate().isEmpty) {
+      await otur();
+      if (f.evaluate().isEmpty) {
+        for (final yon in [220.0, -220.0]) {
+          try {
+            await scrollUntilVisible(f, yon, scrollable: sayfaKaydiriciSon(), maxScrolls: 40);
+            break;
+          } catch (_) {
+            if (yon < 0) await gelsin(f, sn: 4, ad: ad);
+          }
+        }
+      }
+    }
+    await ensureVisible(f.first);
+    Offset? once;
+    var sabit = 0;
+    for (var i = 0; i < 60 && sabit < 3; i++) {
+      await otur(1);
+      if (f.evaluate().isEmpty) {
+        sabit = 0;
+        continue;
+      }
+      final p = getCenter(f.first);
+      sabit = once != null && (p - once).distance < .5 && f.hitTestable().evaluate().isNotEmpty ? sabit + 1 : 0;
+      once = p;
+      if (i % 10 == 9) await ensureVisible(f.first);
+    }
+    expect(sabit, greaterThanOrEqualTo(3), reason: '${ad ?? f} dokunulabilir değil');
+    await tap(f.first);
+    await otur();
+  }
+
+  Future<void> metin(String anahtar, String deger) async {
+    await enterText(_k(anahtar), deger);
+    await otur(3);
+    FocusManager.instance.primaryFocus?.unfocus();
+    await otur(8);
+  }
+
+  double get gen => view.physicalSize.width / view.devicePixelRatio;
+  double get yuk => view.physicalSize.height / view.devicePixelRatio;
+}
+
+UygulamaModeli _model(SahteSunucu s, {AyarDeposu? ayar, OturumDeposu? depo, DateTime Function()? saat}) {
+  final api = AkeApi(taban: 'https://test.ake', istemci: s.istemci, depo: depo ?? BellekDeposu(SahteSunucu.anahtar));
+  return UygulamaModeli(api, IlerlemeSenkron(api), ayar: ayar ?? BellekAyar({'acilis': 'kapali'}), saat: saat)..magaza = SahteMagaza();
+}
+
+Future<UygulamaModeli> _ac(WidgetTester t, SahteSunucu s, {AyarDeposu? ayar, OturumDeposu? depo, DateTime Function()? saat}) async {
+  await t.pumpWidget(const SizedBox());
+  final m = _model(s, ayar: ayar, depo: depo, saat: saat);
+  await m.baslat();
+  await t.pumpWidget(AkeUygulamasi(model: m));
+  await t.otur(12);
+  return m;
+}
+
+SahteSunucu _hesap({int soru = 0, Map<String, dynamic> ek = const {}}) => SahteSunucu()
+  ..veriAlanlari = {
+    'profile': {'profile': {'name': 'Gizli Ad', 'alan': 'SAY', 'gunluk': 20, 'examDate': '2027-06-19', 'ok': true}},
+    'stats': {'daily': {HesapVerisi.gunAnahtari(DateTime.now()): {'q': soru, 'c': soru ~/ 2, 'tp': <String, dynamic>{}}}, 'topic': <String, dynamic>{}},
+    'plan': {'plan': {'tasks': [{'id': 'a', 'day': 1, 'text': 'Birinci', 's': 'mat', 'min': 25, 'done': false}, {'id': 'b', 'day': 1, 'text': 'İkinci', 's': 'amat', 'min': 50, 'done': true}]}},
+    ...ek,
+  };
+
+String _gun(int fark) => HesapVerisi.gunAnahtari(DateTime.now().add(Duration(days: fark)));
+
+void main() {
+  final b = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  b.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
+
+  setUpAll(() async {
+    final v = WidgetsBinding.instance.platformDispatcher.views.first;
+    final olcu = v.physicalSize / v.devicePixelRatio;
+    _yaz('AKE_ORTAM|sistem=${Platform.operatingSystem} ${Platform.operatingSystemVersion}|ekran=${olcu.width.round()}x${olcu.height.round()}@${v.devicePixelRatio}|commit=$_commit|surucu=$_surucuVar');
+    if (_surucuVar) _yaz('AKE_ORTAM|cihaz=${await _surucu('cihaz').catchError((Object e) => 'okunamadı')}');
+  });
+
+  Future<void> resim(String ad) async {
+    if (_surucuVar) await _surucu('ekran|$ad', sn: 15).catchError((_) => '');
+  }
+
+  _madde('A1', 'Uygulama kurulur ve açılır', (t) async {
+    await _ac(t, _hesap());
+    await t.gelsin(_k('sekme-0'));
+    for (final p in ['assets/esik/', 'assets/odak/']) {
+      final l = (await AssetManifest.loadFromAssetBundle(rootBundle)).listAssets().where((a) => a.startsWith(p)).toList();
+      expect(l, isNotEmpty);
+      final k = await (await ui.instantiateImageCodec((await rootBundle.load(l.first)).buffer.asUint8List())).getNextFrame();
+      expect(k.image.width, greaterThan(100), reason: '${l.first} bu cihazda çözülmeli');
+    }
+    await resim('A1-ana');
+  });
+
+  _madde('A2', 'E-posta koduyla giriş; yanlış kod girmez; oturum bu cihazın güvenli deposunda kalır', (t) async {
+    final s = _hesap(), depo = GuvenliDepo();
+    await depo.sil();
+    await _ac(t, s, depo: depo);
+    await t.bas(_k('giris-baslat'));
+    await t.metin('giris-eposta', 'cihaz@ornek.com');
+    await t.bas(_k('giris-kod-gonder'));
+    await t.gelsin(_k('giris-kod'));
+    await t.metin('giris-kod', '00000000');
+    await t.bas(_k('giris-dogrula'));
+    expect(_k('sekme-0'), findsNothing);
+    await t.metin('giris-kod', '12345678');
+    await t.bas(_k('giris-dogrula'));
+    await t.gelsin(_k('sekme-0'), ad: 'ana sayfa');
+    await _ac(t, s, depo: GuvenliDepo());
+    await t.gelsin(_k('sekme-0'), ad: 'yeniden açılışta oturum');
+    await depo.sil();
+  });
+
+  _madde('A3', 'Soru cevaplanınca ana sayfadaki kapı açılır; şık, cevap ve çözüm aynı soruya ait', (t) async {
+    String kapi() => ((t.widget<Image>(_k('kapi-resmi'))).image as AssetImage).assetName;
+    KapiSahnesi.sonKare = 0;
+    await _ac(t, _hesap());
+    final once = kapi();
+    KapiSahnesi.sonKare = 0;
+    final s = _hesap(soru: 3), m = await _ac(t, s);
+    await t.otur(20);
+    expect(kapi(), isNot(once), reason: '3/20 soru: kapı kapalı kareden farklı olmalı');
+    s.aciklamalar.addAll({'q1': 'Çözüm bir', 'q2': 'Çözüm iki'});
+    Navigator.of(t.element(find.byType(Scaffold).first)).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: m, adet: 2)));
+    await t.gelsin(find.text('Soru 1?'));
+    await t.bas(find.text('b'));
+    expect(s.cevapSayisi, 0, reason: 'şık seçmek cevabı göndermez');
+    await t.bas(find.text('Cevapla'));
+    await t.gelsin(find.textContaining('Doğru cevap: C) c'));
+    expect(find.textContaining('Çözüm bir', findRichText: true), findsWidgets);
+    expect(s.cevaplar.values.single.single, ('q1', 1), reason: 'sunucuya özgün şık numarası gider');
+    await resim('A3-cozum');
+  });
+
+  _madde('A4', 'Plan görevi düzenlenir: gün ve metin kaydedilir, öbür görev ve "yapıldı" işareti kalır', (t) async {
+    final s = _hesap(), m = await _ac(t, s, saat: () => DateTime(2026, 12, 22, 10));
+    m.menuyeGit(MenuSayfasi.plan);
+    await t.otur(10);
+    await t.bas(_k('gorev-duzenle-b'));
+    await t.metin('gorev-metin', 'Türev, 15 soru √');
+    await t.bas(_k('gun-4'));
+    await t.bas(_k('gorev-kaydet'));
+    final l = ((s.veriYazmalari.last['plan'] as Map)['tasks'] as List).cast<Map>();
+    expect(l[1], {'id': 'b', 'day': 4, 'text': 'Türev, 15 soru √', 's': 'amat', 'min': 50, 'done': true});
+    expect(l[0]['text'], 'Birinci');
+    await resim('A4-plan');
+  });
+
+  int saniye(WidgetTester t, String k) {
+    final p = t.widget<Text>(_k(k)).data!.split(':');
+    return int.parse(p[0]) * 60 + int.parse(p[1]);
+  }
+
+  _madde('A5', 'Odak Odası: ekran kilitlenip açılınca süre gerçek saatle doğru', (t) async {
+    final m = await _ac(t, _hesap());
+    m.menuyeGit(MenuSayfasi.plan);
+    await t.otur(10);
+    await t.bas(_k('odak-tam'));
+    await t.bas(_k('odak-oda-basla'));
+    final d0 = DateTime.now(), s0 = saniye(t, 'odak-oda-saat');
+    await t.bas(_k('odak-oda-tam'));
+    await resim('A5-odak');
+    try {
+      await _surucu('kilit|15', sn: 90);
+      await t.otur(15);
+      final gecen = DateTime.now().difference(d0).inSeconds;
+      expect(gecen, greaterThanOrEqualTo(15));
+      expect(s0 - saniye(t, 'odak-oda-saat'), closeTo(gecen, 3), reason: 'kilitliyken geçen süre sayılmalı');
+      expect(m.odak!.calisiyor, isTrue);
+    } finally {
+      m.odak?.sifirla();
+    }
+  });
+
+  _madde('A6', 'Tema, kontrast, hareket ve açılış seçimleri uygulama kapanıp açılınca durur (cihazın güvenli deposu)', (t) async {
+    final m = await _ac(t, _hesap(), ayar: GuvenliAyar());
+    m.menuyeGit(MenuSayfasi.ayarlar);
+    await t.otur(10);
+    for (final k in ['tema-dark', 'kontrast-yuksek', 'hareket-azalt', 'acilis-gun']) {
+      await t.bas(_k(k), ad: k);
+    }
+    final a = GuvenliAyar();
+    final m2 = _model(_hesap(), ayar: a);
+    await m2.ayarlariYukle();
+    expect((m2.tema, m2.hareket, m2.acilisSiklik), (ThemeMode.dark, 'azalt', 'gun'));
+    await resim('A6-ayarlar');
+    for (final e in {'tema': 'sistem', 'kontrast': 'cihaz', 'hareket': 'normal', 'acilis': 'ilk'}.entries) {
+      await a.yaz(e.key, e.value);
+    }
+  });
+
+  _madde('A7', 'Uçak modu: gerçek ağ isteği hata verir, uygulama kapanmaz; bağlantı gelince aynı istek çalışır', (t) async {
+    if (!RegExp(r'^https://[a-z0-9-]+\.akeakademi-test\.pages\.dev$').hasMatch(_agAdresi)) throw _Yapilmadi('ağ adresi verilmedi');
+    Future<int> dene() async {
+      final c = http.Client();
+      try {
+        return (await c.get(Uri.parse('$_agAdresi/api/hesap/ben')).timeout(const Duration(seconds: 20))).statusCode;
+      } catch (_) {
+        return 0;
+      } finally {
+        c.close();
+      }
+    }
+
+    expect(await dene(), 401, reason: 'bağlantı varken oturumsuz istek 401 döner');
+    await _surucu('ucak|1');
+    try {
+      await Future<void>.delayed(const Duration(seconds: 3));
+      expect(await dene(), 0, reason: 'uçak modunda istek yanıt almamalı');
+    } finally {
+      await _surucu('ucak|0');
+    }
+    var son = 0;
+    for (var i = 0; i < 12 && son != 401; i++) {
+      await Future<void>.delayed(const Duration(seconds: 3));
+      son = await dene();
+    }
+    expect(son, 401, reason: 'bağlantı geri gelince istek çalışmalı');
+  });
+
+  _madde('A7b', 'Bağlantı kesikken soru cevaplanır: anlaşılır hata, seçim durur; bağlantı gelince aynı cevap bir kez kaydedilir', (t) async {
+    final s = _hesap(), m = await _ac(t, s);
+    Navigator.of(t.element(find.byType(Scaffold).first)).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: m, adet: 2)));
+    await t.gelsin(find.text('Soru 1?'));
+    await t.bas(find.text('b'));
+    s.agYok = true;
+    await t.bas(find.text('Cevapla'));
+    await t.gelsin(find.textContaining(RegExp('[Bb]ağlantı|[İi]nternet|[Aa]ğ')), ad: 'bağlantı uyarısı');
+    expect(find.textContaining('Doğru cevap'), findsNothing);
+    await resim('A7b-hata');
+    s.agYok = false;
+    final tekrar = find.text('Tekrar dene');
+    await t.bas(tekrar.evaluate().isNotEmpty ? tekrar : find.text('Cevapla'));
+    await t.gelsin(find.textContaining('Doğru cevap: C) c'));
+    expect(s.cevaplar.values.expand((e) => e).where((e) => e.$1 == 'q1').length, 1);
+  });
+
+  Future<void> gez(WidgetTester t, UygulamaModeli m, String ad) async {
+    for (var i = 0; i < 4; i++) {
+      m.sekmeGit(i);
+      await t.otur(8);
+      expect(t.takeException(), isNull, reason: '$ad: sekme $i taşıyor');
+    }
+    for (final y in MenuSayfasi.values) {
+      m.menuyeGit(y);
+      await t.otur(8);
+      expect(t.takeException(), isNull, reason: '$ad: ${y.name} taşıyor');
+      final k = sayfaKaydiricilari();
+      if (k.evaluate().isNotEmpty) {
+        await t.drag(k.first, const Offset(0, -900), warnIfMissed: false);
+        await t.otur(4);
+      }
+      expect(t.takeException(), isNull, reason: '$ad: ${y.name} alt bölümü taşıyor');
+    }
+  }
+
+  _madde('A8', 'Sistem yazı boyutu en büyük: hiçbir ekran taşmaz', (t) async {
+    final m = await _ac(t, _hesap());
+    await _surucu('yazi|2.0');
+    try {
+      for (var i = 0; i < 50 && t.platformDispatcher.textScaleFactor < 1.5; i++) {
+        await t.otur(2);
+      }
+      expect(t.platformDispatcher.textScaleFactor, greaterThanOrEqualTo(1.5), reason: 'sistem yazı boyutu uygulamaya ulaşmalı');
+      await gez(t, m, 'yazı ${t.platformDispatcher.textScaleFactor}');
+      await resim('A8-yazi');
+    } finally {
+      await _surucu('yazi|1.0');
+      await t.otur(10);
+    }
+  });
+
+  _madde('A8b', 'Yazı 2 kat (uygulama içi benzetim), yüksek kontrast, dört palet × açık/koyu: taşma yok', (t) async {
+    t.platformDispatcher.textScaleFactorTestValue = 2;
+    try {
+      for (final p in akePaletleri) {
+        for (final tema in ['acik', 'koyu']) {
+          final m = await _ac(t, _hesap(soru: 8), ayar: BellekAyar({'acilis': 'kapali', 'tema': tema, 'palet': p.kod, 'kontrast': 'yuksek'}));
+          if (p == akePaletleri.first) {
+            await gez(t, m, '${p.kod} $tema');
+          } else {
+            m.menuyeGit(MenuSayfasi.gelisim);
+            await t.otur(8);
+          }
+          expect(t.takeException(), isNull, reason: '${p.kod} $tema');
+        }
+      }
+    } finally {
+      t.platformDispatcher.clearTextScaleFactorTestValue();
+    }
+  });
+
+  _madde('A9', 'Geri tuşu bir önceki ekrana döner, uygulamadan atmaz', (t) async {
+    final m = await _ac(t, _hesap());
+    m.menuyeGit(MenuSayfasi.plan);
+    await t.otur(10);
+    if (_surucuVar) {
+      await _surucu('geri');
+    } else if (Platform.isAndroid) {
+      throw _Yapilmadi('sürücü yok');
+    } else {
+      await t.binding.handlePopRoute();
+    }
+    await t.otur(15);
+    expect(m.menuSayfasi, isNull, reason: 'Plan → Menü');
+    expect(_k('sekme-0'), findsOneWidget);
+  });
+
+  _madde('B1', 'Tanışma: ad, alan, hedef puan ve günlük hedef kaydedilir, Menü\'de aynı görünür', (t) async {
+    final s = SahteSunucu();
+    AnaSayfa.tanismaAcik = true;
+    final m = await _ac(t, s);
+    await t.gelsin(find.text('Seni tanıyalım'));
+    await t.metin('tanisma-ad', 'Ece Şağlı');
+    await t.bas(_k('tanisma-alan-EA'));
+    await t.bas(_k('tanisma-devam'));
+    await t.bas(_k('tanisma-puan-450'));
+    await t.bas(_k('tanisma-devam'));
+    await t.bas(_k('tanisma-gunluk-60'));
+    await t.bas(_k('tanisma-devam'));
+    expect(s.belgeler['profile']!['profile'], {'name': 'Ece Şağlı', 'alan': 'EA', 'hedefPuan': 450, 'gunluk': 60, 'ok': true});
+    m.menuyeGit(null);
+    await t.otur(10);
+    expect(find.text('Eşit Ağırlık · günde 60 soru · hedef 450 puan'), findsOneWidget);
+    await resim('B1-profil');
+  });
+
+  Map<String, dynamic> kayit(String id, int a, {String? dk}) => {'q': {'id': id, 's': 'mat', 't': 'Sayılar', 'd': 1, 'q': 'Soru ${id.substring(1)}?', 'o': ['a', 'b', 'c', 'd', 'e'], 'a': a, 'x': 'Çözüm $id'}, 'n': 1, 'ts': 1000, 'ok': 0, 'learned': false, 'last': 1, 'dk': dk ?? _gun(0)};
+
+  _madde('B2', 'Yanlış yapılan soru Yanlış defterim\'de çıkar', (t) async {
+    final s = _hesap()..defterIsler = true, m = await _ac(t, s);
+    Navigator.of(t.element(find.byType(Scaffold).first)).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: m, adet: 2)));
+    await t.gelsin(find.text('Soru 1?'));
+    await t.bas(find.text('b'));
+    await t.bas(find.text('Cevapla'));
+    await t.gelsin(find.textContaining('Doğru cevap'));
+    for (var i = 0; i < 40 && s.veriAlanlari?['mistakes'] == null; i++) {
+      await t.otur(2);
+    }
+    if (s.veriAlanlari?['mistakes'] == null) {
+      await t.bas(find.text('Sonraki soru'));
+      await t.bas(find.text('a'));
+      await t.bas(find.text('Cevapla'));
+      await t.bas(find.text('Bitir'));
+      await t.otur(20);
+    }
+    Navigator.of(t.element(find.byType(Scaffold).last)).popUntil((r) => r.isFirst);
+    m.menuyeGit(MenuSayfasi.yanlis);
+    await t.gelsin(_k('defter-q1'));
+    await resim('B2-defter');
+  });
+
+  _madde('B3', 'Defterde Çöz ve Benzerini çöz soru açar; Öğrendim taşır; öbür kayıt değişmez', (t) async {
+    final s = _hesap(ek: {'mistakes': {'mistakes': {'q1': kayit('q1', 2), 'q2': kayit('q2', 0)}}}), m = await _ac(t, s);
+    Future<void> defter() async {
+      Navigator.of(t.element(find.byType(Scaffold).last)).popUntil((r) => r.isFirst);
+      m.menuyeGit(MenuSayfasi.yanlis);
+      await t.gelsin(_k('defter-q1'));
+    }
+
+    await defter();
+    await t.bas(_k('defter-coz-q1'));
+    await t.gelsin(find.text('Soru 1?'));
+    expect(s.sonOturumGovdesi, contains('"tekrar":["q1"]'));
+    await defter();
+    await t.bas(_k('defter-benzer-q1'));
+    await t.gelsin(find.text('Soru 2?'));
+    expect(s.sonOturumGovdesi, contains('"haric":["q1"]'));
+    await defter();
+    await t.bas(_k('defter-ogrendim-q1'));
+    final d = s.veriAlanlari!['mistakes']['mistakes'] as Map;
+    expect((d['q1']['learned'], d['q2']['learned']), (true, false));
+  });
+
+  _madde('B4', 'Eşitleme: araya başka cihazın yazması girince kayıt ezilmez ve iki kez yazılmaz', (t) async {
+    final s = _hesap(ek: {'mistakes': {'mistakes': {'q1': kayit('q1', 2), 'q2': kayit('q2', 0)}}})..veriCakismasi = 1, m = await _ac(t, s);
+    m.menuyeGit(MenuSayfasi.yanlis);
+    await t.gelsin(_k('defter-q1'));
+    (s.veriAlanlari!['mistakes']['mistakes'] as Map)['site'] = kayit('q9', 1);
+    await t.bas(_k('defter-ogrendim-q1'));
+    await t.otur(20);
+    final d = s.veriAlanlari!['mistakes']['mistakes'] as Map;
+    expect(d.keys.toSet(), {'q1', 'q2', 'site'});
+    expect(d['q1']['learned'], isTrue);
+  });
+
+  _madde('B5', 'Günün sorusu cevaplanır; uygulama kapanıp açılınca hatırlanır (cihazın güvenli deposu)', (t) async {
+    final s = _hesap(), ayar = GuvenliAyar();
+    await ayar.yaz('gunsoru_u1', '');
+    s.sorular.removeLast();
+    await _ac(t, s, ayar: ayar);
+    await t.bas(_k('gun-sorusu-ac'));
+    await t.gelsin(find.text('Soru 1?'));
+    await t.bas(find.text('c'));
+    await t.bas(find.text('Cevapla'));
+    await t.bas(find.text('Bitir'));
+    await t.bas(find.text('Ana sayfaya dön'));
+    await _ac(t, s, ayar: GuvenliAyar());
+    if (find.textContaining('Bugünkü sorunu çözdün').evaluate().isEmpty) await t.scrollUntilVisible(find.textContaining('Bugünkü sorunu çözdün'), 220, scrollable: sayfaKaydiriciSon(), maxScrolls: 40);
+    expect(find.textContaining('Bugünkü sorunu çözdün'), findsOneWidget);
+    await ayar.yaz('gunsoru_u1', '');
+  });
+
+  _madde('B6', 'Deneme biter, sonuç paylaşım kartı 1080×1920 çizilir; öğrencinin adı yok; sistem paylaşım penceresi açılır', (t) async {
+    final s = _hesap(ek: {'exams': {'exams': [{'id': 'b', 'kind': 'exam', 'type': 'TYT', 'title': 'TYT denemesi · mini', 'date': 2, 'd': 20, 'y': 8, 'b': 2, 'net': 18}]}}), m = await _ac(t, s);
+    m.menuyeGit(MenuSayfasi.gelisim);
+    await t.otur(10);
+    await t.bas(_k('gecmis-paylas'));
+    await t.gelsin(find.text('Paylaş'));
+    await t.otur(20);
+    expect(find.textContaining('Gizli Ad'), findsNothing);
+    expect(find.textContaining('Adın, e-postan ve çözdüğün sorular görünmez'), findsOneWidget);
+    await resim('B6-kart');
+    if (!_surucuVar) throw _Yapilmadi('kart ve gizlilik metni doğru; sistem paylaşım penceresini kapatacak sürücü yok');
+    final y = _surucu('paylasim', sn: 60);
+    await t.tap(find.text('Paylaş'));
+    for (var i = 0; i < 10; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    }
+    expect(await y, contains('ACILDI'));
+    await t.otur(10);
+  });
+
+  _madde('B7', 'Gelişim\'de haftalık hata analizi görünür ve yanlış defterini açar', (t) async {
+    final m = await _ac(t, _hesap(soru: 12, ek: {'mistakes': {'mistakes': {for (final id in ['q1', 'q2']) id: {...kayit(id, 0), 'ts': DateTime.now().millisecondsSinceEpoch}}}}));
+    m.menuyeGit(MenuSayfasi.gelisim);
+    await t.otur(10);
+    await t.bas(_k('hata-defter'));
+    await t.gelsin(_k('defter-q1'));
+  });
+
+  _madde('C1', 'Yarım kalan deneme: arka plana alınıp dönünce cevap, soru ve süre doğru; bitişte puan doğru', (t) async {
+    final s = _hesap()..paketli = true, m = await _ac(t, s);
+    Navigator.of(t.element(find.byType(Scaffold).first)).push(MaterialPageRoute<void>(builder: (_) => DenemeEkrani(model: m, plan: const DenemePlani(adet: 2, sureDk: 20))));
+    await t.gelsin(find.text('Soru 1?'));
+    await t.bas(_k('deneme-sik-2'));
+    await t.gelsin(find.text('1 cevaplandı'), sn: 4);
+    if (_surucuVar) {
+      await _surucu('arka|6', sn: 60);
+      await t.otur(15);
+      expect(find.text('1 cevaplandı'), findsWidgets, reason: 'arka plandan dönünce cevap durmalı');
+      expect(s.oturumSahibi.length, 1, reason: 'yeni oturum açılmamalı');
+    }
+    await t.bas(find.text('Sonraki'));
+    await t.bas(_k('deneme-sik-1'));
+    expect(find.textContaining('Doğru cevap'), findsNothing, reason: 'denemede çözüm bitişten önce görünmez');
+    await t.bas(find.text('Bitir'));
+    await t.bas(_k('deneme-bitir-onay'));
+    await t.gelsin(_k('deneme-net'));
+    expect(find.textContaining('0,75'), findsWidgets, reason: '1 doğru, 1 yanlış = 0,75 net');
+    if (!_surucuVar) throw _Yapilmadi('puan doğru; arka plana alma için sürücü yok');
+  });
+
+  _madde('C2', 'Döndürme: soru seçiliyken yatay ve dikeyde taşma yok, seçim kaybolmaz', (t) async {
+    final s = _hesap(), m = await _ac(t, s);
+    Navigator.of(t.element(find.byType(Scaffold).first)).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: m, adet: 2)));
+    await t.gelsin(find.text('Soru 1?'));
+    await t.bas(find.text('b'));
+    final ilk = t.gen > t.yuk;
+    for (final yatay in [!ilk, ilk]) {
+      if (_surucuVar) {
+        await _surucu('yon|${yatay ? 1 : 0}');
+      } else {
+        await SystemChrome.setPreferredOrientations(yatay ? [DeviceOrientation.landscapeLeft] : [DeviceOrientation.portraitUp]);
+      }
+      for (var i = 0; i < 60 && (t.gen > t.yuk) != yatay; i++) {
+        await t.otur(2);
+      }
+      if ((t.gen > t.yuk) != yatay) throw _Yapilmadi('ekran dönmedi (${t.gen.round()}x${t.yuk.round()})');
+      await t.otur(12);
+      expect(t.takeException(), isNull, reason: '${t.gen.round()}x${t.yuk.round()} taşıyor');
+      expect(find.textContaining('Cevapla'), findsWidgets);
+      await resim('C2-${yatay ? 'yatay' : 'dikey'}');
+    }
+    await t.bas(find.text('Cevapla'));
+    expect(s.cevaplar.values.single.single, ('q1', 1), reason: 'döndürünce seçim değişmemeli');
+    await SystemChrome.setPreferredOrientations([]);
+  });
+
+  _madde('C3', 'Bölünmüş ekran: soru ve plan taşmaz, seçim durur', (t) async {
+    final s = _hesap(), m = await _ac(t, s);
+    Navigator.of(t.element(find.byType(Scaffold).first)).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: m, adet: 2)));
+    await t.gelsin(find.text('Soru 1?'));
+    await t.bas(find.text('b'));
+    final alan = t.gen * t.yuk;
+    await _surucu('bol|1', sn: 60);
+    try {
+      for (var i = 0; i < 40 && t.gen * t.yuk > alan * .8; i++) {
+        await t.otur(2);
+      }
+      if (t.gen * t.yuk > alan * .8) throw _Yapilmadi('sistem ekranı bölmedi');
+      await t.otur(12);
+      expect(t.takeException(), isNull, reason: 'bölünmüş ${t.gen.round()}x${t.yuk.round()} taşıyor');
+      await resim('C3-bolunmus');
+      await t.bas(find.text('Cevapla'));
+      expect(s.cevaplar.values.single.single, ('q1', 1));
+      Navigator.of(t.element(find.byType(Scaffold).last)).popUntil((r) => r.isFirst);
+      m.menuyeGit(MenuSayfasi.plan);
+      await t.otur(12);
+      expect(t.takeException(), isNull, reason: 'bölünmüş plan taşıyor');
+    } finally {
+      await _surucu('bol|0', sn: 60);
+      await t.otur(15);
+    }
+  });
+
+  _madde('C4', 'Oturum başka yerde kapanınca giriş istenir, önceki öğrencinin adı kalmaz', (t) async {
+    final s = _hesap(), m = await _ac(t, s);
+    s.oturumGecerli = false;
+    m.menuyeGit(MenuSayfasi.plan);
+    await t.otur(10);
+    await m.api.ben().then((_) {}, onError: (_) {});
+    await t.gelsin(_k('oturumBitti'));
+    expect(find.textContaining('Gizli Ad'), findsNothing);
+  });
+}

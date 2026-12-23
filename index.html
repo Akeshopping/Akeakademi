@@ -5784,13 +5784,25 @@ const jsn = v => JSON.stringify(v === undefined ? null : v);
 /* Yanlış kaydı yalnız ileri gider: her yeni yanlış n'yi artırır; doğru tekrar ok'u, öğrenme learned'i ilerletir. Bu yüzden büyük olan günceldir. */
 const yanlisSira = m => [m.n || 0, m.learned ? 1 : 0, m.ok || 0, m.ts || 0];
 const yanlisYeni = (a, b) => { const x = yanlisSira(a), y = yanlisSira(b); for (let i = 0; i < 4; i++) if (x[i] !== y[i]) return x[i] > y[i] ? a : b; return a; };
+/* İki tarafın da değiştirdiği kayıt: durum yukarıdaki kurala göre seçilir, "kaç kez yanlış" (n) ise TOPLANIR. Her yanlışın bir olay kimliği vardır (e; addMistake ve
+   lib/yanlis-defteri.js yazar), kimlikler birleştirilir: iki cihazda aynı anda yapılan iki yanlış iki sayılır, yanıtı kaybolup yeniden gönderilen tek yanlış bir sayılır.
+   e'si olmayan eski kayıtta kimlik bilinmez: büyük n alınır. t: taban imzası; sonuç iki taraftaki yeni yanlışların toplamını hiçbir durumda aşmaz. */
+const yanlisBirles = (l, r, t) => {
+  const s = yanlisYeni(l, r), son = (l.ts || 0) >= (r.ts || 0) ? l : r, o = Object.assign({}, s, { ts: son.ts, last: son.last });
+  if (!s.ok && !s.learned && son.dk) o.dk = son.dk;
+  if (!l.e && !r.e) return o;
+  const e = [...new Set([...(r.e || []), ...(l.e || [])])], ln = l.n || 0, rn = r.n || 0, tn = t === undefined ? 0 : parseInt(t, 10) || 0;
+  const n = l.e && r.e ? Math.max(ln - l.e.length, rn - r.e.length) + e.length : Math.max(ln, rn);
+  o.e = e.slice(-YANLIS_OLAY); o.n = Math.max(ln, rn, Math.min(n, ln + rn - tn));
+  return o;
+};
 const yanlisImza = m => yanlisSira(m).join("|") + "|" + (m.dk || "");
 /* Kimlikli kayıtların üç yönlü birleşimi. T: taban imzaları {kimlik: imza} (yoksa hiçbir şey silinmiş sayılmaz, birleşim alınır). */
 function ucYonlu(T, L, R, imza, sec) {
   const o = {};
   for (const k of new Set([...Object.keys(R), ...Object.keys(L)])) {
     const l = L[k], r = R[k], t = T ? T[k] : undefined;
-    if (l && r) { const ld = t === undefined || imza(l) !== t, rd = t === undefined || imza(r) !== t; o[k] = ld && rd ? sec(l, r) : ld ? l : r; }
+    if (l && r) { const ld = t === undefined || imza(l) !== t, rd = t === undefined || imza(r) !== t; o[k] = ld && rd ? sec(l, r, t) : ld ? l : r; }
     else if (l) { if (t === undefined || imza(l) !== t) o[k] = l; }   /* hesapta yok: yeni ya da burada değişmişse kalır, değişmemişse orada silinmiştir */
     else if (t === undefined || imza(r) !== t) o[k] = r;              /* bu cihazda yok: hesapta yeni ya da değişmişse alınır, değişmemişse burada silinmiştir */
   }
@@ -5800,7 +5812,7 @@ const nesneBirles = (T, L, R) => { const o = {}; for (const k of new Set([...Obj
 const kimlikle = (l, ad) => { const o = {}; (Array.isArray(l) ? l : []).forEach((x, i) => { if (x && typeof x === "object") o[x[ad || "id"] || "?" + i] = x; }); return o; };
 const ALAN_KURAL = {
   mistakes: { taban: d => { const o = {}; Object.entries(d.mistakes || {}).forEach(([k, m]) => { o[k] = yanlisImza(m); }); return o; },
-    birles: (T, L, R) => ({ mistakes: ucYonlu(T, L.mistakes || {}, R.mistakes || {}, yanlisImza, yanlisYeni) }) },
+    birles: (T, L, R) => ({ mistakes: ucYonlu(T, L.mistakes || {}, R.mistakes || {}, yanlisImza, yanlisBirles) }) },
   /* Deneme kaydı eklendikten sonra değişmez; soru ayrıntısı (qs) yalnız bu cihazda bulunabilir, o yüzden ikisi de varsa ayrıntılı olan alınır. */
   exams: { taban: d => { const o = {}; Object.keys(kimlikle(d.exams)).forEach(k => { o[k] = 1; }); return o; },
     birles: (T, L, R) => ({ exams: Object.values(ucYonlu(T, kimlikle(L.exams), kimlikle(R.exams), () => 1, (l, r) => (!l.qs && r.qs ? r : l))).sort((a, b) => (a.date || 0) - (b.date || 0)) }) },
@@ -6148,9 +6160,11 @@ window.addEventListener("online", () => wqPlanla(300));
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") wqPlanla(300); });
 try { wqGocEt(); } catch (e) { }   /* açılışta, ilk gönderimden ÖNCE: çalışma kaydı olmayan eski kuyruk gönderilmeye çalışılmaz */
 function snap(q) { const o = { id: q.id, s: q.s, t: q.t, d: q.d, q: q.q, o: q.o, a: q.a, x: q.x }; if (q.p) o.p = q.p; if (q.fig) o.fig = q.fig; if (q.gen) o.gen = q.gen; if (q.fix) o.fix = 1; if (q.src) o.src = q.src; return o; }
+const YANLIS_OLAY = 40;   /* bir soruda en çok bu kadar olay kimliği tutulur (sunucudaki OLAY_EN_COK ile aynı) */
 function addMistake(q, chosen) {
   const m = S.mistakes[q.id];
-  S.mistakes[q.id] = { q: snap(q), n: (m ? m.n : 0) + 1, ts: Date.now(), ok: 0, learned: false, last: chosen == null ? -1 : chosen, dk: gunSonra(TEKRAR_GUN[0]) };
+  S.mistakes[q.id] = { q: snap(q), n: (m ? m.n : 0) + 1, ts: Date.now(), ok: 0, learned: false, last: chosen == null ? -1 : chosen, dk: gunSonra(TEKRAR_GUN[0]),
+    e: [...(m && Array.isArray(m.e) ? m.e : []), Math.random().toString(36).slice(2, 9)].slice(-YANLIS_OLAY) };   /* e: her yanlışın kimliği; iki cihazdaki yanlışlar birleşirken sayaç doğru toplanır */
   touch("mistakes");
 }
 /* Zayıf konu kuralı (tek yer): en az 5 soru VE %70'in altında doğruluk. Az veriyle ya da iyi giderken "zayıf" denmez. */

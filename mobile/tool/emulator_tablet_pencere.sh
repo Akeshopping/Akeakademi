@@ -19,12 +19,13 @@ bolunmus_mu() { $ADB shell dumpsys activity activities 2>/dev/null | tr -d '\r' 
 uygulama_bolunmus() { $ADB shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -E "[mM]ode=multi-window" | grep "$PAKET" | head -1; }   # yalnız uygulamanın kendi görevi: boş bölme kapları sistemde kalabilir
 birlestir() {   # bölünmüş ekrandan çık, uygulama öne. Çıkıldığı sistemden okunur: yavaş emülatörde tek komut sonuçsuz kalabiliyor (koşu 51355843647).
   local n; [ -n "$(uygulama_bolunmus)" ] || return 0
-  for n in 1 2 3 4; do
-    # Ayarlar kapandığı hâlde sistem bölmeyi kapatmadıysa (SystemUI kaydı: mainChildren=0 sideChildren=1, koşu 51363243975) boş bölmede Ayarlar yeniden açılıp
-    # yeniden kapatılır. Uygulama hiç arka plana alınmaz: ana ekrana dönmek testi donduruyordu (koşu 51371058291).
-    [ $n -gt 1 ] && { $ADB shell am start -W -n com.android.settings/.Settings >/dev/null 2>&1; sleep 3; }
-    $ADB shell am force-stop com.android.settings; sleep 3
-    [ -z "$(uygulama_bolunmus)" ] && { yaz "BIRLESTIRME: deneme=$n"; return 0; }
+  $ADB shell am force-stop com.android.settings
+  for n in 1 2 3; do sleep 2; [ -z "$(uygulama_bolunmus)" ] && { yaz "BIRLESTIRME: ayarlar kapandi"; return 0; }; done
+  # Ayarlar kapandığı hâlde sistem bölmeyi kapatmadı (SystemUI kaydı: mainChildren=0 sideChildren=1, koşu 51363243975). Ekranı döndürmek boş bölmeyi kapatır;
+  # istenen yöne sonra dondur() getirir. Uygulama hiç arka plana alınmaz: duran etkinlikte çizim kesilir ve test donar (koşu 51371058291, 51382202248).
+  for n in 1 2; do
+    if [ "$(yon)" = yatay ]; then dondur 0; else dondur 1; fi; sleep 2
+    [ -z "$(uygulama_bolunmus)" ] && { yaz "BIRLESTIRME: dondurerek ($n)"; return 0; }
   done
   yaz "BIRLESTIRME_OLMADI"
 }

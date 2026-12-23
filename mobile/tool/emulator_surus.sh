@@ -1,13 +1,20 @@
 #!/usr/bin/env bash
 # emulator_tablet.sh ve emulator_tablet_pencere.sh'nin ortak parçaları (source edilir). Beklenen değişkenler: ADB, FLUTTER, LOG, ETIKET.
 # Flutter sürüşünü çalıştırır; DRIVE_KODU = flutter'ın kendi çıkış kodu (tee'nin değil). Sürücü bağlanmaya başlayıp EMU_BAGLANTI_SN içinde bağlanamazsa
-# süreç durdurulur (eskiden iş süresi dolana dek, 50 dakika asılı kalıyordu). Bağlandıktan sonra süreye karışılmaz.
+# süreç durdurulur (eskiden iş süresi dolana dek, 50 dakika asılı kalıyordu). Bağlandıktan sonra yalnız donma izlenir.
 surus() {
   : > "$LOG"
   $FLUTTER drive --no-pub --driver=test_driver/integration_test.dart -d emulator-5554 "$@" > >(tee -a "$LOG") 2>&1 &
-  local P=$! BASLADI=0 DOLDU=0
+  local P=$! BASLADI=0 DOLDU=0 BOY ONCEKI=0 SON=$SECONDS
   while kill -0 $P 2>/dev/null; do
-    grep -q "Connected to Flutter app" "$LOG" && break
+    if grep -q "Connected to Flutter app" "$LOG"; then   # test başladı: yalnız donma izlenir (günlüğe EMU_DONMA_SN boyunca hiçbir satır düşmezse); hata sayılır, yinelenmez
+      BOY=$(wc -c < "$LOG"); [ "$BOY" != "$ONCEKI" ] && { ONCEKI=$BOY; SON=$SECONDS; }
+      if [ $(( SECONDS - SON )) -ge "${EMU_DONMA_SN:-480}" ]; then
+        DOLDU=1; echo "TABLET_TEST_DONDU (${EMU_DONMA_SN:-480} sn günlük yok)" | tee -a "$LOG"
+        pkill -P $P 2>/dev/null; kill $P 2>/dev/null; break
+      fi
+      sleep 2; continue
+    fi
     if grep -q "Connecting to Flutter application" "$LOG"; then
       [ $BASLADI = 0 ] && BASLADI=$SECONDS
       if [ $(( SECONDS - BASLADI )) -ge "${EMU_BAGLANTI_SN:-300}" ]; then

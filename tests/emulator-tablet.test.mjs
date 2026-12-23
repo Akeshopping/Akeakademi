@@ -71,6 +71,9 @@ test('BAĞLANTI: sürücü uygulamaya hiç bağlanamazsa sürüş yalnız BİR k
   const asili = calistir(820, '1.0', { STUB_BAGLANTI: '1', STUB_ASILI: '1', EMU_BAGLANTI_SN: '2' });
   assert.equal(asili.kod, 0, asili.cikti); assert.equal(surus(asili), 2); // asılı kalan sürüş iş süresi dolana dek beklenmez
   assert.match(asili.cikti, /TABLET_BAGLANTI_SURESI_DOLDU/);
+  const donan = calistir(820, '1.0', { STUB_DONMA: '1', EMU_DONMA_SN: '3' });
+  assert.equal(donan.kod, 1); assert.equal(surus(donan), 1, 'donan test yinelenmez');
+  assert.match(donan.cihaz, /TABLET_DRIVE_HATA_820_x1\.0 kod=124/);
 });
 
 test('EKSİK KANIT: sürüş geçse de zorunlu ekran görüntüsü yoksa iş başarısız', () => {

@@ -12,6 +12,7 @@ if [ "$N" -le "${STUB_BAGLANTI:-0}" ]; then
   echo "DriverError: Failed to fulfill GetHealth due to remote error"; exit 1
 fi
 echo "VMServiceFlutterDriver: Connected to Flutter application."
+if [ "${STUB_DONMA:-0}" = 1 ]; then trap 'exit 0' TERM; sleep 60 & wait; exit 0; fi   # test başladıktan sonra donar
 echo "CIHAZ_MANTIKSAL_GENISLIK=$GEN"
 ok=$(awk -v g="$GEN" -v b="$G" 'BEGIN{d=g-b; if(d<0)d=-d; print (d<=1.0)?1:0}')
 if [ "$ok" != 1 ] || [ "${STUB_ZORLA_HATA:-0}" = 1 ]; then

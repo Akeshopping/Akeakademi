@@ -34,6 +34,7 @@ Tarih: 23 Aralık 2026. Bu belge yalnız **CI emülatörünü** anlatır; gerçe
 | 9 | 51355843647 | sakinleşme beklemesi + bağlantı sınırı, PR #94 | 820 ve 1180, × 1.0 ve × 1.5: dört iş de geçti, yineleme kullanılmadı. Pencere işi × 1.0'da düştü: bölünmüş ekrandan çıkış komutu sonuçsuz kaldı, pencere 553 dp'de kaldı; × 1.5 geçti |
 | 10 | 51363243975 | çıkış doğrulaması, PR #94 | 820 ve 1180, × 1.0 ve × 1.5: dört iş yine geçti; telefon yürüyüşü ve iPhone simülatörü geçti. Pencere işi × 1.0'da geçti, × 1.5'te düştü: Ayarlar kapandı ama sistem bölmeyi kapatmadı (SystemUI: `mainChildren=0 sideChildren=1`) |
 | 11 | 51371058291 | removeFromSideStage, PR #94 | 820 × 1.0, 820 × 1.5, 1180 × 1.0 ve telefon geçti. 1180 × 1.5 düştü: sürücü yine bağlanamadı, durdurulan flutter 0 ile kapandığı için yineleme devreye girmedi (betik hatası). Pencere işi asılı kaldı: yedek yol uygulamayı ana ekrana dönerek arka plana aldı, test dondu (betik hatası) |
+| 12 | 51382202248 | ortak sürüş kodu, PR #94 | 820 ve 1180, × 1.0 ve × 1.5: dört iş yineleme olmadan geçti; telefon ve iPad simülatörü geçti. Pencere işi dondu: Ayarlar'ı yeniden açmak uygulamayı arka plana aldı (betik hatası), iş elle durduruldu |
 
 6. turdan sonra asıl işte de APK, emülatör açılmadan derlenir (4. ve 5. turdaki sıra).
 
@@ -57,4 +58,5 @@ Tarih: 23 Aralık 2026. Bu belge yalnız **CI emülatörünü** anlatır; gerçe
 - 8. turdan sonra: uygulama açılmadan önce sistem yapılandırmasının 45 saniye değişmemesi beklenir (`SISTEM_SAKIN`). Sürücü 300 saniyede bağlanamazsa sürüş durdurulur ve yalnız bir kez yinelenir (`TABLET_BAGLANTI_TEKRAR`). Sürücü bağlandıysa test başlamıştır; hiçbir test hatası, eksik görüntü ya da ölçü hatası yinelenmez (`tests/emulator-tablet.test.mjs`).
 - 9. turdan sonra: bölünmüş ekrandan çıkıldığı sistemden okunur, çıkılmadıysa komut en çok üç kez denenir (`BIRLESTIRME`). Testin pencere ölçüsü denetimi aynıdır.
 - 10. turdan sonra denenen `removeFromSideStage` ve ana ekrana dönme yolları işe yaramadı, kaldırıldı.
-- 11. turdan sonra: süresi dolan sürüş her zaman hata sayılır ve bir kez yinelenir; pencere işi de aynı ortak kodu kullanır (`tool/emulator_surus.sh`). Pencereyi yeniden kuran sistem ayarı günlüğe yazılır. Bölme açık kalırsa Ayarlar yeniden açılıp kapatılır.
+- 11. turdan sonra: süresi dolan sürüş her zaman hata sayılır ve bir kez yinelenir; pencere işi de aynı ortak kodu kullanır (`tool/emulator_surus.sh`). Pencereyi yeniden kuran sistem ayarı günlüğe yazılır.
+- 12. turdan sonra: bölme açık kalırsa ekran döndürülerek kapatılır, uygulama hiç arka plana alınmaz. Başladıktan sonra 8 dakika günlük yazmayan test donmuş sayılır ve işi düşürür; yinelenmez.

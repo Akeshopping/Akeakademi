@@ -70,9 +70,21 @@ for OLCEK in $YAZI_OLCEKLERI; do
   # AKE_APK_DIZIN verilirse AYNI testin önceden derlenmiş APK'sı kullanılır (genislik-<G>.apk, aynı GENISLIK tanımıyla): emülatör çalışırken Gradle
   # derlemesi bellek ve işlemciyi paylaşmaz, her işte yeniden bağımlılık indirilmez. Verilmezse eski yol (yerinde derleme) aynen çalışır.
   DERLENMIS=(); [ -n "${AKE_APK_DIZIN:-}" ] && DERLENMIS=(--use-application-binary="$AKE_APK_DIZIN/genislik-$G.apk")
-  $FLUTTER drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/ekranlar_test.dart -d emulator-5554 \
-    ${DERLENMIS[@]+"${DERLENMIS[@]}"} --dart-define=GENISLIK=$G 2>&1 | tee kanit/drive-$G-x$OLCEK.log
-  DRIVE_KODU=${PIPESTATUS[0]}   # tee'nin değil flutter'ın çıkış kodu; hemen okunmalı
+  surus() {
+    $FLUTTER drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/ekranlar_test.dart -d emulator-5554 \
+      ${DERLENMIS[@]+"${DERLENMIS[@]}"} --dart-define=GENISLIK=$G 2>&1 | tee kanit/drive-$G-x$OLCEK.log
+    DRIVE_KODU=${PIPESTATUS[0]}   # tee'nin değil flutter'ın çıkış kodu; hemen okunmalı
+  }
+  surus
+  # YALNIZ sürücü uygulamaya hiç bağlanamadıysa (GetHealth yanıtı yok, tek ekran görüntüsü alınmadı, hiçbir test sonucu yok) sürüş BİR kez yinelenir ve
+  # kanıta yazılır (koşu 51341521708: yavaş açılan emülatörde bağlantı düştü, emülatör ayaktaydı). Başlamış bir testin hatası ASLA yinelenmez.
+  if [ "$DRIVE_KODU" != "0" ] && grep -q "Failed to fulfill GetHealth" "kanit/drive-$G-x$OLCEK.log" \
+    && ! grep -qE "Some tests failed|EXCEPTION CAUGHT|\[E\]" "kanit/drive-$G-x$OLCEK.log" && ! ls ekran-kanit/*.png >/dev/null 2>&1; then
+    echo "TABLET_BAGLANTI_TEKRAR_$ETIKET (sürücü uygulamaya bağlanamadı; test başlamadan bir kez yinelendi, ilk günlük: drive-$G-x$OLCEK-ilk.log)" | tee -a kanit/cihaz.txt
+    mv "kanit/drive-$G-x$OLCEK.log" "kanit/drive-$G-x$OLCEK-ilk.log"
+    $ADB shell am force-stop com.akeakademi.ake_akademi || true; sleep "${EMU_BEKLE:-3}"
+    surus
+  fi
   bash tool/emulator_tani_tablet.sh bitir "$G" "$OLCEK" || true   # özeti günlüğe basar; kanıt dosyaları kanit/tani-*
   if grep -q "ILK_KAYIP" "kanit/tani-kayip-$G-x$OLCEK.txt" 2>/dev/null; then
     hata "TABLET_EMULATOR_KAYBOLDU_$ETIKET (örnekleyici qemu/adb kaybı gördü; ayrıntı kanit/tani-ozet-$G-x$OLCEK.txt)"

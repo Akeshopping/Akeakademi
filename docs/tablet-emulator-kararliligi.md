@@ -30,6 +30,7 @@ Tarih: 23 Aralık 2026. Bu belge yalnız **CI emülatörünü** anlatır; gerçe
 | 5 | 51179952379 | 36.1.9 · **swangle_indirect** | **0 çöküş, 9/9 iş geçti** |
 | 6 | 51183417444 | aynı ayar, asıl CI işinde (APK emülatör açıkken derleniyor) | Emülatör çökmedi; 1180 dp'lik 2 iş düştü: Gradle ~10 dk sürerken Android'in sistem servisi yanıt veremeyip kapandı (Watchdog), uygulama kurulamadı |
 | 7 | 51191160843 | aynı ayar, asıl CI işinde, APK önceden derleniyor | **5/5 tablet işi geçti** (820/1180 × 1.0/1.5, döndürme ve bölünmüş ekran), iş süresi 12–21 dk |
+| 8 | 51341521708 | aynı ayar, PR #94 | Emülatör çökmedi; 820 × 1.0 işi düştü: uygulama yavaş açıldı, test sürücüsü bağlantı kuramadı (`GetHealth`), test hiç başlamadı |
 
 6. turdan sonra asıl işte de APK, emülatör açılmadan derlenir (4. ve 5. turdaki sıra).
 
@@ -50,3 +51,4 @@ Tarih: 23 Aralık 2026. Bu belge yalnız **CI emülatörünü** anlatır; gerçe
 - Telefon emülatörü işi değiştirilmedi (en yeni emülatör, swiftshader_indirect); bugüne dek çökmedi.
 - Emülatör sürümü yükseltilecekse önce bu iş yeni sürümle denenmeli.
 - Yayın adayı dalında tablet işi hâlâ atlanıyor (`mobil.yml`, gerekçesi eski çökme). Gerekçe ortadan kalktı; yeniden açmak ayrı karardır.
+- 8. turdan sonra: sürücü uygulamaya hiç bağlanamazsa sürüş yalnız bir kez yinelenir ve `cihaz.txt` dosyasına `TABLET_BAGLANTI_TEKRAR` yazılır. Başlamış bir testin hatası, eksik ekran görüntüsü ya da ölçü hatası yinelenmez (`tests/emulator-tablet.test.mjs`).

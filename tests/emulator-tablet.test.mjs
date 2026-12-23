@@ -57,6 +57,20 @@ test('BAŞARISIZ: flutter sürüşü düşerse betik 1 ile çıkar (eskiden 0), 
   assert.ok(temizlendi(r), 'hata durumunda da temizlik çalışmalı');
 });
 
+test('BAĞLANTI: sürücü uygulamaya hiç bağlanamazsa sürüş yalnız BİR kez yinelenir ve kanıta yazılır; başlamış testin hatası yinelenmez', () => {
+  const surus = (r) => (r.flutter.match(/flutter drive/g) || []).length;
+  const bir = calistir(820, '1.0', { STUB_BAGLANTI: '1' });
+  assert.equal(bir.kod, 0, bir.cikti); assert.equal(surus(bir), 2);
+  assert.match(bir.cihaz, /TABLET_BAGLANTI_TEKRAR_820_x1\.0/); assert.match(bir.cihaz, /TABLET_TAMAM_820/);
+  const iki = calistir(820, '1.0', { STUB_BAGLANTI: '2' });
+  assert.equal(iki.kod, 1); assert.equal(surus(iki), 2, 'üçüncü deneme yok');
+  assert.match(iki.cihaz, /TABLET_DRIVE_HATA_820_x1\.0 kod=1/);
+  const test = calistir(820, '1.0', { STUB_ZORLA_HATA: '1' });
+  assert.equal(test.kod, 1); assert.equal(surus(test), 1, 'test hatası yinelenmez');
+  const yarida = calistir(820, '1.0', { STUB_BAGLANTI: '1', STUB_BAGLANTI_PNG: '1' });
+  assert.equal(yarida.kod, 1); assert.equal(surus(yarida), 1, 'ekran görüntüsü alındıysa yürüyüş başlamıştır: yinelenmez');
+});
+
 test('EKSİK KANIT: sürüş geçse de zorunlu ekran görüntüsü yoksa iş başarısız', () => {
   const bir = calistir(1180, '1.0', { STUB_EKSIK: '10-ana-koyu' });
   assert.equal(bir.kod, 1, bir.cikti);

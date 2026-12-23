@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-23 14:51:36.270 I/flutter ( 4334): 07:48 +3: All tests passed!
+emülatör sarmalı: 14:40:54 SARMAL_BASLADI pid=5204 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+14:51:52 qemu_pid=5208 durum=S rss_kB=3230212 thread=88 adb=device host_bos_MB=13863 swap_kullanilan_MB=0 yuk=6.78 disk_bos_MB=69242
+--- kayıp kanıtı (tani-kayip-820-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-23 14:51:51.751 I/AiAiEcho( 1838): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-23 14:51:51.793 E/OpenGLRenderer( 1206): Unable to match the desired swap behavior.
+12-23 14:51:51.799 I/OpenGLRenderer( 1206): Davey! duration=2598ms; Flags=0, FrameTimelineVsyncId=57212, IntendedVsync=653364563178, Vsync=654747896456, InputEventId=0, HandleInputStart=654753508574, 
+12-23 14:51:51.802 E/TaskPersister(  547): File error accessing recents directory (directory doesn't exist?).
+12-23 14:51:51.873 D/CompatibilityChangeReporter( 3440): Compat change id reported: 150939131; UID 10098; state: ENABLED
+12-23 14:51:51.958 W/Looper  (  547): Slow dispatch took 154ms android.fg h=android.os.Handler c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@ec53637 m=0
+12-23 14:51:51.974 I/RollbackManager(  547): broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=com.akeakademi.ake_akademi
+12-23 14:51:51.978 D/ActivityManager(  547): sync unfroze 4603 com.android.chrome for 3
+12-23 14:51:51.982 D/ActivityManager(  547): sync unfroze 4559 com.google.android.apps.wellbeing for 3
+12-23 14:51:52.064 D/ActivityManager(  547): sync unfroze 4725 com.android.dynsystem:dynsystem for 10
+12-23 14:51:52.075 D/ActivityManager(  547): sync unfroze 4619 com.android.dynsystem for 10
+12-23 14:51:52.079 D/WifiConfigStore(  547): Writing to stores completed in 92 ms.
+12-23 14:51:52.079 I/PasspointManager(  547): No app ops listener found for com.akeakademi.ake_akademi
+12-23 14:51:52.080 W/WifiService(  547): Couldn't get PackageInfo for package:com.akeakademi.ake_akademi
+12-23 14:51:52.080 D/WifiService(  547): Remove settings for package:com.akeakademi.ake_akademi
+12-23 14:51:52.080 D/WifiConfigManager(  547): Remove all networks for app ApplicationInfo{53eb52f com.akeakademi.ake_akademi}
+12-23 14:51:52.082 D/ActivityManager(  547): sync unfroze 2882 com.android.keychain for 10
+12-23 14:51:52.084 D/ActivityManager(  547): sync unfroze 2226 com.android.localtransport for 10
+12-23 14:51:52.090 I/Choreographer( 1206): Skipped 64 frames!  The application may be doing too much work on its main thread.
+12-23 14:51:52.107 D/ActivityManager(  547): freezing 6883 com.google.android.googlequicksearchbox
+12-23 14:51:52.120 W/Looper  (  547): Slow dispatch took 123ms android.fg h=android.os.Handler c=<recycled PooledLambda@841a73c> m=0
+12-23 14:51:52.146 I/ProvidersCache( 3440): Updating roots due to change on user 0at content://com.android.externalstorage.documents/
+12-23 14:51:52.193 W/Looper  (  547): Slow dispatch took 190ms android.perm h=android.os.Handler c=<recycled PooledLambda@b1bc8a8> m=0
+12-23 14:51:52.195 W/adbd    (  439): timeout expired while flushing socket, closing
+12-23 14:51:52.200 W/Looper  (  547): Slow dispatch took 535ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@c8b754b m=0
+12-23 14:51:52.201 W/Looper  (  547): Slow delivery took 562ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@81ffb28 m=0
+12-23 14:51:52.234 I/OpenGLRenderer( 1206): Davey! duration=2769ms; Flags=0, FrameTimelineVsyncId=57212, IntendedVsync=653364563178, Vsync=654747896456, InputEventId=0, HandleInputStart=654753508574, 
+12-23 14:51:52.250 D/OneSearchSuggestProvider( 1206): Created the binder channel successfully for end point service =com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.On
+12-23 14:51:52.281 I/ActivityManager(  547): Killing 2209:android.process.media/u0a86 (adj 985): empty #17
+12-23 14:51:52.342 I/libprocessgroup(  547): Successfully killed process cgroup uid 10086 pid 2209 in 36ms

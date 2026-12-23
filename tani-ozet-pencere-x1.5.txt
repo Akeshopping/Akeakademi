@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ pencere-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): OLCU_4
+son I/flutter satırı (logcat): 12-23 15:26:56.396 I/flutter ( 7686): 03:07 +1 -1: Some tests failed.
+emülatör sarmalı: 15:16:00 SARMAL_BASLADI pid=5119 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+15:27:03 qemu_pid=5123 durum=S rss_kB=3182672 thread=92 adb=device host_bos_MB=13908 swap_kullanilan_MB=0 yuk=4.77 disk_bos_MB=69184
+--- kayıp kanıtı (tani-kayip-pencere-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-pencere-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-23 15:27:03.110 I/Zygote  (  361): Process 4152 exited due to signal 9 (Killed)
+12-23 15:27:03.115 I/Choreographer( 1198): Skipped 208 frames!  The application may be doing too much work on its main thread.
+12-23 15:27:03.122 W/system_server(  548): Long monitor contention with owner ActivityManager (579) at void com.android.server.appop.DiscreteRegistry.clearHistory()(DiscreteRegistry.java:410) waiters=
+12-23 15:27:03.134 I/OpenGLRenderer( 2203): Davey! duration=963ms; Flags=1, FrameTimelineVsyncId=46683, IntendedVsync=660217155267, Vsync=660517155255, InputEventId=0, HandleInputStart=660582485731, A
+12-23 15:27:03.164 I/Zygote  (  361): Process 1556 exited due to signal 9 (Killed)
+12-23 15:27:03.171 I/Choreographer(  922): Skipped 47 frames!  The application may be doing too much work on its main thread.
+12-23 15:27:03.180 W/BLASTSyncEngine(  548): Sync group 41 timeout
+12-23 15:27:03.180 I/BLASTSyncEngine(  548): Unfinished container: DefaultTaskDisplayArea@228280456
+12-23 15:27:03.180 I/BLASTSyncEngine(  548): Unfinished container: ActivityRecord{bf2c08b u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+12-23 15:27:03.197 I/Zygote  (  361): Process 7686 exited due to signal 9 (Killed)
+12-23 15:27:03.201 I/DropBoxManagerService(  548): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 15:27:03.207 I/DropBoxManagerService(  548): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 15:27:03.208 I/DropBoxManagerService(  548): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 15:27:03.244 D/EGL_emulation( 1198): app_time_stats: avg=31793.87ms min=31793.87ms max=31793.87ms count=1
+12-23 15:27:03.365 I/libprocessgroup(  548): Successfully killed process cgroup uid 10150 pid 2940 in 0ms
+12-23 15:27:03.368 I/Zygote  (  361): Process 1635 exited due to signal 9 (Killed)
+12-23 15:27:03.392 I/OpenGLRenderer( 1198): Davey! duration=3592ms; Flags=0, FrameTimelineVsyncId=46662, IntendedVsync=657833822029, Vsync=661300488557, InputEventId=0, HandleInputStart=661310873208, 
+12-23 15:27:03.407 I/Zygote  (  361): Process 6020 exited due to signal 9 (Killed)
+12-23 15:27:03.419 I/AiAiEcho( 3750): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-23 15:27:03.461 W/PageIndicator(  922): Total number of pages invalid: 0. Assuming 1 page.
+12-23 15:27:03.461 D/StatusBarIconController(  922): ignoring old pipeline callback because the new wifi icon is enabled
+12-23 15:27:03.519 I/Zygote  (  361): Process 6104 exited due to signal 9 (Killed)
+12-23 15:27:03.628 I/Zygote  (  361): Process 7838 exited due to signal 9 (Killed)
+12-23 15:27:03.638 V/WindowManager(  548): Sent Transition #41 createdAt=12-23 15:26:58.149 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRu
+12-23 15:27:03.639 V/WindowManager(  548):     startWCT=WindowContainerTransaction { changes = {} hops = [{ChildrenTasksReparent: from=RemoteToken{3555b87 Task{dabe542 #4 type=undefined}} to=null mToT
+12-23 15:27:03.647 W/system_server(  548): Long monitor contention with owner android.display (570) at void com.android.server.wm.BLASTSyncEngine$SyncGroup.lambda$new$0()(BLASTSyncEngine.java:145) wai
+12-23 15:27:03.665 W/system_server(  548): Long monitor contention with owner android.display (570) at void com.android.server.wm.BLASTSyncEngine$SyncGroup.lambda$new$0()(BLASTSyncEngine.java:145) wai
+12-23 15:27:03.691 V/WindowManager(  548):     info={id=41 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{7e80cf3 Task{761e5a3 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name
+12-23 15:27:03.705 I/Zygote  (  361): Process 3308 exited due to signal 9 (Killed)
+12-23 15:27:03.728 I/Zygote  (  361): Process 6103 exited due to signal 9 (Killed)

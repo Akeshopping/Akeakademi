@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ pencere-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): OLCU_9
+son I/flutter satırı (logcat): 12-23 15:22:50.514 I/flutter ( 3419): 04:39 +2: All tests passed!
+emülatör sarmalı: 15:16:00 SARMAL_BASLADI pid=5119 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+15:22:56 qemu_pid=5123 durum=S rss_kB=3153196 thread=92 adb=device host_bos_MB=13853 swap_kullanilan_MB=0 yuk=7.49 disk_bos_MB=69443
+--- kayıp kanıtı (tani-kayip-pencere-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-pencere-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-23 15:22:56.013 W/BatteryUsageContentProvider( 7376): create content provider from null
+12-23 15:22:56.061 D/SettingsSliceProvider( 7376): init
+12-23 15:22:56.061 D/SettingsSliceProvider( 7376): onCreateSliceProvider
+12-23 15:22:56.071 W/ContentProviderHelper(  548): Slow operation: 185ms so far, now at getContentProviderImpl: after checkContentProviderPermission
+12-23 15:22:56.071 W/ContentProviderHelper(  548): Slow operation: 186ms so far, now at getContentProviderImpl: incProviderCountLocked
+12-23 15:22:56.071 W/ContentProviderHelper(  548): Slow operation: 186ms so far, now at getContentProviderImpl: before updateOomAdj
+12-23 15:22:56.085 W/ContentProviderHelper(  548): Slow operation: 200ms so far, now at getContentProviderImpl: after updateOomAdj
+12-23 15:22:56.087 W/ContentProviderHelper(  548): Slow operation: 201ms so far, now at getContentProviderImpl: done!
+12-23 15:22:56.142 W/Looper  (  548): Slow dispatch took 268ms android.fg h=android.os.Handler c=<recycled PooledLambda@5180aea> m=0
+12-23 15:22:56.146 D/PackageManager(  548): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-23 15:22:56.146 D/PackageManager(  548): Clear ephemeral installer activity
+12-23 15:22:56.162 I/ssioncontroller( 6499): Background concurrent copying GC freed 66207(3705KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 4509KB/9019KB, paused 565us,12us total 583.856ms
+12-23 15:22:56.204 W/s.nexuslauncher( 1198): Long monitor contention with owner main (1198) at android.content.res.XmlBlock android.content.res.AssetManager.openXmlBlockAsset(int, java.lang.String)(As
+12-23 15:22:56.231 W/s.nexuslauncher( 1198): Long monitor contention with owner main (1198) at android.content.res.XmlBlock android.content.res.AssetManager.openXmlBlockAsset(int, java.lang.String)(As
+12-23 15:22:56.255 E/TaskPersister(  548): File error accessing recents directory (directory doesn't exist?).
+12-23 15:22:56.257 D/CompatibilityChangeReporter(  548): Compat change id reported: 261072174; UID 1000; state: ENABLED
+12-23 15:22:56.257 W/Looper  (  548): Slow delivery took 461ms android.fg h=android.os.Handler c=<recycled PooledLambda@7b47d77> m=0
+12-23 15:22:56.341 I/Fitness ( 6808): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.and
+12-23 15:22:56.348 I/ImeTracker( 2203): com.google.android.googlequicksearchbox:search:1d4145a2: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-23 15:22:56.349 I/ImeTracker( 2203): com.google.android.googlequicksearchbox:search:1d4145a2: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-23 15:22:56.370 W/Looper  (  548): Drained
+12-23 15:22:56.370 W/Looper  (  548): Slow dispatch took 103ms android.fg h=android.os.Handler c=<recycled PooledLambda@7e65db0> m=0
+12-23 15:22:56.380 I/ActivityManager(  548): Force stopping com.akeakademi.ake_akademi appid=10192 user=0: pkg removed
+12-23 15:22:56.380 I/WindowManager(  548):   Force removing ActivityRecord{de0ff30 u0 com.akeakademi.ake_akademi/.MainActivity t8 f} isExiting}
+12-23 15:22:56.381 W/WindowManager(  548): removeAppToken=*** to remove non-existing token=*** ActivityRecord{de0ff30 u0 com.akeakademi.ake_akademi/.MainActivity t8 f} isExiting}}
+12-23 15:22:56.499 I/DropBoxManagerService(  548): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 15:22:56.504 I/DropBoxManagerService(  548): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 15:22:56.508 W/PhoneWindow( 2203): Previously focused view reported id 2131435089 during save, but can't be found during restore.
+12-23 15:22:56.511 W/Looper  (  548): Slow dispatch took 136ms android.fg h=android.os.Handler c=<recycled PooledLambda@e6202a8> m=0
+12-23 15:22:56.521 W/Looper  (  548): Slow delivery took 252ms android.fg h=android.os.Handler c=<recycled PooledLambda@f02b0d0> m=0

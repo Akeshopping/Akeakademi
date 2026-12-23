@@ -4,6 +4,7 @@ import '../durum/uygulama.dart';
 import '../veri/hesap_verisi.dart';
 import '../veri/katalog.dart';
 import '../veri/net_gruplari.dart';
+import 'hata_analizi.dart';
 import 'net_grafik.dart';
 import 'ortak.dart';
 import 'soru.dart';
@@ -103,6 +104,7 @@ class _GelisimSekmesiState extends State<GelisimSekmesi> {
               ],
             ],
             sol: [
+              if (HaftalikHata.hesapla(v, simdi) case final h?) ...[HataAnaliziKarti(key: const ValueKey('hata-analizi'), model: widget.model, hafta: h), const SizedBox(height: 14)],
               _Donem(ozet: o),
               const SizedBox(height: 14),
               _SonGunler(gunler: v.sonGunler(simdi, 7)),

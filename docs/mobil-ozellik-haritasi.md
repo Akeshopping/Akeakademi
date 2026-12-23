@@ -22,6 +22,7 @@ Mobil altyapı kuralları (değişmedi): Bearer oturum anahtarı, WebView yok, w
 | AI öğretmen | AI sekmesi | **Gerçek (sahte yanıtla test edildi)** | `POST /api/ai` (Bearer, paket kodu gerekir, aylık kota sunucuda). Kod bağlama: `POST /api/hesap/kod-bagla`. Testler sahte sunucuyla; **gerçek AI çağrısı yapılmadı** |
 | Tekrar (yanlış defteri) | Menü → Yanlış defterim; Ana sayfa programında "Yanlış tekrarı" | **Gerçek (sahte sunucuyla testli)** | `mistakes` belgesi okunur; tekrar `oturum` `tekrar`, benzer soru `oturum` `ders`+`konu`+`haric`; "Öğrendim" ve geri alma koşullu yazma (409'da yeniden okur, başka kaydı değiştirmez). Tekrar günü kuralı sunucuda (`lib/yanlis-defteri.js`), site ile aynı |
 | Ana sayfa · günün sorusu | Ana sayfa | **Gerçek (sahte sunucuyla testli)** | Alanın dersleri arasından güne ve hesaba göre sabit bir ders, tek soru, bir hak; normal `oturum`. "Bugün çözüldü" bilgisi yalnız cihazda |
+| Gelişim · haftalık hata analizi | Gelişim | **Salt okunur** | `stats.daily` + `mistakes`; site ile aynı kural (iki haftada da en az 10 soru yoksa karşılaştırma yok) |
 | Planım | Menü → Plan | **Gerçek** | Görev ekle/düzenle/işaretle/sil, haftayı sıfırla; `plan` belgesi koşullu yazma (`_b`/`_h`), 409'da yeniden okuyup dener; bilinmeyen alanlar korunur |
 | Gelişimim | Menü → Gelişim | **Salt okunur** | Günlük çözülen/doğru, konu başarısı; site rozet/seri/grafik ayrıntıları yok |
 | Ayarlar · görünüm | Menü → Ayarlar | **Gerçek** | Sistem / Açık / Koyu (yerel) |

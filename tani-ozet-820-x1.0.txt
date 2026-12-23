@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-23 15:23:20.271 I/flutter ( 5274): 04:45 +3: All tests passed!
+emülatör sarmalı: 15:16:47 SARMAL_BASLADI pid=5337 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+15:23:27 qemu_pid=5341 durum=S rss_kB=3316380 thread=82 adb=device host_bos_MB=11751 swap_kullanilan_MB=0 yuk=6.33 disk_bos_MB=71063
+--- kayıp kanıtı (tani-kayip-820-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-23 15:23:26.904 W/WifiService(  546): Couldn't get PackageInfo for package:com.akeakademi.ake_akademi
+12-23 15:23:26.904 D/WifiService(  546): Remove settings for package:com.akeakademi.ake_akademi
+12-23 15:23:26.904 D/WifiConfigManager(  546): Remove all networks for app ApplicationInfo{ccc8825 com.akeakademi.ake_akademi}
+12-23 15:23:26.923 W/KeyChain( 2231): Creating new DB.
+12-23 15:23:26.942 I/Telecom (  546): InCallController: updateCarModeForConnections: car mode apps: : SSH.oR@AWo🔒
+12-23 15:23:26.945 I/Telecom (  546): InCallController: update carmode current:UserHandle{0} parent:null: SSH.oR@AWo🔒
+12-23 15:23:26.945 W/Looper  (  546): Slow dispatch took 291ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@f102fab m=0
+12-23 15:23:26.959 D/WifiConfigStore(  546): Writing to stores completed in 54 ms.
+12-23 15:23:26.960 I/PasspointManager(  546): No app ops listener found for com.akeakademi.ake_akademi
+12-23 15:23:26.967 W/Looper  (  546): Slow dispatch took 255ms android.perm h=android.os.Handler c=<recycled PooledLambda@6201b87> m=0
+12-23 15:23:26.989 D/StylusManager(  907): Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-23 15:23:26.989 D/StylusManager(  907): Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-23 15:23:26.990 D/StylusManager(  907): Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-23 15:23:26.990 D/StylusManager(  907): Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-23 15:23:26.990 D/StylusManager(  907): Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-23 15:23:26.991 D/StylusManager(  907): Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-23 15:23:26.991 D/StylusManager(  907): Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-23 15:23:26.991 D/StylusManager(  907): Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-23 15:23:26.992 D/StylusManager(  907): Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-23 15:23:26.992 D/StylusManager(  907): Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-23 15:23:27.094 W/Looper  (  546): Slow dispatch took 147ms main h=android.app.ActivityThread$H c=null m=113
+12-23 15:23:27.096 W/adbd    (  435): timeout expired while flushing socket, closing
+12-23 15:23:27.104 I/ConditionProviders(  546): Disallowing condition provider com.akeakademi.ake_akademi (userSet: true)
+12-23 15:23:27.108 E/RoleControllerServiceImpl(  908): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUP
+12-23 15:23:27.111 I/Role    (  908): com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='andro
+12-23 15:23:27.112 E/RoleControllerServiceImpl(  908): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-23 15:23:27.122 D/ActivityManager(  546): sync unfroze 2194 android.process.media for 3
+12-23 15:23:27.160 W/Looper  (  546): Drained
+12-23 15:23:27.161 I/GsaVoiceInteractionSrv( 1873): O received Intent { act=android.intent.action.PACKAGE_REMOVED dat=package: flg=0x4000010 (has extras) }
+12-23 15:23:27.190 I/MediaProvider( 1798): Begin Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package: flg=0x5000010 cmp=com.google.android.providers.media.module/com.android.providers

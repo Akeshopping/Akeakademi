@@ -10,6 +10,7 @@ const ORNEK = (Array.isArray(SORULAR) ? SORULAR : SORULAR.sorular).find(q => q.i
 const srv = http.createServer((q, r) => { q.resume(); q.on("end", () => {
   const p = q.url.split("?")[0], J = (k, o) => { r.writeHead(k, { "content-type": "application/json" }); r.end(JSON.stringify(o)); };
   if (p === "/") { r.writeHead(200, { "content-type": "text/html; charset=utf-8" }); return r.end(INDEX); }
+  if (/^\/icons\/[\w/.-]+$/.test(p) && !p.includes("..")) { try { const b = readFileSync(KOK + p); r.writeHead(200, { "content-type": p.endsWith(".webp") ? "image/webp" : p.endsWith(".svg") ? "image/svg+xml" : "image/png" }); return r.end(b); } catch (e) { r.writeHead(404); return r.end(); } }   /* Eşik kapısı görselleri */
   if (p === "/sorular/liste.json") return J(200, ["ake-mat-200.json"]);
   if (p === "/sorular/ake-mat-200.json") return J(200, SORULAR);
   if (p === "/api/hesap/ben") return J(401, { error: "giris", ayar: { google: false, eposta: true } });

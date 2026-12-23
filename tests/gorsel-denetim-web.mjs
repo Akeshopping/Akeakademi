@@ -1,4 +1,4 @@
-// Web görsel/erişilebilirlik ÖLÇÜMÜ: ekranlar × 320/390/820/tablet-yatay × açık/koyu × normal/çok büyük yazı.
+// Web görsel/erişilebilirlik ÖLÇÜMÜ: ekranlar × 320/390/820/tablet-yatay/1440/telefon-yatay × açık/koyu × normal/çok büyük yazı.
 // Ölçülen (gözle değil, DOM ile): yatay taşma, sabit/yapışık çubuğun altında kalan düğme/seçenek, çok küçük dokunma hedefi.
 // Gerçek Chromium + gerçek index.html + SENTETİK arka uç (misafir; hesap/paket verisi yok). Gerçek telefon/gerçek hesap DEĞİL.
 // Çalıştırma: CHROME_YOLU=/usr/bin/google-chrome node tests/gorsel-denetim-web.mjs [--rapor dosya.json]  ·  SHOT_DIR=klasör ekran görüntüleri
@@ -6,6 +6,7 @@ import { createRequire } from "module"; import http from "node:http"; import { r
 const require = createRequire(process.cwd() + "/"); const pw = require("playwright");
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), INDEX = readFileSync(process.env.INDEX_YOLU || KOK + "/index.html");
 const SORULAR = JSON.parse(readFileSync(KOK + "/sorular/ake-mat-200.json", "utf8"));
+const ORNEK = (Array.isArray(SORULAR) ? SORULAR : SORULAR.sorular).find(q => q.id === "AKE-MAT-200-TYT-019");
 const srv = http.createServer((q, r) => { q.resume(); q.on("end", () => {
   const p = q.url.split("?")[0], J = (k, o) => { r.writeHead(k, { "content-type": "application/json" }); r.end(JSON.stringify(o)); };
   if (p === "/") { r.writeHead(200, { "content-type": "text/html; charset=utf-8" }); return r.end(INDEX); }
@@ -16,8 +17,8 @@ const srv = http.createServer((q, r) => { q.resume(); q.on("end", () => {
   r.writeHead(404); r.end(); }); }).listen(0);
 const PORT = srv.address().port;
 const br = await pw.chromium.launch({ executablePath: process.env.CHROME_YOLU || undefined, args: ["--no-sandbox"] });
-const VP = [["320", 320, 640], ["390", 390, 844], ["820", 820, 1180], ["tablet-yatay", 1180, 820]];
-const EKRANLAR = [["ana", "#bugun"], ["deneme", "#deneme"], ["plan", "#plan"], ["gelisim", "#gelisim"], ["paket", "#premium"], ["ayarlar", "#ayarlar"], ["soru", "run"], ["cozum", "run-cozum"]];
+const VP = [["320", 320, 640], ["390", 390, 844], ["820", 820, 1180], ["tablet-yatay", 1180, 820], ["1440", 1440, 900], ["telefon-yatay", 844, 390]];
+const EKRANLAR = [["ana", "#bugun"], ["deneme", "#deneme"], ["plan", "#plan"], ["gelisim", "#gelisim"], ["paket", "#premium"], ["ayarlar", "#ayarlar"], ["yanlislar", "#yanlislar"], ["studyo", "#studyo"], ["ogretmen", "#ogretmen"], ["kartlar", "#kartlar"], ["soru", "run"], ["cozum", "run-cozum"]];
 const olc = (altta) => {
   /* görünür = boyutu var + gizli değil + KIRPILMIŞ bir üst öğenin (overflow) dışında kalmıyor (kapalı "Daha fazla" panelleri gibi) */
   const kirpik = e => { const r = e.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) { const s = getComputedStyle(a); if (s.overflow !== "visible" || s.overflowY !== "visible" || s.overflowX !== "visible") { const q = a.getBoundingClientRect(); if (cy < q.top || cy > q.bottom || cx < q.left || cx > q.right || q.height < 2) return true; } if (a.hasAttribute("inert") || a.getAttribute("aria-hidden") === "true") return true; } return false; };
@@ -52,7 +53,7 @@ for (const [vad, w, h] of VP) for (const tema of ["light", "dark"]) for (const y
   await p.goto(`http://127.0.0.1:${PORT}/#bugun`); await p.waitForTimeout(1800);
   for (const [ead, hedef] of EKRANLAR) {
     if (hedef.startsWith("run")) {
-      await p.evaluate(coz => { const q = findQ("AKE-MAT-200-YKS-005"); startRun({ kind: "practice", title: "Örnek", qs: [q], mode: "study", force: true, canli: true }); if (coz) { const b = document.querySelector('.opt[data-a="pick"]'); b && b.click(); const c = document.querySelector('[data-a="answer"]'); c && c.click(); } }, hedef === "run-cozum");
+      await p.evaluate(([coz, q]) => { startRun({ kind: "practice", title: "Örnek", qs: [q], mode: "study", force: true, canli: true }); if (coz) { const b = document.querySelector('.opt[data-a="pick"]'); b && b.click(); const c = document.querySelector('[data-a="answer"]'); c && c.click(); } }, [hedef === "run-cozum", ORNEK]);   /* statik soru dosyası artık istemciye yüklenmez: örnek soru doğrudan verilir */
     } else { await p.evaluate(x => { location.hash = x; }, hedef); }
     await p.waitForTimeout(500);
     const pozisyonlar = [0, 0.5, 1], birlesik = { tasma: [], ortulen: new Set(), kucuk: new Set(), dar: 0 };
@@ -71,7 +72,7 @@ for (const [vad, w, h] of VP) for (const tema of ["light", "dark"]) for (const y
 await br.close(); srv.close();
 const sorunlu = sonuclar.filter(s => s.tasmaPx > 0 || s.ortulen.length || s.kucuk.length);
 const grupla = (f) => { const m = {}; for (const s of sorunlu) { const k = f(s); m[k] = (m[k] || 0) + 1; } return m; };
-console.log(`ölçülen ${sonuclar.length} durum (8 ekran × 4 ekran boyutu × 2 tema × 2 yazı boyutu); sorunlu: ${sorunlu.length}`);
+console.log(`ölçülen ${sonuclar.length} durum (${EKRANLAR.length} ekran × ${VP.length} ekran boyutu × 2 tema × 2 yazı boyutu); sorunlu: ${sorunlu.length}`);
 console.log("taşma:", sonuclar.filter(s => s.tasmaPx > 0).length, " örtülen:", sonuclar.filter(s => s.ortulen.length).length, " çok küçük hedef:", sonuclar.filter(s => s.kucuk.length).length, " sayfa hatası:", sonuclar.filter(s => s.sayfaHatasi).length);
 console.log("ekrana göre:", JSON.stringify(grupla(s => s.ekran))); console.log("boyuta göre:", JSON.stringify(grupla(s => s.vp)));
 const i = process.argv.indexOf("--rapor"); if (i > 0) writeFileSync(process.argv[i + 1], JSON.stringify(sonuclar, null, 1));

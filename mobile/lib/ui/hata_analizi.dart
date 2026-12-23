@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../durum/uygulama.dart';
 import '../veri/hesap_verisi.dart';
 import '../veri/katalog.dart';
-import 'ortak.dart';
 import 'tema.dart';
 
 /// "Bu haftanın hata analizi" (site `hataKarti` ile aynı hesap): son 7 günün soru ve doğruluğu, bu hafta en çok yanlış yapılan üç konu.

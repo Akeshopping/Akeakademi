@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-23 17:44:50.354 I/flutter ( 4261): 07:57 +3: All tests passed!
+emülatör sarmalı: 17:33:50 SARMAL_BASLADI pid=5105 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+17:45:07 qemu_pid=5109 durum=S rss_kB=3138316 thread=84 adb=device host_bos_MB=13651 swap_kullanilan_MB=0 yuk=5.36 disk_bos_MB=69348
+--- kayıp kanıtı (tani-kayip-820-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-23 17:45:06.207 V/WindowManager(  547): Sent Transition #12 createdAt=12-23 17:45:03.220 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRun
+12-23 17:45:06.207 V/WindowManager(  547):     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=*** taskFragmentOrganizer=null }
+12-23 17:45:06.239 D/Zygote  (  359): Forked child process 7985
+12-23 17:45:06.244 W/ActivityManager(  547): Slow operation: 98ms so far, now at startProcess: returned from zygote!
+12-23 17:45:06.244 W/ActivityManager(  547): Slow operation: 98ms so far, now at startProcess: done updating battery stats
+12-23 17:45:06.244 W/ActivityManager(  547): Slow operation: 98ms so far, now at startProcess: building log message
+12-23 17:45:06.244 I/ActivityManager(  547): Start proc 7985:com.google.android.apps.wellbeing/u0a120 for broadcast {com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.common.receiver
+12-23 17:45:06.244 W/ActivityManager(  547): Slow operation: 98ms so far, now at startProcess: starting to update pids map
+12-23 17:45:06.245 W/ActivityManager(  547): Slow operation: 98ms so far, now at startProcess: done updating pids map
+12-23 17:45:06.299 E/TaskPersister(  547): File error accessing recents directory (directory doesn't exist?).
+12-23 17:45:06.443 V/WindowManager(  547):     info={id=12 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{613ddd Task{bd109d2 #8 type=standard I=com.akeakademi.ake_akademi/.MainActivity}}} 
+12-23 17:45:06.443 W/Looper  (  547): Slow dispatch took 371ms android.fg h=android.os.Handler c=com.android.server.wm.Transition$$ExternalSyntheticLambda10@ca11d2d m=0
+12-23 17:45:06.444 V/WindowManager(  547): Finish Transition #12: created at 12-23 17:45:03.220 collect-started=0.921ms request-sent=3.336ms started=86.19ms ready=86.17ms sent=1801.34ms finished=2317.
+12-23 17:45:06.457 V/StorageManagerService(  547): Package com.akeakademi.ake_akademi does not have legacy storage
+12-23 17:45:06.471 D/CompatibilityChangeReporter( 7958): Compat change id reported: 160794467; UID 10118; state: ENABLED
+12-23 17:45:06.498 W/ContentProviderHelper(  547): Slow operation: 81ms so far, now at getContentProviderImpl: after updateOomAdj
+12-23 17:45:06.498 W/ContentProviderHelper(  547): Slow operation: 81ms so far, now at getContentProviderImpl: done!
+12-23 17:45:06.508 W/MediaProvider( 1709): WorkProfileOwnerApps cache is empty
+12-23 17:45:06.517 I/RollbackManager(  547): broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=com.akeakademi.ake_akademi
+12-23 17:45:06.523 V/MediaPlayerList( 1120): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_REMOVED
+12-23 17:45:06.914 W/system_server(  547): Long monitor contention with owner android.fg (568) at java.util.List com.android.server.pm.permission.PermissionManagerServiceImpl.getAllPermissionsWithProt
+12-23 17:45:06.915 W/Looper  (  547): Slow dispatch took 460ms android.perm h=android.os.Handler c=<recycled PooledLambda@3cbd8de> m=0
+12-23 17:45:06.934 I/InputReader(  547): Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-23 17:45:06.953 D/ActivityManager(  547): sync unfroze 7590 com.android.settings for 10
+12-23 17:45:06.960 W/system_server(  547): Long monitor contention with owner main (547) at void com.android.server.am.ActivityManagerService$LocalService.updateDeviceIdleTempAllowlist(int[], int, boo
+12-23 17:45:06.967 W/adbd    (  438): timeout expired while flushing socket, closing
+12-23 17:45:07.001 I/.apps.wellbeing( 7985): Using CollectorTypeCC GC.
+12-23 17:45:07.009 W/.apps.wellbeing( 7985): Unexpected CPU variant for x86: x86_64.
+12-23 17:45:07.009 W/.apps.wellbeing( 7985): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-23 17:45:07.016 W/Looper  (  547): Slow dispatch took 469ms android.fg h=android.os.Handler c=<recycled PooledLambda@d35b2b7> m=0

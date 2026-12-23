@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ pencere-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): OLCU_9
+son I/flutter satırı (logcat): 12-23 13:39:52.699 I/flutter ( 7468): 03:18 +2: All tests passed!
+emülatör sarmalı: 13:28:50 SARMAL_BASLADI pid=5090 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+13:40:01 qemu_pid=5094 durum=S rss_kB=3341736 thread=119 adb=device host_bos_MB=13738 swap_kullanilan_MB=0 yuk=7.74 disk_bos_MB=69210
+--- kayıp kanıtı (tani-kayip-pencere-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-pencere-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-23 13:40:00.053 I/AiAiEcho( 1771): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-23 13:40:00.055 W/system_server(  550): Long monitor contention with owner binder:550_A (985) at android.content.res.Configuration com.android.server.wm.ActivityTaskManagerService.getGlobalConfigur
+12-23 13:40:00.074 W/Looper  (  550): Slow dispatch took 705ms android.fg h=android.os.Handler c=<recycled PooledLambda@2fe89a0> m=0
+12-23 13:40:00.083 I/OpenGLRenderer( 1198): Davey! duration=3617ms; Flags=0, FrameTimelineVsyncId=51453, IntendedVsync=665585635324, Vsync=667802301902, InputEventId=0, HandleInputStart=667805974861, 
+12-23 13:40:00.104 V/WindowManagerShell(  918):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=T
+12-23 13:40:00.104 V/WindowManagerShell(  918):  Delegate animation for #51 to null
+12-23 13:40:00.104 V/WindowManagerShell(  918):  try handler com.android.wm.shell.transition.DefaultTransitionHandler@9b96254
+12-23 13:40:00.104 V/WindowManagerShell(  918): start default transition animation, info = {id=51 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@86e7ead}
+12-23 13:40:00.115 V/WindowManagerShell(  918): loadAnimation: anim=android.view.animation.AnimationSet@4b8f35c animAttr=0x10 type=CLOSE isEntrance=true
+12-23 13:40:00.117 I/AiAiEcho( 1771): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-23 13:40:00.120 D/StatusBarIconController(  918): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-23 13:40:00.123 V/WindowManagerShell(  918): loadAnimation: anim=android.view.animation.AnimationSet@46bc7eb animAttr=0x11 type=CLOSE isEntrance=false
+12-23 13:40:00.128 W/system_server(  550): Long monitor contention with owner binder:550_A (985) at android.content.res.Configuration com.android.server.wm.ActivityTaskManagerService.getGlobalConfigur
+12-23 13:40:00.156 W/TextView( 1198): onProvideContentCaptureStructure(): calling assumeLayout()
+12-23 13:40:00.198 W/Looper  (  918): Slow delivery took 38ms wmshell.anim h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda1@38fe948 m=0
+12-23 13:40:00.198 V/WindowManagerShell(  918):  animated by com.android.wm.shell.transition.DefaultTransitionHandler@9b96254
+12-23 13:40:00.199 W/Looper  (  918): Slow dispatch took 160ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@bc81506 m=
+12-23 13:40:00.233 W/Looper  (  550): Slow dispatch took 115ms android.fg h=android.os.Handler c=<recycled PooledLambda@60f8959> m=0
+12-23 13:40:00.260 I/DropBoxManagerService(  550): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 13:40:00.270 I/DropBoxManagerService(  550): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 13:40:00.271 I/DropBoxManagerService(  550): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 13:40:00.272 I/DropBoxManagerService(  550): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 13:40:00.276 W/system_server(  550): Long monitor contention with owner ActivityManager (581) at void com.android.server.appop.DiscreteRegistry.clearHistory()(DiscreteRegistry.java:410) waiters=
+12-23 13:40:00.284 I/OpenGLRenderer( 1198): Davey! duration=3810ms; Flags=0, FrameTimelineVsyncId=51453, IntendedVsync=665585635324, Vsync=667802301902, InputEventId=0, HandleInputStart=667805974861, 
+12-23 13:40:00.285 W/system_server(  550): Long monitor contention with owner android.bg (580) at void com.android.server.am.ContentProviderHelper.handleProviderRemoval(com.android.server.am.ContentPr
+12-23 13:40:00.286 W/system_server(  550): Long monitor contention with owner android.bg (580) at void com.android.server.am.ContentProviderHelper.handleProviderRemoval(com.android.server.am.ContentPr
+12-23 13:40:00.292 W/Looper  (  918): Drained
+12-23 13:40:00.303 I/ActivityManager(  550): Force stopping com.akeakademi.ake_akademi appid=10193 user=0: pkg removed
+12-23 13:40:00.303 I/WindowManager(  550):   Force removing ActivityRecord{7954384 u0 com.akeakademi.ake_akademi/.MainActivity t12 f} isExiting}
+12-23 13:40:00.303 W/WindowManager(  550): removeAppToken=*** to remove non-existing token=*** ActivityRecord{7954384 u0 com.akeakademi.ake_akademi/.MainActivity t12 f} isExiting}}

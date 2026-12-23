@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ pencere-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): OLCU_9
+son I/flutter satırı (logcat): 12-23 13:35:27.826 I/flutter ( 3121): 04:28 +2: All tests passed!
+emülatör sarmalı: 13:28:50 SARMAL_BASLADI pid=5090 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+13:35:36 qemu_pid=5094 durum=S rss_kB=3139860 thread=110 adb=device host_bos_MB=13947 swap_kullanilan_MB=0 yuk=8.76 disk_bos_MB=69484
+--- kayıp kanıtı (tani-kayip-pencere-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-pencere-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-23 13:35:35.089 I/DropBoxManagerService(  550): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 13:35:35.090 I/DropBoxManagerService(  550): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 13:35:35.094 D/ActivityManager(  550): sync unfroze 3388 com.google.android.deskclock for 3
+12-23 13:35:35.146 W/Looper  (  550): Slow delivery took 243ms android.fg h=android.os.Handler c=<recycled PooledLambda@e629464> m=0
+12-23 13:35:35.155 D/SpaEnvironment( 7114): reset
+12-23 13:35:35.176 I/resolv  (  357): GetAddrInfoHandler::run: {100 786532 100 983140 10128 0}
+12-23 13:35:35.184 I/resolv  (  357): res_nmkquery: (QUERY, IN, AAAA)
+12-23 13:35:35.185 I/resolv  (  357): resolv_cache_lookup: FOUND IN CACHE entry=0x797374aa71d0
+12-23 13:35:35.185 I/resolv  (  357): doQuery: rcode=0, ancount=8, return value=257
+12-23 13:35:35.193 I/resolv  (  357): res_nmkquery: (QUERY, IN, A)
+12-23 13:35:35.193 I/resolv  (  357): resolv_cache_lookup: FOUND IN CACHE entry=0x797434aaeb10
+12-23 13:35:35.193 I/resolv  (  357): doQuery: rcode=0, ancount=8, return value=161
+12-23 13:35:35.194 I/Choreographer( 1198): Skipped 117 frames!  The application may be doing too much work on its main thread.
+12-23 13:35:35.200 W/PackageParser( 3324): Unknown element under <manifest>: queries at /data/user_de/0/com.google.android.gms/app_chimera/m/00000000/AdsDynamite.apk Binary XML file line #15
+12-23 13:35:35.201 D/TrafficStats( 3324): tagSocket(146) with statsTag=0x30004800, statsUid=-1
+12-23 13:35:35.215 W/PackageParser( 3324): Unknown element under <manifest>: queries at /data/user_de/0/com.google.android.gms/app_chimera/m/00000004/DynamiteModulesC.apk Binary XML file line #15
+12-23 13:35:35.235 I/AlarmClock( 3388): AnalogAppWidgetProvider: processing Intent { act=android.appwidget.action.APPWIDGET_UPDATE_OPTIONS flg=0x10 cmp=com.google.android.deskclock/com.android.alarmcl
+12-23 13:35:35.271 I/netd    (  357): setProcSysNet(4, 2, wlan0, retrans_time_ms, 750) <0.93ms>
+12-23 13:35:35.292 I/netd    (  357): setProcSysNet(4, 2, wlan0, ucast_solicit, 10) <0.08ms>
+12-23 13:35:35.294 I/netd    (  357): setProcSysNet(6, 2, wlan0, retrans_time_ms, 750) <0.77ms>
+12-23 13:35:35.351 I/netd    (  357): setProcSysNet(6, 2, wlan0, ucast_solicit, 10) <0.29ms>
+12-23 13:35:35.388 I/OpenGLRenderer( 1198): Davey! duration=2128ms; Flags=0, FrameTimelineVsyncId=28213, IntendedVsync=402402312518, Vsync=404352312440, InputEventId=0, HandleInputStart=404364195918, 
+12-23 13:35:35.413 I/AlarmClock( 3388): WidgetUtils: Scheduling com.android.deskclock.ACTION_DAY_CHANGE_UPDATE broadcast at 12-24-2026 00:00:00.000 for class com.android.alarmclock.AnalogAppWidgetProv
+12-23 13:35:35.416 D/CompatibilityChangeReporter(  550): Compat change id reported: 171306433; UID 10152; state: ENABLED
+12-23 13:35:35.420 D/CompatibilityChangeReporter(  550): Compat change id reported: 218533173; UID 10152; state: ENABLED
+12-23 13:35:35.473 I/ActivityManager(  550): Force stopping com.akeakademi.ake_akademi appid=10192 user=0: pkg removed
+12-23 13:35:35.514 I/RecoverableKeyStoreGms( 3324): [EnrollmentManager] Successfully downloaded certificates. [CONTEXT service_id=172 ]
+12-23 13:35:35.533 D/ActivityEmbeddingUtils( 7114): isEmbeddingActivityEnabled = true
+12-23 13:35:35.557 D/EGL_emulation( 1198): app_time_stats: avg=863.32ms min=262.52ms max=1411.22ms count=3
+12-23 13:35:35.595 W/Looper  (  550): Slow dispatch took 119ms android.fg h=android.os.Handler c=<recycled PooledLambda@eb84ed3> m=0

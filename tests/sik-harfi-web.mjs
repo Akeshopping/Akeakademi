@@ -4,6 +4,9 @@
 import { createRequire } from "module"; import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const require = createRequire(process.cwd() + "/"), pw = require("playwright"), KOK = process.env.KOK_YOLU || path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const TUR = { html: "text/html; charset=utf-8", js: "text/javascript", css: "text/css", webp: "image/webp", png: "image/png", svg: "image/svg+xml", webmanifest: "application/json" };
+/* Yayın adayında sayfadaki soruların cevabı ve çözümü yoktur (sunucudan gelir); bu test puanlama ve harf eşleşmesini sınadığı için eksik anahtarı kaynak bankadan tamamlar. main'de bir şey yapmaz. */
+const BANKA_Y = path.join(KOK, "fabrika/web-banka-uret.mjs"), ANAHTAR = fs.existsSync(BANKA_Y) ? (await import(BANKA_Y)).bankaCikar().map(q => [q.id, q.a, q.x]) : [];
+const doldur = p => p.evaluate(L => { const m = new Map(L.map(k => [k[0], k])); const uygula = q => { const k = q && q.a === undefined && m.get(q.id); if (k) { q.a = k[1]; q.x = k[2]; } }; BANK.forEach(uygula); if (typeof RUN !== "undefined" && RUN) RUN.qs.forEach(uygula); }, ANAHTAR);
 let gecen = 0, kalan = 0;
 const t = (ad, ok, ek = "") => { ok ? gecen++ : kalan++; console.log((ok ? "GEÇTİ " : "KALDI ") + ad + (ok ? "" : " · " + (typeof ek === "string" ? ek : JSON.stringify(ek)))); };
 const sonuc = () => { console.log(`\n${gecen} geçti, ${kalan} kaldı`); process.exit(kalan ? 1 : 0); };
@@ -18,7 +21,8 @@ async function sayfaAc(o = {}) {
   await p.route("**/api/**", r => { const y = new URL(r.request().url()).pathname.slice(5); istek.push(y);
     if (y === "hesap/ben") return r.fulfill(kim === "misafir" ? J({ error: "giris", ayar: { google: false, eposta: true } }, 401) : J({ kullanici: { id: "k1", eposta: "test@ornek.com", ad: "Test" }, paket: kim === "premium" ? { plan: "premium", bitis: "2099-01-01", kod: "T" } : null, kullanim: { mesaj: 0, guclu: 0 }, limit: { mesaj: 0, guclu: 0 }, ucretsiz: kim === "premium" ? { sinirsiz: true } : uc, ayar: { google: false, eposta: true } }));
     if (y === "hesap/kota") return r.fulfill(J(kim === "premium" ? { sinirsiz: true, verildi: 10 } : { ...uc, verildi: 10 })); if (y.startsWith("hesap/veri")) return r.fulfill(J({})); return r.fulfill(J({}, 404)); });
-  await p.goto(URL0 + (o.yol || "#bugun")); await p.waitForFunction(() => typeof HESAP !== "undefined" && HESAP.hazir && typeof BANK !== "undefined" && BANK.some(q => q.a !== undefined), null, { timeout: 15000 }).catch(() => { }); await p.waitForTimeout(kim === "misafir" ? 250 : 700);
+  await p.goto(URL0 + (o.yol || "#bugun")); await p.waitForFunction(() => typeof HESAP !== "undefined" && HESAP.hazir && typeof BANK !== "undefined" && BANK.length > 100, null, { timeout: 15000 }).catch(() => { }); await p.waitForTimeout(kim === "misafir" ? 250 : 700);
+  await doldur(p);
   return { p, c, istek, hata, URL0, kapat: async () => { await br.close(); srv.close(); } };
 }
 const s = await sayfaAc({ kim: "premium", w: 390, h: 844 }), p = s.p;
@@ -31,7 +35,7 @@ const harfler = () => p.evaluate(() => RUN.qs.map((q, i) => { moveTo(i); return 
 let kotu = [];
 for (let k = 0; k < 3; k++) { await ac("study"); kotu.push(...(await harfler()).filter(([, h]) => h.some(x => x[0] !== x[1]))); }
 t("alıştırma: ekrandaki A-E, çözümün anlattığı A-E ile aynı şık (hepsi, 3 kez)", !kotu.length, kotu.slice(0, 3));
-const c = await p.evaluate(() => { RUN.cur = 0; const q = RUN.qs[0]; pickAnswer((q.a + 1) % 5); return q.a; });
+const c = await p.evaluate(() => { RUN.cur = 0; const q = RUN.qs[0]; pickAnswer((q.a + 1) % 5); const c = document.querySelector('[data-a="answer"]'); if (c) c.click(); return q.a; });
 await p.waitForFunction(() => RUN.rev[0] === true && document.querySelector(".expl .res"));
 t("yanlış cevapta 'Doğru cevap' harfi özgün harf", (await p.evaluate(() => { moveTo(0); return document.querySelector(".expl .res").innerText; })).includes("Doğru cevap " + "ABCDE"[c]));
 const benzer = await p.evaluate(() => { const ek = BANK.filter(q => !sabitSira(q) && !RUN.qs.includes(q)).slice(0, 5); benzerYerlestir(ek); return RUN.perm.slice(RUN.cur + 1, RUN.cur + 6); });
@@ -58,6 +62,7 @@ for (const mod of ["study", "exam"]) {
   await ac(mod);
   const once = await p.evaluate(() => { RUN.perm = RUN.perm.map(() => [2, 0, 4, 1, 3]); RUN.ans[0] = 3; RUN.cur = 1; saveRun(); return { a: RUN.ans.slice(0, 3), n: RUN.qs.length }; });
   await p.reload(); await p.waitForFunction(ids => typeof HESAP !== "undefined" && HESAP.hazir && typeof RUN !== "undefined" && RUN && findQ(ids.at(-1)), ids, { timeout: 15000 });
+  await doldur(p);
   const sonra = await p.evaluate(() => ({ a: RUN.ans.slice(0, 3), n: RUN.qs.length, cur: RUN.cur, mod: RUN.mode, perm: [...new Set(RUN.perm.map(x => x.join("")))] }));
   t(`yarım ${mod === "study" ? "alıştırma özgün sıraya çevrilir" : "deneme sırası korunur"}, cevap ve konum aynı`, JSON.stringify(sonra.a) === JSON.stringify(once.a) && sonra.n === once.n && sonra.cur === 1 && sonra.mod === mod && sonra.perm.join() === (mod === "study" ? "01234" : "20413"), sonra);
 }

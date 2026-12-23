@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-23 16:56:04.434 I/flutter ( 4310): 08:35 +3: All tests passed!
+emülatör sarmalı: 16:44:53 SARMAL_BASLADI pid=5189 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+16:56:37 qemu_pid=5193 durum=S rss_kB=3180984 thread=85 adb=device host_bos_MB=13853 swap_kullanilan_MB=0 yuk=6.49 disk_bos_MB=69212
+--- kayıp kanıtı (tani-kayip-1180-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-23 16:56:18.868 D/StylusManager(  920): Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-23 16:56:18.902 D/ActivityManager(  550): sync unfroze 2315 com.google.process.gapps for 7
+12-23 16:56:18.915 W/TimedProcessReaper( 3562): Memory state is: 300
+12-23 16:56:18.923 D/StylusManager(  920): Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-23 16:56:18.924 D/CompatibilityChangeReporter(  550): Compat change id reported: 135634846; UID 1000; state: DISABLED
+12-23 16:56:18.941 W/Looper  (  550): Slow dispatch took 528ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@2ee380d m=0
+12-23 16:56:18.987 W/Looper  (  550): Slow delivery took 548ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@8f45510 m=0
+12-23 16:56:19.007 D/Zygote  (  360): Forked child process 7964
+12-23 16:56:19.014 D/ActivityManager(  550): sync unfroze 1788 com.google.process.gservices for 7
+12-23 16:56:19.016 W/ContentProviderHelper(  550): Slow operation: 73ms so far, now at getContentProviderImpl: after updateOomAdj
+12-23 16:56:19.017 W/ContentProviderHelper(  550): Slow operation: 75ms so far, now at getContentProviderImpl: done!
+12-23 16:56:19.025 W/ActivityManager(  550): Slow operation: 104ms so far, now at startProcess: returned from zygote!
+12-23 16:56:19.026 W/ActivityManager(  550): Slow operation: 105ms so far, now at startProcess: done updating battery stats
+12-23 16:56:19.027 W/ActivityManager(  550): Slow operation: 106ms so far, now at startProcess: building log message
+12-23 16:56:19.027 I/ActivityManager(  550): Start proc 7964:com.android.keychain/1000 for service {com.android.keychain/com.android.keychain.KeyChainService}
+12-23 16:56:19.027 W/ActivityManager(  550): Slow operation: 106ms so far, now at startProcess: starting to update pids map
+12-23 16:56:19.030 W/ActivityManager(  550): Slow operation: 109ms so far, now at startProcess: done updating pids map
+12-23 16:56:19.221 W/adbd    (  441): timeout expired while flushing socket, closing
+12-23 16:56:19.231 D/WifiConfigStore(  550): Writing to stores completed in 303 ms.
+12-23 16:56:19.245 I/ndroid.keychain( 7964): Using CollectorTypeCC GC.
+12-23 16:56:19.261 I/earchbox:search( 2080): JIT allocated 65KB for compiled code of java.lang.Object com.google.android.apps.gsa.binaries.velvet.app.ala.d()
+12-23 16:56:19.262 W/ndroid.keychain( 7964): Unexpected CPU variant for x86: x86_64.
+12-23 16:56:19.262 W/ndroid.keychain( 7964): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-23 16:56:19.274 W/Looper  (  550): Slow dispatch took 286ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@30c0c2f m=0
+12-23 16:56:19.286 I/PasspointManager(  550): No app ops listener found for com.akeakademi.ake_akademi
+12-23 16:56:19.286 W/WifiService(  550): Couldn't get PackageInfo for package:com.akeakademi.ake_akademi
+12-23 16:56:19.286 D/WifiService(  550): Remove settings for package:com.akeakademi.ake_akademi
+12-23 16:56:19.287 D/WifiConfigManager(  550): Remove all networks for app ApplicationInfo{331b23c com.akeakademi.ake_akademi}
+12-23 16:56:19.291 E/ndroid.keychain( 7964): Not starting debugger since process cannot load the jdwp agent.
+12-23 16:56:19.304 D/StylusManager(  920): Stylus InputDevice changed: 5 virtio_input_multi_touch_2

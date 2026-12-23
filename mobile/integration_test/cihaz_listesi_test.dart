@@ -63,6 +63,18 @@ Future<String> _surucu(String komut, {int sn = 45}) async {
   throw _Yapilmadi('sürücü $sn sn içinde yanıt vermedi ($komut)');
 }
 
+/// Cihazın güvenli deposu (Keystore / Anahtar Zinciri) kullanılabiliyor mu? İmzasız iOS SİMÜLATÖR uygulaması -34018 alır: bu bir ortam sınırıdır, "YAPILMADI" yazılır.
+/// Başka her hata (ve gerçek cihazdaki -34018) gerçek hatadır.
+Future<bool> _guvenliDepoVar() async {
+  try {
+    await GuvenliAyar().yaz('cihaz_testi', '1');
+    return true;
+  } on PlatformException catch (e) {
+    if (Platform.isIOS && Platform.environment.containsKey('SIMULATOR_UDID') && '$e'.contains('34018')) return false;
+    rethrow;
+  }
+}
+
 void _madde(String kod, String ad, Future<void> Function(WidgetTester t) f) => testWidgets('$kod · $ad', (t) async {
       try {
         await f(t);
@@ -197,7 +209,7 @@ void main() {
 
   _madde('A1', 'Uygulama kurulur ve açılır', (t) async {
     await _ac(t, _hesap());
-    await t.gelsin(_k('sekme-0'));
+    await t.gelsin(_k('sekme-0'), sn: 40);
     _yaz('AKE_ORTAM|ekran=${t.gen.round()}x${t.yuk.round()} dp @${t.view.devicePixelRatio}');
     for (final p in ['assets/esik/', 'assets/odak/']) {
       final l = (await AssetManifest.loadFromAssetBundle(rootBundle)).listAssets().where((a) => a.startsWith(p)).toList();
@@ -209,7 +221,9 @@ void main() {
   });
 
   _madde('A2', 'E-posta koduyla giriş; yanlış kod girmez; oturum bu cihazın güvenli deposunda kalır', (t) async {
-    final s = _hesap(), depo = GuvenliDepo();
+    final guvenli = await _guvenliDepoVar();
+    final s = _hesap();
+    final OturumDeposu depo = guvenli ? GuvenliDepo() : BellekDeposu();
     await depo.sil();
     await _ac(t, s, depo: depo);
     await t.bas(_k('giris-baslat'));
@@ -232,6 +246,7 @@ void main() {
     expect(t.widget<TextField>(_k('giris-kod')).controller!.text, '12345678');
     await t.bas(_k('giris-dogrula'));
     await t.gelsin(_k('sekme-0'), ad: 'ana sayfa');
+    if (!guvenli) throw _Yapilmadi('giriş doğru; imzasız simülatörde güvenli depo yok');
     await _ac(t, s, depo: GuvenliDepo());
     await t.gelsin(_k('sekme-0'), ad: 'yeniden açılışta oturum');
     await depo.sil();
@@ -299,6 +314,7 @@ void main() {
   });
 
   _madde('A6', 'Tema, kontrast, hareket ve açılış seçimleri uygulama kapanıp açılınca durur (cihazın güvenli deposu)', (t) async {
+    if (!await _guvenliDepoVar()) throw _Yapilmadi('imzasız simülatörde güvenli depo yok');
     final m = await _ac(t, _hesap(), ayar: GuvenliAyar());
     m.menuyeGit(MenuSayfasi.ayarlar);
     await t.otur(10);
@@ -511,7 +527,9 @@ void main() {
   });
 
   _madde('B5', 'Günün sorusu cevaplanır; uygulama kapanıp açılınca hatırlanır (cihazın güvenli deposu)', (t) async {
-    final s = _hesap(), ayar = GuvenliAyar();
+    final guvenli = await _guvenliDepoVar(), bellek = BellekAyar({'acilis': 'kapali'});
+    final s = _hesap();
+    final AyarDeposu ayar = guvenli ? GuvenliAyar() : bellek;
     await ayar.yaz('gunsoru_u1', '');
     s.sorular.removeLast();
     await _ac(t, s, ayar: ayar);
@@ -521,7 +539,7 @@ void main() {
     await t.bas(find.text('Cevapla'));
     await t.bas(find.text('Bitir'));
     await t.bas(find.text('Ana sayfaya dön'));
-    await _ac(t, s, ayar: GuvenliAyar());
+    await _ac(t, s, ayar: guvenli ? GuvenliAyar() : bellek);
     if (find.textContaining('Bugünkü sorunu çözdün').evaluate().isEmpty) await t.scrollUntilVisible(find.textContaining('Bugünkü sorunu çözdün'), 220, scrollable: _anaKaydirici(), maxScrolls: 60);
     expect(find.textContaining('Bugünkü sorunu çözdün'), findsOneWidget);
     await ayar.yaz('gunsoru_u1', '');

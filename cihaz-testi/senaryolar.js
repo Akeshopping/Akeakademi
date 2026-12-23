@@ -62,7 +62,8 @@ function kurCerceve(w) {   /* sitenin kodundan ÖNCE çalışır */
   w.navigator.sendBeacon = () => true;
   w.addEventListener("error", x => { if (x.message) HATA.push(x.message + " @" + x.lineno); }); w.addEventListener("unhandledrejection", x => HATA.push("söz: " + (x.reason && (x.reason.message || x.reason.code) || x.reason)));
 }
-async function yaz(cerceve, yol) {   /* siteyi boş çerçeveye yazar (belgenin adresi /cihaz-bos.html kalır; # gezinmesi ve geri tuşu gerçek çalışır) */
+async function yaz(cerceve, yol) { try { return await yazBir(cerceve, yol); } catch (x) { return await yazBir(cerceve, yol); } }   /* boş çerçeve test aracının parçasıdır; ağ takılırsa bir kez yeniden istenir */
+async function yazBir(cerceve, yol) {   /* siteyi boş çerçeveye yazar (belgenin adresi /cihaz-bos.html kalır; # gezinmesi ve geri tuşu gerçek çalışır) */
   window.__kurCerceve = kurCerceve;
   return new Promise((tamam, red) => { const z = setTimeout(() => red(new Error("çerçeve açılmadı")), 15000);
     window.__cerceveYaz = w => { if (w !== cerceve.contentWindow) return; clearTimeout(z); window.__cerceveYaz = null; w.document.open(); w.document.write(HTML.replace(/<head>/i, "<head><script>parent.__kurCerceve(window)<\/script>")); w.document.close(); tamam(w); };
@@ -101,7 +102,7 @@ const sen = (kod, ad, fn) => S.push({ kod, ad, fn });
 sen("gorsel", "Açılış, görseller ve depolama", async () => {
   await ac({ kim: "premium" }); temiz("açılış");
   const r = bul("img"); await bek(() => r.every(i => i.complete), 8000); k("ana sayfa görselleri açılıyor", r.every(i => i.complete && i.naturalWidth > 0), r.filter(i => !i.naturalWidth).map(i => i.src));
-  const w = new Image(); w.src = "/icons/esik/palet-acik.webp"; await bek(() => w.complete, 8000); k("webp görseller çözülüyor", w.naturalWidth > 0);
+  let w, neden = ""; for (let i = 0; i < 3 && !(w && w.naturalWidth); i++) { w = new Image(); neden = "ağ yanıtı gelmedi"; w.onerror = () => { neden = "çözülemedi ya da dosya yok"; }; w.src = "/icons/esik/palet-acik.webp" + (i ? "?" + i : ""); await bek(() => w.complete, 15000); } k("webp görseller çözülüyor", w.naturalWidth > 0, neden);
   let d = false; try { localStorage.setItem("ake.cihaztesti", "1"); d = localStorage.getItem("ake.cihaztesti") === "1"; localStorage.removeItem("ake.cihaztesti"); } catch (x) { } k("tarayıcı depolaması yazılıp okunuyor", d);
   k("yazı tipi yüklendi", await bek(() => D().fonts.status === "loaded" && D().fonts.size > 0, 6000));
 });

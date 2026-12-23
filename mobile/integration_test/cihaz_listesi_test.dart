@@ -169,7 +169,9 @@ extension on WidgetTester {
       final eski = _alan(anahtar).length;
       if (eski > 0) await _surucu('sil|$eski');
       await _surucu('gir|$deger');
-      await otur(8);
+      for (var i = 0; i < 60 && _alan(anahtar) != deger; i++) {
+        await otur(3); // yavaş cihazda tuşlar geç işlenir
+      }
     } else {
       await enterText(_k(anahtar), deger);
       await otur(6);

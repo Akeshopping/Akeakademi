@@ -6,7 +6,7 @@ const srv = http.createServer((q, r) => { let y = decodeURIComponent(q.url.split
 let model; try { model = sh("getprop", "ro.product.model"); } catch (e) { console.log("KALDI adb cihazı yok"); process.exit(1); }
 const tur = /ranchu|goldfish/.test(sh("getprop", "ro.hardware")) ? "EMÜLATÖR" : "FİZİKSEL CİHAZ", surum = (/versionName=(\S+)/.exec(sh("dumpsys", "package", "com.android.chrome")) || [])[1]; console.log(`TÜR: ${tur} · ${model} · Android ${sh("getprop", "ro.build.version.release")} · Chrome ${surum}`);
 /* Chrome'un hata ayıklama kanalı doğrudan kullanılır (Playwright'ın Android sürücüsü eski Chrome'da yanıtsız kalıyordu, koşu 51443097722). Her bekleme sınırlıdır. */
-const ADRES = "http://localhost:8137/cihaz-testi/?sn=25" + (process.env.YALNIZ ? "&yalniz=" + process.env.YALNIZ : ""), sinirli = (s, ms, ad) => Promise.race([s, bekle(ms).then(() => { throw new Error(ad + " zaman aşımı"); })]);
+const ADRES = "http://localhost:8137/cihaz-testi/?sn=60" + (process.env.YALNIZ ? "&yalniz=" + process.env.YALNIZ : ""), sinirli = (s, ms, ad) => Promise.race([s, bekle(ms).then(() => { throw new Error(ad + " zaman aşımı"); })]);
 let ws, no = 0; const cagri = new Map();
 async function baglan() {
   for (let i = 0; i < 40; i++) { try { adb("forward", "tcp:9333", "localabstract:chrome_devtools_remote"); const l = await sinirli(fetch("http://127.0.0.1:9333/json/list").then(r => r.json()), 5000, "liste"), h = l.find(x => x.type === "page" && x.url.includes("/cihaz-testi/"));

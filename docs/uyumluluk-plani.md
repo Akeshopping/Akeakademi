@@ -66,7 +66,7 @@ Sağlayıcı imzalamazsa seçenekler: bu şartı karşılayan başka bir sağlay
 | Silinen verinin geri dönüş yedeği | Cloudflare planına göre 7 ya da 30 gün | [Cloudflare D1](https://developers.cloudflare.com/d1/reference/time-travel/) | Metinde yaz (#98'de var) |
 | Sipariş kaydı (e-posta, ad, tutar, Shopier'in gönderdiği ham kayıt) | **Süresiz.** Hesap silinince de kalır | Kod | Yasal süreyi uzmanla belirle [U]; ham kaydı kısalt |
 | Oturum | En çok 60 gün | Kod | Yeterli |
-| İstek sınırı kaydı | IP'nin kendisi değil, geri çevrilemeyen özeti; süresi dolunca silinir | Kod | Yeterli |
+| İstek sınırı kaydı | IP'nin kendisi değil, gizli anahtarla karılmış özeti; süresi dolunca silinir | Kod | Yeterli |
 | AI sohbeti, bizde | Saklanmaz; cihazda durur | Kod ve test | Yeterli |
 | AI sohbeti, Anthropic'te | 30 gün içinde silinir; kural ihlali şüphesi, yasal zorunluluk ve ayrı anlaşma hariç | [Anthropic](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data) | "Sıfır saklama" anlaşması [istenebilir](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention.md) |
 | Gönderilen e-postalar, Resend'de | Free, Pro ve Scale planlarında 30 gün; ABD'de saklanır | [Resend](https://resend.com/security/gdpr) | Metinde yaz |
@@ -76,7 +76,7 @@ Kodda bulunan küçük sorun: sipariş elle tamamlanınca sunucu günlüğüne y
 
 ## 5. 18 yaş altı kullanıcılar
 
-YKS öğrencilerinin çoğu 16-18 yaşında; bu istisna değil, ana kullanıcı grubu.
+YKS'ye hazırlananların önemli bir bölümü lise öğrencisidir; 18 yaş altı istisna değil, ana kullanıcı grubu sayılmalı.
 
 Anthropic, ürünü küçüklerin doğrudan kullandığı kuruluşlardan şunları istiyor ([kaynak](https://support.claude.com/en/articles/9307344)). Uyulmaması hesabın kapatılmasına kadar gidebilir.
 

@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-23 16:03:53.669 I/flutter ( 4941): 06:59 +3: All tests passed!
+emülatör sarmalı: 15:54:18 SARMAL_BASLADI pid=5124 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+16:04:26 qemu_pid=5128 durum=S rss_kB=3216524 thread=81 adb=device host_bos_MB=13912 swap_kullanilan_MB=0 yuk=6.26 disk_bos_MB=69399
+--- kayıp kanıtı (tani-kayip-1180-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-23 16:04:08.659 D/ActivityManager(  553): sync unfroze 3509 com.google.android.documentsui for 3
+12-23 16:04:08.750 D/BoundBrokerSvc( 6513): onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-23 16:04:08.750 D/BoundBrokerSvc( 6513): Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-23 16:04:08.789 I/s.nexuslauncher( 1196): Background concurrent copying GC freed 46983(2458KB) AllocSpace objects, 3(48KB) LOS objects, 49% free, 6028KB/11MB, paused 743us,183us total 827.103ms
+12-23 16:04:08.826 D/CompatibilityChangeReporter( 3509): Compat change id reported: 150939131; UID 10098; state: ENABLED
+12-23 16:04:08.842 I/A       ( 4800): Constructor was called
+12-23 16:04:08.885 I/ProvidersCache( 3509): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-23 16:04:08.887 D/CompatibilityChangeReporter(  553): Compat change id reported: 151105954; UID 1000; state: ENABLED
+12-23 16:04:08.887 E/AppOps  (  553): attributionTag VCN not declared in manifest of android
+12-23 16:04:08.890 D/CarrierSvcBindHelper( 1156): onPackageRemoved: com.akeakademi.ake_akademi
+12-23 16:04:08.893 D/CarrierSvcBindHelper( 1156): No carrier app for: 0
+12-23 16:04:08.915 I/A       ( 4800): No savedInstanceState.
+12-23 16:04:08.915 I/A       ( 4800): makeRequest: subscribing to new source
+12-23 16:04:08.916 I/ProvidersCache( 3509): Updating roots due to change on user 0at content://com.android.externalstorage.documents/
+12-23 16:04:08.919 I/A       ( 4800): OnCreate Was Called
+12-23 16:04:08.933 I/A       ( 4800): getMinusOnePromotion
+12-23 16:04:08.947 W/WifiService(  553): Couldn't get PackageInfo for package:com.akeakademi.ake_akademi
+12-23 16:04:08.947 D/WifiService(  553): Remove settings for package:com.akeakademi.ake_akademi
+12-23 16:04:08.949 V/StorageManagerService(  553): Package com.akeakademi.ake_akademi does not have legacy storage
+12-23 16:04:08.954 W/adbd    (  442): timeout expired while flushing socket, closing
+12-23 16:04:08.976 D/WifiConfigManager(  553): Remove all networks for app ApplicationInfo{b54c086 com.akeakademi.ake_akademi}
+12-23 16:04:09.003 V/MediaPlayerList( 1126): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_REMOVED
+12-23 16:04:09.015 V/MediaPlayerList( 1126): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_REMOVED
+12-23 16:04:09.037 I/RollbackManager(  553): broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=com.akeakademi.ake_akademi
+12-23 16:04:09.042 D/ActivityManager(  553): sync unfroze 5758 com.android.settings for 10
+12-23 16:04:09.053 D/ActivityManager(  553): sync unfroze 4128 com.android.dynsystem:dynsystem for 10
+12-23 16:04:09.063 E/TaskPersister(  553): File error accessing recents directory (directory doesn't exist?).
+12-23 16:04:09.100 D/ActivityManager(  553): sync unfroze 4082 com.android.dynsystem for 10
+12-23 16:04:09.111 D/ActivityManager(  553): sync unfroze 2318 com.android.keychain for 10
+12-23 16:04:09.114 D/ActivityManager(  553): sync unfroze 2112 com.android.localtransport for 10

@@ -6164,7 +6164,7 @@ const YANLIS_OLAY = 40;   /* bir soruda en çok bu kadar olay kimliği tutulur (
 function addMistake(q, chosen) {
   const m = S.mistakes[q.id];
   S.mistakes[q.id] = { q: snap(q), n: (m ? m.n : 0) + 1, ts: Date.now(), ok: 0, learned: false, last: chosen == null ? -1 : chosen, dk: gunSonra(TEKRAR_GUN[0]),
-    e: [...(m && Array.isArray(m.e) ? m.e : []), Math.random().toString(36).slice(2, 9)].slice(-YANLIS_OLAY) };   /* e: her yanlışın kimliği; iki cihazdaki yanlışlar birleşirken sayaç doğru toplanır */
+    e: [...(m ? (Array.isArray(m.e) ? m.e : ["t" + (m.ts || 0).toString(36)]) : []), Math.random().toString(36).slice(2, 9)].slice(-YANLIS_OLAY) };   /* e: her yanlışın kimliği; iki cihazdaki yanlışlar birleşirken sayaç doğru toplanır */
   touch("mistakes");
 }
 /* Zayıf konu kuralı (tek yer): en az 5 soru VE %70'in altında doğruluk. Az veriyle ya da iyi giderken "zayıf" denmez. */

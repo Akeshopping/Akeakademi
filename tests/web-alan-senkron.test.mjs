@@ -45,11 +45,11 @@ function cihaz(c, S0) {
 const y = (id, ek = {}) => ({ q: { id, s: "mat", t: "Sayılar", d: 2, q: "?", o: ["1", "2", "3", "4", "5"], a: 1, x: "" }, n: 1, ts: 1000, ok: 0, learned: false, last: 0, dk: "2026-12-24", ...ek });
 const temiz = o => JSON.parse(JSON.stringify(o));
 
-test("0) kontrol: eski koşulsuz yazma (belgenin tamamı, yalnız _u) telefondaki kaydı gerçekten siliyordu", async () => {
+test("0) eski koşulsuz yazma (belgenin tamamı, yalnız _u) artık telefondaki kaydı silmez: sunucu birleştirir ve eski sekmeyi yeniden okumaya yönlendirir", async () => {
   const c = await kisi("as0@ornek.com");
   await uygulama(c, "mistakes", () => ({ mistakes: { telefon: y("telefon") } }));
-  const r = await cagir(c.tok, "PUT", "veri/mistakes", { _u: Date.now() + 5, mistakes: { site: y("site") } }); assert.equal(r.status, 200);
-  assert.deepEqual(Object.keys((await uzak(c, "mistakes")).d.mistakes), ["site"]);   // telefon kaydı kayboldu: ALAN-SENKRON bu yolu artık kullanmaz
+  const r = await cagir(c.tok, "PUT", "veri/mistakes", { _u: Date.now() + 5, mistakes: { site: y("site") } }); assert.equal(r.status, 409); assert.equal((await r.json()).birlesti, true);
+  assert.deepEqual(Object.keys((await uzak(c, "mistakes")).d.mistakes).sort(), ["site", "telefon"]);   // önceden telefon kaydı siliniyordu (ayrıntı: tests/eski-sekme.test.mjs)
 });
 test("1) açık kalmış sekme, telefonda eklenen yanlışı ve denemeyi silmez", async () => {
   const c = await kisi("as1@ornek.com"), w = cihaz(c);

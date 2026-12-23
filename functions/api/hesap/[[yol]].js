@@ -24,6 +24,7 @@
 //   POST magaza/geri-yukle {islemler:[{platform, kimlik}]}  geri yükleme: her biri ayrı doğrulanır
 //   POST sil                          hesabı ve verilerini siler
 
+import { ESKI_BIRLES, eskiBirles, sifirlamaAni, farkliMi } from "../../../lib/eski-sekme.js";
 import { ipHiz, bekleBaslik, kodDenemeSinir } from "../../../lib/hiz.js";
 import { json, fail, sha256, sema, oturum, bearerToken, oturumAc, cerez, cerezYaz, kullaniciBulVeyaAc, yoneticiMi, aktifPaket, kodBagla, kullanimAl, limitler, epostaGonder, epostaSablon, bekleyenKodlariBagla } from "../../../lib/ortak.js";
 import { sosyalSilIslemleri } from "../../../lib/sosyal.js";
@@ -189,12 +190,33 @@ export async function onRequest({ request, env, params }) {
     if (o && typeof o === "object" && Object.prototype.hasOwnProperty.call(o, "_b")) {
       const b = o._b; if (!Number.isSafeInteger(b) || b < 0) return fail(400, "_b");
       const simdiB = Date.now(), yeni = b > simdiB + 600000 ? simdiB : Math.max(simdiB, b + 1); delete o._b;   /* ileri tarihli (bozuk) sürüm yayılmaz: sınırın üstündeki b yerine sunucu saati */ o._u = yeni;
+      if (ESKI_BIRLES.includes(alan) && b > 0) {   /* sıfırlama anı korunur: sonradan yazan eski sekme silinen kayıtları geri getiremez */
+        const e = await env.DB.prepare("SELECT json FROM veri WHERE kid = ? AND alan = ? AND u = ?").bind(u.id, alan, b).first(); let d = null; if (e) try { d = JSON.parse(e.json); } catch (x) { }
+        const sf = sifirlamaAni(alan, d, o, simdiB); if (sf) o._sf = sf; else delete o._sf;
+      }
       const ham2 = JSON.stringify(o); if (ham2.length > 262144) return fail(413, "buyuk");
       const yaz = b === 0
         ? await env.DB.prepare("INSERT INTO veri (kid, alan, json, u) VALUES (?, ?, ?, ?) ON CONFLICT (kid, alan) DO NOTHING").bind(u.id, alan, ham2, yeni).run()
         : await env.DB.prepare("UPDATE veri SET json = ?, u = ? WHERE kid = ? AND alan = ? AND u = ?").bind(ham2, yeni, u.id, alan, b).run();
       if (!degisti(yaz)) { const var_ = await env.DB.prepare("SELECT u FROM veri WHERE kid = ? AND alan = ?").bind(u.id, alan).first(); return json(409, { error: "eski", u: var_ ? var_.u : 0 }); }
       return json(200, { ok: true, u: yeni });
+    }
+    /* AÇIK KALMIŞ ESKİ SEKME ("_b" göndermez): yanlış defteri ve denemelerde belge ezilmez, birleştirilir (lib/eski-sekme.js). Birleşim gönderilenden farklıysa yazma BAŞARILI
+       olduğu hâlde 409 döner: eski sürüm 409'da hesabı yeniden okur ve birleşmiş belgeyi alır. Boş belge sıfırlamadır; aşağıdaki eski kuralla yazılır. */
+    if (ESKI_BIRLES.includes(alan) && o && typeof o === "object" && !Array.isArray(o)) {
+      const ani = Date.now();
+      for (let k = 0; k < 8; k++) {
+        const cur = await env.DB.prepare("SELECT json, u FROM veri WHERE kid = ? AND alan = ?").bind(u.id, alan).first();
+        let d = null; if (cur) { try { d = JSON.parse(cur.json); } catch (e) { break; } }   /* bozuk kayıt: eski kural (üstüne yazılabilir) */
+        const sf = sifirlamaAni(alan, d, o, ani), sifir = sf === ani && d;
+        if (sifir && cur.u > (Number(o._u) || 0) && cur.u <= ani + 600000) return json(409, { error: "eski", u: cur.u });   /* eski sıfırlama yeni kaydı silmez */
+        const son = sifir ? { [alan]: o[alan], _sf: sf } : eskiBirles(alan, d, o), yeni = cur && cur.u <= ani + 600000 ? Math.max(ani, cur.u + 1) : ani;
+        son._u = yeni; const h = JSON.stringify(son); if (h.length > 262144) return fail(413, "buyuk");
+        const yaz = cur ? await env.DB.prepare("UPDATE veri SET json = ?, u = ? WHERE kid = ? AND alan = ? AND u = ?").bind(h, yeni, u.id, alan, cur.u).run()
+          : await env.DB.prepare("INSERT INTO veri (kid, alan, json, u) VALUES (?, ?, ?, ?) ON CONFLICT (kid, alan) DO NOTHING").bind(u.id, alan, h, yeni).run();
+        if (degisti(yaz)) return farkliMi(alan, o, son) ? json(409, { error: "eski", birlesti: true, u: yeni }) : json(200, { ok: true });
+        if (k === 7) return json(503, { error: "mesgul" });
+      }
     }
     /* İSTEMCİ SAATİ SINIRI: yanlış saatli (ya da kurcalanmış) cihaz _u'yu çok ileri yazarsa, sonraki tüm yazmalar "daha yeni kayıt var" diye 409 alıp hesap verisi kilitlenirdi.
        Sürüm en çok sunucu saatinin 10 dakika ilerisine çekilir; geçmiş zaman damgaları olduğu gibi kalır (çevrimdışı yazılmış kayıtlar eski kalır). */

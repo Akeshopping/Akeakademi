@@ -159,9 +159,24 @@ extension on WidgetTester {
     await otur();
   }
 
+  String _alan(String anahtar) => widget<TextField>(_k(anahtar)).controller!.text;
+
+  /// Sürücü varsa gerçek tuşlarla yazar (eski metni siler). Türkçe harf ve simge adb ile yazılamadığından test bağlantısıyla girilir; gerçek klavye bağlantısı eski metni geri
+  /// yollarsa bir kez daha denenir. Alandaki metin her durumda doğrulanır; klavye kapanınca da durmalıdır.
   Future<void> metin(String anahtar, String deger) async {
-    await enterText(_k(anahtar), deger);
-    await otur(3);
+    if (_surucuVar && RegExp(r'^[A-Za-z0-9@.]+$').hasMatch(deger)) {
+      await bas(_k(anahtar));
+      final eski = _alan(anahtar).length;
+      if (eski > 0) await _surucu('sil|$eski');
+      await _surucu('gir|$deger');
+      await otur(8);
+    } else {
+      await enterText(_k(anahtar), deger);
+      await otur(6);
+      if (_alan(anahtar) != deger) await enterText(_k(anahtar), deger);
+      await otur(3);
+    }
+    expect(_alan(anahtar), deger, reason: '$anahtar alanına yazılan metin durmalı');
     FocusManager.instance.primaryFocus?.unfocus();
     await otur(8);
   }
@@ -233,17 +248,7 @@ void main() {
     await t.metin('giris-kod', '00000000');
     await t.bas(_k('giris-dogrula'));
     expect(_k('sekme-0'), findsNothing);
-    if (_surucuVar) {
-      await t.bas(_k('giris-kod')); // gerçek klavyeyle: eski kodu sil, yenisini yaz
-      await _surucu('sil|8');
-      await _surucu('gir|12345678');
-      await t.otur(6);
-      FocusManager.instance.primaryFocus?.unfocus();
-      await t.otur(8);
-    } else {
-      await t.metin('giris-kod', '12345678');
-    }
-    expect(t.widget<TextField>(_k('giris-kod')).controller!.text, '12345678');
+    await t.metin('giris-kod', '12345678');
     await t.bas(_k('giris-dogrula'));
     await t.gelsin(_k('sekme-0'), ad: 'ana sayfa');
     if (!guvenli) throw _Yapilmadi('giriş doğru; imzasız simülatörde güvenli depo yok');
@@ -278,11 +283,12 @@ void main() {
     m.menuyeGit(MenuSayfasi.plan);
     await t.otur(10);
     await t.bas(_k('gorev-duzenle-b'));
-    await t.metin('gorev-metin', 'Türev, 15 soru √');
+    await t.metin('gorev-metin', 'Turev15soru');
+    expect(t.widget<TextField>(_k('gorev-metin')).controller!.text, 'Turev15soru', reason: 'klavye kapanınca metin durmalı');
     await t.bas(_k('gun-4'));
     await t.bas(_k('gorev-kaydet'));
     final l = ((s.veriYazmalari.last['plan'] as Map)['tasks'] as List).cast<Map>();
-    expect(l[1], {'id': 'b', 'day': 4, 'text': 'Türev, 15 soru √', 's': 'amat', 'min': 50, 'done': true});
+    expect(l[1], {'id': 'b', 'day': 4, 'text': 'Turev15soru', 's': 'amat', 'min': 50, 'done': true});
     expect(l[0]['text'], 'Birinci');
     await resim('A4-plan');
   });

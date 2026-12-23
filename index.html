@@ -7924,6 +7924,9 @@ function markSeen(qs) {
 /* Sırası değişmemesi gereken seçenekler: sayılar (küçükten büyüğe) ya da "I ve II", "Yalnız I" gibi öncüllü seçenekler */
 const SIRALI_RE = /^(Yalnız |I{1,3}V?(\s|,|$)|IV(\s|,|$)|Hiçbiri|Hepsi|Tümü)/;
 const sabitSira = q => isNumOpts(q) || q.o.some(o => SIRALI_RE.test(String(o).trim()));
+/* Ekrandaki şık sırası. Çözüm metinleri şıkkı özgün harfiyle anlatır ("B'de …"). Alıştırmada çözüm şıkların hemen altında açıldığı için sıra özgün kalır;
+   karıştırılırsa anlatılan harf başka şıkkı gösterir. Denemede çözüm yalnız inceleme ekranında (özgün harflerle) açılır, karıştırma orada sürer. */
+const sikSirasi = (q, mod) => mod !== "exam" || q.fix || sabitSira(q) ? [0, 1, 2, 3, 4] : shuffle([0, 1, 2, 3, 4]);
 /* Üretilen sorularda doğru cevap her şıkka eşit sıklıkla düşsün: hedef şık rastgele seçilir, sıralı seçenekli sorularda o şıkka denk gelen örnek aranır */
 function genQ(g, subj, used) {
   let last = null, yedek = null; const hedef = Math.floor(Math.random() * 5);
@@ -8890,7 +8893,9 @@ function vTutor() {
   </div>`;
 }
 /* ===== Soru çözme oturumu (deneme, test, paragraf, yanlış tekrarı) ===== */
-let RUN = (() => { try { const r = LS.get("ake.run"); return r ? JSON.parse(r) : null; } catch (e) { return null; } })();
+/* Düzeltmeden önce başlayıp yarım kalan alıştırma karışık sırayla kayıtlı olabilir: özgün sıraya çevrilir. Cevaplar özgün şık numarasıyla tutulduğu için değişmez. */
+const runHarfDuzelt = r => { if (r && r.mode !== "exam" && Array.isArray(r.perm)) r.perm = r.perm.map(() => [0, 1, 2, 3, 4]); return r; };
+let RUN = (() => { try { const r = LS.get("ake.run"); return r ? runHarfDuzelt(JSON.parse(r)) : null; } catch (e) { return null; } })();
 function saveRun() { if (RUN) LS.set("ake.run", JSON.stringify(RUN)); else LS.del("ake.run"); }
 const isNumOpts = q => q.o.every(o => /^[−\-]?\d/.test(String(o).trim()));
 const plainQ = s => String(s || "").replace(/\^\{([^}]*)\}/g, "^$1").replace(/_\{([^}]*)\}/g, "_$1").replace(/√\{([^}]*)\}/g, "√($1)");
@@ -8969,7 +8974,7 @@ async function kotaIste(cfg) {
 function baslatRun(cfg) {
   const qs = cfg.qs.map(q => snap(q));
   RUN = { id: cfg.cid || uid(), kind: cfg.kind, type: cfg.type || null, title: cfg.title, mode: cfg.mode || "study", qs,
-    perm: qs.map(q => (q.fix || sabitSira(q)) ? [0, 1, 2, 3, 4] : shuffle([0, 1, 2, 3, 4])),
+    perm: qs.map(q => sikSirasi(q, cfg.mode)),
     ans: qs.map(() => null), rev: [], flag: [], times: [], start: Date.now(), dur: Math.round((cfg.dur || 0) * 60), cur: 0, qStart: Date.now(),
     secs: cfg.secs || [{ n: cfg.title, from: 0, to: qs.length }], canli: cfg.canli || null };
   markSeen(qs);
@@ -9849,7 +9854,7 @@ function benzerYerlestir(add) {
   const k = add.length, at = R.cur + 1;
   const ins = (arr, vals) => { if (arr.length < at) arr.length = at; arr.splice(at, 0, ...vals); };
   ins(R.qs, add);
-  ins(R.perm, add.map(x => (x.fix || sabitSira(x)) ? [0, 1, 2, 3, 4] : shuffle([0, 1, 2, 3, 4])));
+  ins(R.perm, add.map(x => sikSirasi(x, R.mode)));
   ins(R.ans, add.map(() => null)); ins(R.rev, add.map(() => false)); ins(R.flag, add.map(() => false)); ins(R.times, add.map(() => 0));
   R.secs.forEach(s => { if (s.from >= at) s.from += k; if (s.to >= at) s.to += k; });
   markSeen(add);
@@ -10208,7 +10213,7 @@ function yerelSahipUyumu() {
   if (!lsYaz("ake.state", yeniMetin)) { S = eskiS; if (eskiState !== null) LS.set("ake.state", eskiState); return yerelKilitle(KILIT_METNI); }
   if (!lsYaz(SAHIP_ANAHTAR, id)) { S = eskiS; if (eskiState !== null) LS.set("ake.state", eskiState); return yerelKilitle(KILIT_METNI); }
   clearTimeout(saveTimer); dirty.clear();
-  RUN = y && y.run ? y.run : null; LS.del("ake.run"); saveRun();
+  RUN = y && y.run ? runHarfDuzelt(y.run) : null; LS.del("ake.run"); saveRun();
   UI.chat = y && Array.isArray(y.chat) ? y.chat : []; LS.del("ake.chat"); if (UI.chat.length) LS.set("ake.chat", JSON.stringify(UI.chat));
   LS.del(YEDEK_ONEK + id); LS.del("ake.kod");
   return true;

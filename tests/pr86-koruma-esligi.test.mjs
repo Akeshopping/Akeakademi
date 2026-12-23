@@ -86,3 +86,25 @@ test("E8) service worker ake-s3: eski önbellek silinir, /sorular/ ve /api/ önb
   assert.match(w, /const V = "ake-s3"/); assert.match(w, /startsWith\("\/sorular\/"\)\) return/); assert.match(w, /startsWith\("\/api\/"\)\) return/); assert.match(w, /k !== V && k !== FONTS\)\.map\(k => caches\.delete/);
   assert.ok(!/fetch\(\s*["'`]\/?sorular\//.test(h));
 });
+
+/* E9-E10: E4'teki rastlantısal yarış yerine KESİN sıralama. Kaybeden istek ön kontrolden geçmiştir; yazmadan hemen önce kazanan işlem tamamlanır.
+   Böylece ön kontrol değil, veritabanı koşulunun kendisi sınanır. */
+const araya = async (once, istek) => {
+  let girdi = 0; T.DB.hook.hedef = /UPDATE soru_oturum_soru SET secim/; T.DB.hook.once = () => { girdi++; once(); };
+  try { return await istek(); } finally { T.DB.hook.once = null; T.DB.hook.hedef = null; assert.equal(girdi, 1, "araya girildi"); }
+};
+
+test("E9) deneme: cevap yazılmadan hemen önce deneme biterse cevap KAYDEDİLMEZ ve anahtar dönmez", async () => {
+  const c = await T.giris("e9@ornek.com"), k = "calisma-e9-0123456789", l = ID.slice(40, 44); T.premiumYap(c.kid); await ac(c, k, l, "exam");
+  const o = tek("SELECT id FROM soru_oturum WHERE istek = ?", "web-" + k).id;
+  const r = await araya(() => T.DB.db.prepare("INSERT INTO web_bitis (oturum, zaman) VALUES (?, 1)").run(o), () => cevapla(c, k, [[l[0], A(l[0])]]));
+  assert.deepEqual(cozumler(r), []); assert.notEqual(r.j.kaydedilen, 1, JSON.stringify(r.j));
+  assert.equal(tek("SELECT secim FROM soru_oturum_soru WHERE oturum = ? AND soru_id = ?", o, l[0]).secim, null, "bitişten sonra cevap yazılmadı");
+});
+
+test("E10) alıştırma: aynı soruya iki cihazdan yarışan cevapta ilk yazılan kalır; ikincisi değiştiremez", async () => {
+  const c = await T.giris("e10@ornek.com"), k = "calisma-e10-012345678", l = ID.slice(44, 46); T.premiumYap(c.kid); await ac(c, k, l);
+  const o = tek("SELECT id FROM soru_oturum WHERE istek = ?", "web-" + k).id, yanlis = (A(l[0]) + 1) % 5;
+  await araya(() => T.DB.db.prepare("UPDATE soru_oturum_soru SET secim = ?, dogru = 0 WHERE oturum = ? AND soru_id = ?").run(yanlis, o, l[0]), () => cevapla(c, k, [[l[0], A(l[0])]]));
+  assert.deepEqual({ ...tek("SELECT secim, dogru FROM soru_oturum_soru WHERE oturum = ? AND soru_id = ?", o, l[0]) }, { secim: yanlis, dogru: 0 }, "ilk cevap korunur");
+});

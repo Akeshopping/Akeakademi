@@ -66,3 +66,11 @@ Doğrulama: yerel SQLite kabuğunda (iç içe geçen istekler, her noktada hata 
 - Web `finishRun()` ile aynı iki sonuç: (1) her soru `stats`'a (doğru/yanlış; **boş** yalnız `topic[2]`, günlük sayaca girmez); (2) `exams` belgesine tek özet kaydı `{id:"m:<oturum>", kind:"exam", mode:"exam", src:"mobil", d, y, b, net, sections, ...}` (`qs` yok; en çok 60 kayıt).
 - **Çift sayım koruması:** özet kaydı kimliği oturuma bağlıdır; stats ile `ilerleme_olay` (boşlar dahil tüm sorular) tek batch'te "stats gerçekten değişti" şartıyla yazılır; özet yazılamazsa stats'a dokunulmaz. Kısmi hata sonrası yeniden denemede özet çiftlenmez, stats bir kez işlenir. Oturumsuz çağrı (süpürme) bitmiş ama işlenmemiş denemeleri toparlar.
 - Testler: `tests/mobil-deneme-gelisim.test.mjs` (gerçek sunucu kodu, node:sqlite).
+
+## Yanlış defteri, yeniden çözme ve benzer soru
+
+- `POST ilerleme`: uygulamada cevaplanan sorular istatistikle **aynı işlemde** hesabın `mistakes` belgesine de işlenir (`lib/yanlis-defteri.js`). Kural sitedekiyle aynıdır: yanlış ya da boş soru girer, 1/3/7 gün arayla üç doğru tekrar "öğrenildi" yapar. Deneme yalnız bitişten sonra işlenir.
+- `POST oturum` → `tekrar: ["id", …]` (1–30): yalnız hesabın kendi defterindeki sorular; tek başına ve pratik modunda. Günlük hak ve "anahtar cevaptan sonra" kuralı değişmez.
+- `POST oturum` → `haric: ["id", …]` (1–30), `ders` ve `konu` ile: aynı konudan başka sorular. Kalmadıysa `banka_yok`.
+- Defterdeki "öğrendim" işareti `PUT /api/hesap/veri/mistakes` ile koşullu (`_b`, `_h`) yazılır.
+- Site yanlış defteri, deneme, profil ve plan belgelerini koşullu yazar ve çakışmada üç yönlü birleştirir (`index.html`, ALAN-SENKRON bloğu).

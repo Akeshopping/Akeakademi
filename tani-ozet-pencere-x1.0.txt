@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ pencere-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): OLCU_9
+son I/flutter satırı (logcat): 12-23 14:45:50.352 I/flutter ( 4165): 03:23 +1 -1: Some tests failed.
+emülatör sarmalı: 14:41:02 SARMAL_BASLADI pid=5882 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+14:45:53 qemu_pid=5886 durum=S rss_kB=3290016 thread=82 adb=device host_bos_MB=11716 swap_kullanilan_MB=0 yuk=2.93 disk_bos_MB=71370
+--- kayıp kanıtı (tani-kayip-pencere-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-pencere-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-23 14:45:52.169 I/InputReader(  547): Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-23 14:45:52.172 D/CarrierSvcBindHelper( 1138): No carrier app for: 0
+12-23 14:45:52.173 D/ActivityManager(  547): sync unfroze 2804 com.android.chrome for 3
+12-23 14:45:52.184 D/CompatibilityChangeReporter(  547): Compat change id reported: 151105954; UID 1000; state: ENABLED
+12-23 14:45:52.189 D/ActivityManager(  547): sync unfroze 4058 com.android.dynsystem:dynsystem for 10
+12-23 14:45:52.189 D/ActivityManager(  547): sync unfroze 4030 com.android.dynsystem for 10
+12-23 14:45:52.190 D/ActivityManager(  547): sync unfroze 2083 com.android.keychain for 10
+12-23 14:45:52.198 D/ActivityManager(  547): sync unfroze 2285 com.android.localtransport for 10
+12-23 14:45:52.199 W/WifiService(  547): Couldn't get PackageInfo for package:com.akeakademi.ake_akademi
+12-23 14:45:52.199 D/WifiService(  547): Remove settings for package:com.akeakademi.ake_akademi
+12-23 14:45:52.200 E/AppOps  (  547): attributionTag VCN not declared in manifest of android
+12-23 14:45:52.224 D/WifiConfigManager(  547): Remove all networks for app ApplicationInfo{26f9751 com.akeakademi.ake_akademi}
+12-23 14:45:52.226 D/StylusManager(  907): Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-23 14:45:52.226 D/StylusManager(  907): Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-23 14:45:52.226 D/StylusManager(  907): Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-23 14:45:52.227 D/StylusManager(  907): Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-23 14:45:52.227 D/StylusManager(  907): Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-23 14:45:52.231 D/StylusManager(  907): Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-23 14:45:52.233 D/StylusManager(  907): Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-23 14:45:52.243 D/ActivityManager(  547): sync unfroze 1708 com.google.android.apps.wellbeing for 3
+12-23 14:45:52.255 D/ActivityManager(  547): sync unfroze 912 com.google.android.permissioncontroller for 3
+12-23 14:45:52.265 I/Choreographer( 1979): Skipped 59 frames!  The application may be doing too much work on its main thread.
+12-23 14:45:52.265 V/MediaPlayerList( 1110): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_REMOVED
+12-23 14:45:52.274 V/MediaPlayerList( 1110): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_REMOVED
+12-23 14:45:52.279 D/StylusManager(  907): Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-23 14:45:52.282 D/StylusManager(  907): Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-23 14:45:52.283 D/StylusManager(  907): Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-23 14:45:52.289 D/StylusManager(  907): Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-23 14:45:52.296 I/RoleService(  547): Granting default roles...
+12-23 14:45:52.309 D/CoreBackPreview(  547): Window{ec7842a u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}: Setting back callback OnBackInvokedCa

@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ pencere-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): OLCU_9
+son I/flutter satırı (logcat): 12-23 14:47:39.904 I/flutter ( 7265): 01:29 +2: All tests passed!
+emülatör sarmalı: 14:41:02 SARMAL_BASLADI pid=5882 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+14:47:42 qemu_pid=5886 durum=S rss_kB=3320084 thread=84 adb=device host_bos_MB=11702 swap_kullanilan_MB=0 yuk=6.58 disk_bos_MB=71261
+--- kayıp kanıtı (tani-kayip-pencere-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-pencere-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-23 14:47:41.983 W/WindowManager(  547): 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:546)
+12-23 14:47:41.983 W/WindowManager(  547): 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3271)
+12-23 14:47:41.983 W/WindowManager(  547): 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1221)
+12-23 14:47:41.983 W/WindowManager(  547): 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:409)
+12-23 14:47:41.983 W/WindowManager(  547): 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:6946)
+12-23 14:47:41.983 W/WindowManager(  547): 	at com.android.server.wm.ActivityRecord.postApplyAnimation(ActivityRecord.java:5637)
+12-23 14:47:41.983 W/WindowManager(  547): 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5580)
+12-23 14:47:41.983 W/WindowManager(  547): 	at com.android.server.wm.Transition.finishTransition(Transition.java:1151)
+12-23 14:47:41.983 W/WindowManager(  547): 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:868)
+12-23 14:47:41.983 W/WindowManager(  547): 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:396)
+12-23 14:47:41.983 W/WindowManager(  547): 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:286)
+12-23 14:47:41.983 W/WindowManager(  547): 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:181)
+12-23 14:47:41.983 W/WindowManager(  547): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-23 14:47:41.983 W/WindowManager(  547): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-23 14:47:41.983 I/Process (  547): Sending signal. PID: 7265 SIG: 9
+12-23 14:47:41.993 W/ActivityManager(  547): setHasOverlayUi called on unknown pid: 7265
+12-23 14:47:41.998 V/WindowManagerShell(  907): Track 0 became idle
+12-23 14:47:41.998 V/WindowManagerShell(  907): All active transition animations finished
+12-23 14:47:41.998 W/Looper  (  907): Slow dispatch took 333ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@5065e65 m=0
+12-23 14:47:42.024 E/TaskPersister(  547): File error accessing recents directory (directory doesn't exist?).
+12-23 14:47:42.032 I/A       ( 1979): loading data on surface MinusOne.
+12-23 14:47:42.054 I/DropBoxManagerService(  547): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 14:47:42.063 I/DropBoxManagerService(  547): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 14:47:42.064 I/DropBoxManagerService(  547): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 14:47:42.065 I/DropBoxManagerService(  547): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 14:47:42.083 I/s.nexuslauncher( 1184): Background concurrent copying GC freed 108734(4693KB) AllocSpace objects, 1(32KB) LOS objects, 49% free, 8372KB/16MB, paused 78us,15us total 205.072ms
+12-23 14:47:42.085 D/BtGatt.ScanManager( 1110): uid 10128 isForeground true scanMode -1
+12-23 14:47:42.085 D/BtGatt.ScanManager( 1110): uid 10128 isForeground true scanMode -1
+12-23 14:47:42.106 I/ActivityManager(  547): Force stopping com.akeakademi.ake_akademi appid=10193 user=0: pkg removed
+12-23 14:47:42.273 E/TaskPersister(  547): File error accessing recents directory (directory doesn't exist?).

@@ -6877,7 +6877,7 @@ function vCards() {
   <div class="vhead"><span class="eyebrow">Aralıklı tekrar</span><h1>Tekrar kartları</h1><p>Formüller, eser–yazar eşleşmeleri, tarih kronolojisi ve İngilizce kelimeler. Unuttuğun kart sık, bildiğin kart seyrek gelir.</p></div>
   ${subTabs(TEKRAR_TABS, "kartlar")}
   <div class="grid2">${decks.map(d => { const s = deckStat(d); return `<div class="card"><div class="card-h"><h3>${esc(deckName(d))}</h3><span class="pill">${s.n} kart</span></div><p class="small muted" style="margin-bottom:12px">${s.due ? `<b>${s.due}</b> kartın tekrar zamanı geldi · ` : ""}${s.nw} yeni kart</p><button class="btn ${s.due ? "pri" : ""}" data-a="deckStart" data-d="${d}" ${s.n ? "" : "disabled"}>${s.due ? "Tekrar et" : "Çalış"}</button></div>`; }).join("")}</div>
-  <form class="card stack" data-s="addCard"><h2>Kendi kartını ekle</h2><div class="fields"><label class="f">Ön yüz<input class="in" name="f" required maxlength="140" placeholder="Örn. Sinüs teoremi"></label><label class="f">Arka yüz<input class="in" name="b" required maxlength="200" placeholder="a / sin A = 2R"></label></div><button class="btn" style="align-self:flex-start">Kartı ekle</button></form>
+  <form class="card stack" data-s="addCard"><h2>Kendi kartını ekle</h2><div class="fields"><label class="f">Ön yüz<input class="in" id="kartOn" data-i="taslak" data-k="kartF" value="${esc(taslak("kartF"))}" name="f" required maxlength="140" placeholder="Örn. Sinüs teoremi"></label><label class="f">Arka yüz<input class="in" id="kartArka" data-i="taslak" data-k="kartB" value="${esc(taslak("kartB"))}" name="b" required maxlength="200" placeholder="a / sin A = 2R"></label></div><button class="btn" style="align-self:flex-start">Kartı ekle</button></form>
   </div>`;
 }
 const deckName = d => d === "mine" ? "Benim kartlarım" : (DECKS.find(x => x.id === d) || { n: "" }).n;
@@ -6900,16 +6900,17 @@ function planGunSeridi(T, gi, ti, alt) {
 function planGorev(t, sira) {
   return `<div class="task pg-gorev${sira ? " siradaki" : ""}${t.done ? " done" : ""}" data-g="${dg(t.s)}">${sira ? `<span class="pg-sira">Sıradaki</span>` : ""}<label class="tl"><input type="checkbox" data-c="taskDone" data-id="${t.id}"${t.done ? " checked" : ""}>${gorevYazi(t)}</label>${gorevDuzBtn(t)}</div>`;
 }
+const taslak = k => (UI.tas && UI.tas[k]) || "";
 const gorevDuzBtn = t => `<button type="button" class="duz" data-a="taskEdit" data-id="${t.id}" aria-label="Görevi düzenle: ${esc(t.text)}">${icon("kalem")}</button>`;
-/* Görev formu: ekleme ve düzenleme aynı alanlar, aynı sınırlar. Düzenlenen değerler UI.gDuz'da tutulur; arka planda yeniden çizim yazılanı silmez. */
+/* Görev formu: ekleme ve düzenleme aynı alanlar, aynı sınırlar. Düzenlenen değerler UI.gDuz'da, yeni görevinkiler UI.gT'de tutulur; arka planda yeniden çizim yazılanı silmez. */
 function gorevForm(gi) {
   const D = UI.gDuz && S.plan.tasks.some(t => t.id === UI.gDuz.id) ? UI.gDuz : null; if (!D) UI.gDuz = null;
-  const g = D ? +D.day : gi, at = k => D ? ` data-i="gorevTaslak" data-k="${k}"` : "";
+  const N = D || UI.gT || {}, g = N.day !== undefined && N.day !== "" ? +N.day : gi, at = k => ` id="gorev-${k}" data-i="gorevTaslak" data-k="${k}"`;
   return `<form class="card stack${D || UI.gYeni ? " acik" : ""}" id="gorevForm" data-s="${D ? "editTask" : "addTask"}"><h2>${D ? "Görevi düzenle" : "Görev ekle"}</h2><div class="fields">
     <label class="f">Gün<select class="in" name="day"${at("day")}>${DAYS.map((d, i) => `<option value="${i}"${i === g ? " selected" : ""}>${d}</option>`).join("")}</select></label>
-    <label class="f" style="grid-column:span 2">Görev<input class="in" name="text" required maxlength="140" placeholder="Örn. 40 paragraf sorusu"${at("text")} value="${D ? esc(D.text) : ""}"></label>
-    <label class="f">Ders<select class="in" name="s"${at("s")}><option value="">Seçme</option>${subjOpts(D ? D.s : "")}</select></label>
-    <label class="f">Süre (dk)<input class="in" name="min" type="number" min="0" max="600" placeholder="60"${at("min")} value="${D && +D.min ? +D.min : ""}"></label></div>
+    <label class="f" style="grid-column:span 2">Görev<input class="in" name="text" required maxlength="140" placeholder="Örn. 40 paragraf sorusu"${at("text")} value="${esc(N.text || "")}"></label>
+    <label class="f">Ders<select class="in" name="s"${at("s")}><option value="">Seçme</option>${subjOpts(N.s || "")}</select></label>
+    <label class="f">Süre (dk)<input class="in" name="min" type="number" min="0" max="600" placeholder="60"${at("min")} value="${+N.min ? +N.min : ""}"></label></div>
     ${D ? `<div class="row"><button class="btn pri" type="submit">Kaydet</button><button type="button" class="btn ghost" data-a="taskEditIptal">Vazgeç</button><button type="button" class="btn sil" data-a="taskEditSil" data-id="${D.id}">Sil</button></div>` : `<button class="btn" style="align-self:flex-start">Ekle</button>`}</form>`;
 }
 function planBugun(T, gi, ti) {
@@ -8328,7 +8329,7 @@ Object.assign(OZ_ACT, {
   planIlkGorev() { OZ_ACT.planEkleGun({ v: UI.planGun == null ? todayIdx() : UI.planGun }); },
   planAralik(d) { UI.planAralik = d.k === "hafta" ? "hafta" : "gun"; render(); },
   planEkleGun(d) {
-    UI.gDuz = null; UI.gYeni = { day: Math.max(0, Math.min(6, +d.v || 0)) }; render();
+    UI.gDuz = null; if (UI.gT) delete UI.gT.day; UI.gYeni = { day: Math.max(0, Math.min(6, +d.v || 0)) }; render();
     const f = document.querySelector('form[data-s="addTask"]'); if (!f) return;
     const az = atlHareketAz();
     f.scrollIntoView({ block: "center", behavior: az ? "auto" : "smooth" });
@@ -8697,9 +8698,9 @@ function girisFormu(kisa) {
   const H = HESAP;
   return `${H.ayar.google ? `<a class="btn google" href="/api/hesap/google">${icon("g")}<span>Google ile devam et</span></a><div class="ya-da"><span>ya da e-postayla</span></div>` : ""}
     ${H.adim === "kod" ? `<form data-s="girisKod" class="stack" style="gap:10px"><p class="small"><b>${esc(H.eposta)}</b> adresine 8 haneli bir kod gönderdik. Gelen kutunu (ve spam klasörünü) kontrol et.</p>
-      <div class="row"><input class="in kod-in" name="kod" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="????????" aria-label="8 haneli kod" required><button class="btn pri"${H.busy ? " disabled" : ""}>${H.busy ? "Kontrol ediliyor…" : "Giriş yap"}</button></div>
+      <div class="row"><input class="in kod-in" id="girisKodAlan" data-i="taslak" data-k="girisKod" value="${esc(taslak("girisKod"))}" name="kod" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="????????" aria-label="8 haneli kod" required><button class="btn pri"${H.busy ? " disabled" : ""}>${H.busy ? "Kontrol ediliyor…" : "Giriş yap"}</button></div>
       <div class="row"><button type="button" class="linkbtn small" data-a="girisGeri">E-postayı değiştir</button><button type="button" class="linkbtn small" data-a="girisTekrar">Kodu yeniden gönder</button></div></form>`
-    : `<form data-s="girisEposta" class="row"><input class="in" name="eposta" type="email" autocomplete="email" placeholder="E-posta adresin" aria-label="E-posta adresi" value="${esc(H.eposta)}" required style="flex:1;min-width:200px"><button class="btn ${H.ayar.google ? "" : "pri"}"${H.busy ? " disabled" : ""}>${H.busy ? "Gönderiliyor…" : "Kod gönder"}</button></form>`}
+    : `<form data-s="girisEposta" class="row"><input class="in" id="girisEpostaAlan" data-i="girisEposta" name="eposta" type="email" autocomplete="email" placeholder="E-posta adresin" aria-label="E-posta adresi" value="${esc(H.eposta)}" required style="flex:1;min-width:200px"><button class="btn ${H.ayar.google ? "" : "pri"}"${H.busy ? " disabled" : ""}>${H.busy ? "Gönderiliyor…" : "Kod gönder"}</button></form>`}
     ${H.err ? `<p class="small giris-hata" role="alert" style="color:var(--bad)">${esc(H.err)}</p>` : ""}
     ${kisa ? "" : `<p class="xs muted">Giriş yaparak <a href="#kosullar">Kullanım Koşulları</a>'nı kabul etmiş olursun. Kişisel verilerin <a href="#kvkk">KVKK Aydınlatma Metni</a>'ne göre işlenir.</p>`}`;
 }
@@ -8766,7 +8767,7 @@ function tutorGirisKapisi() {
 
 Object.assign(OZ_ACT, {
   async hesapTekrarDene() { if (HESAP.busy) return; HESAP.busy = true; render(); let d = "hata"; try { d = await hesapBenDene(); } finally { HESAP.busy = false; } if (d === "ok") { render(); await hesapEsitle(); sosyalBasla(); } else if (d === "hata") toast(HESAP_DOGRULANAMADI); render(); },
-  girisGeri() { HESAP.adim = "eposta"; HESAP.err = ""; render(); const el = document.querySelector('input[name="eposta"]'); if (el) el.focus(); },
+  girisGeri() { if (UI.tas) UI.tas.girisKod = ""; HESAP.adim = "eposta"; HESAP.err = ""; render(); const el = document.querySelector('input[name="eposta"]'); if (el) el.focus(); },
   async girisTekrar() { if (HESAP.busy || !HESAP.eposta) return; HESAP.busy = true; HESAP.err = ""; render(); const { r, j } = await hesapIstek("kod-gonder", { method: "POST", body: JSON.stringify({ eposta: HESAP.eposta }) }).catch(() => ({ r: { status: 0 }, j: {} })); HESAP.busy = false; if (r.ok) toast("Yeni kod gönderildi."); else HESAP.err = hesapHata(j, r); render(); },
   async cikis() {
     const bekle = ms => new Promise(r => setTimeout(r, ms));
@@ -8777,6 +8778,7 @@ Object.assign(OZ_ACT, {
     saveLocal(); /* hesaba ulaşmayan değişiklik, hesaba bağlı yerel kopyada (ake.sahip değişmez) güncel upd ile durur; aynı hesapla girince gönderilir */
     let tamam = false; try { const { r } = await hesapIstek("cikis", { method: "POST" }); tamam = r.ok; } catch (e) { }
     if (!tamam) { paintSave(); toast("Çıkış yapılamadı: sunucuya ulaşılamadı. Hesabın bu cihazda hâlâ açık." + (bekleyen ? " Son değişikliklerin hesabına ulaştığı doğrulanamadı; bu cihazda saklanıyor, bağlantı gelince tekrar denenecek." : " İlerlemen kayıtlı.") + " Bağlantı gelince tekrar dene."); return; }
+    UI.tas = null; UI.gT = null; OB.name = "";   /* yazılıp gönderilmemiş metin sonraki kullanıcıya görünmez */
     const ad = HESAP.user && HESAP.user.eposta;
     HESAP.user = null; HESAP.paket = null; HESAP.kullanim = null; HESAP.limit = null; HESAP.ucr = null; HESAP.kilit = null; sosyalSifirla(); cloud.col = null; cloud.state = "local"; AI.fn = null; AI.images = false; render();
     toast(bekleyen ? "Çıkış yapıldı, ama son değişikliklerin hesabına ulaştığı doğrulanamadı. Bunlar bu cihazda " + (ad || "bu") + " hesabına bağlı olarak saklandı ve aynı hesapla tekrar girince gönderilir; başka hesaba karışmaz." : "Çıkış yapıldı. Bu cihazdaki ilerlemen duruyor.");
@@ -8821,7 +8823,7 @@ const HESAP_SUB = {
     if (HESAP.adim === "kod") { const el = document.querySelector(".kod-in"); if (el) el.focus(); }
   },
   async girisKod(fd) {
-    const k = String(fd.get("kod") || "").replace(/\D/g, ""); if (![6, 8].includes(k.length) || HESAP.busy) { HESAP.err = HESAP_HATA.kod_gecersiz; render(); return; }
+    const k = String(fd.get("kod") || "").replace(/\D/g, ""); if (UI.tas) UI.tas.girisKod = ""; if (![6, 8].includes(k.length) || HESAP.busy) { HESAP.err = HESAP_HATA.kod_gecersiz; render(); return; }
     HESAP.busy = true; HESAP.err = ""; render();
     const { r, j } = await hesapIstek("kod-dogrula", { method: "POST", body: JSON.stringify({ eposta: HESAP.eposta, kod: k }) }).catch(() => ({ r: { status: 0 }, j: {} }));
     HESAP.busy = false;
@@ -9739,7 +9741,7 @@ const OB = { adim: 1, name: "", alan: "", hedef: 0, gunluk: 0 };
 function obKart(goal) {
   const A = OB.adim, alan = OB.alan || S.profile.alan || "SAY", gun = OB.gunluk || goal || 40;
   const chip = (act, k, v, l, on) => `<button type="button" class="ob-chip${on ? " on" : ""}" data-a="${act}" data-k="${k}" data-v="${v}">${l}</button>`;
-  const govde = A === 1 ? `<label class="f">Adın<input class="in" id="obAd" autocomplete="given-name" placeholder="Adını yaz" value="${esc(OB.name)}" maxlength="40"></label>
+  const govde = A === 1 ? `<label class="f">Adın<input class="in" id="obAd" data-i="obAd" autocomplete="given-name" placeholder="Adını yaz" value="${esc(OB.name)}" maxlength="40"></label>
       <div class="f"><span>Alanın</span><div class="ob-chips">${Object.entries(ALAN).map(([k, v]) => chip("obSec", "alan", k, v, alan === k)).join("")}</div></div>`
     : A === 2 ? `<div class="f"><span>Hedef YKS puanın ne? <small class="muted">(sonra değiştirebilirsin)</small></span><div class="ob-chips">${[350, 400, 450, 480].map(v => chip("obSec", "hedef", v, v, OB.hedef === v)).join("")}${chip("obSec", "hedef", 0, "Bilmiyorum", !OB.hedef)}</div></div><p class="small muted" style="margin:0">Hedefine göre her ders için kaç net gerektiğini Gelişimim sayfasında göstereceğiz.</p>`
     : `<div class="f"><span>Günde kaç soru çözmek istersin?</span><div class="ob-chips">${[20, 40, 60, 100].map(v => chip("obSec", "gunluk", v, v + " soru", gun === v)).join("")}</div></div><p class="small muted" style="margin:0">Alışkanlık oluşturmak için küçük başla; hedefi istediğin zaman değiştirebilirsin.</p>`;
@@ -11105,7 +11107,7 @@ function render() {
   APP.innerHTML = `${header()}<div class="shell"><aside class="side" aria-label="Bölümler">${navHTML(r)}</aside><main id="main">${(RUN && UI.inRun) ? "" : duyuruBanner()}${main}${(RUN && UI.inRun) ? "" : siteFoot()}</main></div>${tabbar(r)}${UI.menu ? menuSheet(r) : ""}${UI.modal ? modalHTML() : ""}${UI.toast ? `<div class="toast" role="status">${esc(UI.toast)}${UI.toastGeri ? `<button type="button" class="toast-geri" data-a="taskUndo">Geri al</button>` : ""}</div>` : ""}`;
   }
   if (!adminMode() && r !== "tanitim" && r !== "odak" && !(RUN && UI.inRun)) setTimeout(atl3dIlk, 0);
-  if (aid) { const el = document.getElementById(aid); if (el && el !== document.activeElement) { el.focus({ preventScroll: true }); if (sel && el.setSelectionRange) try { el.setSelectionRange(sel[0], sel[1]); } catch (e) { } } }
+  if (aid) { const el = document.getElementById(aid); if (el && el !== document.activeElement) { el.focus({ preventScroll: true }); if (sel && el.setSelectionRange) try { el.setSelectionRange(sel[0], sel[1]); } catch (e) { } else if (/^(email|number)$/.test(el.type)) { const v = el.value; el.value = ""; el.value = v; } } }
   const ci = document.getElementById("chatIn"); if (ci) { ci.style.height = "auto"; ci.style.height = Math.min(160, ci.scrollHeight) + "px"; }
   if (UI.scrollChat) { UI.scrollChat = false; chatScrollToLatest(); }
   HRK.sync(r, !!(RUN && UI.inRun));
@@ -11448,7 +11450,9 @@ const CHG = {
 };
 const INP = {
   bankQ(el) { UI.bank.q = el.value; UI.bank.lim = 40; const l = document.getElementById("bankList"), c = document.getElementById("bankCount"); if (l) l.innerHTML = bankList(); const n = bankFiltered().length; if (c) c.textContent = n + " soru"; const bt = document.getElementById("bankAllBtn"); if (bt) { bt.textContent = bankAllEtiket(n); bt.disabled = !n; } },
-  gorevTaslak(el) { if (UI.gDuz) UI.gDuz[el.dataset.k] = el.value; },
+  gorevTaslak(el) { (UI.gDuz || (UI.gT = UI.gT || {}))[el.dataset.k] = el.value; },
+  /* Yazılan metin, eşitleme bitince ya da tema değişince yapılan yeniden çizimde silinmesin. Yalnız bellekte durur, saklanmaz. */
+  obAd(el) { OB.name = el.value; }, girisEposta(el) { HESAP.eposta = el.value; }, taslak(el) { (UI.tas = UI.tas || {})[el.dataset.k] = el.value; },
   chatDraft(el) { UI.chatDraft = el.value; el.style.height = "auto"; el.style.height = Math.min(160, el.scrollHeight) + "px"; },
   paraDraft(el) { UI.paraDraft[el.dataset.id] = el.value; }
 };
@@ -11462,8 +11466,8 @@ const SUB = {
     UI.gDuz = null; if (!t) { render(); toast("Bu görev artık planında yok."); return; }
     Object.assign(t, gorevAlan(fd, text)); touch("plan"); toast("Görev güncellendi."); gorevOdak(t.id);
   },
-  addTask(fd, f) { const text = String(fd.get("text") || "").trim(); if (!text) return; S.plan.tasks.push({ id: uid(), ...gorevAlan(fd, text), done: false }); UI.gYeni = null; touch("plan"); render(); },
-  addCard(fd) { const f = String(fd.get("f") || "").trim(), b = String(fd.get("b") || "").trim(); if (!f || !b) return; S.myCards.push({ id: uid(), f, b }); touch("cards"); render(); toast("Kart \"Benim kartlarım\" destesine eklendi."); },
+  addTask(fd, f) { const text = String(fd.get("text") || "").trim(); if (!text) return; S.plan.tasks.push({ id: uid(), ...gorevAlan(fd, text), done: false }); UI.gYeni = null; UI.gT = null; touch("plan"); render(); },
+  addCard(fd) { const f = String(fd.get("f") || "").trim(), b = String(fd.get("b") || "").trim(); if (!f || !b) return; S.myCards.push({ id: uid(), f, b }); if (UI.tas) UI.tas.kartF = UI.tas.kartB = ""; touch("cards"); render(); toast("Kart \"Benim kartlarım\" destesine eklendi."); },
   summary(fd) { const s = fd.get("s"), t = String(fd.get("t") || "").trim(); if (!t || !SUBJ[s]) return; aiStream("sum", `${AI_RULES}\n\n${SUBJ[s].n} dersindeki "${t}" konusunu YKS'ye hazırlanan bir öğrenciye özetle: temel kavramlar, formüller ya da kurallar, ÖSYM'nin bu konuyu nasıl sorduğu, sık yapılan 2-3 hata ve kısa çözümlü bir örnek. En fazla 25 satır.`, { cache: { gcTime: 86400000 } }); }
 };
 

@@ -14,12 +14,15 @@ import 'esik.dart';
 import 'ortak.dart';
 import 'plan.dart';
 import 'soru.dart';
+import 'tanisma.dart';
 import 'tema.dart';
 
 /// Ana sayfa: karşılama kartı, bugünün hedefi (hesaptaki gerçek günlük sayılar), zayıf konular ve mobilde henüz olmayan bölümler.
 class AnaSayfa extends StatefulWidget {
   final UygulamaModeli model;
   final void Function(HesapVerisi) veriGeldi;
+  /// Üretimde HEP açık. Yalnız tanışmayla ilgisi olmayan eski testler (profilsiz sahte hesap) kapatır; kendi testi (tanisma_test.dart) açar.
+  static bool tanismaAcik = true;
   const AnaSayfa({super.key, required this.model, required this.veriGeldi});
   @override
   State<AnaSayfa> createState() => _AnaSayfaState();
@@ -37,9 +40,11 @@ class _AnaSayfaState extends State<AnaSayfa> {
   Future<HesapVerisi> _yukle() async {
     final v = await widget.model.hesapVerisi();
     widget.veriGeldi(v);
+    _tanisma = v.tanismaTamam || !AnaSayfa.tanismaAcik ? null : (_tanisma ?? v); // yazılan taslak, sayfa yenilenince kaybolmaz
     return v;
   }
 
+  HesapVerisi? _tanisma; // doluysa tanışma adımları gösterilir (profil henüz tamamlanmamış)
   bool _gorevMesgul = false;
 
   /// Bugünün plan görevini işaretler: planı sürümle okur, koşullu yazar (409'da yeniden dener), sonra hesabı yeniler.
@@ -56,6 +61,12 @@ class _AnaSayfaState extends State<AnaSayfa> {
     } finally {
       if (mounted) setState(() => _gorevMesgul = false);
     }
+  }
+
+  void _tanismaBitti() {
+    if (!mounted) return;
+    setState(() => _tanisma = null);
+    unawaited(_yenile());
   }
 
   Future<void> _yenile() async {
@@ -86,6 +97,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
             ust: [
               DevamKarti(key: ValueKey('devam-${widget.model.kullanici?.id}'), model: widget.model),
               ListenableBuilder(listenable: widget.model, builder: (_, __) => _RotaOdagi(model: widget.model, veri: v, durum: durum, hata: s.error, tekrar: _yenile)),
+              if (_tanisma != null) Padding(padding: const EdgeInsets.only(top: 14), child: Tanisma(key: const ValueKey('tanisma'), model: widget.model, veri: _tanisma!, bitti: _tanismaBitti)),
             ],
             sol: sol,
             sag: [...sag, const SizedBox(height: 14), const _MobildeYok()],

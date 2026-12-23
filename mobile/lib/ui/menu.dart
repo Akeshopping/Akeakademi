@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../durum/uygulama.dart';
+import '../veri/hesap_verisi.dart' show alanAdlari;
 import 'ake_tasarim.dart';
 import 'ayarlar.dart';
 import 'gelisim.dart';
@@ -69,10 +70,12 @@ class _Liste extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
-    final ad = model.kullanici?.ad.trim() ?? '';
+    final ad = model.gorunenAd;
+    final v = model.sonVeri;
+    final profil = v == null || !v.tanismaTamam ? '' : [alanAdlari[v.alan] ?? '', 'günde ${v.gunlukHedef} soru', if (v.hedefPuan > 0) 'hedef ${v.hedefPuan} puan'].where((e) => e.isNotEmpty).join(' · ');
     final eposta = model.kullanici?.eposta ?? '';
     final baslik = ad.isNotEmpty ? ad : eposta;
-    final bas = baslik.isEmpty ? '?' : baslik.substring(0, 1).toUpperCase();
+    final bas = basHarf(baslik);
     Widget satir(String anahtar, IconData ic, String ad, String alt, MenuSayfasi s) {
       return Padding(
         padding: const EdgeInsets.only(bottom: 10),
@@ -109,7 +112,11 @@ class _Liste extends StatelessWidget {
       children: [
         const Text('Menü', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15)),
         const SizedBox(height: 14),
-        KartKutu(
+        Semantics(
+          button: true,
+          label: 'Öğrenci profilin: $baslik${profil.isEmpty ? '' : ', $profil'}. Düzenlemek için dokun.',
+          child: ExcludeSemantics(child: AkeDokun(basinca: () => model.menuyeGit(MenuSayfasi.ayarlar), child: KartKutu(
+          key: const ValueKey('menu-profil'),
           child: Row(children: [
             Container(width: 48, height: 48, alignment: Alignment.center, decoration: BoxDecoration(color: AkeTok.acik.mercanAcik, shape: BoxShape.circle), child: Text(bas, style: const TextStyle(color: AkeTok.murekkepSabit, fontWeight: FontWeight.w700, fontSize: 18))),
             const SizedBox(width: 14),
@@ -117,10 +124,12 @@ class _Liste extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(baslik, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
                 if (ad.isNotEmpty && eposta.isNotEmpty) Text(eposta, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: t.murekkep2, fontSize: 13)),
+                if (profil.isNotEmpty) Text(profil, key: const ValueKey('menu-profil-ozet'), style: TextStyle(color: t.murekkep2, fontSize: 13, height: 1.3)),
               ]),
             ),
+            Icon(Icons.chevron_right_rounded, color: t.murekkep3),
           ]),
-        ),
+        )))),
         const SizedBox(height: 14),
         satir('gelisim', Icons.show_chart_rounded, 'Gelişim', 'Çözülen soru, doğruluk, konu başarısı', MenuSayfasi.gelisim),
         satir('plan', Icons.event_note_rounded, 'Plan', 'Haftalık görevlerini ekle, işaretle, düzenle', MenuSayfasi.plan),

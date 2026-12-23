@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:ake_akademi/ui/ana_sayfa.dart';
 import 'package:ake_akademi/ui/soru.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -11,6 +12,7 @@ class SahteSunucu {
   /// Eski testler hak bildirimi OLMADAN açılan akışları sınar: burada kapatılır. Bildirimin kendi testi (hak_bildirimi_test.dart) açık bırakır.
   SahteSunucu() {
     SoruEkrani.hakBildirimiAcik = false;
+    AnaSayfa.tanismaAcik = false; // aynı kural: tanışma adımlarının kendi testi (tanisma_test.dart) açar
   }
   static const anahtar = 'a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4';
   final List<http.Request> istekler = [];

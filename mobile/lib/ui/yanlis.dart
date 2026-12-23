@@ -128,16 +128,16 @@ class _YanlisSekmesiState extends State<YanlisSekmesi> {
           Text('Yanlış ya da boş bıraktığın sorular 1, 3 ve 7 gün sonra yeniden karşına çıkar. Üç tekrarda da doğru çözersen öğrenilmiş sayılır.', style: TextStyle(color: t.murekkep2, height: 1.4)),
           const SizedBox(height: 14),
           Wrap(spacing: 8, runSpacing: 8, children: [
-            _Cip('Tekrar edilecek (${acik.length})', key: const ValueKey('defter-acik'), secili: !_ogrenilenler, basinca: () => setState(() => _ogrenilenler = false)),
-            _Cip('Öğrenilenler (${bitti.length})', key: const ValueKey('defter-ogrenilen'), secili: _ogrenilenler, basinca: () => setState(() => _ogrenilenler = true)),
+            SecimCipi('Tekrar edilecek (${acik.length})', key: const ValueKey('defter-acik'), secili: !_ogrenilenler, basinca: () => setState(() => _ogrenilenler = false)),
+            SecimCipi('Öğrenilenler (${bitti.length})', key: const ValueKey('defter-ogrenilen'), secili: _ogrenilenler, basinca: () => setState(() => _ogrenilenler = true)),
           ]),
           if (dersler.length > 1) ...[
             const SizedBox(height: 10),
             Text('Ders', style: TextStyle(color: t.murekkep2, fontSize: 13, fontWeight: FontWeight.w600)),
             const SizedBox(height: 6),
             Wrap(spacing: 8, runSpacing: 8, children: [
-              _Cip('Tümü', key: const ValueKey('defter-ders-tumu'), secili: ders == null, basinca: () => setState(() => _ders = null)),
-              for (final d in dersler) _Cip(Katalog.dersAdi(d), key: ValueKey('defter-ders-$d'), secili: ders == d, basinca: () => setState(() => _ders = d)),
+              SecimCipi('Tümü', key: const ValueKey('defter-ders-tumu'), secili: ders == null, basinca: () => setState(() => _ders = null)),
+              for (final d in dersler) SecimCipi(Katalog.dersAdi(d), key: ValueKey('defter-ders-$d'), secili: ders == d, basinca: () => setState(() => _ders = d)),
             ]),
           ],
           if (_islemHatasi != null) ...[
@@ -175,34 +175,6 @@ class _YanlisSekmesiState extends State<YanlisSekmesi> {
             if (liste.length > 80) Text('İlk 80 soru gösteriliyor.', style: TextStyle(color: t.murekkep3, fontSize: 13)),
           ],
         ],
-      ),
-    );
-  }
-}
-
-/// Tek seçimli hap (en az 48 dp).
-class _Cip extends StatelessWidget {
-  final String metin;
-  final bool secili;
-  final VoidCallback basinca;
-  const _Cip(this.metin, {super.key, required this.secili, required this.basinca});
-  @override
-  Widget build(BuildContext context) {
-    final t = context.ake;
-    return Semantics(
-      button: true,
-      selected: secili,
-      label: metin,
-      child: ExcludeSemantics(
-        child: AkeDokun(
-          basinca: basinca,
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 48),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            decoration: BoxDecoration(color: secili ? t.mercanYumusak : t.kart, borderRadius: BorderRadius.circular(12), border: Border.all(color: secili ? t.mercan : t.cizgiGuclu, width: secili ? 2 : 1)),
-            child: Column(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [Text(metin, style: TextStyle(color: secili ? t.mercan : t.murekkep, fontWeight: FontWeight.w700, fontSize: 14))]),
-          ),
-        ),
       ),
     );
   }

@@ -10,7 +10,7 @@ Mobil altyapı kuralları (değişmedi): Bearer oturum anahtarı, WebView yok, w
 | Ana sayfa · karşılama, kalan gün | Ana sayfa | **Salt okunur** | `profile.examDate` (yoksa 2027-06-19), kalan gün yerelde hesaplanır |
 | Ana sayfa · bugünün hedefi | Ana sayfa | **Salt okunur** | `stats.daily` + `profile.gunluk` (yoksa 40); veri yoksa uydurma yok |
 | Ana sayfa · tekrar önerisi | Ana sayfa | **Salt okunur** | `stats.topic` içinde en az 5 soru çözülmüş en düşük başarılı konular |
-| Ana sayfa · "Seni tanıyalım" (ad/alan düzenleme) | — | **Yok** | Profil yazma mobilde kapalı |
+| Ana sayfa · "Seni tanıyalım" (ad, alan, hedef puan, günlük hedef) | Ana sayfa | **Gerçek (sahte sunucuyla testli)** | Sitedeki üç adım; `profile` belgesine son adımda tek koşullu yazma (`name`, `alan`, `hedefPuan`, `gunluk`, `ok`), bilinmeyen alanlar korunur |
 | Soru çöz (Stüdyo) · sınav → ders → konu | Soru çöz sekmesi | **Gerçek** | `GET /api/soru/ozet` |
 | Soru çöz · zorluk (Karışık/Kolay/Orta/Zor) | Konu ekranı | **Gerçek** | `oturum` isteğinde `zorluk: 1\|2\|3`; seçilmezse alan gönderilmez |
 | Soru çöz · soru, 5 şık, cevap, açıklama, sonuç | Soru ekranı | **Gerçek** | `oturum` / `cevap` / `bitir`; cevap anahtarı cevaptan sonra gelir |
@@ -24,7 +24,7 @@ Mobil altyapı kuralları (değişmedi): Bearer oturum anahtarı, WebView yok, w
 | Planım | Menü → Plan | **Gerçek** | Görev ekle/düzenle/işaretle/sil, haftayı sıfırla; `plan` belgesi koşullu yazma (`_b`/`_h`), 409'da yeniden okuyup dener; bilinmeyen alanlar korunur |
 | Gelişimim | Menü → Gelişim | **Salt okunur** | Günlük çözülen/doğru, konu başarısı; site rozet/seri/grafik ayrıntıları yok |
 | Ayarlar · görünüm | Menü → Ayarlar | **Gerçek** | Sistem / Açık / Koyu (yerel) |
-| Ayarlar · profil (ad, alan, günlük hedef, sınav tarihi) | Menü → Ayarlar | **Gerçek** | `profile` belgesi koşullu yazma; bilinmeyen alanlar korunur |
+| Ayarlar · öğrenci profili (ad, alan, günlük hedef, hedef puan, sınav tarihi) | Menü → profil kartı ya da Ayarlar | **Gerçek** | Yalnız DEĞİŞEN alanlar koşullu yazılır; başka cihazda bu arada değişen alan ezilmez |
 | Ayarlar · çıkış | Menü → Ayarlar | **Gerçek** | `POST /api/hesap/cikis` + yerel anahtar silme |
 | Plan · Odak odası | Plan sayfası | **Gerçek (testli; Preview'da uç doğrulandı)** | Odak 25 / Mola 5 dk, Başlat·Duraklat·Devam·Sıfırla; süre duvar saatinden hesaplanır (arka plana gidip dönünce, uygulama kapanıp açılınca doğru); biten tur `POST /api/soru/odak` ile günlük odak dakikasına yazılır (tur kimliği tek seferlik, tekrarda çift sayılmaz, günde en çok 16 tur). Süre dolunca bildirim yok |
 | Ayarlar · bildirimler | — | **Yok** | Bildirim altyapısı mobilde yok |

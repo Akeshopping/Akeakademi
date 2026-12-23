@@ -495,14 +495,19 @@ void main() {
       return m;
     }
 
-    Future<void> menudenGit(String anahtar) async {
-      await t.tap(find.byKey(const ValueKey('sekme-4')));
-      await t.pumpAndSettle();
+    /// Menü açıkken satırı bulur (kısa ekranda alt satırlar tembel listede henüz kurulmamış olabilir: öğrenci gibi kaydırılır) ve dokunur.
+    Future<void> menuSatiri(String anahtar) async {
       if (find.byKey(ValueKey('menu-$anahtar')).evaluate().isEmpty) await t.scrollUntilVisible(find.byKey(ValueKey('menu-$anahtar')), 200, scrollable: find.byType(Scrollable).last);
       await t.ensureVisible(find.byKey(ValueKey('menu-$anahtar')));
       await t.pumpAndSettle();
       await t.tap(find.byKey(ValueKey('menu-$anahtar')));
       await t.pumpAndSettle();
+    }
+
+    Future<void> menudenGit(String anahtar) async {
+      await t.tap(find.byKey(const ValueKey('sekme-4')));
+      await t.pumpAndSettle();
+      await menuSatiri(anahtar);
     }
 
     Future<void> dokun(String metin) async {
@@ -579,8 +584,7 @@ void main() {
       expect(s.premiumIstekleri.where((e) => e.startsWith('POST /rota-yenile')), isEmpty, reason: 'vazgeçince istek yok');
       await t.tap(find.byKey(const ValueKey('menu-geri')));
       await t.pumpAndSettle();
-      await t.tap(find.byKey(const ValueKey('menu-analiz')));
-      await t.pumpAndSettle();
+      await menuSatiri('analiz'); // Menü'ye profil kartı eklendi: 320 dp'de bu satır ilk görünümün altında
       expect(find.byKey(const ValueKey('analiz-devam')), findsOneWidget);
       await ek('87-premium-analiz-$tema');
       await t.scrollUntilVisible(find.byKey(const ValueKey('analiz-denemeler')), 300, scrollable: find.byType(Scrollable).last);

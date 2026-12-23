@@ -5857,7 +5857,7 @@ async function alanYaz(a) {
     if (!hid || hesapKimlik() !== hid) return;   /* hesap değişti: başka hesabın belgesine yazılmaz */
     if (S.sv[a] === undefined || deneme) {
       const { r, j } = await hesapIstek("veri");
-      if (r.status === 401) throw { code: "not_granted" };
+      if (r.status === 401) { HESAP.user = null; throw { code: "not_granted" }; }   /* oturum düştü: ekran "giriş yap" göstersin, sessizce yalnız bu cihaza kaydetmesin */
       if (!r.ok || (j.hesap && j.hesap !== hid)) throw { code: "network" };
       if (hesapKimlik() !== hid) return;
       const uzak = (j.alanlar || {})[a];

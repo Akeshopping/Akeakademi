@@ -213,3 +213,11 @@ test("23) aynı durum ESKİ sekmeyle: boş profil dolu profili silmez, sıfırla
   e.S.profile = VARS({ hedefPuan: 440 }); e.f.cloud.col = e.f.cloud.col || null; e.f.touch("profile", "plan"); await e.yaz(); await e.ac();
   assert.deepEqual(OZ(belge(c, "profile").profile), ["Deniz", 20, true, 440, "2027-06-19"]); assert.deepEqual(Object.keys(planOf(c)), ["a"]);
 });
+test("24) oturum düşünce okuma da yazma da öğrenciyi 'giriş yap' durumuna getirir; bekleyen değişiklik cihazda kalır", async () => {
+  for (const ilkOkuma of [true, false]) {
+    const c = await kisi("es24" + ilkOkuma + "@ornek.com"), S = bosS(), HESAP = { user: { id: c.kid } };
+    const f = vm.runInNewContext(YENI + "\n({ alanYaz })", { ...ortak(S, { kid: c.kid }), HESAP, AREA: { profile: ["profile"] }, hesapKimlik: () => c.kid, pack: () => ({ _u: S.upd.profile, profile: S.profile }), hesapIstek: async () => ({ r: { status: 401, ok: false }, j: { error: "giris" } }) });
+    S.profile = VARS({ name: "Ece", ok: true }); S.upd.profile = simdi(); if (!ilkOkuma) S.sv.profile = 5;
+    await assert.rejects(f.alanYaz("profile"), e => e.code === "not_granted"); assert.equal(HESAP.user, null); assert.equal(S.profile.name, "Ece"); assert.notEqual(S.upd.profile, S.sv.profile);
+  }
+});

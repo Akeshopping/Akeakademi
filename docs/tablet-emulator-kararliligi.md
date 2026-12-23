@@ -31,6 +31,7 @@ Tarih: 23 Aralık 2026. Bu belge yalnız **CI emülatörünü** anlatır; gerçe
 | 6 | 51183417444 | aynı ayar, asıl CI işinde (APK emülatör açıkken derleniyor) | Emülatör çökmedi; 1180 dp'lik 2 iş düştü: Gradle ~10 dk sürerken Android'in sistem servisi yanıt veremeyip kapandı (Watchdog), uygulama kurulamadı |
 | 7 | 51191160843 | aynı ayar, asıl CI işinde, APK önceden derleniyor | **5/5 tablet işi geçti** (820/1180 × 1.0/1.5, döndürme ve bölünmüş ekran), iş süresi 12–21 dk |
 | 8 | 51341521708 | aynı ayar, PR #94 | Emülatör çökmedi. 820 × 1.5, 1180 × 1.5 ve pencere işi geçti. 820 × 1.0 düştü, 1180 × 1.0 60 dakikada bitmedi: Android açılıştan hemen sonra uygulama penceresini yeniden kurdu, sürücü kapanan eski pencereye takıldı, test hiç başlamadı |
+| 9 | 51355843647 | sakinleşme beklemesi + bağlantı sınırı, PR #94 | 820 ve 1180, × 1.0 ve × 1.5: dört iş de geçti, yineleme kullanılmadı. Pencere işi × 1.0'da düştü: bölünmüş ekrandan çıkış komutu sonuçsuz kaldı, pencere 553 dp'de kaldı; × 1.5 geçti |
 
 6. turdan sonra asıl işte de APK, emülatör açılmadan derlenir (4. ve 5. turdaki sıra).
 
@@ -52,3 +53,4 @@ Tarih: 23 Aralık 2026. Bu belge yalnız **CI emülatörünü** anlatır; gerçe
 - Emülatör sürümü yükseltilecekse önce bu iş yeni sürümle denenmeli.
 - Yayın adayı dalında tablet işi hâlâ atlanıyor (`mobil.yml`, gerekçesi eski çökme). Gerekçe ortadan kalktı; yeniden açmak ayrı karardır.
 - 8. turdan sonra: uygulama açılmadan önce sistem yapılandırmasının 45 saniye değişmemesi beklenir (`SISTEM_SAKIN`). Sürücü 300 saniyede bağlanamazsa sürüş durdurulur ve yalnız bir kez yinelenir (`TABLET_BAGLANTI_TEKRAR`). Sürücü bağlandıysa test başlamıştır; hiçbir test hatası, eksik görüntü ya da ölçü hatası yinelenmez (`tests/emulator-tablet.test.mjs`).
+- 9. turdan sonra: bölünmüş ekrandan çıkıldığı sistemden okunur, çıkılmadıysa komut en çok üç kez denenir (`BIRLESTIRME`). Testin pencere ölçüsü denetimi aynıdır.

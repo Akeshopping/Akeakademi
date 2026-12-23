@@ -15,10 +15,16 @@ wmshell() { $ADB shell dumpsys activity service SystemUIService WMShell "$@" 2>&
 gorev() { $ADB shell am stack list 2>/dev/null | tr -d '\r' | grep -oE "taskId=[0-9]+: $1/" | head -1 | grep -oE '[0-9]+' | head -1; }
 bolunmus_mu() { $ADB shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -E "mWindowingMode=multi-window|windowingMode=multi-window|mode=multi-window" | head -2; }
 
-birlestir() {   # bölünmüş ekrandan çık, uygulama öne
-  [ -n "$(bolunmus_mu)" ] || return 0
-  $ADB shell am force-stop com.android.settings
-  sleep 2
+uygulama_bolunmus() { $ADB shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -E "[mM]ode=multi-window" | grep "$PAKET" | head -1; }   # yalnız uygulamanın kendi görevi: boş bölme kapları sistemde kalabilir
+birlestir() {   # bölünmüş ekrandan çık, uygulama öne. Çıkıldığı sistemden okunur: yavaş emülatörde tek komut sonuçsuz kalabiliyor (koşu 51355843647).
+  local n; [ -n "$(uygulama_bolunmus)" ] || return 0
+  for n in 1 2 3; do
+    $ADB shell am force-stop com.android.settings; sleep 2
+    [ -z "$(uygulama_bolunmus)" ] && { yaz "BIRLESTIRME: deneme=$n"; return 0; }
+    wmshell splitscreen exitSplitScreen "$(gorev "$PAKET")" | tail -2; sleep 3
+    [ -z "$(uygulama_bolunmus)" ] && { yaz "BIRLESTIRME: deneme=$n (exitSplitScreen)"; return 0; }
+  done
+  yaz "BIRLESTIRME_OLMADI"
 }
 bol() {   # uygulama + Ayarlar yan yana
   local benim diger

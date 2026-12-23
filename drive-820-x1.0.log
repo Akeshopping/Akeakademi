@@ -1,0 +1,63 @@
+Installing apk/genislik-820.apk...                                 18.8s
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:44819/y4N5xEw4khQ=/
+VMServiceFlutterDriver: Isolate found with number: 771822474583667
+W/emi.ake_akademi( 3018): Accessing hidden method Landroid/view/accessibility/AccessibilityNodeInfo;->getSourceNodeId()J (unsupported,test-api, reflection, allowed)
+W/emi.ake_akademi( 3018): Accessing hidden method Landroid/view/accessibility/AccessibilityRecord;->getSourceNodeId()J (unsupported, reflection, allowed)
+W/emi.ake_akademi( 3018): Accessing hidden field Landroid/view/accessibility/AccessibilityNodeInfo;->mChildNodeIds:Landroid/util/LongArray; (unsupported, reflection, allowed)
+W/emi.ake_akademi( 3018): Accessing hidden method Landroid/util/LongArray;->get(I)J (unsupported, reflection, allowed)
+D/AccessibilityBridge( 3018): Setting not found: accessibility_display_inversion_enabled, using default: 0
+VMServiceFlutterDriver: Waiting for isolate 771822474583667 to be runnable.
+VMServiceFlutterDriver: Waiting for isolate 771822474583667 to be runnable.
+D/FlutterRenderer( 3018): Width is zero. 0,0
+VMServiceFlutterDriver: Waiting for isolate 771822474583667 to be runnable.
+D/CompatibilityChangeReporter( 3018): Compat change id reported: 237531167; UID 10192; state: DISABLED
+W/OpenGLRenderer( 3018): Unknown dataspace 0
+I/Choreographer( 3018): Skipped 1375 frames!  The application may be doing too much work on its main thread.
+VMServiceFlutterDriver: Isolate 771822474583667 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+D/FlutterRenderer( 3018): Width is zero. 0,0
+D/FlutterJNI( 3018): Sending viewport metrics to the engine.
+W/OpenGLRenderer( 3018): Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+W/OpenGLRenderer( 3018): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+I/Gralloc4( 3018): mapper 4.x is not supported
+E/OpenGLRenderer( 3018): Unable to match the desired swap behavior.
+W/System  ( 3018): ClassLoader referenced unknown path: 
+D/nativeloader( 3018): Configuring clns-7 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~IVgHGbq5zdTE21lSrfOy0A==/com.akeakademi.ake_akademi-Lo3nLm12peXbLSQiQLeJPg==/lib/x86_64:/data/app/~~IVgHGbq5zdTE21lSrfOy0A==/com.akeakademi.ake_akademi-Lo3nLm12peXbLSQiQLeJPg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.akeakademi.ake_akademi
+I/emi.ake_akademi( 3018): Background concurrent copying GC freed 13153(1034KB) AllocSpace objects, 3(60KB) LOS objects, 49% free, 2696KB/5391KB, paused 227us,5us total 560.609ms
+W/WindowOnBackDispatcher( 3018): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@9b6b95f
+W/IntentUtils( 3018): Intent verification failed: The intent Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x30000000 cmp=com.akeakademi.ake_akademi/.MainActivity (has extras) } (with extras: android.util.MapCollections$KeySet@21803495) sent to com.akeakademi.ake_akademi/.MainActivity was not sent by this app. This intent will be IGNORED in release builds to prevent security vulnerabilities. If this launch was internal, see https://docs.flutter.dev/release/breaking-changes/stricter-android-entrypoint-intent-verification for migration options.
+I/flutter ( 3018): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+VMServiceFlutterDriver: Flutter Driver extension is taking a long time to become available. Ensure your test app (often "lib/main.dart") imports "package:flutter_driver/driver_extension.dart" and calls enableFlutterDriverExtension() as the first call in main().
+D/AutofillManager( 3018): Fill dialog is enabled:false, hints=[]
+D/AccessibilityBridge( 3018): Setting not found: accessibility_display_inversion_enabled, using default: 0
+D/FlutterRenderer( 3018): Width is zero. 0,0
+Unhandled exception:
+DriverError: Failed to fulfill GetHealth due to remote error
+Original error: [Sentinel kind: Collected, valueAsString: <collected>] from ext.flutter.driver()
+Original stack trace:
+#0      new _OutstandingRequest (package:vm_service/src/vm_service.dart:280:34)
+#1      VmService._call.<anonymous closure> (package:vm_service/src/vm_service.dart:1962:25)
+#2      VmService._call (package:vm_service/src/vm_service.dart:1974:8)
+#3      VmService.callServiceExtension (package:vm_service/src/vm_service.dart:1913:14)
+#4      VMServiceFlutterDriver.sendCommand (package:flutter_driver/src/driver/vmservice_driver.dart:325:12)
+#5      FlutterDriver.checkHealth (package:flutter_driver/src/driver/driver.dart:201:34)
+#6      VMServiceFlutterDriver.connect (package:flutter_driver/src/driver/vmservice_driver.dart:246:40)
+<asynchronous suspension>
+#7      integrationDriver (package:integration_test/integration_test_driver_extended.dart:83:14)
+<asynchronous suspension>
+#8      main (file:///home/runner/work/Akeakademi/Akeakademi/mobile/test_driver/integration_test.dart:7:3)
+<asynchronous suspension>
+
+
+#0      VMServiceFlutterDriver.sendCommand (package:flutter_driver/src/driver/vmservice_driver.dart:338:7)
+<asynchronous suspension>
+#1      FlutterDriver.checkHealth (package:flutter_driver/src/driver/driver.dart:201:28)
+<asynchronous suspension>
+#2      VMServiceFlutterDriver.connect (package:flutter_driver/src/driver/vmservice_driver.dart:246:27)
+<asynchronous suspension>
+#3      integrationDriver (package:integration_test/integration_test_driver_extended.dart:83:14)
+<asynchronous suspension>
+#4      main (file:///home/runner/work/Akeakademi/Akeakademi/mobile/test_driver/integration_test.dart:7:3)
+<asynchronous suspension>
+I/flutter ( 3018): 00:00 +0: ekran yürüyüşü: giriş → ana → Soru çöz → soru → Gelişim → Plan → Ayarlar (açık ve koyu)

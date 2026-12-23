@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): (yok)
+son I/flutter satırı (logcat): 12-23 13:31:26.867 I/flutter ( 3018): 00:00 +0: ekran yürüyüşü: giriş → ana → Soru çöz → soru → Gelişim → Plan → Ayarlar (açık ve koyu)
+emülatör sarmalı: 13:29:01 SARMAL_BASLADI pid=5219 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+13:31:32 qemu_pid=5223 durum=S rss_kB=2756612 thread=80 adb=device host_bos_MB=14061 swap_kullanilan_MB=0 yuk=7.02 disk_bos_MB=73391
+--- kayıp kanıtı (tani-kayip-820-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-23 13:31:31.463 D/NetworkMonitor/101( 1116): isCaptivePortal: isSuccessful()=true isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=1581ms
+12-23 13:31:31.689 D/CompatibilityChangeReporter( 3689): Compat change id reported: 3400644; UID 10143; state: DISABLED
+12-23 13:31:31.692 I/OpenGLRenderer(  945): Davey! duration=831ms; Flags=0, FrameTimelineVsyncId=6764, IntendedVsync=147821723665, Vsync=148271723620, InputEventId=0, HandleInputStart=148292412752, An
+12-23 13:31:31.863 W/Looper  (  945): Slow dispatch took 1100ms SysUiBg h=android.os.Handler c=android.os.AsyncTask$4@21f21d7[Completed normally] m=0
+12-23 13:31:31.973 W/Looper  (  945): Slow delivery took 1372ms SysUiBg h=android.os.Handler c=android.os.AsyncTask$4@83cf063[Completed normally] m=0
+12-23 13:31:31.975 I/netd    (  359): bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <1.75ms>
+12-23 13:31:31.980 I/Choreographer(  552): Skipped 33 frames!  The application may be doing too much work on its main thread.
+12-23 13:31:31.980 W/system_server(  552): Long monitor contention with owner android.anim (573) at void com.android.server.wm.WindowAnimator.lambda$new$1(long)(WindowAnimator.java:103) waiters=2 in i
+12-23 13:31:31.987 D/LocalImageResolver(  945): Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-23 13:31:32.025 I/ConnectivityService(  552): Update score for net 101 : +EVER_EVALUATED
+12-23 13:31:32.025 D/ConnectivityService(  552): [101 CELLULAR] validation passed
+12-23 13:31:32.026 I/ConnectivityService(  552): Update capabilities for net 101 : +VALIDATED
+12-23 13:31:32.026 I/ConnectivityService(  552): Update score for net 101 : +EVER_VALIDATED+IS_VALIDATED
+12-23 13:31:32.028 W/system_server(  552): Long monitor contention with owner ActivityManager (581) at void com.android.server.appop.DiscreteRegistry.clearHistory()(DiscreteRegistry.java:410) waiters=
+12-23 13:31:32.045 D/CompatibilityChangeReporter(  552): Compat change id reported: 183164979; UID 10168; state: ENABLED
+12-23 13:31:32.069 W/Looper  (  552): Slow dispatch took 829ms android.fg h=android.os.Handler c=<recycled PooledLambda@34caf0d> m=0
+12-23 13:31:32.119 D/LocalImageResolver(  945): Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-23 13:31:32.129 W/Looper  (  552): Slow dispatch took 875ms android.perm h=android.os.Handler c=<recycled PooledLambda@1e6f127> m=0
+12-23 13:31:32.272 D/LocalImageResolver(  945): Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-23 13:31:32.278 D/LocalImageResolver(  945): Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-23 13:31:32.341 W/system_server(  552): Long monitor contention with owner android.perm (921) at int com.android.server.appop.AppOpsCheckingServiceImpl.getUidMode(int, int)(AppOpsCheckingServiceImp
+12-23 13:31:32.348 W/InputManager-JNI(  552): Input channel object '2a05481 Splash Screen com.akeakademi.ake_akademi (client)' was disposed without first being removed with the input manager!
+12-23 13:31:32.349 I/DropBoxManagerService(  552): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 13:31:32.355 I/SnapshotHandler( 3593): Unable to retrieve flag snapshot for com.google.android.libraries.performance.primes#com.google.android.dialer, using defaults.
+12-23 13:31:32.357 W/system_server(  552): Long monitor contention with owner binder:552_1B (2019) at void com.android.server.wm.WindowManagerService.onAnimationFinished()(WindowManagerService.java:85
+12-23 13:31:32.372 V/WindowManagerShell(  945): Track 0 became idle
+12-23 13:31:32.372 V/WindowManagerShell(  945): All active transition animations finished
+12-23 13:31:32.372 W/Looper  (  945): Slow dispatch took 1169ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@ca108a1 m=0
+12-23 13:31:32.376 W/Looper  (  945): Slow delivery took 1140ms wmshell.main h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda6@8fb7a87 m=0
+12-23 13:31:32.408 I/GmsModuleFndr( 3379): Beginning GMS chimera module scan

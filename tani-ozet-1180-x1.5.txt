@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): (yok)
+son I/flutter satırı (logcat): (yok)
+emülatör sarmalı: 15:53:23 SARMAL_BASLADI pid=5212 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+16:01:24 qemu_pid=5216 durum=S rss_kB=2910208 thread=81 adb=device host_bos_MB=13890 swap_kullanilan_MB=0 yuk=2.48 disk_bos_MB=73159
+--- kayıp kanıtı (tani-kayip-1180-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-23 16:01:00.139 I/AiAiEcho( 1718): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-23 16:01:00.148 I/AiAiEcho( 1718): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-23 16:01:00.153 W/PageIndicator(  939): Total number of pages invalid: 0. Assuming 1 page.
+12-23 16:01:03.230 D/StatusBarIconController(  939): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-23 16:01:03.962 D/OomAdjuster(  549): Not killing cached processes
+12-23 16:01:04.077 W/ProcessStats(  549): Tracking association SourceState{47c2aff com.google.android.gms.persistent/10128 ImpBg #14140} whose proc state 6 is better than process ProcessState{c3169fb 
+12-23 16:01:04.084 I/ChimeraConfigurator( 6534): Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-23 16:01:04.090 I/NetworkScheduler.Stats( 6517): Task com.google.android.gms/com.google.android.gms.checkin.CheckinService started execution. cause:4 exec_start_elapsed_seconds: 459 [CONTEXT servic
+12-23 16:01:04.126 I/NetworkScheduler.Stats( 6517): Task com.google.android.gms/com.google.android.gms.icing.indexapi.OneoffRebuildIndexService started execution. cause:4 exec_start_elapsed_seconds: 4
+12-23 16:01:04.135 I/NetworkScheduler.Stats( 6517): Task com.google.android.gms/com.google.android.gms.checkin.CheckinService finished executing. cause:4 result: 1 elapsed_millis: 78 uptime_millis: 78
+12-23 16:01:04.143 I/ChimeraConfigurator( 6534): Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:26401040551008
+12-23 16:01:04.162 I/GmsDebugLogger( 6534): [73] 1801
+12-23 16:01:04.167 W/ZappDownloader( 6534): No successful module downloads for requested features [vision.ocr].
+12-23 16:01:04.167 I/GmsDebugLogger( 6534): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-23 16:01:04.173 W/ChimeraConfigService( 6534): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-23 16:01:04.173 I/GmsDebugLogger( 6534): [83] 1 [vision.ocr]
+12-23 16:01:04.176 W/Vision  ( 6534): Request for optional module download of ocr failed. Request again.
+12-23 16:01:04.176 W/Vision  ( 6534): Would have logged:
+12-23 16:01:04.176 W/Vision  ( 6534): # dsae@37884fe7
+12-23 16:01:04.176 I/Vision  ( 6534): Schedule retrying download ocr at 459560 with backoff 80 seconds
+12-23 16:01:04.178 I/NetworkScheduler.Stats( 6517): Task com.google.android.gms/com.google.android.gms.icing.indexapi.OneoffRebuildIndexService finished executing. cause:4 result: 1 elapsed_millis: 70
+12-23 16:01:06.591 D/ActivityManager(  549): freezing 5393 com.google.android.apps.messaging
+12-23 16:01:07.047 D/ActivityManager(  549): freezing 3222 com.android.chrome
+12-23 16:01:08.082 I/GMS_MM_Logger( 6517): Memory Metric Logging not allowed. Stopping.
+12-23 16:01:11.212 D/OomAdjuster(  549): Not killing cached processes
+12-23 16:01:13.244 D/StatusBarIconController(  939): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-23 16:01:15.188 I/BistoDBWrapper( 3679): Close DB
+12-23 16:01:19.133 D/OomAdjuster(  549): Not killing cached processes
+12-23 16:01:23.347 W/Looper  (  549): Slow delivery took 218ms main h=android.os.Handler c=com.android.internal.os.BinderCallsStats$1@1984dc m=0
+12-23 16:01:23.419 D/StatusBarIconController(  939): ignoring old pipeline callbacks, because the new mobile icons are enabled

@@ -2,13 +2,45 @@ import 'package:flutter/material.dart';
 
 import '../durum/uygulama.dart';
 import '../veri/api.dart';
+import '../veri/hesap_verisi.dart';
+import '../veri/katalog.dart';
 import '../veri/modeller.dart';
 import 'ortak.dart';
 import 'tema.dart';
 
 /// Öğretmen rolü: sunucu yalnız mesajları iletir (sistem istemi yok); rol, ilk kullanıcı mesajının başına eklenir ve ekranda gösterilmez.
-const aiRolMetni =
-    'Sen AKE Akademi\'nin YKS öğretmenisin. Türkçe, kısa ve adım adım anlat; önce yöntemi söyle, sonra çöz. Emin olmadığın yerde öyle söyle. Öğrencinin sorusu:\n';
+/// Kurallar sitedeki AI_RULES ile aynı çizgidedir (mobilde fotoğraf yok).
+const aiRolMetni = 'Sen AKE Akademi\'nin YKS öğretmenisin (TYT, AYT, YDT). Türkçe, samimi ama net konuş.\n'
+    'Kurallar:\n'
+    '- Kısa ve anlaşılır ol; uzun konu anlatımı istenmedikçe en fazla 12-15 satır yaz. Soru çözümünde gereken adımı atlama.\n'
+    '- Önce yöntemi söyle, sonra adımları numaralı ve sade yaz. Sonucu yazmadan önce kontrol et; tutmuyorsa yeniden çöz.\n'
+    '- Emin olmadığında bunu açıkça söyle; tahmini kesin cevap gibi sunma.\n'
+    '- Matematik ifadelerini düz metinle yaz: x^2, √x, a/b, π. LaTeX ve başlık işareti (#) kullanma.\n'
+    '- Tarih, kural ya da puan hesabı gibi değişebilen bilgilerde ÖSYM\'nin güncel duyurusunu kontrol etmesini söyle.\n'
+    '- Ders dışı isteklerde kibarca YKS çalışmasına dön.\n';
+
+/// Öğretmene giden öğrenci özeti (site `studentCtx` ile aynı alanlar): alan, kalan gün, günlük hedef, en düşük başarılı dört konu.
+/// Ad, e-posta ve hesap kimliği BİLEREK yoktur (KVKK metni: bunlar yapay zekâ sağlayıcısına gönderilmez).
+String aiOgrenciBilgisi(HesapVerisi v, DateTime simdi) {
+  final zayif = zayifKonular(v.konular).take(4).map((k) => '${Katalog.dersAdi(k.ders)} – ${k.konu} (%${k.yuzde})').join('; ');
+  final alan = alanAdlari[v.alan];
+  return 'Öğrenci bilgisi: ${alan == null ? '' : 'alanı $alan, '}sınava ${v.kalanGun(simdi)} gün var, günlük soru hedefi ${v.gunlukHedef}.'
+      ' ${zayif.isEmpty ? 'Henüz yeterli çözüm verisi yok.' : 'En düşük başarılı konuları: $zayif.'}';
+}
+
+/// Başlangıç önerileri: öğrencinin kendi verisinden en çok üç öneri, ardından genel öneriler (en çok altı).
+List<String> aiOnerileri(HesapVerisi? v, DateTime simdi) {
+  const genel = ['Bugün ne çalışmalıyım?', 'Türevde zincir kuralını bir örnekle anlat', 'Paragraf sorularında nasıl hızlanırım?', 'Mol kavramını sıfırdan anlat', 'Divan edebiyatı nazım şekillerini özetle', 'Present perfect ile past simple farkı ne?'];
+  final ozel = <String>[];
+  if (v != null) {
+    final zayif = zayifKonular(v.konular);
+    if (zayif.isNotEmpty) ozel.add('${zayif.first.konu} konusunu bir örnekle anlat');
+    if (zayif.length > 1) ozel.add('${zayif[0].konu} ve ${zayif[1].konu} için 3 günlük tekrar planı yap');
+    final yanlis = v.tekrarBekleyen(simdi);
+    if (yanlis.isNotEmpty && yanlis.first.konu.isNotEmpty && !ozel.any((o) => o.startsWith(yanlis.first.konu))) ozel.add('${yanlis.first.konu} sorularında en sık yapılan hatalar neler?');
+  }
+  return [...ozel, ...genel].take(6).toList();
+}
 
 class _Mesaj {
   final bool ben;
@@ -110,8 +142,13 @@ class _AiSekmesiState extends State<AiSekmesi> {
     // Sunucuya son 20 mesaj gider; rol metni ilk kullanıcı mesajının başına eklenir.
     final gecmis = _mesajlar.where((m) => !m.hata).toList();
     final son = gecmis.length > 20 ? gecmis.sublist(gecmis.length - 20) : gecmis;
+    while (son.isNotEmpty && !son.first.ben) {
+      son.removeAt(0); // uzun sohbette pencere yanıtla başlarsa rol ve öğrenci bilgisi kaybolmasın
+    }
+    final v = widget.model.sonVeri;
+    final on = '$aiRolMetni${v == null ? '' : '\n${aiOgrenciBilgisi(v, widget.model.saat())}\n'}\nÖğrencinin mesajı:\n';
     final govde = <Map<String, String>>[
-      for (var i = 0; i < son.length; i++) {'role': son[i].ben ? 'user' : 'assistant', 'content': (i == 0 && son[i].ben ? aiRolMetni : '') + son[i].metin},
+      for (var i = 0; i < son.length; i++) {'role': son[i].ben ? 'user' : 'assistant', 'content': (i == 0 ? on : '') + son[i].metin},
     ];
     try {
       final y = await widget.model.api.aiSor(mesajlar: govde);
@@ -202,7 +239,8 @@ class _AiSekmesiState extends State<AiSekmesi> {
   Widget _sohbet(BuildContext context, HesapDurumu d) {
     final t = context.ake;
     final kalan = d.aiMesajLimit - d.aiMesaj;
-    const oneriler = ['Türevde zincir kuralını bir örnekle anlat', 'Paragraf sorularında nasıl hızlanırım?', 'Bugün ne çalışmalıyım?', 'Mol kavramını sıfırdan anlat', 'Divan edebiyatı nazım şekillerini özetle', 'Present perfect ile past simple farkı ne?'];
+    final veri = widget.model.sonVeri;
+    final oneriler = aiOnerileri(veri, widget.model.saat());
     return Column(children: [
       Expanded(
         child: ListView(
@@ -213,9 +251,11 @@ class _AiSekmesiState extends State<AiSekmesi> {
               const Expanded(child: Text('AI öğretmen', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15))),
               if (d.aiMesajLimit > 0) ...[const SizedBox(width: 8), Flexible(child: Hap('${kalan < 0 ? 0 : kalan} mesaj hakkı'))],
             ]),
+            if (_mesajlar.isNotEmpty && !_bekliyor)
+              Align(alignment: Alignment.centerRight, child: AkeDugme('Sohbeti temizle', key: const ValueKey('ai-temizle'), tur: DugmeTuru.metin, kompakt: true, genis: false, basinca: () => setState(_mesajlar.clear))),
             const SizedBox(height: 12),
             if (_mesajlar.isEmpty) ...[
-              Text('Takıldığın soruyu yaz; konu anlatımı, çözüm adımları ve çalışma önerisi iste. Öğretmen alanını ve zayıf konularını bilir. Cevaplar yapay zekâ ile üretilir; önemli yerleri kendin de kontrol et.', style: TextStyle(color: t.murekkep2, height: 1.45)),
+              Text('Takıldığın soruyu yaz; konu anlatımı, çözüm adımları ve çalışma önerisi iste. ${veri == null ? '' : 'Öğretmen alanını ve zayıf konularını bilir; adın ve e-postan gönderilmez. '}Cevaplar yapay zekâ ile üretilir; önemli yerleri kendin de kontrol et.', style: TextStyle(color: t.murekkep2, height: 1.45)),
               const SizedBox(height: 12),
               Text('Şunlardan biriyle başlayabilirsin:', key: const ValueKey('ai-oneri-baslik'), style: TextStyle(color: t.murekkep2, fontSize: 13, fontWeight: FontWeight.w600)),
               const SizedBox(height: 8),

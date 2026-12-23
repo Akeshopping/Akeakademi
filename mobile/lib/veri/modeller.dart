@@ -1,3 +1,5 @@
+import 'sik_sira.dart';
+
 /// Sunucu yanıtlarının tipli karşılıkları. Cevap anahtarı yalnızca CEVAPLANDIKTAN sonra gelir; Soru modelinde doğru şık alanı yoktur.
 class Kullanici {
   final String id;
@@ -15,7 +17,11 @@ class Soru {
   final int zorluk;
   final String? paragraf;
   final String metin;
-  final List<String> secenekler;
+  final List<String> secenekler; // ÖZGÜN sıra: seçim, cevap ve puanlama hep bu numaralarla
+  /// Sunucunun `ks` işareti: şıkları karıştırılabilir. Yoksa (eski sunucu, belirsiz soru) sıra özgündür.
+  final bool karisir;
+  /// Ekrandaki sıra: sira[ekrandaki yer] = özgün şık numarası.
+  final List<int> sira;
   const Soru({
     required this.id,
     required this.ders,
@@ -24,7 +30,14 @@ class Soru {
     required this.paragraf,
     required this.metin,
     required this.secenekler,
+    this.karisir = false,
+    this.sira = kOzgunSira,
   });
+  /// Aynı soru, bu oturumun şık sırasıyla.
+  Soru oturumda(String oturum) =>
+      Soru(id: id, ders: ders, konu: konu, zorluk: zorluk, paragraf: paragraf, metin: metin, secenekler: secenekler, karisir: karisir, sira: sikSirasi(karisir && secenekler.length == 5, '$oturum|$id'));
+  /// Özgün şık numarasının ekranda gördüğü harf.
+  String harf(int ozgun) => const ['A', 'B', 'C', 'D', 'E'][sira.indexOf(ozgun)];
   factory Soru.fromJson(Map<String, dynamic> j) {
     final o = (j['o'] as List? ?? const []).map((e) => '$e').toList();
     if (o.length != 5 || j['q'] is! String) {
@@ -38,6 +51,7 @@ class Soru {
       paragraf: (j['p'] is String && (j['p'] as String).isNotEmpty) ? j['p'] as String : null,
       metin: j['q'] as String,
       secenekler: o,
+      karisir: j['ks'] == 1,
     );
   }
 }
@@ -64,7 +78,7 @@ class OturumYaniti {
     final sorular = <Soru>[];
     for (final s in (j['sorular'] as List? ?? const [])) {
       try {
-        sorular.add(Soru.fromJson(Map<String, dynamic>.from(s as Map)));
+        sorular.add(Soru.fromJson(Map<String, dynamic>.from(s as Map)).oturumda('${j['oturum']}'));
       } on FormatException {
         // bozuk soru atlanır
       }

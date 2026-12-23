@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-23 14:50:35.024 I/flutter ( 4177): 07:20 +3: All tests passed!
+emülatör sarmalı: 14:40:14 SARMAL_BASLADI pid=5298 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+14:50:45 qemu_pid=5302 durum=S rss_kB=3208048 thread=88 adb=device host_bos_MB=13645 swap_kullanilan_MB=0 yuk=6.29 disk_bos_MB=72846
+--- kayıp kanıtı (tani-kayip-1180-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-23 14:50:43.851 I/OpenGLRenderer( 1224): Davey! duration=848ms; Flags=0, FrameTimelineVsyncId=47434, IntendedVsync=626683442743, Vsync=627366776049, InputEventId=0, HandleInputStart=627380674202, A
+12-23 14:50:44.002 D/ActivityManager(  551): sync unfroze 3932 com.google.android.documentsui for 3
+12-23 14:50:44.014 V/WindowManager(  551): Finish Transition #9: created at 12-23 14:50:40.129 collect-started=0.843ms request-sent=4.933ms started=121.642ms ready=121.63ms sent=2371.921ms finished=28
+12-23 14:50:44.027 I/MicroModelsUtil( 5548): #getHotwordModelFromMobstore [mobstoreUri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_179803705699
+12-23 14:50:44.035 I/MicroModelsUtil( 5548): #getHotwordModelFromMobstore [mobstoreUri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_179803705699
+12-23 14:50:44.104 I/HotwordModelPopulator( 5548): Updated file group for locale 'hotword_model_en-US_okhey' from location: https://www.gstatic.com/android-search/hotword/x_google/7db96c566dbd33b2218d
+12-23 14:50:44.142 I/HotwordModelPopulator( 5548): Updated file group for locale 'hotword_model_en-US_okhey' from location: https://www.gstatic.com/android-search/hotword/x_google/7db96c566dbd33b2218d
+12-23 14:50:44.149 I/resolv  (  359): GetAddrInfoHandler::run: {100 786532 100 983140 10128 0}
+12-23 14:50:44.160 I/resolv  (  359): res_nmkquery: (QUERY, IN, AAAA)
+12-23 14:50:44.163 I/resolv  (  359): res_nmkquery: (QUERY, IN, A)
+12-23 14:50:44.174 I/resolv  (  359): res_nsend: used send_dg 269 terrno: 0
+12-23 14:50:44.176 I/resolv  (  359): doQuery: rcode=0, ancount=8, return value=269
+12-23 14:50:44.206 I/resolv  (  359): res_nsend: used send_dg 173 terrno: 0
+12-23 14:50:44.206 I/resolv  (  359): doQuery: rcode=0, ancount=8, return value=173
+12-23 14:50:44.220 E/TaskPersister(  551): File error accessing recents directory (directory doesn't exist?).
+12-23 14:50:44.485 W/Looper  (  551): Drained
+12-23 14:50:44.557 W/DynamiteModule( 5548): Local module descriptor class for com.google.android.gms.googlecertificates not found.
+12-23 14:50:44.578 D/CarrierSvcBindHelper( 1170): onPackageRemoved: com.akeakademi.ake_akademi
+12-23 14:50:44.581 D/CarrierSvcBindHelper( 1170): No carrier app for: 0
+12-23 14:50:44.593 D/CompatibilityChangeReporter(  551): Compat change id reported: 151105954; UID 1000; state: ENABLED
+12-23 14:50:44.593 E/AppOps  (  551): attributionTag VCN not declared in manifest of android
+12-23 14:50:44.597 W/WifiService(  551): Couldn't get PackageInfo for package:com.akeakademi.ake_akademi
+12-23 14:50:44.597 D/WifiService(  551): Remove settings for package:com.akeakademi.ake_akademi
+12-23 14:50:44.617 V/StorageManagerService(  551): Package com.akeakademi.ake_akademi does not have legacy storage
+12-23 14:50:44.618 I/RollbackManager(  551): broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=com.akeakademi.ake_akademi
+12-23 14:50:44.656 D/CompatibilityChangeReporter( 3932): Compat change id reported: 150939131; UID 10098; state: ENABLED
+12-23 14:50:44.663 I/ProvidersCache( 3932): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-23 14:50:44.668 D/WifiConfigManager(  551): Remove all networks for app ApplicationInfo{caeecd1 com.akeakademi.ake_akademi}
+12-23 14:50:44.670 I/ProvidersCache( 3932): Updating roots due to change on user 0at content://com.android.externalstorage.documents/
+12-23 14:50:44.757 I/oid.documentsui( 3932): Background concurrent copying GC freed 12752(722KB) AllocSpace objects, 3(60KB) LOS objects, 49% free, 2501KB/5003KB, paused 2.393ms,10us total 752.207ms

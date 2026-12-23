@@ -5813,13 +5813,16 @@ const kimlikle = (l, ad) => { const o = {}; (Array.isArray(l) ? l : []).forEach(
 const imzala = (m, f) => { const o = {}; Object.keys(m).forEach(k => { o[k] = f(m[k]); }); return o; };
 const kartImza = c => (c.b || 0) + "|" + (c.due || 0);
 const kartZamani = c => { const d = c.due || 0, b = c.b || 0; return b === 1 && d - 600000 <= Date.now() ? d - 600000 : d - ([0, 1, 2, 4, 8, 16][b] || 0) * 86400000; };
+/* Tanışmayı henüz tamamlamamış cihazın boş varsayılan profili "değişiklik" değildir: tabanı yokken (hesap iki cihazda birden yeni açıldıysa) dolu profili ezmez. */
+const profilTabani = (T, L) => T || (L.ok || L.name ? null : { name: "", alan: "SAY", hedef: "", gunluk: 40, examDate: L.examDate, ok: false });
+const profilBirles = (T, L, R) => { const o = nesneBirles(profilTabani(T, L), L, R); if (!T) Object.keys(L).forEach(k => { if (o[k] === undefined && L[k] !== undefined) o[k] = L[k]; }); return o; };
 const ALAN_KURAL = {
   mistakes: { taban: d => { const o = {}; Object.entries(d.mistakes || {}).forEach(([k, m]) => { o[k] = yanlisImza(m); }); return o; },
     birles: (T, L, R) => ({ mistakes: ucYonlu(T, L.mistakes || {}, R.mistakes || {}, yanlisImza, yanlisBirles) }) },
   /* Deneme kaydı eklendikten sonra değişmez; soru ayrıntısı (qs) yalnız bu cihazda bulunabilir, o yüzden ikisi de varsa ayrıntılı olan alınır. */
   exams: { taban: d => { const o = {}; Object.keys(kimlikle(d.exams)).forEach(k => { o[k] = 1; }); return o; },
     birles: (T, L, R) => ({ exams: Object.values(ucYonlu(T, kimlikle(L.exams), kimlikle(R.exams), () => 1, (l, r) => (!l.qs && r.qs ? r : l))).sort((a, b) => (a.date || 0) - (b.date || 0)) }) },
-  profile: { taban: d => clone(d.profile || {}), birles: (T, L, R) => ({ profile: nesneBirles(T, L.profile || {}, R.profile || {}) }) },
+  profile: { taban: d => clone(d.profile || {}), birles: (T, L, R) => ({ profile: profilBirles(T, L.profile || {}, R.profile || {}) }) },
   plan: { taban: d => clone(d.plan || {}), birles: (T, L, R) => {
     const l = L.plan || {}, r = R.plan || {}, t = T ? kimlikle(T.tasks) : null, tb = t ? Object.fromEntries(Object.entries(t).map(([k, v]) => [k, jsn(v)])) : null;
     const g = ucYonlu(tb, kimlikle(l.tasks), kimlikle(r.tasks), jsn, (x, y) => nesneBirles(t && t[x.id], x, y));

@@ -198,3 +198,18 @@ test("21) rastgele 60 senaryo (2 eski + 2 güncel sekme, kopan yanıt): eklenen 
   }
 });
 const jsnG = g => JSON.stringify(Object.keys(g).sort().map(k => [k, g[k]]));
+
+/* Yeni açılan hesapta iki cihaz da açık: biri tanışmayı tamamlar, öbürünün profili hâlâ boş varsayılandır. Boş varsayılan "değişiklik" değildir. (24 Aralık'ta cihaz testi buldu.) */
+const VARS = (o = {}) => ({ name: "", alan: "SAY", hedef: "", gunluk: 40, examDate: "2027-06-19", ok: false, ...o }), OZ = p => [p.name, p.gunluk, p.ok, p.hedefPuan, p.examDate];
+test("22) tanışması tamamlanmamış güncel sekme, başka cihazda tamamlanan profili silmez; kendi değişikliği de kalır", async () => {
+  const c = await kisi("es22@ornek.com"), A = yeniSekme(c), B = yeniSekme(c); A.S.profile = VARS({ name: "Deniz", gunluk: 20, ok: true, examDate: "2027-06-20" }); A.dokun("profile"); await A.yaz("profile");
+  B.S.profile = VARS({ hedefPuan: 440 }); B.dokun("profile"); await B.yaz("profile"); assert.deepEqual(OZ(belge(c, "profile").profile), ["Deniz", 20, true, 440, "2027-06-20"]);
+  await A.yaz("profile"); assert.deepEqual(OZ(A.S.profile), OZ(B.S.profile)); assert.equal(A.S.profile.hedefPuan, 440);
+  const d = await kisi("es22b@ornek.com"), X = yeniSekme(d), Y = yeniSekme(d); X.S.profile = VARS({ hedefPuan: 300 }); X.dokun("profile"); await X.yaz("profile"); Y.S.profile = VARS({ name: "Ece", gunluk: 60, ok: true }); Y.dokun("profile"); await Y.yaz("profile");
+  assert.deepEqual(OZ(belge(d, "profile").profile), ["Ece", 60, true, 300, "2027-06-19"], "ters sırada da ikisi kalır");
+});
+test("23) aynı durum ESKİ sekmeyle: boş profil dolu profili silmez, sıfırlama sanılmaz; plan da durur", async () => {
+  const c = await kisi("es23@ornek.com"), w = yeniSekme(c), e = eskiSekme(c); w.S.profile = VARS({ name: "Deniz", gunluk: 20, ok: true }); w.S.plan.tasks.push(gorev("a")); for (const a of ["profile", "plan"]) { w.dokun(a); await w.yaz(a); }
+  e.S.profile = VARS({ hedefPuan: 440 }); e.f.cloud.col = e.f.cloud.col || null; e.f.touch("profile", "plan"); await e.yaz(); await e.ac();
+  assert.deepEqual(OZ(belge(c, "profile").profile), ["Deniz", 20, true, 440, "2027-06-19"]); assert.deepEqual(Object.keys(planOf(c)), ["a"]);
+});

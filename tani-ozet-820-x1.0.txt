@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-23 16:06:20.243 I/flutter ( 4133): 09:28 +3: All tests passed!
+emülatör sarmalı: 15:53:40 SARMAL_BASLADI pid=5089 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+16:06:33 qemu_pid=5093 durum=S rss_kB=3169372 thread=80 adb=device host_bos_MB=13939 swap_kullanilan_MB=0 yuk=5.12 disk_bos_MB=69262
+--- kayıp kanıtı (tani-kayip-820-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-23 16:06:31.192 W/WindowManager(  553): 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:6946)
+12-23 16:06:31.192 W/WindowManager(  553): 	at com.android.server.wm.ActivityRecord.postApplyAnimation(ActivityRecord.java:5637)
+12-23 16:06:31.192 W/WindowManager(  553): 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5580)
+12-23 16:06:31.192 W/WindowManager(  553): 	at com.android.server.wm.Transition.finishTransition(Transition.java:1151)
+12-23 16:06:31.192 W/WindowManager(  553): 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:868)
+12-23 16:06:31.192 W/WindowManager(  553): 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:396)
+12-23 16:06:31.192 W/WindowManager(  553): 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:286)
+12-23 16:06:31.192 W/WindowManager(  553): 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:181)
+12-23 16:06:31.192 W/WindowManager(  553): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-23 16:06:31.192 W/WindowManager(  553): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-23 16:06:31.195 I/Process (  553): Sending signal. PID: 4133 SIG: 9
+12-23 16:06:31.275 V/WindowManagerShell(  934): Track 0 became idle
+12-23 16:06:31.276 V/WindowManagerShell(  934): All active transition animations finished
+12-23 16:06:31.276 W/Looper  (  934): Slow dispatch took 175ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@f613f8c m=0
+12-23 16:06:31.276 W/Looper  (  934): Slow delivery took 37ms wmshell.main h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda3@ce6d5 m=0
+12-23 16:06:31.294 W/Looper  (  934): Drained
+12-23 16:06:31.487 D/EGL_emulation( 1225): app_time_stats: avg=1252.50ms min=480.74ms max=2024.27ms count=2
+12-23 16:06:31.675 E/BpTransactionCompletedListener(  425): Failed to transact (-32)
+12-23 16:06:31.676 E/BpTransactionCompletedListener(  425): Failed to transact (-32)
+12-23 16:06:31.694 W/system_server(  553): Long monitor contention with owner PackageManager (608) at int com.android.server.am.ActivityManagerService$LocalService.broadcastIntent(android.content.Inte
+12-23 16:06:31.699 W/system_server(  553): Long monitor contention with owner PackageManager (608) at int com.android.server.am.ActivityManagerService$LocalService.broadcastIntent(android.content.Inte
+12-23 16:06:31.700 W/system_server(  553): Long monitor contention with owner PackageManager (608) at int com.android.server.am.ActivityManagerService$LocalService.broadcastIntent(android.content.Inte
+12-23 16:06:31.706 E/TaskPersister(  553): File error accessing recents directory (directory doesn't exist?).
+12-23 16:06:31.709 W/ActivityManager(  553): setHasOverlayUi called on unknown pid: 4133
+12-23 16:06:31.761 D/StatusBarIconController(  934): ignoring old pipeline callback because the new wifi icon is enabled
+12-23 16:06:32.003 I/OpenGLRenderer( 1225): Davey! duration=2713ms; Flags=0, FrameTimelineVsyncId=49748, IntendedVsync=768502812969, Vsync=770336146229, InputEventId=0, HandleInputStart=770351382131, 
+12-23 16:06:32.005 W/adbd    (  442): timeout expired while flushing socket, closing
+12-23 16:06:32.114 D/CarrierSvcBindHelper( 1160): onPackageRemoved: com.akeakademi.ake_akademi
+12-23 16:06:32.118 D/CompatibilityChangeReporter(  553): Compat change id reported: 135634846; UID 10150; state: DISABLED
+12-23 16:06:32.140 D/ActivityManager(  553): sync unfroze 3561 com.google.android.apps.wellbeing for 3

@@ -21,8 +21,11 @@ birlestir() {   # bölünmüş ekrandan çık, uygulama öne. Çıkıldığı si
   for n in 1 2 3; do
     $ADB shell am force-stop com.android.settings; sleep 2
     [ -z "$(uygulama_bolunmus)" ] && { yaz "BIRLESTIRME: deneme=$n"; return 0; }
-    wmshell splitscreen exitSplitScreen "$(gorev "$PAKET")" | tail -2; sleep 3
-    [ -z "$(uygulama_bolunmus)" ] && { yaz "BIRLESTIRME: deneme=$n (exitSplitScreen)"; return 0; }
+    # Ayarlar kapandı ama sistem bölmeyi kapatmadı (SystemUI kaydı: mainChildren=0 sideChildren=1, koşu 51363243975): uygulama yan bölmeden çıkarılır.
+    wmshell splitscreen removeFromSideStage "$(gorev "$PAKET")" | tail -2; sleep 3
+    [ -z "$(uygulama_bolunmus)" ] && { yaz "BIRLESTIRME: deneme=$n (removeFromSideStage)"; return 0; }
+    $ADB shell input keyevent KEYCODE_HOME; sleep 2; $ADB shell am start -W -n $PAKET/.MainActivity >/dev/null 2>&1; sleep 2   # ana ekrana dönüp uygulamaya yeniden girmek
+    [ -z "$(uygulama_bolunmus)" ] && { yaz "BIRLESTIRME: deneme=$n (ana ekran)"; return 0; }
   done
   yaz "BIRLESTIRME_OLMADI"
 }

@@ -19,4 +19,19 @@ const benzer = await p.evaluate(() => { const ek = BANK.filter(q => !sabitSira(q
 t("alıştırmaya eklenen benzer sorularda da harf sırası özgün", benzer.every(x => x.join("") === "01234"), benzer);
 const perm = []; for (let k = 0; k < 3; k++) { await ac("exam"); perm.push(...await p.evaluate(() => RUN.perm.map(x => x.join("")))); }
 t("denemede şık karıştırma sürüyor", perm.some(x => x !== "01234") && perm.every(x => [...x].sort().join("") === "01234"));
+/* Denemede şıklar karışıkken verilen cevap ÖZGÜN şık numarasıyla kaydedilir; inceleme ekranında harf, şık metni, "senin cevabın" ve çözüm aynı özgün sıradadır. */
+const inceleme = await p.evaluate(() => {
+  const qs = RUN.qs, kotu = [], karisik = RUN.perm.filter(x => x.join("") !== "01234").length;
+  qs.forEach((q, i) => {
+    moveTo(i);
+    const dugme = [...document.querySelectorAll(".run .opt")], hedef = (q.a + 1 + i % 4) % 5;           // bilerek yanlış şık, ekrandaki düğmeye basılarak
+    const b = dugme.find(e => e.querySelector(".ot").textContent === dugme.find(x => +x.dataset.o === hedef).querySelector(".ot").textContent); b.click();
+    const kutu = document.createElement("div"); kutu.innerHTML = reviewItem(Object.assign({}, q, { your: RUN.ans[i] }), i);
+    const satir = [...kutu.querySelectorAll(".opt")].map(e => [e.querySelector(".bub").textContent, e.querySelector(".ot").innerHTML, e.className]);
+    const dogru = satir.find(x => /right/.test(x[2])), yanlis = satir.find(x => /wrong/.test(x[2]));
+    if (RUN.ans[i] !== hedef || !dogru || !yanlis || dogru[0] !== "ABCDE"[q.a] || dogru[1] !== fq(q.o[q.a]) || yanlis[0] !== "ABCDE"[hedef] || yanlis[1] !== fq(q.o[hedef]) || satir.some((x, j) => x[0] !== "ABCDE"[j])) kotu.push([q.id, RUN.perm[i].join(""), RUN.ans[i], hedef]);
+  });
+  return { kotu, karisik, n: qs.length };
+});
+t("deneme incelemesi: karışık şıklarda da doğru cevap, senin cevabın ve çözüm harfi aynı şıkkı gösterir", inceleme.karisik > 0 && !inceleme.kotu.length, inceleme);
 t("sayfa hatası yok", !s.hata.length, s.hata); await s.kapat(); sonuc();

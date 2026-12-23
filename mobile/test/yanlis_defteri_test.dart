@@ -4,6 +4,7 @@ import 'dart:convert';
 
 import 'package:ake_akademi/durum/uygulama.dart';
 import 'package:ake_akademi/ui/tema.dart';
+import 'package:ake_akademi/ui/yanlis.dart';
 import 'package:ake_akademi/veri/hesap_verisi.dart';
 import 'package:ake_akademi/veri/yanlis_defteri.dart';
 import 'package:flutter/material.dart';
@@ -268,14 +269,12 @@ void main() {
           });
           await _ac(t, s, w: w, h: h, olcek: olcek);
           expect(t.takeException(), isNull);
-          final kaydir = find.byType(Scrollable).first;
-          await t.scrollUntilVisible(_f('defter-cozum-q1'), 200, scrollable: find.ancestor(of: find.text('Yanlış defterim').last, matching: find.byType(Scrollable)).first);
+          await t.scrollUntilVisible(_f('defter-cozum-q1'), 200, scrollable: find.descendant(of: find.byType(YanlisSekmesi), matching: find.byType(Scrollable)).first);
           await gorunurDokun(t, _f('defter-cozum-q1'));
           expect(t.takeException(), isNull);
           for (final d in ['defter-coz-q1', 'defter-benzer-q1', 'defter-ogrendim-q1']) {
             expect(t.getSize(_f(d)).height, greaterThanOrEqualTo(48), reason: d);
           }
-          expect(kaydir, findsOneWidget);
         });
       }
     }

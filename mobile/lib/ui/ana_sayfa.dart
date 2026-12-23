@@ -8,6 +8,7 @@ import '../veri/deneme_plani.dart';
 import '../veri/hesap_verisi.dart';
 import '../veri/modeller.dart';
 import '../veri/katalog.dart';
+import '../veri/yanlis_defteri.dart';
 import 'deneme.dart' show DenemeEkrani, denemeSuresiDk;
 import 'esik.dart';
 import 'ortak.dart';
@@ -123,7 +124,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
 }
 
 /// Sitedeki "Bugünün programı": günlük hedef, zayıf konular (10 soru), plandaki bugünkü görevler ve haftalık mini deneme.
-/// Hepsi hesaptaki gerçek veriden hesaplanır; "Sıradaki" ilk bitmemiş maddedir. Yanlış tekrarı ve kart tekrarı mobilde yok.
+/// Hepsi hesaptaki gerçek veriden hesaplanır; "Sıradaki" ilk bitmemiş maddedir. Kart tekrarı mobilde henüz yok.
 class ProgramMaddesi {
   final String baslik;
   final String alt;
@@ -157,6 +158,19 @@ List<ProgramMaddesi> programMaddeleri(HesapVerisi v, DateTime simdi, {required U
       eylem: 'Çöz',
       ders: k.ders,
       calistir: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: model, ders: k.ders, konu: k.konu))),
+    ));
+  }
+  final tekrar = v.tekrarBekleyen(simdi);
+  if (tekrar.isNotEmpty || v.bugunTekrarEdildi(simdi)) {
+    cikti.add(ProgramMaddesi(
+      baslik: 'Yanlış tekrarı',
+      alt: tekrar.isEmpty ? 'Bugünkü tekrarlar bitti' : '${tekrar.length} sorunun tekrar zamanı geldi',
+      bitti: tekrar.isEmpty,
+      eylem: 'Başla',
+      calistir: () {
+        final ids = [for (final y in tekrar.take(kTekrarEnCok)) y.id];
+        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: model, tekrar: ids, adet: ids.length)));
+      },
     ));
   }
   final sonDeneme = v.denemeler.isEmpty ? 0 : v.denemeler.map((e) => e.tarihMs).reduce(math.max);

@@ -2,7 +2,7 @@
 
 Durum etiketleri: **Gerçek** = sunucu API'siyle çalışan akış (testler sahte sunucuyla; canlı hesapla denenmedi)  · **Salt okunur** = hesap verisini okur, yazmaz · **Yok** = uygulamada yok (ekranda "Sitede var, mobilde henüz yok" diye açıkça yazılı, sahte düğme yok).
 
-Mobil altyapı kuralları (değişmedi): Bearer oturum anahtarı, WebView yok, web belgelerinden yalnız `profile` ve `plan` koşullu (CAS) yazılır, `stats`'a mobilden yazılmaz, soru bankası cevap anahtarı istemciye cevaptan önce gitmez.
+Mobil altyapı kuralları (değişmedi): Bearer oturum anahtarı, WebView yok, web belgelerinden yalnız `profile`, `plan` ve `mistakes` (yalnız "öğrendim" işareti) koşullu (CAS) yazılır; yanlışları deftere sunucu ekler, `stats`'a mobilden yazılmaz, soru bankası cevap anahtarı istemciye cevaptan önce gitmez.
 
 | Site bölümü | Mobil | Durum | Not / neden |
 |---|---|---|---|
@@ -20,6 +20,7 @@ Mobil altyapı kuralları (değişmedi): Bearer oturum anahtarı, WebView yok, w
 | Soru çöz · "ÖSYM tarzı", "AI ile üret" sekmeleri | — | **Yok** | Sunucuda karşılığı yok (soru bankasında ÖSYM etiketi / üretim ucu yok); düğme konmadı |
 | Deneme (süreli, ders ve soru sayısı seçmeli) | Deneme sekmesi | **Gerçek (kısmi)** | `oturum` `mod: exam`; cevap anahtarı bitene kadar gelmez; net = doğru − yanlış/4. Ücretsiz hesapta aylık deneme hakkı sunucuda. Oturum (TYT/AYT/SAY/EA/SÖZ/YDT/Serbest), uzunluk (tam/yarım/mini/özel), bölüm tablosu ve süre ayarı var; `bolumler` sunucu sözleşmesiyle gerçek bölümlü oturum kurulur (Preview'da 5 soruluk bölümlü oturum alındı). **Yok:** canlı deneme. Biten deneme sonucu Gelişim'e (`stats` + `exams`) yazılır ve "Geçmiş denemeler"de görünür (sentetik hesapla Preview'da doğrulandı) |
 | AI öğretmen | AI sekmesi | **Gerçek (sahte yanıtla test edildi)** | `POST /api/ai` (Bearer, paket kodu gerekir, aylık kota sunucuda). Kod bağlama: `POST /api/hesap/kod-bagla`. Testler sahte sunucuyla; **gerçek AI çağrısı yapılmadı** |
+| Tekrar (yanlış defteri) | Menü → Yanlış defterim; Ana sayfa programında "Yanlış tekrarı" | **Gerçek (sahte sunucuyla testli)** | `mistakes` belgesi okunur; tekrar `oturum` `tekrar`, benzer soru `oturum` `ders`+`konu`+`haric`; "Öğrendim" ve geri alma koşullu yazma (409'da yeniden okur, başka kaydı değiştirmez). Tekrar günü kuralı sunucuda (`lib/yanlis-defteri.js`), site ile aynı |
 | Planım | Menü → Plan | **Gerçek** | Görev ekle/düzenle/işaretle/sil, haftayı sıfırla; `plan` belgesi koşullu yazma (`_b`/`_h`), 409'da yeniden okuyup dener; bilinmeyen alanlar korunur |
 | Gelişimim | Menü → Gelişim | **Salt okunur** | Günlük çözülen/doğru, konu başarısı; site rozet/seri/grafik ayrıntıları yok |
 | Ayarlar · görünüm | Menü → Ayarlar | **Gerçek** | Sistem / Açık / Koyu (yerel) |

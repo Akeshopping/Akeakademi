@@ -41,6 +41,9 @@ class SahteSunucu {
   final Map<String, Map<String, dynamic>> belgeler = {}; // alan -> belge (veriAlanlari yoksa)
   final Map<String, int> surumler = {};
   final List<Map<String, dynamic>> veriYazmalari = []; // gövde + '_alan' (hangi belge)
+  /// true: yanlış cevap ilerleme işlenirken hesabın yanlış defterine girer, vakti gelen doğru tekrar ilerler (sunucu kuralı: lib/yanlis-defteri.js). [bugun] sunucunun günüdür.
+  bool defterIsler = false;
+  String bugun = '2026-12-23';
   int veriCakismasi = 0; // ilk N koşullu yazma 409 'eski' dönsün (araya başka yazma girmiş gibi)
   // ---- paket / AI ----
   bool paketli = false;
@@ -113,6 +116,25 @@ class SahteSunucu {
 
   http.Response _y(int durum, Map<String, dynamic> govde, [Map<String, String>? ek]) =>
       http.Response(jsonEncode(govde), durum, headers: {'content-type': 'application/json; charset=utf-8', ...?ek});
+
+  void _deftereIsle(String soru, int secim) {
+    final kaynak = Map<String, dynamic>.from(veriAlanlari ?? belgeler);
+    final m = Map<String, dynamic>.from((kaynak['mistakes']?['mistakes'] as Map?) ?? const {});
+    final k = m[soru] == null ? null : Map<String, dynamic>.from(m[soru] as Map);
+    String gun(int n) => DateTime.parse('${bugun}T00:00:00Z').add(Duration(days: n)).toIso8601String().substring(0, 10);
+    if (secim == dogruSecenek[soru]) {
+      if (k == null || k['learned'] == true || '${k['dk']}'.compareTo(bugun) > 0) return;
+      k['ok'] = (k['ok'] as int) + 1;
+      k['ok'] == 3 ? k['learned'] = true : k['dk'] = gun(k['ok'] == 1 ? 3 : 7);
+      m[soru] = k;
+    } else {
+      final q = sorular.firstWhere((e) => e['id'] == soru);
+      m[soru] = {'q': {...q, 'a': dogruSecenek[soru], 'x': _cozum(soru)}, 'n': ((k?['n'] as int?) ?? 0) + 1, 'ts': sunucuSimdi, 'ok': 0, 'learned': false, 'last': secim, 'dk': gun(1)};
+    }
+    surumler['mistakes'] = _sur('mistakes') + 1;
+    belgeler['mistakes'] = {'mistakes': m};
+    veriAlanlari?['mistakes'] = belgeler['mistakes'];
+  }
 
   Future<http.Response> _isle(http.Request r) async {
     istekler.add(r);
@@ -215,7 +237,7 @@ class SahteSunucu {
     }
     if (yol.startsWith('/api/hesap/veri/') && r.method == 'PUT') {
       final alan = yol.substring('/api/hesap/veri/'.length);
-      if (alan != 'plan' && alan != 'profile') return _y(500, {'error': 'mobil_veri_yazmamali'}); // uygulama yalnız plan ve profil yazar; stats sunucuda hesaplanır
+      if (alan != 'plan' && alan != 'profile' && alan != 'mistakes') return _y(500, {'error': 'mobil_veri_yazmamali'}); // uygulama yalnız plan, profil ve yanlış defteri işaretini yazar; stats sunucuda hesaplanır
       final g = jsonDecode(r.body) as Map<String, dynamic>;
       veriYazmalari.add({...g, '_alan': alan});
       if (g['_h'] != hesapId) return _y(409, {'error': 'hesap'});
@@ -349,6 +371,15 @@ class SahteSunucu {
       if (yol == '/api/soru/oturum') {
         sonOturumGovdesi = r.body;
         sonModu = '${b['mod']}';
+        // Yanlış defteri: yalnız bu hesabın defterindeki sorular yeniden açılır; `haric` o soruyu dışarıda bırakır (docs/soru-bankasi-api.md)
+        final tekrar = (b['tekrar'] as List?)?.cast<String>(), haric = (b['haric'] as List?)?.cast<String>() ?? const <String>[];
+        if (tekrar != null) {
+          if (b.keys.any((k) => !const {'istek', 'mod', 'adet', 'tekrar'}.contains(k))) return _y(400, {'error': 'tekrar'});
+          final m = ((veriAlanlari ?? belgeler)['mistakes']?['mistakes'] as Map?) ?? const {};
+          if (tekrar.any((id) => !m.containsKey(id))) return _y(400, {'error': 'tekrar'});
+        }
+        final verilen = sorular.where((q) => (tekrar == null || tekrar.contains(q['id'])) && !haric.contains(q['id'])).toList();
+        if (verilen.isEmpty) return _y(503, {'error': 'banka_yok', 'message': 'Uygun soru yok.'});
         final anahtarIstek = '$hesapId|${b['istek']}';
         var oturum = istekOturum[anahtarIstek];
         if (oturum == null) {
@@ -366,7 +397,7 @@ class SahteSunucu {
           yanitKaybi--;
           throw http.ClientException('yanıt kayboldu');
         }
-        return _y(200, {'oturum': oturum, 'mod': '${b['mod']}', 'adet': sorular.length, 'sonaErme': 0, if (oturumSure[oturum] != null) 'sure': oturumSure[oturum], 'sorular': sorular, 'kota': {'tur': 'soru', 'limit': 30, 'kalan': 30 - kotaKullanilan}});
+        return _y(200, {'oturum': oturum, 'mod': '${b['mod']}', 'adet': verilen.length, 'sonaErme': 0, if (oturumSure[oturum] != null) 'sure': oturumSure[oturum], 'sorular': verilen, 'kota': {'tur': 'soru', 'limit': 30, 'kalan': 30 - kotaKullanilan}});
       }
       if (yol == '/api/soru/ilerleme') {
         if (ilerlemeHata500 > 0) {
@@ -382,6 +413,7 @@ class SahteSunucu {
             if (!islendi.add('$hesapId|$id|$soru')) continue;
             final t = ilerlemeler.putIfAbsent(hesapId, () => {}).putIfAbsent('mat|Sayılar', () => [0, 0, 0]);
             t[secim == dogruSecenek[soru] ? 0 : 1]++;
+            if (defterIsler) _deftereIsle(soru, secim);
           }
         }
         final bekleyen = oturumSahibi.entries.where((e) => e.value == hesapId && (cevaplar[e.key] ?? []).any((c) => !islendi.contains('$hesapId|${e.key}|${c.$1}'))).length;

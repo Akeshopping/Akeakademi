@@ -18,7 +18,7 @@ import 'package:flutter/material.dart' show Color, ThemeMode;
 enum Faz { yukleniyor, ag, giris, oturumBitti, ana }
 
 /// Menü sekmesinin alt sayfaları (sitedeki Menü bölümü): null = menü listesi.
-enum MenuSayfasi { gelisim, plan, paket, ayarlar, rota, analiz }
+enum MenuSayfasi { gelisim, plan, yanlis, paket, ayarlar, rota, analiz }
 
 /// Uygulamanın kök durumu: oturum var mı, süresi doldu mu, ağ var mı.
 class UygulamaModeli extends ChangeNotifier {

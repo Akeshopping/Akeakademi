@@ -1,3 +1,5 @@
+import 'yanlis_defteri.dart';
+
 /// Hesaptan (sunucudan) okunan çalışma verisi: web ile aynı belgeler (`profile`, `stats`, `plan`). Salt okunur.
 /// Hiçbir alan uydurulmaz: veri yoksa null/boş döner ve ekran bunu açıkça söyler.
 class PlanGorevi {
@@ -63,6 +65,7 @@ class HesapVerisi {
   final List<KonuBasarisi> konular;
   final List<PlanGorevi> plan;
   final List<DenemeKaydi> denemeler; // eskiden yeniye
+  final List<YanlisKaydi> defter; // yanlış defteri (tekrar günü yakın olan önce)
   const HesapVerisi({
     required this.ad,
     required this.alan,
@@ -72,6 +75,7 @@ class HesapVerisi {
     required this.konular,
     required this.plan,
     this.denemeler = const [],
+    this.defter = const [],
   });
 
   static const varsayilanSinav = '2027-06-19';
@@ -134,12 +138,18 @@ class HesapVerisi {
       konular: konular,
       plan: gorevler,
       denemeler: denemeler,
+      defter: yanlisKayitlari(alanlar['mistakes']),
     );
   }
 
   static String gunAnahtari(DateTime d) => '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
   GunSayisi bugun(DateTime simdi) => gunluk[gunAnahtari(simdi)] ?? GunSayisi(gunAnahtari(simdi), 0, 0);
+
+  /// Bugün tekrar zamanı gelen, bankadan yeniden açılabilen yanlışlar.
+  List<YanlisKaydi> tekrarBekleyen(DateTime simdi) => defter.where((y) => !y.uretilmis && y.vakti(simdi)).toList();
+
+  bool bugunTekrarEdildi(DateTime simdi) => defter.any((y) => y.bugunTekrarEdildi(simdi));
 
   /// Bugünden geriye [n] gün (eskiden yeniye).
   List<GunSayisi> sonGunler(DateTime simdi, int n) {

@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-23 14:53:09.319 I/flutter ( 4547): 08:29 +3: All tests passed!
+emülatör sarmalı: 14:41:45 SARMAL_BASLADI pid=5205 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+14:53:21 qemu_pid=5209 durum=S rss_kB=3258528 thread=82 adb=device host_bos_MB=13795 swap_kullanilan_MB=0 yuk=5.43 disk_bos_MB=69242
+--- kayıp kanıtı (tani-kayip-1180-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-23 14:53:20.403 I/DropBoxManagerService(  556): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 14:53:20.411 I/DropBoxManagerService(  556): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 14:53:20.460 I/Choreographer( 1223): Skipped 52 frames!  The application may be doing too much work on its main thread.
+12-23 14:53:20.461 I/DropBoxManagerService(  556): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 14:53:20.462 I/DropBoxManagerService(  556): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 14:53:20.467 I/DropBoxManagerService(  556): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 14:53:20.467 I/DropBoxManagerService(  556): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 14:53:20.468 I/DropBoxManagerService(  556): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 14:53:20.497 I/OpenGLRenderer( 1223): Davey! duration=2425ms; Flags=0, FrameTimelineVsyncId=52736, IntendedVsync=690745054706, Vsync=692461721304, InputEventId=0, HandleInputStart=692480186725, 
+12-23 14:53:20.516 E/BpTransactionCompletedListener(  423): Failed to transact (-32)
+12-23 14:53:20.516 E/BpTransactionCompletedListener(  423): Failed to transact (-32)
+12-23 14:53:20.517 I/Choreographer( 4242): Skipped 43 frames!  The application may be doing too much work on its main thread.
+12-23 14:53:20.525 I/DropBoxManagerService(  556): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 14:53:20.526 I/DropBoxManagerService(  556): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 14:53:20.527 I/DropBoxManagerService(  556): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-23 14:53:20.545 W/ActivityManager(  556): setHasOverlayUi called on unknown pid: 4547
+12-23 14:53:20.663 V/WindowManager(  556): Finish Transition #10: created at 12-23 14:53:17.321 collect-started=2.888ms request-sent=7.805ms started=110.789ms ready=110.758ms sent=2037.162ms finished=
+12-23 14:53:20.735 W/Looper  (  556): Slow delivery took 332ms main h=android.app.PropertyInvalidatedCache$AutoCorker$1 c=null m=0
+12-23 14:53:20.831 W/TextView( 1223): onProvideContentCaptureStructure(): calling assumeLayout()
+12-23 14:53:20.877 I/OpenGLRenderer( 4242): Davey! duration=2907ms; Flags=0, FrameTimelineVsyncId=52743, IntendedVsync=690795054704, Vsync=692928387952, InputEventId=0, HandleInputStart=692946025933, 
+12-23 14:53:20.887 W/Looper  (  556): Drained
+12-23 14:53:20.946 D/CarrierSvcBindHelper( 1172): onPackageRemoved: com.akeakademi.ake_akademi
+12-23 14:53:20.967 D/EGL_emulation( 1223): app_time_stats: avg=989.65ms min=736.75ms max=1242.55ms count=2
+12-23 14:53:20.971 D/CarrierSvcBindHelper( 1172): No carrier app for: 0
+12-23 14:53:21.253 W/A       ( 4242): Didn't find the session (MAIN_FEED, true)
+12-23 14:53:21.254 W/A       ( 4242): Didn't find the session (MAIN_FEED, false)
+12-23 14:53:21.307 V/StorageManagerService(  556): Package com.akeakademi.ake_akademi does not have legacy storage
+12-23 14:53:21.311 W/adbd    (  440): timeout expired while flushing socket, closing
+12-23 14:53:21.321 E/TaskPersister(  556): File error accessing recents directory (directory doesn't exist?).
+12-23 14:53:21.340 I/OpenGLRenderer( 1223): Davey! duration=1377ms; Flags=0, FrameTimelineVsyncId=52847, IntendedVsync=692761721292, Vsync=693628387924, InputEventId=0, HandleInputStart=693649385133, 

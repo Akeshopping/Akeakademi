@@ -55,7 +55,12 @@ Map<String, dynamic> _veri() {
 }
 
 void _sunucuHazirla(SahteSunucu s, {required bool uzunAciklama}) {
-  s.veriAlanlari = _veri();
+  s.veriAlanlari = _veri()
+    ..['mistakes'] = {
+      'mistakes': {
+        'q2': {'q': {'id': 'q2', 's': 'mat', 't': 'Sayılar', 'd': 2, 'q': 'x ve y pozitif tam sayılardır. x + y = 12 ve x · y = 35 ise |x − y| kaçtır?', 'o': ['1', '2', '3', '4', '5'], 'a': 1, 'x': 'Sayılar 5 ve 7’dir; farkları 2 bulunur.'}, 'n': 2, 'ts': 1, 'ok': 1, 'learned': false, 'last': 3, 'dk': '2026-01-01'},
+      },
+    };
   s.ozetOzel = {
     'toplam': 90,
     'dersler': {
@@ -396,6 +401,16 @@ void main() {
       await ek('61-gelisim-$tema');
       await t.tap(find.byKey(const ValueKey('menu-geri')));
       await t.pumpAndSettle();
+      await t.ensureVisible(find.byKey(const ValueKey('menu-yanlis')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('menu-yanlis')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('defter-q2')), findsOneWidget, reason: 'yanlış defteri kaydı görünmeli');
+      await ek('61b-yanlis-defteri-$tema');
+      await t.tap(find.byKey(const ValueKey('menu-geri')));
+      await t.pumpAndSettle();
+      await t.ensureVisible(find.byKey(const ValueKey('menu-plan')));
+      await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('menu-plan')));
       await t.pumpAndSettle();
       await ek('63-plan-gorevli-$tema'); // site ile aynı durum: yalnız test verisindeki 5 görev, henüz eklenen yok
@@ -480,14 +495,19 @@ void main() {
       return m;
     }
 
-    Future<void> menudenGit(String anahtar) async {
-      await t.tap(find.byKey(const ValueKey('sekme-4')));
-      await t.pumpAndSettle();
+    /// Menü açıkken satırı bulur (kısa ekranda alt satırlar tembel listede henüz kurulmamış olabilir: öğrenci gibi kaydırılır) ve dokunur.
+    Future<void> menuSatiri(String anahtar) async {
       if (find.byKey(ValueKey('menu-$anahtar')).evaluate().isEmpty) await t.scrollUntilVisible(find.byKey(ValueKey('menu-$anahtar')), 200, scrollable: find.byType(Scrollable).last);
       await t.ensureVisible(find.byKey(ValueKey('menu-$anahtar')));
       await t.pumpAndSettle();
       await t.tap(find.byKey(ValueKey('menu-$anahtar')));
       await t.pumpAndSettle();
+    }
+
+    Future<void> menudenGit(String anahtar) async {
+      await t.tap(find.byKey(const ValueKey('sekme-4')));
+      await t.pumpAndSettle();
+      await menuSatiri(anahtar);
     }
 
     Future<void> dokun(String metin) async {
@@ -564,8 +584,7 @@ void main() {
       expect(s.premiumIstekleri.where((e) => e.startsWith('POST /rota-yenile')), isEmpty, reason: 'vazgeçince istek yok');
       await t.tap(find.byKey(const ValueKey('menu-geri')));
       await t.pumpAndSettle();
-      await t.tap(find.byKey(const ValueKey('menu-analiz')));
-      await t.pumpAndSettle();
+      await menuSatiri('analiz'); // Menü'ye profil kartı eklendi: 320 dp'de bu satır ilk görünümün altında
       expect(find.byKey(const ValueKey('analiz-devam')), findsOneWidget);
       await ek('87-premium-analiz-$tema');
       await t.scrollUntilVisible(find.byKey(const ValueKey('analiz-denemeler')), 300, scrollable: find.byType(Scrollable).last);

@@ -1,3 +1,5 @@
+import 'yanlis_defteri.dart';
+
 /// Hesaptan (sunucudan) okunan çalışma verisi: web ile aynı belgeler (`profile`, `stats`, `plan`). Salt okunur.
 /// Hiçbir alan uydurulmaz: veri yoksa null/boş döner ve ekran bunu açıkça söyler.
 class PlanGorevi {
@@ -63,6 +65,11 @@ class HesapVerisi {
   final List<KonuBasarisi> konular;
   final List<PlanGorevi> plan;
   final List<DenemeKaydi> denemeler; // eskiden yeniye
+  /// Hedef YKS puanı (site `profile.hedefPuan`); 0 = belirtilmedi.
+  final int hedefPuan;
+  /// Tanışma adımları tamam mı (site `profile.ok`). Adını ve alanını Ayarlar'dan zaten yazmış öğrenciye de yeniden sorulmaz.
+  final bool tanismaTamam;
+  final List<YanlisKaydi> defter; // yanlış defteri (tekrar günü yakın olan önce)
   const HesapVerisi({
     required this.ad,
     required this.alan,
@@ -72,7 +79,25 @@ class HesapVerisi {
     required this.konular,
     required this.plan,
     this.denemeler = const [],
+    this.defter = const [],
+    this.hedefPuan = 0,
+    this.tanismaTamam = true,
   });
+
+  /// Profil kaydedildikten sonra belge yeniden okunmadan ekranda görünen kopya.
+  HesapVerisi profille(Map<String, Object> p) => HesapVerisi(
+        ad: '${p['name'] ?? ad}',
+        alan: '${p['alan'] ?? alan}',
+        gunlukHedef: (p['gunluk'] as int?) ?? gunlukHedef,
+        sinavTarihi: '${p['examDate'] ?? sinavTarihi}',
+        hedefPuan: (p['hedefPuan'] as int?) ?? hedefPuan,
+        tanismaTamam: p['ok'] == true || tanismaTamam,
+        gunluk: gunluk,
+        konular: konular,
+        plan: plan,
+        denemeler: denemeler,
+        defter: defter,
+      );
 
   static const varsayilanSinav = '2027-06-19';
 
@@ -134,12 +159,20 @@ class HesapVerisi {
       konular: konular,
       plan: gorevler,
       denemeler: denemeler,
+      defter: yanlisKayitlari(alanlar['mistakes']),
+      hedefPuan: _i(profil['hedefPuan']).clamp(0, 500).toInt(),
+      tanismaTamam: profil['ok'] == true || ('${profil['name'] ?? ''}'.trim().isNotEmpty && alanAdlari.containsKey(profil['alan'])),
     );
   }
 
   static String gunAnahtari(DateTime d) => '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
   GunSayisi bugun(DateTime simdi) => gunluk[gunAnahtari(simdi)] ?? GunSayisi(gunAnahtari(simdi), 0, 0);
+
+  /// Bugün tekrar zamanı gelen, bankadan yeniden açılabilen yanlışlar.
+  List<YanlisKaydi> tekrarBekleyen(DateTime simdi) => defter.where((y) => !y.uretilmis && y.vakti(simdi)).toList();
+
+  bool bugunTekrarEdildi(DateTime simdi) => defter.any((y) => y.bugunTekrarEdildi(simdi));
 
   /// Bugünden geriye [n] gün (eskiden yeniye).
   List<GunSayisi> sonGunler(DateTime simdi, int n) {

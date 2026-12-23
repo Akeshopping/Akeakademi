@@ -40,6 +40,14 @@ class _MentesedenAsagiDurumu extends State<MentesedenAsagi> {
   }
 }
 
+/// Avatar harfi (Türkçe büyük harf: i → İ, ı → I).
+String basHarf(String ad) {
+  final s = ad.trim();
+  if (s.isEmpty) return '?';
+  final h = s.characters.first;
+  return h == 'i' ? 'İ' : (h == 'ı' ? 'I' : h.toUpperCase());
+}
+
 /// Yükleniyor / boş / hata durumları için ortak parçalar.
 class Yukleniyor extends StatelessWidget {
   final String metin;

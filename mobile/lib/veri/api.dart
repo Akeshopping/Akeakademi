@@ -236,8 +236,14 @@ class AkeApi {
   // ---------- soru bankası (sunucu tarafı oturum; cevap anahtarı yalnızca cevaptan sonra gelir) ----------
   Future<Ozet> ozet() async => Ozet.fromJson(await _istek('GET', '/api/soru/ozet'));
 
-  Future<OturumYaniti> oturumOlustur({required String istek, required int adet, String? ders, String? konu, int? zorluk, String? ara, bool sinav = false, List<Map<String, dynamic>>? bolumler, String? tur, String? uzunluk, bool yeni = false, int? sure}) async {
+  Future<OturumYaniti> oturumOlustur({required String istek, required int adet, String? ders, String? konu, int? zorluk, String? ara, bool sinav = false, List<Map<String, dynamic>>? bolumler, String? tur, String? uzunluk, bool yeni = false, int? sure, List<String>? tekrar, List<String>? haric}) async {
     final g = <String, dynamic>{'istek': istek, 'mod': sinav ? 'exam' : 'practice', 'adet': adet};
+    if (tekrar != null) {
+      // Yanlış defterinden yeniden çözme: sunucu yalnız bu hesabın defterindeki soruları açar; başka seçim alanı birlikte gönderilmez.
+      g['tekrar'] = tekrar;
+      return OturumYaniti.fromJson(await _istek('POST', '/api/soru/oturum', govde: g));
+    }
+    if (haric != null) g['haric'] = haric; // "Benzerini çöz": aynı konu, bu soru dışında
     if (sinav && sure != null) g['sure'] = sure; // deneme süresi (dk) sunucuda saklanır: cihazdan plan silinse de süre kaybolmaz
     if (yeni) g['yeni'] = true; // Net Kurtarma adımı: yalnız bu hesabın daha önce çözmediği sorular (sunucu uygular)
     if (ara != null) g['ara'] = ara;
@@ -362,9 +368,9 @@ class AkeApi {
   }
 
   /// Bir alanı KOŞULLU yazar (`_b` = okunan sürüm, `_h` = bu hesap). Araya başka yazma girdiyse [HataTuru.cakisma] (409) fırlar;
-  /// çağıran yeniden okuyup uygular. Yalnız profil ve plan alanları için kullanılır; `stats` mobilden YAZILMAZ (sunucu hesaplar).
+  /// çağıran yeniden okuyup uygular. Yalnız profil, plan ve yanlış defteri (öğrendim işareti) için kullanılır; `stats` mobilden YAZILMAZ (sunucu hesaplar).
   Future<int> veriYaz(String alan, Map<String, dynamic> belge, int okunanSurum) async {
-    assert(alan == 'plan' || alan == 'profile');
+    assert(alan == 'plan' || alan == 'profile' || alan == 'mistakes');
     final g = Map<String, dynamic>.from(belge)..remove('_u');
     g['_b'] = okunanSurum;
     if (_hesapId != null) g['_h'] = _hesapId;

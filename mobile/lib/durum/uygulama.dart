@@ -18,7 +18,7 @@ import 'package:flutter/material.dart' show Color, ThemeMode;
 enum Faz { yukleniyor, ag, giris, oturumBitti, ana }
 
 /// Menü sekmesinin alt sayfaları (sitedeki Menü bölümü): null = menü listesi.
-enum MenuSayfasi { gelisim, plan, paket, ayarlar, rota, analiz }
+enum MenuSayfasi { gelisim, plan, yanlis, paket, ayarlar, rota, analiz }
 
 /// Uygulamanın kök durumu: oturum var mı, süresi doldu mu, ağ var mı.
 class UygulamaModeli extends ChangeNotifier {
@@ -99,6 +99,7 @@ class UygulamaModeli extends ChangeNotifier {
   }
 
   void _planiSifirla() {
+    sonVeri = null;
     sinavTarihi = null; // başka hesaba önceki hesabın sınav tarihi taşınmaz
     hesapDurumu = null;
     _planNesil++;
@@ -191,8 +192,32 @@ class UygulamaModeli extends ChangeNotifier {
 
   /// Hesap verisi (profil, günlük sayılar, konu başarısı, plan): önce bekleyen cevaplar yazılır, sonra SUNUCUDAN okunur.
   Future<HesapVerisi> hesapVerisi() async {
+    final id = kullanici?.id;
     await senkron.bosalt();
-    return HesapVerisi.alanlardan(await api.veriOku());
+    final v = HesapVerisi.alanlardan(await api.veriOku());
+    if (id != null && kullanici?.id == id) _veriBildir(v);
+    return v;
+  }
+
+  /// Son okunan hesap verisi: üst çubuk, Menü ve Ayarlar'daki öğrenci profili için. Hesap değişince sıfırlanır.
+  HesapVerisi? sonVeri;
+  void _veriBildir(HesapVerisi v) {
+    final e = sonVeri;
+    sonVeri = v;
+    if (e == null || e.ad != v.ad || e.alan != v.alan || e.gunlukHedef != v.gunlukHedef || e.hedefPuan != v.hedefPuan || e.tanismaTamam != v.tanismaTamam) notifyListeners();
+  }
+
+  /// Profil sunucuya yazıldıktan sonra çağrılır.
+  void profilKaydedildi(Map<String, Object> degisen) {
+    final v = sonVeri;
+    if (v != null) _veriBildir(v.profille(degisen));
+    if (degisen['examDate'] is String) sinavTarihiBildir('${degisen['examDate']}');
+  }
+
+  /// Ekranda görünen ad: profildeki ad, yoksa hesap adı (ikisi de yoksa boş).
+  String get gorunenAd {
+    final ad = sonVeri?.ad ?? '';
+    return ad.isNotEmpty ? ad : (kullanici?.ad.trim() ?? '');
   }
 
   Future<void> temaDegistir(ThemeMode m) async {

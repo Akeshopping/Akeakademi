@@ -12,6 +12,7 @@ import '../veri/hesap_verisi.dart';
 import 'gelisim.dart' show DenemeGecmisiKarti;
 import 'mat_metin.dart';
 import 'ortak.dart';
+import 'paylasim.dart';
 import 'tema.dart';
 
 const _harfler = ['A', 'B', 'C', 'D', 'E'];
@@ -23,6 +24,13 @@ String sureMetni(int sn) {
   final s = sn < 0 ? 0 : sn;
   final dk = s ~/ 60, kal = s % 60;
   return '${dk.toString().padLeft(2, '0')}:${kal.toString().padLeft(2, '0')}';
+}
+
+/// Denemenin adı; hesaptaki kayıtla aynı kural (lib/ilerleme.js denemeBasligi).
+String denemeAdi(DenemePlani p) {
+  if (!p.bolumlu) return p.ders == null ? 'Karışık deneme' : '${Katalog.dersAdi(p.ders!)} denemesi';
+  final ek = switch (p.uzunluk) { DenemeUzunluk.tam => '', DenemeUzunluk.yarim => ' · yarım', DenemeUzunluk.mini => ' · mini', DenemeUzunluk.ozel => ' · özel' };
+  return '${DenemeKatalogu.tur(p.tur!).ad} denemesi$ek';
 }
 
 /// "Deneme" sekmesi: sitedeki Deneme merkezi. Oturum (TYT, AYT Sayısal/EA/Sözel, YDT), uzunluk (tam, yarım, mini, kendi dağılımım),
@@ -782,6 +790,8 @@ class DenemeSonucEkrani extends StatelessWidget {
           const SizedBox(height: 10),
           for (var i = 0; i < sorular.length; i++) _SatirKarti(no: i + 1, soru: sorular[i], satir: satirlar[sorular[i].id]),
           const SizedBox(height: 12),
+          AkeDugme('Sonucu paylaş', key: const ValueKey('deneme-paylas'), tur: DugmeTuru.cizgili, simge: Icons.ios_share_rounded, basinca: () => DenemePaylasimi.ac(context, DenemeKarti(baslik: denemeAdi(plan), net: sonuc.net, dogru: sonuc.dogru, yanlis: sonuc.yanlis, bos: sonuc.bos), yil: HesapVerisi.sinavYili(model.sonVeri?.sinavTarihi ?? HesapVerisi.varsayilanSinav))),
+          const SizedBox(height: 10),
           AkeDugme('Yeni deneme', basinca: () {
             Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => DenemeEkrani(model: model, plan: plan)));
           }),

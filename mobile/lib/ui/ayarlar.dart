@@ -1,6 +1,7 @@
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 
 import '../durum/uygulama.dart';
 import '../veri/api.dart';
@@ -25,7 +26,7 @@ class ProfilDeposu {
     return (belge['profile'] is Map ? Map<String, dynamic>.from(belge['profile'] as Map) : <String, dynamic>{}, u['profile'] ?? 0);
   }
 
-  /// Yalnızca verilen alanlar değişir (name, alan, gunluk, examDate).
+  /// Yalnızca verilen alanlar değişir (name, alan, gunluk, examDate, hedefPuan, ok); ötekiler o an sunucuda ne ise öyle kalır.
   Future<void> kaydet(Map<String, Object> degisen) async {
     for (var deneme = 0; deneme < 3; deneme++) {
       final (belge, surum) = await oku();
@@ -56,6 +57,9 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
   late Future<(HesapVerisi, HesapDurumu)> _f;
   final TextEditingController _ad = TextEditingController();
   final TextEditingController _kod = TextEditingController();
+  final TextEditingController _puan = TextEditingController();
+  Map<String, Object> _ilk = const {}; // formun açıldığı andaki değerler: yalnız değişen alan yazılır, başka cihazın değişikliği ezilmez
+  bool _tanismaTamam = false;
   String _alan = '';
   int _hedef = 40;
   String _sinav = HesapVerisi.varsayilanSinav;
@@ -79,6 +83,7 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
   void dispose() {
     _ad.dispose();
     _kod.dispose();
+    _puan.dispose();
     super.dispose();
   }
 
@@ -90,22 +95,52 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
       _alan = v.alan;
       _hedef = v.gunlukHedef;
       _sinav = v.sinavTarihi;
+      _puan.text = v.hedefPuan > 0 ? '${v.hedefPuan}' : '';
+      _tanismaTamam = v.tanismaTamam;
+      _ilk = _form();
       _dolduruldu = true;
     }
     _durum = d;
     return (v, d);
   }
 
+  Map<String, Object> _form() {
+    final ad = _ad.text.trim();
+    return {'name': ad.length > 60 ? ad.substring(0, 60) : ad, 'alan': _alan, 'gunluk': _hedef, 'examDate': _sinav, 'hedefPuan': int.tryParse(_puan.text) ?? 0};
+  }
+
   Future<void> _kaydet() async {
     if (_kaydediliyor) return;
+    final form = _form();
+    final puan = form['hedefPuan'] as int;
+    if (puan != 0 && (puan < 150 || puan > 500)) {
+      setState(() {
+        _mesaj = 'Hedef puan 150 ile 500 arasında olmalı; bilmiyorsan boş bırak.';
+        _mesajHata = true;
+      });
+      return;
+    }
+    final degisen = <String, Object>{
+      for (final e in form.entries)
+        if (_ilk[e.key] != e.value) e.key: e.value,
+      if (!_tanismaTamam && _alan.isNotEmpty) 'ok': true, // profilini buradan dolduran öğrenciye tanışma adımları yeniden sorulmaz
+    };
+    if (degisen.isEmpty) {
+      setState(() {
+        _mesaj = 'Değişiklik yok, profilin güncel.';
+        _mesajHata = false;
+      });
+      return;
+    }
     setState(() {
       _kaydediliyor = true;
       _mesaj = null;
     });
     try {
-      final ad = _ad.text.trim();
-      await _profil.kaydet({'name': ad.length > 60 ? ad.substring(0, 60) : ad, 'alan': _alan, 'gunluk': _hedef, 'examDate': _sinav});
-      widget.model.sinavTarihiBildir(_sinav); // yalnız kayıt BAŞARILI olunca: üst geri sayım hemen yeni tarihi gösterir
+      await _profil.kaydet(degisen);
+      _ilk = form;
+      _tanismaTamam = _tanismaTamam || degisen['ok'] == true;
+      widget.model.profilKaydedildi({...degisen, 'examDate': _sinav}); // yalnız kayıt BAŞARILI olunca: üst geri sayım hemen yeni tarihi gösterir
       if (mounted) {
         setState(() {
           _mesaj = 'Kaydedildi. Siteyle aynı profil güncellendi.';
@@ -163,10 +198,10 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
     return ListenableBuilder(
       listenable: model,
       builder: (context, _) {
-        final ad = model.kullanici?.ad.trim() ?? '';
+        final ad = model.gorunenAd;
         final eposta = model.kullanici?.eposta ?? '';
         final baslik = ad.isNotEmpty ? ad : eposta;
-        final bas = baslik.isEmpty ? '?' : baslik.substring(0, 1).toUpperCase();
+        final bas = basHarf(baslik);
         return FutureBuilder<(HesapVerisi, HesapDurumu)>(
           future: _f,
           builder: (context, s) {
@@ -250,30 +285,10 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
   }
 
   Widget _profilKarti(AkeTok t) {
-    Widget chip(String ad, bool secili, VoidCallback f, String anahtar) => Semantics(
-          button: true,
-          selected: secili,
-          label: ad,
-          child: ExcludeSemantics(
-            child: AkeDokun(
-              basinca: f,
-              child: Container(
-                key: ValueKey(anahtar),
-                constraints: const BoxConstraints(minHeight: 44, minWidth: 56),
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                // Align(widthFactor: 1): Container(alignment) Wrap içinde tam genişliğe yayılıyordu; seçenekler artık içeriği kadar geniş.
-                decoration: BoxDecoration(color: secili ? t.girinti : t.kart, borderRadius: BorderRadius.circular(12), border: Border.all(color: secili ? t.murekkep : t.cizgi, width: secili ? 1.6 : 1)),
-                child: Align(alignment: Alignment.center, widthFactor: 1, child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  if (secili) ...[Icon(Icons.check_rounded, size: 16, color: t.murekkep), const SizedBox(width: 4)], // seçili durum yalnız renkle değil, işaretle de görünür
-                  Flexible(child: Text(ad, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: secili ? t.murekkep : t.murekkep2))),
-                ])),
-              ),
-            ),
-          ),
-        );
+    Widget chip(String ad, bool secili, VoidCallback f, String anahtar) => SecimCipi(ad, key: ValueKey(anahtar), secili: secili, basinca: f);
     return KartKutu(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Profil ve hedef', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+        const Text('Öğrenci profili ve hedef', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
         const SizedBox(height: 12),
         TextField(key: const ValueKey('profil-ad'), controller: _ad, maxLength: 60, decoration: const InputDecoration(labelText: 'Adın', border: OutlineInputBorder(), counterText: '')),
         const SizedBox(height: 12),
@@ -283,7 +298,9 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
         const SizedBox(height: 12),
         Text('Günlük soru hedefi', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w700, fontSize: 13)),
         const SizedBox(height: 6),
-        Wrap(spacing: 6, runSpacing: 6, children: [for (final h in [20, 30, 40, 60, 80, 100]) chip('$h', _hedef == h, () => setState(() => _hedef = h), 'hedef-$h')]),
+        Wrap(spacing: 6, runSpacing: 6, children: [for (final h in {20, 30, 40, 60, 80, 100, _hedef}.toList()..sort()) chip('$h', _hedef == h, () => setState(() => _hedef = h), 'hedef-$h')]),
+        const SizedBox(height: 12),
+        TextField(key: const ValueKey('profil-puan'), controller: _puan, keyboardType: TextInputType.number, maxLength: 3, inputFormatters: [FilteringTextInputFormatter.digitsOnly], decoration: const InputDecoration(labelText: 'Hedef YKS puanın (150-500)', helperText: 'Bilmiyorsan boş bırak', border: OutlineInputBorder(), counterText: '')),
         const SizedBox(height: 12),
         Text('Sınav tarihi', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w700, fontSize: 13)),
         const SizedBox(height: 6),

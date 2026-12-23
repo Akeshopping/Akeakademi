@@ -7,6 +7,7 @@ cd "$(dirname "$0")/.."
 ADB=${ADB:-adb}; FLUTTER=${FLUTTER:-flutter}; PAKET=com.akeakademi.ake_akademi
 PX=1066x1534; DPI=208   # 820x1180 dp (emulator_tablet.sh ile aynı)
 HATA=0
+. tool/emulator_surus.sh
 mkdir -p kanit/ekranlar; touch kanit/cihaz.txt
 yaz() { echo "$*" | tee -a kanit/cihaz.txt; }
 temizle() { $ADB shell settings put system font_scale 1.0; $ADB shell wm fixed-to-user-rotation default; $ADB shell wm user-rotation lock 0; $ADB shell settings put system user_rotation 0; $ADB shell wm size reset; $ADB shell wm density reset; } 
@@ -15,10 +16,18 @@ wmshell() { $ADB shell dumpsys activity service SystemUIService WMShell "$@" 2>&
 gorev() { $ADB shell am stack list 2>/dev/null | tr -d '\r' | grep -oE "taskId=[0-9]+: $1/" | head -1 | grep -oE '[0-9]+' | head -1; }
 bolunmus_mu() { $ADB shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -E "mWindowingMode=multi-window|windowingMode=multi-window|mode=multi-window" | head -2; }
 
-birlestir() {   # bölünmüş ekrandan çık, uygulama öne
-  [ -n "$(bolunmus_mu)" ] || return 0
+uygulama_bolunmus() { $ADB shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -E "[mM]ode=multi-window" | grep "$PAKET" | head -1; }   # yalnız uygulamanın kendi görevi: boş bölme kapları sistemde kalabilir
+birlestir() {   # bölünmüş ekrandan çık, uygulama öne. Çıkıldığı sistemden okunur: yavaş emülatörde tek komut sonuçsuz kalabiliyor (koşu 51355843647).
+  local n; [ -n "$(uygulama_bolunmus)" ] || return 0
   $ADB shell am force-stop com.android.settings
-  sleep 2
+  for n in 1 2 3; do sleep 2; [ -z "$(uygulama_bolunmus)" ] && { yaz "BIRLESTIRME: ayarlar kapandi"; return 0; }; done
+  # Ayarlar kapandığı hâlde sistem bölmeyi kapatmadı (SystemUI kaydı: mainChildren=0 sideChildren=1, koşu 51363243975). Ekranı döndürmek boş bölmeyi kapatır;
+  # istenen yöne sonra dondur() getirir. Uygulama hiç arka plana alınmaz: duran etkinlikte çizim kesilir ve test donar (koşu 51371058291, 51382202248).
+  for n in 1 2; do
+    if [ "$(yon)" = yatay ]; then dondur 0; else dondur 1; fi; sleep 2
+    [ -z "$(uygulama_bolunmus)" ] && { yaz "BIRLESTIRME: dondurerek ($n)"; return 0; }
+  done
+  yaz "BIRLESTIRME_OLMADI"
 }
 bol() {   # uygulama + Ayarlar yan yana
   local benim diger
@@ -63,7 +72,8 @@ $ADB shell settings put global force_resizable_activities 1
 $ADB shell wm size $PX; $ADB shell wm density $DPI; sleep 3
 for OLCEK in ${1:-1.0}; do
   $ADB shell settings put system font_scale "$OLCEK"; dondur 0; sleep 2
-  G=pencere; LOG=kanit/drive-$G-x$OLCEK.log; : > "$LOG"; rm -rf ekran-kanit
+  G=pencere; ETIKET=pencere_x$OLCEK; LOG=kanit/drive-$G-x$OLCEK.log; : > "$LOG"; rm -rf ekran-kanit
+  sakinles
   bash tool/emulator_tani_tablet.sh basla $G "$OLCEK" || true
   ( GORULEN=""; while :; do   # istekleri izle
       I=$(grep -aoE "PENCERE_ISTE_[0-9]+_[a-z]+" "$LOG" | tail -1)
@@ -71,8 +81,8 @@ for OLCEK in ${1:-1.0}; do
       sleep 1
     done ) & IZLE=$!
   DERLENMIS=(); [ -n "${AKE_APK_DIZIN:-}" ] && DERLENMIS=(--use-application-binary="$AKE_APK_DIZIN/genislik-pencere.apk")
-  $FLUTTER drive --no-pub --driver=test_driver/integration_test.dart --target=integration_test/pencere_test.dart -d emulator-5554 ${DERLENMIS[@]+"${DERLENMIS[@]}"} 2>&1 | tee -a "$LOG"
-  KOD=${PIPESTATUS[0]}
+  surus_tekrarli --target=integration_test/pencere_test.dart ${DERLENMIS[@]+"${DERLENMIS[@]}"}
+  KOD=$DRIVE_KODU
   kill $IZLE 2>/dev/null; wait $IZLE 2>/dev/null
   bash tool/emulator_tani_tablet.sh bitir $G "$OLCEK" || true
   grep -aoE "PENCERE_OLCU_.*" "$LOG" | sort -u -t_ -k3n >> kanit/cihaz.txt

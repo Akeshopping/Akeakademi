@@ -136,9 +136,8 @@ class _UstCubuk extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
-    final ad = model.kullanici?.ad.trim() ?? '';
-    final eposta = model.kullanici?.eposta ?? '';
-    final bas = (ad.isNotEmpty ? ad : eposta).isNotEmpty ? (ad.isNotEmpty ? ad : eposta).substring(0, 1).toUpperCase() : '?';
+    final ad = model.gorunenAd;
+    final bas = basHarf(ad.isNotEmpty ? ad : (model.kullanici?.eposta ?? ''));
     return Container(
       color: t.ustCubuk,
       padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top),

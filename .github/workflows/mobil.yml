@@ -26,7 +26,7 @@ env:
   # İzole test ortamı: GitHub > Settings > Variables > Actions > AKE_TEST_API (örn. https://akeakademi-test.pages.dev). Doluysa APK/AAB/iOS bu adrese bağlanır; boşsa dal Preview takma adı (eski davranış). Gizli bilgi DEĞİL, yalnız adres.
   # Yayın adayı dalında (yayin-adayi/*) APK/AAB/iOS, izole projenin AYNI dal takma adına bağlanır: dağıtılan web = derlenen uygulama = bu commit.
   # Diğer dallar eskisi gibi vars.AKE_TEST_API kullanır. Adres yalnız izole *.akeakademi-test.pages.dev olabilir (aşağıdaki kontroller aynen geçerli).
-  AKE_TEST_API: ${{ startsWith(github.head_ref || github.ref_name, 'yayin-adayi/') && 'https://yayin-adayi-2027-01.akeakademi-test.pages.dev' || vars.AKE_TEST_API }}
+  AKE_TEST_API: ${{ startsWith(github.head_ref || github.ref_name, 'yayin-adayi/') && 'https://yayin-adayi-2027-01.akeakademi-test.pages.dev' || startsWith(github.head_ref || github.ref_name, 'esitleme/2-') && 'https://esitleme-2-uygulama.akeakademi-test.pages.dev' || vars.AKE_TEST_API }}   # esitleme/2: yeni sunucu uçları (tekrar, haric) yalnız kendi önizlemesinde var; veritabanı aynı izole test D1'i
 
 concurrency:
   group: mobil-${{ github.ref }}
@@ -656,7 +656,7 @@ jobs:
       - name: Görüntüleri üret
         env:
           GORSEL_DIZIN: ${{ github.workspace }}/gorsel-cikti
-        run: flutter test test/gorsel/gorsel_uret_test.dart test/gorsel/soru_yeni_gorsel_test.dart test/gorsel/plan_yeni_gorsel_test.dart test/gorsel/gelisim_yeni_gorsel_test.dart test/gorsel/giris_yeni_gorsel_test.dart --reporter expanded
+        run: flutter test test/gorsel/gorsel_uret_test.dart test/gorsel/soru_yeni_gorsel_test.dart test/gorsel/plan_yeni_gorsel_test.dart test/gorsel/gelisim_yeni_gorsel_test.dart test/gorsel/giris_yeni_gorsel_test.dart test/gorsel/esitleme_gorsel_test.dart --reporter expanded
       - name: Görüntüleri kanıt dalına yayınla
         if: always()
         env:

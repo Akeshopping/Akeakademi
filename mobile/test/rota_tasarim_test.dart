@@ -478,8 +478,13 @@ void main() {
       final liste = find.byType(SayfaListesi).first;
       final govde = find.descendant(of: liste, matching: find.byType(Scrollable)).first;
       expect(_kare(t, govde).bottom, greaterThanOrEqualTo(_kare(t, nav).bottom - 0.5), reason: 'kaydırılan alan gezinmenin arkasına uzanır');
-      await t.drag(liste, const Offset(0, -4000));
-      await t.pumpAndSettle();
+      // Liste tembel çizilir: ilk çekişte sayfa boyu tahminidir. Gerçek sona varılana kadar kaydırılır ve sonda olunduğu ayrıca doğrulanır.
+      final konum = t.state<ScrollableState>(govde).position;
+      for (var i = 0; i < 6; i++) {
+        await t.drag(liste, const Offset(0, -4000));
+        await t.pumpAndSettle();
+      }
+      expect(konum.extentAfter, lessThan(0.5), reason: 'liste gerçekten sonda');
       final kartlar = find.descendant(of: liste, matching: find.byType(KartKutu)).evaluate().map((e) => t.getRect(find.byWidget(e.widget))).toList();
       expect(kartlar, isNotEmpty);
       final enAlt = kartlar.map((k) => k.bottom).reduce((x, y) => x > y ? x : y);

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/material.dart';
 
 import '../durum/uygulama.dart';
@@ -8,17 +9,22 @@ import '../veri/deneme_plani.dart';
 import '../veri/hesap_verisi.dart';
 import '../veri/modeller.dart';
 import '../veri/katalog.dart';
+import '../veri/yanlis_defteri.dart';
 import 'deneme.dart' show DenemeEkrani, denemeSuresiDk;
 import 'esik.dart';
+import 'gun_sorusu.dart';
 import 'ortak.dart';
 import 'plan.dart';
 import 'soru.dart';
+import 'tanisma.dart';
 import 'tema.dart';
 
 /// Ana sayfa: karşılama kartı, bugünün hedefi (hesaptaki gerçek günlük sayılar), zayıf konular ve mobilde henüz olmayan bölümler.
 class AnaSayfa extends StatefulWidget {
   final UygulamaModeli model;
   final void Function(HesapVerisi) veriGeldi;
+  /// Üretimde HEP açık. Yalnız tanışmayla ilgisi olmayan eski testler (profilsiz sahte hesap) kapatır; kendi testi (tanisma_test.dart) açar.
+  static bool tanismaAcik = true;
   const AnaSayfa({super.key, required this.model, required this.veriGeldi});
   @override
   State<AnaSayfa> createState() => _AnaSayfaState();
@@ -31,14 +37,36 @@ class _AnaSayfaState extends State<AnaSayfa> {
   void initState() {
     super.initState();
     _f = _yukle();
+    _islenen = widget.model.senkron.islenen;
+    widget.model.senkron.addListener(_senkronDegisti);
+  }
+
+  @override
+  void dispose() {
+    widget.model.senkron.removeListener(_senkronDegisti);
+    super.dispose();
+  }
+
+  int _islenen = 0;
+
+  /// Çözülen test hesaba işlenince (site gibi) program, hedef ve tekrar sayısı kendiliğinden yenilenir; eski içerik yeni veri gelene kadar durur.
+  void _senkronDegisti() {
+    final n = widget.model.senkron.islenen;
+    if (n == _islenen) return;
+    _islenen = n;
+    _yukle().then((v) {
+      if (mounted) setState(() => _f = SynchronousFuture(v));
+    }).catchError((Object _) {}); // okunamazsa ekrandaki veri kalır; aşağı çekince yeniden denenir
   }
 
   Future<HesapVerisi> _yukle() async {
     final v = await widget.model.hesapVerisi();
     widget.veriGeldi(v);
+    _tanisma = v.tanismaTamam || !AnaSayfa.tanismaAcik ? null : (_tanisma ?? v); // yazılan taslak, sayfa yenilenince kaybolmaz
     return v;
   }
 
+  HesapVerisi? _tanisma; // doluysa tanışma adımları gösterilir (profil henüz tamamlanmamış)
   bool _gorevMesgul = false;
 
   /// Bugünün plan görevini işaretler: planı sürümle okur, koşullu yazar (409'da yeniden dener), sonra hesabı yeniler.
@@ -55,6 +83,12 @@ class _AnaSayfaState extends State<AnaSayfa> {
     } finally {
       if (mounted) setState(() => _gorevMesgul = false);
     }
+  }
+
+  void _tanismaBitti() {
+    if (!mounted) return;
+    setState(() => _tanisma = null);
+    unawaited(_yenile());
   }
 
   Future<void> _yenile() async {
@@ -85,6 +119,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
             ust: [
               DevamKarti(key: ValueKey('devam-${widget.model.kullanici?.id}'), model: widget.model),
               ListenableBuilder(listenable: widget.model, builder: (_, __) => _RotaOdagi(model: widget.model, veri: v, durum: durum, hata: s.error, tekrar: _yenile)),
+              if (_tanisma != null) Padding(padding: const EdgeInsets.only(top: 14), child: Tanisma(key: const ValueKey('tanisma'), model: widget.model, veri: _tanisma!, bitti: _tanismaBitti)),
             ],
             sol: sol,
             sag: [...sag, const SizedBox(height: 14), const _MobildeYok()],
@@ -100,6 +135,8 @@ class _AnaSayfaState extends State<AnaSayfa> {
     return (<Widget>[
       const SizedBox(height: 14),
       _Program(model: widget.model, veri: v, gorevIsaretle: _gorevIsaretle, mesgul: _gorevMesgul),
+      const SizedBox(height: 14),
+      GunSorusuKarti(key: const ValueKey('gun-sorusu'), model: widget.model, veri: v),
       ], <Widget>[
       const SizedBox(height: 14),
       KartKutu(
@@ -123,7 +160,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
 }
 
 /// Sitedeki "Bugünün programı": günlük hedef, zayıf konular (10 soru), plandaki bugünkü görevler ve haftalık mini deneme.
-/// Hepsi hesaptaki gerçek veriden hesaplanır; "Sıradaki" ilk bitmemiş maddedir. Yanlış tekrarı ve kart tekrarı mobilde yok.
+/// Hepsi hesaptaki gerçek veriden hesaplanır; "Sıradaki" ilk bitmemiş maddedir. Kart tekrarı mobilde henüz yok.
 class ProgramMaddesi {
   final String baslik;
   final String alt;
@@ -157,6 +194,19 @@ List<ProgramMaddesi> programMaddeleri(HesapVerisi v, DateTime simdi, {required U
       eylem: 'Çöz',
       ders: k.ders,
       calistir: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: model, ders: k.ders, konu: k.konu))),
+    ));
+  }
+  final tekrar = v.tekrarBekleyen(simdi);
+  if (tekrar.isNotEmpty || v.bugunTekrarEdildi(simdi)) {
+    cikti.add(ProgramMaddesi(
+      baslik: 'Yanlış tekrarı',
+      alt: tekrar.isEmpty ? 'Bugünkü tekrarlar bitti' : '${tekrar.length} sorunun tekrar zamanı geldi',
+      bitti: tekrar.isEmpty,
+      eylem: 'Başla',
+      calistir: () {
+        final ids = [for (final y in tekrar.take(kTekrarEnCok)) y.id];
+        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: model, tekrar: ids, adet: ids.length)));
+      },
     ));
   }
   final sonDeneme = v.denemeler.isEmpty ? 0 : v.denemeler.map((e) => e.tarihMs).reduce(math.max);
@@ -468,7 +518,8 @@ class _MobildeYok extends StatelessWidget {
           Expanded(child: Text('Sitede var, mobilde henüz yok', style: TextStyle(fontWeight: FontWeight.w700, color: t.murekkep))),
         ]),
         const SizedBox(height: 4),
-        satir(Icons.timer_outlined, 'Bölümlü tam deneme', 'Tam TYT/AYT bölümlü ve canlı denemeler şimdilik akeakademi.com üzerinden çözülüyor.'),
+        satir(Icons.timer_outlined, 'Canlı deneme', 'Herkesin aynı saatte çözdüğü canlı denemeler şimdilik akeakademi.com üzerinden çözülüyor.'),
+        satir(Icons.style_outlined, 'Tekrar kartları', 'Formül ve kelime kartları şimdilik yalnız sitede.'),
         satir(Icons.groups_outlined, 'Arkadaş ligi ve Sınıfım', 'Sosyal bölümler mobilde henüz yok; sitede çalışıyor.'),
       ]),
     );

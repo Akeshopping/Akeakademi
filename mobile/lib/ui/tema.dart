@@ -443,6 +443,43 @@ class SolSeritKutu extends StatelessWidget {
   }
 }
 
+/// Tek seçimli hap (profil, tanışma, defter süzgeci). Seçili durum yalnız renkle değil, işaretle ve kalın kenarla da görünür; en az 48 dp.
+class SecimCipi extends StatelessWidget {
+  final String etiket;
+  final bool secili;
+  final VoidCallback? basinca;
+  const SecimCipi(this.etiket, {super.key, required this.secili, required this.basinca});
+  @override
+  Widget build(BuildContext context) {
+    final t = context.ake;
+    return Semantics(
+      button: true,
+      selected: secili,
+      label: etiket,
+      child: ExcludeSemantics(
+        child: AkeDokun(
+          basinca: basinca,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 48, minWidth: 56),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            decoration: BoxDecoration(color: secili ? t.girinti : t.kart, borderRadius: BorderRadius.circular(12), border: Border.all(color: secili ? t.murekkep : t.cizgiGuclu, width: secili ? 1.6 : 1)),
+            // Align(widthFactor: 1): Wrap içinde tam genişliğe yayılmaz, içeriği kadar geniş kalır.
+            child: Align(
+              alignment: Alignment.center,
+              widthFactor: 1,
+              heightFactor: 1,
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                if (secili) ...[Icon(Icons.check_rounded, size: 16, color: t.murekkep), const SizedBox(width: 4)],
+                Flexible(child: Text(etiket, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: secili ? t.murekkep : t.murekkep2))),
+              ]),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Küçük hap biçimli etiket (örn. "0/5 tamam").
 class Hap extends StatelessWidget {
   final String metin;

@@ -4,8 +4,10 @@ import '../durum/uygulama.dart';
 import '../veri/hesap_verisi.dart';
 import '../veri/katalog.dart';
 import '../veri/net_gruplari.dart';
+import 'hata_analizi.dart';
 import 'net_grafik.dart';
 import 'ortak.dart';
+import 'paylasim.dart';
 import 'soru.dart';
 import 'ake_tasarim.dart';
 import 'tema.dart';
@@ -103,6 +105,7 @@ class _GelisimSekmesiState extends State<GelisimSekmesi> {
               ],
             ],
             sol: [
+              if (HaftalikHata.hesapla(v, simdi) case final h?) ...[HataAnaliziKarti(key: const ValueKey('hata-analizi'), model: widget.model, hafta: h), const SizedBox(height: 14)],
               _Donem(ozet: o),
               const SizedBox(height: 14),
               _SonGunler(gunler: v.sonGunler(simdi, 7)),
@@ -110,7 +113,7 @@ class _GelisimSekmesiState extends State<GelisimSekmesi> {
               if (v.denemeler.isNotEmpty) ...[
                 NetGrafikKarti(denemeler: v.denemeler),
                 const SizedBox(height: 14),
-                DenemeGecmisiKarti(denemeler: v.denemeler),
+                DenemeGecmisiKarti(denemeler: v.denemeler, yil: HesapVerisi.sinavYili(v.sinavTarihi)),
                 const SizedBox(height: 14),
               ],
             ],
@@ -419,7 +422,8 @@ class _KonuSatiri extends StatelessWidget {
 /// Geçmiş denemeler (web ve mobil birlikte, en yeni üstte; en çok 5). Gelişim ve Deneme ekranlarında ortak.
 class DenemeGecmisiKarti extends StatelessWidget {
   final List<DenemeKaydi> denemeler;
-  const DenemeGecmisiKarti({required this.denemeler});
+  final String yil;
+  const DenemeGecmisiKarti({super.key, required this.denemeler, this.yil = '2027'});
 
   static String _net(double n) => n.toStringAsFixed(2).replaceAll('.', ',').replaceFirst(RegExp(r',?0+$'), '');
 
@@ -460,6 +464,14 @@ class DenemeGecmisiKarti extends StatelessWidget {
               ),
             ]),
           ),
+        const SizedBox(height: 4),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: AkeDugme('Son denemeyi paylaş', key: const ValueKey('gecmis-paylas'), tur: DugmeTuru.metin, kompakt: true, genis: false, simge: Icons.ios_share_rounded, basinca: () {
+            final d = denemeler.last;
+            DenemePaylasimi.ac(context, DenemeKarti(baslik: d.baslik, net: d.net, dogru: d.dogru, yanlis: d.yanlis, bos: d.bos), yil: yil);
+          }),
+        ),
       ]),
     );
   }

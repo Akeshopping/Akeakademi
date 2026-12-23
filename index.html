@@ -5775,11 +5775,11 @@ async function statsSenkron() {
 }
 /* STATS-SENKRON-BITIS */
 /* ALAN-SENKRON-BASLA (tests/web-alan-senkron.test.mjs bu bloğu index.html'den çıkarıp gerçek sunucu koduyla çalıştırır)
-   Yanlış defteri, denemeler, profil ve plan hem siteden hem uygulamadan/sunucudan yazılır. Eskiden site belgenin TAMAMINI kendi kopyasıyla ezerdi: açık kalmış bir
+   Yanlış defteri, denemeler, profil, plan, kartlar, AI soruları ve bildirimler hem siteden hem uygulamadan/sunucudan yazılır. Eskiden site belgenin TAMAMINI kendi kopyasıyla ezerdi: açık kalmış bir
    sekme, bu arada telefonda eklenen yanlışı ya da denemeyi silebilirdi. Artık yazma KOŞULLUDUR (_b = son görülen sürüm); araya başka yazma girdiyse belge yeniden
    okunur ve üç yönlü birleştirilir: taban (son eşitlenen hâl) · bu cihaz · hesap. Yalnız bir tarafın değiştirdiği kayıt o taraftan, iki tarafın değiştirdiği kayıt kurala göre alınır.
-   S.sv[alan] = son eşitlenen sunucu sürümü, S.tb[alan] = taban (yanlış defteri ve denemelerde yalnız kısa imza; profil ve planda tam kopya). İkisi de hesaba gönderilmez. */
-const ALAN_BIRLES = ["mistakes", "exams", "profile", "plan"];
+   S.sv[alan] = son eşitlenen sunucu sürümü, S.tb[alan] = taban (yanlış defteri, deneme, kart, AI sorusu ve bildirimlerde yalnız kısa imza; profil ve planda tam kopya). İkisi de hesaba gönderilmez. */
+const ALAN_BIRLES = ["mistakes", "exams", "profile", "plan", "cards", "ai", "reports"];
 const jsn = v => JSON.stringify(v === undefined ? null : v);
 /* Yanlış kaydı yalnız ileri gider: her yeni yanlış n'yi artırır; doğru tekrar ok'u, öğrenme learned'i ilerletir. Bu yüzden büyük olan günceldir. */
 const yanlisSira = m => [m.n || 0, m.learned ? 1 : 0, m.ok || 0, m.ts || 0];
@@ -5810,6 +5810,9 @@ function ucYonlu(T, L, R, imza, sec) {
 }
 const nesneBirles = (T, L, R) => { const o = {}; for (const k of new Set([...Object.keys(R), ...Object.keys(L)])) { const v = T ? (jsn(L[k]) === jsn(T[k]) ? R[k] : L[k]) : L[k] !== undefined ? L[k] : R[k]; if (v !== undefined) o[k] = v; } return o; };
 const kimlikle = (l, ad) => { const o = {}; (Array.isArray(l) ? l : []).forEach((x, i) => { if (x && typeof x === "object") o[x[ad || "id"] || "?" + i] = x; }); return o; };
+const imzala = (m, f) => { const o = {}; Object.keys(m).forEach(k => { o[k] = f(m[k]); }); return o; };
+const kartImza = c => (c.b || 0) + "|" + (c.due || 0);
+const kartZamani = c => { const d = c.due || 0, b = c.b || 0; return b === 1 && d - 600000 <= Date.now() ? d - 600000 : d - ([0, 1, 2, 4, 8, 16][b] || 0) * 86400000; };
 const ALAN_KURAL = {
   mistakes: { taban: d => { const o = {}; Object.entries(d.mistakes || {}).forEach(([k, m]) => { o[k] = yanlisImza(m); }); return o; },
     birles: (T, L, R) => ({ mistakes: ucYonlu(T, L.mistakes || {}, R.mistakes || {}, yanlisImza, yanlisBirles) }) },
@@ -5820,15 +5823,21 @@ const ALAN_KURAL = {
   plan: { taban: d => clone(d.plan || {}), birles: (T, L, R) => {
     const l = L.plan || {}, r = R.plan || {}, t = T ? kimlikle(T.tasks) : null, tb = t ? Object.fromEntries(Object.entries(t).map(([k, v]) => [k, jsn(v)])) : null;
     const g = ucYonlu(tb, kimlikle(l.tasks), kimlikle(r.tasks), jsn, (x, y) => nesneBirles(t && t[x.id], x, y));
-    return { plan: Object.assign(nesneBirles(T, l, r), { tasks: Object.values(g) }) }; } }
+    return { plan: Object.assign(nesneBirles(T, l, r), { tasks: Object.values(g) }) }; } },
+  /* Kart: iki cihazda da çalışıldıysa en son çalışılan kalır (zaman, tekrar tarihinden hesaplanır; lib/eski-sekme.js kartZamani ile aynı) */
+  cards: { taban: d => ({ k: imzala(d.cards || {}, kartImza), b: imzala(kimlikle(d.myCards), () => 1) }), birles: (T, L, R) => ({
+    cards: ucYonlu(T && T.k, L.cards || {}, R.cards || {}, kartImza, (l, r) => (kartZamani(l) > kartZamani(r) ? l : r)),
+    myCards: Object.values(ucYonlu(T && T.b, kimlikle(L.myCards), kimlikle(R.myCards), () => 1, l => l)) }) },
+  ai: { taban: d => imzala(kimlikle(d.aiQs), () => 1), birles: (T, L, R) => ({ aiQs: Object.values(ucYonlu(T, kimlikle(L.aiQs), kimlikle(R.aiQs), () => 1, l => l)) }) },
+  reports: { taban: d => imzala(d.reports || {}, jsn), birles: (T, L, R) => ({ reports: ucYonlu(T, L.reports || {}, R.reports || {}, jsn, (l, r) => ((l.ts || 0) >= (r.ts || 0) ? l : r)) }) }
 };
 const alanYerel = a => { const o = {}; AREA[a].forEach(k => { o[k] = S[k]; }); return o; };
 /* Hesaptaki belgeyi bu cihazla birleştirir (bekleyen yerel değişiklik yoksa hesaptaki olduğu gibi alınır). Dönen: bu cihazda hesaba yazılacak bir şey var mı. */
 function alanAl(a, uzak, u) {
   S.sv = S.sv || {}; S.tb = S.tb || {};
   const K = ALAN_KURAL[a], T = S.tb[a] || null, yerelU = S.upd[a] || 0,
-    /* Tabanı olmayan eski kayıt (bu sürümden önce): yanlış defteri ve denemeler birleştirilir; profil ve planda eski kural sürer (yeni olan), silinen görev geri gelmez. */
-    bekleyen = !!yerelU && (S.sv[a] !== undefined ? yerelU !== S.sv[a] : a === "mistakes" || a === "exams" ? yerelU !== u : yerelU > u);
+    /* Tabanı olmayan eski kayıt (bu sürümden önce): kimlikli kayıtlar birleştirilir; profil ve planda eski kural sürer (yeni olan), silinen görev geri gelmez. */
+    bekleyen = !!yerelU && (S.sv[a] !== undefined ? yerelU !== S.sv[a] : a !== "profile" && a !== "plan" ? yerelU !== u : yerelU > u);
   const R = {}; AREA[a].forEach(k => { R[k] = clone(uzak[k]); });
   const y = bekleyen ? K.birles(T, alanYerel(a), R) : R;
   AREA[a].forEach(k => { if (y[k] !== undefined && y[k] !== null) S[k] = y[k]; });

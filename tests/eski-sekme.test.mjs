@@ -26,14 +26,14 @@ function eskiSekme(c) {   // canlıdaki sürümün gerçek kodu
     fetch: async (u, o) => { h.put++; const r = await cagir(c.tok, o.method, u.replace("/api/hesap/", ""), JSON.parse(o.body)); if (h.kopar > 0) { h.kopar--; throw new TypeError("bağlantı koptu"); } return r; } });
   const w = { S, h, f, ac: () => f.hesapEsitle(), yanlis: (id, s = 0) => f.addMistake(soru(id), s),
     /* 6 sn'lik yazma + (409 gelirse) 1,5 sn sonraki yeniden okuma */
-    yaz: async () => { zaman.length = 0; await f.flush(); const g = zaman.filter(([, ms]) => ms === 1500).map(([x]) => x); zaman.length = 0; for (const x of g) await x(); await new Promise(o => setImmediate(o)); for (let k = 0; k < 20; k++) await new Promise(o => setImmediate(o)); } };
+    yaz: async () => { zaman.length = 0; await f.flush(); const g = zaman.filter(([, ms]) => ms === 1500).map(([x]) => x); zaman.length = 0; if (g.length) await f.hesapEsitle(); /* zamanlayıcının çağırdığı iş; bitmesi beklenir */ } };
   return w;
 }
 function yeniSekme(c) {
   const S = bosS(), h = { kid: c.kid, kopar: 0 };
-  const f = vm.runInNewContext(YENI + "\n({ alanYaz, alanAl, addMistake })", { ...ortak(S, h), AREA: { profile: ["profile"], exams: ["exams"], mistakes: ["mistakes"], plan: ["plan"] }, hesapKimlik: () => c.kid, touch: a => { S.upd[a] = simdi(); }, pack: a => ({ _u: S.upd[a], [a]: S[a] }),
+  const f = vm.runInNewContext(YENI + "\n({ alanYaz, alanAl, addMistake })", { ...ortak(S, h), AREA: { profile: ["profile"], exams: ["exams"], mistakes: ["mistakes"], plan: ["plan"], cards: ["cards", "myCards"], ai: ["aiQs"], reports: ["reports"] }, hesapKimlik: () => c.kid, touch: a => { S.upd[a] = simdi(); }, pack: a => ({ _u: S.upd[a], ...Object.fromEntries({ cards: ["cards", "myCards"], ai: ["aiQs"] }[a] ? { cards: ["cards", "myCards"], ai: ["aiQs"] }[a].map(k => [k, S[k]]) : [[a, S[a]]]) }),
     hesapIstek: async (yol, o = {}) => { const r = await cagir(c.tok, o.method || "GET", yol, o.body ? JSON.parse(o.body) : undefined); if (o.method === "PUT" && h.kopar > 0) { h.kopar--; throw new TypeError("yanıt kayboldu"); } return { r, j: await r.json() }; } });
-  return { S, h, f, yanlis: (id, s = 0) => f.addMistake(soru(id), s), dokun: () => { S.upd.mistakes = simdi(); },
+  return { S, h, f, yanlis: (id, s = 0) => f.addMistake(soru(id), s), dokun: (a = "mistakes") => { S.upd[a] = simdi(); },
     yaz: async (a = "mistakes") => { const b = belge(c, a); if (b && S.sv[a] !== b.u) { const { u, ...d } = b; if (f.alanAl(a, d, u)) await f.alanYaz(a); } else if (S.upd[a] && S.upd[a] !== S.sv[a]) await f.alanYaz(a); } };
 }
 /* mobil uygulama: gerçek soru oturumu; ilerleme çağrısını iki kez gönderir (tekrar gönderme) */
@@ -136,3 +136,65 @@ test("13) eski sürümden kalma kayıt: hesaptakinden de eski bir kopya (n = 3) 
   DB.prepare("INSERT INTO veri (kid, alan, json, u) VALUES (?, 'mistakes', ?, ?)").run(c.kid, JSON.stringify({ _u: t4, mistakes: { [Q]: m(4, t4) } }), t4);
   const e = eskiSekme(c); await e.ac(); e.S.mistakes = { [Q]: m(3, t3) }; e.yanlis("es-8"); await e.yaz(); assert.deepEqual(sayac(c), { "es-0": 4, "es-8": 1 });
 });
+/* ---- plan, profil, kartlar, AI soruları, bildirimler ---- */
+const gorev = (id, ek = {}) => ({ id, day: 0, text: id, s: "mat", min: 30, done: false, ...ek }), planOf = c => Object.fromEntries(((belge(c, "plan") || {}).plan || { tasks: [] }).tasks.map(t => [t.id, t]));
+const kart = (b, due) => ({ b, due }), KG = 86400000;
+test("15) plan: eski sekme telefonda eklenen görevi silemez, bayat değer yazamaz; kendi eklediği ve işaretlediği korunur; güncel sitede silinen görev geri gelmez", async () => {
+  const c = await kisi("es15@ornek.com"), e = eskiSekme(c), w = yeniSekme(c); w.S.plan.tasks.push(gorev("a"), gorev("b"), gorev("sil")); w.dokun("plan"); await w.yaz("plan"); await e.ac(); assert.equal(e.S.plan.tasks.length, 3);
+  w.S.plan.tasks.push(gorev("telefon")); w.S.plan.tasks = w.S.plan.tasks.filter(t => t.id !== "sil"); w.S.plan.tasks[0].done = true; w.S.plan.tasks[0].text = "yeni metin"; w.dokun("plan"); await w.yaz("plan");
+  e.S.plan.tasks[1].done = true; e.S.plan.tasks.push(gorev("eskiden")); e.f.touch("plan"); await e.yaz();
+  const p = planOf(c); assert.deepEqual(Object.keys(p).sort(), ["a", "b", "eskiden", "telefon"]); assert.equal(p.a.done, true); assert.equal(p.a.text, "yeni metin"); assert.equal(p.b.done, true);
+  assert.deepEqual(e.S.plan.tasks.map(t => t.id).sort(), ["a", "b", "eskiden", "telefon"], "eski sekme birleşmiş planı aldı");
+});
+test("16) plan: eski sekmenin boş yazması görevleri silmez; aynı görevin farklı alanları iki taraftan da kalır; tekrar gönderme çoğaltmaz", async () => {
+  const c = await kisi("es16@ornek.com"), e = eskiSekme(c), w = yeniSekme(c); w.S.plan.tasks.push(gorev("a")); w.dokun("plan"); await w.yaz("plan"); await e.ac();
+  w.S.plan.tasks[0].day = 3; w.dokun("plan"); await w.yaz("plan"); e.S.plan.tasks[0].text = "eski sekmede düzenlendi"; e.f.touch("plan"); e.h.kopar = 2; await e.yaz(); await e.yaz(); await e.yaz();
+  assert.deepEqual(planOf(c), { a: gorev("a", { day: 3, text: "eski sekmede düzenlendi" }) });
+  e.S.plan.tasks = []; e.f.touch("plan"); await e.yaz(); assert.equal(Object.keys(planOf(c)).length, 1); assert.equal(e.S.plan.tasks.length, 1);
+});
+test("17) profil: eski sekme tek alan değiştirir, telefonda değişen hedef puan ve ad bayat kopyayla geri alınmaz", async () => {
+  const c = await kisi("es17@ornek.com"), e = eskiSekme(c), w = yeniSekme(c); w.S.profile = { name: "Ali", alan: "SAY", gunluk: 40, ok: true }; w.dokun("profile"); await w.yaz("profile"); await e.ac();
+  w.S.profile = { ...w.S.profile, name: "Ali Kaan", hedefPuan: 450 }; w.dokun("profile"); await w.yaz("profile"); e.S.profile.gunluk = 60; e.f.touch("profile"); await e.yaz();
+  assert.deepEqual(belge(c, "profile").profile, { name: "Ali Kaan", alan: "SAY", gunluk: 60, ok: true, hedefPuan: 450 }); assert.equal(e.S.profile.hedefPuan, 450);
+});
+test("18) kartlar: iki tarafta çalışılan kartlar kalır, aynı kartta en son çalışma kazanır, kendi kartın silinmez; AI soruları ve bildirimler birleşir", async () => {
+  const c = await kisi("es18@ornek.com"), e = eskiSekme(c), w = yeniSekme(c), z = simdi(); w.S.cards = { k1: kart(2, z - KG + 2 * KG), k2: kart(1, z - 5000 + 600000) }; w.S.myCards = [{ id: "m1", f: "x", b: "y" }]; w.dokun("cards"); await w.yaz("cards"); await e.ac();
+  w.S.cards.k1 = kart(3, simdi() + 4 * KG); w.S.cards.k3 = kart(1, simdi() + KG); w.S.myCards.push({ id: "m2", f: "q", b: "w" }); w.dokun("cards"); await w.yaz("cards");
+  e.S.cards.k2 = kart(2, simdi() + 2 * KG); e.S.myCards.push({ id: "m3", f: "e", b: "r" }); e.f.touch("cards"); e.S.aiQs.push({ id: "ai1" }); e.S.reports.q9 = { r: "yanlis", ts: 5 }; e.f.touch("ai", "reports"); w.S.aiQs.push({ id: "ai2" }); w.dokun("ai"); await w.yaz("ai"); await e.yaz();
+  const b = belge(c, "cards"); assert.deepEqual(Object.keys(b.cards).sort(), ["k1", "k2", "k3"]); assert.equal(b.cards.k1.b, 3); assert.equal(b.cards.k2.b, 2); assert.deepEqual(b.myCards.map(x => x.id).sort(), ["m1", "m2", "m3"]);
+  e.S.cards.k3 = kart(1, simdi() + 600000); e.f.touch("cards"); await e.yaz(); const son = belge(c, "cards").cards.k3; assert.ok(son.due < simdi() + 700000, "sonradan bilinemeyen kart erken tekrara döner");
+  assert.deepEqual(belge(c, "ai").aiQs.map(x => x.id).sort(), ["ai1", "ai2"]); assert.deepEqual(belge(c, "reports").reports, { q9: { r: "yanlis", ts: 5 } });
+});
+test("19) eski sekmede Sıfırla: bütün alanlar gerçekten sıfırlanır; başka bir eski sekme silinenleri geri getiremez", async () => {
+  const c = await kisi("es19@ornek.com"), e = eskiSekme(c), b2 = eskiSekme(c), w = yeniSekme(c); w.S.profile = { name: "Ali", alan: "SAY", ok: true }; w.S.plan.tasks.push(gorev("a")); w.S.cards = { k1: kart(1, simdi() + KG) }; for (const a of ["profile", "plan", "cards"]) { w.dokun(a); await w.yaz(a); }
+  await e.ac(); await b2.ac(); Object.assign(e.S, { profile: { name: "", alan: "SAY" }, plan: { tasks: [] }, cards: {}, myCards: [] }); e.f.touch("profile", "plan", "cards"); await e.yaz();
+  assert.deepEqual(planOf(c), {}); assert.deepEqual(belge(c, "cards").cards, {}); assert.equal(belge(c, "profile").profile.name, "");
+  b2.S.plan.tasks.push(gorev("sonra")); b2.f.touch("plan", "cards", "profile"); await b2.yaz(); assert.deepEqual(Object.keys(planOf(c)), ["sonra"]); assert.deepEqual(belge(c, "cards").cards, {}); assert.equal(belge(c, "profile").profile.name, "");
+  await w.yaz("plan"); assert.deepEqual(w.S.plan.tasks.map(t => t.id), ["sonra"]);
+});
+test("20) saati ileri olan eski sekme sonsuz 409 döngüsüne girmez ve veri silmez", async () => {
+  const c = await kisi("es20@ornek.com"), w = yeniSekme(c); w.S.plan.tasks.push(gorev("a")); w.dokun("plan"); await w.yaz("plan");
+  for (const [ileri, kod] of [[300000, 409], [7200000, 200]]) { const u = Date.now() + ileri, r = await cagir(c.tok, "PUT", "veri/plan", { _u: u, plan: { tasks: [gorev("s" + ileri)] } }); assert.equal(r.status, kod); if (kod === 409) assert.ok(belge(c, "plan").u > u, "sekme birleşmiş belgeyi alabilir"); }
+  assert.deepEqual(Object.keys(planOf(c)).sort(), ["a", "s300000", "s7200000"]);
+});
+test("21) rastgele 60 senaryo (2 eski + 2 güncel sekme, kopan yanıt): eklenen hiçbir görev ve çalışılan hiçbir kart kaybolmaz, silinen geri gelmez, bütün güncel sekmeler aynı", async () => {
+  let t = 5; const r = n => (t = (t * 1103515245 + 12345) & 0x7fffffff) % n;
+  for (let sen = 0; sen < 60; sen++) {
+    const c = await kisi(`es21-${sen}@ornek.com`), E = [eskiSekme(c), eskiSekme(c)], W = [yeniSekme(c), yeniSekme(c)], olmali = new Set(), silinen = new Set(), sonKart = {}; let no = 0; for (const e of E) await e.ac();
+    const yazW = async w => { for (const a of ["plan", "cards"]) try { await w.yaz(a); } catch (x) { if (x.code !== "network" && x.message !== "yanıt kayboldu") throw x; } }, hepsi = [...E, ...W], dokun = (x, a) => (x.dokun ? x.dokun(a) : x.f.touch(a));
+    for (let k = 0; k < 25; k++) {
+      const x = hepsi[r(4)], is = r(7), w = W[r(2)];
+      if (is < 2) { const id = "g" + no++; x.S.plan.tasks.push(gorev(id)); olmali.add(id); dokun(x, "plan"); }
+      else if (is === 2 && x.S.plan.tasks.length) { const g = x.S.plan.tasks[r(x.S.plan.tasks.length)]; g.text = "m" + no++; dokun(x, "plan"); }
+      else if (is === 3) { const id = "k" + r(4), z = simdi(), b = 1 + r(5); x.S.cards = { ...x.S.cards, [id]: kart(b, b === 1 ? z + 600000 : z + [0, 1, 2, 4, 8, 16][b] * KG) }; sonKart[id] = z; dokun(x, "cards"); }
+      else if (is === 4) { await yazW(w); if (w.S.plan.tasks.length) { const g = w.S.plan.tasks[r(w.S.plan.tasks.length)]; if (belge(c, "plan") && planOf(c)[g.id]) { w.S.plan.tasks = w.S.plan.tasks.filter(y => y !== g); silinen.add(g.id); w.dokun("plan"); await yazW(w); } } }
+      else if (is === 5) { E[r(2)].h.kopar = 1; w.h.kopar = 1; }
+      else await Promise.all([E[0].yaz(), E[1].yaz(), yazW(W[0]), yazW(W[1])]);
+    }
+    for (let k = 0; k < 6; k++) { for (const e of E) { e.h.kopar = 0; await e.yaz(); } for (const w of W) { w.h.kopar = 0; await yazW(w); } }
+    const p = planOf(c); for (const id of olmali) if (!silinen.has(id)) assert.ok(p[id], `senaryo ${sen}: ${id} kayboldu`);
+    const kk = (belge(c, "cards") || { cards: {} }).cards; for (const [id, z] of Object.entries(sonKart)) assert.ok(Math.abs((kk[id].b === 1 ? kk[id].due - 600000 : kk[id].due - [0, 1, 2, 4, 8, 16][kk[id].b] * KG) - z) < 5, `senaryo ${sen}: ${id} son çalışma değil`);
+    for (const w of W) { assert.deepEqual(kopya(w.S.plan.tasks).map(jsnG).sort(), Object.values(p).map(jsnG).sort(), "güncel sekme " + sen); assert.deepEqual(kopya(w.S.cards), kopya(kk)); }
+  }
+});
+const jsnG = g => JSON.stringify(Object.keys(g).sort().map(k => [k, g[k]]));

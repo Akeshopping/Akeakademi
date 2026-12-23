@@ -18,4 +18,7 @@ const ana = p => p.locator('.rota-odak .btn.pri'); let son;
 { const { p } = await sayfaAc({ kim: "premium" }); await tohum(p);   /* 320 px + en büyük yazı: kart uzar; alt satır ezilmez, düğme metnin üstüne binmez */
   await p.setViewportSize({ width: 320, height: 640 }); const o = await p.evaluate(() => { document.documentElement.setAttribute("data-fs", "xl"); location.hash = "#bugun"; render(); const r = q => document.querySelector(".rota-odak" + q).getBoundingClientRect(), a = document.querySelector(".hedef-alt"); return { satir: a.clientHeight / parseFloat(getComputedStyle(a).lineHeight), ara: r(" .rota-e").top - r(" .hedef-alt").bottom, dis: r(" .rota-e").bottom - r("").bottom }; });
   t("320 px ve en büyük yazıda hedef kartı kırpılmaz", o.satir > 0.95 && o.ara >= -0.5 && o.dis < 0, JSON.stringify(o)); }
+{ const { p } = await sayfaAc({ kim: "premium" }); await tohum(p); await p.setViewportSize({ width: 844, height: 390 }); await p.waitForTimeout(200);
+  const o = await p.evaluate(() => { document.documentElement.removeAttribute("data-fs"); location.hash = "#bugun"; render(); scrollTo(0, 0); const b = document.querySelector(".rota-odak .btn.pri").getBoundingClientRect(), e = document.elementFromPoint(b.left + b.width / 2, b.bottom - 2); return { alt: b.bottom, ustte: !!(e && e.closest(".rota-odak .btn.pri")) }; });
+  t("yatay telefonda ana düğme kaydırmadan görünür", o.ustte, JSON.stringify(o)); }
 await son(); sonuc();

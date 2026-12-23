@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-23 13:40:20.484 I/flutter ( 3084): 08:39 +3: All tests passed!
+emülatör sarmalı: 13:29:36 SARMAL_BASLADI pid=5123 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+13:40:36 qemu_pid=5127 durum=S rss_kB=3096404 thread=90 adb=device host_bos_MB=14010 swap_kullanilan_MB=0 yuk=6.42 disk_bos_MB=69151
+--- kayıp kanıtı (tani-kayip-1180-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-23 13:40:35.747 W/WindowManager(  549): 	at android.os.BinderProxy.transactNative(Native Method)
+12-23 13:40:35.747 W/WindowManager(  549): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-23 13:40:35.747 W/WindowManager(  549): 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:546)
+12-23 13:40:35.747 W/WindowManager(  549): 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3271)
+12-23 13:40:35.747 W/WindowManager(  549): 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1221)
+12-23 13:40:35.747 W/WindowManager(  549): 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:409)
+12-23 13:40:35.747 W/WindowManager(  549): 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:6946)
+12-23 13:40:35.747 W/WindowManager(  549): 	at com.android.server.wm.ActivityRecord.postApplyAnimation(ActivityRecord.java:5637)
+12-23 13:40:35.747 W/WindowManager(  549): 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5580)
+12-23 13:40:35.747 W/WindowManager(  549): 	at com.android.server.wm.Transition.finishTransition(Transition.java:1151)
+12-23 13:40:35.747 W/WindowManager(  549): 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:868)
+12-23 13:40:35.747 W/WindowManager(  549): 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:396)
+12-23 13:40:35.747 W/WindowManager(  549): 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:286)
+12-23 13:40:35.747 W/WindowManager(  549): 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:181)
+12-23 13:40:35.747 W/WindowManager(  549): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-23 13:40:35.747 W/WindowManager(  549): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-23 13:40:35.747 I/Process (  549): Sending signal. PID: 3084 SIG: 9
+12-23 13:40:35.766 I/libprocessgroup(  549): Successfully killed process cgroup uid 10087 pid 2233 in 35ms
+12-23 13:40:35.793 I/ActivityManager(  549): Killing 4515:com.google.android.configupdater/u0a129 (adj 945): empty #20
+12-23 13:40:35.828 I/ActivityManager(  549): Killing 2321:com.google.android.partnersetup/u0a124 (adj 999): empty #21
+12-23 13:40:35.830 I/ActivityManager(  549): Killing 2985:com.google.android.tts/u0a150 (adj 955): empty #22
+12-23 13:40:35.854 I/Choreographer( 1195): Skipped 49 frames!  The application may be doing too much work on its main thread.
+12-23 13:40:35.854 I/ActivityManager(  549): Killing 3590:com.android.chrome/u0a149 (adj 999): empty #23
+12-23 13:40:35.855 D/StatusBarIconController(  924): ignoring old pipeline callback because the new wifi icon is enabled
+12-23 13:40:35.855 I/ActivityManager(  549): Killing 2354:com.google.android.as.oss/u0a121 (adj 999): empty #24
+12-23 13:40:35.865 V/WindowManagerShell(  924): Track 0 became idle
+12-23 13:40:35.865 V/WindowManagerShell(  924): All active transition animations finished
+12-23 13:40:35.865 W/Looper  (  924): Slow dispatch took 498ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@6a9f64d m=0
+12-23 13:40:35.866 W/Looper  (  924): Slow delivery took 46ms wmshell.main h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda3@bf78502 m=0
+12-23 13:40:35.866 W/Looper  (  924): Drained

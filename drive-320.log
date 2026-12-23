@@ -1,0 +1,744 @@
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): share_plus
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Running Gradle task 'assembleDebug'...                            102.2s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...          593ms
+D/FlutterRenderer( 5815): Width is zero. 0,0
+D/FlutterRenderer( 5815): Width is zero. 0,0
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+W/WindowOnBackDispatcher( 5815): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@7f4e2b8
+W/IntentUtils( 5815): Intent verification failed: The intent Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x30000000 cmp=com.akeakademi.ake_akademi/.MainActivity (has extras) } (with extras: android.util.MapCollections$KeySet@21803495) sent to com.akeakademi.ake_akademi/.MainActivity was not sent by this app. This intent will be IGNORED in release builds to prevent security vulnerabilities. If this launch was internal, see https://docs.flutter.dev/release/breaking-changes/stricter-android-entrypoint-intent-verification for migration options.
+I/flutter ( 5815): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+D/AutofillManager( 5815): Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+D/AccessibilityBridge( 5815): Setting not found: accessibility_display_inversion_enabled, using default: 0
+D/FlutterRenderer( 5815): Width is zero. 0,0
+I/Choreographer( 5815): Skipped 69 frames!  The application may be doing too much work on its main thread.
+D/FlutterRenderer( 5815): Width is zero. 0,0
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:32919/RcPkCdho01o=/
+VMServiceFlutterDriver: Isolate found with number: 3745215625037135
+VMServiceFlutterDriver: Isolate 3745215625037135 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 5815): 00:00 +0: ekran yürüyüşü: giriş → ana → Soru çöz → soru → Gelişim → Plan → Ayarlar (açık ve koyu)
+VMServiceFlutterDriver: Connected to Flutter application.
+D/CompatibilityChangeReporter( 5815): Compat change id reported: 236825255; UID 10192; state: ENABLED
+I/flutter ( 5815): CIHAZ_MANTIKSAL_GENISLIK=320.0 yukseklik=656.0 dpr=2.0
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/ProfileInstaller( 5815): Installing profile for com.akeakademi.ake_akademi
+D/EGL_emulation( 5815): app_time_stats: avg=291.10ms min=28.79ms max=618.25ms count=4
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:33ef9017: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/EGL_emulation( 5815): app_time_stats: avg=241.03ms min=22.20ms max=538.19ms count=4
+D/InputMethodManager( 5815): showSoftInput() view=io.flutter.embedding.android.FlutterView{d604d90 VFE...... .F....ID 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:d1a348fd: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5815): showSoftInput() view=io.flutter.embedding.android.FlutterView{d604d90 VFE...... .F....ID 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+D/EGL_emulation( 5815): app_time_stats: avg=1241.77ms min=959.07ms max=1546.35ms count=3
+I/AssistStructure( 5815): Flattened final assist data: 432 bytes, containing 1 windows, 3 views
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+D/InsetsController( 5815): show(ime(), fromIme=true)
+D/EGL_emulation( 5815): app_time_stats: avg=264.85ms min=94.43ms max=632.29ms count=4
+D/EGL_emulation( 5815): app_time_stats: avg=1088.15ms min=1088.15ms max=1088.15ms count=1
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+I/emi.ake_akademi( 5815): NativeAlloc concurrent copying GC freed 31699(1886KB) AllocSpace objects, 10(592KB) LOS objects, 49% free, 3209KB/6418KB, paused 31us,9us total 506.583ms
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:d1a348fd: onShown
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:a557090e: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5815): showSoftInput() view=io.flutter.embedding.android.FlutterView{d604d90 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+D/InsetsController( 5815): show(ime(), fromIme=true)
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:a557090e: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/EGL_emulation( 5815): app_time_stats: avg=627.88ms min=510.90ms max=744.85ms count=2
+I/flutter ( 5815): DOKUNMA_DURUMU_Giriş kodu gönder (bu koşudan ölçüldü): hedefUst=259.0 hedefAlt=311.0 dokunulabilir=true kaydirici pixels=129.7 max=129.7 gorunenYukseklik=397.0 boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=259.0 dp guvenliAlan(ust/alt/sol/sag)=36.5/0.0/0.0/0.0 dp
+D/EGL_emulation( 5815): app_time_stats: avg=236.78ms min=201.47ms max=316.17ms count=5
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:8b55db4d: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5815): showSoftInput() view=io.flutter.embedding.android.FlutterView{d604d90 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:d0af742b: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5815): showSoftInput() view=io.flutter.embedding.android.FlutterView{d604d90 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/AssistStructure( 5815): Flattened final assist data: 428 bytes, containing 1 windows, 3 views
+D/InsetsController( 5815): show(ime(), fromIme=true)
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:8b55db4d: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/InsetsController( 5815): show(ime(), fromIme=true)
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:d0af742b: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 80, 11336, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 66, 11365, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed App frame:UNKNOWN: 74, 11380, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 74, 11380, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed App frame:UNKNOWN: 74, 11395, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 74, 11395, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed App frame:UNKNOWN: 74, 11410, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 74, 11410, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed App frame:UNKNOWN: 74, 11425, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 74, 11425, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed App frame:UNKNOWN: 88, 11440, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 88, 11440, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 66, 11455, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed App frame:UNKNOWN: 74, 11470, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 74, 11470, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+V/PerfettoTrigger( 5815): Not triggering com.android.telemetry.interaction-jank-monitor-69 - not enough time since last trigger
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:4fa860d9: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5815): showSoftInput() view=io.flutter.embedding.android.FlutterView{d604d90 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+D/InsetsController( 5815): show(ime(), fromIme=true)
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:4fa860d9: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/EGL_emulation( 5815): app_time_stats: avg=102.78ms min=15.50ms max=226.60ms count=10
+I/flutter ( 5815): DOKUNMA_DURUMU_Giriş yap (bu koşudan ölçüldü): hedefUst=297.0 hedefAlt=349.0 dokunulabilir=true kaydirici pixels=90.7 max=90.7 gorunenYukseklik=435.0 boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=221.0 dp guvenliAlan(ust/alt/sol/sag)=36.5/0.0/0.0/0.0 dp
+D/EGL_emulation( 5815): app_time_stats: avg=227.61ms min=196.19ms max=268.39ms count=5
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:42e7510: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=410.55ms min=10.16ms max=4097.52ms count=11
+W/WindowOnBackDispatcher( 5815): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@144874791 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@c9a63ee
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:c0b5f89d: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:42e7510: onHidden
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=156.81ms min=49.67ms max=398.30ms count=7
+D/EGL_emulation( 5815): app_time_stats: avg=211.93ms min=122.64ms max=248.07ms count=5
+I/flutter ( 5815): DOKUNMA_DURUMU_sekme-0 (bu koşudan ölçüldü): hedefUst=592.0 hedefAlt=650.0 dokunulabilir=true kaydirici yok boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=0.0 dp guvenliAlan(ust/alt/sol/sag)=36.5/0.0/0.0/0.0 dp
+D/EGL_emulation( 5815): app_time_stats: avg=157.93ms min=14.19ms max=616.37ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=422.80ms min=26.63ms max=2597.89ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=199.61ms min=112.36ms max=219.23ms count=6
+I/flutter ( 5815): DOKUNMA_DURUMU_sekme-1 (bu koşudan ölçüldü): hedefUst=592.0 hedefAlt=650.0 dokunulabilir=true kaydirici yok boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=0.0 dp guvenliAlan(ust/alt/sol/sag)=36.5/0.0/0.0/0.0 dp
+W/WindowOnBackDispatcher( 5815): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 5815): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 5815): app_time_stats: avg=126.33ms min=10.29ms max=217.95ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=2833.34ms min=2833.34ms max=2833.34ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=152.91ms min=25.75ms max=616.63ms count=7
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:525d6294: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5815): showSoftInput() view=io.flutter.embedding.android.FlutterView{d604d90 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:6b7f3343: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5815): showSoftInput() view=io.flutter.embedding.android.FlutterView{d604d90 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/AssistStructure( 5815): Flattened final assist data: 492 bytes, containing 1 windows, 3 views
+W/FrameTracker( 5815): Missed App frame:UNKNOWN: 74, 12578, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 74, 12578, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed App frame:UNKNOWN: 74, 12614, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 74, 12614, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed App frame:UNKNOWN: 72, 12645, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 66, 12660, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed App frame:UNKNOWN: 74, 12705, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 74, 12705, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed App frame:UNKNOWN: 74, 12713, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 74, 12713, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+V/PerfettoTrigger( 5815): Not triggering com.android.telemetry.interaction-jank-monitor-69 - not enough time since last trigger
+D/InsetsController( 5815): show(ime(), fromIme=true)
+D/InsetsController( 5815): show(ime(), fromIme=true)
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:6b7f3343: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=120.67ms min=12.16ms max=652.29ms count=8
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:525d6294: onShown
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=173.43ms min=31.76ms max=375.32ms count=6
+D/EGL_emulation( 5815): app_time_stats: avg=342.83ms min=36.51ms max=679.52ms count=3
+I/flutter ( 5815): OLCU_41-soru-ara-acik (bu koşudan ölçüldü): boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=259.0 dp guvenliAlan(ust/alt/sol/sag)=36.5/0.0/0.0/0.0 dp
+D/EGL_emulation( 5815): app_time_stats: avg=769.06ms min=109.28ms max=1428.84ms count=2
+D/EGL_emulation( 5815): app_time_stats: avg=231.47ms min=216.33ms max=277.40ms count=5
+D/EGL_emulation( 5815): app_time_stats: avg=167.12ms min=18.39ms max=379.34ms count=7
+D/EGL_emulation( 5815): app_time_stats: avg=223.67ms min=214.79ms max=237.75ms count=5
+I/flutter ( 5815): DOKUNMA_DURUMU_soru-sekme-0 (bu koşudan ölçüldü): hedefUst=94.5 hedefAlt=138.5 dokunulabilir=true kaydirici pixels=74.0 max=375.5 gorunenYukseklik=231.5 boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=259.0 dp guvenliAlan(ust/alt/sol/sag)=36.5/0.0/0.0/0.0 dp
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:982f248a: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+W/WindowOnBackDispatcher( 5815): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@144874791 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@acd444
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=3638.28ms min=3638.28ms max=3638.28ms count=1
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:df84c95: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:982f248a: onHidden
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=141.03ms min=37.75ms max=290.79ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=187.00ms min=35.10ms max=578.74ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=343.31ms min=44.89ms max=1912.84ms count=7
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=164.36ms min=19.96ms max=644.74ms count=10
+D/EGL_emulation( 5815): app_time_stats: avg=833.18ms min=564.93ms max=1101.43ms count=2
+D/EGL_emulation( 5815): app_time_stats: avg=284.12ms min=67.61ms max=540.16ms count=4
+E/FrameTracker( 5815): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+D/EGL_emulation( 5815): app_time_stats: avg=933.49ms min=562.69ms max=1304.29ms count=2
+D/EGL_emulation( 5815): app_time_stats: avg=181.79ms min=6.56ms max=616.81ms count=6
+D/EGL_emulation( 5815): app_time_stats: avg=134.59ms min=3.94ms max=616.95ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=1418.30ms min=1418.30ms max=1418.30ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=138.02ms min=14.61ms max=615.52ms count=11
+D/EGL_emulation( 5815): app_time_stats: avg=1516.28ms min=1516.28ms max=1516.28ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=139.81ms min=5.36ms max=617.29ms count=10
+D/EGL_emulation( 5815): app_time_stats: avg=1399.72ms min=1399.72ms max=1399.72ms count=1
+E/FrameTracker( 5815): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+D/EGL_emulation( 5815): app_time_stats: avg=73.07ms min=6.89ms max=202.16ms count=14
+D/EGL_emulation( 5815): app_time_stats: avg=216.14ms min=114.22ms max=615.80ms count=5
+D/EGL_emulation( 5815): app_time_stats: avg=1981.26ms min=1981.26ms max=1981.26ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=152.10ms min=34.95ms max=617.81ms count=9
+D/EGL_emulation( 5815): app_time_stats: avg=742.77ms min=314.37ms max=1171.17ms count=2
+W/WindowOnBackDispatcher( 5815): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 5815): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 5815): app_time_stats: avg=84.20ms min=22.42ms max=129.35ms count=12
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=200.88ms min=125.26ms max=219.39ms count=6
+I/flutter ( 5815): DOKUNMA_DURUMU_sekme-2 (bu koşudan ölçüldü): hedefUst=592.0 hedefAlt=650.0 dokunulabilir=true kaydirici yok boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=0.0 dp guvenliAlan(ust/alt/sol/sag)=36.5/0.0/0.0/0.0 dp
+W/WindowOnBackDispatcher( 5815): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 5815): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 5815): app_time_stats: avg=98.12ms min=18.16ms max=229.50ms count=11
+D/EGL_emulation( 5815): app_time_stats: avg=292.07ms min=116.43ms max=617.55ms count=4
+D/EGL_emulation( 5815): app_time_stats: avg=2234.18ms min=901.81ms max=3566.55ms count=2
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=158.35ms min=47.62ms max=293.58ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=226.37ms min=192.15ms max=250.81ms count=5
+D/EGL_emulation( 5815): app_time_stats: avg=136.14ms min=14.62ms max=228.28ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=2090.69ms min=455.77ms max=3725.61ms count=2
+D/EGL_emulation( 5815): app_time_stats: avg=232.99ms min=204.75ms max=310.16ms count=5
+D/EGL_emulation( 5815): app_time_stats: avg=98.92ms min=6.87ms max=218.68ms count=11
+D/EGL_emulation( 5815): app_time_stats: avg=135.74ms min=10.84ms max=227.55ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=138.07ms min=32.24ms max=217.60ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=4233.43ms min=4233.43ms max=4233.43ms count=1
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=178.59ms min=71.42ms max=253.76ms count=6
+D/EGL_emulation( 5815): app_time_stats: avg=201.58ms min=107.13ms max=295.22ms count=5
+I/flutter ( 5815): DOKUNMA_DURUMU_sekme-3 (bu koşudan ölçüldü): hedefUst=592.0 hedefAlt=650.0 dokunulabilir=true kaydirici yok boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=0.0 dp guvenliAlan(ust/alt/sol/sag)=36.5/0.0/0.0/0.0 dp
+D/EGL_emulation( 5815): app_time_stats: avg=159.51ms min=31.16ms max=617.03ms count=9
+D/EGL_emulation( 5815): app_time_stats: avg=1491.72ms min=182.86ms max=2800.59ms count=2
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:12e752a7: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5815): showSoftInput() view=io.flutter.embedding.android.FlutterView{d604d90 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:1101ac84: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5815): showSoftInput() view=io.flutter.embedding.android.FlutterView{d604d90 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:f6a0bcf7: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+W/RemoteInputConnectionImpl( 5815): getSurroundingText on inactive InputConnection
+D/InsetsController( 5815): show(ime(), fromIme=true)
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/InsetsController( 5815): show(ime(), fromIme=true)
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:1101ac84: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+W/WindowOnBackDispatcher( 5815): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@144874791 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@4dc0f9e
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:12e752a7: onCancelled at PHASE_CLIENT_ANIMATION_CANCEL
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:c635e6ce: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:f6a0bcf7: onHidden
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=186.80ms min=116.39ms max=309.13ms count=6
+D/EGL_emulation( 5815): app_time_stats: avg=174.99ms min=45.34ms max=593.61ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=228.70ms min=18.36ms max=1607.06ms count=11
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:cb53cc30: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5815): showSoftInput() view=io.flutter.embedding.android.FlutterView{d604d90 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:82ceb651: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5815): showSoftInput() view=io.flutter.embedding.android.FlutterView{d604d90 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/AssistStructure( 5815): Flattened final assist data: 464 bytes, containing 1 windows, 3 views
+W/FrameTracker( 5815): Missed App frame:UNKNOWN: 74, 22438, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 74, 22438, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed App frame:UNKNOWN: 74, 22460, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 74, 22460, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed App frame:UNKNOWN: 74, 22499, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 74, 22499, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed App frame:UNKNOWN: 74, 22560, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 74, 22560, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+V/PerfettoTrigger( 5815): Not triggering com.android.telemetry.interaction-jank-monitor-69 - not enough time since last trigger
+D/InsetsController( 5815): show(ime(), fromIme=true)
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/InsetsController( 5815): show(ime(), fromIme=true)
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:82ceb651: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:cb53cc30: onShown
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=126.90ms min=11.94ms max=241.08ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=302.15ms min=149.25ms max=646.26ms count=4
+D/EGL_emulation( 5815): app_time_stats: avg=218.21ms min=13.79ms max=1354.24ms count=10
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:49da70ff: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+W/WindowOnBackDispatcher( 5815): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@144874791 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@9dbc114
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:385a7aae: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:49da70ff: onHidden
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=221.49ms min=103.31ms max=427.79ms count=5
+I/flutter ( 5815): DOKUNMA_DURUMU_sekme-4 (bu koşudan ölçüldü): hedefUst=592.0 hedefAlt=650.0 dokunulabilir=true kaydirici yok boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=0.0 dp guvenliAlan(ust/alt/sol/sag)=36.5/0.0/0.0/0.0 dp
+D/EGL_emulation( 5815): app_time_stats: avg=245.41ms min=206.22ms max=293.40ms count=5
+D/EGL_emulation( 5815): app_time_stats: avg=160.74ms min=13.16ms max=616.96ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=503.08ms min=19.03ms max=2929.25ms count=7
+D/EGL_emulation( 5815): app_time_stats: avg=156.81ms min=39.66ms max=615.97ms count=7
+D/EGL_emulation( 5815): app_time_stats: avg=1099.86ms min=1099.86ms max=1099.86ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=91.13ms min=11.83ms max=159.79ms count=11
+D/EGL_emulation( 5815): app_time_stats: avg=151.34ms min=22.38ms max=616.84ms count=7
+D/EGL_emulation( 5815): app_time_stats: avg=2066.71ms min=2066.71ms max=2066.71ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=86.96ms min=12.62ms max=150.09ms count=13
+D/EGL_emulation( 5815): app_time_stats: avg=1968.32ms min=1968.32ms max=1968.32ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=221.65ms min=108.41ms max=618.70ms count=5
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:de55b61c: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5815): showSoftInput() view=io.flutter.embedding.android.FlutterView{d604d90 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:e2ada194: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5815): showSoftInput() view=io.flutter.embedding.android.FlutterView{d604d90 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/AssistStructure( 5815): Flattened final assist data: 488 bytes, containing 1 windows, 3 views
+E/FrameTracker( 5815): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+D/InsetsController( 5815): show(ime(), fromIme=true)
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:e2ada194: onShown
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:8ffb2c00: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5815): showSoftInput() view=io.flutter.embedding.android.FlutterView{d604d90 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+D/InsetsController( 5815): show(ime(), fromIme=true)
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:8ffb2c00: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/EGL_emulation( 5815): app_time_stats: avg=133.18ms min=31.44ms max=384.24ms count=8
+E/FrameTracker( 5815): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+D/EGL_emulation( 5815): app_time_stats: avg=323.57ms min=35.01ms max=1626.33ms count=7
+D/EGL_emulation( 5815): app_time_stats: avg=279.66ms min=67.79ms max=517.18ms count=5
+I/flutter ( 5815): DOKUNMA_DURUMU_gorev-kaydet (bu koşudan ölçüldü): hedefUst=329.0 hedefAlt=381.0 dokunulabilir=true kaydirici pixels=338.0 max=338.0 gorunenYukseklik=333.0 boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=259.0 dp guvenliAlan(ust/alt/sol/sag)=36.5/0.0/0.0/0.0 dp
+D/EGL_emulation( 5815): app_time_stats: avg=216.75ms min=213.19ms max=219.32ms count=5
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:e78756f8: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+W/WindowOnBackDispatcher( 5815): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@144874791 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@416103a
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=1578.06ms min=1578.06ms max=1578.06ms count=1
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:971dc52b: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:e78756f8: onHidden
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=144.49ms min=32.04ms max=435.79ms count=7
+D/EGL_emulation( 5815): app_time_stats: avg=187.82ms min=13.19ms max=1090.93ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=338.10ms min=102.86ms max=592.48ms count=3
+D/EGL_emulation( 5815): app_time_stats: avg=91.20ms min=12.25ms max=219.75ms count=11
+I/flutter ( 5815): DOKUNMA_DURUMU_odak-tam (bu koşudan ölçüldü): hedefUst=142.5 hedefAlt=190.5 dokunulabilir=true kaydirici pixels=1036.0 max=1143.5 gorunenYukseklik=442.5 boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=0.0 dp guvenliAlan(ust/alt/sol/sag)=36.5/0.0/0.0/0.0 dp
+D/EGL_emulation( 5815): app_time_stats: avg=1806.97ms min=1806.97ms max=1806.97ms count=1
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=170.72ms min=19.09ms max=598.08ms count=9
+D/EGL_emulation( 5815): app_time_stats: avg=1154.62ms min=1154.62ms max=1154.62ms count=1
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=91.67ms min=35.49ms max=156.83ms count=12
+D/EGL_emulation( 5815): app_time_stats: avg=91.36ms min=12.13ms max=611.94ms count=14
+D/EGL_emulation( 5815): app_time_stats: avg=1191.53ms min=583.92ms max=1799.15ms count=2
+I/flutter ( 5815): KAYDIRICI_ENVANTERI_hesap-sil (bu koşudan ölçüldü): #0 eksen=vertical yanMenude=false pixels=0.0 max=2040.5 gorunen=442.5 | #1 eksen=horizontal yanMenude=false pixels=0.0 max=0.0 gorunen=214.0 | #2 eksen=horizontal yanMenude=false pixels=0.0 max=0.0 gorunen=214.0
+E/FrameTracker( 5815): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+D/EGL_emulation( 5815): app_time_stats: avg=30.98ms min=9.78ms max=129.63ms count=33
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:e20373ea: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5815): showSoftInput() view=io.flutter.embedding.android.FlutterView{d604d90 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:724a149d: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5815): showSoftInput() view=io.flutter.embedding.android.FlutterView{d604d90 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/AssistStructure( 5815): Flattened final assist data: 396 bytes, containing 1 windows, 3 views
+D/InsetsController( 5815): show(ime(), fromIme=true)
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=1150.71ms min=1150.71ms max=1150.71ms count=1
+D/InsetsController( 5815): show(ime(), fromIme=true)
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:724a149d: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:e20373ea: onShown
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=203.97ms min=32.25ms max=680.11ms count=5
+D/EGL_emulation( 5815): app_time_stats: avg=148.71ms min=25.02ms max=695.86ms count=7
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:f6c2673e: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+W/WindowOnBackDispatcher( 5815): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@144874791 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@ca2e83d
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=302.66ms min=108.09ms max=498.36ms count=4
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:91fcce1b: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:f6c2673e: onHidden
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=164.11ms min=43.88ms max=652.23ms count=6
+E/FrameTracker( 5815): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+D/EGL_emulation( 5815): app_time_stats: avg=150.38ms min=29.97ms max=368.86ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=57.72ms min=12.20ms max=128.45ms count=18
+D/EGL_emulation( 5815): app_time_stats: avg=1307.01ms min=29.46ms max=2584.56ms count=2
+D/EGL_emulation( 5815): app_time_stats: avg=81.96ms min=10.95ms max=217.82ms count=13
+I/flutter ( 5815): DOKUNMA_DURUMU_sekme-0 (bu koşudan ölçüldü): hedefUst=592.0 hedefAlt=650.0 dokunulabilir=true kaydirici yok boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=0.0 dp guvenliAlan(ust/alt/sol/sag)=36.5/0.0/0.0/0.0 dp
+D/EGL_emulation( 5815): app_time_stats: avg=220.40ms min=216.26ms max=232.37ms count=5
+D/EGL_emulation( 5815): app_time_stats: avg=161.59ms min=26.54ms max=616.72ms count=7
+D/EGL_emulation( 5815): app_time_stats: avg=2933.71ms min=2933.71ms max=2933.71ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=200.04ms min=116.66ms max=217.49ms count=6
+I/flutter ( 5815): DOKUNMA_DURUMU_sekme-1 (bu koşudan ölçüldü): hedefUst=592.0 hedefAlt=650.0 dokunulabilir=true kaydirici yok boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=0.0 dp guvenliAlan(ust/alt/sol/sag)=36.5/0.0/0.0/0.0 dp
+D/EGL_emulation( 5815): app_time_stats: avg=162.57ms min=34.50ms max=615.81ms count=9
+D/EGL_emulation( 5815): app_time_stats: avg=2664.06ms min=2664.06ms max=2664.06ms count=1
+E/FrameTracker( 5815): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:5cbf5cf8: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5815): showSoftInput() view=io.flutter.embedding.android.FlutterView{d604d90 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:34e2ead2: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5815): showSoftInput() view=io.flutter.embedding.android.FlutterView{d604d90 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/AssistStructure( 5815): Flattened final assist data: 492 bytes, containing 1 windows, 3 views
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 66, 30558, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed App frame:UNKNOWN: 74, 30580, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 74, 30580, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed App frame:UNKNOWN: 74, 30595, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 74, 30595, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed App frame:UNKNOWN: 74, 30632, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 74, 30632, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 66, 30663, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 66, 30685, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+V/PerfettoTrigger( 5815): Not triggering com.android.telemetry.interaction-jank-monitor-69 - not enough time since last trigger
+D/InsetsController( 5815): show(ime(), fromIme=true)
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:34e2ead2: onShown
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=119.76ms min=10.56ms max=624.38ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=109.35ms min=10.28ms max=264.29ms count=11
+I/flutter ( 5815): OLCU_41-soru-ara-koyu (bu koşudan ölçüldü): boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=259.0 dp guvenliAlan(ust/alt/sol/sag)=36.5/0.0/0.0/0.0 dp
+D/EGL_emulation( 5815): app_time_stats: avg=1040.28ms min=1040.28ms max=1040.28ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=300.09ms min=24.21ms max=674.53ms count=5
+D/EGL_emulation( 5815): app_time_stats: avg=209.05ms min=183.50ms max=217.17ms count=5
+D/EGL_emulation( 5815): app_time_stats: avg=111.58ms min=13.18ms max=219.58ms count=10
+I/flutter ( 5815): DOKUNMA_DURUMU_soru-sekme-0 (bu koşudan ölçüldü): hedefUst=94.5 hedefAlt=138.5 dokunulabilir=true kaydirici pixels=74.0 max=333.5 gorunenYukseklik=231.5 boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=259.0 dp guvenliAlan(ust/alt/sol/sag)=36.5/0.0/0.0/0.0 dp
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:2a8c09bf: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+W/WindowOnBackDispatcher( 5815): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@144874791 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@359fd5b
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=3621.33ms min=3621.33ms max=3621.33ms count=1
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=133.49ms min=11.87ms max=216.81ms count=8
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:ac3c6dd6: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:2a8c09bf: onHidden
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=115.56ms min=28.65ms max=190.01ms count=9
+D/EGL_emulation( 5815): app_time_stats: avg=205.79ms min=23.85ms max=1480.03ms count=9
+D/EGL_emulation( 5815): app_time_stats: avg=334.63ms min=155.97ms max=615.29ms count=3
+D/EGL_emulation( 5815): app_time_stats: avg=132.83ms min=20.21ms max=617.40ms count=9
+D/EGL_emulation( 5815): app_time_stats: avg=1575.25ms min=1575.25ms max=1575.25ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=140.00ms min=23.50ms max=615.47ms count=10
+D/EGL_emulation( 5815): app_time_stats: avg=699.55ms min=253.73ms max=1145.37ms count=2
+E/FrameTracker( 5815): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+D/EGL_emulation( 5815): app_time_stats: avg=140.13ms min=12.35ms max=618.70ms count=10
+D/EGL_emulation( 5815): app_time_stats: avg=1400.72ms min=1400.72ms max=1400.72ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=137.88ms min=11.40ms max=617.37ms count=11
+D/EGL_emulation( 5815): app_time_stats: avg=1517.16ms min=1517.16ms max=1517.16ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=139.75ms min=8.37ms max=615.84ms count=10
+D/EGL_emulation( 5815): app_time_stats: avg=1398.62ms min=1398.62ms max=1398.62ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=73.11ms min=11.77ms max=200.76ms count=14
+E/FrameTracker( 5815): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+D/EGL_emulation( 5815): app_time_stats: avg=215.80ms min=114.92ms max=616.91ms count=5
+D/EGL_emulation( 5815): app_time_stats: avg=1983.22ms min=1983.22ms max=1983.22ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=140.36ms min=27.41ms max=616.30ms count=9
+D/EGL_emulation( 5815): app_time_stats: avg=692.28ms min=251.76ms max=1132.79ms count=2
+D/EGL_emulation( 5815): app_time_stats: avg=78.78ms min=16.68ms max=118.94ms count=14
+D/EGL_emulation( 5815): app_time_stats: avg=200.09ms min=117.48ms max=217.14ms count=6
+I/flutter ( 5815): DOKUNMA_DURUMU_sekme-2 (bu koşudan ölçüldü): hedefUst=592.0 hedefAlt=650.0 dokunulabilir=true kaydirici yok boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=0.0 dp guvenliAlan(ust/alt/sol/sag)=36.5/0.0/0.0/0.0 dp
+D/EGL_emulation( 5815): app_time_stats: avg=95.62ms min=7.70ms max=216.80ms count=12
+D/EGL_emulation( 5815): app_time_stats: avg=266.71ms min=116.81ms max=616.57ms count=4
+D/EGL_emulation( 5815): app_time_stats: avg=4398.50ms min=4398.50ms max=4398.50ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=119.87ms min=19.82ms max=218.36ms count=10
+D/EGL_emulation( 5815): app_time_stats: avg=217.90ms min=210.75ms max=222.99ms count=5
+D/EGL_emulation( 5815): app_time_stats: avg=135.33ms min=8.57ms max=222.17ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=4019.00ms min=4019.00ms max=4019.00ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=144.97ms min=3.53ms max=307.28ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=135.47ms min=10.35ms max=222.58ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=136.07ms min=14.79ms max=222.36ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=134.72ms min=20.92ms max=216.94ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=4197.45ms min=4197.45ms max=4197.45ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=149.36ms min=50.99ms max=217.07ms count=7
+I/flutter ( 5815): DOKUNMA_DURUMU_sekme-3 (bu koşudan ölçüldü): hedefUst=592.0 hedefAlt=650.0 dokunulabilir=true kaydirici yok boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=0.0 dp guvenliAlan(ust/alt/sol/sag)=36.5/0.0/0.0/0.0 dp
+D/EGL_emulation( 5815): app_time_stats: avg=216.72ms min=216.06ms max=217.20ms count=5
+D/EGL_emulation( 5815): app_time_stats: avg=137.66ms min=22.62ms max=616.25ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=2916.88ms min=2916.88ms max=2916.88ms count=1
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:dc9be8dd: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5815): showSoftInput() view=io.flutter.embedding.android.FlutterView{d604d90 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:8925d922: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5815): showSoftInput() view=io.flutter.embedding.android.FlutterView{d604d90 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/AssistStructure( 5815): Flattened final assist data: 464 bytes, containing 1 windows, 3 views
+D/InsetsController( 5815): show(ime(), fromIme=true)
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/InsetsController( 5815): show(ime(), fromIme=true)
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:8925d922: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:dc9be8dd: onShown
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=116.80ms min=11.05ms max=360.94ms count=9
+D/EGL_emulation( 5815): app_time_stats: avg=223.56ms min=26.34ms max=1119.47ms count=8
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:903a5d3c: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+W/WindowOnBackDispatcher( 5815): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@144874791 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@28b247b
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=350.57ms min=137.85ms max=572.95ms count=4
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:2ed69f9c: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:903a5d3c: onHidden
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=214.72ms min=152.02ms max=261.26ms count=5
+I/flutter ( 5815): DOKUNMA_DURUMU_sekme-4 (bu koşudan ölçüldü): hedefUst=592.0 hedefAlt=650.0 dokunulabilir=true kaydirici yok boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=0.0 dp guvenliAlan(ust/alt/sol/sag)=36.5/0.0/0.0/0.0 dp
+D/EGL_emulation( 5815): app_time_stats: avg=123.99ms min=40.04ms max=220.06ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=134.63ms min=14.88ms max=617.08ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=464.26ms min=35.85ms max=2903.19ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=149.64ms min=25.81ms max=609.79ms count=7
+D/EGL_emulation( 5815): app_time_stats: avg=1166.57ms min=1166.57ms max=1166.57ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=77.09ms min=20.45ms max=137.14ms count=13
+D/EGL_emulation( 5815): app_time_stats: avg=215.79ms min=108.92ms max=615.66ms count=5
+D/EGL_emulation( 5815): app_time_stats: avg=1967.96ms min=1967.96ms max=1967.96ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=76.05ms min=18.14ms max=134.27ms count=14
+D/EGL_emulation( 5815): app_time_stats: avg=2031.51ms min=2031.51ms max=2031.51ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=219.26ms min=108.50ms max=616.93ms count=5
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:2ef05cc0: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5815): showSoftInput() view=io.flutter.embedding.android.FlutterView{d604d90 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:b76af4e8: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5815): showSoftInput() view=io.flutter.embedding.android.FlutterView{d604d90 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/AssistStructure( 5815): Flattened final assist data: 488 bytes, containing 1 windows, 3 views
+E/FrameTracker( 5815): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+D/InsetsController( 5815): show(ime(), fromIme=true)
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/InsetsController( 5815): show(ime(), fromIme=true)
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:b76af4e8: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:284e7a13: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5815): showSoftInput() view=io.flutter.embedding.android.FlutterView{d604d90 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/InsetsController( 5815): show(ime(), fromIme=true)
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:284e7a13: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:2ef05cc0: onShown
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=181.80ms min=13.61ms max=638.29ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=241.58ms min=11.68ms max=1059.92ms count=7
+E/FrameTracker( 5815): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+D/EGL_emulation( 5815): app_time_stats: avg=237.20ms min=145.89ms max=435.83ms count=5
+I/flutter ( 5815): DOKUNMA_DURUMU_gorev-kaydet (bu koşudan ölçüldü): hedefUst=329.0 hedefAlt=381.0 dokunulabilir=true kaydirici pixels=338.0 max=338.0 gorunenYukseklik=333.0 boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=259.0 dp guvenliAlan(ust/alt/sol/sag)=36.5/0.0/0.0/0.0 dp
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:4733b176: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+W/WindowOnBackDispatcher( 5815): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@144874791 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@4f4884a
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=1536.83ms min=1536.83ms max=1536.83ms count=1
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:77657166: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:4733b176: onHidden
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=170.35ms min=49.12ms max=252.57ms count=6
+D/EGL_emulation( 5815): app_time_stats: avg=256.50ms min=110.71ms max=636.66ms count=4
+D/EGL_emulation( 5815): app_time_stats: avg=213.42ms min=18.29ms max=1210.03ms count=7
+D/EGL_emulation( 5815): app_time_stats: avg=106.22ms min=15.65ms max=248.42ms count=10
+I/flutter ( 5815): DOKUNMA_DURUMU_odak-tam (bu koşudan ölçüldü): hedefUst=142.5 hedefAlt=190.5 dokunulabilir=true kaydirici pixels=1093.0 max=1200.5 gorunenYukseklik=442.5 boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=0.0 dp guvenliAlan(ust/alt/sol/sag)=36.5/0.0/0.0/0.0 dp
+D/EGL_emulation( 5815): app_time_stats: avg=1712.62ms min=1712.62ms max=1712.62ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=114.47ms min=30.61ms max=219.23ms count=9
+D/EGL_emulation( 5815): app_time_stats: avg=1184.95ms min=1184.95ms max=1184.95ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=205.61ms min=37.07ms max=616.64ms count=5
+D/EGL_emulation( 5815): app_time_stats: avg=76.16ms min=19.27ms max=146.08ms count=14
+D/EGL_emulation( 5815): app_time_stats: avg=115.98ms min=13.91ms max=608.84ms count=12
+D/EGL_emulation( 5815): app_time_stats: avg=1383.76ms min=477.54ms max=2289.99ms count=2
+I/flutter ( 5815): KAYDIRICI_ENVANTERI_hesap-sil (bu koşudan ölçüldü): #0 eksen=vertical yanMenude=false pixels=0.0 max=2040.5 gorunen=442.5 | #1 eksen=horizontal yanMenude=false pixels=0.0 max=0.0 gorunen=214.0 | #2 eksen=horizontal yanMenude=false pixels=0.0 max=0.0 gorunen=214.0
+E/FrameTracker( 5815): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+D/EGL_emulation( 5815): app_time_stats: avg=31.76ms min=5.36ms max=122.87ms count=32
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:1ea33d5b: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5815): showSoftInput() view=io.flutter.embedding.android.FlutterView{d604d90 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:429f9fa0: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5815): showSoftInput() view=io.flutter.embedding.android.FlutterView{d604d90 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/AssistStructure( 5815): Flattened final assist data: 396 bytes, containing 1 windows, 3 views
+D/InsetsController( 5815): show(ime(), fromIme=true)
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=1123.41ms min=1123.41ms max=1123.41ms count=1
+D/InsetsController( 5815): show(ime(), fromIme=true)
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:429f9fa0: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:1ea33d5b: onShown
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=119.27ms min=27.98ms max=279.76ms count=9
+D/EGL_emulation( 5815): app_time_stats: avg=170.45ms min=24.30ms max=1120.11ms count=9
+D/EGL_emulation( 5815): app_time_stats: avg=400.68ms min=156.46ms max=652.90ms count=3
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:2921d070: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+W/WindowOnBackDispatcher( 5815): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@144874791 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@f00ff90
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+E/FrameTracker( 5815): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 66, 46187, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 66, 46217, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed App frame:UNKNOWN: 74, 46232, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 74, 46232, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed App frame:UNKNOWN: 74, 46247, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 74, 46247, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed App frame:UNKNOWN: 74, 46262, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 74, 46262, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 66, 46270, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 66, 46314, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed App frame:UNKNOWN: 74, 46336, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5815): Missed SF frame:UNKNOWN: 74, 46336, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+V/PerfettoTrigger( 5815): Triggering /system/bin/trigger_perfetto com.android.telemetry.interaction-jank-monitor-69
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:c2f6e5e2: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+I/ImeTracker( 5815): com.akeakademi.ake_akademi:2921d070: onHidden
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=135.42ms min=31.94ms max=358.15ms count=8
+I/flutter ( 5815): 02:27 +1: Premium yürüyüşü: Menü → 7 günlük rota → konuya git → soru çöz → rotaya dön → ayrıntılı analiz; 6 durum, açık ve koyu (sahte servis)
+D/EGL_emulation( 5815): app_time_stats: avg=273.79ms min=34.54ms max=1023.60ms count=7
+D/EGL_emulation( 5815): app_time_stats: avg=118.04ms min=15.30ms max=247.72ms count=10
+D/EGL_emulation( 5815): app_time_stats: avg=69.60ms min=8.72ms max=120.14ms count=15
+D/EGL_emulation( 5815): app_time_stats: avg=1055.20ms min=99.98ms max=2890.12ms count=3
+D/EGL_emulation( 5815): app_time_stats: avg=203.10ms min=39.09ms max=616.75ms count=5
+D/EGL_emulation( 5815): app_time_stats: avg=72.31ms min=10.84ms max=127.55ms count=14
+D/EGL_emulation( 5815): app_time_stats: avg=203.59ms min=59.64ms max=616.51ms count=5
+D/EGL_emulation( 5815): app_time_stats: avg=2316.63ms min=2316.63ms max=2316.63ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=67.13ms min=11.55ms max=135.56ms count=16
+D/EGL_emulation( 5815): app_time_stats: avg=134.59ms min=15.22ms max=618.55ms count=9
+D/EGL_emulation( 5815): app_time_stats: avg=2401.02ms min=2401.02ms max=2401.02ms count=1
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=143.77ms min=20.87ms max=616.96ms count=9
+D/EGL_emulation( 5815): app_time_stats: avg=649.98ms min=139.06ms max=1160.90ms count=2
+E/FrameTracker( 5815): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+D/EGL_emulation( 5815): app_time_stats: avg=113.47ms min=10.32ms max=269.48ms count=10
+D/EGL_emulation( 5815): app_time_stats: avg=67.64ms min=9.21ms max=162.64ms count=15
+D/EGL_emulation( 5815): app_time_stats: avg=2625.75ms min=2625.75ms max=2625.75ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=77.36ms min=14.95ms max=117.75ms count=13
+D/EGL_emulation( 5815): app_time_stats: avg=1139.74ms min=1139.74ms max=1139.74ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=262.34ms min=115.42ms max=617.99ms count=4
+D/FlutterJNI( 5815): Sending viewport metrics to the engine.
+D/EGL_emulation( 5815): app_time_stats: avg=148.43ms min=25.80ms max=687.02ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=799.39ms min=664.07ms max=934.71ms count=2
+D/EGL_emulation( 5815): app_time_stats: avg=59.29ms min=9.21ms max=342.75ms count=17
+D/EGL_emulation( 5815): app_time_stats: avg=139.29ms min=20.84ms max=614.62ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=2151.43ms min=2151.43ms max=2151.43ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=146.17ms min=16.89ms max=617.12ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=1167.64ms min=1167.64ms max=1167.64ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=60.05ms min=11.58ms max=120.96ms count=18
+D/EGL_emulation( 5815): app_time_stats: avg=137.49ms min=13.18ms max=617.64ms count=8
+D/EGL_emulation( 5815): app_time_stats: avg=2181.70ms min=2181.70ms max=2181.70ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=101.61ms min=14.02ms max=619.55ms count=13
+D/EGL_emulation( 5815): app_time_stats: avg=1315.87ms min=1315.87ms max=1315.87ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=83.08ms min=12.99ms max=129.90ms count=13
+D/EGL_emulation( 5815): app_time_stats: avg=133.15ms min=9.73ms max=618.36ms count=9
+D/EGL_emulation( 5815): app_time_stats: avg=2283.05ms min=2283.05ms max=2283.05ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=138.99ms min=13.22ms max=617.62ms count=9
+D/EGL_emulation( 5815): app_time_stats: avg=1250.49ms min=1250.49ms max=1250.49ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=84.57ms min=11.13ms max=147.67ms count=13
+D/EGL_emulation( 5815): app_time_stats: avg=131.02ms min=10.71ms max=617.38ms count=10
+D/EGL_emulation( 5815): app_time_stats: avg=2416.17ms min=2416.17ms max=2416.17ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=67.46ms min=6.34ms max=129.50ms count=16
+D/EGL_emulation( 5815): app_time_stats: avg=129.18ms min=14.37ms max=616.34ms count=11
+D/EGL_emulation( 5815): app_time_stats: avg=1249.34ms min=249.26ms max=2249.41ms count=2
+D/EGL_emulation( 5815): app_time_stats: avg=84.95ms min=9.29ms max=150.91ms count=12
+D/EGL_emulation( 5815): app_time_stats: avg=127.51ms min=16.37ms max=617.16ms count=12
+D/EGL_emulation( 5815): app_time_stats: avg=2550.27ms min=2550.27ms max=2550.27ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=67.83ms min=10.14ms max=141.68ms count=16
+D/EGL_emulation( 5815): app_time_stats: avg=130.13ms min=16.23ms max=616.70ms count=11
+D/EGL_emulation( 5815): app_time_stats: avg=2516.75ms min=2516.75ms max=2516.75ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=144.34ms min=37.57ms max=617.81ms count=9
+D/EGL_emulation( 5815): app_time_stats: avg=649.95ms min=117.01ms max=1182.88ms count=2
+D/EGL_emulation( 5815): app_time_stats: avg=72.94ms min=11.76ms max=202.11ms count=14
+D/EGL_emulation( 5815): app_time_stats: avg=58.30ms min=9.51ms max=117.67ms count=18
+D/EGL_emulation( 5815): app_time_stats: avg=2456.79ms min=2456.79ms max=2456.79ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=128.75ms min=21.19ms max=608.29ms count=12
+D/EGL_emulation( 5815): app_time_stats: avg=1159.87ms min=1159.87ms max=1159.87ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=139.41ms min=18.46ms max=616.32ms count=11
+D/EGL_emulation( 5815): app_time_stats: avg=1533.18ms min=1533.18ms max=1533.18ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=36.76ms min=11.70ms max=116.90ms count=29
+D/EGL_emulation( 5815): app_time_stats: avg=1682.67ms min=1682.67ms max=1682.67ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=150.61ms min=23.17ms max=617.15ms count=7
+D/EGL_emulation( 5815): app_time_stats: avg=1166.37ms min=1166.37ms max=1166.37ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=152.88ms min=13.04ms max=617.87ms count=7
+D/EGL_emulation( 5815): app_time_stats: avg=57.05ms min=11.69ms max=144.05ms count=18
+D/EGL_emulation( 5815): app_time_stats: avg=2183.47ms min=2183.47ms max=2183.47ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=207.75ms min=85.12ms max=616.40ms count=5
+D/EGL_emulation( 5815): app_time_stats: avg=97.85ms min=10.92ms max=615.71ms count=11
+D/EGL_emulation( 5815): app_time_stats: avg=1299.80ms min=1299.80ms max=1299.80ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=83.58ms min=6.56ms max=132.37ms count=13
+D/EGL_emulation( 5815): app_time_stats: avg=131.29ms min=12.29ms max=616.80ms count=10
+D/EGL_emulation( 5815): app_time_stats: avg=2401.53ms min=2401.53ms max=2401.53ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=138.91ms min=13.43ms max=617.32ms count=9
+D/EGL_emulation( 5815): app_time_stats: avg=1247.18ms min=1247.18ms max=1247.18ms count=1
+D/EGL_emulation( 5815): app_time_stats: avg=83.49ms min=11.27ms max=146.02ms count=13
+D/EGL_emulation( 5815): app_time_stats: avg=131.19ms min=14.56ms max=617.31ms count=10
+D/EGL_emulation( 5815): app_time_stats: avg=2400.50ms min=2400.50ms max=2400.50ms count=1
+I/flutter ( 5815): 03:21 +2: (tearDownAll)
+I/flutter ( 5815): 03:22 +3: All tests passed!
+I/Choreographer( 5815): Skipped 37 frames!  The application may be doing too much work on its main thread.
+All tests passed.

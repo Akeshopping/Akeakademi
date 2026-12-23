@@ -106,11 +106,11 @@ class _TanismaState extends State<Tanisma> {
     return KartKutu(
       padding: const EdgeInsets.all(18),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Expanded(child: Semantics(header: true, liveRegion: true, child: Text(const ['Seni tanıyalım', 'Hedefin ne?', 'Günlük hedefin'][_adim - 1], style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700)))),
-          const SizedBox(width: 8),
+        // Büyük yazıda "Adım 1/3" alt satıra iner; başlık kelime ortasından bölünmez.
+        SizedBox(width: double.infinity, child: Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, runSpacing: 2, children: [
+          Semantics(header: true, liveRegion: true, child: Text(const ['Seni tanıyalım', 'Hedefin ne?', 'Günlük hedefin'][_adim - 1], style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700))),
           Text('Adım $_adim/3', key: const ValueKey('tanisma-adim'), style: TextStyle(color: t.murekkep2, fontSize: 13)),
-        ]),
+        ])),
         const SizedBox(height: 14),
         ...govde,
         if (_hata != null) ...[const SizedBox(height: 12), Semantics(liveRegion: true, child: Text(_hata!, key: const ValueKey('tanisma-hata'), style: TextStyle(color: t.yanlis, fontWeight: FontWeight.w600, height: 1.4)))],

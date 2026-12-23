@@ -518,7 +518,8 @@ class _MobildeYok extends StatelessWidget {
           Expanded(child: Text('Sitede var, mobilde henüz yok', style: TextStyle(fontWeight: FontWeight.w700, color: t.murekkep))),
         ]),
         const SizedBox(height: 4),
-        satir(Icons.timer_outlined, 'Bölümlü tam deneme', 'Tam TYT/AYT bölümlü ve canlı denemeler şimdilik akeakademi.com üzerinden çözülüyor.'),
+        satir(Icons.timer_outlined, 'Canlı deneme', 'Herkesin aynı saatte çözdüğü canlı denemeler şimdilik akeakademi.com üzerinden çözülüyor.'),
+        satir(Icons.style_outlined, 'Tekrar kartları', 'Formül ve kelime kartları şimdilik yalnız sitede.'),
         satir(Icons.groups_outlined, 'Arkadaş ligi ve Sınıfım', 'Sosyal bölümler mobilde henüz yok; sitede çalışıyor.'),
       ]),
     );

@@ -223,7 +223,7 @@ class _Kart extends StatelessWidget {
           ],
           const SizedBox(height: 10),
           Wrap(spacing: 8, runSpacing: 8, children: [
-            if (coz != null) AkeDugme('Çöz', key: ValueKey('defter-coz-${y.id}'), kompakt: true, genis: false, basinca: coz),
+            if (coz != null) AkeDugme('Çöz', key: ValueKey('defter-coz-${y.id}'), kompakt: true, genis: false, tur: DugmeTuru.cizgili, basinca: coz),
             if (benzer != null) AkeDugme('Benzerini çöz', key: ValueKey('defter-benzer-${y.id}'), kompakt: true, genis: false, tur: DugmeTuru.cizgili, basinca: benzer),
             AkeDugme(acik ? 'Çözümü gizle' : 'Çözümü göster', key: ValueKey('defter-cozum-${y.id}'), kompakt: true, genis: false, tur: DugmeTuru.metin, basinca: cozumAc),
             AkeDugme(y.ogrenildi ? 'Yeniden tekrara al' : 'Öğrendim', key: ValueKey('defter-ogrendim-${y.id}'), kompakt: true, genis: false, tur: DugmeTuru.metin, basinca: mesgul ? null : ogrendim),

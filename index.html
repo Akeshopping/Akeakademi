@@ -5599,7 +5599,7 @@ let IZINLI = (() => { try { return izinUygula(JSON.parse(LS.get("ake.izinli") ||
 function defState() {
   return { v: 1, upd: {}, profile: { name: "", alan: "SAY", hedef: "", gunluk: 40, examDate: EXAM_DEFAULT, ok: false },
     ans: {}, topic: {}, daily: {}, para: { times: [], c: 0, w: 0 }, exams: [], mistakes: {}, cards: {}, myCards: [],
-    plan: { tasks: [] }, aiQs: [], reports: {}, badges: {}, tr: {}, td: {}, pend: [], sb: 0 };
+    plan: { tasks: [] }, aiQs: [], reports: {}, badges: {}, tr: {}, td: {}, pend: [], sb: 0, sv: {}, tb: {} };
 }
 const AREA = { profile: ["profile"], stats: ["ans", "topic", "daily", "para", "badges", "tr", "td"], exams: ["exams"], mistakes: ["mistakes"], cards: ["cards", "myCards"], plan: ["plan"], ai: ["aiQs"], reports: ["reports"] };
 function normalize() {
@@ -5774,6 +5774,84 @@ async function statsSenkron() {
   throw { code: "network" };
 }
 /* STATS-SENKRON-BITIS */
+/* ALAN-SENKRON-BASLA (tests/web-alan-senkron.test.mjs bu bloğu index.html'den çıkarıp gerçek sunucu koduyla çalıştırır)
+   Yanlış defteri, denemeler, profil ve plan hem siteden hem uygulamadan/sunucudan yazılır. Eskiden site belgenin TAMAMINI kendi kopyasıyla ezerdi: açık kalmış bir
+   sekme, bu arada telefonda eklenen yanlışı ya da denemeyi silebilirdi. Artık yazma KOŞULLUDUR (_b = son görülen sürüm); araya başka yazma girdiyse belge yeniden
+   okunur ve üç yönlü birleştirilir: taban (son eşitlenen hâl) · bu cihaz · hesap. Yalnız bir tarafın değiştirdiği kayıt o taraftan, iki tarafın değiştirdiği kayıt kurala göre alınır.
+   S.sv[alan] = son eşitlenen sunucu sürümü, S.tb[alan] = taban (yanlış defteri ve denemelerde yalnız kısa imza; profil ve planda tam kopya). İkisi de hesaba gönderilmez. */
+const ALAN_BIRLES = ["mistakes", "exams", "profile", "plan"];
+const jsn = v => JSON.stringify(v === undefined ? null : v);
+/* Yanlış kaydı yalnız ileri gider: her yeni yanlış n'yi artırır; doğru tekrar ok'u, öğrenme learned'i ilerletir. Bu yüzden büyük olan günceldir. */
+const yanlisSira = m => [m.n || 0, m.learned ? 1 : 0, m.ok || 0, m.ts || 0];
+const yanlisYeni = (a, b) => { const x = yanlisSira(a), y = yanlisSira(b); for (let i = 0; i < 4; i++) if (x[i] !== y[i]) return x[i] > y[i] ? a : b; return a; };
+const yanlisImza = m => yanlisSira(m).join("|") + "|" + (m.dk || "");
+/* Kimlikli kayıtların üç yönlü birleşimi. T: taban imzaları {kimlik: imza} (yoksa hiçbir şey silinmiş sayılmaz, birleşim alınır). */
+function ucYonlu(T, L, R, imza, sec) {
+  const o = {};
+  for (const k of new Set([...Object.keys(R), ...Object.keys(L)])) {
+    const l = L[k], r = R[k], t = T ? T[k] : undefined;
+    if (l && r) { const ld = t === undefined || imza(l) !== t, rd = t === undefined || imza(r) !== t; o[k] = ld && rd ? sec(l, r) : ld ? l : r; }
+    else if (l) { if (t === undefined || imza(l) !== t) o[k] = l; }   /* hesapta yok: yeni ya da burada değişmişse kalır, değişmemişse orada silinmiştir */
+    else if (t === undefined || imza(r) !== t) o[k] = r;              /* bu cihazda yok: hesapta yeni ya da değişmişse alınır, değişmemişse burada silinmiştir */
+  }
+  return o;
+}
+const nesneBirles = (T, L, R) => { const o = {}; for (const k of new Set([...Object.keys(R), ...Object.keys(L)])) { const v = T ? (jsn(L[k]) === jsn(T[k]) ? R[k] : L[k]) : L[k] !== undefined ? L[k] : R[k]; if (v !== undefined) o[k] = v; } return o; };
+const kimlikle = (l, ad) => { const o = {}; (Array.isArray(l) ? l : []).forEach((x, i) => { if (x && typeof x === "object") o[x[ad || "id"] || "?" + i] = x; }); return o; };
+const ALAN_KURAL = {
+  mistakes: { taban: d => { const o = {}; Object.entries(d.mistakes || {}).forEach(([k, m]) => { o[k] = yanlisImza(m); }); return o; },
+    birles: (T, L, R) => ({ mistakes: ucYonlu(T, L.mistakes || {}, R.mistakes || {}, yanlisImza, yanlisYeni) }) },
+  /* Deneme kaydı eklendikten sonra değişmez; soru ayrıntısı (qs) yalnız bu cihazda bulunabilir, o yüzden ikisi de varsa ayrıntılı olan alınır. */
+  exams: { taban: d => { const o = {}; Object.keys(kimlikle(d.exams)).forEach(k => { o[k] = 1; }); return o; },
+    birles: (T, L, R) => ({ exams: Object.values(ucYonlu(T, kimlikle(L.exams), kimlikle(R.exams), () => 1, (l, r) => (!l.qs && r.qs ? r : l))).sort((a, b) => (a.date || 0) - (b.date || 0)) }) },
+  profile: { taban: d => clone(d.profile || {}), birles: (T, L, R) => ({ profile: nesneBirles(T, L.profile || {}, R.profile || {}) }) },
+  plan: { taban: d => clone(d.plan || {}), birles: (T, L, R) => {
+    const l = L.plan || {}, r = R.plan || {}, t = T ? kimlikle(T.tasks) : null, tb = t ? Object.fromEntries(Object.entries(t).map(([k, v]) => [k, jsn(v)])) : null;
+    const g = ucYonlu(tb, kimlikle(l.tasks), kimlikle(r.tasks), jsn, (x, y) => nesneBirles(t && t[x.id], x, y));
+    return { plan: Object.assign(nesneBirles(T, l, r), { tasks: Object.values(g) }) }; } }
+};
+const alanYerel = a => { const o = {}; AREA[a].forEach(k => { o[k] = S[k]; }); return o; };
+/* Hesaptaki belgeyi bu cihazla birleştirir (bekleyen yerel değişiklik yoksa hesaptaki olduğu gibi alınır). Dönen: bu cihazda hesaba yazılacak bir şey var mı. */
+function alanAl(a, uzak, u) {
+  S.sv = S.sv || {}; S.tb = S.tb || {};
+  const K = ALAN_KURAL[a], T = S.tb[a] || null, yerelU = S.upd[a] || 0,
+    /* Tabanı olmayan eski kayıt (bu sürümden önce): yanlış defteri ve denemeler birleştirilir; profil ve planda eski kural sürer (yeni olan), silinen görev geri gelmez. */
+    bekleyen = !!yerelU && (S.sv[a] !== undefined ? yerelU !== S.sv[a] : a === "mistakes" || a === "exams" ? yerelU !== u : yerelU > u);
+  const R = {}; AREA[a].forEach(k => { R[k] = clone(uzak[k]); });
+  const y = bekleyen ? K.birles(T, alanYerel(a), R) : R;
+  AREA[a].forEach(k => { if (y[k] !== undefined && y[k] !== null) S[k] = y[k]; });
+  S.tb[a] = K.taban(R); S.sv[a] = u;
+  if (!bekleyen) S.upd[a] = u;
+  return bekleyen;
+}
+/* Bir alanı koşullu yazar; araya yazma girdiyse okuyup birleştirir ve yeniden dener. Yanıt kaybolsa da güvenlidir: yeniden okunan belge kendi yazdığımızdır, birleşim onu değiştirmez. */
+async function alanYaz(a) {
+  const hid = hesapKimlik(); S.sv = S.sv || {}; S.tb = S.tb || {};
+  for (let deneme = 0; deneme < 5; deneme++) {
+    if (!hid || hesapKimlik() !== hid) return;   /* hesap değişti: başka hesabın belgesine yazılmaz */
+    if (S.sv[a] === undefined || deneme) {
+      const { r, j } = await hesapIstek("veri");
+      if (r.status === 401) throw { code: "not_granted" };
+      if (!r.ok || (j.hesap && j.hesap !== hid)) throw { code: "network" };
+      if (hesapKimlik() !== hid) return;
+      const uzak = (j.alanlar || {})[a];
+      if (uzak) { alanAl(a, uzak, (j.u || {})[a] || 0); normalize(); } else S.sv[a] = 0;
+    }
+    const o = pack(a); if (!o) return;
+    const damga = S.upd[a], giden = clone(o); delete o._u; o._b = S.sv[a]; o._h = hid;
+    const { r, j } = await hesapIstek("veri/" + a, { method: "PUT", body: JSON.stringify(o) });
+    if (r.status === 401) { HESAP.user = null; throw { code: "not_granted" }; }
+    if (r.status === 413) throw { code: "invalid_argument" };
+    if (r.status === 409) { if (j.error === "hesap") return; continue; }
+    if (!r.ok) throw { code: "network" };
+    if (hesapKimlik() !== hid) return;
+    S.sv[a] = j.u; S.tb[a] = ALAN_KURAL[a].taban(giden);
+    if (S.upd[a] === damga) S.upd[a] = j.u;     /* yazma sürerken yeni değişiklik olduysa bekleyen olarak kalır */
+    saveLocal(); return;
+  }
+  throw { code: "network" };
+}
+/* ALAN-SENKRON-BITIS */
 async function flush() {
   saveLocal();
   if (!cloud.col || cloud.writable === false) { dirty.clear(); return; }
@@ -5783,7 +5861,7 @@ async function flush() {
   try {
     for (const a of list) {
       const o = pack(a); if (!o) continue;
-      try { if (a === "stats" && cloud.col.web) await statsSenkron(); else await cloud.col.doc(a).set(o); cloud.writable = true; }
+      try { if (a === "stats" && cloud.col.web) await statsSenkron(); else if (cloud.col.web && ALAN_BIRLES.includes(a)) await alanYaz(a); else await cloud.col.doc(a).set(o); cloud.writable = true; }
       catch (e) { if (cloud.writable && e && e.code === "invalid_argument") continue; throw e; }
     }
     cloud.state = "cloud";
@@ -8477,7 +8555,7 @@ const webCol = () => ({
     const { r, j } = await hesapIstek("veri");
     if (r.status === 401) throw { code: "not_granted" };
     if (!r.ok) throw { code: "network" };
-    return { docs: Object.entries(j.alanlar || {}).map(([id, v]) => ({ id, exists: true, data: () => v })) };
+    return { docs: Object.entries(j.alanlar || {}).map(([id, v]) => ({ id, exists: true, u: (j.u || {})[id], data: () => v })) };
   },
   doc(a) {
     return { async set(o) {
@@ -8535,13 +8613,18 @@ async function hesapEsitle() {
   if (!sahipTamam) { render(); return; }
   cloud.col = webCol(); cloud.writable = null; cloud.state = "loading"; paintSave();
   try {
-    const snap = await cloud.col.get(), remote = {};
-    snap.docs.forEach(d => { if (d.exists) remote[d.id] = d.data(); });
+    const snap = await cloud.col.get(), remote = {}, surum = {};
+    snap.docs.forEach(d => { if (d.exists) { remote[d.id] = d.data(); surum[d.id] = d.u; } });
     let changed = false;
     await statsSenkron();
     for (const a of Object.keys(AREA)) {
       if (a === "stats") continue;
       const r = remote[a], ru = (r && r._u) || 0, lu = S.upd[a] || 0;
+      if (ALAN_BIRLES.includes(a)) {   /* birleştirilen alanlar: hesaptaki sürüm yeniyse alınır, bekleyen yerel değişiklik kaybolmaz */
+        const u = surum[a] || ru;
+        if (r && (S.sv || {})[a] !== u) { if (alanAl(a, r, u)) dirty.add(a); changed = true; } else if (lu && lu !== u) dirty.add(a);
+        continue;
+      }
       if (r && ru > lu) { AREA[a].forEach(k => { if (r[k] !== undefined) S[k] = clone(r[k]); }); S.upd[a] = ru; changed = true; }
       else if (lu > ru) dirty.add(a);
     }
@@ -11315,11 +11398,11 @@ Bu sonucu 6-10 satırda yorumla: güçlü yanı, en acil 3 konu ve gelecek hafta
     try {
       const o = JSON.parse(ta.value), st = o && o.state ? o.state : o;
       if (!st || typeof st !== "object" || !st.profile) throw 0;
-      S = Object.assign(defState(), st); normalize(); touch(...Object.keys(AREA)); saveLocal(); UI.modal = null; render(); toast("Yedek geri yüklendi.");
+      { const { sv, tb } = S; S = Object.assign(defState(), st, { sv, tb }); } normalize(); touch(...Object.keys(AREA)); saveLocal(); UI.modal = null; render(); toast("Yedek geri yüklendi.");
     } catch (e) { toast("Yedek okunamadı. Metnin tamamını yapıştırdığından emin ol."); }
   },
   resetAsk() { openModal("Her şey sıfırlansın mı?", "<p>Çözdüğün sorular, denemeler, yanlış defteri, kartlar ve planın silinir. Bu işlem geri alınamaz; istersen önce yedek al.</p>", [{ l: "Vazgeç", a: "modalClose" }, { l: "Sıfırla", a: "resetGo", k: "pri" }]); },
-  resetGo() { S = defState(); normalize(); touch(...Object.keys(AREA)); RUN = null; saveRun(); UI.chat = []; LS.del("ake.chat"); UI.modal = null; render(); toast("İlerleme sıfırlandı."); },
+  resetGo() { const { sv, tb } = S; S = Object.assign(defState(), { sv, tb }); normalize(); touch(...Object.keys(AREA)); RUN = null; saveRun(); UI.chat = []; LS.del("ake.chat"); UI.modal = null; render(); toast("İlerleme sıfırlandı."); },
   async loadReps() {
     UI.reps = { items: [], err: "" };
     if (!cloud.db) { UI.reps.err = "Bildirimleri görmek için sayfayı Claude hesabınla açman gerekir."; render(); return; }

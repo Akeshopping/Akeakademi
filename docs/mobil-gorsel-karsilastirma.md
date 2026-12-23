@@ -17,7 +17,7 @@ Ortak test verisi: ad "Test Öğrencisi", alan SAY, hedef 40, sınav 2027‑06�
 | Plan | ![](mobil-gorsel/yan-yana/63-plan-yan-yana.png) |
 | Gelişim | ![](mobil-gorsel/yan-yana/61-gelisim-yan-yana.png) |
 
-Ham site görüntüleri: `mobil-gorsel/site/`. Ham uygulama görüntüleri (açık/koyu): `mobil-gorsel/uygulama/`.
+Ham site ve uygulama görüntüleri depodan çıkarıldı; `f390054b` commit'inde duruyor (bkz. `docs/arsiv/cikarilan-goruntuler.md`).
 
 ### Bu turda bulunup düzeltilen farklar
 - **Veri biçimi uyuşmazlığı (işlev hatası):** site `profile` ve `plan` belgelerini iç içe saklar (`{_u, plan:{tasks}}`); uygulama düz okuyup yazıyordu. Sitede girilen plan uygulamada görünmez, uygulamadan yazılan site tarafından okunmazdı. Uygulama artık sitenin biçimini okur/yazar (testli; düz belge profil/plan sayılmaz).
@@ -39,10 +39,10 @@ Ham site görüntüleri: `mobil-gorsel/site/`. Ham uygulama görüntüleri (aç�
 | Durum çubuğu | Emülatör görüntülerinde sistem durum çubuğu yakalanmıyor (üst şerit boş). |
 
 ## 2) Uygulama ekranları (Android emülatörü, 390 dp)
-Tüm açık/koyu görüntüler `mobil-gorsel/uygulama/` içindedir (giriş → ana → Soru çöz → soru → Soru ara → Deneme → AI → Menü → Gelişim → Plan → Ayarlar → hesap silme onayı).
+Altı örnek `mobil-gorsel/uygulama/` içindedir; açık/koyu görüntülerin tamamı `f390054b` commit'indedir (giriş → ana → Soru çöz → soru → Soru ara → Deneme → AI → Menü → Gelişim → Plan → Ayarlar → hesap silme onayı).
 
 ## 3) iOS simülatörü (iPhone 17 Pro, 402 pt) — çalıştırıldı
-Aynı ekran yürüyüşü (giriş, alt gezinme, ana, Soru çöz, soru çözme, Deneme, AI, Gelişim, Plan, Ayarlar, hesap silme onayı) macOS CI'da simülatörde `flutter drive` ile çalıştı ve geçti (yalnız derleme değil). Açık tema görüntüleri: `mobil-gorsel/ios/`. Örnekler:
+Aynı ekran yürüyüşü (giriş, alt gezinme, ana, Soru çöz, soru çözme, Deneme, AI, Gelişim, Plan, Ayarlar, hesap silme onayı) macOS CI'da simülatörde `flutter drive` ile çalıştı ve geçti (yalnız derleme değil). Açık tema örnekleri (tamamı `f390054b` commit'inde):
 
 | Giriş | Ana | Soru okuma | Deneme sonuç | AI | Gelişim |
 |---|---|---|---|---|---|

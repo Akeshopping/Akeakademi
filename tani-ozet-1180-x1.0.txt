@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-23 17:43:03.644 I/flutter ( 4412): 07:03 +3: All tests passed!
+emülatör sarmalı: 17:33:26 SARMAL_BASLADI pid=5086 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+17:43:16 qemu_pid=5090 durum=S rss_kB=3163548 thread=82 adb=device host_bos_MB=13765 swap_kullanilan_MB=0 yuk=4.47 disk_bos_MB=69097
+--- kayıp kanıtı (tani-kayip-1180-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-23 17:43:15.691 V/StorageManagerService(  551): Package com.akeakademi.ake_akademi does not have legacy storage
+12-23 17:43:15.692 D/CarrierSvcBindHelper( 1152): No carrier app for: 0
+12-23 17:43:15.701 D/OomAdjuster(  551): Not killing cached processes
+12-23 17:43:15.701 W/system_server(  551): Long monitor contention with owner ActivityManager (582) at void com.android.server.am.BroadcastQueueModernImpl.checkPendingColdStartValidity()(BroadcastQueu
+12-23 17:43:15.709 V/MediaPlayerList( 1124): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_REMOVED
+12-23 17:43:15.722 W/ctxmgr  ( 6602): [WorkManager] Long workInfo: pkg=com.google.android.settings.intelligence, lbl=UpdateFenceRegistration, start=2026-12-23 17:43:14.645+0000, stop=2026-12-23 17:43:
+12-23 17:43:15.723 V/MediaPlayerList( 1124): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_REMOVED
+12-23 17:43:15.726 W/ActivityManager(  551): setHasOverlayUi called on unknown pid: 4412
+12-23 17:43:15.727 I/ActivityTaskManager(  551): Destroy timeout of remove-task, attempt to kill Task{d54d187 #8 type=standard I=com.akeakademi.ake_akademi/.MainActivity}
+12-23 17:43:15.775 D/CompatibilityChangeReporter( 3792): Compat change id reported: 150939131; UID 10098; state: ENABLED
+12-23 17:43:15.797 W/system_server(  551): Long monitor contention with owner ActivityManager (582) at void com.android.server.am.BroadcastQueueModernImpl.checkPendingColdStartValidity()(BroadcastQueu
+12-23 17:43:15.853 D/ActivityManager(  551): sync unfroze 6595 com.google.android.gms for 6
+12-23 17:43:15.854 I/ProvidersCache( 3792): Updating roots due to change on user 0at content://com.android.externalstorage.documents/
+12-23 17:43:15.878 W/system_server(  551): Long monitor contention with owner ActivityManager (582) at void com.android.server.am.BroadcastQueueModernImpl.checkPendingColdStartValidity()(BroadcastQueu
+12-23 17:43:15.880 I/ProvidersCache( 3792): Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-23 17:43:15.904 I/earchbox:search( 2308): JIT allocated 50KB for compiled code of java.lang.Object com.google.android.apps.gsa.binaries.velvet.app.mw.a()
+12-23 17:43:15.907 W/system_server(  551): Long monitor contention with owner ActivityManager (582) at void com.android.server.am.BroadcastQueueModernImpl.checkPendingColdStartValidity()(BroadcastQueu
+12-23 17:43:15.907 W/Looper  (  923): Slow dispatch took 3414ms SysUiLng h=android.os.Handler c=com.android.systemui.wallpapers.ImageWallpaper$CanvasEngine$$ExternalSyntheticLambda0@b876aa0 m=0
+12-23 17:43:15.945 D/ActivityManager(  551): sync unfroze 5861 com.android.settings for 10
+12-23 17:43:16.064 D/WifiConfigStore(  551): Writing to stores completed in 168 ms.
+12-23 17:43:16.065 I/PasspointManager(  551): No app ops listener found for com.akeakademi.ake_akademi
+12-23 17:43:16.067 W/WifiService(  551): Couldn't get PackageInfo for package:com.akeakademi.ake_akademi
+12-23 17:43:16.067 D/WifiService(  551): Remove settings for package:com.akeakademi.ake_akademi
+12-23 17:43:16.067 D/WifiConfigManager(  551): Remove all networks for app ApplicationInfo{c0614c2 com.akeakademi.ake_akademi}
+12-23 17:43:16.088 D/ActivityManager(  551): sync unfroze 4136 com.android.dynsystem:dynsystem for 10
+12-23 17:43:16.100 D/ActivityManager(  551): sync unfroze 4109 com.android.dynsystem for 10
+12-23 17:43:16.101 I/s.nexuslauncher( 1200): Background concurrent copying GC freed 45192(1972KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 8015KB/15MB, paused 539us,16us total 1.919s
+12-23 17:43:16.115 D/ActivityManager(  551): sync unfroze 2385 com.android.keychain for 10
+12-23 17:43:16.127 D/ActivityManager(  551): sync unfroze 2071 com.android.localtransport for 10
+12-23 17:43:16.136 W/system_server(  551): Long monitor contention with owner com.android.modules.utils.BackgroundThread (911) at android.content.res.ApkAssets[] android.content.res.AssetManager.getAp

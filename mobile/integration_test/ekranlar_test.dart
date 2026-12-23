@@ -55,7 +55,12 @@ Map<String, dynamic> _veri() {
 }
 
 void _sunucuHazirla(SahteSunucu s, {required bool uzunAciklama}) {
-  s.veriAlanlari = _veri();
+  s.veriAlanlari = _veri()
+    ..['mistakes'] = {
+      'mistakes': {
+        'q2': {'q': {'id': 'q2', 's': 'mat', 't': 'Sayılar', 'd': 2, 'q': 'x ve y pozitif tam sayılardır. x + y = 12 ve x · y = 35 ise |x − y| kaçtır?', 'o': ['1', '2', '3', '4', '5'], 'a': 1, 'x': 'Sayılar 5 ve 7’dir; farkları 2 bulunur.'}, 'n': 2, 'ts': 1, 'ok': 1, 'learned': false, 'last': 3, 'dk': '2026-01-01'},
+      },
+    };
   s.ozetOzel = {
     'toplam': 90,
     'dersler': {
@@ -395,6 +400,16 @@ void main() {
       await t.tap(find.byKey(const ValueKey('menu-gelisim')));
       await ek('61-gelisim-$tema');
       await t.tap(find.byKey(const ValueKey('menu-geri')));
+      await t.pumpAndSettle();
+      await t.ensureVisible(find.byKey(const ValueKey('menu-yanlis')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('menu-yanlis')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('defter-q2')), findsOneWidget, reason: 'yanlış defteri kaydı görünmeli');
+      await ek('61b-yanlis-defteri-$tema');
+      await t.tap(find.byKey(const ValueKey('menu-geri')));
+      await t.pumpAndSettle();
+      await t.ensureVisible(find.byKey(const ValueKey('menu-plan')));
       await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('menu-plan')));
       await t.pumpAndSettle();

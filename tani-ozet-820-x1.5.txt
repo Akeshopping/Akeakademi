@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): (yok)
+emülatör sarmalı: 15:54:38 SARMAL_BASLADI pid=5122 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+16:06:50 qemu_pid=5126 durum=S rss_kB=3327276 thread=97 adb=device host_bos_MB=13643 swap_kullanilan_MB=0 yuk=5.88 disk_bos_MB=69229
+--- kayıp kanıtı (tani-kayip-820-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-23 16:06:49.628 I/A       ( 2245): #scheduledRefresh: enable_prod_refresh is true but we have no valid refresh schedule
+12-23 16:06:49.662 D/StatusBarIconController(  922): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-23 16:06:49.766 E/BpTransactionCompletedListener(  426): Failed to transact (-32)
+12-23 16:06:49.766 E/BpTransactionCompletedListener(  426): Failed to transact (-32)
+12-23 16:06:49.830 W/system_server(  551): Long monitor contention with owner android.anim (577) at void com.android.server.wm.WindowAnimator.lambda$new$1(long)(WindowAnimator.java:103) waiters=1 in v
+12-23 16:06:49.834 D/EGL_emulation(  922): app_time_stats: avg=4068.09ms min=4068.09ms max=4068.09ms count=1
+12-23 16:06:49.920 E/TaskPersister(  551): File error accessing recents directory (directory doesn't exist?).
+12-23 16:06:49.930 D/CompatibilityChangeReporter( 7180): Compat change id reported: 183155436; UID 10118; state: ENABLED
+12-23 16:06:49.937 W/BatterySettingsContentProvider( 7180): create content provider from null
+12-23 16:06:50.129 I/A       ( 2245): loading data on surface MinusOne.
+12-23 16:06:50.136 I/OpenGLRenderer( 1202): Davey! duration=3574ms; Flags=0, FrameTimelineVsyncId=57242, IntendedVsync=726454884626, Vsync=728204884556, InputEventId=0, HandleInputStart=728218865820, 
+12-23 16:06:50.140 I/Choreographer( 1202): Skipped 123 frames!  The application may be doing too much work on its main thread.
+12-23 16:06:50.377 W/TextView( 1202): onProvideContentCaptureStructure(): calling assumeLayout()
+12-23 16:06:50.378 W/TextView( 1202): onProvideContentCaptureStructure(): calling assumeLayout()
+12-23 16:06:50.378 W/TextView( 1202): onProvideContentCaptureStructure(): calling assumeLayout()
+12-23 16:06:50.386 D/EGL_emulation( 1202): app_time_stats: avg=1373.19ms min=794.01ms max=1952.37ms count=2
+12-23 16:06:50.392 I/OpenGLRenderer( 1202): Davey! duration=2187ms; Flags=0, FrameTimelineVsyncId=57346, IntendedVsync=728238217888, Vsync=730288217806, InputEventId=0, HandleInputStart=730300143402, 
+12-23 16:06:50.402 W/Looper  (  551): Drained
+12-23 16:06:50.436 W/system_server(  551): Long monitor contention with owner PackageManager (611) at int com.android.server.am.ActivityManagerService$LocalService.broadcastIntent(android.content.Inte
+12-23 16:06:50.437 W/ActivityManager(  551): setHasOverlayUi called on unknown pid: 4224
+12-23 16:06:50.438 W/system_server(  551): Long monitor contention with owner PackageManager (611) at int com.android.server.am.ActivityManagerService$LocalService.broadcastIntent(android.content.Inte
+12-23 16:06:50.438 W/adbd    (  437): timeout expired while flushing socket, closing
+12-23 16:06:50.442 W/system_server(  551): Long monitor contention with owner PackageManager (611) at int com.android.server.am.ActivityManagerService$LocalService.broadcastIntent(android.content.Inte
+12-23 16:06:50.452 W/system_server(  551): Long monitor contention with owner PackageManager (611) at int com.android.server.am.ActivityManagerService$LocalService.broadcastIntent(android.content.Inte
+12-23 16:06:50.553 D/StatusBarIconController(  922): ignoring old pipeline callback because the new wifi icon is enabled
+12-23 16:06:50.594 I/Choreographer( 2245): Skipped 185 frames!  The application may be doing too much work on its main thread.
+12-23 16:06:50.603 I/A       ( 2245): onApplyWindowInsets: systemWindowInsets=Insets{left=0, top=31, right=0, bottom=78}
+12-23 16:06:50.603 I/A       ( 2245): onApplyWindowInsets: systemWindowInsets=Insets{left=0, top=31, right=0, bottom=78}
+12-23 16:06:50.632 E/TaskPersister(  551): File error accessing recents directory (directory doesn't exist?).
+12-23 16:06:50.651 D/CompatibilityChangeReporter( 7180): Compat change id reported: 160794467; UID 10118; state: ENABLED

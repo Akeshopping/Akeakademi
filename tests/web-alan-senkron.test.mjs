@@ -19,7 +19,7 @@ const uygulama = async (c, a, f) => { const { d, u } = await uzak(c, a), y = f(J
 const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const bas = html.indexOf("/* ALAN-SENKRON-BASLA"), bit = html.indexOf("/* ALAN-SENKRON-BITIS */");
 assert.ok(bas > 0 && bit > bas, "blok index.html'de yok");
-const BLOK = html.slice(bas, bit);
+const BLOK = "const YANLIS_OLAY = 40;\n" + html.slice(bas, bit);
 const AREA = { profile: ["profile"], exams: ["exams"], mistakes: ["mistakes"], plan: ["plan"] };
 const bos = () => ({ upd: {}, profile: { name: "" }, exams: [], mistakes: {}, plan: { tasks: [] }, sv: {}, tb: {} });
 
@@ -45,11 +45,11 @@ function cihaz(c, S0) {
 const y = (id, ek = {}) => ({ q: { id, s: "mat", t: "Sayılar", d: 2, q: "?", o: ["1", "2", "3", "4", "5"], a: 1, x: "" }, n: 1, ts: 1000, ok: 0, learned: false, last: 0, dk: "2026-12-24", ...ek });
 const temiz = o => JSON.parse(JSON.stringify(o));
 
-test("0) kontrol: eski koşulsuz yazma (belgenin tamamı, yalnız _u) telefondaki kaydı gerçekten siliyordu", async () => {
+test("0) eski koşulsuz yazma (belgenin tamamı, yalnız _u) artık telefondaki kaydı silmez: sunucu birleştirir ve eski sekmeyi yeniden okumaya yönlendirir", async () => {
   const c = await kisi("as0@ornek.com");
   await uygulama(c, "mistakes", () => ({ mistakes: { telefon: y("telefon") } }));
-  const r = await cagir(c.tok, "PUT", "veri/mistakes", { _u: Date.now() + 5, mistakes: { site: y("site") } }); assert.equal(r.status, 200);
-  assert.deepEqual(Object.keys((await uzak(c, "mistakes")).d.mistakes), ["site"]);   // telefon kaydı kayboldu: ALAN-SENKRON bu yolu artık kullanmaz
+  const r = await cagir(c.tok, "PUT", "veri/mistakes", { _u: Date.now() + 5, mistakes: { site: y("site") } }); assert.equal(r.status, 409); assert.equal((await r.json()).birlesti, true);
+  assert.deepEqual(Object.keys((await uzak(c, "mistakes")).d.mistakes).sort(), ["site", "telefon"]);   // önceden telefon kaydı siliniyordu (ayrıntı: tests/eski-sekme.test.mjs)
 });
 test("1) açık kalmış sekme, telefonda eklenen yanlışı ve denemeyi silmez", async () => {
   const c = await kisi("as1@ornek.com"), w = cihaz(c);
@@ -148,4 +148,78 @@ test("12) sv ve tb hesaba gönderilmez; sıfırlama ve yedek geri yükleme taban
   const c = await kisi("as12@ornek.com"), w = cihaz(c); w.S.mistakes.a = y("a"); w.dokun("mistakes"); await w.yaz("mistakes");
   assert.deepEqual(Object.keys((await uzak(c, "mistakes")).d).sort(), ["_u", "mistakes"]);
   assert.match(html, /resetGo\(\) \{ const \{ sv, tb \} = S; S = Object\.assign\(defState\(\), \{ sv, tb \}\)/); assert.match(html, /const \{ sv, tb \} = S; S = Object\.assign\(defState\(\), st, \{ sv, tb \}\)/);
+});
+
+/* ---- "kaç kez yanlış" sayacı: her yanlışın olay kimliği (e) vardır; birleşimde kimlikler toplanır. Gerçek addMistake() kodu kullanılır. ---- */
+const kes = (b, son) => { const i = html.indexOf(b); assert.ok(i > 0, b); return html.slice(i, html.indexOf(son, i) + son.length); };
+const yanlisYap = (w, id, secim = 0, an = Date.now()) => {
+  class D extends Date { constructor(...a) { super(...(a.length ? a : [an])); } static now() { return an; } }
+  vm.runInNewContext(kes("function snap(q)", "return o; }") + kes("const TEKRAR_GUN =", "TEKRAR_HEDEF = 3;") + kes("const gunSonra =", "};") + "\n" + kes("const YANLIS_OLAY =", ";") + "\n" + kes("function addMistake(q, chosen) {", "\n}") + "\naddMistake(q, secim)",
+    { S: w.S, touch: () => w.dokun("mistakes"), Date: D, dayKey: d => new Date(d ? +d : an).toISOString().slice(0, 10), Math, Object, Array, Set, q: y(id).q, secim });
+};
+const say = async (c, id) => (await uzak(c, "mistakes")).d.mistakes[id];
+/* taşan ağ hatasında site gibi sonra yeniden dener */
+const yazBitir = async w => { for (let k = 0; ; k++) try { return await w.yaz("mistakes"); } catch (e) { if (k > 30) throw e; } };
+
+test("13) iki cihaz aynı soruyu eş zamanlı yanlış yapar: sayaç ikisini de sayar", async () => {
+  const c = await kisi("as13@ornek.com"), a = cihaz(c), b = cihaz(c);
+  yanlisYap(a, "s"); await a.yaz("mistakes"); await b.esitle("mistakes"); assert.equal(b.S.mistakes.s.n, 1);
+  yanlisYap(a, "s", 2, 5000); yanlisYap(b, "s", 3, 9000);
+  await Promise.all([yazBitir(a), yazBitir(b)]);
+  const k = await say(c, "s"); assert.equal(k.n, 3); assert.equal(k.last, 3, "son yanlış seçimi en yenisidir"); assert.equal(k.ok, 0);
+  await a.esitle("mistakes"); await b.esitle("mistakes"); assert.deepEqual(temiz(a.S.mistakes), temiz(b.S.mistakes)); assert.equal(a.S.mistakes.s.n, 3);
+});
+test("14) hesapta hiç yokken iki cihazda ilk kez yanlış: sayaç 2", async () => {
+  const c = await kisi("as14@ornek.com"), a = cihaz(c), b = cihaz(c);
+  yanlisYap(a, "s"); yanlisYap(b, "s"); await Promise.all([yazBitir(a), yazBitir(b)]);
+  assert.equal((await say(c, "s")).n, 2);
+});
+test("15) site ve uygulama (sunucunun yazdığı) eş zamanlı yanlış: ikisi de sayılır", async () => {
+  const { defterIsle } = await import("../lib/yanlis-defteri.js");
+  const c = await kisi("as15@ornek.com"), w = cihaz(c), satir = (no, ms) => ({ id: "s", ders: "mat", konu: "Sayılar", d: 2, govde: JSON.stringify({ q: "?", o: ["1", "2", "3", "4", "5"] }), a: 1, x: "", secim: 0, dogru: 0, ms, olay: "o" + no });
+  yanlisYap(w, "s"); await w.yaz("mistakes");
+  yanlisYap(w, "s"); await uygulama(c, "mistakes", d => defterIsle(defterIsle(d, [satir(1, 7000)], 180), [satir(2, 8000)], 180)); await yazBitir(w);
+  assert.equal((await say(c, "s")).n, 4);
+});
+test("16) yanıt kaybolur ve yeniden denenirse aynı yanlış iki kez sayılmaz (araya başka cihaz girse de)", async () => {
+  const c = await kisi("as16@ornek.com"), a = cihaz(c), b = cihaz(c);
+  yanlisYap(a, "s"); await a.yaz("mistakes"); await b.esitle("mistakes");
+  yanlisYap(a, "s"); a.h.kayipYanit = 1; await assert.rejects(a.yaz("mistakes"));   // sunucuya yazıldı ama yanıt gelmedi
+  assert.equal((await say(c, "s")).n, 2);
+  yanlisYap(b, "s"); await yazBitir(b); await yazBitir(a); await yazBitir(a);
+  assert.equal((await say(c, "s")).n, 3);
+});
+test("17) olay kimliği olmayan eski kayıtlar: sayaç küçülmez, yeni yanlışlar üstüne eklenir; eski sürüm sekmesi sayacı şişirmez", async () => {
+  const c = await kisi("as17@ornek.com"), a = cihaz(c), b = cihaz(c);
+  await uygulama(c, "mistakes", () => ({ mistakes: { s: y("s", { n: 4 }) } })); await a.esitle("mistakes"); await b.esitle("mistakes");
+  yanlisYap(a, "s"); yanlisYap(b, "s"); await Promise.all([yazBitir(a), yazBitir(b)]); assert.equal((await say(c, "s")).n, 6);
+  await a.esitle("mistakes"); await b.esitle("mistakes");
+  await uygulama(c, "mistakes", d => { const m = d.mistakes.s; d.mistakes.s = { q: m.q, n: m.n + 1, ts: 1e13, ok: 0, learned: false, last: 1, dk: "2026-12-25" }; return d; });   // eski sürüm kaydı baştan kurar (e yok)
+  await a.esitle("mistakes"); yanlisYap(a, "s"); await yazBitir(a); assert.equal((await say(c, "s")).n, 8);
+  yanlisYap(b, "s"); await yazBitir(b); assert.equal((await say(c, "s")).n, 9, "b eski kopyasından yazar: 4 + 2 + eski sürüm 1 + a 1 + b 1");
+});
+test("18) öğrenildi işareti ile eş zamanlı yanlış: soru yeniden açılır, sayaç doğru", async () => {
+  const c = await kisi("as18@ornek.com"), a = cihaz(c), b = cihaz(c);
+  yanlisYap(a, "s"); await a.yaz("mistakes"); await b.esitle("mistakes");
+  a.S.mistakes.s.learned = true; a.dokun("mistakes"); yanlisYap(b, "s"); await Promise.all([yazBitir(a), yazBitir(b)]);
+  const k = await say(c, "s"); assert.equal(k.n, 2); assert.equal(k.learned, false);
+});
+test("19) rastgele 60 senaryo: 2-4 cihaz, kopan yanıt, geç eşitleme, uygulama yazması; sonunda her sorunun sayacı gerçek yanlış sayısına eşit ve bütün cihazlar aynı", async () => {
+  const { defterIsle } = await import("../lib/yanlis-defteri.js"); let t = 20261223; const r = n => (t = (t * 1103515245 + 12345) & 0x7fffffff) % n;
+  for (let sen = 0; sen < 60; sen++) {
+    const c = await kisi(`as19-${sen}@ornek.com`), l = Array.from({ length: 2 + r(3) }, () => cihaz(c)), gercek = {}; let olay = 0;
+    const yaz = async w => { try { await w.esitle("mistakes"); } catch (e) { if (e.code !== "network" && !(e instanceof TypeError)) throw e; } };
+    for (let k = 0; k < 25; k++) {
+      const is = r(10), id = "q" + r(3), w = l[r(l.length)];
+      if (is < 5) { gercek[id] = (gercek[id] || 0) + 1; yanlisYap(w, id, r(5), 1e6 + k * 1000); }
+      else if (is === 5) { gercek[id] = (gercek[id] || 0) + 1; await uygulama(c, "mistakes", d => defterIsle(d, [{ id, ders: "mat", konu: "Sayılar", d: 2, govde: JSON.stringify({ q: "?", o: ["1", "2", "3", "4", "5"] }), a: 1, x: "", secim: 0, dogru: 0, ms: 1e6 + k * 1000, olay: "o" + olay++ }], 180)); }
+      else if (is === 6) { w.h.kayipYanit = 1; await yaz(w); }
+      else if (is === 7) await Promise.all(l.map(yaz));
+      else await yaz(w);
+    }
+    for (let k = 0; k < 4; k++) for (const w of l) { w.h.kayipYanit = 0; await yaz(w); }
+    const son = (await uzak(c, "mistakes")).d; const m = son ? son.mistakes : {};
+    assert.deepEqual(Object.fromEntries(Object.entries(m).map(([k, v]) => [k, v.n]).sort()), Object.fromEntries(Object.entries(gercek).sort()), "senaryo " + sen);
+    for (const w of l) assert.deepEqual(temiz(w.S.mistakes), temiz(m), "cihaz, senaryo " + sen);
+  }
 });

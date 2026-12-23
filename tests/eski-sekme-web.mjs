@@ -41,6 +41,9 @@ await bekle(() => n(id) === 2); t("eski sekme görmediği kayıtların üstüne 
 await Promise.all([yanlis(E, 3), yanlis(Y, 4)]); await bekle(() => n(id) >= 4); t("eski ve güncel sekme aynı anda yanlış: 4", n(id) === 4, defter()[id]);
 kopar = 1; await yanlis(E, 0); await bekle(() => kopar === 0); await yanlis(Y, 0); await bekle(() => n(id) >= 6); await E.evaluate(() => touch("mistakes")); await E.waitForTimeout(9000);
 t("eski sekmenin yanıtı kopar, aynı belgeyi yeniden gönderir: tek yanlış bir kez sayılır, 6", n(id) === 6, defter()[id]); t("kopan yanıt gerçekten yaşandı", kopar === 0);
+/* Eski sürümün kendi sınırı: bağlantı tam da yeniden okuma sırasında koparsa o sekme eşitlemeyi bırakır ve sonraki değişikliği hiç GÖNDERMEZ (sunucuya ulaşmayan yazma korunamaz; PR #99'da yazılı).
+   Burada sınanan, gönderilen yazmanın korunmasıdır: eski sekmenin bekleyen işi bitince bağlantı kesilir. */
+await bekle(() => E.evaluate(() => cloud.state === "cloud" && !!cloud.col && !cloud.busy && !dirty.size)); t("eski sekme bağlantı kesilmeden önce sakin", await E.evaluate(() => cloud.state === "cloud" && !dirty.size));
 await E.context().setOffline(true); await yanlis(E, 1, id2); await yanlis(E, 2); await yanlis(Y, 3); await mobil(); await E.waitForTimeout(8000); await E.context().setOffline(false); await bekle(() => n(id) >= 8 && n(id2) === 1);
 t("eski sekme çevrimdışıyken yapılan yanlışlar bağlantı gelince sayılır: 8 ve 1", n(id) === 8 && n(id2) === 1, defter()[id]);
 /* plan, profil, kart: eski sekme görmediği değişiklikleri ezemez (ilk eşitlemeden sonra güncel sekme değiştirir, sonra eski sekme yazar) */

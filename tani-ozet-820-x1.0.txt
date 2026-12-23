@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-23 16:51:17.195 I/flutter ( 5446): 04:12 +3: All tests passed!
+emülatör sarmalı: 16:45:09 SARMAL_BASLADI pid=5424 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+16:51:25 qemu_pid=5428 durum=S rss_kB=3259992 thread=85 adb=device host_bos_MB=11799 swap_kullanilan_MB=0 yuk=6.31 disk_bos_MB=71124
+--- kayıp kanıtı (tani-kayip-820-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-23 16:51:23.936 D/AF::TrackHandle(  420): OpPlayAudio: track:55 usage:13 not muted
+12-23 16:51:23.936 D/AF::TrackHandle(  420): OpPlayAudio: track:55 usage:13 not muted
+12-23 16:51:23.936 D/AF::TrackHandle(  420): OpPlayAudio: track:55 usage:13 not muted
+12-23 16:51:23.936 D/AF::TrackHandle(  420): OpPlayAudio: track:55 usage:13 not muted
+12-23 16:51:23.936 D/AF::TrackHandle(  420): OpPlayAudio: track:55 usage:13 not muted
+12-23 16:51:23.936 D/AF::TrackHandle(  420): OpPlayAudio: track:55 usage:13 not muted
+12-23 16:51:23.936 D/AF::TrackHandle(  420): OpPlayAudio: track:55 usage:13 not muted
+12-23 16:51:23.936 D/AF::TrackHandle(  420): OpPlayAudio: track:55 usage:13 not muted
+12-23 16:51:23.936 D/AF::TrackHandle(  420): OpPlayAudio: track:55 usage:13 not muted
+12-23 16:51:23.937 I/MediaProvider( 1748): End Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package: flg=0x5000010 cmp=com.google.android.providers.media.module/com.android.providers.m
+12-23 16:51:23.946 W/Looper  (  546): Drained
+12-23 16:51:23.968 W/View    ( 1901): requestLayout() improperly called by android.widget.FrameLayout{576bbe8 V.E...... ......ID 0,0-1066,260 #7f0b0fee app:id/googleapp_discover_header_container} duri
+12-23 16:51:24.000 I/A       ( 1901): Successfully updated last shown time for signed out error.
+12-23 16:51:24.025 D/Launcher.Model( 1183): package removed received com.akeakademi.ake_akademi
+12-23 16:51:24.026 D/PackageUpdatedTask( 1183): Removing app iconcom.akeakademi.ake_akademi
+12-23 16:51:24.034 I/AiAiEcho( 1740): AppFetcherImplV2 onPackageRemoved com.akeakademi.ake_akademi.
+12-23 16:51:24.065 I/A       ( 1901): group apa_head_suggest present without account in *
+12-23 16:51:24.083 D/PersistedStoragePackageUninstalledReceiver(  911): Received android.intent.action.PACKAGE_FULLY_REMOVED for com.akeakademi.ake_akademi for u0
+12-23 16:51:24.089 W/adbd    (  435): timeout expired while flushing socket, closing
+12-23 16:51:24.101 I/Icing   ( 5537): IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=null serviceId=36
+12-23 16:51:24.102 I/A       ( 1901): incrementApaDataDownloadStoreStatus(latency = PT0.091S, appVersion = 13.17.16.23, status = OK, locale = *, fileGroupnames = apa_head_suggest, accountScoped = fals
+12-23 16:51:24.136 D/ModelWriter( 1183): removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.akeakademi.ake_akademi] removed
+12-23 16:51:24.183 I/earchbox:search( 1901): Background young concurrent copying GC freed 208171(9577KB) AllocSpace objects, 84(7648KB) LOS objects, 45% free, 19MB/36MB, paused 3.698ms,22us total 292.
+12-23 16:51:24.204 D/EGL_emulation( 1183): app_time_stats: avg=756.17ms min=641.39ms max=870.95ms count=2
+12-23 16:51:24.212 I/AiAiEcho( 1740): [pnb-agg] Reload pnb aggregation on events deleted
+12-23 16:51:24.212 I/AiAiEcho( 1740): [pnb-agg] pnb aggregation disabled.
+12-23 16:51:24.241 I/ProximityAuth( 5556): [RecentAppsMediator] Package removed: (user=UserHandle{0}) com.akeakademi.ake_akademi
+12-23 16:51:24.307 D/BoundBrokerSvc( 5537): onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-23 16:51:24.307 D/BoundBrokerSvc( 5537): Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-23 16:51:24.308 I/Fitness ( 5556): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_REMOVED [CONTEXT service_id=17 ]

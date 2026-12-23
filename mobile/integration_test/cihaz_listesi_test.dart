@@ -84,6 +84,18 @@ void _madde(String kod, String ad, Future<void> Function(WidgetTester t) f) => t
 
 Finder _k(String k) => find.byKey(ValueKey(k));
 
+/// Sayfanın ana dikey kaydırıcısı: yazı alanlarının ve yatay şeritlerin kendi kaydırıcıları değil, en yüksek dikey olan.
+Finder _anaKaydirici() {
+  final l = sayfaKaydiricilari().evaluate().where((e) {
+    final p = ((e as StatefulElement).state as ScrollableState).position;
+    return p.axis == Axis.vertical && p.hasContentDimensions && p.hasViewportDimension;
+  }).toList();
+  if (l.isEmpty) return sayfaKaydiriciSon();
+  double boy(Element e) => ((e as StatefulElement).state as ScrollableState).position.viewportDimension;
+  final son = l.reduce((a, b) => boy(b) >= boy(a) ? b : a);
+  return find.byElementPredicate((e) => e == son, description: 'ana dikey kaydırıcı');
+}
+
 extension on WidgetTester {
   /// Gerçek zamanda bekler; bulunamazsa açık mesajla düşer.
   Future<void> gelsin(Finder f, {int sn = 12, String? ad}) async {
@@ -108,7 +120,7 @@ extension on WidgetTester {
       if (f.evaluate().isEmpty) {
         for (final yon in [220.0, -220.0]) {
           try {
-            await scrollUntilVisible(f, yon, scrollable: sayfaKaydiriciSon(), maxScrolls: 40);
+            await scrollUntilVisible(f, yon, scrollable: _anaKaydirici(), maxScrolls: 60);
             break;
           } catch (_) {
             if (yon < 0) await gelsin(f, sn: 4, ad: ad);
@@ -175,9 +187,7 @@ void main() {
   b.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
 
   setUpAll(() async {
-    final v = WidgetsBinding.instance.platformDispatcher.views.first;
-    final olcu = v.physicalSize / v.devicePixelRatio;
-    _yaz('AKE_ORTAM|sistem=${Platform.operatingSystem} ${Platform.operatingSystemVersion}|ekran=${olcu.width.round()}x${olcu.height.round()}@${v.devicePixelRatio}|commit=$_commit|surucu=$_surucuVar');
+    _yaz('AKE_ORTAM|sistem=${Platform.operatingSystem} ${Platform.operatingSystemVersion}|commit=$_commit|surucu=$_surucuVar');
     if (_surucuVar) _yaz('AKE_ORTAM|cihaz=${await _surucu('cihaz').catchError((Object e) => 'okunamadı')}');
   });
 
@@ -188,6 +198,7 @@ void main() {
   _madde('A1', 'Uygulama kurulur ve açılır', (t) async {
     await _ac(t, _hesap());
     await t.gelsin(_k('sekme-0'));
+    _yaz('AKE_ORTAM|ekran=${t.gen.round()}x${t.yuk.round()} dp @${t.view.devicePixelRatio}');
     for (final p in ['assets/esik/', 'assets/odak/']) {
       final l = (await AssetManifest.loadFromAssetBundle(rootBundle)).listAssets().where((a) => a.startsWith(p)).toList();
       expect(l, isNotEmpty);
@@ -208,7 +219,17 @@ void main() {
     await t.metin('giris-kod', '00000000');
     await t.bas(_k('giris-dogrula'));
     expect(_k('sekme-0'), findsNothing);
-    await t.metin('giris-kod', '12345678');
+    if (_surucuVar) {
+      await t.bas(_k('giris-kod')); // gerçek klavyeyle: eski kodu sil, yenisini yaz
+      await _surucu('sil|8');
+      await _surucu('gir|12345678');
+      await t.otur(6);
+      FocusManager.instance.primaryFocus?.unfocus();
+      await t.otur(8);
+    } else {
+      await t.metin('giris-kod', '12345678');
+    }
+    expect(t.widget<TextField>(_k('giris-kod')).controller!.text, '12345678');
     await t.bas(_k('giris-dogrula'));
     await t.gelsin(_k('sekme-0'), ad: 'ana sayfa');
     await _ac(t, s, depo: GuvenliDepo());
@@ -501,7 +522,7 @@ void main() {
     await t.bas(find.text('Bitir'));
     await t.bas(find.text('Ana sayfaya dön'));
     await _ac(t, s, ayar: GuvenliAyar());
-    if (find.textContaining('Bugünkü sorunu çözdün').evaluate().isEmpty) await t.scrollUntilVisible(find.textContaining('Bugünkü sorunu çözdün'), 220, scrollable: sayfaKaydiriciSon(), maxScrolls: 40);
+    if (find.textContaining('Bugünkü sorunu çözdün').evaluate().isEmpty) await t.scrollUntilVisible(find.textContaining('Bugünkü sorunu çözdün'), 220, scrollable: _anaKaydirici(), maxScrolls: 60);
     expect(find.textContaining('Bugünkü sorunu çözdün'), findsOneWidget);
     await ayar.yaz('gunsoru_u1', '');
   });

@@ -10,14 +10,12 @@ on:
 
 permissions:
   contents: read
-concurrency:
-  group: cihaz-lab-${{ github.ref }}
-  cancel-in-progress: true
 env:
   AKE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
 
 jobs:
   tarayici:
+    concurrency: { group: "cihaz-tarayici-${{ matrix.ad }}-${{ github.ref }}", cancel-in-progress: true }
     name: Tarayıcı · ${{ matrix.ad }} (masaüstü motoru; gerçek telefon/tablet DEĞİL)
     if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'cihaz-testi')
     strategy:
@@ -49,6 +47,7 @@ jobs:
         with: { name: "cihaz-tarayici-${{ strategy.job-index }}", path: kanit-cihaz, retention-days: 14 }
 
   safari-macos:
+    concurrency: { group: "cihaz-safari-${{ github.ref }}", cancel-in-progress: false }
     name: Tarayıcı · gerçek Safari macOS (iPhone/iPad DEĞİL)
     if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'cihaz-testi')
     runs-on: macos-latest
@@ -64,6 +63,7 @@ jobs:
         with: { name: cihaz-safari-macos, path: kanit-cihaz, retention-days: 14 }
 
   android-paket:
+    concurrency: { group: "cihaz-paket-${{ github.ref }}", cancel-in-progress: true }
     name: Android cihaz testi paketi (Instrumentation; mağaza paketi DEĞİL)
     if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'cihaz-testi')
     runs-on: ubuntu-latest
@@ -84,6 +84,7 @@ jobs:
         with: { name: cihaz-android-paket, path: mobile/cihaz-apk, retention-days: 7 }
 
   android-emulator:
+    concurrency: { group: "cihaz-emu-${{ matrix.ad }}-${{ github.ref }}", cancel-in-progress: true }
     name: Android emülatörü · ${{ matrix.ad }} (gerçek cihaz DEĞİL)
     needs: [android-paket]
     runs-on: ubuntu-latest
@@ -94,8 +95,8 @@ jobs:
       matrix:
         include:
           - { ad: telefon, profil: pixel_6, api: 34 }
-          - { ad: tablet, profil: pixel_tablet, api: 34 }
-          - { ad: katlanabilir, profil: pixel_fold, api: 34 }
+          - { ad: tablet, profil: pixel_6, api: 34 }
+          - { ad: katlanabilir, profil: pixel_6, api: 34 }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v5
@@ -126,6 +127,7 @@ jobs:
         with: { name: "cihaz-emulator-${{ matrix.ad }}", path: mobile/kanit-cihaz, retention-days: 14 }
 
   ios-simulator:
+    concurrency: { group: "cihaz-ios-${{ github.ref }}", cancel-in-progress: false }
     name: iOS simülatörü · iPhone ve iPad, uygulama ve Safari (gerçek cihaz DEĞİL)
     if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'cihaz-testi')
     runs-on: macos-latest

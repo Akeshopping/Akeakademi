@@ -5,7 +5,9 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 ADB=${ADB:-adb}; AD=${1:-cihaz}; K=kanit-cihaz/$AD; mkdir -p "$K"
 $ADB wait-for-device
-$ADB uninstall com.akeakademi.ake_akademi >/dev/null 2>&1; $ADB install -r -t cihaz-apk/app-debug.apk || exit 1; $ADB install -r -t cihaz-apk/app-debug-androidTest.apk || exit 1
+kur() { local i; for i in 1 2 3 4; do timeout 240 $ADB install -r -t "$1" && return 0; echo "kurulum denemesi $i olmadı"; sleep 25; done; return 1; }   # yeni açılan emülatörde bütünlük denetimi zaman aşımına uğrayabiliyor (koşu 51443097722)
+$ADB uninstall com.akeakademi.ake_akademi >/dev/null 2>&1
+kur cihaz-apk/app-debug.apk && kur cihaz-apk/app-debug-androidTest.apk || { echo "KURULAMADI" | tee "$K/instrument.txt"; python3 tool/cihaz_ozet.py "$K"; exit 1; }
 $ADB shell rm -rf /sdcard/Download/ake; $ADB logcat -c; $ADB logcat -G 16M 2>/dev/null
 $ADB logcat -v time > "$K/logcat.txt" & LP=$!
 timeout "${SURE:-1800}" $ADB shell am instrument -w -r com.akeakademi.ake_akademi.test/androidx.test.runner.AndroidJUnitRunner | tee "$K/instrument.txt" | grep -E "INSTRUMENTATION_(CODE|RESULT|FAILED)|FAILURES|OK \(" 

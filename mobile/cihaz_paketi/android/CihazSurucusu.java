@@ -80,8 +80,10 @@ final class CihazSurucusu {
     for (int i = 0; i < 8; i++) {
       if (uygulamaOnde()) return "";
       sh("wm dismiss-keyguard");
-      sh("am start -W -n " + PAKET + "/.MainActivity -f 0x20020000");
+      // `am start` KULLANILMAZ: etkinliğin görev adı boş (taskAffinity="") olduğundan ikinci bir uygulama ekranı açar ve testler baştan başlar (koşu 51443097722).
+      for (android.app.ActivityManager.AppTask t : ((android.app.ActivityManager) InstrumentationRegistry.getInstrumentation().getTargetContext().getSystemService(Context.ACTIVITY_SERVICE)).getAppTasks()) { t.moveToFront(); break; }
       bekle(1500);
+      if (i >= 3 && !uygulamaOnde()) { sh("input keyevent 187"); bekle(1500); sh("input keyevent 187"); bekle(1500); }   // son uygulamalar: bir öncekine dön
     }
     return "YAPILMADI uygulama öne getirilemedi: " + onde();
   }
@@ -148,6 +150,15 @@ final class CihazSurucusu {
         sh("cmd connectivity airplane-mode " + (d.equals("1") ? "enable" : "disable"));
         bekle(3000);
         return sh("settings get global airplane_mode_on").equals(d) ? "tamam" : "YAPILMADI uçak modu değişmedi";
+      case "sil":   // odaktaki alanı gerçek tuşlarla boşaltır
+        sh("input keyevent 123");
+        for (int i = 0; i < Integer.parseInt(d); i++) sh("input keyevent 67");
+        return "tamam";
+      case "gir":   // gerçek klavye girişi (yalnız harf ve rakam)
+        if (!d.matches("[A-Za-z0-9@.]+")) return "YAPILMADI desteklenmeyen yazı";
+        sh("input text " + d);
+        bekle(500);
+        return "tamam";
       case "geri":
         sh("input keyevent 4");
         bekle(800);
@@ -167,8 +178,7 @@ final class CihazSurucusu {
         sh("dumpsys activity service SystemUIService WMShell splitscreen moveToSideStage " + benim + " 1");
         bekle(2500);
         if (!bolunmus()) {
-          sh("am start -W -n " + PAKET + "/.MainActivity");
-          bekle(1000);
+          oneGetir();
           sh("am start -W -f 0x18001000 -n com.android.settings/.Settings");
           bekle(2500);
         }

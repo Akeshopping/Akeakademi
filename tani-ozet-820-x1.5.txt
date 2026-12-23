@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-23 14:48:08.787 I/flutter ( 5146): 04:57 +3: All tests passed!
+emülatör sarmalı: 14:41:17 SARMAL_BASLADI pid=5403 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+14:48:18 qemu_pid=5407 durum=S rss_kB=3231692 thread=81 adb=device host_bos_MB=11771 swap_kullanilan_MB=0 yuk=6.02 disk_bos_MB=71168
+--- kayıp kanıtı (tani-kayip-820-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-23 14:48:17.314 W/system_server(  550): Long monitor contention with owner ActivityManager (583) at void com.android.server.am.BroadcastQueueModernImpl.checkPendingColdStartValidity()(BroadcastQueu
+12-23 14:48:17.393 W/ContentProviderHelper(  550): Slow operation: 78ms so far, now at getContentProviderImpl: done!
+12-23 14:48:17.449 D/EGL_emulation( 1974): app_time_stats: avg=1084.87ms min=467.58ms max=1984.65ms count=3
+12-23 14:48:17.456 W/Looper  (  550): Slow dispatch took 224ms android.fg h=android.os.Handler c=<recycled PooledLambda@c6a55c3> m=0
+12-23 14:48:17.503 I/earchbox:search( 1974): JIT allocated 65KB for compiled code of java.lang.Object com.google.android.apps.gsa.binaries.velvet.app.ala.d()
+12-23 14:48:17.559 D/ActivityManager(  550): sync unfroze 1152 com.android.settings for 10
+12-23 14:48:17.566 I/OpenGLRenderer( 1974): Davey! duration=731ms; Flags=0, FrameTimelineVsyncId=80210, IntendedVsync=418274785079, Vsync=418691451729, InputEventId=0, HandleInputStart=418695397833, A
+12-23 14:48:17.570 D/ActivityManager(  550): sync unfroze 3983 com.android.dynsystem:dynsystem for 10
+12-23 14:48:17.570 D/ActivityManager(  550): sync unfroze 3926 com.android.dynsystem for 10
+12-23 14:48:17.570 D/ActivityManager(  550): sync unfroze 2190 com.android.keychain for 10
+12-23 14:48:17.570 D/ActivityManager(  550): sync unfroze 2209 com.android.localtransport for 10
+12-23 14:48:17.599 I/RollbackManager(  550): broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=com.akeakademi.ake_akademi
+12-23 14:48:17.600 W/WifiService(  550): Couldn't get PackageInfo for package:com.akeakademi.ake_akademi
+12-23 14:48:17.600 D/WifiService(  550): Remove settings for package:com.akeakademi.ake_akademi
+12-23 14:48:17.600 D/WifiConfigManager(  550): Remove all networks for app ApplicationInfo{564febe com.akeakademi.ake_akademi}
+12-23 14:48:17.601 D/EGL_emulation(  914): app_time_stats: avg=211.02ms min=38.57ms max=303.65ms count=5
+12-23 14:48:17.603 D/StatusBarIconController(  914): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-23 14:48:17.607 W/adbd    (  435): timeout expired while flushing socket, closing
+12-23 14:48:17.657 V/StorageManagerService(  550): Package com.akeakademi.ake_akademi does not have legacy storage
+12-23 14:48:17.658 W/system_server(  550): Long monitor contention with owner main (550) at void com.android.server.am.ActivityManagerService$LocalService.updateDeviceIdleTempAllowlist(int[], int, boo
+12-23 14:48:17.658 W/Looper  (  550): Slow dispatch took 717ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@545cc35 m=0
+12-23 14:48:17.658 W/Looper  (  550): Slow delivery took 764ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@9357558 m=0
+12-23 14:48:17.757 W/oid.documentsui( 3486): Long monitor contention with owner pool-8-thread-5 (6645) at void com.android.documentsui.roots.ProvidersCache$MultiProviderUpdateTask.handleDocumentsProvi
+12-23 14:48:17.762 W/oid.documentsui( 3486): Long monitor contention with owner pool-8-thread-5 (6645) at void com.android.documentsui.roots.ProvidersCache$MultiProviderUpdateTask.handleDocumentsProvi
+12-23 14:48:17.773 I/OpenGLRenderer(  914): Davey! duration=706ms; Flags=0, FrameTimelineVsyncId=80203, IntendedVsync=418274785079, Vsync=418674785063, InputEventId=0, HandleInputStart=418681488496, A
+12-23 14:48:17.777 W/system_server(  550): Long monitor contention with owner binder:550_14 (2049) at long com.android.server.job.JobSchedulerService.getMinJobExecutionGuaranteeMs(com.android.server.j
+12-23 14:48:17.787 D/WifiConfigStore(  550): Writing to stores completed in 60 ms.
+12-23 14:48:17.789 I/PasspointManager(  550): No app ops listener found for com.akeakademi.ake_akademi
+12-23 14:48:17.811 I/RoleService(  550): Granting default roles...
+12-23 14:48:17.830 W/Looper  (  550): Drained

@@ -61,4 +61,8 @@ t("sohbet geçmişi sunucuya kaydedilmiyor (yalnız bu cihazda)", !s.istek.some(
 /* metnin kendisi */
 const kvkk = await p.evaluate(() => { const d = document.createElement("div"); d.innerHTML = LEGAL.kvkk.h(); return d.textContent; });
 t("KVKK metni gerçek akışı söylüyor: sohbette öğrenci özeti, gönderilmeyenler, eski 'yalnızca soru metni' ifadesi yok", /sohbetteki son yazışmalar.*alanın, hedefin, sınava kalan gün, günlük soru hedefin/s.test(kvkk) && /IP adresin yapay zekâ sağlayıcısına gönderilmez/.test(kvkk) && !/yalnızca gönderdiğin soru metni/.test(kvkk));
+t("KVKK metni doğrulanmamış güvence söylemiyor: imzalanmış standart sözleşme, veli onayı, mali müşavir", !/standart sözleşme|uygun güvence|m\.9'a uygun|onayıyla üye olur|mevzuatın öngördüğü süreler|Mali müşavir/.test(kvkk) && /veli onayı alınmaz/.test(kvkk));
+t("KVKK metni gerçek alıcıları ve saklamayı söylüyor: Resend, Google, sipariş kaydı, yedek süresi", /Resend/.test(kvkk) && /yalnızca Google ile giriş yaparsan/.test(kvkk) && /hesabını silince kendiliğinden silinmez/.test(kvkk) && /en çok 30 gün/.test(kvkk));
+const cerez = await p.evaluate(() => { const d = document.createElement("div"); d.innerHTML = LEGAL.cerez.h(); return d.textContent; });
+t("Çerez metni: Google Fonts yok (sayfa da bağlanmıyor), oturum çerezi yazılı", !/Google Fonts/.test(cerez) && /ake_s/.test(cerez) && !(await p.content()).includes("fonts.googleapis"));
 t("sayfa hatası yok", !s.hata.length, s.hata); await s.kapat(); sonuc();

@@ -19,3 +19,9 @@ test("sağlayıcıya yalnız mesaj gider: e-posta, hesap kimliği, IP, çerez gi
   for (const t of tablolar) { const m = JSON.stringify(db.prepare(`SELECT * FROM "${t}"`).all()); assert.ok(!m.includes("MESAJ-METNI") && !m.includes("CEVAP-METNI"), t + " tablosunda sohbet metni var"); }
   assert.ok(tablolar.length > 5);
 });
+
+test("KVKK metnindeki saklama cümleleri sunucu koduyla aynı: sipariş kaydı hesapla silinmez, oturum 60 gün", async () => {
+  const { OTURUM_GUN } = await import("../lib/ortak.js"); assert.equal(OTURUM_GUN, 60);
+  const k = readFileSync("functions/api/hesap/[[yol]].js", "utf8"), i = k.indexOf('ad === "sil"'), sil = k.slice(i, k.indexOf("hesap sil", i)); assert.ok(sil.length > 500);
+  assert.ok(!/siparis/.test(sil), "sipariş kaydı artık hesapla siliniyorsa metin güncellenmeli"); for (const t of ["veri", "oturum", "kullanim", "kullanici", "giris"]) assert.match(sil, new RegExp("DELETE FROM " + t + " "));
+});

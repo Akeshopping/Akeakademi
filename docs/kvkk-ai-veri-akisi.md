@@ -33,6 +33,19 @@ Gerçek site çalıştırılıp istekler yakalanarak ölçüldü (`tests/ai-veri
 3. "Yalnızca gönderdiğin soru metni" ifadesi kaldırıldı.
 4. Yeni bölüm: "Yapay zekâ özelliklerinde ne gönderilir". Her özellik için bilgi ve amaç; gönderilmeyenler; kişisel bilgi eklememe uyarısı.
 
+5. **Doğrulanamayan cümleler çıkarıldı.** Yerine yalnız kodla ya da sağlayıcının kendi sayfasıyla doğrulanan bilgi yazıldı:
+
+| Çıkarılan | Neden | Yerine |
+| --- | --- | --- |
+| Aktarımlar "KVKK m.9'a uygun olarak … standart sözleşmeler gibi uygun güvencelerle yapılır" | İmzalanmış ve bildirilmiş bir sözleşme görülmedi | Hangi hizmetlerin yurt dışında çalıştığı. Dayanak **yazılmadı**, çünkü bilinmiyor |
+| "İlgili mevzuatın öngördüğü süreler kadar saklanır … anonim hâle getirilir" | Kodda süre sonunda silen bir iş yok | Kodun gerçekten yaptığı saklama ve silme |
+| "Veli veya vasilerinin … onayıyla üye olur" | Sitede yaş sorusu ve veli onayı adımı yok | Yaş sorulmadığı ve onay alınmadığı açıkça yazıldı |
+| "Mali müşavir" (alıcı) | Doğrulanmadı. Varsa sen söyleyince geri eklenir | Koddaki gerçek alıcılar eklendi: Resend, Google, bildirim hizmeti |
+| Çerez metninde "Google Fonts" | Yazı tipleri sayfanın içinde, Google'a bağlanılmıyor | Doğru bilgi |
+| Çerez metninde "üyelik açıldığında … kullanılacaktır" | Üyelik açık, çerez kullanılıyor | `ake_s`, en çok 60 gün |
+
+**Bu metin bu hâliyle yayınlanmaya hazır değil.** Aktarım dayanağı ve veli onayı eksik; eksiği dürüstçe söylemek uyumu sağlamaz. Eksiklerin nasıl kapatılacağı ayrı uyumluluk planındadır.
+
 ## Yeni sürümdeki Gizlilik sayfası için önerilen cümle
 
 Yayın adayındaki `gizlilik/index.html` bu bilgilerin yalnız plan ve deneme yorumunda gittiğini yazıyor. Önerilen:
@@ -43,9 +56,10 @@ Yayın adayındaki `gizlilik/index.html` bu bilgilerin yalnız plan ve deneme yo
 
 | Konu | Neden |
 | --- | --- |
-| Anthropic ve Cloudflare ile Kurul'un standart sözleşmesi imzalandı mı? | Metin aktarımın "standart sözleşmeler gibi güvencelerle" yapıldığını söylüyor. İmzalandıysa beş iş günü içinde Kurum'a bildirilmesi gerekir ([KVKK duyurusu](https://www.kvkk.gov.tr/Icerik/8170/Yurt-Disina-Kisisel-Veri-Aktariminda-Kullanilacak-Standart-Sozlesmelerde-Dikkat-Edilmesi-Gereken-Hususlara-Iliskin-Kamuoyu-Duyurusu)). İmzalanmadıysa bu cümle doğru değildir. Taslak bu cümleye dokunmadı. |
+| Anthropic, Cloudflare, Resend ve Google ile Kurul'un standart sözleşmesi imzalandı mı? | Bilinmiyor. Taslakta bu konuda hiçbir iddia yok. Ayrıntı: uyumluluk planı. |
 | Sağlayıcı içeriği ne kadar saklıyor? | Anthropic API içeriğini 30 gün içinde sildiğini, kötüye kullanım şüphesi ve yasal zorunlulukta daha uzun saklayabildiğini yazıyor ([kaynak](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data)). Hesabındaki sözleşmeyle doğrulanırsa metne eklenebilir. |
-| 18 yaş altı öğrenciler | Anthropic, çocuklara hizmet veren kuruluşlardan ek önlemler istiyor: yaş doğrulama, içerik denetimi, yapay zekâyla konuşulduğunun söylenmesi ([kaynak](https://support.claude.com/en/articles/9307344-responsible-use-of-anthropic-s-models-guidelines-for-organizations-serving-minors)). Metinde yalnız "veli onayıyla" yazıyor; sitede veli onayı alan bir adım yok. |
+| 18 yaş altı öğrenciler | Anthropic, çocuklara hizmet veren kuruluşlardan ek önlemler istiyor: yaş doğrulama, içerik denetimi, yapay zekâyla konuşulduğunun söylenmesi ([kaynak](https://support.claude.com/en/articles/9307344-responsible-use-of-anthropic-s-models-guidelines-for-organizations-serving-minors)). Sitede yaş sorusu ve veli onayı adımı yok. |
+| Kampanya, fatura | Metinde "faturalandırmak" ve "açık rızayla kampanya göndermek" amaçları duruyor; bunları yapıp yapmadığını yalnız sen bilirsin. |
 | Hukuki sebep | AI özellikleri için hangi sebebin geçerli olduğu metinde özelliğe göre ayrılmamış. |
 
 Metin yayınlanırsa `ayar.js` içindeki `guncelleme` tarihi de değişmeli. Bu taslakta değiştirilmedi.

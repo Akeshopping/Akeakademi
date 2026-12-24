@@ -112,7 +112,9 @@ sen("gezinme", "Gezinme, geri tuşu, taşma, alt çubuk", async () => {
     W.scrollTo(0, D().documentElement.scrollHeight); await bekle(90); const son = bul("#main a,#main button,footer a").filter(x => !x.closest(".tabbar") && W.getComputedStyle(x).position !== "fixed" && !x.closest(".composer")).pop(), t = bul(".tabbar")[0];
     if (son && t && son.getBoundingClientRect().bottom > t.getBoundingClientRect().top + 1) ort.push([y, son.textContent.trim().slice(0, 30)]); }
   k(ROTA.length + " ekranda yatay taşma yok", !kotu.length, kotu); k("alt çubuk son düğmeyi örtmüyor", !ort.length, ort); k("bozuk sayı ya da metin yok", !sayi.length, sayi);
-  await git("plan"); await git("gelisim"); W.history.back(); k("geri tuşu bir önceki ekrana döner", await bek(() => W.location.hash === "#plan", 3000), W.location.hash);
+  await git("plan"); await git("gelisim");
+  /* iOS Safari, dokunulmadan (kodla) açılan geçmiş adımlarını atlar; geri çağrısı test sayfasından çıkarır (koşu 51465687868: boş sayfa). Orada denenmez, geçti de yazılmaz. */
+  if (/iPhone|iPad/.test(C.ortam.cihaz)) yok("geri tuşu bir önceki ekrana döner", "iOS Safari dokunuşsuz geçmişi atlıyor; elle denenmeli"); else { W.history.back(); k("geri tuşu bir önceki ekrana döner", await bek(() => W.location.hash === "#plan", 3000), W.location.hash); }
   const t = bul(".tabbar a,.tabbar button"); if (t.length) k("alt çubuk düğmeleri en az 44 piksel", t.every(x => x.getBoundingClientRect().height >= 44 && x.getBoundingClientRect().width >= 44), t.map(x => Math.round(x.getBoundingClientRect().height)));
   else yok("alt çubuk düğmeleri en az 44 piksel", "bu genişlikte yan menü var");
   temiz("gezinme");

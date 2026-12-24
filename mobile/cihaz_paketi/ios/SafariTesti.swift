@@ -11,7 +11,7 @@ final class SafariTesti: XCTestCase {
     XCUIDevice.shared.system.open(URL(string: Self.adres)!)
     if !safari.wait(for: .runningForeground, timeout: 90) { XCUIDevice.shared.system.open(URL(string: Self.adres)!) }   // yavaş açılan cihazda istek bir kez yinelenir
     XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 120), "Safari açılmadı")
-    for ad in ["Continue", "Devam", "Open", "Aç"] { let d = safari.buttons[ad]; if d.exists { d.tap() } }
+    for ad in ["Continue", "Devam", "Open", "Aç", "Close", "Kapat"] { let d = safari.buttons[ad]; if d.exists { d.tap() } }
     print("AKE_ORTAM|cihaz=\(UIDevice.current.model) \(UIDevice.current.systemName) \(UIDevice.current.systemVersion) ekran=\(UIScreen.main.bounds.size)")
 
     func gorunur(_ metin: String) -> Bool { safari.webViews.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", metin)).firstMatch.exists }

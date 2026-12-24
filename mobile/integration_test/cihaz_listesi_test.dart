@@ -173,10 +173,9 @@ extension on WidgetTester {
         await otur(3); // yavaş cihazda tuşlar geç işlenir
       }
     } else {
+      await bas(_k(anahtar)); // odak kapandıysa yeniden açılır: enterText aynı alana ikinci kez kendisi odaklanmaz
       await enterText(_k(anahtar), deger);
-      await otur(6);
-      if (_alan(anahtar) != deger) await enterText(_k(anahtar), deger);
-      await otur(3);
+      await otur(9);
     }
     expect(_alan(anahtar), deger, reason: '$anahtar alanına yazılan metin durmalı');
     FocusManager.instance.primaryFocus?.unfocus();
@@ -216,6 +215,10 @@ void main() {
   b.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
 
   setUpAll(() async {
+    // XCTest erişilebilirliği açar; açılış ilk testin ortasına denk gelirse Flutter bunu testin bıraktığı kaynak sanıyor. Önce açılması beklenir.
+    for (var i = 0; Platform.isIOS && i < 100 && !WidgetsBinding.instance.platformDispatcher.semanticsEnabled; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    }
     _yaz('AKE_ORTAM|sistem=${Platform.operatingSystem} ${Platform.operatingSystemVersion}|commit=$_commit|surucu=$_surucuVar');
     if (_surucuVar) _yaz('AKE_ORTAM|cihaz=${await _surucu('cihaz').catchError((Object e) => 'okunamadı')}');
   });

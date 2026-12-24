@@ -13,8 +13,8 @@ from xcresult_goruntu import cikar as xcresult_cikar
 SAGLAYICILAR = {'firebase': Firebase}
 APK = dict(tur='android', paket='cihaz-apk/app-debug.apk', test='cihaz-apk/app-debug-androidTest.apk')
 IOS, SAF = dict(tur='ios', paket='cihaz-ios/paket.zip'), dict(tur='ios', paket='cihaz-ios/safari.zip', safari=True)
-ISLER = [dict(ad='telefon', grup='telefon', **APK), dict(ad='iphone', grup='iphone', **IOS), dict(ad='tablet', grup='tablet', **APK), dict(ad='iphone-safari', grup='iphone', **SAF), dict(ad='katlanabilir', grup='katlanabilir', **APK),
-         dict(ad='iphone-2', grup='iphone-2', **IOS), dict(ad='iphone-2-safari', grup='iphone-2', **SAF),
+ISLER = [dict(ad='telefon', grup='telefon', **APK), dict(ad='iphone-2', grup='iphone-2', **IOS), dict(ad='tablet', grup='tablet', **APK), dict(ad='iphone-safari', grup='iphone', **SAF), dict(ad='katlanabilir', grup='katlanabilir', **APK),
+         dict(ad='iphone', grup='iphone', **IOS), dict(ad='iphone-2-safari', grup='iphone-2', **SAF),
          dict(ad='ipad', grup='ipad', **IOS), dict(ad='ipad-safari', grup='ipad', **SAF)]   # iPad: sağlayıcının kataloğunda yoksa CIHAZ_YOK yazılır; iPhone sonucu iPad yerine geçmez
 
 

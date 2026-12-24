@@ -664,6 +664,14 @@ void main() {
       await t.otur(12);
       expect(t.takeException(), isNull, reason: '${t.gen.round()}x${t.yuk.round()} taşıyor');
       expect(find.textContaining('Cevapla'), findsWidgets);
+      final pay = MediaQuery.paddingOf(t.element(find.byType(Scaffold).last)), ortulen = <String>[];
+      for (final f in [find.byType(Text), find.byType(Icon)]) {
+        for (final e in f.evaluate()) {
+          final k = t.getRect(find.byElementPredicate((x) => x == e));
+          if (k.bottom > 0 && k.top < t.yuk && (k.left < pay.left - .5 || k.right > t.gen - pay.right + .5)) ortulen.add('${e.widget is Text ? (e.widget as Text).data : 'simge'} ${k.left.round()}–${k.right.round()}');
+        }
+      }
+      expect(ortulen, isEmpty, reason: 'sistem çubuğu ya da çentik altında kalanlar (pay ${pay.left.round()}/${pay.right.round()}, en ${t.gen.round()})');
       await resim('C2-${yatay ? 'yatay' : 'dikey'}');
     }
     await t.bas(find.text('Cevapla'));

@@ -112,7 +112,7 @@ class Yurutme(unittest.TestCase):
         s.ileri(hours=25); r = y(); self.assertEqual(len(S.baslayan()), 7); self.assertEqual([x['sonuc'] for x in r], ['GECTI'] * 7 + ['CIHAZ_YOK'] * 2, 'iPad katalogda yok: iPhone sonucu yerine geçmez')
     def test_yalniz_fiziksel_cihaz_ve_kanit_alanlari(self):
         S = Sahne(); r = self.kur(S)[2](); modeller = [next(x for x in a if x.startswith('model=')).split(',')[0] for a in S.baslayan()]
-        self.assertEqual(modeller, ['model=shiba', 'model=iphonese3', 'model=tangorpro', 'model=iphonese3', 'model=felix'])
+        self.assertEqual(modeller, ['model=shiba', 'model=iphone16pro', 'model=tangorpro', 'model=iphonese3', 'model=felix'])
         for x in r[:5]: self.assertTrue(x['matris'].startswith('matrix-') and x['cihaz'] and x['isletim_sistemi'] and x['commit'] and x['tur'] == 'FIZIKSEL')
         for a in S.baslayan(): self.assertEqual(a[a.index('--num-flaky-test-attempts') + 1], '0')
     def test_faturalandirma_okunamazsa_hicbir_kosu_baslamaz(self):

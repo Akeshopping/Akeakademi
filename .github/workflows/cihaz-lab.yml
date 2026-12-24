@@ -1,8 +1,7 @@
-name: Cihaz testleri (tarayıcılar, emülatör, simülatör, fiziksel)
+name: Cihaz testleri (tarayıcılar, emülatör, simülatör)
 
 # Yalnız `cihaz-testi` etiketi olan PR'da ya da elle çalışır; her PR'da koşmaz (maliyet: docs/ci-maliyet-politikasi.md).
-# Emülatör, simülatör, masaüstü tarayıcı ve FİZİKSEL sonuçlar ayrı işlerdedir. Fiziksel iş yalnız FIREBASE_PROJE değişkeni ve FIREBASE_ANAHTAR gizlisi varsa koşar;
-# yoksa iş "atlandı" (gri) görünür, başarı sayılmaz. Production adresi, gerçek hesap ve öğrenci verisi kullanılmaz.
+# FİZİKSEL cihazlar burada YOKTUR: ayrı dosyada (fiziksel-cihaz.yml) koşar. Production adresi, gerçek hesap ve öğrenci verisi kullanılmaz.
 on:
   pull_request:
     types: [labeled, synchronize]
@@ -151,49 +150,19 @@ jobs:
         if: always()
         with: { name: cihaz-ios-simulator, path: mobile/kanit-cihaz, retention-days: 14 }
 
-  fiziksel-android:
-    name: FİZİKSEL Android · telefon, tablet, katlanabilir (Firebase Test Lab)
-    needs: [android-paket]
-    if: vars.FIREBASE_PROJE != '' && (github.event_name == 'workflow_dispatch' || (github.event.action == 'labeled' && github.event.label.name == 'fiziksel-test'))
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    permissions: { contents: write }
-    defaults: { run: { working-directory: mobile } }
-    env: { FIREBASE_PROJE: "${{ vars.FIREBASE_PROJE }}" }
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v5
-        with: { name: cihaz-android-paket, path: mobile/cihaz-apk }
-      - uses: google-github-actions/auth@v2
-        with: { credentials_json: "${{ secrets.FIREBASE_ANAHTAR }}" }
-      - uses: google-github-actions/setup-gcloud@v2
-        with: { project_id: "${{ vars.FIREBASE_PROJE }}" }
-      - run: python3 tool/firebase_cihaz.py android
-      - name: Kanıt dalı
-        if: always()
-        env: { GH_TOKEN: "${{ github.token }}", AD: fiziksel-android }
-        run: cd .. && bash mobile/tool/cihaz_kanit.sh
-
-  fiziksel-ios:
-    name: FİZİKSEL iPhone ve iPad · uygulama (Firebase Test Lab)
-    if: vars.FIREBASE_PROJE != '' && (github.event_name == 'workflow_dispatch' || (github.event.action == 'labeled' && github.event.label.name == 'fiziksel-test'))
+  ios-paket:
+    concurrency: { group: "cihaz-iospaket-${{ github.ref }}", cancel-in-progress: false }
+    name: iOS gerçek cihaz paketi · derleme ve imza denetimi (test KOŞMAZ)
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'cihaz-testi')
     runs-on: macos-latest
-    timeout-minutes: 120
-    permissions: { contents: write }
+    timeout-minutes: 60
     defaults: { run: { working-directory: mobile } }
-    env: { FIREBASE_PROJE: "${{ vars.FIREBASE_PROJE }}" }
     steps:
       - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with: { channel: stable, cache: true }
       - run: flutter config --no-enable-swift-package-manager; ./kur.sh; python3 cihaz_paketi/hazirla.py ios
-      - run: bash tool/cihaz_ios.sh paket
-      - uses: google-github-actions/auth@v2
-        with: { credentials_json: "${{ secrets.FIREBASE_ANAHTAR }}" }
-      - uses: google-github-actions/setup-gcloud@v2
-        with: { project_id: "${{ vars.FIREBASE_PROJE }}" }
-      - run: python3 tool/firebase_cihaz.py ios
-      - name: Kanıt dalı
-        if: always()
-        env: { GH_TOKEN: "${{ github.token }}", AD: fiziksel-ios }
-        run: cd .. && bash mobile/tool/cihaz_kanit.sh
+      - env: { DAL: "${{ github.head_ref || github.ref_name }}" }
+        run: AKE_AG_ADRESI="https://$(echo "$DAL" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi-test.pages.dev" bash tool/cihaz_ios_paket.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: cihaz-ios-paket, path: "mobile/cihaz-ios/*.*", retention-days: 7 }

@@ -1,0 +1,91 @@
+"""Firebase Test Lab sağlayıcısı (gcloud ile). Kimlik: GitHub OIDC (Workload Identity Federation); anahtar dosyası yoktur."""
+import datetime as dt, json, os, pathlib, re, subprocess, urllib.error, urllib.request
+from kota import Durdu
+from saglayici import Saglayici
+
+ORTAM = {**os.environ, 'CLOUDSDK_CORE_DISABLE_PROMPTS': '1'}
+
+
+def komut(*a):
+    try: r = subprocess.run(['gcloud', *a], capture_output=True, text=True, env=ORTAM, timeout=3000)
+    except (OSError, subprocess.TimeoutExpired) as e: return 1, '', str(e)
+    return r.returncode, r.stdout, r.stderr
+
+
+def getir(adres, anahtar):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(adres, headers={'authorization': 'Bearer ' + anahtar}), timeout=60) as r: return json.load(r)
+    except (urllib.error.URLError, ValueError, OSError) as e: raise Durdu(f'Test Lab koşu sayısı okunamadı: {e}')
+
+
+class Firebase(Saglayici):
+    ad, kapanis = 'firebase', dt.date(2027, 9, 30)
+
+    def __init__(self, ayar, komut=komut, getir=getir, simdi=lambda: dt.datetime.now(dt.timezone.utc)):
+        super().__init__(ayar); self.proje, self.komut, self.getir, self.simdi, self._m = ayar['proje'], komut, getir, simdi, {}
+
+    def _json(self, *a):
+        k, o, e = self.komut(*a, '--project', self.proje, '--format=json')
+        if k: raise Durdu(f'gcloud {" ".join(a[:5])}: {e[-400:].strip()}')
+        try: return json.loads(o)
+        except ValueError: raise Durdu(f'gcloud {" ".join(a[:5])}: yanıt anlaşılamadı')
+
+    def maliyet_denetimi(self):
+        """Yalnız "faturalandırma KAPALI" açıkça okunursa geçer. Hata, yetkisizlik, eksik ya da beklenmeyen yanıt = DUR."""
+        k, o, e = self.komut('billing', 'projects', 'describe', self.proje, '--format=json')
+        if k: raise Durdu('faturalandırma durumu okunamadı, hiçbir koşu başlatılmadı: ' + e[-300:].strip())
+        try: j = json.loads(o)
+        except ValueError: raise Durdu('faturalandırma yanıtı anlaşılamadı, hiçbir koşu başlatılmadı')
+        if not isinstance(j, dict) or j.get('projectId') != self.proje: raise Durdu('faturalandırma yanıtı bu projeye ait değil, hiçbir koşu başlatılmadı')
+        if j.get('billingEnabled') is not False or j.get('billingAccountName') not in ('', None): raise Durdu('projede faturalandırma kapalı olduğu DOĞRULANAMADI (açık ya da bilinmiyor), hiçbir koşu başlatılmadı')
+
+    def son24_kosu(self):
+        k, o, e = self.komut('auth', 'print-access-token')
+        if k or not o.strip(): raise Durdu('Test Lab koşu sayısı için kimlik alınamadı')
+        kok, sinir, n = f'https://toolresults.googleapis.com/toolresults/v1beta3/projects/{self.proje}/histories', self.simdi().timestamp() - 86400, 0
+
+        def hepsi(adres, alan):
+            sayfa = ''
+            for _ in range(200):
+                j = self.getir(f'{adres}?pageSize=100' + (f'&pageToken={sayfa}' if sayfa else ''), o.strip())
+                if not isinstance(j, dict): raise Durdu('Test Lab koşu sayısı anlaşılamadı')
+                yield from j.get(alan, []); sayfa = j.get('nextPageToken')
+                if not sayfa: return
+            raise Durdu('Test Lab koşu kaydı beklenenden uzun')
+        for h in hepsi(kok, 'histories'):
+            for x in hepsi(f"{kok}/{h['historyId']}/executions", 'executions'):
+                if int((x.get('creationTime') or {}).get('seconds', 1 << 40)) < sinir: continue          # zamanı okunamayan koşu son 24 saatte sayılır
+                n += max(1, sum(1 for _ in hepsi(f"{kok}/{h['historyId']}/executions/{x['executionId']}/steps", 'steps')))
+        return n
+
+    def cihaz_sec(self, grup):
+        tur = 'ios' if grup in ('iphone', 'ipad') else 'android'
+        if tur not in self._m: self._m[tur] = [m for m in self._json('firebase', 'test', tur, 'models', 'list') if (m.get('form') == 'PHYSICAL' or (tur == 'ios' and not m.get('form'))) and m.get('supportedVersionIds')]
+        katla, ad, L = re.compile(r'fold|flip', re.I), lambda m: m.get('name', ''), self._m[tur]
+        en = lambda m: min(int(m.get('screenX', 0)), int(m.get('screenY', 0))) * 160 / int(m.get('screenDensity') or 1)
+        sec = {'telefon': lambda m: m.get('formFactor') == 'PHONE' and not katla.search(ad(m)) and en(m) < 600, 'tablet': lambda m: not katla.search(ad(m)) and (m.get('formFactor') == 'TABLET' or en(m) >= 600), 'katlanabilir': lambda m: bool(katla.search(ad(m))),
+               'iphone': lambda m: 'iphone' in m['id'].lower(), 'ipad': lambda m: 'ipad' in m['id'].lower()}[grup]
+        surum = lambda m: max(m['supportedVersionIds'], key=lambda v: [int(x) for x in re.findall(r'\d+', v)] or [0]); ana = lambda m: int(re.findall(r'\d+', surum(m))[0])
+        kap = lambda m: max([{'HIGH': 3, 'MEDIUM': 2, 'LOW': 1}.get(v.get('deviceCapacity', '').replace('DEVICE_CAPACITY_', ''), 0) for v in m.get('perVersionInfo', []) if v.get('versionId') in (None, surum(m))] or [0])
+        l = sorted((m for m in L if sec(m) and ana(m) >= (16 if tur == 'ios' else 26)), key=lambda m: (-kap(m), -ana(m), m['id']))
+        return {'model': l[0]['id'], 'ad': ad(l[0]), 'surum': surum(l[0])} if l else None
+
+    def paket_uygun(self, is_, cihaz):
+        p = pathlib.Path(is_['paket'])
+        if not p.exists(): raise Durdu(f'test paketi yok: {p}')
+        if is_['tur'] != 'ios': return
+        x = p.parent / 'xcode.txt'; surum = x.read_text().strip() if x.exists() else ''
+        v = next((v for v in self._json('firebase', 'test', 'ios', 'versions', 'list') if v.get('id') == cihaz['surum']), {}); d = v.get('supportedXcodeVersionIds') or []
+        if not surum or surum not in d: raise Durdu(f'Test Lab iOS {cihaz["surum"]} için Xcode {surum or "?"} desteklemiyor (destekledikleri: {", ".join(d) or "okunamadı"}); kota harcanmadı')
+        is_['xcode'] = surum
+
+    def kos(self, is_, cihaz, dizin):
+        ortak = ['--project', self.proje, '--device', f"model={cihaz['model']},version={cihaz['surum']},locale=tr,orientation=portrait", '--timeout', '30m', '--num-flaky-test-attempts', '0', '--results-dir', is_['ad'] + '-' + os.environ.get('GITHUB_RUN_ID', 'yerel') + '-' + os.environ.get('GITHUB_RUN_ATTEMPT', '1')]
+        a = ['android', 'run', '--type', 'instrumentation', '--app', is_['paket'], '--test', is_['test'], '--directories-to-pull', '/sdcard/Download/ake', '--no-auto-google-login'] if is_['tur'] == 'android' else ['ios', 'run', '--type', 'xctest', '--test', is_['paket'], '--xcode-version', is_['xcode']]
+        k, o, e = self.komut('firebase', 'test', *a, *ortak); (dizin / 'gcloud.log').write_text(o + e, encoding='utf-8')
+        m, yer, adres = re.search(r'matrix-[a-z0-9]+', e + o), re.search(r'storage/browser/([^\]\s]+)', e), re.search(r'https://console\.firebase\.google\.com/\S+?(?=[\]\s])', e)
+        if yer: self.komut('storage', 'cp', '-r', f'gs://{yer[1].rstrip("/")}/*', str(dizin))
+        for desen, ad in (('logcat', 'logcat.txt'), ('*syslog*', 'syslog.txt'), ('xcodebuild_output.log', 'xcodebuild.txt')):
+            for g in list(dizin.rglob(desen)):
+                if g.is_file() and g != dizin / ad: (dizin / ad).write_bytes(g.read_bytes())
+        return {'matris': m[0] if m else None, 'sonuc': 'GECTI' if k == 0 else 'KALDI', 'adres': adres[0] if adres else None}

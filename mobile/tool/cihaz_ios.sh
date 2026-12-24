@@ -1,16 +1,9 @@
 #!/usr/bin/env bash
 # iOS cihaz testi. Kullanım: cihaz_ios.sh simulator   (iPhone ve iPad simülatörü: uygulama XCTest + Safari XCUITest)
-#                            cihaz_ios.sh paket       (Firebase Test Lab için fiziksel cihaz paketi: cihaz-ios/paket.zip; Test Lab kendi profiliyle yeniden imzalar)
+# Gerçek cihaz paketi: cihaz_ios_paket.sh
 set -uo pipefail
 cd "$(dirname "$0")/.."; mkdir -p kanit-cihaz cihaz-ios
 TANIM=(--dart-define=AKE_COMMIT="${AKE_COMMIT:-yerel}" --dart-define=AKE_AG_ADRESI="${AKE_AG_ADRESI:-}")
-if [ "${1:-}" = paket ]; then
-  set -e
-  flutter build ios --release --no-codesign --config-only "${TANIM[@]}" integration_test/cihaz_listesi_test.dart
-  cd ios; pod install >/dev/null
-  xcodebuild build-for-testing -workspace Runner.xcworkspace -scheme Runner -xcconfig Flutter/Release.xcconfig -configuration Release -derivedDataPath ../build/ios_cihaz -sdk iphoneos -destination generic/platform=iOS CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=YES AD_HOC_CODE_SIGNING_ALLOWED=YES | tail -40
-  cd ../build/ios_cihaz/Build/Products; zip -qr ../../../../cihaz-ios/paket.zip Release-iphoneos ./*.xctestrun; ls -l ../../../../cihaz-ios; exit 0
-fi
 KOD=0
 sinir() { local s=$1; shift; perl -e 'alarm shift; exec @ARGV' "$s" "$@"; }   # macOS'ta timeout yok; asılı kalan adım işi bitirmesin
 udid() { xcrun simctl list devices available -j | python3 -c "

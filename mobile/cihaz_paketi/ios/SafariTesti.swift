@@ -29,8 +29,10 @@ final class SafariTesti: XCTestCase {
       if bolum % 12 == 1 { resim(safari, "safari-\(bolum / 12)") }
       sleep(1)
     }
-    XCUIDevice.shared.orientation = .portrait
-    XCTAssertTrue(sonuc.exists, "cihaz testi 15 dakikada bitmedi")
+    let bitti = sonuc.exists
+    XCUIDevice.shared.orientation = .portrait   // dönerken öğeler bir an kaybolur: sonuç önce okunur
+    sleep(4)
+    XCTAssertTrue(bitti && sonuc.waitForExistence(timeout: 60), "cihaz testi 15 dakikada bitmedi")
     let satirlar = safari.webViews.staticTexts.allElementsBoundByIndex.map { $0.label }.filter { $0.contains("KALDI ·") || $0.contains("GEÇTİ ·") || $0.contains("YAPILMADI ·") || $0.contains("CIHAZ_SONUC") }
     satirlar.forEach { print("AKE_SAFARI|\($0)") }
     let ek = XCTAttachment(string: satirlar.joined(separator: "\n")); ek.name = "safari-sonuc"; ek.lifetime = .keepAlways; add(ek)

@@ -355,7 +355,12 @@ void main() {
       }
     }
 
-    expect(await dene(), 401, reason: 'bağlantı varken oturumsuz istek 401 döner');
+    var ilk = await dene();
+    for (var i = 0; i < 3 && ilk == 0; i++) {
+      await Future<void>.delayed(const Duration(seconds: 5)); // cihazın ağı yeni açılmış olabilir
+      ilk = await dene();
+    }
+    expect(ilk, 401, reason: 'bağlantı varken oturumsuz istek 401 döner');
     await _surucu('ucak|1');
     try {
       await Future<void>.delayed(const Duration(seconds: 3));

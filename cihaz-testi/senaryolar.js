@@ -107,12 +107,12 @@ sen("gorsel", "Açılış, görseller ve depolama", async () => {
   k("yazı tipi yüklendi", await bek(() => D().fonts.status === "loaded" && D().fonts.size > 0, 6000));
 });
 sen("gezinme", "Gezinme, geri tuşu, taşma, alt çubuk", async () => {
-  await ac({ kim: "premium" }); const kotu = [], ort = [], sayi = [];
-  for (const y of ROTA) { await git(y); if (tasma() > 0) kotu.push([y, tasma()]); if (/NaN|undefined|Infinity/.test(metin())) sayi.push(y);
+  await ac({ kim: "premium" }); const kotu = [], ort = [], sayi = [], kucuk = [], dokunmatik = matchMedia("(pointer:coarse)").matches;
+  for (const y of ROTA) { await git(y); if (tasma() > 0) kotu.push([y, tasma()]); if (/NaN|undefined|Infinity/.test(metin())) sayi.push(y); if (dokunmatik) kucuk.push(...bul("input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=range]),textarea,select").filter(x => parseFloat(W.getComputedStyle(x).fontSize) < 16).map(x => y + ":" + (x.name || x.id)));
     /* Yavaş cihazda sayfa boyu geç oturur: en alta yeniden kaydırılır, örtme 1,5 saniye boyunca sürüyorsa hatadır */
     let son, ortulu = true; for (let i = 0; i < 6 && ortulu; i++) { W.scrollTo(0, D().documentElement.scrollHeight); await bekle(i ? 250 : 90); son = bul("#main a,#main button,footer a").filter(x => !x.closest(".tabbar") && W.getComputedStyle(x).position !== "fixed" && !x.closest(".composer")).pop(); const t = bul(".tabbar")[0]; ortulu = !!(son && t && son.getBoundingClientRect().bottom > t.getBoundingClientRect().top + 1); }
     if (ortulu) ort.push([y, son.textContent.trim().slice(0, 30), Math.round(son.getBoundingClientRect().bottom), Math.round(bul(".tabbar")[0].getBoundingClientRect().top), W.innerHeight]); }
-  k(ROTA.length + " ekranda yatay taşma yok", !kotu.length, kotu); k("alt çubuk son düğmeyi örtmüyor", !ort.length, ort); k("bozuk sayı ya da metin yok", !sayi.length, sayi);
+  k(ROTA.length + " ekranda yatay taşma yok", !kotu.length, kotu); k("alt çubuk son düğmeyi örtmüyor", !ort.length, ort); k("bozuk sayı ya da metin yok", !sayi.length, sayi); if (dokunmatik) k("yazı alanları 16 piksel ve üstü (Safari yakınlaştırmaz)", !kucuk.length, kucuk);
   await git("plan"); await git("gelisim");
   /* iOS Safari, dokunulmadan (kodla) açılan geçmiş adımlarını atlar; geri çağrısı test sayfasından çıkarır (koşu 51465687868: boş sayfa). Orada denenmez, geçti de yazılmaz. */
   if (/iPhone|iPad/.test(C.ortam.cihaz)) yok("geri tuşu bir önceki ekrana döner", "iOS Safari dokunuşsuz geçmişi atlıyor; elle denenmeli"); else { W.history.back(); k("geri tuşu bir önceki ekrana döner", await bek(() => W.location.hash === "#plan", 3000), W.location.hash); }
@@ -182,7 +182,7 @@ sen("gunun", "Günün sorusu, tanışma, profil, plan", async () => {
   await git("plan"); await bas('#main [data-a="planEkle"],#main [data-a="planIlkGorev"]'); await yazi('form[data-s="addTask"] input[name="text"]', "Üslü sayılar √ x²"); await yazi('form[data-s="addTask"] input[name="min"]', "45"); await bas('form[data-s="addTask"] button[type=submit],form[data-s="addTask"] button:not([type])'); await bekle(300); k("plana görev eklenir", e("S.plan.tasks.some(x=>x.text==='Üslü sayılar √ x²'&&x.min==45)"));
   await bek(() => ((SV.veri.plan || {}).plan || { tasks: [] }).tasks.length > 0, 15000); await ac({ koru: true, yol: "plan" }); k("yenileyince görev ve ad duruyor", /Üslü sayılar/.test(metin()) && e("S.profile.name") === "Ece Şağlı");
   await bas('#main [data-a="taskEdit"]'); await yazi('form[data-s="taskEdit"] input[name="text"],form[data-s="taskEditSave"] input[name="text"],[role="dialog"] input[name="text"],form input[name="text"]', "Köklü sayılar"); const kf = bul("form").find(x => [...x.querySelectorAll("input")].some(y => y.value === "Köklü sayılar")); k("görev düzenleme formu açılır", !!kf); if (kf) { const d = [...kf.querySelectorAll("button[type=submit],button:not([type])")].filter(gorunur)[0]; d.click(); await bekle(300); k("düzenlenen görev kaydedilir, süresi değişmez", e("S.plan.tasks.some(x=>x.text==='Köklü sayılar'&&x.min==45)&&S.plan.tasks.length===1"), e("S.plan.tasks")); }
-  temiz("günün sorusu ve tanışma");
+  k("yazı alanları kullanıldıktan sonra sayfa yakınlaşmış kalmadı", !window.visualViewport || Math.abs(visualViewport.scale - 1) < .02, window.visualViewport && visualViewport.scale); temiz("günün sorusu ve tanışma");
 });
 sen("odak", "Odak Odası", async () => {
   await ac({ kim: "premium", yol: "odak" }); await bek(() => bul(".odak-ic .clock,#pomoClock")[0], 4000); k("sahne açılır, taşma yok", tasma() <= 0 && bul(".odak-ic").length > 0, tasma()); await bas('[data-a="pomoBasla"]'); const son = e("POMO.end"); await bekle(2200);

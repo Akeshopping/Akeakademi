@@ -235,7 +235,7 @@ async function gecmisli(e) {
 test("eski kopya hesaba hiç ulaşmamışsa ezilmez: sunucu birleştirir, silinen görev geri gelmez", async () => {
   const { c, u } = await gecmisli("ulasmamis@ornek.com"); await new Promise(r => setTimeout(r, 5));
   const yerel = Date.now(); await new Promise(r => setTimeout(r, 5)); const son = await uygulama(c, "plan", d => ({ plan: { tasks: [...d.plan.tasks, g1("b")] } })); assert.ok(u[1] < yerel && yerel < son);
-  const S = bos(); delete S.sv; delete S.tb; S.plan = { tasks: [g1("a"), g1("silinecek"), g1("yerelde")] }; S.upd.plan = yerel;
+  const S = bos(); S.plan = { tasks: [g1("a"), g1("silinecek"), g1("yerelde")] }; S.upd.plan = yerel;
   const w = cihaz(c, S); await w.esitle("plan");
   assert.equal(gorevler((await uzak(c, "plan")).d), "a,b,yerelde"); assert.equal(gorevler(w.S), "a,b,yerelde"); assert.equal(w.S.uy.plan, undefined);
   const once = w.h.put; await w.esitle("plan"); assert.equal(w.h.put, once, "ikinci eşitleme yeniden yazmaz");
@@ -243,13 +243,13 @@ test("eski kopya hesaba hiç ulaşmamışsa ezilmez: sunucu birleştirir, siline
 test("yalnız bayat kopya (sürümü geçmişte var) ve geçmişten eski kopya değişiklik sayılmaz: hesaptaki alınır, yazma yapılmaz", async () => {
   for (const sec of [0, 1]) {
     const { c, u } = await gecmisli("bayat" + sec + "@ornek.com"); await uygulama(c, "plan", d => ({ plan: { tasks: [...d.plan.tasks, g1("b")] } }));
-    const S = bos(); delete S.sv; delete S.tb; S.plan = { tasks: [g1("a"), g1("silinecek")] }; S.upd.plan = sec ? u[0] : u[0] - 5000;
+    const S = bos(); S.plan = { tasks: [g1("a"), g1("silinecek")] }; S.upd.plan = sec ? u[0] : u[0] - 5000;
     const w = cihaz(c, S); await w.esitle("plan"); assert.equal(gorevler(w.S), "a,b"); assert.equal(w.h.put, 0);
   }
 });
 test("ulaşmamış kopya gönderilirken bağlantı kopar ya da yeni değişiklik olursa hiçbiri kaybolmaz", async () => {
   const { c } = await gecmisli("ulasmamis2@ornek.com"); await new Promise(r => setTimeout(r, 5)); const yerel = Date.now(); await new Promise(r => setTimeout(r, 5)); await uygulama(c, "plan", d => ({ plan: { tasks: [...d.plan.tasks, g1("b")] } }));
-  const S = bos(); delete S.sv; delete S.tb; S.plan = { tasks: [g1("a"), g1("yerelde")] }; S.upd.plan = yerel;
+  const S = bos(); S.plan = { tasks: [g1("a"), g1("yerelde")] }; S.upd.plan = yerel;
   const w = cihaz(c, S); w.h.kayipYanit = 1; await assert.rejects(w.esitle("plan")); assert.equal(gorevler(w.S), "a,yerelde");
   let bir = true; w.h.kanca = async m => { if (m === "PUT" && bir) { bir = false; w.S.plan.tasks.push(g1("gonderirken")); w.S.upd.plan = Date.now(); } };
   await w.yaz("plan"); assert.equal(gorevler((await uzak(c, "plan")).d), "a,b,gonderirken,yerelde"); assert.equal(gorevler(w.S), "a,b,gonderirken,yerelde");

@@ -9,6 +9,8 @@ satir() { $ADB logcat -d -v raw -s flutter:V | grep -a 'AKE_GERI|' | tail -1 | t
 hazir() { for _ in $(seq 1 60); do [ "$(satir)" = "AKE_GERI|hazir" ] && return 0; sleep 2; done; return 1; }
 bekle() { for _ in $(seq 1 10); do satir | grep -q "$1" && onde && return 0; sleep 1; done; return 1; }
 geri() { if [ "$1" = tus ]; then $ADB shell input keyevent 4; else $ADB shell input swipe 2 $((Y / 2)) $((X * 7 / 10)) $((Y / 2)) 250; fi; }
+# Emülatör kaydırmayı kaçırabiliyor (koşu 51672103994). Hareket yalnız HİÇBİR ŞEY değişmediyse ve uygulama öndeyse yinelenir (en çok 3); uygulama kapandıysa ya da başka yere gittiyse hemen KALDI.
+adim() { local tur=$1 bekl=$2 once i; once=$(satir); for i in 1 2 3; do geri "$tur"; bekle "$bekl" && { [ $i = 1 ] || yaz "not · $tur: hareket $i. denemede algılandı"; return 0; }; { onde && [ "$(satir)" = "$once" ]; } || return 1; done; return 1; }
 yaz "### Geri tuşu denetimi (EMÜLATÖR, Android $($ADB shell getprop ro.build.version.release | tr -d '\r'), API $($ADB shell getprop ro.build.version.sdk | tr -d '\r'))"
 $ADB uninstall $P >/dev/null 2>&1; timeout 300 $ADB install -r -t cihaz-apk/geri.apk >/dev/null || { yaz "KURULAMADI"; exit 1; }
 IFS=x read -r X Y < <($ADB shell wm size | tail -1 | grep -oE '[0-9]+x[0-9]+')
@@ -17,9 +19,9 @@ for tur in tus kaydirma; do
   $ADB shell am force-stop $P; $ADB logcat -c; $ADB shell am start -W -n $P/.MainActivity >/dev/null
   hazir || { yaz "KALDI · $tur: uygulama hazır olmadı ($(satir))"; KOD=1; continue; }
   $ADB exec-out screencap -p > "$K/$tur-0-plan.png"
-  geri $tur; if bekle 'sekme=4|sayfa=yok'; then yaz "GECTI · $tur: Plan → Menü, uygulama açık"; else yaz "KALDI · $tur: Plan → Menü olmadı ($(satir); önde: $(onde && echo evet || echo HAYIR))"; KOD=1; $ADB exec-out screencap -p > "$K/$tur-HATA.png"; continue; fi
+  if adim $tur 'sekme=4|sayfa=yok'; then yaz "GECTI · $tur: Plan → Menü, uygulama açık"; else yaz "KALDI · $tur: Plan → Menü olmadı ($(satir); önde: $(onde && echo evet || echo HAYIR))"; KOD=1; $ADB exec-out screencap -p > "$K/$tur-HATA.png"; continue; fi
   sleep 1; $ADB exec-out screencap -p > "$K/$tur-1-menu.png"
-  geri $tur; if bekle 'sekme=0|'; then yaz "GECTI · $tur: Menü → Ana sayfa, uygulama açık"; else yaz "KALDI · $tur: Menü → Ana sayfa olmadı ($(satir); önde: $(onde && echo evet || echo HAYIR))"; KOD=1; continue; fi
+  if adim $tur 'sekme=0|'; then yaz "GECTI · $tur: Menü → Ana sayfa, uygulama açık"; else yaz "KALDI · $tur: Menü → Ana sayfa olmadı ($(satir); önde: $(onde && echo evet || echo HAYIR))"; KOD=1; continue; fi
   sleep 1; $ADB exec-out screencap -p > "$K/$tur-2-ana.png"
   geri $tur; sleep 3; if onde; then yaz "KALDI · $tur: ana sayfada geri uygulamadan çıkmadı"; KOD=1; else yaz "GECTI · $tur: Ana sayfa → uygulamadan çıkış"; fi
 done

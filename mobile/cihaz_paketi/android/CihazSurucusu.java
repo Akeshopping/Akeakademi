@@ -129,13 +129,13 @@ final class CihazSurucusu {
    * `input text` kullanılmaz: tuş klavye uygulamasından geçer; yavaş emülatörde klavye 2,5 sn içinde yanıt vermeyince sistem aynı tuşu iki kez iletiyor (koşu 51665941797: "ccihaz@").
    */
   private static String klavye(String yazi, int sil) throws Exception {
-    final InputConnection[] b = new InputConnection[1];
+    final InputConnection[] b = new InputConnection[1];   // odakta yazı alanı yoksa FlutterView null döner (onCheckIsTextEditor her zaman false olduğundan kullanılamaz)
     Instrumentation ins = InstrumentationRegistry.getInstrumentation();
     for (int i = 0; i < 20 && b[0] == null; i++) {
       ins.runOnMainSync(() -> {
         for (Activity a : ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED)) {
           View v = a.getWindow().getDecorView().findFocus();
-          if (v != null && v.onCheckIsTextEditor()) b[0] = v.onCreateInputConnection(new EditorInfo());
+          if (v != null) b[0] = v.onCreateInputConnection(new EditorInfo());
         }
       });
       if (b[0] == null) bekle(250);

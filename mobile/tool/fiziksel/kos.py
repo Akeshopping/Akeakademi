@@ -74,7 +74,7 @@ def yurut(sg, defter, isler=ISLER, kok=pathlib.Path('kanit-cihaz'), commit='', o
         k = {**r, 'cihaz': c['ad'], 'model': c['model'], 'isletim_sistemi': ('iOS ' if is_['tur'] == 'ios' else 'Android API ') + c['surum'], 'kota_yeri': yer, 'baslangic': bas.isoformat(timespec='seconds'), 'bitis': dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'), **k}
         (d / 'cihaz.txt').write_text(f"AKE_ORTAM|FIZIKSEL ({sg.ad}) {c['ad']} [{c['model']}] {k['isletim_sistemi']}\nAKE_ORTAM|commit {commit} · matris {k['matris']} · {k['adres'] or ''}\n", encoding='utf-8')
         if ozetle(is_, d): k['sonuc'] = 'KALDI'
-        if not calisti(d): bozuk[is_['tur']] = is_['ad']; k['calisti'] = False
+        if not calisti(d): bozuk[is_['tur']] = is_['ad']; k['sonuc'], k['neden'] = 'KALDI', 'test paketi cihazda hiç çalışmadı'
         eksik = kanit_denetle(d, k)
         if eksik: k['sonuc'], k['eksik_kanit'] = 'KALDI', eksik
         (d / 'kosu.json').write_text(json.dumps(k, ensure_ascii=False, indent=1), encoding='utf-8'); satir.append(k)

@@ -1,0 +1,50 @@
+### Uçtan uca: site + uygulama (Android EMÜLATÖRÜ, yalıtılmış gerçek sunucu kodu)
+uygulama: GEÇTİ · site: GEÇTİ · commit 0cf05db7b6a68d19f5ea65f00ed08918637f9660
+```
+GEÇTİ site: yanlış kodla girilmez
+GEÇTİ site: e-posta koduyla giriş (kodu gerçek sunucu üretti)
+GEÇTİ site: beş şıkkın hepsi doğru soruya ait, doğru cevap metni kaynakla aynı
+GEÇTİ site: profil, plan, kart ve yanlış hesaba yazıldı
+GEÇTİ canlıdaki eski sürüm sekmesi aynı hesapta açık
+GEÇTİ aşama: mobil-1
+GEÇTİ [site+mobil] uygulama sitede yazılan profili, planı ve yanlışı gördü
+GEÇTİ [site+mobil] uygulamada bitirilen görev ve eklenen görev sitede
+GEÇTİ [site+mobil] uygulamada öğrenildi denen yanlış sitede de öğrenildi
+GEÇTİ [site+mobil] uygulamada yanlış yapılan soru sitenin defterinde, bir kez
+GEÇTİ [site+mobil] aynı soru: uygulama ve site aynı beş şıkkı ve aynı doğru cevabı gösterdi
+GEÇTİ [site+mobil] yanıtı kopan cevap sunucuda bir kez kayıtlı; seçilen şık özgün numarasıyla
+GEÇTİ eski sekmenin yazdıkları hesaba ulaştı
+GEÇTİ eski sekme öbür görevleri ve yanlışları silmedi
+GEÇTİ [site+mobil] eski sekme uygulamanın görevini, bitti işaretini ve yanlışını silmedi
+GEÇTİ aşama: mobil-ayni-an
+GEÇTİ site: yanıtı kaybolan plan yazması iki kez eklenmedi
+GEÇTİ yeniden denemeden sonra da tek kayıt
+GEÇTİ site çevrimdışıyken hesaba yazılmadı
+GEÇTİ site: bağlantı gelince kendiliğinden yazıldı
+GEÇTİ aşama: mobil-2
+GEÇTİ [site+mobil] aynı anda düzenleme: sitenin hedef bölümü ile uygulamanın hedef puanı birlikte kaldı
+GEÇTİ [site+mobil] uygulamada bağlantı kesikken eklenen görev bağlantı gelince bir kez yazıldı
+GEÇTİ aşama: mobil-kalici
+GEÇTİ site: oturum düşünce giriş istenir, değişiklik sessizce kaybolmaz
+GEÇTİ site: yeniden giriş
+GEÇTİ site: oturum düşükken eklenen görev girişten sonra hesapta
+GEÇTİ aşama: mobil-3
+GEÇTİ [site+mobil] uygulama kapanıp açılınca oturum ve veri duruyor; yeniden girişte aynı kayıtlar
+GEÇTİ son durum: sitenin gösterdiği plan, yanlış ve kart sunucudakiyle birebir aynı
+GEÇTİ [site+mobil] son durum: uygulamanın gösterdiği plan sunucudakiyle aynı
+GEÇTİ ikinci yapay hesap girişi
+GEÇTİ ikinci hesap birincinin hiçbir kaydını görmez
+GEÇTİ hesap değiştirince (aynı tarayıcı) önceki hesabın verisi yeni hesaba geçmez
+GEÇTİ yalnız yapay hesap ve yalıtılmış adres kullanıldı
+GEÇTİ sayfa hatası yok
+36 geçti, 0 kaldı, 0 yapılmadı
+AKE_UCTAN|giriş tamam
+AKE_UCTAN|profil=true plan=true defter=true
+AKE_UCTAN|plan ve defter değişti
+AKE_UCTAN|soru 1: biyoloji-3 · Doğru cevap: B) Mitokondri
+AKE_UCTAN|soru 2: biyoloji-20 · Doğru cevap: B) Fotosentez yaparak besin üretir.
+AKE_UCTAN|soru 3: biyoloji-16 · Doğru cevap: D) Sol karıncık
+AKE_UCTAN|aynı anda düzenleme ve kesik bağlantı tamam
+AKE_UCTAN|uygulama yeniden açıldı, oturum ve veri duruyor
+AKE_UCTAN|TAMAM
+```

@@ -35,6 +35,44 @@ Future<SahteSunucu> _planAc(WidgetTester t, List<Map<String, dynamic>> gorevler,
 }
 
 void main() {
+  group('Plan · bağlantı yokken yazılan görev kaybolmaz', () {
+    testWidgets('ekleme: form yazılanlarla yeniden açılır; bağlantı gelince bir kez eklenir', (t) async {
+      final s = await _planAc(t, [_g('a', 4, 'Birinci')]);
+      await gorunurDokun(t, find.byKey(const ValueKey('plan-ekle')));
+      await t.pumpAndSettle();
+      await t.enterText(find.byKey(const ValueKey('gorev-metin')), 'Köklü sayılar √2');
+      await t.pumpAndSettle();
+      await gorunurDokun(t, find.byKey(const ValueKey('gun-6')));
+      s.agYok = true;
+      await gorunurDokun(t, find.byKey(const ValueKey('gorev-kaydet')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('gorev-hata')), findsOneWidget, reason: 'hata formun içinde yazar');
+      expect(t.widget<TextField>(find.byKey(const ValueKey('gorev-metin'))).controller!.text, 'Köklü sayılar √2');
+      s.agYok = false;
+      await gorunurDokun(t, find.byKey(const ValueKey('gorev-kaydet')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('gorev-metin')), findsNothing, reason: 'kaydedilince form kapanır');
+      final l = ((s.veriYazmalari.last['plan'] as Map)['tasks'] as List).cast<Map>();
+      expect(l.map((g) => (g['text'], g['day'])).toList(), [('Birinci', 4), ('Köklü sayılar √2', 6)]);
+    });
+
+    testWidgets('düzenleme: yazılan metin durur, vazgeçince görev değişmez', (t) async {
+      final s = await _planAc(t, [_g('a', 4, 'Birinci')]);
+      await gorunurDokun(t, find.byKey(const ValueKey('gorev-duzenle-a')));
+      await t.pumpAndSettle();
+      await t.enterText(find.byKey(const ValueKey('gorev-metin')), 'Değişen metin');
+      await t.pumpAndSettle();
+      s.agYok = true;
+      await gorunurDokun(t, find.byKey(const ValueKey('gorev-kaydet')));
+      await t.pumpAndSettle();
+      expect(t.widget<TextField>(find.byKey(const ValueKey('gorev-metin'))).controller!.text, 'Değişen metin');
+      Navigator.of(t.element(find.byKey(const ValueKey('gorev-metin')))).pop();
+      await t.pumpAndSettle();
+      expect(find.text('Birinci'), findsWidgets);
+      expect(s.veriYazmalari, isEmpty);
+    });
+  });
+
   group('Plan · ayrı durumlar (kimlikler: plan-hero-<durum>)', () {
     testWidgets('bugün görev var: SIRADAKİ GÖREV ilk yarım görev, tamamlananlar altta ve ayrı başlıkta', (t) async {
       await _planAc(t, [_g('a', 4, 'Paragraf: 25 soru', bitti: true, ders: 'turkce'), _g('b', 4, 'Türev tekrarı'), _g('c', 4, 'Hareket konu özeti', ders: 'fizik'), _g('d', 5, 'Geometri: 20 soru', ders: 'geo')]);

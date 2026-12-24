@@ -1,0 +1,42 @@
+Filtering the log data using "composedMessage CONTAINS "AKE_""
+Timestamp               Ty Process[PID:TID]
+2026-12-23 23:49:40.949 Df BatteriesWidgetExtension[11507:93c7] [com.apple.BatteryCenter:PowerSourceController] (<_BCPowerSourceController: 0x104075440>) Found power source: {
+    "Current Capacity" = 100;
+    "IS_FAKE_DEVICE_KEY" = 1;
+    "Is Charging" = 0;
+    "Max Capacity" = 100;
+    Name = "InternalBattery-0";
+    "Power Source ID" = 1;
+    "Transport Type" = Internal;
+    Type = InternalBattery;
+}
+2026-12-23 23:49:40.958 Df BatteriesWidgetExtension[11507:941c] [com.apple.BatteryCenter:PowerSourceController] (<_BCPowerSourceController: 0x104075440>) Found power source: {
+    "Current Capacity" = 100;
+    "IS_FAKE_DEVICE_KEY" = 1;
+    "Is Charging" = 0;
+    "Max Capacity" = 100;
+    Name = "InternalBattery-0";
+    "Power Source ID" = 1;
+    "Transport Type" = Internal;
+    Type = InternalBattery;
+}
+2026-12-23 23:53:40.979 Df Runner[23779:10ecf] (Flutter) flutter: AKE_ORTAM|sistem=ios Version 26.5 (Build 23F77)|commit=0e95dc5334aa0102ad09cbf352d2e080dd94bea8|surucu=false
+2026-12-23 23:54:00.674 Df Runner[23779:10ecf] (Flutter) flutter: AKE_MADDE|A2|KALDI|E-posta koduyla giriş; yanlış kod girmez; oturum bu cihazın güvenli deposunda kalır|Expected: '12345678'   Actual: '00000000'    Which: is different.           Expected: 12345678             Actual: 00000000                     ^            Differ at offset 0 giris-kod alanına yazılan metin durmalı
+2026-12-23 23:54:10.596 Df Runner[23779:10ecf] (Flutter) flutter: AKE_MADDE|A3|GECTI|Soru cevaplanınca ana sayfadaki kapı açılır; şık, cevap ve çözüm aynı soruya ait|
+2026-12-23 23:54:23.287 Df Runner[23779:10ecf] (Flutter) flutter: AKE_MADDE|A4|GECTI|Plan görevi düzenlenir: gün ve metin kaydedilir, öbür görev ve "yapıldı" işareti kalır|
+2026-12-23 23:54:31.322 Df Runner[23779:10ecf] (Flutter) flutter: AKE_MADDE|A5|YAPILMADI|Odak Odası: ekran kilitlenip açılınca süre gerçek saatle doğru|bu ortamda cihaz sürücüsü yok (kilit|15)
+2026-12-23 23:54:43.321 Df Runner[23779:10ecf] (Flutter) flutter: AKE_MADDE|A6|GECTI|Tema, kontrast, hareket ve açılış seçimleri uygulama kapanıp açılınca durur (cihazın güvenli deposu)|
+2026-12-23 23:54:43.834 Df Runner[23779:10ecf] (Flutter) flutter: AKE_MADDE|A7|YAPILMADI|Uçak modu: gerçek ağ isteği hata verir, uygulama kapanmaz; bağlantı gelince aynı istek çalışır|bu ortamda cihaz sürücüsü yok (ucak|1)
+2026-12-23 23:54:50.018 Df Runner[23779:10ecf] (Flutter) flutter: AKE_MADDE|A7b|GECTI|Bağlantı kesikken soru cevaplanır: anlaşılır hata, seçim durur; bağlantı gelince aynı cevap bir kez kaydedilir|
+2026-12-23 23:54:51.767 Df Runner[23779:10ecf] (Flutter) flutter: AKE_MADDE|A8|YAPILMADI|Sistem yazı boyutu en büyük: hiçbir ekran taşmaz|bu ortamda cihaz sürücüsü yok (yazi|2.0)
+2026-12-23 23:55:56.038 Df Runner[23779:10ecf] (Flutter) flutter: AKE_MADDE|A9|GECTI|Geri tuşu bir önceki ekrana döner, uygulamadan atmaz|
+2026-12-23 23:56:25.674 Df Runner[23779:10ecf] (Flutter) flutter: AKE_MADDE|B2|GECTI|Yanlış yapılan soru Yanlış defterim'de çıkar|
+2026-12-23 23:56:36.337 Df Runner[23779:10ecf] (Flutter) flutter: AKE_MADDE|B3|GECTI|Defterde Çöz ve Benzerini çöz soru açar; Öğrendim taşır; öbür kayıt değişmez|
+2026-12-23 23:56:43.671 Df Runner[23779:10ecf] (Flutter) flutter: AKE_MADDE|B4|GECTI|Eşitleme: araya başka cihazın yazması girince kayıt ezilmez ve iki kez yazılmaz|
+2026-12-23 23:56:54.723 Df Runner[23779:10ecf] (Flutter) flutter: AKE_MADDE|B5|GECTI|Günün sorusu cevaplanır; uygulama kapanıp açılınca hatırlanır (cihazın güvenli deposu)|
+2026-12-23 23:57:02.919 Df Runner[23779:10ecf] (Flutter) flutter: AKE_MADDE|B6|YAPILMADI|Deneme biter, sonuç paylaşım kartı 1080×1920 çizilir; öğrencinin adı yok; sistem paylaşım penceresi açılır|kart ve gizlilik metni doğru; sistem paylaşım penceresini kapatacak sürücü yok
+2026-12-23 23:57:07.452 Df Runner[23779:10ecf] (Flutter) flutter: AKE_MADDE|B7|GECTI|Gelişim'de haftalık hata analizi görünür ve yanlış defterini açar|
+2026-12-23 23:57:16.418 Df Runner[23779:10ecf] (Flutter) flutter: AKE_MADDE|C1|YAPILMADI|Yarım kalan deneme: arka plana alınıp dönünce cevap, soru ve süre doğru; bitişte puan doğru|puan doğru; arka plana alma için sürücü yok
+2026-12-23 23:57:25.494 Df Runner[23779:10ecf] (Flutter) flutter: AKE_MADDE|C2|GECTI|Döndürme: soru seçiliyken yatay ve dikeyde taşma yok, seçim kaybolmaz|
+2026-12-23 23:57:29.150 Df Runner[23779:10ecf] (Flutter) flutter: AKE_MADDE|C3|YAPILMADI|Bölünmüş ekran: soru ve plan taşmaz, seçim durur|bu ortamda cihaz sürücüsü yok (bol|1)
+2026-12-23 23:57:32.705 Df Runner[23779:10ecf] (Flutter) flutter: AKE_MADDE|C4|GECTI|Oturum başka yerde kapanınca giriş istenir, önceki öğrencinin adı kalmaz|

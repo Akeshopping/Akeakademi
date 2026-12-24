@@ -1,7 +1,8 @@
 name: FİZİKSEL cihaz testleri (gerçek telefon ve tabletler)
 
-# Yalnız iki yoldan başlar: PR'a `fiziksel-test` etiketi koymak ya da main'de elle çalıştırmak. Başka hiçbir etikete, işe ya da yola bağlı DEĞİLDİR; paketleri kendisi derler.
-# Google kimliği: GitHub OIDC (anahtar yok). Kimliği yalnız `kos` işi alabilir; Google tarafındaki koşul depo + bu dosya + PR #104/main ile sınırlıdır (mobile/tool/fiziksel/firebase_kur.sh).
+# `fiziksel-prova` etiketi: hiçbir test koşmadan ve kota harcamadan bağlantıyı (kimlik, faturalandırma, kota, cihaz listesi) doğrular.
+# Testler yalnız iki yoldan başlar: PR'a `fiziksel-test` etiketi koymak ya da main'de elle çalıştırmak. Başka hiçbir etikete, işe ya da yola bağlı DEĞİLDİR; paketleri kendisi derler.
+# Google kimliği: GitHub OIDC (anahtar yok). Kimliği yalnız `prova` ve `kos` işleri alabilir; Google tarafındaki koşul depo + bu dosya + PR #104/main ile sınırlıdır (mobile/tool/fiziksel/firebase_kur.sh).
 # Bütün fiziksel koşular TEK işte ve TEK sırada (concurrency) yapılır; günlük 5 koşu sınırı ayrıca atomik defterle korunur (kota.py). Sağlayıcı bağlı değilse iş KIRMIZI olur, "atlandı" diye gizlenmez.
 on:
   pull_request:
@@ -14,6 +15,22 @@ env:
   AKE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
 
 jobs:
+  prova:
+    name: Bağlantı provası (hiçbir test KOŞMAZ, kota harcamaz)
+    if: github.event.label.name == 'fiziksel-prova' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { contents: read, id-token: write }
+    defaults: { run: { working-directory: mobile } }
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: "${{ env.AKE_COMMIT }}", persist-credentials: false }
+      - run: python3 -m unittest discover -s tool/fiziksel
+      - run: python3 tool/fiziksel/kos.py denetle
+      - run: bash tool/fiziksel/kimlik.sh
+      - run: python3 tool/fiziksel/kos.py prova
+
   android-paket:
     name: Android paketi (fiziksel koşu için)
     if: github.event_name == 'workflow_dispatch' || (github.event.label.name == 'fiziksel-test' && github.event.pull_request.head.repo.full_name == github.repository)

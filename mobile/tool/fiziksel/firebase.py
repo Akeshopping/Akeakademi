@@ -70,12 +70,15 @@ class Firebase(Saglayici):
         l = sorted((m for m in L if sec(m) and ana(m) >= (16 if tur == 'ios' else 26)), key=lambda m: (-kap(m), -ana(m), m['id']))
         return {'model': l[0]['id'], 'ad': ad(l[0]), 'surum': surum(l[0])} if l else None
 
+    def xcode_destegi(self, surum):
+        return next((v for v in self._json('firebase', 'test', 'ios', 'versions', 'list') if v.get('id') == surum), {}).get('supportedXcodeVersionIds') or []
+
     def paket_uygun(self, is_, cihaz):
         p = pathlib.Path(is_['paket'])
         if not p.exists(): raise Durdu(f'test paketi yok: {p}')
         if is_['tur'] != 'ios': return
         x = p.parent / 'xcode.txt'; surum = x.read_text().strip() if x.exists() else ''
-        v = next((v for v in self._json('firebase', 'test', 'ios', 'versions', 'list') if v.get('id') == cihaz['surum']), {}); d = v.get('supportedXcodeVersionIds') or []
+        d = self.xcode_destegi(cihaz['surum'])
         if not surum or surum not in d: raise Durdu(f'Test Lab iOS {cihaz["surum"]} için Xcode {surum or "?"} desteklemiyor (destekledikleri: {", ".join(d) or "okunamadı"}); kota harcanmadı')
         is_['xcode'] = surum
 

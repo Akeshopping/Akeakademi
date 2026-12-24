@@ -138,6 +138,42 @@ class Yurutme(unittest.TestCase):
         self.assertEqual(kos.onceki_sonuc(b, yok)['sonuc'], 'ONCEKI_BILINMIYOR')
 
 
+    def test_prova_hicbir_kosu_baslatmaz_ve_kota_harcamaz(self):
+        S = Sahne(); g, s, _ = self.kur(S); sg = Firebase({'proje': 'p1'}, komut=S.komut, getir=lambda *a: {}, simdi=s)
+        l, tamam = kos.prova(sg, Defter('o/r', 'firebase', 'c', api=g, simdi=s), bugun=dt.date(2026, 12, 24)); self.assertTrue(tamam, l); self.assertEqual((S.baslayan(), g.ref), ([], {})); self.assertIn('Xcode: 26.5', ' '.join(l))
+        S.fatura = (1, '', 'yok'); self.assertFalse(kos.prova(sg, Defter('o/r', 'firebase', 'c', api=g, simdi=s), bugun=dt.date(2026, 12, 24))[1])
+
+
+class Kurulum(unittest.TestCase):
+    """firebase_kur.sh ve firebase_kaldir.sh, sahte gcloud ile: yetki yalnız bütün denetimler geçerse verilir."""
+    def kos(self, betik='firebase_kur.sh', cevap='EVET', proje='ake-cihaz-1', **o):
+        import os, subprocess; t = pathlib.Path(tempfile.mkdtemp()); g = t / 'gcloud'
+        yeni = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+        g.write_text(f"""#!/usr/bin/env bash
+echo "$*" >> {t}/cagri
+case "$*" in
+ "billing projects describe"*) {o.get('fatura', 'echo False,')};;
+ "projects describe"*) echo "77,{o.get('acilis', yeni)}";;
+ "iam service-accounts keys list"*) echo -n "{o.get('anahtar', '')}";;
+ "iam service-accounts describe"*disabled*|"iam workload-identity-pools providers describe"*disabled*) echo True;;
+ "projects get-iam-policy"*) echo -n "{o.get('rol', '')}";;
+ "services enable"*) {o.get('hizmet', 'true')};;
+esac
+"""); g.chmod(0o755)
+        r = subprocess.run(['bash', str(pathlib.Path(__file__).parent / betik), proje], input=cevap + '\n', capture_output=True, text=True, env={**os.environ, 'PATH': f"{t}:{os.environ['PATH']}", 'BEKLE': '0'})
+        return r, (t / 'cagri').read_text() if (t / 'cagri').exists() else ''
+    def test_basarili_kurulum(self):
+        r, c = self.kos(); self.assertEqual(r.returncode, 0, r.stdout + r.stderr); j = json.loads(r.stdout.strip().splitlines()[-1]); self.assertEqual((j['saglayici'], j['proje'], j['hizmet_hesabi']), ('firebase', 'ake-cihaz-1', 'cihaz-testi@ake-cihaz-1.iam.gserviceaccount.com'))
+        self.assertIn('--role roles/editor', c); self.assertRegex(c, r'request\.time < timestamp\("20\d\d-'); self.assertIn("assertion.actor_id == '342397059'", c); self.assertNotIn('keys create', c); self.assertNotIn('billing projects link', c); self.assertGreaterEqual(c.count('billing projects describe'), 3)
+    def test_supheli_her_durumda_yetki_verilmez(self):
+        for ad, o in {'faturalandırma açık': dict(fatura='echo True,billingAccounts/1'), 'okunamıyor': dict(fatura='exit 1'), 'boş yanıt': dict(fatura='true'), 'hesap bağlı': dict(fatura='echo False,billingAccounts/1'), 'eski proje': dict(acilis='2025-01-01T00:00:00Z'), 'ödeme isteyen hizmet': dict(hizmet='exit 1'), 'onay yok': dict(cevap='hayır'), 'geçersiz kimlik': dict(proje='A;x')}.items():
+            with self.subTest(ad): r, c = self.kos(**o); self.assertNotEqual(r.returncode, 0); self.assertNotIn('add-iam-policy-binding', c)
+    def test_kalici_anahtar_varsa_tamam_demez(self): r, _ = self.kos(anahtar='k1'); self.assertNotEqual(r.returncode, 0); self.assertNotIn('TAMAM.', r.stdout)
+    def test_kaldirma(self):
+        r, c = self.kos('firebase_kaldir.sh', fatura='echo False'); self.assertEqual(r.returncode, 0, r.stdout + r.stderr); self.assertIn('TAMAM', r.stdout); self.assertLess(c.index('--disabled'), c.index('remove-iam-policy-binding')); self.assertNotIn('delete', c)
+        self.assertEqual(self.kos('firebase_kaldir.sh', fatura='echo False', rol='roles/editor')[0].returncode, 1); self.assertNotIn('remove-iam', self.kos('firebase_kaldir.sh', cevap='h')[1])
+
+
 class Sayac(unittest.TestCase):
     def test_test_lab_kaydindan_sayar(self):
         s = Saat(); z = int(s().timestamp())

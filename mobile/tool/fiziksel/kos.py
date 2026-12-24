@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FİZİKSEL cihaz koşuları. Kullanım: kos.py denetle | kos.py kos      (cd mobile; ayar: cihaz_paketi/fiziksel.json)
+"""FİZİKSEL cihaz koşuları. Kullanım: kos.py denetle | kos.py prova | kos.py kos      (cd mobile; ayar: cihaz_paketi/fiziksel.json)
 Yedi iş sırayla koşar (uygulama: telefon, tablet, katlanabilir, iPhone, iPad; gerçek Safari: iPhone, iPad). Günde en çok 5 koşu olduğundan kalanlar "KOTA" diye yazılır ve ertesi gün aynı commit'te
 kaldığı yerden sürer. Başarısız koşu kendiliğinden yinelenmez. Her koşudan hemen önce faturalandırma ve kota yeniden okunur; biri bile okunamazsa kalan hiçbir koşu başlamaz.
 Emülatör ve simülatör sonuçları buraya hiçbir zaman yazılmaz (onlar cihaz-lab.yml'de)."""
@@ -75,6 +75,26 @@ def yurut(sg, defter, isler=ISLER, kok=pathlib.Path('kanit-cihaz'), commit='', o
     return satir
 
 
+def prova(sg, defter, isler=ISLER, bugun=None):
+    """Hiçbir test başlatmadan ve kota harcamadan bağlantıyı doğrular: kimlik, faturalandırma, kota sayaçları, cihaz seçimi, desteklenen Xcode. Dönen: (satırlar, tamam mı)"""
+    s, tamam = [], True
+
+    def dene(ad, f):
+        nonlocal tamam
+        try: s.append(f'- TAMAM {ad}: {f()}')
+        except Durdu as e: tamam = False; s.append(f'- DURDU {ad}: {e}')
+    dene('sağlayıcı açık', lambda: sg.acik_mi(bugun) or 'evet')
+    dene('faturalandırma', lambda: sg.maliyet_denetimi() or 'açıkça kapalı')
+    dene('kota', lambda: f'son 24 saatte defterde {len(defter.son24())}, Google kaydında {sg.son24_kosu()}; kalan {defter.kalan(sg.son24_kosu())}')
+
+    def sec(g):
+        c = sg.cihaz_sec(g)
+        if not c: raise Durdu('uygun fiziksel cihaz yok')
+        return f"{c['ad']} [{c['model']}] {c['surum']}" + (f" · Xcode: {', '.join(sg.xcode_destegi(c['surum'])) or 'yok'}" if g in ('iphone', 'ipad') else '')
+    for g in dict.fromkeys(i['grup'] for i in isler): dene('cihaz ' + g, lambda: sec(g))
+    return s, tamam
+
+
 def tablo(satir):
     s = ['## FİZİKSEL cihaz sonuçları (emülatör ve simülatör DEĞİL)', '', '| İş | Sonuç | Cihaz | Sistem | Commit | Matris | Not |', '|---|---|---|---|---|---|---|']
     for k in satir: s.append(f"| {k['is']} | {k['sonuc']} | {k.get('cihaz') or '-'} | {k.get('isletim_sistemi') or '-'} | {k['commit'][:7]} | {k.get('matris') or '-'} | {(k.get('neden') or ', '.join(k.get('eksik_kanit', [])) or k.get('adres') or '')[:220]} |")
@@ -86,8 +106,14 @@ def main(k):
     try:
         a = ayar_oku(); sg = SAGLAYICILAR[a['saglayici']](a); sg.acik_mi()
         if k == 'denetle': print('ayar tamam:', a['saglayici']); return 0
+        if k == 'prova':
+            s, tamam = prova(sg, Defter(os.environ['GITHUB_REPOSITORY'], sg.ad, commit)); m = '## Bağlantı provası (HİÇBİR TEST KOŞMADI, kota harcanmadı)\n' + '\n'.join(s) + '\n'; print(m)
+            if oz: open(oz, 'a', encoding='utf-8').write(m)
+            return 0 if tamam else 1
         satir = yurut(sg, Defter(os.environ['GITHUB_REPOSITORY'], sg.ad, commit), commit=commit)
-    except Durdu as e: satir = [dict(tur='FIZIKSEL', saglayici='-', commit=commit, sonuc='DURDU', neden=str(e), **{'is': i['ad']}) for i in ISLER]
+    except Durdu as e:
+        if k != 'kos': print('DURDU:', e); return 1
+        satir = [dict(tur='FIZIKSEL', saglayici='-', commit=commit, sonuc='DURDU', neden=str(e), **{'is': i['ad']}) for i in ISLER]
     m = tablo(satir); print(m); pathlib.Path('kanit-cihaz').mkdir(exist_ok=True)
     pathlib.Path('kanit-cihaz/FIZIKSEL.md').write_text(m, encoding='utf-8'); pathlib.Path('kanit-cihaz/fiziksel.json').write_text(json.dumps(satir, ensure_ascii=False, indent=1), encoding='utf-8')
     if oz: open(oz, 'a', encoding='utf-8').write(m)

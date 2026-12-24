@@ -255,6 +255,7 @@ void main() {
     await t.gorun(find.text('Kesikte eklenen'));
     const kalici = true;
     adim('uygulama yeniden açıldı, oturum ve veri duruyor');
+    await _kumanda('koy', {'ad': 'mobil-kalici'}); // site oturumu ancak bundan sonra düşürür
     await _asamaBekle('oturum-dustu');
     m.menuyeGit(MenuSayfasi.gelisim);
     await t.otur(6);

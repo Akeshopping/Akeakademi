@@ -172,6 +172,7 @@ class _PlanSekmesiState extends State<PlanSekmesi> {
       key: const ValueKey('plan-silindi'),
       duration: const Duration(seconds: 6),
       content: Text('Görev silindi: ${silinen.metin}', maxLines: 2, overflow: TextOverflow.ellipsis),
+      persist: false, // Flutter'ın yeni varsayılanı düğmeli bildirimi hiç kapatmıyor; açık kalınca soru ekranındaki Cevapla düğmesini örtüyordu
       action: SnackBarAction(
         label: 'Geri al',
         onPressed: () => _degistir((l) => l.any((x) => x.id == id) ? l : [...l.take(sira), silinen, ...l.skip(sira)]),
@@ -218,6 +219,7 @@ class _PlanSekmesiState extends State<PlanSekmesi> {
       key: const ValueKey('plan-sifirlandi'),
       duration: const Duration(seconds: 6),
       content: Text('Hafta sıfırlandı (${yapilan.length} görev)'),
+      persist: false, // Flutter'ın yeni varsayılanı düğmeli bildirimi hiç kapatmıyor; açık kalınca soru ekranındaki Cevapla düğmesini örtüyordu
       action: SnackBarAction(
         label: 'Geri al',
         onPressed: () => _degistir((l) => [for (final g in l) yapilan.contains(g.id) ? g.kopya(bitti: true) : g]),

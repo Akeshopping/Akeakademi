@@ -168,7 +168,7 @@ void main() {
     // 2 · uygulamada değişiklik
     await t.bas(_k('defter-ogrendim-$yanlisWeb'));
     m.menuyeGit(MenuSayfasi.plan);
-    await t.bas(_k('gorev-$gorevWeb'));
+    await t.bas(find.descendant(of: _k('gorev-$gorevWeb'), matching: find.text('Web görevi')));
     await t.bas(_k('plan-ekle'));
     await t.metin('gorev-metin', 'Mobil görevi');
     await t.bas(_k('gorev-kaydet'));

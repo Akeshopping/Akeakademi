@@ -14,3 +14,7 @@ test("bütün fiziksel koşular tek sırada; başka etikete bağlı değil; çat
 });
 test("sağlayıcı bağlı değilken iş atlanmış ya da yeşil görünmez", () => { assert.doesNotMatch(fiz, /if: .*vars\./); const k = is(fiz, "kos"); assert.match(k, /- name: Koşular[^\n]*\n +run: python3 tool\/fiziksel\/kos\.py kos/); });
 test("fiziksel sonuç yalnız fiziksel dosyadan yazılır; emülatör/simülatör betikleri FİZİKSEL demez", () => { for (const f of ["cihaz_android.sh", "cihaz_emulator.sh", "cihaz_ios.sh"]) assert.doesNotMatch(oku("mobile/tool/" + f), /AKE_ORTAM\|FIZIKSEL/); assert.doesNotMatch(lab, /gcloud|fiziksel\/kos/); });
+test("kısa hazırlık etiketi kota harcayan hatta bağlı değil; Android 16 tam listede de var; geri tuşu test altyapısız denetlenir", () => {
+  assert.doesNotMatch(fiz, /cihaz-hazirlik/); assert.match(lab, /cihaz-hazirlik' && '\[\{"ad":"telefon16","api":36\}\]' \|\| '\[\{"ad":"telefon","api":34\},\{"ad":"tablet","api":34\},\{"ad":"katlanabilir","api":34\},\{"ad":"telefon16","api":36\}\]'/);
+  const g = oku("mobile/integration_test/geri_ana.dart"); assert.doesNotMatch(g, /flutter_test|integration_test\/integration_test/); assert.match(oku("mobile/tool/cihaz_emulator.sh"), /geri_denetimi\.sh "emulator-\$1-geri" \|\| KOD=1/);
+});

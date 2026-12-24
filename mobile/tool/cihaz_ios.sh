@@ -31,6 +31,7 @@ for AD in iPhone iPad; do
   xcrun xcresulttool get test-results tests --path "$K/uygulama.xcresult" --compact > "$K/xcresult.json" 2>/dev/null || true
   xcrun xcresulttool export attachments --path "$K/uygulama.xcresult" --output-path "$K/ekran" >/dev/null 2>&1 || true
   find "$K" "$S" -name '*.mp4' -delete   # yalnız ekran görüntüsü ve günlük saklanır
+  python3 tool/xcresult_goruntu.py "$K" "$K/ekran-linux" || KOD=1; python3 tool/xcresult_goruntu.py "$S" "$S/ekran-linux" || KOD=1   # fiziksel koşunun Linux'ta kullandığı yol burada da sınanır
   rm -rf "$K/uygulama.xcresult" "$S/safari.xcresult"; xcrun simctl shutdown "$U"
 done
 exit $KOD

@@ -128,6 +128,13 @@ class Yurutme(unittest.TestCase):
     def test_eksik_kanit_ya_da_kalan_test_gecti_sayilmaz(self):
         r = self.kur(Sahne(kanit=False))[2](); self.assertEqual([x['sonuc'] for x in r[:3]], ['KALDI', 'KALDI', 'ALTYAPI']); self.assertIn('ekran görüntüsü', r[0]['eksik_kanit'])
         self.assertEqual({x['sonuc'] for x in self.kur(Sahne())[2](ozetle=lambda *a: 1)[:5]}, {'KALDI'}); self.assertEqual({x['sonuc'] for x in self.kur(Sahne(kod=1))[2]()[:5]}, {'KALDI'})
+    def test_ios_goruntusu_sonuc_paketinden_cikar_ve_paketler_kanita_girmez(self):
+        import shutil, subprocess; t = pathlib.Path(tempfile.mkdtemp()); v = t / 'x/T.xcresult/Data'; v.mkdir(parents=True); png = b'\x89PNG\r\n\x1a\n' + b'0' * 50
+        (v / 'data.0~a').write_bytes(png + b'AKE_AD|A1-ana'); (v / 'data.0~b').write_bytes(b'metin')
+        if shutil.which('zstd'): (v / 'data.0~c').write_bytes(subprocess.run(['zstd', '-cq'], input=png + b'AKE_AD|B1-profil', capture_output=True, check=True).stdout)
+        kos.goruntu_cikar(t); self.assertEqual(sorted(f.name for f in (t / 'ekran').iterdir()), ['A1-ana.png'] + (['B1-profil.png'] if shutil.which('zstd') else []))
+        d = t / 'k'; (d / 'y').mkdir(parents=True); (d / 'y/app-debug.apk').write_text('x'); (d / 'y/paket.zip').write_text('x'); (d / 'y/kalsin.txt').write_text('x')
+        Firebase({'proje': 'p1'}, komut=lambda *a: (0, '', 'storage/browser/k/1/]')).kos({'ad': 'i', 'tur': 'ios', 'paket': 'p', 'xcode': '1'}, {'model': 'm', 'surum': '1'}, d); self.assertEqual([f.name for f in (d / 'y').iterdir()], ['kalsin.txt'])
     def test_paket_hic_calismazsa_ayni_turun_kalani_kota_harcamaz(self):
         S = Sahne(gunluk='INSTALL_FAILED'); g, _, y = self.kur(S); r = y(); self.assertEqual([x['sonuc'] for x in r], ['KALDI', 'KALDI'] + ['ALTYAPI'] * 7); self.assertEqual(len(g.ref), 2)
     def test_desteklenmeyen_xcode_kota_harcamaz(self):

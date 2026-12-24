@@ -46,11 +46,22 @@ void _yaz(String s) {
 
 int _istekNo = 0;
 
+/// iPhone ve iPad'de test paketinin içindeki yardımcı (RunnerTests.m) yanıt verdi mi? Yalnız uygulamanın içinden yapılabilen işleri görür: iOS yazı girişi, ekran görüntüsü, paylaşım penceresi.
+/// Kilit, uçak modu, sistem yazı boyutu, arka plan ve bölünmüş ekran iOS'ta uygulama içinden YAPILAMAZ; o maddeler YAPILMADI kalır.
+bool _iosSurucu = false;
+const _iosIsler = {'cihaz', 'ekran', 'gir', 'sil', 'paylasim'};
+
 /// Cihaz sürücüsünden bir hareket ister, yanıtını bekler. Uygulama arka plandayken kare çizilmez: burada `pump` KULLANILMAZ.
 Future<String> _surucu(String komut, {int sn = 45}) async {
-  if (!_surucuVar) throw _Yapilmadi('bu ortamda cihaz sürücüsü yok ($komut)');
+  final ios = Platform.isIOS && _iosIsler.contains(komut.split('|').first) && (_iosSurucu || komut == 'cihaz');
+  if (!_surucuVar && !ios) throw _Yapilmadi('bu ortamda cihaz sürücüsü yok ($komut)');
   final no = '${DateTime.now().millisecondsSinceEpoch}_${++_istekNo}';
-  _yaz('AKE_ISTE|$no|$komut');
+  if (ios) {
+    File('${Directory.systemTemp.path}/ake_taslak_$no').writeAsStringSync(komut, flush: true);
+    File('${Directory.systemTemp.path}/ake_taslak_$no').renameSync('${Directory.systemTemp.path}/ake_iste_$no');
+  } else {
+    _yaz('AKE_ISTE|$no|$komut');
+  }
   final d = Directory.systemTemp.path;
   final yerler = [File('$d/ake_yanit_$no'), File('${Directory.systemTemp.parent.path}/cache/ake_yanit_$no')];
   for (var i = 0; i < sn * 5; i++) {
@@ -89,7 +100,7 @@ void _madde(String kod, String ad, Future<void> Function(WidgetTester t) f) => t
         markTestSkipped('YAPILMADI: ${y.neden}');
       } catch (h) {
         _yaz('AKE_MADDE|$kod|KALDI|$ad|${'$h'.replaceAll('\n', ' ').replaceAll('|', '/').characters.take(500)}');
-        if (_surucuVar) await _surucu('ekran|HATA-$kod', sn: 10).catchError((_) => '');
+        if (_surucuVar || _iosSurucu) await _surucu('ekran|HATA-$kod', sn: 10).catchError((_) => '');
         rethrow;
       } finally {
         AnaSayfa.tanismaAcik = false;
@@ -165,14 +176,15 @@ extension on WidgetTester {
 
   String _alan(String anahtar) => widget<TextField>(_k(anahtar)).controller!.text;
 
-  /// Sürücü varsa gerçek tuşlarla yazar (eski metni siler). Türkçe harf ve simge adb ile yazılamadığından test bağlantısıyla girilir; gerçek klavye bağlantısı eski metni geri
-  /// yollarsa bir kez daha denenir. Alandaki metin her durumda doğrulanır; klavye kapanınca da durmalıdır.
+  /// Metni cihazın kendi giriş yolundan yazar (önce eski metni siler). Android: gerçek tuşlar; Türkçe harfler tuş olarak yollanamadığından panodan yapıştırılır. iOS: klavyenin de kullandığı UIKit girişi.
+  /// `enterText` yalnız sürücü yokken kullanılır: cihazın klavye bağlantısını atladığı için gerçek iPhone'da sistem eski metni geri yolluyor (koşu 51657515610: A2, A4, B1).
+  /// Alandaki metin her durumda doğrulanır; klavye kapanınca da durmalıdır.
   Future<void> metin(String anahtar, String deger) async {
-    if (_surucuVar && RegExp(r'^[A-Za-z0-9@.]+$').hasMatch(deger)) {
+    if (_surucuVar || _iosSurucu) {
       await bas(_k(anahtar));
       final eski = _alan(anahtar).length;
       if (eski > 0) await _surucu('sil|$eski');
-      await _surucu('gir|$deger');
+      await _surucu('${_iosSurucu || RegExp(r'^[A-Za-z0-9@.]+$').hasMatch(deger) ? 'gir' : 'yapistir'}|$deger');
       for (var i = 0; i < 60 && _alan(anahtar) != deger; i++) {
         await otur(3); // yavaş cihazda tuşlar geç işlenir
       }
@@ -184,6 +196,7 @@ extension on WidgetTester {
     expect(_alan(anahtar), deger, reason: '$anahtar alanına yazılan metin durmalı');
     FocusManager.instance.primaryFocus?.unfocus();
     await otur(8);
+    if (_k(anahtar).evaluate().isNotEmpty) expect(_alan(anahtar), deger, reason: '$anahtar: klavye kapanınca metin durmalı');
   }
 
   double get gen => view.physicalSize.width / view.devicePixelRatio;
@@ -195,8 +208,17 @@ UygulamaModeli _model(SahteSunucu s, {AyarDeposu? ayar, OturumDeposu? depo, Date
   return UygulamaModeli(api, IlerlemeSenkron(api), ayar: ayar ?? BellekAyar({'acilis': 'kapali'}), saat: saat)..magaza = SahteMagaza();
 }
 
+/// flutter_test her testten sonra "uygulama önde" bilgisini siler (SchedulerBinding.resetInternalState). Bilgi yokken Flutter, Android 16'nın geri tuşu düzenine hiç bağlanmaz ve sistem geri tuşunda
+/// uygulamayı arka plana atar (Galaxy S25, koşu 51657515610, A9). Gerçek uygulamada bu bilgiyi sistem verir; burada aynı ileti yeniden yollanır. Testsiz kanıt: geri_ana.dart + tool/geri_denetimi.sh
+Future<void> _ondeBildir() async {
+  if (WidgetsBinding.instance.lifecycleState != null) return;
+  await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.handlePlatformMessage('flutter/lifecycle', const StringCodec().encodeMessage('AppLifecycleState.resumed'), (_) {});
+  if (WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) throw StateError('uygulamanın önde olduğu Flutter\'a bildirilemedi');
+}
+
 Future<UygulamaModeli> _ac(WidgetTester t, SahteSunucu s, {AyarDeposu? ayar, OturumDeposu? depo, DateTime Function()? saat}) async {
   await t.pumpWidget(const SizedBox());
+  await _ondeBildir();
   final m = _model(s, ayar: ayar, depo: depo, saat: saat);
   await m.baslat();
   await t.pumpWidget(AkeUygulamasi(model: m));
@@ -225,10 +247,18 @@ void main() {
     }
     _yaz('AKE_ORTAM|sistem=${Platform.operatingSystem} ${Platform.operatingSystemVersion}|commit=$_commit|surucu=$_surucuVar');
     if (_surucuVar) _yaz('AKE_ORTAM|cihaz=${await _surucu('cihaz').catchError((Object e) => 'okunamadı')}');
+    if (Platform.isIOS) {
+      try {
+        _yaz('AKE_ORTAM|cihaz=${await _surucu('cihaz', sn: 20)}');
+        _iosSurucu = true;
+      } on _Yapilmadi catch (y) {
+        _yaz('AKE_ORTAM|iOS yardımcısı yok: ${y.neden}');
+      }
+    }
   });
 
   Future<void> resim(String ad) async {
-    if (_surucuVar) await _surucu('ekran|$ad', sn: 15).catchError((_) => '');
+    if (_surucuVar || _iosSurucu) await _surucu('ekran|$ad', sn: 15).catchError((_) => '');
   }
 
   _madde('A1', 'Uygulama kurulur ve açılır', (t) async {
@@ -457,7 +487,7 @@ void main() {
     m.menuyeGit(MenuSayfasi.plan);
     await t.otur(10);
     if (_surucuVar) {
-      await _surucu('geri');
+      expect(await _surucu('geri'), 'tamam', reason: 'geri tuşu uygulamayı kapatmamalı');
     } else if (Platform.isAndroid) {
       throw _Yapilmadi('sürücü yok');
     } else {
@@ -575,7 +605,7 @@ void main() {
     expect(find.textContaining('Gizli Ad'), findsNothing);
     expect(find.textContaining('Adın, e-postan ve çözdüğün sorular görünmez'), findsOneWidget);
     await resim('B6-kart');
-    if (!_surucuVar) throw _Yapilmadi('kart ve gizlilik metni doğru; sistem paylaşım penceresini kapatacak sürücü yok');
+    if (!_surucuVar && !_iosSurucu) throw _Yapilmadi('kart ve gizlilik metni doğru; sistem paylaşım penceresini kapatacak sürücü yok');
     final y = _surucu('paylasim', sn: 60);
     await t.tap(find.text('Paylaş'));
     for (var i = 0; i < 10; i++) {

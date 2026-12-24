@@ -40,5 +40,5 @@ final class SafariTesti: XCTestCase {
     XCTAssertTrue(sonuc.label.contains("kaldi=0"), sonuc.label)
   }
 
-  private func resim(_ u: XCUIApplication, _ ad: String) { let e = XCTAttachment(screenshot: u.screenshot()); e.name = ad; e.lifetime = .keepAlways; add(e) }
+  private func resim(_ u: XCUIApplication, _ ad: String) { let e = XCTAttachment(data: u.screenshot().pngRepresentation + Data("AKE_AD|\(ad)".utf8), uniformTypeIdentifier: "public.png"); e.name = ad; e.lifetime = .keepAlways; add(e) }
 }

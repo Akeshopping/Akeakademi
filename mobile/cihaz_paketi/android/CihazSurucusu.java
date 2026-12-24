@@ -20,6 +20,7 @@ import java.nio.charset.StandardCharsets;
 final class CihazSurucusu {
   private static final String PAKET = "com.akeakademi.ake_akademi", ETIKET = "AKE_SURUCU", RESIM = "/sdcard/Download/ake";
   private static boolean basladi;
+  private static volatile long sonSatir = System.currentTimeMillis();
 
   static synchronized void baslat() {
     if (basladi) return;
@@ -27,6 +28,19 @@ final class CihazSurucusu {
     Thread t = new Thread(CihazSurucusu::dinle, "ake-cihaz-surucusu");
     t.setDaemon(true);
     t.start();
+    Thread n = new Thread(CihazSurucusu::nobet, "ake-nobetci");
+    n.setDaemon(true);
+    n.start();
+  }
+
+  /** Test 8 dakika hiç satır yazmazsa koşu bitirilir (kalan maddeler KOSMADI sayılır): takılan test, cihazı süre sınırına kadar boşuna tutmasın. */
+  private static void nobet() {
+    try {
+      while (System.currentTimeMillis() - sonSatir < 480000) bekle(5000);
+      Log.e(ETIKET, "test 8 dakikadır ilerlemiyor; koşu bitiriliyor. Önde: " + onde());
+      yap("ekran|TAKILDI");
+      InstrumentationRegistry.getInstrumentation().finish(android.app.Activity.RESULT_CANCELED, new android.os.Bundle());
+    } catch (Throwable e) { Log.e(ETIKET, "nöbetçi durdu", e); }
   }
 
   private static UiAutomation ua() { return InstrumentationRegistry.getInstrumentation().getUiAutomation(); }
@@ -36,6 +50,7 @@ final class CihazSurucusu {
          BufferedReader r = new BufferedReader(new InputStreamReader(new ParcelFileDescriptor.AutoCloseInputStream(pfd), StandardCharsets.UTF_8))) {
       String s;
       while ((s = r.readLine()) != null) {
+        sonSatir = System.currentTimeMillis();
         int i = s.indexOf("AKE_ISTE|");
         if (i < 0) continue;
         String[] p = s.substring(i).trim().split("\\|", 3);
@@ -162,7 +177,18 @@ final class CihazSurucusu {
       case "geri":
         sh("input keyevent 4");
         bekle(800);
-        return uygulamaOnde() ? "tamam" : "uygulama kapandi";
+        if (uygulamaOnde()) return "tamam";
+        yap("ekran|A9-uygulama-kapandi");
+        oneGetir();   // arka planda kare çizilmez, test sonsuza dek bekler (koşu 51657515610: 27 dk boşa): uygulama öne alınır, madde KALDI yazılır
+        return "uygulama kapandi";
+      case "yapistir": {   // Türkçe harfler: panoya konur, Ctrl+V tuşlarıyla yapıştırılır
+        android.content.ClipboardManager pano = (android.content.ClipboardManager) InstrumentationRegistry.getInstrumentation().getTargetContext().getSystemService(Context.CLIPBOARD_SERVICE);
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> pano.setPrimaryClip(android.content.ClipData.newPlainText("ake", d)));
+        bekle(300);
+        sh("input keycombination 113 50");
+        bekle(800);
+        return "tamam";
+      }
       case "bol": {
         if (d.equals("0")) {
           sh("am force-stop com.android.settings");

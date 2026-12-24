@@ -7,6 +7,8 @@ import base64, datetime as dt, json, os, pathlib, subprocess, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from kota import Defter, Durdu, KotaDoldu, gh
 from firebase import Firebase
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from xcresult_goruntu import cikar as xcresult_cikar
 
 SAGLAYICILAR = {'firebase': Firebase}
 APK = dict(tur='android', paket='cihaz-apk/app-debug.apk', test='cihaz-apk/app-debug-androidTest.apk')
@@ -33,8 +35,8 @@ def calisti(d): return any(x in f.read_text(encoding='utf-8', errors='replace') 
 
 
 def goruntu_cikar(d):
-    """iOS'ta görüntüler xcresult içindedir (yalnız macOS okur); koşunun videosundan kare alınır."""
-    if any(d.rglob('*.png')): return
+    """iOS'ta görüntüler xcresult içindedir (tool/xcresult_goruntu.py); orada yoksa koşunun videosundan kare alınır."""
+    if any(d.rglob('*.png')) or xcresult_cikar(d, d / 'ekran'): return
     for v in d.rglob('*.mp4'):
         subprocess.run(['ffmpeg', '-v', 'error', '-i', str(v), '-vf', 'fps=1/15,scale=-2:1100', '-frames:v', '24', str(d / 'kare-%02d.jpg')], capture_output=True)
         break

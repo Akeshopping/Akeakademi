@@ -101,6 +101,7 @@ class Firebase(Saglayici):
         k, o, e = self.komut('firebase', 'test', *a, *ortak); (dizin / 'gcloud.log').write_text(o + e, encoding='utf-8')
         m, yer, adres = re.search(r'matrix-[a-z0-9]+', e + o), re.search(r'storage/browser/([^\]\s]+)', e), re.search(r'https://console\.firebase\.google\.com/\S+?(?=[\]\s])', e)
         if yer: self.komut('storage', 'cp', '-r', f'gs://{yer[1].rstrip("/")}/*', str(dizin))
+        for g in [x for x in dizin.rglob('*') if x.is_file() and (x.suffix == '.apk' or x.name in ('paket.zip', 'safari.zip'))]: g.unlink()   # yüklenen paketler kanıt dalına konmaz (90 MB)
         for desen, ad in (('logcat', 'logcat.txt'), ('*syslog*', 'syslog.txt'), ('xcodebuild_output.log', 'xcodebuild.txt')):
             for g in list(dizin.rglob(desen)):
                 if g.is_file() and g != dizin / ad: (dizin / ad).write_bytes(g.read_bytes())

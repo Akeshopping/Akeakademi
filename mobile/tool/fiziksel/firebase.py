@@ -58,10 +58,20 @@ class Firebase(Saglayici):
                 n += max(1, sum(1 for _ in hepsi(f"{kok}/{h['historyId']}/executions/{x['executionId']}/steps", 'steps')))
         return n
 
+    def katalog(self):
+        s = ['', 'Fiziksel cihaz kataloğu:']
+        for tur in ('ios', 'android'):
+            for m in self._modeller(tur): s.append(f"- {tur} {m.get('name')} [{m['id']}] {m.get('formFactor')} sürüm {','.join(m['supportedVersionIds'])} kapasite {','.join(str(v.get('versionId')) + ':' + str(v.get('deviceCapacity')).replace('DEVICE_CAPACITY_', '') for v in m.get('perVersionInfo', []))} {m.get('screenX')}x{m.get('screenY')}@{m.get('screenDensity')} {','.join(m.get('tags', []))}")
+        for v in self._json('firebase', 'test', 'ios', 'versions', 'list'): s.append(f"- iOS {v.get('id')}: Xcode {', '.join(v.get('supportedXcodeVersionIds') or [])}")
+        return s
+
+    def _modeller(self, tur):
+        if tur not in self._m: self._m[tur] = [m for m in self._json('firebase', 'test', tur, 'models', 'list') if (m.get('form') == 'PHYSICAL' or (tur == 'ios' and not m.get('form'))) and m.get('supportedVersionIds')]
+        return self._m[tur]
+
     def cihaz_sec(self, grup):
         tur = 'ios' if grup in ('iphone', 'ipad') else 'android'
-        if tur not in self._m: self._m[tur] = [m for m in self._json('firebase', 'test', tur, 'models', 'list') if (m.get('form') == 'PHYSICAL' or (tur == 'ios' and not m.get('form'))) and m.get('supportedVersionIds')]
-        katla, ad, L = re.compile(r'fold|flip', re.I), lambda m: m.get('name', ''), self._m[tur]
+        katla, ad, L = re.compile(r'fold|flip', re.I), lambda m: m.get('name', ''), self._modeller(tur)
         en = lambda m: min(int(m.get('screenX', 0)), int(m.get('screenY', 0))) * 160 / int(m.get('screenDensity') or 1)
         sec = {'telefon': lambda m: m.get('formFactor') == 'PHONE' and not katla.search(ad(m)) and en(m) < 600, 'tablet': lambda m: not katla.search(ad(m)) and (m.get('formFactor') == 'TABLET' or en(m) >= 600), 'katlanabilir': lambda m: bool(katla.search(ad(m))),
                'iphone': lambda m: 'iphone' in m['id'].lower(), 'ipad': lambda m: 'ipad' in m['id'].lower()}[grup]

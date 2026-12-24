@@ -92,6 +92,7 @@ def prova(sg, defter, isler=ISLER, bugun=None):
         if not c: raise Durdu('uygun fiziksel cihaz yok')
         return f"{c['ad']} [{c['model']}] {c['surum']}" + (f" · Xcode: {', '.join(sg.xcode_destegi(c['surum'])) or 'yok'}" if g in ('iphone', 'ipad') else '')
     for g in dict.fromkeys(i['grup'] for i in isler): dene('cihaz ' + g, lambda: sec(g))
+    s += sg.katalog()
     return s, tamam
 
 

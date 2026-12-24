@@ -13,5 +13,6 @@ class Saglayici:
     def maliyet_denetimi(self): raise NotImplementedError      # ücret oluşabiliyorsa ya da bundan emin olunamıyorsa Durdu atar
     def son24_kosu(self): raise NotImplementedError            # sağlayıcının kendi kaydına göre son 24 saatteki cihaz koşusu (int); okunamıyorsa Durdu atar
     def cihaz_sec(self, grup): raise NotImplementedError       # {'model','ad','surum'} ya da None; YALNIZ fiziksel cihaz
+    def katalog(self): return []                               # provada yazılacak ek bilgi: sağlayıcıdaki fiziksel cihazlar
     def paket_uygun(self, is_, cihaz): return None             # kota harcanmadan önce paket/sürüm uyumu; uygun değilse Durdu atar
     def kos(self, is_, cihaz, dizin): raise NotImplementedError   # {'matris','sonuc','adres'}; günlük ve görüntüleri dizin'e koyar

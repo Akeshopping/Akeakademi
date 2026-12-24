@@ -1,0 +1,64 @@
+name: Uçtan uca test (site + uygulama + yalıtılmış gerçek sunucu)
+
+# `cihaz-testi` ya da `uctan-uca` etiketi olan PR'da ya da elle çalışır. Android EMÜLATÖRÜ kullanır; gerçek cihaz DEĞİLDİR. Production'a, canlı veritabanına ve gerçek öğrenci verisine bağlanmaz (docs/cihaz-testleri.md).
+on:
+  pull_request:
+    types: [labeled, synchronize]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency: { group: "uctan-uca-${{ github.ref }}", cancel-in-progress: true }
+env:
+  AKE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+
+jobs:
+  paket:
+    name: Uygulama paketi (test sunucusu adresiyle)
+    if: github.event_name == 'workflow_dispatch' || (github.event.action == 'labeled' && contains(fromJSON('["cihaz-testi","uctan-uca"]'), github.event.label.name)) || (github.event.action != 'labeled' && (contains(github.event.pull_request.labels.*.name, 'cihaz-testi') || contains(github.event.pull_request.labels.*.name, 'uctan-uca')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: cd mobile && ./kur.sh && flutter analyze --no-fatal-infos && flutter build apk --debug --target-platform android-x64 --target integration_test/uctan_uca_test.dart --dart-define=AKE_API=http://10.0.2.2:8790
+      - uses: actions/upload-artifact@v4
+        with: { name: uctan-uca-paket, path: mobile/build/app/outputs/flutter-apk/app-debug.apk, retention-days: 7 }
+
+  kos:
+    name: Site + uygulama aynı hesapta (Android emülatörü; gerçek cihaz DEĞİL)
+    needs: [paket]   # paket ayrı makinede derlenir: Gradle belleği emülatörün sistemini çökertiyordu (koşu 51565247962)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions: { contents: write }   # yalnız kanit/cihaz-* dalı
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with: { name: uctan-uca-paket, path: mobile/cihaz-apk }
+      - uses: actions/setup-node@v5
+        with: { node-version: '22' }
+      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          emulator-build: 13823996
+          ram-size: 6144M
+          disable-animations: false
+          emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4
+          script: bash mobile/tool/uctan_uca.sh
+      - name: Kanıt dalı (main'e ve Production'a yazmaz)
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}", AD: uctan-uca }
+        run: bash mobile/tool/cihaz_kanit.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: cihaz-uctan-uca, path: mobile/kanit-cihaz, retention-days: 14 }

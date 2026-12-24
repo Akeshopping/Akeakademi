@@ -1,6 +1,6 @@
 name: Cihaz testleri (tarayıcılar, emülatör, simülatör)
 
-# Yalnız `cihaz-testi` etiketi olan PR'da ya da elle çalışır; her PR'da koşmaz (maliyet: docs/ci-maliyet-politikasi.md).
+# Yalnız `cihaz-testi` etiketi olan PR'da ya da elle çalışır (başka bir etiket eklenince yeniden koşmaz); her PR'da koşmaz (maliyet: docs/ci-maliyet-politikasi.md).
 # FİZİKSEL cihazlar burada YOKTUR: ayrı dosyada (fiziksel-cihaz.yml) koşar. Production adresi, gerçek hesap ve öğrenci verisi kullanılmaz.
 on:
   pull_request:
@@ -16,7 +16,7 @@ jobs:
   tarayici:
     concurrency: { group: "cihaz-tarayici-${{ matrix.ad }}-${{ github.ref }}", cancel-in-progress: true }
     name: Tarayıcı · ${{ matrix.ad }} (masaüstü motoru; gerçek telefon/tablet DEĞİL)
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'cihaz-testi')
+    if: github.event_name == 'workflow_dispatch' || (contains(github.event.pull_request.labels.*.name, 'cihaz-testi') && (github.event.action != 'labeled' || github.event.label.name == 'cihaz-testi'))
     strategy:
       fail-fast: false
       matrix:
@@ -48,7 +48,7 @@ jobs:
   safari-macos:
     concurrency: { group: "cihaz-safari-${{ github.ref }}", cancel-in-progress: false }
     name: Tarayıcı · gerçek Safari macOS (iPhone/iPad DEĞİL)
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'cihaz-testi')
+    if: github.event_name == 'workflow_dispatch' || (contains(github.event.pull_request.labels.*.name, 'cihaz-testi') && (github.event.action != 'labeled' || github.event.label.name == 'cihaz-testi'))
     runs-on: macos-latest
     timeout-minutes: 25
     steps:
@@ -64,7 +64,7 @@ jobs:
   android-paket:
     concurrency: { group: "cihaz-paket-${{ github.ref }}", cancel-in-progress: true }
     name: Android cihaz testi paketi (Instrumentation; mağaza paketi DEĞİL)
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'cihaz-testi')
+    if: github.event_name == 'workflow_dispatch' || (contains(github.event.pull_request.labels.*.name, 'cihaz-testi') && (github.event.action != 'labeled' || github.event.label.name == 'cihaz-testi'))
     runs-on: ubuntu-latest
     timeout-minutes: 40
     defaults: { run: { working-directory: mobile } }
@@ -125,49 +125,10 @@ jobs:
         if: always()
         with: { name: "cihaz-emulator-${{ matrix.ad }}", path: mobile/kanit-cihaz, retention-days: 14 }
 
-  uctan-uca:
-    concurrency: { group: "cihaz-uctan-${{ github.ref }}", cancel-in-progress: true }
-    name: Uçtan uca · site + uygulama, yalıtılmış gerçek sunucu (Android emülatörü; gerçek cihaz DEĞİL)
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'cihaz-testi')
-    runs-on: ubuntu-latest
-    timeout-minutes: 75
-    permissions: { contents: write }   # yalnız kanit/cihaz-* dalı
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with: { node-version: '22' }
-      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
-      - uses: actions/setup-java@v5
-        with: { distribution: temurin, java-version: '17' }
-      - uses: subosito/flutter-action@v2
-        with: { channel: stable, cache: true }
-      - run: cd mobile && ./kur.sh && flutter analyze --no-fatal-infos && flutter build apk --debug --target-platform android-x64 --target integration_test/uctan_uca_test.dart --dart-define=AKE_API=http://10.0.2.2:8790
-      - run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      - uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 34
-          arch: x86_64
-          target: google_apis
-          profile: pixel_6
-          emulator-build: 13823996
-          ram-size: 4096M
-          disable-animations: false
-          emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4
-          script: bash mobile/tool/uctan_uca.sh
-      - name: Kanıt dalı (main'e ve Production'a yazmaz)
-        if: always()
-        env: { GH_TOKEN: "${{ github.token }}", AD: uctan-uca }
-        run: bash mobile/tool/cihaz_kanit.sh
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: cihaz-uctan-uca, path: mobile/kanit-cihaz, retention-days: 14 }
-
   ios-simulator:
     concurrency: { group: "cihaz-ios-${{ github.ref }}", cancel-in-progress: false }
     name: iOS simülatörü · iPhone ve iPad, uygulama ve Safari (gerçek cihaz DEĞİL)
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'cihaz-testi')
+    if: github.event_name == 'workflow_dispatch' || (contains(github.event.pull_request.labels.*.name, 'cihaz-testi') && (github.event.action != 'labeled' || github.event.label.name == 'cihaz-testi'))
     runs-on: macos-latest
     timeout-minutes: 90
     permissions: { contents: write }
@@ -192,7 +153,7 @@ jobs:
   ios-paket:
     concurrency: { group: "cihaz-iospaket-${{ github.ref }}", cancel-in-progress: false }
     name: iOS gerçek cihaz paketi · derleme ve imza denetimi (test KOŞMAZ)
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'cihaz-testi')
+    if: github.event_name == 'workflow_dispatch' || (contains(github.event.pull_request.labels.*.name, 'cihaz-testi') && (github.event.action != 'labeled' || github.event.label.name == 'cihaz-testi'))
     runs-on: macos-latest
     timeout-minutes: 60
     defaults: { run: { working-directory: mobile } }

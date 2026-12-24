@@ -16,9 +16,13 @@ final class SafariTesti: XCTestCase {
 
     func gorunur(_ metin: String) -> Bool { safari.webViews.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", metin)).firstMatch.exists }
     let sonuc = safari.webViews.staticTexts.containing(NSPredicate(format: "label CONTAINS 'CIHAZ_SONUC'")).firstMatch
-    var dondu = false, arka = false, bolum = 0
+    var dondu = false, arka = false, bolum = 0, yuklendi = false, deneme = 1, sonAcma = Date()
     let bitis = Date().addingTimeInterval(900)
     while Date() < bitis && !sonuc.exists {
+      if !yuklendi { yuklendi = gorunur("Cihaz testi") || gorunur("Hazırlanıyor") }
+      if !yuklendi && deneme < 5 && Date().timeIntervalSince(sonAcma) > 30 {   // Safari ilk açılışta adres isteğini düşürebiliyor (koşu 51482183960)
+        deneme += 1; sonAcma = Date(); print("AKE_SAFARI|adres yeniden açıldı (\(deneme))"); XCUIDevice.shared.system.open(URL(string: Self.adres)!)
+      }
       if !dondu && gorunur("yan çevir") { dondu = true; XCUIDevice.shared.orientation = .landscapeLeft; sleep(3); resim(safari, "safari-yatay") }
       if !arka && gorunur("Ana ekrana dön") { arka = true; XCUIDevice.shared.press(.home); sleep(6); safari.activate(); sleep(2) }
       bolum += 1

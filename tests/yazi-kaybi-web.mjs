@@ -17,4 +17,7 @@ let hepsi = [];
   ayni("giriş: e-posta", await yaz(p, "#girisEpostaAlan", "ogrenci@ornek.com"), "ogrenci@ornek.com"); await p.evaluate(() => { HESAP.adim = "kod"; render(); });
   ayni("giriş: kod", await yaz(p, "#girisKodAlan", "12345678"), "12345678"); await p.locator('[data-a="girisGeri"]').click(); await p.evaluate(() => { HESAP.adim = "kod"; render(); }); t("giriş: e-posta değişince eski kod kalmaz", await p.inputValue("#girisKodAlan") === "");
   hepsi.push(...hata); await c.close(); }
+/* Dokunmatik ekranda hiçbir yazı alanı 16 pikselin altında değil (iPhone Safari odakta yakınlaştırır; 24 Aralık'ta iPhone simülatöründe görüldü) */
+{ const kucuk = []; for (const kim of ["misafir", "premium"]) { const { p, c } = await sayfaAc({ kim, w: 390, h: 844, dokun: true }); for (const r of ["bugun", "hesap", "plan", "kartlar", "banka", "ayarlar", "yanlislar", "lig", "sinif", "iletisim"]) { await p.evaluate(h => { location.hash = "#" + h; }, r); await p.waitForTimeout(260); kucuk.push(...await p.evaluate(r => { document.querySelectorAll("details").forEach(d => { d.open = true; }); return [...document.querySelectorAll("input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=range]),textarea,select")].filter(e => parseFloat(getComputedStyle(e).fontSize) < 16).map(e => r + ":" + (e.name || e.id || e.className)); }, r)); } await c.close(); }
+  t("dokunmatikte bütün yazı alanları en az 16 piksel", !kucuk.length, kucuk.slice(0, 12)); }
 t("sayfa hatası yok", !hepsi.length, hepsi); sonuc();

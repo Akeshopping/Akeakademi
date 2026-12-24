@@ -660,6 +660,8 @@ body::after{background:var(--aura),radial-gradient(38vmax 38vmax at 50% -12%,rgb
 .subtabs a{display:flex;align-items:center;justify-content:center;min-height:44px}
 .foot nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 6px}
 input.in,select.in,textarea.in{min-height:44px}
+/* iPhone/iPad Safari, 16 pikselden küçük alana dokununca sayfayı yakınlaştırır ve öyle bırakır (sağ kenar kesilir). Yalnız dokunmatik cihazda 16 px. */
+@media (pointer:coarse){input.in:not(.kod-in,.mono),select.in,textarea.in{font-size:16px}input.in.mono{font-size:max(16px,1em)}}
 .seg button,.segs button,.adm-tabs button{min-height:44px}
 .atl-ic{width:44px;height:44px}
 .atl-nav button,.atl-nav a,.atl-leg button{min-height:44px}

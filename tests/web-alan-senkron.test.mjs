@@ -223,3 +223,38 @@ test("19) rastgele 60 senaryo: 2-4 cihaz, kopan yanıt, geç eşitleme, uygulama
     for (const w of l) assert.deepEqual(temiz(w.S.mistakes), temiz(m), "cihaz, senaryo " + sen);
   }
 });
+
+/* ---- önceki sürümden kalan plan/profil kopyası (taban yok): bayat mı, hesaba ulaşmamış değişiklik mi ---- */
+const gorevler = d => (d.plan.tasks || []).map(g => g.id).sort().join();
+const g1 = id => ({ id, day: 0, text: id, s: "mat", min: 30, done: false });
+async function gecmisli(e) {
+  const c = await kisi(e); const u = [];
+  u.push(await uygulama(c, "plan", d => ({ plan: { tasks: [g1("a"), g1("silinecek")] } }))); u.push(await uygulama(c, "plan", d => ({ plan: { tasks: [g1("a")] } })));
+  return { c, u };
+}
+test("eski kopya hesaba hiç ulaşmamışsa ezilmez: sunucu birleştirir, silinen görev geri gelmez", async () => {
+  const { c, u } = await gecmisli("ulasmamis@ornek.com"); await new Promise(r => setTimeout(r, 5));
+  const yerel = Date.now(); await new Promise(r => setTimeout(r, 5)); const son = await uygulama(c, "plan", d => ({ plan: { tasks: [...d.plan.tasks, g1("b")] } })); assert.ok(u[1] < yerel && yerel < son);
+  const S = bos(); delete S.sv; delete S.tb; S.plan = { tasks: [g1("a"), g1("silinecek"), g1("yerelde")] }; S.upd.plan = yerel;
+  const w = cihaz(c, S); await w.esitle("plan");
+  assert.equal(gorevler((await uzak(c, "plan")).d), "a,b,yerelde"); assert.equal(gorevler(w.S), "a,b,yerelde"); assert.equal(w.S.uy.plan, undefined);
+  const once = w.h.put; await w.esitle("plan"); assert.equal(w.h.put, once, "ikinci eşitleme yeniden yazmaz");
+});
+test("yalnız bayat kopya (sürümü geçmişte var) ve geçmişten eski kopya değişiklik sayılmaz: hesaptaki alınır, yazma yapılmaz", async () => {
+  for (const sec of [0, 1]) {
+    const { c, u } = await gecmisli("bayat" + sec + "@ornek.com"); await uygulama(c, "plan", d => ({ plan: { tasks: [...d.plan.tasks, g1("b")] } }));
+    const S = bos(); delete S.sv; delete S.tb; S.plan = { tasks: [g1("a"), g1("silinecek")] }; S.upd.plan = sec ? u[0] : u[0] - 5000;
+    const w = cihaz(c, S); await w.esitle("plan"); assert.equal(gorevler(w.S), "a,b"); assert.equal(w.h.put, 0);
+  }
+});
+test("ulaşmamış kopya gönderilirken bağlantı kopar ya da yeni değişiklik olursa hiçbiri kaybolmaz", async () => {
+  const { c } = await gecmisli("ulasmamis2@ornek.com"); await new Promise(r => setTimeout(r, 5)); const yerel = Date.now(); await new Promise(r => setTimeout(r, 5)); await uygulama(c, "plan", d => ({ plan: { tasks: [...d.plan.tasks, g1("b")] } }));
+  const S = bos(); delete S.sv; delete S.tb; S.plan = { tasks: [g1("a"), g1("yerelde")] }; S.upd.plan = yerel;
+  const w = cihaz(c, S); w.h.kayipYanit = 1; await assert.rejects(w.esitle("plan")); assert.equal(gorevler(w.S), "a,yerelde");
+  let bir = true; w.h.kanca = async m => { if (m === "PUT" && bir) { bir = false; w.S.plan.tasks.push(g1("gonderirken")); w.S.upd.plan = Date.now(); } };
+  await w.yaz("plan"); assert.equal(gorevler((await uzak(c, "plan")).d), "a,b,gonderirken,yerelde"); assert.equal(gorevler(w.S), "a,b,gonderirken,yerelde");
+});
+test("sürüm geçmişi yalnız sunucunundur ve sınırlıdır", async () => {
+  const { c } = await gecmisli("gecmis@ornek.com"); const { d, u } = await uzak(c, "plan"); const r = await cagir(c.tok, "PUT", "veri/plan", { plan: { tasks: [] }, _b: u, _ug: [1, 2, 3] }); assert.equal(r.status, 200);
+  const s = (await uzak(c, "plan")).d; assert.ok(!s._ug.includes(1) && s._ug.includes(u)); for (let i = 0; i < 130; i++) await uygulama(c, "plan", x => x); assert.equal((await uzak(c, "plan")).d._ug.length, 120);
+});

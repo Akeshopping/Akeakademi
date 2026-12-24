@@ -53,6 +53,26 @@ await Y.evaluate(() => { S.plan.tasks.push({ id: "yeni", day: 1, text: "yeni", s
 await E.evaluate(() => { S.plan.tasks.push({ id: "eskiden", day: 2, text: "eskiden", s: "mat", min: 30, done: false }); S.profile.gunluk = 75; S.cards.k2 = { b: 1, due: Date.now() + 86400000 }; touch("plan", "profile", "cards"); }); await bekle(() => oku("profile").profile.gunluk === 75 && oku("cards").cards.k2);
 t("plan: üç görev de duruyor, bitti işareti geri alınmadı", oku("plan").plan.tasks.map(g => g.id + g.done).sort().join() === "eskidenfalse,ortaktrue,yenifalse", oku("plan").plan); t("profil: hedef puan ve günlük hedef birlikte kaldı", oku("profile").profile.hedefPuan === 450 && oku("profile").profile.gunluk === 75, oku("profile").profile);
 t("kartlar: iki sekmenin kartı da duruyor", ["k1", "k2"].every(x => oku("cards").cards[x]), oku("cards")); t("eski sekme birleşmiş planı ve profili aldı", await E.evaluate(() => S.plan.tasks.length === 3 && S.profile.hedefPuan === 450));
+/* Bağlantı TAM yeniden okuma sırasında koparsa: eski sekme eşitlemeyi bırakır, sonraki değişiklikler yalnız o cihazda kalır. Sekme yenilenince (güncel site açılınca) hiçbiri kaybolmamalı,
+   araya başka cihazdan DAHA YENİ plan, profil ve yanlış yazılmış olsa bile. Ayrı hesapta sınanır. */
+{ const k2 = await T.giris("kopan-okuma@ornek.com"); T.premiumYap(k2.kid); const oku2 = a => { const r = T.DB.db.prepare("SELECT json FROM veri WHERE kid = ? AND alan = ?").get(k2.kid, a); return r ? JSON.parse(r.json) : {}; };
+  const kEski = k.cookie; k.cookie = k2.cookie; const A = await cihaz(false), B = await cihaz(true); k.cookie = kEski;
+  const gor = async (f, ms = 25000) => { for (let i = 0; i < ms / 100; i++) { if (await f()) return true; await A.waitForTimeout(100); } return false; };
+  const gorev = (p, id, day) => p.evaluate(([id, day]) => { S.plan.tasks.push({ id, day, text: id, s: "mat", min: 30, done: false }); touch("plan"); }, [id, day]), idler = () => ((oku2("plan").plan || {}).tasks || []).map(g => g.id).sort().join();
+  await A.evaluate(() => { S.profile.name = "Ece"; S.profile.ok = true; S.profile.gunluk = 40; touch("profile"); }); await gorev(A, "g1", 0); await gor(() => idler() === "g1" && oku2("profile").profile.name === "Ece"); await B.evaluate(() => hesapEsitle());
+  await gorev(A, "g2", 1); await A.evaluate(() => { S.plan.tasks = S.plan.tasks.filter(g => g.id !== "g1"); touch("plan"); }); await gor(() => idler() === "g2");
+  let kesik = 0; await B.route(/\/api\/hesap\/veri$/, r => { kesik++; return r.abort(); }); await gorev(B, "g3", 2); await gor(() => kesik > 0); await B.waitForTimeout(500);
+  t("bağlantı yeniden okuma sırasında gerçekten koptu, eski sekme eşitlemeyi bıraktı", kesik > 0 && await B.evaluate(() => cloud.col === null), kesik);
+  await B.unroute(/\/api\/hesap\/veri$/); await gorev(B, "g4", 3); await B.evaluate(() => { S.profile.hedef = "Tıp"; touch("profile"); }); await yanlis(B, 2, id2); await B.waitForTimeout(8000);
+  t("(eski sürüm) kopmadan sonraki değişiklik gönderilmiyor", !idler().includes("g4"), idler());
+  await gorev(A, "g5", 4); await A.evaluate(() => { S.profile.gunluk = 60; touch("profile"); }); await yanlis(A, 3, id); await gor(() => idler().includes("g5") && oku2("profile").profile.gunluk === 60 && (oku2("mistakes").mistakes || {})[id]);
+  await B.context().clearCookies({ name: "eski" }); await B.reload(); await gor(() => idler() === "g2,g3,g4,g5"); await gor(() => oku2("profile").profile.hedef === "Tıp" && (oku2("mistakes").mistakes || {})[id2]);
+  t("yenileyince kopmadan sonra eklenen görev hesapta, silinen görev geri gelmedi", idler() === "g2,g3,g4,g5", idler());
+  t("profil: iki cihazın değişikliği birlikte", oku2("profile").profile.hedef === "Tıp" && oku2("profile").profile.gunluk === 60, oku2("profile").profile); t("yanlış defteri: iki cihazın yanlışı da duruyor", !!(oku2("mistakes").mistakes[id] && oku2("mistakes").mistakes[id2]));
+  t("yenilenen sekme birleşmiş planı gösteriyor", await gor(() => B.evaluate(() => S.plan.tasks.map(g => g.id).sort().join() === "g2,g3,g4,g5" && S.profile.gunluk === 60 && S.profile.hedef === "Tıp"), 8000), await B.evaluate(() => S.plan.tasks.map(g => g.id)));
+  /* GÜNCEL site: açılışta hesap okunamazsa sekme yenilenmeden kendiliğinden yeniden bağlanmalı */
+  let kes2 = 0; await A.route(/\/api\/hesap\/veri$/, r => { if (kes2 < 1) { kes2++; return r.abort(); } return r.continue(); }); await A.reload(); await gor(() => kes2 > 0); await A.waitForFunction(() => HESAP.hazir); await gorev(A, "g6", 5);
+  t("güncel site: okuma kopsa da yenilemeden yeniden eşitler", await gor(() => idler().includes("g6"), 30000), [kes2, idler(), await A.evaluate(() => cloud.state)]); await A.context().close(); await B.context().close(); }
 await Promise.all([E.reload(), Y.reload()]); await E.waitForTimeout(5000); t("yenileyince iki sekmede de 8", (await ekran(E)) === 8 && (await ekran(Y)) === 8, [await ekran(E), await ekran(Y)]);
 t("eski sekmenin yazması 409 (yeniden oku) ile karşılandı", yazma.includes("mistakes:409"), yazma); t("sayfa hatası yok", !hata.length, hata);
 await br.close(); srv.close(); console.log(`\n${gecen} geçti, ${kalan} kaldı`); process.exit(kalan ? 1 : 0);

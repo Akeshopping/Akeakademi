@@ -5835,9 +5835,13 @@ const ALAN_KURAL = {
   reports: { taban: d => imzala(d.reports || {}, jsn), birles: (T, L, R) => ({ reports: ucYonlu(T, L.reports || {}, R.reports || {}, jsn, (l, r) => ((l.ts || 0) >= (r.ts || 0) ? l : r)) }) }
 };
 const alanYerel = a => { const o = {}; AREA[a].forEach(k => { o[k] = S[k]; }); return o; };
+/* Önceki sürümden kalan plan ya da profil (taban yok): bağlantı tam eşitleme sırasında kopunca o sürüm sonraki değişiklikleri hiç göndermezdi. Yerel sürüm, hesabın sürüm geçmişinde (_ug)
+   yoksa ve geçmişin başından yeniyse hesaba ulaşmamış demektir: ezilmez, tabansız gönderilir; sunucu kendi geçmişiyle birleştirir (lib/eski-sekme.js), silinmiş görev geri gelmez. */
+const ulasmamis = (a, uzak, u) => { const g = uzak && uzak._ug, y = S.upd[a] || 0; return (a === "profile" || a === "plan") && (S.sv || {})[a] === undefined && y > 0 && y < u && Array.isArray(g) && y > g[0] && !g.includes(y); };
 /* Hesaptaki belgeyi bu cihazla birleştirir (bekleyen yerel değişiklik yoksa hesaptaki olduğu gibi alınır). Dönen: bu cihazda hesaba yazılacak bir şey var mı. */
 function alanAl(a, uzak, u) {
   S.sv = S.sv || {}; S.tb = S.tb || {};
+  if (ulasmamis(a, uzak, u)) { S.uy = Object.assign({}, S.uy, { [a]: 1 }); return true; }   /* yerel kopyaya dokunulmaz; alanYaz önce onu sunucuya birleştirtir */
   const K = ALAN_KURAL[a], T = S.tb[a] || null, yerelU = S.upd[a] || 0,
     /* Tabanı olmayan eski kayıt (bu sürümden önce): kimlikli kayıtlar birleştirilir; profil ve planda eski kural sürer (yeni olan), silinen görev geri gelmez. */
     bekleyen = !!yerelU && (S.sv[a] !== undefined ? yerelU !== S.sv[a] : a !== "profile" && a !== "plan" ? yerelU !== u : yerelU > u);
@@ -5853,13 +5857,24 @@ async function alanYaz(a) {
   const hid = hesapKimlik(); S.sv = S.sv || {}; S.tb = S.tb || {};
   for (let deneme = 0; deneme < 5; deneme++) {
     if (!hid || hesapKimlik() !== hid) return;   /* hesap değişti: başka hesabın belgesine yazılmaz */
+    if (S.uy && S.uy[a]) {
+      const e = pack(a), damga = S.upd[a]; if (!e) return; e._h = hid;
+      const { r, j } = await hesapIstek("veri/" + a, { method: "PUT", body: JSON.stringify(e) });
+      if (r.status === 401) { HESAP.user = null; throw { code: "not_granted" }; }
+      if (r.status === 413) throw { code: "invalid_argument" };
+      if (r.status === 409 && j.error === "hesap") return;
+      if (r.status !== 409 && !r.ok) throw { code: "network" };
+      if (hesapKimlik() !== hid) return;
+      if (S.upd[a] !== damga) continue;   /* gönderirken yeni değişiklik oldu: o da gönderilir */
+      delete S.uy[a]; delete S.sv[a]; S.upd[a] = 0;   /* birleşmiş belge aşağıda okunur */
+    }
     if (S.sv[a] === undefined || deneme) {
       const { r, j } = await hesapIstek("veri");
       if (r.status === 401) { HESAP.user = null; throw { code: "not_granted" }; }   /* oturum düştü: ekran "giriş yap" göstersin, sessizce yalnız bu cihaza kaydetmesin */
       if (!r.ok || (j.hesap && j.hesap !== hid)) throw { code: "network" };
       if (hesapKimlik() !== hid) return;
       const uzak = (j.alanlar || {})[a];
-      if (uzak) { alanAl(a, uzak, (j.u || {})[a] || 0); normalize(); } else S.sv[a] = 0;
+      if (uzak) { alanAl(a, uzak, (j.u || {})[a] || 0); normalize(); if (S.uy && S.uy[a]) continue; } else S.sv[a] = 0;
     }
     const o = pack(a); if (!o) return;
     const damga = S.upd[a], giden = clone(o); delete o._u; o._b = S.sv[a]; o._h = hid;
@@ -8633,11 +8648,16 @@ function yerelSahipUyumu() {
   LS.del(YEDEK_ONEK + id); LS.del("ake.kod");
   return true;
 }
-async function hesapEsitle() {
+/* Hesap okunamadıysa (bağlantı koptu) sayfa yenilenmeden kendiliğinden yeniden denenir; yoksa sonraki kayıtlar yenileyene kadar yalnız bu cihazda kalırdı. */
+let esitleT = null, esitleN = 0;
+function esitlePlanla(ms) { clearTimeout(esitleT); esitleT = setTimeout(() => { if (HESAP.user && !cloud.col) hesapEsitle(true); }, ms); }
+const esitleDon = () => { if (HESAP.user && !cloud.col && esitleN) esitlePlanla(400); };
+window.addEventListener("online", esitleDon); document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") esitleDon(); });
+async function hesapEsitle(sessiz) {
   if (IN_CLAUDE || !HESAP.user) return;
   const sahipTamam = yerelSahipUyumu(); SAHIP_KONTROL = false; /* artık bellekteki veri bu hesabın (ya da kilit görünümü açık) */
   if (!sahipTamam) { render(); return; }
-  cloud.col = webCol(); cloud.writable = null; cloud.state = "loading"; paintSave();
+  clearTimeout(esitleT); cloud.col = webCol(); cloud.writable = null; cloud.state = "loading"; paintSave();
   try {
     const snap = await cloud.col.get(), remote = {}, surum = {};
     snap.docs.forEach(d => { if (d.exists) { remote[d.id] = d.data(); surum[d.id] = d.u; } });
@@ -8656,8 +8676,8 @@ async function hesapEsitle() {
     }
     if (changed) { normalize(); saveLocal(); }
     cloud.state = "cloud";
-    if (dirty.size) await flush();
-  } catch (e) { cloud.state = "local"; cloud.col = null; }
+    esitleN = 0; if (dirty.size) await flush();
+  } catch (e) { cloud.state = "local"; cloud.col = null; paintSave(); if (e && e.code === "not_granted") HESAP.user = null; else { esitlePlanla(Math.min(120000, 8000 * 2 ** esitleN++)); if (sessiz) return; } }
   render(); wqPlanla(600);   /* bekleyen web cevapları (çevrimdışıyken biriken) hesap doğrulanınca gider */
 }
 /* Hesap durumu: yükleniyor (hazir=false) · ücretli/ücretsiz (user) · oturumsuz (401) · doğrulanamadı (hata) · geliştirme (yok).

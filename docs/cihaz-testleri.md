@@ -8,9 +8,10 @@
 | --- | --- | --- |
 | Uygulama (22 madde) | `mobile/integration_test/cihaz_listesi_test.dart` | Android: Instrumentation (`mobile/cihaz_paketi/android`), iOS: XCTest (`mobile/cihaz_paketi/ios/RunnerTests.m`) |
 | Site | `cihaz-testi/` (kendi kendini sınayan sayfa) | Her tarayıcı. Sürücüler: `tests/cihaz-testi-web.mjs` (Chromium, Chrome, Edge, Firefox, WebKit), `cihaz-testi-safari.mjs` (macOS Safari), `cihaz-testi-android.mjs` (Android Chrome), `SafariTesti.swift` (iPhone ve iPad Safari) |
-| Fiziksel cihaz | `mobile/tool/firebase_cihaz.py` | Firebase Test Lab, yalnız fiziksel model seçer |
+| Uçtan uca | `tests/uctan-uca/`, `mobile/integration_test/uctan_uca_test.dart` | Android emülatörü + Chromium + yalıtılmış gerçek sunucu kodu |
+| Fiziksel cihaz | `mobile/tool/fiziksel/` | Firebase Test Lab, yalnız fiziksel model seçer |
 
-İş akışı `.github/workflows/cihaz-lab.yml`: PR'a `cihaz-testi` etiketi koyunca emülatör, simülatör ve tarayıcılar; `fiziksel-test` etiketi koyunca Firebase koşar. Firebase bağlı değilse fiziksel iş **atlandı** (gri) görünür, geçti sayılmaz.
+İş akışı `.github/workflows/cihaz-lab.yml`: PR'a `cihaz-testi` etiketi koyunca emülatör, simülatör ve tarayıcılar koşar. Fiziksel cihazlar ayrı iş akışındadır.
 
 Sonuç satırları `GECTI`, `KALDI`, `YAPILMADI` ya da `KOSMADI` yazar; `KALDI` ve `KOSMADI` işi kırmızı yapar. Her özet cihaz modelini, işletim sistemini, commit'i ve koşu adresini taşır; ekran görüntüleriyle birlikte `kanit/cihaz-*` dalına yazılır.
 
@@ -26,18 +27,55 @@ Sonuç satırları `GECTI`, `KALDI`, `YAPILMADI` ya da `KOSMADI` yazar; `KALDI` 
 
 E-posta koduyla giriş sahte sunucuyla sınanır; gerçek e-posta gönderimi bu testin dışındadır. Test sayfasında gerçek cevap anahtarı yoktur; doğru şık soru kimliğinden uydurulur ve yalnız eşleşme sınanır.
 
-## Firebase'i bağlamak (bir kez, ücretsiz)
+## Fiziksel cihaz hattı
 
-1. console.firebase.google.com > **Create a project**. Analytics kapalı. Plan **Spark** kalsın, ödeme yöntemi ekleme.
-2. Aynı projede console.cloud.google.com > APIs & Services > Library: **Cloud Testing API** ve **Cloud Tool Results API** > Enable.
-3. IAM & Admin > Service Accounts > **Create service account** (ad: `cihaz-testi`), rol **Editor**. Test Lab'ın kendi sonuç klasörü bu rolü istiyor; proje yalnız bu test için açıldığından başka veriye erişmez.
-4. Hesabı aç > Keys > Add key > **JSON**. İnen dosyayı kimseye gönderme.
-5. GitHub > Settings > Secrets and variables > Actions: **Secrets** > `FIREBASE_ANAHTAR` = dosyanın içeriği; **Variables** > `FIREBASE_PROJE` = proje kimliği. Dosyayı sil.
-6. Cihaz testi PR'ına `fiziksel-test` etiketini koy.
+Ayrı iş akışı: `.github/workflows/fiziksel-cihaz.yml`. PR #104'e `fiziksel-test` etiketi koyunca ya da main'de elle başlar; başka etikete ve işe bağlı değildir, paketlerini kendisi derler. Sağlayıcı bağlı değilse iş **kırmızı** olur ve "hiçbir gerçek cihazda test yapılmadı" yazar.
 
-Kota: Spark'ta günde 5 fiziksel koşu. Betik 3 Android ve 2 iOS koşusu açar, başarısız koşuyu kendiliğinden yinelemez, projede faturalandırma açıksa hiç başlamaz.
+| Güvence | Nasıl sağlanıyor |
+| --- | --- |
+| Anahtar yok | GitHub OIDC + Google Workload Identity Federation (`mobile/tool/fiziksel/kimlik.sh`). Kalıcı JSON anahtarı ve GitHub gizlisi kullanılmaz |
+| Kim girebilir | Google tarafında koşul: depo numarası 1443551907, sahip numarası 342397059, yalnız `fiziksel-cihaz.yml`, yalnız PR #104 ya da main, yalnız GitHub'ın makinesi. Çatal PR kimlik alamaz |
+| Ücret oluşmaz | Her koşudan hemen önce faturalandırma okunur. Yalnız açıkça "kapalı" okunursa devam eder; hata, yetkisizlik, eksik yanıt ya da açık = hiçbir koşu başlamaz |
+| Günde en çok 5 koşu | Tek iş, tek sıra. Ayrıca her koşudan önce `refs/tags/fiziksel-kota/...` altında atomik yer ayrılır ve Google'ın kendi koşu kaydı sayılır; büyük olan esas alınır. "Gün" son 24 saattir, çünkü sıfırlanma saati belgede yazmıyor. Okunamıyorsa durur |
+| Yineleme yok | Başarısız koşu kendiliğinden yinelenmez; aynı commit'te koşulmuş iş yeniden koşmaz |
+| Kanıt | Her koşu: cihaz modeli, sistem, commit, matris kimliği, günlük, ekran görüntüsü (`kosu.json`, `FIZIKSEL.md`, `kanit/cihaz-fiziksel-*`). Biri eksikse sonuç KALDI yazılır |
 
-iOS'ta belirsizlik: Test Lab paketi kendi profiliyle yeniden imzalıyor, ama imzasız ("ad-hoc") paketi kabul edip etmediği ancak denenince görülecek. Kabul etmezse ücretli Apple hesabı gerekir; o durumda uygulama iOS'ta fiziksel cihazda sınanamaz, Safari testi yine çalışır.
+Yedi iş vardır: uygulama telefonda, tablette, katlanabilirde, iPhone'da, iPad'de; gerçek Safari iPhone'da ve iPad'de. İlk gün beşi, ertesi gün kalan ikisi koşar.
+
+### Bağlamak (bir kez)
+
+1. console.firebase.google.com > yeni proje. Analytics kapalı, plan Spark, ödeme yöntemi yok. Bu proje yalnız test içindir.
+2. console.cloud.google.com'da o projeyi seç, sağ üstte **Cloud Shell**'i aç ve şu iki satırı çalıştır:
+   `curl -sO https://raw.githubusercontent.com/Akeshopping/Akeakademi/test/cihaz-otomasyonu/mobile/tool/fiziksel/firebase_kur.sh`
+   `bash firebase_kur.sh PROJE_KIMLIGI`
+3. Betiğin yazdığı tek satır gizli değildir; `mobile/cihaz_paketi/fiziksel.json` dosyasına konur.
+
+### Neden Editor rolü gerekiyor
+
+Google'ın IAM sayfasına göre ücretsiz (varsayılan) sonuç deposunu kullanan hesap **Editor** olmalı. Daha dar rol (Test Lab Admin + Analytics Viewer) yalnız kendi depo alanınla yetiyor; Spark planında depo alanı açılamıyor, ödeme yöntemi istiyor. Editor yalnız bu boş test projesinde geçerli olur. Proje sahibi onaylamadan betik rol vermez.
+
+Editor istenmezse ücretsiz seçenekler (24 Aralık 2026'da bakıldı):
+
+| Seçenek | Ne verir | Sınırı |
+| --- | --- | --- |
+| TestingBot deneme hesabı | Kart istemeden 100 dakika, 28 gün; gerçek iPhone, iPad ve Android; Safari otomasyonu; iOS paketini kendisi imzalıyor | Bir kerelik. Ücretsiz planda hangi gerçek cihazların açık olduğu yazmıyor. API anahtarı ister (OIDC yok) |
+| BrowserStack denemesi | Otomasyonda 60 dakika site, 100 dakika uygulama | Bir kerelik; kart gerekip gerekmediği resmi sayfada yazmıyor |
+| Android Device Streaming | Ayda 30 dakika gerçek Android (Pixel 9 Pro Fold dahil) | iPhone yok; komut satırı kişisel Google girişi istiyor, CI için uygun değil |
+| Kendi telefonun | `https://test-cihaz-otomasyonu.akeakademi-test.pages.dev/cihaz-testi/` sayfasını Safari'de aç, bir düğmeye bas | Elle, cihaz başına birkaç dakika |
+
+### iOS imzası
+
+Google'ın XCTest sayfası: paketteki uygulama ve testlerin hepsi imzalı olmalı, `codesign --verify --deep --verbose` "valid on disk" demeli; Test Lab sonra kendi profiliyle yeniden imzalar. `mobile/tool/cihaz_ios_paket.sh` bunu her derlemede denetler, geçersizse durur. İmza ücretsiz "ad-hoc" imzadır. Ad-hoc imzanın kabul edildiği belgede yazmıyor; ilk gerçek koşuda anlaşılır.
+
+### Sağlayıcı değişirse
+
+Test Lab 30 Eylül 2027'de kapanıyor; o tarihten sonra betik koşu başlatmaz. Yerine geçen Developer Device Platform ödeme yöntemi istiyor. Yeni sağlayıcı için yalnız `mobile/tool/fiziksel/saglayici.py` arayüzünü uygulayan bir dosya yazılır ve `kos.py` içindeki `SAGLAYICILAR` listesine eklenir; kota, kanıt, iş listesi ve test paketleri aynı kalır.
+
+## Gerçek uçtan uca test
+
+`tests/uctan-uca/sunucu.mjs` sitenin kendisini ve gerçek sunucu kodunu (`functions/`) bellekteki boş bir veritabanıyla çalıştırır. Yapay olan iki şey: veritabanı bellektedir, giriş e-postası gönderilmez (kodu test okur). `tests/uctan-uca/web.mjs` siteyi, `mobile/integration_test/uctan_uca_test.dart` uygulamayı aynı yapay hesapta çalıştırır; ikisi aşamalarda buluşur. Dış ağ kapalıdır, `@ornek.com` dışındaki adres reddedilir, uygulama testi yalnız yerel adreste açılır.
+
+Yerelde yalnız site yarısı: `node --import ./tests/yardim/izinli-onyukle.mjs tests/uctan-uca/web.mjs` (uygulama adımları `YAPILMADI` yazılır). İkisi birlikte: `cihaz-lab.yml` içindeki `uctan-uca` işi, Android emülatörü.
 
 ## Test sayfası neden Production'da açılmaz
 

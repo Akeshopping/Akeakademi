@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# CI emülatöründe gerçek uçtan uca test: yalıtılmış sunucu + site (Chromium) + uygulama birlikte. Production'a bağlanmaz. Çıkış: iki yarıdan biri kalırsa 1.
+set -uo pipefail
+cd "$(dirname "$0")/../.."; K=$PWD/mobile/kanit-cihaz/uctan-uca; mkdir -p "$K"
+adb shell settings put global hide_error_dialogs 1; adb shell settings put secure immersive_mode_confirmations confirmed; adb shell wm size 720x1600; adb shell wm density 280
+for _ in $(seq 1 18); do Y=$(adb shell cat /proc/loadavg | cut -d. -f1); [ "${Y:-9}" -lt 4 ] && break; sleep 10; done
+MOBIL=uygulama PORT=8790 HAZIR="$K/hazir.txt" KANIT="$K" timeout 2400 node --import ./tests/yardim/izinli-onyukle.mjs tests/uctan-uca/web.mjs > "$K/web.txt" 2>&1 & WEB=$!
+for _ in $(seq 1 60); do [ -s "$K/hazir.txt" ] && break; sleep 1; done
+adb logcat -c; adb logcat -v time > "$K/logcat.txt" & LP=$!
+(cd mobile && timeout 2100 flutter test integration_test/uctan_uca_test.dart -d "$(adb devices | awk '/device$/{print $1; exit}')" --dart-define=AKE_API=http://10.0.2.2:8790) > "$K/mobil.txt" 2>&1; M=$?
+[ $M = 0 ] || adb exec-out screencap -p > "$K/mobil-son.png"
+[ $M = 0 ] || (sleep 60; kill $WEB 2>/dev/null) &
+wait $WEB; W=$?; kill $LP 2>/dev/null
+{ echo "### Uçtan uca: site + uygulama (Android EMÜLATÖRÜ, yalıtılmış gerçek sunucu kodu)"; echo "uygulama: $([ $M = 0 ] && echo GEÇTİ || echo KALDI) · site: $([ $W = 0 ] && echo GEÇTİ || echo KALDI) · commit ${AKE_COMMIT:-yerel}"; echo '```'; grep -E "GEÇTİ|KALDI|YAPILMADI|geçti," "$K/web.txt"; grep -oE "AKE_UCTAN\|.*" "$K/mobil.txt" | sort -u; echo '```'; } | tee "$K/ozet.md" | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"
+[ $M = 0 ] || tail -60 "$K/mobil.txt"
+[ $M = 0 ] && [ $W = 0 ]

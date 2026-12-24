@@ -2,10 +2,12 @@
 // Yapay olan yalnız iki şeydir: veritabanı bellektedir; giriş e-postası gönderilmez, kod test tarafından okunur (Resend çağrısı burada yakalanır). Kod üretimi, sınırlar ve doğrulama gerçektir.
 // Tek başına: node tests/uctan-uca/sunucu.mjs 8790     (site: http://127.0.0.1:8790 · Android emülatörü: http://10.0.2.2:8790)
 import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { fileURLToPath, pathToFileURL } from "node:url"; import { execFileSync } from "node:child_process";
-import { d1 } from "../yardim/soru-v2.mjs"; import { soruKanonikSema } from "../../lib/soru-kanonik.js"; import { bankaCikar } from "../../fabrika/web-banka-uret.mjs"; import { konuSemaKur } from "../yardim/konu-sema.mjs";
+import { d1 } from "../yardim/soru-v2.mjs"; import { soruSema } from "../../lib/ortak.js"; import { SEMA_SQL } from "../../lib/soru-api.js"; import { soruKanonikSema } from "../../lib/soru-kanonik.js"; import { bankaCikar } from "../../fabrika/web-banka-uret.mjs"; import { konuSemaKur } from "../yardim/konu-sema.mjs";
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), TUR = { html: "text/html; charset=utf-8", js: "text/javascript", css: "text/css", webp: "image/webp", png: "image/png", svg: "image/svg+xml", webmanifest: "application/json", woff2: "font/woff2" };
 export const ESKI_SURUM = "f390054bb3906aedc6faeb73b0e662fa2bfa3d0c";   // canlıdaki sürüm: açık kalmış eski sekme
 const git = (...a) => execFileSync("git", a, { cwd: KOK, maxBuffer: 1 << 26, stdio: ["ignore", "pipe", "ignore"] });
+/* Uygulamadaki soru testi şıkları ekrandaki metinden tanır: biyolojide yalnız düz metinli sorular sunulur, işaretli olanlar bu bellek içi havuzda beklemededir. */
+export const duzMu = q => !q.p && !/[\^_{}\\<>*₀-₉⁰-⁹]/.test(q.o.join("") + q.q) && q.o.every(x => x.length < 50) && new Set(q.o).size === 5;
 export async function baslat({ port = 0 } = {}) {
   const DB = d1(), env = { DB, AKE_GIZLI: "uctan-uca", RESEND_API_KEY: "yapay", AKE_SORU_V2: "1" }, kodlar = {}, gercekFetch = globalThis.fetch;
   globalThis.fetch = async (a, o = {}) => {
@@ -16,10 +18,10 @@ export async function baslat({ port = 0 } = {}) {
   const { onRequest: koruma } = await import(pathToFileURL(path.join(KOK, "functions/_middleware.js")).href);
   const calis = async (istek, u) => { const k = mod[u.pathname] ? u.pathname : Object.keys(mod).filter(x => x.endsWith("/*")).find(x => u.pathname.startsWith(x.slice(0, -1))); if (!k) return new Response("yok", { status: 404 });
     return mod[k].onRequest({ request: istek, env, params: { yol: k.endsWith("/*") ? u.pathname.slice(k.length - 1).split("/") : [] }, waitUntil(p) { Promise.resolve(p).catch(() => { }); }, next: async () => new Response("yok", { status: 404 }) }); };
-  await calis(new Request("http://127.0.0.1/api/hesap/ben"), new URL("http://127.0.0.1/api/hesap/ben")); await soruKanonikSema(DB); konuSemaKur(DB); for (const f of fs.readdirSync(path.join(KOK, "migrations")).filter(f => f.endsWith(".sql")).sort()) try { DB.db.exec(fs.readFileSync(path.join(KOK, "migrations", f), "utf8")); } catch (e) { if (!/duplicate column|already exists/.test(e.message)) throw e; }
+  await calis(new Request("http://127.0.0.1/api/hesap/ben"), new URL("http://127.0.0.1/api/hesap/ben")); await soruSema(env); await soruKanonikSema(DB); for (const q of SEMA_SQL) DB.db.exec(q); konuSemaKur(DB); for (const f of fs.readdirSync(path.join(KOK, "migrations")).filter(f => f.endsWith(".sql")).sort()) try { DB.db.exec(fs.readFileSync(path.join(KOK, "migrations", f), "utf8")); } catch (e) { if (!/duplicate column|already exists/.test(e.message)) throw e; }
   /* Sayfaya gömülü soruların aynısı, yalnız BU bellek içi veritabanında "onaylı" sayılır (gerçek havuzun yayın durumuna dokunmaz) */
-  const BANKA = bankaCikar(), ins = DB.db.prepare("INSERT INTO soru (id, s, t, d, json, durum, tarih, karar, kaynak, rk, h, govde, a, x) VALUES (?, ?, ?, ?, NULL, 'onayli', 0, 0, 'gomulu', ?, ?, ?, ?, ?)");
-  DB.db.exec("BEGIN"); BANKA.forEach((q, i) => ins.run(q.id, q.s, q.t, q.d, (i * 2654435761) % 2147483647, "h-" + q.id, JSON.stringify({ ...(q.p ? { p: q.p } : {}), q: q.q, o: q.o }), q.a, q.x)); DB.db.exec("COMMIT");
+  const BANKA = bankaCikar(), ins = DB.db.prepare("INSERT INTO soru (id, s, t, d, json, durum, tarih, karar, kaynak, rk, h, govde, a, x) VALUES (?, ?, ?, ?, NULL, ?, 0, 0, 'gomulu', ?, ?, ?, ?, ?)");
+  DB.db.exec("BEGIN"); BANKA.forEach((q, i) => ins.run(q.id, q.s, q.t, q.d, q.s === "biyoloji" && !duzMu(q) ? "banka" : "onayli", (i * 2654435761) % 2147483647, "h-" + q.id, JSON.stringify({ ...(q.p ? { p: q.p } : {}), q: q.q, o: q.o }), q.a, q.x)); DB.db.exec("COMMIT");
   let ESKI = null; const eskiSayfa = () => { if (!ESKI) try { ESKI = git("show", ESKI_SURUM + ":index.html"); } catch (e) { git("fetch", "--depth=1", "--no-tags", "origin", ESKI_SURUM); ESKI = git("show", ESKI_SURUM + ":index.html"); } return ESKI; };
   const asama = new Set(), kesinti = [], kapali = new Set(), gunluk = []; const kimlik = q => (/^Dart/i.test(q.headers["user-agent"] || "") ? "mobil" : "web");
   const kisi = e => DB.db.prepare("SELECT id FROM kullanici WHERE eposta = ?").get(e), belge = e => { const k = kisi(e), o = {}; if (k) for (const r of DB.db.prepare("SELECT alan, json, u FROM veri WHERE kid = ?").all(k.id)) o[r.alan] = { ...JSON.parse(r.json), __u: r.u }; return o; };

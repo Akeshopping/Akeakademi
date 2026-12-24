@@ -1,7 +1,7 @@
 // GERÇEK UÇTAN UCA TEST · site (gerçek Chromium) + mobil uygulama (emülatörde gerçek Flutter uygulaması, integration_test/uctan_uca_test.dart) + gerçek sunucu kodu (yalıtılmış, sunucu.mjs).
 // İki taraf aynı yapay hesapta sırayla ve aynı anda çalışır; sunucudaki aşamalarla buluşurlar. Production'a ve gerçek öğrenci verisine erişim yoktur.
 // MOBIL=uygulama (CI): mobil adımları gerçek uygulama yapar.   MOBIL=yok (yerel): mobil adımlar YAPILMADI yazılır; sunucu ve site kısmı sınanır (yer tutucu yazmalar "mobil geçti" sayılmaz).
-import { createRequire } from "module"; import fs from "node:fs"; import { baslat } from "./sunucu.mjs";
+import { createRequire } from "module"; import fs from "node:fs"; import { baslat, duzMu } from "./sunucu.mjs";
 const pw = createRequire(process.cwd() + "/")("playwright"), MOBIL = process.env.MOBIL === "uygulama", KANIT = process.env.KANIT; if (KANIT) fs.mkdirSync(KANIT, { recursive: true });
 const s = await baslat({ port: +process.env.PORT || 0 }), K = s.kumanda, E = "uctanuca@ornek.com", E2 = "ikinci@ornek.com"; console.log("sunucu: " + s.adres + " (yalıtılmış)"); if (process.env.HAZIR) fs.writeFileSync(process.env.HAZIR, s.adres);
 let gecen = 0, kalan = 0, yok = 0; const t = (ad, ok, ek = "") => { ok ? gecen++ : kalan++; console.log((ok ? "GEÇTİ " : "KALDI ") + ad + (ok ? "" : " · " + JSON.stringify(ek).slice(0, 700))); }, m = (ad, ok, ek) => { if (MOBIL) t("[site+mobil] " + ad, ok, ek); else { yok++; console.log("YAPILMADI [site+mobil] " + ad + " · mobil uygulama bağlı değil"); } };
@@ -26,7 +26,7 @@ const A = await cihaz(false); t("site: e-posta koduyla giriş (kodu gerçek sunu
 await A.evaluate(() => { Object.assign(S.profile, { name: "Ece Şağlı", alan: "EA", hedefPuan: 450, gunluk: 60, ok: true }); touch("profile"); });
 await git(A, "plan"); await A.locator('#main [data-a="planEkle"], #main [data-a="planIlkGorev"]').locator("visible=true").first().click(); await A.locator('form[data-s="addTask"] input[name="text"]').fill("Web görevi"); await A.locator('form[data-s="addTask"] input[name="min"]').fill("30"); await A.locator('form[data-s="addTask"]').locator('button:not([data-a])').last().click();
 await git(A, "kartlar"); await A.locator("#kartOn").fill("Sinüs teoremi"); await A.locator("#kartArka").fill("a/sinA = 2R"); await A.locator('form[data-s="addCard"] button').click();
-const duzgun = s.BANKA.filter(q => q.s === "biyoloji" && !q.p && !/[\^_{}\\<]/.test(q.o.join("") + q.q)), W = duzgun[0].id; const r1 = await coz(A, W, false);
+const duzgun = s.BANKA.filter(q => q.s === "biyoloji" && duzMu(q)), W = duzgun[0].id; const r1 = await coz(A, W, false);
 t("site: beş şıkkın hepsi doğru soruya ait, doğru cevap metni kaynakla aynı", r1.gorunen.slice().sort().join("|") === r1.hepsi.slice().sort().join("|") && r1.yesil.includes(r1.dogru), r1); await resim(A, "1-soru");
 t("site: profil, plan, kart ve yanlış hesaba yazıldı", await gor(() => profil().name === "Ece Şağlı" && gorevler().length === 1 && ((belge().cards || {}).myCards || []).length === 1 && yanlislar()[W]), belge()); const webGorev = gorevler()[0];
 const eskiSekme = await cihaz(true); t("canlıdaki eski sürüm sekmesi aynı hesapta açık", await giris2(eskiSekme)); async function giris2(p) { await p.context().addCookies((await A.context().cookies()).filter(c => c.name === "ake_s")); await p.reload(); return gor(() => p.evaluate(() => HESAP.hazir && HESAP.user && cloud.state === "cloud" && typeof alanBirlestir === "undefined")); }

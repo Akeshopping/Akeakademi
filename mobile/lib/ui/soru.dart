@@ -244,6 +244,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
     final gosterIlerleme = _evre == _Evre.soru && o != null;
     final t = context.ake;
     return CamAlani(cam: widget.model.cam, child: AkeSayfa(
+      kendiKenari: true,
       baslik: baslik,
       sinirsiz: true, // gövde kendi sütun kararını verir (geniş pencerede iki panel)
       altKatman: true, // Berrak: "Cevapla" çubuğu içeriğin üstüne biner

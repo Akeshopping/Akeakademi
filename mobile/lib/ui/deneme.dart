@@ -622,6 +622,7 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
         }
       },
       child: AkeSayfa(
+        kendiKenari: true,
         baslik: 'Deneme',
         sag: o == null
             ? null
@@ -654,10 +655,12 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
   Widget _icerik(AkeTok t, OturumYaniti o) {
     final soru = o.sorular[_sira];
     final secili = _cevaplar[soru.id];
+    final mq = MediaQuery.paddingOf(context); // yatayda çentik / sistem gezinme çubuğu payı (dikeyde 0)
+    final sol = math.max(16.0, mq.left + 8), sag = math.max(16.0, mq.right + 8);
     return Column(children: [
       Expanded(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+          padding: EdgeInsets.fromLTRB(sol, 14, sag, 12),
           children: [
             Row(children: [
               Text('Soru ${_sira + 1} / ${o.sorular.length}', style: const TextStyle(fontWeight: FontWeight.w700)),
@@ -733,7 +736,7 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
       ),
       Container(
         decoration: BoxDecoration(color: t.kart, border: Border(top: BorderSide(color: t.cizgi))),
-        padding: EdgeInsets.fromLTRB(16, 10, 16, 10 + MediaQuery.paddingOf(context).bottom),
+        padding: EdgeInsets.fromLTRB(sol, 10, sag, 10 + mq.bottom),
         child: Row(children: [
           Expanded(child: AkeDugme('Önceki', tur: DugmeTuru.cizgili, basinca: _sira == 0 ? null : () => setState(() => _sira--))),
           const SizedBox(width: 10),

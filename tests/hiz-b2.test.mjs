@@ -7,6 +7,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
+/* Sınır pencereleri takvim dakikasına göredir (lib/hiz.js). Dakikanın son saniyelerinde başlayan test iki pencereye bölünüp 30 yerine 43 kabul görüyordu (CI 51665941885, 21:00:00). Pencerenin bitmesine 8 saniyeden az varsa yeni dakika beklenir; beklentiler değişmez. */
+test.beforeEach(async () => { const k = 60000 - Date.now() % 60000; if (k < 8000) await new Promise(r => setTimeout(r, k + 50)); });
 
 const MIGRATION = readFileSync(resolve("migrations/0001_hiz_siniri.sql"), "utf8");
 const migrationDeyimleri = MIGRATION.split("\n").filter(l => !l.trim().startsWith("--")).join("\n").split(";").map(x => x.trim()).filter(Boolean);

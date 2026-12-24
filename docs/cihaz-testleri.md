@@ -34,7 +34,7 @@ Ayrı iş akışı: `.github/workflows/fiziksel-cihaz.yml`. PR #104'e `fiziksel-
 | Güvence | Nasıl sağlanıyor |
 | --- | --- |
 | Anahtar yok | GitHub OIDC + Google Workload Identity Federation (`mobile/tool/fiziksel/kimlik.sh`). Kalıcı JSON anahtarı ve GitHub gizlisi kullanılmaz |
-| Kim girebilir | Google tarafında koşul: depo numarası 1443551907, sahip numarası 342397059, yalnız `fiziksel-cihaz.yml`, yalnız PR #104 ya da main, yalnız GitHub'ın makinesi. Çatal PR kimlik alamaz |
+| Kim girebilir | Google tarafında koşul: depo numarası 1443551907, sahip numarası 342397059, yalnız `fiziksel-cihaz.yml`, yalnız PR #104 ya da main, yalnız depo sahibinin başlattığı koşu, yalnız GitHub'ın makinesi. Çatal PR kimlik alamaz |
 | Ücret oluşmaz | Her koşudan hemen önce faturalandırma okunur. Yalnız açıkça "kapalı" okunursa devam eder; hata, yetkisizlik, eksik yanıt ya da açık = hiçbir koşu başlamaz |
 | Günde en çok 5 koşu | Tek iş, tek sıra. Ayrıca her koşudan önce `refs/tags/fiziksel-kota/...` altında atomik yer ayrılır ve Google'ın kendi koşu kaydı sayılır; büyük olan esas alınır. "Gün" son 24 saattir, çünkü sıfırlanma saati belgede yazmıyor. Okunamıyorsa durur |
 | Yineleme yok | Başarısız koşu kendiliğinden yinelenmez; aynı commit'te koşulmuş iş yeniden koşmaz |
@@ -44,11 +44,41 @@ Yedi iş vardır: uygulama telefonda, tablette, katlanabilirde, iPhone'da, iPad'
 
 ### Bağlamak (bir kez)
 
+Betik dal adresinden değil **sabit commit** `7382e00` üzerinden indirilir; özeti tutmazsa hiç çalışmaz.
+
 1. console.firebase.google.com > yeni proje. Analytics kapalı, plan Spark, ödeme yöntemi yok. Bu proje yalnız test içindir.
-2. console.cloud.google.com'da o projeyi seç, sağ üstte **Cloud Shell**'i aç ve şu iki satırı çalıştır:
-   `curl -sO https://raw.githubusercontent.com/Akeshopping/Akeakademi/test/cihaz-otomasyonu/mobile/tool/fiziksel/firebase_kur.sh`
-   `bash firebase_kur.sh PROJE_KIMLIGI`
+2. console.cloud.google.com'da o projeyi seç, **Cloud Shell**'i aç ve çalıştır:
+
+```
+curl -fsSL -o firebase_kur.sh https://raw.githubusercontent.com/Akeshopping/Akeakademi/7382e007710dd9578bc48b3b7d8b47971767c858/mobile/tool/fiziksel/firebase_kur.sh
+echo "8837614277fa44e03bcfd8da70d16e0e92c596a93d236d81721b421cb35bd19d  firebase_kur.sh" | sha256sum -c - && bash firebase_kur.sh PROJE_KIMLIGI
+```
+
 3. Betiğin yazdığı tek satır gizli değildir; `mobile/cihaz_paketi/fiziksel.json` dosyasına konur.
+4. PR #104'e `fiziksel-prova` etiketi: hiçbir test koşmadan kimlik, faturalandırma, kota ve cihaz listesi doğrulanır. Prova yeşil olmadan `fiziksel-test` etiketi konmaz.
+
+Betik 14 günden eski projeyi, faturalandırması açık ya da okunamayan projeyi reddeder; faturalandırmayı yetkiden önce, hemen önce ve sonra okur. GitHub'ın hesabı kullanma izni 14 gün sonra kendiliğinden biter.
+
+### OIDC Spark planında faturalandırma olmadan çalışıyor mu
+
+Resmi belge bu soruyu açıkça yanıtlamıyor: Google'ın GitHub kılavuzunda "faturalandırmanın açık olduğunu doğrula" diye bir adım var. Bağımsız bir projede (trost-systems/emotely #242) ödeme hesabı olmayan Spark projesinde anahtarsız giriş çalışmış, dar roller yüklemede 403 almış. Kesin kanıt bizim projemizdeki provadır; ödeme istenirse betik durur ve bağlantı kurulmaz.
+
+### Testler bitince yetkiyi kaldırma planı
+
+| Ne zaman | Ne yapılır | Kim |
+| --- | --- | --- |
+| Testler sürerken | Editor yalnız test projesinde; GitHub izni 14 gün süreli; kota ve faturalandırma her koşudan önce okunur | otomatik |
+| Son gerekli koşu bitince | `fiziksel.json` boşaltılır: iş akışı koşu başlatamaz | Claude, ayrı commit |
+| Aynı gün | `firebase_kaldir.sh`: GitHub girişi kapanır, Editor kaldırılır, hesap devre dışı kalır; beş maddeyi okuyup doğrular | Alfa, Cloud Shell |
+| Yeniden test gerekirse | `firebase_kur.sh` yeniden çalıştırılır (14 günden eski proje kabul edilmediğinden yeni boş proje açılır) | Alfa |
+| Artık hiç gerekmezse | Proje Google Cloud'dan kapatılabilir. Sonuçlar GitHub'daki kanıt dallarında kalır | Alfa, isteğe bağlı |
+
+```
+curl -fsSL -o firebase_kaldir.sh https://raw.githubusercontent.com/Akeshopping/Akeakademi/7382e007710dd9578bc48b3b7d8b47971767c858/mobile/tool/fiziksel/firebase_kaldir.sh
+echo "65f37f4804252b2e3067d38d44d6f34d740eee20fa332f2610da354e8e3ce513  firebase_kaldir.sh" | sha256sum -c - && bash firebase_kaldir.sh PROJE_KIMLIGI
+```
+
+Editor'u süreli ya da koşullu yapmak mümkün değil: Google temel rollerde koşula izin vermiyor. Bu yüzden süre, GitHub'ın hesabı kullanma iznine konur. Daha dar rol (Test Lab Admin + Analytics Viewer) ancak ödeme yöntemi isteyen ayrı bir depolama alanıyla çalıştığından seçilmedi. Unutulursa: 14. günden sonra GitHub giremez, ama Editor rolü kullanılamaz halde hesapta kalır; betik yine de çalıştırılmalıdır.
 
 ### Neden Editor rolü gerekiyor
 

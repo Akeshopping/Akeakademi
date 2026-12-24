@@ -32,6 +32,7 @@ export async function baslat({ port = 0 } = {}) {
     premium: async p => { const k = kisi(p.eposta).id; DB.db.prepare("INSERT OR REPLACE INTO kod (anahtar, kid, plan, bitis, tarih) VALUES (?, ?, 'premium', '2999-01-01', 0)").run("P" + k, k); return {}; },
     veri: async p => belge(p.eposta), soru: async p => { const q = BANKA.find(x => x.id === p.id); return { ...q }; },
     cevaplar: async p => ({ satir: DB.db.prepare("SELECT c.oturum, c.soru_id, c.secim, c.dogru, o.mod FROM soru_oturum_soru c JOIN soru_oturum o ON o.id = c.oturum WHERE o.kid = ? AND c.secim IS NOT NULL").all(kisi(p.eposta).id) }),
+    oturum: async p => { const o = DB.db.prepare("SELECT id FROM soru_oturum WHERE kid = ? AND mod = 'practice' AND id IN (SELECT oturum FROM soru_oturum_soru) ORDER BY olusturma DESC").all(kisi(p.eposta).id).map(x => DB.db.prepare("SELECT soru_id, sira FROM soru_oturum_soru WHERE oturum = ? ORDER BY sira").all(x.id).map(y => y.soru_id)); return { sorular: o.find(x => x.length === 3) || [] }; },
     dusur: async p => { const k = kisi(p.eposta).id; const o = DB.db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='oturum'").get(); if (o) DB.db.prepare("DELETE FROM oturum WHERE kid = ?").run(k); return {}; },
     kes: async p => { kesinti.push({ kim: p.kim || "web", yol: new RegExp(p.yol), m: p.m || "", tur: p.tur || "yanit", n: +p.n || 1 }); return {}; }, kesinti: async () => ({ kalan: kesinti.reduce((a, k) => a + k.n, 0) }),
     baglanti: async p => { p.acik === "1" ? kapali.delete(p.kim) : kapali.add(p.kim); return {}; },

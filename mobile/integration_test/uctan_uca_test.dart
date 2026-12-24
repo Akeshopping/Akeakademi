@@ -145,7 +145,7 @@ void main() {
   Future<Map> veri(String alan) async => ((await _kumanda('veri', {'eposta': _eposta})) as Map)[alan] as Map? ?? {};
   void adim(String s) => _yaz('AKE_UCTAN|$s');
 
-  testWidgets('site ile uygulama aynı hesapta', (t) async {
+  Future<void> senaryo(WidgetTester t) async {
     final u = Uri.parse(_adres);
     expect(['10.0.2.2', '127.0.0.1'].contains(u.host) && u.scheme == 'http', isTrue, reason: 'yalnız yalıtılmış yerel sunucu');
     await GuvenliDepo().sil();
@@ -178,10 +178,14 @@ void main() {
     // 3 · üç soru: ilki yanlış, ikincisi doğru, üçüncüsünün yanıtı yolda kaybolur
     Navigator.of(t.element(find.byType(Scaffold).first)).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: m, adet: 3, ders: 'biyoloji')));
     final sorular = <Map<String, Object?>>[];
+    var ids = <dynamic>[];
+    for (var i = 0; i < 40 && ids.length != 3; i++) {
+      await t.otur(4);
+      ids = ((await _kumanda('oturum', {'eposta': _eposta})) as Map)['sorular'] as List;
+    }
+    expect(ids, hasLength(3), reason: 'sunucuda üç soruluk oturum açılmalı');
     for (var i = 0; i < 3; i++) {
-      Finder bildir() => find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('bildir-') && !sorular.any((s) => 'bildir-${s['id']}' == (w.key! as ValueKey<String>).value));
-      await t.gelsin(bildir(), ad: 'soru ${i + 1}');
-      final id = ((bildir().evaluate().first.widget.key! as ValueKey<String>).value).substring(7);
+      final id = ids[i] as String;
       final q = await _kumanda('soru', {'id': id}) as Map, o = (q['o'] as List).cast<String>(), a = q['a'] as int, dogruMu = i > 0, sec = dogruMu ? a : (a + 1) % 5;
       Finder sik(int j) => find.text(_duz(o[j]), findRichText: true);
       final siklar = <String>[], yer = <(double, double, int)>[];
@@ -271,8 +275,18 @@ void main() {
       gorulen.add(g['text'] as String);
     }
     await not('mobil3', {'kalici': kalici, 'yeniden': true, 'gorevler': gorulen});
-    adim('TAMAM');
-    await _kumanda('koy', {'ad': 'mobil-3'});
     await GuvenliDepo().sil();
-  }, timeout: const Timeout(Duration(minutes: 25)));
+  }
+
+  testWidgets('site ile uygulama aynı hesapta', (t) async {
+    try {
+      await senaryo(t);
+      expect(t.takeException(), isNull, reason: 'taşma ya da çizim hatası');
+      adim('TAMAM');
+      await _kumanda('koy', {'ad': 'mobil-3'});
+    } catch (h, iz) {
+      adim('KALDI|${'$h'.replaceAll('\n', ' ')} · ${'$iz'.split('\n').where((x) => x.contains('uctan_uca_test')).take(4).join(' ← ')}');
+      rethrow;
+    }
+  }, timeout: const Timeout(Duration(minutes: 30)));
 }

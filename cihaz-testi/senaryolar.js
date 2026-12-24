@@ -109,8 +109,9 @@ sen("gorsel", "Açılış, görseller ve depolama", async () => {
 sen("gezinme", "Gezinme, geri tuşu, taşma, alt çubuk", async () => {
   await ac({ kim: "premium" }); const kotu = [], ort = [], sayi = [];
   for (const y of ROTA) { await git(y); if (tasma() > 0) kotu.push([y, tasma()]); if (/NaN|undefined|Infinity/.test(metin())) sayi.push(y);
-    W.scrollTo(0, D().documentElement.scrollHeight); await bekle(90); const son = bul("#main a,#main button,footer a").filter(x => !x.closest(".tabbar") && W.getComputedStyle(x).position !== "fixed" && !x.closest(".composer")).pop(), t = bul(".tabbar")[0];
-    if (son && t && son.getBoundingClientRect().bottom > t.getBoundingClientRect().top + 1) ort.push([y, son.textContent.trim().slice(0, 30)]); }
+    /* Yavaş cihazda sayfa boyu geç oturur: en alta yeniden kaydırılır, örtme 1,5 saniye boyunca sürüyorsa hatadır */
+    let son, ortulu = true; for (let i = 0; i < 6 && ortulu; i++) { W.scrollTo(0, D().documentElement.scrollHeight); await bekle(i ? 250 : 90); son = bul("#main a,#main button,footer a").filter(x => !x.closest(".tabbar") && W.getComputedStyle(x).position !== "fixed" && !x.closest(".composer")).pop(); const t = bul(".tabbar")[0]; ortulu = !!(son && t && son.getBoundingClientRect().bottom > t.getBoundingClientRect().top + 1); }
+    if (ortulu) ort.push([y, son.textContent.trim().slice(0, 30), Math.round(son.getBoundingClientRect().bottom), Math.round(bul(".tabbar")[0].getBoundingClientRect().top), W.innerHeight]); }
   k(ROTA.length + " ekranda yatay taşma yok", !kotu.length, kotu); k("alt çubuk son düğmeyi örtmüyor", !ort.length, ort); k("bozuk sayı ya da metin yok", !sayi.length, sayi);
   await git("plan"); await git("gelisim");
   /* iOS Safari, dokunulmadan (kodla) açılan geçmiş adımlarını atlar; geri çağrısı test sayfasından çıkarır (koşu 51465687868: boş sayfa). Orada denenmez, geçti de yazılmaz. */

@@ -8,12 +8,12 @@ on:
 
 permissions:
   contents: read
-concurrency: { group: "uctan-uca-${{ github.ref }}", cancel-in-progress: true }
 env:
   AKE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
 
 jobs:
   paket:
+    concurrency: { group: "uctan-uca-paket-${{ github.ref }}", cancel-in-progress: true }   # iş düzeyinde: başka bir etiketin atlanan koşusu süreni iptal etmesin
     name: Uygulama paketi (test sunucusu adresiyle)
     if: github.event_name == 'workflow_dispatch' || (github.event.action == 'labeled' && contains(fromJSON('["cihaz-testi","uctan-uca"]'), github.event.label.name)) || (github.event.action != 'labeled' && (contains(github.event.pull_request.labels.*.name, 'cihaz-testi') || contains(github.event.pull_request.labels.*.name, 'uctan-uca')))
     runs-on: ubuntu-latest
@@ -29,6 +29,7 @@ jobs:
         with: { name: uctan-uca-paket, path: mobile/build/app/outputs/flutter-apk/app-debug.apk, retention-days: 7 }
 
   kos:
+    concurrency: { group: "uctan-uca-kos-${{ github.ref }}", cancel-in-progress: true }
     name: Site + uygulama aynı hesapta (Android emülatörü; gerçek cihaz DEĞİL)
     needs: [paket]   # paket ayrı makinede derlenir: Gradle belleği emülatörün sistemini çökertiyordu (koşu 51565247962)
     runs-on: ubuntu-latest

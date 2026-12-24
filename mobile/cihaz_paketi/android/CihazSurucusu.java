@@ -1,11 +1,17 @@
 package com.akeakademi.ake_akademi;
 
+import android.app.Activity;
 import android.app.Instrumentation;
 import android.app.UiAutomation;
 import android.content.Context;
 import android.os.ParcelFileDescriptor;
 import android.util.Log;
+import android.view.View;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
 import androidx.test.platform.app.InstrumentationRegistry;
+import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry;
+import androidx.test.runner.lifecycle.Stage;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -39,7 +45,7 @@ final class CihazSurucusu {
       while (System.currentTimeMillis() - sonSatir < 480000) bekle(5000);
       Log.e(ETIKET, "test 8 dakikadır ilerlemiyor; koşu bitiriliyor. Önde: " + onde());
       yap("ekran|TAKILDI");
-      InstrumentationRegistry.getInstrumentation().finish(android.app.Activity.RESULT_CANCELED, new android.os.Bundle());
+      InstrumentationRegistry.getInstrumentation().finish(Activity.RESULT_CANCELED, new android.os.Bundle());
     } catch (Throwable e) { Log.e(ETIKET, "nöbetçi durdu", e); }
   }
 
@@ -118,6 +124,30 @@ final class CihazSurucusu {
     return false;
   }
 
+  /**
+   * Klavye uygulamalarının kullandığı giriş yolu: odaktaki görünümün InputConnection'ı (commitText / deleteSurroundingText). Türkçe harfler de böyle yazılır.
+   * `input text` kullanılmaz: tuş klavye uygulamasından geçer; yavaş emülatörde klavye 2,5 sn içinde yanıt vermeyince sistem aynı tuşu iki kez iletiyor (koşu 51665941797: "ccihaz@").
+   */
+  private static String klavye(String yazi, int sil) throws Exception {
+    final InputConnection[] b = new InputConnection[1];
+    Instrumentation ins = InstrumentationRegistry.getInstrumentation();
+    for (int i = 0; i < 20 && b[0] == null; i++) {
+      ins.runOnMainSync(() -> {
+        for (Activity a : ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED)) {
+          View v = a.getWindow().getDecorView().findFocus();
+          if (v != null && v.onCheckIsTextEditor()) b[0] = v.onCreateInputConnection(new EditorInfo());
+        }
+      });
+      if (b[0] == null) bekle(250);
+    }
+    if (b[0] == null) return "YAPILMADI odakta yazı alanı yok";
+    if (sil > 0) ins.runOnMainSync(() -> { b[0].setSelection(sil, sil); b[0].deleteSurroundingText(sil, 0); });
+    if (yazi != null) for (int i = 0; i < yazi.length(); i++) { final String h = yazi.substring(i, i + 1); ins.runOnMainSync(() -> b[0].commitText(h, 1)); bekle(80); }
+    ins.runOnMainSync(() -> b[0].closeConnection());
+    bekle(300);
+    return "tamam";
+  }
+
   private static String yap(String k) throws Exception {
     String[] p = k.split("\\|");
     String d = p.length > 1 ? p[1] : "";
@@ -165,15 +195,9 @@ final class CihazSurucusu {
         sh("cmd connectivity airplane-mode " + (d.equals("1") ? "enable" : "disable"));
         bekle(3000);
         return sh("settings get global airplane_mode_on").equals(d) ? "tamam" : "YAPILMADI uçak modu değişmedi";
-      case "sil":   // odaktaki alanı gerçek tuşlarla boşaltır
-        sh("input keyevent 123");
-        for (int i = 0; i < Integer.parseInt(d); i++) sh("input keyevent 67");
-        return "tamam";
-      case "gir":   // gerçek klavye girişi (yalnız harf ve rakam)
-        if (!d.matches("[A-Za-z0-9@.]+")) return "YAPILMADI desteklenmeyen yazı";
-        for (char h : d.toCharArray()) { sh("input text " + h); bekle(150); }   // insan hızında: tek seferde yollanınca yüklü emülatörün klavyesi harf atlıyor (koşu 51465687868)
-        bekle(500);
-        return "tamam";
+      case "sil":
+      case "gir":
+        return klavye(p[0].equals("sil") ? null : d, p[0].equals("sil") ? Integer.parseInt(d) : 0);
       case "geri":
         sh("input keyevent 4");
         bekle(800);
@@ -181,14 +205,6 @@ final class CihazSurucusu {
         yap("ekran|A9-uygulama-kapandi");
         oneGetir();   // arka planda kare çizilmez, test sonsuza dek bekler (koşu 51657515610: 27 dk boşa): uygulama öne alınır, madde KALDI yazılır
         return "uygulama kapandi";
-      case "yapistir": {   // Türkçe harfler: panoya konur, Ctrl+V tuşlarıyla yapıştırılır
-        android.content.ClipboardManager pano = (android.content.ClipboardManager) InstrumentationRegistry.getInstrumentation().getTargetContext().getSystemService(Context.CLIPBOARD_SERVICE);
-        InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> pano.setPrimaryClip(android.content.ClipData.newPlainText("ake", d)));
-        bekle(300);
-        sh("input keycombination 113 50");
-        bekle(800);
-        return "tamam";
-      }
       case "bol": {
         if (d.equals("0")) {
           sh("am force-stop com.android.settings");

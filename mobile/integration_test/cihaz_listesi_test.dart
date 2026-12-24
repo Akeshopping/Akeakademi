@@ -176,7 +176,7 @@ extension on WidgetTester {
 
   String _alan(String anahtar) => widget<TextField>(_k(anahtar)).controller!.text;
 
-  /// Metni cihazın kendi giriş yolundan yazar (önce eski metni siler). Android: gerçek tuşlar; Türkçe harfler tuş olarak yollanamadığından panodan yapıştırılır. iOS: klavyenin de kullandığı UIKit girişi.
+  /// Metni cihazın kendi giriş yolundan yazar (önce eski metni siler). Android: klavyelerin kullandığı InputConnection; iOS: klavyenin kullandığı UIKit girişi. Ekrandaki klavyenin tuşuna basılmaz.
   /// `enterText` yalnız sürücü yokken kullanılır: cihazın klavye bağlantısını atladığı için gerçek iPhone'da sistem eski metni geri yolluyor (koşu 51657515610: A2, A4, B1).
   /// Alandaki metin her durumda doğrulanır; klavye kapanınca da durmalıdır.
   Future<void> metin(String anahtar, String deger) async {
@@ -184,7 +184,7 @@ extension on WidgetTester {
       await bas(_k(anahtar));
       final eski = _alan(anahtar).length;
       if (eski > 0) await _surucu('sil|$eski');
-      await _surucu('${_iosSurucu || RegExp(r'^[A-Za-z0-9@.]+$').hasMatch(deger) ? 'gir' : 'yapistir'}|$deger');
+      await _surucu('gir|$deger');
       for (var i = 0; i < 60 && _alan(anahtar) != deger; i++) {
         await otur(3); // yavaş cihazda tuşlar geç işlenir
       }

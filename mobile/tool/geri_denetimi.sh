@@ -8,9 +8,9 @@ onde() { $ADB shell dumpsys activity activities | grep -m1 ResumedActivity | gre
 satir() { $ADB logcat -d -v raw -s flutter:V | grep -a 'AKE_GERI|' | tail -1 | tr -d '\r'; }
 hazir() { for _ in $(seq 1 60); do [ "$(satir)" = "AKE_GERI|hazir" ] && return 0; sleep 2; done; return 1; }
 bekle() { for _ in $(seq 1 10); do satir | grep -q "$1" && onde && return 0; sleep 1; done; return 1; }
-geri() { if [ "$1" = tus ]; then $ADB shell input keyevent 4; else $ADB shell input swipe 2 $((Y / 2)) $((X * 7 / 10)) $((Y / 2)) 250; fi; }
-# Emülatör kaydırmayı kaçırabiliyor (koşu 51672103994). Hareket yalnız HİÇBİR ŞEY değişmediyse ve uygulama öndeyse yinelenir (en çok 3); uygulama kapandıysa ya da başka yere gittiyse hemen KALDI.
-adim() { local tur=$1 bekl=$2 once i; once=$(satir); for i in 1 2 3; do geri "$tur"; bekle "$bekl" && { [ $i = 1 ] || yaz "not · $tur: hareket $i. denemede algılandı"; return 0; }; { onde && [ "$(satir)" = "$once" ]; } || return 1; done; return 1; }
+geri() { if [ "$1" = tus ]; then $ADB shell input keyevent 4; else $ADB shell input swipe 2 $((Y / 2)) $((X * 7 / 10)) $((Y / 2)) "${2:-250}"; fi; }
+# Emülatör kaydırmayı kaçırabiliyor (koşu 51672103994). Yavaş makinede kısa hareket tek noktaya iniyor; süre her denemede uzar. Hareket yalnız HİÇBİR ŞEY değişmediyse ve uygulama öndeyse yinelenir (en çok 3); uygulama kapandıysa ya da başka yere gittiyse hemen KALDI.
+adim() { local tur=$1 bekl=$2 once i; once=$(satir); for i in 1 2 3; do geri "$tur" $((250 * i * i)); bekle "$bekl" && { [ $i = 1 ] || yaz "not · $tur: hareket $i. denemede algılandı"; return 0; }; { onde && [ "$(satir)" = "$once" ]; } || return 1; done; return 1; }
 yaz "### Geri tuşu denetimi (EMÜLATÖR, Android $($ADB shell getprop ro.build.version.release | tr -d '\r'), API $($ADB shell getprop ro.build.version.sdk | tr -d '\r'))"
 $ADB uninstall $P >/dev/null 2>&1; timeout 300 $ADB install -r -t cihaz-apk/geri.apk >/dev/null || { yaz "KURULAMADI"; exit 1; }
 IFS=x read -r X Y < <($ADB shell wm size | tail -1 | grep -oE '[0-9]+x[0-9]+')

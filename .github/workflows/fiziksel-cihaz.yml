@@ -1,6 +1,6 @@
 name: FİZİKSEL cihaz testleri (gerçek telefon ve tabletler)
 
-# `fiziksel-prova` etiketi: hiçbir test koşmadan ve kota harcamadan bağlantıyı (kimlik, faturalandırma, kota, cihaz listesi) doğrular.
+# `fiziksel-prova` etiketi: hiçbir test koşmadan ve kota harcamadan bağlantıyı (kimlik, faturalandırma, kota, cihaz listesi) doğrular ve paketleri derler.
 # Testler yalnız iki yoldan başlar: PR'a `fiziksel-test` etiketi koymak ya da main'de elle çalıştırmak. Başka hiçbir etikete, işe ya da yola bağlı DEĞİLDİR; paketleri kendisi derler.
 # Google kimliği: GitHub OIDC (anahtar yok). Kimliği yalnız `prova` ve `kos` işleri alabilir; Google tarafındaki koşul depo + bu dosya + PR #104/main ile sınırlıdır (mobile/tool/fiziksel/firebase_kur.sh).
 # Bütün fiziksel koşular TEK işte ve TEK sırada (concurrency) yapılır; günlük 5 koşu sınırı ayrıca atomik defterle korunur (kota.py). Sağlayıcı bağlı değilse iş KIRMIZI olur, "atlandı" diye gizlenmez.
@@ -33,7 +33,7 @@ jobs:
 
   android-paket:
     name: Android paketi (fiziksel koşu için)
-    if: github.event_name == 'workflow_dispatch' || (github.event.label.name == 'fiziksel-test' && github.event.pull_request.head.repo.full_name == github.repository)
+    if: github.event_name == 'workflow_dispatch' || (contains(fromJSON('["fiziksel-test","fiziksel-prova"]'), github.event.label.name) && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 40
     defaults: { run: { working-directory: mobile } }
@@ -53,7 +53,7 @@ jobs:
 
   ios-paket:
     name: iPhone ve iPad paketi (fiziksel koşu için)
-    if: github.event_name == 'workflow_dispatch' || (github.event.label.name == 'fiziksel-test' && github.event.pull_request.head.repo.full_name == github.repository)
+    if: github.event_name == 'workflow_dispatch' || (contains(fromJSON('["fiziksel-test","fiziksel-prova"]'), github.event.label.name) && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: macos-latest
     timeout-minutes: 60
     defaults: { run: { working-directory: mobile } }

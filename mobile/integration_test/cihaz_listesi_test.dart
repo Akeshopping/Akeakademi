@@ -38,7 +38,11 @@ class _Yapilmadi implements Exception {
   _Yapilmadi(this.neden);
 }
 
-void _yaz(String s) => print(s); // ignore: avoid_print
+void _yaz(String s) {
+  print(s); // ignore: avoid_print
+  // Gerçek iPhone'da print günlüğe düşmeyebilir: aynı satırlar geçici dosyaya da yazılır, RunnerTests.m (ZAkeGunluk) sonunda basar.
+  if (Platform.isIOS) File('${Directory.systemTemp.path}/ake_sonuc.txt').writeAsStringSync('$s\n', mode: FileMode.append, flush: true);
+}
 
 int _istekNo = 0;
 

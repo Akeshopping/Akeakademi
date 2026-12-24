@@ -79,12 +79,12 @@ def modeller():
     v = lambda *x: [{'versionId': i, 'deviceCapacity': 'DEVICE_CAPACITY_HIGH'} for i in x]
     return {'android': [dict(id='emu', name='Small Phone', form='VIRTUAL', formFactor='PHONE', supportedVersionIds=['36'], screenX=1080, screenY=2400, screenDensity=420, perVersionInfo=v('36')), dict(id='shiba', name='Pixel 8', form='PHYSICAL', formFactor='PHONE', supportedVersionIds=['34'], screenX=1080, screenY=2400, screenDensity=420, perVersionInfo=v('34')),
                         dict(id='tangorpro', name='Pixel Tablet', form='PHYSICAL', formFactor='TABLET', supportedVersionIds=['34'], screenX=1600, screenY=2560, screenDensity=320, perVersionInfo=v('34')), dict(id='felix', name='Pixel Fold', form='PHYSICAL', formFactor='PHONE', supportedVersionIds=['34'], screenX=2208, screenY=1840, screenDensity=420, perVersionInfo=v('34'))],
-            'ios': [dict(id='iphone15pro', name='iPhone 15 Pro', supportedVersionIds=['18.0'], perVersionInfo=v('18.0')), dict(id='ipad10', name='iPad (10th generation)', supportedVersionIds=['16.6'], perVersionInfo=v('16.6'))]}
+            'ios': [dict(id='iphone16pro', name='iPhone 16 Pro', supportedVersionIds=['18.0'], perVersionInfo=v('18.0')), dict(id='iphonese3', name='iPhone SE 3', supportedVersionIds=['16.6'], perVersionInfo=v('16.6'))]}
 
 
 class Sahne:
     """Sahte gcloud: yalnız çağrıları kaydeder, istenen yanıtı verir."""
-    def __init__(self, fatura=(0, json.dumps(ACIK), ''), kod=0, kanit=True, xcode=('26.5',)): self.cagri, self.fatura, self.kod, self.kanit, self.xcode, self.sayi = [], fatura, kod, kanit, xcode, 0
+    def __init__(self, fatura=(0, json.dumps(ACIK), ''), kod=0, kanit=True, xcode=('26.5',), gunluk='AKE_MADDE|A1|GECTI|1|'): self.gunluk = gunluk; self.cagri, self.fatura, self.kod, self.kanit, self.xcode, self.sayi = [], fatura, kod, kanit, xcode, 0
     def komut(self, *a):
         self.cagri.append(a); m = modeller()
         if a[0] == 'billing': return self.fatura
@@ -93,7 +93,7 @@ class Sahne:
         if 'versions' in a: return 0, json.dumps([{'id': i, 'supportedXcodeVersionIds': list(self.xcode)} for i in ('18.0', '16.6')]), ''
         if a[0] == 'storage':
             d = pathlib.Path(a[-1])
-            if self.kanit: (d / 'logcat').write_text('AKE'); (d / 'a.png').write_bytes(b'x')
+            if self.kanit: (d / 'logcat').write_text(self.gunluk); (d / 'a.png').write_bytes(b'x')
             return 0, '', ''
         self.sayi += 1; return self.kod, '', f'Test [matrix-abc{self.sayi}] has been created\nstorage/browser/k/{self.sayi}/]'
     def baslayan(self): return [a for a in self.cagri if a[:2] == ('firebase', 'test') and a[3] == 'run']
@@ -107,12 +107,12 @@ class Yurutme(unittest.TestCase):
         sg = Firebase({'proje': 'p1'}, komut=sahne.komut, getir=lambda *a: {}, simdi=s)
         return g, s, lambda **k: kos.yurut(sg, Defter('o/r', 'firebase', commit, api=g, simdi=s), kok=t / 'kanit', commit=commit, ozetle=k.pop('ozetle', lambda *a: 0), goruntu=lambda d: None, bugun=dt.date(2026, 12, 24), onceki=k.pop('onceki', lambda b: {'sonuc': 'GECTI'}))
     def test_bir_gunde_bes_kosu_kalani_ertesi_gun(self):
-        S = Sahne(); g, s, y = self.kur(S); r = y(); self.assertEqual([x['sonuc'] for x in r], ['GECTI'] * 5 + ['KOTA'] * 2); self.assertEqual(len(S.baslayan()), 5)
+        S = Sahne(); g, s, y = self.kur(S); r = y(); self.assertEqual([x['sonuc'] for x in r], ['GECTI'] * 5 + ['KOTA'] * 4); self.assertEqual(len(S.baslayan()), 5)
         y(); self.assertEqual(len(S.baslayan()), 5, 'yeniden çalıştırma kota aşmaz, koşuyu yinelemez')
-        s.ileri(hours=25); r = y(); self.assertEqual(len(S.baslayan()), 7); self.assertEqual([x['sonuc'] for x in r], ['GECTI'] * 7)
+        s.ileri(hours=25); r = y(); self.assertEqual(len(S.baslayan()), 7); self.assertEqual([x['sonuc'] for x in r], ['GECTI'] * 7 + ['CIHAZ_YOK'] * 2, 'iPad katalogda yok: iPhone sonucu yerine geçmez')
     def test_yalniz_fiziksel_cihaz_ve_kanit_alanlari(self):
         S = Sahne(); r = self.kur(S)[2](); modeller = [next(x for x in a if x.startswith('model=')).split(',')[0] for a in S.baslayan()]
-        self.assertEqual(modeller, ['model=shiba', 'model=tangorpro', 'model=felix', 'model=iphone15pro', 'model=ipad10'])
+        self.assertEqual(modeller, ['model=shiba', 'model=iphonese3', 'model=tangorpro', 'model=iphonese3', 'model=felix'])
         for x in r[:5]: self.assertTrue(x['matris'].startswith('matrix-') and x['cihaz'] and x['isletim_sistemi'] and x['commit'] and x['tur'] == 'FIZIKSEL')
         for a in S.baslayan(): self.assertEqual(a[a.index('--num-flaky-test-attempts') + 1], '0')
     def test_faturalandirma_okunamazsa_hicbir_kosu_baslamaz(self):
@@ -121,15 +121,17 @@ class Yurutme(unittest.TestCase):
     def test_kosular_arasinda_faturalandirma_acilirsa_kalan_durur(self):
         S = Sahne(); y = self.kur(S)[2]
         def oz(*a): S.fatura = (0, json.dumps({**ACIK, 'billingEnabled': True}), ''); return 0
-        r = y(ozetle=oz); self.assertEqual([x['sonuc'] for x in r], ['GECTI'] + ['DURDU'] * 6); self.assertEqual(len(S.baslayan()), 1)
+        r = y(ozetle=oz); self.assertEqual([x['sonuc'] for x in r], ['GECTI'] + ['DURDU'] * 8); self.assertEqual(len(S.baslayan()), 1)
     def test_kapanistan_sonra_baslamaz(self):
         with self.assertRaises(Durdu): Firebase({'proje': 'p1'}).acik_mi(dt.date(2027, 9, 30))
         Firebase({'proje': 'p1'}).acik_mi(dt.date(2027, 9, 29))
     def test_eksik_kanit_ya_da_kalan_test_gecti_sayilmaz(self):
-        r = self.kur(Sahne(kanit=False))[2](); self.assertEqual({x['sonuc'] for x in r[:5]}, {'KALDI'}); self.assertIn('ekran görüntüsü', r[0]['eksik_kanit'])
+        r = self.kur(Sahne(kanit=False))[2](); self.assertEqual([x['sonuc'] for x in r[:3]], ['KALDI', 'KALDI', 'ALTYAPI']); self.assertIn('ekran görüntüsü', r[0]['eksik_kanit'])
         self.assertEqual({x['sonuc'] for x in self.kur(Sahne())[2](ozetle=lambda *a: 1)[:5]}, {'KALDI'}); self.assertEqual({x['sonuc'] for x in self.kur(Sahne(kod=1))[2]()[:5]}, {'KALDI'})
+    def test_paket_hic_calismazsa_ayni_turun_kalani_kota_harcamaz(self):
+        S = Sahne(gunluk='INSTALL_FAILED'); g, _, y = self.kur(S); r = y(); self.assertEqual([x['sonuc'] for x in r], ['KALDI', 'KALDI'] + ['ALTYAPI'] * 7); self.assertEqual(len(g.ref), 2)
     def test_desteklenmeyen_xcode_kota_harcamaz(self):
-        S = Sahne(xcode=('15.0',)); g, _, y = self.kur(S); r = y(); self.assertEqual([x['sonuc'] for x in r], ['GECTI'] * 3 + ['PAKET_UYGUN_DEGIL'] * 4); self.assertEqual(len(g.ref), 3)
+        S = Sahne(xcode=('15.0',)); g, _, y = self.kur(S); r = y(); self.assertEqual([x['sonuc'] for x in r], ['GECTI', 'PAKET_UYGUN_DEGIL', 'GECTI', 'PAKET_UYGUN_DEGIL', 'GECTI', 'PAKET_UYGUN_DEGIL', 'PAKET_UYGUN_DEGIL', 'CIHAZ_YOK', 'CIHAZ_YOK']); self.assertEqual(len(g.ref), 3)
     def test_onceki_sonuc_kanittan_okunur(self):
         import os; os.environ['GITHUB_REPOSITORY'] = 'o/r'; b = {'is': 'telefon', 'commit': 'c' * 40, 'kosu': '7', 'deneme': '1'}
         api = lambda y: {'content': base64.b64encode(json.dumps([{'is': 'telefon', 'sonuc': 'KALDI', 'matris': 'matrix-a'}]).encode()).decode()}
@@ -188,7 +190,7 @@ class Sayac(unittest.TestCase):
 class Ayar(unittest.TestCase):
     def test_baglanti_yoksa_basari_yazilmaz(self):
         import os; t = pathlib.Path(tempfile.mkdtemp()); self.addCleanup(os.chdir, os.getcwd()); os.chdir(t); (t / 'cihaz_paketi').mkdir(); (t / 'cihaz_paketi/fiziksel.json').write_text('{"saglayici": ""}')
-        self.assertEqual(kos.main('kos'), 1); r = json.loads((t / 'kanit-cihaz/fiziksel.json').read_text()); self.assertEqual({x['sonuc'] for x in r}, {'DURDU'}); self.assertEqual(len(r), 7)
+        self.assertEqual(kos.main('kos'), 1); r = json.loads((t / 'kanit-cihaz/fiziksel.json').read_text()); self.assertEqual({x['sonuc'] for x in r}, {'DURDU'}); self.assertEqual(len(r), 9)
 
 
 if __name__ == '__main__': unittest.main()

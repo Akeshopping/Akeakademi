@@ -20,6 +20,8 @@ def getir(adres, anahtar):
 
 class Firebase(Saglayici):
     ad, kapanis = 'firebase', dt.date(2027, 9, 30)
+    # 25 Aralık 2026 kataloğuna göre ilk seçimler (katalogda yoksa kendiliğinden seçilir): yaygın Samsung telefon, açılınca tablet genişliğine çıkan katlanabilir (kapaklı değil)
+    TERCIH = {'telefon': ['pa1q'], 'tablet': ['TB370FU', 'gts8uwifi', 'tangorpro'], 'katlanabilir': ['comet', 'rango', 'felix'], 'iphone': ['iphonese3'], 'iphone-2': ['iphone16pro']}
 
     def __init__(self, ayar, komut=komut, getir=getir, simdi=lambda: dt.datetime.now(dt.timezone.utc)):
         super().__init__(ayar); self.proje, self.komut, self.getir, self.simdi, self._m = ayar['proje'], komut, getir, simdi, {}
@@ -66,18 +68,19 @@ class Firebase(Saglayici):
         return s
 
     def _modeller(self, tur):
-        if tur not in self._m: self._m[tur] = [m for m in self._json('firebase', 'test', tur, 'models', 'list') if (m.get('form') == 'PHYSICAL' or (tur == 'ios' and not m.get('form'))) and m.get('supportedVersionIds')]
+        if tur not in self._m: self._m[tur] = [m for m in self._json('firebase', 'test', tur, 'models', 'list') if not any('deprecated' in e for e in m.get('tags', [])) and (m.get('form') == 'PHYSICAL' or (tur == 'ios' and not m.get('form'))) and m.get('supportedVersionIds')]
         return self._m[tur]
 
     def cihaz_sec(self, grup):
-        tur = 'ios' if grup in ('iphone', 'ipad') else 'android'
+        tur = 'ios' if grup in ('iphone', 'iphone-2', 'ipad') else 'android'
         katla, ad, L = re.compile(r'fold|flip', re.I), lambda m: m.get('name', ''), self._modeller(tur)
         en = lambda m: min(int(m.get('screenX', 0)), int(m.get('screenY', 0))) * 160 / int(m.get('screenDensity') or 1)
-        sec = {'telefon': lambda m: m.get('formFactor') == 'PHONE' and not katla.search(ad(m)) and en(m) < 600, 'tablet': lambda m: not katla.search(ad(m)) and (m.get('formFactor') == 'TABLET' or en(m) >= 600), 'katlanabilir': lambda m: bool(katla.search(ad(m))),
+        sec = {'telefon': lambda m: m.get('formFactor') == 'PHONE' and not katla.search(ad(m)) and en(m) < 600, 'tablet': lambda m: not katla.search(ad(m)) and (m.get('formFactor') == 'TABLET' or en(m) >= 600), 'katlanabilir': lambda m: 'fold' in ad(m).lower(), 'iphone-2': lambda m: m['id'] in self.TERCIH['iphone-2'],
                'iphone': lambda m: 'iphone' in m['id'].lower(), 'ipad': lambda m: 'ipad' in m['id'].lower()}[grup]
         surum = lambda m: max(m['supportedVersionIds'], key=lambda v: [int(x) for x in re.findall(r'\d+', v)] or [0]); ana = lambda m: int(re.findall(r'\d+', surum(m))[0])
         kap = lambda m: max([{'HIGH': 3, 'MEDIUM': 2, 'LOW': 1}.get(v.get('deviceCapacity', '').replace('DEVICE_CAPACITY_', ''), 0) for v in m.get('perVersionInfo', []) if v.get('versionId') in (None, surum(m))] or [0])
         l = sorted((m for m in L if sec(m) and ana(m) >= (16 if tur == 'ios' else 26)), key=lambda m: (-kap(m), -ana(m), m['id']))
+        l.sort(key=lambda m: (self.TERCIH.get(grup, []) + [m['id']]).index(m['id']))
         return {'model': l[0]['id'], 'ad': ad(l[0]), 'surum': surum(l[0])} if l else None
 
     def xcode_destegi(self, surum):

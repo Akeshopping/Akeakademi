@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """FİZİKSEL cihaz koşuları. Kullanım: kos.py denetle | kos.py prova | kos.py kos      (cd mobile; ayar: cihaz_paketi/fiziksel.json)
-Yedi iş sırayla koşar (uygulama: telefon, tablet, katlanabilir, iPhone, iPad; gerçek Safari: iPhone, iPad). Günde en çok 5 koşu olduğundan kalanlar "KOTA" diye yazılır ve ertesi gün aynı commit'te
+İşler sırayla koşar (uygulama: telefon, tablet, katlanabilir, iki iPhone, iPad; gerçek Safari: iki iPhone, iPad). Paket bir cihazda hiç çalışmadıysa (sonuç satırı yok) aynı türün kalanları kota harcamadan ALTYAPI diye durur. Günde en çok 5 koşu olduğundan kalanlar "KOTA" diye yazılır ve ertesi gün aynı commit'te
 kaldığı yerden sürer. Başarısız koşu kendiliğinden yinelenmez. Her koşudan hemen önce faturalandırma ve kota yeniden okunur; biri bile okunamazsa kalan hiçbir koşu başlamaz.
 Emülatör ve simülatör sonuçları buraya hiçbir zaman yazılmaz (onlar cihaz-lab.yml'de)."""
 import base64, datetime as dt, json, os, pathlib, subprocess, sys
@@ -10,9 +10,10 @@ from firebase import Firebase
 
 SAGLAYICILAR = {'firebase': Firebase}
 APK = dict(tur='android', paket='cihaz-apk/app-debug.apk', test='cihaz-apk/app-debug-androidTest.apk')
-ISLER = [dict(ad='telefon', grup='telefon', **APK), dict(ad='tablet', grup='tablet', **APK), dict(ad='katlanabilir', grup='katlanabilir', **APK),
-         dict(ad='iphone', grup='iphone', tur='ios', paket='cihaz-ios/paket.zip'), dict(ad='ipad', grup='ipad', tur='ios', paket='cihaz-ios/paket.zip'),
-         dict(ad='iphone-safari', grup='iphone', tur='ios', paket='cihaz-ios/safari.zip', safari=True), dict(ad='ipad-safari', grup='ipad', tur='ios', paket='cihaz-ios/safari.zip', safari=True)]
+IOS, SAF = dict(tur='ios', paket='cihaz-ios/paket.zip'), dict(tur='ios', paket='cihaz-ios/safari.zip', safari=True)
+ISLER = [dict(ad='telefon', grup='telefon', **APK), dict(ad='iphone', grup='iphone', **IOS), dict(ad='tablet', grup='tablet', **APK), dict(ad='iphone-safari', grup='iphone', **SAF), dict(ad='katlanabilir', grup='katlanabilir', **APK),
+         dict(ad='iphone-2', grup='iphone-2', **IOS), dict(ad='iphone-2-safari', grup='iphone-2', **SAF),
+         dict(ad='ipad', grup='ipad', **IOS), dict(ad='ipad-safari', grup='ipad', **SAF)]   # iPad: sağlayıcının kataloğunda yoksa CIHAZ_YOK yazılır; iPhone sonucu iPad yerine geçmez
 
 
 def ayar_oku(yol='cihaz_paketi/fiziksel.json'):
@@ -26,6 +27,9 @@ def kanit_denetle(d, k):
     """Bir gerçek koşunun kanıtı eksikse sonuç geçti sayılmaz."""
     e = [ad for ad, var in (('matris kimliği', k.get('matris')), ('günlük', any((d / x).exists() for x in ('logcat.txt', 'syslog.txt', 'xcodebuild.txt'))), ('ekran görüntüsü', any(d.rglob('*.png')) or any(d.rglob('*.jpg')))) if not var]
     return e
+
+
+def calisti(d): return any(x in f.read_text(encoding='utf-8', errors='replace') for f in d.glob('*.txt') if f.name != 'cihaz.txt' for x in ('AKE_MADDE|', 'AKE_SAFARI|'))
 
 
 def goruntu_cikar(d):
@@ -51,13 +55,14 @@ def onceki_sonuc(b, api=gh):
 
 
 def yurut(sg, defter, isler=ISLER, kok=pathlib.Path('kanit-cihaz'), commit='', ozetle=ozetle, goruntu=goruntu_cikar, bugun=None, onceki=onceki_sonuc):
-    kok.mkdir(exist_ok=True); satir, dur = [], None
+    kok.mkdir(exist_ok=True); satir, dur, bozuk = [], None, {}
     bitmis = defter.commit_kosulari()   # bu commit'te koşulmuş iş kendiliğinden yinelenmez
     for is_ in map(dict, isler):
         r = dict(tur='FIZIKSEL', saglayici=sg.ad, **{'is': is_['ad']}, commit=commit)
         try:
             if is_['ad'] in bitmis: satir.append({**onceki(bitmis[is_['ad']]), **r}); continue
             if dur: raise dur
+            if is_['tur'] in bozuk: satir.append({**r, 'sonuc': 'ALTYAPI', 'neden': f"{bozuk[is_['tur']]} koşusunda test hiç çalışmadı; neden bulunmadan kota harcanmadı"}); continue
             sg.acik_mi(bugun); c = sg.cihaz_sec(is_['grup'])
             if not c: satir.append({**r, 'sonuc': 'CIHAZ_YOK', 'neden': 'sağlayıcıda uygun fiziksel cihaz yok'}); continue
             try: sg.paket_uygun(is_, c)
@@ -69,6 +74,7 @@ def yurut(sg, defter, isler=ISLER, kok=pathlib.Path('kanit-cihaz'), commit='', o
         k = {**r, 'cihaz': c['ad'], 'model': c['model'], 'isletim_sistemi': ('iOS ' if is_['tur'] == 'ios' else 'Android API ') + c['surum'], 'kota_yeri': yer, 'baslangic': bas.isoformat(timespec='seconds'), 'bitis': dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'), **k}
         (d / 'cihaz.txt').write_text(f"AKE_ORTAM|FIZIKSEL ({sg.ad}) {c['ad']} [{c['model']}] {k['isletim_sistemi']}\nAKE_ORTAM|commit {commit} · matris {k['matris']} · {k['adres'] or ''}\n", encoding='utf-8')
         if ozetle(is_, d): k['sonuc'] = 'KALDI'
+        if not calisti(d): bozuk[is_['tur']] = is_['ad']; k['calisti'] = False
         eksik = kanit_denetle(d, k)
         if eksik: k['sonuc'], k['eksik_kanit'] = 'KALDI', eksik
         (d / 'kosu.json').write_text(json.dumps(k, ensure_ascii=False, indent=1), encoding='utf-8'); satir.append(k)
@@ -82,7 +88,7 @@ def prova(sg, defter, isler=ISLER, bugun=None):
     def dene(ad, f):
         nonlocal tamam
         try: s.append(f'- TAMAM {ad}: {f()}')
-        except Durdu as e: tamam = False; s.append(f'- DURDU {ad}: {e}')
+        except Durdu as e: tamam = tamam and ad == 'cihaz ipad'; s.append(f'- {"YOK" if ad == "cihaz ipad" else "DURDU"} {ad}: {e}')   # iPad'in katalogda olmaması öbür cihazları durdurmaz; sonuç tablosunda CIHAZ_YOK kalır
     dene('sağlayıcı açık', lambda: sg.acik_mi(bugun) or 'evet')
     dene('faturalandırma', lambda: sg.maliyet_denetimi() or 'açıkça kapalı')
     dene('kota', lambda: f'son 24 saatte defterde {len(defter.son24())}, Google kaydında {sg.son24_kosu()}; kalan {defter.kalan(sg.son24_kosu())}')
@@ -90,7 +96,7 @@ def prova(sg, defter, isler=ISLER, bugun=None):
     def sec(g):
         c = sg.cihaz_sec(g)
         if not c: raise Durdu('uygun fiziksel cihaz yok')
-        return f"{c['ad']} [{c['model']}] {c['surum']}" + (f" · Xcode: {', '.join(sg.xcode_destegi(c['surum'])) or 'yok'}" if g in ('iphone', 'ipad') else '')
+        return f"{c['ad']} [{c['model']}] {c['surum']}" + (f" · Xcode: {', '.join(sg.xcode_destegi(c['surum'])) or 'yok'}" if g.startswith(('iphone', 'ipad')) else '')
     for g in dict.fromkeys(i['grup'] for i in isler): dene('cihaz ' + g, lambda: sec(g))
     s += sg.katalog()
     return s, tamam

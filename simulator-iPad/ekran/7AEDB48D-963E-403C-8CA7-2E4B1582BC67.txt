@@ -1,0 +1,24 @@
+((success) is true) failed - ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following TestFailure was thrown running a test:
+Expected: <401>
+  Actual: <0>
+bağlantı varken oturumsuz istek 401 döner
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/runner/work/Akeakademi/Akeakademi/mobile/integration_test/cihaz_listesi_test.dart:358:5)
+<asynchronous suspension>
+#5      _madde.<anonymous closure> (file:///Users/runner/work/Akeakademi/Akeakademi/mobile/integration_test/cihaz_listesi_test.dart:80:9)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+<asynchronous suspension>
+
+This was caught by the test expectation on the following line:
+  file:///Users/runner/work/Akeakademi/Akeakademi/mobile/integration_test/cihaz_listesi_test.dart line 358
+The test description was:
+  A7 · Uçak modu: gerçek ağ isteği hata verir, uygulama kapanmaz;
+  bağlantı gelince aynı istek çalışır
+═════════════════════════════════════════════════════════════════

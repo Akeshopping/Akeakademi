@@ -156,7 +156,7 @@ final class CihazSurucusu {
         return "tamam";
       case "gir":   // gerçek klavye girişi (yalnız harf ve rakam)
         if (!d.matches("[A-Za-z0-9@.]+")) return "YAPILMADI desteklenmeyen yazı";
-        sh("input text " + d);
+        for (char h : d.toCharArray()) { sh("input text " + h); bekle(150); }   // insan hızında: tek seferde yollanınca yüklü emülatörün klavyesi harf atlıyor (koşu 51465687868)
         bekle(500);
         return "tamam";
       case "geri":

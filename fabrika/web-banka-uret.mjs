@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const KAYNAK = path.join(KOK, "fabrika/kaynak/gomulu-banka.js"), HTML = path.join(KOK, "index.html");
+import { karisabilir } from "../lib/sik-sira.js";
 export const BASLA = "/* WEB_BANKA_BASLA (fabrika/web-banka-uret.mjs üretir; elle düzenleme) */", BITIS = "/* WEB_BANKA_BITIS */";
 const CEVAP_ANAHTARLARI = ["a", "x"];
 
@@ -22,7 +23,7 @@ export function bankaCikar(kaynakYolu = KAYNAK) {
   return baglam.__BANK.map(q => JSON.parse(JSON.stringify(q)));
 }
 export function cevapsizYap(liste) {
-  return liste.map(q => { const o = {}; for (const k of Object.keys(q)) if (!CEVAP_ANAHTARLARI.includes(k)) o[k] = q[k]; return o; });
+  return liste.map(q => { const o = {}; for (const k of Object.keys(q)) if (!CEVAP_ANAHTARLARI.includes(k)) o[k] = q[k]; if (karisabilir(q)) o.ks = 1; return o; });   // ks: şıkları karışabilir (lib/sik-sira.js); cevap hakkında bilgi vermez
 }
 export function blokUret(liste) {
   const govde = JSON.stringify(cevapsizYap(liste)).replace(/<\/(script)/gi, "<\\/$1").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");

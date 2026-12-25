@@ -15,7 +15,7 @@ test("7-8, 18.1-2) /oturum yanıtı: a, x, h, rk, json, kopya_of, kaynak YOK (ya
     const g = { istek: yeniIstek(), mod, adet: 10, ders: "mat" }, r = await api("oturum", { cookie: k.cookie, govde: g });
     assert.equal(r.s, 200, mod); assert.deepEqual(sizintiBul(r.j), []);
     assert.equal(r.j.sorular.length, mod === "practice" ? 10 : 10);
-    for (const q of r.j.sorular) { assert.ok(Object.keys(q).every(a => SORU_ANAHTARLARI.has(a)), Object.keys(q).join()); assert.equal(q.o.length, 5); assert.ok(q.o.every(x => typeof x === "string")); }
+    for (const q of r.j.sorular) { assert.ok(Object.keys(q).every(a => SORU_ANAHTARLARI.has(a)), Object.keys(q).join()); assert.ok(q.ks === undefined || q.ks === 1); assert.equal(q.o.length, 5); assert.ok(q.o.every(x => typeof x === "string")); }
     assert.ok(!sahip(r)); assert.ok(!/"(a|x|h|rk|json|kopya_of|kaynak)"\s*:/.test(r.t));
     const tekrar = await api("oturum", { cookie: k.cookie, govde: g });   // idempotent tekrar yanıtı da aynı kuralla
     assert.equal(tekrar.s, 200); assert.deepEqual(sizintiBul(tekrar.j), []); assert.ok(!sahip(tekrar));

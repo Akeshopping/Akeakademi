@@ -21,7 +21,6 @@ import 'tema.dart';
 
 enum _Evre { yukleniyor, hata, bos, soru, onay }
 
-const _harfler = ['A', 'B', 'C', 'D', 'E'];
 
 /// Bir soru oturumu: sunucudan oturum açılır, sorular cevapsız gelir, şık seçilip gönderilince sunucu doğru/yanlış ve açıklamayı döner.
 class SoruEkrani extends StatefulWidget {
@@ -245,6 +244,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
     final gosterIlerleme = _evre == _Evre.soru && o != null;
     final t = context.ake;
     return CamAlani(cam: widget.model.cam, child: AkeSayfa(
+      kendiKenari: true,
       baslik: baslik,
       sinirsiz: true, // gövde kendi sütun kararını verir (geniş pencerede iki panel)
       altKatman: true, // Berrak: "Cevapla" çubuğu içeriğin üstüne biner
@@ -408,9 +408,9 @@ class _SoruEkraniState extends State<SoruEkrani> {
     ];
     // Cevap bölümü: şıklar, cevap sonrası geri bildirim + bildir, gönderim hatası.
     final cevapBolumu = <Widget>[
-      for (var i = 0; i < soru.secenekler.length; i++) ...[
+      for (final i in soru.sira) ...[ // i: özgün şık numarası; harf ekrandaki yerdir
         _SecenekSatiri(
-          harf: _harfler[i],
+          harf: soru.harf(i),
           metin: soru.secenekler[i],
           secili: _secili == i,
           durum: _secenekDurumu(i),
@@ -425,7 +425,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
       ],
       if (cevaplandi) ...[
         const SizedBox(height: 6),
-        KeyedSubtree(key: _geriBildirimAnahtari, child: _GeriBildirim(sonuc: _sonuc!, secilen: _secili ?? -1, secenekler: soru.secenekler)),
+        KeyedSubtree(key: _geriBildirimAnahtari, child: _GeriBildirim(sonuc: _sonuc!, secilen: _secili ?? -1, soru: soru)),
         SoruBildirButonu(key: ValueKey('bildir-${o.sorular[_sira].id}'), model: widget.model, soruId: o.sorular[_sira].id),
       ],
       if (_cevapHatasi != null) ...[
@@ -496,7 +496,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
     final cevaplandi = _sonuc != null;
     final son = _sira + 1 == o.sorular.length;
     // Düğme pasifken nedeni söylenir (yalnız gri bir düğme "neden basamıyorum?" sorusunu açık bırakıyordu).
-    final ipucu = cevaplandi ? null : (_secili == null ? 'Cevaplamak için bir şık seç' : 'Seçimin: ${_harfler[_secili!]}');
+    final ipucu = cevaplandi ? null : (_secili == null ? 'Cevaplamak için bir şık seç' : 'Seçimin: ${o.sorular[_sira].harf(_secili!)}');
     final panel = _paneller(context, mq.size.width);
     final padL = math.max(16.0, mq.padding.left + 8), padR = math.max(16.0, mq.padding.right + 8);
     final icerik = Column(mainAxisSize: MainAxisSize.min, children: [
@@ -622,14 +622,14 @@ class _SecenekSatiri extends StatelessWidget {
 class _GeriBildirim extends StatelessWidget {
   final CevapSonucu sonuc;
   final int secilen;
-  final List<String> secenekler;
-  const _GeriBildirim({required this.sonuc, required this.secilen, this.secenekler = const []});
+  final Soru soru;
+  const _GeriBildirim({required this.sonuc, required this.secilen, required this.soru});
 
   /// "C) şık metni" (metin yoksa yalnız harf). Şık metni zaten sorunun altında olduğundan kısa tutulur.
   String _sikSatiri(int i) {
     if (i < 0 || i >= 5) return '?';
-    final metin = i < secenekler.length ? secenekler[i].replaceAll(RegExp(r'\s+'), ' ').trim() : '';
-    return metin.isEmpty ? _harfler[i] : '${_harfler[i]}) ${metin.length > 90 ? '${metin.substring(0, 90)}…' : metin}';
+    final metin = soru.secenekler[i].replaceAll(RegExp(r'\s+'), ' ').trim();
+    return metin.isEmpty ? soru.harf(i) : '${soru.harf(i)}) ${metin.length > 90 ? '${metin.substring(0, 90)}…' : metin}';
   }
 
   @override
@@ -637,7 +637,7 @@ class _GeriBildirim extends StatelessWidget {
     final t = context.ake;
     final d = sonuc.dogru;
     final renk = d ? t.dogru : t.yanlis;
-    final harf = (sonuc.dogruSecenek >= 0 && sonuc.dogruSecenek < 5) ? _harfler[sonuc.dogruSecenek] : '?';
+    final harf = (sonuc.dogruSecenek >= 0 && sonuc.dogruSecenek < 5) ? soru.harf(sonuc.dogruSecenek) : '?';
     // Yalnız GERÇEK alanlar ayrı satır olur: doğru şık (a), senin şıkkın (seçim), çözüm (x). Veride olmayan bölüm (Neden?, Diğer şıklar) uydurulmaz.
     return Semantics(
       liveRegion: true,

@@ -103,7 +103,7 @@ export function sizintiBul(v, yasak = YASAKLI_ANAHTAR) {
   })(v, "$");
   return bulunan;
 }
-export const SORU_ANAHTARLARI = new Set(["id", "s", "t", "d", "p", "q", "o"]);
+export const SORU_ANAHTARLARI = new Set(["id", "s", "t", "d", "p", "q", "o", "ks"]);   // ks: "şıkları karışabilir" işareti, değeri yalnız 1 (lib/sik-sira.js); cevap bilgisi taşımaz
 
 /* ---- yönetim uçları + sahte Anthropic (PR 3) ---- */
 /* uretKapali:true → varsayılan üretim kapısı (AKE_SORU_URET_ACIK yok) sınanır; aksi hâlde eski yazıcı testleri için kapı açık verilir. */

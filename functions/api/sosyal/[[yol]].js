@@ -20,6 +20,7 @@
 //   POST canli/olustur · canli/<id>/sil   (yönetici)
 //   GET/POST oda {id}                odak odasında şu an kaç kişi var
 
+import { karisabilir } from "../../../lib/sik-sira.js";
 import { json, fail, sema, oturum, yoneticiMi, bugunIso } from "../../../lib/ortak.js";
 import { ipHiz, hizSinir, bekleBaslik } from "../../../lib/hiz.js";
 import { sosyalSema, haftaAnahtar, haftaBitis, davetKodu, kodTemiz, yeniId, net, takmaTemiz, takmaAl } from "../../../lib/sosyal.js";
@@ -302,7 +303,7 @@ export async function onRequest({ request, env, params }) {
       if (now > bitis - 60000) return fail(410, "bitti", "Deneme bitti.");
       /* Açılış kaydı (kullanıcı + deneme bazında, İLK kayıt geçerli): cihaz/istek sayısı ne olursa olsun sıfırlanamaz, değiştirilemez. Kayıt yazılamazsa sorular VERİLMEZ. */
       await env.DB.prepare("INSERT OR IGNORE INTO canli_acilis (canli, kid, acilis) VALUES (?, ?, ?)").bind(c.id, u.id, now).run();
-      const qs = JSON.parse(c.sorular).map(({ a, x, ...q }) => q);
+      const qs = JSON.parse(c.sorular).map(t => { const { a, x, ks, ...q } = t; return karisabilir(t) ? { ...q, ks: 1 } : q; });   /* ks: şıkları karışabilir (lib/sik-sira.js); cevap ve çözüm çıkmaz */
       return json(200, { id: c.id, baslik: c.baslik, tur: c.tur, bitis, simdi: now, secs: JSON.parse(c.secs || "[]"), sorular: qs }, { "cache-control": "no-store" });
     }
     if (islem === "gonder" && m === "POST") {

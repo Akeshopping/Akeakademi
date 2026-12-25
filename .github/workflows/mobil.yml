@@ -27,7 +27,7 @@ env:
   # İzole test ortamı: GitHub > Settings > Variables > Actions > AKE_TEST_API (örn. https://akeakademi-test.pages.dev). Doluysa APK/AAB/iOS bu adrese bağlanır; boşsa dal Preview takma adı (eski davranış). Gizli bilgi DEĞİL, yalnız adres.
   # Yayın adayı dalında (yayin-adayi/*) APK/AAB/iOS, izole projenin AYNI dal takma adına bağlanır: dağıtılan web = derlenen uygulama = bu commit.
   # Diğer dallar eskisi gibi vars.AKE_TEST_API kullanır. Adres yalnız izole *.akeakademi-test.pages.dev olabilir (aşağıdaki kontroller aynen geçerli).
-  AKE_TEST_API: ${{ startsWith(github.head_ref || github.ref_name, 'yayin-adayi/') && 'https://yayin-adayi-2027-01.akeakademi-test.pages.dev' || startsWith(github.head_ref || github.ref_name, 'esitleme/2-') && 'https://esitleme-2-uygulama.akeakademi-test.pages.dev' || vars.AKE_TEST_API }}   # esitleme/2: yeni sunucu uçları (tekrar, haric) yalnız kendi önizlemesinde var; veritabanı aynı izole test D1'i
+  AKE_TEST_API: ${{ startsWith(github.head_ref || github.ref_name, 'yayin-adayi/') && 'https://yayin-adayi-2027-01.akeakademi-test.pages.dev' || startsWith(github.head_ref || github.ref_name, 'esitleme/2-') && 'https://esitleme-2-uygulama.akeakademi-test.pages.dev' || startsWith(github.head_ref || github.ref_name, 'asama2/') && 'https://asama2-temel.akeakademi-test.pages.dev' || vars.AKE_TEST_API }}   # esitleme/2: yeni sunucu uçları (tekrar, haric) yalnız kendi önizlemesinde var; veritabanı aynı izole test D1'i
 
 concurrency:
   group: mobil-${{ github.ref }}

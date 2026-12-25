@@ -174,7 +174,8 @@ class EsikKapisiState extends State<EsikKapisi> with SingleTickerProviderStateMi
       }
       final son = p.adet - 1, h = _oynuyor ? _hedef : 0;
       if (i < h) i = math.min(h + 1, son);
-      final s = Stopwatch()..start(), ui.Image g;
+      final s = Stopwatch()..start();
+      final ui.Image g;
       try {
         g = await p.kare(i);
       } catch (_) {

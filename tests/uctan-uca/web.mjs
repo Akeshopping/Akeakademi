@@ -55,7 +55,7 @@ await bekle("mobil-2"); m("aynı anda düzenleme: sitenin hedef bölümü ile uy
 
 /* 4b · Aşama 2: kart, rozet, seri, ısı haritası, zayıf konu ve net tahmini iki yanda aynı. Site kendi işlevleriyle, uygulama kendi koduyla hesaplar; beklenen değer elle yazılmaz, iki taraf birbiriyle ve sunucuyla karşılaştırılır. */
 const kart = () => ((belge().cards || {}).cards || {}), benimKart = "m:" + ((belge().cards || {}).myCards || [{}])[0].id;
-await git(A, "kartlar"); await A.evaluate(() => { ACT.deckStart({ d: "mine" }); }); await A.locator('[data-a="cardShow"]').first().click(); await A.locator('[data-a="cardGrade"][data-v="1"]').first().click();
+await git(A, "kartlar"); await A.locator('[data-a="deckStart"][data-d="mine"]').first().click(); await A.locator('[data-a="cardShow"]').first().click(); await A.locator('[data-a="cardGrade"][data-v="1"]').first().click();
 await A.evaluate(() => { const q = BANK.filter(q => q.s === "mat"), konu = q[0].t, kez = (t, n) => { const k = q.filter(x => x.t === t); return Array.from({ length: n }, (_, i) => k[i % k.length]); }, l = kez(konu, 7), l2 = kez(q.find(x => x.t !== konu).t, 6);
   l.forEach((x, i) => { const y = Object.assign({}, x, { a: 1, x: "ç" }); record(y, i < 4 ? 1 : i < 6 ? 0 : -1, i < 4 ? 1 : i < 6 ? 2 : -1, "t"); }); l2.forEach(x => record(Object.assign({}, x, { a: 1, x: "ç" }), 1, 1, "t"));
   const g = 86400000, d = (id, gun, a, y, b) => ({ id, kind: "exam", type: "TYT", title: "TYT denemesi", date: Date.now() - gun * g, d: a, y, b, net: a - y / 4, sections: [], secs: 0 }); S.exams.push(d("uu1", 21, 60, 20, 40), d("uu2", 9, 68, 20, 32)); touch("exams"); });

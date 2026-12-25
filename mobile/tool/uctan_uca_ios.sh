@@ -13,8 +13,18 @@ xcrun simctl boot "$U" 2>/dev/null; xcrun simctl bootstatus "$U" -b >/dev/null
 (cd mobile && flutter build ios --debug --simulator --dart-define=AKE_API=http://127.0.0.1:8790 -t integration_test/uctan_uca_test.dart) > "$K/derleme.txt" 2>&1 || { tail -40 "$K/derleme.txt"; echo "DERLENEMEDİ" | tee "$K/ozet.md"; exit 1; }
 MOBIL=uygulama PORT=8790 HAZIR="$K/hazir.txt" KANIT="$K" sinir 2700 node --import ./tests/yardim/izinli-onyukle.mjs tests/uctan-uca/web.mjs > "$K/web.txt" 2>&1 & WEB=$!
 for _ in $(seq 1 60); do [ -s "$K/hazir.txt" ] && break; sleep 1; done
-(cd mobile && sinir 2400 flutter test integration_test/uctan_uca_test.dart -d "$U" --dart-define=AKE_API=http://127.0.0.1:8790) > "$K/mobil.txt" 2>&1; M=$?
-grep -q "AKE_UCTAN|TAMAM" "$K/mobil.txt" || M=1
+# Uygulama açılınca test kendisi koşar (integration_test) ve sonucu günlüğe yazar. `flutter test -d` simülatöre bağlanırken 40 dakika asılı kaldı (koşu 51806527642); bu yüzden Android'deki gibi doğrudan açılır.
+P=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' mobile/build/ios/iphonesimulator/Runner.app/Info.plist)
+xcrun simctl install "$U" mobile/build/ios/iphonesimulator/Runner.app || { echo "KURULAMADI" | tee "$K/ozet.md"; kill $WEB; exit 1; }
+xcrun simctl spawn "$U" log stream --level debug --style compact --predicate 'process == "Runner" AND (eventMessage CONTAINS "AKE_UCTAN" OR eventMessage CONTAINS "flutter:")' > "$K/mobil.txt" 2>&1 & LP=$!
+sleep 3; xcrun simctl launch "$U" "$P"
+M=1; ONCE=x; DUR=0; for i in $(seq 1 540); do
+  grep -q "AKE_UCTAN|TAMAM" "$K/mobil.txt" && { M=0; break; }; grep -q "AKE_UCTAN|KALDI" "$K/mobil.txt" && break
+  N=$(grep -c "AKE_UCTAN" "$K/mobil.txt"); [ "$N" = "$ONCE" ] && DUR=$((DUR + 1)) || { ONCE=$N; DUR=0; }
+  [ $DUR -ge 96 ] && { echo "8 dakikadır ilerleme yok" | tee "$K/not.txt"; break; }
+  sleep 5
+done
+sleep 3; kill $LP 2>/dev/null
 xcrun simctl io "$U" screenshot "$K/mobil-son.png" >/dev/null 2>&1
 [ $M = 0 ] || (sleep 45; kill $WEB 2>/dev/null) &
 wait $WEB; W=$?

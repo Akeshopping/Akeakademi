@@ -63,3 +63,28 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: cihaz-uctan-uca, path: mobile/kanit-cihaz, retention-days: 14 }
+
+  ios:
+    concurrency: { group: "uctan-uca-ios-${{ github.ref }}", cancel-in-progress: true }
+    name: Site + uygulama aynı hesapta (iPhone SİMÜLATÖRÜ; gerçek cihaz DEĞİL)
+    if: github.event_name == 'workflow_dispatch' || (github.event.action == 'labeled' && contains(fromJSON('["cihaz-testi","uctan-uca"]'), github.event.label.name)) || (github.event.action != 'labeled' && (contains(github.event.pull_request.labels.*.name, 'cihaz-testi') || contains(github.event.pull_request.labels.*.name, 'uctan-uca')))
+    runs-on: macos-latest
+    timeout-minutes: 75
+    permissions: { contents: write }   # yalnız kanit/cihaz-* dalı
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '22' }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install chromium
+      - run: sudo systemsetup -settimezone Europe/Istanbul || true   # simülatör saat dilimini bilgisayardan alır; site de aynı dilimde
+      - run: cd mobile && ./kur.sh
+      - run: bash mobile/tool/uctan_uca_ios.sh
+      - name: Kanıt dalı (main'e ve Production'a yazmaz)
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}", AD: uctan-uca-ios }
+        run: bash mobile/tool/cihaz_kanit.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: cihaz-uctan-uca-ios, path: mobile/kanit-cihaz, retention-days: 14 }

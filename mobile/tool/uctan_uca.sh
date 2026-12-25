@@ -2,6 +2,7 @@
 # CI emülatöründe gerçek uçtan uca test: yalıtılmış sunucu + site (Chromium) + uygulama birlikte. Production'a bağlanmaz. Çıkış: iki yarıdan biri kalırsa 1.
 set -uo pipefail
 cd "$(dirname "$0")/../.."; K=$PWD/mobile/kanit-cihaz/uctan-uca; mkdir -p "$K"
+adb root >/dev/null 2>&1; adb wait-for-device; adb shell setprop persist.sys.timezone Europe/Istanbul   # seri ve günlük sayaçlar siteyle aynı takvim gününde
 adb shell settings put global hide_error_dialogs 1; adb shell settings put secure immersive_mode_confirmations confirmed; adb shell wm size 720x1600; adb shell wm density 280
 for _ in $(seq 1 18); do Y=$(adb shell cat /proc/loadavg | cut -d. -f1); [ "${Y:-9}" -lt 4 ] && break; sleep 10; done
 kur() { local i; for i in 1 2 3 4 5; do timeout 240 adb install -r -t -g "$1" && return 0; echo "kurulum denemesi $i olmadı"; sleep 25; done; return 1; }   # yeni açılan emülatörde paket hizmeti geç hazır oluyor (koşu 51560197595)

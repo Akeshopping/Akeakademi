@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../durum/uygulama.dart';
 import 'acilis.dart';
+import 'acilis_sahneleri.dart';
 import 'ake_tasarim.dart';
+import 'esik_kapisi.dart';
 import 'giris.dart';
 import 'ortak.dart';
 import 'kabuk.dart';
@@ -39,6 +41,14 @@ class _AkeUygulamasiState extends State<AkeUygulamasi> {
 
   ThemeData _tema(bool koyu, bool kontrast) => akeTema(koyu: koyu, palet: model.palet, ozel: model.ozelRenk, kontrast: kontrast, hareket: model.hareket);
 
+  Widget _acilis() => !model.acilisTurBelli
+      ? const ColoredBox(color: AkeTok.murekkepSabit) // kayıtlı seçim okunana kadar (birkaç kare): yanlış animasyon başlayıp değişmesin
+      : switch (model.acilisTur) {
+          'ake' => AcilisKatmani(bitti: model.acilisBitti),
+          'esik' => EsikKapisi(key: const ValueKey('acilis-esik'), palet: model.ozelRenk == null ? model.palet : 'ozel', bitti: model.acilisBitti),
+          _ => AcilisSahnesi(key: ValueKey('acilis-${model.acilisTur}'), tur: model.acilisTur, bitti: model.acilisBitti),
+        };
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -64,7 +74,7 @@ class _AkeUygulamasiState extends State<AkeUygulamasi> {
               data: mq.copyWith(highContrast: model.kontrast == null ? mq.highContrast : model.kontrast == 'yuksek', disableAnimations: mq.disableAnimations || model.hareket == 'kapali', textScaler: yaziOlcegi(mq.textScaler, model.yazi)),
               child: CamAlani(cam: model.cam, child: Stack(children: [
                 Positioned.fill(child: child ?? const SizedBox.shrink()),
-                if (model.acilisOynat) Positioned.fill(child: AcilisKatmani(bitti: model.acilisBitti)),
+                if (model.acilisOynat) Positioned.fill(child: _acilis()),
               ])),
             ),
           );

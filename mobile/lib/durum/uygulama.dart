@@ -57,6 +57,10 @@ class UygulamaModeli extends ChangeNotifier {
   String yazi = 'n';
   /// Açılış animasyonu sıklığı: 'ilk' | 'gun' | 'her' | 'kapali'. Mevcut 'acilis' kaydı kullanılır (eski 'kapali' aynen geçerli; eski '1' = 'ilk').
   String acilisSiklik = 'ilk';
+  /// Hangi açılış oynasın: 'ake' (varsayılan) | 'esik' (Eşik Kapısı) | 'iz' | 'yogunlas' | 'sayfa' (site `ake.acilis` değerleri). Yalnız bu cihazda saklanır.
+  String acilisTur = 'ake';
+  /// Kayıtlı seçim okundu mu (okunmadan hiçbir animasyon başlamaz).
+  bool acilisTurBelli = false;
   /// Odak Odası: süreye bağlı ışık açık mı (varsayılan açık).
   bool odakIsik = true;
 
@@ -203,6 +207,8 @@ class UygulamaModeli extends ChangeNotifier {
       yazi = (y == 'l' || y == 'xl') ? y! : 'n';
       final a = await ayar.oku('acilis');
       acilisSiklik = const ['gun', 'her', 'kapali'].contains(a) ? a! : 'ilk';
+      final at = await ayar.oku('acilis_tur');
+      acilisTur = _acilisTurleri.contains(at) ? at! : 'ake';
       odakIsik = (await ayar.oku('odak_isik')) != 'kapali';
       acilisOynat = hareket == 'normal' &&
           switch (acilisSiklik) {
@@ -214,6 +220,7 @@ class UygulamaModeli extends ChangeNotifier {
     } catch (_) {
       // Ayar deposu okunamazsa bile o süreçte açılışın gösterilmesine izin ver.
     }
+    acilisTurBelli = true;
   }
 
   /// Hesap verisi (profil, günlük sayılar, konu başarısı, plan): önce bekleyen cevaplar yazılır, sonra SUNUCUDAN okunur.
@@ -310,6 +317,24 @@ class UygulamaModeli extends ChangeNotifier {
       await ayar.yaz('acilis', acilisSiklik);
     } catch (_) {}
     await _acilisGoruldu();
+  }
+
+  static const Set<String> _acilisTurleri = {'esik', 'iz', 'yogunlas', 'sayfa'};
+
+  /// Seçim anında oynatmaz; sıradaki uygun açılışta ya da "Önizle" ile oynar.
+  Future<void> acilisTurDegistir(String deger) async {
+    acilisTur = _acilisTurleri.contains(deger) ? deger : 'ake';
+    notifyListeners();
+    try {
+      await ayar.yaz('acilis_tur', acilisTur);
+    } catch (_) {}
+  }
+
+  /// Ayarlar → Önizle: seçili açılış bir kez oynar (sıklık seçimi değişmez).
+  void acilisOnizle() {
+    if (acilisOynat || hareket != 'normal') return;
+    acilisOynat = true;
+    notifyListeners();
   }
 
   Future<void> _acilisGoruldu() async {

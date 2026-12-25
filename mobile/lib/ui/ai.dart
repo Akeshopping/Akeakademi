@@ -5,7 +5,9 @@ import '../veri/api.dart';
 import '../veri/hesap_verisi.dart';
 import '../veri/katalog.dart';
 import '../veri/modeller.dart';
+import '../veri/ses_metni.dart';
 import 'ortak.dart';
+import 'ses.dart';
 import 'tema.dart';
 
 /// Öğretmen rolü: sunucu yalnız mesajları iletir (sistem istemi yok); rol, ilk kullanıcı mesajının başına eklenir ve ekranda gösterilmez.
@@ -85,10 +87,12 @@ class _AiSekmesiState extends State<AiSekmesi> {
     _girdi.dispose();
     _kod.dispose();
     _kaydirma.dispose();
+    sesiSustur(widget.model);
     super.dispose();
   }
 
   void _sekmeDegisti() {
+    if (widget.model.sekme != 3 && (widget.model.ses?.okunan ?? '').startsWith('ai-')) sesiSustur(widget.model);
     final yeni = widget.model.sekme;
     if (yeni == _sonSekme) return;
     _sonSekme = yeni;
@@ -252,7 +256,10 @@ class _AiSekmesiState extends State<AiSekmesi> {
               if (d.aiMesajLimit > 0) ...[const SizedBox(width: 8), Flexible(child: Hap('${kalan < 0 ? 0 : kalan} mesaj hakkı'))],
             ]),
             if (_mesajlar.isNotEmpty && !_bekliyor)
-              Align(alignment: Alignment.centerRight, child: AkeDugme('Sohbeti temizle', key: const ValueKey('ai-temizle'), tur: DugmeTuru.metin, kompakt: true, genis: false, basinca: () => setState(_mesajlar.clear))),
+              Align(alignment: Alignment.centerRight, child: AkeDugme('Sohbeti temizle', key: const ValueKey('ai-temizle'), tur: DugmeTuru.metin, kompakt: true, genis: false, basinca: () {
+                sesiSustur(widget.model);
+                setState(_mesajlar.clear);
+              })),
             const SizedBox(height: 12),
             if (_mesajlar.isEmpty) ...[
               Text('Takıldığın soruyu yaz; konu anlatımı, çözüm adımları ve çalışma önerisi iste. ${veri == null ? '' : 'Öğretmen alanını ve zayıf konularını bilir; adın ve e-postan gönderilmez. '}Cevaplar yapay zekâ ile üretilir; önemli yerleri kendin de kontrol et.', style: TextStyle(color: t.murekkep2, height: 1.45)),
@@ -273,7 +280,7 @@ class _AiSekmesiState extends State<AiSekmesi> {
                   ),
               ]),
             ],
-            for (final m in _mesajlar)
+            for (final (i, m) in _mesajlar.indexed) ...[
               Align(
                 alignment: m.ben ? Alignment.centerRight : Alignment.centerLeft,
                 child: Container(
@@ -288,6 +295,8 @@ class _AiSekmesiState extends State<AiSekmesi> {
                   child: SelectableText(m.metin, style: TextStyle(height: 1.5, color: m.hata ? t.uyari : t.murekkep)),
                 ),
               ),
+              if (!m.ben && !m.hata && widget.model.ses != null) Padding(padding: const EdgeInsets.only(bottom: 10), child: Align(alignment: Alignment.centerLeft, child: SesDugmesi(model: widget.model, anahtar: 'ai-$i', metin: () => sesMetni(m.metin)))),
+            ],
             if (_bekliyor)
               Padding(padding: const EdgeInsets.only(bottom: 10), child: Row(children: [SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: t.mercan)), const SizedBox(width: 10), Text('Öğretmen yazıyor…', style: TextStyle(color: t.murekkep2))])),
           ],

@@ -8,11 +8,13 @@ import '../veri/api.dart';
 import '../veri/deneme_plani.dart';
 import '../veri/katalog.dart';
 import '../veri/modeller.dart';
+import '../veri/ses_metni.dart';
 import '../veri/hesap_verisi.dart';
 import 'gelisim.dart' show DenemeGecmisiKarti;
 import 'mat_metin.dart';
 import 'ortak.dart';
 import 'paylasim.dart';
+import 'ses.dart';
 import 'tema.dart';
 
 
@@ -440,6 +442,7 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
   @override
   void dispose() {
     _zamanlayici?.cancel();
+    sesiSustur(widget.model);
     super.dispose();
   }
 
@@ -652,6 +655,11 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
     );
   }
 
+  void _soruyaGit(int i) {
+    sesiSustur(widget.model);
+    setState(() => _sira = i);
+  }
+
   Widget _icerik(AkeTok t, OturumYaniti o) {
     final soru = o.sorular[_sira];
     final secili = _cevaplar[soru.id];
@@ -662,11 +670,23 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
         child: ListView(
           padding: EdgeInsets.fromLTRB(sol, 14, sag, 12),
           children: [
-            Row(children: [
-              Text('Soru ${_sira + 1} / ${o.sorular.length}', style: const TextStyle(fontWeight: FontWeight.w700)),
-              const Spacer(),
-              Text('${_cevaplar.length} cevaplandı', style: TextStyle(color: t.murekkep2, fontSize: 13)),
-            ]),
+            if (widget.model.ses == null)
+              Row(children: [
+                Text('Soru ${_sira + 1} / ${o.sorular.length}', style: const TextStyle(fontWeight: FontWeight.w700)),
+                const Spacer(),
+                Text('${_cevaplar.length} cevaplandı', style: TextStyle(color: t.murekkep2, fontSize: 13)),
+              ])
+            else
+              Row(children: [
+                Expanded(
+                  child: Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, spacing: 10, children: [
+                    Text('Soru ${_sira + 1} / ${o.sorular.length}', style: const TextStyle(fontWeight: FontWeight.w700)),
+                    Text('${_cevaplar.length} cevaplandı', style: TextStyle(color: t.murekkep2, fontSize: 13)),
+                  ]),
+                ),
+                const SizedBox(width: 10),
+                SesDugmesi(model: widget.model, anahtar: 'soru-${soru.id}', metin: () => soruSesi(soru), dil: soru.ders == 'ingilizce' ? 'en' : 'tr'),
+              ]),
             const SizedBox(height: 10),
             if (soru.paragraf != null) ...[
               SolSeritKutu(serit: t.mercanDeko, seritGenisligi: 3, renk: t.girinti, kenar: Colors.transparent, yaricap: 14, child: Text(soru.paragraf!, style: const TextStyle(fontFamily: AkeYazi.serif, fontFamilyFallback: AkeYazi.yedek, fontSize: 16.5, height: 1.55))),
@@ -714,7 +734,7 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
                   label: 'Soru ${i + 1}${_cevaplar.containsKey(o.sorular[i].id) ? ', cevaplandı' : ''}',
                   child: ExcludeSemantics(
                     child: AkeDokun(
-                      basinca: () => setState(() => _sira = i),
+                      basinca: () => _soruyaGit(i),
                       child: Container(
                         key: ValueKey('palet-$i'),
                         width: 44,
@@ -738,11 +758,11 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
         decoration: BoxDecoration(color: t.kart, border: Border(top: BorderSide(color: t.cizgi))),
         padding: EdgeInsets.fromLTRB(sol, 10, sag, 10 + mq.bottom),
         child: Row(children: [
-          Expanded(child: AkeDugme('Önceki', tur: DugmeTuru.cizgili, basinca: _sira == 0 ? null : () => setState(() => _sira--))),
+          Expanded(child: AkeDugme('Önceki', tur: DugmeTuru.cizgili, basinca: _sira == 0 ? null : () => _soruyaGit(_sira - 1))),
           const SizedBox(width: 10),
           Expanded(
             child: _sira + 1 < o.sorular.length
-                ? AkeDugme('Sonraki', basinca: () => setState(() => _sira++))
+                ? AkeDugme('Sonraki', basinca: () => _soruyaGit(_sira + 1))
                 : AkeDugme(_bitiyor ? 'Bitiriliyor…' : 'Bitir', basinca: _bitiyor ? null : _bitirSor),
           ),
         ]),

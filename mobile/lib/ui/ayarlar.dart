@@ -10,6 +10,7 @@ import '../veri/modeller.dart';
 import '../yapilandirma.dart';
 import 'ake_tasarim.dart';
 import 'ortak.dart';
+import 'ses.dart';
 import 'palet.dart';
 import 'test_ayari.dart';
 import 'tema.dart';
@@ -263,6 +264,7 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
                 const SizedBox(height: 14),
                 _HareketVeErisim(model: model),
                 const SizedBox(height: 14),
+                if (model.ses != null) ...[SesAyari(ses: model.ses!), const SizedBox(height: 14)],
                 KartKutu(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     const Text('Hesap', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),

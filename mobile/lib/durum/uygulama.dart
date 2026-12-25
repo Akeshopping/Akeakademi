@@ -14,6 +14,7 @@ import '../odeme/magaza_koprusu.dart';
 import '../odeme/odeme.dart';
 import '../ui/palet.dart';
 import 'odak.dart';
+import 'ses.dart';
 import 'package:flutter/material.dart' show Color, ThemeMode;
 
 enum Faz { yukleniyor, ag, giris, oturumBitti, ana }
@@ -34,6 +35,8 @@ class UygulamaModeli extends ChangeNotifier {
 
   /// Tekrar kartları (aktif hesaba bağlı; hesap değişince yenisi kurulur).
   KartDeposu? kartlar;
+  /// Sesli okuma: üretimde main() verir; null ise hiçbir ekranda hoparlör düğmesi çizilmez.
+  SesOkuyucu? ses;
 
   /// Üretimde main() gerçek köprüyü verir; testler sahte köprü verebilir veya mağazayı hiç açmaz.
   MagazaKoprusu? magaza;
@@ -416,6 +419,7 @@ class UygulamaModeli extends ChangeNotifier {
   @override
   void dispose() {
     senkron.removeListener(_ilerlemeIzle);
+    ses?.dispose();
     _odemeyiKapat();
     super.dispose();
   }

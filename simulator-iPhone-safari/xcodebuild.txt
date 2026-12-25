@@ -1,0 +1,940 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test -project cihaz-ios/safari/AkeSafari.xcodeproj -scheme AkeSafari -destination id=2842ADE0-EA39-4B18-B79F-3874B9EB5ECE -derivedDataPath build/ios_safari -resultBundlePath kanit-cihaz/simulator-iPhone-safari/safari.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/Akeakademi/Akeakademi/mobile/kanit-cihaz/simulator-iPhone-safari/safari.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+{ platform:iOS Simulator, arch:x86_64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'AkeSafari' in project 'AkeSafari' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: b922c076eccdadbdef6df0b2d206c16e
+Build description path: /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/XCBuildData/b922c076eccdadbdef6df0b2d206c16e.xcbuilddata
+CreateBuildDirectory /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari/AkeSafari.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products
+
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari/AkeSafari.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari/AkeSafari.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex
+
+WriteAuxiliaryFile /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari-faed0b42a9e74e4151a6acf124e1b4eb-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari/AkeSafari.xcodeproj
+    write-file /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari-faed0b42a9e74e4151a6acf124e1b4eb-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari/AkeSafari.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator
+
+CreateBuildDirectory /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari/AkeSafari.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari/AkeSafari.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari/AkeSafari.xcodeproj
+    builtin-create-build-directory /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/empty-AkeSafari.plist (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    write-file /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/empty-AkeSafari.plist
+
+WriteAuxiliaryFile /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/ProductTypeInfoPlistAdditions.plist (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    write-file /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/ProductTypeInfoPlistAdditions.plist
+
+WriteAuxiliaryFile /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari.SwiftFileList (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    write-file /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari_const_extract_protocols.json (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    write-file /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari.SwiftConstValuesFileList (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    write-file /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari.LinkFileList (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    write-file /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari-OutputFileMap.json (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    write-file /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/DerivedSources/Entitlements-Simulated.plist (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    write-file /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/DerivedSources/Entitlements-Simulated.plist
+
+WriteAuxiliaryFile /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari.hmap (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    write-file /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari.DependencyStaticMetadataFileList (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    write-file /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari.DependencyMetadataFileList (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    write-file /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari-project-headers.hmap (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    write-file /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari-own-target-headers.hmap (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    write-file /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari-generated-files.hmap (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    write-file /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari-all-target-headers.hmap (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    write-file /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari-all-non-framework-target-headers.hmap (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    write-file /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari-all-non-framework-target-headers.hmap
+
+MkDir /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    /bin/mkdir -p /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest
+
+ProcessProductPackaging "" /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari.xctest-Simulated.xcent (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    
+    Entitlements:
+    
+    {
+    "application-identifier" = "FAKETEAMID.com.akeakademi.safaritesti.xctrunner";
+    "keychain-access-groups" =     (
+        "FAKETEAMID.com.akeakademi.safaritesti.xctrunner"
+    );
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari.xctest-Simulated.xcent
+
+ProcessProductPackagingDER /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari.xctest-Simulated.xcent /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari.xctest-Simulated.xcent.der (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    /usr/bin/derq query -f xml -i /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari.xctest-Simulated.xcent -o /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari.xctest-Simulated.xcent.der --raw
+
+ProcessInfoPlistFile /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest/Info.plist /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/empty-AkeSafari.plist (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    builtin-infoPlistUtility /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/empty-AkeSafari.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest/Info.plist
+
+SwiftDriver AkeSafari normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AkeSafari -Onone @/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios16.4-simulator -g -module-cache-path /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari-generated-files.hmap -Xcc -I/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari-own-target-headers.hmap -Xcc -I/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari-project-headers.hmap -Xcc -I/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari-Swift.h -working-directory /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/ptrcheck-A0RLB50EEKRVUZK6RH7Q7W7M9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/_AvailabilityInternal-CDZ4JG6WDTCF6YNFTOH7LIG5Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/_Builtin_stddef-9T5JEFV8V3CI7CVZAS2LU244S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/_Builtin_stdbool-82VBKI5G40U2X7OPLLHMY5HN1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/ptrauth-2K0G7N2BDML0EZPRN6WRIZ3A1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/_Builtin_stdarg-DE28KIBFOV4QL1XGDGCXC1E3Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/_DarwinFoundation1-2BHXH0O9DGUTL210ER36ZSGCR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/SwiftShims-79LUEOFE87TMNWMZUY0X6G435.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/_Builtin_float-7EH520805WZUBYNL4ZVGFWUB1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/DeveloperToolsSupport-D6OGFIIQVEFEYSDEMNTLFX801.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/_SwiftConcurrencyShims-2H4BW95GH1OJ58FRAYQFYSE8N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/_Builtin_limits-83VXCZ7VKFSRQIHPP6ITKGXP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/_DarwinFoundation2-67LW01XF1FQ9L79XSM187UOLM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/_Builtin_tgmath-8MJWOX5G93HG25YGCA4SIIQY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/sys_types-6TXSIEVOVXOY283MQK09CW9F4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/_Builtin_stdint-6JFLE0LZWYJ648I3E51MJ03AH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/_Builtin_stdatomic-EVXIYX42B7LKGWBZ5MDAFJ21O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/_DarwinFoundation3-8945OYZ679E9Z6OPU699N3WKA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/_Builtin_intrinsics-N3CHDBGH4UU0T94INIA46N3S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/_Builtin_inttypes-69ZDWM6MXHYY5FESZ9GC2BRRQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/Darwin-2G7C9J4UTIRL1QLUJ6N2H6UG6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/simd-77O6GU6W24ARNKSWSIH9YTQOM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/ObjectiveC-87AEF0XW36HEC26NE2VU10EPR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/MachO-EDXVAP05DXTWG1V2XNT3ZWR1O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/os_object-6ODTHRC667R2NXR1D90AM138.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/os_workgroup-8GCNSAG94XMS8HB6O8JERL519.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/Dispatch-2LNM4CP0E9O9Z3GTK5GLZD62B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/CoreFoundation-CQL597J8YLDXPAJSLNEULEFWO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/XPC-63KZK6U9J56TG3ARROLOBL1G5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/Spatial-AR174KVMF1Z9UPGKPRDQ04END.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/os-1V43GAPZAQ2AZV7ZI2FBFVQE8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/CFNetwork-35AAOP48OLZ68I9IGMHKM6RXO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/CoreGraphics-326K3MQMZS2CM0QGPYSFSSJ1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/Security-DBFOPM0GK4U4HSQWCVX68ZAOA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/ImageIO-9FCPH6S6LUQN7CY9J4SROB8U4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/CoreText-ECFT25MZAWDIDZ4Y4KXFML2KJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/Foundation-7FQISBSWPAGQFTADRUI9W8W2F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/FileProvider-9VOQKVPGRJZJQ86KMEVRRJBO4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/IOSurface-EL3PLD13UNEAU9MJD1FRRS1J2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/UIUtilities-CFRFVRPUAG6MU8VZNLP2SHEO4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/CoreTransferable-20WIU78VP01UDB1YDVR69W0I0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/DataDetection-73TWUJWGZ8UG5BQ3OXWUWR2U9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/Metal-CDZD2ETCGIMB5QA4RMFFDZLD1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/UniformTypeIdentifiers-BFQBA1T4WOJH21IKPIK7K02ZF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/UserNotifications-AVD2G17WK9RZ5BH7CBEU6LIR0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/Accessibility-9Q0HC5VAIUP9XVWOTVCPR0Y4D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/OSLog-EE5YNR9AB6Z04HJ66MINRYNGL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/OpenGLES-B86OXZXLM5LZDFWYCP7TPIIZ7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/Symbols-3A9P0QFVB7CGGN0LVEDTPPHSF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/CoreVideo-4NGZTQ9XHIXVEK7FKGSNR5HKB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/CoreImage-7W6E9RI3Y2HC95XERD695OP7P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/QuartzCore-DHOOCHQ57XZEGXR1UOCUR9A35.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/SwiftUICore-8JELQO9T1YKUB7WB4HPAWSLW1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/UIKit-588DQGHZPGILWJMEJHLUA8YR0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-84EOQXJQBBFGJ0BI2M088OK0V.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-372E80D2FZUTC.swiftmodule
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-AHQRNNKY245ER44G4VY27EDLC.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-2LG2BFECO6Y43.swiftmodule
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ AkeSafari (in target 'AkeSafari' from project 'AkeSafari')
+
+SwiftCompile normal arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari/SafariTesti.swift (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    
+
+SwiftCompile normal arm64 Compiling\ SafariTesti.swift /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari/SafariTesti.swift (in target 'AkeSafari' from project 'AkeSafari')
+SwiftCompile normal arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari/SafariTesti.swift (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for AkeSafari (in target 'AkeSafari' from project 'AkeSafari')
+
+SwiftDriver\ Compilation\ Requirements AkeSafari normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AkeSafari -Onone @/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios16.4-simulator -g -module-cache-path /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari-generated-files.hmap -Xcc -I/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari-own-target-headers.hmap -Xcc -I/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari-project-headers.hmap -Xcc -I/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari-Swift.h -working-directory /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/DerivedSources/AkeSafari-Swift.h /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari-Swift.h (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari-Swift.h -o /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/DerivedSources/AkeSafari-Swift.h
+
+Copy /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari.swiftmodule (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari.swiftmodule /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari.swiftdoc (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari.swiftdoc /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari.abi.json (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari.abi.json /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari.swiftsourceinfo (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari.swiftsourceinfo /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling SafariTesti.swift (in target 'AkeSafari' from project 'AkeSafari')
+
+SwiftDriver\ Compilation AkeSafari normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AkeSafari -Onone @/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios16.4-simulator -g -module-cache-path /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari-generated-files.hmap -Xcc -I/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari-own-target-headers.hmap -Xcc -I/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari-project-headers.hmap -Xcc -I/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari-Swift.h -working-directory /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest/AkeSafari normal (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.4-simulator -bundle -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari.swiftmodule @/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari-linker-args.resp -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari.xctest-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari.xctest-Simulated.xcent.der -framework Foundation -Xlinker -no_adhoc_codesign -o /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest/AkeSafari
+
+CopySwiftLibs /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest/AkeSafari --scan-folder /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest/Frameworks --scan-folder /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest/PlugIns --scan-folder /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest/SystemExtensions --scan-folder /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest/Extensions --scan-folder /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.q2Iz34/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ExtractAppIntentsMetadata (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.q2Iz34/Metal.xctoolchain --module-name AkeSafari --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 16.4 --bundle-identifier com.akeakademi.safaritesti --output /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest --target-triple arm64-apple-ios16.4-simulator --binary-file /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest/AkeSafari --dependency-file /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari_dependency_info.dat --stringsdata-file /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari.SwiftFileList --metadata-file-list /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/Objects-normal/arm64/AkeSafari.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-25 20:02:15.433 appintentsmetadataprocessor[44512:125643] Starting appintentsmetadataprocessor export
+2026-12-25 20:02:15.442 appintentsmetadataprocessor[44512:125643] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest/Info.plist --temp-dir-path /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/ssu --bundle-id com.akeakademi.safaritesti --product-path /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest --extracted-metadata-path /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/AkeSafari.DependencyMetadataFileList --source-file /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest/Info.plist --archive-ssu-assets
+2026-12-25 20:02:15.488 appintentsnltrainingprocessor[44518:125657] Parsing options for appintentsnltrainingprocessor
+2026-12-25 20:02:15.489 appintentsnltrainingprocessor[44518:125657] Starting AppIntents SSU YAML Generation
+2026-12-25 20:02:15.494 appintentsnltrainingprocessor[44518:125657] No AppShortcuts found - Skipping.
+
+MkDir /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    /bin/mkdir -p /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app
+
+CopyPlistFile /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/Info.plist /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME AkeSafari-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER com.akeakademi.safaritesti.xctrunner --macro-expansion TESTPRODUCTNAME AkeSafari --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER com.akeakademi.safaritesti --copy-value UIDeviceFamily /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest/Info.plist --outdir /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app -- /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+CopyAndPreserveArchs /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/AkeSafari-Runner (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/AkeSafari-Runner -extract arm64
+
+Copy /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PkgInfo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app
+
+Copy /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/Frameworks
+
+Copy /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/Frameworks
+
+Copy /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/Frameworks
+
+Copy /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/Frameworks
+
+Copy /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/Frameworks
+
+Copy /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/Frameworks
+
+Copy /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/Frameworks
+
+Copy /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/Frameworks/Testing.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/Frameworks
+
+CodeSign /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest
+
+CodeSign /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app
+/Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app: replacing existing signature
+
+RegisterExecutionPolicyException /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    builtin-RegisterExecutionPolicyException /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest
+
+Touch /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    /usr/bin/touch -c /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest
+
+2026-12-25 20:02:23.015325+0000 AkeSafari-Runner[44637:126207] [Default] Running tests...
+objc[44637]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1068a8310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106950398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-25 20:02:31.216.
+Test Suite 'AkeSafari.xctest' started at 2026-12-25 20:02:31.217.
+Test Suite 'SafariTesti' started at 2026-12-25 20:02:31.217.
+Test Case '-[AkeSafari.SafariTesti testSafari]' started.
+    t =     0.00s Start Test at 2026-12-25 20:02:31.219
+    t =     0.87s Set Up
+    t =     0.87s Setting device orientation to Portrait
+    t =     0.89s     Device orientation changed to Portrait
+    t =     0.95s     Wait for com.apple.springboard to idle
+    t =     1.07s Opening default application for URL https://birlesik-asama2.akeakademi-test.pages.dev/cihaz-testi/?sn=40
+    t =     2.62s     Wait for com.apple.mobilesafari to idle
+    t =     2.63s Wait for com.apple.mobilesafari to become Running Foreground
+    t =     3.03s Wait for com.apple.mobilesafari to become Running Foreground
+    t =     3.03s Checking existence of `Button (First Match)`
+    t =     4.01s Checking existence of `Button (First Match)`
+    t =     4.90s Checking existence of `Button (First Match)`
+    t =     5.74s Checking existence of `Button (First Match)`
+    t =     6.06s Checking existence of `Button (First Match)`
+    t =     6.32s Checking existence of `Button (First Match)`
+AKE_ORTAM|cihaz=iPhone iOS 26.5 ekran=(320.0, 480.0)
+    t =     6.49s Checking existence of `StaticText (First Match)`
+    t =     7.83s Checking existence of `StaticText (First Match)`
+    t =     8.13s Checking existence of `StaticText (First Match)`
+    t =     8.58s Ignoring failure to get hierarchy for remote element in process 45319 ((null))
+    t =     8.64s Checking existence of `StaticText (First Match)`
+    t =     9.05s Checking existence of `StaticText (First Match)`
+    t =     9.30s Find the Application 'com.apple.mobilesafari'
+    t =     9.65s Added attachment named 'safari-0'
+    t =    10.68s Checking existence of `StaticText (First Match)`
+    t =    10.92s Checking existence of `StaticText (First Match)`
+    t =    11.25s Checking existence of `StaticText (First Match)`
+    t =    11.76s Checking existence of `StaticText (First Match)`
+    t =    11.91s Checking existence of `StaticText (First Match)`
+    t =    13.06s Checking existence of `StaticText (First Match)`
+    t =    13.18s Checking existence of `StaticText (First Match)`
+    t =    13.25s Checking existence of `StaticText (First Match)`
+    t =    13.34s Checking existence of `StaticText (First Match)`
+    t =    13.45s Checking existence of `StaticText (First Match)`
+    t =    14.62s Checking existence of `StaticText (First Match)`
+    t =    14.67s Checking existence of `StaticText (First Match)`
+    t =    14.73s Checking existence of `StaticText (First Match)`
+    t =    14.79s Checking existence of `StaticText (First Match)`
+    t =    14.87s Checking existence of `StaticText (First Match)`
+    t =    15.94s Checking existence of `StaticText (First Match)`
+    t =    16.03s Checking existence of `StaticText (First Match)`
+    t =    16.10s Checking existence of `StaticText (First Match)`
+    t =    16.17s Checking existence of `StaticText (First Match)`
+    t =    16.24s Checking existence of `StaticText (First Match)`
+    t =    17.31s Checking existence of `StaticText (First Match)`
+    t =    17.37s Checking existence of `StaticText (First Match)`
+    t =    17.43s Checking existence of `StaticText (First Match)`
+    t =    17.52s Checking existence of `StaticText (First Match)`
+    t =    17.58s Checking existence of `StaticText (First Match)`
+    t =    18.65s Checking existence of `StaticText (First Match)`
+    t =    18.72s Checking existence of `StaticText (First Match)`
+    t =    18.78s Checking existence of `StaticText (First Match)`
+    t =    18.86s Checking existence of `StaticText (First Match)`
+    t =    18.94s Checking existence of `StaticText (First Match)`
+    t =    20.01s Checking existence of `StaticText (First Match)`
+    t =    20.08s Checking existence of `StaticText (First Match)`
+    t =    20.15s Checking existence of `StaticText (First Match)`
+    t =    20.26s Checking existence of `StaticText (First Match)`
+    t =    20.34s Checking existence of `StaticText (First Match)`
+    t =    21.41s Checking existence of `StaticText (First Match)`
+    t =    21.48s Checking existence of `StaticText (First Match)`
+    t =    21.58s Checking existence of `StaticText (First Match)`
+    t =    21.65s Checking existence of `StaticText (First Match)`
+    t =    21.74s Checking existence of `StaticText (First Match)`
+    t =    22.83s Checking existence of `StaticText (First Match)`
+    t =    23.07s Checking existence of `StaticText (First Match)`
+    t =    23.44s Checking existence of `StaticText (First Match)`
+    t =    23.61s Checking existence of `StaticText (First Match)`
+    t =    26.08s Checking existence of `StaticText (First Match)`
+    t =    28.74s Checking existence of `StaticText (First Match)`
+    t =    31.92s Checking existence of `StaticText (First Match)`
+    t =    34.42s Checking existence of `StaticText (First Match)`
+    t =    37.39s Checking existence of `StaticText (First Match)`
+    t =    39.84s Checking existence of `StaticText (First Match)`
+    t =    40.21s Checking existence of `StaticText (First Match)`
+    t =    41.40s Checking existence of `StaticText (First Match)`
+    t =    41.52s Checking existence of `StaticText (First Match)`
+    t =    41.65s Checking existence of `StaticText (First Match)`
+    t =    41.79s Find the Application 'com.apple.mobilesafari'
+    t =    42.14s Added attachment named 'safari-1'
+    t =    43.14s Checking existence of `StaticText (First Match)`
+    t =    43.33s Checking existence of `StaticText (First Match)`
+    t =    43.53s Checking existence of `StaticText (First Match)`
+    t =    44.68s Checking existence of `StaticText (First Match)`
+    t =    44.83s Checking existence of `StaticText (First Match)`
+    t =    44.96s Checking existence of `StaticText (First Match)`
+    t =    46.14s Checking existence of `StaticText (First Match)`
+    t =    46.99s Checking existence of `StaticText (First Match)`
+    t =    47.57s Checking existence of `StaticText (First Match)`
+    t =    49.12s Checking existence of `StaticText (First Match)`
+    t =    49.66s Checking existence of `StaticText (First Match)`
+    t =    50.21s Checking existence of `StaticText (First Match)`
+    t =    51.65s Checking existence of `StaticText (First Match)`
+    t =    52.06s Checking existence of `StaticText (First Match)`
+    t =    52.57s Checking existence of `StaticText (First Match)`
+    t =    54.02s Checking existence of `StaticText (First Match)`
+    t =    54.81s Checking existence of `StaticText (First Match)`
+    t =    55.31s Checking existence of `StaticText (First Match)`
+    t =    56.45s Checking existence of `StaticText (First Match)`
+    t =    59.85s Checking existence of `StaticText (First Match)`
+    t =    60.43s Checking existence of `StaticText (First Match)`
+    t =    61.80s Checking existence of `StaticText (First Match)`
+    t =    62.07s Checking existence of `StaticText (First Match)`
+    t =    62.33s Checking existence of `StaticText (First Match)`
+    t =    63.87s Checking existence of `StaticText (First Match)`
+    t =    64.56s Checking existence of `StaticText (First Match)`
+    t =    64.72s Checking existence of `StaticText (First Match)`
+    t =    65.86s Checking existence of `StaticText (First Match)`
+    t =    66.27s Checking existence of `StaticText (First Match)`
+    t =    66.52s Checking existence of `StaticText (First Match)`
+    t =    67.73s Checking existence of `StaticText (First Match)`
+    t =    68.27s Checking existence of `StaticText (First Match)`
+    t =    68.38s Checking existence of `StaticText (First Match)`
+    t =    69.58s Checking existence of `StaticText (First Match)`
+    t =    69.93s Checking existence of `StaticText (First Match)`
+    t =    70.07s Checking existence of `StaticText (First Match)`
+    t =    70.21s Find the Application 'com.apple.mobilesafari'
+    t =    70.52s Added attachment named 'safari-2'
+    t =    71.53s Checking existence of `StaticText (First Match)`
+    t =    71.78s Checking existence of `StaticText (First Match)`
+    t =    71.99s Checking existence of `StaticText (First Match)`
+    t =    73.73s Checking existence of `StaticText (First Match)`
+    t =    74.45s Checking existence of `StaticText (First Match)`
+    t =    74.95s Checking existence of `StaticText (First Match)`
+    t =    76.33s Checking existence of `StaticText (First Match)`
+    t =    77.14s Checking existence of `StaticText (First Match)`
+    t =    78.15s Checking existence of `StaticText (First Match)`
+    t =    79.81s Checking existence of `StaticText (First Match)`
+    t =    80.45s Checking existence of `StaticText (First Match)`
+    t =    81.08s Checking existence of `StaticText (First Match)`
+    t =    82.52s Checking existence of `StaticText (First Match)`
+    t =    83.46s Checking existence of `StaticText (First Match)`
+    t =    84.67s Checking existence of `StaticText (First Match)`
+    t =    86.15s Checking existence of `StaticText (First Match)`
+    t =    86.74s Checking existence of `StaticText (First Match)`
+    t =    87.19s Checking existence of `StaticText (First Match)`
+    t =    89.27s Checking existence of `StaticText (First Match)`
+    t =    89.72s Checking existence of `StaticText (First Match)`
+    t =    90.11s Checking existence of `StaticText (First Match)`
+    t =    91.62s Checking existence of `StaticText (First Match)`
+    t =    92.05s Checking existence of `StaticText (First Match)`
+    t =    92.59s Checking existence of `StaticText (First Match)`
+    t =    94.15s Checking existence of `StaticText (First Match)`
+    t =    94.60s Checking existence of `StaticText (First Match)`
+    t =    95.19s Checking existence of `StaticText (First Match)`
+    t =    96.64s Checking existence of `StaticText (First Match)`
+    t =    97.20s Checking existence of `StaticText (First Match)`
+    t =    97.68s Checking existence of `StaticText (First Match)`
+    t =    99.44s Checking existence of `StaticText (First Match)`
+    t =    99.63s Checking existence of `StaticText (First Match)`
+    t =    99.80s Checking existence of `StaticText (First Match)`
+    t =   100.95s Checking existence of `StaticText (First Match)`
+    t =   101.03s Checking existence of `StaticText (First Match)`
+    t =   101.12s Checking existence of `StaticText (First Match)`
+    t =   101.22s Find the Application 'com.apple.mobilesafari'
+    t =   101.47s Added attachment named 'safari-3'
+    t =   102.48s Checking existence of `StaticText (First Match)`
+    t =   103.14s Checking existence of `StaticText (First Match)`
+    t =   103.82s Checking existence of `StaticText (First Match)`
+    t =   104.93s Checking existence of `StaticText (First Match)`
+    t =   105.03s Checking existence of `StaticText (First Match)`
+    t =   105.12s Checking existence of `StaticText (First Match)`
+    t =   106.25s Checking existence of `StaticText (First Match)`
+    t =   106.36s Checking existence of `StaticText (First Match)`
+    t =   106.45s Checking existence of `StaticText (First Match)`
+    t =   107.54s Checking existence of `StaticText (First Match)`
+    t =   107.70s Checking existence of `StaticText (First Match)`
+    t =   108.29s Checking existence of `StaticText (First Match)`
+    t =   110.04s Checking existence of `StaticText (First Match)`
+    t =   110.66s Checking existence of `StaticText (First Match)`
+    t =   113.14s Checking existence of `StaticText (First Match)`
+    t =   115.55s Checking existence of `StaticText (First Match)`
+    t =   116.10s Checking existence of `StaticText (First Match)`
+    t =   117.22s Checking existence of `StaticText (First Match)`
+    t =   118.95s Checking existence of `StaticText (First Match)`
+    t =   119.42s Checking existence of `StaticText (First Match)`
+    t =   120.36s Checking existence of `StaticText (First Match)`
+    t =   121.83s Checking existence of `StaticText (First Match)`
+    t =   122.93s Checking existence of `StaticText (First Match)`
+    t =   123.15s Checking existence of `StaticText (First Match)`
+    t =   124.27s Checking existence of `StaticText (First Match)`
+    t =   124.56s Checking existence of `StaticText (First Match)`
+    t =   125.00s Checking existence of `StaticText (First Match)`
+    t =   126.42s Checking existence of `StaticText (First Match)`
+    t =   126.95s Checking existence of `StaticText (First Match)`
+    t =   127.36s Checking existence of `StaticText (First Match)`
+    t =   128.67s Checking existence of `StaticText (First Match)`
+    t =   129.54s Checking existence of `StaticText (First Match)`
+    t =   130.38s Checking existence of `StaticText (First Match)`
+    t =   132.39s Checking existence of `StaticText (First Match)`
+    t =   133.23s Checking existence of `StaticText (First Match)`
+    t =   134.26s Checking existence of `StaticText (First Match)`
+    t =   135.14s Find the Application 'com.apple.mobilesafari'
+    t =   136.31s Added attachment named 'safari-4'
+    t =   137.34s Checking existence of `StaticText (First Match)`
+    t =   139.02s Checking existence of `StaticText (First Match)`
+    t =   140.57s Checking existence of `StaticText (First Match)`
+    t =   143.26s Checking existence of `StaticText (First Match)`
+    t =   151.94s Checking existence of `StaticText (First Match)`
+    t =   250.83s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   261.07s Checking existence of `StaticText (First Match)`
+    t =   262.71s Checking existence of `StaticText (First Match)`
+    t =   264.04s Checking existence of `StaticText (First Match)`
+    t =   264.61s Checking existence of `StaticText (First Match)`
+    t =   265.83s Checking existence of `StaticText (First Match)`
+    t =   266.22s Checking existence of `StaticText (First Match)`
+    t =   266.63s Checking existence of `StaticText (First Match)`
+    t =   268.03s Checking existence of `StaticText (First Match)`
+    t =   268.15s Checking existence of `StaticText (First Match)`
+    t =   268.29s Setting device orientation to Landscape Left
+    t =   268.35s     Device orientation changed to Landscape Left
+    t =   269.40s     Interface orientation changed to Landscape Right
+    t =   269.40s     Wait for com.apple.mobilesafari to idle
+    t =   273.46s Find the Application 'com.apple.mobilesafari'
+    t =   273.70s Added attachment named 'safari-yatay'
+    t =   273.70s Checking existence of `StaticText (First Match)`
+    t =   273.80s Pressing Home button
+    t =   274.49s     Interface orientation changed to Portrait
+    t =   280.50s Open com.apple.mobilesafari
+    t =   280.50s     Activate com.apple.mobilesafari
+    t =   280.57s         Wait for com.apple.mobilesafari to idle
+    t =   283.60s Checking existence of `StaticText (First Match)`
+    t =   283.60s     Interface orientation changed to Landscape Right
+    t =   283.75s Checking existence of `StaticText (First Match)`
+    t =   283.88s Setting device orientation to Portrait
+    t =   283.88s     Device orientation changed to Portrait
+    t =   283.96s     Interface orientation changed to Portrait
+    t =   283.96s     Wait for com.apple.mobilesafari to idle
+    t =   288.38s Waiting 60.0s for StaticText (First Match) to exist
+    t =   289.44s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   289.45s         Checking existence of `StaticText (First Match)`
+    t =   289.66s Get all elements bound by index for: Descendants matching type StaticText
+    t =   289.76s Find the StaticText (Element at index 0)
+    t =   289.85s Find the StaticText (Element at index 1)
+    t =   289.93s Find the StaticText (Element at index 2)
+    t =   290.02s Find the StaticText (Element at index 3)
+    t =   290.10s Find the StaticText (Element at index 4)
+    t =   290.19s Find the StaticText (Element at index 5)
+    t =   290.28s Find the StaticText (Element at index 6)
+    t =   290.36s Find the StaticText (Element at index 7)
+    t =   290.46s Find the StaticText (Element at index 8)
+    t =   290.55s Find the StaticText (Element at index 9)
+    t =   290.65s Find the StaticText (Element at index 10)
+    t =   290.74s Find the StaticText (Element at index 11)
+    t =   290.83s Find the StaticText (Element at index 12)
+    t =   290.91s Find the StaticText (Element at index 13)
+    t =   291.00s Find the StaticText (Element at index 14)
+    t =   291.09s Find the StaticText (Element at index 15)
+    t =   291.18s Find the StaticText (Element at index 16)
+    t =   291.27s Find the StaticText (Element at index 17)
+    t =   291.35s Find the StaticText (Element at index 18)
+    t =   291.43s Find the StaticText (Element at index 19)
+    t =   291.52s Find the StaticText (Element at index 20)
+    t =   291.60s Find the StaticText (Element at index 21)
+    t =   291.67s Find the StaticText (Element at index 22)
+    t =   291.75s Find the StaticText (Element at index 23)
+    t =   291.83s Find the StaticText (Element at index 24)
+    t =   291.90s Find the StaticText (Element at index 25)
+    t =   291.98s Find the StaticText (Element at index 26)
+    t =   292.05s Find the StaticText (Element at index 27)
+    t =   292.14s Find the StaticText (Element at index 28)
+    t =   292.24s Find the StaticText (Element at index 29)
+    t =   292.32s Find the StaticText (Element at index 30)
+    t =   292.41s Find the StaticText (Element at index 31)
+    t =   292.50s Find the StaticText (Element at index 32)
+    t =   292.58s Find the StaticText (Element at index 33)
+    t =   292.68s Find the StaticText (Element at index 34)
+    t =   292.77s Find the StaticText (Element at index 35)
+    t =   292.86s Find the StaticText (Element at index 36)
+    t =   292.95s Find the StaticText (Element at index 37)
+    t =   293.04s Find the StaticText (Element at index 38)
+    t =   293.13s Find the StaticText (Element at index 39)
+    t =   293.23s Find the StaticText (Element at index 40)
+    t =   293.33s Find the StaticText (Element at index 41)
+    t =   293.43s Find the StaticText (Element at index 42)
+    t =   293.52s Find the StaticText (Element at index 43)
+    t =   293.61s Find the StaticText (Element at index 44)
+    t =   293.72s Find the StaticText (Element at index 45)
+    t =   293.80s Find the StaticText (Element at index 46)
+    t =   293.90s Find the StaticText (Element at index 47)
+    t =   293.97s Find the StaticText (Element at index 48)
+    t =   294.05s Find the StaticText (Element at index 49)
+    t =   294.13s Find the StaticText (Element at index 50)
+    t =   294.21s Find the StaticText (Element at index 51)
+    t =   294.28s Find the StaticText (Element at index 52)
+    t =   294.37s Find the StaticText (Element at index 53)
+    t =   294.45s Find the StaticText (Element at index 54)
+    t =   294.53s Find the StaticText (Element at index 55)
+    t =   294.60s Find the StaticText (Element at index 56)
+    t =   294.68s Find the StaticText (Element at index 57)
+    t =   294.77s Find the StaticText (Element at index 58)
+    t =   294.85s Find the StaticText (Element at index 59)
+    t =   294.92s Find the StaticText (Element at index 60)
+    t =   295.00s Find the StaticText (Element at index 61)
+    t =   295.08s Find the StaticText (Element at index 62)
+    t =   295.16s Find the StaticText (Element at index 63)
+    t =   295.26s Find the StaticText (Element at index 64)
+    t =   295.34s Find the StaticText (Element at index 65)
+    t =   295.42s Find the StaticText (Element at index 66)
+    t =   295.51s Find the StaticText (Element at index 67)
+    t =   295.59s Find the StaticText (Element at index 68)
+    t =   295.70s Find the StaticText (Element at index 69)
+    t =   295.84s Find the StaticText (Element at index 70)
+    t =   295.96s Find the StaticText (Element at index 71)
+    t =   296.11s Find the StaticText (Element at index 72)
+    t =   296.21s Find the StaticText (Element at index 73)
+    t =   296.29s Find the StaticText (Element at index 74)
+    t =   296.36s Find the StaticText (Element at index 75)
+    t =   296.44s Find the StaticText (Element at index 76)
+    t =   296.52s Find the StaticText (Element at index 77)
+    t =   296.59s Find the StaticText (Element at index 78)
+    t =   296.68s Find the StaticText (Element at index 79)
+    t =   296.75s Find the StaticText (Element at index 80)
+    t =   296.83s Find the StaticText (Element at index 81)
+    t =   296.91s Find the StaticText (Element at index 82)
+    t =   296.99s Find the StaticText (Element at index 83)
+    t =   297.07s Find the StaticText (Element at index 84)
+    t =   297.15s Find the StaticText (Element at index 85)
+    t =   297.22s Find the StaticText (Element at index 86)
+AKE_SAFARI|CIHAZ_SONUC gecti=82 kaldi=0 yapilmadi=1
+AKE_SAFARI|AKE CİHAZ TESTİ
+gecti=82 kaldi=0 yapilmadi=1
+cihaz: iPhone
+sistem: OS 18_7
+tarayici: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1
+ekran: 402x874@3
+pencere: 402x714
+guvenliAlan: 0px/0px/0px/0px
+adres: birlesik-asama2.akeakademi-test.pages.dev
+sayfa: 227e4afb6132c672a6e3eb805994a30f98a1e631
+zaman: 2026-12-25T20:02:54.639Z
+sure: 260 sn
+GEÇTİ · Açılış, görseller ve depolama · açılış: sayfa hatası yok
+GEÇTİ · Açılış, görseller ve depolama · ana sayfa görselleri açılıyor
+GEÇTİ · Açılış, görseller ve depolama · webp görseller çözülüyor
+GEÇTİ · Açılış, görseller ve depolama · tarayıcı depolaması yazılıp okunuyor
+GEÇTİ · Açılış, görseller ve depolama · yazı tipi yüklendi
+GEÇTİ · Gezinme, geri tuşu, taşma, alt çubuk · 11 ekranda yatay taşma yok
+GEÇTİ · Gezinme, geri tuşu, taşma, alt çubuk · alt çubuk son düğmeyi örtmüyor
+GEÇTİ · Gezinme, geri tuşu, taşma, alt çubuk · bozuk sayı ya da metin yok
+GEÇTİ · Gezinme, geri tuşu, taşma, alt çubuk · yazı alanları 16 piksel ve üstü (Safari yakınlaştırmaz)
+YAPILMADI · Gezinme, geri tuşu, taşma, alt çubuk · geri tuşu bir önceki ekrana döner · iOS Safari dokunuşsuz geçmişi atlıyor; elle denenmeli
+GEÇTİ · Gezinme, geri tuşu, taşma, alt çubuk · alt çubuk düğmeleri en az 44 piksel
+GEÇTİ · Gezinme, geri tuşu, taşma, alt çubuk · gezinme: sayfa hatası yok
+GEÇTİ · Hesap ve oturum güvenliği · kod adımı açılır
+GEÇTİ · Hesap ve oturum güvenliği · kod alanı 16 piksel ve üstü (Safari yakınlaştırmaz)
+GEÇTİ · Hesap ve oturum güvenliği · yanlış kod giriş yapmaz, nedeni yazar
+GEÇTİ · Hesap ve oturum güvenliği · doğru kodla giriş yapılır
+GEÇTİ · Hesap ve oturum güvenliği · çıkışta öğrencinin adı ekranda kalmaz
+GEÇTİ · Hesap ve oturum güvenliği · oturum düşerse yazma reddedilir, hesap verisi değişmez
+GEÇTİ · Hesap ve oturum güvenliği · oturum düşünce cihazdaki kayıt silinmez
+GEÇTİ · Hesap ve oturum güvenliği · hesap: sayfa hatası yok
+GEÇTİ · Soru, şık, cevap ve çözüm tutarlılığı · 8 soruda şık, harf, doğru cevap ve çözüm aynı soruya ait
+GEÇTİ · Soru, şık, cevap ve çözüm tutarlılığı · uygun sorular karışıyor, belirsiz sorular özgün sırada
+GEÇTİ · Soru, şık, cevap ve çözüm tutarlılığı · sunucuya özgün şık numarası gider
+GEÇTİ · Soru, şık, cevap ve çözüm tutarlılığı · sonuç: doğru, yanlış, boş sayısı
+GEÇTİ · Soru, şık, cevap ve çözüm tutarlılığı · yanlışlar deftere girdi
+GEÇTİ · Soru, şık, cevap ve çözüm tutarlılığı · soru: sayfa hatası yok
+GEÇTİ · Yarım kalan test ve deneme · test: yenileyince aynı sorular, cevaplar, yer ve şık sırası
+GEÇTİ · Yarım kalan test ve deneme · test: süre sıfırlanmaz
+GEÇTİ · Yarım kalan test ve deneme · test: sayfa hatası yok
+GEÇTİ · Yarım kalan test ve deneme · deneme: yenileyince aynı sorular, cevaplar, yer ve şık sırası
+GEÇTİ · Yarım kalan test ve deneme · deneme: süre sıfırlanmaz
+GEÇTİ · Yarım kalan test ve deneme · deneme sürerken çözüm görünmez
+GEÇTİ · Yarım kalan test ve deneme · deneme neti doğru
+GEÇTİ · Yarım kalan test ve deneme · deneme sonucu paylaşım kartı çizilir
+GEÇTİ · Yarım kalan test ve deneme · deneme: sayfa hatası yok
+GEÇTİ · Yanlış defteri ve iki sekmede eşitleme · iki sekmede aynı anda yapılan yanlışların hepsi sayılır (3)
+GEÇTİ · Yanlış defteri ve iki sekmede eşitleme · iki sekmede eklenen plan görevleri birlikte kalır
+GEÇTİ · Yanlış defteri ve iki sekmede eşitleme · profil değişikliği hesaba yazılır
+GEÇTİ · Yanlış defteri ve iki sekmede eşitleme · yanlış defteri ekranı soruyu gösterir
+GEÇTİ · Yanlış defteri ve iki sekmede eşitleme · defter: sayfa hatası yok
+GEÇTİ · Çevrimdışı ve yeniden bağlantı · bağlantı yokken cevap silinmez, çözüm uydurulmaz
+GEÇTİ · Çevrimdışı ve yeniden bağlantı · bağlantı uyarısı görünür
+GEÇTİ · Çevrimdışı ve yeniden bağlantı · bağlantı gelince aynı cevap değerlendirilir
+GEÇTİ · Çevrimdışı ve yeniden bağlantı · çevrimdışı eklenen plan görevi hesaba ulaşır
+GEÇTİ · Çevrimdışı ve yeniden bağlantı · çevrimdışı: sayfa hatası yok
+GEÇTİ · Günün sorusu, tanışma, profil, plan · günün sorusu cevaplanır ve doğru şık işaretlenir
+GEÇTİ · Günün sorusu, tanışma, profil, plan · yazarken yeniden çizilince ad silinmez
+GEÇTİ · Günün sorusu, tanışma, profil, plan · tanışma bilgileri kaydedilir (Türkçe harflerle)
+GEÇTİ · Günün sorusu, tanışma, profil, plan · plana görev eklenir
+GEÇTİ · Günün sorusu, tanışma, profil, plan · yenileyince görev ve ad duruyor
+GEÇTİ · Günün sorusu, tanışma, profil, plan · görev düzenleme formu açılır
+GEÇTİ · Günün sorusu, tanışma, profil, plan · düzenlenen görev kaydedilir, süresi değişmez
+GEÇTİ · Günün sorusu, tanışma, profil, plan · yazı alanları kullanıldıktan sonra sayfa yakınlaşmış kalmadı
+GEÇTİ · Günün sorusu, tanışma, profil, plan · günün sorusu ve tanışma: sayfa hatası yok
+GEÇTİ · Odak Odası · sahne açılır, taşma yok
+GEÇTİ · Odak Odası · sayaç gerçek saatle ilerler
+GEÇTİ · Odak Odası · sayfa değişince sayaç bozulmaz
+GEÇTİ · Odak Odası · yenileyince sayaç sürer
+GEÇTİ · Odak Odası · tam ekran desteklenmiyorsa düğme gösterilmez
+GEÇTİ · Odak Odası · odak: sayfa hatası yok
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet mercan, açık: yazılar okunur (4,5:1)
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet mercan, koyu: yazılar okunur (4,5:1)
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet zumrut, açık: yazılar okunur (4,5:1)
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet zumrut, koyu: yazılar okunur (4,5:1)
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet lavanta, açık: yazılar okunur (4,5:1)
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet lavanta, koyu: yazılar okunur (4,5:1)
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet bakir, açık: yazılar okunur (4,5:1)
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet bakir, koyu: yazılar okunur (4,5:1)
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · büyük yazı: taşma yok, şıklar en az 44 piksel
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · büyük yazı: sayfa hatası yok
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · büyük yazı + yüksek kontrast + koyu: taşma yok, şıklar en az 44 piksel
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · büyük yazı: sayfa hatası yok
+GEÇTİ · Ayarlar: tema ve hareket seçenekleri · üç tema ve üç hareket seçeneği var
+GEÇTİ · Ayarlar: tema ve hareket seçenekleri · Koyu tema uygulanır
+GEÇTİ · Ayarlar: tema ve hareket seçenekleri · yenileyince seçimler durur
+GEÇTİ · Ayarlar: tema ve hareket seçenekleri · Sistemle aynı seçeneği cihazın temasını izler
+GEÇTİ · Ayarlar: tema ve hareket seçenekleri · ayarlar: sayfa hatası yok
+GEÇTİ · Döndürme ve arka plan (gerçek hareket) · döndürünce seçim ve deneme kaybolmaz
+GEÇTİ · Döndürme ve arka plan (gerçek hareket) · döndürünce yatay taşma yok
+GEÇTİ · Döndürme ve arka plan (gerçek hareket) · döndürünce düğme çubuğu ekranda
+GEÇTİ · Döndürme ve arka plan (gerçek hareket) · geri gelince seçim ve deneme duruyor
+GEÇTİ · Döndürme ve arka plan (gerçek hareket) · deneme süresi arka planda da gerçek saatle ilerledi
+GEÇTİ · Döndürme ve arka plan (gerçek hareket) · döndürme: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · açılış: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · ana sayfa görselleri açılıyor
+AKE_SAFARI|GEÇTİ · webp görseller çözülüyor
+AKE_SAFARI|GEÇTİ · tarayıcı depolaması yazılıp okunuyor
+AKE_SAFARI|GEÇTİ · yazı tipi yüklendi
+AKE_SAFARI|GEÇTİ · 11 ekranda yatay taşma yok
+AKE_SAFARI|GEÇTİ · alt çubuk son düğmeyi örtmüyor
+AKE_SAFARI|GEÇTİ · bozuk sayı ya da metin yok
+AKE_SAFARI|GEÇTİ · yazı alanları 16 piksel ve üstü (Safari yakınlaştırmaz)
+AKE_SAFARI|YAPILMADI · geri tuşu bir önceki ekrana döner · iOS Safari dokunuşsuz geçmişi atlıyor; elle denenmeli
+AKE_SAFARI|GEÇTİ · alt çubuk düğmeleri en az 44 piksel
+AKE_SAFARI|GEÇTİ · gezinme: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · kod adımı açılır
+AKE_SAFARI|GEÇTİ · kod alanı 16 piksel ve üstü (Safari yakınlaştırmaz)
+AKE_SAFARI|GEÇTİ · yanlış kod giriş yapmaz, nedeni yazar
+AKE_SAFARI|GEÇTİ · doğru kodla giriş yapılır
+AKE_SAFARI|GEÇTİ · çıkışta öğrencinin adı ekranda kalmaz
+AKE_SAFARI|GEÇTİ · oturum düşerse yazma reddedilir, hesap verisi değişmez
+AKE_SAFARI|GEÇTİ · oturum düşünce cihazdaki kayıt silinmez
+AKE_SAFARI|GEÇTİ · hesap: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · 8 soruda şık, harf, doğru cevap ve çözüm aynı soruya ait
+AKE_SAFARI|GEÇTİ · uygun sorular karışıyor, belirsiz sorular özgün sırada
+AKE_SAFARI|GEÇTİ · sunucuya özgün şık numarası gider
+AKE_SAFARI|GEÇTİ · sonuç: doğru, yanlış, boş sayısı
+AKE_SAFARI|GEÇTİ · yanlışlar deftere girdi
+AKE_SAFARI|GEÇTİ · soru: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · test: yenileyince aynı sorular, cevaplar, yer ve şık sırası
+AKE_SAFARI|GEÇTİ · test: süre sıfırlanmaz
+AKE_SAFARI|GEÇTİ · test: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · deneme: yenileyince aynı sorular, cevaplar, yer ve şık sırası
+AKE_SAFARI|GEÇTİ · deneme: süre sıfırlanmaz
+AKE_SAFARI|GEÇTİ · deneme sürerken çözüm görünmez
+AKE_SAFARI|GEÇTİ · deneme neti doğru
+AKE_SAFARI|GEÇTİ · deneme sonucu paylaşım kartı çizilir
+AKE_SAFARI|GEÇTİ · deneme: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · iki sekmede aynı anda yapılan yanlışların hepsi sayılır (3)
+AKE_SAFARI|GEÇTİ · iki sekmede eklenen plan görevleri birlikte kalır
+AKE_SAFARI|GEÇTİ · profil değişikliği hesaba yazılır
+AKE_SAFARI|GEÇTİ · yanlış defteri ekranı soruyu gösterir
+AKE_SAFARI|GEÇTİ · defter: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · bağlantı yokken cevap silinmez, çözüm uydurulmaz
+AKE_SAFARI|GEÇTİ · bağlantı uyarısı görünür
+AKE_SAFARI|GEÇTİ · bağlantı gelince aynı cevap değerlendirilir
+AKE_SAFARI|GEÇTİ · çevrimdışı eklenen plan görevi hesaba ulaşır
+AKE_SAFARI|GEÇTİ · çevrimdışı: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · günün sorusu cevaplanır ve doğru şık işaretlenir
+AKE_SAFARI|GEÇTİ · yazarken yeniden çizilince ad silinmez
+AKE_SAFARI|GEÇTİ · tanışma bilgileri kaydedilir (Türkçe harflerle)
+AKE_SAFARI|GEÇTİ · plana görev eklenir
+AKE_SAFARI|GEÇTİ · yenileyince görev ve ad duruyor
+AKE_SAFARI|GEÇTİ · görev düzenleme formu açılır
+AKE_SAFARI|GEÇTİ · düzenlenen görev kaydedilir, süresi değişmez
+AKE_SAFARI|GEÇTİ · yazı alanları kullanıldıktan sonra sayfa yakınlaşmış kalmadı
+AKE_SAFARI|GEÇTİ · günün sorusu ve tanışma: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · sahne açılır, taşma yok
+AKE_SAFARI|GEÇTİ · sayaç gerçek saatle ilerler
+AKE_SAFARI|GEÇTİ · sayfa değişince sayaç bozulmaz
+AKE_SAFARI|GEÇTİ · yenileyince sayaç sürer
+AKE_SAFARI|GEÇTİ · tam ekran desteklenmiyorsa düğme gösterilmez
+AKE_SAFARI|GEÇTİ · odak: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · palet mercan, açık: yazılar okunur (4,5:1)
+AKE_SAFARI|GEÇTİ · palet mercan, koyu: yazılar okunur (4,5:1)
+AKE_SAFARI|GEÇTİ · palet zumrut, açık: yazılar okunur (4,5:1)
+AKE_SAFARI|GEÇTİ · palet zumrut, koyu: yazılar okunur (4,5:1)
+AKE_SAFARI|GEÇTİ · palet lavanta, açık: yazılar okunur (4,5:1)
+AKE_SAFARI|GEÇTİ · palet lavanta, koyu: yazılar okunur (4,5:1)
+AKE_SAFARI|GEÇTİ · palet bakir, açık: yazılar okunur (4,5:1)
+AKE_SAFARI|GEÇTİ · palet bakir, koyu: yazılar okunur (4,5:1)
+AKE_SAFARI|GEÇTİ · büyük yazı: taşma yok, şıklar en az 44 piksel
+AKE_SAFARI|GEÇTİ · büyük yazı: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · büyük yazı + yüksek kontrast + koyu: taşma yok, şıklar en az 44 piksel
+AKE_SAFARI|GEÇTİ · büyük yazı: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · üç tema ve üç hareket seçeneği var
+AKE_SAFARI|GEÇTİ · Koyu tema uygulanır
+AKE_SAFARI|GEÇTİ · yenileyince seçimler durur
+AKE_SAFARI|GEÇTİ · Sistemle aynı seçeneği cihazın temasını izler
+AKE_SAFARI|GEÇTİ · ayarlar: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · döndürünce seçim ve deneme kaybolmaz
+AKE_SAFARI|GEÇTİ · döndürünce yatay taşma yok
+AKE_SAFARI|GEÇTİ · döndürünce düğme çubuğu ekranda
+AKE_SAFARI|GEÇTİ · geri gelince seçim ve deneme duruyor
+AKE_SAFARI|GEÇTİ · deneme süresi arka planda da gerçek saatle ilerledi
+AKE_SAFARI|GEÇTİ · döndürme: sayfa hatası yok
+    t =   297.33s Added attachment named 'safari-sonuc'
+    t =   297.33s Find the Application 'com.apple.mobilesafari'
+    t =   297.59s Added attachment named 'safari-sonuc'
+    t =   297.59s Find the StaticText (First Match)
+    t =   297.74s Tear Down
+Test Case '-[AkeSafari.SafariTesti testSafari]' passed (298.425 seconds).
+Test Suite 'SafariTesti' passed at 2026-12-25 20:07:29.645.
+	 Executed 1 test, with 0 failures (0 unexpected) in 298.425 (298.428) seconds
+Test Suite 'AkeSafari.xctest' passed at 2026-12-25 20:07:29.648.
+	 Executed 1 test, with 0 failures (0 unexpected) in 298.425 (298.430) seconds
+Test Suite 'All tests' passed at 2026-12-25 20:07:29.648.
+	 Executed 1 test, with 0 failures (0 unexpected) in 298.425 (298.432) seconds
+2026-12-25 20:07:31.058 xcodebuild[42752:121405] [MT] IDETestOperationsObserverDebug: 315.306 elapsed -- Testing started completed.
+2026-12-25 20:07:31.058 xcodebuild[42752:121405] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 20:07:31.058 xcodebuild[42752:121405] [MT] IDETestOperationsObserverDebug: 315.306 sec, +315.306 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Akeakademi/Akeakademi/mobile/kanit-cihaz/simulator-iPhone-safari/safari.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

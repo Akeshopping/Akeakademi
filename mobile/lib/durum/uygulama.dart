@@ -7,6 +7,7 @@ import '../veri/api.dart';
 import '../veri/devam_kaydi.dart';
 import '../veri/hesap_verisi.dart';
 import '../veri/ilerleme.dart';
+import '../veri/kartlar.dart';
 import '../veri/modeller.dart';
 import '../veri/oturum_deposu.dart';
 import '../odeme/magaza_koprusu.dart';
@@ -18,7 +19,7 @@ import 'package:flutter/material.dart' show Color, ThemeMode;
 enum Faz { yukleniyor, ag, giris, oturumBitti, ana }
 
 /// Menü sekmesinin alt sayfaları (sitedeki Menü bölümü): null = menü listesi.
-enum MenuSayfasi { gelisim, plan, yanlis, paket, ayarlar, rota, analiz }
+enum MenuSayfasi { gelisim, plan, yanlis, kart, paket, ayarlar, rota, analiz }
 
 /// Uygulamanın kök durumu: oturum var mı, süresi doldu mu, ağ var mı.
 class UygulamaModeli extends ChangeNotifier {
@@ -30,6 +31,9 @@ class UygulamaModeli extends ChangeNotifier {
   final DateTime Function() saat; // test için değiştirilebilir saat
   /// Odak odası sayacı (aktif hesaba bağlı; sekmeler arasında yaşar).
   OdakSayaci? odak;
+
+  /// Tekrar kartları (aktif hesaba bağlı; hesap değişince yenisi kurulur).
+  KartDeposu? kartlar;
 
   /// Üretimde main() gerçek köprüyü verir; testler sahte köprü verebilir veya mağazayı hiç açmaz.
   MagazaKoprusu? magaza;
@@ -135,6 +139,7 @@ class UygulamaModeli extends ChangeNotifier {
     senkron.temizle();
     kullanici = null;
     odak = null;
+    kartlar = null;
     sekme = 0;
     menuSayfasi = null;
     faz = Faz.giris;
@@ -151,6 +156,7 @@ class UygulamaModeli extends ChangeNotifier {
       menuSayfasi = null;
       kullanici = null;
       odak = null;
+      kartlar = null;
       senkron.oturumBitti();
       faz = Faz.oturumBitti;
       notifyListeners();
@@ -351,6 +357,8 @@ class UygulamaModeli extends ChangeNotifier {
       gonder: (tur) => api.odakTuru(tur: tur, tzDk: saat().timeZoneOffset.inMinutes, beklenenHesap: id),
       yeniKimlik: () => yeniIstekKimligi(),
     )..yukle();
+    kartlar = KartDeposu(api: api, ayar: ayar, hesapId: id, saat: saat);
+    unawaited(kartlar!.bekleyeniGonder()); // önceki çalıştırmada yazılamayan kart çalışması
     senkron.hesapAyarla(id);
     senkron.supur();
     senkron.bosalt();
@@ -363,6 +371,7 @@ class UygulamaModeli extends ChangeNotifier {
     senkron.temizle();
     kullanici = null;
     odak = null;
+    kartlar = null;
     sekme = 0;
     menuSayfasi = null;
     faz = Faz.giris;

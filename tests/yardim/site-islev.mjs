@@ -12,3 +12,9 @@ export function siteIslev(adlar, ortam = {}, simdiMs = Date.now()) {
   const kay = [...new Set(adlar.map(siteKaynak))].join(""), acik = adlar.map(a => `${JSON.stringify(a)}: ${a}`).join(",");
   return vm.runInNewContext(`${kay}\n;({${acik}})`, { console, Math, JSON, Object, Array, String, Number, RegExp, Map, Set, ...ortam, Date: D });
 }
+/* OZ/ACT nesnesindeki girintili yöntem ("  ad(d) {" … "  },") bağımsız işlev olarak. */
+export function siteYontem(ad, ortam = {}, simdiMs = Date.now(), ek = []) {
+  const i = L.findIndex(x => x.startsWith(`  ${ad}(`)), j = i < 0 ? -1 : L.findIndex((x, n) => n >= i && /^ {2}\},?$/.test(x)); if (j < 0) throw Error("sitede bulunamadı: " + ad);
+  class D extends Date { constructor(...a) { if (a.length) super(...a); else super(simdiMs); } static now() { return simdiMs; } }
+  return vm.runInNewContext(`${ek.map(siteKaynak).join("")}\n;({${L.slice(i, j).join("\n")}}}).${ad}`, { console, Math, Object, Set, ...ortam, Date: D });
+}

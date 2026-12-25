@@ -368,9 +368,9 @@ class AkeApi {
   }
 
   /// Bir alanı KOŞULLU yazar (`_b` = okunan sürüm, `_h` = bu hesap). Araya başka yazma girdiyse [HataTuru.cakisma] (409) fırlar;
-  /// çağıran yeniden okuyup uygular. Yalnız profil, plan ve yanlış defteri (öğrendim işareti) için kullanılır; `stats` mobilden YAZILMAZ (sunucu hesaplar).
+  /// çağıran yeniden okuyup uygular. Yalnız profil, plan, yanlış defteri (öğrendim işareti) ve tekrar kartları için kullanılır; `stats` mobilden YAZILMAZ (sunucu hesaplar).
   Future<int> veriYaz(String alan, Map<String, dynamic> belge, int okunanSurum) async {
-    assert(alan == 'plan' || alan == 'profile' || alan == 'mistakes');
+    assert(alan == 'plan' || alan == 'profile' || alan == 'mistakes' || alan == 'cards');
     final g = Map<String, dynamic>.from(belge)..remove('_u');
     g['_b'] = okunanSurum;
     if (_hesapId != null) g['_h'] = _hesapId;

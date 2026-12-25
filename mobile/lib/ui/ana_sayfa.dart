@@ -209,6 +209,10 @@ List<ProgramMaddesi> programMaddeleri(HesapVerisi v, DateTime simdi, {required U
       },
     ));
   }
+  final kart = v.kartVakti(simdi);
+  if (kart > 0 || v.bugunKartCalisildi(simdi)) {
+    cikti.add(ProgramMaddesi(baslik: 'Kart tekrarı', alt: kart == 0 ? 'Bugünkü kartlar bitti' : '$kart kart bekliyor', bitti: kart == 0, eylem: 'Aç', calistir: () => model.menuyeGit(MenuSayfasi.kart)));
+  }
   final sonDeneme = v.denemeler.isEmpty ? 0 : v.denemeler.map((e) => e.tarihMs).reduce(math.max);
   final bugunYapildi = v.denemeler.any((e) => HesapVerisi.gunAnahtari(DateTime.fromMillisecondsSinceEpoch(e.tarihMs)) == HesapVerisi.gunAnahtari(simdi));
   // Bugün yapılan deneme maddeyi "tamam" olarak listede tutar (web gün başında dondurur); aksi halde son denemeden 6 günden uzunsa öner.

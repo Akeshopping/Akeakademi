@@ -5,6 +5,7 @@ import '../veri/hesap_verisi.dart' show alanAdlari;
 import 'ake_tasarim.dart';
 import 'ayarlar.dart';
 import 'gelisim.dart';
+import 'kartlar.dart';
 import 'konu.dart';
 import 'ortak.dart';
 import 'paket.dart';
@@ -29,14 +30,18 @@ class MenuSekmesi extends StatelessWidget {
           MenuSayfasi.gelisim => ('Gelişim', GelisimSekmesi(model: model)),
           MenuSayfasi.plan => ('Plan', PlanSekmesi(model: model)),
           MenuSayfasi.yanlis => ('Yanlış defterim', YanlisSekmesi(model: model)),
+          MenuSayfasi.kart => ('Tekrar kartları', KartSekmesi(model: model)),
           MenuSayfasi.paket => ('Paketler', PaketSekmesi(model: model)),
           MenuSayfasi.ayarlar => ('Ayarlar ve hesap', AyarlarSekmesi(model: model)),
           MenuSayfasi.rota => ('7 günlük rota', RotaSayfasi(model: model)),
           MenuSayfasi.analiz => ('Ayrıntılı analiz', AnalizSayfasi(model: model)),
         };
         final t = context.ake;
+        final tekrar = s == MenuSayfasi.yanlis || s == MenuSayfasi.kart;
+        // Bölünmüş ekranın kısa penceresinde (360 dp altı) geri satırı ile Yanlışlarım/Kartlar sekmeleri tek satırda durur: iki sabit satır pencereye sığmıyordu.
+        final tekSatir = tekrar && MediaQuery.sizeOf(context).height < 360;
         return Column(children: [
-          MergeSemantics(child: Semantics(
+          if (!tekSatir) MergeSemantics(child: Semantics(
             button: true,
             label: 'Menüye dön',
             child: AkeDokun(
@@ -56,9 +61,58 @@ class MenuSekmesi extends StatelessWidget {
               ),
             ),
           )),
+          if (tekrar) _TekrarSekmeleri(model: model, secili: s, tekSatir: tekSatir),
           Expanded(child: icerik),
         ]);
       },
+    );
+  }
+}
+
+/// Yanlış defteri ile tekrar kartları yan yana (sitede ikisi "Tekrar" altında iki sekmedir).
+class _TekrarSekmeleri extends StatelessWidget {
+  final UygulamaModeli model;
+  final MenuSayfasi secili;
+  final bool tekSatir;
+  const _TekrarSekmeleri({required this.model, required this.secili, required this.tekSatir});
+  @override
+  Widget build(BuildContext context) {
+    final t = context.ake;
+    return Padding(
+      padding: tekSatir ? const EdgeInsets.only(right: 16) : const EdgeInsets.fromLTRB(16, 10, 16, 0),
+      child: Row(children: [
+        if (tekSatir)
+          MergeSemantics(child: Semantics(
+            button: true,
+            label: 'Menüye dön',
+            child: AkeDokun(
+              key: const ValueKey('menu-geri'),
+              basinca: () => model.menuyeGit(null),
+              child: SizedBox(width: 48, height: 48, child: Icon(Icons.arrow_back_rounded, size: 20, color: t.murekkep2)),
+            ),
+          )),
+        for (final (s, ad) in const [(MenuSayfasi.yanlis, 'Yanlışlarım'), (MenuSayfasi.kart, 'Kartlar')])
+          Expanded(
+            child: Semantics(
+              button: true,
+              selected: s == secili,
+              label: ad,
+              child: ExcludeSemantics(
+                child: AkeDokun(
+                  key: ValueKey('tekrar-${s.name}'),
+                  basinca: () => model.menuyeGit(s),
+                  child: Container(
+                    constraints: const BoxConstraints(minHeight: 48),
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                    decoration: BoxDecoration(border: Border(bottom: BorderSide(color: s == secili ? t.mercan : t.cizgi, width: s == secili ? 3 : 1))),
+                    child: Text(ad, textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w700, color: s == secili ? t.murekkep : t.murekkep2)),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ]),
     );
   }
 }
@@ -133,7 +187,7 @@ class _Liste extends StatelessWidget {
         const SizedBox(height: 14),
         satir('gelisim', Icons.show_chart_rounded, 'Gelişim', 'Çözülen soru, doğruluk, konu başarısı', MenuSayfasi.gelisim),
         satir('plan', Icons.event_note_rounded, 'Plan', 'Haftalık görevlerini ekle, işaretle, düzenle', MenuSayfasi.plan),
-        satir('yanlis', Icons.replay_rounded, 'Yanlış defterim', 'Yanlışlarını tekrar çöz, benzerini dene', MenuSayfasi.yanlis),
+        satir('yanlis', Icons.replay_rounded, 'Yanlış defterim', 'Yanlışlarını ve tekrar kartlarını çalış', MenuSayfasi.yanlis),
         if (model.premiumMu) ...[
           satir('rota', Icons.route_rounded, '7 günlük rota', 'Zayıf konularından kişisel çalışma rotası', MenuSayfasi.rota),
           satir('analiz', Icons.analytics_outlined, 'Ayrıntılı analiz', 'Deneme, yanlış ve zayıf konu analizi', MenuSayfasi.analiz),
@@ -167,7 +221,7 @@ class _Liste extends StatelessWidget {
         satir('paket', Icons.workspace_premium_rounded, 'Paketler', 'Aylık ya da yıllık abonelik', MenuSayfasi.paket),
         satir('ayarlar', Icons.tune_rounded, 'Ayarlar ve hesap', 'Profil, hedef, görünüm, paket, hesabı sil', MenuSayfasi.ayarlar),
         const SizedBox(height: 8),
-        Text('Mobilde henüz olmayanlar: bildirimler, arkadaş ligi ve Sınıfım, canlı deneme, kartlar. Paket satın alma yalnızca Google Play ve App Store üzerinden yapılır.', style: TextStyle(color: t.murekkep3, fontSize: 12.5, height: 1.4)),
+        Text('Mobilde henüz olmayanlar: bildirimler, arkadaş ligi ve Sınıfım, canlı deneme. Paket satın alma yalnızca Google Play ve App Store üzerinden yapılır.', style: TextStyle(color: t.murekkep3, fontSize: 12.5, height: 1.4)),
       ],
     ));
   }

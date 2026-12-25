@@ -1,3 +1,4 @@
+import 'kartlar.dart';
 import 'yanlis_defteri.dart';
 
 /// Hesaptan (sunucudan) okunan çalışma verisi: web ile aynı belgeler (`profile`, `stats`, `plan`). Salt okunur.
@@ -69,6 +70,7 @@ class HesapVerisi {
   final int hedefPuan;
   /// Tanışma adımları tamam mı (site `profile.ok`). Adını ve alanını Ayarlar'dan zaten yazmış öğrenciye de yeniden sorulmaz.
   final bool tanismaTamam;
+  final Map<String, KartDurumu> kartlar; // tekrar kartlarının durumu
   final List<YanlisKaydi> defter; // yanlış defteri (tekrar günü yakın olan önce)
   const HesapVerisi({
     required this.ad,
@@ -80,6 +82,7 @@ class HesapVerisi {
     required this.plan,
     this.denemeler = const [],
     this.defter = const [],
+    this.kartlar = const {},
     this.hedefPuan = 0,
     this.tanismaTamam = true,
   });
@@ -97,6 +100,7 @@ class HesapVerisi {
         plan: plan,
         denemeler: denemeler,
         defter: defter,
+        kartlar: kartlar,
       );
 
   static const varsayilanSinav = '2027-06-19';
@@ -160,6 +164,7 @@ class HesapVerisi {
       plan: gorevler,
       denemeler: denemeler,
       defter: yanlisKayitlari(alanlar['mistakes']),
+      kartlar: kartDurumlari(alanlar['cards']),
       hedefPuan: _i(profil['hedefPuan']).clamp(0, 500).toInt(),
       tanismaTamam: profil['ok'] == true || ('${profil['name'] ?? ''}'.trim().isNotEmpty && alanAdlari.containsKey(profil['alan'])),
     );
@@ -171,6 +176,10 @@ class HesapVerisi {
 
   /// Bugün tekrar zamanı gelen, bankadan yeniden açılabilen yanlışlar.
   List<YanlisKaydi> tekrarBekleyen(DateTime simdi) => defter.where((y) => !y.uretilmis && y.vakti(simdi)).toList();
+
+  /// Tekrar vakti gelen kart sayısı (site `dueCount`) ve bugün kart çalışıldı mı.
+  int kartVakti(DateTime simdi) => kartlar.values.where((k) => k.vade <= simdi.millisecondsSinceEpoch).length;
+  bool bugunKartCalisildi(DateTime simdi) => kartlar.values.any((k) => gunAnahtari(DateTime.fromMillisecondsSinceEpoch(k.calisildi(simdi.millisecondsSinceEpoch))) == gunAnahtari(simdi));
 
   bool bugunTekrarEdildi(DateTime simdi) => defter.any((y) => y.bugunTekrarEdildi(simdi));
 

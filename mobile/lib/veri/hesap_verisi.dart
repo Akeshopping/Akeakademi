@@ -1,3 +1,4 @@
+import 'api.dart' show rozetKimlikleri;
 import 'kartlar.dart';
 import 'yanlis_defteri.dart';
 
@@ -71,6 +72,7 @@ class HesapVerisi {
   /// Tanışma adımları tamam mı (site `profile.ok`). Adını ve alanını Ayarlar'dan zaten yazmış öğrenciye de yeniden sorulmaz.
   final bool tanismaTamam;
   final Map<String, KartDurumu> kartlar; // tekrar kartlarının durumu
+  final Set<String> rozetler; // kazanılmış rozetler (site `stats.badges`)
   final List<YanlisKaydi> defter; // yanlış defteri (tekrar günü yakın olan önce)
   const HesapVerisi({
     required this.ad,
@@ -83,6 +85,7 @@ class HesapVerisi {
     this.denemeler = const [],
     this.defter = const [],
     this.kartlar = const {},
+    this.rozetler = const {},
     this.hedefPuan = 0,
     this.tanismaTamam = true,
   });
@@ -101,6 +104,7 @@ class HesapVerisi {
         denemeler: denemeler,
         defter: defter,
         kartlar: kartlar,
+        rozetler: rozetler,
       );
 
   static const varsayilanSinav = '2027-06-19';
@@ -165,6 +169,7 @@ class HesapVerisi {
       denemeler: denemeler,
       defter: yanlisKayitlari(alanlar['mistakes']),
       kartlar: kartDurumlari(alanlar['cards']),
+      rozetler: rozetKimlikleri(stats['badges']),
       hedefPuan: _i(profil['hedefPuan']).clamp(0, 500).toInt(),
       tanismaTamam: profil['ok'] == true || ('${profil['name'] ?? ''}'.trim().isNotEmpty && alanAdlari.containsKey(profil['alan'])),
     );

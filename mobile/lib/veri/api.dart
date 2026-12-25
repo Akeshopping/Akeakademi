@@ -388,6 +388,21 @@ class AkeApi {
   }
 }
 
+/// Hesaptaki çalışmadan kazanılan rozetleri sunucuya hesaplatır (lib/rozet.js). İstemci rozet adı GÖNDERMEZ. Dönen: kazanılmış rozet kimlikleri.
+extension RozetUcu on AkeApi {
+  Future<Set<String>> rozetKontrol({required int tzDk, String? beklenenHesap}) async {
+    final y = await _istek('POST', '/api/soru/rozet', govde: {'tz': tzDk}, beklenenHesap: beklenenHesap);
+    return rozetKimlikleri(y['rozetler']);
+  }
+}
+
+/// `stats.badges` → kazanılmış rozet kimlikleri (site: kimlik → kazanma zamanı).
+Set<String> rozetKimlikleri(Object? v) => {
+      if (v is Map)
+        for (final e in v.entries)
+          if (e.value is num && (e.value as num) > 0) '${e.key}',
+    };
+
 /// Biten bir odak turunu (25 dk) günün odak dakikasına ekletir. [tur] tek seferliktir (tekrar çağrı çift saymaz).
 /// Dönen sayı: sunucudaki günün toplam odak dakikası.
 extension OdakUcu on AkeApi {

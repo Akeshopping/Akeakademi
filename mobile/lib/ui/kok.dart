@@ -61,7 +61,7 @@ class _AkeUygulamasiState extends State<AkeUygulamasi> {
             hareket: model.hareket,
             sistemAz: mq.disableAnimations,
             child: MediaQuery(
-              data: mq.copyWith(highContrast: model.kontrast == null ? mq.highContrast : model.kontrast == 'yuksek', disableAnimations: mq.disableAnimations || model.hareket == 'kapali'),
+              data: mq.copyWith(highContrast: model.kontrast == null ? mq.highContrast : model.kontrast == 'yuksek', disableAnimations: mq.disableAnimations || model.hareket == 'kapali', textScaler: yaziOlcegi(mq.textScaler, model.yazi)),
               child: CamAlani(cam: model.cam, child: Stack(children: [
                 Positioned.fill(child: child ?? const SizedBox.shrink()),
                 if (model.acilisOynat) Positioned.fill(child: AcilisKatmani(bitti: model.acilisBitti)),

@@ -46,6 +46,8 @@ class UygulamaModeli extends ChangeNotifier {
   /// Hareket: 'normal' | 'azalt' | 'kapali'. Kontrast: 'yuksek' | 'standart' | null (cihaz ayarı izlenir). Şeffaflık seçimini değiştirmezler.
   String hareket = 'normal';
   String? kontrast;
+  /// Uygulama içi yazı boyutu (site `ake.yazi` ile aynı değerler): 'n' | 'l' | 'xl'. Cihazın yazı ayarıyla ÇARPILIR; yalnız bu cihazda saklanır.
+  String yazi = 'n';
   /// Açılış animasyonu sıklığı: 'ilk' | 'gun' | 'her' | 'kapali'. Mevcut 'acilis' kaydı kullanılır (eski 'kapali' aynen geçerli; eski '1' = 'ilk').
   String acilisSiklik = 'ilk';
   /// Odak Odası: süreye bağlı ışık açık mı (varsayılan açık).
@@ -175,6 +177,8 @@ class UygulamaModeli extends ChangeNotifier {
       hareket = (h == 'azalt' || h == 'kapali') ? h! : 'normal';
       final k = await ayar.oku('kontrast');
       kontrast = (k == 'yuksek' || k == 'standart') ? k : null;
+      final y = await ayar.oku('yazi');
+      yazi = (y == 'l' || y == 'xl') ? y! : 'n';
       final a = await ayar.oku('acilis');
       acilisSiklik = const ['gun', 'her', 'kapali'].contains(a) ? a! : 'ilk';
       odakIsik = (await ayar.oku('odak_isik')) != 'kapali';
@@ -257,6 +261,14 @@ class UygulamaModeli extends ChangeNotifier {
     notifyListeners();
     try {
       await ayar.yaz('kontrast', kontrast!);
+    } catch (_) {}
+  }
+
+  Future<void> yaziDegistir(String deger) async {
+    yazi = (deger == 'l' || deger == 'xl') ? deger : 'n';
+    notifyListeners();
+    try {
+      await ayar.yaz('yazi', yazi);
     } catch (_) {}
   }
 

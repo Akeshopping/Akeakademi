@@ -10,6 +10,9 @@ kur mobile/cihaz-apk/app-debug.apk || { echo "UYGULAMA KURULAMADI" | tee "$K/mob
 MOBIL=uygulama PORT=8790 HAZIR="$K/hazir.txt" KANIT="$K" timeout 3300 node --import ./tests/yardim/izinli-onyukle.mjs tests/uctan-uca/web.mjs > "$K/web.txt" 2>&1 & WEB=$!
 for _ in $(seq 1 60); do [ -s "$K/hazir.txt" ] && break; sleep 1; done
 adb logcat -c; adb logcat -G 16M 2>/dev/null; adb logcat -v time > "$K/logcat.txt" & LP=$!
+# Yeni açılan emülatörde ağ birkaç saniye geç gelir; uygulama ağdan önce açılınca ilk istek "Network is unreachable" ile düşüyordu (koşu 51813165086). Sunucuya ulaşılana dek beklenir; ulaşılmazsa ortam hatası yazılır.
+AG=0; for _ in $(seq 1 60); do adb shell 'echo | toybox nc -w 2 10.0.2.2 8790 >/dev/null 2>&1' && { AG=1; break; }; sleep 3; done
+echo "emülatör ağı: $([ $AG = 1 ] && echo hazır || echo 'GELMEDİ, uygulama sonucu yok (KOŞMADI)')" | tee -a "$K/not.txt"; [ $AG = 1 ] || { kill $WEB; exit 1; }
 P=com.akeakademi.ake_akademi; adb shell am start -W -n "$P/.MainActivity"
 # Test, uygulama açılınca kendisi koşar (integration_test); sonucu günlüğe yazar.
 M=1; DUR=0; for i in $(seq 1 640); do

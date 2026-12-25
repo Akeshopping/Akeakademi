@@ -20,9 +20,12 @@ import 'package:ake_akademi/veri/api.dart';
 import 'package:ake_akademi/veri/deneme_plani.dart';
 import 'package:ake_akademi/veri/hesap_verisi.dart';
 import 'package:ake_akademi/veri/ilerleme.dart';
+import 'package:ake_akademi/veri/kartlar.dart';
 import 'package:ake_akademi/veri/oturum_deposu.dart';
+import 'package:ake_akademi/veri/yanlis_defteri.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:integration_test/integration_test.dart';
@@ -785,6 +788,156 @@ void main() {
       expect(s.elapsedMilliseconds, inInclusiveRange(1500, 39000), reason: 'ses motoru metni gerçekten okuyup bitirmeli');
     } finally {
       await ses.dur();
+    }
+  });
+
+  _madde('D8', 'Net tahmini az veriyle yanıltmaz: tek denemede tahmin yok, iki denemede sınav günü tahmini yok, dört deneme ve üç haftada var', (t) async {
+    Map<String, dynamic> d(int gun, int dogru) => {'id': 'g$gun', 'kind': 'exam', 'type': 'TYT', 'title': 'TYT', 'date': DateTime.now().millisecondsSinceEpoch - gun * 86400000, 'd': dogru, 'y': 20, 'b': 100 - dogru, 'net': dogru - 5.0};
+    for (final (l, metin, gun) in [([d(1, 60)], 'en az 2 deneme çözdüğünde', false), ([d(14, 60), d(1, 66)], 'en az 4 deneme ve 3 haftalık kayıt gerekir', false), ([d(30, 58), d(20, 60), d(10, 63), d(1, 66)], '4 deneme, eğilim haftada', true)]) {
+      final m = await _ac(t, _hesap(soru: 5, ek: {'exams': {'exams': l}}));
+      m.menuyeGit(MenuSayfasi.gelisim);
+      await t.otur(8);
+      if (_k('gelisim-tahmin').evaluate().isEmpty) await t.scrollUntilVisible(_k('gelisim-tahmin'), 220, scrollable: _anaKaydirici(), maxScrolls: 60);
+      await t.ensureVisible(_k('gelisim-tahmin'));
+      await t.otur(3);
+      Finder ic(String x) => find.descendant(of: _k('gelisim-tahmin'), matching: find.textContaining(x));
+      expect(ic(metin), findsOneWidget, reason: '${l.length} deneme');
+      expect(ic('sınav günü ~'), gun ? findsOneWidget : findsNothing, reason: '${l.length} deneme');
+      await resim('D8-${l.length}-deneme');
+    }
+  });
+
+  _madde('D9', 'Döndürme: açılış oynarken ve Kartlar, Gelişim, Ayarlar ekranlarında taşma yok; metin çentik ve sistem çubuğu altında kalmaz', (t) async {
+    final ilk = t.gen > t.yuk;
+    Future<void> don(bool yatay) async {
+      if (_surucuVar) {
+        await _surucu('yon|${yatay ? 1 : 0}');
+      } else {
+        await SystemChrome.setPreferredOrientations(yatay ? [DeviceOrientation.landscapeLeft] : [DeviceOrientation.portraitUp]);
+      }
+      for (var i = 0; i < 60 && (t.gen > t.yuk) != yatay; i++) {
+        await t.otur(2);
+      }
+      if ((t.gen > t.yuk) != yatay) throw _Yapilmadi('ekran dönmedi (${t.gen.round()}x${t.yuk.round()})');
+    }
+
+    try {
+      await t.pumpWidget(const SizedBox());
+      await _ondeBildir();
+      var m = _model(_hesap(soru: 9), ayar: BellekAyar({'acilis': 'her', 'acilis_tur': 'esik', 'acilis_goruldu': '1'}));
+      await m.baslat();
+      await t.pumpWidget(AkeUygulamasi(model: m));
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+      await don(!ilk);
+      for (var i = 0; i < 200 && m.acilisOynat; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      }
+      expect(m.acilisOynat, isFalse, reason: 'açılış döndürmeden sonra da biter');
+      await t.otur(6);
+      for (final yatay in [!ilk, ilk]) {
+        await don(yatay);
+        for (final (sayfa, ad) in [(MenuSayfasi.kart, 'kart'), (MenuSayfasi.gelisim, 'gelisim'), (MenuSayfasi.ayarlar, 'ayarlar')]) {
+          m.menuyeGit(sayfa);
+          await t.otur(10);
+          expect(t.takeException(), isNull, reason: '$ad ${t.gen.round()}x${t.yuk.round()} taşıyor');
+          final pay = MediaQuery.paddingOf(t.element(find.byType(Scaffold).last)), ortulen = <String>[];
+          for (final e in find.byType(Text).evaluate()) {
+            final k = t.getRect(find.byElementPredicate((x) => x == e));
+            if (k.bottom > 0 && k.top < t.yuk && (k.left < pay.left - .5 || k.right > t.gen - pay.right + .5)) ortulen.add('${(e.widget as Text).data} ${k.left.round()}–${k.right.round()}');
+          }
+          expect(ortulen, isEmpty, reason: '$ad: sistem çubuğu ya da çentik altında (pay ${pay.left.round()}/${pay.right.round()}, en ${t.gen.round()})');
+          await resim('D9-$ad-${yatay ? 'yatay' : 'dikey'}');
+        }
+      }
+    } finally {
+      await SystemChrome.setPreferredOrientations([]);
+      if (_surucuVar && (t.gen > t.yuk) != ilk) await _surucu('yon|${ilk ? 1 : 0}').catchError((_) => '');
+    }
+  });
+
+  _madde('D10', 'Eski kullanıcının kayıtlı tercihleri cihazın güvenli deposunda aynen kalır ve açılışı değişmez; yeni kullanıcı Eşik Kapısı ile başlar', (t) async {
+    if (!await _guvenliDepoVar()) throw _Yapilmadi('imzasız simülatörde güvenli depo yok');
+    const depo = FlutterSecureStorage(aOptions: AndroidOptions(encryptedSharedPreferences: true));
+    const adlar = ['tema', 'palet', 'ozelrenk', 'cam', 'hareket', 'kontrast', 'acilis', 'acilis_tur', 'acilis_goruldu', 'acilis_gun', 'odak_isik', 'yazi'];
+    Future<void> temizle() async {
+      for (final a in adlar) {
+        await depo.delete(key: 'ake_ayar_$a');
+      }
+    }
+
+    try {
+      // Eski sürümün bıraktığı kayıt: açılış türü kaydı YOK (o sürümde böyle bir ayar yoktu).
+      await temizle();
+      const eski = {'tema': 'koyu', 'palet': 'bakir', 'kontrast': 'yuksek', 'acilis': 'gun', 'acilis_goruldu': '1', 'acilis_gun': '2026-12-20'};
+      for (final e in eski.entries) {
+        await GuvenliAyar().yaz(e.key, e.value);
+      }
+      final m = _model(_hesap(), ayar: GuvenliAyar(), depo: BellekDeposu(null));
+      await m.ayarlariYukle();
+      expect((m.acilisTur, m.tema, m.palet, m.kontrast, m.acilisSiklik), ('ake', ThemeMode.dark, 'bakir', 'yuksek', 'gun'));
+      for (final e in eski.entries) {
+        expect(await GuvenliAyar().oku(e.key), e.value, reason: '${e.key} değişmemeli');
+      }
+      final m2 = _model(_hesap(), ayar: GuvenliAyar(), depo: BellekDeposu(null));
+      await m2.ayarlariYukle();
+      expect((m2.acilisTur, m2.palet), ('ake', 'bakir'), reason: 'ikinci açılışta da aynı');
+      await temizle();
+      final yeni = _model(_hesap(), ayar: GuvenliAyar(), depo: BellekDeposu(null));
+      await yeni.ayarlariYukle();
+      expect((yeni.acilisTur, yeni.acilisOynat), ('esik', true));
+    } finally {
+      await temizle();
+    }
+  });
+
+  _madde('D11', 'Aynı hesap iki oturumda aynı anda: kartlar ve yanlış defteri birleşir, hiçbir kayıt kaybolmaz ve iki kez yazılmaz', (t) async {
+    final s = _hesap(ek: {'mistakes': {'mistakes': {for (final (i, k) in ['q1', 'q2', 'q3', 'q4'].indexed) k: kayit(k, i)}}, 'cards': {'cards': <String, dynamic>{}, 'myCards': <dynamic>[]}})..kartYazilir = true;
+    final a = await _ac(t, s), b = _model(s);
+    await b.baslat();
+    await a.kartlar!.oku();
+    await b.kartlar!.oku();
+    Future<void> ogren(UygulamaModeli m, String id) async {
+      final d = DefterDeposu(m.api, m.senkron), y = (await d.oku()).firstWhere((x) => x.id == id);
+      expect(await d.ogrenildi(y, true), isTrue, reason: id);
+    }
+
+    await Future.wait([
+      for (var i = 0; i < 6; i++) (i.isEven ? a : b).kartlar!.notla('matf:$i', true),
+      a.kartlar!.kartEkle('A yüzü', 'A arkası'),
+      b.kartlar!.kartEkle('B yüzü', 'B arkası'),
+      ogren(a, 'q1'),
+      ogren(b, 'q2'),
+    ]);
+    for (var i = 0; i < 100 && (a.kartlar!.kayit != KartKaydi.tamam || b.kartlar!.kayit != KartKaydi.tamam); i++) {
+      await t.otur(1);
+    }
+    final k = s.veriAlanlari!['cards'] as Map, d = s.veriAlanlari!['mistakes']['mistakes'] as Map;
+    expect((k['cards'] as Map).keys.toSet(), {for (var i = 0; i < 6; i++) 'matf:$i'});
+    expect((k['cards'] as Map).values.every((x) => (x as Map)['b'] == 1), isTrue, reason: 'her kart bir kez ilerler');
+    expect([for (final x in k['myCards'] as List) (x as Map)['f']]..sort(), ['A yüzü', 'B yüzü']);
+    expect(d.keys.toSet(), {'q1', 'q2', 'q3', 'q4'});
+    expect((d['q1']['learned'], d['q2']['learned']), (true, true));
+    await a.kartlar!.oku();
+    await b.kartlar!.oku();
+    expect(a.kartlar!.durum.keys.toSet(), b.kartlar!.durum.keys.toSet(), reason: 'iki oturum aynı kartları görür');
+  });
+
+  _madde('D12', 'Erişilebilirlik: Kartlar, Gelişim ve Ayarlar ekranlarında dokunma alanları yeterli ve her düğmenin adı var', (t) async {
+    final h = t.ensureSemantics();
+    try {
+      final m = await _ac(t, _hesap(soru: 9));
+      final sorun = <String>[];
+      for (final (sayfa, ad) in [(MenuSayfasi.kart, 'kart'), (MenuSayfasi.gelisim, 'gelişim'), (MenuSayfasi.ayarlar, 'ayarlar')]) {
+        m.menuyeGit(sayfa);
+        await t.otur(10);
+        for (final g in [androidTapTargetGuideline, labeledTapTargetGuideline]) {
+          final e = await g.evaluate(t);
+          if (!e.passed) sorun.add('[$ad] ${g.description}: ${e.reason}');
+        }
+      }
+      expect(sorun, isEmpty);
+    } finally {
+      h.dispose();
     }
   });
 

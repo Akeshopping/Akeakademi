@@ -299,7 +299,7 @@ void main() {
       'seri': [seri.gun, seri.korunan.join(','), seri.korumaHazir].join('|'),
       'konu': sirala(v.konular.map((k) => ['${k.ders}|${k.konu}', k.cozulen, k.yuzde, 'h${isiBasamagi(k.cozulen == 0 ? null : k.yuzde)}'].join('|'))),
       'zayif': sirala(zayifKonular(v.konular).map((k) => '${k.ders}|${k.konu}')),
-      'tahmin': [for (final x in netTahmini(v.denemeler, v.sinavTarihi, simdi)) [x.tur, x.adet, x.tam, x.simdi, x.tahmin, x.hafta]],
+      'tahmin': [for (final x in netTahmini(v.denemeler, v.sinavTarihi, simdi)) [x.tur, x.adet, x.tam, x.simdi, x.tahmin, x.hafta, x.yeter]],
     });
     adim('gelişim, rozet ve kart karşılaştırması gönderildi');
     await _kumanda('koy', {'ad': 'mobil-4'});

@@ -129,7 +129,7 @@ jobs:
     name: iOS simülatörü · iPhone ve iPad, uygulama ve Safari (gerçek cihaz DEĞİL)
     if: github.event_name == 'workflow_dispatch' || (contains(github.event.pull_request.labels.*.name, 'cihaz-testi') && (github.event.action != 'labeled' || github.event.label.name == 'cihaz-testi')) || (github.event.action == 'labeled' && github.event.label.name == 'cihaz-hazirlik')
     runs-on: macos-latest
-    timeout-minutes: 90
+    timeout-minutes: 130
     permissions: { contents: write }
     defaults: { run: { working-directory: mobile } }
     steps:

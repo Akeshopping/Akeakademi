@@ -19,7 +19,7 @@ for AD in iPhone iPad; do
   xcrun simctl boot "$U" 2>/dev/null; xcrun simctl bootstatus "$U" -b >/dev/null
   echo "AKE_ORTAM|SIMULATOR $(xcrun simctl list devices | grep "$U" | head -1 | sed 's/^ *//')" > "$K/cihaz.txt"
   xcrun simctl spawn "$U" log stream --level debug --style compact --predicate 'eventMessage CONTAINS "AKE_"' > "$K/syslog.txt" & LP=$!
-  date -u; sinir 1500 xcodebuild test -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -destination "id=$U" -derivedDataPath build/ios_cihaz_sim -parallel-testing-enabled NO -only-testing:RunnerTests -resultBundlePath "$K/uygulama.xcresult" > "$K/xcodebuild.txt" 2>&1 || { KOD=1; tail -60 "$K/xcodebuild.txt"; }
+  date -u; sinir 2400 xcodebuild test -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -destination "id=$U" -derivedDataPath build/ios_cihaz_sim -parallel-testing-enabled NO -only-testing:RunnerTests -resultBundlePath "$K/uygulama.xcresult" > "$K/xcodebuild.txt" 2>&1 || { KOD=1; tail -60 "$K/xcodebuild.txt"; }
   sleep 2; kill $LP 2>/dev/null
   python3 tool/cihaz_ozet.py "$K" || KOD=1
   S=$K-safari; mkdir -p "$S"

@@ -4,6 +4,7 @@ import '../durum/uygulama.dart';
 import '../veri/hesap_verisi.dart';
 import '../veri/katalog.dart';
 import '../veri/net_gruplari.dart';
+import 'gelisim_kartlari.dart';
 import 'hata_analizi.dart';
 import 'net_grafik.dart';
 import 'ortak.dart';
@@ -110,8 +111,12 @@ class _GelisimSekmesiState extends State<GelisimSekmesi> {
               const SizedBox(height: 14),
               _SonGunler(gunler: v.sonGunler(simdi, 7)),
               const SizedBox(height: 14),
+              SeriKarti(veri: v, simdi: simdi),
+              const SizedBox(height: 14),
               if (v.denemeler.isNotEmpty) ...[
                 NetGrafikKarti(denemeler: v.denemeler),
+                const SizedBox(height: 14),
+                NetTahminKarti(veri: v, simdi: simdi),
                 const SizedBox(height: 14),
                 DenemeGecmisiKarti(denemeler: v.denemeler, yil: HesapVerisi.sinavYili(v.sinavTarihi)),
                 const SizedBox(height: 14),
@@ -129,6 +134,8 @@ class _GelisimSekmesiState extends State<GelisimSekmesi> {
                     for (final k in liste) _KonuSatiri(konu: k),
                   ]),
                 ),
+              const SizedBox(height: 14),
+              IsiHaritasiKarti(model: widget.model, veri: v),
             ],
           );
         },

@@ -262,14 +262,15 @@ class _IsiHaritasiKartiState extends State<IsiHaritasiKarti> {
   }
 }
 
-/// Karenin zemininde en okunur yazı: koyu mürekkep ya da porselen (WCAG karşıtlığına göre).
+/// Karenin zemininde en okunur yazı: koyu mürekkep ya da beyaz (WCAG karşıtlığına göre).
 Color uzerineYazi(Color zemin) {
   double oran(Color a) {
     final x = a.computeLuminance(), y = zemin.computeLuminance();
     return x > y ? (x + .05) / (y + .05) : (y + .05) / (x + .05);
   }
 
-  return oran(AkeTok.murekkepSabit) >= oran(AkeTok.porselen) ? AkeTok.murekkepSabit : AkeTok.porselen;
+  const beyaz = Color(0xFFFFFFFF); // porselen ara tonda 4,47:1 kalıyordu
+  return oran(AkeTok.murekkepSabit) >= oran(beyaz) ? AkeTok.murekkepSabit : beyaz;
 }
 
 /// Türkçe alfabe sırası (site `localeCompare(…, "tr")`).

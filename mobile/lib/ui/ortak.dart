@@ -203,11 +203,14 @@ class AkeSayfa extends StatelessWidget {
   final bool sinirsiz;
   /// true: Şeffaflık Berrak ise [alt] çubuğu içeriğin üstüne biner (içerik çubuğun arkasında kayar); gövde [AltinaTasan] ile uzamalıdır.
   final bool altKatman;
-  const AkeSayfa({super.key, required this.baslik, required this.govde, this.alt, this.sag, this.geriGoster = true, this.altCubuk, this.sinirsiz = false, this.altKatman = false});
+  /// true: gövde yatayda çentik / sistem gezinme çubuğu payını kendisi verir (soru ve deneme ekranları); false: pay burada bırakılır.
+  final bool kendiKenari;
+  const AkeSayfa({super.key, required this.baslik, required this.govde, this.alt, this.sag, this.geriGoster = true, this.altCubuk, this.sinirsiz = false, this.altKatman = false, this.kendiKenari = false});
 
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
+    final mq = MediaQuery.paddingOf(context); // yatayda sağ/sol pay: çubuk zemini kenara kadar uzar, düğme ve yazılar sistem çubuğunun altında kalmaz (dikeyde 0)
     final kat = alt != null && altKatman && camYuzeyiHesapla(context, CamAlani.of(context)).cam;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light.copyWith(statusBarColor: t.ustCubuk, systemNavigationBarColor: alt != null ? t.kart : t.kagit, systemNavigationBarIconBrightness: t.koyu ? Brightness.light : Brightness.dark),
@@ -216,10 +219,10 @@ class AkeSayfa extends StatelessWidget {
         body: Column(children: [
           Container(
             color: t.ustCubuk,
-            padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top),
+            padding: EdgeInsets.only(top: mq.top),
             child: Container(
               constraints: const BoxConstraints(minHeight: 58), // büyük yazıda uzun konu adı 2 satıra yayılır (tam hâli görünür); normalde 58 dp
-              padding: EdgeInsets.only(left: geriGoster ? 4 : 16, right: 8),
+              padding: EdgeInsets.only(left: mq.left + (geriGoster ? 4 : 16), right: mq.right + 8),
               decoration: BoxDecoration(border: Border(bottom: BorderSide(color: Colors.white.withValues(alpha: 0.08)))),
               child: Row(children: [
                 if (geriGoster)
@@ -246,7 +249,8 @@ class AkeSayfa extends StatelessWidget {
                   child: SizedBox(width: (sinirsiz || k.maxWidth < _okumaGenisligi) ? k.maxWidth : _okumaGenisligi, height: k.maxHeight, child: kat ? AltSayfa(child: govde) : govde),
                 ),
               );
-              return kat ? AltKatmanKabi(icerik: icerik, cubuk: alt!) : icerik;
+              if (kat) return AltKatmanKabi(icerik: icerik, cubuk: alt!);
+              return kendiKenari ? icerik : SafeArea(top: false, bottom: false, child: icerik);
             }(),
           ),
           if (alt != null && !kat) alt!,

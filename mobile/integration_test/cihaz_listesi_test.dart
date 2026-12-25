@@ -58,7 +58,7 @@ const _iosIsler = {'cihaz', 'ekran', 'gir', 'sil', 'paylasim'};
 
 /// Yalnız iOS SİMÜLATÖRÜNDE: arka plan, sistem yazı boyutu ve (iPad) döndürme isteğini Mac'teki tool/simulator_surucu.sh yapar. Gerçek iPhone/iPad'de bu dosya hiç oluşmaz, maddeler YAPILMADI kalır.
 const _simIsler = {'arka', 'yazi', 'yon'};
-bool get _simSurucu => Platform.isIOS && Platform.environment.containsKey('SIMULATOR_UDID') && File('${Directory.systemTemp.path}/ake_sim_hazir').existsSync();
+bool get _simSurucu => Platform.isIOS && File('${Directory.systemTemp.path}/ake_sim_hazir').existsSync();
 bool get _arkaVar => _surucuVar || _simSurucu;
 
 /// Cihaz sürücüsünden bir hareket ister, yanıtını bekler. Uygulama arka plandayken kare çizilmez: burada `pump` KULLANILMAZ.
@@ -267,17 +267,16 @@ void main() {
     }
     _yaz('AKE_ORTAM|sistem=${Platform.operatingSystem} ${Platform.operatingSystemVersion}|commit=$_commit|surucu=$_surucuVar');
     if (_surucuVar) _yaz('AKE_ORTAM|cihaz=${await _surucu('cihaz').catchError((Object e) => 'okunamadı')}');
-    if (Platform.isIOS && Platform.environment.containsKey('SIMULATOR_UDID')) {
-      _yaz('AKE_ORTAM|tmp=${Directory.systemTemp.path}'); // Mac'teki sürücü istekleri bu klasörden okur
-      for (var i = 0; i < 100 && !_simSurucu; i++) {
-        await Future<void>.delayed(const Duration(milliseconds: 200));
-      }
-    }
-    if (Platform.isIOS) _yaz('AKE_ORTAM|simülatör=${Platform.environment.containsKey('SIMULATOR_UDID')} sürücü=$_simSurucu');
     if (Platform.isIOS) {
       try {
-        _yaz('AKE_ORTAM|cihaz=${await _surucu('cihaz', sn: 20)}');
+        final c = await _surucu('cihaz', sn: 20);
+        _yaz('AKE_ORTAM|cihaz=$c');
         _iosSurucu = true;
+        // XCTest içindeki uygulamada SIMULATOR_UDID değişkeni yok (koşu 51847837602): simülatör, test yardımcısının yanıtından tanınır.
+        for (var i = 0; c.startsWith('SIMULATOR') && i < 100 && !_simSurucu; i++) {
+          await Future<void>.delayed(const Duration(milliseconds: 200));
+        }
+        if (c.startsWith('SIMULATOR')) _yaz('AKE_ORTAM|simülatör sürücüsü=$_simSurucu');
       } on _Yapilmadi catch (y) {
         _yaz('AKE_ORTAM|iOS yardımcısı yok: ${y.neden}');
       }

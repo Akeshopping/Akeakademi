@@ -13,7 +13,7 @@ final List<FrameTiming> _olcumKareleri = [];
 final Stopwatch _olcumSaati = Stopwatch();
 bool _olcumDinliyor = false;
 
-void _olcumBasla() {
+void acilisOlcumBasla() {
   if (!_olcum) return;
   _olcumSaati
     ..reset()
@@ -25,7 +25,7 @@ void _olcumBasla() {
   print('AKE_OLCUM acilis_basladi');
 }
 
-void _olcumBitir(String neden) {
+void acilisOlcumBitir(String neden, {String ek = ''}) {
   if (!_olcum) return;
   final sureMs = _olcumSaati.elapsedMilliseconds;
   Future<void>.delayed(const Duration(milliseconds: 900), () {
@@ -36,6 +36,8 @@ void _olcumBitir(String neden) {
     double ortalama(Iterable<double> d) => d.isEmpty ? 0.0 : d.reduce((a, b) => a + b) / d.length;
     final ortHazirla = ortalama(_olcumKareleri.map((f) => f.buildDuration.inMicroseconds / 1000));
     final ortCizim = ortalama(_olcumKareleri.map((f) => f.rasterDuration.inMicroseconds / 1000));
+    // ignore: avoid_print
+    if (ek.isNotEmpty) print('AKE_OLCUM $ek');
     // ignore: avoid_print
     print('AKE_OLCUM acilis_bitti neden=$neden sure_ms=$sureMs kare=${k.length} ort_kare_ms=${ort.toStringAsFixed(1)} en_kotu_kare_ms=${enKotu.toStringAsFixed(1)} '
         'kare_16ms_ustu=${k.where((x) => x > 16.7).length} kare_33ms_ustu=${k.where((x) => x > 33.4).length} ort_hazirlama_ms=${ortHazirla.toStringAsFixed(1)} ort_cizim_raster_ms=${ortCizim.toStringAsFixed(1)}');
@@ -81,7 +83,7 @@ class _AcilisKatmaniState extends State<AcilisKatmani> with TickerProviderStateM
       // Hareketi azalt: animasyon oynamaz; ilk karede bitir.
       WidgetsBinding.instance.addPostFrameCallback((_) => _bitir());
     } else {
-      _olcumBasla();
+      acilisOlcumBasla();
       _c.forward();
     }
   }
@@ -94,7 +96,7 @@ class _AcilisKatmaniState extends State<AcilisKatmani> with TickerProviderStateM
   void _bitir() {
     if (_bitirildi) return;
     _bitirildi = true;
-    _olcumBitir(_c.isCompleted ? 'tamam' : (MediaQuery.of(context).disableAnimations ? 'hareket_azalt' : 'gecildi'));
+    acilisOlcumBitir(_c.isCompleted ? 'tamam' : (MediaQuery.of(context).disableAnimations ? 'hareket_azalt' : 'gecildi'));
     widget.bitti();
   }
 

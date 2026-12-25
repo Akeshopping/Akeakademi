@@ -26,7 +26,7 @@ void main() {
         child: Material(
           child: Column(children: [
             for (final (i, koyu) in [false, true].indexed)
-              for (final (tur, _) in kAcilisTurleri.skip(1))
+              for (final (tur, _) in kAcilisTurleri.skip(2))
                 Row(children: [
                   for (final ms in const [500.0, 1000.0, 1500.0, 2000.0, 3000.0])
                     Theme(

@@ -20,7 +20,7 @@ for AD in iPhone iPad; do
   echo "AKE_ORTAM|SIMULATOR $(xcrun simctl list devices | grep "$U" | head -1 | sed 's/^ *//')" > "$K/cihaz.txt"
   xcrun simctl spawn "$U" log stream --level debug --style compact --predicate 'eventMessage CONTAINS "AKE_"' > "$K/syslog.txt" & LP=$!
   open -a Simulator --args -CurrentDeviceUDID "$U" 2>/dev/null; xcrun simctl ui "$U" content_size large 2>/dev/null
-  P=$(sed -n 's/.*PRODUCT_BUNDLE_IDENTIFIER = \(.*\);/\1/p' ios/Runner.xcodeproj/project.pbxproj | grep -v RunnerTests | head -1); bash tool/simulator_surucu.sh "$U" "$P" > "$K/simulator-surucu.txt" 2>&1 & SP=$!
+  P=$(sed -n 's/.*PRODUCT_BUNDLE_IDENTIFIER = \(.*\);/\1/p' ios/Runner.xcodeproj/project.pbxproj | grep -v RunnerTests | head -1); bash tool/simulator_surucu.sh "$U" "$P" "$K/syslog.txt" > "$K/simulator-surucu.txt" 2>&1 & SP=$!
   date -u; sinir 2400 xcodebuild test -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -destination "id=$U" -derivedDataPath build/ios_cihaz_sim -parallel-testing-enabled NO -only-testing:RunnerTests -resultBundlePath "$K/uygulama.xcresult" > "$K/xcodebuild.txt" 2>&1 || { KOD=1; tail -60 "$K/xcodebuild.txt"; }
   sleep 2; kill $LP $SP 2>/dev/null; xcrun simctl ui "$U" content_size large 2>/dev/null; cat "$K/simulator-surucu.txt"
   python3 tool/cihaz_ozet.py "$K" || KOD=1

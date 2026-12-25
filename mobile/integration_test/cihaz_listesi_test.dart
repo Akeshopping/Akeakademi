@@ -267,6 +267,13 @@ void main() {
     }
     _yaz('AKE_ORTAM|sistem=${Platform.operatingSystem} ${Platform.operatingSystemVersion}|commit=$_commit|surucu=$_surucuVar');
     if (_surucuVar) _yaz('AKE_ORTAM|cihaz=${await _surucu('cihaz').catchError((Object e) => 'okunamadı')}');
+    if (Platform.isIOS && Platform.environment.containsKey('SIMULATOR_UDID')) {
+      _yaz('AKE_ORTAM|tmp=${Directory.systemTemp.path}'); // Mac'teki sürücü istekleri bu klasörden okur
+      for (var i = 0; i < 100 && !_simSurucu; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+      }
+    }
+    if (Platform.isIOS) _yaz('AKE_ORTAM|simülatör=${Platform.environment.containsKey('SIMULATOR_UDID')} sürücü=$_simSurucu');
     if (Platform.isIOS) {
       try {
         _yaz('AKE_ORTAM|cihaz=${await _surucu('cihaz', sn: 20)}');

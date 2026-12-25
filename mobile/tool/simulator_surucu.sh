@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # iOS SİMÜLATÖRÜ sürücüsü: test uygulamasının yazdığı isteği (arka plan, sistem yazı boyutu, iPad döndürme) Mac'ten yapar ve yanıtlar. Gerçek cihazda KULLANILMAZ.
 # Kullanım: simulator_surucu.sh <udid> <uygulama kimliği>   (testle birlikte arka planda çalışır, test bitince durdurulur)
-set -u; U=$1; P=$2; YON=0
+set -u; U=$1; P=$2; G=${3:-}; YON=0; SON=""; echo "sürücü başladı: $U $P"
 cevir() { osascript -e 'tell application "Simulator" to activate' -e 'delay 1' -e "tell application \"System Events\" to key code $1 using command down" 2>&1; }
 while sleep 1; do
-  T="$(xcrun simctl get_app_container "$U" "$P" data 2>/dev/null)/tmp"; [ -d "$T" ] || continue
-  [ -e "$T/ake_sim_hazir" ] || : > "$T/ake_sim_hazir"
+  # Klasörü önce simctl söyler; bulamazsa uygulamanın günlüğe yazdığı yol kullanılır (koşu 51832111557: sürücü hiç bağlanmadı, nedeni günlükte yoktu).
+  T="$(xcrun simctl get_app_container "$U" "$P" data 2>&1)"; [ -d "$T/tmp" ] && T=$T/tmp || { [ "$T" = "$SON" ] || { echo "$(date -u +%T) simctl: $T" | cut -c1-300; SON=$T; }; T=$(grep -aoE "AKE_ORTAM\\|tmp=[^|]*" "$G" 2>/dev/null | tail -1 | cut -d= -f2-); }
+  [ -d "$T" ] || continue
+  [ -e "$T/ake_sim_hazir" ] || { : > "$T/ake_sim_hazir" && echo "$(date -u +%T) hazır: $T"; }
   for f in "$T"/ake_simiste_*; do
     [ -e "$f" ] || continue
     no=${f##*ake_simiste_}; k=$(cat "$f"); mv "$f" "$T/ake_simbitti_$no"; y=tamam

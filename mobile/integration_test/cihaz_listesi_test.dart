@@ -708,7 +708,9 @@ void main() {
   });
 
   _madde('D4', 'Tekrar kartı çalışılır, hesaba yazılır, uygulama kapanıp açılınca durur', (t) async {
-    final ayar = BellekAyar({'acilis': 'kapali'}), s = SahteSunucu()..belgeler['profile'] = {'profile': {'name': 'Gizli Ad', 'alan': 'SAY', 'gunluk': 20, 'ok': true}};
+    final ayar = BellekAyar({'acilis': 'kapali'}), s = SahteSunucu()
+      ..kartYazilir = true
+      ..belgeler['profile'] = {'profile': {'name': 'Gizli Ad', 'alan': 'SAY', 'gunluk': 20, 'ok': true}};
     var m = await _ac(t, s, ayar: ayar);
     m.menuyeGit(MenuSayfasi.kart);
     await t.bas(_k('deste-calis-matf'));

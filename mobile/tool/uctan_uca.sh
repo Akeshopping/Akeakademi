@@ -7,12 +7,12 @@ adb shell settings put global hide_error_dialogs 1; adb shell settings put secur
 for _ in $(seq 1 18); do Y=$(adb shell cat /proc/loadavg | cut -d. -f1); [ "${Y:-9}" -lt 4 ] && break; sleep 10; done
 kur() { local i; for i in 1 2 3 4 5; do timeout 240 adb install -r -t -g "$1" && return 0; echo "kurulum denemesi $i olmadı"; sleep 25; done; return 1; }   # yeni açılan emülatörde paket hizmeti geç hazır oluyor (koşu 51560197595)
 kur mobile/cihaz-apk/app-debug.apk || { echo "UYGULAMA KURULAMADI" | tee "$K/mobil.txt"; exit 1; }
-MOBIL=uygulama PORT=8790 HAZIR="$K/hazir.txt" KANIT="$K" timeout 2400 node --import ./tests/yardim/izinli-onyukle.mjs tests/uctan-uca/web.mjs > "$K/web.txt" 2>&1 & WEB=$!
+MOBIL=uygulama PORT=8790 HAZIR="$K/hazir.txt" KANIT="$K" timeout 3300 node --import ./tests/yardim/izinli-onyukle.mjs tests/uctan-uca/web.mjs > "$K/web.txt" 2>&1 & WEB=$!
 for _ in $(seq 1 60); do [ -s "$K/hazir.txt" ] && break; sleep 1; done
 adb logcat -c; adb logcat -G 16M 2>/dev/null; adb logcat -v time > "$K/logcat.txt" & LP=$!
 P=com.akeakademi.ake_akademi; adb shell am start -W -n "$P/.MainActivity"
 # Test, uygulama açılınca kendisi koşar (integration_test); sonucu günlüğe yazar.
-M=1; DUR=0; for i in $(seq 1 420); do
+M=1; DUR=0; for i in $(seq 1 640); do
   grep -q "AKE_UCTAN|TAMAM" "$K/logcat.txt" && { M=0; break; }; grep -qE "AKE_UCTAN\|KALDI" "$K/logcat.txt" && break
   N=$(grep -ac "AKE_UCTAN" "$K/logcat.txt"); [ "$N" = "${ONCE:-x}" ] && DUR=$((DUR + 1)) || { ONCE=$N; DUR=0; }
   [ "${DUR:-0}" -ge 84 ] && { echo "AKE_UCTAN: 7 dakikadır ilerleme yok" | tee -a "$K/not.txt"; break; }

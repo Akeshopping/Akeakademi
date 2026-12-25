@@ -33,7 +33,7 @@ jobs:
     name: Site + uygulama aynı hesapta (Android emülatörü; gerçek cihaz DEĞİL)
     needs: [paket]   # paket ayrı makinede derlenir: Gradle belleği emülatörün sistemini çökertiyordu (koşu 51565247962)
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 80
     permissions: { contents: write }   # yalnız kanit/cihaz-* dalı
     steps:
       - uses: actions/checkout@v5

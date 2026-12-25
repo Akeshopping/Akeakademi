@@ -16,7 +16,7 @@ import 'font_yukle.dart';
 final String? _dizin = Platform.environment['GORSEL_DIZIN'];
 
 void main() {
-  for (final (ad, w, h, koyu) in const [('390-acik', 390.0, 3300.0, false), ('390-koyu', 390.0, 3300.0, true), ('1180-acik', 1180.0, 1700.0, false)]) {
+  for (final (ad, w, h, koyu) in const [('390-acik', 390.0, 3300.0, false), ('390-koyu', 390.0, 3300.0, true), ('1180-acik', 1180.0, 2600.0, false)]) {
     testWidgets('gelişim $ad', (t) async {
       await fontlariYukle();
       ekran(t, w, yukseklik: h);

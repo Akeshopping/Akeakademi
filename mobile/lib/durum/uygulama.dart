@@ -57,7 +57,7 @@ class UygulamaModeli extends ChangeNotifier {
   String yazi = 'n';
   /// Açılış animasyonu sıklığı: 'ilk' | 'gun' | 'her' | 'kapali'. Mevcut 'acilis' kaydı kullanılır (eski 'kapali' aynen geçerli; eski '1' = 'ilk').
   String acilisSiklik = 'ilk';
-  /// Hangi açılış oynasın: 'ake' (varsayılan) | 'esik' (Eşik Kapısı) | 'iz' | 'yogunlas' | 'sayfa' (site `ake.acilis` değerleri). Yalnız bu cihazda saklanır.
+  /// Hangi açılış oynasın: 'esik' (Eşik Kapısı; yeni kullanıcıda varsayılan) | 'ake' (uygulamanın eski girişi; eski kullanıcıda varsayılan) | 'iz' | 'yogunlas' | 'sayfa' (site `ake.acilis` değerleri). Yalnız bu cihazda saklanır.
   String acilisTur = 'ake';
   /// Kayıtlı seçim okundu mu (okunmadan hiçbir animasyon başlamaz).
   bool acilisTurBelli = false;
@@ -208,7 +208,15 @@ class UygulamaModeli extends ChangeNotifier {
       final a = await ayar.oku('acilis');
       acilisSiklik = const ['gun', 'her', 'kapali'].contains(a) ? a! : 'ilk';
       final at = await ayar.oku('acilis_tur');
-      acilisTur = _acilisTurleri.contains(at) ? at! : 'ake';
+      if (at == null) {
+        // Seçim hiç yapılmamış. YENİ kullanıcı (bu cihazda hiçbir ayar ve görüldü kaydı yok): Eşik Kapısı. Uygulamayı daha önce kullanan: alıştığı açılış kalır.
+        // Karar bir kez verilip yazılır; hiçbir kayıtlı tercih silinmez ya da değiştirilmez.
+        final eski = [t, pk, c, h, k, a, await ayar.oku('ozelrenk'), await ayar.oku('odak_isik'), await ayar.oku('acilis_goruldu'), await ayar.oku('acilis_gun')].any((x) => x != null) || await api.anahtariYukle();
+        acilisTur = eski ? 'ake' : 'esik';
+        await ayar.yaz('acilis_tur', acilisTur);
+      } else {
+        acilisTur = _acilisTurleri.contains(at) ? at : 'ake';
+      }
       odakIsik = (await ayar.oku('odak_isik')) != 'kapali';
       acilisOynat = hareket == 'normal' &&
           switch (acilisSiklik) {

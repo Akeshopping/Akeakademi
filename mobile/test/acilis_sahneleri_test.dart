@@ -24,8 +24,7 @@ Future<UygulamaModeli> _model(Map<String, String> ayar) async {
 void main() {
   setUpAll(fontlariYukle);
 
-  test('varsayılan bugünkü açılıştır; bozuk kayıt da ona döner', () async {
-    expect((await _model({})).acilisTur, 'ake');
+  test('kayıtlı seçim geçerlidir; bozuk kayıt eski açılışa döner', () async {
     expect((await _model({'acilis_tur': 'bozuk'})).acilisTur, 'ake');
     expect((await _model({'acilis_tur': 'iz'})).acilisTur, 'iz');
     expect([for (final (k, _) in kAcilisTurleri) k], ['esik', 'ake', 'iz', 'yogunlas', 'sayfa']);

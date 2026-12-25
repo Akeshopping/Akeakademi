@@ -117,6 +117,31 @@ void main() {
     }
   });
 
+  test('yeni kullanıcı Eşik Kapısı ile başlar; eski kullanıcının açılışı ve hiçbir tercihi değişmez', () async {
+    Future<UygulamaModeli> m(Map<String, String> ayar, {bool oturum = false}) async {
+      final api = AkeApi(taban: 'https://test.ake', istemci: SahteSunucu().istemci, depo: BellekDeposu(oturum ? SahteSunucu.anahtar : null));
+      final x = UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar(ayar));
+      await x.ayarlariYukle();
+      return x;
+    }
+
+    final yeni = await m({});
+    expect((yeni.acilisTur, yeni.acilisOynat, await yeni.ayar.oku('acilis_tur')), ('esik', true, 'esik'));
+    // Görüldükten sonra "her açılışta" seçerse yine Eşik Kapısı oynar.
+    expect((await m({'acilis_tur': 'esik', 'acilis_goruldu': '1', 'acilis': 'her'})).acilisTur, 'esik');
+    for (final eski in [{'acilis_goruldu': '1'}, {'acilis': '1'}, {'acilis': 'her', 'acilis_goruldu': '1'}, {'tema': 'koyu'}, {'palet': 'bakir'}, {'hareket': 'azalt'}]) {
+      final x = await m({...eski});
+      expect(x.acilisTur, 'ake', reason: '$eski');
+      for (final e in eski.entries) {
+        expect(await x.ayar.oku(e.key), e.value, reason: 'kayıtlı tercih değişmez');
+      }
+    }
+    expect((await m({}, oturum: true)).acilisTur, 'ake', reason: 'oturumu olan eski kullanıcıdır');
+    for (final tur in ['ake', 'iz', 'yogunlas', 'sayfa', 'esik']) {
+      expect((await m({'acilis_tur': tur})).acilisTur, tur);
+    }
+  });
+
   testWidgets('uygulamada: seçilince oynar, "Animasyonu geç" hemen açar, hareket azaltmada oynamaz', (t) async {
     ekran(t, 390);
     final h = t.ensureSemantics();

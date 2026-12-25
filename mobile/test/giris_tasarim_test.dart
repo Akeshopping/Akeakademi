@@ -55,7 +55,7 @@ void main() {
     });
 
     testWidgets('ilk açılışta "Geç" görünür; dokununca biter ve giriş ekranı kalır', (t) async {
-      final m = await _ac(t, ayar: BellekAyar());
+      final m = await _ac(t, ayar: BellekAyar({'acilis_tur': 'ake'})); // yeni kullanıcının varsayılanı artık Eşik Kapısı: esik_kapisi_test.dart
       expect(find.byType(AcilisKatmani), findsOneWidget);
       expect(find.text('Geç'), findsOneWidget);
       await t.tap(find.text('Geç'));

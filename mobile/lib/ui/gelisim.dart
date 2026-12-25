@@ -395,7 +395,7 @@ class _KonuSatiri extends StatelessWidget {
     final r = dersRengi(context, konu.ders);
     final ders = Katalog.dersAdi(konu.ders);
     return Semantics(
-      label: '$ders, ${konu.konu}: ${konu.dogru} doğru, ${konu.yanlis} yanlış, yüzde ${konu.yuzde}',
+      label: '$ders, ${konu.konu}: ${konu.dogru} doğru, ${konu.yanlis} yanlış,${konu.bos > 0 ? ' ${konu.bos} boş,' : ''} yüzde ${konu.yuzde}',
       child: ExcludeSemantics(
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 12),
@@ -409,7 +409,7 @@ class _KonuSatiri extends StatelessWidget {
                 const SizedBox(height: 8),
                 ClipRRect(borderRadius: BorderRadius.circular(4), child: LinearProgressIndicator(value: konu.yuzde / 100, minHeight: 6, color: t.dogru, backgroundColor: t.girinti)),
                 const SizedBox(height: 6),
-                Text('${konu.dogru} doğru · ${konu.yanlis} yanlış · %${konu.yuzde}', style: TextStyle(color: t.murekkep2, fontSize: 13)),
+                Text('${konu.dogru} doğru · ${konu.yanlis} yanlış${konu.bos > 0 ? ' · ${konu.bos} boş' : ''} · %${konu.yuzde}', style: TextStyle(color: t.murekkep2, fontSize: 13)),
               ]),
             ),
           ]),

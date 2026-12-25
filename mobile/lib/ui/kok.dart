@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../durum/uygulama.dart';
 import 'acilis.dart';
+import 'acilis_sahneleri.dart';
 import 'ake_tasarim.dart';
 import 'giris.dart';
 import 'ortak.dart';
@@ -64,7 +65,7 @@ class _AkeUygulamasiState extends State<AkeUygulamasi> {
               data: mq.copyWith(highContrast: model.kontrast == null ? mq.highContrast : model.kontrast == 'yuksek', disableAnimations: mq.disableAnimations || model.hareket == 'kapali'),
               child: CamAlani(cam: model.cam, child: Stack(children: [
                 Positioned.fill(child: child ?? const SizedBox.shrink()),
-                if (model.acilisOynat) Positioned.fill(child: AcilisKatmani(bitti: model.acilisBitti)),
+                if (model.acilisOynat) Positioned.fill(child: model.acilisTur == 'ake' ? AcilisKatmani(bitti: model.acilisBitti) : AcilisSahnesi(key: ValueKey('acilis-${model.acilisTur}'), tur: model.acilisTur, bitti: model.acilisBitti)),
               ])),
             ),
           );

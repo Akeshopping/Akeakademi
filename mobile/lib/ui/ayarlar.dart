@@ -8,6 +8,7 @@ import '../veri/api.dart';
 import '../veri/hesap_verisi.dart';
 import '../veri/modeller.dart';
 import '../yapilandirma.dart';
+import 'acilis_sahneleri.dart';
 import 'ake_tasarim.dart';
 import 'ortak.dart';
 import 'palet.dart';
@@ -489,6 +490,16 @@ class _HareketVeErisim extends StatelessWidget {
           secenekler: const [('normal', 'Normal'), ('azalt', 'Azaltılmış'), ('kapali', 'Kapalı')],
           sec: model.hareketDegistir,
         ),
+        const SizedBox(height: 16),
+        _AyarSecimi(
+          baslik: 'Açılış animasyonu',
+          anahtar: 'acilis-tur',
+          secili: model.acilisTur,
+          secenekler: kAcilisTurleri,
+          sec: model.acilisTurDegistir,
+        ),
+        const SizedBox(height: 10),
+        AkeDugme('Önizle', key: const ValueKey('acilis-onizle'), kompakt: true, genis: false, tur: DugmeTuru.cizgili, simge: Icons.play_arrow_rounded, basinca: hareketAz(context) ? null : model.acilisOnizle),
         const SizedBox(height: 16),
         _AyarSecimi(
           baslik: 'Açılış animasyonu ne zaman oynasın?',

@@ -76,10 +76,11 @@ void main() {
   });
 
   test('uzun metin cümleden bölünür, hiçbir sözcük kaybolmaz', () {
-    final m = List.generate(400, (i) => 'Cümle $i burada.').join(' ');
+    final m = List.generate(300, (i) => 'Cümle $i burada.').join(' ');
     final p = sesParcalari(m, 500);
     expect(p.every((x) => x.length <= 500 && x.endsWith('.')), isTrue);
-    expect(p.join(' '), m.length > 6000 ? m.substring(0, 6000).trim() : m);
+    expect(p.join(' '), m);
+    expect(sesParcalari('a' * 7000).join().length, 6000, reason: 'site ile aynı üst sınır');
     expect(sesParcalari('a' * 1200, 500).join(), 'a' * 1200);
     expect(sesParcalari(''), isEmpty);
   });

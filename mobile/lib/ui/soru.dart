@@ -456,7 +456,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
           final padL = math.max(16.0, mq.padding.left + 8), padR = math.max(16.0, mq.padding.right + 8);
           return AltinaTasan(
             child: Stack(key: const ValueKey('soru-yatay'), children: [
-              Positioned(left: 0, right: 0, top: 0, height: ustYuk, child: SingleChildScrollView(key: const ValueKey('soru-yatay-ust'), controller: _kaydirmaSol, padding: EdgeInsets.fromLTRB(padL, 16, padR, 12), child: Align(alignment: Alignment.topCenter, child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: kOkumaSutunu - 32), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: soruBolumu))))),
+              Positioned(left: 0, right: 0, top: 0, height: ustYuk, child: SingleChildScrollView(key: const ValueKey('soru-yatay-ust'), controller: _kaydirmaSol, padding: EdgeInsets.fromLTRB(padL, 16, padR, 12), child: Align(alignment: Alignment.topCenter, child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: kOkumaSutunu - 32), child: SizedBox(width: double.infinity, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: soruBolumu)))))),
               Positioned(left: 0, right: 0, top: altBas, bottom: 0, child: SingleChildScrollView(key: const ValueKey('soru-yatay-alt'), controller: _kaydirma, padding: AltKatman.ekle(context, EdgeInsets.fromLTRB(padL, 8, padR, 28)), child: Align(alignment: Alignment.topCenter, child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: kOkumaSutunu - 32), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: cevapBolumu))))),
             ]),
           );

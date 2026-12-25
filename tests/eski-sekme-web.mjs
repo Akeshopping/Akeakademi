@@ -45,7 +45,11 @@ t("eski sekmenin yanıtı kopar, aynı belgeyi yeniden gönderir: tek yanlış b
    Burada sınanan, gönderilen yazmanın korunmasıdır: eski sekmenin bekleyen işi bitince bağlantı kesilir. */
 await bekle(() => E.evaluate(() => cloud.state === "cloud" && !!cloud.col && !cloud.busy && !dirty.size)); t("eski sekme bağlantı kesilmeden önce sakin", await E.evaluate(() => cloud.state === "cloud" && !dirty.size));
 await E.context().setOffline(true); await yanlis(E, 1, id2); await yanlis(E, 2); await yanlis(Y, 3); await mobil(); await E.waitForTimeout(8000); await E.context().setOffline(false); await bekle(() => n(id) >= 8 && n(id2) === 1);
-t("eski sekme çevrimdışıyken yapılan yanlışlar bağlantı gelince sayılır: 8 ve 1", n(id) === 8 && n(id2) === 1, defter()[id]);
+t("eski sekme çevrimdışıyken yapılan yanlışlar bağlantı gelince sayılır: 8 ve 1", n(id) === 8 && n(id2) === 1, [n(id2), defter()[id]]);
+/* Aynı milisaniye: iki cihazda aynı soru aynı anda yanlış yapılırsa ikisi de sayılır (yukarıdaki maddenin #113'te bir kez kalma nedeni buydu) */
+const id3 = await Y.evaluate(() => BANK[2].id), anlik = await Y.evaluate(() => Date.now()), sabit = (p, sec) => p.evaluate(([id, sec, an]) => { const D = Date.now; Date.now = () => an; try { record(Object.assign({}, BANK.find(x => x.id === id), { a: 1, x: "ç" }), 0, sec, "t"); } finally { Date.now = D; } }, [id3, sec, anlik]);
+await sabit(Y, 3); await bekle(() => n(id3) === 1); await sabit(E, 2); await bekle(() => n(id3) === 2, 12000); t("aynı milisaniyede iki cihazda yapılan yanlışların ikisi de sayılır", n(id3) === 2, defter()[id3]);
+await E.evaluate(() => touch("mistakes")); await E.waitForTimeout(6000); t("aynı milisaniyelik kayıt yeniden gönderilince fazladan sayılmaz", n(id3) === 2, defter()[id3]);
 /* plan, profil, kart: eski sekme görmediği değişiklikleri ezemez (ilk eşitlemeden sonra güncel sekme değiştirir, sonra eski sekme yazar) */
 const oku = a => { const r = T.DB.db.prepare("SELECT json FROM veri WHERE kid = ? AND alan = ?").get(k.kid, a); return r ? JSON.parse(r.json) : {}; };
 await Y.evaluate(() => { S.plan.tasks.push({ id: "ortak", day: 0, text: "ortak", s: "mat", min: 30, done: false }); S.profile.name = "Ali"; S.profile.ok = true; touch("plan", "profile"); }); await bekle(() => (oku("profile").profile || {}).name === "Ali" && (oku("plan").plan || { tasks: [] }).tasks.length === 1); await E.evaluate(() => hesapEsitle());

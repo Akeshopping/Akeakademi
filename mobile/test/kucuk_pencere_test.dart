@@ -76,4 +76,23 @@ void main() {
     expect(dugme.hitTestable(), findsOneWidget);
     expect(t.takeException(), isNull);
   });
+
+  testWidgets('AI sekmesinde yazılan soru pencere kısalıp uzayınca silinmez; 390×280 pencerede yazma alanına ulaşılır', (t) async {
+    final m = await ac(t, SahteSunucu()..paketli = true, genislik: 390, yukseklik: 844);
+    m.sekmeGit(3);
+    await bekle(t);
+    final girdi = find.byKey(const ValueKey('ai-girdi'));
+    await t.enterText(girdi, 'Limit nedir?');
+    t.view.physicalSize = const Size(390, 280);
+    await bekle(t);
+    await t.scrollUntilVisible(girdi, 160, scrollable: find.byType(Scrollable).hitTestable().first, maxScrolls: 60);
+    await bekle(t, 2);
+    expect(girdi.hitTestable(), findsOneWidget);
+    expect(find.text('Limit nedir?'), findsOneWidget);
+    t.view.physicalSize = const Size(390, 844);
+    await bekle(t);
+    expect(girdi.hitTestable(), findsOneWidget);
+    expect(find.text('Limit nedir?'), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
 }

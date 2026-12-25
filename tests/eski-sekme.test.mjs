@@ -221,3 +221,11 @@ test("24) oturum düşünce okuma da yazma da öğrenciyi 'giriş yap' durumuna 
     await assert.rejects(f.alanYaz("profile"), e => e.code === "not_granted"); assert.equal(HESAP.user, null); assert.equal(S.profile.name, "Ece"); assert.notEqual(S.upd.profile, S.sv.profile);
   }
 });
+
+test("aynı milisaniye: başka cihazın yanlışıyla aynı anda yapılan eski sekme yanlışı da sayılır; yeniden gönderilince fazladan sayılmaz", () => {
+  const q = { id: "x", s: "mat", t: "t", d: 1, q: "s", o: ["a", "b", "c", "d", "e"], a: 1, x: "" }, r = { q, n: 2, ts: 5000, ok: 0, learned: false, last: 3, dk: "2026-12-26", e: ["bir", "iki"] };   // hesaptaki kayıt: olay kimlikleri biliniyor
+  const c = { q, n: 2, ts: 5000, ok: 0, learned: false, last: 2, dk: "2026-12-26" };   // eski sekmenin aynı milisaniyede yaptığı AYRI yanlış (kimliksiz)
+  const bir = kayitBirles(r, c); assert.equal(bir.n, 3); assert.ok(bir.e.includes(zamanKimlik(5000)));
+  assert.equal(kayitBirles(bir, c).n, 3, "aynı belge yeniden gelince sayılmaz");
+  assert.equal(kayitBirles({ ...r, e: undefined }, c).n, 2, "kimliksiz eski kayıtta aynı zaman aynı yanlıştır");
+});

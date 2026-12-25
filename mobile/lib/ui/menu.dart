@@ -5,6 +5,7 @@ import '../veri/hesap_verisi.dart' show alanAdlari;
 import 'ake_tasarim.dart';
 import 'ayarlar.dart';
 import 'gelisim.dart';
+import 'kartlar.dart';
 import 'konu.dart';
 import 'ortak.dart';
 import 'paket.dart';
@@ -29,6 +30,7 @@ class MenuSekmesi extends StatelessWidget {
           MenuSayfasi.gelisim => ('Gelişim', GelisimSekmesi(model: model)),
           MenuSayfasi.plan => ('Plan', PlanSekmesi(model: model)),
           MenuSayfasi.yanlis => ('Yanlış defterim', YanlisSekmesi(model: model)),
+          MenuSayfasi.kart => ('Tekrar kartları', KartSekmesi(model: model)),
           MenuSayfasi.paket => ('Paketler', PaketSekmesi(model: model)),
           MenuSayfasi.ayarlar => ('Ayarlar ve hesap', AyarlarSekmesi(model: model)),
           MenuSayfasi.rota => ('7 günlük rota', RotaSayfasi(model: model)),
@@ -134,6 +136,7 @@ class _Liste extends StatelessWidget {
         satir('gelisim', Icons.show_chart_rounded, 'Gelişim', 'Çözülen soru, doğruluk, konu başarısı', MenuSayfasi.gelisim),
         satir('plan', Icons.event_note_rounded, 'Plan', 'Haftalık görevlerini ekle, işaretle, düzenle', MenuSayfasi.plan),
         satir('yanlis', Icons.replay_rounded, 'Yanlış defterim', 'Yanlışlarını tekrar çöz, benzerini dene', MenuSayfasi.yanlis),
+        satir('kart', Icons.style_rounded, 'Tekrar kartları', 'Formül, kavram, tarih ve kelime kartları', MenuSayfasi.kart),
         if (model.premiumMu) ...[
           satir('rota', Icons.route_rounded, '7 günlük rota', 'Zayıf konularından kişisel çalışma rotası', MenuSayfasi.rota),
           satir('analiz', Icons.analytics_outlined, 'Ayrıntılı analiz', 'Deneme, yanlış ve zayıf konu analizi', MenuSayfasi.analiz),
@@ -167,7 +170,7 @@ class _Liste extends StatelessWidget {
         satir('paket', Icons.workspace_premium_rounded, 'Paketler', 'Aylık ya da yıllık abonelik', MenuSayfasi.paket),
         satir('ayarlar', Icons.tune_rounded, 'Ayarlar ve hesap', 'Profil, hedef, görünüm, paket, hesabı sil', MenuSayfasi.ayarlar),
         const SizedBox(height: 8),
-        Text('Mobilde henüz olmayanlar: bildirimler, arkadaş ligi ve Sınıfım, canlı deneme, kartlar. Paket satın alma yalnızca Google Play ve App Store üzerinden yapılır.', style: TextStyle(color: t.murekkep3, fontSize: 12.5, height: 1.4)),
+        Text('Mobilde henüz olmayanlar: bildirimler, arkadaş ligi ve Sınıfım, canlı deneme. Paket satın alma yalnızca Google Play ve App Store üzerinden yapılır.', style: TextStyle(color: t.murekkep3, fontSize: 12.5, height: 1.4)),
       ],
     ));
   }

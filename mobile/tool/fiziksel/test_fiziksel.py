@@ -1,5 +1,5 @@
 """Fiziksel koşu güvenceleri: python3 -m unittest discover -s mobile/tool/fiziksel   (ağ, gcloud ve gerçek hesap kullanmaz)"""
-import base64, datetime as dt, json, pathlib, sys, tempfile, threading, unittest
+import base64, datetime as dt, json, pathlib, plistlib, sys, tempfile, threading, unittest, zipfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import kos
 from firebase import Firebase
@@ -99,10 +99,18 @@ class Sahne:
     def baslayan(self): return [a for a in self.cagri if a[:2] == ('firebase', 'test') and a[3] == 'run']
 
 
+def safari_paketi(yol, hedef='__TESTROOT__/Debug-iphoneos/AkeBos.app', icerik=('Debug-iphoneos/AkeBos.app/Info.plist',)):
+    t = {'BlueprintName': 'AkeSafari', 'IsUITestBundle': True, **({'UITargetAppPath': hedef} if hedef else {})}
+    with zipfile.ZipFile(yol, 'w') as z:
+        z.writestr('AkeSafari_iphoneos-arm64.xctestrun', plistlib.dumps({'TestConfigurations': [{'TestTargets': [t]}], '__xctestrun_metadata__': {'FormatVersion': 2}}))
+        for i in icerik: z.writestr(i, 'x')
+
+
 class Yurutme(unittest.TestCase):
     def kur(self, sahne, commit='c' * 40, git=None, saat=None):
         import os; t = pathlib.Path(tempfile.mkdtemp()); self.addCleanup(os.chdir, os.getcwd()); os.chdir(t)
         for p in ('cihaz-apk/app-debug.apk', 'cihaz-ios/paket.zip', 'cihaz-ios/safari.zip'): (t / p).parent.mkdir(exist_ok=True); (t / p).write_text('x')
+        safari_paketi(t / 'cihaz-ios/safari.zip')
         (t / 'cihaz-ios/xcode.txt').write_text('26.5\n'); g, s = git or SahteGit(), saat or Saat()
         sg = Firebase({'proje': 'p1'}, komut=sahne.komut, getir=lambda *a: {}, simdi=s)
         return g, s, lambda **k: kos.yurut(sg, Defter('o/r', 'firebase', commit, api=g, simdi=s), kok=t / 'kanit', commit=commit, ozetle=k.pop('ozetle', lambda *a: 0), goruntu=lambda d: None, bugun=dt.date(2026, 12, 24), onceki=k.pop('onceki', lambda b: {'sonuc': 'GECTI'}))
@@ -137,6 +145,11 @@ class Yurutme(unittest.TestCase):
         Firebase({'proje': 'p1'}, komut=lambda *a: (0, '', 'storage/browser/k/1/]')).kos({'ad': 'i', 'tur': 'ios', 'paket': 'p', 'xcode': '1'}, {'model': 'm', 'surum': '1'}, d); self.assertEqual([f.name for f in (d / 'y').iterdir()], ['kalsin.txt'])
     def test_paket_hic_calismazsa_ayni_turun_kalani_kota_harcamaz(self):
         S = Sahne(gunluk='INSTALL_FAILED'); g, _, y = self.kur(S); r = y(); self.assertEqual([x['sonuc'] for x in r], ['KALDI', 'KALDI'] + ['ALTYAPI'] * 7); self.assertEqual(len(g.ref), 2)
+    def test_hedef_uygulamasi_olmayan_safari_paketi_kota_harcamaz(self):
+        # Gerçek koşu 51860152399, matrix-mapm1itbfe9ca: MALFORMED_XC_TEST_ZIP, "Key 'UITargetAppPath' not in dictionary"; bir hak boşa gitti
+        for eksik in ({'hedef': None}, {'icerik': ()}):
+            S = Sahne(); g, _, y = self.kur(S); safari_paketi('cihaz-ios/safari.zip', **eksik); r = y()
+            self.assertEqual([x['sonuc'] for x in r], ['GECTI', 'GECTI', 'GECTI', 'PAKET_UYGUN_DEGIL', 'GECTI', 'GECTI', 'PAKET_UYGUN_DEGIL', 'CIHAZ_YOK', 'CIHAZ_YOK']); self.assertEqual(len(g.ref), 5)
     def test_desteklenmeyen_xcode_kota_harcamaz(self):
         S = Sahne(xcode=('15.0',)); g, _, y = self.kur(S); r = y(); self.assertEqual([x['sonuc'] for x in r], ['GECTI', 'PAKET_UYGUN_DEGIL', 'GECTI', 'PAKET_UYGUN_DEGIL', 'GECTI', 'PAKET_UYGUN_DEGIL', 'PAKET_UYGUN_DEGIL', 'CIHAZ_YOK', 'CIHAZ_YOK']); self.assertEqual(len(g.ref), 3)
     def test_onceki_sonuc_kanittan_okunur(self):

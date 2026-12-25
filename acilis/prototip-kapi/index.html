@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Eşik Kapısı prototipi</title>
+<link rel="stylesheet" href="../ortak/ortak.css">
+<style>
+[hidden]{display:none!important}
+html,body{height:auto;overflow:auto;background:#f8f5f0;color:#28232c}
+body{margin:0;font:400 16px/1.55 "AKE Sans",system-ui,sans-serif}
+.k{max-width:1080px;margin:0 auto;padding:24px 16px 56px}
+h1{max-width:none;font-family:"AKE Sans",system-ui,sans-serif;font-size:26px;line-height:1.2;margin:0 0 6px}h2{font-size:19px;margin:32px 0 10px}p{margin:0 0 12px;max-width:70ch}
+.ay{display:flex;flex-wrap:wrap;gap:16px 24px;margin:18px 0}fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-weight:600;font-size:14px;padding:0 0 6px}
+.gr{display:flex;flex-wrap:wrap;gap:6px}.gr button,.ey button{font:600 15px/1 "AKE Sans",system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #cfc6cf;background:#fff;color:#28232c;cursor:pointer}
+.gr button[aria-pressed=true]{background:#28232c;color:#f8f5f0;border-color:#28232c}
+button:focus-visible,input:focus-visible{outline:3px solid #b73f36;outline-offset:2px}
+.ey{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}.ey .ana{background:#b73f36;border-color:#b73f36;color:#fff}.ey input{flex:1 1 220px;min-height:44px;accent-color:#b73f36}
+.sahneler{display:flex;gap:16px;justify-content:center;align-items:flex-start}
+figure{margin:0;min-width:0}figcaption{font-weight:600;font-size:15px;padding:8px 0;text-align:center}
+.cer{position:relative;overflow:hidden;border-radius:14px;background:#0b090c}.cer iframe,.cer canvas{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.cer .yuk{position:absolute;inset:0;display:grid;place-items:center;color:#f8f5f0;font-size:15px;text-align:center;padding:16px}
+.perde .b{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}.perde .ciz{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#f8f5f0}
+.app{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;padding:9% 6%;background:#f8f5f0;color:#28232c;opacity:0;transition:opacity .4s;pointer-events:none;font-size:14px}.app.koyu{background:#1c1820;color:#f8f5f0}.app.on{opacity:1}
+.app .kr{border-radius:12px;border:1px solid rgba(128,120,132,.35);aspect-ratio:2/1;background-size:cover;background-position:right center;padding:14px;font-weight:700}
+.mf{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(70% 62% at 50% 46%,#3a3340 0%,#28232c 76%);opacity:0;transition:opacity .45s;pointer-events:none}.mf.on{opacity:1}.mf b{font-size:28px;color:#f8f5f0}.mf b span{color:var(--ai);font-weight:500}.mf svg{width:42%;max-width:180px;display:block;margin:0 auto 18px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #ddd5dc;vertical-align:top}.tb{overflow-x:auto}
+#olcum{min-height:24px}
+</style></head><body><div class="k">
+<h1>Eşik Kapısı: uygulama için kareli sürüm</h1>
+<p>Prototip. Sitedeki açılış ve uygulama değişmedi. Solda sitedeki 3B sahne canlı çalışır, sağda uygulamada oynayacak hazır kareler. Kareler aynı sahneden alındı.</p>
+<div class="ay">
+<fieldset><legend>Renk paleti</legend><div class="gr" data-g="palet"><button data-v="mercan">Mercan</button><button data-v="zumrut">Zümrüt</button><button data-v="lavanta">Lavanta</button><button data-v="bakir">Bakır</button></div></fieldset>
+<fieldset><legend>Ekran</legend><div class="gr" data-g="ekran"><button data-v="telefon">Telefon</button><button data-v="tablet">Tablet dikey</button><button data-v="yatay">Tablet yatay</button></div></fieldset>
+<fieldset><legend>Görünüm</legend><div class="gr" data-g="gor"><button data-v="yan">Yan yana</button><button data-v="perde">Üst üste</button><button data-v="kare">Yalnız kareler</button></div></fieldset>
+<fieldset><legend>Açılıştan sonraki tema</legend><div class="gr" data-g="tema"><button data-v="acik">Açık</button><button data-v="koyu">Koyu</button></div></fieldset>
+<fieldset id="hizkutu"><legend>Kare hızı</legend><div class="gr" data-g="hiz"><button data-v="30">30 kare</button><button data-v="60">60 kare</button></div></fieldset>
+</div>
+<div class="ey"><button class="ana" id="oyna">Baştan oynat</button><input type="range" id="an" min="0" max="1000" value="0" aria-label="Sahnenin anı"><output id="sn">0,0 sn</output></div>
+<div class="ey" id="perdeAy" hidden><label for="x">Ayırıcı</label><input type="range" id="x" min="0" max="100" value="50"></div>
+<div class="sahneler" id="sahneler"></div>
+<h2>Bu cihazda akıcılık</h2>
+<p>İki sürümü sırayla oynatır, ekrana kaç kare geldiğini ölçer.</p>
+<div class="ey"><button id="olc">Ölç</button></div><div class="tb" id="olcum" aria-live="polite"></div>
+</div>
+<script>
+const PAL={mercan:["#F27D6D","#FAD6D0"],zumrut:["#5CD6C0","#CFF3EA"],lavanta:["#B9ABFF","#E4DEFF"],bakir:["#F0A573","#F8DCC8"]},SURE=3.2;
+const D={palet:"mercan",ekran:"telefon",gor:innerWidth<700?"perde":"yan",tema:"acik",hiz:"30"},$=s=>document.querySelector(s);
+let kareler=[],yukBilgi={},cv,ctx,ifr,uc,no=0,oynar=0,g=0;
+const paketAdi=()=>(D.ekran==="yatay"?"yatay-":"dikey-")+D.palet+(D.hiz==="60"&&hizVar()?"-60":""),hizVar=()=>D.palet==="mercan"&&D.ekran!=="yatay";
+const depo={};
+async function paket(ad){ if(depo[ad])return depo[ad]; const t0=performance.now(),b=await(await fetch("kare/"+ad+".bin")).arrayBuffer(),t1=performance.now(),v=new DataView(b),n=v.getUint32(0,true); let o=4+4*n; const l=[]; for(let i=0;i<n;i++){const u=v.getUint32(4+4*i,true);l.push(new Blob([new Uint8Array(b,o,u)],{type:"image/webp"}));o+=u;} const k=[];for(const x of l)k.push(await createImageBitmap(x)); return depo[ad]={k,mb:b.byteLength/1e6,ind:t1-t0,coz:performance.now()-t1}; }
+function kareCiz(){ if(!kareler.length||!ctx)return; const r=kareler[Math.min(kareler.length-1,Math.round(g*(kareler.length-1)))],W=cv.width,H=cv.height,o=Math.max(W/r.width,H/r.height); ctx.imageSmoothingQuality="high"; ctx.drawImage(r,(W-r.width*o)/2,(H-r.height*o)/2,r.width*o,r.height*o); }
+function ucCiz(){ if(uc)uc.__kare(g*SURE,g); }
+function ciz(){ kareCiz(); ucCiz(); $("#an").value=Math.round(g*1000); $("#sn").textContent=(g*SURE).toFixed(1).replace(".",",")+" sn"; }
+function boy(){ const a={telefon:9/19.5,tablet:3/4,yatay:4/3}[D.ekran],iki=D.gor==="yan",g1=(Math.min(1080,document.documentElement.clientWidth)-32-(iki?16:0))/(iki?2:1); let h=Math.min(720,innerHeight*.8,g1/a); return[Math.round(h*a),Math.round(h)]; }
+const son=()=>`<div class="mf" style="--ai:${PAL[D.palet][0]}"><div><svg viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" fill="${PAL[D.palet][0]}" d="M6 60V32A26 26 0 0 1 32 6H58V60z M25 28v28h6V45.5l14.5 14.5H54L36 41.5 54 22.5v-.1h-8.3L31 38V28z"/></svg><b>AKE <span>Akademi</span></b></div></div><div class="app ${D.tema}"><b>İyi günler</b><div class="kr" style="background-image:url(app/kapi-${D.tema}-65${D.palet==="mercan"?"":"-"+D.palet}.webp)">26 / 40 soru</div><div>Açılış bitince uygulama seçtiğin temada açılır.</div></div>`;
+async function kur(){
+  const benim=++no; oynar=0; uc=null; kareler=[]; g=0;
+  document.querySelectorAll(".gr").forEach(x=>x.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(D[x.dataset.g]===b.dataset.v))));
+  $("#hizkutu").hidden=!hizVar(); $("#perdeAy").hidden=D.gor!=="perde";
+  const[w,h]=boy(),st=`style="width:${w}px;height:${h}px"`,F='<iframe title="Sitedeki 3B açılış" tabindex="-1"></iframe>',C='<canvas></canvas>',Y='<div class="yuk">Yükleniyor</div>';
+  $("#sahneler").innerHTML=D.gor==="yan"?`<figure><div class="cer" ${st}>${F}${son()}</div><figcaption>Sitedeki 3B sahne</figcaption></figure><figure><div class="cer" ${st}>${C}${son()}${Y}</div><figcaption>Uygulama kareleri</figcaption></figure>`:D.gor==="perde"?`<figure><div class="cer perde" ${st}>${F}<div class="b">${C}</div><div class="ciz"></div>${son()}${Y}</div><figcaption>Solda 3B, sağda kareler</figcaption></figure>`:`<figure><div class="cer" ${st}>${C}${son()}${Y}</div><figcaption>Uygulama kareleri</figcaption></figure>`;
+  cv=$("canvas"); const o=Math.min(devicePixelRatio||1,3); cv.width=w*o; cv.height=h*o; ctx=cv.getContext("2d");
+  const isler=[paket(paketAdi()).then(p=>{if(benim===no){kareler=p.k;yukBilgi=p;}})];
+  ifr=$("iframe"); if(ifr)isler.push(ucBoyut(benim));
+  await Promise.all(isler); if(benim!==no)return; const y=$(".yuk"); if(y)y.remove(); ciz(); if(!matchMedia("(prefers-reduced-motion: reduce)").matches)oynat();
+}
+/* 3B sahne sitedeki dosyanın kendisidir; palet seçimi bu sayfa kapanınca eski hâline döner */
+const eskiPal=(()=>{try{return localStorage.getItem("ake.pal")}catch(e){return null}})(),geriPal=()=>{try{eskiPal===null?localStorage.removeItem("ake.pal"):localStorage.setItem("ake.pal",eskiPal)}catch(e){}};
+async function ucBoyut(benim){ try{localStorage.setItem("ake.pal",D.palet)}catch(e){} const t0=performance.now(); ifr.src="../sinema/?sinema=1&"+benim; await new Promise(r=>ifr.addEventListener("load",r,{once:true})); for(let i=0;i<200&&benim===no&&!(ifr.contentWindow&&ifr.contentWindow.__kare);i++)await new Promise(r=>setTimeout(r,50)); geriPal(); if(benim!==no||!ifr.contentWindow.__kare)return; uc=ifr.contentWindow; uc.__dur(); const a=uc.document.querySelector(".atla"); if(a)a.style.display="none"; ifr.yuk=performance.now()-t0; }
+const katman=(s,ac)=>document.querySelectorAll(s).forEach(x=>x.classList.toggle("on",ac));
+function oynat(){ const b=++oynar,ben=no; katman(".mf",false);katman(".app",false); let t0=0; const adim=z=>{ if(b!==oynar||ben!==no)return; if(!t0)t0=z; g=Math.min(1,(z-t0)/1000/SURE); ciz(); if(g<1)requestAnimationFrame(adim); else{ katman(".mf",true); setTimeout(()=>{if(b===oynar&&ben===no)katman(".app",true)},1900);} }; requestAnimationFrame(adim); }
+$("#oyna").onclick=oynat; $("#an").oninput=e=>{oynar++;katman(".mf",false);katman(".app",false);g=e.target.value/1000;ciz();}; $("#x").oninput=e=>{const c=$(".perde");if(c)c.style.setProperty("--x",e.target.value+"%");};
+document.querySelectorAll(".gr").forEach(x=>x.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&D[x.dataset.g]!==b.dataset.v){D[x.dataset.g]=b.dataset.v;kur();}}));
+let bt;let sonW=innerWidth;addEventListener("resize",()=>{if(innerWidth===sonW)return;sonW=innerWidth;clearTimeout(bt);bt=setTimeout(kur,250);});
+const olcOyna=f=>new Promise(r=>{const a=[];let t0=0,s=0;const adim=z=>{if(!t0)t0=z;else a.push(z-s);s=z;g=Math.min(1,(z-t0)/1000/SURE);f();if(g<1)requestAnimationFrame(adim);else r(a);};requestAnimationFrame(adim);});
+$("#olc").onclick=async()=>{ oynar++; if(D.gor==="kare"){D.gor="yan";await kur();oynar++;} if(!kareler.length)return; $("#olcum").textContent="Ölçülüyor"; katman(".mf",false);katman(".app",false); const S=a=>[Math.round(1000*a.length/a.reduce((x,y)=>x+y,0)),Math.round(Math.max(...a))],k=S(await olcOyna(kareCiz)),u=uc?S(await olcOyna(()=>{ucCiz();uc.document.querySelector("#sahne").getContext("webgl2")?.finish?.()})):null; ciz();
+ $("#olcum").innerHTML=`<table><tr><th></th><th>3B sahne</th><th>Kareler</th></tr><tr><td>Saniyede kare</td><td>${u?u[0]:"açılmadı"}</td><td>${k[0]}</td></tr><tr><td>En uzun bekleme</td><td>${u?u[1]+" ms":"-"}</td><td>${k[1]} ms</td></tr><tr><td>Açılmaya hazır olma</td><td>${u?Math.round(ifr.yuk)+" ms":"-"}</td><td>${Math.round(yukBilgi.ind+yukBilgi.coz)} ms</td></tr></table>`; window.__olcum={u,k}; };
+window.__proto={git:x=>{oynar++;katman(".mf",false);g=x;ciz();},hazir:()=>kareler.length&&(D.gor==="kare"||!!uc)};
+kur();
+</script></body></html>

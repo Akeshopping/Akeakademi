@@ -1,0 +1,53 @@
+12-25 13:19:42.016 28623 28646 I TestRunner: started: C3 · Bölünmüş ekran: soru ve plan taşmaz, seçim durur(com.akeakademi.ake_akademi.CihazListesiTest)
+12-25 13:19:42.021  2521  2521 D nativeloader: Configuring clns-shared-7 for other apk /system/priv-app/WeatherCenter/WeatherCenter.apk. target_sdk_version=34, uses_libraries=, library_path=/system/priv-app/WeatherCenter/lib/arm64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user_de/0/com.lenovo.weathercenter:/system/priv-app/WeatherCenter:/system/lib64:/system_ext/lib64
+12-25 13:19:42.022 28623 28646 E TestRunner: failed: C3 · Bölünmüş ekran: soru ve plan taşmaz, seçim durur(com.akeakademi.ake_akademi.CihazListesiTest)
+12-25 13:19:42.022  1364  1651 D ActivityManager: freezer override set to true
+12-25 13:19:42.023  1364  4231 V SettingsProvider: name : peak_refresh_rate appId : 1000
+12-25 13:19:42.026  1364  5010 V SettingsProvider: name : peak_refresh_rate appId : 1000
+12-25 13:19:42.027  3373  3373 I BAR     : numstac=1 mstatermode=0 islight=false
+12-25 13:19:42.028  1364  4231 V SettingsProvider: name : peak_refresh_rate appId : 1000
+12-25 13:19:42.029 28623 28646 E TestRunner: ----- begin exception -----
+12-25 13:19:42.029 28623 28646 E TestRunner: java.lang.Exception: ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+12-25 13:19:42.029 28623 28646 E TestRunner: The following TestFailure was thrown running a test:
+12-25 13:19:42.029 28623 28646 E TestRunner: Expected: null
+12-25 13:19:42.029 28623 28646 E TestRunner:   Actual: FlutterError:<A RenderFlex overflowed by 6.2 pixels on
+12-25 13:19:42.029 28623 28646 E TestRunner: the bottom.>
+12-25 13:19:42.029 28623 28646 E TestRunner: taşma ya da çizim hatası
+12-25 13:19:42.029 28623 28646 E TestRunner: 
+12-25 13:19:42.029 28623 28646 E TestRunner: When the exception was thrown, this was the stack:
+12-25 13:19:42.029 28623 28646 E TestRunner: #4      _madde.<anonymous closure> (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/cihaz_listesi_test.dart:96:9)
+12-25 13:19:42.029 28623 28646 E TestRunner: <asynchronous suspension>
+12-25 13:19:42.029 28623 28646 E TestRunner: #5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+12-25 13:19:42.029 28623 28646 E TestRunner: <asynchronous suspension>
+12-25 13:19:42.029 28623 28646 E TestRunner: #6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+12-25 13:19:42.029 28623 28646 E TestRunner: <asynchronous suspension>
+12-25 13:19:42.029 28623 28646 E TestRunner: #7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+12-25 13:19:42.029 28623 28646 E TestRunner: <asynchronous suspension>
+12-25 13:19:42.029 28623 28646 E TestRunner: 
+12-25 13:19:42.029 28623 28646 E TestRunner: This was caught by the test expectation on the following line:
+12-25 13:19:42.029 28623 28646 E TestRunner:   file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/cihaz_listesi_test.dart line 96
+12-25 13:19:42.029 28623 28646 E TestRunner: The test description was:
+12-25 13:19:42.029 28623 28646 E TestRunner:   C3 · Bölünmüş ekran: soru ve plan taşmaz, seçim durur
+12-25 13:19:42.029 28623 28646 E TestRunner: ═════════════════════════════════════════════════════════════════
+12-25 13:19:42.029 28623 28646 E TestRunner: 
+12-25 13:19:42.029 28623 28646 E TestRunner: 	at dev.flutter.plugins.integration_test.FlutterTestRunner.run(FlutterTestRunner.java:84)
+12-25 13:19:42.029 28623 28646 E TestRunner: 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-25 13:19:42.029 28623 28646 E TestRunner: 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-25 13:19:42.029 28623 28646 E TestRunner: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-25 13:19:42.029 28623 28646 E TestRunner: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-25 13:19:42.029 28623 28646 E TestRunner: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-25 13:19:42.029 28623 28646 E TestRunner: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-25 13:19:42.029 28623 28646 E TestRunner: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-25 13:19:42.029 28623 28646 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-25 13:19:42.029 28623 28646 E TestRunner: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-25 13:19:42.029 28623 28646 E TestRunner: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-25 13:19:42.029 28623 28646 E TestRunner: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-25 13:19:42.029 28623 28646 E TestRunner: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-25 13:19:42.029 28623 28646 E TestRunner: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-25 13:19:42.029 28623 28646 E TestRunner: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-25 13:19:42.029 28623 28646 E TestRunner: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2642)
+12-25 13:19:42.029 28623 28646 E TestRunner: ----- end exception -----
+12-25 13:19:42.029  1364  5010 V SettingsProvider: name : peak_refresh_rate appId : 1000
+12-25 13:19:42.037 28623 28646 I TestRunner: finished: C3 · Bölünmüş ekran: soru ve plan taşmaz, seçim durur(com.akeakademi.ake_akademi.CihazListesiTest)
+12-25 13:19:42.037  2477  2510 I Google Android Maps SDK: Google Play services client version: 12451000
+12-25 13:19:42.037  1364  1653 D CompatChangeReporter: Compat change id reported: 261072174; UID 10078; state: ENABLED

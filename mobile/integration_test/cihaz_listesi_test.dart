@@ -56,14 +56,20 @@ int _istekNo = 0;
 bool _iosSurucu = false;
 const _iosIsler = {'cihaz', 'ekran', 'gir', 'sil', 'paylasim'};
 
+/// Yalnız iOS SİMÜLATÖRÜNDE: arka plan, sistem yazı boyutu ve (iPad) döndürme isteğini Mac'teki tool/simulator_surucu.sh yapar. Gerçek iPhone/iPad'de bu dosya hiç oluşmaz, maddeler YAPILMADI kalır.
+const _simIsler = {'arka', 'yazi', 'yon'};
+bool get _simSurucu => Platform.isIOS && Platform.environment.containsKey('SIMULATOR_UDID') && File('${Directory.systemTemp.path}/ake_sim_hazir').existsSync();
+bool get _arkaVar => _surucuVar || _simSurucu;
+
 /// Cihaz sürücüsünden bir hareket ister, yanıtını bekler. Uygulama arka plandayken kare çizilmez: burada `pump` KULLANILMAZ.
 Future<String> _surucu(String komut, {int sn = 45}) async {
   final ios = Platform.isIOS && _iosIsler.contains(komut.split('|').first) && (_iosSurucu || komut == 'cihaz');
-  if (!_surucuVar && !ios) throw _Yapilmadi('bu ortamda cihaz sürücüsü yok ($komut)');
+  final sim = _simIsler.contains(komut.split('|').first) && _simSurucu;
+  if (!_surucuVar && !ios && !sim) throw _Yapilmadi('bu ortamda cihaz sürücüsü yok ($komut)');
   final no = '${DateTime.now().millisecondsSinceEpoch}_${++_istekNo}';
-  if (ios) {
+  if (ios || sim) {
     File('${Directory.systemTemp.path}/ake_taslak_$no').writeAsStringSync(komut, flush: true);
-    File('${Directory.systemTemp.path}/ake_taslak_$no').renameSync('${Directory.systemTemp.path}/ake_iste_$no');
+    File('${Directory.systemTemp.path}/ake_taslak_$no').renameSync('${Directory.systemTemp.path}/${sim ? 'ake_simiste' : 'ake_iste'}_$no');
   } else {
     _yaz('AKE_ISTE|$no|$komut');
   }
@@ -92,6 +98,15 @@ Future<bool> _guvenliDepoVar() async {
   } on PlatformException catch (e) {
     if (Platform.isIOS && Platform.environment.containsKey('SIMULATOR_UDID') && '$e'.contains('34018')) return false;
     rethrow;
+  }
+}
+
+/// Ekranı çevirir: Android'de cihaz sürücüsü, iPad simülatöründe Mac'teki sürücü (iPadOS uygulamanın yön isteğini dinlemez), iPhone'da uygulamanın yön isteği.
+Future<void> _yonVer(WidgetTester t, bool yatay) async {
+  if (_surucuVar || (_simSurucu && t.view.physicalSize.shortestSide / t.view.devicePixelRatio >= 600)) {
+    await _surucu('yon|${yatay ? 1 : 0}');
+  } else {
+    await SystemChrome.setPreferredOrientations(yatay ? [DeviceOrientation.landscapeLeft] : [DeviceOrientation.portraitUp]);
   }
 }
 
@@ -810,11 +825,7 @@ void main() {
   _madde('D9', 'Döndürme: açılış oynarken ve Kartlar, Gelişim, Ayarlar ekranlarında taşma yok; metin çentik ve sistem çubuğu altında kalmaz', (t) async {
     final ilk = t.gen > t.yuk;
     Future<void> don(bool yatay) async {
-      if (_surucuVar) {
-        await _surucu('yon|${yatay ? 1 : 0}');
-      } else {
-        await SystemChrome.setPreferredOrientations(yatay ? [DeviceOrientation.landscapeLeft] : [DeviceOrientation.portraitUp]);
-      }
+      await _yonVer(t, yatay);
       for (var i = 0; i < 60 && (t.gen > t.yuk) != yatay; i++) {
         await t.otur(2);
       }
@@ -851,7 +862,7 @@ void main() {
       }
     } finally {
       await SystemChrome.setPreferredOrientations([]);
-      if (_surucuVar && (t.gen > t.yuk) != ilk) await _surucu('yon|${ilk ? 1 : 0}').catchError((_) => '');
+      if ((t.gen > t.yuk) != ilk) await _yonVer(t, ilk).catchError((_) {});
     }
   });
 
@@ -947,7 +958,8 @@ void main() {
     await t.gelsin(find.text('Soru 1?'));
     await t.bas(_k('deneme-sik-2'));
     await t.gelsin(find.text('1 cevaplandı'), sn: 4);
-    if (_surucuVar) {
+    final arka = _arkaVar;
+    if (arka) {
       await _surucu('arka|6', sn: 60);
       await t.otur(15);
       expect(find.text('1 cevaplandı'), findsWidgets, reason: 'arka plandan dönünce cevap durmalı');
@@ -960,7 +972,7 @@ void main() {
     await t.bas(_k('deneme-bitir-onay'));
     await t.gelsin(_k('deneme-net'));
     expect(find.textContaining('0,75'), findsWidgets, reason: '1 doğru, 1 yanlış = 0,75 net');
-    if (!_surucuVar) throw _Yapilmadi('puan doğru; arka plana alma için sürücü yok');
+    if (!arka) throw _Yapilmadi('puan doğru; arka plana alma için sürücü yok');
   });
 
   _madde('C2', 'Döndürme: soru seçiliyken yatay ve dikeyde taşma yok, seçim kaybolmaz', (t) async {
@@ -970,11 +982,7 @@ void main() {
     await t.bas(find.text('b'));
     final ilk = t.gen > t.yuk;
     for (final yatay in [!ilk, ilk]) {
-      if (_surucuVar) {
-        await _surucu('yon|${yatay ? 1 : 0}');
-      } else {
-        await SystemChrome.setPreferredOrientations(yatay ? [DeviceOrientation.landscapeLeft] : [DeviceOrientation.portraitUp]);
-      }
+      await _yonVer(t, yatay);
       for (var i = 0; i < 60 && (t.gen > t.yuk) != yatay; i++) {
         await t.otur(2);
       }

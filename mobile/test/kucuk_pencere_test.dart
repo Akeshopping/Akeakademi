@@ -11,16 +11,14 @@ import 'ozellik_test.dart' show ac, bekle;
 import 'sahte_sunucu.dart';
 
 /// Pencereyi 1385 dp'den 0'a kısaltıp geri büyütür; taşan yükseklikleri ve ilk hatanın ayrıntısını toplar.
-Future<void> _tara(WidgetTester t, double en, String yer) async {
-  final kotu = <int, String>{};
+Future<void> _tara(WidgetTester t, double en, String yer, Map<String, String> kotu) async {
   for (final boy in [for (var h = 1385; h >= 0; h -= h > 400 ? 85 : 12) h, 0, 700, 1385]) {
     t.view.physicalSize = Size(en, boy.toDouble());
     await t.pump(const Duration(milliseconds: 16));
     for (Object? h; (h = t.takeException()) != null;) {
-      kotu.putIfAbsent(boy, () => '$h'.split('\n').first);
+      kotu.putIfAbsent('$yer · $boy dp', () => '$h'.split('\n').first);
     }
   }
-  expect(kotu, isEmpty, reason: '$yer · en ${en.round()}: taşan pencere yükseklikleri');
 }
 
 void main() {
@@ -35,31 +33,47 @@ void main() {
     }
 
     testWidgets('sekmeler ve menü sayfaları · en ${en.round()}', (t) async {
-      final m = await hazirla(t);
+      final m = await hazirla(t), kotu = <String, String>{};
       for (var i = 0; i < 5; i++) {
         m.sekmeGit(i);
         await bekle(t);
-        await _tara(t, en, 'sekme $i');
+        await _tara(t, en, 'sekme $i', kotu);
       }
       for (final x in MenuSayfasi.values) {
         m.menuyeGit(x);
         await bekle(t);
-        await _tara(t, en, 'menü ${x.name}');
+        await _tara(t, en, 'menü ${x.name}', kotu);
       }
+      expect(kotu, isEmpty, reason: 'taşan ekran ve pencere yüksekliği');
     });
 
     testWidgets('soru ve deneme; seçim durur · en ${en.round()}', (t) async {
-      final m = await hazirla(t);
+      final m = await hazirla(t), kotu = <String, String>{};
       Navigator.of(t.element(find.byType(Scaffold).first)).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: m, adet: 1)));
       await bekle(t);
       await t.tap(find.text('b'));
       await bekle(t, 2);
-      await _tara(t, en, 'soru');
+      await _tara(t, en, 'soru', kotu);
       expect(find.text('Seçimin: B'), findsOneWidget, reason: 'pencere kısalıp uzayınca seçim durmalı');
       Navigator.of(t.element(find.byType(Scaffold).first)).push(MaterialPageRoute<void>(builder: (_) => DenemeEkrani(model: m, plan: const DenemePlani(adet: 2, sureDk: 20))));
       await bekle(t);
-      await _tara(t, en, 'deneme');
+      await _tara(t, en, 'deneme', kotu);
       await t.pumpWidget(const SizedBox());
+      expect(kotu, isEmpty, reason: 'taşan ekran ve pencere yüksekliği');
     });
   }
+
+  testWidgets('390×280 pencerede deneme başlat düğmesine kaydırarak ulaşılır; 844 dp boyunda düğme altta sabittir', (t) async {
+    final m = await ac(t, SahteSunucu()..paketli = true, genislik: 390, yukseklik: 844);
+    m.sekmeGit(2);
+    await bekle(t);
+    final dugme = find.text('Denemeyi başlat');
+    expect(dugme.hitTestable(), findsOneWidget);
+    t.view.physicalSize = const Size(390, 280);
+    await bekle(t);
+    await t.scrollUntilVisible(dugme, 160, scrollable: find.byType(Scrollable).hitTestable().first, maxScrolls: 60);
+    await bekle(t, 2);
+    expect(dugme.hitTestable(), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
 }

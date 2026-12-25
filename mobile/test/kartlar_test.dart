@@ -77,6 +77,12 @@ Future<UygulamaModeli> _ac(WidgetTester t, _Uc u, {double w = 390, double h = 42
 
 Finder _f(String k) => find.byKey(ValueKey(k));
 
+/// Kısa ekranda listenin altındaki öğe henüz kurulmamıştır: önce kaydırılır.
+Future<void> _bulDokun(WidgetTester t, String k) async {
+  await t.scrollUntilVisible(_f(k), 120, scrollable: find.byType(Scrollable).last, maxScrolls: 60);
+  await gorunurDokun(t, _f(k));
+}
+
 void main() {
   setUpAll(fontlariYukle);
   final o = jsonDecode(File('../tests/ortak/kart.json').readAsStringSync()) as Map<String, dynamic>;
@@ -209,7 +215,7 @@ void main() {
   });
 
   testWidgets('Ana sayfa programı: vakti gelen kart görevi Kartlar sayfasını açar', (t) async {
-    final u = _Uc()..koy({'cards': {'matf:0': {'b': 1, 'due': _t - 1}, 'matf:1': {'b': 1, 'due': _t - 1}}, 'myCards': []});
+    final u = _Uc()..koy({'cards': {'matf:0': {'b': 2, 'due': _t - 1}, 'matf:1': {'b': 3, 'due': _t - 1}}, 'myCards': []});
     final m = await _ac(t, u);
     final v = await m.hesapVerisi();
     expect(v.kartVakti(_saat()), 2);
@@ -223,8 +229,8 @@ void main() {
         t.platformDispatcher.platformBrightnessTestValue = koyu ? Brightness.dark : Brightness.light;
         await _ac(t, _Uc(), w: w, h: h, olcek: olcek);
         expect(t.takeException(), isNull, reason: 'desteler $w×$h ×$olcek');
-        await gorunurDokun(t, _f('deste-calis-eser'));
-        await gorunurDokun(t, _f('kart-goster'));
+        await _bulDokun(t, 'deste-calis-eser');
+        await _bulDokun(t, 'kart-goster');
         expect(t.takeException(), isNull, reason: 'kart $w×$h ×$olcek');
         await t.pumpWidget(const SizedBox());
       }

@@ -8,10 +8,12 @@ const ESKI_SURUM = "f390054bb3906aedc6faeb73b0e662fa2bfa3d0c"; const git = (...a
 let ESKI; try { ESKI = git("show", ESKI_SURUM + ":index.html"); } catch (e) { git("fetch", "--depth=1", "--no-tags", "origin", ESKI_SURUM); ESKI = git("show", ESKI_SURUM + ":index.html"); }
 let gecen = 0, kalan = 0; const t = (ad, ok, ek = "") => { ok ? gecen++ : kalan++; console.log((ok ? "GEÇTİ " : "KALDI ") + ad + (ok ? "" : " · " + JSON.stringify(ek))); };
 const IZINLI = JSON.stringify({ sorular: [], izinli: bankaCikar().map(q => q.id) });
+let eskiSon = 0;   // eski sekmenin hesaba son isteği
 const yazma = []; let kopar = 0;   // bu kadar PUT mistakes yanıtı sunucuda işlendikten sonra kaybolur
 const srv = http.createServer((q, r) => { const g = []; q.on("data", x => g.push(x)); q.on("end", async () => {
   const u = new URL(q.url, "http://127.0.0.1:" + srv.address().port);
   if (u.pathname.startsWith("/api/hesap/")) {
+    if (/eski=1/.test(q.headers.cookie || "")) eskiSon = Date.now();
     const y = await hesap({ request: new Request(u, { method: q.method, headers: q.headers, body: ["GET", "HEAD"].includes(q.method) ? undefined : Buffer.concat(g) }), env: T.env, params: { yol: u.pathname.slice(11).split("/") } });
     if (q.method === "PUT") yazma.push(u.pathname.split("/").pop() + ":" + y.status);
     if (kopar > 0 && q.method === "PUT" && u.pathname.endsWith("/mistakes") && (y.status === 200 || y.status === 409)) { kopar--; return q.socket.destroy(); }
@@ -43,9 +45,11 @@ kopar = 1; await yanlis(E, 0); await bekle(() => kopar === 0); await yanlis(Y, 0
 t("eski sekmenin yanıtı kopar, aynı belgeyi yeniden gönderir: tek yanlış bir kez sayılır, 6", n(id) === 6, defter()[id]); t("kopan yanıt gerçekten yaşandı", kopar === 0);
 /* Eski sürümün kendi sınırı: bağlantı tam da yeniden okuma sırasında koparsa o sekme eşitlemeyi bırakır ve sonraki değişikliği hiç GÖNDERMEZ (sunucuya ulaşmayan yazma korunamaz; PR #99'da yazılı).
    Burada sınanan, gönderilen yazmanın korunmasıdır: eski sekmenin bekleyen işi bitince bağlantı kesilir. */
-await bekle(() => E.evaluate(() => cloud.state === "cloud" && !!cloud.col && !cloud.busy && !dirty.size)); t("eski sekme bağlantı kesilmeden önce sakin", await E.evaluate(() => cloud.state === "cloud" && !dirty.size));
-await E.context().setOffline(true); await yanlis(E, 1, id2); await yanlis(E, 2); await yanlis(Y, 3); await mobil(); await E.waitForTimeout(8000); await E.context().setOffline(false); await bekle(() => n(id) >= 8 && n(id2) === 1);
-t("eski sekme çevrimdışıyken yapılan yanlışlar bağlantı gelince sayılır: 8 ve 1", n(id) === 8 && n(id2) === 1, defter()[id]);
+/* "Sakin": bekleyen işi yok VE 4 sn'dir hesaba istek atmıyor (409 sonrası yeniden okuma 1,5 sn gecikmelidir; yalnız anlık duruma bakınca yavaş makinede tam o okumanın ortasında kesilebiliyordu, #113 CI). */
+const sakin = () => E.evaluate(() => cloud.state === "cloud" && !!cloud.col && !cloud.busy && !dirty.size); for (let i = 0; i < 300 && !(Date.now() - eskiSon > 4000 && await sakin()); i++) await E.waitForTimeout(100);
+t("eski sekme bağlantı kesilmeden önce sakin", await sakin() && Date.now() - eskiSon > 4000);
+await E.context().setOffline(true); t("bağlantı kesildiğinde eski sekme eşitlemeyi bırakmamıştı (sınanan durum bu)", await sakin()); await yanlis(E, 1, id2); await yanlis(E, 2); await yanlis(Y, 3); await mobil(); await E.waitForTimeout(8000); await E.context().setOffline(false); await bekle(() => n(id) >= 8 && n(id2) === 1);
+t("eski sekme çevrimdışıyken yapılan yanlışlar bağlantı gelince sayılır: 8 ve 1", n(id) === 8 && n(id2) === 1, [n(id2), await E.evaluate(() => [cloud.state, !!cloud.col, dirty.size]), defter()[id]]);
 /* plan, profil, kart: eski sekme görmediği değişiklikleri ezemez (ilk eşitlemeden sonra güncel sekme değiştirir, sonra eski sekme yazar) */
 const oku = a => { const r = T.DB.db.prepare("SELECT json FROM veri WHERE kid = ? AND alan = ?").get(k.kid, a); return r ? JSON.parse(r.json) : {}; };
 await Y.evaluate(() => { S.plan.tasks.push({ id: "ortak", day: 0, text: "ortak", s: "mat", min: 30, done: false }); S.profile.name = "Ali"; S.profile.ok = true; touch("plan", "profile"); }); await bekle(() => (oku("profile").profile || {}).name === "Ali" && (oku("plan").plan || { tasks: [] }).tasks.length === 1); await E.evaluate(() => hesapEsitle());

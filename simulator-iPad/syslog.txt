@@ -1,0 +1,73 @@
+Filtering the log data using "composedMessage CONTAINS "AKE_""
+Timestamp               Ty Process[PID:TID]
+2026-12-25 15:10:26.205 Df Runner[47695:22c3a] (Flutter) flutter: AKE_ORTAM|sistem=ios Version 26.5 (Build 23F77)|commit=012d85cdbd98f964d194cec19ce3080709fb55a6|surucu=false
+2026-12-25 15:10:26.228 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: cihaz -> SIMULATOR iPad iOS 26.5
+2026-12-25 15:10:26.432 Df Runner[47695:22c3a] (Flutter) flutter: AKE_ORTAM|cihaz=SIMULATOR iPad iOS 26.5
+2026-12-25 15:10:35.235 Df Runner[47695:22c3a] (Flutter) flutter: AKE_ORTAM|ekran=820x1180 dp @2.0
+2026-12-25 15:10:35.683 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: ekran|A1-ana -> tamam
+2026-12-25 15:10:35.691 Df Runner[47695:22c3a] (Flutter) flutter: AKE_MADDE|A1|GECTI|Uygulama kurulur ve açılır|
+2026-12-25 15:10:45.308 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: gir|cihaz@ornek.com -> tamam
+2026-12-25 15:10:50.890 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: gir|00000000 -> tamam
+2026-12-25 15:10:56.397 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: sil|8 -> tamam
+2026-12-25 15:10:57.684 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: gir|12345678 -> tamam
+2026-12-25 15:11:03.150 Df Runner[47695:22c3a] (Flutter) flutter: AKE_MADDE|A2|GECTI|E-posta koduyla giriş; yanlış kod girmez; oturum bu cihazın güvenli deposunda kalır|
+2026-12-25 15:11:13.135 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: ekran|A3-cozum -> tamam
+2026-12-25 15:11:13.153 Df Runner[47695:22c3a] (Flutter) flutter: AKE_MADDE|A3|GECTI|Soru cevaplanınca ana sayfadaki kapı açılır; şık, cevap ve çözüm aynı soruya ait|
+2026-12-25 15:11:21.218 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: sil|6 -> tamam
+2026-12-25 15:11:22.318 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: gir|Turev15soru -> tamam
+2026-12-25 15:11:27.045 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: ekran|A4-plan -> tamam
+2026-12-25 15:11:27.053 Df Runner[47695:22c3a] (Flutter) flutter: AKE_MADDE|A4|GECTI|Plan görevi düzenlenir: gün ve metin kaydedilir, öbür görev ve "yapıldı" işareti kalır|
+2026-12-25 15:11:35.229 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: ekran|A5-odak -> tamam
+2026-12-25 15:11:35.240 Df Runner[47695:22c3a] (Flutter) flutter: AKE_MADDE|A5|YAPILMADI|Odak Odası: ekran kilitlenip açılınca süre gerçek saatle doğru|bu ortamda cihaz sürücüsü yok (kilit|15)
+2026-12-25 15:11:46.769 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: ekran|A6-ayarlar -> tamam
+2026-12-25 15:11:46.802 Df Runner[47695:22c3a] (Flutter) flutter: AKE_MADDE|A6|GECTI|Tema, kontrast, hareket ve açılış seçimleri uygulama kapanıp açılınca durur (cihazın güvenli deposu)|
+2026-12-25 15:11:47.450 Df Runner[47695:22c3a] (Flutter) flutter: AKE_MADDE|A7|YAPILMADI|Uçak modu: gerçek ağ isteği hata verir, uygulama kapanmaz; bağlantı gelince aynı istek çalışır|bu ortamda cihaz sürücüsü yok (ucak|1)
+2026-12-25 15:11:52.740 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: ekran|A7b-hata -> tamam
+2026-12-25 15:11:54.101 Df Runner[47695:22c3a] (Flutter) flutter: AKE_MADDE|A7b|GECTI|Bağlantı kesikken soru cevaplanır: anlaşılır hata, seçim durur; bağlantı gelince aynı cevap bir kez kaydedilir|
+2026-12-25 15:11:55.883 Df Runner[47695:22c3a] (Flutter) flutter: AKE_MADDE|A8|YAPILMADI|Sistem yazı boyutu en büyük: hiçbir ekran taşmaz|bu ortamda cihaz sürücüsü yok (yazi|2.0)
+2026-12-25 15:12:53.318 Df Runner[47695:22c3a] (Flutter) flutter: AKE_MADDE|A8b|GECTI|Yazı 2 kat (uygulama içi benzetim), yüksek kontrast, dört palet × açık/koyu: taşma yok|
+2026-12-25 15:12:58.734 Df Runner[47695:22c3a] (Flutter) flutter: AKE_MADDE|A9|GECTI|Geri tuşu bir önceki ekrana döner, uygulamadan atmaz|
+2026-12-25 15:13:03.579 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: gir|Ece Şağlı -> tamam
+2026-12-25 15:13:14.818 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: ekran|B1-profil -> tamam
+2026-12-25 15:13:14.826 Df Runner[47695:22c3a] (Flutter) flutter: AKE_MADDE|B1|GECTI|Tanışma: ad, alan, hedef puan ve günlük hedef kaydedilir, Menü'de aynı görünür|
+2026-12-25 15:13:20.473 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: ekran|B2-defter -> tamam
+2026-12-25 15:13:20.494 Df Runner[47695:22c3a] (Flutter) flutter: AKE_MADDE|B2|GECTI|Yanlış yapılan soru Yanlış defterim'de çıkar|
+2026-12-25 15:13:27.483 Df Runner[47695:22c3a] (Flutter) flutter: AKE_MADDE|B3|GECTI|Defterde Çöz ve Benzerini çöz soru açar; Öğrendim taşır; öbür kayıt değişmez|
+2026-12-25 15:13:33.483 Df Runner[47695:22c3a] (Flutter) flutter: AKE_MADDE|B4|GECTI|Eşitleme: araya başka cihazın yazması girince kayıt ezilmez ve iki kez yazılmaz|
+2026-12-25 15:13:44.250 Df Runner[47695:22c3a] (Flutter) flutter: AKE_MADDE|B5|GECTI|Günün sorusu cevaplanır; uygulama kapanıp açılınca hatırlanır (cihazın güvenli deposu)|
+2026-12-25 15:13:52.997 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: ekran|B6-kart -> tamam
+2026-12-25 15:13:58.686 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: paylasim -> ACILDI UIActivityViewController
+2026-12-25 15:14:00.216 Df Runner[47695:22c3a] (Flutter) flutter: AKE_MADDE|B6|GECTI|Deneme biter, sonuç paylaşım kartı 1080×1920 çizilir; öğrencinin adı yok; sistem paylaşım penceresi açılır|
+2026-12-25 15:14:04.969 Df Runner[47695:22c3a] (Flutter) flutter: AKE_MADDE|B7|GECTI|Gelişim'de haftalık hata analizi görünür ve yanlış defterini açar|
+2026-12-25 15:14:06.646 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: ekran|D1-mercan -> tamam
+2026-12-25 15:14:11.534 Df Runner[47695:22c3a] (Flutter) flutter: AKE_ORTAM|D1 {paket: dikey-mercan, bitis: tamam, hazir_ms: 232, toplam_ms: 5793, cizilen: 76, atlanan: 21, cozme_ort_ms: 31.5, cozme_en_cok_ms: 550.9, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 29.4}
+2026-12-25 15:14:12.829 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: ekran|D1-zumrut -> tamam
+2026-12-25 15:14:17.818 Df Runner[47695:22c3a] (Flutter) flutter: AKE_ORTAM|D1 {paket: dikey-zumrut, bitis: tamam, hazir_ms: 67, toplam_ms: 5603, cizilen: 85, atlanan: 12, cozme_ort_ms: 18.4, cozme_en_cok_ms: 61.8, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 19.1}
+2026-12-25 15:14:19.118 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: ekran|D1-lavanta -> tamam
+2026-12-25 15:14:24.117 Df Runner[47695:22c3a] (Flutter) flutter: AKE_ORTAM|D1 {paket: dikey-lavanta, bitis: tamam, hazir_ms: 67, toplam_ms: 5624, cizilen: 87, atlanan: 10, cozme_ort_ms: 21.5, cozme_en_cok_ms: 319.9, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 13.0}
+2026-12-25 15:14:25.398 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: ekran|D1-bakir -> tamam
+2026-12-25 15:14:30.451 Df Runner[47695:22c3a] (Flutter) flutter: AKE_ORTAM|D1 {paket: dikey-bakir, bitis: tamam, hazir_ms: 37, toplam_ms: 5620, cizilen: 89, atlanan: 8, cozme_ort_ms: 19.6, cozme_en_cok_ms: 298.4, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 27.9}
+2026-12-25 15:14:30.453 Df Runner[47695:22c3a] (Flutter) flutter: AKE_MADDE|D1|GECTI|Eşik Kapısı: dört palette oynar, uygulama açılır; bellekte en çok 5 kare durur|
+2026-12-25 15:14:38.053 Df Runner[47695:22c3a] (Flutter) flutter: AKE_ORTAM|D2 {paket: dikey-mercan, bitis: tamam, hazir_ms: 78, toplam_ms: 5632, cizilen: 95, atlanan: 2, cozme_ort_ms: 19.4, cozme_en_cok_ms: 62.9, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 18.4} ekran_karesi=340 ortanca_ms=26.8 p95_ms=57.0 33ms_ustu=82
+2026-12-25 15:14:38.056 Df Runner[47695:22c3a] (Flutter) flutter: AKE_MADDE|D2|GECTI|Eşik Kapısı süresi ve akıcılığı: 97 karenin en az 88'i çizilir, ilk kare 1 sn içinde gelir, toplam en çok 6,6 sn|
+2026-12-25 15:14:39.728 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: ekran|D3-ake -> tamam
+2026-12-25 15:14:42.437 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: ekran|D3-iz -> tamam
+2026-12-25 15:14:46.718 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: ekran|D3-yogunlas -> tamam
+2026-12-25 15:14:51.115 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: ekran|D3-sayfa -> tamam
+2026-12-25 15:14:54.467 Df Runner[47695:22c3a] (Flutter) flutter: AKE_MADDE|D3|GECTI|Öteki açılışlar (eski AKE, Işık İzi, Ders Yörüngesi, Sayfa Akışı) oynar ve kendiliğinden biter; hareket azaltmada hiçbiri oynamaz|
+2026-12-25 15:15:00.107 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: ekran|D4-kart -> tamam
+2026-12-25 15:15:03.250 Df Runner[47695:22c3a] (Flutter) flutter: AKE_MADDE|D4|GECTI|Tekrar kartı çalışılır, hesaba yazılır, uygulama kapanıp açılınca durur|
+2026-12-25 15:15:07.410 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: ekran|D5-seri-gun -> tamam
+2026-12-25 15:15:08.291 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: ekran|D5-tahmin-TYT -> tamam
+2026-12-25 15:15:09.201 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: ekran|D5-gelisim-isi -> tamam
+2026-12-25 15:15:10.048 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: ekran|D5-rozet-sayi -> tamam
+2026-12-25 15:15:12.800 Df Runner[47695:22c3a] (Flutter) flutter: AKE_MADDE|D5|GECTI|Gelişim: seri, net tahmini, ısı haritası ve rozetler görünür; ısı karesinden soru açılır|
+2026-12-25 15:15:39.867 Df Runner[47695:22c3a] (RunnerTests) AKE_SURUCU: ekran|D6-yazi -> tamam
+2026-12-25 15:15:39.874 Df Runner[47695:22c3a] (Flutter) flutter: AKE_MADDE|D6|GECTI|Yazı boyutu "Çok büyük" seçilir, kaydedilir, ana ekranlar taşmaz|
+2026-12-25 15:15:40.241 Df Runner[47695:22c3a] (Flutter) flutter: AKE_ORTAM|D7 çevrimdışı Türkçe ses: Yelda
+2026-12-25 15:15:51.199 Df Runner[47695:22c3a] (Flutter) flutter: AKE_ORTAM|D7 okuma süresi 7416 ms
+2026-12-25 15:15:51.202 Df Runner[47695:22c3a] (Flutter) flutter: AKE_MADDE|D7|GECTI|Sesli okuma: cihazda çevrimdışı Türkçe ses varsa soru okunur ve durdurulur; yoksa açıklama görünür|
+2026-12-25 15:16:26.405 Db SpringBoard[38425:1d0b6] [com.apple.triald:_] TRIPruningFactorLevelCache: objectForKeyedSubscript:WAKE_BOOST_TRIAL_ENABLE prefetch hit
+2026-12-25 15:16:26.405 Db SpringBoard[38425:1d0b6] [com.apple.triald:_] TRIPruningFactorLevelCache: objectForKeyedSubscript:WAKE_BOOST_SECOND_DEGREE_COEFF prefetch hit
+2026-12-25 15:16:26.405 Db SpringBoard[38425:1d0b6] [com.apple.triald:_] TRIPruningFactorLevelCache: objectForKeyedSubscript:WAKE_BOOST_FIRST_DEGREE_COEFF prefetch hit
+2026-12-25 15:16:26.406 Db SpringBoard[38425:1d0b6] [com.apple.triald:_] TRIPruningFactorLevelCache: objectForKeyedSubscript:WAKE_BOOST_INTERCEPT prefetch hit

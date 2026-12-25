@@ -473,6 +473,15 @@ class _HareketVeErisim extends StatelessWidget {
         const Text('Erişilebilirlik ve hareket', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
         const SizedBox(height: 12),
         _AyarSecimi(
+          baslik: 'Yazı boyutu',
+          aciklama: 'Telefonunun yazı ayarına eklenir. Yalnız bu cihazda geçerlidir.',
+          anahtar: 'yazi',
+          secili: model.yazi,
+          secenekler: const [('n', 'Normal'), ('l', 'Büyük'), ('xl', 'Çok büyük')],
+          sec: model.yaziDegistir,
+        ),
+        const SizedBox(height: 16),
+        _AyarSecimi(
           baslik: 'Kontrast',
           aciklama: 'Yüksek kontrastta yüzeyler düz, yazı ve kenarlar belirgin olur.',
           anahtar: 'kontrast',

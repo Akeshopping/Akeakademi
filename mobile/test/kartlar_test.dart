@@ -16,7 +16,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 import 'gorsel/font_yukle.dart';
-import 'ozellik_test.dart' show ekran, gorunurDokun;
+import 'ozellik_test.dart' show ac, ekran, gorunurDokun;
 import 'sahte_magaza.dart';
 import 'sahte_sunucu.dart';
 
@@ -234,6 +234,26 @@ void main() {
         expect(t.takeException(), isNull, reason: 'kart $w×$h ×$olcek');
         await t.pumpWidget(const SizedBox());
       }
+    }
+  });
+
+  testWidgets('390×240 pencerede (bölünmüş ekran) Yanlışlarım/Kartlar taşmaz; sekmeler ve geri düğmesi çalışır', (t) async {
+    final m = await ac(t, SahteSunucu(), genislik: 390, yukseklik: 844);
+    m.menuyeGit(MenuSayfasi.yanlis);
+    await t.pumpAndSettle();
+    for (final boy in [844.0, 350.0, 280.0, 240.0]) {
+      t.view.physicalSize = Size(390, boy);
+      await t.pumpAndSettle();
+      expect(t.takeException(), isNull, reason: 'yanlış defteri, $boy dp');
+      await t.tap(find.byKey(const ValueKey('tekrar-kart')));
+      await t.pumpAndSettle();
+      expect(m.menuSayfasi, MenuSayfasi.kart);
+      expect(t.takeException(), isNull, reason: 'kartlar, $boy dp');
+      await t.tap(find.byKey(const ValueKey('menu-geri')));
+      await t.pumpAndSettle();
+      expect(m.menuSayfasi, isNull, reason: 'geri düğmesi menüye döner');
+      m.menuyeGit(MenuSayfasi.yanlis);
+      await t.pumpAndSettle();
     }
   });
 }

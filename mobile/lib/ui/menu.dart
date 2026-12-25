@@ -37,8 +37,11 @@ class MenuSekmesi extends StatelessWidget {
           MenuSayfasi.analiz => ('Ayrıntılı analiz', AnalizSayfasi(model: model)),
         };
         final t = context.ake;
+        final tekrar = s == MenuSayfasi.yanlis || s == MenuSayfasi.kart;
+        // Bölünmüş ekranın kısa penceresinde (360 dp altı) geri satırı ile Yanlışlarım/Kartlar sekmeleri tek satırda durur: iki sabit satır pencereye sığmıyordu.
+        final tekSatir = tekrar && MediaQuery.sizeOf(context).height < 360;
         return Column(children: [
-          MergeSemantics(child: Semantics(
+          if (!tekSatir) MergeSemantics(child: Semantics(
             button: true,
             label: 'Menüye dön',
             child: AkeDokun(
@@ -58,7 +61,7 @@ class MenuSekmesi extends StatelessWidget {
               ),
             ),
           )),
-          if (s == MenuSayfasi.yanlis || s == MenuSayfasi.kart) _TekrarSekmeleri(model: model, secili: s),
+          if (tekrar) _TekrarSekmeleri(model: model, secili: s, tekSatir: tekSatir),
           Expanded(child: icerik),
         ]);
       },
@@ -70,13 +73,24 @@ class MenuSekmesi extends StatelessWidget {
 class _TekrarSekmeleri extends StatelessWidget {
   final UygulamaModeli model;
   final MenuSayfasi secili;
-  const _TekrarSekmeleri({required this.model, required this.secili});
+  final bool tekSatir;
+  const _TekrarSekmeleri({required this.model, required this.secili, required this.tekSatir});
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+      padding: tekSatir ? const EdgeInsets.only(right: 16) : const EdgeInsets.fromLTRB(16, 10, 16, 0),
       child: Row(children: [
+        if (tekSatir)
+          MergeSemantics(child: Semantics(
+            button: true,
+            label: 'Menüye dön',
+            child: AkeDokun(
+              key: const ValueKey('menu-geri'),
+              basinca: () => model.menuyeGit(null),
+              child: SizedBox(width: 48, height: 48, child: Icon(Icons.arrow_back_rounded, size: 20, color: t.murekkep2)),
+            ),
+          )),
         for (final (s, ad) in const [(MenuSayfasi.yanlis, 'Yanlışlarım'), (MenuSayfasi.kart, 'Kartlar')])
           Expanded(
             child: Semantics(

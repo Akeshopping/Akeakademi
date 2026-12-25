@@ -9,7 +9,7 @@ const $ = s => document.querySelector(s), bekle = ms => new Promise(r => setTime
 const YEREL = ["localhost", "127.0.0.1"].includes(location.hostname);
 if (!YEREL && !/(^|\.)akeakademi-test\.pages\.dev$/.test(location.hostname)) { $("#ust").textContent = "Bu test sayfası yalnız test adresinde çalışır."; $("#sahne").remove(); return; }
 const OTOMATIK = Q.get("otomatik") === "1", ISTEK_SN = +(Q.get("sn") || 30), YALNIZ = Q.get("yalniz");
-const SONUC = [], C = window.__CIHAZ = { bitti: false, sonuc: SONUC, istek: null };
+const SONUC = [], C = window.__CIHAZ = { bitti: false, sonuc: SONUC, istek: null, tikla: null };
 let adim = "";
 const k = (ad, ok, ek) => { SONUC.push({ adim, ad, d: ok ? "GEÇTİ" : "KALDI", ek: ok || ek === undefined ? "" : (typeof ek === "string" ? ek : JSON.stringify(ek)).slice(0, 400) }); $("#ust").innerHTML = `Cihaz testi · <b>${SONUC.filter(x => x.d === "GEÇTİ").length}</b> geçti, <b>${SONUC.filter(x => x.d === "KALDI").length}</b> kaldı`; return ok; };
 const yok = (ad, neden) => SONUC.push({ adim, ad, d: "YAPILMADI", ek: neden });
@@ -82,6 +82,8 @@ async function ac(o = {}) {
 }
 let IZIN = [];
 const git = async y => { e(`UI.modal=null;location.hash='#${y}'`); await bekle(260); };
+/* ?tikla=1 (macOS Safari): menü bağlantısına sürücü gerçekten tıklar. Safari 27, kodla (dokunmadan) açılan geçmiş adımlarını geri tuşunda bazen atlıyor; öğrenci menüye tıklayarak gezer. */
+const tikla = async y => { if (Q.get("tikla") !== "1") return git(y); C.tikla = `.nav a[href="#${y}"]`; const v = await bek(() => W.location.hash === "#" + y, 20000); C.tikla = null; if (!v) throw new Error("menü bağlantısına tıklanamadı: " + y); await bekle(260); };
 const gorunur = x => !!x && x.getClientRects().length > 0;
 const bul = s => [...D().querySelectorAll(s)].filter(gorunur);
 async function bas(s, i = 0) { const v = await bek(() => bul(s)[i], 4000); if (!v) throw new Error("düğme yok: " + s); const x = bul(s)[i]; x.scrollIntoView({ block: "center" }); x.click(); await bekle(160); return x; }
@@ -113,7 +115,7 @@ sen("gezinme", "Gezinme, geri tuşu, taşma, alt çubuk", async () => {
     let son, ortulu = true; for (let i = 0; i < 6 && ortulu; i++) { W.scrollTo(0, D().documentElement.scrollHeight); await bekle(i ? 250 : 90); son = bul("#main a,#main button,footer a").filter(x => !x.closest(".tabbar") && W.getComputedStyle(x).position !== "fixed" && !x.closest(".composer")).pop(); const t = bul(".tabbar")[0]; ortulu = !!(son && t && son.getBoundingClientRect().bottom > t.getBoundingClientRect().top + 1); }
     if (ortulu) ort.push([y, son.textContent.trim().slice(0, 30), Math.round(son.getBoundingClientRect().bottom), Math.round(bul(".tabbar")[0].getBoundingClientRect().top), W.innerHeight]); }
   k(ROTA.length + " ekranda yatay taşma yok", !kotu.length, kotu); k("alt çubuk son düğmeyi örtmüyor", !ort.length, ort); k("bozuk sayı ya da metin yok", !sayi.length, sayi); if (dokunmatik) k("yazı alanları 16 piksel ve üstü (Safari yakınlaştırmaz)", !kucuk.length, kucuk);
-  const gec = [W.history.length]; for (const y of ["plan", "gelisim"]) { await git(y); gec.push(W.location.hash + ":" + W.history.length); }   /* kalırsa: Safari geçmişe adım ekledi mi, dokunuş var mı görünsün */
+  const gec = [W.history.length]; for (const y of ["plan", "gelisim"]) { await tikla(y); gec.push(W.location.hash + ":" + W.history.length); }   /* kalırsa: Safari geçmişe adım ekledi mi, dokunuş var mı görünsün */
   /* iOS Safari, dokunulmadan (kodla) açılan geçmiş adımlarını atlar; geri çağrısı test sayfasından çıkarır (koşu 51465687868: boş sayfa). Orada denenmez, geçti de yazılmaz. */
   if (/iPhone|iPad/.test(C.ortam.cihaz)) yok("geri tuşu bir önceki ekrana döner", "iOS Safari dokunuşsuz geçmişi atlıyor; elle denenmeli"); else { W.history.back(); k("geri tuşu bir önceki ekrana döner", await bek(() => W.location.hash === "#plan", 3000), [W.location.hash, gec, W.navigator.userActivation ? W.navigator.userActivation.hasBeenActive : "?"]); }
   const t = bul(".tabbar a,.tabbar button"); if (t.length) k("alt çubuk düğmeleri en az 44 piksel", t.every(x => x.getBoundingClientRect().height >= 44 && x.getBoundingClientRect().width >= 44), t.map(x => Math.round(x.getBoundingClientRect().height)));

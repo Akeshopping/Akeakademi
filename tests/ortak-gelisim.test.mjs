@@ -1,4 +1,4 @@
-// Ortak örnekler · SİTE tarafı: seri, konu yüzdesi, ısı haritası rengi, zayıf konu ve net tahmini. Uygulama tarafı aynı dosyayla sınanacak (henüz eklenmedi).
+// Ortak örnekler · SİTE tarafı: seri, konu yüzdesi, ısı haritası rengi, zayıf konu ve net tahmini. Uygulama tarafı: mobile/test/ortak_gelisim_test.dart.
 // AKE_ORNEK_YAZ=1: net tahmininin sayılarını sitenin bugünkü sonucundan dosyaya yazar (yalnız elle; kural bilerek değişince).
 process.env.TZ = "Europe/Istanbul";
 import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs"; import { siteIslev } from "./yardim/site-islev.mjs";

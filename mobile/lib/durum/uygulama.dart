@@ -144,6 +144,7 @@ class UygulamaModeli extends ChangeNotifier {
   UygulamaModeli(this.api, this.senkron, {AyarDeposu? ayar, DateTime Function()? saat})
       : ayar = ayar ?? BellekAyar(),
         saat = saat ?? DateTime.now {
+    senkron.addListener(_ilerlemeIzle);
     api.oturumBittiDinleyici = () {
       _odemeyiKapat();
       _planiSifirla();
@@ -156,6 +157,18 @@ class UygulamaModeli extends ChangeNotifier {
       notifyListeners();
     };
   }
+
+  int _islenen = 0;
+
+  /// Yeni bir çalışma hesaba işlenince rozetler sunucuda bir kez hesaplanır (site her çalışmadan sonra aynı denetimi yapar). Olmazsa sessizce geçer:
+  /// Gelişim açılınca yeniden denenir, çalışma kaydı etkilenmez.
+  void _ilerlemeIzle() {
+    if (senkron.islenen == _islenen) return;
+    _islenen = senkron.islenen;
+    unawaited(rozetKontrol().then((_) {}, onError: (Object _) {}));
+  }
+
+  Future<Set<String>> rozetKontrol() => api.rozetKontrol(tzDk: saat().timeZoneOffset.inMinutes, beklenenHesap: kullanici?.id);
 
   Future<void> ayarlariYukle() async {
     if (_acilisKararlastirildi) return; // Aynı süreçte ağ nedeniyle yeniden başlatma animasyonu tekrarlamaz.
@@ -381,6 +394,7 @@ class UygulamaModeli extends ChangeNotifier {
 
   @override
   void dispose() {
+    senkron.removeListener(_ilerlemeIzle);
     _odemeyiKapat();
     super.dispose();
   }

@@ -8,6 +8,7 @@ import 'hata_analizi.dart';
 import 'net_grafik.dart';
 import 'ortak.dart';
 import 'paylasim.dart';
+import 'rozet.dart';
 import 'soru.dart';
 import 'ake_tasarim.dart';
 import 'tema.dart';
@@ -129,6 +130,8 @@ class _GelisimSekmesiState extends State<GelisimSekmesi> {
                     for (final k in liste) _KonuSatiri(konu: k),
                   ]),
                 ),
+              const SizedBox(height: 14),
+              RozetKarti(model: widget.model, kazanilan: v.rozetler),
             ],
           );
         },

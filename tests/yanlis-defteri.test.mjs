@@ -27,7 +27,7 @@ test("1) yanlış cevap deftere bir kez girer (site biçimi); doğru cevap girme
   for (let k = 0; k < 3; k++) assert.equal((await ilerle(c, o.oturum)).s, 200);
   const d = defter(c), k = anahtar(s1), g = JSON.parse(k.govde);
   assert.deepEqual(Object.keys(d), [s1]);
-  assert.deepEqual(d[s1], { q: { id: s1, s: "mat", t: "Sayılar", d: d[s1].q.d, q: g.q, o: g.o, a: k.a, x: k.x }, n: 1, ts: d[s1].ts, ok: 0, learned: false, last: (k.a + 1) % 5, dk: bugun(1) });
+  assert.deepEqual(d[s1], { q: { id: s1, s: "mat", t: "Sayılar", d: d[s1].q.d, q: g.q, o: g.o, a: k.a, x: k.x }, n: 1, ts: d[s1].ts, ok: 0, learned: false, last: (k.a + 1) % 5, dk: bugun(1), e: [String(o.oturum).slice(-16)] });
   assert.equal(alan(c, "stats").topic["mat|Sayılar"].slice(0, 2).join(), "1,1");
   assert.ok(!(s3 in d), "cevaplanmayan sorunun anahtarı deftere sızmaz");
 });
@@ -103,7 +103,7 @@ test("9) sınırlar ve bozuk belge: 250 kayıt, 230 KB, önce öğrenilenler dü
 test("10) site ile sunucu aynı kuralı uygular (index.html'deki gerçek fonksiyonlar, 400 rastgele adım)", () => {
   const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const al = (bas, son) => { const i = html.indexOf(bas); assert.ok(i > 0, bas); return html.slice(i, html.indexOf(son, i) + son.length); };
-  const kod = [al("function snap(q)", "return o; }"), al("function addMistake(q, chosen) {", "\n}"), al("const TEKRAR_GUN =", "TEKRAR_HEDEF = 3;"), al("const gunSonra =", "};"), al("const tekrarGunu =", ";\n"), al("const tekrarVakti =", ";\n"), al("function tekrarDogru(m) {", "\n}")].join("\n");
+  const kod = [al("function snap(q)", "return o; }"), al("const YANLIS_OLAY =", ";"), al("function addMistake(q, chosen) {", "\n}"), al("const TEKRAR_GUN =", "TEKRAR_HEDEF = 3;"), al("const gunSonra =", "};"), al("const tekrarGunu =", ";\n"), al("const tekrarVakti =", ";\n"), al("function tekrarDogru(m) {", "\n}")].join("\n");
   let simdi = Date.UTC(2026, 11, 1, 9); class D extends Date { constructor(...a) { super(...(a.length ? a : [simdi])); } static now() { return simdi; } }
   const S = { mistakes: {} }, f = vm.runInNewContext(kod + "\n({ addMistake, tekrarDogru, TEKRAR_GUN, TEKRAR_HEDEF })", { S, touch() { }, Date: D, dayKey: d => new Date((d ? +d : simdi) + 180 * 60000).toISOString().slice(0, 10), Math, Object });
   assert.deepEqual([...f.TEKRAR_GUN], TEKRAR_GUN); assert.equal(f.TEKRAR_HEDEF, TEKRAR_HEDEF);
@@ -112,6 +112,7 @@ test("10) site ile sunucu aynı kuralı uygular (index.html'deki gerçek fonksiy
     simdi += r(20) * 3600e3; const id = "s" + r(12), a = 2, secim = r(3) ? 2 : r(4) ? 1 : null, q = { id, s: "mat", t: "k", d: 1, q: "q", o, a, x: "ç" };
     if (secim !== a) f.addMistake(q, secim); else if (S.mistakes[id] && !S.mistakes[id].learned) f.tekrarDogru(S.mistakes[id]);
     doc = defterIsle(doc, [{ id, ders: "mat", konu: "k", d: 1, govde: JSON.stringify({ q: "q", o }), a, x: "ç", secim, dogru: secim === a ? 1 : 0, ms: simdi }], 180) || doc;
-    assert.deepEqual(JSON.parse(JSON.stringify(doc.mistakes)), JSON.parse(JSON.stringify(S.mistakes)), "adım " + k);
+    const olaysiz = M => Object.fromEntries(Object.entries(JSON.parse(JSON.stringify(M))).map(([id, { e, ...m }]) => [id, { ...m, olay: e.length }]));   // kimlikler rastgele, sayıları aynı
+    assert.deepEqual(olaysiz(doc.mistakes), olaysiz(S.mistakes), "adım " + k); for (const m of Object.values(S.mistakes)) assert.equal(m.e.length, Math.min(40, m.n));
   }
 });

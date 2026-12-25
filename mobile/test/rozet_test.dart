@@ -32,7 +32,7 @@ Future<(UygulamaModeli, List<String>)> _ac(WidgetTester t, {Map<String, int>? ya
     };
   final govde = <String>[];
   final istemci = MockClient((r) async {
-    if (r.url.path != '/api/soru/rozet') return http.Response.fromStream(await s.istemci.send(r));
+    if (r.url.path != '/api/soru/rozet') return http.Response.fromStream(await s.istemci.send(http.Request(r.method, r.url)..headers.addAll(r.headers)..bodyBytes = r.bodyBytes));
     govde.add(r.body);
     return yanit == null ? http.Response('{"error":"gecici"}', 503) : http.Response(jsonEncode({'rozetler': yanit, 'yeni': []}), 200, headers: {'content-type': 'application/json; charset=utf-8'});
   });

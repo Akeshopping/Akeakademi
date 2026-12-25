@@ -8,7 +8,7 @@ test("seri", () => { for (const o of O.seri) { const S = { daily: Object.fromEnt
 test("konu yüzdesi, ısı rengi ve zayıf konu", () => { for (const o of O.konu) { const S = { topic: { "mat|Örnek": o.konu } }, f = siteIslev(["pct", "konuOzet", "isiSinif", "ZAYIF_SORU", "weakTopics"], { S, SUBJ: { mat: { n: "Matematik" } } }), k = f.konuOzet("mat", "Örnek"); assert.equal(k.acc, o.yuzde, o.ad); assert.equal(f.isiSinif(k.acc), "h" + o.isi, o.ad); assert.equal(f.weakTopics().length > 0, o.zayif, o.ad); } });
 test("net tahmini", () => {
   const yaz = process.env.AKE_ORNEK_YAZ === "1";
-  for (const o of O.tahmin) { const S = { profile: { examDate: o.sinav }, exams: o.denemeler.map(([type, date, d, y, b]) => ({ type: type || null, date, d, y, b, net: d - y / 4 })) }, r = duz(siteIslev(["EXAM_DEFAULT", "EXAMS", "netTahmin"], { S }, o.simdiMs).netTahmin()).map(x => ({ tur: x.t, adet: x.n, tam: x.full, simdi: +x.simdi.toFixed(6), tahmin: +x.tahmin.toFixed(6), hafta: +x.hafta.toFixed(6) }));
+  for (const o of O.tahmin) { const S = { profile: { examDate: o.sinav }, exams: o.denemeler.map(([type, date, d, y, b]) => ({ type: type || null, date, d, y, b, net: d - y / 4 })) }, r = duz(siteIslev(["EXAM_DEFAULT", "EXAMS", "netTahmin"], { S }, o.simdiMs).netTahmin()).map(x => ({ tur: x.t, adet: x.n, tam: x.full, simdi: +x.simdi.toFixed(6), tahmin: +x.tahmin.toFixed(6), hafta: +x.hafta.toFixed(6), yeter: x.yeter }));
     if (yaz) o.sonuc = r; else assert.deepEqual(r, o.sonuc, o.ad); }
   if (yaz) fs.writeFileSync(Y, JSON.stringify(O, null, 1).replace(/\[\n\s+([^[\]{}]*?)\n\s+\]/g, (m, a) => "[" + a.replace(/\n\s+/g, " ") + "]") + "\n");
 });

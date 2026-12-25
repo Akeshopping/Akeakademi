@@ -42,6 +42,7 @@ void main() {
         final r = netTahmini(v.denemeler, v.sinavTarihi, DateTime.fromMillisecondsSinceEpoch(o['simdiMs'] as int)), b = (o['sonuc'] as List).cast<Map<String, dynamic>>();
         expect(r.length, b.length);
         for (final (i, x) in r.indexed) {
+          expect(x.yeter, b[i]['yeter'], reason: 'yeterli veri');
           expect((x.tur, x.adet, x.tam), (b[i]['tur'], b[i]['adet'], b[i]['tam']));
           expect(x.simdi, closeTo((b[i]['simdi'] as num).toDouble(), 1e-5));
           expect(x.tahmin, closeTo((b[i]['tahmin'] as num).toDouble(), 1e-5));

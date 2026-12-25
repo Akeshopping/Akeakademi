@@ -79,7 +79,8 @@ class NetTahmini {
   final int adet; // o türdeki deneme sayısı
   final int tam; // tam sınavın soru sayısı
   final double simdi, tahmin, hafta; // bugünkü seviye · sınav günü · haftalık değişim (net)
-  const NetTahmini(this.tur, this.adet, this.tam, this.simdi, this.tahmin, this.hafta);
+  final bool yeter; // eğilim ve sınav günü tahmini gösterilecek kadar veri var mı: en az 4 deneme ve 3 hafta
+  const NetTahmini(this.tur, this.adet, this.tam, this.simdi, this.tahmin, this.hafta, this.yeter);
 }
 
 List<NetTahmini> netTahmini(List<DenemeKaydi> denemeler, String sinavTarihi, DateTime simdi) {
@@ -107,7 +108,7 @@ List<NetTahmini> netTahmini(List<DenemeKaydi> denemeler, String sinavTarihi, Dat
           final egim = (sxx > hafta * hafta / 50 ? sxy / sxx : 0.0).clamp(-0.03 / hafta, 0.03 / hafta).toDouble();
           final bugun = sinirla(my + egim * (son.last.$1 - mx));
           final gun = sinirla(bugun + egim * math.max(0, sinavMs - simdi.millisecondsSinceEpoch) * 0.6);
-          return NetTahmini(tur, l.length, tam, bugun * tam, gun * tam, egim * hafta * tam);
+          return NetTahmini(tur, l.length, tam, bugun * tam, gun * tam, egim * hafta * tam, n >= 4 && son.last.$1 - son.first.$1 >= 3 * hafta);
         }()
   ];
 }

@@ -100,7 +100,7 @@ class NetTahminKarti extends StatelessWidget {
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text('${kSinavTurleri[x.tur]!.$1}: bugünkü seviyen, ${x.tam} soruluk tam sınava oranlandı', style: const TextStyle(height: 1.35)),
                       const SizedBox(height: 3),
-                      Text('${x.adet} deneme, eğilim haftada ${x.hafta >= 0 ? '+' : ''}${netYaz(x.hafta)} net; bu gidişle sınav günü ~${x.tahmin.round()}', style: not),
+                      Text(x.yeter ? '${x.adet} deneme, eğilim haftada ${x.hafta >= 0 ? '+' : ''}${netYaz(x.hafta)} net; bu gidişle sınav günü ~${x.tahmin.round()}' : '${x.adet} deneme. Sınav günü tahmini için aynı türden en az 4 deneme ve 3 haftalık kayıt gerekir.', style: not),
                     ]),
                   ),
                 ]),

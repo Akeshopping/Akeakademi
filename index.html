@@ -8300,13 +8300,13 @@ function netTahmin() {
     slope = Math.max(-0.03 / W, Math.min(0.03 / W, slope)); /* haftada en fazla ±%3 */
     const cl = v => Math.max(0, Math.min(1, v)), simdi = cl(my + slope * (pts[n - 1].x - mx));
     const tahmin = cl(simdi + slope * Math.max(0, examT - Date.now()) * 0.6);
-    return { t, n: l.length, full, simdi: simdi * full, tahmin: tahmin * full, hafta: slope * W * full };
+    return { t, n: l.length, full, simdi: simdi * full, tahmin: tahmin * full, hafta: slope * W * full, yeter: n >= 4 && pts[n - 1].x - pts[0].x >= 3 * W }; /* az veriyle sınav günü tahmini gösterilmez: en az 4 deneme ve 3 hafta */
   });
 }
 function netTahminKart() {
   const L = netTahmin();
   return `<section class="card stack"><h2>Net tahmini</h2>
-    ${L.length ? `${L.map(x => `<div class="tahmin"><b class="num">~${Math.round(x.simdi)}</b><span>${esc(EXAMS[x.t].n)}: bugünkü seviyen, ${x.full} soruluk tam sınava oranlandı<small>${x.n} deneme, eğilim haftada ${x.hafta >= 0 ? "+" : ""}${nfx(x.hafta)} net; bu gidişle sınav günü ~${Math.round(x.tahmin)}</small></span></div>`).join("")}
+    ${L.length ? `${L.map(x => `<div class="tahmin"><b class="num">~${Math.round(x.simdi)}</b><span>${esc(EXAMS[x.t].n)}: bugünkü seviyen, ${x.full} soruluk tam sınava oranlandı<small>${x.yeter ? `${x.n} deneme, eğilim haftada ${x.hafta >= 0 ? "+" : ""}${nfx(x.hafta)} net; bu gidişle sınav günü ~${Math.round(x.tahmin)}` : `${x.n} deneme. Sınav günü tahmini için aynı türden en az 4 deneme ve 3 haftalık kayıt gerekir.`}</small></span></div>`).join("")}
       <p class="small muted">Mini denemelerin tam sınava çevrilerek hesaplanır. Kesin sonuç değildir.</p>`
       : `<p class="muted">Aynı türden en az 2 deneme çözdüğünde, gidişatına göre netin burada tahmin edilir.</p>`}</section>`;
 }

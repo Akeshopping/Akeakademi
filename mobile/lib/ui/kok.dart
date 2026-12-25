@@ -72,10 +72,10 @@ class _AkeUygulamasiState extends State<AkeUygulamasi> {
             sistemAz: mq.disableAnimations,
             child: MediaQuery(
               data: mq.copyWith(highContrast: model.kontrast == null ? mq.highContrast : model.kontrast == 'yuksek', disableAnimations: mq.disableAnimations || model.hareket == 'kapali', textScaler: yaziOlcegi(mq.textScaler, model.yazi)),
-              child: CamAlani(cam: model.cam, child: Stack(children: [
+              child: CamAlani(cam: model.cam, child: _EnAzBoy(boy: mq.size.height, child: Stack(children: [
                 Positioned.fill(child: child ?? const SizedBox.shrink()),
                 if (model.acilisOynat) Positioned.fill(child: _acilis()),
-              ])),
+              ]))),
             ),
           );
         },
@@ -103,5 +103,20 @@ class _AkeUygulamasiState extends State<AkeUygulamasi> {
         }),
       ),
     );
+  }
+}
+
+/// Bölünmüş ekran açılıp kapanırken pencere bir an birkaç satırlık yüksekliğe iner; sabit üst ve alt çubuklar oraya sığmaz (gerçek Lenovo Tab P12: 6,2 piksel taşma).
+/// Android'in en küçük bölmesi 220 dp'dir. Pencere bundan kısayken ekran 220 dp olarak çizilir ve alttan kırpılır; 220 dp ve üstünde hiçbir şey değişmez.
+class _EnAzBoy extends StatelessWidget {
+  final double boy;
+  final Widget child;
+  const _EnAzBoy({required this.boy, required this.child});
+  static const enAz = 220.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final b = boy < enAz ? enAz : boy;
+    return OverflowBox(alignment: Alignment.topCenter, minHeight: b, maxHeight: b, child: child);
   }
 }

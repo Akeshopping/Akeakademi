@@ -275,6 +275,7 @@ class EsikKapisiState extends State<EsikKapisi> with SingleTickerProviderStateMi
                 child: Stack(children: [
                   Positioned.fill(
                     child: Semantics(
+                      container: true,
                       label: 'AKE Akademi açılış animasyonu',
                       child: RepaintBoundary(child: CustomPaint(key: const ValueKey('kapi-kare'), painter: _KareBoyaci(_kare))),
                     ),
@@ -286,6 +287,7 @@ class EsikKapisiState extends State<EsikKapisi> with SingleTickerProviderStateMi
                     bottom: 24 + alt,
                     child: Center(
                       child: Semantics(
+                        container: true,
                         button: true,
                         label: 'Animasyonu geç',
                         onTap: () => _bitir('gecildi'),

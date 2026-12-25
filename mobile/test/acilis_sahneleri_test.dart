@@ -26,12 +26,12 @@ void main() {
 
   test('varsayılan bugünkü açılıştır; bozuk kayıt da ona döner', () async {
     expect((await _model({})).acilisTur, 'ake');
-    expect((await _model({'acilis_tur': 'esik'})).acilisTur, 'ake', reason: 'Eşik Kapısı görsel onaya kadar seçilemez');
+    expect((await _model({'acilis_tur': 'bozuk'})).acilisTur, 'ake');
     expect((await _model({'acilis_tur': 'iz'})).acilisTur, 'iz');
-    expect([for (final (k, _) in kAcilisTurleri) k], ['ake', 'iz', 'yogunlas', 'sayfa']);
+    expect([for (final (k, _) in kAcilisTurleri) k], ['esik', 'ake', 'iz', 'yogunlas', 'sayfa']);
   });
 
-  for (final (tur, ad) in kAcilisTurleri.skip(1)) {
+  for (final (tur, ad) in kAcilisTurleri.skip(2)) {
     testWidgets('$ad: oynar, kendiliğinden biter, altındaki ekran kullanılabilir', (t) async {
       ekran(t, 390);
       final m = await _model({'acilis_tur': tur});

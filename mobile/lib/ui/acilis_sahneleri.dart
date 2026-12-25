@@ -8,8 +8,8 @@ import 'marka.dart';
 import 'tema.dart';
 
 /// Sitedeki açılış sahneleri (acilis/alternatifler.css): Işık İzi, Ders Yörüngesi, Sayfa Akışı. Süreler, eğriler ve ölçüler sitedekiyle aynıdır.
-/// Eşik Kapısı burada YOKTUR: hazır kareli sürüm görsel onay bekliyor. 'ake' = uygulamanın bugünkü girişi (acilis.dart).
-const List<(String, String)> kAcilisTurleri = [('ake', 'AKE açılışı'), ('iz', 'Işık İzi'), ('yogunlas', 'Ders Yörüngesi'), ('sayfa', 'Sayfa Akışı')];
+/// 'esik' = Eşik Kapısı, hazır karelerle (esik_kapisi.dart) · 'ake' = uygulamanın eski girişi (acilis.dart).
+const List<(String, String)> kAcilisTurleri = [('esik', 'Eşik Kapısı'), ('ake', 'AKE açılışı'), ('iz', 'Işık İzi'), ('yogunlas', 'Ders Yörüngesi'), ('sayfa', 'Sayfa Akışı')];
 
 const double _sureMs = 3400, _sonmeMs = 420;
 const Cubic _egri = Cubic(.2, .7, .2, 1);

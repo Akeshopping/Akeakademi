@@ -48,8 +48,10 @@ class UygulamaModeli extends ChangeNotifier {
   String? kontrast;
   /// Açılış animasyonu sıklığı: 'ilk' | 'gun' | 'her' | 'kapali'. Mevcut 'acilis' kaydı kullanılır (eski 'kapali' aynen geçerli; eski '1' = 'ilk').
   String acilisSiklik = 'ilk';
-  /// Hangi açılış oynasın: 'ake' (bugünkü giriş, varsayılan) | 'iz' | 'yogunlas' | 'sayfa' (site `ake.acilis` değerleri). Yalnız bu cihazda saklanır.
+  /// Hangi açılış oynasın: 'ake' (varsayılan) | 'esik' (Eşik Kapısı) | 'iz' | 'yogunlas' | 'sayfa' (site `ake.acilis` değerleri). Yalnız bu cihazda saklanır.
   String acilisTur = 'ake';
+  /// Kayıtlı seçim okundu mu (okunmadan hiçbir animasyon başlamaz).
+  bool acilisTurBelli = false;
   /// Odak Odası: süreye bağlı ışık açık mı (varsayılan açık).
   bool odakIsik = true;
 
@@ -192,6 +194,7 @@ class UygulamaModeli extends ChangeNotifier {
     } catch (_) {
       // Ayar deposu okunamazsa bile o süreçte açılışın gösterilmesine izin ver.
     }
+    acilisTurBelli = true;
   }
 
   /// Hesap verisi (profil, günlük sayılar, konu başarısı, plan): önce bekleyen cevaplar yazılır, sonra SUNUCUDAN okunur.
@@ -282,7 +285,7 @@ class UygulamaModeli extends ChangeNotifier {
     await _acilisGoruldu();
   }
 
-  static const Set<String> _acilisTurleri = {'iz', 'yogunlas', 'sayfa'};
+  static const Set<String> _acilisTurleri = {'esik', 'iz', 'yogunlas', 'sayfa'};
 
   /// Seçim anında oynatmaz; sıradaki uygun açılışta ya da "Önizle" ile oynar.
   Future<void> acilisTurDegistir(String deger) async {

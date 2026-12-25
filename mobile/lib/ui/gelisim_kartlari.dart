@@ -6,9 +6,7 @@ import '../veri/hesap_verisi.dart';
 import '../veri/katalog.dart';
 import '../veri/modeller.dart';
 import '../veri/net_gruplari.dart';
-import 'ake_tasarim.dart';
 import 'net_grafik.dart';
-import 'ortak.dart';
 import 'soru.dart';
 import 'tema.dart';
 

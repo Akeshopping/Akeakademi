@@ -27,11 +27,11 @@ Map<String, dynamic> gelisimVerisi() => {
       ]},
     };
 
-Future<UygulamaModeli> _ac(WidgetTester t, {double w = 390, double h = 6000, double olcek = 1}) async {
+Future<UygulamaModeli> _ac(WidgetTester t, {double w = 390, double h = 6000, double olcek = 1, List<Map<String, Object>>? denemeler}) async {
   ekran(t, w, yukseklik: h);
   t.platformDispatcher.textScaleFactorTestValue = olcek;
   addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
-  final m = model(SahteSunucu()..veriAlanlari = gelisimVerisi(), saat: () => _simdi);
+  final m = model(SahteSunucu()..veriAlanlari = {...gelisimVerisi(), if (denemeler != null) 'exams': {'exams': denemeler}}, saat: () => _simdi);
   await m.baslat();
   await t.pumpWidget(AkeUygulamasi(key: UniqueKey(), model: m));
   await t.pumpAndSettle();
@@ -55,9 +55,13 @@ void main() {
     h.dispose();
   });
 
-  testWidgets('net tahmini: tam sınava oranlanır, kesin olmadığı yazar', (t) async {
+  testWidgets('net tahmini: az veride yalnız bugünkü seviye; dört deneme ve üç haftada sınav günü tahmini', (t) async {
     await _ac(t);
-    expect(find.descendant(of: _f('tahmin-TYT'), matching: find.textContaining('2 deneme, eğilim haftada +3 net')), findsOneWidget);
+    expect(find.descendant(of: _f('tahmin-TYT'), matching: find.textContaining('2 deneme. Sınav günü tahmini için')), findsOneWidget);
+    expect(find.textContaining('bu gidişle sınav günü'), findsNothing, reason: 'iki denemeyle sınav gününe tahmin yürütülmez');
+    await _ac(t, denemeler: [for (final (g, d) in [(28, 58), (20, 60), (12, 63), (4, 66)]) {'id': '$g', 'kind': 'exam', 'type': 'TYT', 'title': 'TYT', 'date': _simdi.millisecondsSinceEpoch - g * 86400000, 'd': d, 'y': 20, 'b': 100 - d, 'net': d - 5.0}]);
+    expect(find.descendant(of: _f('tahmin-TYT'), matching: find.textContaining('4 deneme, eğilim haftada +')), findsOneWidget);
+    expect(find.textContaining('bu gidişle sınav günü'), findsOneWidget);
     expect(find.textContaining('Kesin sonuç değildir.'), findsOneWidget);
   });
 

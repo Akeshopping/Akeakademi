@@ -655,19 +655,18 @@ void main() {
     return RegExp(r'sdk_gphone|emulator|generic|ranchu|goldfish', caseSensitive: false).hasMatch(c) || c.isEmpty;
   }
 
-  _madde('D1', 'Eşik Kapısı: dört palette oynar, uygulama açılır; süre ve bellek sınırın içinde', (t) async {
+  _madde('D1', 'Eşik Kapısı: dört palette oynar, uygulama açılır; bellekte en çok 5 kare durur', (t) async {
     for (final p in akePaletleri) {
       final o = await kapi(t, p.kod, goruntu: 'D1-${p.kod}');
       _yaz('AKE_ORTAM|D1 ${o.toJson()}');
       expect(o.paket, endsWith(p.kod));
       expect(o.bitis, 'tamam');
       expect(o.cizilen, greaterThan(0), reason: 'kareler hazır olmadı, yalnız marka finali oynadı');
-      expect(o.toplamMs, inInclusiveRange(5300, 7500));
       expect(o.enCokBellekteKare, lessThanOrEqualTo(5));
     }
   });
 
-  _madde('D2', 'Eşik Kapısı akıcılığı: 97 karenin en az 88\'i çizilir, ilk kare 1 sn içinde gelir', (t) async {
+  _madde('D2', 'Eşik Kapısı süresi ve akıcılığı: 97 karenin en az 88\'i çizilir, ilk kare 1 sn içinde gelir, toplam en çok 6,6 sn', (t) async {
     final kare = <ui.FrameTiming>[];
     void topla(List<ui.FrameTiming> l) => kare.addAll(l);
     WidgetsBinding.instance.addTimingsCallback(topla);
@@ -683,6 +682,7 @@ void main() {
     _yaz('AKE_ORTAM|D2 $ozet');
     if (await sanalCihaz()) throw _Yapilmadi('sanal cihazın ekran kartı yazılımdır, akıcılık ölçümü sayılmaz: $ozet');
     expect(o.hazirMs, lessThanOrEqualTo(1000));
+    expect(o.toplamMs, inInclusiveRange(5300, 6600));
     expect(o.cizilen, greaterThanOrEqualTo(88));
   });
 

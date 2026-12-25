@@ -861,8 +861,12 @@ void main() {
         }
       }
     } finally {
-      await SystemChrome.setPreferredOrientations([]);
-      if ((t.gen > t.yuk) != ilk) await _yonVer(t, ilk).catchError((_) {});
+      // Başlangıç yönüne dönülür ve orada kalınır: yön serbest bırakılınca iPhone simülatörü yan döndü, sıradaki C1 yan ekranda koştu (koşu 51826278272).
+      if (_surucuVar) await SystemChrome.setPreferredOrientations([]);
+      await _yonVer(t, ilk).catchError((_) {});
+      for (var i = 0; i < 40 && (t.gen > t.yuk) != ilk; i++) {
+        await t.otur(2);
+      }
     }
   });
 

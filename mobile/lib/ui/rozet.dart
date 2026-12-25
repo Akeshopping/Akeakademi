@@ -50,6 +50,7 @@ class _RozetKartiState extends State<RozetKarti> {
   }
 
   Widget _madalya(AkeTok t, Rozet r, bool var_) => Semantics(
+        container: true, // her rozet ayrı okunur; yoksa ekran okuyucu bütün rozetleri tek cümlede birleştirir
         label: '${r.ad}: ${r.metin}. ${var_ ? 'Kazanıldı' : 'Henüz kazanılmadı'}',
         child: ExcludeSemantics(
           child: Container(

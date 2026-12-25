@@ -1,0 +1,44 @@
+Filtering the log data using "composedMessage CONTAINS "AKE_""
+Timestamp               Ty Process[PID:TID]
+2026-12-24 23:57:30.438 Df Runner[16194:c956] (Flutter) flutter: AKE_ORTAM|sistem=ios Version 26.5 (Build 23F77)|commit=70c386cf5dc6e357b67f4edf6bab3b934e579017|surucu=false
+2026-12-24 23:57:30.494 Df Runner[16194:c956] (RunnerTests) AKE_SURUCU: cihaz -> SIMULATOR iPhone iOS 26.5
+2026-12-24 23:57:30.684 Df Runner[16194:c956] (Flutter) flutter: AKE_ORTAM|cihaz=SIMULATOR iPhone iOS 26.5
+2026-12-24 23:57:43.061 Df Runner[16194:c956] (RunnerTests) AKE_SURUCU: gir|cihaz@ornek.com -> tamam
+2026-12-24 23:57:48.060 Df Runner[16194:c956] (RunnerTests) AKE_SURUCU: gir|00000000 -> tamam
+2026-12-24 23:57:52.760 Df Runner[16194:c956] (RunnerTests) AKE_SURUCU: sil|8 -> tamam
+2026-12-24 23:57:53.659 Df Runner[16194:c956] (RunnerTests) AKE_SURUCU: gir|12345678 -> tamam
+2026-12-24 23:57:58.609 Df Runner[16194:c956] (Flutter) flutter: AKE_MADDE|A2|GECTI|E-posta koduyla giriş; yanlış kod girmez; oturum bu cihazın güvenli deposunda kalır|
+2026-12-24 23:58:08.665 Df Runner[16194:c956] (RunnerTests) AKE_SURUCU: ekran|A3-cozum -> tamam
+2026-12-24 23:58:08.668 Df Runner[16194:c956] (Flutter) flutter: AKE_MADDE|A3|GECTI|Soru cevaplanınca ana sayfadaki kapı açılır; şık, cevap ve çözüm aynı soruya ait|
+2026-12-24 23:58:16.802 Df Runner[16194:c956] (RunnerTests) AKE_SURUCU: sil|6 -> tamam
+2026-12-24 23:58:17.933 Df Runner[16194:c956] (RunnerTests) AKE_SURUCU: gir|Turev15soru -> tamam
+2026-12-24 23:58:22.443 Df Runner[16194:c956] (RunnerTests) AKE_SURUCU: ekran|A4-plan -> tamam
+2026-12-24 23:58:22.451 Df Runner[16194:c956] (Flutter) flutter: AKE_MADDE|A4|GECTI|Plan görevi düzenlenir: gün ve metin kaydedilir, öbür görev ve "yapıldı" işareti kalır|
+2026-12-24 23:58:30.769 Df Runner[16194:c956] (RunnerTests) AKE_SURUCU: ekran|A5-odak -> tamam
+2026-12-24 23:58:30.779 Df Runner[16194:c956] (Flutter) flutter: AKE_MADDE|A5|YAPILMADI|Odak Odası: ekran kilitlenip açılınca süre gerçek saatle doğru|bu ortamda cihaz sürücüsü yok (kilit|15)
+2026-12-24 23:58:42.583 Df Runner[16194:c956] (RunnerTests) AKE_SURUCU: ekran|A6-ayarlar -> tamam
+2026-12-24 23:58:42.606 Df Runner[16194:c956] (Flutter) flutter: AKE_MADDE|A6|GECTI|Tema, kontrast, hareket ve açılış seçimleri uygulama kapanıp açılınca durur (cihazın güvenli deposu)|
+2026-12-24 23:58:43.172 Df Runner[16194:c956] (Flutter) flutter: AKE_MADDE|A7|YAPILMADI|Uçak modu: gerçek ağ isteği hata verir, uygulama kapanmaz; bağlantı gelince aynı istek çalışır|bu ortamda cihaz sürücüsü yok (ucak|1)
+2026-12-24 23:58:48.182 Df Runner[16194:c956] (RunnerTests) AKE_SURUCU: ekran|A7b-hata -> tamam
+2026-12-24 23:58:49.563 Df Runner[16194:c956] (Flutter) flutter: AKE_MADDE|A7b|GECTI|Bağlantı kesikken soru cevaplanır: anlaşılır hata, seçim durur; bağlantı gelince aynı cevap bir kez kaydedilir|
+2026-12-24 23:58:51.326 Df Runner[16194:c956] (Flutter) flutter: AKE_MADDE|A8|YAPILMADI|Sistem yazı boyutu en büyük: hiçbir ekran taşmaz|bu ortamda cihaz sürücüsü yok (yazi|2.0)
+2026-12-24 23:59:45.045 Df Runner[16194:c956] (Flutter) flutter: AKE_MADDE|A8b|GECTI|Yazı 2 kat (uygulama içi benzetim), yüksek kontrast, dört palet × açık/koyu: taşma yok|
+2026-12-24 23:59:50.453 Df Runner[16194:c956] (Flutter) flutter: AKE_MADDE|A9|GECTI|Geri tuşu bir önceki ekrana döner, uygulamadan atmaz|
+2026-12-24 23:59:55.478 Df Runner[16194:c956] (RunnerTests) AKE_SURUCU: gir|Ece Şağlı -> tamam
+2026-12-25 00:00:08.697 Df Runner[16194:c956] (RunnerTests) AKE_SURUCU: ekran|B1-profil -> tamam
+2026-12-25 00:00:08.703 Df Runner[16194:c956] (Flutter) flutter: AKE_MADDE|B1|GECTI|Tanışma: ad, alan, hedef puan ve günlük hedef kaydedilir, Menü'de aynı görünür|
+2026-12-25 00:00:14.301 Df Runner[16194:c956] (RunnerTests) AKE_SURUCU: ekran|B2-defter -> tamam
+2026-12-25 00:00:14.315 Df Runner[16194:c956] (Flutter) flutter: AKE_MADDE|B2|GECTI|Yanlış yapılan soru Yanlış defterim'de çıkar|
+2026-12-25 00:00:21.359 Df Runner[16194:c956] (Flutter) flutter: AKE_MADDE|B3|GECTI|Defterde Çöz ve Benzerini çöz soru açar; Öğrendim taşır; öbür kayıt değişmez|
+2026-12-25 00:00:27.396 Df Runner[16194:c956] (Flutter) flutter: AKE_MADDE|B4|GECTI|Eşitleme: araya başka cihazın yazması girince kayıt ezilmez ve iki kez yazılmaz|
+2026-12-25 00:00:38.234 Df Runner[16194:c956] (Flutter) flutter: AKE_MADDE|B5|GECTI|Günün sorusu cevaplanır; uygulama kapanıp açılınca hatırlanır (cihazın güvenli deposu)|
+2026-12-25 00:00:46.749 Df Runner[16194:c956] (RunnerTests) AKE_SURUCU: ekran|B6-kart -> tamam
+2026-12-25 00:00:55.243 Df Runner[16194:c956] (RunnerTests) AKE_SURUCU: paylasim -> ACILDI UIActivityViewController
+2026-12-25 00:00:56.794 Df Runner[16194:c956] (Flutter) flutter: AKE_MADDE|B6|GECTI|Deneme biter, sonuç paylaşım kartı 1080×1920 çizilir; öğrencinin adı yok; sistem paylaşım penceresi açılır|
+2026-12-25 00:01:01.745 Df Runner[16194:c956] (Flutter) flutter: AKE_MADDE|B7|GECTI|Gelişim'de haftalık hata analizi görünür ve yanlış defterini açar|
+2026-12-25 00:01:10.829 Df Runner[16194:c956] (Flutter) flutter: AKE_MADDE|C1|YAPILMADI|Yarım kalan deneme: arka plana alınıp dönünce cevap, soru ve süre doğru; bitişte puan doğru|puan doğru; arka plana alma için sürücü yok
+2026-12-25 00:01:17.047 Df Runner[16194:c956] (RunnerTests) AKE_SURUCU: ekran|C2-yatay -> tamam
+2026-12-25 00:01:19.203 Df Runner[16194:c956] (RunnerTests) AKE_SURUCU: ekran|C2-dikey -> tamam
+2026-12-25 00:01:20.576 Df Runner[16194:c956] (Flutter) flutter: AKE_MADDE|C2|GECTI|Döndürme: soru seçiliyken yatay ve dikeyde taşma yok, seçim kaybolmaz|
+2026-12-25 00:01:24.459 Df Runner[16194:c956] (Flutter) flutter: AKE_MADDE|C3|YAPILMADI|Bölünmüş ekran: soru ve plan taşmaz, seçim durur|bu ortamda cihaz sürücüsü yok (bol|1)
+2026-12-25 00:01:28.379 Df Runner[16194:c956] (Flutter) flutter: AKE_MADDE|C4|GECTI|Oturum başka yerde kapanınca giriş istenir, önceki öğrencinin adı kalmaz|

@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart' show rootBundle;
 
 import 'api.dart';
+import 'kart_desteleri.dart';
 import 'oturum_deposu.dart';
 
 /// Tekrar kartları · hesaptaki `cards` belgesi (site ile aynı): {cards: {kimlik: {b: kutu 0–5, due: ms}}, myCards: [{id, f, b}]}.
@@ -48,15 +48,10 @@ class Deste {
   const Deste(this.id, this.ad, this.kartlar);
 }
 
-/// Sitedeki hazır desteler (assets/kartlar/desteler.json, mobile/tool/kart_uret.mjs üretir). Kimlik = deste + sıra numarası.
-List<Deste> desteleriCoz(String json) => [
-      for (final d in (jsonDecode(json) as List).cast<Map<String, dynamic>>())
-        Deste(d['id'] as String, d['ad'] as String, [
-          for (final (i, k) in (d['kartlar'] as List).cast<List<dynamic>>().indexed) Kart('${d['id']}:$i', k[0] as String, k[1] as String),
-        ]),
-    ];
-Future<List<Deste>>? _hazir;
-Future<List<Deste>> hazirDesteler() => _hazir ??= rootBundle.loadString('assets/kartlar/desteler.json').then(desteleriCoz);
+/// Sitedeki hazır desteler (kart_desteleri.dart; mobile/tool/kart_uret.mjs üretir). Kimlik = deste + sıra numarası.
+final List<Deste> hazirDesteler = [
+  for (final (id, ad, l) in kHamDesteler) Deste(id, ad, [for (final (i, k) in l.indexed) Kart('$id:$i', k.$1, k.$2)]),
+];
 
 /// Hesaptan okunan kart belgesi. Bozuk kayıt atlanır, uydurulmaz.
 Map<String, KartDurumu> kartDurumlari(Object? belge) {

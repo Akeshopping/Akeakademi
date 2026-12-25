@@ -58,9 +58,47 @@ class MenuSekmesi extends StatelessWidget {
               ),
             ),
           )),
+          if (s == MenuSayfasi.yanlis || s == MenuSayfasi.kart) _TekrarSekmeleri(model: model, secili: s),
           Expanded(child: icerik),
         ]);
       },
+    );
+  }
+}
+
+/// Yanlış defteri ile tekrar kartları yan yana (sitede ikisi "Tekrar" altında iki sekmedir).
+class _TekrarSekmeleri extends StatelessWidget {
+  final UygulamaModeli model;
+  final MenuSayfasi secili;
+  const _TekrarSekmeleri({required this.model, required this.secili});
+  @override
+  Widget build(BuildContext context) {
+    final t = context.ake;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+      child: Row(children: [
+        for (final (s, ad) in const [(MenuSayfasi.yanlis, 'Yanlışlarım'), (MenuSayfasi.kart, 'Kartlar')])
+          Expanded(
+            child: Semantics(
+              button: true,
+              selected: s == secili,
+              label: ad,
+              child: ExcludeSemantics(
+                child: AkeDokun(
+                  key: ValueKey('tekrar-${s.name}'),
+                  basinca: () => model.menuyeGit(s),
+                  child: Container(
+                    constraints: const BoxConstraints(minHeight: 48),
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                    decoration: BoxDecoration(border: Border(bottom: BorderSide(color: s == secili ? t.mercan : t.cizgi, width: s == secili ? 3 : 1))),
+                    child: Text(ad, textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w700, color: s == secili ? t.murekkep : t.murekkep2)),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ]),
     );
   }
 }
@@ -135,8 +173,7 @@ class _Liste extends StatelessWidget {
         const SizedBox(height: 14),
         satir('gelisim', Icons.show_chart_rounded, 'Gelişim', 'Çözülen soru, doğruluk, konu başarısı', MenuSayfasi.gelisim),
         satir('plan', Icons.event_note_rounded, 'Plan', 'Haftalık görevlerini ekle, işaretle, düzenle', MenuSayfasi.plan),
-        satir('yanlis', Icons.replay_rounded, 'Yanlış defterim', 'Yanlışlarını tekrar çöz, benzerini dene', MenuSayfasi.yanlis),
-        satir('kart', Icons.style_rounded, 'Tekrar kartları', 'Formül, kavram, tarih ve kelime kartları', MenuSayfasi.kart),
+        satir('yanlis', Icons.replay_rounded, 'Yanlış defterim', 'Yanlışlarını ve tekrar kartlarını çalış', MenuSayfasi.yanlis),
         if (model.premiumMu) ...[
           satir('rota', Icons.route_rounded, '7 günlük rota', 'Zayıf konularından kişisel çalışma rotası', MenuSayfasi.rota),
           satir('analiz', Icons.analytics_outlined, 'Ayrıntılı analiz', 'Deneme, yanlış ve zayıf konu analizi', MenuSayfasi.analiz),

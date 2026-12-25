@@ -17,7 +17,7 @@ class KartSekmesi extends StatefulWidget {
 
 class _KartSekmesiState extends State<KartSekmesi> {
   final TextEditingController _on = TextEditingController(), _arka = TextEditingController();
-  List<Deste>? _hazir;
+  bool _okundu = false;
   Object? _hata;
   bool _eksik = false;
   KartDeposu? get _depo => widget.model.kartlar;
@@ -38,9 +38,8 @@ class _KartSekmesiState extends State<KartSekmesi> {
   Future<void> _oku() async {
     setState(() => _hata = null);
     try {
-      final h = await hazirDesteler();
       await _depo?.oku();
-      if (mounted) setState(() => _hazir = h);
+      if (mounted) setState(() => _okundu = true);
     } catch (e) {
       if (mounted) setState(() => _hata = e);
     }
@@ -72,11 +71,11 @@ class _KartSekmesiState extends State<KartSekmesi> {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.ake, depo = _depo, hazir = _hazir;
+    final t = context.ake, depo = _depo;
     if (_hata != null) {
       return DurumKutusu(key: const ValueKey('kart-hata'), simge: Icons.cloud_off, baslik: 'Kartlar getirilemedi', aciklama: '${hataMetni(_hata!)}\nKayıtların silinmedi.', dugme: 'Tekrar dene', basinca: _oku);
     }
-    if (depo == null || hazir == null) return const Yukleniyor(metin: 'Kartların getiriliyor…');
+    if (depo == null || !_okundu) return const Yukleniyor(metin: 'Kartların getiriliyor…');
     return ListenableBuilder(
       listenable: depo,
       builder: (context, _) => SayfaListesi(
@@ -88,7 +87,7 @@ class _KartSekmesiState extends State<KartSekmesi> {
           KartKayitNotu(depo: depo),
         ],
         sol: [
-          for (final d in [...hazir, depo.benim]) ...[_deste(t, depo, d), const SizedBox(height: 12)],
+          for (final d in [...hazirDesteler, depo.benim]) ...[_deste(t, depo, d), const SizedBox(height: 12)],
         ],
         sag: [
           KartKutu(

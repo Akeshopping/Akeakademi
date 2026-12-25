@@ -29,7 +29,7 @@ class _Uc {
   int yazma = 0, agHatasi = 0;
   void Function()? arayaGir; // yazmadan hemen önce başka cihazın yazması
   late final MockClient istemci = MockClient((r) async {
-    if (r.url.path != '/api/hesap/veri/cards' || r.method != 'PUT') return http.Response.fromStream(await s.istemci.send(r));
+    if (r.url.path != '/api/hesap/veri/cards' || r.method != 'PUT') return http.Response.fromStream(await s.istemci.send(http.Request(r.method, r.url)..headers.addAll(r.headers)..bodyBytes = r.bodyBytes));
     if (agHatasi > 0) {
       agHatasi--;
       throw http.ClientException('bağlantı koptu');
@@ -92,7 +92,7 @@ void main() {
   });
 
   test('desteler ve kimlikler; tur: vakti gelenler + en çok 15 yeni, hiçbiri yoksa 20 karışık', () {
-    final d = desteleriCoz(File('assets/kartlar/desteler.json').readAsStringSync());
+    final d = hazirDesteler;
     expect([for (final x in d) x.id], ['matf', 'fizf', 'biyk', 'eser', 'krono', 'kelime']);
     final eser = d[3];
     expect(eser.kartlar.first.id, 'eser:0');

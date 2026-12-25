@@ -13,6 +13,7 @@ permissions:
 env:
   # Bu PR dalının Preview adresi: Cloudflare Pages dal takma adı, Preview D1 bağlaması akeakademi-preview-test. Production adresi hiçbir derlemeye verilmez.
   # Eski dal adresi (ozellik-net-kurtarma) KULLANILMAZ; derleme kaydı onun gömülü olmadığını da doğrular.
+  # Cloudflare Pages dal takma adını 28 karakterde keser ve sondaki tireyi atar; adres de öyle kısaltılır (#107: 31 karakterlik dal adı 404 veriyordu).
   # Adres, PR'ın KENDİ dal takma adından türer (yayin/entegrasyon → yayin-entegrasyon). Eskiden sabit #53 adresiydi: entegrasyon APK'sı #53'ün sunucusuna bağlanıp B/#60 sunucu kodunu görmüyordu.
   AKE_API_ESKI_DAL: ozellik-net-kurtarma.akeakademi.pages.dev
 
@@ -47,8 +48,8 @@ jobs:
         working-directory: .
         run: |
           dal="${{ github.head_ref || github.ref_name }}"
-          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev" >> "$GITHUB_ENV"
-          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev"
+          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev" >> "$GITHUB_ENV"
+          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev"
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with:
@@ -120,8 +121,8 @@ jobs:
         working-directory: .
         run: |
           dal="${{ github.head_ref || github.ref_name }}"
-          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev" >> "$GITHUB_ENV"
-          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev"
+          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev" >> "$GITHUB_ENV"
+          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev"
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with:
@@ -194,8 +195,8 @@ jobs:
         working-directory: .
         run: |
           dal="${{ github.head_ref || github.ref_name }}"
-          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev" >> "$GITHUB_ENV"
-          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev"
+          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev" >> "$GITHUB_ENV"
+          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev"
       - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with:
@@ -257,8 +258,8 @@ jobs:
         working-directory: .
         run: |
           dal="${{ github.head_ref || github.ref_name }}"
-          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev" >> "$GITHUB_ENV"
-          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev"
+          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev" >> "$GITHUB_ENV"
+          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev"
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with:
@@ -338,8 +339,8 @@ jobs:
         working-directory: .
         run: |
           dal="${{ github.head_ref || github.ref_name }}"
-          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev" >> "$GITHUB_ENV"
-          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-').akeakademi.pages.dev"
+          echo "AKE_API_PREVIEW=https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev" >> "$GITHUB_ENV"
+          echo "Preview adresi: https://$(echo "$dal" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi.pages.dev"
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with:

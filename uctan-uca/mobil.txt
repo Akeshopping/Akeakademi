@@ -1,0 +1,44 @@
+12-25 19:25:34.372 D/FlutterJNI( 2808): flutter (null) was loaded normally!
+12-25 19:25:41.717 I/flutter ( 2808): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+12-25 19:25:41.976 I/flutter ( 2808): The Dart VM service is listening on http://127.0.0.1:36581/OX3WQi9t0Pk=/
+12-25 19:25:46.085 I/flutter ( 2808): 00:00 +0: site ile uygulama aynı hesapta
+12-25 19:25:50.608 I/flutter ( 2808): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+12-25 19:25:53.764 I/flutter ( 2808): 00:00 +0: site ile uygulama aynı hesapta
+12-25 19:26:03.658 I/flutter ( 2808): AKE_UCTAN|KALDI|SocketException: Connection failed (OS Error: Network is unreachable, errno = 101), address = 10.0.2.2, port = 8790 · #10     _kumanda (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/uctan_uca_test.dart:32:23) ← #11     _asamaBekle (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/uctan_uca_test.dart:43:16) ← #12     main.senaryo (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/uctan_uca_test.dart:167:11) ← #13     main.<anonymous closure> (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/uctan_uca_test.dart:340:7)
+12-25 19:26:03.959 I/flutter ( 2808): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+12-25 19:26:03.959 I/flutter ( 2808): The following SocketException was thrown running a test:
+12-25 19:26:03.959 I/flutter ( 2808): Connection failed (OS Error: Network is unreachable, errno = 101), address = 10.0.2.2, port = 8790
+12-25 19:26:03.959 I/flutter ( 2808): 
+12-25 19:26:03.959 I/flutter ( 2808): When the exception was thrown, this was the stack:
+12-25 19:26:03.959 I/flutter ( 2808): #0      _NativeSocket.startConnect (dart:io-patch/socket_patch.dart:849:35)
+12-25 19:26:03.959 I/flutter ( 2808): #1      _RawSocket.startConnect (dart:io-patch/socket_patch.dart:2313:26)
+12-25 19:26:03.959 I/flutter ( 2808): #2      RawSocket.startConnect (dart:io-patch/socket_patch.dart:41:23)
+12-25 19:26:03.959 I/flutter ( 2808): #3      Socket._startConnect (dart:io-patch/socket_patch.dart:2574:22)
+12-25 19:26:03.959 I/flutter ( 2808): #4      Socket.startConnect (dart:io/socket.dart:918:21)
+12-25 19:26:03.959 I/flutter ( 2808): #5      _ConnectionTarget.connect (dart:_http/http_impl.dart:2701:20)
+12-25 19:26:03.959 I/flutter ( 2808): #6      _HttpClient._getConnection.connect (dart:_http/http_impl.dart:3200:12)
+12-25 19:26:03.959 I/flutter ( 2808): #7      _HttpClient._getConnection (dart:_http/http_impl.dart:3205:12)
+12-25 19:26:03.959 I/flutter ( 2808): #8      _HttpClient._openUrl (dart:_http/http_impl.dart:3026:12)
+12-25 19:26:03.959 I/flutter ( 2808): #9      _HttpClient.getUrl (dart:_http/http_impl.dart:2873:48)
+12-25 19:26:03.959 I/flutter ( 2808): #10     _kumanda (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/uctan_uca_test.dart:32:23)
+12-25 19:26:03.959 I/flutter ( 2808): #11     _asamaBekle (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/uctan_uca_test.dart:43:16)
+12-25 19:26:03.959 I/flutter ( 2808): #12     main.senaryo (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/uctan_uca_test.dart:167:11)
+12-25 19:26:03.959 I/flutter ( 2808): <asynchronous suspension>
+12-25 19:26:03.959 I/flutter ( 2808): #13     main.<anonymous closure> (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/uctan_uca_test.dart:340:7)
+12-25 19:26:03.959 I/flutter ( 2808): <asynchronous suspension>
+12-25 19:26:03.959 I/flutter ( 2808): #14     testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+12-25 19:26:03.959 I/flutter ( 2808): <asynchronous suspension>
+12-25 19:26:03.959 I/flutter ( 2808): #15     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+12-25 19:26:03.959 I/flutter ( 2808): <asynchronous suspension>
+12-25 19:26:03.959 I/flutter ( 2808): #16     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+12-25 19:26:03.959 I/flutter ( 2808): <asynchronous suspension>
+12-25 19:26:03.959 I/flutter ( 2808): 
+12-25 19:26:03.959 I/flutter ( 2808): The test description was:
+12-25 19:26:03.959 I/flutter ( 2808):   site ile uygulama aynı hesapta
+12-25 19:26:03.959 I/flutter ( 2808): ════════════════════════════════════════════════════════════════════════════════════════════════════
+12-25 19:26:03.966 I/flutter ( 2808): 00:10 +0: site ile uygulama aynı hesapta [E]
+12-25 19:26:03.971 I/flutter ( 2808):   Test failed. See exception logs above.
+12-25 19:26:03.971 I/flutter ( 2808):   The test description was: site ile uygulama aynı hesapta
+12-25 19:26:03.973 I/flutter ( 2808):   
+12-25 19:26:04.001 I/flutter ( 2808): 00:10 +0 -1: (tearDownAll)
+12-25 19:26:04.127 I/flutter ( 2808): 00:10 +1 -1: Some tests failed.

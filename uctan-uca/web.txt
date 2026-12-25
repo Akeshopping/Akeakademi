@@ -1,0 +1,48 @@
+(node:4141) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+sunucu: http://127.0.0.1:8790 (yalıtılmış)
+GEÇTİ site: yanlış kodla girilmez
+GEÇTİ site: e-posta koduyla giriş (kodu gerçek sunucu üretti)
+GEÇTİ site: beş şıkkın hepsi doğru soruya ait, doğru cevap metni kaynakla aynı
+GEÇTİ site: profil, plan, kart ve yanlış hesaba yazıldı
+GEÇTİ canlıdaki eski sürüm sekmesi aynı hesapta açık
+  · aşama: web-hazir
+  · aşama: mobil-1
+GEÇTİ aşama: mobil-1
+GEÇTİ [site+mobil] uygulama sitede yazılan profili, planı ve yanlışı gördü
+GEÇTİ [site+mobil] uygulamada bitirilen görev ve eklenen görev sitede
+GEÇTİ [site+mobil] uygulamada öğrenildi denen yanlış sitede de öğrenildi
+GEÇTİ [site+mobil] uygulamada yanlış yapılan soru sitenin defterinde, bir kez
+GEÇTİ [site+mobil] aynı soru: uygulama ve site aynı beş şıkkı ve aynı doğru cevabı gösterdi
+GEÇTİ [site+mobil] yanıtı kopan cevap sunucuda bir kez kayıtlı; seçilen şık özgün numarasıyla
+GEÇTİ eski sekmenin yazdıkları hesaba ulaştı
+GEÇTİ eski sekme öbür görevleri ve yanlışları silmedi
+GEÇTİ [site+mobil] eski sekme uygulamanın görevini, bitti işaretini ve yanlışını silmedi
+  · aşama: web-2
+  · aşama: mobil-ayni-an
+GEÇTİ aşama: mobil-ayni-an
+  · aşama: web-ayni-an
+GEÇTİ site: yanıtı kaybolan plan yazması iki kez eklenmedi
+GEÇTİ yeniden denemeden sonra da tek kayıt
+GEÇTİ site çevrimdışıyken hesaba yazılmadı
+GEÇTİ site: bağlantı gelince kendiliğinden yazıldı
+  · aşama: mobil-2
+GEÇTİ aşama: mobil-2
+GEÇTİ [site+mobil] aynı anda düzenleme: sitenin hedef bölümü ile uygulamanın hedef puanı birlikte kaldı
+GEÇTİ [site+mobil] uygulamada bağlantı kesikken eklenen görev bağlantı gelince bir kez yazıldı
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[data-a="deckStart"][data-d="mine"]').first()
+
+    at /home/runner/work/Akeakademi/Akeakademi/tests/uctan-uca/web.mjs:58:89 {
+  log: [
+    `  - waiting for locator('[data-a="deckStart"][data-d="mine"]').first()`
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.24.0

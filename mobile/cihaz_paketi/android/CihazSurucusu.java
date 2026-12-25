@@ -141,8 +141,13 @@ final class CihazSurucusu {
       if (b[0] == null) bekle(250);
     }
     if (b[0] == null) return "YAPILMADI odakta yazı alanı yok";
-    if (sil > 0) ins.runOnMainSync(() -> { b[0].setSelection(sil, sil); b[0].deleteSurroundingText(sil, 0); });
-    if (yazi != null) for (int i = 0; i < yazi.length(); i++) { final String h = yazi.substring(i, i + 1); ins.runOnMainSync(() -> b[0].commitText(h, 1)); bekle(80); }
+    // Metin tek seferde girilir (klavyenin öneri, sesle yazma ve kaydırarak yazma girişi gibi). Harf harf girilince ekrandaki Google klavyesi araya girip yazılan sözcüğü taslak işaretliyor,
+    // sonraki harf bütün sözcüğün yerine geçiyordu (koşu 51688869430, Android 14: "Turev15soru" yerine "ruo"). Önce klavyenin taslağı kapatılır.
+    ins.runOnMainSync(() -> {
+      b[0].finishComposingText();
+      if (sil > 0) { b[0].setSelection(sil, sil); b[0].deleteSurroundingText(sil, 0); }
+      if (yazi != null) b[0].commitText(yazi, 1);
+    });
     ins.runOnMainSync(() -> b[0].closeConnection());
     bekle(300);
     return "tamam";

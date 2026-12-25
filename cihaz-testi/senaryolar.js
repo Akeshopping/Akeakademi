@@ -62,10 +62,10 @@ function kurCerceve(w) {   /* sitenin kodundan ÖNCE çalışır */
   w.navigator.sendBeacon = () => true;
   w.addEventListener("error", x => { if (x.message) HATA.push(x.message + " @" + x.lineno); }); w.addEventListener("unhandledrejection", x => HATA.push("söz: " + (x.reason && (x.reason.message || x.reason.code) || x.reason)));
 }
-async function yaz(cerceve, yol) { try { return await yazBir(cerceve, yol); } catch (x) { return await yazBir(cerceve, yol); } }   /* boş çerçeve test aracının parçasıdır; ağ takılırsa bir kez yeniden istenir */
+async function yaz(cerceve, yol) { for (let i = 0; ; i++) { try { return await yazBir(cerceve, yol); } catch (x) { if (i > 1) throw x; } } }   /* boş çerçeve test aracının parçasıdır; ağ ya da yüklü cihaz takılırsa en çok iki kez yeniden istenir (koşu 51688869430: iPad simülatörü) */
 async function yazBir(cerceve, yol) {   /* siteyi boş çerçeveye yazar (belgenin adresi /cihaz-bos.html kalır; # gezinmesi ve geri tuşu gerçek çalışır) */
   window.__kurCerceve = kurCerceve;
-  return new Promise((tamam, red) => { const z = setTimeout(() => red(new Error("çerçeve açılmadı")), 15000);
+  return new Promise((tamam, red) => { const z = setTimeout(() => red(new Error("çerçeve açılmadı")), 25000);
     window.__cerceveYaz = w => { if (w !== cerceve.contentWindow) return; clearTimeout(z); window.__cerceveYaz = null; w.document.open(); w.document.write(HTML.replace(/<head>/i, "<head><script>parent.__kurCerceve(window)<\/script>")); w.document.close(); tamam(w); };
     cerceve.src = "/cihaz-bos.html?" + Math.random().toString(36).slice(2) + "#" + yol; });
 }

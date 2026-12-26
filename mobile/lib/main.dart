@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
+import 'durum/ses.dart';
 import 'durum/uygulama.dart';
 import 'odeme/magaza_koprusu.dart';
 import 'ui/kok.dart';
@@ -19,7 +20,7 @@ void main() {
     return;
   }
   final api = AkeApi(taban: adres, istemci: http.Client(), depo: GuvenliDepo(), yenidenDenemeBekleme: const Duration(milliseconds: 400));
-  final model = UygulamaModeli(api, IlerlemeSenkron(api), ayar: GuvenliAyar())..magaza = GercekMagazaKoprusu();
+  final model = UygulamaModeli(api, IlerlemeSenkron(api), ayar: GuvenliAyar())..magaza = GercekMagazaKoprusu()..ses = SesOkuyucu(CihazSesMotoru());
   model.baslat();
   runApp(AkeUygulamasi(model: model));
 }

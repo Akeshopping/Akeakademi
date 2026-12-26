@@ -78,7 +78,7 @@ void main() {
         KonuBasarisi('fizik', 'Aynı oran, çok soru', 8, 12),
         KonuBasarisi('fizik', '', 0, 20),
       ];
-      expect(zayifKonular(l).map((k) => k.konu), ['Aynı oran, çok soru', 'Beş soru', 'Yüzde altmış dokuz buçuk']);
+      expect(zayifKonular(l).map((k) => k.konu), ['Aynı oran, çok soru', 'Beş soru']); // %69,5 ekranda %70 yazar: site gibi zayıf sayılmaz (ortak kural: tests/ortak/gelisim.json)
     });
   });
 

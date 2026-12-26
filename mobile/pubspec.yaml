@@ -15,6 +15,8 @@ dependencies:
   in_app_purchase: ^3.2.0
   # Deneme sonucu kartını sistemin paylaşım penceresinde açmak için (BSD-3, ücretsiz; ağ isteği yapmaz)
   share_plus: ^12.0.2   # 13+ win32 6 ister; güvenli depo (flutter_secure_storage 9) win32 5 kullanır
+  # Sesli okuma: telefonun kendi ses motoru (MIT, ücretsiz). Yalnız çevrimdışı ses seçilir (lib/durum/ses.dart)
+  flutter_tts: ^4.2.5
   url_launcher: ^6.3.0   # yalnız mağazanın abonelik yönetim sayfasını açmak için (sabit https adresleri)
 
 dev_dependencies:
@@ -30,6 +32,7 @@ flutter:
   assets:
     - assets/esik/
     - assets/odak/
+    - assets/acilis/
   # Yazı tipleri sitedeki gömülü yazı tiplerinin (AKE Sans = Atkinson Hyperlegible Next, AKE Serif = Newsreader, AKE Rakam = Inter rakamları;
   # üçü de SIL Open Font License) statik örnekleridir. Yaklaşık logo kullanılmaz: K amblemi lib/ui/marka.dart içinde gerçek path ile çizilir.
   fonts:

@@ -1,3 +1,5 @@
+import 'api.dart' show rozetKimlikleri;
+import 'kartlar.dart';
 import 'yanlis_defteri.dart';
 
 /// Hesaptan (sunucudan) okunan çalışma verisi: web ile aynı belgeler (`profile`, `stats`, `plan`). Salt okunur.
@@ -40,21 +42,22 @@ class KonuBasarisi {
   final String konu;
   final int dogru;
   final int yanlis;
-  const KonuBasarisi(this.ders, this.konu, this.dogru, this.yanlis);
-  int get cozulen => dogru + yanlis;
+  final int bos; // boş bırakılan soru da o konuda görülmüş sorudur (site `S.topic[..][2]`)
+  const KonuBasarisi(this.ders, this.konu, this.dogru, this.yanlis, [this.bos = 0]);
+  /// Site `konuOzet().n` ile aynı: doğru + yanlış + boş.
+  int get cozulen => dogru + yanlis + bos;
   int get yuzde => cozulen == 0 ? 0 : (dogru * 100 / cozulen).round();
 }
 
-/// Zayıf konu kuralı (site ile AYNI): konuda en az 5 cevaplı soru ve doğru oranı %70'in ALTINDA. Karşılaştırma yuvarlanmamış oranla yapılır.
+/// Zayıf konu kuralı (site `weakTopics` ile AYNI, tests/ortak/gelisim.json): boşlar dahil en az 5 soru ve EKRANDA YAZAN (tam sayıya yuvarlanmış) yüzde 70'in altında.
+/// Yuvarlanmış yüzde kullanılır ki "%70" yazan bir konu aynı anda "%70'in altında" sayılmasın.
 const int kZayifEnAzSoru = 5;
-const double kZayifOran = 0.70;
-bool zayifMi(KonuBasarisi k) => k.konu.isNotEmpty && k.cozulen >= kZayifEnAzSoru && k.dogru / k.cozulen < kZayifOran;
+const int kZayifYuzde = 70;
+bool zayifMi(KonuBasarisi k) => k.konu.isNotEmpty && k.cozulen >= kZayifEnAzSoru && k.yuzde < kZayifYuzde;
 
-/// En zayıftan başlayarak; oran eşitse çok çözülen önce.
-List<KonuBasarisi> zayifKonular(List<KonuBasarisi> konular) {
-  double oran(KonuBasarisi k) => k.dogru / k.cozulen;
-  return konular.where(zayifMi).toList()..sort((a, b) => oran(a) != oran(b) ? oran(a).compareTo(oran(b)) : b.cozulen.compareTo(a.cozulen));
-}
+/// En zayıftan başlayarak; yüzde eşitse çok çözülen önce.
+List<KonuBasarisi> zayifKonular(List<KonuBasarisi> konular) =>
+    konular.where(zayifMi).toList()..sort((a, b) => a.yuzde != b.yuzde ? a.yuzde.compareTo(b.yuzde) : b.cozulen.compareTo(a.cozulen));
 
 class HesapVerisi {
   final String ad;
@@ -69,6 +72,8 @@ class HesapVerisi {
   final int hedefPuan;
   /// Tanışma adımları tamam mı (site `profile.ok`). Adını ve alanını Ayarlar'dan zaten yazmış öğrenciye de yeniden sorulmaz.
   final bool tanismaTamam;
+  final Map<String, KartDurumu> kartlar; // tekrar kartlarının durumu
+  final Set<String> rozetler; // kazanılmış rozetler (site `stats.badges`)
   final List<YanlisKaydi> defter; // yanlış defteri (tekrar günü yakın olan önce)
   const HesapVerisi({
     required this.ad,
@@ -80,6 +85,8 @@ class HesapVerisi {
     required this.plan,
     this.denemeler = const [],
     this.defter = const [],
+    this.kartlar = const {},
+    this.rozetler = const {},
     this.hedefPuan = 0,
     this.tanismaTamam = true,
   });
@@ -97,6 +104,8 @@ class HesapVerisi {
         plan: plan,
         denemeler: denemeler,
         defter: defter,
+        kartlar: kartlar,
+        rozetler: rozetler,
       );
 
   static const varsayilanSinav = '2027-06-19';
@@ -117,7 +126,7 @@ class HesapVerisi {
     _m(stats['topic']).forEach((anahtar, v) {
       if (v is! List || v.length < 2) return;
       final parca = anahtar.split('|');
-      konular.add(KonuBasarisi(parca.first, parca.length > 1 ? parca.sublist(1).join('|') : '', _i(v[0]), _i(v[1])));
+      konular.add(KonuBasarisi(parca.first, parca.length > 1 ? parca.sublist(1).join('|') : '', _i(v[0]), _i(v[1]), v.length > 2 ? _i(v[2]) : 0));
     });
     final gorevler = <PlanGorevi>[];
     final liste = plan['tasks'];
@@ -160,6 +169,8 @@ class HesapVerisi {
       plan: gorevler,
       denemeler: denemeler,
       defter: yanlisKayitlari(alanlar['mistakes']),
+      kartlar: kartDurumlari(alanlar['cards']),
+      rozetler: rozetKimlikleri(stats['badges']),
       hedefPuan: _i(profil['hedefPuan']).clamp(0, 500).toInt(),
       tanismaTamam: profil['ok'] == true || ('${profil['name'] ?? ''}'.trim().isNotEmpty && alanAdlari.containsKey(profil['alan'])),
     );
@@ -171,6 +182,10 @@ class HesapVerisi {
 
   /// Bugün tekrar zamanı gelen, bankadan yeniden açılabilen yanlışlar.
   List<YanlisKaydi> tekrarBekleyen(DateTime simdi) => defter.where((y) => !y.uretilmis && y.vakti(simdi)).toList();
+
+  /// Tekrar vakti gelen kart sayısı (site `dueCount`) ve bugün kart çalışıldı mı.
+  int kartVakti(DateTime simdi) => kartlar.values.where((k) => k.vade <= simdi.millisecondsSinceEpoch).length;
+  bool bugunKartCalisildi(DateTime simdi) => kartlar.values.any((k) => gunAnahtari(DateTime.fromMillisecondsSinceEpoch(k.calisildi(simdi.millisecondsSinceEpoch))) == gunAnahtari(simdi));
 
   bool bugunTekrarEdildi(DateTime simdi) => defter.any((y) => y.bugunTekrarEdildi(simdi));
 

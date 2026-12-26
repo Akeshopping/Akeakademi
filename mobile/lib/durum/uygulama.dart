@@ -7,18 +7,20 @@ import '../veri/api.dart';
 import '../veri/devam_kaydi.dart';
 import '../veri/hesap_verisi.dart';
 import '../veri/ilerleme.dart';
+import '../veri/kartlar.dart';
 import '../veri/modeller.dart';
 import '../veri/oturum_deposu.dart';
 import '../odeme/magaza_koprusu.dart';
 import '../odeme/odeme.dart';
 import '../ui/palet.dart';
 import 'odak.dart';
+import 'ses.dart';
 import 'package:flutter/material.dart' show Color, ThemeMode;
 
 enum Faz { yukleniyor, ag, giris, oturumBitti, ana }
 
 /// Menü sekmesinin alt sayfaları (sitedeki Menü bölümü): null = menü listesi.
-enum MenuSayfasi { gelisim, plan, yanlis, paket, ayarlar, rota, analiz }
+enum MenuSayfasi { gelisim, plan, yanlis, kart, paket, ayarlar, rota, analiz }
 
 /// Uygulamanın kök durumu: oturum var mı, süresi doldu mu, ağ var mı.
 class UygulamaModeli extends ChangeNotifier {
@@ -30,6 +32,11 @@ class UygulamaModeli extends ChangeNotifier {
   final DateTime Function() saat; // test için değiştirilebilir saat
   /// Odak odası sayacı (aktif hesaba bağlı; sekmeler arasında yaşar).
   OdakSayaci? odak;
+
+  /// Tekrar kartları (aktif hesaba bağlı; hesap değişince yenisi kurulur).
+  KartDeposu? kartlar;
+  /// Sesli okuma: üretimde main() verir; null ise hiçbir ekranda hoparlör düğmesi çizilmez.
+  SesOkuyucu? ses;
 
   /// Üretimde main() gerçek köprüyü verir; testler sahte köprü verebilir veya mağazayı hiç açmaz.
   MagazaKoprusu? magaza;
@@ -46,8 +53,14 @@ class UygulamaModeli extends ChangeNotifier {
   /// Hareket: 'normal' | 'azalt' | 'kapali'. Kontrast: 'yuksek' | 'standart' | null (cihaz ayarı izlenir). Şeffaflık seçimini değiştirmezler.
   String hareket = 'normal';
   String? kontrast;
+  /// Uygulama içi yazı boyutu (site `ake.yazi` ile aynı değerler): 'n' | 'l' | 'xl'. Cihazın yazı ayarıyla ÇARPILIR; yalnız bu cihazda saklanır.
+  String yazi = 'n';
   /// Açılış animasyonu sıklığı: 'ilk' | 'gun' | 'her' | 'kapali'. Mevcut 'acilis' kaydı kullanılır (eski 'kapali' aynen geçerli; eski '1' = 'ilk').
   String acilisSiklik = 'ilk';
+  /// Hangi açılış oynasın: 'esik' (Eşik Kapısı; yeni kullanıcıda varsayılan) | 'ake' (uygulamanın eski girişi; eski kullanıcıda varsayılan) | 'iz' | 'yogunlas' | 'sayfa' (site `ake.acilis` değerleri). Yalnız bu cihazda saklanır.
+  String acilisTur = 'ake';
+  /// Kayıtlı seçim okundu mu (okunmadan hiçbir animasyon başlamaz).
+  bool acilisTurBelli = false;
   /// Odak Odası: süreye bağlı ışık açık mı (varsayılan açık).
   bool odakIsik = true;
 
@@ -135,6 +148,7 @@ class UygulamaModeli extends ChangeNotifier {
     senkron.temizle();
     kullanici = null;
     odak = null;
+    kartlar = null;
     sekme = 0;
     menuSayfasi = null;
     faz = Faz.giris;
@@ -144,6 +158,7 @@ class UygulamaModeli extends ChangeNotifier {
   UygulamaModeli(this.api, this.senkron, {AyarDeposu? ayar, DateTime Function()? saat})
       : ayar = ayar ?? BellekAyar(),
         saat = saat ?? DateTime.now {
+    senkron.addListener(_ilerlemeIzle);
     api.oturumBittiDinleyici = () {
       _odemeyiKapat();
       _planiSifirla();
@@ -151,11 +166,24 @@ class UygulamaModeli extends ChangeNotifier {
       menuSayfasi = null;
       kullanici = null;
       odak = null;
+      kartlar = null;
       senkron.oturumBitti();
       faz = Faz.oturumBitti;
       notifyListeners();
     };
   }
+
+  int _islenen = 0;
+
+  /// Yeni bir çalışma hesaba işlenince rozetler sunucuda bir kez hesaplanır (site her çalışmadan sonra aynı denetimi yapar). Olmazsa sessizce geçer:
+  /// Gelişim açılınca yeniden denenir, çalışma kaydı etkilenmez.
+  void _ilerlemeIzle() {
+    if (senkron.islenen == _islenen) return;
+    _islenen = senkron.islenen;
+    unawaited(rozetKontrol().then((_) {}, onError: (Object _) {}));
+  }
+
+  Future<Set<String>> rozetKontrol() => api.rozetKontrol(tzDk: saat().timeZoneOffset.inMinutes, beklenenHesap: kullanici?.id);
 
   Future<void> ayarlariYukle() async {
     if (_acilisKararlastirildi) return; // Aynı süreçte ağ nedeniyle yeniden başlatma animasyonu tekrarlamaz.
@@ -175,8 +203,20 @@ class UygulamaModeli extends ChangeNotifier {
       hareket = (h == 'azalt' || h == 'kapali') ? h! : 'normal';
       final k = await ayar.oku('kontrast');
       kontrast = (k == 'yuksek' || k == 'standart') ? k : null;
+      final y = await ayar.oku('yazi');
+      yazi = (y == 'l' || y == 'xl') ? y! : 'n';
       final a = await ayar.oku('acilis');
       acilisSiklik = const ['gun', 'her', 'kapali'].contains(a) ? a! : 'ilk';
+      final at = await ayar.oku('acilis_tur');
+      if (at == null) {
+        // Seçim hiç yapılmamış. YENİ kullanıcı (bu cihazda hiçbir ayar ve görüldü kaydı yok): Eşik Kapısı. Uygulamayı daha önce kullanan: alıştığı açılış kalır.
+        // Karar bir kez verilip yazılır; hiçbir kayıtlı tercih silinmez ya da değiştirilmez.
+        final eski = [t, pk, c, h, k, a, await ayar.oku('ozelrenk'), await ayar.oku('odak_isik'), await ayar.oku('acilis_goruldu'), await ayar.oku('acilis_gun')].any((x) => x != null) || await api.anahtariYukle();
+        acilisTur = eski ? 'ake' : 'esik';
+        await ayar.yaz('acilis_tur', acilisTur);
+      } else {
+        acilisTur = _acilisTurleri.contains(at) ? at : 'ake';
+      }
       odakIsik = (await ayar.oku('odak_isik')) != 'kapali';
       acilisOynat = hareket == 'normal' &&
           switch (acilisSiklik) {
@@ -188,6 +228,7 @@ class UygulamaModeli extends ChangeNotifier {
     } catch (_) {
       // Ayar deposu okunamazsa bile o süreçte açılışın gösterilmesine izin ver.
     }
+    acilisTurBelli = true;
   }
 
   /// Hesap verisi (profil, günlük sayılar, konu başarısı, plan): önce bekleyen cevaplar yazılır, sonra SUNUCUDAN okunur.
@@ -260,6 +301,14 @@ class UygulamaModeli extends ChangeNotifier {
     } catch (_) {}
   }
 
+  Future<void> yaziDegistir(String deger) async {
+    yazi = (deger == 'l' || deger == 'xl') ? deger : 'n';
+    notifyListeners();
+    try {
+      await ayar.yaz('yazi', yazi);
+    } catch (_) {}
+  }
+
   Future<void> odakIsikDegistir(bool acik) async {
     odakIsik = acik;
     notifyListeners();
@@ -276,6 +325,24 @@ class UygulamaModeli extends ChangeNotifier {
       await ayar.yaz('acilis', acilisSiklik);
     } catch (_) {}
     await _acilisGoruldu();
+  }
+
+  static const Set<String> _acilisTurleri = {'esik', 'iz', 'yogunlas', 'sayfa'};
+
+  /// Seçim anında oynatmaz; sıradaki uygun açılışta ya da "Önizle" ile oynar.
+  Future<void> acilisTurDegistir(String deger) async {
+    acilisTur = _acilisTurleri.contains(deger) ? deger : 'ake';
+    notifyListeners();
+    try {
+      await ayar.yaz('acilis_tur', acilisTur);
+    } catch (_) {}
+  }
+
+  /// Ayarlar → Önizle: seçili açılış bir kez oynar (sıklık seçimi değişmez).
+  void acilisOnizle() {
+    if (acilisOynat || hareket != 'normal') return;
+    acilisOynat = true;
+    notifyListeners();
   }
 
   Future<void> _acilisGoruldu() async {
@@ -351,6 +418,8 @@ class UygulamaModeli extends ChangeNotifier {
       gonder: (tur) => api.odakTuru(tur: tur, tzDk: saat().timeZoneOffset.inMinutes, beklenenHesap: id),
       yeniKimlik: () => yeniIstekKimligi(),
     )..yukle();
+    kartlar = KartDeposu(api: api, ayar: ayar, hesapId: id, saat: saat);
+    unawaited(kartlar!.bekleyeniGonder()); // önceki çalıştırmada yazılamayan kart çalışması
     senkron.hesapAyarla(id);
     senkron.supur();
     senkron.bosalt();
@@ -363,6 +432,7 @@ class UygulamaModeli extends ChangeNotifier {
     senkron.temizle();
     kullanici = null;
     odak = null;
+    kartlar = null;
     sekme = 0;
     menuSayfasi = null;
     faz = Faz.giris;
@@ -381,6 +451,8 @@ class UygulamaModeli extends ChangeNotifier {
 
   @override
   void dispose() {
+    senkron.removeListener(_ilerlemeIzle);
+    ses?.dispose();
     _odemeyiKapat();
     super.dispose();
   }

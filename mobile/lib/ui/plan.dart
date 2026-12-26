@@ -172,6 +172,7 @@ class _PlanSekmesiState extends State<PlanSekmesi> {
       key: const ValueKey('plan-silindi'),
       duration: const Duration(seconds: 6),
       content: Text('Görev silindi: ${silinen.metin}', maxLines: 2, overflow: TextOverflow.ellipsis),
+      persist: false, // Flutter'ın yeni varsayılanı düğmeli bildirimi hiç kapatmıyor; açık kalınca soru ekranındaki Cevapla düğmesini örtüyordu
       action: SnackBarAction(
         label: 'Geri al',
         onPressed: () => _degistir((l) => l.any((x) => x.id == id) ? l : [...l.take(sira), silinen, ...l.skip(sira)]),
@@ -179,28 +180,26 @@ class _PlanSekmesiState extends State<PlanSekmesi> {
     ));
   }
 
-  Future<void> _ekle([int? gun]) async {
-    final g = await showModalBottomSheet<GorevKaydi>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (_) => _GorevFormu(ilkGun: gun ?? _secili ?? _bugunNo),
-    );
-    if (g == null) return;
-    await _degistir((l) => [...l, g]);
-  }
+  Future<void> _ekle([int? gun]) => _formla(gun ?? _secili ?? _bugunNo, null, (l, g) => [for (final x in l) if (x.id != g.id) x, g]);
 
   /// Düzenleme: aynı kimlik, aynı sıra, aynı "yapıldı" durumu; yalnız metin, gün, ders ve süre değişir (site ile aynı).
-  Future<void> _duzenle(GorevKaydi eski) async {
-    final g = await showModalBottomSheet<GorevKaydi>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (_) => _GorevFormu(ilkGun: eski.gun, eski: eski),
-    );
-    if (g == null) return;
-    // Araya başka cihazdan yazma girdiyse güncel "yapıldı" durumu korunur; görev orada silinmişse geri diriltilmez.
-    await _degistir((l) => [for (final x in l) x.id == eski.id ? GorevKaydi(id: x.id, gun: g.gun, metin: g.metin, ders: g.ders, dakika: g.dakika, bitti: x.bitti) : x]);
+  /// Araya başka cihazdan yazma girdiyse güncel "yapıldı" durumu korunur; görev orada silinmişse geri diriltilmez.
+  Future<void> _duzenle(GorevKaydi eski) =>
+      _formla(eski.gun, eski, (l, g) => [for (final x in l) x.id == eski.id ? GorevKaydi(id: x.id, gun: g.gun, metin: g.metin, ders: g.ders, dakika: g.dakika, bitti: x.bitti) : x]);
+
+  /// Kaydedilemezse (bağlantı yok) form yazılanlarla yeniden açılır: metin kaybolmaz. Kimlik aynı kaldığı için yanıtı kaybolmuş bir kayıt ikinci kez eklenmez.
+  Future<void> _formla(int gun, GorevKaydi? eski, List<GorevKaydi> Function(List<GorevKaydi>, GorevKaydi) uygula) async {
+    GorevKaydi? taslak;
+    while (mounted) {
+      final g = await showModalBottomSheet<GorevKaydi>(
+        context: context,
+        isScrollControlled: true,
+        showDragHandle: true,
+        builder: (_) => _GorevFormu(ilkGun: gun, eski: eski, taslak: taslak, hata: taslak == null ? null : _islemHatasi),
+      );
+      if (g == null || await _degistir((l) => uygula(l, g))) return;
+      taslak = g;
+    }
   }
 
   /// "Haftayı sıfırla": YALNIZ Plan ekranında, listede en az bir TAMAMLANMIŞ görev varken görünür (yoksa sıfırlanacak bir şey yok).
@@ -218,6 +217,7 @@ class _PlanSekmesiState extends State<PlanSekmesi> {
       key: const ValueKey('plan-sifirlandi'),
       duration: const Duration(seconds: 6),
       content: Text('Hafta sıfırlandı (${yapilan.length} görev)'),
+      persist: false, // Flutter'ın yeni varsayılanı düğmeli bildirimi hiç kapatmıyor; açık kalınca soru ekranındaki Cevapla düğmesini örtüyordu
       action: SnackBarAction(
         label: 'Geri al',
         onPressed: () => _degistir((l) => [for (final g in l) yapilan.contains(g.id) ? g.kopya(bitti: true) : g]),
@@ -650,16 +650,19 @@ class _Gorev extends StatelessWidget {
 class _GorevFormu extends StatefulWidget {
   final int ilkGun;
   final GorevKaydi? eski; // dolu ise düzenleme
-  const _GorevFormu({required this.ilkGun, this.eski});
+  final GorevKaydi? taslak; // kaydedilemeyen deneme: yazılanlar geri gelir
+  final String? hata;
+  const _GorevFormu({required this.ilkGun, this.eski, this.taslak, this.hata});
   @override
   State<_GorevFormu> createState() => _GorevFormuState();
 }
 
 class _GorevFormuState extends State<_GorevFormu> {
-  late final TextEditingController _metin = TextEditingController(text: widget.eski?.metin ?? '');
-  late int _gun = widget.ilkGun;
-  late String _ders = widget.eski?.ders ?? '';
-  late int _dk = widget.eski?.dakika ?? 30;
+  late final GorevKaydi? _ilk = widget.taslak ?? widget.eski;
+  late final TextEditingController _metin = TextEditingController(text: _ilk?.metin ?? '');
+  late int _gun = widget.taslak?.gun ?? widget.ilkGun;
+  late String _ders = _ilk?.ders ?? '';
+  late int _dk = _ilk?.dakika ?? 30;
 
   @override
   void dispose() {
@@ -719,11 +722,15 @@ class _GorevFormuState extends State<_GorevFormu> {
           Text('Süre', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w700, fontSize: 13)),
           const SizedBox(height: 6),
           Wrap(spacing: 6, runSpacing: 6, children: [for (final d in ({0, 15, 30, 45, 60, 90, if (widget.eski != null) widget.eski!.dakika}.toList()..sort())) chip(d == 0 ? 'Süresiz' : '$d dk', _dk == d, () => setState(() => _dk = d))]),
+          if (widget.hata != null) ...[
+            const SizedBox(height: 12),
+            Text('${widget.hata}\nYazdıkların duruyor.', key: const ValueKey('gorev-hata'), style: TextStyle(color: t.uyari, height: 1.4)),
+          ],
           const SizedBox(height: 16),
           AkeDugme(
             widget.eski == null ? 'Ekle' : 'Kaydet',
             key: const ValueKey('gorev-kaydet'),
-            basinca: bos ? null : () => Navigator.of(context).pop(GorevKaydi(id: widget.eski?.id ?? yeniGorevKimligi(), gun: _gun, metin: _metin.text.trim(), ders: _ders, dakika: _dk, bitti: widget.eski?.bitti ?? false)),
+            basinca: bos ? null : () => Navigator.of(context).pop(GorevKaydi(id: _ilk?.id ?? yeniGorevKimligi(), gun: _gun, metin: _metin.text.trim(), ders: _ders, dakika: _dk, bitti: widget.eski?.bitti ?? false)),
           ),
         ]),
       ),

@@ -1,0 +1,101 @@
+name: FİZİKSEL cihaz testleri (gerçek telefon ve tabletler)
+
+# `fiziksel-prova` etiketi: hiçbir test koşmadan ve kota harcamadan bağlantıyı (kimlik, faturalandırma, kota, cihaz listesi) doğrular ve paketleri derler.
+# Testler yalnız iki yoldan başlar: PR'a `fiziksel-test` etiketi koymak ya da main'de elle çalıştırmak. Başka hiçbir etikete, işe ya da yola bağlı DEĞİLDİR; paketleri kendisi derler.
+# Google kimliği: GitHub OIDC (anahtar yok). Kimliği yalnız `prova` ve `kos` işleri alabilir; Google tarafındaki koşul depo + bu dosya + PR #104/main ile sınırlıdır (mobile/tool/fiziksel/firebase_kur.sh).
+# Bütün fiziksel koşular TEK işte ve TEK sırada (concurrency) yapılır; günlük 5 koşu sınırı ayrıca atomik defterle korunur (kota.py). Sağlayıcı bağlı değilse iş KIRMIZI olur, "atlandı" diye gizlenmez.
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+env:
+  AKE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+
+jobs:
+  prova:
+    name: Bağlantı provası (hiçbir test KOŞMAZ, kota harcamaz)
+    if: github.event.label.name == 'fiziksel-prova' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { contents: read, id-token: write }
+    defaults: { run: { working-directory: mobile } }
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: "${{ env.AKE_COMMIT }}", persist-credentials: false }
+      - run: python3 -m unittest discover -s tool/fiziksel
+      - run: python3 tool/fiziksel/kos.py denetle
+      - run: bash tool/fiziksel/kimlik.sh
+      - run: python3 tool/fiziksel/kos.py prova
+
+  android-paket:
+    name: Android paketi (fiziksel koşu için)
+    if: github.event_name == 'workflow_dispatch' || (contains(fromJSON('["fiziksel-test","fiziksel-prova"]'), github.event.label.name) && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: "${{ env.AKE_COMMIT }}", persist-credentials: false }
+      - run: python3 tool/fiziksel/kos.py denetle
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: ./kur.sh
+      - env: { DAL: "${{ github.head_ref || github.ref_name }}" }
+        run: AKE_AG_ADRESI="https://$(echo "$DAL" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi-test.pages.dev" MIMARI=android-arm64 tool/cihaz_android_derle.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: fiziksel-android, path: mobile/cihaz-apk, retention-days: 7 }
+
+  ios-paket:
+    name: iPhone ve iPad paketi (fiziksel koşu için)
+    if: github.event_name == 'workflow_dispatch' || (contains(fromJSON('["fiziksel-test","fiziksel-prova"]'), github.event.label.name) && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: macos-latest
+    timeout-minutes: 60
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: "${{ env.AKE_COMMIT }}", persist-credentials: false }
+      - run: python3 tool/fiziksel/kos.py denetle
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: flutter config --no-enable-swift-package-manager; ./kur.sh; python3 cihaz_paketi/hazirla.py ios
+      - env: { DAL: "${{ github.head_ref || github.ref_name }}" }
+        run: AKE_AG_ADRESI="https://$(echo "$DAL" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi-test.pages.dev" bash tool/cihaz_ios_paket.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: fiziksel-ios, path: "mobile/cihaz-ios/*.*", retention-days: 7 }
+
+  kos:
+    name: FİZİKSEL · telefon, tablet, katlanabilir, iPhone, iPad
+    needs: [android-paket, ios-paket]
+    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || (github.event.label.name == 'fiziksel-test' && github.event.pull_request.head.repo.full_name == github.repository)) }}
+    concurrency: { group: fiziksel-kota, cancel-in-progress: false }
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions: { contents: write, id-token: write }   # contents: yalnız kota defteri (etiket) ve kanit/cihaz-fiziksel-* dalı
+    defaults: { run: { working-directory: mobile } }
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: "${{ env.AKE_COMMIT }}", persist-credentials: false }
+      - uses: actions/download-artifact@v5
+        continue-on-error: true
+        with: { name: fiziksel-android, path: mobile/cihaz-apk }
+      - uses: actions/download-artifact@v5
+        continue-on-error: true
+        with: { name: fiziksel-ios, path: mobile/cihaz-ios }
+      - run: python3 -m unittest discover -s tool/fiziksel
+      - id: ayar
+        run: python3 tool/fiziksel/kos.py denetle && echo "var=1" >> "$GITHUB_OUTPUT" || true
+      - if: steps.ayar.outputs.var == '1'
+        run: bash tool/fiziksel/kimlik.sh && (sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg) >/dev/null
+      - name: Koşular (bağlı değilse, kota bittiyse ya da faturalandırma okunamıyorsa kırmızı)
+        run: python3 tool/fiziksel/kos.py kos
+      - name: Kanıt dalı
+        if: always()
+        env: { AD: fiziksel }
+        run: cd .. && bash mobile/tool/cihaz_kanit.sh

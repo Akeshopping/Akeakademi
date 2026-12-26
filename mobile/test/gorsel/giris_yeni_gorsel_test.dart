@@ -160,7 +160,7 @@ void main() {
           UygulamaModeli yeniModel() {
             final taban = model(SahteSunucu()); // oturumsuz değil: model() anahtarlı depo kurar; aşağıda ayrı depo verilir
             final api = AkeApi(taban: 'https://test.ake', istemci: SahteSunucu().istemci, depo: BellekDeposu());
-            return UygulamaModeli(api, IlerlemeSenkron(api), ayar: durum == 'acilis-orta' ? BellekAyar() : BellekAyar({'acilis': 'kapali'}))..magaza = taban.magaza;
+            return UygulamaModeli(api, IlerlemeSenkron(api), ayar: durum == 'acilis-orta' ? BellekAyar({'acilis_tur': 'ake'}) : BellekAyar({'acilis': 'kapali'}))..magaza = taban.magaza;
           }
           final m = yeniModel();
           final k = GlobalKey();

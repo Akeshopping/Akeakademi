@@ -1,6 +1,6 @@
 // Acil kaynak erişim yaması: birim + yapısal testler (gerçek Pages sunumu için bkz. tests/pages-erisim-regresyon.mjs).
 import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs"; import path from "node:path"; import { execFileSync } from "node:child_process"; import { fileURLToPath, pathToFileURL } from "node:url";
-import { KORUNAN_KLASORLER, HERKESE_ACIK_KLASORLER, HERKESE_ACIK_DOSYALAR, YAYIN_DISI_DOSYALAR, korunanMi, korumaYaniti } from "../lib/yol-koruma.js";
+import { KORUNAN_KLASORLER, HERKESE_ACIK_KLASORLER, HERKESE_ACIK_DOSYALAR, YAYIN_DISI_DOSYALAR, korunanMi, korumaYaniti, YALNIZ_TEST } from "../lib/yol-koruma.js";
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const izlenen = execFileSync("git", ["ls-files"], { cwd: KOK, encoding: "utf8" }).split("\n").filter(Boolean);
 const mod = async (y) => import(pathToFileURL(path.join(KOK, y)).href);
@@ -33,7 +33,7 @@ test("5) _middleware: korunan yolu keser, diğerini next()'e geçirir", async ()
   assert.equal(gecti, 3);
 });
 test("6) yapısal: depodaki her üst düzey öğe 'korunan' ya da 'bilerek herkese açık' olarak sınıflandırılmış (yeni klasör sessizce yayına girmesin)", () => {
-  const ust = [...new Set(izlenen.map(f => f.split("/")[0] + (f.includes("/") ? "/" : "")))], bilinen = new Set([...KORUNAN_KLASORLER.map(k => k + "/"), ...HERKESE_ACIK_KLASORLER.map(k => k + "/"), ...HERKESE_ACIK_DOSYALAR, ...YAYIN_DISI_DOSYALAR, "_routes.json"]);
+  const ust = [...new Set(izlenen.map(f => f.split("/")[0] + (f.includes("/") ? "/" : "")))], bilinen = new Set([...KORUNAN_KLASORLER.map(k => k + "/"), ...HERKESE_ACIK_KLASORLER.map(k => k + "/"), ...HERKESE_ACIK_DOSYALAR, ...YAYIN_DISI_DOSYALAR, ...YALNIZ_TEST, ...YALNIZ_TEST.map(k => k + "/"), "_routes.json"]);
   assert.deepEqual(ust.filter(u => !bilinen.has(u) && !(u.startsWith('.') && korunanMi('/' + u))), [], "sınıflandırılmamış üst düzey öğe: lib/yol-koruma.js içindeki listelere ekleyin");
   for (const f of YAYIN_DISI_DOSYALAR) assert.equal(korunanMi("/" + f), true, f);
 });
@@ -59,4 +59,14 @@ test("9) sorular/ (cevap anahtarı içeren kaynak soru dosyaları) web'den sunul
   const { onRequest } = await import("../functions/sorular/[[yol]].js");
   const r = await onRequest({ request: new Request("https://x.test/sorular/liste.json") }); assert.equal(r.status, 404); assert.equal(r.headers.get("cache-control"), "no-store");
   const rotalar = JSON.parse(fs.readFileSync(path.join(KOK, "_routes.json"), "utf8")); assert.deepEqual(rotalar.exclude.filter(e => e.startsWith("/sorular")), []);
+});
+
+test("10) cihaz testi sayfası yalnız test projesinde ve yerelde açılır; Production, önizleme ve benzer adlarda 404", async () => {
+  const { onRequest } = await mod("functions/_middleware.js"), next = () => new Response("tamam"), al = async (h, y) => (await onRequest({ request: new Request("https://" + h + y), next })).status;
+  for (const y of ["/cihaz-testi/", "/cihaz-testi/senaryolar.js", "/cihaz-bos.html", "/cihaz-bos", "//cihaz-testi/", "/%63ihaz-testi/", "/CIHAZ-TESTI/", "/a/../cihaz-testi/"]) {
+    for (const h of ["akeakademi.com", "www.akeakademi.com", "akeakademi.pages.dev", "x.akeakademi.pages.dev", "sahteakeakademi-test.pages.dev", "akeakademi-test.pages.dev.kotu.com"]) assert.equal(await al(h, y), 404, h + y);
+    for (const h of ["akeakademi-test.pages.dev", "dal.akeakademi-test.pages.dev"]) assert.equal(await al(h, y), 200, h + y);
+  }
+  assert.equal(await al("akeakademi.com", "/"), 200);
+  const r = JSON.parse(fs.readFileSync(path.join(KOK, "_routes.json"), "utf8")); assert.ok(!r.exclude.some(e => /cihaz/.test(e)), "dışlanırsa koruma çalışmaz");
 });

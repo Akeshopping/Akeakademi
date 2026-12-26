@@ -1,0 +1,584 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test -project cihaz-ios/safari/AkeSafari.xcodeproj -scheme AkeSafari -destination id=B162E23C-3E15-4C71-AEEE-BEE2161DE1D6 -derivedDataPath build/ios_safari -resultBundlePath kanit-cihaz/simulator-iPad-safari/safari.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/Akeakademi/Akeakademi/mobile/kanit-cihaz/simulator-iPad-safari/safari.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:B162E23C-3E15-4C71-AEEE-BEE2161DE1D6, OS:26.5, name:iPad (A16) }
+{ platform:iOS Simulator, arch:x86_64, id:B162E23C-3E15-4C71-AEEE-BEE2161DE1D6, OS:26.5, name:iPad (A16) }
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'AkeSafari' in project 'AkeSafari'
+        ➜ Explicit dependency on target 'AkeBos' in project 'AkeSafari'
+    Target 'AkeBos' in project 'AkeSafari' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 28915601bbad05054573d11602993b14
+Build description path: /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/XCBuildData/28915601bbad05054573d11602993b14.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari/AkeSafari.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+ProcessInfoPlistFile /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeBos.app/Info.plist /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeBos.build/empty-AkeBos.plist (in target 'AkeBos' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    builtin-infoPlistUtility /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeBos.build/empty-AkeBos.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeBos.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeBos.app/Info.plist
+
+CopySwiftLibs /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeBos.app (in target 'AkeBos' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeBos.app/AkeBos.debug.dylib --scan-folder /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeBos.app/Frameworks --scan-folder /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeBos.app/PlugIns --scan-folder /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeBos.app/SystemExtensions --scan-folder /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeBos.app/Extensions --scan-folder /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.zGxLs5/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeBos.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeBos.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ProcessInfoPlistFile /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest/Info.plist /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/empty-AkeSafari.plist (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    builtin-infoPlistUtility /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/empty-AkeSafari.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest/Info.plist
+
+CopySwiftLibs /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest (in target 'AkeSafari' from project 'AkeSafari')
+    cd /Users/runner/work/Akeakademi/Akeakademi/mobile/cihaz-ios/safari
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest/AkeSafari --scan-folder /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest/Frameworks --scan-folder /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest/PlugIns --scan-folder /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest/SystemExtensions --scan-folder /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest/Extensions --scan-folder /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.zGxLs5/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Products/Debug-iphonesimulator/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/Akeakademi/Akeakademi/mobile/build/ios_safari/Build/Intermediates.noindex/AkeSafari.build/Debug-iphonesimulator/AkeSafari.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+2026-12-26 13:36:14.165618+0000 AkeSafari-Runner[74892:218297] [Default] Running tests...
+2026-12-26 13:36:14.283420+0000 AkeSafari-Runner[74892:218297] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+2026-12-26 13:36:14.345760+0000 AkeSafari-Runner[74892:218587] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-26 13:36:14.389378+0000 AkeSafari-Runner[74892:218582] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+objc[74892]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x105ce4310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106660398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-26 13:36:26.440.
+Test Suite 'AkeSafari.xctest' started at 2026-12-26 13:36:26.443.
+Test Suite 'SafariTesti' started at 2026-12-26 13:36:26.443.
+Test Case '-[AkeSafari.SafariTesti testSafari]' started.
+    t =     0.00s Start Test at 2026-12-26 13:36:26.448
+    t =     2.15s Set Up
+    t =     2.16s Setting device orientation to Portrait
+    t =     2.29s     Wait for com.apple.DocumentManager.DockFolderViewService to idle
+    t =     2.39s     Wait for com.apple.springboard to idle
+    t =     2.48s Opening default application for URL https://birlesik-asama2.akeakademi-test.pages.dev/cihaz-testi/?sn=40
+    t =     4.86s     Wait for com.apple.DocumentManager.DockFolderViewService to idle
+    t =     5.02s     Wait for com.apple.mobilesafari to idle
+    t =     5.02s     Wait for com.apple.springboard to idle
+    t =     5.36s Wait for com.apple.mobilesafari to become Running Foreground
+    t =     5.37s Wait for com.apple.mobilesafari to become Running Foreground
+    t =     5.37s Checking existence of `Button (First Match)`
+    t =     6.59s Checking existence of `Button (First Match)`
+    t =     8.60s Checking existence of `Button (First Match)`
+    t =     9.56s Checking existence of `Button (First Match)`
+    t =     9.90s Checking existence of `Button (First Match)`
+    t =    10.59s Checking existence of `Button (First Match)`
+AKE_ORTAM|cihaz=iPad iPadOS 26.5 ekran=(768.0, 1024.0)
+    t =    11.44s Checking existence of `StaticText (First Match)`
+    t =    12.12s Checking existence of `StaticText (First Match)`
+    t =    12.56s Checking existence of `StaticText (First Match)`
+    t =    12.86s Checking existence of `StaticText (First Match)`
+    t =    13.19s Checking existence of `StaticText (First Match)`
+    t =    13.42s Find the Application 'com.apple.mobilesafari'
+    t =    14.11s Added attachment named 'safari-0'
+    t =    15.12s Checking existence of `StaticText (First Match)`
+    t =    15.46s Checking existence of `StaticText (First Match)`
+    t =    15.73s Checking existence of `StaticText (First Match)`
+    t =    16.42s Checking existence of `StaticText (First Match)`
+    t =    17.27s Checking existence of `StaticText (First Match)`
+    t =    18.92s Checking existence of `StaticText (First Match)`
+    t =    20.67s Checking existence of `StaticText (First Match)`
+    t =    21.63s Checking existence of `StaticText (First Match)`
+    t =    22.65s Checking existence of `StaticText (First Match)`
+    t =    23.73s Checking existence of `StaticText (First Match)`
+    t =    26.39s Checking existence of `StaticText (First Match)`
+    t =    28.31s Checking existence of `StaticText (First Match)`
+    t =    28.90s Checking existence of `StaticText (First Match)`
+    t =    30.62s Checking existence of `StaticText (First Match)`
+    t =    33.33s Checking existence of `StaticText (First Match)`
+    t =    34.04s Checking existence of `StaticText (First Match)`
+    t =    34.58s Checking existence of `StaticText (First Match)`
+    t =    35.79s Checking existence of `StaticText (First Match)`
+    t =    35.94s Checking existence of `StaticText (First Match)`
+    t =    36.02s Checking existence of `StaticText (First Match)`
+    t =    37.13s Checking existence of `StaticText (First Match)`
+    t =    37.23s Checking existence of `StaticText (First Match)`
+    t =    37.33s Checking existence of `StaticText (First Match)`
+    t =    38.41s Checking existence of `StaticText (First Match)`
+    t =    38.56s Checking existence of `StaticText (First Match)`
+    t =    38.71s Checking existence of `StaticText (First Match)`
+    t =    39.82s Checking existence of `StaticText (First Match)`
+    t =    40.08s Checking existence of `StaticText (First Match)`
+    t =    40.20s Checking existence of `StaticText (First Match)`
+    t =    41.52s Checking existence of `StaticText (First Match)`
+    t =    41.77s Checking existence of `StaticText (First Match)`
+    t =    42.39s Checking existence of `StaticText (First Match)`
+    t =    43.87s Checking existence of `StaticText (First Match)`
+    t =    44.35s Checking existence of `StaticText (First Match)`
+    t =    44.89s Checking existence of `StaticText (First Match)`
+    t =    46.35s Checking existence of `StaticText (First Match)`
+    t =    47.09s Checking existence of `StaticText (First Match)`
+    t =    47.91s Checking existence of `StaticText (First Match)`
+    t =    49.80s Checking existence of `StaticText (First Match)`
+    t =    50.24s Checking existence of `StaticText (First Match)`
+    t =    50.38s Checking existence of `StaticText (First Match)`
+    t =    50.61s Find the Application 'com.apple.mobilesafari'
+    t =    51.48s Added attachment named 'safari-1'
+    t =    52.49s Checking existence of `StaticText (First Match)`
+    t =    52.66s Checking existence of `StaticText (First Match)`
+    t =    52.96s Checking existence of `StaticText (First Match)`
+    t =    54.65s Checking existence of `StaticText (First Match)`
+    t =    55.11s Checking existence of `StaticText (First Match)`
+    t =    55.79s Checking existence of `StaticText (First Match)`
+    t =    57.14s Checking existence of `StaticText (First Match)`
+    t =    57.35s Checking existence of `StaticText (First Match)`
+    t =    57.51s Checking existence of `StaticText (First Match)`
+    t =    58.67s Checking existence of `StaticText (First Match)`
+    t =    58.97s Checking existence of `StaticText (First Match)`
+    t =    59.25s Checking existence of `StaticText (First Match)`
+    t =    60.58s Checking existence of `StaticText (First Match)`
+    t =    61.28s Checking existence of `StaticText (First Match)`
+    t =    61.88s Checking existence of `StaticText (First Match)`
+    t =    63.76s Checking existence of `StaticText (First Match)`
+    t =    63.92s Checking existence of `StaticText (First Match)`
+    t =    64.04s Checking existence of `StaticText (First Match)`
+    t =    65.18s Checking existence of `StaticText (First Match)`
+    t =    65.68s Checking existence of `StaticText (First Match)`
+    t =    67.11s Checking existence of `StaticText (First Match)`
+    t =    69.18s Checking existence of `StaticText (First Match)`
+    t =    71.26s Checking existence of `StaticText (First Match)`
+    t =    72.92s Checking existence of `StaticText (First Match)`
+    t =    75.34s Checking existence of `StaticText (First Match)`
+    t =    77.04s Checking existence of `StaticText (First Match)`
+    t =    78.62s Checking existence of `StaticText (First Match)`
+    t =    81.20s Checking existence of `StaticText (First Match)`
+    t =    83.25s Checking existence of `StaticText (First Match)`
+    t =    85.23s Checking existence of `StaticText (First Match)`
+    t =    87.77s Checking existence of `StaticText (First Match)`
+    t =    91.61s Checking existence of `StaticText (First Match)`
+    t =    92.03s Checking existence of `StaticText (First Match)`
+    t =    94.50s Checking existence of `StaticText (First Match)`
+    t =    94.58s Checking existence of `StaticText (First Match)`
+    t =    94.64s Checking existence of `StaticText (First Match)`
+    t =    94.71s Find the Application 'com.apple.mobilesafari'
+    t =    95.27s Added attachment named 'safari-2'
+    t =    96.28s Checking existence of `StaticText (First Match)`
+    t =    96.68s Checking existence of `StaticText (First Match)`
+    t =    96.97s Checking existence of `StaticText (First Match)`
+    t =    98.31s Checking existence of `StaticText (First Match)`
+    t =    98.40s Checking existence of `StaticText (First Match)`
+    t =    98.49s Checking existence of `StaticText (First Match)`
+    t =    99.56s Checking existence of `StaticText (First Match)`
+    t =    99.65s Checking existence of `StaticText (First Match)`
+    t =    99.71s Checking existence of `StaticText (First Match)`
+    t =   100.78s Checking existence of `StaticText (First Match)`
+    t =   100.83s Checking existence of `StaticText (First Match)`
+    t =   100.88s Checking existence of `StaticText (First Match)`
+    t =   101.95s Checking existence of `StaticText (First Match)`
+    t =   102.18s Checking existence of `StaticText (First Match)`
+    t =   102.50s Checking existence of `StaticText (First Match)`
+    t =   104.18s Checking existence of `StaticText (First Match)`
+    t =   105.14s Checking existence of `StaticText (First Match)`
+    t =   105.91s Checking existence of `StaticText (First Match)`
+    t =   107.88s Checking existence of `StaticText (First Match)`
+    t =   108.26s Checking existence of `StaticText (First Match)`
+    t =   108.65s Checking existence of `StaticText (First Match)`
+    t =   110.20s Checking existence of `StaticText (First Match)`
+    t =   110.54s Checking existence of `StaticText (First Match)`
+    t =   111.22s Checking existence of `StaticText (First Match)`
+    t =   112.91s Checking existence of `StaticText (First Match)`
+    t =   113.25s Checking existence of `StaticText (First Match)`
+    t =   114.50s Checking existence of `StaticText (First Match)`
+    t =   115.76s Checking existence of `StaticText (First Match)`
+    t =   115.85s Checking existence of `StaticText (First Match)`
+    t =   115.94s Checking existence of `StaticText (First Match)`
+    t =   117.05s Checking existence of `StaticText (First Match)`
+    t =   117.13s Checking existence of `StaticText (First Match)`
+    t =   117.22s Checking existence of `StaticText (First Match)`
+    t =   118.35s Checking existence of `StaticText (First Match)`
+    t =   119.44s Checking existence of `StaticText (First Match)`
+    t =   119.69s Checking existence of `StaticText (First Match)`
+    t =   120.17s Find the Application 'com.apple.mobilesafari'
+    t =   121.02s Added attachment named 'safari-3'
+    t =   122.03s Checking existence of `StaticText (First Match)`
+    t =   122.74s Checking existence of `StaticText (First Match)`
+    t =   124.44s Checking existence of `StaticText (First Match)`
+    t =   125.87s Checking existence of `StaticText (First Match)`
+    t =   126.99s Checking existence of `StaticText (First Match)`
+    t =   127.42s Checking existence of `StaticText (First Match)`
+    t =   129.04s Checking existence of `StaticText (First Match)`
+    t =   129.90s Checking existence of `StaticText (First Match)`
+    t =   130.93s Checking existence of `StaticText (First Match)`
+    t =   132.51s Checking existence of `StaticText (First Match)`
+    t =   134.74s Checking existence of `StaticText (First Match)`
+    t =   139.46s Checking existence of `StaticText (First Match)`
+    t =   161.64s Checking existence of `StaticText (First Match)`
+    t =   162.57s Checking existence of `StaticText (First Match)`
+    t =   164.94s Checking existence of `StaticText (First Match)`
+    t =   167.05s Checking existence of `StaticText (First Match)`
+    t =   172.25s Checking existence of `StaticText (First Match)`
+    t =   172.37s Setting device orientation to Landscape Left
+    t =   172.53s     Device orientation changed to Landscape Left
+    t =   174.32s     Interface orientation changed to Landscape Right
+    t =   176.29s     Wait for com.apple.mobilesafari to idle
+    t =   176.45s     Wait for com.apple.springboard to idle
+    t =   179.54s Find the Application 'com.apple.mobilesafari'
+    t =   179.84s Added attachment named 'safari-yatay'
+    t =   179.85s Checking existence of `StaticText (First Match)`
+    t =   179.99s Pressing Home button
+    t =   186.60s Open com.apple.mobilesafari
+    t =   186.61s     Activate com.apple.mobilesafari
+    t =   186.78s         Wait for com.apple.mobilesafari to idle
+    t =   189.80s Checking existence of `StaticText (First Match)`
+    t =   191.01s Checking existence of `StaticText (First Match)`
+    t =   192.06s Checking existence of `StaticText (First Match)`
+    t =   193.18s Checking existence of `StaticText (First Match)`
+    t =   194.26s Checking existence of `StaticText (First Match)`
+    t =   195.36s Checking existence of `StaticText (First Match)`
+    t =   195.42s Find the Application 'com.apple.mobilesafari'
+    t =   195.75s Added attachment named 'safari-4'
+    t =   196.76s Checking existence of `StaticText (First Match)`
+    t =   197.84s Checking existence of `StaticText (First Match)`
+    t =   198.90s Checking existence of `StaticText (First Match)`
+    t =   199.99s Checking existence of `StaticText (First Match)`
+    t =   201.09s Checking existence of `StaticText (First Match)`
+    t =   202.20s Checking existence of `StaticText (First Match)`
+    t =   203.37s Checking existence of `StaticText (First Match)`
+    t =   204.43s Checking existence of `StaticText (First Match)`
+    t =   205.53s Checking existence of `StaticText (First Match)`
+    t =   206.60s Checking existence of `StaticText (First Match)`
+    t =   207.68s Checking existence of `StaticText (First Match)`
+    t =   208.76s Checking existence of `StaticText (First Match)`
+    t =   208.86s Find the Application 'com.apple.mobilesafari'
+    t =   209.17s Added attachment named 'safari-5'
+    t =   210.18s Checking existence of `StaticText (First Match)`
+    t =   211.24s Checking existence of `StaticText (First Match)`
+    t =   212.31s Checking existence of `StaticText (First Match)`
+    t =   213.38s Checking existence of `StaticText (First Match)`
+    t =   214.46s Checking existence of `StaticText (First Match)`
+    t =   215.57s Checking existence of `StaticText (First Match)`
+    t =   216.64s Checking existence of `StaticText (First Match)`
+    t =   217.69s Checking existence of `StaticText (First Match)`
+    t =   218.76s Checking existence of `StaticText (First Match)`
+    t =   219.86s Checking existence of `StaticText (First Match)`
+    t =   220.95s Checking existence of `StaticText (First Match)`
+    t =   222.10s Checking existence of `StaticText (First Match)`
+    t =   222.22s Find the Application 'com.apple.mobilesafari'
+    t =   222.51s Added attachment named 'safari-6'
+    t =   223.52s Checking existence of `StaticText (First Match)`
+    t =   224.61s Checking existence of `StaticText (First Match)`
+    t =   225.77s Checking existence of `StaticText (First Match)`
+    t =   226.91s Checking existence of `StaticText (First Match)`
+    t =   228.09s Checking existence of `StaticText (First Match)`
+    t =   229.37s Checking existence of `StaticText (First Match)`
+    t =   229.77s Checking existence of `StaticText (First Match)`
+    t =   230.00s Setting device orientation to Portrait
+    t =   230.03s     Device orientation changed to Portrait
+    t =   230.28s     Interface orientation changed to Portrait
+    t =   230.49s     Wait for com.apple.mobilesafari to idle
+    t =   231.07s     Wait for com.apple.springboard to idle
+    t =   235.21s Waiting 60.0s for StaticText (First Match) to exist
+    t =   236.24s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   236.24s         Checking existence of `StaticText (First Match)`
+    t =   236.40s Get all elements bound by index for: Descendants matching type StaticText
+    t =   236.48s Find the StaticText (Element at index 0)
+    t =   236.55s Find the StaticText (Element at index 1)
+    t =   236.62s Find the StaticText (Element at index 2)
+    t =   236.69s Find the StaticText (Element at index 3)
+    t =   236.77s Find the StaticText (Element at index 4)
+    t =   236.85s Find the StaticText (Element at index 5)
+    t =   236.94s Find the StaticText (Element at index 6)
+    t =   237.01s Find the StaticText (Element at index 7)
+    t =   237.11s Find the StaticText (Element at index 8)
+    t =   237.19s Find the StaticText (Element at index 9)
+    t =   237.32s Find the StaticText (Element at index 10)
+    t =   237.40s Find the StaticText (Element at index 11)
+    t =   237.48s Find the StaticText (Element at index 12)
+    t =   237.57s Find the StaticText (Element at index 13)
+    t =   237.66s Find the StaticText (Element at index 14)
+    t =   237.74s Find the StaticText (Element at index 15)
+    t =   237.85s Find the StaticText (Element at index 16)
+    t =   237.92s Find the StaticText (Element at index 17)
+    t =   238.01s Find the StaticText (Element at index 18)
+    t =   238.08s Find the StaticText (Element at index 19)
+    t =   238.16s Find the StaticText (Element at index 20)
+    t =   238.25s Find the StaticText (Element at index 21)
+    t =   238.37s Find the StaticText (Element at index 22)
+    t =   238.46s Find the StaticText (Element at index 23)
+    t =   238.55s Find the StaticText (Element at index 24)
+    t =   238.63s Find the StaticText (Element at index 25)
+    t =   238.70s Find the StaticText (Element at index 26)
+    t =   238.79s Find the StaticText (Element at index 27)
+    t =   238.87s Find the StaticText (Element at index 28)
+    t =   238.94s Find the StaticText (Element at index 29)
+    t =   239.02s Find the StaticText (Element at index 30)
+    t =   239.09s Find the StaticText (Element at index 31)
+    t =   239.17s Find the StaticText (Element at index 32)
+    t =   239.24s Find the StaticText (Element at index 33)
+    t =   239.31s Find the StaticText (Element at index 34)
+    t =   239.38s Find the StaticText (Element at index 35)
+    t =   239.46s Find the StaticText (Element at index 36)
+    t =   239.53s Find the StaticText (Element at index 37)
+    t =   239.60s Find the StaticText (Element at index 38)
+    t =   239.67s Find the StaticText (Element at index 39)
+    t =   239.75s Find the StaticText (Element at index 40)
+    t =   239.82s Find the StaticText (Element at index 41)
+    t =   239.89s Find the StaticText (Element at index 42)
+    t =   239.95s Find the StaticText (Element at index 43)
+    t =   240.03s Find the StaticText (Element at index 44)
+    t =   240.11s Find the StaticText (Element at index 45)
+    t =   240.20s Find the StaticText (Element at index 46)
+    t =   240.30s Find the StaticText (Element at index 47)
+    t =   240.37s Find the StaticText (Element at index 48)
+    t =   240.45s Find the StaticText (Element at index 49)
+    t =   240.51s Find the StaticText (Element at index 50)
+    t =   240.59s Find the StaticText (Element at index 51)
+    t =   240.68s Find the StaticText (Element at index 52)
+    t =   240.75s Find the StaticText (Element at index 53)
+    t =   240.82s Find the StaticText (Element at index 54)
+    t =   240.90s Find the StaticText (Element at index 55)
+    t =   240.98s Find the StaticText (Element at index 56)
+    t =   241.07s Find the StaticText (Element at index 57)
+    t =   241.16s Find the StaticText (Element at index 58)
+    t =   241.26s Find the StaticText (Element at index 59)
+    t =   241.37s Find the StaticText (Element at index 60)
+    t =   241.46s Find the StaticText (Element at index 61)
+    t =   241.54s Find the StaticText (Element at index 62)
+    t =   241.63s Find the StaticText (Element at index 63)
+    t =   241.70s Find the StaticText (Element at index 64)
+    t =   241.80s Find the StaticText (Element at index 65)
+    t =   241.90s Find the StaticText (Element at index 66)
+    t =   241.99s Find the StaticText (Element at index 67)
+    t =   242.07s Find the StaticText (Element at index 68)
+    t =   242.17s Find the StaticText (Element at index 69)
+    t =   242.28s Find the StaticText (Element at index 70)
+    t =   242.36s Find the StaticText (Element at index 71)
+    t =   242.45s Find the StaticText (Element at index 72)
+    t =   242.54s Find the StaticText (Element at index 73)
+    t =   242.68s Find the StaticText (Element at index 74)
+    t =   242.77s Find the StaticText (Element at index 75)
+    t =   242.87s Find the StaticText (Element at index 76)
+    t =   242.96s Find the StaticText (Element at index 77)
+    t =   243.07s Find the StaticText (Element at index 78)
+    t =   243.15s Find the StaticText (Element at index 79)
+    t =   243.24s Find the StaticText (Element at index 80)
+    t =   243.34s Find the StaticText (Element at index 81)
+    t =   243.42s Find the StaticText (Element at index 82)
+    t =   243.49s Find the StaticText (Element at index 83)
+    t =   243.56s Find the StaticText (Element at index 84)
+    t =   243.64s Find the StaticText (Element at index 85)
+    t =   243.71s Find the StaticText (Element at index 86)
+    t =   243.79s Find the StaticText (Element at index 87)
+AKE_SAFARI|CIHAZ_SONUC gecti=81 kaldi=0 yapilmadi=3
+AKE_SAFARI|AKE CİHAZ TESTİ
+gecti=81 kaldi=0 yapilmadi=3
+cihaz: iPad
+sistem: Mac OS X 10_15_7
+tarayici: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Safari/605.1.15
+ekran: 820x1180@2
+pencere: 820x1094
+guvenliAlan: 0px/0px/0px/0px
+adres: birlesik-asama2.akeakademi-test.pages.dev
+sayfa: 227e4afb6132c672a6e3eb805994a30f98a1e631
+zaman: 2026-12-26T13:36:43.485Z
+sure: 214 sn
+GEÇTİ · Açılış, görseller ve depolama · açılış: sayfa hatası yok
+GEÇTİ · Açılış, görseller ve depolama · ana sayfa görselleri açılıyor
+GEÇTİ · Açılış, görseller ve depolama · webp görseller çözülüyor
+GEÇTİ · Açılış, görseller ve depolama · tarayıcı depolaması yazılıp okunuyor
+GEÇTİ · Açılış, görseller ve depolama · yazı tipi yüklendi
+GEÇTİ · Gezinme, geri tuşu, taşma, alt çubuk · 11 ekranda yatay taşma yok
+GEÇTİ · Gezinme, geri tuşu, taşma, alt çubuk · alt çubuk son düğmeyi örtmüyor
+GEÇTİ · Gezinme, geri tuşu, taşma, alt çubuk · bozuk sayı ya da metin yok
+GEÇTİ · Gezinme, geri tuşu, taşma, alt çubuk · yazı alanları 16 piksel ve üstü (Safari yakınlaştırmaz)
+YAPILMADI · Gezinme, geri tuşu, taşma, alt çubuk · geri tuşu bir önceki ekrana döner · iOS Safari dokunuşsuz geçmişi atlıyor; elle denenmeli
+GEÇTİ · Gezinme, geri tuşu, taşma, alt çubuk · alt çubuk düğmeleri en az 44 piksel
+GEÇTİ · Gezinme, geri tuşu, taşma, alt çubuk · gezinme: sayfa hatası yok
+GEÇTİ · Hesap ve oturum güvenliği · kod adımı açılır
+GEÇTİ · Hesap ve oturum güvenliği · kod alanı 16 piksel ve üstü (Safari yakınlaştırmaz)
+GEÇTİ · Hesap ve oturum güvenliği · yanlış kod giriş yapmaz, nedeni yazar
+GEÇTİ · Hesap ve oturum güvenliği · doğru kodla giriş yapılır
+GEÇTİ · Hesap ve oturum güvenliği · çıkışta öğrencinin adı ekranda kalmaz
+GEÇTİ · Hesap ve oturum güvenliği · oturum düşerse yazma reddedilir, hesap verisi değişmez
+GEÇTİ · Hesap ve oturum güvenliği · oturum düşünce cihazdaki kayıt silinmez
+GEÇTİ · Hesap ve oturum güvenliği · hesap: sayfa hatası yok
+GEÇTİ · Soru, şık, cevap ve çözüm tutarlılığı · 8 soruda şık, harf, doğru cevap ve çözüm aynı soruya ait
+GEÇTİ · Soru, şık, cevap ve çözüm tutarlılığı · uygun sorular karışıyor, belirsiz sorular özgün sırada
+GEÇTİ · Soru, şık, cevap ve çözüm tutarlılığı · sunucuya özgün şık numarası gider
+GEÇTİ · Soru, şık, cevap ve çözüm tutarlılığı · sonuç: doğru, yanlış, boş sayısı
+GEÇTİ · Soru, şık, cevap ve çözüm tutarlılığı · yanlışlar deftere girdi
+GEÇTİ · Soru, şık, cevap ve çözüm tutarlılığı · soru: sayfa hatası yok
+GEÇTİ · Yarım kalan test ve deneme · test: yenileyince aynı sorular, cevaplar, yer ve şık sırası
+GEÇTİ · Yarım kalan test ve deneme · test: süre sıfırlanmaz
+GEÇTİ · Yarım kalan test ve deneme · test: sayfa hatası yok
+GEÇTİ · Yarım kalan test ve deneme · deneme: yenileyince aynı sorular, cevaplar, yer ve şık sırası
+GEÇTİ · Yarım kalan test ve deneme · deneme: süre sıfırlanmaz
+GEÇTİ · Yarım kalan test ve deneme · deneme sürerken çözüm görünmez
+GEÇTİ · Yarım kalan test ve deneme · deneme neti doğru
+GEÇTİ · Yarım kalan test ve deneme · deneme sonucu paylaşım kartı çizilir
+GEÇTİ · Yarım kalan test ve deneme · deneme: sayfa hatası yok
+GEÇTİ · Yanlış defteri ve iki sekmede eşitleme · iki sekmede aynı anda yapılan yanlışların hepsi sayılır (3)
+GEÇTİ · Yanlış defteri ve iki sekmede eşitleme · iki sekmede eklenen plan görevleri birlikte kalır
+GEÇTİ · Yanlış defteri ve iki sekmede eşitleme · profil değişikliği hesaba yazılır
+GEÇTİ · Yanlış defteri ve iki sekmede eşitleme · yanlış defteri ekranı soruyu gösterir
+GEÇTİ · Yanlış defteri ve iki sekmede eşitleme · defter: sayfa hatası yok
+GEÇTİ · Çevrimdışı ve yeniden bağlantı · bağlantı yokken cevap silinmez, çözüm uydurulmaz
+GEÇTİ · Çevrimdışı ve yeniden bağlantı · bağlantı uyarısı görünür
+GEÇTİ · Çevrimdışı ve yeniden bağlantı · bağlantı gelince aynı cevap değerlendirilir
+GEÇTİ · Çevrimdışı ve yeniden bağlantı · çevrimdışı eklenen plan görevi hesaba ulaşır
+GEÇTİ · Çevrimdışı ve yeniden bağlantı · çevrimdışı: sayfa hatası yok
+GEÇTİ · Günün sorusu, tanışma, profil, plan · günün sorusu cevaplanır ve doğru şık işaretlenir
+GEÇTİ · Günün sorusu, tanışma, profil, plan · yazarken yeniden çizilince ad silinmez
+GEÇTİ · Günün sorusu, tanışma, profil, plan · tanışma bilgileri kaydedilir (Türkçe harflerle)
+GEÇTİ · Günün sorusu, tanışma, profil, plan · plana görev eklenir
+GEÇTİ · Günün sorusu, tanışma, profil, plan · yenileyince görev ve ad duruyor
+GEÇTİ · Günün sorusu, tanışma, profil, plan · görev düzenleme formu açılır
+GEÇTİ · Günün sorusu, tanışma, profil, plan · düzenlenen görev kaydedilir, süresi değişmez
+GEÇTİ · Günün sorusu, tanışma, profil, plan · yazı alanları kullanıldıktan sonra sayfa yakınlaşmış kalmadı
+GEÇTİ · Günün sorusu, tanışma, profil, plan · günün sorusu ve tanışma: sayfa hatası yok
+GEÇTİ · Odak Odası · sahne açılır, taşma yok
+GEÇTİ · Odak Odası · sayaç gerçek saatle ilerler
+GEÇTİ · Odak Odası · sayfa değişince sayaç bozulmaz
+GEÇTİ · Odak Odası · yenileyince sayaç sürer
+YAPILMADI · Odak Odası · tam ekran açılıp kapanır · tarayıcı gerçek dokunuş ister; düğme görünüyor
+GEÇTİ · Odak Odası · odak: sayfa hatası yok
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet mercan, açık: yazılar okunur (4,5:1)
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet mercan, koyu: yazılar okunur (4,5:1)
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet zumrut, açık: yazılar okunur (4,5:1)
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet zumrut, koyu: yazılar okunur (4,5:1)
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet lavanta, açık: yazılar okunur (4,5:1)
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet lavanta, koyu: yazılar okunur (4,5:1)
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet bakir, açık: yazılar okunur (4,5:1)
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet bakir, koyu: yazılar okunur (4,5:1)
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · büyük yazı: taşma yok, şıklar en az 44 piksel
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · büyük yazı: sayfa hatası yok
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · büyük yazı + yüksek kontrast + koyu: taşma yok, şıklar en az 44 piksel
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · büyük yazı: sayfa hatası yok
+GEÇTİ · Ayarlar: tema ve hareket seçenekleri · üç tema ve üç hareket seçeneği var
+GEÇTİ · Ayarlar: tema ve hareket seçenekleri · Koyu tema uygulanır
+GEÇTİ · Ayarlar: tema ve hareket seçenekleri · yenileyince seçimler durur
+GEÇTİ · Ayarlar: tema ve hareket seçenekleri · Sistemle aynı seçeneği cihazın temasını izler
+GEÇTİ · Ayarlar: tema ve hareket seçenekleri · ayarlar: sayfa hatası yok
+GEÇTİ · Döndürme ve arka plan (gerçek hareket) · döndürünce seçim ve deneme kaybolmaz
+GEÇTİ · Döndürme ve arka plan (gerçek hareket) · döndürünce yatay taşma yok
+GEÇTİ · Döndürme ve arka plan (gerçek hareket) · döndürünce düğme çubuğu ekranda
+GEÇTİ · Döndürme ve arka plan (gerçek hareket) · geri gelince seçim ve deneme duruyor
+GEÇTİ · Döndürme ve arka plan (gerçek hareket) · deneme süresi arka planda da gerçek saatle ilerledi
+YAPILMADI · Döndürme ve arka plan (gerçek hareket) · bölünmüş ekran · hareket yapılmadı
+GEÇTİ · Döndürme ve arka plan (gerçek hareket) · döndürme: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · açılış: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · ana sayfa görselleri açılıyor
+AKE_SAFARI|GEÇTİ · webp görseller çözülüyor
+AKE_SAFARI|GEÇTİ · tarayıcı depolaması yazılıp okunuyor
+AKE_SAFARI|GEÇTİ · yazı tipi yüklendi
+AKE_SAFARI|GEÇTİ · 11 ekranda yatay taşma yok
+AKE_SAFARI|GEÇTİ · alt çubuk son düğmeyi örtmüyor
+AKE_SAFARI|GEÇTİ · bozuk sayı ya da metin yok
+AKE_SAFARI|GEÇTİ · yazı alanları 16 piksel ve üstü (Safari yakınlaştırmaz)
+AKE_SAFARI|YAPILMADI · geri tuşu bir önceki ekrana döner · iOS Safari dokunuşsuz geçmişi atlıyor; elle denenmeli
+AKE_SAFARI|GEÇTİ · alt çubuk düğmeleri en az 44 piksel
+AKE_SAFARI|GEÇTİ · gezinme: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · kod adımı açılır
+AKE_SAFARI|GEÇTİ · kod alanı 16 piksel ve üstü (Safari yakınlaştırmaz)
+AKE_SAFARI|GEÇTİ · yanlış kod giriş yapmaz, nedeni yazar
+AKE_SAFARI|GEÇTİ · doğru kodla giriş yapılır
+AKE_SAFARI|GEÇTİ · çıkışta öğrencinin adı ekranda kalmaz
+AKE_SAFARI|GEÇTİ · oturum düşerse yazma reddedilir, hesap verisi değişmez
+AKE_SAFARI|GEÇTİ · oturum düşünce cihazdaki kayıt silinmez
+AKE_SAFARI|GEÇTİ · hesap: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · 8 soruda şık, harf, doğru cevap ve çözüm aynı soruya ait
+AKE_SAFARI|GEÇTİ · uygun sorular karışıyor, belirsiz sorular özgün sırada
+AKE_SAFARI|GEÇTİ · sunucuya özgün şık numarası gider
+AKE_SAFARI|GEÇTİ · sonuç: doğru, yanlış, boş sayısı
+AKE_SAFARI|GEÇTİ · yanlışlar deftere girdi
+AKE_SAFARI|GEÇTİ · soru: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · test: yenileyince aynı sorular, cevaplar, yer ve şık sırası
+AKE_SAFARI|GEÇTİ · test: süre sıfırlanmaz
+AKE_SAFARI|GEÇTİ · test: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · deneme: yenileyince aynı sorular, cevaplar, yer ve şık sırası
+AKE_SAFARI|GEÇTİ · deneme: süre sıfırlanmaz
+AKE_SAFARI|GEÇTİ · deneme sürerken çözüm görünmez
+AKE_SAFARI|GEÇTİ · deneme neti doğru
+AKE_SAFARI|GEÇTİ · deneme sonucu paylaşım kartı çizilir
+AKE_SAFARI|GEÇTİ · deneme: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · iki sekmede aynı anda yapılan yanlışların hepsi sayılır (3)
+AKE_SAFARI|GEÇTİ · iki sekmede eklenen plan görevleri birlikte kalır
+AKE_SAFARI|GEÇTİ · profil değişikliği hesaba yazılır
+AKE_SAFARI|GEÇTİ · yanlış defteri ekranı soruyu gösterir
+AKE_SAFARI|GEÇTİ · defter: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · bağlantı yokken cevap silinmez, çözüm uydurulmaz
+AKE_SAFARI|GEÇTİ · bağlantı uyarısı görünür
+AKE_SAFARI|GEÇTİ · bağlantı gelince aynı cevap değerlendirilir
+AKE_SAFARI|GEÇTİ · çevrimdışı eklenen plan görevi hesaba ulaşır
+AKE_SAFARI|GEÇTİ · çevrimdışı: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · günün sorusu cevaplanır ve doğru şık işaretlenir
+AKE_SAFARI|GEÇTİ · yazarken yeniden çizilince ad silinmez
+AKE_SAFARI|GEÇTİ · tanışma bilgileri kaydedilir (Türkçe harflerle)
+AKE_SAFARI|GEÇTİ · plana görev eklenir
+AKE_SAFARI|GEÇTİ · yenileyince görev ve ad duruyor
+AKE_SAFARI|GEÇTİ · görev düzenleme formu açılır
+AKE_SAFARI|GEÇTİ · düzenlenen görev kaydedilir, süresi değişmez
+AKE_SAFARI|GEÇTİ · yazı alanları kullanıldıktan sonra sayfa yakınlaşmış kalmadı
+AKE_SAFARI|GEÇTİ · günün sorusu ve tanışma: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · sahne açılır, taşma yok
+AKE_SAFARI|GEÇTİ · sayaç gerçek saatle ilerler
+AKE_SAFARI|GEÇTİ · sayfa değişince sayaç bozulmaz
+AKE_SAFARI|GEÇTİ · yenileyince sayaç sürer
+AKE_SAFARI|YAPILMADI · tam ekran açılıp kapanır · tarayıcı gerçek dokunuş ister; düğme görünüyor
+AKE_SAFARI|GEÇTİ · odak: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · palet mercan, açık: yazılar okunur (4,5:1)
+AKE_SAFARI|GEÇTİ · palet mercan, koyu: yazılar okunur (4,5:1)
+AKE_SAFARI|GEÇTİ · palet zumrut, açık: yazılar okunur (4,5:1)
+AKE_SAFARI|GEÇTİ · palet zumrut, koyu: yazılar okunur (4,5:1)
+AKE_SAFARI|GEÇTİ · palet lavanta, açık: yazılar okunur (4,5:1)
+AKE_SAFARI|GEÇTİ · palet lavanta, koyu: yazılar okunur (4,5:1)
+AKE_SAFARI|GEÇTİ · palet bakir, açık: yazılar okunur (4,5:1)
+AKE_SAFARI|GEÇTİ · palet bakir, koyu: yazılar okunur (4,5:1)
+AKE_SAFARI|GEÇTİ · büyük yazı: taşma yok, şıklar en az 44 piksel
+AKE_SAFARI|GEÇTİ · büyük yazı: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · büyük yazı + yüksek kontrast + koyu: taşma yok, şıklar en az 44 piksel
+AKE_SAFARI|GEÇTİ · büyük yazı: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · üç tema ve üç hareket seçeneği var
+AKE_SAFARI|GEÇTİ · Koyu tema uygulanır
+AKE_SAFARI|GEÇTİ · yenileyince seçimler durur
+AKE_SAFARI|GEÇTİ · Sistemle aynı seçeneği cihazın temasını izler
+AKE_SAFARI|GEÇTİ · ayarlar: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · döndürünce seçim ve deneme kaybolmaz
+AKE_SAFARI|GEÇTİ · döndürünce yatay taşma yok
+AKE_SAFARI|GEÇTİ · döndürünce düğme çubuğu ekranda
+AKE_SAFARI|GEÇTİ · geri gelince seçim ve deneme duruyor
+AKE_SAFARI|GEÇTİ · deneme süresi arka planda da gerçek saatle ilerledi
+AKE_SAFARI|YAPILMADI · bölünmüş ekran · hareket yapılmadı
+AKE_SAFARI|GEÇTİ · döndürme: sayfa hatası yok
+    t =   243.90s Added attachment named 'safari-sonuc'
+    t =   243.90s Find the Application 'com.apple.mobilesafari'
+    t =   244.22s Added attachment named 'safari-sonuc'
+    t =   244.22s Find the StaticText (First Match)
+    t =   244.39s Tear Down
+Test Case '-[AkeSafari.SafariTesti testSafari]' passed (244.868 seconds).
+Test Suite 'SafariTesti' passed at 2026-12-26 13:40:31.321.
+	 Executed 1 test, with 0 failures (0 unexpected) in 244.868 (244.878) seconds
+Test Suite 'AkeSafari.xctest' passed at 2026-12-26 13:40:31.322.
+	 Executed 1 test, with 0 failures (0 unexpected) in 244.868 (244.879) seconds
+Test Suite 'All tests' passed at 2026-12-26 13:40:31.322.
+	 Executed 1 test, with 0 failures (0 unexpected) in 244.868 (244.883) seconds
+2026-12-26 13:40:32.550 xcodebuild[73751:215343] [MT] IDETestOperationsObserverDebug: 266.487 elapsed -- Testing started completed.
+2026-12-26 13:40:32.550 xcodebuild[73751:215343] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 13:40:32.550 xcodebuild[73751:215343] [MT] IDETestOperationsObserverDebug: 266.487 sec, +266.487 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Akeakademi/Akeakademi/mobile/kanit-cihaz/simulator-iPad-safari/safari.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

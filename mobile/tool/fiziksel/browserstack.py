@@ -102,7 +102,7 @@ class BrowserStack(Saglayici):
     def kos(self, is_, cihaz, dizin):
         no, adres, uc = None, None, UC
         try:
-            g = dict(devices=[cihaz['model']], testPackage=self._yukle(is_['paket']), project='ake-akademi', deviceLogs=True, networkLogs=False, video=True, language='tr', locale='tr_TR')
+            g = dict(devices=[cihaz['model']], testPackage=self._yukle(is_['paket']), project='ake-akademi', deviceLogs=True, networkLogs=False, video=True, language='tr', locale='tr_TR', **({'deviceOrientation': 'landscape'} if is_.get('yatay') else {}))
             no = self.cagir(uc + '/build', json.dumps(g).encode()).get('build_id')
             if not no: raise Durdu('koşu başlamadı')
             adres, d = f'https://app-automate.browserstack.com/builds/{no}', {}

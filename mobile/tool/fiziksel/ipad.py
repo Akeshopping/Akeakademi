@@ -7,7 +7,7 @@ import kos
 from browserstack import DAKIKA_SINIRI, BrowserStack
 from kota import Defter, Durdu
 
-ISLER = [i for i in kos.ISLER if i['ad'] in ('ipad', 'ipad-safari')]          # uygulama, sonra gerçek Safari'de site
+ISLER = [i for i in kos.ISLER if i['ad'] in ('ipad', 'ipad-safari') and os.environ.get('AKE_YALNIZ', '') in ('', i['ad'])]          # uygulama, sonra gerçek Safari'de site
 
 
 def prova(sg):

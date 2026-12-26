@@ -1,6 +1,6 @@
 name: GERÇEK iPad testi (BrowserStack ücretsiz deneme)
 
-# `ipad-prova` etiketi: hiçbir test başlatmadan hesabı, planı ve gerçek iPad listesini doğrular, paketi derler. `ipad-test` etiketi: uygulama listesini ve Safari'de siteyi TEK gerçek iPad'de birer kez koşar.
+# `ipad-prova` etiketi: hiçbir test başlatmadan hesabı, planı ve gerçek iPad listesini doğrular, paketi derler. `ipad-test` etiketi: uygulama listesini ve Safari'de siteyi TEK gerçek iPad'de birer kez koşar. `ipad-safari` etiketi: yalnız Safari koşusu (deneme süresini korur).
 # Kimlik iki depo gizlisidir (Settings > Secrets and variables > Actions): BROWSERSTACK_KULLANICI, BROWSERSTACK_ANAHTAR. Yalnız `prova` ve `kos` adımlarına verilir; çatal PR'lara GitHub gizli vermez.
 # Firebase hattından (fiziksel-cihaz.yml) ve onun kota defterinden bağımsızdır. Plan açıkça ücretsiz/deneme okunmazsa koşu başlamaz.
 on:
@@ -15,7 +15,7 @@ env:
 jobs:
   prova:
     name: iPad bağlantı provası (hiçbir test KOŞMAZ)
-    if: contains(fromJSON('["ipad-prova","ipad-test"]'), github.event.label.name) && github.event.pull_request.head.repo.full_name == github.repository && github.actor == github.repository_owner
+    if: contains(fromJSON('["ipad-prova","ipad-test","ipad-safari"]'), github.event.label.name) && github.event.pull_request.head.repo.full_name == github.repository && github.actor == github.repository_owner
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults: { run: { working-directory: mobile } }
@@ -29,7 +29,7 @@ jobs:
   paket:
     name: iPad paketi
     needs: prova
-    if: github.event.label.name == 'ipad-test'
+    if: contains(fromJSON('["ipad-test","ipad-safari"]'), github.event.label.name)
     runs-on: macos-latest
     timeout-minutes: 60
     defaults: { run: { working-directory: mobile } }
@@ -60,7 +60,7 @@ jobs:
         with: { name: ipad-ios, path: mobile/cihaz-ios }
       - run: (sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg) >/dev/null
       - run: python3 tool/fiziksel/ipad.py kos
-        env: { BROWSERSTACK_KULLANICI: "${{ secrets.BROWSERSTACK_KULLANICI }}", BROWSERSTACK_ANAHTAR: "${{ secrets.BROWSERSTACK_ANAHTAR }}" }
+        env: { BROWSERSTACK_KULLANICI: "${{ secrets.BROWSERSTACK_KULLANICI }}", BROWSERSTACK_ANAHTAR: "${{ secrets.BROWSERSTACK_ANAHTAR }}", AKE_YALNIZ: "${{ github.event.label.name == 'ipad-safari' && 'ipad-safari' || '' }}" }
       - name: Kanıt dalı
         if: always()
         env: { AD: ipad }

@@ -48,7 +48,7 @@ class MenuSekmesi extends StatelessWidget {
               basinca: () => model.menuyeGit(null),
               child: Container(
                 key: const ValueKey('menu-geri'),
-                height: 48,
+                constraints: const BoxConstraints(minHeight: 48),
                 alignment: Alignment.centerLeft,
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 decoration: BoxDecoration(border: Border(bottom: BorderSide(color: t.cizgi))),

@@ -95,4 +95,18 @@ void main() {
     expect(find.text('Limit nedir?'), findsOneWidget);
     expect(t.takeException(), isNull);
   });
+
+  testWidgets('iPhone\'un en büyük yazısında (3,1 kat) "Menü › sayfa" satırı kırpılmaz; normal yazıda satır 48 dp', (t) async {
+    final m = await ac(t, SahteSunucu(), genislik: 402, yukseklik: 874);
+    m.menuyeGit(MenuSayfasi.analiz);
+    await bekle(t);
+    final satir = find.byKey(const ValueKey('menu-geri')), yazi = find.descendant(of: satir, matching: find.text('Menü'));
+    expect(t.getSize(satir).height, 48);
+    t.platformDispatcher.textScaleFactorTestValue = 3.1;
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    await bekle(t);
+    final boy = TextPainter(text: TextSpan(text: 'Menü', style: DefaultTextStyle.of(t.element(yazi)).style.merge(t.widget<Text>(yazi).style)), textScaler: const TextScaler.linear(3.1), textDirection: TextDirection.ltr)..layout();
+    expect(t.getSize(satir).height, greaterThanOrEqualTo(boy.height), reason: 'yazının kendi boyu satıra sığmalı');
+    expect(t.takeException(), isNull);
+  });
 }

@@ -11,6 +11,7 @@ try {
   let d = 0, bitti = false, son = "", yok = 0;
   for (let i = 0; i < 900 && !bitti; i++) {
     const [b, is, tik, var_, adr] = await js("return [window.__CIHAZ&&__CIHAZ.bitti,window.__CIHAZ&&__CIHAZ.istek,window.__CIHAZ&&__CIHAZ.tikla,!!window.__CIHAZ,location.href]"); bitti = !!b;
+    if (!var_) await wd("POST", o + "/frame", { id: null });   /* Safari, tıklamadan sonra "üst çerçeveye dön" isteğini bazen uygulamıyor; sürücü sınanan sitenin çerçevesinde kalıyordu (koşu 160704618361) */
     if (!var_ && ++yok > 50) throw new Error("test sayfası yok; Safari'nin durduğu adres: " + adr);   /* geri tuşu test sayfasından çıkarırsa nedeni görünsün */
     if (tik && tik !== son) { son = tik; await wd("POST", o + "/frame", { id: await bul("#sahne") }); try { await wd("POST", o + "/element/" + (await bul(tik))[KIM] + "/click", {}); } finally { await wd("POST", o + "/frame/parent", {}); } }
     if (is === "yatay ve dikey" && !d) { d = 1; await wd("POST", o + "/window/rect", { width: 560, height: 980 }); } await bekle(tik ? 100 : 600);

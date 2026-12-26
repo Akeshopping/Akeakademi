@@ -5,9 +5,13 @@ import json, os, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import kos
 from browserstack import DAKIKA_SINIRI, BrowserStack
-from kota import Defter, Durdu
+from kota import Defter, Durdu, gh
+from safari_automate import SafariAutomate
 
 ISLER = [i for i in kos.ISLER if i['ad'] in ('ipad', 'ipad-safari') and os.environ.get('AKE_YALNIZ', '') in ('', i['ad'])]          # uygulama, sonra gerçek Safari'de site
+
+
+SAGLAYICI = {'ipad': BrowserStack, 'ipad-safari': SafariAutomate}      # her ürünün planı, süresi ve koşu defteri ayrıdır
 
 
 def prova(sg):
@@ -28,11 +32,11 @@ def prova(sg):
 
 
 def main(k):
-    sg, commit, oz = BrowserStack(), os.environ.get('AKE_COMMIT', ''), os.environ.get('GITHUB_STEP_SUMMARY')
-    if k == 'prova': s, tamam = prova(sg); m = '## iPad bağlantı provası (HİÇBİR TEST KOŞMADI)\n' + '\n'.join(s) + '\n'
+    commit, oz = os.environ.get('AKE_COMMIT', ''), os.environ.get('GITHUB_STEP_SUMMARY')
+    if k == 'prova': p = {ad: prova(S()) for ad, S in SAGLAYICI.items()}; tamam = p['ipad'][1]; m = '## iPad bağlantı provası (HİÇBİR TEST KOŞMADI)\n' + ''.join(f'### {ad}\n' + '\n'.join(s) + '\n' for ad, (s, _) in p.items())
     else:
         # İki iş ayrı uçlardan koşar: birinin paketi hiç çalışmazsa öteki yine denenir
-        satir = [x for i in ISLER for x in kos.yurut(sg, Defter(os.environ['GITHUB_REPOSITORY'], sg.ad, commit), isler=[i], commit=commit)]; m, tamam = kos.tablo(satir), all(x['sonuc'] == 'GECTI' for x in satir)
+        satir = [x for i in ISLER for sg in [SAGLAYICI[i['ad']]()] for x in kos.yurut(sg, Defter(os.environ['GITHUB_REPOSITORY'], sg.ad, commit), isler=[i], commit=commit, onceki=lambda b: kos.onceki_sonuc(b, gh, 'ipad'))]; m, tamam = kos.tablo(satir), all(x['sonuc'] == 'GECTI' for x in satir)
         pathlib.Path('kanit-cihaz/FIZIKSEL.md').write_text(m, encoding='utf-8'); pathlib.Path('kanit-cihaz/fiziksel.json').write_text(json.dumps(satir, ensure_ascii=False, indent=1), encoding='utf-8')
     print(m)
     if oz: open(oz, 'a', encoding='utf-8').write(m)

@@ -49,9 +49,9 @@ def ozetle(is_, d):
     return subprocess.run([sys.executable, 'tool/cihaz_ozet.py', str(d)]).returncode
 
 
-def onceki_sonuc(b, api=gh):
+def onceki_sonuc(b, api=gh, ad='fiziksel'):
     """Bu commit'te daha önce koşmuş işin sonucu, o koşunun kanıt dalından okunur. Okunamıyorsa geçti sayılmaz."""
-    dal = f"kanit/cihaz-fiziksel-{b['commit'][:7]}-{b.get('kosu')}-d{b.get('deneme')}"
+    dal = f"kanit/cihaz-{ad}-{b['commit'][:7]}-{b.get('kosu')}-d{b.get('deneme')}"
     try: l = json.loads(base64.b64decode(api(f"repos/{os.environ['GITHUB_REPOSITORY']}/contents/fiziksel.json?ref={dal}")['content'])); return {**next(x for x in l if x['is'] == b['is'] and x.get('matris')), 'neden': 'önceki koşu: ' + dal}
     except (Durdu, KeyError, ValueError, StopIteration, FileExistsError): return {'sonuc': 'ONCEKI_BILINMIYOR', 'neden': f'daha önce koştu, kanıtı okunamadı ({dal}); kota korunduğu için yinelenmedi'}
 

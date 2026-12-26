@@ -1,14 +1,13 @@
-"""BrowserStack App Automate sağlayıcısı (yalnız gerçek iPad; ücretsiz deneme). Uygulama: flutter-integration-tests/v2/ios, site: xcuitest/v2 (gerçek Safari). Paketler Firebase'dekilerin aynısıdır (cihaz-ios/paket.zip, safari.zip).
+"""BrowserStack App Automate sağlayıcısı (yalnız gerçek iPad; ücretsiz deneme). Uygulama: flutter-integration-tests/v2/ios; paket Firebase'dekinin aynısıdır (cihaz-ios/paket.zip). Site: safari_automate.py.
 Kimlik iki GitHub gizlisinden gelir: BROWSERSTACK_KULLANICI, BROWSERSTACK_ANAHTAR. Koda, günlüğe, kanıta ve komut satırına yazılmaz; hata iletilerinde de geçmez.
 Ücret güvencesi: hesap planı her koşudan önce okunur, açıkça ücretsiz/deneme değilse koşu başlamaz. Bu dosya hiçbir satın alma ya da plan değiştirme ucu çağırmaz."""
-import base64, json, os, pathlib, re, subprocess, tempfile, time, urllib.error, urllib.request, uuid, zipfile
-from firebase import arayuz_hedefi
+import base64, json, os, pathlib, re, time, urllib.error, urllib.request, uuid
 from kota import Durdu
 from saglayici import Saglayici
 
 KOK = 'https://api-cloud.browserstack.com/app-automate'
 UC, SAFARI_UC = '/flutter-integration-tests/v2/ios', '/xcuitest/v2'
-IZINLI = ('api-cloud.browserstack.com', 'api.browserstack.com')          # kimlik yalnız bu adreslere gönderilir
+IZINLI = ('api-cloud.browserstack.com', 'api.browserstack.com', 'hub-cloud.browserstack.com')          # kimlik yalnız bu adreslere gönderilir
 DAKIKA_SINIRI = 60                                                        # denemede 100 dakika var; bir koşu en çok 30 dakika sürer, 60 dakikadan sonra yeni koşu başlamaz
 
 
@@ -20,7 +19,7 @@ class Yonlendirme(urllib.request.HTTPRedirectHandler):
         return r
 
 
-def cagir(yol, govde=None, tur='application/json', ham=False, sure=120):
+def cagir(yol, govde=None, tur='application/json', ham=False, sure=120, yontem=None):
     adres = yol if yol.startswith('https://') else KOK + yol
     if adres.split('/')[2] not in IZINLI: raise Durdu('beklenmeyen adres')
     k, a = os.environ.get('BROWSERSTACK_KULLANICI', ''), os.environ.get('BROWSERSTACK_ANAHTAR', '')
@@ -28,7 +27,7 @@ def cagir(yol, govde=None, tur='application/json', ham=False, sure=120):
     b = {'Authorization': 'Basic ' + base64.b64encode(f'{k}:{a}'.encode()).decode()}
     if govde is not None: b['Content-Type'] = tur
     try:
-        with urllib.request.build_opener(Yonlendirme).open(urllib.request.Request(adres, data=govde, headers=b), timeout=sure) as r: v = r.read()
+        with urllib.request.build_opener(Yonlendirme).open(urllib.request.Request(adres, data=govde, headers=b, method=yontem), timeout=sure) as r: v = r.read()
         return v if ham else json.loads(v)
     except urllib.error.HTTPError as e:
         m = e.read()[:300].decode('utf-8', 'replace').replace(a, '***').replace(k, '***')
@@ -92,12 +91,6 @@ class BrowserStack(Saglayici):
     def paket_uygun(self, is_, cihaz):
         if is_['tur'] != 'ios': raise Durdu('bu hesap yalnız iPad içindir')
         if not pathlib.Path(is_['paket']).exists(): raise Durdu(f"test paketi yok: {is_['paket']}")
-        if is_.get('safari'):
-            arayuz_hedefi(is_['paket'])
-            with zipfile.ZipFile(is_['paket']) as z:
-                if not any('-Runner.app/' in a for a in z.namelist()): raise Durdu('pakette test koşucusu (Runner.app) yok; deneme süresi harcanmadı')
-                if any('.app/' in a and '.dSYM/' in a.split('.app/', 1)[1] for a in z.namelist()): raise Durdu('imzalı test koşucusunun içinde .dSYM var; deneme süresi harcanmadı')
-            if not pathlib.Path(is_['paket']).with_name('paket.zip').exists(): raise Durdu('hedef uygulama paketi (paket.zip) yok; deneme süresi harcanmadı')
 
     def _yukle(self, yol, uc=UC + '/test-package', alan='test_package_url', ad='paket.zip'):
         s = uuid.uuid4().hex
@@ -106,20 +99,10 @@ class BrowserStack(Saglayici):
         if not u: raise Durdu('paket yüklenemedi')
         return u
 
-    def _safari_yukle(self, yol):
-        """İki parça yüklenir: test koşucusu (safari.zip içindeki AkeSafari-Runner.app) ve hedef uygulama (paket.zip içindeki Runner.app; .ipa = Payload/Runner.app). Test hedef uygulamayı açmaz, yalnız Safari'yi sürer; boş AkeBos.app bu hizmette kurulamadı (f410c260, 468f7f85: App Install Failed), Runner.app aynı iPad'e kuruluyor (f8dfdbdd). unzip/zip kullanılır: Python'un zipfile'ı simgesel bağları ve çalıştırma iznini korumaz."""
-        with tempfile.TemporaryDirectory() as t:
-            t = pathlib.Path(t); sh = lambda *a, nerede=t: subprocess.run(a, cwd=nerede, check=True, capture_output=True)
-            try:
-                y = pathlib.Path(yol).resolve(); sh('unzip', '-q', str(y), '-d', 'p'); kosucu = next(t.glob('p/*/*-Runner.app')); sh('unzip', '-q', str(y.with_name('paket.zip')), '*/Runner.app/*', '-d', 'u'); uyg = next(t.glob('u/*/Runner.app'))
-                (t / 'Payload').mkdir(); uyg.rename(t / 'Payload' / uyg.name); sh('zip', '--symlinks', '-qr', 'bos.ipa', 'Payload'); sh('zip', '--symlinks', '-qr', str(t / 'takim.zip'), kosucu.name, nerede=kosucu.parent)
-            except (subprocess.CalledProcessError, StopIteration, OSError) as e: raise Durdu(f'Safari paketi ayrılamadı: {type(e).__name__}')
-            return dict(app=self._yukle(t / 'bos.ipa', SAFARI_UC + '/app', 'app_url', 'bos.ipa'), testSuite=self._yukle(t / 'takim.zip', SAFARI_UC + '/test-suite', 'test_suite_url', 'takim.zip'), enableResultBundle=True)
-
     def kos(self, is_, cihaz, dizin):
-        no, adres, uc = None, None, SAFARI_UC if is_.get('safari') else UC
+        no, adres, uc = None, None, UC
         try:
-            g = dict(devices=[cihaz['model']], **(self._safari_yukle(is_['paket']) if is_.get('safari') else dict(testPackage=self._yukle(is_['paket']))), project='ake-akademi', deviceLogs=True, networkLogs=False, video=True, language='tr', locale='tr_TR')
+            g = dict(devices=[cihaz['model']], testPackage=self._yukle(is_['paket']), project='ake-akademi', deviceLogs=True, networkLogs=False, video=True, language='tr', locale='tr_TR')
             no = self.cagir(uc + '/build', json.dumps(g).encode()).get('build_id')
             if not no: raise Durdu('koşu başlamadı')
             adres, d = f'https://app-automate.browserstack.com/builds/{no}', {}
@@ -132,9 +115,6 @@ class BrowserStack(Saglayici):
             testler = [t for o in oturum for c in self.cagir(f'{uc}/builds/{no}/sessions/{o}')['testcases']['data'] for t in c['testcases']]
             for alan, ad in (('device_log', 'syslog.txt'), ('instrumentation_log', 'xcodebuild.txt')):
                 (dizin / ad).write_bytes(b'\n'.join(self.cagir(u, ham=True) for u in dict.fromkeys(t.get(alan) for t in testler) if u))
-            for n, o in enumerate(oturum if is_.get('safari') else []):       # görüntüler xcresult içindedir; okunamazsa videodan kare alınır, sonuç etkilenmez
-                try: z = dizin / f'sonuc-{n}.zip'; z.write_bytes(self.cagir(f'{uc}/builds/{no}/sessions/{o}/resultbundle', ham=True, sure=600)); subprocess.run(['unzip', '-qo', z.name, '-d', f'sonuc-{n}'], cwd=dizin, capture_output=True); z.unlink()
-                except Durdu as e: (dizin / 'xcresult-yok.md').write_text(str(e), encoding='utf-8')
             v = next((t['video'].split('#')[0] for t in testler if t.get('video')), None)
             if v: (dizin / 'video.mp4').write_bytes(self.cagir(v, ham=True, sure=600))
             return {'matris': no, 'sonuc': 'GECTI' if d.get('status') == 'passed' and testler and all(t.get('status') == 'passed' for t in testler) else 'KALDI', 'adres': adres}

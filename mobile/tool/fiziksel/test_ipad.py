@@ -3,7 +3,7 @@ import json, os, pathlib, sys, tempfile, unittest, urllib.request
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import browserstack as bs, ipad, kos
 from kota import Defter, Durdu
-from test_fiziksel import Saat, SahteGit, safari_paketi
+from test_fiziksel import Saat, SahteGit
 
 IPAD = [{'os': 'ios', 'os_version': '27', 'device': 'iPad 10th', 'realMobile': True}, {'os': 'ios', 'os_version': '26', 'device': 'iPad Air 5', 'realMobile': True}, {'os': 'ios', 'os_version': '26', 'device': 'iPad Pro 11 2025', 'realMobile': True},
         {'os': 'ios', 'os_version': '26', 'device': 'iPhone 17', 'realMobile': True}, {'os': 'ios', 'os_version': '18', 'device': 'iPad 9th', 'realMobile': True}]
@@ -31,13 +31,10 @@ def sg(**k): a = Api(**k); return bs.BrowserStack(cagir=a, uyu=lambda s: None), 
 
 
 class Ipad(unittest.TestCase):
-    def kos(self, s, g=None, commit='c1', no=0, paket=None):
-        self.t = tempfile.TemporaryDirectory(); k = pathlib.Path(self.t.name); ad = 'safari.zip' if no else 'paket.zip'
-        if no: safari_paketi(k / 'paket.zip', icerik=('Release-iphoneos/Runner.app/Info.plist',))
-        else: (k / 'paket.zip').write_bytes(b'zip')
-        if no: safari_paketi(k / ad, icerik=('Debug-iphoneos/AkeBos.app/Info.plist', 'Debug-iphoneos/AkeSafari-Runner.app/Info.plist')) if paket is None else safari_paketi(k / ad, **paket)
+    def kos(self, s, g=None, commit='c1'):
+        self.t = tempfile.TemporaryDirectory(); k = pathlib.Path(self.t.name); (k / 'paket.zip').write_bytes(b'zip')
         def goruntu(d): (d / 'kare-01.jpg').write_bytes(b'x')
-        return kos.yurut(s, Defter('o/r', 'browserstack', commit, api=g or SahteGit(), simdi=Saat()), isler=[{**ipad.ISLER[no], 'paket': str(k / ad)}], kok=k / 'kanit', commit=commit, ozetle=lambda i, d: 0, goruntu=goruntu, onceki=lambda b: {'sonuc': 'GECTI'})
+        return kos.yurut(s, Defter('o/r', 'browserstack', commit, api=g or SahteGit(), simdi=Saat()), isler=[{**ipad.ISLER[0], 'paket': str(k / 'paket.zip')}], kok=k / 'kanit', commit=commit, ozetle=lambda i, d: 0, goruntu=goruntu, onceki=lambda b: {'sonuc': 'GECTI'})
     def test_yalniz_gercek_ipad_secilir(self):
         s, _ = sg(); self.assertEqual(s.cihaz_sec('ipad')['model'], 'iPad Pro 11 2025-26'); self.assertIsNone(s.cihaz_sec('iphone'))
         self.assertIsNone(sg(cihaz=[IPAD[3]])[0].cihaz_sec('ipad')); self.assertIsNone(sg(cihaz=[{**IPAD[2], 'realMobile': False}])[0].cihaz_sec('ipad'))
@@ -49,15 +46,6 @@ class Ipad(unittest.TestCase):
         self.assertEqual(self.kos(sg(sure=[None])[0])[0]['sonuc'], 'DURDU')
     def test_gecen_kosu_kanitiyla_yazilir(self):
         s, a = sg(); r = self.kos(s)[0]; self.assertEqual((r['sonuc'], r['tur'], r['cihaz'], r['matris']), ('GECTI', 'FIZIKSEL', 'iPad Pro 11 2025', 'b1')); self.assertEqual(a.g['devices'], ['iPad Pro 11 2025-26']); self.assertIn(b'zip', a.paket)
-    def test_safari_xcuitest_ucundan_kosar(self):
-        s, a = sg(gunluk=b'AKE_SAFARI|CIHAZ_SONUC gecti=80 kaldi=0'); r = self.kos(s, no=1)[0]
-        self.assertEqual((r['sonuc'], r['is'], r['cihaz'], r['matris']), ('GECTI', 'ipad-safari', 'iPad Pro 11 2025', 'b1'))
-        self.assertEqual((a.g['app'], a.g['testSuite'], a.g['devices'], a.g['enableResultBundle']), ('bs://uygulama', 'bs://takim', ['iPad Pro 11 2025-26'], True))
-        self.assertIn(b'Payload/Runner.app/Info.plist', a.uyg); self.assertNotIn(b'AkeBos', a.uyg); self.assertIn(b'AkeSafari-Runner.app/Info.plist', a.takim); self.assertNotIn(b'Debug-iphoneos', a.takim)
-        self.assertFalse([x for x in a.istek if x.endswith('/test-package')])
-    def test_eksik_safari_paketi_deneme_suresi_harcamaz(self):
-        for p in (dict(hedef=None), dict(icerik=()), dict(), dict(icerik=('Debug-iphoneos/AkeBos.app/Info.plist', 'Debug-iphoneos/AkeSafari-Runner.app/PlugIns/AkeSafari.xctest.dSYM/Contents/Info.plist'))):   # üçüncü: test koşucusu (Runner) yok; dördüncü: imzalı paketin içinde hata ayıklama klasörü
-            s, a = sg(); self.assertEqual(self.kos(s, no=1, paket=p)[0]['sonuc'], 'PAKET_UYGUN_DEGIL'); self.assertFalse([x for x in a.istek if x.endswith(('/build', '/app', '/test-suite'))])
     def test_deneme_suresi_iki_ucun_toplamidir(self):
         s, a = sg(sure=[1800], safari_sure=[1800]); self.assertEqual(s.dakika(), 60); self.assertEqual(self.kos(s)[0]['sonuc'], 'DURDU')
     def test_kalan_ya_da_hic_calismayan_kosu_gecti_sayilmaz(self):

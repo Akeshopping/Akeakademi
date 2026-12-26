@@ -26,7 +26,8 @@ ruby cihaz_paketi/safari_projesi.rb cihaz-ios/safari "$AKE_AG_ADRESI/cihaz-testi
 xcodebuild build-for-testing -project cihaz-ios/safari/AkeSafari.xcodeproj -scheme AkeSafari -derivedDataPath build/ios_safari_c -sdk iphoneos -destination generic/platform=iOS "${IMZA[@]}" | tail -30
 imza_denetle build/ios_safari_c/Build/Products/Debug-iphoneos
 find build/ios_safari_c/Build/Products/Debug-iphoneos/*.app -maxdepth 2 | sed 's#.*Debug-iphoneos/##'
-[ -z "$(find build/ios_safari_c/Build/Products/Debug-iphoneos -name '*.debug.dylib')" ] || { echo 'Safari paketinde .debug.dylib var'; exit 1; }
+[ -z "$(find build/ios_safari_c/Build/Products/Debug-iphoneos/*.app -name '*.debug.dylib' -o -name '*.dSYM')" ] || { echo 'imzalı Safari paketinin içinde .debug.dylib ya da .dSYM var'; exit 1; }
+for a in AkeBos AkeSafari-Runner; do echo "== $a Info.plist"; plutil -p "build/ios_safari_c/Build/Products/Debug-iphoneos/$a.app/Info.plist"; done
 (cd build/ios_safari_c/Build/Products; zip -qr "$KOK/safari.zip" Debug-iphoneos ./*.xctestrun)
 python3 -c "import sys; sys.path.insert(0, 'tool/fiziksel'); from firebase import arayuz_hedefi; arayuz_hedefi(sys.argv[1]); print('Safari paketi: hedef uygulama var')" "$KOK/safari.zip"
 for z in paket safari; do echo "== $z.zip"; unzip -l "$KOK/$z.zip" | grep -E '\.xctestrun|\.app/$|\.xctest/$'; done

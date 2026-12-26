@@ -1,6 +1,6 @@
 name: GERÇEK iPad testi (BrowserStack ücretsiz deneme)
 
-# `ipad-prova` etiketi: hiçbir test başlatmadan hesabı, planı ve gerçek iPad listesini doğrular, paketi derler. `ipad-test` etiketi: uygulama listesini TEK gerçek iPad'de bir kez koşar.
+# `ipad-prova` etiketi: hiçbir test başlatmadan hesabı, planı ve gerçek iPad listesini doğrular, paketi derler. `ipad-test` etiketi: uygulama listesini ve Safari'de siteyi TEK gerçek iPad'de birer kez koşar.
 # Kimlik iki depo gizlisidir (Settings > Secrets and variables > Actions): BROWSERSTACK_KULLANICI, BROWSERSTACK_ANAHTAR. Yalnız `prova` ve `kos` adımlarına verilir; çatal PR'lara GitHub gizli vermez.
 # Firebase hattından (fiziksel-cihaz.yml) ve onun kota defterinden bağımsızdır. Plan açıkça ücretsiz/deneme okunmazsa koşu başlamaz.
 on:
@@ -45,11 +45,11 @@ jobs:
         with: { name: ipad-ios, path: "mobile/cihaz-ios/*.*", retention-days: 7 }
 
   kos:
-    name: GERÇEK iPad · uygulama listesi
+    name: GERÇEK iPad · uygulama ve Safari
     needs: paket
     concurrency: { group: ipad-browserstack, cancel-in-progress: false }
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 100
     permissions: { contents: write }   # yalnız koşu defteri (etiket) ve kanit/cihaz-ipad-* dalı
     defaults: { run: { working-directory: mobile } }
     env: { GH_TOKEN: "${{ github.token }}" }

@@ -1,12 +1,13 @@
-"""BrowserStack App Automate sağlayıcısı (yalnız gerçek iPad; ücretsiz deneme). Uç: flutter-integration-tests/v2/ios. Paket, Firebase'dekinin aynısıdır (cihaz-ios/paket.zip).
+"""BrowserStack App Automate sağlayıcısı (yalnız gerçek iPad; ücretsiz deneme). Uygulama: flutter-integration-tests/v2/ios, site: xcuitest/v2 (gerçek Safari). Paketler Firebase'dekilerin aynısıdır (cihaz-ios/paket.zip, safari.zip).
 Kimlik iki GitHub gizlisinden gelir: BROWSERSTACK_KULLANICI, BROWSERSTACK_ANAHTAR. Koda, günlüğe, kanıta ve komut satırına yazılmaz; hata iletilerinde de geçmez.
 Ücret güvencesi: hesap planı her koşudan önce okunur, açıkça ücretsiz/deneme değilse koşu başlamaz. Bu dosya hiçbir satın alma ya da plan değiştirme ucu çağırmaz."""
-import base64, json, os, pathlib, re, time, urllib.error, urllib.request, uuid
+import base64, json, os, pathlib, re, subprocess, tempfile, time, urllib.error, urllib.request, uuid, zipfile
+from firebase import arayuz_hedefi
 from kota import Durdu
 from saglayici import Saglayici
 
 KOK = 'https://api-cloud.browserstack.com/app-automate'
-UC = '/flutter-integration-tests/v2/ios'
+UC, SAFARI_UC = '/flutter-integration-tests/v2/ios', '/xcuitest/v2'
 IZINLI = ('api-cloud.browserstack.com', 'api.browserstack.com')          # kimlik yalnız bu adreslere gönderilir
 DAKIKA_SINIRI = 60                                                        # denemede 100 dakika var; bir koşu en çok 30 dakika sürer, 60 dakikadan sonra yeni koşu başlamaz
 
@@ -54,14 +55,17 @@ class BrowserStack(Saglayici):
         if d >= DAKIKA_SINIRI: raise Durdu(f'denemenin {d:.0f} dakikası kullanıldı (sınır {DAKIKA_SINIRI}); yeni koşu başlatılmadı')
 
     def _kosular(self):
-        l = self.cagir(UC + '/builds?limit=100')
-        if not isinstance(l, list) or any(not isinstance(x, dict) or not x.get('id') for x in l): raise Durdu('koşu listesi okunamadı')
-        return l
+        t = []
+        for uc in (UC, SAFARI_UC):                                        # deneme süresi iki uçta ortaktır
+            l = self.cagir(uc + '/builds?limit=100')
+            if not isinstance(l, list) or any(not isinstance(x, dict) or not x.get('id') for x in l): raise Durdu('koşu listesi okunamadı')
+            t += [f"{uc}/builds/{x['id']}" for x in l]
+        return t
 
     def dakika(self):
         t = 0
         for x in self._kosular():
-            s = self.cagir(f"{UC}/builds/{x['id']}").get('duration')
+            s = self.cagir(x).get('duration')
             if not isinstance(s, (int, float)): raise Durdu('koşu süresi okunamadı')
             t += s
         return t / 60
@@ -86,32 +90,49 @@ class BrowserStack(Saglayici):
     def katalog(self): return ['', 'Gerçek iPad listesi:'] + [f"- {d['device']} · iPadOS {d['os_version']}" for d in self.ipadler()]
 
     def paket_uygun(self, is_, cihaz):
-        if is_['tur'] != 'ios' or is_.get('safari'): raise Durdu('bu uç yalnız uygulama testini çalıştırır')
+        if is_['tur'] != 'ios': raise Durdu('bu hesap yalnız iPad içindir')
         if not pathlib.Path(is_['paket']).exists(): raise Durdu(f"test paketi yok: {is_['paket']}")
+        if is_.get('safari'):
+            arayuz_hedefi(is_['paket'])
+            with zipfile.ZipFile(is_['paket']) as z:
+                if not any('-Runner.app/' in a for a in z.namelist()): raise Durdu('pakette test koşucusu (Runner.app) yok; deneme süresi harcanmadı')
 
-    def _yukle(self, yol):
+    def _yukle(self, yol, uc=UC + '/test-package', alan='test_package_url', ad='paket.zip'):
         s = uuid.uuid4().hex
-        g = f'--{s}\r\nContent-Disposition: form-data; name="file"; filename="paket.zip"\r\nContent-Type: application/zip\r\n\r\n'.encode() + pathlib.Path(yol).read_bytes() + f'\r\n--{s}--\r\n'.encode()
-        u = self.cagir(UC + '/test-package', g, 'multipart/form-data; boundary=' + s, sure=900).get('test_package_url')
+        g = f'--{s}\r\nContent-Disposition: form-data; name="file"; filename="{ad}"\r\nContent-Type: application/zip\r\n\r\n'.encode() + pathlib.Path(yol).read_bytes() + f'\r\n--{s}--\r\n'.encode()
+        u = self.cagir(uc, g, 'multipart/form-data; boundary=' + s, sure=900).get(alan)
         if not u: raise Durdu('paket yüklenemedi')
         return u
 
+    def _safari_yukle(self, yol):
+        """Test Lab paketi iki parçaya ayrılır: hedef uygulama (.ipa = Payload/AkeBos.app) ve test koşucusu (AkeSafari-Runner.app). unzip/zip kullanılır: Python'un zipfile'ı simgesel bağları ve çalıştırma iznini korumaz."""
+        with tempfile.TemporaryDirectory() as t:
+            t = pathlib.Path(t); sh = lambda *a, nerede=t: subprocess.run(a, cwd=nerede, check=True, capture_output=True)
+            try:
+                sh('unzip', '-q', str(pathlib.Path(yol).resolve()), '-d', 'p'); kosucu = next(t.glob('p/*/*-Runner.app')); uyg = next(x for x in t.glob('p/*/*.app') if x != kosucu)
+                (t / 'Payload').mkdir(); uyg.rename(t / 'Payload' / uyg.name); sh('zip', '--symlinks', '-qr', 'bos.ipa', 'Payload'); sh('zip', '--symlinks', '-qr', str(t / 'takim.zip'), kosucu.name, nerede=kosucu.parent)
+            except (subprocess.CalledProcessError, StopIteration, OSError) as e: raise Durdu(f'Safari paketi ayrılamadı: {type(e).__name__}')
+            return dict(app=self._yukle(t / 'bos.ipa', SAFARI_UC + '/app', 'app_url', 'bos.ipa'), testSuite=self._yukle(t / 'takim.zip', SAFARI_UC + '/test-suite', 'test_suite_url', 'takim.zip'), enableResultBundle=True)
+
     def kos(self, is_, cihaz, dizin):
-        no, adres = None, None
+        no, adres, uc = None, None, SAFARI_UC if is_.get('safari') else UC
         try:
-            g = dict(devices=[cihaz['model']], testPackage=self._yukle(is_['paket']), project='ake-akademi', deviceLogs=True, networkLogs=False, video=True, language='tr', locale='tr_TR')
-            no = self.cagir(UC + '/build', json.dumps(g).encode()).get('build_id')
+            g = dict(devices=[cihaz['model']], **(self._safari_yukle(is_['paket']) if is_.get('safari') else dict(testPackage=self._yukle(is_['paket']))), project='ake-akademi', deviceLogs=True, networkLogs=False, video=True, language='tr', locale='tr_TR')
+            no = self.cagir(uc + '/build', json.dumps(g).encode()).get('build_id')
             if not no: raise Durdu('koşu başlamadı')
             adres, d = f'https://app-automate.browserstack.com/builds/{no}', {}
             for _ in range(70):                                           # en çok 35 dakika
-                self.uyu(30); d = self.cagir(f'{UC}/builds/{no}')
+                self.uyu(30); d = self.cagir(f'{uc}/builds/{no}')
                 if d.get('status') not in ('running', 'queued', None): break
-            else: self.cagir(f'{UC}/builds/{no}/stop', b'{}')              # takılan koşu deneme süresini bitirmesin
+            else: self.cagir(f'{uc}/builds/{no}/stop', b'{}')              # takılan koşu deneme süresini bitirmesin
             (dizin / 'kosu-browserstack.json').write_text(json.dumps({k: d.get(k) for k in ('id', 'status', 'duration', 'start_time', 'devices')}, ensure_ascii=False, indent=1), encoding='utf-8')
             oturum = [s['id'] for x in d.get('devices', []) for s in x.get('sessions', [])]
-            testler = [t for o in oturum for c in self.cagir(f'{UC}/builds/{no}/sessions/{o}')['testcases']['data'] for t in c['testcases']]
+            testler = [t for o in oturum for c in self.cagir(f'{uc}/builds/{no}/sessions/{o}')['testcases']['data'] for t in c['testcases']]
             for alan, ad in (('device_log', 'syslog.txt'), ('instrumentation_log', 'xcodebuild.txt')):
                 (dizin / ad).write_bytes(b'\n'.join(self.cagir(u, ham=True) for u in dict.fromkeys(t.get(alan) for t in testler) if u))
+            for n, o in enumerate(oturum if is_.get('safari') else []):       # görüntüler xcresult içindedir; okunamazsa videodan kare alınır, sonuç etkilenmez
+                try: z = dizin / f'sonuc-{n}.zip'; z.write_bytes(self.cagir(f'{uc}/builds/{no}/sessions/{o}/resultbundle', ham=True, sure=600)); subprocess.run(['unzip', '-qo', z.name, '-d', f'sonuc-{n}'], cwd=dizin, capture_output=True); z.unlink()
+                except Durdu as e: (dizin / 'xcresult-yok.md').write_text(str(e), encoding='utf-8')
             v = next((t['video'].split('#')[0] for t in testler if t.get('video')), None)
             if v: (dizin / 'video.mp4').write_bytes(self.cagir(v, ham=True, sure=600))
             return {'matris': no, 'sonuc': 'GECTI' if d.get('status') == 'passed' and testler and all(t.get('status') == 'passed' for t in testler) else 'KALDI', 'adres': adres}

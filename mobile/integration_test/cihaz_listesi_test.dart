@@ -104,7 +104,7 @@ Future<bool> _guvenliDepoVar() async {
 /// Ekranı çevirir: Android'de cihaz sürücüsü, iPad simülatöründe Mac'teki sürücü (iPadOS uygulamanın yön isteğini dinlemez), iPhone'da uygulamanın yön isteği.
 Future<void> _yonVer(WidgetTester t, bool yatay) async {
   if (_surucuVar || (_simSurucu && t.view.physicalSize.shortestSide / t.view.devicePixelRatio >= 600)) {
-    await _surucu('yon|${yatay ? 1 : 0}');
+    await _surucu('yon|${yatay ? 1 : 0}', sn: _surucuVar ? 45 : 150); // simülatör penceresi ilk döndürmede açılır, yüklü makinede 45 sn'yi aşabiliyor
   } else {
     await SystemChrome.setPreferredOrientations(yatay ? [DeviceOrientation.landscapeLeft] : [DeviceOrientation.portraitUp]);
   }

@@ -210,6 +210,26 @@ final class CihazSurucusu {
         yap("ekran|A9-uygulama-kapandi");
         oneGetir();   // arka planda kare çizilmez, test sonsuza dek bekler (koşu 51657515610: 27 dk boşa): uygulama öne alınır, madde KALDI yazılır
         return "uygulama kapandi";
+      // Ekranın kenarından gerçek dokunuşla geri kaydırma (Android'in hareketle gezinmesi). d: hareketin süresi (ms). Yanıt uygulamanın önde kalıp kalmadığını söyler; ekranın değiştiğine Dart testi bakar.
+      case "kaydir": {
+        java.util.regex.Matcher e = java.util.regex.Pattern.compile("cur=(\\d+)x(\\d+)").matcher(sh("dumpsys window displays"));
+        if (!e.find()) return "YAPILMADI ekran boyu okunamadı";
+        int en = Integer.parseInt(e.group(1)), boy = Integer.parseInt(e.group(2));
+        sh("input swipe 2 " + boy / 2 + " " + en * 7 / 10 + " " + boy / 2 + " " + Integer.parseInt(d));
+        bekle(800);
+        if (uygulamaOnde()) return "tamam";
+        yap("ekran|A9b-uygulama-kapandi");
+        oneGetir();
+        return "uygulama kapandi";
+      }
+      // Hareketle gezinme: 1 = aç, 0 = üç düğmeli gezinmeye dön (yalnız testin kendisi açtıysa). Yanıt: "acikti" | "acildi" | "tamam"
+      case "hareket": {
+        if (d.equals("0")) { sh("cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton"); bekle(3000); return "tamam"; }
+        if (sh("settings get secure navigation_mode").equals("2")) return "acikti";
+        sh("cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.gestural");
+        for (int i = 0; i < 10; i++) { bekle(1000); if (sh("settings get secure navigation_mode").equals("2")) { bekle(3000); return "acildi"; } }
+        return "YAPILMADI bu cihazda hareketle gezinme adb ile açılmadı (navigation_mode=" + sh("settings get secure navigation_mode") + ")";
+      }
       case "bol": {
         if (d.equals("0")) {
           sh("am force-stop com.android.settings");

@@ -16,6 +16,7 @@ import 'package:ake_akademi/ui/esik_kapisi.dart';
 import 'package:ake_akademi/ui/kok.dart';
 import 'package:ake_akademi/ui/palet.dart';
 import 'package:ake_akademi/ui/soru.dart';
+import 'package:ake_akademi/ui/tema.dart' show AkeDokun;
 import 'package:ake_akademi/veri/api.dart';
 import 'package:ake_akademi/veri/deneme_plani.dart';
 import 'package:ake_akademi/veri/hesap_verisi.dart';
@@ -107,6 +108,18 @@ Future<void> _yonVer(WidgetTester t, bool yatay) async {
     await _surucu('yon|${yatay ? 1 : 0}', sn: _surucuVar ? 45 : 150); // simülatör penceresi ilk döndürmede açılır, yüklü makinede 45 sn'yi aşabiliyor
   } else {
     await SystemChrome.setPreferredOrientations(yatay ? [DeviceOrientation.landscapeLeft] : [DeviceOrientation.portraitUp]);
+  }
+}
+
+/// Pencere değiştikçe boyunu (dp) kaydeder.
+class _PencereBoylari with WidgetsBindingObserver {
+  final WidgetTester t;
+  final gorulen = <String>[];
+  _PencereBoylari(this.t);
+  @override
+  void didChangeMetrics() {
+    final x = '${t.gen.round()}x${t.yuk.round()}';
+    if (gorulen.isEmpty || gorulen.last != x) gorulen.add(x);
   }
 }
 
@@ -1008,6 +1021,16 @@ void main() {
         }
       }
       expect(ortulen, isEmpty, reason: 'sistem çubuğu ya da çentik altında kalanlar (pay ${pay.left.round()}/${pay.right.round()}, en ${t.gen.round()})');
+      // Katlanabilir (gerçek Pixel 9 Pro Fold bulgusu, matrix-15cjbnevuenjl): iki yarılı düzende kısa soru şıklarla aynı hizada başlar
+      final ust = _k('soru-yatay-ust').evaluate().isNotEmpty;
+      _yaz('AKE_ORTAM|C2 ${yatay ? 'yatay' : 'dikey'} iki yarılı düzen=$ust');
+      if (ust) {
+        final yazilar = find.descendant(of: _k('soru-yatay-ust'), matching: find.byType(Text));
+        final sol = [for (var i = 0; i < yazilar.evaluate().length; i++) t.getRect(yazilar.at(i)).left].reduce((a, b) => a < b ? a : b);
+        final sik = t.getRect(find.ancestor(of: find.descendant(of: _k('soru-yatay-alt'), matching: find.text('b')), matching: find.byType(AkeDokun)).first).left;
+        _yaz('AKE_ORTAM|C2 soru solu=${sol.round()} şık solu=${sik.round()}');
+        expect(sol, closeTo(sik, 24), reason: 'soru ile şıklar aynı sol hizada başlar');
+      }
       await resim('C2-${yatay ? 'yatay' : 'dikey'}');
     }
     await t.bas(find.text('Cevapla'));
@@ -1020,7 +1043,8 @@ void main() {
     Navigator.of(t.element(find.byType(Scaffold).first)).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: m, adet: 2)));
     await t.gelsin(find.text('Soru 1?'));
     await t.bas(find.text('b'));
-    final alan = t.gen * t.yuk;
+    final alan = t.gen * t.yuk, boylar = _PencereBoylari(t);
+    WidgetsBinding.instance.addObserver(boylar);
     await _surucu('bol|1', sn: 60);
     try {
       for (var i = 0; i < 40 && t.gen * t.yuk > alan * .8; i++) {
@@ -1039,7 +1063,12 @@ void main() {
     } finally {
       await _surucu('bol|0', sn: 60);
       await t.otur(15);
+      WidgetsBinding.instance.removeObserver(boylar);
+      // Taşma, bölme kapanırken pencere bir an kısalınca çıkmıştı (gerçek Lenovo Tab P12, matrix-1cihdf13u6ysg): hangi boylardan geçildiği yazılır
+      _yaz('AKE_ORTAM|C3 pencere boyları (dp)=${boylar.gorulen.join(', ')}');
     }
+    expect(t.takeException(), isNull, reason: 'bölme kapanırken taşma: ${boylar.gorulen.join(', ')}');
+    await resim('C3-kapandi');
   });
 
   _madde('C4', 'Oturum başka yerde kapanınca giriş istenir, önceki öğrencinin adı kalmaz', (t) async {
@@ -1050,5 +1079,33 @@ void main() {
     await m.api.ben().then((_) {}, onError: (_) {});
     await t.gelsin(_k('oturumBitti'));
     expect(find.textContaining('Gizli Ad'), findsNothing);
+  });
+
+  // En sonda durur: hareketle gezinmeyi açmak sistem ayarını değiştirir, öteki maddeleri etkilemesin.
+  _madde('A9b', 'Ekranın kenarından geri kaydırma: Plan → Menü → Ana sayfa, uygulama kapanmaz', (t) async {
+    if (!Platform.isAndroid) throw _Yapilmadi('yalnız Android hareketi');
+    final m = await _ac(t, _hesap()), ilk = await _surucu('hareket|1', sn: 60);
+    _yaz('AKE_ORTAM|A9b hareketle gezinme: $ilk');
+    try {
+      m.menuyeGit(MenuSayfasi.plan);
+      await t.otur(15);
+      for (final (ad, oldu) in [('Plan → Menü', () => m.sekme == 4 && m.menuSayfasi == null), ('Menü → Ana sayfa', () => m.sekme == 0)]) {
+        // Hareket yalnız ekranda hiçbir şey değişmediyse yinelenir; kaçıncıda algılandığı yazılır.
+        var deneme = 0;
+        while (!oldu() && deneme < 3) {
+          deneme++;
+          expect(await _surucu('kaydir|${250 * deneme * deneme}'), 'tamam', reason: '$ad: geri kaydırması uygulamayı kapatmamalı');
+          for (var i = 0; i < 25 && !oldu(); i++) {
+            await t.otur(2);
+          }
+        }
+        expect(oldu(), isTrue, reason: '$ad: geri kaydırması $deneme denemede algılanmadı (sekme=${m.sekme}, sayfa=${m.menuSayfasi?.name})');
+        _yaz('AKE_ORTAM|A9b $ad $deneme. denemede');
+        await t.otur(8);
+        await resim('A9b-${ad.startsWith('Plan') ? 'menu' : 'ana'}');
+      }
+    } finally {
+      if (ilk == 'acildi') await _surucu('hareket|0', sn: 60);
+    }
   });
 }

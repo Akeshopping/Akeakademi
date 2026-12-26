@@ -56,13 +56,14 @@ class Yukleniyor extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.ake;
     return MentesedenAsagi(child: Center(
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
+      // Bölünmüş ekranın kısa penceresinde sığmazsa kaydırılır, taşmaz
+      child: SingleChildScrollView(primary: false, child: Column(mainAxisSize: MainAxisSize.min, children: [
         const AmblemKutu(boyut: 44),
         const SizedBox(height: 18),
         SizedBox(width: 120, child: LinearProgressIndicator(minHeight: 3, borderRadius: BorderRadius.circular(3), color: t.mercan, backgroundColor: t.cizgi)),
         const SizedBox(height: 14),
         Text(metin, style: TextStyle(color: t.murekkep2)),
-      ]),
+      ])),
     ));
   }
 }

@@ -1,0 +1,24 @@
+failed - testD2EşikKapısıSüresiVeAkıcılığı97KareninEnAz88IÇizilirIlkKare1SnIçindeGelirToplamEnÇok66Sn: ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following TestFailure was thrown running a test:
+Expected: a value greater than or equal to <88>
+  Actual: <85>
+   Which: is not a value greater than or equal to <88>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/runner/work/Akeakademi/Akeakademi/mobile/integration_test/cihaz_listesi_test.dart:710:5)
+<asynchronous suspension>
+#5      _madde.<anonymous closure> (file:///Users/runner/work/Akeakademi/Akeakademi/mobile/integration_test/cihaz_listesi_test.dart:115:9)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+<asynchronous suspension>
+
+This was caught by the test expectation on the following line:
+  file:///Users/runner/work/Akeakademi/Akeakademi/mobile/integration_test/cihaz_listesi_test.dart line 710
+The test description was:
+  D2 · Eşik Kapısı süresi ve akıcılığı: 97 karenin en az 88'i
+  çizilir, ilk kare 1 sn içinde gelir, toplam en çok 6,6 sn
+═════════════════════════════════════════════════════════════════

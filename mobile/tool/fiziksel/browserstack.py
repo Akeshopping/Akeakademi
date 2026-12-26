@@ -96,6 +96,8 @@ class BrowserStack(Saglayici):
             arayuz_hedefi(is_['paket'])
             with zipfile.ZipFile(is_['paket']) as z:
                 if not any('-Runner.app/' in a for a in z.namelist()): raise Durdu('pakette test koşucusu (Runner.app) yok; deneme süresi harcanmadı')
+                if any('.app/' in a and '.dSYM/' in a.split('.app/', 1)[1] for a in z.namelist()): raise Durdu('imzalı test koşucusunun içinde .dSYM var; deneme süresi harcanmadı')
+            if not pathlib.Path(is_['paket']).with_name('paket.zip').exists(): raise Durdu('hedef uygulama paketi (paket.zip) yok; deneme süresi harcanmadı')
 
     def _yukle(self, yol, uc=UC + '/test-package', alan='test_package_url', ad='paket.zip'):
         s = uuid.uuid4().hex
@@ -105,11 +107,11 @@ class BrowserStack(Saglayici):
         return u
 
     def _safari_yukle(self, yol):
-        """Test Lab paketi iki parçaya ayrılır: hedef uygulama (.ipa = Payload/AkeBos.app) ve test koşucusu (AkeSafari-Runner.app). unzip/zip kullanılır: Python'un zipfile'ı simgesel bağları ve çalıştırma iznini korumaz."""
+        """İki parça yüklenir: test koşucusu (safari.zip içindeki AkeSafari-Runner.app) ve hedef uygulama (paket.zip içindeki Runner.app; .ipa = Payload/Runner.app). Test hedef uygulamayı açmaz, yalnız Safari'yi sürer; boş AkeBos.app bu hizmette kurulamadı (f410c260, 468f7f85: App Install Failed), Runner.app aynı iPad'e kuruluyor (f8dfdbdd). unzip/zip kullanılır: Python'un zipfile'ı simgesel bağları ve çalıştırma iznini korumaz."""
         with tempfile.TemporaryDirectory() as t:
             t = pathlib.Path(t); sh = lambda *a, nerede=t: subprocess.run(a, cwd=nerede, check=True, capture_output=True)
             try:
-                sh('unzip', '-q', str(pathlib.Path(yol).resolve()), '-d', 'p'); kosucu = next(t.glob('p/*/*-Runner.app')); uyg = next(x for x in t.glob('p/*/*.app') if x != kosucu)
+                y = pathlib.Path(yol).resolve(); sh('unzip', '-q', str(y), '-d', 'p'); kosucu = next(t.glob('p/*/*-Runner.app')); sh('unzip', '-q', str(y.with_name('paket.zip')), '*/Runner.app/*', '-d', 'u'); uyg = next(t.glob('u/*/Runner.app'))
                 (t / 'Payload').mkdir(); uyg.rename(t / 'Payload' / uyg.name); sh('zip', '--symlinks', '-qr', 'bos.ipa', 'Payload'); sh('zip', '--symlinks', '-qr', str(t / 'takim.zip'), kosucu.name, nerede=kosucu.parent)
             except (subprocess.CalledProcessError, StopIteration, OSError) as e: raise Durdu(f'Safari paketi ayrılamadı: {type(e).__name__}')
             return dict(app=self._yukle(t / 'bos.ipa', SAFARI_UC + '/app', 'app_url', 'bos.ipa'), testSuite=self._yukle(t / 'takim.zip', SAFARI_UC + '/test-suite', 'test_suite_url', 'takim.zip'), enableResultBundle=True)

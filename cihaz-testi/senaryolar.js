@@ -69,7 +69,8 @@ async function yazBir(cerceve, yol) {   /* siteyi boş çerçeveye yazar (belgen
     window.__cerceveYaz = w => { if (w !== cerceve.contentWindow) return; clearTimeout(z); window.__cerceveYaz = null; ACILAN++; w.document.open(); w.document.write(HTML.replace(/<head>/i, "<head><script>parent.__kurCerceve(window)<\/script>")); w.document.close(); tamam(w); };
     const im = Math.random().toString(36).slice(2); cerceve.src = "/cihaz-bos.html?" + im + "#" + yol;
     /* iPad simülatörü (koşu 51871393004): boş çerçeve açılmış (complete) ama haber vermemişti. Haber 3 saniyede gelmezse çerçevenin kendi zamanlayıcısından yeniden istenir. */
-    const yokla = setInterval(() => { const w = cerceve.contentWindow; if (!window.__cerceveYaz) return clearInterval(yokla); if (say(() => w.document.readyState === "complete" && w.document.URL.includes(im))) w.setTimeout("parent.__cerceveYaz&&parent.__cerceveYaz(window)", 0); }, 3000); setTimeout(() => clearInterval(yokla), 25000); });
+    const bu = window.__cerceveYaz, yokla = setInterval(() => { const w = cerceve.contentWindow; if (window.__cerceveYaz !== bu) return clearInterval(yokla);   /* yalnız BU isteğin yoklaması: sonraki sayfa açılırken eskisi yeniden yazılmasın */
+      if (say(() => w.document.readyState === "complete" && w.document.URL.includes(im))) w.setTimeout("parent.__cerceveYaz&&parent.__cerceveYaz(window)", 0); }, 3000); setTimeout(() => clearInterval(yokla), 25000); });
 }
 const say = f => { try { return f(); } catch (x) { return undefined; } };
 async function bek(f, ms = 9000) { const t = Date.now(); while (Date.now() - t < ms) { if (say(f)) return true; await bekle(60); } return !!say(f); }

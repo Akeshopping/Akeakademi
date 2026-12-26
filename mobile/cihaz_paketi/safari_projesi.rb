@@ -3,7 +3,8 @@ require 'xcodeproj'; require 'fileutils'
 dizin, adres = ARGV; FileUtils.mkdir_p(dizin)
 File.write("#{dizin}/SafariTesti.swift", File.read("#{__dir__}/ios/SafariTesti.swift").sub('__ADRES__', adres))
 p = Xcodeproj::Project.new("#{dizin}/AkeSafari.xcodeproj")
-ortak = { 'SWIFT_VERSION' => '5.0', 'GENERATE_INFOPLIST_FILE' => 'YES', 'TARGETED_DEVICE_FAMILY' => '1,2', 'SUPPORTED_PLATFORMS' => 'iphoneos iphonesimulator' }
+ortak = { 'SWIFT_VERSION' => '5.0', 'GENERATE_INFOPLIST_FILE' => 'YES', 'TARGETED_DEVICE_FAMILY' => '1,2', 'SUPPORTED_PLATFORMS' => 'iphoneos iphonesimulator',
+  'ENABLE_DEBUG_DYLIB' => 'NO' }   # Debug derlemesi kodu ayrı bir .debug.dylib'e koyar; sağlayıcı paketi yeniden imzalarken kurulum düşebilir (BrowserStack f410c260: App Install Failed)
 # Boş hedef uygulama: Test Lab, arayüz testinin paketinde UITargetAppPath ister (BosUygulama.swift)
 FileUtils.cp("#{__dir__}/ios/BosUygulama.swift", dizin)
 b = p.new_target(:application, 'AkeBos', :ios, '16.4')

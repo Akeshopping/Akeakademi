@@ -153,6 +153,24 @@ final class CihazSurucusu {
     return "tamam";
   }
 
+  /**
+   * Sol kenardan sağa parmak kaydırması. `input swipe` ayrı bir süreçtir; yüklü cihazda ara hareketleri geciktiriyor ve sistem hareketi hiç başlatmıyordu
+   * (koşu 51949716876: "onGestureFinished called while no gesture is started"). Burada her ara hareketin zamanı hareketin kendi süresine göre yazılır.
+   */
+  private static void kenardan(int en, float y, int sure) throws Exception {
+    final int adim = 24;
+    long bas = android.os.SystemClock.uptimeMillis();
+    for (int i = 0; i <= adim + 1; i++) {
+      long an = bas + (long) Math.min(i, adim) * sure / adim + (i > adim ? 8 : 0);
+      while (android.os.SystemClock.uptimeMillis() < an) bekle(2);
+      int tur = i == 0 ? android.view.MotionEvent.ACTION_DOWN : i > adim ? android.view.MotionEvent.ACTION_UP : android.view.MotionEvent.ACTION_MOVE;
+      android.view.MotionEvent h = android.view.MotionEvent.obtain(bas, an, tur, 1 + en * .7f * Math.min(i, adim) / adim, y, 0);
+      h.setSource(android.view.InputDevice.SOURCE_TOUCHSCREEN);
+      ua().injectInputEvent(h, false);
+      h.recycle();
+    }
+  }
+
   private static String yap(String k) throws Exception {
     String[] p = k.split("\\|");
     String d = p.length > 1 ? p[1] : "";
@@ -215,7 +233,7 @@ final class CihazSurucusu {
         java.util.regex.Matcher e = java.util.regex.Pattern.compile("cur=(\\d+)x(\\d+)").matcher(sh("dumpsys window displays"));
         if (!e.find()) return "YAPILMADI ekran boyu okunamadı";
         int en = Integer.parseInt(e.group(1)), boy = Integer.parseInt(e.group(2));
-        sh("input swipe 2 " + boy / 2 + " " + en * 7 / 10 + " " + boy / 2 + " " + Integer.parseInt(d));
+        kenardan(en, boy / 2f, Integer.parseInt(d));
         bekle(800);
         if (uygulamaOnde()) return "tamam";
         yap("ekran|A9b-uygulama-kapandi");

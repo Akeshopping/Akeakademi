@@ -6,6 +6,11 @@ cd "$(dirname "$0")/.."; mkdir -p kanit-cihaz cihaz-ios
 TANIM=(--dart-define=AKE_COMMIT="${AKE_COMMIT:-yerel}" --dart-define=AKE_AG_ADRESI="${AKE_AG_ADRESI:-}")
 KOD=0
 sinir() { local s=$1; shift; perl -e 'alarm shift; exec @ARGV' "$s" "$@"; }   # macOS'ta timeout yok; asılı kalan adım işi bitirmesin
+yuk() { sysctl -n vm.loadavg | tr -d '{}' | awk '{print $1}'; }
+# Simülatör ilk açılışta dakikalarca arka plan işi yapar. iPhone'da bu süre derlemeyle geçiyordu, iPad'de derleme hazır olduğundan test bu işlerle aynı anda başlıyordu
+# (koşu 51954226334: aynı kareleri iPhone 10 ms'de, iPad 40 ms'de çözdü). Test, yük çekirdek sayısının altına inince başlar; en çok 8 dk beklenir. Beklentiler değişmez.
+durul() { local b=$SECONDS n; n=$(sysctl -n hw.ncpu); echo "yük: başta $(yuk), çekirdek $n"; ps -Aro %cpu,comm | head -6; sleep 60
+  while [ $((SECONDS - b)) -lt 480 ] && awk "BEGIN{exit !($(yuk) > $n)}"; do sleep 15; done; echo "yük: $((SECONDS - b)) sn sonra $(yuk)"; ps -Aro %cpu,comm | head -6; }
 udid() { xcrun simctl list devices available -j | python3 -c "
 import sys, json, re
 d = json.load(sys.stdin)['devices']
@@ -21,8 +26,9 @@ for AD in iPhone iPad; do
   xcrun simctl spawn "$U" log stream --level debug --style compact --predicate 'eventMessage CONTAINS "AKE_"' > "$K/syslog.txt" & LP=$!
   xcrun simctl ui "$U" content_size large 2>/dev/null
   P=$(sed -n 's/.*PRODUCT_BUNDLE_IDENTIFIER = \(.*\);/\1/p' ios/Runner.xcodeproj/project.pbxproj | grep -v RunnerTests | head -1); bash tool/simulator_surucu.sh "$U" "$P" "$K/syslog.txt" > "$K/simulator-surucu.txt" 2>&1 & SP=$!
+  durul 2>&1 | tee "$K/yuk.txt"; (while sleep 20; do echo "$(date -u +%T) $(yuk)"; ps -Aro %cpu,comm | sed -n 2,4p; done) >> "$K/yuk.txt" 2>/dev/null & YP=$!
   date -u; sinir 2400 xcodebuild test -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug -destination "id=$U" -derivedDataPath build/ios_cihaz_sim -parallel-testing-enabled NO -only-testing:RunnerTests -resultBundlePath "$K/uygulama.xcresult" > "$K/xcodebuild.txt" 2>&1 || { KOD=1; tail -60 "$K/xcodebuild.txt"; }
-  sleep 2; kill $LP $SP 2>/dev/null; xcrun simctl ui "$U" content_size large 2>/dev/null; cat "$K/simulator-surucu.txt"
+  sleep 2; kill $LP $SP $YP 2>/dev/null; xcrun simctl ui "$U" content_size large 2>/dev/null; cat "$K/simulator-surucu.txt"
   python3 tool/cihaz_ozet.py "$K" || KOD=1
   S=$K-safari; mkdir -p "$S"
   xcrun simctl launch "$U" com.apple.mobilesafari >/dev/null 2>&1; sleep 25; xcrun simctl terminate "$U" com.apple.mobilesafari 2>/dev/null   # ilk açılış yavaş: önceden bir kez açılır

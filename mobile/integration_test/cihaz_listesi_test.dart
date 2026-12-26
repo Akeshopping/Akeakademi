@@ -1094,7 +1094,7 @@ void main() {
         var deneme = 0;
         while (!oldu() && deneme < 3) {
           deneme++;
-          expect(await _surucu('kaydir|${250 * deneme * deneme}'), 'tamam', reason: '$ad: geri kaydırması uygulamayı kapatmamalı');
+          expect(await _surucu('kaydir|${100 + 150 * deneme}'), 'tamam', reason: '$ad: geri kaydırması uygulamayı kapatmamalı');
           for (var i = 0; i < 25 && !oldu(); i++) {
             await t.otur(2);
           }

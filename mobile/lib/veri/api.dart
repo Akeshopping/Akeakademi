@@ -368,9 +368,9 @@ class AkeApi {
   }
 
   /// Bir alanı KOŞULLU yazar (`_b` = okunan sürüm, `_h` = bu hesap). Araya başka yazma girdiyse [HataTuru.cakisma] (409) fırlar;
-  /// çağıran yeniden okuyup uygular. Yalnız profil, plan ve yanlış defteri (öğrendim işareti) için kullanılır; `stats` mobilden YAZILMAZ (sunucu hesaplar).
+  /// çağıran yeniden okuyup uygular. Yalnız profil, plan, yanlış defteri (öğrendim işareti) ve tekrar kartları için kullanılır; `stats` mobilden YAZILMAZ (sunucu hesaplar).
   Future<int> veriYaz(String alan, Map<String, dynamic> belge, int okunanSurum) async {
-    assert(alan == 'plan' || alan == 'profile' || alan == 'mistakes');
+    assert(alan == 'plan' || alan == 'profile' || alan == 'mistakes' || alan == 'cards');
     final g = Map<String, dynamic>.from(belge)..remove('_u');
     g['_b'] = okunanSurum;
     if (_hesapId != null) g['_h'] = _hesapId;
@@ -387,6 +387,21 @@ class AkeApi {
     return (y['bekleyen'] as num?)?.toInt() ?? 0;
   }
 }
+
+/// Hesaptaki çalışmadan kazanılan rozetleri sunucuya hesaplatır (lib/rozet.js). İstemci rozet adı GÖNDERMEZ. Dönen: kazanılmış rozet kimlikleri.
+extension RozetUcu on AkeApi {
+  Future<Set<String>> rozetKontrol({required int tzDk, String? beklenenHesap}) async {
+    final y = await _istek('POST', '/api/soru/rozet', govde: {'tz': tzDk}, beklenenHesap: beklenenHesap);
+    return rozetKimlikleri(y['rozetler']);
+  }
+}
+
+/// `stats.badges` → kazanılmış rozet kimlikleri (site: kimlik → kazanma zamanı).
+Set<String> rozetKimlikleri(Object? v) => {
+      if (v is Map)
+        for (final e in v.entries)
+          if (e.value is num && (e.value as num) > 0) '${e.key}',
+    };
 
 /// Biten bir odak turunu (25 dk) günün odak dakikasına ekletir. [tur] tek seferliktir (tekrar çağrı çift saymaz).
 /// Dönen sayı: sunucudaki günün toplam odak dakikası.

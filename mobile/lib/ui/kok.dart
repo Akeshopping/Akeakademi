@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../durum/uygulama.dart';
 import 'acilis.dart';
+import 'acilis_sahneleri.dart';
 import 'ake_tasarim.dart';
+import 'esik_kapisi.dart';
 import 'giris.dart';
 import 'ortak.dart';
 import 'kabuk.dart';
@@ -39,6 +41,14 @@ class _AkeUygulamasiState extends State<AkeUygulamasi> {
 
   ThemeData _tema(bool koyu, bool kontrast) => akeTema(koyu: koyu, palet: model.palet, ozel: model.ozelRenk, kontrast: kontrast, hareket: model.hareket);
 
+  Widget _acilis() => !model.acilisTurBelli
+      ? const ColoredBox(color: AkeTok.murekkepSabit) // kayıtlı seçim okunana kadar (birkaç kare): yanlış animasyon başlayıp değişmesin
+      : switch (model.acilisTur) {
+          'ake' => AcilisKatmani(bitti: model.acilisBitti),
+          'esik' => EsikKapisi(key: const ValueKey('acilis-esik'), palet: model.ozelRenk == null ? model.palet : 'ozel', bitti: model.acilisBitti),
+          _ => AcilisSahnesi(key: ValueKey('acilis-${model.acilisTur}'), tur: model.acilisTur, bitti: model.acilisBitti),
+        };
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -61,11 +71,11 @@ class _AkeUygulamasiState extends State<AkeUygulamasi> {
             hareket: model.hareket,
             sistemAz: mq.disableAnimations,
             child: MediaQuery(
-              data: mq.copyWith(highContrast: model.kontrast == null ? mq.highContrast : model.kontrast == 'yuksek', disableAnimations: mq.disableAnimations || model.hareket == 'kapali'),
-              child: CamAlani(cam: model.cam, child: Stack(children: [
+              data: mq.copyWith(highContrast: model.kontrast == null ? mq.highContrast : model.kontrast == 'yuksek', disableAnimations: mq.disableAnimations || model.hareket == 'kapali', textScaler: yaziOlcegi(mq.textScaler, model.yazi)),
+              child: CamAlani(cam: model.cam, child: _EnAzBoy(boy: mq.size.height, child: Stack(children: [
                 Positioned.fill(child: child ?? const SizedBox.shrink()),
-                if (model.acilisOynat) Positioned.fill(child: AcilisKatmani(bitti: model.acilisBitti)),
-              ])),
+                if (model.acilisOynat) Positioned.fill(child: _acilis()),
+              ]))),
             ),
           );
         },
@@ -93,5 +103,20 @@ class _AkeUygulamasiState extends State<AkeUygulamasi> {
         }),
       ),
     );
+  }
+}
+
+/// Bölünmüş ekran açılıp kapanırken pencere bir an birkaç satırlık yüksekliğe iner; sabit üst ve alt çubuklar oraya sığmaz (gerçek Lenovo Tab P12: 6,2 piksel taşma).
+/// Android'in en küçük bölmesi 220 dp'dir. Pencere bundan kısayken ekran 220 dp olarak çizilir ve alttan kırpılır; 220 dp ve üstünde hiçbir şey değişmez.
+class _EnAzBoy extends StatelessWidget {
+  final double boy;
+  final Widget child;
+  const _EnAzBoy({required this.boy, required this.child});
+  static const enAz = 220.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final b = boy < enAz ? enAz : boy;
+    return OverflowBox(alignment: Alignment.topCenter, minHeight: b, maxHeight: b, child: child);
   }
 }

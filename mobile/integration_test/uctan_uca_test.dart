@@ -8,6 +8,8 @@ import 'package:ake_akademi/durum/uygulama.dart';
 import 'package:ake_akademi/ui/kok.dart';
 import 'package:ake_akademi/ui/soru.dart';
 import 'package:ake_akademi/veri/api.dart';
+import 'package:ake_akademi/veri/gelisim_kurallari.dart';
+import 'package:ake_akademi/veri/hesap_verisi.dart';
 import 'package:ake_akademi/veri/ilerleme.dart';
 import 'package:ake_akademi/veri/oturum_deposu.dart';
 import 'package:flutter/material.dart';
@@ -105,10 +107,23 @@ extension on WidgetTester {
   }
 }
 
+/// Cihazın güvenli deposu. İmzasız iOS SİMÜLATÖRÜ -34018 verirse oturum bu koşuda bellekte tutulur ve günlüğe yazılır (güvenli depo o ortamda sınanmış SAYILMAZ).
+OturumDeposu _depo = GuvenliDepo();
+Future<void> _depoSec() async {
+  try {
+    await GuvenliDepo().sil();
+    await GuvenliAyar().yaz('uctan_uca', '1');
+  } catch (e) {
+    if (!(Platform.isIOS && Platform.environment.containsKey('SIMULATOR_UDID') && '$e'.contains('34018'))) rethrow;
+    _depo = BellekDeposu();
+    _yaz('AKE_UCTAN|güvenli depo YAPILMADI: imzasız simülatör');
+  }
+}
+
 /// Uygulamayı baştan kurar: yeni model, yeni bağlantı, cihazın güvenli deposundaki oturum (uygulamanın kapanıp açılması gibi).
 Future<UygulamaModeli> _ac(WidgetTester t) async {
   await t.pumpWidget(const SizedBox());
-  final api = AkeApi(taban: _adres, istemci: http.Client(), depo: GuvenliDepo(), yenidenDenemeBekleme: const Duration(milliseconds: 400));
+  final api = AkeApi(taban: _adres, istemci: http.Client(), depo: _depo, yenidenDenemeBekleme: const Duration(milliseconds: 400));
   final m = UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali'}));
   await m.baslat();
   await t.pumpWidget(AkeUygulamasi(model: m));
@@ -148,7 +163,7 @@ void main() {
   Future<void> senaryo(WidgetTester t) async {
     final u = Uri.parse(_adres);
     expect(['10.0.2.2', '127.0.0.1'].contains(u.host) && u.scheme == 'http', isTrue, reason: 'yalnız yalıtılmış yerel sunucu');
-    await GuvenliDepo().sil();
+    await _depoSec();
     await _asamaBekle('web-hazir');
     final web = ((await _kumanda('not')) as Map)['web'] as Map, yanlisWeb = web['W'] as String, gorevWeb = web['gorev'] as String;
 
@@ -248,6 +263,47 @@ void main() {
     adim('aynı anda düzenleme ve kesik bağlantı tamam');
     await _kumanda('koy', {'ad': 'mobil-2'});
 
+    // 4b · Aşama 2: kartlar uygulamada çalışılır; seri, ısı haritası, zayıf konu, net tahmini ve rozetler uygulamanın kendi koduyla hesaplanıp siteyle karşılaştırılır
+    await _asamaBekle('web-4');
+    for (final deste in ['mine', 'fizf']) {
+      m.menuyeGit(null);
+      m.menuyeGit(MenuSayfasi.kart);
+      await t.bas(_k('deste-calis-$deste'), ad: 'deste $deste');
+      await t.gelsin(_k('kart-on-yuz'));
+      if (deste == 'mine') expect(find.text('Sinüs teoremi'), findsOneWidget, reason: 'sitede eklenen kart');
+      await t.bas(_k('kart-goster'));
+      await t.bas(_k('kart-biliyorum'));
+      Navigator.of(t.element(find.byType(Scaffold).last)).popUntil((r) => r.isFirst);
+      await t.otur(6);
+      for (var i = 0; i < 80; i++) {
+        final k = ((await veri('cards'))['cards'] as Map?) ?? {};
+        if (k.entries.any((e) => deste == 'mine' ? '${e.key}'.startsWith('m:') && (e.value as Map)['b'] == 2 : '${e.key}'.startsWith('fizf:'))) break;
+        await t.otur(3);
+      }
+    }
+    adim('kartlar çalışıldı');
+    m.menuyeGit(MenuSayfasi.gelisim);
+    for (final k in ['seri-gun', 'tahmin-TYT', 'gelisim-isi', 'rozet-sayi']) {
+      await t.gorun(_k(k), ad: 'gelişim: $k');
+    }
+    final v = await m.hesapVerisi(), simdi = m.saat(), seri = seriHesapla(v.gunluk, simdi), p = v;
+    expect(t.widget<Text>(_k('rozet-sayi')).data, '${v.rozetler.length}/17 rozet');
+    List<String> sirala(Iterable<String> l) => l.toList()..sort();
+    await not('mobil4', {
+      'profil': [p.ad, p.alan, p.hedefPuan, p.gunlukHedef].join('|'),
+      'plan': sirala(v.plan.map((g) => [g.id, g.metin, g.gun, g.bitti].join('|'))),
+      'defter': sirala(v.defter.map((y) => [y.id, y.kac, y.ogrenildi].join('|'))),
+      'kart': sirala(v.kartlar.entries.map((e) => [e.key, e.value.kutu, e.value.vade].join('|'))),
+      'kendi': [for (final c in (((await veri('cards'))['myCards'] as List?) ?? []).cast<Map>()) '${c['f']}|${c['b']}'],
+      'rozet': sirala(v.rozetler),
+      'seri': [seri.gun, seri.korunan.join(','), seri.korumaHazir].join('|'),
+      'konu': sirala(v.konular.map((k) => ['${k.ders}|${k.konu}', k.cozulen, k.yuzde, 'h${isiBasamagi(k.cozulen == 0 ? null : k.yuzde)}'].join('|'))),
+      'zayif': sirala(zayifKonular(v.konular).map((k) => '${k.ders}|${k.konu}')),
+      'tahmin': [for (final x in netTahmini(v.denemeler, v.sinavTarihi, simdi)) [x.tur, x.adet, x.tam, x.simdi, x.tahmin, x.hafta, x.yeter]],
+    });
+    adim('gelişim, rozet ve kart karşılaştırması gönderildi');
+    await _kumanda('koy', {'ad': 'mobil-4'});
+
     // 5 · uygulama kapanıp açılınca oturum durur; sunucu oturumu düşürünce yeniden giriş istenir, veri aynı kalır
     m = await _ac(t);
     await t.gelsin(_k('sekme-0'), ad: 'yeniden açılışta oturum');
@@ -276,7 +332,7 @@ void main() {
       gorulen.add(g['text'] as String);
     }
     await not('mobil3', {'kalici': kalici, 'yeniden': true, 'gorevler': gorulen});
-    await GuvenliDepo().sil();
+    await _depo.sil();
   }
 
   testWidgets('site ile uygulama aynı hesapta', (t) async {

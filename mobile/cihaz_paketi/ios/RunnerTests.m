@@ -3,7 +3,22 @@
 @import UIKit;
 @import integration_test;
 
-INTEGRATION_TEST_IOS_RUNNER(RunnerTests)
+// Dart testleri tek bir XCTest yönteminin İÇİNDE koşar. Hazır INTEGRATION_TEST_IOS_RUNNER makrosu hepsini "hazırlık" aşamasında koşturuyor; XCTest o aşamayı 480 saniyede kesiyor
+// ve liste uzayınca son maddeler hiç koşmuyordu (iPad simülatörü, PR #124: C1–C4). Düşen her madde ayrı satır yazılır (tool/cihaz_ozet.py okur) ve XCTest'i düşürür.
+@interface RunnerTests : XCTestCase
+@end
+@implementation RunnerTests
+- (void)testCihazListesi {
+  __block NSUInteger n = 0;
+  [[[FLTIntegrationTestRunner alloc] init] testIntegrationTestWithResults:^(SEL ad, BOOL gecti, NSString *neden) {
+    n++;
+    if (gecti) return;
+    printf("Test Case '-[RunnerTests %s]' failed\n", NSStringFromSelector(ad).UTF8String); fflush(stdout);
+    XCTFail(@"%@: %@", NSStringFromSelector(ad), neden);
+  }];
+  XCTAssertGreaterThan(n, 0u, @"hiçbir Dart testi koşmadı");
+}
+@end
 
 // Uygulama içi yardımcı: Dart testinin dosyayla istediği işleri yapar (ake_iste_<no> → ake_yanit_<no>, uygulamanın geçici klasörü). Yalnız test paketindedir; uygulamaya girmez.
 // "gir" ve "sil", iOS klavyesinin kullandığı girişin aynısını çağırır (UIKeyInput insertText / deleteBackward): yazı uygulamaya gerçek yoldan ulaşır. Ekrandaki klavyenin tuşuna basılmaz.

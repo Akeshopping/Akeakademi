@@ -1,9 +1,22 @@
 """Firebase Test Lab sağlayıcısı (gcloud ile). Kimlik: GitHub OIDC (Workload Identity Federation); anahtar dosyası yoktur."""
-import datetime as dt, json, os, pathlib, re, subprocess, urllib.error, urllib.request
+import datetime as dt, json, os, pathlib, plistlib, re, subprocess, urllib.error, urllib.request, zipfile
 from kota import Durdu
 from saglayici import Saglayici
 
 ORTAM = {**os.environ, 'CLOUDSDK_CORE_DISABLE_PROMPTS': '1'}
+
+
+def arayuz_hedefi(zip_yolu):
+    """Test Lab, arayüz testinin (XCUITest) paketinde hedef uygulama ister; yoksa koşu doğrulamada düşer ve bir hak boşa gider. Kota ayrılmadan önce bakılır."""
+    try:
+        with zipfile.ZipFile(zip_yolu) as z:
+            adlar = z.namelist(); kosu = [plistlib.loads(z.read(a)) for a in adlar if a.endswith('.xctestrun') and '/' not in a]
+    except (zipfile.BadZipFile, plistlib.InvalidFileException, OSError) as e: raise Durdu(f'test paketi okunamadı: {e}; kota harcanmadı')
+    hedefler = [t for k in kosu for t in ([t for c in k.get('TestConfigurations', []) for t in c.get('TestTargets', [])] or [v for a, v in k.items() if isinstance(v, dict) and not a.startswith('__')])]
+    if not hedefler: raise Durdu('test paketinde test hedefi yok; kota harcanmadı')
+    for t in hedefler:
+        y = (t.get('UITargetAppPath') or '').replace('__TESTROOT__/', '')
+        if not y or not any(a.startswith(y + '/') for a in adlar): raise Durdu(f"arayüz testinin hedef uygulaması pakette yok (UITargetAppPath={y or 'boş'}); kota harcanmadı")
 
 
 def komut(*a):
@@ -90,6 +103,7 @@ class Firebase(Saglayici):
         p = pathlib.Path(is_['paket'])
         if not p.exists(): raise Durdu(f'test paketi yok: {p}')
         if is_['tur'] != 'ios': return
+        if is_.get('safari'): arayuz_hedefi(p)
         x = p.parent / 'xcode.txt'; surum = x.read_text().strip() if x.exists() else ''
         d = self.xcode_destegi(cihaz['surum'])
         if not surum or surum not in d: raise Durdu(f'Test Lab iOS {cihaz["surum"]} için Xcode {surum or "?"} desteklemiyor (destekledikleri: {", ".join(d) or "okunamadı"}); kota harcanmadı')

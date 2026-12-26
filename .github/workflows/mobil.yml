@@ -21,12 +21,13 @@ permissions:
 env:
   # Bu PR dalının Preview adresi: Cloudflare Pages dal takma adı, Preview D1 bağlaması akeakademi-preview-test. Production adresi hiçbir derlemeye verilmez.
   # Eski dal adresi (ozellik-net-kurtarma) KULLANILMAZ; derleme kaydı onun gömülü olmadığını da doğrular.
+  # Cloudflare Pages dal takma adını 28 karakterde keser ve sondaki tireyi atar; adres de öyle kısaltılır (#107: 31 karakterlik dal adı 404 veriyordu).
   # Adres, PR'ın KENDİ dal takma adından türer (yayin/entegrasyon → yayin-entegrasyon). Eskiden sabit #53 adresiydi: entegrasyon APK'sı #53'ün sunucusuna bağlanıp B/#60 sunucu kodunu görmüyordu.
   AKE_API_ESKI_DAL: ozellik-net-kurtarma.akeakademi.pages.dev
   # İzole test ortamı: GitHub > Settings > Variables > Actions > AKE_TEST_API (örn. https://akeakademi-test.pages.dev). Doluysa APK/AAB/iOS bu adrese bağlanır; boşsa dal Preview takma adı (eski davranış). Gizli bilgi DEĞİL, yalnız adres.
   # Yayın adayı dalında (yayin-adayi/*) APK/AAB/iOS, izole projenin AYNI dal takma adına bağlanır: dağıtılan web = derlenen uygulama = bu commit.
   # Diğer dallar eskisi gibi vars.AKE_TEST_API kullanır. Adres yalnız izole *.akeakademi-test.pages.dev olabilir (aşağıdaki kontroller aynen geçerli).
-  AKE_TEST_API: ${{ startsWith(github.head_ref || github.ref_name, 'yayin-adayi/') && 'https://yayin-adayi-2027-01.akeakademi-test.pages.dev' || startsWith(github.head_ref || github.ref_name, 'esitleme/2-') && 'https://esitleme-2-uygulama.akeakademi-test.pages.dev' || vars.AKE_TEST_API }}   # esitleme/2: yeni sunucu uçları (tekrar, haric) yalnız kendi önizlemesinde var; veritabanı aynı izole test D1'i
+  AKE_TEST_API: ${{ startsWith(github.head_ref || github.ref_name, 'yayin-adayi/') && 'https://yayin-adayi-2027-01.akeakademi-test.pages.dev' || startsWith(github.head_ref || github.ref_name, 'esitleme/2-') && 'https://esitleme-2-uygulama.akeakademi-test.pages.dev' || startsWith(github.head_ref || github.ref_name, 'asama2/') && 'https://asama2-temel.akeakademi-test.pages.dev' || vars.AKE_TEST_API }}   # esitleme/2: yeni sunucu uçları (tekrar, haric) yalnız kendi önizlemesinde var; veritabanı aynı izole test D1'i
 
 concurrency:
   group: mobil-${{ github.ref }}
@@ -656,7 +657,7 @@ jobs:
       - name: Görüntüleri üret
         env:
           GORSEL_DIZIN: ${{ github.workspace }}/gorsel-cikti
-        run: flutter test test/gorsel/gorsel_uret_test.dart test/gorsel/soru_yeni_gorsel_test.dart test/gorsel/plan_yeni_gorsel_test.dart test/gorsel/gelisim_yeni_gorsel_test.dart test/gorsel/giris_yeni_gorsel_test.dart test/gorsel/esitleme_gorsel_test.dart --reporter expanded
+        run: flutter test test/gorsel --reporter expanded
       - name: Görüntüleri kanıt dalına yayınla
         if: always()
         env:

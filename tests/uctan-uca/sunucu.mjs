@@ -54,6 +54,9 @@ export async function baslat({ port = 0 } = {}) {
     const f = path.join(KOK, u.pathname === "/" ? "index.html" : decodeURIComponent(u.pathname)); if (!f.startsWith(KOK) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
     r.writeHead(200, { "content-type": TUR[path.extname(f).slice(1)] || "application/octet-stream" }); r.end(fs.readFileSync(f));
   } catch (e) { console.error("sunucu:", q.method, q.url, e); try { r.writeHead(500); r.end(); } catch (x) { } } }); });
+  /* Node boştaki bağlantıyı 5-6 saniyede kapatır; uygulama (Dart) aynı bağlantıyı 15 saniye saklar. İstek tam kapanırken giderse "sunucudan cevap alınamadı" olur (iPhone simülatörü, koşu 51821897016: iki kod denemesi arası).
+     Canlıdaki Cloudflare boştaki bağlantıyı dakikalarca tutar; burada da istemciden uzun tutulur. Kopan bağlantı günlüğe düşer: yinelenirse nedeni görülür. */
+  srv.keepAliveTimeout = 75000; srv.on("clientError", (e, y) => { gunluk.push(["bağlantı", "", "", e.code || e.message]); console.log("  · bağlantı hatası: " + (e.code || e.message)); y.destroy(); });
   await new Promise(o => srv.listen(port, "127.0.0.1", o)); const adres = "http://127.0.0.1:" + srv.address().port;
   return { adres, DB, BANKA, kumanda, asama, gunluk, belge, kapat: () => { globalThis.fetch = gercekFetch; srv.closeAllConnections(); srv.close(); } };
 }

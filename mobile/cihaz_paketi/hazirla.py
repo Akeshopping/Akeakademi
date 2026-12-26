@@ -32,14 +32,16 @@ dependencies {
 def ios():
     t = mob / 'ios/RunnerTests'
     shutil.copy(kok / 'ios/RunnerTests.m', t / 'RunnerTests.m')
+    # Sesli okuma eklentisi (flutter_tts) Swift ile yazılı: test hedefinde hiç Swift dosyası yoksa bağlayıcı Swift uyumluluk kitaplığını bulamıyor (PR #124, gerçek cihaz paketi)
+    (t / 'SwiftBag.swift').write_text('import Foundation\n', encoding='utf-8')
     subprocess.run(['ruby', '-e', '''
 require 'xcodeproj'
 p = Xcodeproj::Project.open('ios/Runner.xcodeproj')
 h = p.targets.find { |x| x.name == 'RunnerTests' } or abort 'RunnerTests hedefi yok'
 h.source_build_phase.files.to_a.each { |f| f.remove_from_project }
 g = p.main_group['RunnerTests'] || p.main_group.new_group('RunnerTests', 'RunnerTests')
-h.add_file_references([g.new_file('RunnerTests.m')])
-h.build_configurations.each { |k| k.build_settings['CLANG_ENABLE_MODULES'] = 'YES' }
+h.add_file_references([g.new_file('RunnerTests.m'), g.new_file('SwiftBag.swift')])
+h.build_configurations.each { |k| k.build_settings['CLANG_ENABLE_MODULES'] = 'YES'; k.build_settings['SWIFT_VERSION'] = '5.0' }
 p.save
 '''], cwd=mob, check=True)
 

@@ -12,11 +12,13 @@ import '../veri/hak_hesabi.dart';
 import '../veri/ilerleme.dart';
 import '../veri/katalog.dart';
 import '../veri/modeller.dart';
+import '../veri/ses_metni.dart';
 import 'ake_tasarim.dart';
 import 'net_kurtarma.dart';
 import 'soru_bildir.dart';
 import 'mat_metin.dart';
 import 'ortak.dart';
+import 'ses.dart';
 import 'tema.dart';
 
 enum _Evre { yukleniyor, hata, bos, soru, onay }
@@ -114,6 +116,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
   void dispose() {
     _kaydirma.dispose();
     _kaydirmaSol.dispose();
+    sesiSustur(widget.model);
     super.dispose();
   }
 
@@ -202,6 +205,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
 
   Future<void> _ileri() async {
     final o = _oturum!;
+    sesiSustur(widget.model);
     if (_sira + 1 < o.sorular.length) {
       setState(() {
         _sira++;
@@ -375,16 +379,17 @@ class _SoruEkraniState extends State<SoruEkrani> {
     final cevaplandi = _sonuc != null;
     final r = dersRengi(context, soru.ders);
     // Soru bölümü: ders/sıra/zorluk, konu, (okuma parçası), soru metni.
+    final baslikSatiri = Wrap(spacing: 8, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
+      Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+        decoration: BoxDecoration(color: r.zemin, borderRadius: BorderRadius.circular(999)),
+        child: Text(Katalog.dersAdi(soru.ders), style: TextStyle(color: r.metin, fontWeight: FontWeight.w700, fontSize: 12.5)),
+      ),
+      Text('Soru ${_sira + 1} / ${o.sorular.length}', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w600, fontSize: 13)),
+      _ZorlukNoktalari(zorluk: soru.zorluk),
+    ]);
     final soruBolumu = <Widget>[
-      Wrap(spacing: 8, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-          decoration: BoxDecoration(color: r.zemin, borderRadius: BorderRadius.circular(999)),
-          child: Text(Katalog.dersAdi(soru.ders), style: TextStyle(color: r.metin, fontWeight: FontWeight.w700, fontSize: 12.5)),
-        ),
-        Text('Soru ${_sira + 1} / ${o.sorular.length}', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w600, fontSize: 13)),
-        _ZorlukNoktalari(zorluk: soru.zorluk),
-      ]),
+      if (widget.model.ses == null) baslikSatiri else Row(children: [Expanded(child: baslikSatiri), const SizedBox(width: 8), SesDugmesi(model: widget.model, anahtar: 'soru-${soru.id}', metin: () => soruSesi(soru), dil: soru.ders == 'ingilizce' ? 'en' : 'tr')]),
       const SizedBox(height: 6),
       Text(soru.konu, style: TextStyle(color: t.murekkep3, fontSize: 13)),
       const SizedBox(height: 14),
@@ -451,7 +456,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
           final padL = math.max(16.0, mq.padding.left + 8), padR = math.max(16.0, mq.padding.right + 8);
           return AltinaTasan(
             child: Stack(key: const ValueKey('soru-yatay'), children: [
-              Positioned(left: 0, right: 0, top: 0, height: ustYuk, child: SingleChildScrollView(key: const ValueKey('soru-yatay-ust'), controller: _kaydirmaSol, padding: EdgeInsets.fromLTRB(padL, 16, padR, 12), child: Align(alignment: Alignment.topCenter, child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: kOkumaSutunu - 32), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: soruBolumu))))),
+              Positioned(left: 0, right: 0, top: 0, height: ustYuk, child: SingleChildScrollView(key: const ValueKey('soru-yatay-ust'), controller: _kaydirmaSol, padding: EdgeInsets.fromLTRB(padL, 16, padR, 12), child: Align(alignment: Alignment.topCenter, child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: kOkumaSutunu - 32), child: SizedBox(width: double.infinity, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: soruBolumu)))))),
               Positioned(left: 0, right: 0, top: altBas, bottom: 0, child: SingleChildScrollView(key: const ValueKey('soru-yatay-alt'), controller: _kaydirma, padding: AltKatman.ekle(context, EdgeInsets.fromLTRB(padL, 8, padR, 28)), child: Align(alignment: Alignment.topCenter, child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: kOkumaSutunu - 32), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: cevapBolumu))))),
             ]),
           );

@@ -1,5 +1,7 @@
 // AKE Rotası · ikinci/üçüncü tur: şeffaflık ayarı, Ana sayfa odak durumları, kat izi düzeni, erişilebilirlik.
 // SAHTE sunucu + widget render'ı: emülatör, simülatör ya da gerçek cihaz kanıtı DEĞİLDİR.
+import 'dart:math' as math;
+
 import 'dart:ui' show DisplayFeature, DisplayFeatureState, DisplayFeatureType;
 
 import 'package:ake_akademi/durum/uygulama.dart';
@@ -438,6 +440,11 @@ void main() {
       final b = _kare(t, find.ancestor(of: find.text('Cevapla'), matching: find.byType(AkeDugme)).first);
       expect(b.top, greaterThanOrEqualTo(560), reason: 'Cevapla menteşenin altında');
       expect(t.takeException(), isNull);
+      // Gerçek Pixel 9 Pro Fold (matrix-15cjbnevuenjl, C2-yatay): kısa soru kendi eni kadar yer kaplayıp ortaya kayıyor, şıklarla hizası bozuluyordu
+      final yazilar = find.descendant(of: find.byKey(const ValueKey('soru-yatay-ust')), matching: find.byType(Text));
+      final solUc = [for (var i = 0; i < yazilar.evaluate().length; i++) _kare(t, yazilar.at(i)).left].reduce(math.min);
+      final sik = _kare(t, find.ancestor(of: find.descendant(of: find.byKey(const ValueKey('soru-yatay-alt')), matching: find.text('c')), matching: find.byType(AkeDokun)).first);
+      expect(solUc, closeTo(sik.left, 24), reason: 'soru ile şıklar aynı sol hizada başlar');
     });
 
     testWidgets('YATAY menteşe çok dar bir üst yarı bırakırsa tek sütun (içerik yine okunur)', (t) async {

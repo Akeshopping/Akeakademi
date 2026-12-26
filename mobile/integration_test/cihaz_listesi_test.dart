@@ -7,20 +7,26 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:ake_akademi/durum/ses.dart';
 import 'package:ake_akademi/durum/uygulama.dart';
 import 'package:ake_akademi/ui/ana_sayfa.dart';
 import 'package:ake_akademi/ui/deneme.dart';
 import 'package:ake_akademi/ui/esik.dart';
+import 'package:ake_akademi/ui/esik_kapisi.dart';
 import 'package:ake_akademi/ui/kok.dart';
 import 'package:ake_akademi/ui/palet.dart';
 import 'package:ake_akademi/ui/soru.dart';
+import 'package:ake_akademi/ui/tema.dart' show AkeDokun;
 import 'package:ake_akademi/veri/api.dart';
 import 'package:ake_akademi/veri/deneme_plani.dart';
 import 'package:ake_akademi/veri/hesap_verisi.dart';
 import 'package:ake_akademi/veri/ilerleme.dart';
+import 'package:ake_akademi/veri/kartlar.dart';
 import 'package:ake_akademi/veri/oturum_deposu.dart';
+import 'package:ake_akademi/veri/yanlis_defteri.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:integration_test/integration_test.dart';
@@ -51,14 +57,20 @@ int _istekNo = 0;
 bool _iosSurucu = false;
 const _iosIsler = {'cihaz', 'ekran', 'gir', 'sil', 'paylasim'};
 
+/// Yalnız iOS SİMÜLATÖRÜNDE: arka plan, sistem yazı boyutu ve (iPad) döndürme isteğini Mac'teki tool/simulator_surucu.sh yapar. Gerçek iPhone/iPad'de bu dosya hiç oluşmaz, maddeler YAPILMADI kalır.
+const _simIsler = {'arka', 'yazi', 'yon'};
+bool get _simSurucu => Platform.isIOS && File('${Directory.systemTemp.path}/ake_sim_hazir').existsSync();
+bool get _arkaVar => _surucuVar || _simSurucu;
+
 /// Cihaz sürücüsünden bir hareket ister, yanıtını bekler. Uygulama arka plandayken kare çizilmez: burada `pump` KULLANILMAZ.
 Future<String> _surucu(String komut, {int sn = 45}) async {
   final ios = Platform.isIOS && _iosIsler.contains(komut.split('|').first) && (_iosSurucu || komut == 'cihaz');
-  if (!_surucuVar && !ios) throw _Yapilmadi('bu ortamda cihaz sürücüsü yok ($komut)');
+  final sim = _simIsler.contains(komut.split('|').first) && _simSurucu;
+  if (!_surucuVar && !ios && !sim) throw _Yapilmadi('bu ortamda cihaz sürücüsü yok ($komut)');
   final no = '${DateTime.now().millisecondsSinceEpoch}_${++_istekNo}';
-  if (ios) {
+  if (ios || sim) {
     File('${Directory.systemTemp.path}/ake_taslak_$no').writeAsStringSync(komut, flush: true);
-    File('${Directory.systemTemp.path}/ake_taslak_$no').renameSync('${Directory.systemTemp.path}/ake_iste_$no');
+    File('${Directory.systemTemp.path}/ake_taslak_$no').renameSync('${Directory.systemTemp.path}/${sim ? 'ake_simiste' : 'ake_iste'}_$no');
   } else {
     _yaz('AKE_ISTE|$no|$komut');
   }
@@ -87,6 +99,27 @@ Future<bool> _guvenliDepoVar() async {
   } on PlatformException catch (e) {
     if (Platform.isIOS && Platform.environment.containsKey('SIMULATOR_UDID') && '$e'.contains('34018')) return false;
     rethrow;
+  }
+}
+
+/// Ekranı çevirir: Android'de cihaz sürücüsü, iPad simülatöründe Mac'teki sürücü (iPadOS uygulamanın yön isteğini dinlemez), iPhone'da uygulamanın yön isteği.
+Future<void> _yonVer(WidgetTester t, bool yatay) async {
+  if (_surucuVar || (_simSurucu && t.view.physicalSize.shortestSide / t.view.devicePixelRatio >= 600)) {
+    await _surucu('yon|${yatay ? 1 : 0}', sn: _surucuVar ? 45 : 150); // simülatör penceresi ilk döndürmede açılır, yüklü makinede 45 sn'yi aşabiliyor
+  } else {
+    await SystemChrome.setPreferredOrientations(yatay ? [DeviceOrientation.landscapeLeft] : [DeviceOrientation.portraitUp]);
+  }
+}
+
+/// Pencere değiştikçe boyunu (dp) kaydeder.
+class _PencereBoylari with WidgetsBindingObserver {
+  final WidgetTester t;
+  final gorulen = <String>[];
+  _PencereBoylari(this.t);
+  @override
+  void didChangeMetrics() {
+    final x = '${t.gen.round()}x${t.yuk.round()}';
+    if (gorulen.isEmpty || gorulen.last != x) gorulen.add(x);
   }
 }
 
@@ -249,8 +282,14 @@ void main() {
     if (_surucuVar) _yaz('AKE_ORTAM|cihaz=${await _surucu('cihaz').catchError((Object e) => 'okunamadı')}');
     if (Platform.isIOS) {
       try {
-        _yaz('AKE_ORTAM|cihaz=${await _surucu('cihaz', sn: 20)}');
+        final c = await _surucu('cihaz', sn: 20);
+        _yaz('AKE_ORTAM|cihaz=$c');
         _iosSurucu = true;
+        // XCTest içindeki uygulamada SIMULATOR_UDID değişkeni yok (koşu 51847837602): simülatör, test yardımcısının yanıtından tanınır.
+        for (var i = 0; c.startsWith('SIMULATOR') && i < 100 && !_simSurucu; i++) {
+          await Future<void>.delayed(const Duration(milliseconds: 200));
+        }
+        if (c.startsWith('SIMULATOR')) _yaz('AKE_ORTAM|simülatör sürücüsü=$_simSurucu');
       } on _Yapilmadi catch (y) {
         _yaz('AKE_ORTAM|iOS yardımcısı yok: ${y.neden}');
       }
@@ -623,13 +662,327 @@ void main() {
     await t.gelsin(_k('defter-q1'));
   });
 
+  // ---- Aşama 2 (D maddeleri) ----
+
+  /// Açılışı gerçek zamanda oynatır; bitince ölçümü döndürür.
+  Future<KapiOlcumu> kapi(WidgetTester t, String palet, {String? goruntu}) async {
+    await t.pumpWidget(const SizedBox());
+    await _ondeBildir();
+    EsikKapisi.sonOlcum = null;
+    final m = _model(_hesap(), ayar: BellekAyar({'acilis': 'her', 'acilis_tur': 'esik', 'acilis_goruldu': '1', 'palet': palet}));
+    await m.baslat();
+    expect(m.acilisOynat, isTrue);
+    await t.pumpWidget(AkeUygulamasi(model: m));
+    if (goruntu != null) {
+      await Future<void>.delayed(const Duration(milliseconds: 900));
+      await resim(goruntu);
+    }
+    for (var i = 0; i < 200 && m.acilisOynat; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    }
+    expect(m.acilisOynat, isFalse, reason: 'açılış 20 sn içinde bitmedi');
+    await t.otur(4);
+    expect(_k('sekme-0'), findsOneWidget, reason: 'açılıştan sonra uygulama kullanılabilir');
+    return EsikKapisi.sonOlcum!;
+  }
+
+  Future<bool> sanalCihaz() async {
+    if (Platform.isIOS) return Platform.environment.containsKey('SIMULATOR_UDID');
+    final c = _surucuVar ? await _surucu('cihaz').catchError((_) => '') : '';
+    return RegExp(r'sdk_gphone|emulator|generic|ranchu|goldfish', caseSensitive: false).hasMatch(c) || c.isEmpty;
+  }
+
+  _madde('D1', 'Eşik Kapısı: dört palette oynar, uygulama açılır; bellekte en çok 5 kare durur', (t) async {
+    for (final p in akePaletleri) {
+      final o = await kapi(t, p.kod, goruntu: 'D1-${p.kod}');
+      _yaz('AKE_ORTAM|D1 ${o.toJson()}');
+      expect(o.paket, endsWith(p.kod));
+      expect(o.bitis, 'tamam');
+      expect(o.cizilen, greaterThan(0), reason: 'kareler hazır olmadı, yalnız marka finali oynadı');
+      expect(o.enCokBellekteKare, lessThanOrEqualTo(5));
+    }
+  });
+
+  _madde('D2', 'Eşik Kapısı süresi ve akıcılığı: 97 karenin en az 88\'i çizilir, ilk kare 1 sn içinde gelir, toplam en çok 6,6 sn', (t) async {
+    final kare = <ui.FrameTiming>[];
+    void topla(List<ui.FrameTiming> l) => kare.addAll(l);
+    WidgetsBinding.instance.addTimingsCallback(topla);
+    final KapiOlcumu o;
+    try {
+      o = await kapi(t, 'mercan');
+      await Future<void>.delayed(const Duration(milliseconds: 1200)); // zamanlama kayıtları toplu gelir
+    } finally {
+      WidgetsBinding.instance.removeTimingsCallback(topla);
+    }
+    final ms = [for (final k in kare) k.totalSpan.inMicroseconds / 1000]..sort();
+    final ozet = '${o.toJson()} ekran_karesi=${ms.length} ortanca_ms=${ms.isEmpty ? '-' : ms[ms.length ~/ 2].toStringAsFixed(1)} p95_ms=${ms.isEmpty ? '-' : ms[(ms.length * .95).floor()].toStringAsFixed(1)} 33ms_ustu=${ms.where((x) => x > 33.4).length}';
+    _yaz('AKE_ORTAM|D2 $ozet');
+    if (await sanalCihaz()) throw _Yapilmadi('sanal cihazın ekran kartı yazılımdır, akıcılık ölçümü sayılmaz: $ozet');
+    expect(o.hazirMs, lessThanOrEqualTo(1000));
+    expect(o.toplamMs, inInclusiveRange(5300, 6600));
+    expect(o.cizilen, greaterThanOrEqualTo(88));
+  });
+
+  _madde('D3', 'Öteki açılışlar (eski AKE, Işık İzi, Ders Yörüngesi, Sayfa Akışı) oynar ve kendiliğinden biter; hareket azaltmada hiçbiri oynamaz', (t) async {
+    for (final (tur, az) in [('ake', false), ('iz', false), ('yogunlas', false), ('sayfa', false), ('esik', true)]) {
+      await t.pumpWidget(const SizedBox());
+      await _ondeBildir();
+      final m = _model(_hesap(), ayar: BellekAyar({'acilis': 'her', 'acilis_tur': tur, 'acilis_goruldu': '1', if (az) 'hareket': 'azalt'}));
+      await m.baslat();
+      expect(m.acilisOynat, !az, reason: tur);
+      await t.pumpWidget(AkeUygulamasi(model: m));
+      if (!az) {
+        await Future<void>.delayed(const Duration(milliseconds: 1100));
+        await resim('D3-$tur');
+      }
+      for (var i = 0; i < 120 && m.acilisOynat; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      }
+      expect(m.acilisOynat, isFalse, reason: tur);
+      await t.otur(3);
+      expect(t.takeException(), isNull, reason: tur);
+    }
+  });
+
+  _madde('D4', 'Tekrar kartı çalışılır, hesaba yazılır, uygulama kapanıp açılınca durur', (t) async {
+    final ayar = BellekAyar({'acilis': 'kapali'}), s = SahteSunucu()
+      ..kartYazilir = true
+      ..belgeler['profile'] = {'profile': {'name': 'Gizli Ad', 'alan': 'SAY', 'gunluk': 20, 'ok': true}};
+    var m = await _ac(t, s, ayar: ayar);
+    m.menuyeGit(MenuSayfasi.kart);
+    await t.bas(_k('deste-calis-matf'));
+    await t.bas(_k('kart-goster'));
+    await resim('D4-kart');
+    await t.bas(_k('kart-biliyorum'));
+    for (var i = 0; i < 60 && ((s.belgeler['cards']?['cards'] as Map?) ?? {}).isEmpty; i++) {
+      await t.otur(2);
+    }
+    final k = (s.belgeler['cards']!['cards'] as Map).cast<String, dynamic>();
+    expect(k.length, 1);
+    expect((k.values.single as Map)['b'], 1);
+    Navigator.of(t.element(find.byType(Scaffold).last)).popUntil((r) => r.isFirst);
+    m = await _ac(t, s, ayar: ayar);
+    expect((await m.hesapVerisi()).kartlar.keys.single, k.keys.single);
+  });
+
+  _madde('D5', 'Gelişim: seri, net tahmini, ısı haritası ve rozetler görünür; ısı karesinden soru açılır', (t) async {
+    final gunler = {for (final f in [0, -1, -2]) _gun(f): {'q': 12, 'c': 7}};
+    int once(int g) => DateTime.now().millisecondsSinceEpoch - g * 86400000;
+    final m = await _ac(t, _hesap(ek: {
+      'stats': {'daily': gunler, 'topic': {'mat|Sayılar': [4, 2, 1]}, 'badges': {'ilk': 1, 's3': 1}},
+      'exams': {'exams': [for (final (id, g, d) in [('a', 21, 60), ('b', 7, 68)]) {'id': id, 'kind': 'exam', 'type': 'TYT', 'title': 'TYT', 'date': once(g), 'd': d, 'y': 20, 'b': 100 - d, 'net': d - 5.0}]},
+    }));
+    m.menuyeGit(MenuSayfasi.gelisim);
+    await t.otur(10);
+    for (final x in ['seri-gun', 'tahmin-TYT', 'gelisim-isi', 'rozet-sayi']) {
+      if (_k(x).evaluate().isEmpty) await t.scrollUntilVisible(_k(x), 220, scrollable: _anaKaydirici(), maxScrolls: 60);
+      await t.ensureVisible(_k(x));
+      await t.otur(4);
+      await resim('D5-$x');
+    }
+    await t.bas(_k('isi-Sayılar'));
+    expect(t.widget<Text>(_k('isi-secili')).data, 'Sayılar · %57, 7 soru');
+    await t.bas(_k('isi-coz'));
+    await t.gelsin(find.byType(SoruEkrani));
+  });
+
+  _madde('D6', 'Yazı boyutu "Çok büyük" seçilir, kaydedilir, ana ekranlar taşmaz', (t) async {
+    final ayar = BellekAyar({'acilis': 'kapali'});
+    var m = await _ac(t, _hesap(soru: 8), ayar: ayar);
+    m.menuyeGit(MenuSayfasi.ayarlar);
+    await t.otur(8);
+    await t.bas(_k('yazi-xl'));
+    m = await _ac(t, _hesap(soru: 8), ayar: ayar);
+    final o = MediaQuery.textScalerOf(t.element(_k('sekme-0'))).scale(100);
+    expect(o, greaterThanOrEqualTo(124.0), reason: 'seçim yeniden açılışta geçerli');
+    await gez(t, m, 'çok büyük yazı');
+    await resim('D6-yazi');
+  });
+
+  _madde('D7', 'Sesli okuma: cihazda çevrimdışı Türkçe ses varsa soru okunur ve durdurulur; yoksa açıklama görünür', (t) async {
+    final ses = SesOkuyucu(CihazSesMotoru());
+    try {
+      final v = await ses.ses('tr');
+      _yaz('AKE_ORTAM|D7 çevrimdışı Türkçe ses: ${v?['name'] ?? 'yok'}');
+      await t.pumpWidget(const SizedBox());
+      await _ondeBildir();
+      final m = _model(_hesap())..ses = ses;
+      await m.baslat();
+      await t.pumpWidget(AkeUygulamasi(model: m));
+      await t.otur(12);
+      Navigator.of(t.element(find.byType(Scaffold).first)).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: m, adet: 2)));
+      await t.gelsin(find.text('Soru 1?'));
+      await t.bas(_k('ses-soru-q1'));
+      if (v == null) throw _Yapilmadi('cihazda çevrimdışı Türkçe ses yok; ses duyulması sınanamadı');
+      final s = Stopwatch()..start();
+      while (ses.okunan != null && s.elapsed < const Duration(seconds: 40)) {
+        await t.otur(2);
+      }
+      _yaz('AKE_ORTAM|D7 okuma süresi ${s.elapsedMilliseconds} ms');
+      expect(s.elapsedMilliseconds, inInclusiveRange(1500, 39000), reason: 'ses motoru metni gerçekten okuyup bitirmeli');
+    } finally {
+      await ses.dur();
+    }
+  });
+
+  _madde('D8', 'Net tahmini az veriyle yanıltmaz: tek denemede tahmin yok, iki denemede sınav günü tahmini yok, dört deneme ve üç haftada var', (t) async {
+    Map<String, dynamic> d(int gun, int dogru) => {'id': 'g$gun', 'kind': 'exam', 'type': 'TYT', 'title': 'TYT', 'date': DateTime.now().millisecondsSinceEpoch - gun * 86400000, 'd': dogru, 'y': 20, 'b': 100 - dogru, 'net': dogru - 5.0};
+    for (final (l, metin, gun) in [([d(1, 60)], 'en az 2 deneme çözdüğünde', false), ([d(14, 60), d(1, 66)], 'en az 4 deneme ve 3 haftalık kayıt gerekir', false), ([d(30, 58), d(20, 60), d(10, 63), d(1, 66)], '4 deneme, eğilim haftada', true)]) {
+      final m = await _ac(t, _hesap(soru: 5, ek: {'exams': {'exams': l}}));
+      m.menuyeGit(MenuSayfasi.gelisim);
+      await t.otur(8);
+      if (_k('gelisim-tahmin').evaluate().isEmpty) await t.scrollUntilVisible(_k('gelisim-tahmin'), 220, scrollable: _anaKaydirici(), maxScrolls: 60);
+      await t.ensureVisible(_k('gelisim-tahmin'));
+      await t.otur(3);
+      Finder ic(String x) => find.descendant(of: _k('gelisim-tahmin'), matching: find.textContaining(x));
+      expect(ic(metin), findsOneWidget, reason: '${l.length} deneme');
+      expect(ic('sınav günü ~'), gun ? findsOneWidget : findsNothing, reason: '${l.length} deneme');
+      await resim('D8-${l.length}-deneme');
+    }
+  });
+
+  _madde('D9', 'Döndürme: açılış oynarken ve Kartlar, Gelişim, Ayarlar ekranlarında taşma yok; metin çentik ve sistem çubuğu altında kalmaz', (t) async {
+    final ilk = t.gen > t.yuk;
+    Future<void> don(bool yatay) async {
+      await _yonVer(t, yatay);
+      for (var i = 0; i < 60 && (t.gen > t.yuk) != yatay; i++) {
+        await t.otur(2);
+      }
+      if ((t.gen > t.yuk) != yatay) throw _Yapilmadi('ekran dönmedi (${t.gen.round()}x${t.yuk.round()})');
+    }
+
+    try {
+      await t.pumpWidget(const SizedBox());
+      await _ondeBildir();
+      var m = _model(_hesap(soru: 9), ayar: BellekAyar({'acilis': 'her', 'acilis_tur': 'esik', 'acilis_goruldu': '1'}));
+      await m.baslat();
+      await t.pumpWidget(AkeUygulamasi(model: m));
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+      await don(!ilk);
+      for (var i = 0; i < 200 && m.acilisOynat; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      }
+      expect(m.acilisOynat, isFalse, reason: 'açılış döndürmeden sonra da biter');
+      await t.otur(6);
+      for (final yatay in [!ilk, ilk]) {
+        await don(yatay);
+        for (final (sayfa, ad) in [(MenuSayfasi.kart, 'kart'), (MenuSayfasi.gelisim, 'gelisim'), (MenuSayfasi.ayarlar, 'ayarlar')]) {
+          m.menuyeGit(sayfa);
+          await t.otur(10);
+          expect(t.takeException(), isNull, reason: '$ad ${t.gen.round()}x${t.yuk.round()} taşıyor');
+          final pay = MediaQuery.paddingOf(t.element(find.byType(Scaffold).last)), ortulen = <String>[];
+          for (final e in find.byType(Text).evaluate()) {
+            final k = t.getRect(find.byElementPredicate((x) => x == e));
+            if (k.bottom > 0 && k.top < t.yuk && (k.left < pay.left - .5 || k.right > t.gen - pay.right + .5)) ortulen.add('${(e.widget as Text).data} ${k.left.round()}–${k.right.round()}');
+          }
+          expect(ortulen, isEmpty, reason: '$ad: sistem çubuğu ya da çentik altında (pay ${pay.left.round()}/${pay.right.round()}, en ${t.gen.round()})');
+          await resim('D9-$ad-${yatay ? 'yatay' : 'dikey'}');
+        }
+      }
+    } finally {
+      // Başlangıç yönüne dönülür ve orada kalınır: yön serbest bırakılınca iPhone simülatörü yan döndü, sıradaki C1 yan ekranda koştu (koşu 51826278272).
+      if (_surucuVar) await SystemChrome.setPreferredOrientations([]);
+      await _yonVer(t, ilk).catchError((_) {});
+      for (var i = 0; i < 40 && (t.gen > t.yuk) != ilk; i++) {
+        await t.otur(2);
+      }
+    }
+  });
+
+  _madde('D10', 'Eski kullanıcının kayıtlı tercihleri cihazın güvenli deposunda aynen kalır ve açılışı değişmez; yeni kullanıcı Eşik Kapısı ile başlar', (t) async {
+    if (!await _guvenliDepoVar()) throw _Yapilmadi('imzasız simülatörde güvenli depo yok');
+    const depo = FlutterSecureStorage(aOptions: AndroidOptions(encryptedSharedPreferences: true));
+    const adlar = ['tema', 'palet', 'ozelrenk', 'cam', 'hareket', 'kontrast', 'acilis', 'acilis_tur', 'acilis_goruldu', 'acilis_gun', 'odak_isik', 'yazi'];
+    Future<void> temizle() async {
+      for (final a in adlar) {
+        await depo.delete(key: 'ake_ayar_$a');
+      }
+    }
+
+    try {
+      // Eski sürümün bıraktığı kayıt: açılış türü kaydı YOK (o sürümde böyle bir ayar yoktu).
+      await temizle();
+      const eski = {'tema': 'koyu', 'palet': 'bakir', 'kontrast': 'yuksek', 'acilis': 'gun', 'acilis_goruldu': '1', 'acilis_gun': '2026-12-20'};
+      for (final e in eski.entries) {
+        await GuvenliAyar().yaz(e.key, e.value);
+      }
+      final m = _model(_hesap(), ayar: GuvenliAyar(), depo: BellekDeposu(null));
+      await m.ayarlariYukle();
+      expect((m.acilisTur, m.tema, m.palet, m.kontrast, m.acilisSiklik), ('ake', ThemeMode.dark, 'bakir', 'yuksek', 'gun'));
+      for (final e in eski.entries) {
+        expect(await GuvenliAyar().oku(e.key), e.value, reason: '${e.key} değişmemeli');
+      }
+      final m2 = _model(_hesap(), ayar: GuvenliAyar(), depo: BellekDeposu(null));
+      await m2.ayarlariYukle();
+      expect((m2.acilisTur, m2.palet), ('ake', 'bakir'), reason: 'ikinci açılışta da aynı');
+      await temizle();
+      final yeni = _model(_hesap(), ayar: GuvenliAyar(), depo: BellekDeposu(null));
+      await yeni.ayarlariYukle();
+      expect((yeni.acilisTur, yeni.acilisOynat), ('esik', true));
+    } finally {
+      await temizle();
+    }
+  });
+
+  _madde('D11', 'Aynı hesap iki oturumda aynı anda: kartlar ve yanlış defteri birleşir, hiçbir kayıt kaybolmaz ve iki kez yazılmaz', (t) async {
+    final s = _hesap(ek: {'mistakes': {'mistakes': {for (final (i, k) in ['q1', 'q2', 'q3', 'q4'].indexed) k: kayit(k, i)}}, 'cards': {'cards': <String, dynamic>{}, 'myCards': <dynamic>[]}})..kartYazilir = true;
+    final a = await _ac(t, s), b = _model(s);
+    await b.baslat();
+    await a.kartlar!.oku();
+    await b.kartlar!.oku();
+    Future<void> ogren(UygulamaModeli m, String id) async {
+      final d = DefterDeposu(m.api, m.senkron), y = (await d.oku()).firstWhere((x) => x.id == id);
+      expect(await d.ogrenildi(y, true), isTrue, reason: id);
+    }
+
+    await Future.wait([
+      for (var i = 0; i < 6; i++) (i.isEven ? a : b).kartlar!.notla('matf:$i', true),
+      a.kartlar!.kartEkle('A yüzü', 'A arkası'),
+      b.kartlar!.kartEkle('B yüzü', 'B arkası'),
+      ogren(a, 'q1'),
+      ogren(b, 'q2'),
+    ]);
+    for (var i = 0; i < 100 && (a.kartlar!.kayit != KartKaydi.tamam || b.kartlar!.kayit != KartKaydi.tamam); i++) {
+      await t.otur(1);
+    }
+    final k = s.veriAlanlari!['cards'] as Map, d = s.veriAlanlari!['mistakes']['mistakes'] as Map;
+    expect((k['cards'] as Map).keys.toSet(), {for (var i = 0; i < 6; i++) 'matf:$i'});
+    expect((k['cards'] as Map).values.every((x) => (x as Map)['b'] == 1), isTrue, reason: 'her kart bir kez ilerler');
+    expect([for (final x in k['myCards'] as List) (x as Map)['f']]..sort(), ['A yüzü', 'B yüzü']);
+    expect(d.keys.toSet(), {'q1', 'q2', 'q3', 'q4'});
+    expect((d['q1']['learned'], d['q2']['learned']), (true, true));
+    await a.kartlar!.oku();
+    await b.kartlar!.oku();
+    expect(a.kartlar!.durum.keys.toSet(), b.kartlar!.durum.keys.toSet(), reason: 'iki oturum aynı kartları görür');
+  });
+
+  _madde('D12', 'Erişilebilirlik: Kartlar, Gelişim ve Ayarlar ekranlarında dokunma alanları yeterli ve her düğmenin adı var', (t) async {
+    final h = t.ensureSemantics();
+    try {
+      final m = await _ac(t, _hesap(soru: 9));
+      final sorun = <String>[];
+      for (final (sayfa, ad) in [(MenuSayfasi.kart, 'kart'), (MenuSayfasi.gelisim, 'gelişim'), (MenuSayfasi.ayarlar, 'ayarlar')]) {
+        m.menuyeGit(sayfa);
+        await t.otur(10);
+        for (final g in [androidTapTargetGuideline, labeledTapTargetGuideline]) {
+          final e = await g.evaluate(t);
+          if (!e.passed) sorun.add('[$ad] ${g.description}: ${e.reason}');
+        }
+      }
+      expect(sorun, isEmpty);
+    } finally {
+      h.dispose();
+    }
+  });
+
   _madde('C1', 'Yarım kalan deneme: arka plana alınıp dönünce cevap, soru ve süre doğru; bitişte puan doğru', (t) async {
     final s = _hesap()..paketli = true, m = await _ac(t, s);
     Navigator.of(t.element(find.byType(Scaffold).first)).push(MaterialPageRoute<void>(builder: (_) => DenemeEkrani(model: m, plan: const DenemePlani(adet: 2, sureDk: 20))));
     await t.gelsin(find.text('Soru 1?'));
     await t.bas(_k('deneme-sik-2'));
     await t.gelsin(find.text('1 cevaplandı'), sn: 4);
-    if (_surucuVar) {
+    final arka = _arkaVar;
+    if (arka) {
       await _surucu('arka|6', sn: 60);
       await t.otur(15);
       expect(find.text('1 cevaplandı'), findsWidgets, reason: 'arka plandan dönünce cevap durmalı');
@@ -642,7 +995,7 @@ void main() {
     await t.bas(_k('deneme-bitir-onay'));
     await t.gelsin(_k('deneme-net'));
     expect(find.textContaining('0,75'), findsWidgets, reason: '1 doğru, 1 yanlış = 0,75 net');
-    if (!_surucuVar) throw _Yapilmadi('puan doğru; arka plana alma için sürücü yok');
+    if (!arka) throw _Yapilmadi('puan doğru; arka plana alma için sürücü yok');
   });
 
   _madde('C2', 'Döndürme: soru seçiliyken yatay ve dikeyde taşma yok, seçim kaybolmaz', (t) async {
@@ -652,11 +1005,7 @@ void main() {
     await t.bas(find.text('b'));
     final ilk = t.gen > t.yuk;
     for (final yatay in [!ilk, ilk]) {
-      if (_surucuVar) {
-        await _surucu('yon|${yatay ? 1 : 0}');
-      } else {
-        await SystemChrome.setPreferredOrientations(yatay ? [DeviceOrientation.landscapeLeft] : [DeviceOrientation.portraitUp]);
-      }
+      await _yonVer(t, yatay);
       for (var i = 0; i < 60 && (t.gen > t.yuk) != yatay; i++) {
         await t.otur(2);
       }
@@ -672,6 +1021,16 @@ void main() {
         }
       }
       expect(ortulen, isEmpty, reason: 'sistem çubuğu ya da çentik altında kalanlar (pay ${pay.left.round()}/${pay.right.round()}, en ${t.gen.round()})');
+      // Katlanabilir (gerçek Pixel 9 Pro Fold bulgusu, matrix-15cjbnevuenjl): iki yarılı düzende kısa soru şıklarla aynı hizada başlar
+      final ust = _k('soru-yatay-ust').evaluate().isNotEmpty;
+      _yaz('AKE_ORTAM|C2 ${yatay ? 'yatay' : 'dikey'} iki yarılı düzen=$ust');
+      if (ust) {
+        final yazilar = find.descendant(of: _k('soru-yatay-ust'), matching: find.byType(Text));
+        final sol = [for (var i = 0; i < yazilar.evaluate().length; i++) t.getRect(yazilar.at(i)).left].reduce((a, b) => a < b ? a : b);
+        final sik = t.getRect(find.ancestor(of: find.descendant(of: _k('soru-yatay-alt'), matching: find.text('b')), matching: find.byType(AkeDokun)).first).left;
+        _yaz('AKE_ORTAM|C2 soru solu=${sol.round()} şık solu=${sik.round()}');
+        expect(sol, closeTo(sik, 24), reason: 'soru ile şıklar aynı sol hizada başlar');
+      }
       await resim('C2-${yatay ? 'yatay' : 'dikey'}');
     }
     await t.bas(find.text('Cevapla'));
@@ -684,7 +1043,8 @@ void main() {
     Navigator.of(t.element(find.byType(Scaffold).first)).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: m, adet: 2)));
     await t.gelsin(find.text('Soru 1?'));
     await t.bas(find.text('b'));
-    final alan = t.gen * t.yuk;
+    final alan = t.gen * t.yuk, boylar = _PencereBoylari(t);
+    WidgetsBinding.instance.addObserver(boylar);
     await _surucu('bol|1', sn: 60);
     try {
       for (var i = 0; i < 40 && t.gen * t.yuk > alan * .8; i++) {
@@ -703,7 +1063,12 @@ void main() {
     } finally {
       await _surucu('bol|0', sn: 60);
       await t.otur(15);
+      WidgetsBinding.instance.removeObserver(boylar);
+      // Taşma, bölme kapanırken pencere bir an kısalınca çıkmıştı (gerçek Lenovo Tab P12, matrix-1cihdf13u6ysg): hangi boylardan geçildiği yazılır
+      _yaz('AKE_ORTAM|C3 pencere boyları (dp)=${boylar.gorulen.join(', ')}');
     }
+    expect(t.takeException(), isNull, reason: 'bölme kapanırken taşma: ${boylar.gorulen.join(', ')}');
+    await resim('C3-kapandi');
   });
 
   _madde('C4', 'Oturum başka yerde kapanınca giriş istenir, önceki öğrencinin adı kalmaz', (t) async {
@@ -714,5 +1079,33 @@ void main() {
     await m.api.ben().then((_) {}, onError: (_) {});
     await t.gelsin(_k('oturumBitti'));
     expect(find.textContaining('Gizli Ad'), findsNothing);
+  });
+
+  // En sonda durur: hareketle gezinmeyi açmak sistem ayarını değiştirir, öteki maddeleri etkilemesin.
+  _madde('A9b', 'Ekranın kenarından geri kaydırma: Plan → Menü → Ana sayfa, uygulama kapanmaz', (t) async {
+    if (!Platform.isAndroid) throw _Yapilmadi('yalnız Android hareketi');
+    final m = await _ac(t, _hesap()), ilk = await _surucu('hareket|1', sn: 60);
+    _yaz('AKE_ORTAM|A9b hareketle gezinme: $ilk');
+    try {
+      m.menuyeGit(MenuSayfasi.plan);
+      await t.otur(15);
+      for (final (ad, oldu) in [('Plan → Menü', () => m.sekme == 4 && m.menuSayfasi == null), ('Menü → Ana sayfa', () => m.sekme == 0)]) {
+        // Hareket yalnız ekranda hiçbir şey değişmediyse yinelenir; kaçıncıda algılandığı yazılır.
+        var deneme = 0;
+        while (!oldu() && deneme < 3) {
+          deneme++;
+          expect(await _surucu('kaydir|${250 * deneme * deneme}'), 'tamam', reason: '$ad: geri kaydırması uygulamayı kapatmamalı');
+          for (var i = 0; i < 25 && !oldu(); i++) {
+            await t.otur(2);
+          }
+        }
+        expect(oldu(), isTrue, reason: '$ad: geri kaydırması $deneme denemede algılanmadı (sekme=${m.sekme}, sayfa=${m.menuSayfasi?.name})');
+        _yaz('AKE_ORTAM|A9b $ad $deneme. denemede');
+        await t.otur(8);
+        await resim('A9b-${ad.startsWith('Plan') ? 'menu' : 'ana'}');
+      }
+    } finally {
+      if (ilk == 'acildi') await _surucu('hareket|0', sn: 60);
+    }
   });
 }

@@ -1,0 +1,97 @@
+### fiziksel-ipad-safari
+- AKE CİHAZ TESTİ
+- CIHAZ_SONUC gecti=81 kaldi=0 yapilmadi=3
+- GEÇTİ · Ayarlar: tema ve hareket seçenekleri · Koyu tema uygulanır
+- GEÇTİ · Ayarlar: tema ve hareket seçenekleri · Sistemle aynı seçeneği cihazın temasını izler
+- GEÇTİ · Ayarlar: tema ve hareket seçenekleri · ayarlar: sayfa hatası yok
+- GEÇTİ · Ayarlar: tema ve hareket seçenekleri · yenileyince seçimler durur
+- GEÇTİ · Ayarlar: tema ve hareket seçenekleri · üç tema ve üç hareket seçeneği var
+- GEÇTİ · Açılış, görseller ve depolama · ana sayfa görselleri açılıyor
+- GEÇTİ · Açılış, görseller ve depolama · açılış: sayfa hatası yok
+- GEÇTİ · Açılış, görseller ve depolama · tarayıcı depolaması yazılıp okunuyor
+- GEÇTİ · Açılış, görseller ve depolama · webp görseller çözülüyor
+- GEÇTİ · Açılış, görseller ve depolama · yazı tipi yüklendi
+- GEÇTİ · Döndürme ve arka plan (gerçek hareket) · deneme süresi arka planda da gerçek saatle ilerledi
+- GEÇTİ · Döndürme ve arka plan (gerçek hareket) · döndürme: sayfa hatası yok
+- GEÇTİ · Döndürme ve arka plan (gerçek hareket) · döndürünce düğme çubuğu ekranda
+- GEÇTİ · Döndürme ve arka plan (gerçek hareket) · döndürünce seçim ve deneme kaybolmaz
+- GEÇTİ · Döndürme ve arka plan (gerçek hareket) · döndürünce yatay taşma yok
+- GEÇTİ · Döndürme ve arka plan (gerçek hareket) · geri gelince seçim ve deneme duruyor
+- GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · büyük yazı + yüksek kontrast + koyu: taşma yok, şıklar en az 44 piksel
+- GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · büyük yazı: sayfa hatası yok
+- GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · büyük yazı: taşma yok, şıklar en az 44 piksel
+- GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet bakir, açık: yazılar okunur (4,5:1)
+- GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet bakir, koyu: yazılar okunur (4,5:1)
+- GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet lavanta, açık: yazılar okunur (4,5:1)
+- GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet lavanta, koyu: yazılar okunur (4,5:1)
+- GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet mercan, açık: yazılar okunur (4,5:1)
+- GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet mercan, koyu: yazılar okunur (4,5:1)
+- GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet zumrut, açık: yazılar okunur (4,5:1)
+- GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet zumrut, koyu: yazılar okunur (4,5:1)
+- GEÇTİ · Gezinme, geri tuşu, taşma, alt çubuk · 11 ekranda yatay taşma yok
+- GEÇTİ · Gezinme, geri tuşu, taşma, alt çubuk · alt çubuk düğmeleri en az 44 piksel
+- GEÇTİ · Gezinme, geri tuşu, taşma, alt çubuk · alt çubuk son düğmeyi örtmüyor
+- GEÇTİ · Gezinme, geri tuşu, taşma, alt çubuk · bozuk sayı ya da metin yok
+- GEÇTİ · Gezinme, geri tuşu, taşma, alt çubuk · gezinme: sayfa hatası yok
+- GEÇTİ · Gezinme, geri tuşu, taşma, alt çubuk · yazı alanları 16 piksel ve üstü (Safari yakınlaştırmaz)
+- GEÇTİ · Günün sorusu, tanışma, profil, plan · düzenlenen görev kaydedilir, süresi değişmez
+- GEÇTİ · Günün sorusu, tanışma, profil, plan · görev düzenleme formu açılır
+- GEÇTİ · Günün sorusu, tanışma, profil, plan · günün sorusu cevaplanır ve doğru şık işaretlenir
+- GEÇTİ · Günün sorusu, tanışma, profil, plan · günün sorusu ve tanışma: sayfa hatası yok
+- GEÇTİ · Günün sorusu, tanışma, profil, plan · plana görev eklenir
+- GEÇTİ · Günün sorusu, tanışma, profil, plan · tanışma bilgileri kaydedilir (Türkçe harflerle)
+- GEÇTİ · Günün sorusu, tanışma, profil, plan · yazarken yeniden çizilince ad silinmez
+- GEÇTİ · Günün sorusu, tanışma, profil, plan · yazı alanları kullanıldıktan sonra sayfa yakınlaşmış kalmadı
+- GEÇTİ · Günün sorusu, tanışma, profil, plan · yenileyince görev ve ad duruyor
+- GEÇTİ · Hesap ve oturum güvenliği · doğru kodla giriş yapılır
+- GEÇTİ · Hesap ve oturum güvenliği · hesap: sayfa hatası yok
+- GEÇTİ · Hesap ve oturum güvenliği · kod adımı açılır
+- GEÇTİ · Hesap ve oturum güvenliği · kod alanı 16 piksel ve üstü (Safari yakınlaştırmaz)
+- GEÇTİ · Hesap ve oturum güvenliği · oturum düşerse yazma reddedilir, hesap verisi değişmez
+- GEÇTİ · Hesap ve oturum güvenliği · oturum düşünce cihazdaki kayıt silinmez
+- GEÇTİ · Hesap ve oturum güvenliği · yanlış kod giriş yapmaz, nedeni yazar
+- GEÇTİ · Hesap ve oturum güvenliği · çıkışta öğrencinin adı ekranda kalmaz
+- GEÇTİ · Odak Odası · odak: sayfa hatası yok
+- GEÇTİ · Odak Odası · sahne açılır, taşma yok
+- GEÇTİ · Odak Odası · sayaç gerçek saatle ilerler
+- GEÇTİ · Odak Odası · sayfa değişince sayaç bozulmaz
+- GEÇTİ · Odak Odası · yenileyince sayaç sürer
+- GEÇTİ · Soru, şık, cevap ve çözüm tutarlılığı · 8 soruda şık, harf, doğru cevap ve çözüm aynı soruya ait
+- GEÇTİ · Soru, şık, cevap ve çözüm tutarlılığı · sonuç: doğru, yanlış, boş sayısı
+- GEÇTİ · Soru, şık, cevap ve çözüm tutarlılığı · soru: sayfa hatası yok
+- GEÇTİ · Soru, şık, cevap ve çözüm tutarlılığı · sunucuya özgün şık numarası gider
+- GEÇTİ · Soru, şık, cevap ve çözüm tutarlılığı · uygun sorular karışıyor, belirsiz sorular özgün sırada
+- GEÇTİ · Soru, şık, cevap ve çözüm tutarlılığı · yanlışlar deftere girdi
+- GEÇTİ · Yanlış defteri ve iki sekmede eşitleme · defter: sayfa hatası yok
+- GEÇTİ · Yanlış defteri ve iki sekmede eşitleme · iki sekmede aynı anda yapılan yanlışların hepsi sayılır (3)
+- GEÇTİ · Yanlış defteri ve iki sekmede eşitleme · iki sekmede eklenen plan görevleri birlikte kalır
+- GEÇTİ · Yanlış defteri ve iki sekmede eşitleme · profil değişikliği hesaba yazılır
+- GEÇTİ · Yanlış defteri ve iki sekmede eşitleme · yanlış defteri ekranı soruyu gösterir
+- GEÇTİ · Yarım kalan test ve deneme · deneme neti doğru
+- GEÇTİ · Yarım kalan test ve deneme · deneme sonucu paylaşım kartı çizilir
+- GEÇTİ · Yarım kalan test ve deneme · deneme sürerken çözüm görünmez
+- GEÇTİ · Yarım kalan test ve deneme · deneme: sayfa hatası yok
+- GEÇTİ · Yarım kalan test ve deneme · deneme: süre sıfırlanmaz
+- GEÇTİ · Yarım kalan test ve deneme · deneme: yenileyince aynı sorular, cevaplar, yer ve şık sırası
+- GEÇTİ · Yarım kalan test ve deneme · test: sayfa hatası yok
+- GEÇTİ · Yarım kalan test ve deneme · test: süre sıfırlanmaz
+- GEÇTİ · Yarım kalan test ve deneme · test: yenileyince aynı sorular, cevaplar, yer ve şık sırası
+- GEÇTİ · Çevrimdışı ve yeniden bağlantı · bağlantı gelince aynı cevap değerlendirilir
+- GEÇTİ · Çevrimdışı ve yeniden bağlantı · bağlantı uyarısı görünür
+- GEÇTİ · Çevrimdışı ve yeniden bağlantı · bağlantı yokken cevap silinmez, çözüm uydurulmaz
+- GEÇTİ · Çevrimdışı ve yeniden bağlantı · çevrimdışı eklenen plan görevi hesaba ulaşır
+- GEÇTİ · Çevrimdışı ve yeniden bağlantı · çevrimdışı: sayfa hatası yok
+- YAPILMADI · Döndürme ve arka plan (gerçek hareket) · bölünmüş ekran · hareket yapılmadı
+- YAPILMADI · Gezinme, geri tuşu, taşma, alt çubuk · geri tuşu bir önceki ekrana döner · iOS Safari dokunuşsuz geçmişi atlıyor; elle denenmeli
+- YAPILMADI · Odak Odası · tam ekran açılıp kapanır · tarayıcı gerçek dokunuş ister; düğme görünüyor
+- adres: test-ipad-browserstack.akeakademi-test.pages.dev
+- cihaz: iPad
+- ekran: 834x1210@2
+- gecti=81 kaldi=0 yapilmadi=3
+- guvenliAlan: 0px/0px/20px/0px
+- pencere: 834x1124
+- sayfa: 227e4afb6132c672a6e3eb805994a30f98a1e631
+- sistem: Mac OS X 10_15_7
+- sure: 164 sn
+- tarayici: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6.1 Safari/605.1.15
+- zaman: 2026-12-26T22:54:08.811Z

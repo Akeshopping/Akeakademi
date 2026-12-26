@@ -1,0 +1,629 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -xctestrun /usr/local/.browserstack/app-automate-tmp/00008142-000424322E06401C/test-suites/xctestrun.xctestrun -destination id=00008142-000424322E06401C -destination-timeout 85 test-without-building -derivedDataPath /tmp/00008142-000424322E06401C_xcuitest_derived_data_2
+
+2026-12-26 21:51:39.421 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:51:39.425 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:51:39.526 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:51:39.834 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS, arch:arm64e, id:00008142-000424322E06401C, name:iPad }
+{ platform:iOS, arch:arm64, id:00008142-000424322E06401C, name:iPad }
+{ platform:iOS, arch:arm64e, variant:DriverKit, id:00008142-000424322E06401C, name:iPad }
+{ platform:iOS, arch:arm64, variant:DriverKit, id:00008142-000424322E06401C, name:iPad }
+2026-12-26 21:51:40.195 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:51:40.323 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+objc[5861]: Class PodsDummy_flutter_tts is implemented in both /private/var/containers/Bundle/Application/7C2BBA41-3551-47A3-A22D-4FF53178C987/Runner.app/Runner (0x1027913d0) and /private/var/containers/Bundle/Application/7C2BBA41-3551-47A3-A22D-4FF53178C987/Runner.app/PlugIns/RunnerTests.xctest/RunnerTests (0x102fedc50). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[5861]: Class FlutterTtsPlugin is implemented in both /private/var/containers/Bundle/Application/7C2BBA41-3551-47A3-A22D-4FF53178C987/Runner.app/Runner (0x102791420) and /private/var/containers/Bundle/Application/7C2BBA41-3551-47A3-A22D-4FF53178C987/Runner.app/PlugIns/RunnerTests.xctest/RunnerTests (0x102fedca0). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[5861]: Class _TtC11flutter_tts21SwiftFlutterTtsPlugin is implemented in both /private/var/containers/Bundle/Application/7C2BBA41-3551-47A3-A22D-4FF53178C987/Runner.app/Runner (0x1027914a8) and /private/var/containers/Bundle/Application/7C2BBA41-3551-47A3-A22D-4FF53178C987/Runner.app/PlugIns/RunnerTests.xctest/RunnerTests (0x102fedd28). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-26 21:51:41.831481+0000 Runner[5861:998422] [UIFocus] FlutterView implements focusItemsInRect: - caching for linear focus movement is limited as long as this view is on screen.
+2026-12-26 21:51:41.834122+0000 Runner[5861:998422] [IMPORTANT:flutter/shell/platform/darwin/graphics/FlutterDarwinContextMetalImpeller.mm(45)] Using the Impeller rendering backend (Metal).
+2026-12-26 21:51:41.850951+0000 Runner[5861:998434] <SKPaymentQueue: 0x130250f00>: Error in remote proxy while checking server queue: Error Domain=SKInternalErrorDomain Code=12 "(null)" UserInfo={storefront-country-code=USA, client-environment-type=Sandbox}
+2026-12-26 21:51:41.865247+0000 Runner[5861:998422] flutter: 00:00 +0: (setUpAll)
+2026-12-26 21:51:41.866774+0000 Runner[5861:998434] <SKPaymentQueue: 0x130250f00>: Error in remote proxy while checking server queue: Error Domain=SKInternalErrorDomain Code=12 "(null)" UserInfo={storefront-country-code=USA, client-environment-type=Sandbox}
+Test Suite 'All tests' started at 2026-12-26 21:51:41.912.
+Test Suite 'RunnerTests.xctest' started at 2026-12-26 21:51:41.912.
+Test Suite 'RunnerTests' started at 2026-12-26 21:51:41.912.
+Test Case '-[RunnerTests testCihazListesi]' started.
+2026-12-26 21:51:52.072609+0000 Runner[5861:998422] flutter: AKE_ORTAM|sistem=ios Version 26.6.1 (Build 23G83)|commit=32fa189a257e6a051fd30c7450334720657fba4e|surucu=false
+2026-12-26 21:51:52.168484+0000 Runner[5861:998422] AKE_SURUCU: cihaz -> FIZIKSEL iPad iOS 26.6.1
+2026-12-26 21:51:52.282858+0000 Runner[5861:998422] flutter: AKE_ORTAM|cihaz=FIZIKSEL iPad iOS 26.6.1
+2026-12-26 21:51:52.283670+0000 Runner[5861:998422] flutter: 00:10 +1: A1 · Uygulama kurulur ve açılır
+2026-12-26 21:51:53.836654+0000 Runner[5861:998422] flutter: AKE_ORTAM|ekran=834x1210 dp @2.0
+2026-12-26 21:51:53.994331+0000 Runner[5861:998422] AKE_SURUCU: ekran|A1-ana -> tamam
+2026-12-26 21:51:54.056857+0000 Runner[5861:998422] flutter: AKE_MADDE|A1|GECTI|Uygulama kurulur ve açılır|
+2026-12-26 21:51:54.068929+0000 Runner[5861:998422] flutter: 00:12 +2: A2 · E-posta koduyla giriş; yanlış kod girmez; oturum bu cihazın güvenli deposunda kalır
+2026-12-26 21:51:56.128883+0000 Runner[5861:998422] [MC] Reading from public effective user settings.
+2026-12-26 21:51:56.161617+0000 Runner[5861:998422] [UIFocus] UIKeyboardLayoutStar implements focusItemsInRect: - caching for linear focus movement is limited as long as this view is on screen.
+2026-12-26 21:51:56.205418+0000 Runner[5861:998422] CoreText note: Client requested name ".SFCompact", it will get TimesNewRomanPSMT rather than the intended font. All system UI font access should be through proper APIs such as CTFontCreateUIFontForLanguage() or +[UIFont systemFontOfSize:].
+2026-12-26 21:51:56.205440+0000 Runner[5861:998422] CoreText note: Set a breakpoint on CTFontLogSystemFontNameRequest to debug.
+2026-12-26 21:51:56.211976+0000 Runner[5861:998439] [carc] Reporter disconnected. { function=sendMessage, reporterID=25172803321857 }
+2026-12-26 21:51:56.212804+0000 Runner[5861:998439] [carc] Reporter disconnected. { function=sendMessage, reporterID=25172803321857 }
+2026-12-26 21:51:56.213083+0000 Runner[5861:998439] [carc] Reporter disconnected. { function=sendMessage, reporterID=25172803321857 }
+2026-12-26 21:51:56.213319+0000 Runner[5861:998439] [carc] Reporter disconnected. { function=sendMessage, reporterID=25172803321857 }
+2026-12-26 21:51:56.213868+0000 Runner[5861:998439] [carc] Reporter disconnected. { function=sendMessage, reporterID=25172803321857 }
+2026-12-26 21:51:56.214145+0000 Runner[5861:998439] [carc] Reporter disconnected. { function=sendMessage, reporterID=25172803321857 }
+2026-12-26 21:51:56.214388+0000 Runner[5861:998439] [carc] Reporter disconnected. { function=sendMessage, reporterID=25172803321857 }
+2026-12-26 21:51:56.214614+0000 Runner[5861:998439] [carc] Reporter disconnected. { function=sendMessage, reporterID=25172803321857 }
+2026-12-26 21:51:56.214811+0000 Runner[5861:998439] [carc] Reporter disconnected. { function=sendMessage, reporterID=25172803321857 }
+2026-12-26 21:51:59.519411+0000 Runner[5861:998422] AKE_SURUCU: gir|cihaz@ornek.com -> tamam
+2026-12-26 21:52:01.222139+0000 Runner[5861:998422] [UIFocus] UIKeyboardLayoutStar implements focusItemsInRect: - caching for linear focus movement is limited as long as this view is on screen.
+2026-12-26 21:52:01.042 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:52:03.935739+0000 Runner[5861:998422] AKE_SURUCU: gir|00000000 -> tamam
+2026-12-26 21:52:06.859287+0000 Runner[5861:998422] [UIFocus] UIKeyboardLayoutStar implements focusItemsInRect: - caching for linear focus movement is limited as long as this view is on screen.
+2026-12-26 21:52:08.335871+0000 Runner[5861:998422] AKE_SURUCU: sil|8 -> tamam
+2026-12-26 21:52:09.135954+0000 Runner[5861:998422] AKE_SURUCU: gir|12345678 -> tamam
+2026-12-26 21:52:13.046352+0000 Runner[5861:998422] flutter: AKE_MADDE|A2|GECTI|E-posta koduyla giriş; yanlış kod girmez; oturum bu cihazın güvenli deposunda kalır|
+2026-12-26 21:52:13.061456+0000 Runner[5861:998422] flutter: 00:31 +3: A3 · Soru cevaplanınca ana sayfadaki kapı açılır; şık, cevap ve çözüm aynı soruya ait
+2026-12-26 21:52:21.770422+0000 Runner[5861:998422] AKE_SURUCU: ekran|A3-cozum -> tamam
+2026-12-26 21:52:21.846751+0000 Runner[5861:998422] flutter: AKE_MADDE|A3|GECTI|Soru cevaplanınca ana sayfadaki kapı açılır; şık, cevap ve çözüm aynı soruya ait|
+2026-12-26 21:52:21.860567+0000 Runner[5861:998422] flutter: 00:39 +4: A4 · Plan görevi düzenlenir: gün ve metin kaydedilir, öbür görev ve "yapıldı" işareti kalır
+2026-12-26 21:52:27.869846+0000 Runner[5861:998422] AKE_SURUCU: sil|6 -> tamam
+2026-12-26 21:52:28.877637+0000 Runner[5861:998422] AKE_SURUCU: gir|Turev15soru -> tamam
+2026-12-26 21:52:32.775965+0000 Runner[5861:998422] AKE_SURUCU: ekran|A4-plan -> tamam
+2026-12-26 21:52:32.787404+0000 Runner[5861:998422] flutter: AKE_MADDE|A4|GECTI|Plan görevi düzenlenir: gün ve metin kaydedilir, öbür görev ve "yapıldı" işareti kalır|
+2026-12-26 21:52:32.802116+0000 Runner[5861:998422] flutter: 00:50 +5: A5 · Odak Odası: ekran kilitlenip açılınca süre gerçek saatle doğru
+2026-12-26 21:52:39.720429+0000 Runner[5861:998422] AKE_SURUCU: ekran|A5-odak -> tamam
+2026-12-26 21:52:39.722285+0000 Runner[5861:998422] flutter: AKE_MADDE|A5|YAPILMADI|Odak Odası: ekran kilitlenip açılınca süre gerçek saatle doğru|bu ortamda cihaz sürücüsü yok (kilit|15)
+2026-12-26 21:52:39.722385+0000 Runner[5861:998422] flutter:   YAPILMADI: bu ortamda cihaz sürücüsü yok (kilit|15)
+2026-12-26 21:52:39.735659+0000 Runner[5861:998422] flutter: 00:57 +6: A6 · Tema, kontrast, hareket ve açılış seçimleri uygulama kapanıp açılınca durur (cihazın güvenli deposu)
+2026-12-26 21:52:48.625664+0000 Runner[5861:998422] AKE_SURUCU: ekran|A6-ayarlar -> tamam
+2026-12-26 21:52:48.757240+0000 Runner[5861:998422] flutter: AKE_MADDE|A6|GECTI|Tema, kontrast, hareket ve açılış seçimleri uygulama kapanıp açılınca durur (cihazın güvenli deposu)|
+2026-12-26 21:52:48.769136+0000 Runner[5861:998422] flutter: 01:06 +7: A7 · Uçak modu: gerçek ağ isteği hata verir, uygulama kapanmaz; bağlantı gelince aynı istek çalışır
+2026-12-26 21:52:49.107807+0000 Runner[5861:998422] flutter: AKE_MADDE|A7|YAPILMADI|Uçak modu: gerçek ağ isteği hata verir, uygulama kapanmaz; bağlantı gelince aynı istek çalışır|bu ortamda cihaz sürücüsü yok (ucak|1)
+2026-12-26 21:52:49.108910+0000 Runner[5861:998422] flutter:   YAPILMADI: bu ortamda cihaz sürücüsü yok (ucak|1)
+2026-12-26 21:52:49.119346+0000 Runner[5861:998422] flutter: 01:07 +8: A7b · Bağlantı kesikken soru cevaplanır: anlaşılır hata, seçim durur; bağlantı gelince aynı cevap bir kez kaydedilir
+2026-12-26 21:52:53.728910+0000 Runner[5861:998422] AKE_SURUCU: ekran|A7b-hata -> tamam
+2026-12-26 21:52:55.079117+0000 Runner[5861:998422] flutter: AKE_MADDE|A7b|GECTI|Bağlantı kesikken soru cevaplanır: anlaşılır hata, seçim durur; bağlantı gelince aynı cevap bir kez kaydedilir|
+2026-12-26 21:52:55.094593+0000 Runner[5861:998422] flutter: 01:13 +9: A8 · Sistem yazı boyutu en büyük: hiçbir ekran taşmaz
+2026-12-26 21:52:56.644236+0000 Runner[5861:998422] flutter: AKE_MADDE|A8|YAPILMADI|Sistem yazı boyutu en büyük: hiçbir ekran taşmaz|bu ortamda cihaz sürücüsü yok (yazi|2.0)
+2026-12-26 21:52:56.645279+0000 Runner[5861:998422] flutter:   YAPILMADI: bu ortamda cihaz sürücüsü yok (yazi|2.0)
+2026-12-26 21:52:56.661502+0000 Runner[5861:998422] flutter: 01:14 +10: A8b · Yazı 2 kat (uygulama içi benzetim), yüksek kontrast, dört palet × açık/koyu: taşma yok
+2026-12-26 21:53:24.252 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:53:30.915 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:53:31.095 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:53:31.322 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:53:48.119022+0000 Runner[5861:998422] flutter: AKE_MADDE|A8b|GECTI|Yazı 2 kat (uygulama içi benzetim), yüksek kontrast, dört palet × açık/koyu: taşma yok|
+2026-12-26 21:53:48.136924+0000 Runner[5861:998422] flutter: 02:06 +11: A9 · Geri tuşu bir önceki ekrana döner, uygulamadan atmaz
+2026-12-26 21:53:52.853476+0000 Runner[5861:998422] flutter: AKE_MADDE|A9|GECTI|Geri tuşu bir önceki ekrana döner, uygulamadan atmaz|
+2026-12-26 21:53:52.869669+0000 Runner[5861:998422] flutter: 02:11 +12: B1 · Tanışma: ad, alan, hedef puan ve günlük hedef kaydedilir, Menü'de aynı görünür
+2026-12-26 21:53:56.511234+0000 Runner[5861:998422] AKE_SURUCU: gir|Ece Şağlı -> tamam
+2026-12-26 21:54:06.099 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:06.777586+0000 Runner[5861:998422] AKE_SURUCU: ekran|B1-profil -> tamam
+2026-12-26 21:54:06.796200+0000 Runner[5861:998422] flutter: AKE_MADDE|B1|GECTI|Tanışma: ad, alan, hedef puan ve günlük hedef kaydedilir, Menü'de aynı görünür|
+2026-12-26 21:54:06.810463+0000 Runner[5861:998422] flutter: 02:24 +13: B2 · Yanlış yapılan soru Yanlış defterim'de çıkar
+2026-12-26 21:54:06.512 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:06.831 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:11.560828+0000 Runner[5861:998422] AKE_SURUCU: ekran|B2-defter -> tamam
+2026-12-26 21:54:11.612983+0000 Runner[5861:998422] flutter: AKE_MADDE|B2|GECTI|Yanlış yapılan soru Yanlış defterim'de çıkar|
+2026-12-26 21:54:11.627235+0000 Runner[5861:998422] flutter: 02:29 +14: B3 · Defterde Çöz ve Benzerini çöz soru açar; Öğrendim taşır; öbür kayıt değişmez
+2026-12-26 21:54:12.918 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:17.927180+0000 Runner[5861:998422] flutter: AKE_MADDE|B3|GECTI|Defterde Çöz ve Benzerini çöz soru açar; Öğrendim taşır; öbür kayıt değişmez|
+2026-12-26 21:54:17.944675+0000 Runner[5861:998422] flutter: 02:36 +15: B4 · Eşitleme: araya başka cihazın yazması girince kayıt ezilmez ve iki kez yazılmaz
+2026-12-26 21:54:23.394157+0000 Runner[5861:998422] flutter: AKE_MADDE|B4|GECTI|Eşitleme: araya başka cihazın yazması girince kayıt ezilmez ve iki kez yazılmaz|
+2026-12-26 21:54:23.411528+0000 Runner[5861:998422] flutter: 02:41 +16: B5 · Günün sorusu cevaplanır; uygulama kapanıp açılınca hatırlanır (cihazın güvenli deposu)
+2026-12-26 21:54:32.954607+0000 Runner[5861:998422] flutter: AKE_MADDE|B5|GECTI|Günün sorusu cevaplanır; uygulama kapanıp açılınca hatırlanır (cihazın güvenli deposu)|
+2026-12-26 21:54:32.969213+0000 Runner[5861:998422] flutter: 02:51 +17: B6 · Deneme biter, sonuç paylaşım kartı 1080×1920 çizilir; öğrencinin adı yok; sistem paylaşım penceresi açılır
+2026-12-26 21:54:34.284 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:38.121 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:39.249 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:39.386 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:40.536280+0000 Runner[5861:998422] AKE_SURUCU: ekran|B6-kart -> tamam
+2026-12-26 21:54:40.687609+0000 Runner[5861:998581] [Runner] writeImageAtIndex:1104: ⭕️ ERROR: 'Runner' is trying to save an opaque image (120x120) with 'AlphaLast'. This would unnecessarily increase the file size and will double (!!!) the required memory when decoding the image --> ignoring alpha.
+2026-12-26 21:54:40.694604+0000 Runner[5861:998422] [default] could not find answer for domain 8: Error Domain=NSOSStatusErrorDomain Code=-54 "com.apple.private.coreservices.canmaplsdatabase" UserInfo={_LSLine=1104, _LSFunction=-[_LSDReadClient getEligibilityAnswerForDomain:withCompletionHandler:], _LSFile=LSDReadService.mm, NSDebugDescription=com.apple.private.coreservices.canmaplsdatabase}
+2026-12-26 21:54:40.694625+0000 Runner[5861:998422] [default] Couldn't get answer for domain 8: Error Domain=NSOSStatusErrorDomain Code=-54 "com.apple.private.coreservices.canmaplsdatabase" UserInfo={_LSLine=1104, _LSFunction=-[_LSDReadClient getEligibilityAnswerForDomain:withCompletionHandler:], _LSFile=LSDReadService.mm, NSDebugDescription=com.apple.private.coreservices.canmaplsdatabase}
+2026-12-26 21:54:40.696960+0000 Runner[5861:998422] [MC] Reading from public effective user settings.
+2026-12-26 21:54:40.711525+0000 Runner[5861:998422] [default] could not find answer for domain 8: Error Domain=NSOSStatusErrorDomain Code=-54 "com.apple.private.coreservices.canmaplsdatabase" UserInfo={_LSLine=1104, _LSFunction=-[_LSDReadClient getEligibilityAnswerForDomain:withCompletionHandler:], _LSFile=LSDReadService.mm, NSDebugDescription=com.apple.private.coreservices.canmaplsdatabase}
+2026-12-26 21:54:40.711545+0000 Runner[5861:998422] [default] Couldn't get answer for domain 8: Error Domain=NSOSStatusErrorDomain Code=-54 "com.apple.private.coreservices.canmaplsdatabase" UserInfo={_LSLine=1104, _LSFunction=-[_LSDReadClient getEligibilityAnswerForDomain:withCompletionHandler:], _LSFile=LSDReadService.mm, NSDebugDescription=com.apple.private.coreservices.canmaplsdatabase}
+2026-12-26 21:54:41.401 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:41.692 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:43.365304+0000 Runner[5861:998422] AKE_SURUCU: paylasim -> ACILDI UIActivityViewController
+2026-12-26 21:54:43.427 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:43.560 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:43.921 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:44.345 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:44.819279+0000 Runner[5861:998422] flutter: AKE_MADDE|B6|GECTI|Deneme biter, sonuç paylaşım kartı 1080×1920 çizilir; öğrencinin adı yok; sistem paylaşım penceresi açılır|
+2026-12-26 21:54:44.836582+0000 Runner[5861:998422] flutter: 03:02 +18: B7 · Gelişim'de haftalık hata analizi görünür ve yanlış defterini açar
+2026-12-26 21:54:48.962104+0000 Runner[5861:998422] flutter: AKE_MADDE|B7|GECTI|Gelişim'de haftalık hata analizi görünür ve yanlış defterini açar|
+2026-12-26 21:54:48.978295+0000 Runner[5861:998422] flutter: 03:07 +19: D1 · Eşik Kapısı: dört palette oynar, uygulama açılır; bellekte en çok 5 kare durur
+2026-12-26 21:54:50.085857+0000 Runner[5861:998422] AKE_SURUCU: ekran|D1-mercan -> tamam
+2026-12-26 21:54:55.119896+0000 Runner[5861:998422] flutter: AKE_ORTAM|D1 {paket: dikey-mercan, bitis: tamam, hazir_ms: 18, toplam_ms: 5549, cizilen: 94, atlanan: 3, cozme_ort_ms: 5.6, cozme_en_cok_ms: 10.5, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 36.0}
+2026-12-26 21:54:56.190595+0000 Runner[5861:998422] AKE_SURUCU: ekran|D1-zumrut -> tamam
+2026-12-26 21:55:01.269810+0000 Runner[5861:998422] flutter: AKE_ORTAM|D1 {paket: dikey-zumrut, bitis: tamam, hazir_ms: 18, toplam_ms: 5548, cizilen: 94, atlanan: 3, cozme_ort_ms: 5.5, cozme_en_cok_ms: 9.8, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 37.6}
+2026-12-26 21:55:02.345049+0000 Runner[5861:998422] AKE_SURUCU: ekran|D1-lavanta -> tamam
+2026-12-26 21:55:03.742 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:55:05.717 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:55:07.419887+0000 Runner[5861:998422] flutter: AKE_ORTAM|D1 {paket: dikey-lavanta, bitis: tamam, hazir_ms: 19, toplam_ms: 5548, cizilen: 96, atlanan: 1, cozme_ort_ms: 6.6, cozme_en_cok_ms: 85.7, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 32.7}
+2026-12-26 21:55:08.435923+0000 Runner[5861:998422] AKE_SURUCU: ekran|D1-bakir -> tamam
+2026-12-26 21:55:08.434 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:55:13.561674+0000 Runner[5861:998422] flutter: AKE_ORTAM|D1 {paket: dikey-bakir, bitis: tamam, hazir_ms: 17, toplam_ms: 5547, cizilen: 95, atlanan: 2, cozme_ort_ms: 5.6, cozme_en_cok_ms: 8.7, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 25.9}
+2026-12-26 21:55:13.562922+0000 Runner[5861:998422] flutter: AKE_MADDE|D1|GECTI|Eşik Kapısı: dört palette oynar, uygulama açılır; bellekte en çok 5 kare durur|
+2026-12-26 21:55:13.578016+0000 Runner[5861:998422] flutter: 03:31 +20: D2 · Eşik Kapısı süresi ve akıcılığı: 97 karenin en az 88'i çizilir, ilk kare 1 sn içinde gelir, toplam en çok 6,6 sn
+2026-12-26 21:55:20.939671+0000 Runner[5861:998422] flutter: AKE_ORTAM|D2 {paket: dikey-mercan, bitis: tamam, hazir_ms: 16, toplam_ms: 5547, cizilen: 97, atlanan: 0, cozme_ort_ms: 6.5, cozme_en_cok_ms: 8.9, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 14.5} ekran_karesi=725 ortanca_ms=2.2 p95_ms=3.4 33ms_ustu=0
+2026-12-26 21:55:20.940858+0000 Runner[5861:998422] flutter: AKE_MADDE|D2|GECTI|Eşik Kapısı süresi ve akıcılığı: 97 karenin en az 88'i çizilir, ilk kare 1 sn içinde gelir, toplam en çok 6,6 sn|
+2026-12-26 21:55:20.952559+0000 Runner[5861:998422] flutter: 03:39 +21: D3 · Öteki açılışlar (eski AKE, Işık İzi, Ders Yörüngesi, Sayfa Akışı) oynar ve kendiliğinden biter; hareket azaltmada hiçbiri oynamaz
+2026-12-26 21:55:22.251192+0000 Runner[5861:998422] AKE_SURUCU: ekran|D3-ake -> tamam
+2026-12-26 21:55:24.831868+0000 Runner[5861:998422] AKE_SURUCU: ekran|D3-iz -> tamam
+2026-12-26 21:55:29.141164+0000 Runner[5861:998422] AKE_SURUCU: ekran|D3-yogunlas -> tamam
+2026-12-26 21:55:33.440189+0000 Runner[5861:998422] AKE_SURUCU: ekran|D3-sayfa -> tamam
+2026-12-26 21:55:36.871864+0000 Runner[5861:998422] flutter: AKE_MADDE|D3|GECTI|Öteki açılışlar (eski AKE, Işık İzi, Ders Yörüngesi, Sayfa Akışı) oynar ve kendiliğinden biter; hareket azaltmada hiçbiri oynamaz|
+2026-12-26 21:55:36.886115+0000 Runner[5861:998422] flutter: 03:55 +22: D4 · Tekrar kartı çalışılır, hesaba yazılır, uygulama kapanıp açılınca durur
+2026-12-26 21:55:41.921063+0000 Runner[5861:998422] AKE_SURUCU: ekran|D4-kart -> tamam
+2026-12-26 21:55:44.794417+0000 Runner[5861:998422] flutter: AKE_MADDE|D4|GECTI|Tekrar kartı çalışılır, hesaba yazılır, uygulama kapanıp açılınca durur|
+2026-12-26 21:55:44.811471+0000 Runner[5861:998422] flutter: 04:02 +23: D5 · Gelişim: seri, net tahmini, ısı haritası ve rozetler görünür; ısı karesinden soru açılır
+2026-12-26 21:55:48.332921+0000 Runner[5861:998422] AKE_SURUCU: ekran|D5-seri-gun -> tamam
+2026-12-26 21:55:49.029184+0000 Runner[5861:998422] AKE_SURUCU: ekran|D5-tahmin-TYT -> tamam
+2026-12-26 21:55:49.726202+0000 Runner[5861:998422] AKE_SURUCU: ekran|D5-gelisim-isi -> tamam
+2026-12-26 21:55:50.424396+0000 Runner[5861:998422] AKE_SURUCU: ekran|D5-rozet-sayi -> tamam
+2026-12-26 21:55:53.120208+0000 Runner[5861:998422] flutter: AKE_MADDE|D5|GECTI|Gelişim: seri, net tahmini, ısı haritası ve rozetler görünür; ısı karesinden soru açılır|
+2026-12-26 21:55:53.136036+0000 Runner[5861:998422] flutter: 04:11 +24: D6 · Yazı boyutu "Çok büyük" seçilir, kaydedilir, ana ekranlar taşmaz
+2026-12-26 21:56:16.828983+0000 Runner[5861:998422] AKE_SURUCU: ekran|D6-yazi -> tamam
+2026-12-26 21:56:16.874002+0000 Runner[5861:998422] flutter: AKE_MADDE|D6|GECTI|Yazı boyutu "Çok büyük" seçilir, kaydedilir, ana ekranlar taşmaz|
+2026-12-26 21:56:16.885748+0000 Runner[5861:998422] flutter: 04:35 +25: D7 · Sesli okuma: cihazda çevrimdışı Türkçe ses varsa soru okunur ve durdurulur; yoksa açıklama görünür
+2026-12-26 21:56:16.939380+0000 Runner[5861:998422] flutter: AKE_ORTAM|D7 çevrimdışı Türkçe ses: Yelda
+2026-12-26 21:56:19.493219+0000 Runner[5861:998581] [i-aa]           IPCAUClient.cpp:139   IPCAUClient: can't connect to server (-66748)
+2026-12-26 21:56:19.775967+0000 Runner[5861:998581] [AVAB]          AVAudioBuffer.mm:281   mBuffers[0].mDataByteSize (0) should be non-zero
+2026-12-26 21:56:25.219101+0000 Runner[5861:998422] flutter: AKE_ORTAM|D7 okuma süresi 5016 ms
+2026-12-26 21:56:25.220219+0000 Runner[5861:998422] flutter: AKE_MADDE|D7|GECTI|Sesli okuma: cihazda çevrimdışı Türkçe ses varsa soru okunur ve durdurulur; yoksa açıklama görünür|
+2026-12-26 21:56:25.236283+0000 Runner[5861:998422] flutter: 04:43 +26: D8 · Net tahmini az veriyle yanıltmaz: tek denemede tahmin yok, iki denemede sınav günü tahmini yok, dört deneme ve üç haftada var
+2026-12-26 21:56:28.430266+0000 Runner[5861:998422] AKE_SURUCU: ekran|D8-1-deneme -> tamam
+2026-12-26 21:56:31.733404+0000 Runner[5861:998422] AKE_SURUCU: ekran|D8-2-deneme -> tamam
+2026-12-26 21:56:34.927449+0000 Runner[5861:998422] AKE_SURUCU: ekran|D8-4-deneme -> tamam
+2026-12-26 21:56:35.073256+0000 Runner[5861:998422] flutter: AKE_MADDE|D8|GECTI|Net tahmini az veriyle yanıltmaz: tek denemede tahmin yok, iki denemede sınav günü tahmini yok, dört deneme ve üç haftada var|
+2026-12-26 21:56:35.086009+0000 Runner[5861:998422] flutter: 04:53 +27: D9 · Döndürme: açılış oynarken ve Kartlar, Gelişim, Ayarlar ekranlarında taşma yok; metin çentik ve sistem çubuğu altında kalmaz
+2026-12-26 21:56:35.612616+0000 Runner[5861:998422] Failed to change device orientation: Error Domain=UISceneErrorDomain Code=101 "The current windowing mode does not allow for programmatic changes to interface orientation." UserInfo={NSLocalizedDescription=The current windowing mode does not allow for programmatic changes to interface orientation.}
+2026-12-26 21:56:50.210 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:56:50.802411+0000 Runner[5861:998422] flutter: AKE_MADDE|D9|YAPILMADI|Döndürme: açılış oynarken ve Kartlar, Gelişim, Ayarlar ekranlarında taşma yok; metin çentik ve sistem çubuğu altında kalmaz|ekran dönmedi (834x1210)
+2026-12-26 21:56:50.802876+0000 Runner[5861:998422] flutter:   YAPILMADI: ekran dönmedi (834x1210)
+2026-12-26 21:56:50.803262+0000 Runner[5861:998422] Failed to change device orientation: Error Domain=UISceneErrorDomain Code=101 "The current windowing mode does not allow for programmatic changes to interface orientation." UserInfo={NSLocalizedDescription=The current windowing mode does not allow for programmatic changes to interface orientation.}
+2026-12-26 21:56:50.819173+0000 Runner[5861:998422] flutter: 05:08 +28: D10 · Eski kullanıcının kayıtlı tercihleri cihazın güvenli deposunda aynen kalır ve açılışı değişmez; yeni kullanıcı Eşik Kapısı ile başlar
+2026-12-26 21:56:50.865573+0000 Runner[5861:998422] flutter: AKE_MADDE|D10|GECTI|Eski kullanıcının kayıtlı tercihleri cihazın güvenli deposunda aynen kalır ve açılışı değişmez; yeni kullanıcı Eşik Kapısı ile başlar|
+2026-12-26 21:56:50.877155+0000 Runner[5861:998422] flutter: 05:09 +29: D11 · Aynı hesap iki oturumda aynı anda: kartlar ve yanlış defteri birleşir, hiçbir kayıt kaybolmaz ve iki kez yazılmaz
+2026-12-26 21:56:52.464788+0000 Runner[5861:998422] flutter: AKE_MADDE|D11|GECTI|Aynı hesap iki oturumda aynı anda: kartlar ve yanlış defteri birleşir, hiçbir kayıt kaybolmaz ve iki kez yazılmaz|
+2026-12-26 21:56:52.477801+0000 Runner[5861:998422] flutter: 05:10 +30: D12 · Erişilebilirlik: Kartlar, Gelişim ve Ayarlar ekranlarında dokunma alanları yeterli ve her düğmenin adı var
+2026-12-26 21:56:57.886463+0000 Runner[5861:998422] flutter: AKE_MADDE|D12|GECTI|Erişilebilirlik: Kartlar, Gelişim ve Ayarlar ekranlarında dokunma alanları yeterli ve her düğmenin adı var|
+2026-12-26 21:56:57.903034+0000 Runner[5861:998422] flutter: 05:16 +31: C1 · Yarım kalan deneme: arka plana alınıp dönünce cevap, soru ve süre doğru; bitişte puan doğru
+2026-12-26 21:57:04.260 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:57:06.261552+0000 Runner[5861:998422] flutter: AKE_MADDE|C1|YAPILMADI|Yarım kalan deneme: arka plana alınıp dönünce cevap, soru ve süre doğru; bitişte puan doğru|puan doğru; arka plana alma için sürücü yok
+2026-12-26 21:57:06.263015+0000 Runner[5861:998422] flutter:   YAPILMADI: puan doğru; arka plana alma için sürücü yok
+2026-12-26 21:57:06.277892+0000 Runner[5861:998422] flutter: 05:24 +32: C2 · Döndürme: soru seçiliyken yatay ve dikeyde taşma yok, seçim kaybolmaz
+2026-12-26 21:57:09.178 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:57:09.478408+0000 Runner[5861:998422] Failed to change device orientation: Error Domain=UISceneErrorDomain Code=101 "The current windowing mode does not allow for programmatic changes to interface orientation." UserInfo={NSLocalizedDescription=The current windowing mode does not allow for programmatic changes to interface orientation.}
+2026-12-26 21:57:24.477515+0000 Runner[5861:998422] flutter: AKE_MADDE|C2|YAPILMADI|Döndürme: soru seçiliyken yatay ve dikeyde taşma yok, seçim kaybolmaz|ekran dönmedi (834x1210)
+2026-12-26 21:57:24.478597+0000 Runner[5861:998422] flutter:   YAPILMADI: ekran dönmedi (834x1210)
+2026-12-26 21:57:24.494786+0000 Runner[5861:998422] flutter: 05:42 +33: C3 · Bölünmüş ekran: soru ve plan taşmaz, seçim durur
+2026-12-26 21:57:27.827506+0000 Runner[5861:998422] flutter: AKE_MADDE|C3|YAPILMADI|Bölünmüş ekran: soru ve plan taşmaz, seçim durur|bu ortamda cihaz sürücüsü yok (bol|1)
+2026-12-26 21:57:27.828651+0000 Runner[5861:998422] flutter:   YAPILMADI: bu ortamda cihaz sürücüsü yok (bol|1)
+2026-12-26 21:57:27.844975+0000 Runner[5861:998422] flutter: 05:45 +34: C4 · Oturum başka yerde kapanınca giriş istenir, önceki öğrencinin adı kalmaz
+2026-12-26 21:57:30.678105+0000 Runner[5861:998422] flutter: AKE_MADDE|C4|GECTI|Oturum başka yerde kapanınca giriş istenir, önceki öğrencinin adı kalmaz|
+2026-12-26 21:57:30.707531+0000 Runner[5861:998422] flutter: 05:48 +35: A9b · Ekranın kenarından geri kaydırma: Plan → Menü → Ana sayfa, uygulama kapanmaz
+2026-12-26 21:57:30.708486+0000 Runner[5861:998422] flutter: AKE_MADDE|A9b|YAPILMADI|Ekranın kenarından geri kaydırma: Plan → Menü → Ana sayfa, uygulama kapanmaz|yalnız Android hareketi
+2026-12-26 21:57:30.708934+0000 Runner[5861:998422] flutter:   YAPILMADI: yalnız Android hareketi
+2026-12-26 21:57:30.727396+0000 Runner[5861:998422] flutter: 05:48 +36: (tearDownAll)
+2026-12-26 21:57:30.727735+0000 Runner[5861:998422] flutter: 05:48 +37: All tests passed!
+Test Case '-[RunnerTests testCihazListesi]' passed (349.401 seconds).
+Test Suite 'RunnerTests' passed at 2026-12-26 21:57:31.314.
+	 Executed 1 test, with 0 failures (0 unexpected) in 349.401 (349.402) seconds
+Test Suite 'ZAkeGunluk' started at 2026-12-26 21:57:31.315.
+Test Case '-[ZAkeGunluk testSonuclariYaz]' started.
+AKE_ORTAM|sistem=ios Version 26.6.1 (Build 23G83)|commit=32fa189a257e6a051fd30c7450334720657fba4e|surucu=false
+AKE_ORTAM|cihaz=FIZIKSEL iPad iOS 26.6.1
+AKE_ORTAM|ekran=834x1210 dp @2.0
+AKE_MADDE|A1|GECTI|Uygulama kurulur ve açılır|
+AKE_MADDE|A2|GECTI|E-posta koduyla giriş; yanlış kod girmez; oturum bu cihazın güvenli deposunda kalır|
+AKE_MADDE|A3|GECTI|Soru cevaplanınca ana sayfadaki kapı açılır; şık, cevap ve çözüm aynı soruya ait|
+AKE_MADDE|A4|GECTI|Plan görevi düzenlenir: gün ve metin kaydedilir, öbür görev ve "yapıldı" işareti kalır|
+AKE_MADDE|A5|YAPILMADI|Odak Odası: ekran kilitlenip açılınca süre gerçek saatle doğru|bu ortamda cihaz sürücüsü yok (kilit|15)
+AKE_MADDE|A6|GECTI|Tema, kontrast, hareket ve açılış seçimleri uygulama kapanıp açılınca durur (cihazın güvenli deposu)|
+AKE_MADDE|A7|YAPILMADI|Uçak modu: gerçek ağ isteği hata verir, uygulama kapanmaz; bağlantı gelince aynı istek çalışır|bu ortamda cihaz sürücüsü yok (ucak|1)
+AKE_MADDE|A7b|GECTI|Bağlantı kesikken soru cevaplanır: anlaşılır hata, seçim durur; bağlantı gelince aynı cevap bir kez kaydedilir|
+AKE_MADDE|A8|YAPILMADI|Sistem yazı boyutu en büyük: hiçbir ekran taşmaz|bu ortamda cihaz sürücüsü yok (yazi|2.0)
+AKE_MADDE|A8b|GECTI|Yazı 2 kat (uygulama içi benzetim), yüksek kontrast, dört palet × açık/koyu: taşma yok|
+AKE_MADDE|A9|GECTI|Geri tuşu bir önceki ekrana döner, uygulamadan atmaz|
+AKE_MADDE|B1|GECTI|Tanışma: ad, alan, hedef puan ve günlük hedef kaydedilir, Menü'de aynı görünür|
+AKE_MADDE|B2|GECTI|Yanlış yapılan soru Yanlış defterim'de çıkar|
+AKE_MADDE|B3|GECTI|Defterde Çöz ve Benzerini çöz soru açar; Öğrendim taşır; öbür kayıt değişmez|
+AKE_MADDE|B4|GECTI|Eşitleme: araya başka cihazın yazması girince kayıt ezilmez ve iki kez yazılmaz|
+AKE_MADDE|B5|GECTI|Günün sorusu cevaplanır; uygulama kapanıp açılınca hatırlanır (cihazın güvenli deposu)|
+AKE_MADDE|B6|GECTI|Deneme biter, sonuç paylaşım kartı 1080×1920 çizilir; öğrencinin adı yok; sistem paylaşım penceresi açılır|
+AKE_MADDE|B7|GECTI|Gelişim'de haftalık hata analizi görünür ve yanlış defterini açar|
+AKE_ORTAM|D1 {paket: dikey-mercan, bitis: tamam, hazir_ms: 17, toplam_ms: 5547, cizilen: 94, atlanan: 3, cozme_ort_ms: 5.4, cozme_en_cok_ms: 9.8, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 36.2}
+AKE_ORTAM|D1 {paket: dikey-zumrut, bitis: tamam, hazir_ms: 18, toplam_ms: 5548, cizilen: 95, atlanan: 2, cozme_ort_ms: 6.7, cozme_en_cok_ms: 131.6, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 38.8}
+AKE_ORTAM|D1 {paket: dikey-lavanta, bitis: tamam, hazir_ms: 17, toplam_ms: 5547, cizilen: 96, atlanan: 1, cozme_ort_ms: 5.8, cozme_en_cok_ms: 8.3, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 27.2}
+AKE_ORTAM|D1 {paket: dikey-bakir, bitis: tamam, hazir_ms: 17, toplam_ms: 5548, cizilen: 96, atlanan: 1, cozme_ort_ms: 5.9, cozme_en_cok_ms: 10.5, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 22.6}
+AKE_MADDE|D1|GECTI|Eşik Kapısı: dört palette oynar, uygulama açılır; bellekte en çok 5 kare durur|
+AKE_ORTAM|D2 {paket: dikey-mercan, bitis: tamam, hazir_ms: 14, toplam_ms: 5540, cizilen: 97, atlanan: 0, cozme_ort_ms: 5.8, cozme_en_cok_ms: 7.9, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 11.8} ekran_karesi=723 ortanca_ms=2.3 p95_ms=3.4 33ms_ustu=0
+AKE_MADDE|D2|GECTI|Eşik Kapısı süresi ve akıcılığı: 97 karenin en az 88'i çizilir, ilk kare 1 sn içinde gelir, toplam en çok 6,6 sn|
+AKE_MADDE|D3|GECTI|Öteki açılışlar (eski AKE, Işık İzi, Ders Yörüngesi, Sayfa Akışı) oynar ve kendiliğinden biter; hareket azaltmada hiçbiri oynamaz|
+AKE_MADDE|D4|GECTI|Tekrar kartı çalışılır, hesaba yazılır, uygulama kapanıp açılınca durur|
+AKE_MADDE|D5|GECTI|Gelişim: seri, net tahmini, ısı haritası ve rozetler görünür; ısı karesinden soru açılır|
+AKE_MADDE|D6|GECTI|Yazı boyutu "Çok büyük" seçilir, kaydedilir, ana ekranlar taşmaz|
+AKE_ORTAM|D7 çevrimdışı Türkçe ses: Yelda
+AKE_ORTAM|D7 okuma süresi 5009 ms
+AKE_MADDE|D7|GECTI|Sesli okuma: cihazda çevrimdışı Türkçe ses varsa soru okunur ve durdurulur; yoksa açıklama görünür|
+AKE_MADDE|D8|GECTI|Net tahmini az veriyle yanıltmaz: tek denemede tahmin yok, iki denemede sınav günü tahmini yok, dört deneme ve üç haftada var|
+AKE_MADDE|D9|YAPILMADI|Döndürme: açılış oynarken ve Kartlar, Gelişim, Ayarlar ekranlarında taşma yok; metin çentik ve sistem çubuğu altında kalmaz|ekran dönmedi (834x1210)
+AKE_MADDE|D10|GECTI|Eski kullanıcının kayıtlı tercihleri cihazın güvenli deposunda aynen kalır ve açılışı değişmez; yeni kullanıcı Eşik Kapısı ile başlar|
+AKE_MADDE|D11|GECTI|Aynı hesap iki oturumda aynı anda: kartlar ve yanlış defteri birleşir, hiçbir kayıt kaybolmaz ve iki kez yazılmaz|
+AKE_MADDE|D12|GECTI|Erişilebilirlik: Kartlar, Gelişim ve Ayarlar ekranlarında dokunma alanları yeterli ve her düğmenin adı var|
+AKE_MADDE|C1|YAPILMADI|Yarım kalan deneme: arka plana alınıp dönünce cevap, soru ve süre doğru; bitişte puan doğru|puan doğru; arka plana alma için sürücü yok
+AKE_MADDE|C2|YAPILMADI|Döndürme: soru seçiliyken yatay ve dikeyde taşma yok, seçim kaybolmaz|ekran dönmedi (834x1210)
+AKE_MADDE|C3|YAPILMADI|Bölünmüş ekran: soru ve plan taşmaz, seçim durur|bu ortamda cihaz sürücüsü yok (bol|1)
+AKE_MADDE|C4|GECTI|Oturum başka yerde kapanınca giriş istenir, önceki öğrencinin adı kalmaz|
+AKE_MADDE|A9b|YAPILMADI|Ekranın kenarından geri kaydırma: Plan → Menü → Ana sayfa, uygulama kapanmaz|yalnız Android hareketi
+AKE_ORTAM|sistem=ios Version 26.6.1 (Build 23G83)|commit=32fa189a257e6a051fd30c7450334720657fba4e|surucu=false
+AKE_ORTAM|cihaz=FIZIKSEL iPad iOS 26.6.1
+AKE_ORTAM|ekran=834x1210 dp @2.0
+AKE_MADDE|A1|GECTI|Uygulama kurulur ve açılır|
+AKE_MADDE|A2|GECTI|E-posta koduyla giriş; yanlış kod girmez; oturum bu cihazın güvenli deposunda kalır|
+AKE_MADDE|A3|GECTI|Soru cevaplanınca ana sayfadaki kapı açılır; şık, cevap ve çözüm aynı soruya ait|
+AKE_MADDE|A4|GECTI|Plan görevi düzenlenir: gün ve metin kaydedilir, öbür görev ve "yapıldı" işareti kalır|
+AKE_MADDE|A5|YAPILMADI|Odak Odası: ekran kilitlenip açılınca süre gerçek saatle doğru|bu ortamda cihaz sürücüsü yok (kilit|15)
+AKE_MADDE|A6|GECTI|Tema, kontrast, hareket ve açılış seçimleri uygulama kapanıp açılınca durur (cihazın güvenli deposu)|
+AKE_MADDE|A7|YAPILMADI|Uçak modu: gerçek ağ isteği hata verir, uygulama kapanmaz; bağlantı gelince aynı istek çalışır|bu ortamda cihaz sürücüsü yok (ucak|1)
+AKE_MADDE|A7b|GECTI|Bağlantı kesikken soru cevaplanır: anlaşılır hata, seçim durur; bağlantı gelince aynı cevap bir kez kaydedilir|
+AKE_MADDE|A8|YAPILMADI|Sistem yazı boyutu en büyük: hiçbir ekran taşmaz|bu ortamda cihaz sürücüsü yok (yazi|2.0)
+AKE_MADDE|A8b|GECTI|Yazı 2 kat (uygulama içi benzetim), yüksek kontrast, dört palet × açık/koyu: taşma yok|
+AKE_MADDE|A9|GECTI|Geri tuşu bir önceki ekrana döner, uygulamadan atmaz|
+AKE_MADDE|B1|GECTI|Tanışma: ad, alan, hedef puan ve günlük hedef kaydedilir, Menü'de aynı görünür|
+AKE_MADDE|B2|GECTI|Yanlış yapılan soru Yanlış defterim'de çıkar|
+AKE_MADDE|B3|GECTI|Defterde Çöz ve Benzerini çöz soru açar; Öğrendim taşır; öbür kayıt değişmez|
+AKE_MADDE|B4|GECTI|Eşitleme: araya başka cihazın yazması girince kayıt ezilmez ve iki kez yazılmaz|
+AKE_MADDE|B5|GECTI|Günün sorusu cevaplanır; uygulama kapanıp açılınca hatırlanır (cihazın güvenli deposu)|
+AKE_MADDE|B6|GECTI|Deneme biter, sonuç paylaşım kartı 1080×1920 çizilir; öğrencinin adı yok; sistem paylaşım penceresi açılır|
+AKE_MADDE|B7|GECTI|Gelişim'de haftalık hata analizi görünür ve yanlış defterini açar|
+AKE_ORTAM|D1 {paket: dikey-mercan, bitis: tamam, hazir_ms: 18, toplam_ms: 5549, cizilen: 94, atlanan: 3, cozme_ort_ms: 5.6, cozme_en_cok_ms: 10.5, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 36.0}
+AKE_ORTAM|D1 {paket: dikey-zumrut, bitis: tamam, hazir_ms: 18, toplam_ms: 5548, cizilen: 94, atlanan: 3, cozme_ort_ms: 5.5, cozme_en_cok_ms: 9.8, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 37.6}
+AKE_ORTAM|D1 {paket: dikey-lavanta, bitis: tamam, hazir_ms: 19, toplam_ms: 5548, cizilen: 96, atlanan: 1, cozme_ort_ms: 6.6, cozme_en_cok_ms: 85.7, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 32.7}
+AKE_ORTAM|D1 {paket: dikey-bakir, bitis: tamam, hazir_ms: 17, toplam_ms: 5547, cizilen: 95, atlanan: 2, cozme_ort_ms: 5.6, cozme_en_cok_ms: 8.7, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 25.9}
+AKE_MADDE|D1|GECTI|Eşik Kapısı: dört palette oynar, uygulama açılır; bellekte en çok 5 kare durur|
+AKE_ORTAM|D2 {paket: dikey-mercan, bitis: tamam, hazir_ms: 16, toplam_ms: 5547, cizilen: 97, atlanan: 0, cozme_ort_ms: 6.5, cozme_en_cok_ms: 8.9, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 14.5} ekran_karesi=725 ortanca_ms=2.2 p95_ms=3.4 33ms_ustu=0
+AKE_MADDE|D2|GECTI|Eşik Kapısı süresi ve akıcılığı: 97 karenin en az 88'i çizilir, ilk kare 1 sn içinde gelir, toplam en çok 6,6 sn|
+AKE_MADDE|D3|GECTI|Öteki açılışlar (eski AKE, Işık İzi, Ders Yörüngesi, Sayfa Akışı) oynar ve kendiliğinden biter; hareket azaltmada hiçbiri oynamaz|
+AKE_MADDE|D4|GECTI|Tekrar kartı çalışılır, hesaba yazılır, uygulama kapanıp açılınca durur|
+AKE_MADDE|D5|GECTI|Gelişim: seri, net tahmini, ısı haritası ve rozetler görünür; ısı karesinden soru açılır|
+AKE_MADDE|D6|GECTI|Yazı boyutu "Çok büyük" seçilir, kaydedilir, ana ekranlar taşmaz|
+AKE_ORTAM|D7 çevrimdışı Türkçe ses: Yelda
+AKE_ORTAM|D7 okuma süresi 5016 ms
+AKE_MADDE|D7|GECTI|Sesli okuma: cihazda çevrimdışı Türkçe ses varsa soru okunur ve durdurulur; yoksa açıklama görünür|
+AKE_MADDE|D8|GECTI|Net tahmini az veriyle yanıltmaz: tek denemede tahmin yok, iki denemede sınav günü tahmini yok, dört deneme ve üç haftada var|
+AKE_MADDE|D9|YAPILMADI|Döndürme: açılış oynarken ve Kartlar, Gelişim, Ayarlar ekranlarında taşma yok; metin çentik ve sistem çubuğu altında kalmaz|ekran dönmedi (834x1210)
+AKE_MADDE|D10|GECTI|Eski kullanıcının kayıtlı tercihleri cihazın güvenli deposunda aynen kalır ve açılışı değişmez; yeni kullanıcı Eşik Kapısı ile başlar|
+AKE_MADDE|D11|GECTI|Aynı hesap iki oturumda aynı anda: kartlar ve yanlış defteri birleşir, hiçbir kayıt kaybolmaz ve iki kez yazılmaz|
+AKE_MADDE|D12|GECTI|Erişilebilirlik: Kartlar, Gelişim ve Ayarlar ekranlarında dokunma alanları yeterli ve her düğmenin adı var|
+AKE_MADDE|C1|YAPILMADI|Yarım kalan deneme: arka plana alınıp dönünce cevap, soru ve süre doğru; bitişte puan doğru|puan doğru; arka plana alma için sürücü yok
+AKE_MADDE|C2|YAPILMADI|Döndürme: soru seçiliyken yatay ve dikeyde taşma yok, seçim kaybolmaz|ekran dönmedi (834x1210)
+AKE_MADDE|C3|YAPILMADI|Bölünmüş ekran: soru ve plan taşmaz, seçim durur|bu ortamda cihaz sürücüsü yok (bol|1)
+AKE_MADDE|C4|GECTI|Oturum başka yerde kapanınca giriş istenir, önceki öğrencinin adı kalmaz|
+AKE_MADDE|A9b|YAPILMADI|Ekranın kenarından geri kaydırma: Plan → Menü → Ana sayfa, uygulama kapanmaz|yalnız Android hareketi
+Test Case '-[ZAkeGunluk testSonuclariYaz]' passed (0.032 seconds).
+Test Suite 'ZAkeGunluk' passed at 2026-12-26 21:57:31.347.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.032 (0.033) seconds
+Test Suite 'RunnerTests.xctest' passed at 2026-12-26 21:57:31.348.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 349.433 (349.436) seconds
+Test Suite 'All tests' passed at 2026-12-26 21:57:31.348.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 349.433 (349.436) seconds
+2026-12-26 21:57:32.439 xcodebuild[47087:304453655] [MT] IDETestOperationsObserverDebug: 352.242 elapsed -- Testing started completed.
+2026-12-26 21:57:32.439 xcodebuild[47087:304453655] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 21:57:32.439 xcodebuild[47087:304453655] [MT] IDETestOperationsObserverDebug: 352.242 sec, +352.242 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/00008142-000424322E06401C_xcuitest_derived_data_2/Logs/Test/Test-Transient Testing-2026.12.26_21-51-40-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
+
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -xctestrun /usr/local/.browserstack/app-automate-tmp/00008142-000424322E06401C/test-suites/xctestrun.xctestrun -destination id=00008142-000424322E06401C -destination-timeout 85 test-without-building -derivedDataPath /tmp/00008142-000424322E06401C_xcuitest_derived_data_2
+
+2026-12-26 21:51:39.421 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:51:39.425 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:51:39.526 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:51:39.834 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS, arch:arm64e, id:00008142-000424322E06401C, name:iPad }
+{ platform:iOS, arch:arm64, id:00008142-000424322E06401C, name:iPad }
+{ platform:iOS, arch:arm64e, variant:DriverKit, id:00008142-000424322E06401C, name:iPad }
+{ platform:iOS, arch:arm64, variant:DriverKit, id:00008142-000424322E06401C, name:iPad }
+2026-12-26 21:51:40.195 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:51:40.323 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+objc[5861]: Class PodsDummy_flutter_tts is implemented in both /private/var/containers/Bundle/Application/7C2BBA41-3551-47A3-A22D-4FF53178C987/Runner.app/Runner (0x1027913d0) and /private/var/containers/Bundle/Application/7C2BBA41-3551-47A3-A22D-4FF53178C987/Runner.app/PlugIns/RunnerTests.xctest/RunnerTests (0x102fedc50). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[5861]: Class FlutterTtsPlugin is implemented in both /private/var/containers/Bundle/Application/7C2BBA41-3551-47A3-A22D-4FF53178C987/Runner.app/Runner (0x102791420) and /private/var/containers/Bundle/Application/7C2BBA41-3551-47A3-A22D-4FF53178C987/Runner.app/PlugIns/RunnerTests.xctest/RunnerTests (0x102fedca0). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[5861]: Class _TtC11flutter_tts21SwiftFlutterTtsPlugin is implemented in both /private/var/containers/Bundle/Application/7C2BBA41-3551-47A3-A22D-4FF53178C987/Runner.app/Runner (0x1027914a8) and /private/var/containers/Bundle/Application/7C2BBA41-3551-47A3-A22D-4FF53178C987/Runner.app/PlugIns/RunnerTests.xctest/RunnerTests (0x102fedd28). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-26 21:51:41.831481+0000 Runner[5861:998422] [UIFocus] FlutterView implements focusItemsInRect: - caching for linear focus movement is limited as long as this view is on screen.
+2026-12-26 21:51:41.834122+0000 Runner[5861:998422] [IMPORTANT:flutter/shell/platform/darwin/graphics/FlutterDarwinContextMetalImpeller.mm(45)] Using the Impeller rendering backend (Metal).
+2026-12-26 21:51:41.850951+0000 Runner[5861:998434] <SKPaymentQueue: 0x130250f00>: Error in remote proxy while checking server queue: Error Domain=SKInternalErrorDomain Code=12 "(null)" UserInfo={storefront-country-code=USA, client-environment-type=Sandbox}
+2026-12-26 21:51:41.865247+0000 Runner[5861:998422] flutter: 00:00 +0: (setUpAll)
+2026-12-26 21:51:41.866774+0000 Runner[5861:998434] <SKPaymentQueue: 0x130250f00>: Error in remote proxy while checking server queue: Error Domain=SKInternalErrorDomain Code=12 "(null)" UserInfo={storefront-country-code=USA, client-environment-type=Sandbox}
+Test Suite 'All tests' started at 2026-12-26 21:51:41.912.
+Test Suite 'RunnerTests.xctest' started at 2026-12-26 21:51:41.912.
+Test Suite 'RunnerTests' started at 2026-12-26 21:51:41.912.
+Test Case '-[RunnerTests testCihazListesi]' started.
+2026-12-26 21:51:52.072609+0000 Runner[5861:998422] flutter: AKE_ORTAM|sistem=ios Version 26.6.1 (Build 23G83)|commit=32fa189a257e6a051fd30c7450334720657fba4e|surucu=false
+2026-12-26 21:51:52.168484+0000 Runner[5861:998422] AKE_SURUCU: cihaz -> FIZIKSEL iPad iOS 26.6.1
+2026-12-26 21:51:52.282858+0000 Runner[5861:998422] flutter: AKE_ORTAM|cihaz=FIZIKSEL iPad iOS 26.6.1
+2026-12-26 21:51:52.283670+0000 Runner[5861:998422] flutter: 00:10 +1: A1 · Uygulama kurulur ve açılır
+2026-12-26 21:51:53.836654+0000 Runner[5861:998422] flutter: AKE_ORTAM|ekran=834x1210 dp @2.0
+2026-12-26 21:51:53.994331+0000 Runner[5861:998422] AKE_SURUCU: ekran|A1-ana -> tamam
+2026-12-26 21:51:54.056857+0000 Runner[5861:998422] flutter: AKE_MADDE|A1|GECTI|Uygulama kurulur ve açılır|
+2026-12-26 21:51:54.068929+0000 Runner[5861:998422] flutter: 00:12 +2: A2 · E-posta koduyla giriş; yanlış kod girmez; oturum bu cihazın güvenli deposunda kalır
+2026-12-26 21:51:56.128883+0000 Runner[5861:998422] [MC] Reading from public effective user settings.
+2026-12-26 21:51:56.161617+0000 Runner[5861:998422] [UIFocus] UIKeyboardLayoutStar implements focusItemsInRect: - caching for linear focus movement is limited as long as this view is on screen.
+2026-12-26 21:51:56.205418+0000 Runner[5861:998422] CoreText note: Client requested name ".SFCompact", it will get TimesNewRomanPSMT rather than the intended font. All system UI font access should be through proper APIs such as CTFontCreateUIFontForLanguage() or +[UIFont systemFontOfSize:].
+2026-12-26 21:51:56.205440+0000 Runner[5861:998422] CoreText note: Set a breakpoint on CTFontLogSystemFontNameRequest to debug.
+2026-12-26 21:51:56.211976+0000 Runner[5861:998439] [carc] Reporter disconnected. { function=sendMessage, reporterID=25172803321857 }
+2026-12-26 21:51:56.212804+0000 Runner[5861:998439] [carc] Reporter disconnected. { function=sendMessage, reporterID=25172803321857 }
+2026-12-26 21:51:56.213083+0000 Runner[5861:998439] [carc] Reporter disconnected. { function=sendMessage, reporterID=25172803321857 }
+2026-12-26 21:51:56.213319+0000 Runner[5861:998439] [carc] Reporter disconnected. { function=sendMessage, reporterID=25172803321857 }
+2026-12-26 21:51:56.213868+0000 Runner[5861:998439] [carc] Reporter disconnected. { function=sendMessage, reporterID=25172803321857 }
+2026-12-26 21:51:56.214145+0000 Runner[5861:998439] [carc] Reporter disconnected. { function=sendMessage, reporterID=25172803321857 }
+2026-12-26 21:51:56.214388+0000 Runner[5861:998439] [carc] Reporter disconnected. { function=sendMessage, reporterID=25172803321857 }
+2026-12-26 21:51:56.214614+0000 Runner[5861:998439] [carc] Reporter disconnected. { function=sendMessage, reporterID=25172803321857 }
+2026-12-26 21:51:56.214811+0000 Runner[5861:998439] [carc] Reporter disconnected. { function=sendMessage, reporterID=25172803321857 }
+2026-12-26 21:51:59.519411+0000 Runner[5861:998422] AKE_SURUCU: gir|cihaz@ornek.com -> tamam
+2026-12-26 21:52:01.222139+0000 Runner[5861:998422] [UIFocus] UIKeyboardLayoutStar implements focusItemsInRect: - caching for linear focus movement is limited as long as this view is on screen.
+2026-12-26 21:52:01.042 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:52:03.935739+0000 Runner[5861:998422] AKE_SURUCU: gir|00000000 -> tamam
+2026-12-26 21:52:06.859287+0000 Runner[5861:998422] [UIFocus] UIKeyboardLayoutStar implements focusItemsInRect: - caching for linear focus movement is limited as long as this view is on screen.
+2026-12-26 21:52:08.335871+0000 Runner[5861:998422] AKE_SURUCU: sil|8 -> tamam
+2026-12-26 21:52:09.135954+0000 Runner[5861:998422] AKE_SURUCU: gir|12345678 -> tamam
+2026-12-26 21:52:13.046352+0000 Runner[5861:998422] flutter: AKE_MADDE|A2|GECTI|E-posta koduyla giriş; yanlış kod girmez; oturum bu cihazın güvenli deposunda kalır|
+2026-12-26 21:52:13.061456+0000 Runner[5861:998422] flutter: 00:31 +3: A3 · Soru cevaplanınca ana sayfadaki kapı açılır; şık, cevap ve çözüm aynı soruya ait
+2026-12-26 21:52:21.770422+0000 Runner[5861:998422] AKE_SURUCU: ekran|A3-cozum -> tamam
+2026-12-26 21:52:21.846751+0000 Runner[5861:998422] flutter: AKE_MADDE|A3|GECTI|Soru cevaplanınca ana sayfadaki kapı açılır; şık, cevap ve çözüm aynı soruya ait|
+2026-12-26 21:52:21.860567+0000 Runner[5861:998422] flutter: 00:39 +4: A4 · Plan görevi düzenlenir: gün ve metin kaydedilir, öbür görev ve "yapıldı" işareti kalır
+2026-12-26 21:52:27.869846+0000 Runner[5861:998422] AKE_SURUCU: sil|6 -> tamam
+2026-12-26 21:52:28.877637+0000 Runner[5861:998422] AKE_SURUCU: gir|Turev15soru -> tamam
+2026-12-26 21:52:32.775965+0000 Runner[5861:998422] AKE_SURUCU: ekran|A4-plan -> tamam
+2026-12-26 21:52:32.787404+0000 Runner[5861:998422] flutter: AKE_MADDE|A4|GECTI|Plan görevi düzenlenir: gün ve metin kaydedilir, öbür görev ve "yapıldı" işareti kalır|
+2026-12-26 21:52:32.802116+0000 Runner[5861:998422] flutter: 00:50 +5: A5 · Odak Odası: ekran kilitlenip açılınca süre gerçek saatle doğru
+2026-12-26 21:52:39.720429+0000 Runner[5861:998422] AKE_SURUCU: ekran|A5-odak -> tamam
+2026-12-26 21:52:39.722285+0000 Runner[5861:998422] flutter: AKE_MADDE|A5|YAPILMADI|Odak Odası: ekran kilitlenip açılınca süre gerçek saatle doğru|bu ortamda cihaz sürücüsü yok (kilit|15)
+2026-12-26 21:52:39.722385+0000 Runner[5861:998422] flutter:   YAPILMADI: bu ortamda cihaz sürücüsü yok (kilit|15)
+2026-12-26 21:52:39.735659+0000 Runner[5861:998422] flutter: 00:57 +6: A6 · Tema, kontrast, hareket ve açılış seçimleri uygulama kapanıp açılınca durur (cihazın güvenli deposu)
+2026-12-26 21:52:48.625664+0000 Runner[5861:998422] AKE_SURUCU: ekran|A6-ayarlar -> tamam
+2026-12-26 21:52:48.757240+0000 Runner[5861:998422] flutter: AKE_MADDE|A6|GECTI|Tema, kontrast, hareket ve açılış seçimleri uygulama kapanıp açılınca durur (cihazın güvenli deposu)|
+2026-12-26 21:52:48.769136+0000 Runner[5861:998422] flutter: 01:06 +7: A7 · Uçak modu: gerçek ağ isteği hata verir, uygulama kapanmaz; bağlantı gelince aynı istek çalışır
+2026-12-26 21:52:49.107807+0000 Runner[5861:998422] flutter: AKE_MADDE|A7|YAPILMADI|Uçak modu: gerçek ağ isteği hata verir, uygulama kapanmaz; bağlantı gelince aynı istek çalışır|bu ortamda cihaz sürücüsü yok (ucak|1)
+2026-12-26 21:52:49.108910+0000 Runner[5861:998422] flutter:   YAPILMADI: bu ortamda cihaz sürücüsü yok (ucak|1)
+2026-12-26 21:52:49.119346+0000 Runner[5861:998422] flutter: 01:07 +8: A7b · Bağlantı kesikken soru cevaplanır: anlaşılır hata, seçim durur; bağlantı gelince aynı cevap bir kez kaydedilir
+2026-12-26 21:52:53.728910+0000 Runner[5861:998422] AKE_SURUCU: ekran|A7b-hata -> tamam
+2026-12-26 21:52:55.079117+0000 Runner[5861:998422] flutter: AKE_MADDE|A7b|GECTI|Bağlantı kesikken soru cevaplanır: anlaşılır hata, seçim durur; bağlantı gelince aynı cevap bir kez kaydedilir|
+2026-12-26 21:52:55.094593+0000 Runner[5861:998422] flutter: 01:13 +9: A8 · Sistem yazı boyutu en büyük: hiçbir ekran taşmaz
+2026-12-26 21:52:56.644236+0000 Runner[5861:998422] flutter: AKE_MADDE|A8|YAPILMADI|Sistem yazı boyutu en büyük: hiçbir ekran taşmaz|bu ortamda cihaz sürücüsü yok (yazi|2.0)
+2026-12-26 21:52:56.645279+0000 Runner[5861:998422] flutter:   YAPILMADI: bu ortamda cihaz sürücüsü yok (yazi|2.0)
+2026-12-26 21:52:56.661502+0000 Runner[5861:998422] flutter: 01:14 +10: A8b · Yazı 2 kat (uygulama içi benzetim), yüksek kontrast, dört palet × açık/koyu: taşma yok
+2026-12-26 21:53:24.252 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:53:30.915 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:53:31.095 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:53:31.322 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:53:48.119022+0000 Runner[5861:998422] flutter: AKE_MADDE|A8b|GECTI|Yazı 2 kat (uygulama içi benzetim), yüksek kontrast, dört palet × açık/koyu: taşma yok|
+2026-12-26 21:53:48.136924+0000 Runner[5861:998422] flutter: 02:06 +11: A9 · Geri tuşu bir önceki ekrana döner, uygulamadan atmaz
+2026-12-26 21:53:52.853476+0000 Runner[5861:998422] flutter: AKE_MADDE|A9|GECTI|Geri tuşu bir önceki ekrana döner, uygulamadan atmaz|
+2026-12-26 21:53:52.869669+0000 Runner[5861:998422] flutter: 02:11 +12: B1 · Tanışma: ad, alan, hedef puan ve günlük hedef kaydedilir, Menü'de aynı görünür
+2026-12-26 21:53:56.511234+0000 Runner[5861:998422] AKE_SURUCU: gir|Ece Şağlı -> tamam
+2026-12-26 21:54:06.099 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:06.777586+0000 Runner[5861:998422] AKE_SURUCU: ekran|B1-profil -> tamam
+2026-12-26 21:54:06.796200+0000 Runner[5861:998422] flutter: AKE_MADDE|B1|GECTI|Tanışma: ad, alan, hedef puan ve günlük hedef kaydedilir, Menü'de aynı görünür|
+2026-12-26 21:54:06.810463+0000 Runner[5861:998422] flutter: 02:24 +13: B2 · Yanlış yapılan soru Yanlış defterim'de çıkar
+2026-12-26 21:54:06.512 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:06.831 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:11.560828+0000 Runner[5861:998422] AKE_SURUCU: ekran|B2-defter -> tamam
+2026-12-26 21:54:11.612983+0000 Runner[5861:998422] flutter: AKE_MADDE|B2|GECTI|Yanlış yapılan soru Yanlış defterim'de çıkar|
+2026-12-26 21:54:11.627235+0000 Runner[5861:998422] flutter: 02:29 +14: B3 · Defterde Çöz ve Benzerini çöz soru açar; Öğrendim taşır; öbür kayıt değişmez
+2026-12-26 21:54:12.918 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:17.927180+0000 Runner[5861:998422] flutter: AKE_MADDE|B3|GECTI|Defterde Çöz ve Benzerini çöz soru açar; Öğrendim taşır; öbür kayıt değişmez|
+2026-12-26 21:54:17.944675+0000 Runner[5861:998422] flutter: 02:36 +15: B4 · Eşitleme: araya başka cihazın yazması girince kayıt ezilmez ve iki kez yazılmaz
+2026-12-26 21:54:23.394157+0000 Runner[5861:998422] flutter: AKE_MADDE|B4|GECTI|Eşitleme: araya başka cihazın yazması girince kayıt ezilmez ve iki kez yazılmaz|
+2026-12-26 21:54:23.411528+0000 Runner[5861:998422] flutter: 02:41 +16: B5 · Günün sorusu cevaplanır; uygulama kapanıp açılınca hatırlanır (cihazın güvenli deposu)
+2026-12-26 21:54:32.954607+0000 Runner[5861:998422] flutter: AKE_MADDE|B5|GECTI|Günün sorusu cevaplanır; uygulama kapanıp açılınca hatırlanır (cihazın güvenli deposu)|
+2026-12-26 21:54:32.969213+0000 Runner[5861:998422] flutter: 02:51 +17: B6 · Deneme biter, sonuç paylaşım kartı 1080×1920 çizilir; öğrencinin adı yok; sistem paylaşım penceresi açılır
+2026-12-26 21:54:34.284 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:38.121 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:39.249 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:39.386 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:40.536280+0000 Runner[5861:998422] AKE_SURUCU: ekran|B6-kart -> tamam
+2026-12-26 21:54:40.687609+0000 Runner[5861:998581] [Runner] writeImageAtIndex:1104: ⭕️ ERROR: 'Runner' is trying to save an opaque image (120x120) with 'AlphaLast'. This would unnecessarily increase the file size and will double (!!!) the required memory when decoding the image --> ignoring alpha.
+2026-12-26 21:54:40.694604+0000 Runner[5861:998422] [default] could not find answer for domain 8: Error Domain=NSOSStatusErrorDomain Code=-54 "com.apple.private.coreservices.canmaplsdatabase" UserInfo={_LSLine=1104, _LSFunction=-[_LSDReadClient getEligibilityAnswerForDomain:withCompletionHandler:], _LSFile=LSDReadService.mm, NSDebugDescription=com.apple.private.coreservices.canmaplsdatabase}
+2026-12-26 21:54:40.694625+0000 Runner[5861:998422] [default] Couldn't get answer for domain 8: Error Domain=NSOSStatusErrorDomain Code=-54 "com.apple.private.coreservices.canmaplsdatabase" UserInfo={_LSLine=1104, _LSFunction=-[_LSDReadClient getEligibilityAnswerForDomain:withCompletionHandler:], _LSFile=LSDReadService.mm, NSDebugDescription=com.apple.private.coreservices.canmaplsdatabase}
+2026-12-26 21:54:40.696960+0000 Runner[5861:998422] [MC] Reading from public effective user settings.
+2026-12-26 21:54:40.711525+0000 Runner[5861:998422] [default] could not find answer for domain 8: Error Domain=NSOSStatusErrorDomain Code=-54 "com.apple.private.coreservices.canmaplsdatabase" UserInfo={_LSLine=1104, _LSFunction=-[_LSDReadClient getEligibilityAnswerForDomain:withCompletionHandler:], _LSFile=LSDReadService.mm, NSDebugDescription=com.apple.private.coreservices.canmaplsdatabase}
+2026-12-26 21:54:40.711545+0000 Runner[5861:998422] [default] Couldn't get answer for domain 8: Error Domain=NSOSStatusErrorDomain Code=-54 "com.apple.private.coreservices.canmaplsdatabase" UserInfo={_LSLine=1104, _LSFunction=-[_LSDReadClient getEligibilityAnswerForDomain:withCompletionHandler:], _LSFile=LSDReadService.mm, NSDebugDescription=com.apple.private.coreservices.canmaplsdatabase}
+2026-12-26 21:54:41.401 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:41.692 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:43.365304+0000 Runner[5861:998422] AKE_SURUCU: paylasim -> ACILDI UIActivityViewController
+2026-12-26 21:54:43.427 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:43.560 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:43.921 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:44.345 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:54:44.819279+0000 Runner[5861:998422] flutter: AKE_MADDE|B6|GECTI|Deneme biter, sonuç paylaşım kartı 1080×1920 çizilir; öğrencinin adı yok; sistem paylaşım penceresi açılır|
+2026-12-26 21:54:44.836582+0000 Runner[5861:998422] flutter: 03:02 +18: B7 · Gelişim'de haftalık hata analizi görünür ve yanlış defterini açar
+2026-12-26 21:54:48.962104+0000 Runner[5861:998422] flutter: AKE_MADDE|B7|GECTI|Gelişim'de haftalık hata analizi görünür ve yanlış defterini açar|
+2026-12-26 21:54:48.978295+0000 Runner[5861:998422] flutter: 03:07 +19: D1 · Eşik Kapısı: dört palette oynar, uygulama açılır; bellekte en çok 5 kare durur
+2026-12-26 21:54:50.085857+0000 Runner[5861:998422] AKE_SURUCU: ekran|D1-mercan -> tamam
+2026-12-26 21:54:55.119896+0000 Runner[5861:998422] flutter: AKE_ORTAM|D1 {paket: dikey-mercan, bitis: tamam, hazir_ms: 18, toplam_ms: 5549, cizilen: 94, atlanan: 3, cozme_ort_ms: 5.6, cozme_en_cok_ms: 10.5, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 36.0}
+2026-12-26 21:54:56.190595+0000 Runner[5861:998422] AKE_SURUCU: ekran|D1-zumrut -> tamam
+2026-12-26 21:55:01.269810+0000 Runner[5861:998422] flutter: AKE_ORTAM|D1 {paket: dikey-zumrut, bitis: tamam, hazir_ms: 18, toplam_ms: 5548, cizilen: 94, atlanan: 3, cozme_ort_ms: 5.5, cozme_en_cok_ms: 9.8, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 37.6}
+2026-12-26 21:55:02.345049+0000 Runner[5861:998422] AKE_SURUCU: ekran|D1-lavanta -> tamam
+2026-12-26 21:55:03.742 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:55:05.717 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:55:07.419887+0000 Runner[5861:998422] flutter: AKE_ORTAM|D1 {paket: dikey-lavanta, bitis: tamam, hazir_ms: 19, toplam_ms: 5548, cizilen: 96, atlanan: 1, cozme_ort_ms: 6.6, cozme_en_cok_ms: 85.7, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 32.7}
+2026-12-26 21:55:08.435923+0000 Runner[5861:998422] AKE_SURUCU: ekran|D1-bakir -> tamam
+2026-12-26 21:55:08.434 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:55:13.561674+0000 Runner[5861:998422] flutter: AKE_ORTAM|D1 {paket: dikey-bakir, bitis: tamam, hazir_ms: 17, toplam_ms: 5547, cizilen: 95, atlanan: 2, cozme_ort_ms: 5.6, cozme_en_cok_ms: 8.7, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 25.9}
+2026-12-26 21:55:13.562922+0000 Runner[5861:998422] flutter: AKE_MADDE|D1|GECTI|Eşik Kapısı: dört palette oynar, uygulama açılır; bellekte en çok 5 kare durur|
+2026-12-26 21:55:13.578016+0000 Runner[5861:998422] flutter: 03:31 +20: D2 · Eşik Kapısı süresi ve akıcılığı: 97 karenin en az 88'i çizilir, ilk kare 1 sn içinde gelir, toplam en çok 6,6 sn
+2026-12-26 21:55:20.939671+0000 Runner[5861:998422] flutter: AKE_ORTAM|D2 {paket: dikey-mercan, bitis: tamam, hazir_ms: 16, toplam_ms: 5547, cizilen: 97, atlanan: 0, cozme_ort_ms: 6.5, cozme_en_cok_ms: 8.9, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 14.5} ekran_karesi=725 ortanca_ms=2.2 p95_ms=3.4 33ms_ustu=0
+2026-12-26 21:55:20.940858+0000 Runner[5861:998422] flutter: AKE_MADDE|D2|GECTI|Eşik Kapısı süresi ve akıcılığı: 97 karenin en az 88'i çizilir, ilk kare 1 sn içinde gelir, toplam en çok 6,6 sn|
+2026-12-26 21:55:20.952559+0000 Runner[5861:998422] flutter: 03:39 +21: D3 · Öteki açılışlar (eski AKE, Işık İzi, Ders Yörüngesi, Sayfa Akışı) oynar ve kendiliğinden biter; hareket azaltmada hiçbiri oynamaz
+2026-12-26 21:55:22.251192+0000 Runner[5861:998422] AKE_SURUCU: ekran|D3-ake -> tamam
+2026-12-26 21:55:24.831868+0000 Runner[5861:998422] AKE_SURUCU: ekran|D3-iz -> tamam
+2026-12-26 21:55:29.141164+0000 Runner[5861:998422] AKE_SURUCU: ekran|D3-yogunlas -> tamam
+2026-12-26 21:55:33.440189+0000 Runner[5861:998422] AKE_SURUCU: ekran|D3-sayfa -> tamam
+2026-12-26 21:55:36.871864+0000 Runner[5861:998422] flutter: AKE_MADDE|D3|GECTI|Öteki açılışlar (eski AKE, Işık İzi, Ders Yörüngesi, Sayfa Akışı) oynar ve kendiliğinden biter; hareket azaltmada hiçbiri oynamaz|
+2026-12-26 21:55:36.886115+0000 Runner[5861:998422] flutter: 03:55 +22: D4 · Tekrar kartı çalışılır, hesaba yazılır, uygulama kapanıp açılınca durur
+2026-12-26 21:55:41.921063+0000 Runner[5861:998422] AKE_SURUCU: ekran|D4-kart -> tamam
+2026-12-26 21:55:44.794417+0000 Runner[5861:998422] flutter: AKE_MADDE|D4|GECTI|Tekrar kartı çalışılır, hesaba yazılır, uygulama kapanıp açılınca durur|
+2026-12-26 21:55:44.811471+0000 Runner[5861:998422] flutter: 04:02 +23: D5 · Gelişim: seri, net tahmini, ısı haritası ve rozetler görünür; ısı karesinden soru açılır
+2026-12-26 21:55:48.332921+0000 Runner[5861:998422] AKE_SURUCU: ekran|D5-seri-gun -> tamam
+2026-12-26 21:55:49.029184+0000 Runner[5861:998422] AKE_SURUCU: ekran|D5-tahmin-TYT -> tamam
+2026-12-26 21:55:49.726202+0000 Runner[5861:998422] AKE_SURUCU: ekran|D5-gelisim-isi -> tamam
+2026-12-26 21:55:50.424396+0000 Runner[5861:998422] AKE_SURUCU: ekran|D5-rozet-sayi -> tamam
+2026-12-26 21:55:53.120208+0000 Runner[5861:998422] flutter: AKE_MADDE|D5|GECTI|Gelişim: seri, net tahmini, ısı haritası ve rozetler görünür; ısı karesinden soru açılır|
+2026-12-26 21:55:53.136036+0000 Runner[5861:998422] flutter: 04:11 +24: D6 · Yazı boyutu "Çok büyük" seçilir, kaydedilir, ana ekranlar taşmaz
+2026-12-26 21:56:16.828983+0000 Runner[5861:998422] AKE_SURUCU: ekran|D6-yazi -> tamam
+2026-12-26 21:56:16.874002+0000 Runner[5861:998422] flutter: AKE_MADDE|D6|GECTI|Yazı boyutu "Çok büyük" seçilir, kaydedilir, ana ekranlar taşmaz|
+2026-12-26 21:56:16.885748+0000 Runner[5861:998422] flutter: 04:35 +25: D7 · Sesli okuma: cihazda çevrimdışı Türkçe ses varsa soru okunur ve durdurulur; yoksa açıklama görünür
+2026-12-26 21:56:16.939380+0000 Runner[5861:998422] flutter: AKE_ORTAM|D7 çevrimdışı Türkçe ses: Yelda
+2026-12-26 21:56:19.493219+0000 Runner[5861:998581] [i-aa]           IPCAUClient.cpp:139   IPCAUClient: can't connect to server (-66748)
+2026-12-26 21:56:19.775967+0000 Runner[5861:998581] [AVAB]          AVAudioBuffer.mm:281   mBuffers[0].mDataByteSize (0) should be non-zero
+2026-12-26 21:56:25.219101+0000 Runner[5861:998422] flutter: AKE_ORTAM|D7 okuma süresi 5016 ms
+2026-12-26 21:56:25.220219+0000 Runner[5861:998422] flutter: AKE_MADDE|D7|GECTI|Sesli okuma: cihazda çevrimdışı Türkçe ses varsa soru okunur ve durdurulur; yoksa açıklama görünür|
+2026-12-26 21:56:25.236283+0000 Runner[5861:998422] flutter: 04:43 +26: D8 · Net tahmini az veriyle yanıltmaz: tek denemede tahmin yok, iki denemede sınav günü tahmini yok, dört deneme ve üç haftada var
+2026-12-26 21:56:28.430266+0000 Runner[5861:998422] AKE_SURUCU: ekran|D8-1-deneme -> tamam
+2026-12-26 21:56:31.733404+0000 Runner[5861:998422] AKE_SURUCU: ekran|D8-2-deneme -> tamam
+2026-12-26 21:56:34.927449+0000 Runner[5861:998422] AKE_SURUCU: ekran|D8-4-deneme -> tamam
+2026-12-26 21:56:35.073256+0000 Runner[5861:998422] flutter: AKE_MADDE|D8|GECTI|Net tahmini az veriyle yanıltmaz: tek denemede tahmin yok, iki denemede sınav günü tahmini yok, dört deneme ve üç haftada var|
+2026-12-26 21:56:35.086009+0000 Runner[5861:998422] flutter: 04:53 +27: D9 · Döndürme: açılış oynarken ve Kartlar, Gelişim, Ayarlar ekranlarında taşma yok; metin çentik ve sistem çubuğu altında kalmaz
+2026-12-26 21:56:35.612616+0000 Runner[5861:998422] Failed to change device orientation: Error Domain=UISceneErrorDomain Code=101 "The current windowing mode does not allow for programmatic changes to interface orientation." UserInfo={NSLocalizedDescription=The current windowing mode does not allow for programmatic changes to interface orientation.}
+2026-12-26 21:56:50.210 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:56:50.802411+0000 Runner[5861:998422] flutter: AKE_MADDE|D9|YAPILMADI|Döndürme: açılış oynarken ve Kartlar, Gelişim, Ayarlar ekranlarında taşma yok; metin çentik ve sistem çubuğu altında kalmaz|ekran dönmedi (834x1210)
+2026-12-26 21:56:50.802876+0000 Runner[5861:998422] flutter:   YAPILMADI: ekran dönmedi (834x1210)
+2026-12-26 21:56:50.803262+0000 Runner[5861:998422] Failed to change device orientation: Error Domain=UISceneErrorDomain Code=101 "The current windowing mode does not allow for programmatic changes to interface orientation." UserInfo={NSLocalizedDescription=The current windowing mode does not allow for programmatic changes to interface orientation.}
+2026-12-26 21:56:50.819173+0000 Runner[5861:998422] flutter: 05:08 +28: D10 · Eski kullanıcının kayıtlı tercihleri cihazın güvenli deposunda aynen kalır ve açılışı değişmez; yeni kullanıcı Eşik Kapısı ile başlar
+2026-12-26 21:56:50.865573+0000 Runner[5861:998422] flutter: AKE_MADDE|D10|GECTI|Eski kullanıcının kayıtlı tercihleri cihazın güvenli deposunda aynen kalır ve açılışı değişmez; yeni kullanıcı Eşik Kapısı ile başlar|
+2026-12-26 21:56:50.877155+0000 Runner[5861:998422] flutter: 05:09 +29: D11 · Aynı hesap iki oturumda aynı anda: kartlar ve yanlış defteri birleşir, hiçbir kayıt kaybolmaz ve iki kez yazılmaz
+2026-12-26 21:56:52.464788+0000 Runner[5861:998422] flutter: AKE_MADDE|D11|GECTI|Aynı hesap iki oturumda aynı anda: kartlar ve yanlış defteri birleşir, hiçbir kayıt kaybolmaz ve iki kez yazılmaz|
+2026-12-26 21:56:52.477801+0000 Runner[5861:998422] flutter: 05:10 +30: D12 · Erişilebilirlik: Kartlar, Gelişim ve Ayarlar ekranlarında dokunma alanları yeterli ve her düğmenin adı var
+2026-12-26 21:56:57.886463+0000 Runner[5861:998422] flutter: AKE_MADDE|D12|GECTI|Erişilebilirlik: Kartlar, Gelişim ve Ayarlar ekranlarında dokunma alanları yeterli ve her düğmenin adı var|
+2026-12-26 21:56:57.903034+0000 Runner[5861:998422] flutter: 05:16 +31: C1 · Yarım kalan deneme: arka plana alınıp dönünce cevap, soru ve süre doğru; bitişte puan doğru
+2026-12-26 21:57:04.260 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:57:06.261552+0000 Runner[5861:998422] flutter: AKE_MADDE|C1|YAPILMADI|Yarım kalan deneme: arka plana alınıp dönünce cevap, soru ve süre doğru; bitişte puan doğru|puan doğru; arka plana alma için sürücü yok
+2026-12-26 21:57:06.263015+0000 Runner[5861:998422] flutter:   YAPILMADI: puan doğru; arka plana alma için sürücü yok
+2026-12-26 21:57:06.277892+0000 Runner[5861:998422] flutter: 05:24 +32: C2 · Döndürme: soru seçiliyken yatay ve dikeyde taşma yok, seçim kaybolmaz
+2026-12-26 21:57:09.178 xcodebuild[47087:304453655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-26 21:57:09.478408+0000 Runner[5861:998422] Failed to change device orientation: Error Domain=UISceneErrorDomain Code=101 "The current windowing mode does not allow for programmatic changes to interface orientation." UserInfo={NSLocalizedDescription=The current windowing mode does not allow for programmatic changes to interface orientation.}
+2026-12-26 21:57:24.477515+0000 Runner[5861:998422] flutter: AKE_MADDE|C2|YAPILMADI|Döndürme: soru seçiliyken yatay ve dikeyde taşma yok, seçim kaybolmaz|ekran dönmedi (834x1210)
+2026-12-26 21:57:24.478597+0000 Runner[5861:998422] flutter:   YAPILMADI: ekran dönmedi (834x1210)
+2026-12-26 21:57:24.494786+0000 Runner[5861:998422] flutter: 05:42 +33: C3 · Bölünmüş ekran: soru ve plan taşmaz, seçim durur
+2026-12-26 21:57:27.827506+0000 Runner[5861:998422] flutter: AKE_MADDE|C3|YAPILMADI|Bölünmüş ekran: soru ve plan taşmaz, seçim durur|bu ortamda cihaz sürücüsü yok (bol|1)
+2026-12-26 21:57:27.828651+0000 Runner[5861:998422] flutter:   YAPILMADI: bu ortamda cihaz sürücüsü yok (bol|1)
+2026-12-26 21:57:27.844975+0000 Runner[5861:998422] flutter: 05:45 +34: C4 · Oturum başka yerde kapanınca giriş istenir, önceki öğrencinin adı kalmaz
+2026-12-26 21:57:30.678105+0000 Runner[5861:998422] flutter: AKE_MADDE|C4|GECTI|Oturum başka yerde kapanınca giriş istenir, önceki öğrencinin adı kalmaz|
+2026-12-26 21:57:30.707531+0000 Runner[5861:998422] flutter: 05:48 +35: A9b · Ekranın kenarından geri kaydırma: Plan → Menü → Ana sayfa, uygulama kapanmaz
+2026-12-26 21:57:30.708486+0000 Runner[5861:998422] flutter: AKE_MADDE|A9b|YAPILMADI|Ekranın kenarından geri kaydırma: Plan → Menü → Ana sayfa, uygulama kapanmaz|yalnız Android hareketi
+2026-12-26 21:57:30.708934+0000 Runner[5861:998422] flutter:   YAPILMADI: yalnız Android hareketi
+2026-12-26 21:57:30.727396+0000 Runner[5861:998422] flutter: 05:48 +36: (tearDownAll)
+2026-12-26 21:57:30.727735+0000 Runner[5861:998422] flutter: 05:48 +37: All tests passed!
+Test Case '-[RunnerTests testCihazListesi]' passed (349.401 seconds).
+Test Suite 'RunnerTests' passed at 2026-12-26 21:57:31.314.
+	 Executed 1 test, with 0 failures (0 unexpected) in 349.401 (349.402) seconds
+Test Suite 'ZAkeGunluk' started at 2026-12-26 21:57:31.315.
+Test Case '-[ZAkeGunluk testSonuclariYaz]' started.
+AKE_ORTAM|sistem=ios Version 26.6.1 (Build 23G83)|commit=32fa189a257e6a051fd30c7450334720657fba4e|surucu=false
+AKE_ORTAM|cihaz=FIZIKSEL iPad iOS 26.6.1
+AKE_ORTAM|ekran=834x1210 dp @2.0
+AKE_MADDE|A1|GECTI|Uygulama kurulur ve açılır|
+AKE_MADDE|A2|GECTI|E-posta koduyla giriş; yanlış kod girmez; oturum bu cihazın güvenli deposunda kalır|
+AKE_MADDE|A3|GECTI|Soru cevaplanınca ana sayfadaki kapı açılır; şık, cevap ve çözüm aynı soruya ait|
+AKE_MADDE|A4|GECTI|Plan görevi düzenlenir: gün ve metin kaydedilir, öbür görev ve "yapıldı" işareti kalır|
+AKE_MADDE|A5|YAPILMADI|Odak Odası: ekran kilitlenip açılınca süre gerçek saatle doğru|bu ortamda cihaz sürücüsü yok (kilit|15)
+AKE_MADDE|A6|GECTI|Tema, kontrast, hareket ve açılış seçimleri uygulama kapanıp açılınca durur (cihazın güvenli deposu)|
+AKE_MADDE|A7|YAPILMADI|Uçak modu: gerçek ağ isteği hata verir, uygulama kapanmaz; bağlantı gelince aynı istek çalışır|bu ortamda cihaz sürücüsü yok (ucak|1)
+AKE_MADDE|A7b|GECTI|Bağlantı kesikken soru cevaplanır: anlaşılır hata, seçim durur; bağlantı gelince aynı cevap bir kez kaydedilir|
+AKE_MADDE|A8|YAPILMADI|Sistem yazı boyutu en büyük: hiçbir ekran taşmaz|bu ortamda cihaz sürücüsü yok (yazi|2.0)
+AKE_MADDE|A8b|GECTI|Yazı 2 kat (uygulama içi benzetim), yüksek kontrast, dört palet × açık/koyu: taşma yok|
+AKE_MADDE|A9|GECTI|Geri tuşu bir önceki ekrana döner, uygulamadan atmaz|
+AKE_MADDE|B1|GECTI|Tanışma: ad, alan, hedef puan ve günlük hedef kaydedilir, Menü'de aynı görünür|
+AKE_MADDE|B2|GECTI|Yanlış yapılan soru Yanlış defterim'de çıkar|
+AKE_MADDE|B3|GECTI|Defterde Çöz ve Benzerini çöz soru açar; Öğrendim taşır; öbür kayıt değişmez|
+AKE_MADDE|B4|GECTI|Eşitleme: araya başka cihazın yazması girince kayıt ezilmez ve iki kez yazılmaz|
+AKE_MADDE|B5|GECTI|Günün sorusu cevaplanır; uygulama kapanıp açılınca hatırlanır (cihazın güvenli deposu)|
+AKE_MADDE|B6|GECTI|Deneme biter, sonuç paylaşım kartı 1080×1920 çizilir; öğrencinin adı yok; sistem paylaşım penceresi açılır|
+AKE_MADDE|B7|GECTI|Gelişim'de haftalık hata analizi görünür ve yanlış defterini açar|
+AKE_ORTAM|D1 {paket: dikey-mercan, bitis: tamam, hazir_ms: 17, toplam_ms: 5547, cizilen: 94, atlanan: 3, cozme_ort_ms: 5.4, cozme_en_cok_ms: 9.8, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 36.2}
+AKE_ORTAM|D1 {paket: dikey-zumrut, bitis: tamam, hazir_ms: 18, toplam_ms: 5548, cizilen: 95, atlanan: 2, cozme_ort_ms: 6.7, cozme_en_cok_ms: 131.6, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 38.8}
+AKE_ORTAM|D1 {paket: dikey-lavanta, bitis: tamam, hazir_ms: 17, toplam_ms: 5547, cizilen: 96, atlanan: 1, cozme_ort_ms: 5.8, cozme_en_cok_ms: 8.3, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 27.2}
+AKE_ORTAM|D1 {paket: dikey-bakir, bitis: tamam, hazir_ms: 17, toplam_ms: 5548, cizilen: 96, atlanan: 1, cozme_ort_ms: 5.9, cozme_en_cok_ms: 10.5, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 22.6}
+AKE_MADDE|D1|GECTI|Eşik Kapısı: dört palette oynar, uygulama açılır; bellekte en çok 5 kare durur|
+AKE_ORTAM|D2 {paket: dikey-mercan, bitis: tamam, hazir_ms: 14, toplam_ms: 5540, cizilen: 97, atlanan: 0, cozme_ort_ms: 5.8, cozme_en_cok_ms: 7.9, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 11.8} ekran_karesi=723 ortanca_ms=2.3 p95_ms=3.4 33ms_ustu=0
+AKE_MADDE|D2|GECTI|Eşik Kapısı süresi ve akıcılığı: 97 karenin en az 88'i çizilir, ilk kare 1 sn içinde gelir, toplam en çok 6,6 sn|
+AKE_MADDE|D3|GECTI|Öteki açılışlar (eski AKE, Işık İzi, Ders Yörüngesi, Sayfa Akışı) oynar ve kendiliğinden biter; hareket azaltmada hiçbiri oynamaz|
+AKE_MADDE|D4|GECTI|Tekrar kartı çalışılır, hesaba yazılır, uygulama kapanıp açılınca durur|
+AKE_MADDE|D5|GECTI|Gelişim: seri, net tahmini, ısı haritası ve rozetler görünür; ısı karesinden soru açılır|
+AKE_MADDE|D6|GECTI|Yazı boyutu "Çok büyük" seçilir, kaydedilir, ana ekranlar taşmaz|
+AKE_ORTAM|D7 çevrimdışı Türkçe ses: Yelda
+AKE_ORTAM|D7 okuma süresi 5009 ms
+AKE_MADDE|D7|GECTI|Sesli okuma: cihazda çevrimdışı Türkçe ses varsa soru okunur ve durdurulur; yoksa açıklama görünür|
+AKE_MADDE|D8|GECTI|Net tahmini az veriyle yanıltmaz: tek denemede tahmin yok, iki denemede sınav günü tahmini yok, dört deneme ve üç haftada var|
+AKE_MADDE|D9|YAPILMADI|Döndürme: açılış oynarken ve Kartlar, Gelişim, Ayarlar ekranlarında taşma yok; metin çentik ve sistem çubuğu altında kalmaz|ekran dönmedi (834x1210)
+AKE_MADDE|D10|GECTI|Eski kullanıcının kayıtlı tercihleri cihazın güvenli deposunda aynen kalır ve açılışı değişmez; yeni kullanıcı Eşik Kapısı ile başlar|
+AKE_MADDE|D11|GECTI|Aynı hesap iki oturumda aynı anda: kartlar ve yanlış defteri birleşir, hiçbir kayıt kaybolmaz ve iki kez yazılmaz|
+AKE_MADDE|D12|GECTI|Erişilebilirlik: Kartlar, Gelişim ve Ayarlar ekranlarında dokunma alanları yeterli ve her düğmenin adı var|
+AKE_MADDE|C1|YAPILMADI|Yarım kalan deneme: arka plana alınıp dönünce cevap, soru ve süre doğru; bitişte puan doğru|puan doğru; arka plana alma için sürücü yok
+AKE_MADDE|C2|YAPILMADI|Döndürme: soru seçiliyken yatay ve dikeyde taşma yok, seçim kaybolmaz|ekran dönmedi (834x1210)
+AKE_MADDE|C3|YAPILMADI|Bölünmüş ekran: soru ve plan taşmaz, seçim durur|bu ortamda cihaz sürücüsü yok (bol|1)
+AKE_MADDE|C4|GECTI|Oturum başka yerde kapanınca giriş istenir, önceki öğrencinin adı kalmaz|
+AKE_MADDE|A9b|YAPILMADI|Ekranın kenarından geri kaydırma: Plan → Menü → Ana sayfa, uygulama kapanmaz|yalnız Android hareketi
+AKE_ORTAM|sistem=ios Version 26.6.1 (Build 23G83)|commit=32fa189a257e6a051fd30c7450334720657fba4e|surucu=false
+AKE_ORTAM|cihaz=FIZIKSEL iPad iOS 26.6.1
+AKE_ORTAM|ekran=834x1210 dp @2.0
+AKE_MADDE|A1|GECTI|Uygulama kurulur ve açılır|
+AKE_MADDE|A2|GECTI|E-posta koduyla giriş; yanlış kod girmez; oturum bu cihazın güvenli deposunda kalır|
+AKE_MADDE|A3|GECTI|Soru cevaplanınca ana sayfadaki kapı açılır; şık, cevap ve çözüm aynı soruya ait|
+AKE_MADDE|A4|GECTI|Plan görevi düzenlenir: gün ve metin kaydedilir, öbür görev ve "yapıldı" işareti kalır|
+AKE_MADDE|A5|YAPILMADI|Odak Odası: ekran kilitlenip açılınca süre gerçek saatle doğru|bu ortamda cihaz sürücüsü yok (kilit|15)
+AKE_MADDE|A6|GECTI|Tema, kontrast, hareket ve açılış seçimleri uygulama kapanıp açılınca durur (cihazın güvenli deposu)|
+AKE_MADDE|A7|YAPILMADI|Uçak modu: gerçek ağ isteği hata verir, uygulama kapanmaz; bağlantı gelince aynı istek çalışır|bu ortamda cihaz sürücüsü yok (ucak|1)
+AKE_MADDE|A7b|GECTI|Bağlantı kesikken soru cevaplanır: anlaşılır hata, seçim durur; bağlantı gelince aynı cevap bir kez kaydedilir|
+AKE_MADDE|A8|YAPILMADI|Sistem yazı boyutu en büyük: hiçbir ekran taşmaz|bu ortamda cihaz sürücüsü yok (yazi|2.0)
+AKE_MADDE|A8b|GECTI|Yazı 2 kat (uygulama içi benzetim), yüksek kontrast, dört palet × açık/koyu: taşma yok|
+AKE_MADDE|A9|GECTI|Geri tuşu bir önceki ekrana döner, uygulamadan atmaz|
+AKE_MADDE|B1|GECTI|Tanışma: ad, alan, hedef puan ve günlük hedef kaydedilir, Menü'de aynı görünür|
+AKE_MADDE|B2|GECTI|Yanlış yapılan soru Yanlış defterim'de çıkar|
+AKE_MADDE|B3|GECTI|Defterde Çöz ve Benzerini çöz soru açar; Öğrendim taşır; öbür kayıt değişmez|
+AKE_MADDE|B4|GECTI|Eşitleme: araya başka cihazın yazması girince kayıt ezilmez ve iki kez yazılmaz|
+AKE_MADDE|B5|GECTI|Günün sorusu cevaplanır; uygulama kapanıp açılınca hatırlanır (cihazın güvenli deposu)|
+AKE_MADDE|B6|GECTI|Deneme biter, sonuç paylaşım kartı 1080×1920 çizilir; öğrencinin adı yok; sistem paylaşım penceresi açılır|
+AKE_MADDE|B7|GECTI|Gelişim'de haftalık hata analizi görünür ve yanlış defterini açar|
+AKE_ORTAM|D1 {paket: dikey-mercan, bitis: tamam, hazir_ms: 18, toplam_ms: 5549, cizilen: 94, atlanan: 3, cozme_ort_ms: 5.6, cozme_en_cok_ms: 10.5, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 36.0}
+AKE_ORTAM|D1 {paket: dikey-zumrut, bitis: tamam, hazir_ms: 18, toplam_ms: 5548, cizilen: 94, atlanan: 3, cozme_ort_ms: 5.5, cozme_en_cok_ms: 9.8, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 37.6}
+AKE_ORTAM|D1 {paket: dikey-lavanta, bitis: tamam, hazir_ms: 19, toplam_ms: 5548, cizilen: 96, atlanan: 1, cozme_ort_ms: 6.6, cozme_en_cok_ms: 85.7, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 32.7}
+AKE_ORTAM|D1 {paket: dikey-bakir, bitis: tamam, hazir_ms: 17, toplam_ms: 5547, cizilen: 95, atlanan: 2, cozme_ort_ms: 5.6, cozme_en_cok_ms: 8.7, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 25.9}
+AKE_MADDE|D1|GECTI|Eşik Kapısı: dört palette oynar, uygulama açılır; bellekte en çok 5 kare durur|
+AKE_ORTAM|D2 {paket: dikey-mercan, bitis: tamam, hazir_ms: 16, toplam_ms: 5547, cizilen: 97, atlanan: 0, cozme_ort_ms: 6.5, cozme_en_cok_ms: 8.9, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 14.5} ekran_karesi=725 ortanca_ms=2.2 p95_ms=3.4 33ms_ustu=0
+AKE_MADDE|D2|GECTI|Eşik Kapısı süresi ve akıcılığı: 97 karenin en az 88'i çizilir, ilk kare 1 sn içinde gelir, toplam en çok 6,6 sn|
+AKE_MADDE|D3|GECTI|Öteki açılışlar (eski AKE, Işık İzi, Ders Yörüngesi, Sayfa Akışı) oynar ve kendiliğinden biter; hareket azaltmada hiçbiri oynamaz|
+AKE_MADDE|D4|GECTI|Tekrar kartı çalışılır, hesaba yazılır, uygulama kapanıp açılınca durur|
+AKE_MADDE|D5|GECTI|Gelişim: seri, net tahmini, ısı haritası ve rozetler görünür; ısı karesinden soru açılır|
+AKE_MADDE|D6|GECTI|Yazı boyutu "Çok büyük" seçilir, kaydedilir, ana ekranlar taşmaz|
+AKE_ORTAM|D7 çevrimdışı Türkçe ses: Yelda
+AKE_ORTAM|D7 okuma süresi 5016 ms
+AKE_MADDE|D7|GECTI|Sesli okuma: cihazda çevrimdışı Türkçe ses varsa soru okunur ve durdurulur; yoksa açıklama görünür|
+AKE_MADDE|D8|GECTI|Net tahmini az veriyle yanıltmaz: tek denemede tahmin yok, iki denemede sınav günü tahmini yok, dört deneme ve üç haftada var|
+AKE_MADDE|D9|YAPILMADI|Döndürme: açılış oynarken ve Kartlar, Gelişim, Ayarlar ekranlarında taşma yok; metin çentik ve sistem çubuğu altında kalmaz|ekran dönmedi (834x1210)
+AKE_MADDE|D10|GECTI|Eski kullanıcının kayıtlı tercihleri cihazın güvenli deposunda aynen kalır ve açılışı değişmez; yeni kullanıcı Eşik Kapısı ile başlar|
+AKE_MADDE|D11|GECTI|Aynı hesap iki oturumda aynı anda: kartlar ve yanlış defteri birleşir, hiçbir kayıt kaybolmaz ve iki kez yazılmaz|
+AKE_MADDE|D12|GECTI|Erişilebilirlik: Kartlar, Gelişim ve Ayarlar ekranlarında dokunma alanları yeterli ve her düğmenin adı var|
+AKE_MADDE|C1|YAPILMADI|Yarım kalan deneme: arka plana alınıp dönünce cevap, soru ve süre doğru; bitişte puan doğru|puan doğru; arka plana alma için sürücü yok
+AKE_MADDE|C2|YAPILMADI|Döndürme: soru seçiliyken yatay ve dikeyde taşma yok, seçim kaybolmaz|ekran dönmedi (834x1210)
+AKE_MADDE|C3|YAPILMADI|Bölünmüş ekran: soru ve plan taşmaz, seçim durur|bu ortamda cihaz sürücüsü yok (bol|1)
+AKE_MADDE|C4|GECTI|Oturum başka yerde kapanınca giriş istenir, önceki öğrencinin adı kalmaz|
+AKE_MADDE|A9b|YAPILMADI|Ekranın kenarından geri kaydırma: Plan → Menü → Ana sayfa, uygulama kapanmaz|yalnız Android hareketi
+Test Case '-[ZAkeGunluk testSonuclariYaz]' passed (0.032 seconds).
+Test Suite 'ZAkeGunluk' passed at 2026-12-26 21:57:31.347.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.032 (0.033) seconds
+Test Suite 'RunnerTests.xctest' passed at 2026-12-26 21:57:31.348.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 349.433 (349.436) seconds
+Test Suite 'All tests' passed at 2026-12-26 21:57:31.348.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 349.433 (349.436) seconds
+2026-12-26 21:57:32.439 xcodebuild[47087:304453655] [MT] IDETestOperationsObserverDebug: 352.242 elapsed -- Testing started completed.
+2026-12-26 21:57:32.439 xcodebuild[47087:304453655] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 21:57:32.439 xcodebuild[47087:304453655] [MT] IDETestOperationsObserverDebug: 352.242 sec, +352.242 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/00008142-000424322E06401C_xcuitest_derived_data_2/Logs/Test/Test-Transient Testing-2026.12.26_21-51-40-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

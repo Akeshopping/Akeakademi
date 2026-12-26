@@ -23,7 +23,10 @@ flutter build ios --release --no-codesign --config-only "${TANIM[@]}" integratio
 imza_denetle build/ios_cihaz/Build/Products/Release-iphoneos
 (cd build/ios_cihaz/Build/Products; zip -qr "$KOK/paket.zip" Release-iphoneos ./*.xctestrun)
 ruby cihaz_paketi/safari_projesi.rb cihaz-ios/safari "$AKE_AG_ADRESI/cihaz-testi/?sn=40"
-xcodebuild build-for-testing -project cihaz-ios/safari/AkeSafari.xcodeproj -scheme AkeSafari -derivedDataPath build/ios_safari_c -sdk iphoneos -destination generic/platform=iOS "${IMZA[@]}" | tail -30
+xcodebuild build-for-testing -project cihaz-ios/safari/AkeSafari.xcodeproj -scheme AkeSafari -derivedDataPath build/ios_safari_c -sdk iphoneos -destination generic/platform=iOS DEBUG_INFORMATION_FORMAT=dwarf "${IMZA[@]}" | tail -30
+# Xcode, test paketinin .dSYM klasörünü imzalı koşucunun içine koyabiliyor: çıkarılır ve koşucu yeniden imzalanır
+KOSUCU=build/ios_safari_c/Build/Products/Debug-iphoneos/AkeSafari-Runner.app
+if [ -d "$KOSUCU/PlugIns/AkeSafari.xctest.dSYM" ]; then mv "$KOSUCU/PlugIns/AkeSafari.xctest.dSYM" build/ios_safari_c/; codesign --force --sign - --preserve-metadata=identifier,entitlements "$KOSUCU"; fi
 imza_denetle build/ios_safari_c/Build/Products/Debug-iphoneos
 find build/ios_safari_c/Build/Products/Debug-iphoneos/*.app -maxdepth 2 | sed 's#.*Debug-iphoneos/##'
 [ -z "$(find build/ios_safari_c/Build/Products/Debug-iphoneos/*.app -name '*.debug.dylib' -o -name '*.dSYM')" ] || { echo 'imzalı Safari paketinin içinde .debug.dylib ya da .dSYM var'; exit 1; }

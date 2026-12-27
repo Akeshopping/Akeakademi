@@ -1,0 +1,38 @@
+// Yönetim paneli, GERÇEK sunucu kodu ve tarayıcıyla: ikinci adım kurulumu, kurtarma kodları, acil durdurma, kritik işlemde yeniden kod, öbür oturumları kapatma. Sentetik hesap; ağ yok.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+import { chromium } from "playwright";
+import { kur } from "./yardim/soru-v2.mjs";
+import { totp, b32oku } from "../lib/iki-adim.js";
+const KOK = "https://akeakademi.com", al = y => import(pathToFileURL(resolve(y)).href), html = readFileSync(process.env.INDEX_YOLU || "index.html", "utf8");
+const T = await kur({ ekEnv: { AKE_YONETICI: "yonetici@ornek.test" } }); await T.hazirla(); T.DB.db.exec(readFileSync("migrations/0001_hiz_siniri.sql", "utf8"));
+const y = await T.giris("yonetici@ornek.test", { ikiAdim: false }), eski = await T.giris("yonetici@ornek.test", { ikiAdim: false });
+const mw = await al("functions/_middleware.js"), UC = { yonetim: await al("functions/api/yonetim/[[yol]].js"), hesap: await al("functions/api/hesap/[[yol]].js") };
+const b = await chromium.launch(process.env.CHROME_YOLU ? { executablePath: process.env.CHROME_YOLU } : {}), c = await b.newContext({ viewport: { width: 390, height: 844 } }), hata = [];
+await c.addCookies([{ name: "ake_s", value: y.cookie.split("=")[1], url: KOK, httpOnly: true, secure: true, sameSite: "Lax" }]);
+const p = await c.newPage(); p.on("pageerror", e => hata.push(String(e)));
+await c.route("**/*", async r => {
+  const q = r.request(), u = new URL(q.url()); if (u.pathname === "/") return r.fulfill({ contentType: "text/html; charset=utf-8", body: html });
+  const [, , grup, ...yol] = u.pathname.split("/"), uc = UC[grup]; if (!uc) return u.pathname.startsWith("/api/") ? r.fulfill({ status: 404, json: {} }) : r.abort();
+  const m = q.method(), istek = new Request(q.url(), { method: m, headers: await q.allHeaders().then(h => Object.fromEntries(Object.entries(h).filter(([k]) => !k.startsWith(":")))), body: m === "GET" ? undefined : q.postData() || "" });
+  const s = await mw.onRequest({ request: istek, env: T.env, next: () => uc.onRequest({ request: istek, env: T.env, params: { yol } }) }); return r.fulfill({ status: s.status, headers: Object.fromEntries(s.headers), body: await s.text() });
+});
+const tikla = a => p.click(`[data-a="${a}"]:visible`), metin = () => p.locator("#app").innerText();
+await p.addInitScript(() => { try { localStorage.setItem("ake.intro", "1"); } catch (e) { } });
+await p.goto(KOK + "/#yonetim"); await p.waitForSelector('[data-a="yonKapiKur"]'); assert.doesNotMatch(await metin(), /kayıtlı hesap/, "kod girilmeden yönetim bilgisi görünmez");
+await p.evaluate(() => document.querySelectorAll(".atl-intro,.atl-intro3d,#atlIntro,#intro").forEach(e => e.remove()));
+await tikla("yonKapiKur"); await p.waitForSelector("#yonKodAlan"); const anahtar = new URL(await p.getAttribute('a[href^="otpauth:"]', "href")).searchParams.get("secret");
+await p.fill("#yonKodAlan", "000000"); await p.keyboard.press("Enter"); await p.waitForSelector('[role="alert"]'); assert.match(await metin(), /Kod hatalı/);
+await p.fill("#yonKodAlan", await totp(b32oku(anahtar), Math.floor(Date.now() / 30000))); await p.keyboard.press("Enter"); await p.waitForSelector('[data-a="yonKurtarmaTamam"]');
+const kodlar = (await p.innerText("pre")).trim().split("\n"); assert.equal(kodlar.length, 10); if (process.env.RESIM) await p.screenshot({ path: process.env.RESIM + "-kurtarma.png" });
+await tikla("yonKurtarmaTamam"); await p.waitForFunction(() => /kayıtlı hesap/.test(document.body.innerText));
+await p.click('[data-a="yonTab"][data-k="guvenlik"]'); await p.waitForSelector('[data-a="yonSalter"][data-k="ai"]'); if (process.env.RESIM) await p.screenshot({ path: process.env.RESIM + "-guvenlik.png", fullPage: true });
+assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "yatay taşma yok");
+await p.click('[data-a="yonSalter"][data-k="ai"]'); await tikla("yonSalterGo"); await p.waitForFunction(() => /AI öğretmen\s+Kapalı/.test(document.body.innerText)); assert.equal(T.DB.db.prepare("SELECT v FROM ayar WHERE k = 'salter:ai'").get().v, "kapali");
+T.DB.db.exec("UPDATE yonetici_onay SET zaman = zaman - 1200000"); await p.click('[data-a="yonSalter"][data-k="ai"]'); await p.waitForSelector("#yonKodAlan"); assert.match(await metin(), /kodunu yeniden gir/);
+await p.fill("#yonKodAlan", kodlar[0]); await p.keyboard.press("Enter"); await p.waitForSelector('[data-a="yonSalter"][data-k="ai"]'); await p.click('[data-a="yonSalter"][data-k="ai"]'); await p.waitForFunction(() => /AI öğretmen\s+Açık/.test(document.body.innerText));
+await p.goto(KOK + "/#hesap"); await tikla("oturumlarKapat"); await p.waitForFunction(() => /1 cihazdan çıkış yapıldı/.test(document.body.innerText));
+const h = await UC.hesap.onRequest({ request: new Request(KOK + "/api/hesap/ben", { headers: { cookie: eski.cookie } }), env: T.env, params: { yol: ["ben"] } }); assert.equal(h.status, 401);
+assert.deepEqual(hata, []); await b.close(); console.log("yonetim-iki-adim-web: GEÇTİ");

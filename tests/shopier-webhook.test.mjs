@@ -14,6 +14,7 @@ function sahteDB() {
   const calis = (sql, a) => {
     sql = sql.replace(/\s+/g, " ").trim();
     if (/^CREATE/i.test(sql)) return { first: null, all: [] };
+    if (/^SELECT \(SELECT acik FROM yonetici_2fa/i.test(sql)) return { first: { acik: 1, zaman: Date.now() } };   // ikinci adımı geçmiş yönetici oturumu
     if (/SELECT v FROM ayar/i.test(sql)) return { first: t.ayar[a[0]] != null ? { v: t.ayar[a[0]] } : null };
     if (/^SELECT k\.id, k\.eposta, k\.ad, o\.bitis FROM oturum/i.test(sql)) { const o = t.oturum.find(x => x.hash === a[0]); const k = o && t.kullanici.find(u => u.id === o.kid); return { first: k ? { id: k.id, eposta: k.eposta, ad: "", bitis: Date.now() + 1e6 } : null }; }
     if (/^SELECT s\.id, s\.paket, s\.anahtar, s\.durum, k\.bitis FROM siparis s LEFT JOIN kod k/i.test(sql)) {

@@ -93,12 +93,12 @@ class _GelisimSekmesiState extends State<GelisimSekmesi> {
                 const SizedBox(height: 14),
               ],
               Row(children: [
-                Expanded(child: _Sayi(deger: '${o.toplamSoru}', ad: 'çözülen soru')),
+                Expanded(child: _Sayi(deger: '${o.toplamSoru}', ad: 'çözülen soru', key: const ValueKey('gelisim-sayi-soru'))),
                 const SizedBox(width: 10),
                 // Soru yokken "%0" gösterilmez (sahte düşüş): "–".
-                Expanded(child: _Sayi(deger: o.oran == null ? '–' : '%${o.oran}', ad: 'doğru oranı')),
+                Expanded(child: _Sayi(deger: o.oran == null ? '–' : '%${o.oran}', ad: 'doğru oranı', key: const ValueKey('gelisim-sayi-oran'))),
                 const SizedBox(width: 10),
-                Expanded(child: _Sayi(deger: '${o.bugunSoru}', ad: 'bugün')),
+                Expanded(child: _Sayi(deger: '${o.bugunSoru}', ad: 'bugün', key: const ValueKey('gelisim-sayi-bugun'))),
               ]),
               const SizedBox(height: 14),
               if (MediaQuery.textScalerOf(context).scale(10) < 15) ...[
@@ -323,7 +323,7 @@ class _Donem extends StatelessWidget {
 class _Sayi extends StatelessWidget {
   final String deger;
   final String ad;
-  const _Sayi({required this.deger, required this.ad});
+  const _Sayi({super.key, required this.deger, required this.ad});
   @override
   Widget build(BuildContext context) {
     final t = context.ake;

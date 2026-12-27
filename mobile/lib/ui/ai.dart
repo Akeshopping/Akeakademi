@@ -248,7 +248,7 @@ class _AiSekmesiState extends State<AiSekmesi> {
     final oneriler = aiOnerileri(veri, widget.model.saat());
     // Bölünmüş ekranın kısa penceresinde (360 dp altı) yazma alanı alta sabitlenmez, sohbetin sonunda durur: sabit çubuklar pencereye sığmıyordu.
     final kisa = MediaQuery.sizeOf(context).height < 360;
-    final yazma = Container(
+    final yazma = KeyedSubtree(key: const ValueKey('ai-yazma-cubugu'), child: Container(
       key: _yazmaAlani,
       decoration: BoxDecoration(color: t.kart, border: Border(top: BorderSide(color: t.cizgi))),
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
@@ -281,7 +281,7 @@ class _AiSekmesiState extends State<AiSekmesi> {
             child: Align(alignment: Alignment.centerLeft, child: Text('Bu ay ${kalan < 0 ? 0 : kalan} mesaj hakkın kaldı. Soru sorduğunda kullanılır.', key: const ValueKey('ai-kota-notu'), style: TextStyle(color: t.murekkep3, fontSize: 12.5))),
           ),
       ]),
-    );
+    ));
     return Column(children: [
       Expanded(
         child: ListView(
@@ -290,7 +290,7 @@ class _AiSekmesiState extends State<AiSekmesi> {
           children: [
             Row(children: [
               const Expanded(child: Text('AI öğretmen', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15))),
-              if (d.aiMesajLimit > 0) ...[const SizedBox(width: 8), Flexible(child: Hap('${kalan < 0 ? 0 : kalan} mesaj hakkı'))],
+              if (d.aiMesajLimit > 0) ...[const SizedBox(width: 8), Flexible(child: Hap('${kalan < 0 ? 0 : kalan} mesaj hakkı', key: const ValueKey('ai-hak')))],
             ]),
             if (_mesajlar.isNotEmpty && !_bekliyor)
               Align(alignment: Alignment.centerRight, child: AkeDugme('Sohbeti temizle', key: const ValueKey('ai-temizle'), tur: DugmeTuru.metin, kompakt: true, genis: false, basinca: () {
@@ -299,7 +299,7 @@ class _AiSekmesiState extends State<AiSekmesi> {
               })),
             const SizedBox(height: 12),
             if (_mesajlar.isEmpty) ...[
-              Text('Takıldığın soruyu yaz; konu anlatımı, çözüm adımları ve çalışma önerisi iste. ${veri == null ? '' : 'Öğretmen alanını ve zayıf konularını bilir; adın ve e-postan gönderilmez. '}Cevaplar yapay zekâ ile üretilir; önemli yerleri kendin de kontrol et.', style: TextStyle(color: t.murekkep2, height: 1.45)),
+              Text('Takıldığın soruyu yaz; konu anlatımı, çözüm adımları ve çalışma önerisi iste. ${veri == null ? '' : 'Öğretmen alanını ve zayıf konularını bilir; adın ve e-postan gönderilmez. '}Cevaplar yapay zekâ ile üretilir; önemli yerleri kendin de kontrol et.', key: const ValueKey('ai-aciklama'), style: TextStyle(color: t.murekkep2, height: 1.45)),
               const SizedBox(height: 12),
               Text('Şunlardan biriyle başlayabilirsin:', key: const ValueKey('ai-oneri-baslik'), style: TextStyle(color: t.murekkep2, fontSize: 13, fontWeight: FontWeight.w600)),
               const SizedBox(height: 8),

@@ -224,6 +224,8 @@ final class CihazSurucusu {
       case "ucak":
         sh("cmd connectivity airplane-mode " + (d.equals("1") ? "enable" : "disable"));
         bekle(3000);
+        // Ayar hemen değişir, ağ sonra kesilir (Android 16 emülatörü, iş 160895740714: istek 3+3 sn sonra hâlâ 401 aldı). Kesilene dek en çok 20 sn beklenir; kesilmezse madde KALDI yazılır.
+        if (d.equals("1")) for (int i = 0; i < 20 && !sh("dumpsys connectivity").contains("Active default network: none"); i++) bekle(1000);
         return sh("settings get global airplane_mode_on").equals(d) ? "tamam" : "YAPILMADI uçak modu değişmedi";
       case "sil":
       case "gir":

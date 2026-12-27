@@ -52,7 +52,7 @@
     else if (y === "sosyal/ben" || y === "sosyal/xp") r = J(200, { xp: 1620, takma: "Deniz", takmaVar: true, haftaBitis: now + 1.2 * GUN, hafta: "ornek", sinif: null, eklenen: 0 });
     else if (y === "sosyal/lig") r = J(200, LIG);
     else if (y === "sosyal/canli") r = J(200, CANLI);
-    else if (y === "sosyal/sinif") r = J(200, { siniflar: [], uyelikler: [], sinifim: [], ogretmen: [] });
+    else if (y === "sosyal/sinif") r = J(200, { ogrenci: [], ogretmen: [] });
     else if (y === "sosyal/oda") r = J(200, { n: 14, kisi: 14, sayi: 14 });
     else if (y === "ai") r = b.json ? J(200, { text: "[]", truncated: false, plan: "premium" }) : akis();
     else r = J(404, { error: "yok" });

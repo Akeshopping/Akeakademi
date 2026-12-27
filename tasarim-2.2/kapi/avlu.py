@@ -47,8 +47,8 @@ tepe=kem(0)
 def yay(ek,n=26):   # sağ üzengiden tepeye, sonra sola
     R=a+d+ek; t1=math.acos(d/R); s=[(R*math.cos(t1*i/n)-d, zs+R*math.sin(t1*i/n)) for i in range(n+1)]; return s+[(-x,z) for x,z in reversed(s[:-1])]
 # duvar: kemer açıklığı çevresinde dilimler (kusursuz düz yüz, ek yeri yok)
-yc=yay(0); UST=4.2
-dis_=[(5.2,0),(a,0)]+yc+[(-a,0),(-6.4,0),(-6.4,UST),(5.2,UST)]
+yc=yay(0); UST=4.2; GEN="genis" in isler; WX=-11 if GEN else -6.4   # genis: duvarın sola uzayan bölümü (geniş ekranlar)
+dis_=[(5.2,0),(a,0)]+yc+[(-a,0),(WX,0),(WX,UST),(5.2,UST)]
 cu=bpy.data.curves.new("duvar","CURVE"); cu.dimensions="2D"; cu.fill_mode="BOTH"; sp=cu.splines.new("POLY"); sp.points.add(len(dis_)-1)
 for i,(x,z) in enumerate(dis_): sp.points[i].co=(x,z,0,1)
 sp.use_cyclic_u=True; cu.extrude=KAL/2; o=bpy.data.objects.new("duvar",cu); o.rotation_euler=(math.pi/2,0,0); o.location=(0,KAL/2,0); koy(o,"siva",IC)
@@ -69,14 +69,20 @@ for s in (-1,1):
         prizma("kemer",p,OY,.22,"tas",IC,.004)
 kutu("esik",-a+.001,a-.001,-.20,KAL+.05,-.02,.028,"esik",IC,.008)
 # iç zemin: iri kireçtaşı döşeme
-kutu("derz",-6.4,5.2,-9,KAL,-.08,-.007,"derz",IC,0)
+kutu("derz",WX,5.2,-9,KAL,-.08,-.007,"derz",IC,0)
 y=-.205
 for r in range(11):
     dy=.62; x=-6.4-((r*.37)%1.0)
     while x<5.2: w=random.choice((.86,1.02,1.2)); kutu("dos",x+.0022,x+w-.0022,y-dy+.0022,y-.0022,-.05,0,"dos",IC,.0035); x+=w
     y-=dy
-for q in ((-6.4,-6.3,-9,0),(5.1,5.2,-9,0),(-6.4,5.2,-9.1,-9)): kutu("oda",q[0],q[1],q[2],q[3],0,UST,"siva",IC,0)
-kutu("tavan",-6.4,5.2,-9,0,UST,UST+.1,"siva",IC,0)
+if GEN:   # sahnenin rastgele sırasını bozmadan, soldaki taşlar ayrı diziyle eklenir
+    rs=random.Random(3); y=-.205
+    for r in range(11):
+        x=-6.4-((r*.37)%1.0)
+        while x>WX: w=rs.choice((.86,1.02,1.2)); durum=random.getstate(); kutu("dos",x-w+.0022,x-.0022,y-.62+.0022,y-.0022,-.05,0,"dos",IC,.0035); random.setstate(durum); x-=w
+        y-=.62
+for q in ((WX,WX+.1,-9,0),(5.1,5.2,-9,0),(WX,5.2,-9.1,-9)): kutu("oda",q[0],q[1],q[2],q[3],0,UST,"siva",IC,0)
+kutu("tavan",WX,5.2,-9,0,UST,UST+.1,"siva",IC,0)
 # ---------- avlu
 kutu("avderz",-8,8,KAL+.05,14,-.1,-.012,"derz",DIS,0); y=KAL+.055
 for r in range(14):
@@ -162,6 +168,8 @@ for i in isler:
     if ad=="dene": kur(float(ar)); ciz(f"{KL}/dene-{ar}.png")
     elif ad=="avlu": kur(1); gorun(IC,False); gorun(KAPI,False); ciz(f"{KL}/avlu.png")
     elif ad=="duvar": kur(float(ar or .5)); gorun(DIS,False); sc.render.film_transparent=True; ciz(f"{KL}/duvar.png")
+    elif ad=="genis":   # x −8.1 … −3.0 (aynı kamera, geniş pencere); hazirla2.py duvarın soluna yumuşakça ekler
+        en=11.4; x0=-2.4; c.lens=36*UZ/en; c.shift_x=x0/en; c.shift_y=(Z0-1.45)/en; sc.render.resolution_x=round(H*en/YUK); gorun(DIS,False); kur(.5); sc.render.use_border=True; sc.render.use_crop_to_border=True; sc.render.border_min_x=0; sc.render.border_max_x=5.1/en; sc.render.border_min_y=0; sc.render.border_max_y=1; ciz(f"{KL}/genis.png")
     elif ad in("kare","maske"):
         rr,N=ar.split("/"); p,q=map(int,rr.split("-")); N=int(N); bolge(-2.5,1.3); gorun(DIS,False); sc.render.film_transparent=True
         if ad=="maske":

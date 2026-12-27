@@ -155,6 +155,27 @@ class _DenemeSekmesiState extends State<DenemeSekmesi> {
         final hakYok = !hesap.paketli && hesap.kalanDeneme != null && hesap.kalanDeneme! < 1;
         final eksik = [for (final r in satirlar) if (r.n > ozet.dersToplami(r.ders)) '${Katalog.dersAdi(r.ders)} (${ozet.dersToplami(r.ders)})'];
         final ozetMetni = serbest ? '$adetS soru · ${denemeSuresiDk(adetS)} dk' : (toplam == 0 ? 'Bu oturum için havuzda soru yok; başka bir tür seç.' : '$toplam soru · ${sure == 0 ? 'süresiz' : '$sure dk'}');
+        // Bölünmüş ekranın kısa penceresinde (360 dp altı) başlat bölümü alta sabitlenmez, listenin sonunda durur: sabit çubuklar pencereye sığmıyordu.
+        final kisa = MediaQuery.sizeOf(context).height < 360;
+        final baslat = Container(
+          decoration: BoxDecoration(color: t.kart, border: Border(top: BorderSide(color: t.cizgi))),
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(serbest ? 'Serbest deneme' : (_uzunluk == DenemeUzunluk.tam ? tur.ad : '${tur.ad} · ${_uzunluk.ad}'), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
+            Text(ozetMetni, key: const ValueKey('deneme-ozet'), style: TextStyle(color: t.murekkep2, fontSize: 12.5)),
+            const SizedBox(height: 8),
+            AkeDugme(
+              'Denemeyi başlat',
+              simge: Icons.play_arrow_rounded,
+              basinca: hakYok || plan == null
+                  ? null
+                  : () async {
+                      await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => DenemeEkrani(model: widget.model, plan: plan)));
+                      if (mounted) _yenile();
+                    },
+            ),
+          ]),
+        );
         return Column(children: [
           Expanded(
             child: ListView(
@@ -260,28 +281,11 @@ class _DenemeSekmesiState extends State<DenemeSekmesi> {
                 ],
                 const SizedBox(height: 10),
                 Text('Canlı deneme bu sürümde yok. Deneme sonucu bitince Gelişim geçmişine kaydedilir.', style: TextStyle(color: t.murekkep3, fontSize: 12.5, height: 1.4)),
+                if (kisa) ...[const SizedBox(height: 12), baslat],
               ],
             ),
           ),
-          Container(
-            decoration: BoxDecoration(color: t.kart, border: Border(top: BorderSide(color: t.cizgi))),
-            padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
-            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(serbest ? 'Serbest deneme' : (_uzunluk == DenemeUzunluk.tam ? tur.ad : '${tur.ad} · ${_uzunluk.ad}'), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
-              Text(ozetMetni, key: const ValueKey('deneme-ozet'), style: TextStyle(color: t.murekkep2, fontSize: 12.5)),
-              const SizedBox(height: 8),
-              AkeDugme(
-                'Denemeyi başlat',
-                simge: Icons.play_arrow_rounded,
-                basinca: hakYok || plan == null
-                    ? null
-                    : () async {
-                        await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => DenemeEkrani(model: widget.model, plan: plan)));
-                        if (mounted) _yenile();
-                      },
-              ),
-            ]),
-          ),
+          if (!kisa) baslat,
         ]);
       },
     );

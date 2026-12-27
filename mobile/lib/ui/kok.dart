@@ -62,10 +62,10 @@ class _AkeUygulamasiState extends State<AkeUygulamasi> {
             sistemAz: mq.disableAnimations,
             child: MediaQuery(
               data: mq.copyWith(highContrast: model.kontrast == null ? mq.highContrast : model.kontrast == 'yuksek', disableAnimations: mq.disableAnimations || model.hareket == 'kapali'),
-              child: CamAlani(cam: model.cam, child: Stack(children: [
+              child: CamAlani(cam: model.cam, child: _EnAzBoy(boy: mq.size.height, pay: mq.padding.vertical, child: Stack(children: [
                 Positioned.fill(child: child ?? const SizedBox.shrink()),
                 if (model.acilisOynat) Positioned.fill(child: AcilisKatmani(bitti: model.acilisBitti)),
-              ])),
+              ]))),
             ),
           );
         },
@@ -93,5 +93,21 @@ class _AkeUygulamasiState extends State<AkeUygulamasi> {
         }),
       ),
     );
+  }
+}
+
+/// Bölünmüş ekran açılıp kapanırken pencere bir an birkaç satırlık yüksekliğe iner; sabit üst ve alt çubuklar oraya sığmaz (gerçek Lenovo Tab P12: 6,2 piksel taşma).
+/// Android'in en küçük bölmesi 220 dp'dir. Pencere bundan kısayken ekran 220 dp olarak çizilir ve alttan kırpılır.
+/// Çubuklar çentik ve alt çizgi payını da taşır: iPhone'da (62 + 34 dp) alt sınır 284 dp olur. Bundan uzun pencerede hiçbir şey değişmez.
+class _EnAzBoy extends StatelessWidget {
+  final double boy, pay;
+  final Widget child;
+  const _EnAzBoy({required this.boy, required this.pay, required this.child});
+  static const _enAz = 220.0, _enAzIcerik = 188.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final alt = _enAzIcerik + pay > _enAz ? _enAzIcerik + pay : _enAz, b = boy < alt ? alt : boy;
+    return OverflowBox(alignment: Alignment.topCenter, minHeight: b, maxHeight: b, child: child);
   }
 }

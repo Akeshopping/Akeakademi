@@ -109,4 +109,88 @@ void main() {
     expect(t.getSize(satir).height, greaterThanOrEqualTo(boy.height), reason: 'yazının kendi boyu satıra sığmalı');
     expect(t.takeException(), isNull);
   });
+
+  // iPhone'da çentik (62) ve alt çizgi (34) payı toplam 96 dp'dir; yukarıdaki tarama 32 dp payla yapılıyordu.
+  // Gerekçe: iPhone simülatöründe uçtan uca test bir kez "26 piksel taşma" verdi (iş 160911569743), ekranı bilinmiyordu.
+  Future<void> iphoneTara(WidgetTester t, String yer, Map<String, String> kotu) async {
+    void topla(String olcu) {
+      for (Object? h; (h = t.takeException()) != null;) {
+        kotu.putIfAbsent('$yer · $olcu', () => '$h'.split('\n').first);
+      }
+    }
+
+    for (final boy in [for (var h = 874; h >= 0; h -= h > 420 ? 60 : 10) h, 0, 874]) {
+      t.view.physicalSize = Size(402, boy.toDouble());
+      await t.pump(const Duration(milliseconds: 16));
+      topla('pencere $boy dp');
+    }
+    for (var k = 0; k <= 440; k += 20) {
+      t.view.viewInsets = FakeViewPadding(bottom: k.toDouble());
+      t.view.padding = FakeViewPadding(top: 62, bottom: k > 34 ? 0 : 34);
+      await t.pump(const Duration(milliseconds: 16));
+      topla('klavye $k dp');
+    }
+    t.view.resetViewInsets();
+    t.view.padding = const FakeViewPadding(top: 62, bottom: 34);
+    await t.pump(const Duration(milliseconds: 16));
+    topla('klavye kapandı');
+  }
+
+  Future<UygulamaModeli> iphone(WidgetTester t) async {
+    const pay = FakeViewPadding(top: 62, bottom: 34);
+    t.view.padding = pay;
+    t.view.viewPadding = pay;
+    addTearDown(t.view.resetPadding);
+    addTearDown(t.view.resetViewPadding);
+    addTearDown(t.view.resetViewInsets);
+    return ac(t, SahteSunucu()..paketli = true, genislik: 402, yukseklik: 874);
+  }
+
+  testWidgets('iPhone payları: sekmeler ve menü sayfaları kısalan pencerede ve klavye açılırken taşmaz', (t) async {
+    final m = await iphone(t), kotu = <String, String>{};
+    for (var i = 0; i < 5; i++) {
+      m.sekmeGit(i);
+      await bekle(t);
+      await iphoneTara(t, 'sekme $i', kotu);
+    }
+    for (final x in MenuSayfasi.values) {
+      m.menuyeGit(x);
+      await bekle(t);
+      await iphoneTara(t, 'menü ${x.name}', kotu);
+    }
+    m.menuyeGit(MenuSayfasi.plan);
+    await bekle(t);
+    await t.tap(find.byKey(const ValueKey('plan-ekle')).hitTestable());
+    await bekle(t);
+    await iphoneTara(t, 'görev formu', kotu);
+    expect(kotu.entries.map((e) => '${e.key}: ${e.value}').join('\n'), isEmpty, reason: 'taşan ekran ve ölçü');
+  });
+
+  testWidgets('iPhone payları: soru, cevap ve deneme kısalan pencerede ve klavye açılırken taşmaz', (t) async {
+    final m = await iphone(t), kotu = <String, String>{};
+    Navigator.of(t.element(find.byType(Scaffold).first)).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: m, adet: 1)));
+    await bekle(t);
+    await iphoneTara(t, 'soru, seçimsiz', kotu);
+    await t.tap(find.text('b'));
+    await bekle(t, 2);
+    await iphoneTara(t, 'soru, seçili', kotu);
+    await t.tap(find.text('Cevapla'));
+    await bekle(t);
+    await iphoneTara(t, 'soru, cevaplı', kotu);
+    for (var i = 0; i < 40 && find.text('Bitir').evaluate().isEmpty; i++) {
+      // sahte sunucu istenenden çok soru verebilir: hepsi cevaplanır
+      for (final x in ['Sonraki soru', 'b', 'Cevapla']) {
+        if (find.text(x).hitTestable().evaluate().isNotEmpty) await t.tap(find.text(x).hitTestable().first);
+        await bekle(t, 3);
+      }
+    }
+    await t.tap(find.text('Bitir'));
+    await bekle(t);
+    await iphoneTara(t, 'sonuç', kotu);
+    Navigator.of(t.element(find.byType(Scaffold).first)).push(MaterialPageRoute<void>(builder: (_) => DenemeEkrani(model: m, plan: const DenemePlani(adet: 2, sureDk: 20))));
+    await bekle(t);
+    await iphoneTara(t, 'deneme', kotu);
+    await t.pumpWidget(const SizedBox());
+    expect(kotu.entries.map((e) => '${e.key}: ${e.value}').join('\n'), isEmpty, reason: 'taşan ekran ve ölçü');
+  });
 }

@@ -39,10 +39,11 @@ for i in isler_:
         for k,(d_,a_) in enumerate(zip(DERS,ACI)):
             t=math.radians(a_); ux,uz=math.sin(t),-math.cos(t)
             r0,r1=.20,.50; me=[(ux*r0,BZ+uz*r0),(ux*r1,BZ+uz*r1)]; nx,nz=-uz*.0022,ux*.0022
-            prizma("cizgi",[(me[0][0]+nx,me[0][1]+nz),(me[0][0]-nx,me[0][1]-nz),(me[1][0]-nx,me[1][1]-nz),(me[1][0]+nx,me[1][1]+nz)],-.004,.002,"harf",IC,0)
-            tx=bpy.data.curves.new("t","FONT"); tx.body=d_; tx.font=f; tx.size=.092; tx.extrude=.004; tx.bevel_depth=.0006; tx.align_y="CENTER"; sol=a_<0; tx.align_x="CENTER" if a_==0 else "RIGHT" if sol else "LEFT"
+            prizma("cizgi",[(me[0][0]+nx,me[0][1]+nz),(me[0][0]-nx,me[0][1]-nz),(me[1][0]-nx,me[1][1]-nz),(me[1][0]+nx,me[1][1]+nz)],-.0006,.002,"harf",IC,0)
+            tx=bpy.data.curves.new("t","FONT"); tx.body=d_; tx.font=f; tx.size=.092; tx.extrude=.0005; tx.bevel_depth=0;   # yazı duvara boyalı gibi: alçak güneşte gölgesi harfi çiftlemesin
+            tx.align_y="CENTER"; sol=a_<0; tx.align_x="CENTER" if a_==0 else "RIGHT" if sol else "LEFT"
             o=bpy.data.objects.new("t",tx); sc.collection.objects.link(o); o.data.materials.append(M["harf"]); dx_=0 if a_==0 else (-.012 if sol else .012); dz_=-.04 if abs(a_)<30 else 0
-            o.location=(ux*.535+dx_,-.004,BZ+uz*.535+dz_); o.rotation_euler=(math.pi/2,0,0)
+            o.location=(ux*.535+dx_,-.0006,BZ+uz*.535+dz_); o.rotation_euler=(math.pi/2,0,0)
         LY,LZ=.34,.20; me=bpy.data.meshes.new("cubuk"); G_=.010; v=[(q*G_*.6,-LY,-LZ) for q in(-1,1)]+[(q*G_,0,0) for q in(-1,1)]+[(q*G_,0,-.085) for q in(-1,1)]; me.from_pydata([(x,y,z+BZ) for x,y,z in v],[],[(0,1,3,2),(0,2,4),(1,5,3),(0,4,5,1),(2,3,5,4)]); koy(bpy.data.objects.new("cubuk",me),"tunc",IC,.001)
         bpy.ops.mesh.primitive_cylinder_add(radius=.030,depth=.010,location=(0,-.004,BZ),rotation=(math.pi/2,0,0),vertices=64); koy(bpy.context.object,"tunc",IC,.002)
         for q in range(N):

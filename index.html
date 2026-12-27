@@ -2055,6 +2055,10 @@ html:root:root:root[data-cam="berrak"]:not(.fx-lite):root .btn:not(.pri):not(.ac
 @media (max-width:899px){.odak-oda .oda{border-radius:6px;width:fit-content;margin-inline:auto}
 :root:root:root .odak-oda .oda{background:color-mix(in srgb,var(--paper) 90%,transparent);padding:8px 12px}}
 .rota-odak{--ink2:color-mix(in srgb,var(--ink) 84%,transparent)}
+:root:root:root .composer textarea:focus,:root:root:root .composer textarea:focus-visible{outline:none;box-shadow:none}
+.composer form:focus-within{outline-offset:1px}
+:root:root:root .composer form:focus-within{outline:2px solid var(--ink)}
+@media (max-height:460px){body:has(textarea:focus) .tabbar,body:has(input:not([type=checkbox]):not([type=radio]):not([type=range]):focus) .tabbar{display:none}}
 /* avlu:son */
 </style>
 <script>

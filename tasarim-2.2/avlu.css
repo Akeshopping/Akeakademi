@@ -312,3 +312,6 @@ html[data-cam="berrak"]:not(.fx-lite):root .btn:not(.pri):not(.acc):not(.ghost):
 .day .task .pill.warn{align-self:flex-start;padding:0!important;margin:4px 0 0}
 @media (max-width:899px){.odak-oda .oda{background:color-mix(in srgb,var(--paper) 90%,transparent)!important;border-radius:6px;padding:8px 12px!important;width:fit-content;margin-inline:auto}}
 .rota-odak{--ink2:color-mix(in srgb,var(--ink) 84%,transparent)}
+/* yazma alanı: tek odak çerçevesi kutunun çevresindedir; alçak pencerede (telefon yatay + klavye) alt gezinme yazılan yeri örtmez */
+.composer textarea:focus,.composer textarea:focus-visible{outline:none!important;box-shadow:none!important}.composer form:focus-within{outline:2px solid var(--ink)!important;outline-offset:1px}
+@media (max-height:460px){body:has(textarea:focus) .tabbar,body:has(input:not([type=checkbox]):not([type=radio]):not([type=range]):focus) .tabbar{display:none}}

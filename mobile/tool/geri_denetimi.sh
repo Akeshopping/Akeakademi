@@ -23,7 +23,9 @@ for tur in tus kaydirma; do
   sleep 1; $ADB exec-out screencap -p > "$K/$tur-1-menu.png"
   if adim $tur 'sekme=0|'; then yaz "GECTI · $tur: Menü → Ana sayfa, uygulama açık"; else yaz "KALDI · $tur: Menü → Ana sayfa olmadı ($(satir); önde: $(onde && echo evet || echo HAYIR))"; KOD=1; continue; fi
   sleep 1; $ADB exec-out screencap -p > "$K/$tur-2-ana.png"
-  geri $tur; sleep 3; if onde; then yaz "KALDI · $tur: ana sayfada geri uygulamadan çıkmadı"; KOD=1; else yaz "GECTI · $tur: Ana sayfa → uygulamadan çıkış"; fi
+  # Öbür iki adımdaki kural: hareket yalnız hiçbir şey değişmediyse ve uygulama hâlâ öndeyse, en çok 3 kez (koşu 160958800160: sistem günlüğü "no gesture is started").
+  once=$(satir); for i in 1 2 3; do geri $tur $((250 * i * i)); sleep 3; onde || break; [ "$(satir)" = "$once" ] || break; done; [ $i = 1 ] || yaz "not · $tur: çıkış hareketi $i. denemeye kaldı"
+  if onde; then yaz "KALDI · $tur: ana sayfada geri uygulamadan çıkmadı"; KOD=1; else yaz "GECTI · $tur: Ana sayfa → uygulamadan çıkış"; fi
 done
 $ADB logcat -d -v time > "$K/logcat.txt"; $ADB shell cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton >/dev/null 2>&1; $ADB uninstall $P >/dev/null 2>&1
 [ -n "${GITHUB_STEP_SUMMARY:-}" ] && cat "$K/geri.txt" >> "$GITHUB_STEP_SUMMARY"

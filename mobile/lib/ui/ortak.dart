@@ -363,6 +363,56 @@ class SayfaListesi extends StatelessWidget {
   }
 }
 
+/// Yatay menteşe: içerik menteşenin üstünde ve altında iki ayrı kaydırmalı yarıya bölünür (bkz. [SayfaListesi.yatayUstAdet]).
+class _YatayBolunmus extends StatefulWidget {
+  final ({double ust, double alt}) mentese;
+  final int ustAdet;
+  final List<Widget> cocuklar;
+  final EdgeInsets padding;
+  final ScrollPhysics? physics;
+  final Widget Function(BuildContext) yedek;
+  const _YatayBolunmus({super.key, required this.mentese, required this.ustAdet, required this.cocuklar, required this.padding, required this.physics, required this.yedek});
+  @override
+  State<_YatayBolunmus> createState() => _YatayBolunmusState();
+}
+
+class _YatayBolunmusState extends State<_YatayBolunmus> {
+  double _ust0 = -1; // bu alanın pencere içindeki üst konumu (başlık/çubuk yüksekliği)
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, k) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        final kutu = context.findRenderObject();
+        if (kutu is! RenderBox || !kutu.hasSize) return;
+        final y = kutu.localToGlobal(Offset.zero).dy;
+        if ((y - _ust0).abs() > 0.5) setState(() => _ust0 = y);
+      });
+      final ust0 = _ust0 < 0 ? 0.0 : _ust0;
+      final ustYuk = widget.mentese.ust - 8 - ust0;
+      final altBas = widget.mentese.alt + 8 - ust0;
+      if (ustYuk < 200 || k.maxHeight - altBas < 240) return widget.yedek(context);
+      final n = widget.ustAdet.clamp(0, widget.cocuklar.length).toInt();
+      final yan = k.maxWidth > kOkumaSutunu + 2 * widget.padding.left ? (k.maxWidth - kOkumaSutunu) / 2 : widget.padding.left;
+      final p = EdgeInsets.fromLTRB(yan, widget.padding.top, yan, 12);
+      return Stack(children: [
+        Positioned(left: 0, right: 0, top: 0, height: ustYuk, child: ListView(key: const ValueKey('sayfa-yatay-ust'), physics: widget.physics, padding: p, children: widget.cocuklar.take(n).toList())),
+        Positioned(left: 0, right: 0, top: altBas, bottom: 0, child: ListView(key: const ValueKey('sayfa-yatay-alt'), physics: widget.physics, padding: EdgeInsets.fromLTRB(yan, 12, yan, widget.padding.bottom), children: widget.cocuklar.skip(n).toList())),
+      ]);
+    });
+  }
+}
+
+/// Soru çözme gibi okuma sayfalarında içerik tek sütunda (≤ 720 dp) ortalanır.
+class OkumaSutunu extends StatelessWidget {
+  final Widget child;
+  const OkumaSutunu({super.key, required this.child});
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, k) => Align(alignment: Alignment.topCenter, child: SizedBox(key: const ValueKey('okuma-sutunu'), width: k.maxWidth < kOkumaSutunu ? k.maxWidth : kOkumaSutunu, height: k.maxHeight, child: child)),
+      );
+}
+
 /// Kelimeyi ortasından bölmeyen metin: en uzun kelime satıra sığmıyorsa yazı yalnız o kelime sığacak kadar küçülür ("Bugü|nün" olmaz).
 /// Sığıyorsa düz [Text] ile aynıdır. Çok büyük yazı + dar kutu (320 dp, 2×) içindir.
 class BolunmezMetin extends StatelessWidget {
@@ -458,54 +508,4 @@ class _RenderEsitKutular extends RenderBox with ContainerRenderObjectMixin<Rende
   void paint(PaintingContext context, Offset offset) => defaultPaint(context, offset);
   @override
   bool hitTestChildren(BoxHitTestResult result, {required Offset position}) => defaultHitTestChildren(result, position: position);
-}
-
-/// Yatay menteşe: içerik menteşenin üstünde ve altında iki ayrı kaydırmalı yarıya bölünür (bkz. [SayfaListesi.yatayUstAdet]).
-class _YatayBolunmus extends StatefulWidget {
-  final ({double ust, double alt}) mentese;
-  final int ustAdet;
-  final List<Widget> cocuklar;
-  final EdgeInsets padding;
-  final ScrollPhysics? physics;
-  final Widget Function(BuildContext) yedek;
-  const _YatayBolunmus({super.key, required this.mentese, required this.ustAdet, required this.cocuklar, required this.padding, required this.physics, required this.yedek});
-  @override
-  State<_YatayBolunmus> createState() => _YatayBolunmusState();
-}
-
-class _YatayBolunmusState extends State<_YatayBolunmus> {
-  double _ust0 = -1; // bu alanın pencere içindeki üst konumu (başlık/çubuk yüksekliği)
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, k) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted) return;
-        final kutu = context.findRenderObject();
-        if (kutu is! RenderBox || !kutu.hasSize) return;
-        final y = kutu.localToGlobal(Offset.zero).dy;
-        if ((y - _ust0).abs() > 0.5) setState(() => _ust0 = y);
-      });
-      final ust0 = _ust0 < 0 ? 0.0 : _ust0;
-      final ustYuk = widget.mentese.ust - 8 - ust0;
-      final altBas = widget.mentese.alt + 8 - ust0;
-      if (ustYuk < 200 || k.maxHeight - altBas < 240) return widget.yedek(context);
-      final n = widget.ustAdet.clamp(0, widget.cocuklar.length).toInt();
-      final yan = k.maxWidth > kOkumaSutunu + 2 * widget.padding.left ? (k.maxWidth - kOkumaSutunu) / 2 : widget.padding.left;
-      final p = EdgeInsets.fromLTRB(yan, widget.padding.top, yan, 12);
-      return Stack(children: [
-        Positioned(left: 0, right: 0, top: 0, height: ustYuk, child: ListView(key: const ValueKey('sayfa-yatay-ust'), physics: widget.physics, padding: p, children: widget.cocuklar.take(n).toList())),
-        Positioned(left: 0, right: 0, top: altBas, bottom: 0, child: ListView(key: const ValueKey('sayfa-yatay-alt'), physics: widget.physics, padding: EdgeInsets.fromLTRB(yan, 12, yan, widget.padding.bottom), children: widget.cocuklar.skip(n).toList())),
-      ]);
-    });
-  }
-}
-
-/// Soru çözme gibi okuma sayfalarında içerik tek sütunda (≤ 720 dp) ortalanır.
-class OkumaSutunu extends StatelessWidget {
-  final Widget child;
-  const OkumaSutunu({super.key, required this.child});
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-        builder: (context, k) => Align(alignment: Alignment.topCenter, child: SizedBox(key: const ValueKey('okuma-sutunu'), width: k.maxWidth < kOkumaSutunu ? k.maxWidth : kOkumaSutunu, height: k.maxHeight, child: child)),
-      );
 }

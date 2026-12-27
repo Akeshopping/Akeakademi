@@ -8841,7 +8841,7 @@ function maliyetKarti() {
   return `<div class="card stack"><h2>Yapay zekâ gideri</h2>
     <div class="tiles">${tile(d(M.bugunUsd), "bugün")}${tile(d(M.ayUsd), "bu ay")}${tile(M.ayCagri || 0, "bu ay AI çağrısı")}</div>
     <p class="small muted">Bu ay ${t(M.ayUsd)} (kur ${tl} TL varsayıldı). Sohbet ve çözüm dahil; gerçek token kullanımından hesaplanır, Anthropic panelindeki rakamla küçük farklar olabilir.</p>
-    <p class="small muted">AI ile soru üretimi kapalıdır; bu kalemde yeni gider oluşmaz.${M.butceUsd ? ` Aylık bütçe: ${d(M.butceUsd)}.` : ""}</p>
+    <p class="small muted">AI ile soru üretimi kapalıdır; bu kalemde yeni gider oluşmaz.${M.butceUsd ? ` Aylık bütçe: ${d(M.butceUsd)}.` : ""}${M.aiSinir ? ` AI öğretmen sınırı: günde ${d(M.aiSinir.gunUsd)}, ayda ${d(M.aiSinir.ayUsd)}.` : ""}</p>
     ${asim ? `<p class="note">Aylık bütçenin %80'ine ulaşıldı.</p>` : ""}</div>`;
 }
 const YON_TABS = [["ozet", "Genel Bakış"], ["ogrenci", "Öğrenciler"], ["uye", "Üyelikler"], ["siparis", "Siparişler"], ["kod", "Erişim Kodları"], ["analitik", "Analitik"], ["veli", "Veli Raporları"]];

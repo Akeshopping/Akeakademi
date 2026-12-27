@@ -7,6 +7,10 @@ def gren(i):
     import numpy as np
     r=np.random.default_rng(3); a=np.asarray(i).astype("float32").copy(); h,w=a.shape[:2]; a[...,:3]+=r.normal(0,1.2,(h,w,1))+r.normal(0,1,(h//4+1,w//4+1,3)).repeat(4,0).repeat(4,1)[:h,:w]
     return Image.fromarray(np.clip(a,0,255).round().astype("uint8"),i.mode)
+def ton(i):
+    # gece sıvasına düşen lamba ışığı: çamur kahvesi yerine sıcak kehribar
+    import numpy as np
+    a=np.asarray(i).astype("float32")*np.array([1.62,1.38,1.2],"float32"); return Image.fromarray(np.clip(a,0,255).round().astype("uint8"),"RGB")
 def yumusak(i):
     # kapı karesinin iki yanı duvara karışır: gece ışığı duvarda kesik çizgi yapmaz (sahne 3,8 m; söve dışı pay 0,7 m)
     import numpy as np
@@ -15,7 +19,7 @@ def yaz(src,ad,w,q,alfa=False,kes=None):
     global top
     for s in (src if isinstance(src,list) else [src]):
         if os.path.exists(f"{A}/{s}") and os.path.getsize(f"{A}/{s}"):
-            i=Image.open(f"{A}/{s}").convert("RGBA" if alfa else "RGB"); i=i.crop(kes(i)) if kes else i; i=i.resize((w,round(i.height*w/i.width)),Image.LANCZOS); i=gren(i); i=yumusak(i) if ad.startswith('kapi-') else i; i.save(f"{C}/{ad}.webp",quality=q,method=6,alpha_quality=88); top+=os.path.getsize(f"{C}/{ad}.webp"); return
+            i=Image.open(f"{A}/{s}").convert("RGBA" if alfa else "RGB"); i=i.crop(kes(i)) if kes else i; i=i.resize((w,round(i.height*w/i.width)),Image.LANCZOS); i=ton(i) if ad=='siva-isik-koyu' else i; i=gren(i); i=yumusak(i) if ad.startswith('kapi-') else i; i.save(f"{C}/{ad}.webp",quality=q,method=6,alpha_quality=88); top+=os.path.getsize(f"{C}/{ad}.webp"); return
     eksik.append(ad)
 for e,t in(("gun","acik"),("gece","koyu")):
     for k in range(24): yaz(f"{e}/kare-{round(k*29/23):02d}.png",f"kapi-{t}-{k:02d}",820,80,True)

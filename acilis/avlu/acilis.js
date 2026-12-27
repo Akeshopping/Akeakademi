@@ -44,15 +44,18 @@
       return function (x, W, H, ms) {
         var kare = Math.max(W, H), kx = (W - kare) / 2, ky = (H - kare) / 2; x.drawImage(R[0], kx, ky, kare, kare);
         var y = Math.min(H * .30, W * .46, 300), a = s(180, 1500, ms), ac = gc(a), net = a * (KD.length - 1.001), i = Math.floor(net), k = net - i;
-        if (L.width !== Math.round(W) || L.height !== Math.round(H)) { L.width = Math.round(W); L.height = Math.round(H); } var l = L.getContext("2d"); l.setTransform(1, 0, 0, 1, 0, 0); l.globalCompositeOperation = "source-over"; l.clearRect(0, 0, W, H);
+        if (L.width !== Math.round(W) || L.height !== Math.round(H)) { L.width = Math.round(W); L.height = Math.round(H); } var l = L.getContext("2d"); l.setTransform(1, 0, 0, 1, 0, 0); l.globalCompositeOperation = "source-over";
         /* alçak güneşten dik ışığa: işaret önce ince, uzun ve eğik düşer */
         var gx = .035 + .965 * ac, gy = 1 + 1.5 * (1 - ac), eg = -.62 * (1 - ac), mx = W / 2 + W * .20 * (1 - ac), my = H * .47;
+        /* yalnız işaretin düştüğü dikdörtgen hesaplanır: düşük güçlü telefonda karenin tamamı yeniden çizilmez */
+        var by = y * .82 * gy, bx = y * (o.logo.w / o.logo.h * .5 + .32) * gx + Math.abs(eg) * by / gy + 4, q0 = Math.max(0, Math.floor(mx - bx)), q1 = Math.max(0, Math.floor(my - by)), qw = Math.min(L.width, Math.ceil(mx + bx)) - q0, qh = Math.min(L.height, Math.ceil(my + by)) - q1;
+        l.save(); l.beginPath(); l.rect(q0, q1, qw, qh); l.clip(); l.clearRect(q0, q1, qw, qh);
         l.setTransform(gx, 0, eg, gy, mx, my);
         [[KD[i], 1], [KD[Math.min(KD.length - 1, i + 1)], k]].forEach(function (q) { if (q[1] <= 0) return; var c = maske(q[0]), o_ = y / q[0]; l.globalAlpha = q[1] * Math.min(1, s(120, 420, ms) * 1.2); l.drawImage(c, -c.width / 2 * o_, -c.height / 2 * o_, c.width * o_, c.height * o_); });
         l.globalAlpha = 1; l.setTransform(1, 0, 0, 1, 0, 0);
         /* sonra ışık bütün duvara yayılır, işaret mürekkebe döner */
-        var gen = yum(s(1640, 2240, ms)); if (gen > 0) { l.globalAlpha = gen; l.fillStyle = "#000"; l.fillRect(0, 0, W, H); l.globalAlpha = 1; }
-        l.globalCompositeOperation = "source-in"; l.drawImage(R[1], kx, ky, kare, kare); x.drawImage(L, 0, 0);
+        var gen = yum(s(1640, 2240, ms)); l.globalCompositeOperation = "source-in"; l.drawImage(R[1], kx, ky, kare, kare); l.restore(); x.drawImage(L, q0, q1, qw, qh, q0, q1, qw, qh);
+        if (gen > 0) { x.globalAlpha = gen; x.drawImage(R[1], kx, ky, kare, kare); x.globalAlpha = 1; }
         if (gen > 0) { var olc = y / o.logo.h; x.save(); x.globalAlpha = gen; x.translate(W / 2 - o.logo.w * olc / 2, my - y / 2); x.scale(olc, olc); x.fillStyle = o.murekkep; x.fill(P, "evenodd"); x.restore(); }
         var kap = yum(s(2260, 2660, ms)); if (kap > 0) { x.globalAlpha = kap; x.fillStyle = o.zemin; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
       };

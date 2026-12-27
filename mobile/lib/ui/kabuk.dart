@@ -65,8 +65,9 @@ class _AnaEkranState extends State<AnaEkran> {
     if (mounted && _veri == null) setState(() => _veri = v);
   }
 
-  /// Okuma/etkileşim sayfaları (Soru çöz, Deneme, AI) tablette tek okuma sütununda kalır; Ana ve Menü kendi iki sütun kararını verir.
-  Widget _sayfa(int i) => AltSayfa(child: (i >= 1 && i <= 3) ? OkumaSutunu(child: _sayfaGovde(i)) : _sayfaGovde(i));
+  /// Okuma/etkileşim sayfaları (Soru çöz, Deneme, AI) tablette tek okuma sütununda kalır (AI yazma çubuğu kenardan kenara uzandığı için
+  /// sütunu kendi kurar); Ana ve Menü kendi iki sütun kararını verir.
+  Widget _sayfa(int i) => AltSayfa(child: (i == 1 || i == 2) ? OkumaSutunu(child: _sayfaGovde(i)) : _sayfaGovde(i));
 
   Widget _sayfaGovde(int i) {
     switch (i) {
@@ -243,7 +244,8 @@ class _AltGezinme extends StatelessWidget {
                       const SizedBox(height: 7),
                       Icon(_sekmeler[i].simge, size: 22, color: i == secili ? context.ake.mercanAcik : pasif),
                       const SizedBox(height: 3),
-                      Text(_sekmeler[i].ad, maxLines: 1, overflow: TextOverflow.ellipsis, textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.2), style: TextStyle(fontSize: 11, fontWeight: i == secili ? FontWeight.w700 : FontWeight.w600, color: i == secili ? AkeTok.porselen : pasif)),
+                      // Dar telefonda (320 dp) seçili kalın yazı sığmıyordu: "Ana say…" yerine yazı sığacak kadar küçülür.
+                      FittedBox(fit: BoxFit.scaleDown, child: Text(_sekmeler[i].ad, maxLines: 1, textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.2), style: TextStyle(fontSize: 11, fontWeight: i == secili ? FontWeight.w700 : FontWeight.w600, color: i == secili ? AkeTok.porselen : pasif))),
                     ]),
                   ),
                 ),
@@ -278,13 +280,18 @@ class _YanGezinme extends StatelessWidget {
           key: const ValueKey('yan-gezinme'),
           width: w + MediaQuery.paddingOf(context).left,
           decoration: BoxDecoration(color: t.ustCubuk.withValues(alpha: y.alfa), border: Border(right: BorderSide(color: Colors.white.withValues(alpha: saydam ? 0.22 : 0.08)))),
-          padding: EdgeInsets.fromLTRB(8 + MediaQuery.paddingOf(context).left, 12, 8, 12 + MediaQuery.paddingOf(context).bottom),
+          padding: EdgeInsets.fromLTRB(8 + MediaQuery.paddingOf(context).left, 0, 8, MediaQuery.paddingOf(context).bottom),
           // Klavye açıkken (yatay tablet) kalan yükseklik 5 sekmeye yetmeyebilir: yan menü KENDİ kaydırıcısıyla kaydırılır (taşma yok;
           // normal durumda kaydırma görünmez). primary:false → sayfanın PrimaryScrollController'ını paylaşmaz (iki kaydırıcı karışmaz).
-          child: SingleChildScrollView(key: const ValueKey('yan-gezinme-kaydir'), primary: false, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          // Yatay telefonda (yükseklik ~290-340 dp) beşinci sekmenin adı ekranın altında kalıyordu: dar menüde satırlar 48 dp'den
+          // küçülmeden kalan yüksekliğe sığar.
+          child: LayoutBuilder(builder: (context, k) {
+            final sik = !genis && k.maxHeight < 24 + 68.0 * _sekmeler.length;
+            final satir = sik ? ((k.maxHeight - 8) / _sekmeler.length - 2).clamp(48.0, 56.0) : 56.0;
+            return SingleChildScrollView(key: const ValueKey('yan-gezinme-kaydir'), primary: false, padding: EdgeInsets.symmetric(vertical: sik ? 4 : 12), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             for (var i = 0; i < _sekmeler.length; i++)
               Padding(
-                padding: const EdgeInsets.only(bottom: 6),
+                padding: EdgeInsets.only(bottom: sik ? 2 : 6),
                 child: Semantics(
                   key: ValueKey('sekme-$i'),
                   selected: i == secili,
@@ -294,8 +301,8 @@ class _YanGezinme extends StatelessWidget {
                     child: AkeDokun(
                       basinca: () => secince(i),
                       child: Container(
-                        constraints: const BoxConstraints(minHeight: 56),
-                        padding: EdgeInsets.symmetric(horizontal: genis ? 14 : 4, vertical: 8),
+                        constraints: BoxConstraints(minHeight: satir),
+                        padding: EdgeInsets.symmetric(horizontal: genis ? 14 : 4, vertical: sik ? 2 : 8),
                         decoration: BoxDecoration(color: i == secili ? t.mercanAcik.withValues(alpha: 0.16) : Colors.transparent, borderRadius: BorderRadius.circular(14)),
                         child: genis
                             ? Row(children: [
@@ -303,9 +310,9 @@ class _YanGezinme extends StatelessWidget {
                                 const SizedBox(width: 14),
                                 Expanded(child: Text(_sekmeler[i].ad, maxLines: 1, overflow: TextOverflow.ellipsis, textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3), style: TextStyle(fontSize: 15, fontWeight: i == secili ? FontWeight.w700 : FontWeight.w600, color: i == secili ? AkeTok.porselen : AkeTok.uzerindeKoyu2))),
                               ])
-                            : Column(mainAxisSize: MainAxisSize.min, children: [
+                            : Column(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
                                 Icon(_sekmeler[i].simge, size: 24, color: i == secili ? t.mercanAcik : pasif),
-                                const SizedBox(height: 4),
+                                SizedBox(height: sik ? 2 : 4),
                                 Text(_sekmeler[i].ad, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.15), style: TextStyle(fontSize: 11, fontWeight: i == secili ? FontWeight.w700 : FontWeight.w600, color: i == secili ? AkeTok.porselen : pasif)),
                               ]),
                       ),
@@ -313,7 +320,8 @@ class _YanGezinme extends StatelessWidget {
                   ),
                 ),
               ),
-          ])),
+            ]));
+          }),
         );
     return ClipRect(child: saydam ? BackdropFilter(filter: ImageFilter.blur(sigmaX: y.bulaniklik, sigmaY: y.bulaniklik), child: kutu) : kutu);
   }

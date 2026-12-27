@@ -106,7 +106,7 @@ class _TekrarSekmeleri extends StatelessWidget {
                     alignment: Alignment.center,
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                     decoration: BoxDecoration(border: Border(bottom: BorderSide(color: s == secili ? t.mercan : t.cizgi, width: s == secili ? 3 : 1))),
-                    child: Text(ad, textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w700, color: s == secili ? t.murekkep : t.murekkep2)),
+                    child: BolunmezMetin(ad, textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w700, color: s == secili ? t.murekkep : t.murekkep2)),
                   ),
                 ),
               ),

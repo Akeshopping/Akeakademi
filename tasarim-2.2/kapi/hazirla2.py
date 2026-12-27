@@ -7,11 +7,15 @@ def gren(i):
     import numpy as np
     r=np.random.default_rng(3); a=np.asarray(i).astype("float32").copy(); h,w=a.shape[:2]; a[...,:3]+=r.normal(0,1.2,(h,w,1))+r.normal(0,1,(h//4+1,w//4+1,3)).repeat(4,0).repeat(4,1)[:h,:w]
     return Image.fromarray(np.clip(a,0,255).round().astype("uint8"),i.mode)
+def yumusak(i):
+    # kapı karesinin iki yanı duvara karışır: gece ışığı duvarda kesik çizgi yapmaz (sahne 3,8 m; söve dışı pay 0,7 m)
+    import numpy as np
+    a=np.asarray(i).copy(); w=i.width; n=round(w*.6/3.8); r=np.ones(w); t=np.linspace(0,1,n); r[:n]=t*t*(3-2*t); r[-n:]=r[:n][::-1]; a[...,3]=(a[...,3]*r).round().astype("uint8"); return Image.fromarray(a,"RGBA")
 def yaz(src,ad,w,q,alfa=False,kes=None):
     global top
     for s in (src if isinstance(src,list) else [src]):
         if os.path.exists(f"{A}/{s}") and os.path.getsize(f"{A}/{s}"):
-            i=Image.open(f"{A}/{s}").convert("RGBA" if alfa else "RGB"); i=i.crop(kes(i)) if kes else i; i=i.resize((w,round(i.height*w/i.width)),Image.LANCZOS); i=gren(i); i.save(f"{C}/{ad}.webp",quality=q,method=6,alpha_quality=88); top+=os.path.getsize(f"{C}/{ad}.webp"); return
+            i=Image.open(f"{A}/{s}").convert("RGBA" if alfa else "RGB"); i=i.crop(kes(i)) if kes else i; i=i.resize((w,round(i.height*w/i.width)),Image.LANCZOS); i=gren(i); i=yumusak(i) if ad.startswith('kapi-') else i; i.save(f"{C}/{ad}.webp",quality=q,method=6,alpha_quality=88); top+=os.path.getsize(f"{C}/{ad}.webp"); return
     eksik.append(ad)
 for e,t in(("gun","acik"),("gece","koyu")):
     for k in range(24): yaz(f"{e}/kare-{round(k*29/23):02d}.png",f"kapi-{t}-{k:02d}",820,80,True)
@@ -30,7 +34,7 @@ for e,t in(("gun","acik"),("gece","koyu")):
         al=np.full((D.height,W),255,"uint8"); x0=round(4.0*m); al[:,x0:x0+D.width]=np.asarray(D)[...,3]; T.putalpha(Image.fromarray(al)); os.makedirs(f"{A}/son",exist_ok=True); T.save(f"{A}/son/genis-{e}.png")
         yaz(f"son/genis-{e}.png",f"duvar-{t}",2700,84,True)
         # tanıtım: açık kapı, tek görüntü
-        kk=Image.open(f"{A}/{e}/kare-29.png").convert("RGBA").resize((round(3.8*m),D.height),Image.LANCZOS); S=Image.new("RGBA",(W,D.height)); S.paste(Image.open(f"{A}/son/avlu-{e}.png").convert("RGBA").resize(D.size),(x0,0)); S.alpha_composite(T); S.alpha_composite(kk,(x0+round(1.6*m),0)); S.convert("RGB").save(f"{A}/son/tanitim-{e}.png")
+        kk=Image.open(f"{A}/{e}/kare-29.png").convert("RGBA").resize((round(3.8*m),D.height),Image.LANCZOS); kk=yumusak(kk); S=Image.new("RGBA",(W,D.height)); S.paste(Image.open(f"{A}/son/avlu-{e}.png").convert("RGBA").resize(D.size),(x0,0)); S.alpha_composite(T); S.alpha_composite(kk,(x0+round(1.6*m),0)); S.convert("RGB").save(f"{A}/son/tanitim-{e}.png")
         yaz(f"son/tanitim-{e}.png",f"tanitim-{t}",2600,84); yaz(f"son/tanitim-{e}.png",f"tanitim-dikey-{t}",1100,84,kes=lambda i:i.crop((0,0,1,1)).size and (round((8.1-1.45)*i.width/11.4),0,round((8.1+1.35)*i.width/11.4),i.height))
     for s in("isik","golge"): yaz([f"acilis/siva-{s}-{e}.png",f"adene/siva-{s}-{e}.png"],f"siva-{s}-{t}",1400,84)
     yaz([f"acilis/masa-{e}.png",f"adene/masa-{e}.png"],f"masa-{t}",1300,72)

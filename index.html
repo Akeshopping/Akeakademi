@@ -6042,11 +6042,11 @@ function buildSet(parts, o) {
   o = o || {}; const out = [], warn = [], used = new Set();
   for (const [s, n] of parts) {
     if (!n) continue;
-    const pool = shuffle(poolOf(s, o)), fresh = pool.filter(q => !S.ans[q.id]);
+    const pool = shuffle(o.onayli ? poolOf(s, o).filter(q => o.onayli.has(q.id) && !q.fig) : poolOf(s, o)), fresh = pool.filter(q => !S.ans[q.id]);
     const old = pool.filter(q => S.ans[q.id]).sort((a, b) => (S.ans[a.id][3] || 0) - (S.ans[b.id][3] || 0));
     const take = [];
     if (!o.genOnly) for (const q of (o.unsolvedFirst === false ? pool : fresh)) { if (take.length >= n) break; take.push(q); }
-    const gens = o.src === "ai" ? [] : gensOf(s, o.topic).filter(g => !o.diff || g.d === o.diff);
+    const gens = o.onayli || o.src === "ai" ? [] : gensOf(s, o.topic).filter(g => !o.diff || g.d === o.diff);
     /* Aynı kalıp bir bölümde üst üste gelmesin: her kalıptan en fazla "cap" soru, sonra eski özgün sorular */
     let order = shuffle(gens), i = 0, guard = 0, stale = 0;
     const per = {}, cap = Math.max(2, Math.ceil(n / Math.max(1, gens.length)) + 1, Math.ceil(n * 0.12));
@@ -8841,7 +8841,7 @@ function maliyetKarti() {
   return `<div class="card stack"><h2>Yapay zekâ gideri</h2>
     <div class="tiles">${tile(d(M.bugunUsd), "bugün")}${tile(d(M.ayUsd), "bu ay")}${tile(M.ayCagri || 0, "bu ay AI çağrısı")}</div>
     <p class="small muted">Bu ay ${t(M.ayUsd)} (kur ${tl} TL varsayıldı). Sohbet ve çözüm dahil; gerçek token kullanımından hesaplanır, Anthropic panelindeki rakamla küçük farklar olabilir.</p>
-    <p class="small muted">AI ile soru üretimi kapalıdır; bu kalemde yeni gider oluşmaz.${M.butceUsd ? ` Aylık bütçe: ${d(M.butceUsd)}.` : ""}</p>
+    <p class="small muted">AI ile soru üretimi kapalıdır; bu kalemde yeni gider oluşmaz.${M.butceUsd ? ` Aylık bütçe: ${d(M.butceUsd)}.` : ""}${M.aiSinir ? ` AI öğretmen sınırı: günde ${d(M.aiSinir.gunUsd)}, ayda ${d(M.aiSinir.ayUsd)}.` : ""}</p>
     ${asim ? `<p class="note">Aylık bütçenin %80'ine ulaşıldı.</p>` : ""}</div>`;
 }
 const YON_TABS = [["ozet", "Genel Bakış"], ["ogrenci", "Öğrenciler"], ["uye", "Üyelikler"], ["siparis", "Siparişler"], ["kod", "Erişim Kodları"], ["analitik", "Analitik"], ["veli", "Veli Raporları"]];
@@ -9052,7 +9052,7 @@ function sosyalBasla() {
 }
 function sosyalSifirla() { SOS.ben = SOS.lig = SOS.sinif = null; SOS.sonuc = {}; SOS.sinifDetay = {}; SOS.t = {}; }
 
-/* ---------- puan kuyruğu: doğru 10, yanlış 2, deneme 50, odak turu 25 ---------- */
+/* ---------- puan tazeleme kuyruğu. Puanı SUNUCU kendi cevap kayıtlarından hesaplar (lib/lig-puan.js); buradaki sayılar yalnız "yeni çalışma var" işaretidir. ---------- */
 const XPQ = (() => { const z = { d: 0, y: 0, deneme: 0, odak: 0 }; try { return Object.assign(z, JSON.parse(LS.get("ake.xpq") || "{}")); } catch (e) { return z; } })();
 let xpT = null, xpBusy = false;
 function xpEkle(k, n) {
@@ -9162,7 +9162,7 @@ function gunOnce(k) {
 
 /* ---------- arkadaş ligi ---------- */
 function vLig() {
-  const head = `<div class="vhead"><span class="eyebrow">Takip · haftalık yarış</span><h1>Arkadaş ligi</h1><p>Arkadaşlarınla haftalık puan yarışı. Her doğru cevap 10, her yanlış 2 puan; 20 ve daha fazla soruluk deneme 50, tamamlanan odak turu 25 puan getirir. Puanlar her pazartesi 00.00'da sıfırlanır.</p></div>`;
+  const head = `<div class="vhead"><span class="eyebrow">Takip · haftalık yarış</span><h1>Arkadaş ligi</h1><p>Arkadaşlarınla haftalık puan yarışı. Her doğru cevap 10, her yanlış 2 puan; en az 20 cevaplı deneme 50 puan getirir. Aynı soru haftada bir kez sayılır. Puanlar her pazartesi 00.00'da sıfırlanır.</p></div>`;
   const kod = kodTemizle(hashParam("kod"));
   if (!sosAktif()) { if (kod) LS.set("ake.davet", "lig:" + kod); return `<div class="view">${head}${sosGirisKart("Arkadaş ligi")}</div>`; }
   sosTaze("ben"); sosTaze("lig");
@@ -9312,7 +9312,7 @@ function vCanli() {
   return `<div class="view">${head}${skor}
     ${ben ? `<div class="card sira-kart"><div><b class="num">${fmtN(R.sira)}.</b><span class="muted"> / ${fmtN(R.katilan)} katılımcı</span></div><p class="small muted">Sıralama nete göre, eşitlikte daha kısa sürede bitiren öne geçer.</p>
       <div class="row">${ex ? `<button class="btn pri" data-a="openResult" data-id="${esc(ex.id)}">Ders ders sonucum ve çözümler</button>` : ""}<button class="btn" data-a="kartAc" data-t="canli" data-id="${esc(id)}">Hikâyede paylaş</button></div></div>`
-      : `<div class="card stack"><p class="muted">Bu denemeye katılmadın. Aynı soruları şimdi süreli çözüp kendini sıralamayla karşılaştırabilirsin.</p><button class="btn pri" style="align-self:flex-start" data-a="canliSonradan" data-id="${esc(id)}">Bu denemeyi şimdi çöz</button></div>`}
+      : !R.sorular ? `<div class="card"><p class="muted">Bu denemeye katılmadın.</p></div>` : `<div class="card stack"><p class="muted">Bu denemeye katılmadın. Aynı soruları şimdi süreli çözüp kendini sıralamayla karşılaştırabilirsin.</p><button class="btn pri" style="align-self:flex-start" data-a="canliSonradan" data-id="${esc(id)}">Bu denemeyi şimdi çöz</button></div>`}
     <section class="card"><div class="card-h"><h2>Sıralama</h2><span class="small muted">İlk ${L.length}</span></div>
       ${L.length ? `<div class="list lb">${L.map(s => `<div class="li lb-row${s.ben ? " ben" : ""}"><span class="lb-n${s.sira <= 3 ? " m" + s.sira : ""}">${s.sira}</span><div class="grow"><div class="t">${esc(s.takma)}${s.ben ? ` <span class="pill form">sen</span>` : ""}</div></div><span class="small muted">${s.d}D ${s.y}Y</span><b class="mono">${nfx(s.net)}</b></div>`).join("")}${benSatir}</div>` : `<div class="empty">Bu denemeye kimse katılmadı.</div>`}</section>
   </div>`;
@@ -9394,15 +9394,20 @@ function cyBoya() {
   const { adet, dk } = cyHesap(UI.cy), b = document.getElementById("cyBtn"), su = document.getElementById("cySure");
   if (b && !SOS.busy) b.textContent = `${adet} soruluk denemeyi planla`; if (su) su.placeholder = dk;
 }
-function canliSorulariHazirla(tur, boy) {
-  const ex = EXAMS[tur], f = { full: 1, half: 0.5, quarter: 0.25 }[boy] || 0.25, qs = [], secs = [];
+/* Canlı deneme yalnız sunucunun yayıma açık saydığı sorularla kurulur (sunucu ayrıca denetler). Soru yetmezse deneme gönderilmez, eksik dersler söylenir. */
+async function canliSorulariHazirla(tur, boy) {
+  let onayli = new Set();
+  try { const { r, j } = await sosIstek("canli/onayli"); if (!r.ok) return { hata: j.message || "Onaylı sorular okunamadı; tekrar dene." }; onayli = new Set(j.idler); } catch (e) { return { hata: "Bağlantı kurulamadı." }; }
+  const ex = EXAMS[tur], f = { full: 1, half: 0.5, quarter: 0.25 }[boy] || 0.25, qs = [], secs = [], eksik = [];
   ex.sec.forEach(sec => sec.p.forEach(([s, n]) => {
-    const b = buildSet([[s, Math.max(1, Math.round(n * f))]], { unsolvedFirst: false });
+    const b = buildSet([[s, Math.max(1, Math.round(n * f))]], { unsolvedFirst: false, onayli });
+    eksik.push(...b.warn);
     let sc = secs[secs.length - 1];
     if (!sc || sc.n !== sec.n) { sc = { n: sec.n, from: qs.length, to: qs.length }; secs.push(sc); }
-    b.qs.filter(q => Array.isArray(q.o) && q.o.length === 5 && Number.isInteger(q.a)).forEach(q => { const o = snap(q); delete o.src; qs.push(o); });
+    b.qs.forEach(q => qs.push({ id: q.id }));   /* yalnız kimlik gider: metin, cevap ve çözümü sunucu kendi bankasından alır */
     sc.to = qs.length;
   }));
+  if (eksik.length) return { hata: "Yayımlanabilir soru yetersiz. " + eksik.slice(0, 4).join(", ") + (eksik.length > 4 ? " …" : "") };
   return { qs, secs: secs.filter(x => x.to > x.from), dk: Math.max(10, Math.round(ex.min * f)) };
 }
 
@@ -9457,10 +9462,11 @@ const SOS_SUB = {
   ligKatil(fd) { sosGonder("ligKatil", "lig/katil", { kod: fd.get("kod") }, j => { toast(j.zaten ? "Zaten bu ligdesin." : `"${j.ad}" ligine katıldın.`); if (hashParam("kod")) history.replaceState(null, "", "#lig"); sosYukle("lig", true); sosYukle("ben", true); }); },
   sinifKatil(fd) { sosGonder("sinifKatil", "sinif/katil", { kod: fd.get("kod") }, j => { toast(j.zaten ? "Zaten bu sınıftasın." : `"${j.ad}" sınıfına katıldın.`); if (hashParam("kod")) history.replaceState(null, "", "#sinif"); if (SOS.ben) SOS.ben.sinif = (SOS.ben.sinif || 0) + 1; ozetGonder(); sosYukle("sinif", true); sosYukle("ben", true); }); },
   sinifKur(fd) { sosGonder("sinifKur", "sinif/kur", { ad: fd.get("ad") }, j => { toast(`Sınıf açıldı. Sınıf kodu: ${j.kod}`); sosYukle("sinif", true); }); },
-  canliPlanla(fd) {
+  async canliPlanla(fd) {
     const tur = fd.get("tur"), boy = fd.get("boy"), bas = new Date(fd.get("bas")).getTime();
     if (!EXAMS[tur] || !bas) { toast("Sınav türünü ve başlangıç saatini seç."); return; }
-    const h = canliSorulariHazirla(tur, boy), sure = Math.max(5, +fd.get("sure") || h.dk);
+    const h = await canliSorulariHazirla(tur, boy); if (h.hata) { toast(h.hata); return; }
+    const sure = Math.max(5, +fd.get("sure") || h.dk);
     sosGonder("planla", "canli/olustur", { baslik: fd.get("baslik"), tur, baslangic: bas, sure, sorular: h.qs, secs: h.secs }, () => { toast(`Canlı deneme planlandı: ${saatYazi(bas)}`); sosYukle("canli", true); },
       { baslik: fd.get("baslik"), bas: fd.get("bas"), sure: fd.get("sure") });
   }
@@ -9641,7 +9647,7 @@ function pazarlar(k) {
 const pazarBaslik = t => "Pazar Türkiye Denemesi · " + new Date(t + 3 * 3600000).toLocaleDateString("tr-TR", { day: "numeric", month: "short", timeZone: "UTC" });
 async function pazarPlanla(k, sessiz) {
   if (SOS.pazarBusy || !HESAP.user || !HESAP.user.yonetici) return; SOS.pazarBusy = 1;
-  let yeni = 0;
+  let yeni = 0, neden = "";
   try {
     const mevcut = (SOS.canli && SOS.canli.denemeler || []);
     /* eski (yarım boy) planlanmış denemeleri, başlamadan ve katılımcı yokken sil: gerçek sınav gibi 120 soru / 165 dk olsun */
@@ -9649,12 +9655,12 @@ async function pazarPlanla(k, sessiz) {
     const var_ = new Set(mevcut.filter(d => !d.silindi).map(d => d.baslik));
     for (const t of pazarlar(k)) {
       const baslik = pazarBaslik(t); if (var_.has(baslik)) continue;
-      const h = canliSorulariHazirla("TYT", "full");
-      const { r } = await sosIstek("canli/olustur", { baslik, tur: "TYT", baslangic: t, sure: Math.max(165, h.dk), sorular: h.qs, secs: h.secs });
-      if (r.ok) yeni++; else break;
+      const h = await canliSorulariHazirla("TYT", "full"); if (h.hata) { neden = h.hata; break; }
+      const { r, j } = await sosIstek("canli/olustur", { baslik, tur: "TYT", baslangic: t, sure: Math.max(165, h.dk), sorular: h.qs, secs: h.secs });
+      if (r.ok) yeni++; else { neden = j.message || "Deneme planlanamadı."; break; }
     }
   } catch (e) { }
-  SOS.pazarBusy = 0; if (yeni) { sosYukle("canli", true); if (!sessiz) toast(`${yeni} Pazar denemesi planlandı.`); } else if (!sessiz) toast("Önümüzdeki pazarlar zaten planlı.");
+  SOS.pazarBusy = 0; if (yeni) { sosYukle("canli", true); if (!sessiz) toast(`${yeni} Pazar denemesi planlandı.`); } else if (!sessiz) toast(neden || "Önümüzdeki pazarlar zaten planlı.");
 }
 function pazarOto() { if (SOS.pazarOto || !HESAP.user || !HESAP.user.yonetici) return; SOS.pazarOto = 1; setTimeout(() => pazarPlanla(4, true), 800); }
 function pazarYonetim() {

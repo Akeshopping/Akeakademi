@@ -82,3 +82,43 @@ test("site: deneme yalnız onaylı kimliklerden hazırlanır, üretilmiş soru e
   assert.match(s, /buildSet\(\[\[s, Math\.max\(1, Math\.round\(n \* f\)\)\]\], \{ unsolvedFirst: false, onayli \}\)/);
   assert.match(s, /const gens = o\.onayli \|\| o\.src === "ai" \? \[\]/);
 });
+
+/* ---------- canlı deneme sürerken aynı sorunun anahtarı normal çalışmadan da alınamaz ---------- */
+const saatle = async (ms, f) => { const g = Date.now; Date.now = () => g() + ms; try { return await f(); } finally { Date.now = g; } };
+let kno = 0; const calismaAc = async (O, u, sorular, mod) => { const calisma = "kilit-" + String(++kno).padStart(8, "0"); const r = await O.T.api("web-calisma", { cookie: u.cookie, govde: { calisma, sorular, mod } }); assert.equal(r.s, 200, r.t); return calisma; };
+const gizli = (r, ad) => assert.ok(!/"a":\s*\d|"x":\s*"[^"]+"/.test(r.t), ad + ": " + r.t.slice(0, 300));
+test("canlı deneme açıkken sorularının cevabı ve çözümü normal çalışmadan alınamaz; sonuç saatinden sonra açılır", async () => {
+  const O = await ortam(), u = await O.T.giris("kilit@ornek.test"); O.T.premiumYap(u.kid); O.T.DB.db.exec("DELETE FROM canli");   /* önceki testlerin açık denemeleri */
+  const api = (yol, govde) => O.T.api(yol, { cookie: u.cookie, govde });
+  /* deneme başlamadan açılmış çalışmalar: pratik, web denemesi, mobil oturum, mobil sınav */
+  const pr = await calismaAc(O, u, [...T5, "t-9"], "practice"), dn = await calismaAc(O, u, [...T5, "t-9"], "exam");
+  const mo = await api("oturum", { istek: O.T.yeniIstek(), mod: "practice", adet: 12 }), ms = await api("oturum", { istek: O.T.yeniIstek(), mod: "exam", adet: 12, sure: 60 }); assert.ok(mo.s < 300, mo.t); assert.ok(ms.s < 300, ms.t);
+  for (const x of [mo, ms]) assert.ok(T5.every(id => x.j.sorular.some(q => q.id === id)) && x.j.sorular.length === 12, "oturum bütün havuzu içermeli: " + x.j.sorular.map(q => q.id));
+  const k = await kurIstek(O, T5); assert.equal(k.s, 200, k.t);   // 1 dk önce başlamış, 60 dk
+  const oncekiler = {};
+  try {
+    /* 1) yeni çalışma: canlı sorular izinli listeye girmez */
+    const yeni = await calismaAc(O, u, T5, "practice"); let r = await api("web-cevap", { calisma: yeni, cevaplar: [{ soru: "t-0", secim: 0 }] }); gizli(r, "yeni pratik");
+    /* 2) önceden açılmış pratik */
+    r = await api("web-cevap", { calisma: pr, cevaplar: T5.map(soru => ({ soru, secim: 1 })) }); gizli(r, "eski pratik"); assert.equal(r.j.kaydedilen, 0);
+    r = await api("web-cevap", { calisma: pr, cevaplar: [{ soru: "t-9", secim: 1 }] }); assert.equal(r.j.anahtarlar.length, 1, "canlıda olmayan soru etkilenmez");
+    /* 3) önceden açılmış web denemesi: bitirilir ama canlı soruların anahtarı ve doğruluğu gelmez */
+    await api("web-cevap", { calisma: dn, cevaplar: T5.map(soru => ({ soru, secim: 1 })) }); r = await api("web-bitir", { calisma: dn }); assert.equal(r.s, 200, r.t); assert.deepEqual(r.j.anahtarlar.map(x => x.soru), ["t-9"]);
+    assert.equal(O.T.DB.db.prepare("SELECT COUNT(*) n FROM soru_oturum_soru q JOIN soru_oturum o ON o.id = q.oturum WHERE o.istek = ? AND q.soru_id != 't-9' AND q.dogru IS NOT NULL").get("web-" + dn).n, 0, "doğruluk da yazılmaz (puan farkından okunamaz)");
+    /* 4) mobil pratik ve mobil sınav */
+    r = await api("cevap", { oturum: mo.j.oturum, soru: "t-2", secim: 1 }); assert.equal(r.s, 409, r.t); assert.equal(r.j.error, "canli_kilitli"); gizli(r, "mobil pratik");
+    assert.equal((await api("cevap", { oturum: mo.j.oturum, soru: "t-9", secim: 1 })).s, 200);
+    for (const s of T5) assert.equal((await api("cevap", { oturum: ms.j.oturum, soru: s, secim: 1 })).s, 200);
+    r = await api("bitir", { oturum: ms.j.oturum }); assert.equal(r.s, 200, r.t);
+    for (const q of r.j.sorular) if (T5.includes(q.id)) { assert.equal(q.a, null); assert.equal(q.x, null); assert.equal(q.dogru, null); } else assert.ok(Number.isInteger(q.a));
+    assert.equal(r.j.kilitli, 5); assert.equal(r.j.dogru + r.j.yanlis + r.j.bos + r.j.kilitli, 12);
+    /* 5) yeni mobil oturumda canlı soru çıkmaz */
+    r = await api("oturum", { istek: O.T.yeniIstek(), mod: "practice", adet: 12 }); assert.ok(r.j.sorular.every(q => !T5.includes(q.id)), "canlı soru seçilmemeli");
+    Object.assign(oncekiler, { ms: ms.j.oturum });
+    /* 6) sonuç saatinden sonra hepsi açılır */
+    await saatle(60 * 60000 + 80000, async () => {
+      r = await api("web-bitir", { calisma: dn }); assert.equal(r.j.anahtarlar.length, 6);
+      r = await api("bitir", { oturum: oncekiler.ms }); assert.ok(r.j.sorular.every(q => Number.isInteger(q.a))); assert.equal(r.j.kilitli, 0);
+    });
+  } finally { await O.sos(`canli/${k.j.id}/sil`, { u: O.Y }); }
+});

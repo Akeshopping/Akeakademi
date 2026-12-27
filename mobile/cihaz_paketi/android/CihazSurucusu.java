@@ -214,6 +214,13 @@ final class CihazSurucusu {
         sh("settings put system font_scale " + d);
         bekle(1500);
         return sh("settings get system font_scale").startsWith(d.substring(0, 1)) ? "tamam" : "YAPILMADI yazı boyutu değişmedi";
+      // Sistem animasyonları. Test Lab telefonlarında kapalı gelir (matrix-27cq6yy0brwn6); Flutter bunu "hareketi azalt" diye okur ve açılış hiç oynamaz. Öğrencinin telefonundaki olağan durum açıktır.
+      case "animasyon": {
+        String once = sh("settings get global transition_animation_scale") + "/" + sh("settings get global animator_duration_scale");
+        for (String a : new String[] {"window_animation_scale", "transition_animation_scale", "animator_duration_scale"}) sh("settings put global " + a + " " + d);
+        bekle(1500);
+        return sh("settings get global transition_animation_scale").equals(d) ? "tamam, önce " + once : "YAPILMADI sistem animasyonu değişmedi (" + once + ")";
+      }
       case "ucak":
         sh("cmd connectivity airplane-mode " + (d.equals("1") ? "enable" : "disable"));
         bekle(3000);

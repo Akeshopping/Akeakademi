@@ -280,6 +280,7 @@ void main() {
     }
     _yaz('AKE_ORTAM|sistem=${Platform.operatingSystem} ${Platform.operatingSystemVersion}|commit=$_commit|surucu=$_surucuVar');
     if (_surucuVar) _yaz('AKE_ORTAM|cihaz=${await _surucu('cihaz').catchError((Object e) => 'okunamadı')}');
+    if (_surucuVar) _yaz('AKE_ORTAM|sistem animasyonu: ${await _surucu('animasyon|1').catchError((Object e) => 'açılamadı: $e')}');
     if (Platform.isIOS) {
       try {
         final c = await _surucu('cihaz', sn: 20);
@@ -733,6 +734,8 @@ void main() {
       await t.pumpWidget(AkeUygulamasi(model: m));
       if (!az) {
         await Future<void>.delayed(const Duration(milliseconds: 1100));
+        // Animasyonları kapalı telefonda açılış atlanıyor, madde yine de geçiyordu (matrix-27cq6yy0brwn6): gerçekten oynadığına bakılır.
+        expect(m.acilisOynat, isTrue, reason: '$tur: açılış oynamadan kapandı');
         await resim('D3-$tur');
       }
       for (var i = 0; i < 120 && m.acilisOynat; i++) {

@@ -106,6 +106,21 @@ def safari_paketi(yol, hedef='__TESTROOT__/Debug-iphoneos/AkeBos.app', icerik=('
         for i in icerik: z.writestr(i, 'x')
 
 
+class Bekleme(unittest.TestCase):
+    def test_zaman_asiminda_matris_kimligi_kaybolmaz(self):
+        import subprocess, firebase
+        def asim(a, **k): self.sure = k['timeout']; raise subprocess.TimeoutExpired(a, k['timeout'], output=b'', stderr=b'Test [matrix-abc1] has been created')
+        eski = firebase.subprocess.run; firebase.subprocess.run = asim
+        try: r = Firebase({'proje': 'p1'}).kos({'ad': 't', 'tur': 'android', 'paket': 'a', 'test': 'b'}, {'model': 'm', 'surum': '1'}, pathlib.Path(tempfile.mkdtemp()))
+        finally: firebase.subprocess.run = eski
+        self.assertEqual((r['matris'], r['sonuc']), ('matrix-abc1', 'KALDI')); self.assertGreaterEqual(self.sure, 6600)
+    def test_kurtarma_yeni_kosu_baslatmaz(self):
+        c = []
+        def komut(*a): c.append(a); return 0, 'anahtar', ''
+        s = Firebase({'proje': 'p1'}, komut=komut, getir=lambda y, k: {'histories': [{'historyId': 'h'}]} if y.endswith('histories?pageSize=100') else {'executions': [{'testExecutionMatrixId': 'matrix-x', 'state': 'complete', 'creationTime': {'seconds': '4000000000'}}]}).kurtar('kova', 'tablet-1-1', pathlib.Path(tempfile.mkdtemp()))
+        self.assertIn('matrix-x', s[0]); self.assertFalse([a for a in c if a[0] == 'firebase']); self.assertIn(('storage', 'cp', '-r', 'gs://kova/tablet-1-1/*'), [a[:4] for a in c])
+
+
 class Yurutme(unittest.TestCase):
     def kur(self, sahne, commit='c' * 40, git=None, saat=None):
         import os; t = pathlib.Path(tempfile.mkdtemp()); self.addCleanup(os.chdir, os.getcwd()); os.chdir(t)

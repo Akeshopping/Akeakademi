@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FİZİKSEL cihaz koşuları. Kullanım: kos.py denetle | kos.py prova | kos.py kos      (cd mobile; ayar: cihaz_paketi/fiziksel.json)
+"""FİZİKSEL cihaz koşuları. Kullanım: kos.py denetle | kos.py prova | kos.py kos | kos.py kurtar      (cd mobile; ayar: cihaz_paketi/fiziksel.json)
 İşler sırayla koşar (uygulama: telefon, tablet, katlanabilir, iki iPhone, iPad; gerçek Safari: iki iPhone, iPad). Paket bir cihazda hiç çalışmadıysa (sonuç satırı yok) aynı türün kalanları kota harcamadan ALTYAPI diye durur. Günde en çok 5 koşu olduğundan kalanlar "KOTA" diye yazılır ve ertesi gün aynı commit'te
 kaldığı yerden sürer. Başarısız koşu kendiliğinden yinelenmez. Her koşudan hemen önce faturalandırma ve kota yeniden okunur; biri bile okunamazsa kalan hiçbir koşu başlamaz.
 Emülatör ve simülatör sonuçları buraya hiçbir zaman yazılmaz (onlar cihaz-lab.yml'de)."""
@@ -119,6 +119,11 @@ def main(k):
             s, tamam = prova(sg, Defter(os.environ['GITHUB_REPOSITORY'], sg.ad, commit)); m = '## Bağlantı provası (HİÇBİR TEST KOŞMADI, kota harcanmadı)\n' + '\n'.join(s) + '\n'; print(m)
             if oz: open(oz, 'a', encoding='utf-8').write(m)
             return 0 if tamam else 1
+        if k == 'kurtar':
+            ad = os.environ['AKE_KURTAR']; d = pathlib.Path('kanit-cihaz') / ('kurtarilan-' + ad); d.mkdir(parents=True, exist_ok=True)
+            m = '## Kurtarılan koşu kaydı (YENİ TEST KOŞMADI, kota harcanmadı)\n' + '\n'.join('- ' + x for x in sg.kurtar(os.environ['AKE_KOVA'], ad, d)) + '\n'; print(m); (d / 'cihaz.txt').write_text(f'AKE_ORTAM|kurtarılan koşu {ad}\n', encoding='utf-8'); ozetle({}, d); print((d / 'ozet.md').read_text(encoding='utf-8') if (d / 'ozet.md').exists() else 'özet yok')
+            if oz: open(oz, 'a', encoding='utf-8').write(m)
+            return 0
         satir = yurut(sg, Defter(os.environ['GITHUB_REPOSITORY'], sg.ad, commit), commit=commit)
     except Durdu as e:
         if k != 'kos': print('DURDU:', e); return 1

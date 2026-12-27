@@ -137,6 +137,9 @@ class OdemeModeli extends ChangeNotifier {
   bool get aktifMagazaAboneligi => islemler.any((i) => i.erisim);
   bool get satinAlmaEngelli => eskimis || dogrulanamayan != null || aktifMagazaAboneligi;
 
+  /// Bu plan (ya da daha üstü) web'den alınan bir kodla zaten açık mı? Satın alma ENGELLENMEZ; ekran, süreler üst üste bineceği için önce sorar.
+  bool planZatenAcik(String plan) => !aktifMagazaAboneligi && (hesap?.plan == 'premium' || (hesap?.plan == 'orta' && plan == 'orta'));
+
   Future<void> satinAl(String urunId) async {
     if (_kapandi || faz != OdemeFazi.hazir || mesgul || hesapKimligi == null || satinAlmaEngelli) return;
     islemdeUrun = urunId;

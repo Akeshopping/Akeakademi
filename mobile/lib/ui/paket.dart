@@ -191,6 +191,27 @@ class _PaketSekmesiState extends State<PaketSekmesi> with WidgetsBindingObserver
     );
   }
 
+  Future<void> _al(PaketSatiri s) async {
+    if (_o.planZatenAcik(s.plan)) {
+      final h = _o.hesap!, ad = h.plan == 'premium' ? 'Premium' : 'Atılım';
+      final sure = h.bitis.isEmpty ? '$ad üyeliğin zaten açık.' : '$ad üyeliğin ${h.bitis} tarihine kadar sürüyor.';
+      final devam = await showDialog<bool>(
+        context: context,
+        builder: (c) => AlertDialog(
+          key: const ValueKey('paket-cakisma'),
+          title: const Text('Üyeliğin sürüyor'),
+          content: Text('$sure Şimdi abone olursan ödeme bugün başlar; kalan günlerin aboneliğe eklenmez.'),
+          actions: [
+            TextButton(key: const ValueKey('paket-cakisma-vazgec'), onPressed: () => Navigator.pop(c, false), child: const Text('Vazgeç')),
+            TextButton(key: const ValueKey('paket-cakisma-devam'), onPressed: () => Navigator.pop(c, true), child: const Text('Yine de abone ol')),
+          ],
+        ),
+      );
+      if (devam != true) return;
+    }
+    await _o.satinAl(s.id);
+  }
+
   Widget _planKarti(AkeTok t, String plan, bool mesgul) {
     final satirlar = _o.paketler.where((p) => p.plan == plan).toList();
     final ad = plan == 'premium' ? 'Premium' : 'Atılım';
@@ -211,7 +232,7 @@ class _PaketSekmesiState extends State<PaketSekmesi> with WidgetsBindingObserver
             s.urun == null ? '${s.donemAdi} · mağazada hazır değil' : '${s.donemAdi} abonelik · ${s.urun!.fiyat} / ${s.donem == 'yil' ? 'yıl' : 'ay'}',
             key: ValueKey('paket-satin-${s.id}'),
             tur: s.donem == 'yil' ? DugmeTuru.dolu : DugmeTuru.cizgili,
-            basinca: s.urun == null || mesgul ? null : () => _o.satinAl(s.id),
+            basinca: s.urun == null || mesgul ? null : () => _al(s),
           ),
         ],
       ]),

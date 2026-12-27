@@ -32,6 +32,7 @@ import 'package:http/http.dart' as http;
 import 'package:integration_test/integration_test.dart';
 
 import '../test/destek/kaydirici_secici.dart';
+import 'hata_kaydi.dart';
 import '../test/sahte_magaza.dart';
 import '../test/sahte_sunucu.dart';
 
@@ -124,6 +125,7 @@ class _PencereBoylari with WidgetsBindingObserver {
 }
 
 void _madde(String kod, String ad, Future<void> Function(WidgetTester t) f) => testWidgets('$kod · $ad', (t) async {
+      final birak = hataYeriniYaz(_yaz, () => kod);
       try {
         await f(t);
         expect(t.takeException(), isNull, reason: 'taşma ya da çizim hatası');
@@ -139,6 +141,7 @@ void _madde(String kod, String ad, Future<void> Function(WidgetTester t) f) => t
         AnaSayfa.tanismaAcik = false;
         await t.pumpWidget(const SizedBox());
         await t.pump();
+        birak();
       }
     });
 

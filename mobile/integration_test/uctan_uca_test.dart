@@ -18,6 +18,7 @@ import 'package:http/http.dart' as http;
 import 'package:integration_test/integration_test.dart';
 
 import '../test/destek/kaydirici_secici.dart';
+import 'hata_kaydi.dart';
 
 const _adres = String.fromEnvironment('AKE_API');
 const _eposta = 'uctanuca@ornek.com';
@@ -158,7 +159,8 @@ void main() {
 
   Future<void> not(String k, Object v) => _kumanda('not', {'k': k, 'v': jsonEncode(v)});
   Future<Map> veri(String alan) async => ((await _kumanda('veri', {'eposta': _eposta})) as Map)[alan] as Map? ?? {};
-  void adim(String s) => _yaz('AKE_UCTAN|$s');
+  var sonAdim = 'başlangıç';
+  void adim(String s) => _yaz('AKE_UCTAN|${sonAdim = s}');
 
   Future<void> senaryo(WidgetTester t) async {
     final u = Uri.parse(_adres);
@@ -336,6 +338,7 @@ void main() {
   }
 
   testWidgets('site ile uygulama aynı hesapta', (t) async {
+    final birak = hataYeriniYaz(_yaz, () => 'son biten: $sonAdim');
     try {
       await senaryo(t);
       expect(t.takeException(), isNull, reason: 'taşma ya da çizim hatası');
@@ -344,6 +347,8 @@ void main() {
     } catch (h, iz) {
       adim('KALDI|${'$h'.replaceAll('\n', ' ')} · ${'$iz'.split('\n').where((x) => x.contains('uctan_uca_test')).take(4).join(' ← ')}');
       rethrow;
+    } finally {
+      birak();
     }
   }, timeout: const Timeout(Duration(minutes: 30)));
 }

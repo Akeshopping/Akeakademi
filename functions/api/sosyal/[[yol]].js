@@ -31,6 +31,7 @@ import { ligPuanlari, GUN_SINIR } from "../../../lib/lig-puan.js";
 
 const ODA_TAVAN = 20000;
 const SINIR = { ligUye: 8, ligKur: 3, ligKisi: 50, sinifKur: 10, sinifKisi: 300, sinifUye: 3 };
+const SAYIM = new Map();
 const ONBELLEK = new Map(); /* canlı deneme sıralaması önbelleği (bu sunucu örneğinde) */
 /* Sınırlar D1'de (lib/hiz.js): tüm Worker örneklerinde ortak ve atomik. Tablo yoksa engellemez (bellek içi yedek). */
 async function ipSinir(env, request, anahtar, adet, ms) { const h = await ipHiz(env, request, "s:" + anahtar, adet, ms); return h.izin ? null : fail(429, "cok_istek", "", bekleBaslik(h)); }
@@ -101,8 +102,9 @@ export async function onRequest({ request, env, params }) {
     const say = {}, benim = {};
     if (ids.length) {
       const q = ids.map(() => "?").join(",");
-      const s = await env.DB.prepare(`SELECT canli, COUNT(*) AS n FROM canli_sonuc WHERE canli IN (${q}) GROUP BY canli`).bind(...ids).all();
-      (s.results || []).forEach(r => say[r.canli] = r.n);
+      /* Katılım sayısı: kalabalık denemede sayım 20 sn bellekte tutulur (her liste isteği binlerce satır saymasın); az katılımda her zaman taze. */
+      const eksik = ids.filter(id => { const k = SAYIM.get(id); if (k && now - k.t < 20000) { say[id] = k.n; return false; } return true; });
+      if (eksik.length) { const s = await env.DB.prepare(`SELECT canli, COUNT(*) AS n FROM canli_sonuc WHERE canli IN (${eksik.map(() => "?").join(",")}) GROUP BY canli`).bind(...eksik).all(); if (SAYIM.size > 200) SAYIM.clear(); (s.results || []).forEach(r => { say[r.canli] = r.n; if (r.n >= 300) SAYIM.set(r.canli, { t: now, n: r.n }); }); }
       if (u) { const b = await env.DB.prepare(`SELECT canli, d, y, b, net FROM canli_sonuc WHERE kid = ? AND canli IN (${q})`).bind(u.id, ...ids).all(); const sz = {}; l.forEach(c => sz[c.id] = sonucOf(c)); (b.results || []).forEach(r => benim[r.canli] = now >= sz[r.canli] ? { kaydedildi: true, d: r.d, y: r.y, b: r.b, net: r.net } : { kaydedildi: true }); }
     }
     return json(200, { simdi: now, denemeler: l.map(c => ({ id: c.id, baslik: c.baslik, tur: c.tur, baslangic: c.baslangic, bitis: bitisOf(c), sure: c.sure, adet: c.adet, durum: durumOf(c, now), sonucZamani: sonucOf(c), katilan: say[c.id] || 0, benim: benim[c.id] || null })) }, { "cache-control": "no-store" });
@@ -352,13 +354,16 @@ export async function onRequest({ request, env, params }) {
       const temel = { id: c.id, baslik: c.baslik, tur: c.tur, baslangic: c.baslangic, bitis, sonucZamani: sonucOf(c), sure: c.sure, adet: c.adet, durum, katilan: say.n };
       if (!acikMi) return json(200, Object.assign(temel, { benim: benim ? { kaydedildi: true } : null, acik: false }), { "cache-control": "no-store" });
       let results;
+      let dagilim = taze ? onb.dagilim : null;
       if (taze) results = onb.results;
       else {
+        /* Sıra, her öğrenci için ayrı sayım yapmadan bellekteki dağılımdan bulunur: 10.000 kişi aynı anda bakınca D1 yalnız bir kez okunur */
+        dagilim = (await env.DB.prepare("SELECT net, sure, COUNT(*) AS n FROM canli_sonuc WHERE canli = ? GROUP BY net, sure").bind(c.id).all()).results || [];
         const r0 = await env.DB.prepare("SELECT s.kid, COALESCE(t.ad, 'Öğrenci') AS takma, s.d, s.y, s.b, s.net, s.sure FROM canli_sonuc s LEFT JOIN takma t ON t.kid = s.kid WHERE s.canli = ? ORDER BY s.net DESC, s.sure ASC LIMIT 100").bind(c.id).all();
-        results = r0.results; if (ONBELLEK.size > 50) ONBELLEK.clear(); ONBELLEK.set(c.id, { t: now, say, results });
+        results = r0.results; if (ONBELLEK.size > 50) ONBELLEK.clear(); ONBELLEK.set(c.id, { t: now, say, results, dagilim });
       }
       let sira = null;
-      if (ben) { const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM canli_sonuc WHERE canli = ? AND (net > ? OR (net = ? AND sure < ?))").bind(c.id, ben.net, ben.net, ben.sure).first(); sira = r.n + 1; }
+      if (ben) sira = 1 + dagilim.reduce((a, r) => a + (r.net > ben.net || (r.net === ben.net && r.sure < ben.sure) ? r.n : 0), 0);
       const ilk = (results || []).map((r, i) => ({ sira: i + 1, takma: String(r.takma || "Öğrenci").split(" ")[0], d: r.d, y: r.y, b: r.b, net: r.net, ben: r.kid === u.id }));
       return json(200, Object.assign(temel, { benim: ben ? Object.assign({ kaydedildi: true }, ben) : null, acik: true, sira, siralama: ilk, sorular: ben || await hepsiOnayli(env, JSON.parse(c.sorular)) ? JSON.parse(c.sorular) : null, secs: JSON.parse(c.secs || "[]"), cevabim: benim ? JSON.parse(benim.cevap || "[]") : null }));
     }

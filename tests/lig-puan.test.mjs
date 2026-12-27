@@ -6,6 +6,9 @@ import { resolve } from "node:path";
 import { kur, tohumla } from "./yardim/soru-v2.mjs";
 
 const sosyal = await import(pathToFileURL(resolve("functions/api/sosyal/[[yol]].js")).href);
+/* Hafta sınırına denk gelmemek için saat, bu haftanın çarşambası 12.00'ye (Türkiye) sabitlenir; akmaya devam eder. */
+const gercek = Date.now.bind(Date), g0 = gercek(), gun = Math.floor((g0 + 3 * 3600000) / 86400000), pzt = gun - ((gun + 3) % 7);
+const kayma = (pzt + 2) * 86400000 + 9 * 3600000 - g0; Date.now = () => gercek() + kayma;
 let ipNo = 0;
 let tek;   /* şema bayrakları modül düzeyinde olduğu için tek veritabanı paylaşılır; her test kendi öğrencisini açar */
 const ortam = () => (tek = tek || ortamKur());
@@ -123,8 +126,7 @@ test("canlı deneme sonucu, sonuç saatinden önce puan üzerinden sızmaz; sonr
   T.DB.db.prepare("INSERT INTO canli (id, baslik, tur, baslangic, sure, adet, sorular, secs, tarih) VALUES ('c1', 'x', 'TYT', ?, 20, 30, '[]', '[]', ?)").run(t - 5 * 60000, t);
   T.DB.db.prepare("INSERT INTO canli_sonuc (canli, kid, cevap, d, y, b, net, sure, tarih) VALUES ('c1', ?, '[]', 20, 5, 5, 18.75, 60, ?)").run(u.kid, t);
   assert.equal(await puan(u), 0);
-  const hafta = (await sos("ben", { m: "GET", cookie: u.cookie })).j.hafta;
-  await saatle(20 * 60000, async () => { if ((await sos("ben", { m: "GET", cookie: u.cookie })).j.hafta === hafta) assert.equal(await puan(u), 20 * 10 + 5 * 2 + 50); });
+  await saatle(20 * 60000, async () => { assert.equal(await puan(u), 20 * 10 + 5 * 2 + 50); });
 });
 
 test("hesap silinince hesaplanan puan satırı da silinir", async () => {

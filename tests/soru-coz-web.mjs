@@ -93,4 +93,17 @@ for (const [ad, o, bekle] of [["az çekirdek", { guc: false }, true], ["hareket 
   const t = await p.evaluate(() => { const d = document.createElement("div"); d.innerHTML = saydamBolumu(); const e = d.querySelector("#cam-etkin"); return e ? e.textContent : ""; });
   ok(bekle ? /opak uygulanıyor: /.test(t) && t.length < 200 : t === "", `${ad}: Ayarlar etkin durumu ${bekle ? "söylüyor (" + t.slice(0, 80) + ")" : "sessiz"}`);
   await c.close(); }
+// 9) Alt çubukta hiçbir düğmenin yazısı kenara dayanmaz (gerçek iPad Pro 11 yatayda "Sonraki" sıkışıyordu: BrowserStack 26173f35). Denemede üç yan düğme de açıkken, her cihaz ölçüsünde, normal ve en büyük yazıda.
+for (const [ad, w, h] of [["dar telefon", 320, 640], ["telefon", 390, 844], ["telefon yatay", 844, 390], ["katlanabilir iç", 673, 841], ["katlanabilir yatay", 841, 673], ["iPad mini dikey", 744, 1133], ["iPad mini yatay", 1133, 744], ["iPad Pro 11 dikey", 834, 1210], ["iPad Pro 11 yatay", 1210, 834], ["tablet yatay", 1024, 768], ["900 sınırı", 900, 700], ["1199 sınırı", 1199, 800], ["masaüstü", 1440, 900]]) for (const yazi of ["n", "xl"]) {
+  const { c, p } = await ac(w, h, { yazi });
+  await p.evaluate(ids => { const qs = ids.map(id => findQ(id) || BANK.find(x => x.id === id)); startRun({ kind: "practice", title: "Örnek", qs, mode: "exam", force: true, canli: true }); }, SORU.map(x => x[1]));
+  await p.waitForTimeout(400); await p.evaluate(() => { document.querySelectorAll('.opt[data-a="pick"]')[1].click(); }); await p.waitForTimeout(150); await p.evaluate(() => { const f = document.querySelector('[data-a="flag"]'); f && f.click(); }); await p.waitForTimeout(200);
+  const d = await p.evaluate(() => { const nav = document.querySelector(".run .qnav"), n = nav.getBoundingClientRect();
+    return { nav: Math.round(n.width), dis: Math.round(Math.max(0, ...[...nav.children].map(b => b.getBoundingClientRect().right - n.right))), b: [...nav.children].map(b => { const k = b.getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(b); const m = [...g.getClientRects()].filter(x => x.width > 0);
+      return { ad: b.dataset.a, en: Math.round(k.width), pay: Math.round(Math.min(...m.map(x => x.left - k.left), ...m.map(x => k.right - x.right))), satir: Math.round(k.height) }; }) }; });
+  const kotu = d.b.filter(b => b.pay < 12);
+  ok(d.b.length === 4 && !kotu.length && d.dis <= 0, `${ad} ${w}×${h} yazı=${yazi}: çubuk düğmeleri sıkışmıyor (çubuk ${d.nav}, taşma ${d.dis}; ${d.b.map(b => `${b.ad} en ${b.en} pay ${b.pay}`).join(", ")})`);
+  if (process.env.RESIM && yazi === "n") await p.screenshot({ path: `${process.env.RESIM}/${w}x${h}.png` });
+  await c.close();
+}
 await br.close(); srv.close(); process.exit(kalan);

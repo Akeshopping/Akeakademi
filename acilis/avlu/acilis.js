@@ -19,14 +19,15 @@
       return function (x, W, H, ms) {
         /* m: 1 metre kaç piksel. Dar ekranda kapı ortada, geniş ekranda sahnenin tamamı görünür. */
         var m0 = Math.max(W / (SAG - SOL), H / YUK), dar = W < m0 * 5.6, cx0 = dar ? 0 : Math.max(SOL + W / 2 / m0, Math.min(-.45, SAG - W / 2 / m0));
-        var ac = gc(s(260, 1500, ms)), yuru = gc(s(780, 2750, ms)), b = 1 + 2.5 * yuru * yuru + .18 * yuru, ba = 1 + .34 * yuru;
+        var ac = gc(s(260, 1500, ms)), yuru = gc(s(780, 2750, ms)), b = 1 + 5.2 * yuru * yuru * yuru + .3 * yuru, ba = 1 + .34 * yuru;
         var cx = cx0 * (1 - yuru), oy = 1.16;   /* yaklaşma, göz yüksekliğindeki kaçış noktasına doğru */
-        var ciz = function (g, x0, x1, z0, z1, k) { var m = m0 * k, sx = W / 2 + (x0 - cx * (k === ba ? .5 : 1)) * m, sy = H / 2 - (z1 - oy) * m + (oy - Z0) * m0 * (1 - yuru); x.drawImage(g, sx, sy, (x1 - x0) * m, (z1 - z0) * m); };
+        var ciz = function (g, x0, x1, z0, z1, k) { var m = m0 * k, sx = W / 2 + (x0 - cx * (k === ba ? .5 : 1)) * m, sy = H / 2 - (z1 - oy) * m + (Z0 - oy) * m0 * (1 - yuru); x.drawImage(g, sx, sy, (x1 - x0) * m, (z1 - z0) * m); };
         var za = Z0 - YUK / 2, zb = Z0 + YUK / 2;
         ciz(avlu, X0 - EN / 2, X0 + EN / 2, za, zb, ba);
-        if (b < 3.3) { ciz(duvar, SOL, SAG, za, zb, b);
+        var on = 1 - yum(s(.74, .98, yuru));   /* geçerken kapı gözün yanından akıp gider: ani kaybolma yok */
+        if (on > .01) { x.globalAlpha = on; ciz(duvar, SOL, SAG, za, zb, b);
           var f = ac * (KAPI_N - 1), i = Math.min(KAPI_N - 1, Math.floor(f)), k = f - i; ciz(K[i], KX0, KX1, za, zb, b);
-          if (k > .02 && i < KAPI_N - 1) { x.globalAlpha = k; ciz(K[i + 1], KX0, KX1, za, zb, b); x.globalAlpha = 1; } }
+          if (k > .02 && i < KAPI_N - 1) { x.globalAlpha = k * on; ciz(K[i + 1], KX0, KX1, za, zb, b); } x.globalAlpha = 1; }
         var isik = yum(s(2180, 3000, ms)); if (isik > 0) { x.globalAlpha = isik; x.fillStyle = o.zemin; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
       };
     } };

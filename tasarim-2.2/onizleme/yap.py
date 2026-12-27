@@ -17,7 +17,7 @@ h=h.replace("/icons/","icons/").replace('"/acilis/','"acilis/').replace("url(ico
 L=json.load(open(KOK+"/tasarim-2.2/logo-2/cizimler.json")); L["basamak-simge"]=L.get("basamak-simge")
 o=open(K+"/ornek.js",encoding="utf-8").read()
 h=h.replace("<head>","<head>\n<script>window.AKE_LOGOLAR="+json.dumps(L)+";\n"+o+"</script>",1).replace("</body>","<script>"+open(K+"/kur.js",encoding="utf-8").read()+"</script>\n</body>",1)
-h=re.sub(r"<title>[^<]*</title>","<title>AKE Akademi Eşik 2.2 önizleme</title>",h,count=1)
+h=re.sub(r"<title>[^<]*</title>","<title>AKE Akademi Eşik 2.2 önizleme</title>\n<meta name=\"claude:search\" content=\"AKE Akademi YKS çalışma sitesinin Eşik 2.2 Avlu tasarım önizlemesi. Örnek öğrenci ve örnek sorularla bütün ekranlar gezilir; tema, dört palet, üç logo adayı ve dört açılış animasyonu denenir. Kırık beyaz zemin, büyük sayılar, ahşap kapılı taş avlu.\">",h,count=1)
 open(C+"/index.html","w",encoding="utf-8").write(h)
 kul=set(re.findall(r"icons/[\w./-]+\.(?:webp|png|svg|woff2|ico)",h)); 
 for f in kul:

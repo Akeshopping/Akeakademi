@@ -10,7 +10,11 @@ def yaz(src,ad,w,q,alfa=False,kes=None):
     eksik.append(ad)
 for e,t in(("gun","acik"),("gece","koyu")):
     for k in range(24): yaz(f"{e}/kare-{round(k*29/23):02d}.png",f"kapi-{t}-{k:02d}",820,78,True)
-    yaz(f"{e}b/avlu.png",f"avlu-{t}",2000,78); pass
+    
+    # avlu: zemin kameranın altında biter; açılışta kapıya yaklaşınca görünmesin diye son döşeme sırası aşağı doğru yumuşakça sürdürülür
+    if os.path.exists(f"{A}/{e}b/avlu.png"):
+        i=Image.open(f"{A}/{e}b/avlu.png").convert("RGB"); w,h=i.size; b=round(h*.722); u=round(h*.045); p=i.crop((0,b-u,w,b)).transpose(Image.FLIP_TOP_BOTTOM).resize((w,h-b),Image.BICUBIC); i.paste(p,(0,b)); os.makedirs(f"{A}/son",exist_ok=True); i.save(f"{A}/son/avlu-{e}.png")
+    yaz(f"son/avlu-{e}.png",f"avlu-{t}",2000,78)
     # genis: x −8,1 … 3,3 (duvar −4,1 … 3,3; solu "genis" ile 0,7 m boyunca kaynaştırılır)
     g,d=f"{A}/{e}b/genis.png",f"{A}/{e}b/duvar.png"
     if os.path.exists(g) and os.path.exists(d):
@@ -21,7 +25,7 @@ for e,t in(("gun","acik"),("gece","koyu")):
         al=np.full((D.height,W),255,"uint8"); x0=round(4.0*m); al[:,x0:x0+D.width]=np.asarray(D)[...,3]; T.putalpha(Image.fromarray(al)); os.makedirs(f"{A}/son",exist_ok=True); T.save(f"{A}/son/genis-{e}.png")
         yaz(f"son/genis-{e}.png",f"duvar-{t}",2700,80,True)
         # tanıtım: açık kapı, tek görüntü
-        kk=Image.open(f"{A}/{e}/kare-29.png").convert("RGBA").resize((round(3.8*m),D.height),Image.LANCZOS); S=Image.new("RGBA",(W,D.height)); S.paste(Image.open(f"{A}/{e}b/avlu.png").convert("RGBA").resize(D.size),(x0,0)); S.alpha_composite(T); S.alpha_composite(kk,(x0+round(1.6*m),0)); S.convert("RGB").save(f"{A}/son/tanitim-{e}.png")
+        kk=Image.open(f"{A}/{e}/kare-29.png").convert("RGBA").resize((round(3.8*m),D.height),Image.LANCZOS); S=Image.new("RGBA",(W,D.height)); S.paste(Image.open(f"{A}/son/avlu-{e}.png").convert("RGBA").resize(D.size),(x0,0)); S.alpha_composite(T); S.alpha_composite(kk,(x0+round(1.6*m),0)); S.convert("RGB").save(f"{A}/son/tanitim-{e}.png")
         yaz(f"son/tanitim-{e}.png",f"tanitim-{t}",2600,78); yaz(f"son/tanitim-{e}.png",f"tanitim-dikey-{t}",1100,78,kes=lambda i:i.crop((0,0,1,1)).size and (round((8.1-1.45)*i.width/11.4),0,round((8.1+1.35)*i.width/11.4),i.height))
     for s in("isik","golge"): yaz([f"acilis/siva-{s}-{e}.png",f"adene/siva-{s}-{e}.png"],f"siva-{s}-{t}",1200,74)
     yaz([f"acilis/masa-{e}.png",f"adene/masa-{e}.png"],f"masa-{t}",1300,72)

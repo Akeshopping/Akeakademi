@@ -9,6 +9,7 @@ const srv = http.createServer((q, r) => { q.resume(); q.on("end", () => {
   const p = q.url.split("?")[0], J = (k, o) => { r.writeHead(k, { "content-type": "application/json" }); r.end(JSON.stringify(o)); };
   if (p === "/") { r.writeHead(200, { "content-type": "text/html; charset=utf-8" }); return r.end(INDEX); }
   if (p.startsWith("/acilis/")) { const f = path.join(KOK, p.endsWith("/") ? p + "index.html" : p); if (existsSync(f)) { r.writeHead(200, { "content-type": MIME[f.split(".").pop()] || "application/octet-stream" }); return r.end(readFileSync(f)); } }
+  if (/^\/icons\/[\w./-]+$/.test(p) && !p.includes("..") && existsSync(KOK + p)) { r.writeHead(200, { "content-type": p.endsWith(".webp") ? "image/webp" : p.endsWith("woff2") ? "font/woff2" : p.endsWith(".svg") ? "image/svg+xml" : "image/png" }); return r.end(readFileSync(KOK + p)); }
   if (p === "/sorular/liste.json") return J(200, []); if (p === "/api/hesap/ben") return J(401, { error: "giris" });
   if (p === "/api/hesap/kod-gonder") return J(200, { ok: true }); if (p === "/api/hesap/kod-dogrula") return J(kodCevap.k, kodCevap.o);
   if (p.startsWith("/api/")) return J(200, { sorular: [] });
@@ -49,7 +50,7 @@ const ivar = p => p.evaluate(() => !!document.getElementById("atlIntro"));
 {
   const { c, p } = await sayfa({ ilk: true, rota: "#bugun", w: 1280, h: 800, bekle: 1500 });
   ok(await ivar(p), "ilk ziyaret: açılış otomatik oynar");
-  ok(await p.evaluate(() => !!document.querySelector("#atlIntro .atl-skip, #atlIntro iframe")), "ilk ziyaret: açılış katmanı (geç düğmesi ya da sahne çerçevesi) var");
+  ok(await p.evaluate(() => !!document.querySelector("#atlIntro .av-ac-atla, #atlIntro .atl-skip, #atlIntro iframe")), "ilk ziyaret: açılış katmanı (geç düğmesi ya da sahne çerçevesi) var");
   await p.keyboard.press("Escape"); await p.waitForTimeout(1400);
   ok(!(await ivar(p)), "Escape açılışı kapatır");
   ok(await p.evaluate(() => localStorage.getItem("ake.acilis.goruldu") === "1"), "ilk açılış 'görüldü' olarak kaydedilir");

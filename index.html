@@ -1470,10 +1470,9 @@ html.fx-lite :is(.top,.tabbar){-webkit-backdrop-filter:none;backdrop-filter:none
 /* BERRAK: temiz cam. Yalnız gezinme çubukları ve ikincil düğmeler; okuma yüzeyleri ve ana eylem hiçbir modda saydamlaşmaz. */
 @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
   @media all{
-    html[data-cam="berrak"]:not(.fx-lite){--top-bg:rgba(40,35,44,.72)}
-    html[data-cam="berrak"][data-theme="dark"]:not(.fx-lite){--top-bg:rgba(24,20,28,.70)}
+    html[data-cam="berrak"]:not(.fx-lite){--top-bg:color-mix(in srgb,var(--paper) 82%,transparent)}
     html[data-cam="berrak"]:not(.fx-lite) .tabbar{background:var(--top-bg)}
-    html[data-cam="berrak"]:not(.fx-lite) :is(.top,.tabbar){-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.06)}
+    html[data-cam="berrak"]:not(.fx-lite) :is(.top,.tabbar){-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);box-shadow:none}
     @media (max-width:899px){html[data-cam="berrak"]:not(.fx-lite) .run .qnav{background:color-mix(in srgb,var(--paper) 84%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}}
     html[data-cam="berrak"]:not(.fx-lite):root .btn:not(.pri):not(.acc):not(.ghost):not(:disabled){background:color-mix(in srgb,var(--card) 78%,transparent);border-color:color-mix(in srgb,var(--ink) 58%,transparent);color:var(--ink);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),var(--ake-golge-2)}
     html[data-cam="berrak"][data-theme="dark"]:not(.fx-lite):root .btn:not(.pri):not(.acc):not(.ghost):not(:disabled){border-color:color-mix(in srgb,var(--ink) 52%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),var(--ake-golge-2)}
@@ -1663,8 +1662,8 @@ html[data-cam="opak"] .top,html.fx-lite .top{background:var(--paper)}
 @media (min-width:900px) and (max-width:1199px){.shell{grid-template-columns:196px minmax(0,1fr)}
 .shell #main{padding-inline:20px 24px}
 .top-in{padding-inline:20px 24px}}
-.tabbar{border-top:1px solid var(--line)}
-:root:root:root .tabbar{background:var(--card);box-shadow:none}
+.tabbar{background:var(--card);border-top:1px solid var(--line)}
+:root:root:root .tabbar{box-shadow:none}
 .tabbar a,.tabbar button{color:var(--ink2)}
 .tabbar .on{color:var(--ink);font-weight:680}
 .tabbar .on svg{color:var(--coral-ink)}
@@ -2045,6 +2044,10 @@ html:not([data-saydam="off"]) .plan-glass .card{background:none;border:0;border-
 :root:root:root .ana-gorev[data-g] input[type=checkbox]{border-color:var(--line-strong)}
 :root:root:root .ana-gorev[data-g] input[type=checkbox]:checked{background-color:var(--ink);border-color:var(--ink)}
 :root:root:root[data-kontrast="yuksek"] .seg button.on,:root:root:root[data-kontrast="yuksek"] .segs button.on{background:var(--ink);color:var(--paper)}
+html:root:root:root[data-cam="berrak"]:not(.fx-lite) .tabbar{background:color-mix(in srgb,var(--card) 84%,transparent)}
+html:root:root:root[data-cam="berrak"]:not(.fx-lite):root .btn:not(.pri):not(.acc):not(.ghost):not(:disabled){box-shadow:none;border-color:var(--line-strong)}
+.rota-not{order:-1}
+:root:root:root .rota-not{flex-basis:100%;margin:0 0 4px}
 /* avlu:son */
 </style>
 <script>

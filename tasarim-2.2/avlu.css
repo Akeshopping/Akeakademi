@@ -56,7 +56,7 @@ html[data-cam="opak"] .top,html.fx-lite .top{background:var(--paper)}
   .view{max-width:1180px}
 }
 @media (min-width:900px) and (max-width:1199px){.shell{grid-template-columns:196px minmax(0,1fr)}.shell #main{padding-inline:20px 24px}.top-in{padding-inline:20px 24px}}
-.tabbar{background:var(--card)!important;border-top:1px solid var(--line);box-shadow:none!important}
+.tabbar{background:var(--card);border-top:1px solid var(--line);box-shadow:none!important}
 .tabbar a,.tabbar button{color:var(--ink2)}.tabbar .on{color:var(--ink);font-weight:680}.tabbar .on svg{color:var(--coral-ink)}
 .tabbar .on::before,.tabbar .on::after{background:none!important;content:none!important}
 .menu-sheet{background:var(--card)!important}.menu-sheet .nav a{color:var(--ink)}.menu-sheet .nav a.on{background:var(--sunk);color:var(--ink);font-weight:680}
@@ -304,3 +304,6 @@ html:not([data-saydam="off"]) .plan-glass .card{background:none;border:0;border-
 @media (min-width:900px){.giris-sayfa{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:clamp(28px,5vw,56px)!important;align-items:start!important}.giris-foto{display:block;width:100%;aspect-ratio:16/11;object-fit:cover;object-position:50% 78%;border-radius:6px}.giris-kart{padding-top:8px!important}.giris-kart{max-width:460px}.giris-fayda{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11.5em),1fr));gap:20px;margin-top:18px}.giris-fayda li{border-top:0!important;padding:0!important}}
 .ana-gorev[data-g] input[type=checkbox]{border-color:var(--line-strong)!important}.ana-gorev[data-g] input[type=checkbox]:checked{background-color:var(--ink)!important;border-color:var(--ink)!important}
 :root[data-kontrast="yuksek"] .seg button.on,:root[data-kontrast="yuksek"] .segs button.on{background:var(--ink)!important;color:var(--paper)!important}
+html[data-cam="berrak"]:not(.fx-lite) .tabbar{background:color-mix(in srgb,var(--card) 84%,transparent)!important}
+html[data-cam="berrak"]:not(.fx-lite):root .btn:not(.pri):not(.acc):not(.ghost):not(:disabled){box-shadow:none!important;border-color:var(--line-strong)!important}
+.rota-not{order:-1;flex-basis:100%!important;margin:0 0 4px!important}

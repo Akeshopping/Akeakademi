@@ -22,7 +22,7 @@
 //   GET/POST oda {id}                odak odasında şu an kaç kişi var
 
 import { karisabilir } from "../../../lib/sik-sira.js";
-import { json, fail, sema, oturum, yoneticiMi, bugunIso } from "../../../lib/ortak.js";
+import { json, fail, sema, oturum, yoneticiMi } from "../../../lib/ortak.js";
 import { ipHiz, hizSinir, bekleBaslik } from "../../../lib/hiz.js";
 import { onayliSorular, hepsiOnayli, onayliKimlikler } from "../../../lib/canli-soru.js";
 import { sosyalSema, haftaAnahtar, haftaBitis, davetKodu, kodTemiz, yeniId, net, takmaTemiz, takmaAl } from "../../../lib/sosyal.js";

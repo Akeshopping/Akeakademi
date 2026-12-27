@@ -35,7 +35,10 @@ for e,t in(("gun","acik"),("gece","koyu")):
         G,D=Image.open(g).convert("RGBA"),Image.open(d).convert("RGBA"); m=D.width/7.4; W=round(11.4*m); T=Image.new("RGBA",(W,D.height)); G=G.resize((round(5.1*m),D.height),Image.LANCZOS)
         a0,a1=round(4.0*m),round(5.1*m); gs=np.asarray(G,float)[:,a0:a1]; ds=np.asarray(D,float)[:,:a1-a0]; n=min(gs.shape[1],ds.shape[1]); kaz=ds[:,:n,:3].mean((0,1))/gs[:,:n,:3].mean((0,1)); Ga=np.asarray(G,float).copy(); Ga[...,:3]=np.clip(Ga[...,:3]*kaz,0,255); G=Image.fromarray(Ga.round().astype("uint8"),"RGBA")
         T.paste(G,(0,0)); f=np.zeros((D.height,D.width)); f[:]=255; r=round(.9*m); f[:,:r]=np.linspace(0,255,r); T.paste(D,(round(4.0*m),0),Image.fromarray(f.astype("uint8")));  # yumuşak geçiş; saydam açıklık aşağıda geri alınır
-        al=np.full((D.height,W),255,"uint8"); x0=round(4.0*m); al[:,x0:x0+D.width]=np.asarray(D)[...,3]; T.putalpha(Image.fromarray(al)); os.makedirs(f"{A}/son",exist_ok=True); T.save(f"{A}/son/genis-{e}.png")
+        al=np.full((D.height,W),255,"uint8"); x0=round(4.0*m); al[:,x0:x0+D.width]=np.asarray(D)[...,3]; T.putalpha(Image.fromarray(al));
+        if e=="gun":   # sol uçtaki ışık düşüşü yumuşatılır: üstündeki ikincil yazı 4,5:1'in altına inmesin
+            q=np.asarray(T).astype("float32"); s0=round(5.6*m); kol=np.convolve(np.pad(q[:round(D.height*.6),:s0,:3].mean((0,2)),200,mode="edge"),np.ones(401)/401,"valid")[:s0]; he=np.linspace(196,kol[-1],s0); q[:,:s0,:3]*=np.clip(he/kol,1,1.5)[None,:,None]; T=Image.fromarray(np.clip(q,0,255).astype("uint8"),"RGBA")
+        os.makedirs(f"{A}/son",exist_ok=True); T.save(f"{A}/son/genis-{e}.png")
         yaz(f"son/genis-{e}.png",f"duvar-{t}",2700,84,True)
         # tanıtım: açık kapı, tek görüntü
         kk=Image.open(f"{A}/{e}/kare-29.png").convert("RGBA").resize((round(3.8*m),D.height),Image.LANCZOS); kk=yumusak(kk); S=Image.new("RGBA",(W,D.height)); S.paste(Image.open(f"{A}/son/avlu-{e}.png").convert("RGBA").resize(D.size),(x0,0)); S.alpha_composite(T); S.alpha_composite(kk,(x0+round(1.6*m),0)); S.convert("RGB").save(f"{A}/son/tanitim-{e}.png")

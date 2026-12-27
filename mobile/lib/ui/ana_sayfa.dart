@@ -246,11 +246,10 @@ class _Program extends StatelessWidget {
       key: const ValueKey('bugunun-programi'),
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 10),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          const Expanded(child: Text('Bugünün programı', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700))),
-          const SizedBox(width: 8),
-          Text('$tamam/${gunluk.length} tamam', style: TextStyle(color: t.murekkep2, fontSize: 13)),
-        ]),
+        BaslikSatiri(
+          baslik: const BolunmezMetin('Bugünün programı', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
+          yan: Text('$tamam/${gunluk.length} tamam', style: TextStyle(color: t.murekkep2, fontSize: 13)),
+        ),
         const SizedBox(height: 12),
         ClipRRect(
           borderRadius: BorderRadius.circular(6),

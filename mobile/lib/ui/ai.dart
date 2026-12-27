@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../durum/uygulama.dart';
@@ -193,10 +195,10 @@ class _AiSekmesiState extends State<AiSekmesi> {
     return FutureBuilder<HesapDurumu>(
       future: _durum,
       builder: (context, s) {
-        if (s.connectionState != ConnectionState.done && _guncel == null) return const Yukleniyor(metin: 'AI öğretmen hazırlanıyor…');
-        if (s.hasError && _guncel == null) return DurumKutusu(simge: Icons.cloud_off, baslik: 'Yüklenemedi', aciklama: hataMetni(s.error!), dugme: 'Tekrar dene', basinca: _yenile);
+        if (s.connectionState != ConnectionState.done && _guncel == null) return const OkumaSutunu(child: Yukleniyor(metin: 'AI öğretmen hazırlanıyor…'));
+        if (s.hasError && _guncel == null) return OkumaSutunu(child: DurumKutusu(simge: Icons.cloud_off, baslik: 'Yüklenemedi', aciklama: hataMetni(s.error!), dugme: 'Tekrar dene', basinca: _yenile));
         final d = _guncel ?? s.data!;
-        return d.paketli ? _sohbet(context, d) : _kapi(context);
+        return d.paketli ? LayoutBuilder(builder: (context, k) => _sohbet(context, d, k.maxWidth)) : OkumaSutunu(child: _kapi(context));
       },
     );
   }
@@ -241,17 +243,20 @@ class _AiSekmesiState extends State<AiSekmesi> {
     );
   }
 
-  Widget _sohbet(BuildContext context, HesapDurumu d) {
+  /// Çubuk içerik alanını kenardan kenara kaplar; yazma alanı ve sohbet aynı okuma sütununda (≤ 720 dp) durur.
+  Widget _sohbet(BuildContext context, HesapDurumu d, double en) {
     final t = context.ake;
     final kalan = d.aiMesajLimit - d.aiMesaj;
     final veri = widget.model.sonVeri;
     final oneriler = aiOnerileri(veri, widget.model.saat());
     // Bölünmüş ekranın kısa penceresinde (360 dp altı) yazma alanı alta sabitlenmez, sohbetin sonunda durur: sabit çubuklar pencereye sığmıyordu.
     final kisa = MediaQuery.sizeOf(context).height < 360;
+    final yan = en > kOkumaSutunu ? (en - kOkumaSutunu) / 2 + 16 : 16.0;
+    final sagYan = math.max(yan, MediaQuery.paddingOf(context).right + 8);
     final yazma = KeyedSubtree(key: const ValueKey('ai-yazma-cubugu'), child: Container(
       key: _yazmaAlani,
       decoration: BoxDecoration(color: t.kart, border: Border(top: BorderSide(color: t.cizgi))),
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+      padding: kisa ? const EdgeInsets.symmetric(vertical: 8) : EdgeInsets.fromLTRB(yan, 8, sagYan, 8),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
         Expanded(
@@ -286,12 +291,12 @@ class _AiSekmesiState extends State<AiSekmesi> {
       Expanded(
         child: ListView(
           controller: _kaydirma,
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+          padding: EdgeInsets.fromLTRB(yan, 14, sagYan, 12),
           children: [
-            Row(children: [
-              const Expanded(child: Text('AI öğretmen', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15))),
-              if (d.aiMesajLimit > 0) ...[const SizedBox(width: 8), Flexible(child: Hap('${kalan < 0 ? 0 : kalan} mesaj hakkı', key: const ValueKey('ai-hak')))],
-            ]),
+            BaslikSatiri(
+              baslik: const BolunmezMetin('AI öğretmen', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15)),
+              yan: d.aiMesajLimit > 0 ? Hap('${kalan < 0 ? 0 : kalan} mesaj hakkı', key: const ValueKey('ai-hak')) : const SizedBox.shrink(),
+            ),
             if (_mesajlar.isNotEmpty && !_bekliyor)
               Align(alignment: Alignment.centerRight, child: AkeDugme('Sohbeti temizle', key: const ValueKey('ai-temizle'), tur: DugmeTuru.metin, kompakt: true, genis: false, basinca: () {
                 sesiSustur(widget.model);

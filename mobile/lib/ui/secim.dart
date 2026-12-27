@@ -252,11 +252,11 @@ class _SinavKarti extends StatelessWidget {
             ),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
-                Expanded(child: Text(sinav.ad, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700))),
+                Expanded(child: BolunmezMetin(sinav.ad, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700))),
                 if (secili) Icon(Icons.check_circle_rounded, size: 20, color: t.murekkep),
               ]),
               const SizedBox(height: 4),
-              Text(sinav.aciklama, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: t.murekkep2, fontSize: 12.5, height: 1.3)),
+              BolunmezMetin(sinav.aciklama, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: t.murekkep2, fontSize: 12.5, height: 1.3)),
               const SizedBox(height: 6),
               Text(bos ? 'Henüz soru yok' : '$soruSayisi soru', style: TextStyle(color: bos ? t.uyari : t.murekkep3, fontSize: 12.5)),
             ]),
@@ -287,7 +287,7 @@ class _DersKarti extends StatelessWidget {
             serit: bos ? t.cizgi : r.metin,
             minYukseklik: 64,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(Katalog.dersAdi(ders), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15, color: bos ? t.murekkep3 : t.murekkep)),
+              BolunmezMetin(Katalog.dersAdi(ders), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15, color: bos ? t.murekkep3 : t.murekkep)),
               const SizedBox(height: 3),
               Text(bos ? 'Yakında' : '$konuSayisi konu', style: TextStyle(color: bos ? t.uyari : t.murekkep2, fontSize: 12.5)),
             ]),

@@ -615,7 +615,7 @@ class _Gorev extends StatelessWidget {
                       if (r != null || g.dakika > 0)
                         Padding(
                           padding: const EdgeInsets.only(top: 3),
-                          child: Text([if (g.ders.isNotEmpty) Katalog.dersAdi(g.ders), if (g.dakika > 0) '${g.dakika} dk'].join(' · '), style: TextStyle(color: r?.metin ?? t.murekkep2, fontSize: 12.5, fontWeight: FontWeight.w600)),
+                          child: BolunmezMetin([if (g.ders.isNotEmpty) Katalog.dersAdi(g.ders), if (g.dakika > 0) '${g.dakika} dk'].join(' · '), style: TextStyle(color: r?.metin ?? t.murekkep2, fontSize: 12.5, fontWeight: FontWeight.w600)),
                         ),
                     ]),
                   ),

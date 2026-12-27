@@ -35,4 +35,6 @@ T.DB.db.exec("UPDATE yonetici_onay SET zaman = zaman - 1200000"); await p.click(
 await p.fill("#yonKodAlan", kodlar[0]); await p.keyboard.press("Enter"); await p.waitForSelector('[data-a="yonSalter"][data-k="ai"]'); await p.click('[data-a="yonSalter"][data-k="ai"]'); await p.waitForFunction(() => /AI öğretmen\s+Açık/.test(document.body.innerText));
 await p.goto(KOK + "/#hesap"); await tikla("oturumlarKapat"); await p.waitForFunction(() => /1 cihazdan çıkış yapıldı/.test(document.body.innerText));
 const h = await UC.hesap.onRequest({ request: new Request(KOK + "/api/hesap/ben", { headers: { cookie: eski.cookie } }), env: T.env, params: { yol: ["ben"] } }); assert.equal(h.status, 401);
+/* sunucu hata verirken panel istek döngüsüne girmez ve öbür sekmeler çalışır */
+let n = 0; await c.route("**/api/yonetim/guvenlik", r => { n++; return r.fulfill({ status: n % 2 ? 500 : 200, json: {} }); }); await p.goto(KOK + "/#yonetim"); await p.reload(); await p.click('[data-a="yonTab"][data-k="guvenlik"]'); await p.waitForSelector('[data-a="yonGuvYenile"]'); await p.waitForTimeout(700); assert.equal(n, 1, "tek istek"); await tikla("yonGuvYenile"); await p.waitForTimeout(500); assert.equal(n, 2); await p.click('[data-a="yonTab"][data-k="uye"]', { timeout: 3000 });
 assert.deepEqual(hata, []); await b.close(); console.log("yonetim-iki-adim-web: GEÇTİ");

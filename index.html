@@ -9467,7 +9467,7 @@ function yonKapi() {
   return `<div class="card stack"><h2>Doğrulama kodu</h2>${kod("yonKodAlan", "Uygulamadaki 6 haneli kod ya da bir kurtarma kodu", "Devam et")}${hata}</div>`;
 }
 function guvenlikKarti() {
-  const G = YON.guv; if (!G && !YON.guvBusy) guvenlikYukle();
+  const G = YON.guv; if (!G && !YON.guvBusy && !YON.guvHata) guvenlikYukle();   /* hatada kendiliğinden yeniden denemez: istek döngüsü olmasın */
   if (YON.guvHata) return `<div class="card"><div class="empty" role="alert">Güvenlik bilgileri yüklenemedi.<div class="row" style="justify-content:center;margin-top:10px"><button type="button" class="btn pri" data-a="yonGuvYenile">Tekrar dene</button></div></div></div>`;
   if (!G) return `<div class="card"><div class="empty">Yükleniyor…</div></div>`;
   const z = t => new Date(t).toLocaleString("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }), on = { bilgi: "", uyari: "Uyarı", kritik: "Önemli" };
@@ -9477,7 +9477,7 @@ function guvenlikKarti() {
 }
 async function guvenlikYukle() {
   YON.guvBusy = true; YON.guvHata = false;
-  try { const r = await fetch("/api/yonetim/guvenlik", { credentials: "same-origin" }); if (r.ok) YON.guv = await r.json(); else YON.guvHata = true; } catch (e) { YON.guvHata = true; }
+  try { const r = await fetch("/api/yonetim/guvenlik", { credentials: "same-origin" }); const j = r.ok ? await r.json() : null; if (j && Array.isArray(j.salterler) && Array.isArray(j.olaylar)) YON.guv = j; else YON.guvHata = true; }   /* eksik yanıt da hata sayılır: panel çökmesin */ catch (e) { YON.guvHata = true; }
   YON.guvBusy = false; render();
 }
 HESAP_SUB.yonKod = async fd => {

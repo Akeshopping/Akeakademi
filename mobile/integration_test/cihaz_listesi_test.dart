@@ -659,7 +659,8 @@ void main() {
   });
 
   _madde('B7', 'Gelişim\'de haftalık hata analizi görünür ve yanlış defterini açar', (t) async {
-    final m = await _ac(t, _hesap(soru: 12, ek: {'mistakes': {'mistakes': {for (final id in ['q1', 'q2']) id: {...kayit(id, 0), 'ts': DateTime.now().millisecondsSinceEpoch}}}}));
+    final simdi = DateTime.now().millisecondsSinceEpoch; // tek zaman: iki ayrı okuma 1 ms farkla düşünce defter q2'yi başa alıyor, q1 ekranın altında kalıyordu (S25, matrix-2314uz87e52yd)
+    final m = await _ac(t, _hesap(soru: 12, ek: {'mistakes': {'mistakes': {for (final id in ['q1', 'q2']) id: {...kayit(id, 0), 'ts': simdi}}}}));
     m.menuyeGit(MenuSayfasi.gelisim);
     await t.otur(10);
     await t.bas(_k('hata-defter'));

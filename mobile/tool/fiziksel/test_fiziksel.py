@@ -106,6 +106,13 @@ def safari_paketi(yol, hedef='__TESTROOT__/Debug-iphoneos/AkeBos.app', icerik=('
         for i in icerik: z.writestr(i, 'x')
 
 
+class Ozet(unittest.TestCase):
+    def test_liste_iki_kez_kosarsa_ilk_turda_kalan_madde_gizlenmez(self):
+        import subprocess, sys
+        d = pathlib.Path(tempfile.mkdtemp()) / 'k'; d.mkdir(); (d / 'logcat.txt').write_text('AKE_MADDE|B7|KALDI|Analiz|defter-q1 gelmedi\nAKE_MADDE|B2|GECTI|Yanlis|\nAKE_MADDE|B7|GECTI|Analiz|\n', encoding='utf-8')
+        r = subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parent.parent / 'cihaz_ozet.py'), str(d)], capture_output=True, text=True, cwd=pathlib.Path(__file__).resolve().parent.parent.parent)
+        o = (d / 'ozet.md').read_text(encoding='utf-8'); self.assertRegex(o, r'\| B7 \|.*\| KALDI \|'); self.assertRegex(o, r'\| B2 \|.*\| GECTI \|'); self.assertEqual(r.returncode, 1)
+
 class Bekleme(unittest.TestCase):
     def test_zaman_asiminda_matris_kimligi_kaybolmaz(self):
         import subprocess, firebase

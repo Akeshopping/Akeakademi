@@ -310,17 +310,17 @@ class _BolumTablosu extends StatelessWidget {
       key: const ValueKey('deneme-bolumler'),
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          const Expanded(child: Text('Bölümler', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700))),
-          Text('Havuz · Soru', style: TextStyle(color: t.murekkep3, fontSize: 12)),
-        ]),
+        BaslikSatiri(
+          baslik: const BolunmezMetin('Bölümler', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+          yan: Text('Havuz · Soru', style: TextStyle(color: t.murekkep3, fontSize: 12)),
+        ),
         const SizedBox(height: 4),
         for (final r in satirlar) ...[
           if (r.bolum != (son)) Padding(padding: const EdgeInsets.only(top: 10), child: Text((son = r.bolum), style: TextStyle(color: t.murekkep, fontWeight: FontWeight.w800, fontSize: 13.5))),
           Container(
             constraints: const BoxConstraints(minHeight: 40),
             child: Row(children: [
-              Expanded(child: Text(Katalog.dersAdi(r.ders), style: TextStyle(color: t.murekkep2, fontSize: 14))),
+              Expanded(child: BolunmezMetin(Katalog.dersAdi(r.ders), style: TextStyle(color: t.murekkep2, fontSize: 14))),
               Text('${ozet.dersToplami(r.ders)}', key: ValueKey('deneme-havuz-${r.ders}'), style: TextStyle(color: t.murekkep3, fontSize: 12.5)),
               const SizedBox(width: 12),
               if (ozel)

@@ -334,7 +334,8 @@ class SayfaListesi extends StatelessWidget {
             child: dengeli ? DengeliSutunlar(solEn: solGen, ara: kat.sag - kat.sol + 24, solEnAz: ust.length, sol: [...ust, ...sol], sag: sag) : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               SizedBox(width: solGen, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [...ust, ...sol])),
               SizedBox(width: kat.sag - kat.sol + 24),
-              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: sag)),
+              // Tek sütunda [ust] ile araya giren baştaki boşluk burada gereksizdir: iki sütun aynı hizada başlar.
+              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: sag.skipWhile((w) => w is SizedBox && w.child == null && w.key == null).toList())),
             ]),
           );
         }
@@ -562,4 +563,101 @@ class OkumaSutunu extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
         builder: (context, k) => Align(alignment: Alignment.topCenter, child: SizedBox(key: const ValueKey('okuma-sutunu'), width: k.maxWidth < kOkumaSutunu ? k.maxWidth : kOkumaSutunu, height: k.maxHeight, child: child)),
       );
+}
+
+/// Kelimeyi ortasından bölmeyen metin: en uzun kelime satıra sığmıyorsa yazı yalnız o kelime sığacak kadar küçülür ("Bugü|nün" olmaz).
+/// Sığıyorsa düz [Text] ile aynıdır. Çok büyük yazı + dar kutu (320 dp, 2×) içindir.
+class BolunmezMetin extends StatelessWidget {
+  final String metin;
+  final TextStyle? style;
+  final TextAlign? textAlign;
+  final int? maxLines;
+  final TextOverflow? overflow;
+  const BolunmezMetin(this.metin, {super.key, this.style, this.textAlign, this.maxLines, this.overflow});
+
+  @override
+  Widget build(BuildContext context) {
+    final stil = DefaultTextStyle.of(context).style.merge(style);
+    final olcek = MediaQuery.textScalerOf(context);
+    return LayoutBuilder(builder: (context, k) {
+      final boy = stil.fontSize ?? 14, asil = olcek.scale(boy) / boy;
+      double enUzunKelime(double o) => metin.split(RegExp(r'\s+')).fold(0.0, (en, kelime) {
+            final p = TextPainter(text: TextSpan(text: kelime, style: stil), textDirection: TextDirection.ltr, textScaler: TextScaler.linear(o))..layout();
+            final g = p.width;
+            p.dispose();
+            return g > en ? g : en;
+          });
+      var o = asil;
+      if (k.hasBoundedWidth && k.maxWidth > 0) {
+        // Harf aralığı yazıyla birlikte küçülmediği için tek orantı yetmeyebilir; sığana dek birkaç kez ölçülür.
+        for (var i = 0; i < 5; i++) {
+          final g = enUzunKelime(o);
+          if (g <= k.maxWidth) break;
+          o *= (k.maxWidth - 1) / g;
+        }
+      }
+      final kucuk = o == asil ? olcek : TextScaler.linear(o);
+      return Text(metin, style: style, textAlign: textAlign, maxLines: maxLines, overflow: overflow, textScaler: kucuk);
+    });
+  }
+}
+
+/// Kart başlığı: başlık solda, sayı/etiket sağ uçta. İkisi yan yana sığmıyorsa etiket alt satıra iner; başlık yarım genişliğe sıkışmaz.
+class BaslikSatiri extends StatelessWidget {
+  final Widget baslik;
+  final Widget yan;
+  const BaslikSatiri({super.key, required this.baslik, required this.yan});
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        width: double.infinity,
+        child: Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, runSpacing: 4, children: [baslik, yan]),
+      );
+}
+
+/// Yan yana kutular: eşit genişlik ve en uzun kutunun boyu (büyük yazıda kutular basamaklı durmaz).
+class EsitKutular extends MultiChildRenderObjectWidget {
+  final double ara;
+  const EsitKutular({super.key, this.ara = 10, required super.children});
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RenderEsitKutular(ara);
+  @override
+  void updateRenderObject(BuildContext context, covariant _RenderEsitKutular r) => r.ara = ara;
+}
+
+class _KutuVerisi extends ContainerBoxParentData<RenderBox> {}
+
+class _RenderEsitKutular extends RenderBox with ContainerRenderObjectMixin<RenderBox, _KutuVerisi>, RenderBoxContainerDefaultsMixin<RenderBox, _KutuVerisi> {
+  double _ara;
+  _RenderEsitKutular(this._ara);
+  set ara(double v) {
+    if (v == _ara) return;
+    _ara = v;
+    markNeedsLayout();
+  }
+
+  @override
+  void setupParentData(RenderBox child) {
+    if (child.parentData is! _KutuVerisi) child.parentData = _KutuVerisi();
+  }
+
+  @override
+  void performLayout() {
+    final kutular = getChildrenAsList();
+    final en = (constraints.maxWidth - _ara * (kutular.length - 1)) / kutular.length;
+    var boy = 0.0;
+    for (final c in kutular) {
+      c.layout(BoxConstraints.tightFor(width: en), parentUsesSize: true);
+      if (c.size.height > boy) boy = c.size.height;
+    }
+    for (final (i, c) in kutular.indexed) {
+      c.layout(BoxConstraints.tightFor(width: en, height: boy), parentUsesSize: true);
+      (c.parentData! as _KutuVerisi).offset = Offset(i * (en + _ara), 0);
+    }
+    size = constraints.constrain(Size(constraints.maxWidth, boy));
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) => defaultPaint(context, offset);
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) => defaultHitTestChildren(result, position: position);
 }

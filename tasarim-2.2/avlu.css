@@ -170,9 +170,11 @@ html:not([data-saydam="off"]) .plan-glass .card{background:none;border:0;border-
 .pg-sira{color:var(--coral-ink)!important;background:none!important;padding:0!important;font-weight:650}
 .plan-glass .gun-ekle,.week .gun-arti,.week .day>button{border:0!important;background:none!important;color:var(--ink2)}
 .week .day>button:hover{background:var(--line2)!important}
-/* yedi gün tek sıra; dar tablette dört + üç. Düzenle ve sil, onay kutusunun üstüne binmez: kendi satırında durur. */
-@media (min-width:820px){.week{grid-template-columns:repeat(4,minmax(0,1fr))!important}.week .day:nth-child(n+5){border-top:1px solid var(--line)!important}}
-@media (min-width:1100px){.week{grid-template-columns:repeat(7,minmax(0,1fr))!important}.week .day:nth-child(n+5){border-top:0!important}}
+/* yedi gün tek sıra; yer ya da yazı boyutu yetmezse gün sütunu daralmaz, iki sıraya geçer (görev adı harf harf kırılmaz). Düzenle ve sil kendi satırında durur. */
+@media (min-width:900px){.week{grid-template-columns:repeat(4,minmax(0,1fr))!important;border-top:0!important}.week .day{border-top:1px solid var(--line)!important}}
+@media (min-width:1140px){.week{grid-template-columns:repeat(7,minmax(0,1fr))!important}:root[data-fs="l"] .week,:root[data-fs="xl"] .week{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media (min-width:1280px){:root[data-fs="l"] .week{grid-template-columns:repeat(7,minmax(0,1fr))!important}}
+@media (min-width:1560px){:root[data-fs="xl"] .week{grid-template-columns:repeat(7,minmax(0,1fr))!important}}
 .day .task .g-arac{position:static!important;opacity:1!important;background:none!important;box-shadow:none!important;justify-content:flex-end;margin:0 -8px -4px 0!important;color:var(--ink3)}
 .day .task .g-arac button{color:var(--ink2)!important;background:none!important;border:0!important;box-shadow:none!important}.day .task .g-arac button:hover{color:var(--ink)!important}
 @media (hover:hover) and (pointer:fine){.day .task .g-arac button{min-width:32px!important;width:32px;min-height:32px!important;height:32px}}
@@ -307,3 +309,4 @@ html:not([data-saydam="off"]) .plan-glass .card{background:none;border:0;border-
 html[data-cam="berrak"]:not(.fx-lite) .tabbar{background:color-mix(in srgb,var(--card) 84%,transparent)!important}
 html[data-cam="berrak"]:not(.fx-lite):root .btn:not(.pri):not(.acc):not(.ghost):not(:disabled){box-shadow:none!important;border-color:var(--line-strong)!important}
 .rota-not{order:-1;flex-basis:100%!important;margin:0 0 4px!important}
+.day .task .pill.warn{align-self:flex-start;padding:0!important;margin:4px 0 0}

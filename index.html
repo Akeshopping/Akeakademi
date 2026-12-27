@@ -1826,10 +1826,12 @@ html:not([data-saydam="off"]) .plan-glass .card{background:none;border:0;border-
 .plan-glass .gun-ekle,.week .gun-arti,.week .day>button{color:var(--ink2)}
 :root:root:root .plan-glass .gun-ekle,:root:root:root .week .gun-arti,:root:root:root .week .day>button{border:0;background:none}
 :root:root:root .week .day>button:hover{background:var(--line2)}
-@media (min-width:820px){:root:root:root .week{grid-template-columns:repeat(4,minmax(0,1fr))}
-:root:root:root .week .day:nth-child(n+5){border-top:1px solid var(--line)}}
-@media (min-width:1100px){:root:root:root .week{grid-template-columns:repeat(7,minmax(0,1fr))}
-:root:root:root .week .day:nth-child(n+5){border-top:0}}
+@media (min-width:900px){:root:root:root .week{grid-template-columns:repeat(4,minmax(0,1fr));border-top:0}
+:root:root:root .week .day{border-top:1px solid var(--line)}}
+@media (min-width:1140px){:root:root:root .week{grid-template-columns:repeat(7,minmax(0,1fr))}
+:root:root:root[data-fs="l"] .week,:root:root:root[data-fs="xl"] .week{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1280px){:root:root:root[data-fs="l"] .week{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media (min-width:1560px){:root:root:root[data-fs="xl"] .week{grid-template-columns:repeat(7,minmax(0,1fr))}}
 .day .task .g-arac{justify-content:flex-end;color:var(--ink3)}
 :root:root:root .day .task .g-arac{position:static;opacity:1;background:none;box-shadow:none;margin:0 -8px -4px 0}
 :root:root:root .day .task .g-arac button{color:var(--ink2);background:none;border:0;box-shadow:none}
@@ -2048,6 +2050,8 @@ html:root:root:root[data-cam="berrak"]:not(.fx-lite) .tabbar{background:color-mi
 html:root:root:root[data-cam="berrak"]:not(.fx-lite):root .btn:not(.pri):not(.acc):not(.ghost):not(:disabled){box-shadow:none;border-color:var(--line-strong)}
 .rota-not{order:-1}
 :root:root:root .rota-not{flex-basis:100%;margin:0 0 4px}
+.day .task .pill.warn{align-self:flex-start;margin:4px 0 0}
+:root:root:root .day .task .pill.warn{padding:0}
 /* avlu:son */
 </style>
 <script>

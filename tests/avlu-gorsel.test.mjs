@@ -1,0 +1,8 @@
+// Eşik 2.2 görselleri: sitenin ve açılışların istediği her dosya vardır, telefon ağı için hafiftir.
+import test from "node:test"; import assert from "node:assert/strict"; import { existsSync, readdirSync, statSync, readFileSync } from "node:fs";
+const D = new URL("../icons/avlu/", import.meta.url), no = n => String(n).padStart(2, "0"), boy = f => statSync(new URL(f, D)).size;
+const AD = []; for (const t of ["acik", "koyu"]) { AD.push(`avlu-${t}`, `duvar-${t}`, `tanitim-${t}`, `tanitim-dikey-${t}`, `siva-isik-${t}`, `siva-golge-${t}`, `masa-${t}`); for (let i = 0; i < 24; i++) AD.push(`kapi-${t}-${no(i)}`, `saat-${t}-${no(i)}`); for (const y of ["yatay", "dikey"]) for (const a of [0, 1]) AD.push(`odak-${y}-${t}-${a}`); }
+test("beklenen bütün avlu görselleri var, fazlası yok", () => { assert.deepEqual(AD.filter(a => !existsSync(new URL(a + ".webp", D))), []); assert.deepEqual(readdirSync(D).filter(f => f.endsWith(".webp") && !AD.includes(f.slice(0, -5))), []); });
+test("hiçbir görsel 220 KB'ı, bir temanın kapı takımı 900 KB'ı geçmez", () => { for (const a of AD) assert.ok(boy(a + ".webp") < 220e3, `${a}: ${boy(a + ".webp")}`); for (const t of ["acik", "koyu"]) assert.ok(AD.filter(a => a.startsWith("kapi-" + t) || a === "duvar-" + t || a === "avlu-" + t).reduce((x, a) => x + boy(a + ".webp"), 0) < 900e3); });
+test("iki yazı dosyası birlikte 130 KB'ın altında", () => { assert.ok(boy("ake-arayuz.woff2") + boy("ake-metin.woff2") < 130e3); });
+test("logo adayları siteye girmedi: mevcut simge dosyaları tasarım klasörüne bağlanmıyor", () => { const h = readFileSync(new URL("../index.html", import.meta.url), "utf8"); assert.ok(!/logo-2|tas-ve-isik/.test(h)); });

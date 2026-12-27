@@ -185,6 +185,13 @@ void main() {
     await t.tap(find.text('Cevapla'));
     await bekle(t);
     await iphoneTara(t, 'soru, cevaplı', kotu);
+    for (var i = 0; i < 40 && find.text('Bitir').evaluate().isEmpty; i++) {
+      // sahte sunucu istenenden çok soru verebilir: hepsi cevaplanır
+      for (final x in ['Sonraki soru', 'b', 'Cevapla']) {
+        if (find.text(x).hitTestable().evaluate().isNotEmpty) await t.tap(find.text(x).hitTestable().first);
+        await bekle(t, 3);
+      }
+    }
     await t.tap(find.text('Bitir'));
     await bekle(t);
     await iphoneTara(t, 'sonuç', kotu);

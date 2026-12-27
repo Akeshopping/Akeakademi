@@ -1,6 +1,5 @@
 // Gerçek iPad Pro 11 (BrowserStack a6fc67f5) ve iPhone SE (Firebase) ekran görüntülerinde bulunan görünüm kusurları. Bu dosya widget render'dır; cihaz kanıtı DEĞİLDİR.
 import 'package:ake_akademi/durum/uygulama.dart';
-import 'package:ake_akademi/ui/ortak.dart';
 import 'package:ake_akademi/ui/soru.dart';
 import 'package:ake_akademi/ui/tema.dart';
 import 'package:ake_akademi/veri/api.dart';

@@ -21,10 +21,10 @@
 //   GET  canli/onayli                (yönetici) onaylı soru kimlikleri
 //   GET/POST oda {id}                odak odasında şu an kaç kişi var
 
+import { onayliSorular, hepsiOnayli, onayliKimlikler } from "../../../lib/canli-soru.js";
 import { json, fail, sema, oturum, yoneticiMi, bugunIso } from "../../../lib/ortak.js";
 import { ipHiz, hizSinir, bekleBaslik } from "../../../lib/hiz.js";
 import { sosyalSema, haftaAnahtar, haftaBitis, davetKodu, kodTemiz, yeniId, net, takmaTemiz, takmaAl } from "../../../lib/sosyal.js";
-import { onayliSorular, hepsiOnayli, onayliKimlikler } from "../../../lib/canli-soru.js";
 
 const ODA_TAVAN = 20000;
 const SINIR = { ligUye: 8, ligKur: 3, ligKisi: 50, sinifKur: 10, sinifKisi: 300, sinifUye: 3, gunXp: 2500 };

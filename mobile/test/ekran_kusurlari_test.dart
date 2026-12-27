@@ -53,13 +53,13 @@ Map<String, dynamic> _veri({required bool cok, int? konu}) => {
 }
 
 void main() {
-  test('dengeliBolme: sıra korunur, en yakın bölme seçilir, iki sütun da dolu kalır', () {
-    expect(dengeliBolme([100, 100, 100, 300]), 3);
-    expect(dengeliBolme([500, 10]), 1);
-    expect(dengeliBolme([10, 10, 500]), 2);
-    expect(dengeliBolme([50, 400, 50, 50], enAz: 3), 3, reason: 'kat izinde üst kartlar solda kalır');
-    expect(dengeliBolme([80]), 1);
-    expect(dengeliBolme([]), 0);
+  test('dengeliBolme: yalnız uzun sütunun sonundaki kartlar taşınır, fark azalmıyorsa hiçbiri', () {
+    expect(dengeliBolme([100, 100], [100, 100, 200]), (sol: 2, sag: 2));
+    expect(dengeliBolme([500, 100, 100], [100]), (sol: 1, sag: 1));
+    expect(dengeliBolme([300], [310]), (sol: 1, sag: 1));
+    expect(dengeliBolme([100], [900]), (sol: 1, sag: 1), reason: 'sütunun ilk kartı yerinde kalır');
+    expect(dengeliBolme([50, 400, 400, 50], [60], enAz: 3), (sol: 3, sag: 1), reason: 'kat izinde üst kartlar solda kalır');
+    expect(dengeliBolme([], [80, 80]), (sol: 0, sag: 1));
   });
 
   setUpAll(() async => fontlariYukle());

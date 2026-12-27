@@ -291,8 +291,8 @@ class SayfaListesi extends StatelessWidget {
   /// yarıda, kalanı ALTINDAKİ yarıda kendi kaydırmasıyla gösterilir; menteşe bandı hiçbir içerik taşımaz. Yarılardan biri çok darsa
   /// (üst <200 dp, alt <240 dp) ya da menteşe yoksa eski düzen kullanılır.
   final int yatayUstAdet;
-  /// İki sütunda kartlar sıraları bozulmadan, sütun boyları en yakın olacak yerden bölünür (bkz. [DengeliSutunlar]). İçeriği hesaba göre
-  /// çok değişen sayfalar içindir; sabit bölmede iPad yatayda bir sütun yarı boş kalıyordu.
+  /// İki sütunda uzun sütunun sonundaki kartlar kısa sütunun altına geçer (bkz. [DengeliSutunlar]). İçeriği hesaba göre çok değişen
+  /// sayfalar içindir; sabit bölmede iPad yatayda bir sütun yarı boş kalıyordu.
   final bool dengeli;
   const SayfaListesi({super.key, this.ust = const [], required this.sol, this.sag = const [], this.padding = const EdgeInsets.fromLTRB(16, 14, 16, 24), this.physics, this.yatayUstAdet = 0, this.dengeli = false});
 
@@ -331,7 +331,7 @@ class SayfaListesi extends StatelessWidget {
             physics: physics,
             padding: EdgeInsets.fromLTRB(padding.left, padding.top, padding.right, padding.bottom),
             // Tam genişlikli [ust] kartları sol sütuna alınır: hiçbir kart kat izinin üzerinden geçmez.
-            child: dengeli ? DengeliSutunlar(solEn: solGen, ara: kat.sag - kat.sol + 24, solEnAz: ust.length, children: [...ust, ...sol, ...sag]) : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            child: dengeli ? DengeliSutunlar(solEn: solGen, ara: kat.sag - kat.sol + 24, solEnAz: ust.length, sol: [...ust, ...sol], sag: sag) : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               SizedBox(width: solGen, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [...ust, ...sol])),
               SizedBox(width: kat.sag - kat.sol + 24),
               Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: sag)),
@@ -355,7 +355,7 @@ class SayfaListesi extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           ...ust,
           if (dengeli)
-            DengeliSutunlar(ara: _kSutunAra, children: [...sol, ...sag])
+            DengeliSutunlar(ara: _kSutunAra, sol: sol, sag: sag)
           else
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: sol)),
@@ -368,15 +368,16 @@ class SayfaListesi extends StatelessWidget {
   }
 }
 
-/// Kartları iki sütuna SIRASINI BOZMADAN böler: ilk n kart solda, kalanı sağda; n, sütun boyları en yakın olacak biçimde seçilir.
-/// Bölme, kart sayısı ya da genişlik değişince ve kullanıcı sayfaya henüz dokunmamışken yenilenir; dokunduktan sonra bir kartın boyu
+/// İki sütun: her kart kendi sütununda durur; yalnız uzun sütunun SONUNDAKİ kartlar, sütun boyları en yakın olacak kadar, kısa sütunun
+/// altına geçer. Bölme, kart sayısı ya da genişlik değişince ve kullanıcı sayfaya henüz dokunmamışken yenilenir; dokunduktan sonra bir kartın boyu
 /// değişse de hiçbir kart parmağın altında sütun değiştirmez. Yalnız konum hesaplanır: kart yeniden kurulmaz, klavye odağı ve yazı korunur.
 class DengeliSutunlar extends StatefulWidget {
-  final List<Widget> children; // kartlar ve aralarındaki SizedBox boşlukları
+  final List<Widget> sol; // kartlar ve aralarındaki SizedBox boşlukları
+  final List<Widget> sag;
   final double ara;
   final double? solEn; // sol sütunun genişliği (kat izi); boşsa iki eşit sütun
-  final int solEnAz; // [children]'ın ilk bu kadarı her zaman solda
-  const DengeliSutunlar({super.key, required this.children, required this.ara, this.solEn, this.solEnAz = 0});
+  final int solEnAz; // [sol]'un ilk bu kadarı her zaman solda
+  const DengeliSutunlar({super.key, required this.sol, required this.sag, required this.ara, this.solEn, this.solEnAz = 0});
   @override
   State<DengeliSutunlar> createState() => _DengeliSutunlarState();
 }
@@ -385,27 +386,28 @@ class _DengeliSutunlarState extends State<DengeliSutunlar> {
   bool _dokunuldu = false;
   @override
   Widget build(BuildContext context) {
-    // Boşluk, üstündeki kartla birlikte taşınır: sağ sütun boşlukla başlamaz. Anahtar, araya kart girince diğerlerinin durumunu korur.
-    final bloklar = <List<Widget>>[];
-    var sabit = 0;
-    for (final (i, w) in widget.children.indexed) {
-      if (bloklar.isNotEmpty && w is SizedBox && w.child == null && w.key == null) {
-        bloklar.last.add(w);
-      } else {
-        bloklar.add([w]);
+    // Boşluk, üstündeki kartla birlikte taşınır: hiçbir sütun boşlukla başlamaz. Anahtar, araya kart girince diğerlerinin durumunu korur.
+    List<List<Widget>> bolukle(List<Widget> kartlar) {
+      final b = <List<Widget>>[];
+      for (final w in kartlar) {
+        b.isNotEmpty && w is SizedBox && w.child == null && w.key == null ? b.last.add(w) : b.add([w]);
       }
-      if (i < widget.solEnAz) sabit = bloklar.length;
+      return b;
     }
+
+    final sol = bolukle(widget.sol), sag = bolukle(widget.sag);
+    final sabit = bolukle(widget.sol.take(widget.solEnAz).toList()).length;
     final sayac = <Type, int>{};
     return Listener(
       onPointerDown: (_) => _dokunuldu ? null : setState(() => _dokunuldu = true),
       child: _Sutunlar(
         ara: widget.ara,
         solEn: widget.solEn,
+        solAdet: sol.length,
         sabit: sabit,
         kilitli: _dokunuldu,
         children: [
-          for (final b in bloklar)
+          for (final b in [...sol, ...sag])
             Column(
               key: ValueKey<Object>(b.first.key ?? (b.first.runtimeType, sayac.update(b.first.runtimeType, (x) => x + 1, ifAbsent: () => 0))),
               mainAxisSize: MainAxisSize.min,
@@ -421,13 +423,13 @@ class _DengeliSutunlarState extends State<DengeliSutunlar> {
 class _Sutunlar extends MultiChildRenderObjectWidget {
   final double ara;
   final double? solEn;
-  final int sabit;
+  final int solAdet, sabit;
   final bool kilitli;
-  const _Sutunlar({required this.ara, required this.solEn, required this.sabit, required this.kilitli, required super.children});
+  const _Sutunlar({required this.ara, required this.solEn, required this.solAdet, required this.sabit, required this.kilitli, required super.children});
   @override
-  RenderObject createRenderObject(BuildContext context) => _RenderSutunlar(ara, solEn, sabit, kilitli);
+  RenderObject createRenderObject(BuildContext context) => _RenderSutunlar(ara, solEn, solAdet, sabit, kilitli);
   @override
-  void updateRenderObject(BuildContext context, covariant _RenderSutunlar r) => r.guncelle(ara, solEn, sabit, kilitli);
+  void updateRenderObject(BuildContext context, covariant _RenderSutunlar r) => r.guncelle(ara, solEn, solAdet, sabit, kilitli);
 }
 
 class _SutunVerisi extends ContainerBoxParentData<RenderBox> {}
@@ -435,17 +437,19 @@ class _SutunVerisi extends ContainerBoxParentData<RenderBox> {}
 class _RenderSutunlar extends RenderBox with ContainerRenderObjectMixin<RenderBox, _SutunVerisi>, RenderBoxContainerDefaultsMixin<RenderBox, _SutunVerisi> {
   double _ara;
   double? _solEn;
+  int _solAdet;
   int _sabit;
   bool _kilitli;
-  int? _bolme; // solda kalan kart sayısı
-  (double, int)? _bolmeKosulu; // bölmenin hesaplandığı (genişlik, kart sayısı)
-  _RenderSutunlar(this._ara, this._solEn, this._sabit, this._kilitli);
+  ({int sol, int sag})? _bolme; // kendi sütununda kalan kart sayıları
+  (double, int, int)? _bolmeKosulu; // bölmenin hesaplandığı (genişlik, sol ve toplam kart sayısı)
+  _RenderSutunlar(this._ara, this._solEn, this._solAdet, this._sabit, this._kilitli);
 
-  void guncelle(double ara, double? solEn, int sabit, bool kilitli) {
+  void guncelle(double ara, double? solEn, int solAdet, int sabit, bool kilitli) {
     _kilitli = kilitli;
-    if (ara == _ara && solEn == _solEn && sabit == _sabit) return;
+    if (ara == _ara && solEn == _solEn && solAdet == _solAdet && sabit == _sabit) return;
     _ara = ara;
     _solEn = solEn;
+    _solAdet = solAdet;
     _sabit = sabit;
     markNeedsLayout();
   }
@@ -462,23 +466,25 @@ class _RenderSutunlar extends RenderBox with ContainerRenderObjectMixin<RenderBo
     for (final c in cocuklar) {
       c.layout(BoxConstraints.tightFor(width: sol), parentUsesSize: true);
     }
-    final kosul = (constraints.maxWidth, cocuklar.length);
+    final kosul = (constraints.maxWidth, _solAdet, cocuklar.length);
     if (_bolme == null || _bolmeKosulu != kosul || !_kilitli) {
-      _bolme = dengeliBolme([for (final c in cocuklar) c.size.height], enAz: _sabit);
+      final boylar = [for (final c in cocuklar) c.size.height];
+      _bolme = dengeliBolme(boylar.sublist(0, _solAdet), boylar.sublist(_solAdet), enAz: _sabit);
       _bolmeKosulu = kosul;
     }
     var solAlt = 0.0, sagAlt = 0.0;
-    for (final (i, c) in cocuklar.indexed) {
-      final v = c.parentData! as _SutunVerisi;
-      if (i < _bolme!) {
-        v.offset = Offset(0, solAlt);
-        solAlt += c.size.height;
-      } else {
-        if ((sag - sol).abs() > 0.01) c.layout(BoxConstraints.tightFor(width: sag), parentUsesSize: true);
-        v.offset = Offset(sol + _ara, sagAlt);
-        sagAlt += c.size.height;
-      }
+    void yerles(RenderBox c, bool solda) {
+      if (!solda && (sag - sol).abs() > 0.01) c.layout(BoxConstraints.tightFor(width: sag), parentUsesSize: true);
+      (c.parentData! as _SutunVerisi).offset = solda ? Offset(0, solAlt) : Offset(sol + _ara, sagAlt);
+      solda ? solAlt += c.size.height : sagAlt += c.size.height;
     }
+
+    // Önce her kart kendi sütununa, sonra yer değiştirenler öbür sütunun altına.
+    final b = _bolme!, n = _solAdet;
+    cocuklar.take(b.sol).forEach((c) => yerles(c, true));
+    cocuklar.skip(n).take(b.sag).forEach((c) => yerles(c, false));
+    cocuklar.take(n).skip(b.sol).forEach((c) => yerles(c, false));
+    cocuklar.skip(n + b.sag).forEach((c) => yerles(c, true));
     size = constraints.constrain(Size(constraints.maxWidth, solAlt > sagAlt ? solAlt : sagAlt));
   }
 
@@ -488,18 +494,27 @@ class _RenderSutunlar extends RenderBox with ContainerRenderObjectMixin<RenderBo
   bool hitTestChildren(BoxHitTestResult result, {required Offset position}) => defaultHitTestChildren(result, position: position);
 }
 
-/// Sırası korunan kart boylarında, iki parçanın toplamı en yakın olan bölme yeri. İlk [enAz] kart solda kalır; en az iki kart varsa iki sütun da doludur.
-int dengeliBolme(List<double> boylar, {int enAz = 0}) {
-  final toplam = boylar.fold(0.0, (a, b) => a + b);
-  var enIyi = boylar.length, fark = double.infinity, sol = 0.0;
-  for (var n = 0; n <= boylar.length; n++) {
-    if (n > 0) sol += boylar[n - 1];
-    if (n < enAz || (boylar.length > 1 && (n == 0 || n == boylar.length))) continue;
-    final f = (toplam - 2 * sol).abs();
-    if (f < fark) {
-      fark = f;
-      enIyi = n;
+/// Kendi sütununda kalacak kart sayıları: yalnız bir sütunun sonundan kart taşınır, sütun boyları en yakın olacak kadar. Taşımak farkı
+/// azaltmıyorsa hiçbir kart yer değiştirmez. Solun ilk [enAz] kartı ve her sütunun ilk kartı yerinde kalır.
+({int sol, int sag}) dengeliBolme(List<double> sol, List<double> sag, {int enAz = 0}) {
+  double topla(Iterable<double> l) => l.fold(0.0, (a, b) => a + b);
+  final fark = topla(sol) - topla(sag); // > 0: sol uzun
+  var enIyi = (sol: sol.length, sag: sag.length), enAzFark = fark.abs();
+  void dene(List<double> uzun, int altSinir, ({int sol, int sag}) Function(int kalan) sonuc) {
+    var f = fark.abs();
+    for (var kalan = uzun.length - 1; kalan >= altSinir; kalan--) {
+      f -= 2 * uzun[kalan];
+      if (f.abs() < enAzFark - 0.5) {
+        enAzFark = f.abs();
+        enIyi = sonuc(kalan);
+      }
     }
+  }
+
+  if (fark > 0) {
+    dene(sol, enAz < 1 ? 1 : enAz, (k) => (sol: k, sag: sag.length));
+  } else {
+    dene(sag, 1, (k) => (sol: sol.length, sag: k));
   }
   return enIyi;
 }

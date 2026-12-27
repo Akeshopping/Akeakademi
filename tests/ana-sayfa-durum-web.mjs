@@ -30,8 +30,8 @@ async function sayfa(opts = {}, kur) {
     return { durum: (document.querySelector(".rota-odak") || {}).dataset?.durum, metin: (document.querySelector(".rota-odak") || {}).textContent || "", sayac: (document.querySelector(".card.today .card-h .small") || {}).textContent, mini: gp.some(x => x.haftalik && !x.done), gunluk: gunluk.length, gunlukBitti: gunluk.every(x => x.done) }; });
   ok(d.mini, "mini deneme haftalık madde olarak programda (hiç deneme yok)");
   ok(d.gunlukBitti && d.durum === "tamam", `günlük maddeler bitince odak kartı 'tamam' (durum=${d.durum})`);
-  ok(/Haftalık mini deneme de hazır/.test(d.metin), "tamam kartı haftalık mini denemeyi ayrıca söyler");
-  ok(new RegExp(`^\\s*${d.gunluk}/${d.gunluk} tamam`).test(d.sayac || ""), `sayaç yalnız günlük maddeleri sayar (${(d.sayac || "").trim()})`);
+  ok(/Haftalık mini deneme hazır/.test(d.metin), "tamam kartı haftalık mini denemeyi ayrıca söyler");
+  ok(new RegExp(`^\\s*${d.gunluk}/${d.gunluk}\\s*$`).test(d.sayac || ""), `sayaç yalnız günlük maddeleri sayar (${(d.sayac || "").trim()})`);
   ok(hatalar.length === 0, "sayfa hatası yok");
   await c.close();
 }
@@ -39,7 +39,7 @@ async function sayfa(opts = {}, kur) {
 {
   const { c, p } = await sayfa({}, async p => { await p.evaluate(() => { LS.set("ake.gp", ""); const g = gunlukHedef(); S.exams = [{ id: "x1", kind: "exam", title: "Mini", date: Date.now(), net: 5 }]; S.plan.tasks = []; const tp = {}; gunlukProgram().forEach(x => { if (x.a === "topicStart") tp[x.ds + "|" + x.dt] = 10; }); S.daily[dayKey()] = { q: g, c: 1, tp }; LS.set("ake.gp", ""); render(); }); await p.waitForTimeout(300); });
   const d = await p.evaluate(() => { const gp = gunlukProgram(); return { durum: document.querySelector(".rota-odak").dataset.durum, miniVarBitti: gp.some(x => x.haftalik && x.done), metin: document.querySelector(".rota-odak").textContent }; });
-  ok(d.durum === "tamam" && !/Haftalık mini deneme de hazır/.test(d.metin), "deneme bugün yapıldıysa 'hazır' uyarısı çıkmaz");
+  ok(d.durum === "tamam" && !/Haftalık mini deneme hazır/.test(d.metin), "deneme bugün yapıldıysa 'hazır' uyarısı çıkmaz");
   await c.close();
 }
 // 3) Günlük hedef bitmedi: sıradaki adım günlük maddedir, haftalık mini deneme öne geçmez.
@@ -71,7 +71,7 @@ for (const [hareket, beklenen] of [["reduce", "none"], ["no-preference", "blur"]
 for (const w of [320, 390]) {
   const { c, p } = await sayfa({ w, h: 800 }, async p => { await p.evaluate(() => { location.hash = "#ayarlar"; }); await p.waitForTimeout(500); });
   const d = await p.evaluate(() => ({ h: [...document.querySelectorAll(".ake-acilis-kart")].map(e => Math.round(e.getBoundingClientRect().height)), tasma: document.documentElement.scrollWidth - innerWidth }));
-  ok(d.h.length === 4 && d.h.every(x => x >= 44), `${w}px: açılış kartı yükseklikleri ${d.h.join(",")}`);
+  ok(d.h.length === 5 && d.h.every(x => x >= 44), `${w}px: açılış kartı yükseklikleri ${d.h.join(",")}`);
   ok(d.tasma <= 0, `${w}px: yatay taşma yok (${d.tasma})`);
   await c.close();
 }

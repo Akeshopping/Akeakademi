@@ -152,10 +152,12 @@ void main() {
       final m = await ac(t, _sunucu(), genislik: w, yukseklik: h, saat: _saat);
       m.menuyeGit(MenuSayfasi.gelisim);
       await t.pumpAndSettle();
+      Future<void> kaydir(Finder f) => t.scrollUntilVisible(f, 200, scrollable: find.descendant(of: find.byKey(const ValueKey('sayfa-tek-sutun')), matching: find.byType(Scrollable)).first, maxScrolls: 90);
+      await kaydir(find.byKey(const ValueKey('gelisim-sayi-soru'))); // büyük yazıda sayı kutuları öneri kartının altındadır (liste görünmeyeni kurmaz)
       final kutular = [for (final a in ['soru', 'oran', 'bugun']) t.getRect(find.byKey(ValueKey('gelisim-sayi-$a')))];
       expect({for (final k in kutular) k.height.round()}, hasLength(1), reason: '$w ×$o: ${kutular.map((k) => k.height)}');
       final net = find.byKey(const ValueKey('deneme-net-d0'));
-      await t.scrollUntilVisible(net, 300, scrollable: find.descendant(of: find.byKey(const ValueKey('sayfa-tek-sutun')), matching: find.byType(Scrollable)).first, maxScrolls: 60);
+      await kaydir(net);
       final kart = t.getRect(find.ancestor(of: net, matching: find.byType(KartKutu)).first);
       final birim = t.getRect(find.ancestor(of: net, matching: find.byType(Row)).first);
       expect(kart.right - birim.right, lessThan(24), reason: '$w ×$o: net kartın sağından ${kart.right - birim.right} dp içeride');

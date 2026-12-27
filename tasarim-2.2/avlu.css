@@ -169,6 +169,12 @@ html:not([data-saydam="off"]) .plan-glass .card{background:none;border:0;border-
 .pg-sira{color:var(--coral-ink)!important;background:none!important;padding:0!important;font-weight:650}
 .plan-glass .gun-ekle,.week .gun-arti,.week .day>button{border:0!important;background:none!important;color:var(--ink2)}
 .week .day>button:hover{background:var(--line2)!important}
+/* yedi gün tek sıra; dar tablette dört + üç. Düzenle ve sil, onay kutusunun üstüne binmez: kendi satırında durur. */
+@media (min-width:820px){.week{grid-template-columns:repeat(4,minmax(0,1fr))!important}.week .day:nth-child(n+5){border-top:1px solid var(--line)!important}}
+@media (min-width:1100px){.week{grid-template-columns:repeat(7,minmax(0,1fr))!important}.week .day:nth-child(n+5){border-top:0!important}}
+.day .task .g-arac{position:static!important;opacity:1!important;background:none!important;box-shadow:none!important;justify-content:flex-end;margin:0 -8px -4px 0!important;color:var(--ink3)}
+.day .task .g-arac button{color:var(--ink2)!important;background:none!important;border:0!important;box-shadow:none!important}.day .task .g-arac button:hover{color:var(--ink)!important}
+@media (hover:hover) and (pointer:fine){.day .task .g-arac button{min-width:32px!important;width:32px;min-height:32px!important;height:32px}}
 
 /* gelişim */
 .gel-oneri{background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding:18px 0 0!important}.gel-oneri p,.gel-oneri span{color:var(--ink2)}
@@ -237,7 +243,7 @@ html:not([data-saydam="off"]) .plan-glass .card{background:none;border:0;border-
 .ake-acilis-secim{gap:0 24px!important}
 
 /* giriş */
-.giris-marka{background:none!important;padding:0!important;color:var(--ink)!important;box-shadow:none!important;border:0!important}.giris-marka *{color:var(--ink)!important}.giris-marka small{display:none}
+.giris-marka{background:none!important;padding:0!important;color:var(--ink)!important;box-shadow:none!important;border:0!important}.giris-marka *{color:var(--ink)!important}.giris-marka small{color:var(--ink2)!important}
 .giris-fayda li{border:0!important;border-top:1px solid var(--line)!important;padding:14px 0!important;border-radius:0!important;background:none!important}
 .card.giris-kart{border-top:0}
 .banner{background:var(--sunk)!important;border:0!important;border-radius:6px!important;box-shadow:none!important;color:var(--ink)}

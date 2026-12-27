@@ -7,13 +7,13 @@ await kur([["TYT", .25, 21, 17.5], ["TYT", .25, 12, 19.75], ["SAY", .25, 8, 6.75
 const g = await p.evaluate(() => netGruplari().map(x => [x.ad, x.L.length]));
 t("üç ayrı grup: Mini TYT 3, tam TYT 1, Mini AYT 1", JSON.stringify(g) === JSON.stringify([["Mini TYT", 3], ["TYT", 1], ["Mini AYT Sayısal", 1]]), g);
 const m = await p.locator("#main").innerText(), svg = await p.locator("#main .net-cizgi").getAttribute("aria-label");
-t("ana sayfa grafiği yalnız Mini TYT", /Mini TYT netlerin/.test(m) && !/6,75|71/.test(svg) && /17,5.*19,75.*22,25/.test(svg), svg);
+t("ana sayfa grafiği yalnız Mini TYT", /Mini TYT neti/.test(m) && !/6,75|71/.test(svg) && /17,5.*19,75.*22,25/.test(svg), svg);
 t("fark aynı grup içinde: +4,75", /\+4,75 net/.test(m));
 await p.evaluate(() => { location.hash = "#gelisim"; }); await p.waitForTimeout(250);
 t("Gelişim: varsayılan Mini TYT, üç seçenek", (await p.locator('#gel-net [data-a="netGrup"]').count()) === 3 && /Mini TYT/.test(await p.locator('#gel-net [aria-pressed="true"]').innerText()));
 await p.locator('#gel-net [data-a="netGrup"]', { hasText: /^TYT$/ }).click(); await p.waitForTimeout(150);
 t("tek denemeli grup: çizgi yok, nedeni yazılı", !(await p.locator("#gel-net .net-cizgi").count()) && /1 deneme, 71 net/.test(await p.locator("#gel-net").innerText()));
-t("dönem karşılaştırması aynı uzunlukta: 22,25 ile 19,75", /Son net 22,25 · bir önceki 19,75/.test(await p.locator("#main").innerText()));
+t("dönem karşılaştırması aynı uzunlukta: 22,25 ile 19,75", (await p.locator("#main .gel-donem summary").click(), /Son net 22,25 · bir önceki 19,75/.test(await p.locator("#main").innerText())));
 await kur([["TYT", .25, 9, 18], ["TYT", 1, 2, 70]]); await p.evaluate(() => { location.hash = "#bugun"; }); await p.waitForTimeout(250);
 t("mini ile tam karıştırılmaz: grafik yok", !(await p.locator("#main .net-cizgi").count()));
 t("sayfa hatası yok", !hata.length, hata); await kapat(); sonuc();

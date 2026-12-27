@@ -160,8 +160,9 @@ html:not([data-saydam="off"]) .plan-glass .card{background:none;border:0;border-
 .week .day.today{background:var(--sunk)!important}.week .day h3{font-size:15px;font-weight:650}.week .day .gun-alt{color:var(--ink2)}
 .plan-glass .week .task,.plan-glass .pg-gorev{background:none!important;border:0!important;border-bottom:1px solid var(--line2)!important;border-radius:0!important;box-shadow:none!important;outline:0;padding:9px 0!important;color:var(--ink)}
 .plan-glass .task .tt{color:var(--ink);font-weight:600}.plan-glass .task .tt small{color:var(--ink2)!important;font-weight:500;display:block}
-.plan-glass .task[data-g] .tt small::before{content:"";display:inline-block;width:7px;height:7px;background:var(--g);margin-right:6px}
-.plan-glass .task[data-g=""] .tt small::before{content:none}
+.plan-glass .task[data-g] .tt small::before,.ana-gorev[data-g] .tt small::before{content:"";display:inline-block;width:7px;height:7px;background:var(--g);margin-right:6px}
+.plan-glass .task[data-g=""] .tt small::before,.ana-gorev[data-g=""] .tt small::before{content:none}
+.ana-gorev .tt small{display:block;color:var(--ink2);font-size:14px}
 .plan-glass .task.done .tt{color:var(--ink2);text-decoration:none;font-weight:500}
 .plan-glass .task input[type=checkbox]{border:1.5px solid var(--line-strong)!important;background:none!important;border-radius:4px}
 .plan-glass .task input[type=checkbox]:checked{background:var(--ink)!important;border-color:var(--ink)!important}
@@ -301,3 +302,5 @@ html:not([data-saydam="off"]) .plan-glass .card{background:none;border:0;border-
 .giris-sayfa{max-width:none!important;margin-top:0!important}.giris-foto{display:none}
 .giris-logo{width:44px;height:44px;flex:none;overflow:visible!important}.giris-logo .logo-tile,.giris-logo .logo-tile.lg5{width:44px!important;height:44px!important}.giris-logo .logo-tile svg{width:100%;height:100%}
 @media (min-width:900px){.giris-sayfa{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:clamp(28px,5vw,56px)!important;align-items:start!important}.giris-foto{display:block;width:100%;aspect-ratio:16/11;object-fit:cover;object-position:50% 78%;border-radius:6px}.giris-kart{padding-top:8px!important}.giris-kart{max-width:460px}.giris-fayda{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11.5em),1fr));gap:20px;margin-top:18px}.giris-fayda li{border-top:0!important;padding:0!important}}
+.ana-gorev[data-g] input[type=checkbox]{border-color:var(--line-strong)!important}.ana-gorev[data-g] input[type=checkbox]:checked{background-color:var(--ink)!important;border-color:var(--ink)!important}
+:root[data-kontrast="yuksek"] .seg button.on,:root[data-kontrast="yuksek"] .segs button.on{background:var(--ink)!important;color:var(--paper)!important}

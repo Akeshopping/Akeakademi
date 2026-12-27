@@ -1814,8 +1814,9 @@ html:not([data-saydam="off"]) .plan-glass .card{background:none;border:0;border-
 .plan-glass .task .tt{color:var(--ink);font-weight:600}
 .plan-glass .task .tt small{font-weight:500;display:block}
 :root:root:root .plan-glass .task .tt small{color:var(--ink2)}
-.plan-glass .task[data-g] .tt small::before{content:"";display:inline-block;width:7px;height:7px;background:var(--g);margin-right:6px}
-.plan-glass .task[data-g=""] .tt small::before{content:none}
+.plan-glass .task[data-g] .tt small::before,.ana-gorev[data-g] .tt small::before{content:"";display:inline-block;width:7px;height:7px;background:var(--g);margin-right:6px}
+.plan-glass .task[data-g=""] .tt small::before,.ana-gorev[data-g=""] .tt small::before{content:none}
+.ana-gorev .tt small{display:block;color:var(--ink2);font-size:14px}
 .plan-glass .task.done .tt{color:var(--ink2);text-decoration:none;font-weight:500}
 .plan-glass .task input[type=checkbox]{border-radius:4px}
 :root:root:root .plan-glass .task input[type=checkbox]{border:1.5px solid var(--line-strong);background:none}
@@ -2041,6 +2042,9 @@ html:not([data-saydam="off"]) .plan-glass .card{background:none;border:0;border-
 .giris-kart{max-width:460px}
 .giris-fayda{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11.5em),1fr));gap:20px;margin-top:18px}
 :root:root:root .giris-fayda li{border-top:0;padding:0}}
+:root:root:root .ana-gorev[data-g] input[type=checkbox]{border-color:var(--line-strong)}
+:root:root:root .ana-gorev[data-g] input[type=checkbox]:checked{background-color:var(--ink);border-color:var(--ink)}
+:root:root:root[data-kontrast="yuksek"] .seg button.on,:root:root:root[data-kontrast="yuksek"] .segs button.on{background:var(--ink);color:var(--paper)}
 /* avlu:son */
 </style>
 <script>
@@ -7068,7 +7072,7 @@ function zayifListe(L) {
   return `<div class="list">${L.map(w => `<div class="zayif" data-g="${dg(w.s)}"><div class="z-ust"><b>${esc(w.t)}</b><b class="num">%${w.acc}</b></div><div class="bar" aria-hidden="true"><i style="width:${Math.max(3, w.acc)}%"></i></div><span class="small muted">${esc(SUBJ[w.s].n)}, ${(S.topic[w.s + "|" + w.t] || [0])[0]}/${w.n} doğru</span><button class="btn sm" data-a="topicStart" data-s="${w.s}" data-t="${esc(w.t)}" aria-label="${esc(w.t)}: çöz">Çöz</button></div>`).join("")}</div>${nasil(`En az ${ZAYIF_SORU} soru çözdüğün ve %${ZAYIF_ORAN}'in altında kaldığın konular.`, "Neye göre?")}`;
 }
 function taskRow(t) {
-  return `<label class="task${t.done ? " done" : ""}"><input type="checkbox" data-c="taskDone" data-id="${t.id}"${t.done ? " checked" : ""}><span class="tt">${esc(t.text)}</span>${t.s && SUBJ[t.s] ? `<span class="pill" data-g="${dg(t.s)}">${esc(SUBJ[t.s].n)}</span>` : ""}${t.min ? `<span class="small muted">${t.min} dk</span>` : ""}</label>`;
+  return `<label class="task ana-gorev${t.done ? " done" : ""}" data-g="${dg(t.s)}"><input type="checkbox" data-c="taskDone" data-id="${t.id}"${t.done ? " checked" : ""}>${gorevYazi(t)}</label>`;
 }
 
 /* ---------- Deneme merkezi ---------- */

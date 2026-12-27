@@ -81,6 +81,7 @@ jobs:
       - run: sudo systemsetup -settimezone Europe/Istanbul || true   # simülatör saat dilimini bilgisayardan alır; site de aynı dilimde
       - run: cd mobile && ./kur.sh
       - run: bash mobile/tool/uctan_uca_ios.sh
+        env: { AKE_TEKRAR: "${{ contains(github.event.pull_request.labels.*.name, 'uctan-uca-tekrar') && '6' || '1' }}" }
       - name: Kanıt dalı (main'e ve Production'a yazmaz)
         if: always()
         env: { GH_TOKEN: "${{ github.token }}", AD: uctan-uca-ios }

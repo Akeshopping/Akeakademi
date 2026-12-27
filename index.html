@@ -9052,7 +9052,7 @@ function sosyalBasla() {
 }
 function sosyalSifirla() { SOS.ben = SOS.lig = SOS.sinif = null; SOS.sonuc = {}; SOS.sinifDetay = {}; SOS.t = {}; }
 
-/* ---------- puan kuyruğu: doğru 10, yanlış 2, deneme 50, odak turu 25 ---------- */
+/* ---------- puan tazeleme kuyruğu. Puanı SUNUCU kendi cevap kayıtlarından hesaplar (lib/lig-puan.js); buradaki sayılar yalnız "yeni çalışma var" işaretidir. ---------- */
 const XPQ = (() => { const z = { d: 0, y: 0, deneme: 0, odak: 0 }; try { return Object.assign(z, JSON.parse(LS.get("ake.xpq") || "{}")); } catch (e) { return z; } })();
 let xpT = null, xpBusy = false;
 function xpEkle(k, n) {
@@ -9162,7 +9162,7 @@ function gunOnce(k) {
 
 /* ---------- arkadaş ligi ---------- */
 function vLig() {
-  const head = `<div class="vhead"><span class="eyebrow">Takip · haftalık yarış</span><h1>Arkadaş ligi</h1><p>Arkadaşlarınla haftalık puan yarışı. Her doğru cevap 10, her yanlış 2 puan; 20 ve daha fazla soruluk deneme 50, tamamlanan odak turu 25 puan getirir. Puanlar her pazartesi 00.00'da sıfırlanır.</p></div>`;
+  const head = `<div class="vhead"><span class="eyebrow">Takip · haftalık yarış</span><h1>Arkadaş ligi</h1><p>Arkadaşlarınla haftalık puan yarışı. Her doğru cevap 10, her yanlış 2 puan; en az 20 cevaplı deneme 50 puan getirir. Aynı soru haftada bir kez sayılır. Puanlar her pazartesi 00.00'da sıfırlanır.</p></div>`;
   const kod = kodTemizle(hashParam("kod"));
   if (!sosAktif()) { if (kod) LS.set("ake.davet", "lig:" + kod); return `<div class="view">${head}${sosGirisKart("Arkadaş ligi")}</div>`; }
   sosTaze("ben"); sosTaze("lig");

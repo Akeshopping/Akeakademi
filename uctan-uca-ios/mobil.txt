@@ -1,0 +1,37 @@
+getpwuid_r did not find a match for uid 501
+Filtering the log data using "process == "Runner" AND (composedMessage CONTAINS "AKE_UCTAN" OR composedMessage CONTAINS "flutter:")"
+Timestamp               Ty Process[PID:TID]
+2026-12-27 16:53:35.446 Df Runner[13566:adb6] (Flutter) flutter: AKE_UCTAN|giriş tamam
+2026-12-27 16:53:37.818 Df Runner[13566:adb6] (Flutter) flutter: AKE_UCTAN|profil=true plan=true defter=true
+2026-12-27 16:54:04.748 Df Runner[13566:adb6] (Flutter) flutter: AKE_UCTAN|plan ve defter değişti
+2026-12-27 16:54:13.121 Df Runner[13566:adb6] (Flutter) flutter: AKE_UCTAN|soru 1: biyoloji-13-30 · Doğru cevap: C) I ve III
+2026-12-27 16:54:20.373 Df Runner[13566:adb6] (Flutter) flutter: AKE_UCTAN|soru 2: biyoloji-19 · Doğru cevap: D) Tür
+2026-12-27 16:54:35.584 Df Runner[13566:adb6] (Flutter) flutter: AKE_UCTAN|soru 3: biyoloji-15 · Doğru cevap: D) Yağları küçük damlacıklara ayırır, enzim içermez.
+2026-12-27 16:55:14.920 Df Runner[13566:adb6] (Flutter) flutter: AKE_UCTAN|aynı anda düzenleme ve kesik bağlantı tamam
+2026-12-27 16:55:52.472 Df Runner[13566:adb6] (Flutter) flutter: AKE_UCTAN|kartlar çalışıldı
+2026-12-27 16:56:01.684 Df Runner[13566:adb6] (Flutter) flutter: AKE_UCTAN|gelişim, rozet ve kart karşılaştırması gönderildi
+2026-12-27 16:56:04.108 Df Runner[13566:adb6] (Flutter) flutter: AKE_UCTAN|uygulama yeniden açıldı, oturum ve veri duruyor
+2026-12-27 16:57:31.069 Df Runner[13566:adb6] (Flutter) flutter: AKE_UCTAN|TAMAM
+2026-12-27 16:57:31.160 Df Runner[13566:adb6] (Flutter) flutter: ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+2026-12-27 16:57:31.160 Df Runner[13566:adb6] (Flutter) flutter: The following assertion was thrown running a test:
+2026-12-27 16:57:31.160 Df Runner[13566:adb6] (Flutter) flutter: A SemanticsHandle was active at the end of the test.
+2026-12-27 16:57:31.160 Df Runner[13566:adb6] (Flutter) flutter: All SemanticsHandle instances must be disposed by calling dispose() on the SemanticsHandle.
+2026-12-27 16:57:31.160 Df Runner[13566:adb6] (Flutter) flutter:
+2026-12-27 16:57:31.160 Df Runner[13566:adb6] (Flutter) flutter: When the exception was thrown, this was the stack:
+2026-12-27 16:57:31.160 Df Runner[13566:adb6] (Flutter) flutter: #0      WidgetTester._verifySemanticsHandlesWereDisposed (package:flutter_test/src/widget_tester.dart:1075:7)
+2026-12-27 16:57:31.160 Df Runner[13566:adb6] (Flutter) flutter: #1      WidgetTester._endOfTestVerifications (package:flutter_test/src/widget_tester.dart:1064:5)
+2026-12-27 16:57:31.160 Df Runner[13566:adb6] (Flutter) flutter: #2      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1984:22)
+2026-12-27 16:57:31.160 Df Runner[13566:adb6] (Flutter) flutter: <asynchronous suspension>
+2026-12-27 16:57:31.160 Df Runner[13566:adb6] (Flutter) flutter: #3      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+2026-12-27 16:57:31.160 Df Runner[13566:adb6] (Flutter) flutter: <asynchronous suspension>
+2026-12-27 16:57:31.160 Df Runner[13566:adb6] (Flutter) flutter:
+2026-12-27 16:57:31.160 Df Runner[13566:adb6] (Flutter) flutter: The test description was:
+2026-12-27 16:57:31.160 Df Runner[13566:adb6] (Flutter) flutter:   site ile uygulama aynı hesapta
+2026-12-27 16:57:31.160 Df Runner[13566:adb6] (Flutter) flutter: ════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-27 16:57:31.164 Df Runner[13566:adb6] (Flutter) flutter: 04:26 +0: site ile uygulama aynı hesapta [E]
+2026-12-27 16:57:31.164 Df Runner[13566:adb6] (Flutter) flutter:   Test failed. See exception logs above.
+  The test description was: site ile uygulama aynı hesapta
+2026-12-27 16:57:31.164 Df Runner[13566:adb6] (Flutter) flutter:
+2026-12-27 16:57:31.170 Df Runner[13566:adb6] (Flutter) flutter: 04:26 +0 -1: (tearDownAll)
+2026-12-27 16:57:31.173 Df Runner[13566:adb6] (Flutter) flutter: 04:26 +1 -1: Some tests failed.
+Child process terminated with signal 15: Terminated

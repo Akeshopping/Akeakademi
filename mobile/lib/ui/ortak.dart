@@ -378,16 +378,23 @@ class BolunmezMetin extends StatelessWidget {
     final stil = DefaultTextStyle.of(context).style.merge(style);
     final olcek = MediaQuery.textScalerOf(context);
     return LayoutBuilder(builder: (context, k) {
-      var enUzun = 0.0;
-      if (k.hasBoundedWidth) {
-        for (final kelime in metin.split(RegExp(r'\s+'))) {
-          final p = TextPainter(text: TextSpan(text: kelime, style: stil), textDirection: TextDirection.ltr, textScaler: olcek)..layout();
-          if (p.width > enUzun) enUzun = p.width;
-          p.dispose();
+      final boy = stil.fontSize ?? 14, asil = olcek.scale(boy) / boy;
+      double enUzunKelime(double o) => metin.split(RegExp(r'\s+')).fold(0.0, (en, kelime) {
+            final p = TextPainter(text: TextSpan(text: kelime, style: stil), textDirection: TextDirection.ltr, textScaler: TextScaler.linear(o))..layout();
+            final g = p.width;
+            p.dispose();
+            return g > en ? g : en;
+          });
+      var o = asil;
+      if (k.hasBoundedWidth && k.maxWidth > 0) {
+        // Harf aralığı yazıyla birlikte küçülmediği için tek orantı yetmeyebilir; sığana dek birkaç kez ölçülür.
+        for (var i = 0; i < 5; i++) {
+          final g = enUzunKelime(o);
+          if (g <= k.maxWidth) break;
+          o *= (k.maxWidth - 1) / g;
         }
       }
-      final boy = stil.fontSize ?? 14;
-      final kucuk = enUzun > k.maxWidth && k.maxWidth > 0 ? TextScaler.linear(olcek.scale(boy) / boy * (k.maxWidth - 0.5) / enUzun) : olcek;
+      final kucuk = o == asil ? olcek : TextScaler.linear(o);
       return Text(metin, style: style, textAlign: textAlign, maxLines: maxLines, overflow: overflow, textScaler: kucuk);
     });
   }

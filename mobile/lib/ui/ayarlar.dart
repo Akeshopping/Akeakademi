@@ -210,6 +210,7 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
             final yuklendi = s.connectionState == ConnectionState.done && !s.hasError;
             final d = _durum;
             return SayfaListesi(
+              dengeli: true,
               ust: [
                 const Text('Ayarlar ve hesap', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15)),
                 const SizedBox(height: 14),

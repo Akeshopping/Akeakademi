@@ -190,7 +190,10 @@ class _SoruEkraniState extends State<SoruEkrani> {
       });
       _aciklamayaKay();
     } catch (e) {
-      if (mounted) setState(() => _cevapHatasi = e);
+      if (mounted) {
+        setState(() => _cevapHatasi = e);
+        _hataMetnineKay();
+      }
     } finally {
       if (mounted) setState(() => _gonderiliyor = false);
     }
@@ -226,10 +229,23 @@ class _SoruEkraniState extends State<SoruEkrani> {
       if (!mounted) return;
       await Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => SonucEkrani(model: widget.model, sonuc: s, oturum: o.oturum, yeni: widget.yeni, ders: widget.ders, konu: widget.konu, zorluk: widget.zorluk, ara: widget.ara, adet: widget.adet, stok: widget.stok, donusEtiketi: widget.donusEtiketi, donusBildir: widget.donusBildir, tekrar: widget.tekrar != null, haric: widget.haric)));
     } catch (e) {
-      if (mounted) setState(() => _cevapHatasi = e);
+      if (mounted) {
+        setState(() => _cevapHatasi = e);
+        _hataMetnineKay();
+      }
     } finally {
       if (mounted) setState(() => _gonderiliyor = false);
     }
+  }
+
+  /// Hata metni şıkların altındadır: kısa ekranda (iPhone SE) alt panelin arkasında kalıyordu. Metin bölümün son öğesidir; sona kaymak
+  /// onu panelin üstüne getirir (kaydırma alanının alt boşluğu panel yüksekliğini zaten içerir). Metin zaten görünüyorsa hiçbir şey kaymaz.
+  void _hataMetnineKay() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_kaydirma.hasClients) return;
+      final son = _kaydirma.position.maxScrollExtent;
+      if (son > _kaydirma.offset) unawaited(_kaydirma.animateTo(son, duration: gecisSuresi(context, const Duration(milliseconds: 240)), curve: Curves.easeOutCubic));
+    });
   }
 
   /// Cevaplandıktan sonra geri bildirim kartı görünür alana kayar (uzun açıklamada üst kısmı okunur kalır).

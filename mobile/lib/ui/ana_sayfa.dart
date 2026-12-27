@@ -160,7 +160,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
 }
 
 /// Sitedeki "Bugünün programı": günlük hedef, zayıf konular (10 soru), plandaki bugünkü görevler ve haftalık mini deneme.
-/// Hepsi hesaptaki gerçek veriden hesaplanır; "Sıradaki" ilk bitmemiş maddedir. Kart tekrarı mobilde henüz yok.
+/// Hepsi hesaptaki gerçek veriden hesaplanır; "Sıradaki" ilk bitmemiş maddedir.
 class ProgramMaddesi {
   final String baslik;
   final String alt;
@@ -523,7 +523,6 @@ class _MobildeYok extends StatelessWidget {
         ]),
         const SizedBox(height: 4),
         satir(Icons.timer_outlined, 'Canlı deneme', 'Herkesin aynı saatte çözdüğü canlı denemeler şimdilik akeakademi.com üzerinden çözülüyor.'),
-        satir(Icons.style_outlined, 'Tekrar kartları', 'Formül ve kelime kartları şimdilik yalnız sitede.'),
         satir(Icons.groups_outlined, 'Arkadaş ligi ve Sınıfım', 'Sosyal bölümler mobilde henüz yok; sitede çalışıyor.'),
       ]),
     );

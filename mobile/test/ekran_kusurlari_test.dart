@@ -1,5 +1,6 @@
 // Gerçek iPad Pro 11 (BrowserStack a6fc67f5) ve iPhone SE (Firebase) ekran görüntülerinde bulunan görünüm kusurları. Bu dosya widget render'dır; cihaz kanıtı DEĞİLDİR.
 import 'package:ake_akademi/durum/uygulama.dart';
+import 'package:ake_akademi/ui/ortak.dart' show dengeliBolme;
 import 'package:ake_akademi/ui/soru.dart';
 import 'package:ake_akademi/ui/tema.dart';
 import 'package:ake_akademi/veri/api.dart';
@@ -17,10 +18,10 @@ DateTime _saat() => DateTime(2026, 12, 11, 10); // Cuma
 String _gun(int geri) => DateTime(2026, 12, 11 - geri).toIso8601String().substring(0, 10);
 
 /// Gelişim verisi. [cok]: 14 günlük kayıt, 12 konu, 5 deneme; değilse 3 gün, 2 konu, deneme yok.
-Map<String, dynamic> _veri({required bool cok}) => {
+Map<String, dynamic> _veri({required bool cok, int? konu}) => {
       'stats': {
         'daily': {for (var i = 0; i < (cok ? 14 : 3); i++) _gun(i): {'q': 20 + i, 'c': 12 + i ~/ 2, 'fm': 25}},
-        'topic': {for (var i = 0; i < (cok ? 12 : 2); i++) 'mat|Konu ${i + 1}': [6 + i, 4]},
+        'topic': {for (var i = 0; i < (konu ?? (cok ? 12 : 2)); i++) 'mat|Konu ${i + 1}': [6 + i, 4]},
       },
       if (cok)
         'exams': {
@@ -52,6 +53,15 @@ Map<String, dynamic> _veri({required bool cok}) => {
 }
 
 void main() {
+  test('dengeliBolme: sıra korunur, en yakın bölme seçilir, iki sütun da dolu kalır', () {
+    expect(dengeliBolme([100, 100, 100, 300]), 3);
+    expect(dengeliBolme([500, 10]), 1);
+    expect(dengeliBolme([10, 10, 500]), 2);
+    expect(dengeliBolme([50, 400, 50, 50], enAz: 3), 3, reason: 'kat izinde üst kartlar solda kalır');
+    expect(dengeliBolme([80]), 1);
+    expect(dengeliBolme([]), 0);
+  });
+
   setUpAll(() async => fontlariYukle());
 
   group('İki sütunlu sayfada sütunlardan biri boş kalmaz', () {
@@ -61,6 +71,8 @@ void main() {
         (MenuSayfasi.ayarlar, 'paketli', false, (s) => s.paketli = true),
         (MenuSayfasi.gelisim, 'az veri', false, (s) {}),
         (MenuSayfasi.gelisim, 'çok veri', true, (s) {}),
+        (MenuSayfasi.gelisim, 'çok deneme az konu', true, (s) => s.veriAlanlari = _veri(cok: true, konu: 1)),
+        (MenuSayfasi.gelisim, 'çok konu', true, (s) => s.veriAlanlari = _veri(cok: true, konu: 24)),
       ]) {
         testWidgets('$ad · ${sayfa.name} · $veriAdi', (t) async {
           final s = SahteSunucu()..veriAlanlari = _veri(cok: cok);

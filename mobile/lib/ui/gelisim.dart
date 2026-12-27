@@ -83,6 +83,7 @@ class _GelisimSekmesiState extends State<GelisimSekmesi> {
           final liste = v.konular.where((k) => k.cozulen > 0).toList()..sort((a, b) => b.cozulen.compareTo(a.cozulen));
           return SayfaListesi(
             physics: const AlwaysScrollableScrollPhysics(),
+            dengeli: true,
             yatayUstAdet: 6, // yatay menteşede: başlık + sayı kutuları + tek eylem kartı üst yarıda (ust listesinin tamamı)
             ust: [
               const Text('Gelişimim', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15)),

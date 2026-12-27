@@ -19,7 +19,7 @@ def yaz(src,ad,w,q,alfa=False,kes=None):
     global top
     for s in (src if isinstance(src,list) else [src]):
         if os.path.exists(f"{A}/{s}") and os.path.getsize(f"{A}/{s}"):
-            i=Image.open(f"{A}/{s}").convert("RGBA" if alfa else "RGB"); i=i.crop(kes(i)) if kes else i; i=i.resize((w,round(i.height*w/i.width)),Image.LANCZOS); i=ton(i) if ad=='siva-isik-koyu' else i; i=gren(i); i=yumusak(i) if ad.startswith('kapi-') else i; i.save(f"{C}/{ad}.webp",quality=q,method=6,alpha_quality=88); top+=os.path.getsize(f"{C}/{ad}.webp"); return
+            i=Image.open(f"{A}/{s}").convert("RGBA" if alfa else "RGB"); i=i.crop(kes(i)) if kes else i; i=i.resize((w,round(i.height*w/i.width)),Image.LANCZOS); i=ton(i) if ad=='siva-isik-koyu' else i; i=i.point(lambda v:round(v*.88)) if ad.startswith('odak-') and ad.endswith('-koyu-1') else i; i=gren(i); i=yumusak(i) if ad.startswith('kapi-') else i; i.save(f"{C}/{ad}.webp",quality=q,method=6,alpha_quality=88); top+=os.path.getsize(f"{C}/{ad}.webp"); return
     eksik.append(ad)
 for e,t in(("gun","acik"),("gece","koyu")):
     for k in range(24): yaz(f"{e}/kare-{round(k*29/23):02d}.png",f"kapi-{t}-{k:02d}",820,80,True)

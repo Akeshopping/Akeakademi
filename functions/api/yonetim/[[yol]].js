@@ -18,6 +18,7 @@ import { cevrimdisiIceAl, cevrimdisiInceleme, cevrimdisiDurum } from "../../../l
 import { taslagiKuyrugaAl, robotAyarla, pilotBaslat, pilotDurdur, fabrikaDurum, adaylar as fabrikaAdaylar, cagrilar as fabrikaCagrilar, yayimKarari, yenidenYayim, fabrikaHazirMi, fabrikaHazirla, fabrikaSema, onizlemeMi, usdToplam, notEkle, notKapat, uzmanKarari, sahipKabulu, geriCek, semaGecisi } from "../../../lib/fabrika.js";
 import { yoneticiSaltOkunur, taslakOku } from "../../../lib/fabrika-okuma.js";
 import { raporListe, raporKarar } from "../../../lib/soru-rapor.js";
+import { fiyatlar, sinirlar } from "../../../lib/ai-butce.js";
 import { kodKutusu, json, fail, sema, oturum, yoneticiMi, ayarOku, ayarYaz, siparisIsle, epostaGonder, epostaSablon, PAKETLER,  soruSema, rastgele, giderBugun, giderYaz, gunTR, pushToken } from "../../../lib/ortak.js";
 
 /* Cross-site istek koruması (CSRF): durum değiştiren isteğin Origin'i bu isteğin kendi adresinin origin'i ile birebir aynı olmalı.
@@ -92,7 +93,7 @@ export async function onRequest({ request, env, params }) {
   }
   if (ad === "maliyet" && m === "GET") {
     /* Dolar fiyatları (milyon token başına) env ile değiştirilebilir; akışsız çağrılarda gerçek token, diğerlerinde de akıştan okunan token kullanılır */
-    const fy = { hizli: [+env.AKE_FIYAT_HIZLI_GIRIS || 1, +env.AKE_FIYAT_HIZLI_CIKIS || 5], guclu: [+env.AKE_FIYAT_GUCLU_GIRIS || 3, +env.AKE_FIYAT_GUCLU_CIKIS || 15] };
+    const fy = fiyatlar(env), sn = sinirlar(env);   // tek fiyat kaynağı: lib/ai-butce.js
     const ay = gunTR().slice(0, 7);
     let rows = []; try { rows = (await env.DB.prepare("SELECT gun, kaynak, model, adet, giris, cikis FROM gider WHERE gun >= ? ORDER BY gun DESC").bind(ay + "-01").all()).results || []; } catch (e) { }
     const tipf = m => /guclu|sonnet|opus/i.test(m) ? fy.guclu : fy.hizli;
@@ -108,7 +109,7 @@ export async function onRequest({ request, env, params }) {
       fabrikaUsd = ft.usd; fabrikaFiyatsizCagri = ft.fiyatsizCagri; fabrikaFiyatsizModeller = ft.fiyatsizModeller;
       bugunUsd += bt.usd; bugunCagri += fr.filter(r => r.gun === bugun).length; ayUsd += fabrikaUsd; ayCagri += fabrikaCagri; if (fabrikaCagri) kaynak.fabrika = fabrikaUsd;
     } catch (e) { }
-    return json(200, { ay, ayUsd, bugunUsd, ayCagri, bugunCagri, kaynak, fabrikaUsd, fabrikaCagri, fabrikaToken, fabrikaFiyatsizCagri, fabrikaFiyatsizModeller, soruUretBugun: rows.filter(r => r.gun === bugun && r.kaynak === "soru-uret").reduce((s, r) => s + r.adet, 0), soruUretLimit: +env.AKE_SORU_GUNLUK || 20, butceUsd: +env.AKE_AYLIK_BUTCE_USD || 0 });
+    return json(200, { ay, ayUsd, bugunUsd, ayCagri, bugunCagri, kaynak, fabrikaUsd, fabrikaCagri, fabrikaToken, fabrikaFiyatsizCagri, fabrikaFiyatsizModeller, soruUretBugun: rows.filter(r => r.gun === bugun && r.kaynak === "soru-uret").reduce((s, r) => s + r.adet, 0), soruUretLimit: +env.AKE_SORU_GUNLUK || 20, butceUsd: +env.AKE_AYLIK_BUTCE_USD || 0, aiSinir: { gunUsd: sn.gunUsd, ayUsd: sn.ayUsd } });
   }
   if (ad === "shopier-kur" && m === "POST") {
     if (!env.SHOPIER_PAT) return fail(400, "pat_yok", "Cloudflare'e SHOPIER_PAT eklenmemiş.");

@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: '17' }
-      - uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc   # v2.24.0
         with: { channel: stable, cache: true }
       - run: cd mobile && ./kur.sh && flutter analyze --no-fatal-infos && flutter build apk --debug --target-platform android-x64 --target integration_test/uctan_uca_test.dart --dart-define=AKE_API=http://10.0.2.2:8790
       - uses: actions/upload-artifact@v4
@@ -45,7 +45,7 @@ jobs:
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      - uses: reactivecircus/android-emulator-runner@v2
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d   # v2.38.0
         with:
           api-level: 34
           arch: x86_64
@@ -75,7 +75,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: '22' }
-      - uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc   # v2.24.0
         with: { channel: stable, cache: true }
       - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install chromium
       - run: sudo systemsetup -settimezone Europe/Istanbul || true   # simülatör saat dilimini bilgisayardan alır; site de aynı dilimde

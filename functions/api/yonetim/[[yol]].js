@@ -8,6 +8,9 @@
 //   GET  aboneler         paketi süren aboneler
 //   POST abone-iptal {kid}  abonenin paketini iptal eder (hesabı silmez); kullanıcı/aktif paket yoksa 404
 //   Durum değiştiren (GET/HEAD/OPTIONS dışı) tüm istekler aynı kaynaktan (same-origin) gelmek zorundadır; aksi halde 403 "origin".
+//   İkinci adım (lib/iki-adim.js): GET iki-adim · POST iki-adim-kur | iki-adim-dogrula {kod} | iki-adim-sifirla. Öbür BÜTÜN uçlar onaylı oturum ister (403 "iki_adim").
+//   Kritik işlemler (KRITIK) son 15 dakikada girilmiş kod ister (403 "iki_adim_taze"). Her yönetici yazması olay kaydına düşer (lib/olay.js).
+//   GET  guvenlik         acil durdurma durumu ve son güvenlik olayları    POST salter {ad, kapali}
 //   POST soru-karar {id|[id], karar:"onay"|"red"}
 //   Fabrika robotu (lib/fabrika.js; modeli ayrı Worker çağırır, bu uçlar yalnız durumu yönetir, ASLA model çağırmaz):
 //   GET  fabrika-durum | fabrika-adaylar | fabrika-cagrilar
@@ -16,25 +19,16 @@
 import { bayrakAcik, soruOnayla } from "../../../lib/soru-yaz.js";
 import { cevrimdisiIceAl, cevrimdisiInceleme, cevrimdisiDurum } from "../../../lib/fabrika-cevrimdisi.js";
 import { taslagiKuyrugaAl, robotAyarla, pilotBaslat, pilotDurdur, fabrikaDurum, adaylar as fabrikaAdaylar, cagrilar as fabrikaCagrilar, yayimKarari, yenidenYayim, fabrikaHazirMi, fabrikaHazirla, fabrikaSema, onizlemeMi, usdToplam, notEkle, notKapat, uzmanKarari, sahipKabulu, geriCek, semaGecisi } from "../../../lib/fabrika.js";
+import { ayniKaynak } from "../../../lib/koken.js";
+import { onayDurumu, kurulumBaslat, kodDogrula, sifirla } from "../../../lib/iki-adim.js";
+import { olayYaz, olayListe } from "../../../lib/olay.js";
+import { SALTERLER, kapaliOlanlar, salterYaz } from "../../../lib/salter.js";
 import { yoneticiSaltOkunur, taslakOku } from "../../../lib/fabrika-okuma.js";
 import { raporListe, raporKarar } from "../../../lib/soru-rapor.js";
 import { fiyatlar, sinirlar } from "../../../lib/ai-butce.js";
 import { kodKutusu, json, fail, sema, oturum, yoneticiMi, ayarOku, ayarYaz, siparisIsle, epostaGonder, epostaSablon, PAKETLER,  soruSema, rastgele, giderBugun, giderYaz, gunTR, pushToken } from "../../../lib/ortak.js";
 
-/* Cross-site istek koruması (CSRF): durum değiştiren isteğin Origin'i bu isteğin kendi adresinin origin'i ile birebir aynı olmalı.
-   Joker (wildcard) yok: www ve apex ayrı origin sayılır; tarayıcı hangi adresten sayfayı açtıysa istek de oraya gider (göreli fetch).
-   Origin yoksa (bazı eski istemciler) Sec-Fetch-Site: same-origin ya da aynı origin'li Referer aranır; hiçbiri yoksa reddedilir. */
-const GUVENLI_YONTEM = new Set(["GET", "HEAD", "OPTIONS"]);
-function ayniKaynak(request) {
-  if (GUVENLI_YONTEM.has(request.method)) return true;
-  const beklenen = new URL(request.url).origin, o = request.headers.get("origin");
-  if (o !== null) return o === beklenen;
-  if (request.headers.get("sec-fetch-site") === "same-origin") return true;
-  const ref = request.headers.get("referer");
-  if (ref) { try { return new URL(ref).origin === beklenen; } catch (e) { return false; } }
-  return false;
-}
-
+/* Cross-site istek koruması (CSRF): lib/koken.js. Origin yoksa Sec-Fetch-Site ya da aynı origin'li Referer aranır; hiçbiri yoksa reddedilir. */
 const API = "https://api.shopier.com/v1";
 async function shopier(env, path, opt) {
   const r = await fetch(API + path, Object.assign({ headers: { Authorization: "Bearer " + env.SHOPIER_PAT, "content-type": "application/json", accept: "application/json" } }, opt || {})).catch(() => null);
@@ -43,7 +37,19 @@ async function shopier(env, path, opt) {
   return { ok: r.ok, status: r.status, j };
 }
 
-export async function onRequest({ request, env, params }) {
+/* Geri alınması zor ya da para/erişim etkileyen işlemler */
+const KRITIK = new Set(["abone-iptal", "shopier-kur", "siparis-tamamla", "salter", "iki-adim-sifirla", "fabrika-sema-gecis"]);
+const IKI_HATA = { kilit: [429, "Çok fazla yanlış deneme. 15 dakika sonra tekrar dene."], gecici: [503, "Doğrulama şu an yapılamıyor. Biraz sonra tekrar dene."], kod: [400, "Kod hatalı ya da kullanılmış. Uygulamadaki yeni kodu yaz."], kurulu_degil: [409, "Önce ikinci adımı kur."], yeniden_gir: [403, "Güvenlik için çıkış yapıp yeniden giriş yap, sonra 15 dakika içinde kur."], iki_adim: [403, "Önce doğrulama kodunu gir."], kurulu: [409, "İkinci adım zaten kurulu."] };
+const ikiHata = h => fail(IKI_HATA[h][0], h, IKI_HATA[h][1]);
+
+/* Yönetici yazmalarının izi: işlem adı, hedef kimlik ve sonuç. Gövde, e-posta ve kod yazılmaz. */
+export async function onRequest(ctx) {
+  const { request, env, params } = ctx, ad = [].concat(params.yol || [])[0] || "", iz = { kid: null, hedef: "" };
+  const r = await isle(ctx, iz);
+  if (iz.kid && request.method === "POST" && r.status !== 404 && !ad.startsWith("iki-adim")) await olayYaz(env, { tur: "yonetim", kid: iz.kid, request, ayrinti: `${ad} ${iz.hedef} → ${r.status}` });
+  return r;
+}
+async function isle({ request, env, params }, iz) {
   if (!env.DB) return fail(500, "yapilandirma");
   if (!ayniKaynak(request)) return fail(403, "origin", "Bu istek farklı bir siteden geldiği için reddedildi.");
   /* SALT OKUNUR dar uç: sema()/oturum() ÇAĞRILMAZ (örtük tablo kurulumu yok); yalnız SELECT. Yönetici yetkisi şart. */
@@ -55,7 +61,21 @@ export async function onRequest({ request, env, params }) {
   await sema(env);
   const u = await oturum(request, env);
   if (!u || !yoneticiMi(env, u)) return fail(403, "yetki");
-  const ad = [].concat(params.yol || [])[0] || "", m = request.method, origin = new URL(request.url).origin;
+  const onay = await onayDurumu(env, request, u.id), ad = [].concat(params.yol || [])[0] || "", m = request.method; iz.kid = u.id;
+  if (m === "POST") iz.hedef = await request.clone().json().then(b => { const x = b && (b.id || b.kid || b.ad || b.soru_id); return Array.isArray(x) ? x.length + " kayıt" : typeof x === "string" ? x.slice(0, 64) : ""; }).catch(() => "");
+  if (ad === "iki-adim" && m === "GET") return json(200, { kurulu: onay.kurulu, gecti: onay.gecti, kapali: !!onay.kapali });
+  if (ad === "iki-adim-kur" && m === "POST") { const k = await kurulumBaslat(env, request, u); return k.hata ? ikiHata(k.hata) : json(200, k); }
+  if (ad === "iki-adim-dogrula" && m === "POST") {
+    let b = {}; try { b = (await request.json()) || {}; } catch (e) { }
+    const d = await kodDogrula(env, request, u.id, b.kod);
+    if (d.hata) { await olayYaz(env, d.hata === "kilit" ? { tur: "iki_adim_kilit", onem: "kritik", kid: u.id, request, tekMs: 900000 } : { tur: "iki_adim_yanlis", onem: "uyari", kid: u.id, request, ayrinti: d.hata }); return ikiHata(d.hata); }
+    await olayYaz(env, d.yeniKurtarma ? { tur: "iki_adim_kuruldu", onem: "kritik", kid: u.id, request } : d.kurtarmaKalan != null ? { tur: "kurtarma_kullanildi", onem: "kritik", kid: u.id, request, ayrinti: "Kalan kod: " + d.kurtarmaKalan } : { tur: "iki_adim_gecti", kid: u.id, request });
+    return json(200, d);
+  }
+  if (!onay.gecti) return fail(403, "iki_adim", onay.kurulu ? "Doğrulama kodunu gir." : "Yönetim için önce ikinci giriş adımını kur.", { "x-ake-iki-adim": onay.kurulu ? "kod" : "kur" });
+  if (KRITIK.has(ad) && !onay.taze) return fail(403, "iki_adim_taze", "Bu işlem için doğrulama kodunu yeniden gir.");
+  if (ad === "iki-adim-sifirla" && m === "POST") { await sifirla(env, u.id); await olayYaz(env, { tur: "iki_adim_sifirlandi", onem: "kritik", kid: u.id, request }); return json(200, { ok: true }); }
+  const origin = new URL(request.url).origin;
   /* Soru göçü sırasında yazma kilidi (varsayılan KAPALI; AKE_SORU_V2'den bağımsız): yalnız soru yazan iki uç 503 verir, okuma/ödeme/hesap etkilenmez. */
   if (env.AKE_SORU_MIGRATION_LOCK === "1" && m === "POST" && (ad === "soru-karar" || ad === "fabrika-pilot-baslat" || ad === "fabrika-karar")) return fail(503, "bakim", "Soru yazımı geçici olarak durduruldu (bakım). Biraz sonra tekrar dene.", { "retry-after": "300" });
 
@@ -68,6 +88,13 @@ export async function onRequest({ request, env, params }) {
     const tok = await ayarOku(env, "shopier_webhook_token"), wid = await ayarOku(env, "shopier_webhook_id");
     const say = await env.DB.prepare("SELECT (SELECT COUNT(*) FROM kullanici) AS kullanici, (SELECT COUNT(*) FROM kod WHERE kid IS NOT NULL AND kid != 'silindi') AS paket").first();
     return json(200, { pat: !!env.SHOPIER_PAT, eposta: !!env.RESEND_API_KEY, webhook: !!tok, webhookId: wid || "", siparisler: results || [], inceleme: (bekleyen && bekleyen.n) || 0, sayilar: say || {} });
+  }
+  if (ad === "guvenlik" && m === "GET") { const k = await kapaliOlanlar(env); return json(200, { salterler: Object.entries(SALTERLER).map(([id, x]) => ({ id, ad: x[0], kapali: k.has(id) })), olaylar: await olayListe(env), ikiAdim: !onay.kapali }); }
+  if (ad === "salter" && m === "POST") {
+    let b = {}; try { b = (await request.json()) || {}; } catch (e) { }
+    if (typeof b.kapali !== "boolean" || !Object.hasOwn(SALTERLER, String(b.ad))) return fail(400, "gecersiz");
+    await salterYaz(env, b.ad, b.kapali); await olayYaz(env, { tur: "salter", onem: "kritik", kid: u.id, request, ayrinti: SALTERLER[b.ad][0] + (b.kapali ? " kapatıldı" : " açıldı") });
+    return json(200, { ok: true });
   }
   if (ad === "aboneler" && m === "GET") {
     const bugun = new Date().toISOString().slice(0, 10);

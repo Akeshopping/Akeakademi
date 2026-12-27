@@ -5,7 +5,7 @@
 // Uçlar:
 //   GET  ben                         takma ad, bu haftanın puanı, üyelik sayıları
 //   POST takma {takma}               liglerde ve sıralamalarda görünen ad
-//   POST xp {d, y, deneme, odak}     çalışma puanı ekler (günlük üst sınır var)
+//   POST xp                          haftalık puanı sunucu kayıtlarından yeniden hesaplar (gövde YOK SAYILIR; eski sürümler sayı göndermeyi sürdürür)
 //   GET  lig                         liglerim ve haftalık sıralamaları
 //   POST lig/kur {ad}  · lig/katil {kod}  · lig/ayril {id}
 //   GET  sinif                       katıldığım ve öğretmeni olduğum sınıflar
@@ -20,12 +20,13 @@
 //   POST canli/olustur · canli/<id>/sil   (yönetici)
 //   GET/POST oda {id}                odak odasında şu an kaç kişi var
 
-import { json, fail, sema, oturum, yoneticiMi, bugunIso } from "../../../lib/ortak.js";
+import { json, fail, sema, oturum, yoneticiMi } from "../../../lib/ortak.js";
 import { ipHiz, hizSinir, bekleBaslik } from "../../../lib/hiz.js";
 import { sosyalSema, haftaAnahtar, haftaBitis, davetKodu, kodTemiz, yeniId, net, takmaTemiz, takmaAl } from "../../../lib/sosyal.js";
+import { ligPuanlari, GUN_SINIR } from "../../../lib/lig-puan.js";
 
 const ODA_TAVAN = 20000;
-const SINIR = { ligUye: 8, ligKur: 3, ligKisi: 50, sinifKur: 10, sinifKisi: 300, sinifUye: 3, gunXp: 2500 };
+const SINIR = { ligUye: 8, ligKur: 3, ligKisi: 50, sinifKur: 10, sinifKisi: 300, sinifUye: 3 };
 const ONBELLEK = new Map(); /* canlı deneme sıralaması önbelleği (bu sunucu örneğinde) */
 /* Sınırlar D1'de (lib/hiz.js): tüm Worker örneklerinde ortak ve atomik. Tablo yoksa engellemez (bellek içi yedek). */
 async function ipSinir(env, request, anahtar, adet, ms) { const h = await ipHiz(env, request, "s:" + anahtar, adet, ms); return h.izin ? null : fail(429, "cok_istek", "", bekleBaslik(h)); }
@@ -46,10 +47,6 @@ const durumOf = (c, now) => now < c.baslangic ? "yakinda" : now < bitisOf(c) ? "
 async function benzersizKod(env, tablo) {
   for (let i = 0; i < 6; i++) { const k = davetKodu(); if (!await env.DB.prepare(`SELECT 1 FROM ${tablo} WHERE kod = ?`).bind(k).first()) return k; }
   throw new Error("kod üretilemedi");
-}
-async function haftalikXp(env, kid, hafta) {
-  const r = await env.DB.prepare("SELECT xp FROM xp WHERE kid = ? AND hafta = ?").bind(kid, hafta).first();
-  return r ? r.xp || 0 : 0;
 }
 /* Öğretmen ekranında gösterilen çalışma özeti: yalnızca bilinen alanlar, sayılar sayı, metinler kısa düz metin olarak saklanır */
 const ozSayi = (v, ust) => { const n = Number(v); return Number.isFinite(n) ? Math.max(0, Math.min(ust || 1e6, n)) : 0; };
@@ -121,7 +118,7 @@ export async function onRequest({ request, env, params }) {
   if (ad === "ben" && m === "GET") {
     const hafta = haftaAnahtar(now);
     const [xp, lig, sinif, ogr] = await Promise.all([
-      haftalikXp(env, u.id, hafta),
+      ligPuanlari(env, [u.id], now, now).then(p => p.get(u.id)),
       env.DB.prepare("SELECT COUNT(*) AS n FROM lig_uye WHERE kid = ?").bind(u.id).first(),
       env.DB.prepare("SELECT COUNT(*) AS n FROM sinif_uye WHERE kid = ?").bind(u.id).first(),
       env.DB.prepare("SELECT COUNT(*) AS n FROM sinif WHERE ogretmen = ?").bind(u.id).first()
@@ -137,26 +134,22 @@ export async function onRequest({ request, env, params }) {
   }
   if (ad === "xp" && m === "POST") {
     { const red = await kisiSinir(env, u.id, "xp", 30, 60000); if (red) return red; }
-    const b = await govde(request);
-    const ham = tamSayi(b.d, 400) * 10 + tamSayi(b.y, 400) * 2 + tamSayi(b.deneme, 2) * 50 + tamSayi(b.odak, 6) * 25;
-    const hafta = haftaAnahtar(now), gun = bugunIso();
-    const r = await env.DB.prepare("SELECT xp, gun, gunxp FROM xp WHERE kid = ? AND hafta = ?").bind(u.id, hafta).first();
-    const gunxp = r && r.gun === gun ? r.gunxp || 0 : 0, ekle = Math.max(0, Math.min(ham, SINIR.gunXp - gunxp));
-    await env.DB.prepare("INSERT INTO xp (kid, hafta, xp, gun, gunxp) VALUES (?, ?, ?, ?, ?) ON CONFLICT (kid, hafta) DO UPDATE SET xp = xp + excluded.xp, gun = excluded.gun, gunxp = ?")
-      .bind(u.id, hafta, ekle, gun, gunxp + ekle, gunxp + ekle).run();
-    return json(200, { hafta, eklenen: ekle, xp: (r ? r.xp || 0 : 0) + ekle, sinir: gunxp + ekle >= SINIR.gunXp });
+    const hafta = haftaAnahtar(now), r = await env.DB.prepare("SELECT puan FROM lig_puan WHERE kid = ? AND hafta = ?").bind(u.id, hafta).first();
+    const xp = (await ligPuanlari(env, [u.id], now, now, true)).get(u.id);
+    return json(200, { hafta, eklenen: Math.max(0, xp - (r ? r.puan : 0)), xp, gunSiniri: GUN_SINIR });
   }
 
   /* ---------- arkadaş ligi ---------- */
   if (ad === "lig") {
     const alt = yol[1] || "";
     if (!alt && m === "GET") {
-      const hafta = haftaAnahtar(now), gecen = haftaAnahtar(now - 7 * 86400000);
+      const hafta = haftaAnahtar(now), gecen = now - 7 * 86400000;
       const { results: ligler } = await env.DB.prepare("SELECT l.id, l.ad, l.kod, l.sahip FROM lig_uye u JOIN lig l ON l.id = u.lig WHERE u.kid = ? ORDER BY u.tarih").bind(u.id).all();
       const out = [];
       for (const l of ligler || []) {
-        const { results: uy } = await env.DB.prepare("SELECT u.kid, COALESCE(t.ad, u.takma) AS takma, COALESCE(x.xp, 0) AS xp, COALESCE(g.xp, 0) AS gxp FROM lig_uye u LEFT JOIN takma t ON t.kid = u.kid LEFT JOIN xp x ON x.kid = u.kid AND x.hafta = ? LEFT JOIN xp g ON g.kid = u.kid AND g.hafta = ? WHERE u.lig = ?").bind(hafta, gecen, l.id).all();
-        const list = (uy || []).map(r => ({ takma: r.takma || "Öğrenci", xp: r.xp, gxp: r.gxp, ben: r.kid === u.id })).sort((a, b) => b.xp - a.xp || a.takma.localeCompare(b.takma, "tr"));
+        const { results: uy } = await env.DB.prepare("SELECT u.kid, COALESCE(t.ad, u.takma) AS takma FROM lig_uye u LEFT JOIN takma t ON t.kid = u.kid WHERE u.lig = ?").bind(l.id).all();
+        const kidler = (uy || []).map(r => r.kid), bu = await ligPuanlari(env, kidler, now, now), once = await ligPuanlari(env, kidler, gecen, now);
+        const list = (uy || []).map(r => ({ takma: r.takma || "Öğrenci", xp: bu.get(r.kid) || 0, gxp: once.get(r.kid) || 0, ben: r.kid === u.id })).sort((a, b) => b.xp - a.xp || a.takma.localeCompare(b.takma, "tr"));
         const g = list.slice().sort((a, b) => b.gxp - a.gxp)[0];
         out.push({ id: l.id, ad: l.ad, kod: l.kod, sahip: l.sahip === u.id, uyeler: list.map(({ gxp, ...r }) => r), gecenBirinci: g && g.gxp > 0 ? { takma: g.takma, xp: g.gxp, ben: g.ben } : null });
       }

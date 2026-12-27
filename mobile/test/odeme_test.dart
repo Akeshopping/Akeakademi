@@ -263,6 +263,37 @@ void main() {
     });
   }
 
+  testWidgets('11b) web koduyla üyeyken mağaza aboneliği önce sorulur: vazgeçince ödeme başlamaz, onaylayınca başlar', (t) async {
+    t.view.physicalSize = const Size(390, 2800);
+    t.view.devicePixelRatio = 1.0;
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
+    final s = SahteSunucu()..paketli = true; // mağaza işlemi yok; erişim koddan
+    final api = _api(s);
+    final m = UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali'}));
+    final k = SahteMagaza();
+    m.magaza = k;
+    await m.baslat();
+    await t.pumpWidget(AkeUygulamasi(model: m));
+    await t.pumpAndSettle();
+    m.menuyeGit(MenuSayfasi.paket);
+    await t.pumpAndSettle();
+    final d = find.byKey(const ValueKey('paket-satin-atilim_aylik'));
+    await t.ensureVisible(d);
+    await t.tap(d);
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('paket-cakisma')), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('paket-cakisma-vazgec')));
+    await t.pumpAndSettle();
+    expect(k.satinAlmalar, isEmpty);
+    await t.tap(d);
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('paket-cakisma-devam')));
+    await t.pumpAndSettle();
+    expect(k.satinAlmalar.length, 1);
+    expect(t.takeException(), isNull);
+  });
+
   testWidgets('12) sunucu kapalıyken ekran açıklayıcı durum gösterir, satın alma düğmesi yok', (t) async {
     t.view.physicalSize = const Size(390, 900);
     t.view.devicePixelRatio = 1.0;

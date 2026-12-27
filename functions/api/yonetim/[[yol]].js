@@ -10,6 +10,7 @@
 //   Durum değiştiren (GET/HEAD/OPTIONS dışı) tüm istekler aynı kaynaktan (same-origin) gelmek zorundadır; aksi halde 403 "origin".
 //   İkinci adım (lib/iki-adim.js): GET iki-adim · POST iki-adim-kur | iki-adim-dogrula {kod} | iki-adim-sifirla. Öbür BÜTÜN uçlar onaylı oturum ister (403 "iki_adim").
 //   Kritik işlemler (KRITIK) son 15 dakikada girilmiş kod ister (403 "iki_adim_taze"). Her yönetici yazması olay kaydına düşer (lib/olay.js).
+//   POST siparis-iade {id}  yalnız iade edilen siparişin üyeliğini kapatır (lib/iade.js)
 //   GET  guvenlik         acil durdurma durumu ve son güvenlik olayları    POST salter {ad, kapali}
 //   POST soru-karar {id|[id], karar:"onay"|"red"}
 //   Fabrika robotu (lib/fabrika.js; modeli ayrı Worker çağırır, bu uçlar yalnız durumu yönetir, ASLA model çağırmaz):
@@ -22,6 +23,7 @@ import { taslagiKuyrugaAl, robotAyarla, pilotBaslat, pilotDurdur, fabrikaDurum, 
 import { ayniKaynak } from "../../../lib/koken.js";
 import { onayDurumu, kurulumBaslat, kodDogrula, sifirla } from "../../../lib/iki-adim.js";
 import { olayYaz, olayListe } from "../../../lib/olay.js";
+import { iadeIsle } from "../../../lib/iade.js";
 import { SALTERLER, kapaliOlanlar, salterYaz } from "../../../lib/salter.js";
 import { yoneticiSaltOkunur, taslakOku } from "../../../lib/fabrika-okuma.js";
 import { raporListe, raporKarar } from "../../../lib/soru-rapor.js";
@@ -38,7 +40,7 @@ async function shopier(env, path, opt) {
 }
 
 /* Geri alınması zor ya da para/erişim etkileyen işlemler */
-const KRITIK = new Set(["abone-iptal", "shopier-kur", "siparis-tamamla", "salter", "iki-adim-sifirla", "fabrika-sema-gecis"]);
+const KRITIK = new Set(["abone-iptal", "shopier-kur", "siparis-tamamla", "siparis-iade", "salter", "iki-adim-sifirla", "fabrika-sema-gecis"]);
 const IKI_HATA = { kilit: [429, "Çok fazla yanlış deneme. 15 dakika sonra tekrar dene."], gecici: [503, "Doğrulama şu an yapılamıyor. Biraz sonra tekrar dene."], kod: [400, "Kod hatalı ya da kullanılmış. Uygulamadaki yeni kodu yaz."], kurulu_degil: [409, "Önce ikinci adımı kur."], yeniden_gir: [403, "Güvenlik için çıkış yapıp yeniden giriş yap, sonra 15 dakika içinde kur."], iki_adim: [403, "Önce doğrulama kodunu gir."], kurulu: [409, "İkinci adım zaten kurulu."] };
 const ikiHata = h => fail(IKI_HATA[h][0], h, IKI_HATA[h][1]);
 
@@ -81,7 +83,7 @@ async function isle({ request, env, params }, iz) {
 
   if (ad === "durum" && m === "GET") {
     /* inceleme bekleyenler: doğrulanamayan ödeme/tutar/para, kod üretim hatası, yarım kalmış (5 dk+) kod üretimi, takılmış (10 dk+) e-posta gönderimi */
-    const INC = "(durum IN ('odeme_dogrulanamadi', 'tutar_uyusmuyor', 'para_dogrulanamadi', 'kod_uretilemedi') OR (durum = 'kod_bekliyor' AND tarih < ?) OR (durum = 'gonderiliyor' AND tarih < ?))";
+    const INC = "(durum IN ('odeme_dogrulanamadi', 'tutar_uyusmuyor', 'para_dogrulanamadi', 'kod_uretilemedi', 'iade_inceleme') OR (durum = 'kod_bekliyor' AND tarih < ?) OR (durum = 'gonderiliyor' AND tarih < ?))";
     const simdi = Date.now(), t1 = simdi - 300000, t2 = simdi - 600000;
     const { results } = await env.DB.prepare("SELECT id, eposta, ad, paket, tutar, tarih, durum FROM siparis ORDER BY (" + INC + ") DESC, tarih DESC LIMIT 50").bind(t1, t2).all();
     const bekleyen = await env.DB.prepare("SELECT COUNT(*) AS n FROM siparis WHERE " + INC).bind(t1, t2).first();
@@ -267,10 +269,16 @@ async function isle({ request, env, params }, iz) {
     let b = {}; try { b = await request.json(); } catch (e) { }
     const s = await env.DB.prepare("SELECT * FROM siparis WHERE id = ?").bind(String(b.id || "")).first();
     if (!s || !s.anahtar || !s.eposta) return fail(404, "yok");
+    if (s.durum === "iade") return fail(409, "iade", "Bu sipariş iade edildi; kodu çalışmaz.");
     const kod = "AKE-" + s.anahtar.match(/.{4}/g).join("-"), adi = (PAKETLER[s.paket] || [, , s.paket])[2];
     const r = await epostaGonder(env, { to: s.eposta, subject: "AKE Akademi erişim kodun", text: `Erişim kodun (${adi}): ${kod}\nakeakademi.com'da bu e-postayla giriş yap.`, html: epostaSablon("Erişim kodun", `<p style="margin:0">${adi}</p>${kodKutusu(kod)}<p style="margin:12px 0 0">akeakademi.com'da bu e-postayla giriş yap; paketin otomatik tanımlanır.</p>`) });
     if (r.ok) await env.DB.prepare("UPDATE siparis SET durum = 'gonderildi' WHERE id = ?").bind(s.id).run();
     return r.ok ? json(200, { ok: true }) : fail(502, "eposta");
+  }
+  if (ad === "siparis-iade" && m === "POST") {
+    let b = {}; try { b = (await request.json()) || {}; } catch (e) { }
+    const r = await iadeIsle(env, b.id); if (r.hata) return fail(r.durum, r.hata, "Bu sipariş bulunamadı.");
+    await olayYaz(env, { tur: "odeme_iade", onem: "uyari", kid: u.id, request, ayrinti: `Sipariş ${String(b.id).slice(0, 64)}: ${r.kapatilan} üyelik kapatıldı` }); return json(200, { ok: true, kapatilan: r.kapatilan });
   }
   if (ad === "siparis-tamamla" && m === "POST") {
     /* Yarım kalmış kod üretimini güvenle tamamlar: yönetici yalnızca bir işaret kaydını seçer; plan, tutar ve e-posta kayıtlı doğrulanmış yükten gelir

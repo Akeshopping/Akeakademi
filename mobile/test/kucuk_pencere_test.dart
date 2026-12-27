@@ -163,7 +163,15 @@ void main() {
     await t.tap(find.byKey(const ValueKey('plan-ekle')).hitTestable());
     await bekle(t);
     await iphoneTara(t, 'görev formu', kotu);
-    expect(kotu, isEmpty, reason: 'taşan ekran ve ölçü');
+    Navigator.of(t.element(find.byKey(const ValueKey('gorev-metin')))).pop();
+    await bekle(t);
+    m.menuyeGit(MenuSayfasi.kart);
+    await bekle(t);
+    await t.ensureVisible(find.byKey(const ValueKey('deste-calis-matf')));
+    await t.tap(find.byKey(const ValueKey('deste-calis-matf')));
+    await bekle(t);
+    await iphoneTara(t, 'kart çalışma', kotu);
+    expect(kotu.entries.map((e) => '${e.key}: ${e.value}').join('\n'), isEmpty, reason: 'taşan ekran ve ölçü');
   });
 
   testWidgets('iPhone payları: soru, cevap ve deneme kısalan pencerede ve klavye açılırken taşmaz', (t) async {
@@ -177,10 +185,13 @@ void main() {
     await t.tap(find.text('Cevapla'));
     await bekle(t);
     await iphoneTara(t, 'soru, cevaplı', kotu);
+    await t.tap(find.text('Bitir'));
+    await bekle(t);
+    await iphoneTara(t, 'sonuç', kotu);
     Navigator.of(t.element(find.byType(Scaffold).first)).push(MaterialPageRoute<void>(builder: (_) => DenemeEkrani(model: m, plan: const DenemePlani(adet: 2, sureDk: 20))));
     await bekle(t);
     await iphoneTara(t, 'deneme', kotu);
     await t.pumpWidget(const SizedBox());
-    expect(kotu, isEmpty, reason: 'taşan ekran ve ölçü');
+    expect(kotu.entries.map((e) => '${e.key}: ${e.value}').join('\n'), isEmpty, reason: 'taşan ekran ve ölçü');
   });
 }

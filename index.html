@@ -8653,7 +8653,7 @@ const DERS_BILGI = {};
 function dersBilgi(s) {
   if (DERS_BILGI[s]) return DERS_BILGI[s];
   const T = new Set(); let n = 0;
-  BANK.forEach(q => { if (q.s === s) { T.add(String(q.t).split(" · ")[0]); n++; } });
+  BANK.concat(EKQ).forEach(q => { if (q.s === s) { T.add(String(q.t).split(" · ")[0]); n++; } });   /* sonradan gelen onaylı sorular da sayılır */
   gensAcik().forEach(g => { if ((g.subs || []).includes(s)) T.add(String(g.t).split(" · ")[0]); });
   return (DERS_BILGI[s] = { konu: T.size, soru: n, kalip: gensAcik().some(g => (g.subs || []).includes(s)) });
 }
@@ -9478,7 +9478,7 @@ async function ekSorularYukle() {
     const j = await r.json(), onB = BANK.length;
     if (Array.isArray(j.izinli)) { IZINLI = izinUygula(j.izinli); for (const k in DERS_BILGI) delete DERS_BILGI[k]; LS.set("ake.izinli", JSON.stringify([...IZINLI])); }   /* liste gelmediyse (eski sunucu/hata) son bilinen liste korunur; hiç yoksa gömülü soru gösterilmez */
     const l = (j.sorular || []).filter(q => ekGecerli(q) && IZINLI.has(q.id)).slice(-5000).map(q => { delete q.a; delete q.x; try { q.t = KONU_ESLE(q.s, q.t); } catch (e) { } return q; });
-    const once = EKQ.length; EKQ = l; LS.set("ake.ek", JSON.stringify(l));
+    const once = EKQ.length; EKQ = l; for (const k in DERS_BILGI) delete DERS_BILGI[k]; LS.set("ake.ek", JSON.stringify(l));
     if (l.length !== once || BANK.length !== onB) render();
   } catch (e) { }
 }

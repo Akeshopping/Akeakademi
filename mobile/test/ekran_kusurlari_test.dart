@@ -1,6 +1,6 @@
 // Gerçek iPad Pro 11 (BrowserStack a6fc67f5) ve iPhone SE (Firebase) ekran görüntülerinde bulunan görünüm kusurları. Bu dosya widget render'dır; cihaz kanıtı DEĞİLDİR.
 import 'package:ake_akademi/durum/uygulama.dart';
-import 'package:ake_akademi/ui/ortak.dart' show dengeliBolme;
+import 'package:ake_akademi/ui/ortak.dart' show tasinacakKartlar;
 import 'package:ake_akademi/ui/soru.dart';
 import 'package:ake_akademi/ui/tema.dart';
 import 'package:ake_akademi/veri/api.dart';
@@ -32,13 +32,13 @@ Map<String, dynamic> _veri({required bool cok, int? konu}) => {
       'profile': {'_u': 1, 'profile': {'name': 'Deniz', 'alan': 'SAY', 'gunluk': 40, 'examDate': '2027-06-19'}},
     };
 
-/// İki sütunun her birinde en alttaki kartın alt kenarı ve bunların ortak üst kenarı.
+/// İki sütunun her birinde en alttaki kartın (ya da kart dışındaki düğmenin) alt kenarı ve bunların ortak üst kenarı.
 ({double ust, double sol, double sag}) _sutunlar(WidgetTester t) {
   final sayfa = find.byKey(const ValueKey('sayfa-iki-sutun'));
   expect(sayfa, findsOneWidget);
   final orta = t.getRect(sayfa).center.dx;
   var ust = double.infinity, sol = 0.0, sag = 0.0;
-  for (final e in find.descendant(of: sayfa, matching: find.byType(KartKutu)).evaluate()) {
+  for (final e in find.descendant(of: sayfa, matching: find.byWidgetPredicate((x) => x is KartKutu || x is AkeDugme)).evaluate()) {
     final k = e.renderObject! as RenderBox;
     final r = k.localToGlobal(Offset.zero) & k.size;
     if (r.left < orta && r.right > orta) continue; // tam genişlik
@@ -53,13 +53,15 @@ Map<String, dynamic> _veri({required bool cok, int? konu}) => {
 }
 
 void main() {
-  test('dengeliBolme: yalnız uzun sütunun sonundaki kartlar taşınır, fark azalmıyorsa hiçbiri', () {
-    expect(dengeliBolme([100, 100], [100, 100, 200]), (sol: 2, sag: 2));
-    expect(dengeliBolme([500, 100, 100], [100]), (sol: 1, sag: 1));
-    expect(dengeliBolme([300], [310]), (sol: 1, sag: 1));
-    expect(dengeliBolme([100], [900]), (sol: 1, sag: 1), reason: 'sütunun ilk kartı yerinde kalır');
-    expect(dengeliBolme([50, 400, 400, 50], [60], enAz: 3), (sol: 3, sag: 1), reason: 'kat izinde üst kartlar solda kalır');
-    expect(dengeliBolme([], [80, 80]), (sol: 0, sag: 1));
+  test('tasinacakKartlar: yalnız uzun sütundan, farkı gerçekten azaltan kartlar taşınır', () {
+    expect(tasinacakKartlar([100, 100, 100, 100, 100, 200], solAdet: 2), {5}, reason: '200 / 500 yerine 400 / 300');
+    expect(tasinacakKartlar([713, 980, 700, 292], solAdet: 1), {2}, reason: '713 / 1972 yerine 1413 / 1272');
+    expect(tasinacakKartlar([500, 100, 100, 100], solAdet: 3), {1, 2});
+    expect(tasinacakKartlar([300, 310], solAdet: 1), isEmpty);
+    expect(tasinacakKartlar([300, 300, 20], solAdet: 1), isEmpty, reason: '20 dp için kart yer değiştirmez');
+    expect(tasinacakKartlar([100, 900], solAdet: 1), isEmpty, reason: 'sütunun ilk kartı yerinde kalır');
+    expect(tasinacakKartlar([50, 400, 400, 300, 60], solAdet: 4, sabit: 3), {3}, reason: 'kat izinde üst kartlar solda kalır');
+    expect(tasinacakKartlar([80, 80], solAdet: 0), {1});
   });
 
   setUpAll(() async => fontlariYukle());

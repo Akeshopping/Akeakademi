@@ -54,7 +54,7 @@ Map<String, dynamic> _veri({required bool cok, int? konu}) => {
 
 void main() {
   test('tasinacakKartlar: yalnız uzun sütundan, farkı gerçekten azaltan kartlar taşınır', () {
-    expect(tasinacakKartlar([100, 100, 100, 100, 100, 200], solAdet: 2), {5}, reason: '200 / 500 yerine 400 / 300');
+    expect(tasinacakKartlar([100, 200, 150, 300], solAdet: 1), {3}, reason: '100 / 650 yerine 400 / 350');
     expect(tasinacakKartlar([713, 980, 700, 292], solAdet: 1), {2}, reason: '713 / 1972 yerine 1413 / 1272');
     expect(tasinacakKartlar([500, 100, 100, 100], solAdet: 3), {1, 2});
     expect(tasinacakKartlar([300, 310], solAdet: 1), isEmpty);

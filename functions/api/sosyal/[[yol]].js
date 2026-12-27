@@ -17,12 +17,14 @@
 //   GET  canli/<id>/sorular          (deneme açıkken) cevapsız sorular; öğrencinin açılış anı D1'e kaydedilir
 //   POST canli/<id>/gonder {cevap}   (süre istemciden alınmaz; yanıt yalnızca {kaydedildi:true}, puan sonucZamani'ndan önce verilmez)
 //   GET  canli/<id>/sonuc            sıralama, cevap anahtarı ve çözümler yalnızca yeni gönderim kabul edilmeyen aşamada (sonucZamani)
-//   POST canli/olustur · canli/<id>/sil   (yönetici)
+//   POST canli/olustur · canli/<id>/sil   (yönetici; yalnız eğitmen onaylı sorular kabul edilir, içerik bankadan alınır)
+//   GET  canli/onayli                (yönetici) onaylı soru kimlikleri
 //   GET/POST oda {id}                odak odasında şu an kaç kişi var
 
 import { json, fail, sema, oturum, yoneticiMi, bugunIso } from "../../../lib/ortak.js";
 import { ipHiz, hizSinir, bekleBaslik } from "../../../lib/hiz.js";
 import { sosyalSema, haftaAnahtar, haftaBitis, davetKodu, kodTemiz, yeniId, net, takmaTemiz, takmaAl } from "../../../lib/sosyal.js";
+import { onayliSorular, hepsiOnayli, onayliKimlikler } from "../../../lib/canli-soru.js";
 
 const ODA_TAVAN = 20000;
 const SINIR = { ligUye: 8, ligKur: 3, ligKisi: 50, sinifKur: 10, sinifKisi: 300, sinifUye: 3, gunXp: 2500 };
@@ -275,13 +277,23 @@ export async function onRequest({ request, env, params }) {
 
   /* ---------- canlı deneme ---------- */
   if (ad === "canli") {
+    if (yol[1] === "onayli" && m === "GET") {
+      if (!yon) return fail(403, "yetki");
+      return json(200, { idler: await onayliKimlikler(env) }, { "cache-control": "no-store" });
+    }
     if (yol[1] === "olustur" && m === "POST") {
       if (!yon) return fail(403, "yetki");
       const b = await govde(request), sorular = Array.isArray(b.sorular) ? b.sorular : [];
       const baslangic = Math.floor(+b.baslangic || 0), sure = tamSayi(b.sure, 300), baslik = adTemiz(b.baslik);
       if (!baslik || baslangic < now - 3600000 || sure < 5) return fail(400, "gecersiz", "Başlık, başlangıç zamanı ve süreyi kontrol et.");
-      if (sorular.length < 5 || sorular.length > 200 || !sorular.every(q => q && typeof q.q === "string" && Array.isArray(q.o) && q.o.length === 5 && Number.isInteger(q.a) && q.a >= 0 && q.a < 5)) return fail(400, "sorular", "Sorular eksik ya da hatalı.");
-      const js = JSON.stringify(sorular); if (js.length > 2500000) return fail(413, "buyuk");
+      if (sorular.length < 5 || sorular.length > 200 || !sorular.every(q => q && typeof q === "object")) return fail(400, "sorular", "Sorular eksik ya da hatalı.");
+      /* Eğitmen onayı SUNUCUDA doğrulanır. İstemcinin gönderdiği metin, cevap ve çözüm yok sayılır; onaylı kayıttakiler kullanılır.
+         Bankadaki kayıtta şekil alanı yoktur: şekilli bir soru için onay, gönderilen şekli kapsamaz, o yüzden reddedilir. */
+      const idler = sorular.map(q => q.id), cift = idler.filter(id => typeof id === "string" && id);
+      if (new Set(cift).size !== cift.length) return fail(400, "sorular", "Aynı soru denemede iki kez olamaz.");
+      const onayli = await onayliSorular(env, idler), onaysiz = sorular.filter(q => !onayli.has(q.id) || q.fig);
+      if (onaysiz.length) return json(409, { error: "onaysiz_soru", message: `${onaysiz.length} soru onay bekliyor. Canlı deneme yalnız onayı tamamlanmış sorularla kurulabilir.`, onaysizAdet: onaysiz.length });
+      const js = JSON.stringify(idler.map(id => onayli.get(id))); if (js.length > 2500000) return fail(413, "buyuk");
       const secs = Array.isArray(b.secs) ? b.secs.slice(0, 20).map(x => ({ n: adTemiz(x.n), from: tamSayi(x.from, 200), to: tamSayi(x.to, 200) })) : [{ n: baslik, from: 0, to: sorular.length }];
       const id = yeniId("c");
       await env.DB.prepare("INSERT INTO canli (id, baslik, tur, baslangic, sure, adet, sorular, secs, tarih) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(id, baslik, adTemiz(b.tur).slice(0, 8), baslangic, sure, sorular.length, js, JSON.stringify(secs), now).run();
@@ -300,6 +312,9 @@ export async function onRequest({ request, env, params }) {
       if (durum === "yakinda") return fail(425, "erken", "Deneme henüz başlamadı.");
       if (benim) return fail(409, "gonderildi", "Bu denemeyi zaten gönderdin.");
       if (now > bitis - 60000) return fail(410, "bitti", "Deneme bitti.");
+      /* Onay kapısı ilk açılışta yeniden denetlenir: kurulduktan sonra onayı kalkan soru yeni öğrenciye gösterilmez. Denemeyi açmış öğrenci yarıda kalmaz. */
+      const acmis = await env.DB.prepare("SELECT 1 FROM canli_acilis WHERE canli = ? AND kid = ?").bind(c.id, u.id).first();
+      if (!acmis && !(await hepsiOnayli(env, JSON.parse(c.sorular)))) return fail(409, "onay_bekliyor", "Bu denemenin soruları eğitmen onayında; deneme şu an açılamıyor.");
       /* Açılış kaydı (kullanıcı + deneme bazında, İLK kayıt geçerli): cihaz/istek sayısı ne olursa olsun sıfırlanamaz, değiştirilemez. Kayıt yazılamazsa sorular VERİLMEZ. */
       await env.DB.prepare("INSERT OR IGNORE INTO canli_acilis (canli, kid, acilis) VALUES (?, ?, ?)").bind(c.id, u.id, now).run();
       const qs = JSON.parse(c.sorular).map(({ a, x, ...q }) => q);
@@ -350,7 +365,7 @@ export async function onRequest({ request, env, params }) {
       let sira = null;
       if (ben) { const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM canli_sonuc WHERE canli = ? AND (net > ? OR (net = ? AND sure < ?))").bind(c.id, ben.net, ben.net, ben.sure).first(); sira = r.n + 1; }
       const ilk = (results || []).map((r, i) => ({ sira: i + 1, takma: String(r.takma || "Öğrenci").split(" ")[0], d: r.d, y: r.y, b: r.b, net: r.net, ben: r.kid === u.id }));
-      return json(200, Object.assign(temel, { benim: ben ? Object.assign({ kaydedildi: true }, ben) : null, acik: true, sira, siralama: ilk, sorular: JSON.parse(c.sorular), secs: JSON.parse(c.secs || "[]"), cevabim: benim ? JSON.parse(benim.cevap || "[]") : null }));
+      return json(200, Object.assign(temel, { benim: ben ? Object.assign({ kaydedildi: true }, ben) : null, acik: true, sira, siralama: ilk, sorular: ben || await hepsiOnayli(env, JSON.parse(c.sorular)) ? JSON.parse(c.sorular) : null, secs: JSON.parse(c.secs || "[]"), cevabim: benim ? JSON.parse(benim.cevap || "[]") : null }));
     }
     return fail(404, "yok");
   }

@@ -39,6 +39,10 @@ test("onaylı sorularla kurulur; metin, cevap ve çözüm istemciden değil bank
   const q = JSON.parse(O.T.DB.db.prepare("SELECT sorular FROM canli WHERE id = ?").get(r.j.id).sorular);
   assert.deepEqual(q.map(x => [x.id, x.q, x.a, x.x]), T5.map((id, i) => [id, "Soru metni " + id, i % 5, "COZUM-" + id]));
 });
+test("yalnız kimlik göndermek yeterlidir (site cevap anahtarını bilmez)", async () => {
+  const O = await ortam(), r = await kurIstek(O, T5.map(id => ({ id }))); assert.equal(r.s, 200, r.t);
+  assert.equal(JSON.parse(O.T.DB.db.prepare("SELECT sorular FROM canli WHERE id = ?").get(r.j.id).sorular)[3].a, 3);
+});
 test("onayın kapsamadığı şekil (fig) istemciden eklenemez", async () => {
   const O = await ortam(), r = await kurIstek(O, [...T5.slice(1), soru("t-5", { fig: "<svg/>" })]);
   assert.equal(r.s, 409); assert.equal(r.j.error, "onaysiz_soru");

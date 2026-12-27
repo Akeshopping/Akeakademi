@@ -61,11 +61,11 @@ async function isle({ request, env, params }, iz) {
   await sema(env);
   const u = await oturum(request, env);
   if (!u || !yoneticiMi(env, u)) return fail(403, "yetki");
-  const onay = await onayDurumu(env, request, u.id), islem = [].concat(params.yol || [])[0] || ""; iz.kid = u.id;
-  if (request.method === "POST") iz.hedef = await request.clone().json().then(b => { const x = b && (b.id || b.kid || b.ad || b.soru_id); return Array.isArray(x) ? x.length + " kayıt" : typeof x === "string" ? x.slice(0, 64) : ""; }).catch(() => "");
-  if (islem === "iki-adim" && request.method === "GET") return json(200, { kurulu: onay.kurulu, gecti: onay.gecti, kapali: !!onay.kapali });
-  if (islem === "iki-adim-kur" && request.method === "POST") { const k = await kurulumBaslat(env, request, u); return k.hata ? ikiHata(k.hata) : json(200, k); }
-  if (islem === "iki-adim-dogrula" && request.method === "POST") {
+  const onay = await onayDurumu(env, request, u.id), ad = [].concat(params.yol || [])[0] || "", m = request.method; iz.kid = u.id;
+  if (m === "POST") iz.hedef = await request.clone().json().then(b => { const x = b && (b.id || b.kid || b.ad || b.soru_id); return Array.isArray(x) ? x.length + " kayıt" : typeof x === "string" ? x.slice(0, 64) : ""; }).catch(() => "");
+  if (ad === "iki-adim" && m === "GET") return json(200, { kurulu: onay.kurulu, gecti: onay.gecti, kapali: !!onay.kapali });
+  if (ad === "iki-adim-kur" && m === "POST") { const k = await kurulumBaslat(env, request, u); return k.hata ? ikiHata(k.hata) : json(200, k); }
+  if (ad === "iki-adim-dogrula" && m === "POST") {
     let b = {}; try { b = (await request.json()) || {}; } catch (e) { }
     const d = await kodDogrula(env, request, u.id, b.kod);
     if (d.hata) { await olayYaz(env, d.hata === "kilit" ? { tur: "iki_adim_kilit", onem: "kritik", kid: u.id, request, tekMs: 900000 } : { tur: "iki_adim_yanlis", onem: "uyari", kid: u.id, request, ayrinti: d.hata }); return ikiHata(d.hata); }
@@ -73,9 +73,9 @@ async function isle({ request, env, params }, iz) {
     return json(200, d);
   }
   if (!onay.gecti) return fail(403, "iki_adim", onay.kurulu ? "Doğrulama kodunu gir." : "Yönetim için önce ikinci giriş adımını kur.", { "x-ake-iki-adim": onay.kurulu ? "kod" : "kur" });
-  if (KRITIK.has(islem) && !onay.taze) return fail(403, "iki_adim_taze", "Bu işlem için doğrulama kodunu yeniden gir.");
-  if (islem === "iki-adim-sifirla" && request.method === "POST") { await sifirla(env, u.id); await olayYaz(env, { tur: "iki_adim_sifirlandi", onem: "kritik", kid: u.id, request }); return json(200, { ok: true }); }
-  const ad = [].concat(params.yol || [])[0] || "", m = request.method, origin = new URL(request.url).origin;
+  if (KRITIK.has(ad) && !onay.taze) return fail(403, "iki_adim_taze", "Bu işlem için doğrulama kodunu yeniden gir.");
+  if (ad === "iki-adim-sifirla" && m === "POST") { await sifirla(env, u.id); await olayYaz(env, { tur: "iki_adim_sifirlandi", onem: "kritik", kid: u.id, request }); return json(200, { ok: true }); }
+  const origin = new URL(request.url).origin;
   /* Soru göçü sırasında yazma kilidi (varsayılan KAPALI; AKE_SORU_V2'den bağımsız): yalnız soru yazan iki uç 503 verir, okuma/ödeme/hesap etkilenmez. */
   if (env.AKE_SORU_MIGRATION_LOCK === "1" && m === "POST" && (ad === "soru-karar" || ad === "fabrika-pilot-baslat" || ad === "fabrika-karar")) return fail(503, "bakim", "Soru yazımı geçici olarak durduruldu (bakım). Biraz sonra tekrar dene.", { "retry-after": "300" });
 

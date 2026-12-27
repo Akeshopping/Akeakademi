@@ -83,6 +83,7 @@ class _GelisimSekmesiState extends State<GelisimSekmesi> {
           final liste = v.konular.where((k) => k.cozulen > 0).toList()..sort((a, b) => b.cozulen.compareTo(a.cozulen));
           return SayfaListesi(
             physics: const AlwaysScrollableScrollPhysics(),
+            dengeli: true,
             yatayUstAdet: 6, // yatay menteşede: başlık + sayı kutuları + tek eylem kartı üst yarıda (ust listesinin tamamı)
             ust: [
               const Text('Gelişimim', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15)),
@@ -92,13 +93,11 @@ class _GelisimSekmesiState extends State<GelisimSekmesi> {
                 _OneriKarti(model: widget.model, ozet: o),
                 const SizedBox(height: 14),
               ],
-              Row(children: [
-                Expanded(child: _Sayi(deger: '${o.toplamSoru}', ad: 'çözülen soru')),
-                const SizedBox(width: 10),
+              EsitKutular(children: [
+                _Sayi(deger: '${o.toplamSoru}', ad: 'çözülen soru', key: const ValueKey('gelisim-sayi-soru')),
                 // Soru yokken "%0" gösterilmez (sahte düşüş): "–".
-                Expanded(child: _Sayi(deger: o.oran == null ? '–' : '%${o.oran}', ad: 'doğru oranı')),
-                const SizedBox(width: 10),
-                Expanded(child: _Sayi(deger: '${o.bugunSoru}', ad: 'bugün')),
+                _Sayi(deger: o.oran == null ? '–' : '%${o.oran}', ad: 'doğru oranı', key: const ValueKey('gelisim-sayi-oran')),
+                _Sayi(deger: '${o.bugunSoru}', ad: 'bugün', key: const ValueKey('gelisim-sayi-bugun')),
               ]),
               const SizedBox(height: 14),
               if (MediaQuery.textScalerOf(context).scale(10) < 15) ...[
@@ -312,7 +311,7 @@ class _Donem extends StatelessWidget {
     return KartKutu(
       key: const ValueKey('gelisim-donem'),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Dönem karşılaştırması', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+        const BolunmezMetin('Dönem karşılaştırması', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
         const SizedBox(height: 8),
         for (final l in satirlar) Padding(padding: const EdgeInsets.only(bottom: 6), child: Text(l, style: TextStyle(color: t.murekkep, height: 1.4))),
       ]),
@@ -323,7 +322,7 @@ class _Donem extends StatelessWidget {
 class _Sayi extends StatelessWidget {
   final String deger;
   final String ad;
-  const _Sayi({required this.deger, required this.ad});
+  const _Sayi({super.key, required this.deger, required this.ad});
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
@@ -336,7 +335,7 @@ class _Sayi extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(deger, style: rakamStili(t.murekkep, 26))),
             const SizedBox(height: 4),
-            Text(ad, style: TextStyle(color: t.murekkep2, fontSize: 12)),
+            BolunmezMetin(ad, style: TextStyle(color: t.murekkep2, fontSize: 12)),
           ]),
         ),
       ),
@@ -445,10 +444,10 @@ class DenemeGecmisiKarti extends StatelessWidget {
       key: const ValueKey('deneme-gecmisi'),
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 10),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          const Expanded(child: Text('Geçmiş denemeler', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700))),
-          Text('${denemeler.length} deneme', style: TextStyle(color: t.murekkep2, fontSize: 13)),
-        ]),
+        BaslikSatiri(
+          baslik: const BolunmezMetin('Geçmiş denemeler', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+          yan: Text('${denemeler.length} deneme', style: TextStyle(color: t.murekkep2, fontSize: 13)),
+        ),
         const SizedBox(height: 8),
         for (final d in son)
           Padding(
@@ -463,13 +462,17 @@ class DenemeGecmisiKarti extends StatelessWidget {
               const SizedBox(width: 10),
               // Büyük yazıda satır taşmasın: net değeri sığacak kadar küçülür (kaybolmaz).
               Flexible(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
+                child: Align(
                   alignment: Alignment.centerRight,
-                  child: Row(mainAxisSize: MainAxisSize.min, children: [
-                    Text(_net(d.net), key: ValueKey('deneme-net-${d.id}'), style: rakamStili(t.murekkep, 22)),
-                    Text(' net', style: TextStyle(color: t.murekkep3, fontSize: 12)),
-                  ]),
+                  heightFactor: 1,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerRight,
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      Text(_net(d.net), key: ValueKey('deneme-net-${d.id}'), style: rakamStili(t.murekkep, 22)),
+                      Text(' net', style: TextStyle(color: t.murekkep3, fontSize: 12)),
+                    ]),
+                  ),
                 ),
               ),
             ]),

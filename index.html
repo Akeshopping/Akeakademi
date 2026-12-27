@@ -261,7 +261,8 @@ textarea.in{min-height:92px;resize:vertical;line-height:1.5}
 .li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line2);min-width:0}
 .li:last-child{border-bottom:0}
 .li .grow{flex:1;min-width:0}
-.li .t{font-weight:500;overflow-wrap:anywhere}
+@media (max-width:400px){:root[data-fs] .li{flex-wrap:wrap}:root[data-fs] .li .grow{flex:1 1 8em}}
+.li .t{font-weight:500;overflow-wrap:break-word}
 .li .s{font-size:12.5px;color:var(--ink2)}
 .empty{padding:22px;text-align:center;color:var(--ink2);border:1px dashed var(--line);border-radius:var(--r);font-size:14px}
 
@@ -1157,8 +1158,13 @@ body:has(.run) .top,body:has(.run) .tabbar,.shell:has(.run) .side{display:none}
 .qnav{display:flex;gap:10px;align-items:stretch;position:sticky;bottom:0;z-index:15;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1px solid var(--line)}
 .qnav .btn{min-height:52px;padding-inline:14px}.qnav .geri{flex:none;width:52px;padding:0}.qnav .btn.pri{flex:1;font-size:17px}.qnav svg{width:20px;height:20px}
 .qnav .ek[aria-pressed="true"]{border-color:var(--warn);background:var(--warn-soft);color:var(--warn)}
+/* Uzun birincil düğme ("80 soruluk AYT Sayısal denemesini başlat") dar ekranda ikinci satıra iner; yazı düğmenin dışına taşmaz. */
+@media (max-width:480px){#main .btn.pri{white-space:normal;text-align:center;text-wrap:balance}}
 @media (max-width:480px){.run-say .ttl,.qnav .qn-uz{display:none}}
 @media (max-width:480px),(max-width:760px) and (max-height:520px){.qnav .ek{flex:none;width:52px;padding:0}.qnav .soz{display:none}}
+/* Çubuk iki/üç sütunlu düzende pencereden bağımsız daralır (iPad yatay, 900-1200 px): "İşaretle / Cevabı sil" yazıları o zaman da simgeye iner, "Sonraki" sıkışmaz. Adları aria-label'da kalır. */
+.qnav{container:qnav/inline-size}
+@container qnav (max-width:29rem){.qnav .ek{flex:none;width:52px;padding:0}.qnav .soz{display:none}}
 @media (max-width:340px){.run-say .soz{display:none}}
 :root[data-fs] .run-say .soz{display:none}
 @media (max-width:400px){:root[data-fs] .qnav{gap:6px}:root[data-fs] .qnav .ek,:root[data-fs] .qnav .geri{width:44px}:root[data-fs] .qnav .btn.pri{min-width:0;padding-inline:4px;font-size:15px}:root[data-fs] .runbar{grid-template-columns:auto minmax(0,1fr) auto auto}:root[data-fs] .runbar .btn{grid-row:1/3;padding-inline:4px}:root[data-fs] .timer{grid-column:2;grid-row:2;justify-self:start;padding:0}}
@@ -1251,16 +1257,18 @@ body:has(.run) .top,body:has(.run) .tabbar,.shell:has(.run) .side{display:none}
 }
 @media (min-width:900px){
   .plan-arac,.plan-glass>.plan-gunler,.plan-bugun:not([data-durum="bos"]):not([data-durum="yuk"]),.plan-yarin,.plan-bugun .plan-gunler-alt{display:none}
-  .week{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:stretch}
+  /* Gün sütunu 150 pikselin altına inmez: yer yetmezse hafta 5 + 2 (iPad yatay) ya da 4 + 3 gün olarak iki sıraya bölünür; görev adı harf harf kırılmaz. */
+  .week{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:stretch}
   .day{display:flex;flex-direction:column;padding:14px 10px 10px}.day .list{flex:1;gap:10px}.day.today{border-color:var(--coral);box-shadow:inset 0 0 0 1px var(--coral)}
-  .day .task{position:relative;flex-direction:column;align-items:stretch;gap:0;padding:8px 10px}.day .task .tl{flex:none;align-items:flex-start;flex-direction:row-reverse;gap:6px}
-  .day .task .tt{font-size:15px;hyphens:auto}.day .task .tt small{margin-top:4px;font-size:13px}
+  .day .task{position:relative;flex-direction:column;align-items:stretch;gap:0;padding:8px 10px}.day .task .tl{display:block;flex:none}.day .task .tl input{float:right;margin:0 0 2px 6px}
+  .day .task .tt{display:block;font-size:15px;overflow-wrap:break-word}.day .task .tt small{margin-top:4px;font-size:13px}
   .day .task .g-arac{display:flex;justify-content:flex-end;margin:2px -8px -6px 0}
   .day .task.sirada{box-shadow:inset 0 0 0 2px var(--ink)}
   .plan-alt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}.plan-sol{display:grid;gap:14px}
 }
 @media (min-width:900px) and (hover:hover){.day .task .g-arac{position:absolute;right:8px;bottom:6px;margin:0;border-radius:8px;background:var(--card);box-shadow:var(--ake-golge-2);opacity:0}.day .task:hover .g-arac,.day .task:focus-within .g-arac{opacity:1}}
-@media (min-width:900px) and (max-width:1199px){.day{padding-inline:7px}.day h3{font-size:14px}.day .gun-alt{font-size:12px}.day .task{padding-inline:7px}.day .task .tt{font-size:14px}.plan-alt{grid-template-columns:1fr 1fr}.plan-alt>#gorevForm{grid-column:2;grid-row:1/3}.plan-alt>.pomo{grid-column:1}}
+@media (min-width:900px) and (max-width:1535px){.day .task .tt{font-size:14px}}
+@media (min-width:900px) and (max-width:1199px){.day{padding-inline:7px}.day h3{font-size:14px}.day .gun-alt{font-size:12px}.day .task{padding-inline:7px}.plan-alt{grid-template-columns:1fr 1fr}.plan-alt>#gorevForm{grid-column:2;grid-row:1/3}.plan-alt>.pomo{grid-column:1}}
 /* Odak Odası kartı: aynı sahne, küçük */
 .pomo{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:250px;padding:18px}
 .pomo h2{font-size:17px}.pomo .clock{font:700 2.9rem/1 var(--f-disp);font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--ink)}
@@ -1347,10 +1355,11 @@ html[data-kontrast="yuksek"] .kapi{display:none}html[data-kontrast="yuksek"] .ro
 .gtask .t{font-weight:650}.gtask .s{font-size:14px;color:var(--ink2)}
 .g-durum{font-size:14px;font-weight:650;color:var(--coral-ink)}.g-durum.ok{color:var(--ok-ink)}
 .ana .today h3{margin:14px 0 2px;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
-.ana .today .task{align-items:center;gap:10px;min-height:44px;padding:4px 0;border:0;cursor:pointer}
+.ana .today .task{flex-wrap:wrap;align-items:center;gap:6px 10px;min-height:44px;padding:4px 0;border:0;cursor:pointer}
 .task input[type=checkbox],.zayif input{appearance:none;width:22px;height:22px;margin:0;flex:none;border:2px solid var(--line-strong);border-radius:6px;background:var(--card);cursor:pointer;display:grid;place-items:center}
 .task input[type=checkbox]:checked{background:var(--ok);border-color:var(--ok)}
 .task input[type=checkbox]:checked::after{content:"";width:10px;height:5px;margin-top:-3px;border:solid var(--card);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.ana .today .task .tt{flex:1 1 9em}   /* yer darsa ders etiketi ve süre alt satıra iner; görev adı bölünmez */
 .task.done .tt{color:var(--ink2)}
 .zayif{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line2)}
 .zayif:last-child{border-bottom:0}.zayif>*{grid-column:1}.zayif .btn{grid-column:2;grid-row:1/4}.zayif .z-ust{display:flex;justify-content:space-between;gap:8px;overflow-wrap:anywhere}
@@ -1451,6 +1460,7 @@ html:has(.run .run-toast) .toast{display:none}
 :is(.pal-kart,.ake-acilis-kart):hover{border-color:var(--ink)}:is(.pal-kart,.ake-acilis-kart).on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .ayar-liste{padding-block:6px}.ayar-liste .satir{border-bottom:1px solid var(--line2)}.ayar-liste .satir:last-child{border:0}.ayar-liste summary{min-height:60px}.satir small{display:block;color:var(--ink2)}
 .satir-ic>.card>h2:first-child{display:none}
+.ake-acilis-secim{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
 @media (max-width:480px){.ake-acilis-secim{grid-template-columns:1fr}.ayar .seg{width:100%}.ayar .seg button{flex:1;padding-inline:8px}}
 @media (min-width:1000px){.ayarlar{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:18px}.ayarlar>.vhead{grid-column:1/-1}.ayar-kol{gap:18px}}
 @media (min-width:1300px){.pal-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -1572,6 +1582,7 @@ html.fx-lite :is(.top,.tabbar){-webkit-backdrop-filter:none;backdrop-filter:none
   .sc3-yap{display:flex;align-items:center;gap:12px;position:sticky;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:30;padding:10px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line-strong);box-shadow:0 10px 28px -12px rgba(20,16,24,.45)}
   .sc3-yap-o{flex:1 1 auto;min-width:0;font-size:13.5px;line-height:1.3;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .sc3-yap .btn{flex:none;min-height:46px;padding-inline:18px;white-space:nowrap}
+  @media (max-height:520px){.sc3-yap:has(.btn[disabled]){position:static}}   /* yatay telefon: ders seçilmeden çubuk ekranın üçte birini örtmesin */
   .sc3-yap .btn[disabled]{opacity:.55;cursor:not-allowed;box-shadow:none}
   .sc3-sum .sc3-go,.sc3-sum .sc3-go-h{display:none}
 }
@@ -11215,6 +11226,7 @@ function ciz() {
   }
   if (!adminMode() && r !== "tanitim" && r !== "odak" && !(RUN && UI.inRun)) setTimeout(atl3dIlk, 0);
   if (aid) { const el = document.getElementById(aid); if (el && el !== document.activeElement) { el.focus({ preventScroll: true }); if (sel && el.setSelectionRange) try { el.setSelectionRange(sel[0], sel[1]); } catch (e) { } else if (/^(email|number)$/.test(el.type)) { const v = el.value; el.value = ""; el.value = v; } } }
+  { const n = document.querySelector("#main .subtabs"), a = n && n.querySelector(".on"); if (a && n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - n.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; }   /* dar ekranda açık bölümün sekmesi şeridin dışında kalmasın */
   const ci = document.getElementById("chatIn"); if (ci) { ci.style.height = "auto"; ci.style.height = Math.min(160, ci.scrollHeight) + "px"; }
   if (UI.scrollChat) { UI.scrollChat = false; chatScrollToLatest(); }
   HRK.sync(r, !!(RUN && UI.inRun));

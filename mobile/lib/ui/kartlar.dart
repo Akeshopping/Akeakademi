@@ -123,11 +123,10 @@ class _KartSekmesiState extends State<KartSekmesi> {
     return KartKutu(
       key: ValueKey('deste-${d.id}'),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(child: Text(d.ad, style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, height: 1.25))),
-          const SizedBox(width: 8),
-          Hap('${d.kartlar.length} kart', zemin: t.girinti, yazi: t.murekkep2),
-        ]),
+        BaslikSatiri(
+          baslik: BolunmezMetin(d.ad, style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, height: 1.25)),
+          yan: Hap('${d.kartlar.length} kart', zemin: t.girinti, yazi: t.murekkep2),
+        ),
         const SizedBox(height: 6),
         Text(alt, style: TextStyle(color: t.murekkep2, fontSize: 13.5, height: 1.4)),
         if (d.kartlar.isNotEmpty) ...[

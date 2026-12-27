@@ -6,6 +6,7 @@
 //   AKE_KODLAR         (isteğe bağlı) süresiz deneme kodları, virgülle ayrılmış "KOD:paket" listesi. Örnek: AKE-G2D9-UZKM:premium
 //   AKE_IPTAL          (isteğe bağlı) iptal edilen kodlar, virgülle ayrılmış liste.
 //   AKE_MODEL_HIZLI, AKE_MODEL_GUCLU, AKE_EFOR_GUCLU (isteğe bağlı model ayarları)
+//   AKE_AI_GUNLUK_USD (10), AKE_AI_AYLIK_USD (100), AKE_KARMASIK_PREMIUM (20): toplam harcama ve ek güçlü model sınırı (lib/ai-butce.js; 0 = AI kapalı)
 //   AKE_LIMIT_ORTA / AKE_LIMIT_PREMIUM, AKE_GUCLU_ORTA / AKE_GUCLU_PREMIUM (isteğe bağlı aylık haklar; varsayılan 200/500 ve 20/60)
 //   Bindings: D1 veritabanı DB bağlıysa AI yalnızca giriş yapmış ve kodu hesabına bağlı öğrenciye çalışır; kota sunucuda tutulur.
 // Ayar değiştirdikten sonra Deployments > son dağıtım > Retry deployment yapılmalıdır.
@@ -14,7 +15,8 @@
 // Böylece sunucu neredeyse hiç işlemci kullanmaz (Cloudflare ücretsiz planı için önemli).
 
 import { hizSinir, bekleBaslik, kodDenemeSinir } from "../../lib/hiz.js";
-import { json, fail, sema, oturum, aktifPaket, kodBagla, kullanimAl, kullanimArtir, limitler, kodCoz, giderYaz } from "../../lib/ortak.js";
+import { json, fail, sema, oturum, aktifPaket, kodBagla, kullanimAl, limitler, kodCoz, giderYaz } from "../../lib/ortak.js";
+import { hakAyir, hakIade, karmasikAyir, karmasikIade, butceAyir, butceKapat, ustTutar, mikroTutar, gecmisKisalt, YUMUSAK } from "../../lib/ai-butce.js";
 
 const MAX_IMAGE_BASE64 = 5_000_000;
 const MAX_REQUEST_BYTES = 7_000_000;
@@ -113,21 +115,44 @@ export async function onRequest({ request, env }) {
   if (!merged.length || merged[merged.length - 1].role !== "user") return fail(400, "bos");
   if (merged.reduce((a, m) => a + m.content.length, 0) > 80000) return fail(413, "prompt_too_large");
 
-  if (b.image != null) {
-    if (!imageMatches(b.image)) return fail(400, "image_rejected");
-    const last = merged[merged.length - 1];
-    last.content = [{ type: "image", source: { type: "base64", media_type: b.image.media_type, data: b.image.data } }, { type: "text", text: last.content }];
-  }
+  if (b.image != null && !imageMatches(b.image)) return fail(400, "image_rejected");
 
   // Model seçimi:
   //  solve   : soru çözümü. Gelişmiş hak varsa güçlü model, yoksa hızlı model yüksek düzeyde.
   //  complex : deneme yorumu, çalışma planı. Premium'da güçlü model.
   //  quick   : kısa işler. default: diğer her şey (hızlı model, yüksek düzey).
-  let strong = false, effort = "high";
-  if (b.tier === "solve" && (sayac ? sayac.guclu < lim.guclu : b.guclu)) { strong = true; effort = EFOR; }
-  else if (b.tier === "complex") { strong = plan === "premium"; effort = strong ? "medium" : "high"; }
-  else if (b.tier === "quick") effort = "low";
-  const payload = { model: strong ? MODEL.guclu : MODEL.hizli, max_tokens: strong ? 12000 : b.json ? 10000 : 8000, messages: merged, output_config: { effort }, stream: !b.json };
+  // Hak ve bütçe istek GÖNDERİLMEDEN, tek komutta ayrılır (eşzamanlı istekler sınırı aşamaz); istek başarısızsa geri verilir (lib/ai-butce.js).
+  // Veritabanı yoksa güçlü model kapalıdır: istemcinin "guclu" beyanına güvenilmez.
+  const cikisSiniri = s => (s ? 12000 : b.json ? 10000 : 8000);
+  let strong = false, hak = null, karmasik = null, butce = null, mesajlar = merged;
+  const iade = async () => {
+    if (butce) await butceKapat(env, butce, 0); if (karmasik) await karmasikIade(env, kid, karmasik); if (hak) await hakIade(env, kid, hak);
+    butce = karmasik = hak = null;
+  };
+  if (kid) {
+    try {
+      hak = await hakAyir(env, kid, lim, b.tier === "solve");
+      if (!hak) { const s = await kullanimAl(env, kid); return fail(429, "kota", "", { "x-ake-mesaj": String(s.mesaj), "x-ake-guclu": String(s.guclu) }); }
+      if (b.tier === "complex" && plan === "premium") karmasik = await karmasikAyir(env, kid);
+      if (hak.guclu || karmasik) {
+        const kisa = gecmisKisalt(merged);
+        butce = await butceAyir(env, kid, ustTutar(env, "guclu", kisa, !!b.image, cikisSiniri(true)), karmasik ? YUMUSAK : 1);
+        if (butce) { strong = true; mesajlar = kisa; }
+        else {   // güçlü modele yer yok: öğrenci cevapsız kalmaz, hızlı modelle sürer ve güçlü hakkı düşmez
+          if (karmasik) { await karmasikIade(env, kid, karmasik); karmasik = null; }
+          if (hak.guclu) { await hakIade(env, kid, hak, true); hak.guclu = false; hak.gucluSay--; }
+        }
+      }
+      if (!butce) butce = await butceAyir(env, kid, ustTutar(env, "hizli", merged, !!b.image, cikisSiniri(false)));
+      if (!butce) { await iade(); return fail(503, "overloaded", "AI öğretmen şu an kullanılamıyor. Mesaj hakkın düşmedi; daha sonra tekrar dene."); }
+    } catch (e) { console.error("ai-butce", e); await iade().catch(() => { }); return fail(503, "gecici", "Servis geçici olarak kullanılamıyor. Mesaj hakkın düşmedi; biraz sonra tekrar dene."); }
+  }
+  const effort = b.tier === "quick" ? "low" : !strong ? "high" : b.tier === "solve" ? EFOR : "medium";
+  if (b.image != null) {
+    const son = mesajlar[mesajlar.length - 1];
+    mesajlar = [...mesajlar.slice(0, -1), { role: "user", content: [{ type: "image", source: { type: "base64", media_type: b.image.media_type, data: b.image.data } }, { type: "text", text: son.content }] }];
+  }
+  const payload = { model: strong ? MODEL.guclu : MODEL.hizli, max_tokens: cikisSiniri(strong), messages: mesajlar, output_config: { effort }, stream: !b.json };
   const modelHdr = { "x-ake-model": strong ? "guclu" : "hizli" };
 
   let r;
@@ -137,8 +162,9 @@ export async function onRequest({ request, env }) {
       headers: { "content-type": "application/json", "x-api-key": apiKey, "anthropic-version": "2023-06-01" },
       body: JSON.stringify(payload)
     });
-  } catch (e) { return fail(502, "network"); }
+  } catch (e) { await iade().catch(() => { }); return fail(502, "network"); }
   if (!r.ok) {
+    await iade().catch(e => console.error("iade", e));
     const t = await r.text().catch(() => "");
     console.error("Anthropic", r.status, t.slice(0, 500));
     if (r.status === 429) return fail(429, "rate_limited");
@@ -148,19 +174,19 @@ export async function onRequest({ request, env }) {
     return fail(502, "server");
   }
 
-  if (kid) {
-    try { await kullanimArtir(env, kid, strong && b.tier === "solve"); } catch (e) { console.error("kullanim", e); }
-    modelHdr["x-ake-mesaj"] = String(sayac.mesaj + 1); modelHdr["x-ake-guclu"] = String(sayac.guclu + (strong && b.tier === "solve" ? 1 : 0));
-  }
+  if (hak) { modelHdr["x-ake-mesaj"] = String(hak.mesajSay); modelHdr["x-ake-guclu"] = String(hak.gucluSay); }
+  const mod = strong ? "guclu" : "hizli";
+  /* Gerçek kullanım biliniyorsa ayrılan pay gerçeğe iner; bilinmiyorsa (kullanım bilgisi yok, bağlantı koptu) üst sınır olarak kalır. */
+  const kapat = async (g, c) => { if (butce && g > 0 && c > 0) { try { await butceKapat(env, butce, mikroTutar(env, mod, g, c)); } catch (e) { console.error("butce", e); } } await giderYaz(env, "ai", mod, g, c); };
   if (b.json) {
     const j = await r.json().catch(() => ({}));
     const text = (j.content || []).filter(c => c.type === "text").map(c => c.text).join("");
-    await giderYaz(env, "ai", strong ? "guclu" : "hizli", j.usage && j.usage.input_tokens, j.usage && j.usage.output_tokens);
+    const k = j.usage || {}; await kapat(k.input_tokens | 0, k.output_tokens | 0);
     return json(200, { text, truncated: j.stop_reason === "max_tokens", plan }, modelHdr);
   }
   /* akış biterken token kullanımını kaydet (içeriğe dokunmadan) */
   let gi = 0, co = 0, tail = "";
-  const dec = new TextDecoder(), mod = strong ? "guclu" : "hizli";
+  const dec = new TextDecoder();
   const izle = new TransformStream({
     transform(chunk, ctl) {
       ctl.enqueue(chunk);
@@ -171,7 +197,7 @@ export async function onRequest({ request, env }) {
         tail = tail.slice(-200);
       } catch (e) { }
     },
-    async flush() { await giderYaz(env, "ai", mod, gi, co); }
+    async flush() { await kapat(gi, co); }
   });
   return new Response(r.body.pipeThrough(izle), { status: 200, headers: Object.assign({ "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-store", "x-accel-buffering": "no" }, modelHdr) });
 }

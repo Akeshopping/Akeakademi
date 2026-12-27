@@ -312,6 +312,7 @@ export async function onRequest({ request, env, params }) {
       env.DB.prepare("DELETE FROM veri WHERE kid = ?").bind(u.id),
       env.DB.prepare("DELETE FROM oturum WHERE kid = ?").bind(u.id),
       env.DB.prepare("DELETE FROM kullanim WHERE kid = ?").bind(u.id),
+      env.DB.prepare("DELETE FROM ai_sayac WHERE anahtar IN (?, ?)").bind("k:" + u.id, "x:" + u.id),
       env.DB.prepare("DELETE FROM ucretsiz WHERE kid = ?").bind(u.id),
       env.DB.prepare("UPDATE kod SET kid = 'silindi' WHERE kid = ?").bind(u.id),
       env.DB.prepare("DELETE FROM giris WHERE eposta = ?").bind(u.eposta || ""),

@@ -5,7 +5,7 @@
 import re,subprocess,sys,os
 K=os.path.dirname(os.path.abspath(__file__)); I=os.path.join(K,"..","index.html"); h=open(I,encoding="utf-8").read()
 renk=subprocess.run([sys.executable,K+"/renk.py"],capture_output=True,text=True,check=True).stdout
-yz="".join(f'@font-face{{font-family:"{a}";src:url(/icons/avlu/{f}.woff2) format("woff2");font-weight:{w};font-display:swap}}\n' for a,f,w in(("AKE Arayüz","ake-arayuz","400 800"),("AKE Metin","ake-metin","400 700")))
+yz="".join(f'@font-face{{font-family:"{a}";src:url(/icons/avlu/{f}.woff2) format("woff2");font-weight:{w};font-display:swap{e}}}\n' for a,f,w,e in(("AKE Arayüz","ake-arayuz","400 800",";size-adjust:107%"),("AKE Metin","ake-metin","400 700","")))
 def bol(s,ay=","):
     o=[];d=0;b="";q=""
     for c in s:

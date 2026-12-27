@@ -31,8 +31,13 @@ html[data-cam="opak"] .top,html.fx-lite .top{background:var(--paper)}
 .top .save{display:none}.top .save.retry{display:flex;color:var(--warn);background:none;border:0}
 .top .av{background:var(--sunk);color:var(--ink);border-radius:50%;font-weight:680}
 .top .giris-btn{background:none;border:1px solid var(--line-strong);color:var(--ink)}.top .giris-btn svg{display:none}
-.chip-cd,.top .chip-cd{display:block;padding:0;border:0;border-radius:0;background:none!important;box-shadow:none;color:var(--ink2);font:500 15px/1 var(--f-disp);letter-spacing:-.005em;white-space:nowrap}
-.chip-cd b,.top .chip-cd b{color:var(--ink);font-size:15px;font-weight:680}
+/* YKS sayacı: rozet değil, sayfanın sağ kenarına yaslanan iki satır + sayı. Sayı sayfa çizgisine oturur, etiket onu açıklar. */
+.chip-cd,.top .chip-cd{display:inline-grid;grid-auto-flow:column;align-items:center;column-gap:9px;padding:0;border:0;border-radius:0;background:none!important;box-shadow:none;color:var(--ink2);white-space:nowrap;font:500 12.5px/1.16 var(--f-disp);letter-spacing:0;text-align:right}
+.chip-cd b,.top .chip-cd b{color:var(--ink);font:700 30px/1 var(--f-disp);letter-spacing:-.035em;font-variant-numeric:lining-nums tabular-nums}
+.chip-cd b:only-child,.top .chip-cd b:only-child{font-size:18px;letter-spacing:-.01em}
+@media (max-width:420px){.chip-cd,.top .chip-cd{column-gap:7px;font-size:12px}.chip-cd b,.top .chip-cd b{font-size:26px}}
+.wm{display:inline-flex;align-items:center;gap:9px}.wm-ake{display:block;height:22px;width:auto;overflow:visible}.top .wm>span,.atl-top .wm>span{font-weight:560;font-size:19px;line-height:1;letter-spacing:-.012em}
+.logo-tile.lg6{border-radius:0!important;overflow:visible}
 .logo-yazi{display:inline-flex;align-items:center;gap:10px}.logo-yazi svg{display:block;height:22px;width:auto;fill:currentColor}
 
 /* gezinme */
@@ -80,7 +85,7 @@ html[data-cam="opak"] .top,html.fx-lite .top{background:var(--paper)}
 /* düğme: dolu vurgu yalnız ekranın asıl eylemi */
 .btn{border-radius:6px;font-weight:620;letter-spacing:-.005em;border-color:var(--line-strong);background:none;color:var(--ink);box-shadow:none!important}
 .btn:hover{background:var(--sunk);border-color:var(--ink2)}
-.btn.pri,.btn.acc{font-weight:650}
+.btn.pri,.btn.acc{font-weight:650;background:var(--dolgu)!important;border-color:var(--dolgu)!important;color:var(--dolgu-ust)!important}.btn.pri:not(:disabled):hover,.btn.acc:not(:disabled):hover{background:color-mix(in srgb,var(--dolgu) 88%,var(--ink))!important}
 .btn.ghost{color:var(--ink)}
 .btn.google{background:var(--card)}
 .in,select.in,textarea.in,.ob .in{background:var(--card);border:1px solid var(--line-strong);border-radius:6px}
@@ -90,7 +95,7 @@ html[data-cam="opak"] .top,html.fx-lite .top{background:var(--paper)}
 .subtabs{background:none!important;border:0;border-bottom:1px solid var(--line);border-radius:0!important;padding:0!important;gap:26px!important;box-shadow:none!important;justify-content:flex-start}
 .subtabs a{flex:none!important;padding:10px 0 12px!important;background:none!important;border-radius:0!important;color:var(--ink2);font-weight:550;box-shadow:none!important;min-width:0}
 .subtabs a.on{color:var(--ink);font-weight:680;box-shadow:inset 0 -2px 0 var(--ink)!important}
-.bar{height:4px;border-radius:0;background:var(--line)}.bar i{border-radius:0;background:var(--ink)}.bar.ok i{background:var(--ink)}
+.bar{height:4px;border-radius:0;background:var(--line)}.bar i{border-radius:0;background:var(--coral-deco)}.bar.ok i{background:var(--coral-deco)}
 
 /* ana sayfa */
 .ana{gap:var(--av-ara) var(--av-sutun)}
@@ -105,7 +110,7 @@ html[data-cam="opak"] .top,html.fx-lite .top{background:var(--paper)}
 .task input[type=checkbox],.zayif input{border-width:1.5px;border-radius:4px;background:none}
 .task input[type=checkbox]:checked{background:var(--ink);border-color:var(--ink)}
 .zayif{padding:11px 0}.zayif .z-ust b{font-weight:600}.zayif .z-ust b:first-child::before{content:"";display:inline-block;width:8px;height:8px;margin-right:9px;background:var(--g)}
-.zayif .bar{height:3px}.zayif .bar i{background:var(--ink)}
+.zayif .bar{height:3px}.zayif .bar i{background:var(--coral-deco)}
 .zayif .btn.sm,.li .btn.sm{border-color:transparent;padding-inline:10px;font-weight:650}
 .zayif .btn.sm:hover,.li .btn.sm:hover{background:var(--sunk)}
 .hafta .s{border-radius:0;background:none;border-bottom:1px solid var(--line-strong)}.hafta .s i{background:var(--line-strong)}.hafta .bugun .s i{background:var(--ink)}
@@ -134,7 +139,7 @@ html:not([data-saydam="off"]) .plan-glass .card{background:none;border:0;border-
 .sc3{gap:22px}.sc3-hero{margin:0}
 .sc3-prog{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;max-width:420px;margin-top:12px;color:var(--ink)}
 .sc3-prog *{color:inherit}.sc3-prog-h span,.sc3-prog-s{color:var(--ink2)!important}
-.sc3-bar{height:4px;border-radius:0;background:var(--line)!important;box-shadow:none}.sc3-bar i{border-radius:0;background:var(--ink)!important}
+.sc3-bar{height:4px;border-radius:0;background:var(--line)!important;box-shadow:none}.sc3-bar i{border-radius:0;background:var(--coral-deco)!important}
 .sc3-step{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
 .sc3-step+.sc3-step,.sc3-pair,.sc3-steps>*+*{border-top:1px solid var(--line)!important;padding-top:18px!important}
 .sc3-n{display:none}.sc3-sh h2{font-size:17px;font-weight:680}
@@ -315,3 +320,6 @@ html[data-cam="berrak"]:not(.fx-lite):root .btn:not(.pri):not(.acc):not(.ghost):
 /* yazma alanı: tek odak çerçevesi kutunun çevresindedir; alçak pencerede (telefon yatay + klavye) alt gezinme yazılan yeri örtmez */
 .composer textarea:focus,.composer textarea:focus-visible{outline:none!important;box-shadow:none!important}.composer form:focus-within{outline:2px solid var(--ink)!important;outline-offset:1px}
 @media (max-height:460px){body:has(textarea:focus) .tabbar,body:has(input:not([type=checkbox]):not([type=radio]):not([type=range]):focus) .tabbar{display:none}}
+
+/* birincil eylem her sayfada aynı dolgu */
+.atl-b.p{background:var(--dolgu)!important;border-color:var(--dolgu)!important;color:var(--dolgu-ust)!important}

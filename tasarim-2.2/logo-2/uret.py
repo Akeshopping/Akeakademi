@@ -6,12 +6,13 @@ def kapi(a,h,d,x0=0,y0=0):          # sivri kemerli kapı silueti: yarı genişl
     R=a+d; ap=math.sqrt(R*R-d*d); yb=y0+h; o=yb-(h-ap); return f"M{F(x0)} {F(yb)}V{F(o)}A{F(R)} {F(R)} 0 0 1 {F(x0+a)} {F(y0)}A{F(R)} {F(R)} 0 0 1 {F(x0+2*a)} {F(o)}V{F(yb)}Z"
 def isik(cx,yt,yb,wb,wt,k1,k2):      # kapıdan yere düşen ışık = A'nın içi; k1–k2 arası A'nın kolu
     g=lambda y:wt/2+(wb-wt)/2*(y-yt)/(yb-yt); q=lambda a,b:P([(cx-g(a),a),(cx+g(a),a),(cx+g(b),b),(cx-g(b),b)]); return q(yt,k1)+q(k2,yb)
-def A(a=41,h=100,d=24,yt=30,wb=42,wt=3.4,k1=58,k2=68): return kapi(a,h,d)+isik(a,yt,h,wb,wt,k1,k2)
-KB=lambda s=25,m=50:[[(0,0),(76,0),(76,100),(0,100)],[(s,0),(s+22,0),(s+4,m-10),(s,m-10)],[(s,100),(s+25,100),(s+4,m+13),(s,m+13)],[(76,13),(76,87),(s+19,m+3.4),(s+19,m-1)]]
-EB=lambda k=25,w=64:[[(0,0),(w,0),(w,100),(0,100)],[(w,20),(w,40),(k,32),(k,28)],[(w,60),(w,80),(k,72),(k,68)]]
+def A(a=41,h=100,d=22,yt=29,wb=41,wt=5,k1=57,k2=69): return kapi(a,h,d)+isik(a,yt,h,wb,wt,k1,k2)
+# Harflerin bütün boşlukları aynı ışık huzmesidir: dışa doğru hafif açılır, iç ucu künttür (sivri uç küçük boyutta kaybolur).
+KB=lambda s=24,w=73,m=50:[[(0,0),(w,0),(w,100),(0,100)],[(s,0),(s+20,0),(s+7,m-11),(s,m-11)],[(s,100),(s+22,100),(s+7,m+12),(s,m+12)],[(w,11),(w,89),(s+24,m+4),(s+24,m-4)]]
+EB=lambda k=24,w=57:[[(0,0),(w,0),(w,100),(0,100)],[(w,21),(w,39),(k,36),(k,25)],[(w,61),(w,79),(k,75),(k,64)]]
 def yer(b,x,y,sx=1,sy=1): return "".join(P([(x+a*sx,y+c*sy) for a,c in q]) for q in b)
 L={}
-g=6.5; L["tas-ve-isik"]=dict(ad="Taş ve Işık",w=82+76+64+2*g,h=100,d=A()+yer(KB(),82+g,0)+yer(EB(),82+g+76+g,0)); L["tas-ve-isik-simge"]=dict(w=82,h=100,d=A())
+g=7.5; L["tas-ve-isik"]=dict(ad="Taş ve Işık",w=82+73+57+2*g,h=100,d=A()+yer(KB(),82+g,0)+yer(EB(),82+g+73+g,0)); L["tas-ve-isik-simge"]=dict(w=82,h=100,d=A())
 L["tas-ve-isik-k"]=dict(w=82,h=100,d=A(yt=27,wb=46,wt=7,k1=56,k2=69))      # 24 px altı: ışık daha geniş
 def yigin(w=104,ha=62,g=6,hb=46):    # A kapının üstü, K ve E alt taş sırası: üçü birlikte tek bir kapı
     a=w/2; kw=(w-g)*.54; ew=w-g-kw; R=a+13; ap=math.sqrt(R*R-13*13)*.98
@@ -25,7 +26,7 @@ L["basamak-simge"]=dict(ad="Basamak",w=84,h=100,d=bas([(14,100),(14,84),(32,84),
 L["basamak-k"]=dict(w=84,h=100,d=bas([(13,100),(13,82),(32,82),(32,62),(51,62),(51,42),(71,42),(71,100)]))
 g=6.5; L["basamak"]=dict(ad="Basamak",w=84+2*(76+g)+8,h=100,d=L["basamak-simge"]["d"]) # yazılı hâli sitede AKE Arayüz ile dizilir
 json.dump({k:{"w":round(v["w"],2),"h":round(v["h"],2),"d":v["d"]} for k,v in L.items() if k!="basamak"},open(K+"/cizimler.json","w"),separators=(",",":"))
-VUR="#A23F28"; KOYU="#1F1E1B"; ACIK="#F4F2EC"
+VUR="#B92E1D"; KOYU="#1C1B1A"; ACIK="#F5F5F3"
 def svg(k,renk="currentColor"): v=L[k]; return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {F(v["w"])} {F(v["h"])}" fill="{renk}"><path fill-rule="evenodd" d="{v["d"]}"/></svg>'
 def simge(k,zemin,renk,oran=.62,kose=0):   # kare uygulama simgesi (mağaza köşeyi kendi yuvarlar)
     v=L[k]; s=1024*oran/v["h"]; x=(1024-v["w"]*s)/2; y=(1024-v["h"]*s)/2; return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="{kose}" fill="{zemin}"/><path fill="{renk}" fill-rule="evenodd" transform="translate({F(x)} {F(y)}) scale({s:.4f})" d="{v["d"]}"/></svg>'

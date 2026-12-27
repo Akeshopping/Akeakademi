@@ -1,19 +1,10 @@
 /* Önizleme çubuğu: tema, palet, logo adayı ve açılışlar. Siteye ait değildir; yalnız Eşik 2.2 önizlemesinde bulunur. */
 (function () {
   "use strict";
-  var L = window.AKE_LOGOLAR, sec = "0", acik = innerWidth > 1100;
-  var svg = function (k, y) { var v = L[k]; return '<svg viewBox="0 0 ' + v.w + " " + v.h + '" height="' + y + '" width="' + (v.w / v.h * y).toFixed(1) + '" fill="currentColor" aria-hidden="true" style="display:block"><path fill-rule="evenodd" d="' + v.d + '"/></svg>'; };
-  var AD = { 1: ["tas-ve-isik", "Taş ve Işık"], 2: ["kemer", "Kemer"], 3: ["basamak", "Basamak"] };
-  var eskiTile = window.__tile, eskiWM = window.__wm;
-  window.__logoUygula = function (id, cls) {
-    if (sec === "0") return eskiTile(id, cls); var k = AD[sec][0];
-    return '<span class="logo-tile onz-lg' + (cls ? " " + cls : "") + '" aria-hidden="true">' + svg(k + "-simge", 34) + "</span>";
-  };
-  window.__wmUygula = function () { return sec === "1" ? '<b class="wm onz-wm">' + svg("tas-ve-isik", 24) + "<span>Akademi</span></b>" : eskiWM; };
-  function ikon() { var l = document.querySelectorAll('link[rel="icon"]'); if (sec === "0") return; var v = L[AD[sec][0] + "-k"], s = 1024 * .76 / v.h; l.forEach(function (e) { e.href = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="200" fill="#A23F28"/><path fill="#fff" fill-rule="evenodd" transform="translate(' + (1024 - v.w * s) / 2 + " " + (1024 - v.h * s) / 2 + ") scale(" + s + ')" d="' + v.d + '"/></svg>'); e.type = "image/svg+xml"; }); }
-  function logo(n) { sec = n; window.AKE_LOGO_CIZIM = n === "0" ? null : L[AD[n][0] + "-simge"]; ikon(); render(); ciz(); }
+  var sec = window.__logoNo, acik = innerWidth > 1100;
+  function logo(n) { try { sessionStorage.setItem("onz.logo", n); } catch (e) { return; } location.reload(); }
   function oyna(t) { erisimSet("acilis", t); var h = ERISIM.hareket; if (h !== "on") erisimSet("hareket", "on"); window.__zorlaAcilis = true; atlIntro(true); ciz(); }
-  var P = [["mercan", "Kiremit", "#A23F28"], ["zumrut", "Çini", "#1F6457"], ["lavanta", "Mor salkım", "#5F4C8A"], ["bakir", "Bakır", "#855012"]], T = [["light", "Açık"], ["dark", "Koyu"]], O = [["esik", "Eşik Kapısı"], ["iz", "Işık İzi"], ["yogunlas", "Ders Yörüngesi"], ["sayfa", "Sayfa Akışı"]];
+  var P = [["mercan", "Baskı Kırmızısı"], ["lavanta", "Çini Mavisi"], ["zumrut", "Sedir Yeşili"], ["bakir", "Safran"]], T = [["light", "Açık"], ["dark", "Koyu"]], O = [["esik", "Eşik Kapısı"], ["iz", "Işık İzi"], ["yogunlas", "Ders Yörüngesi"], ["sayfa", "Sayfa Akışı"]];
   var S = [["bugun", "Ana sayfa"], ["studyo", "Soru çöz"], ["deneme", "Denemeler"], ["odak", "Odak Odası"], ["ogretmen", "AI öğretmen"], ["yanlislar", "Yanlışlar"], ["kartlar", "Kartlar"], ["plan", "Plan"], ["gelisim", "Gelişim"], ["lig", "Lig"], ["hesap", "Hesap"], ["premium", "Paketler"], ["ayarlar", "Ayarlar"], ["tanitim", "Tanıtım"]];
   var kap = document.createElement("aside"); kap.id = "onz"; kap.setAttribute("aria-label", "Önizleme ayarları");
   function dg(a, k, ad, on) { return '<button type="button" data-o="' + a + '" data-v="' + k + '" aria-pressed="' + !!on + '">' + ad + "</button>"; }
@@ -21,7 +12,7 @@
     kap.className = acik ? "acik" : "";
     kap.innerHTML = '<button type="button" class="onz-bas" data-o="ac" aria-expanded="' + acik + '">Önizleme' + (acik ? " ✕" : "") + "</button>" + (acik ? '<div class="onz-ic"><p>Örnek öğrenci ve örnek sorular. Gerçek hesap, gerçek AI yanıtı yok.</p>' +
       "<b>Ekran</b><select data-o=\"ekran\" aria-label=\"Ekran\">" + S.map(function (x) { return '<option value="' + x[0] + '"' + (location.hash === "#" + x[0] ? " selected" : "") + ">" + x[1] + "</option>"; }).join("") + "</select>" +
-      "<b>Logo</b><div>" + dg("logo", "0", "Mevcut", sec === "0") + dg("logo", "1", "1 Taş ve Işık", sec === "1") + dg("logo", "2", "2 Kemer", sec === "2") + dg("logo", "3", "3 Basamak", sec === "3") + "</div>" +
+      "<b>Logo</b><div>" + dg("logo", "6", "Taş ve Işık", sec === 6) + dg("logo", "5", "Şu anki site", sec === 5) + "</div>" +
       "<b>Tema</b><div>" + T.map(function (x) { return dg("tema", x[0], x[1], ERISIM.tema === x[0]); }).join("") + "</div>" +
       "<b>Palet</b><div>" + P.map(function (x) { return dg("pal", x[0], x[1], ERISIM.pal === x[0]); }).join("") + "</div>" +
       "<b>Açılış, oynat</b><div>" + O.map(function (x) { return dg("oyna", x[0], x[1]); }).join("") + "</div>" +

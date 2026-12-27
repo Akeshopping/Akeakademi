@@ -21,7 +21,7 @@ Avlu yönünün kuralları. Bir öğrencinin her gün açtığı bir çalışma 
 
 ## Renk
 
-Dört palet aynı düzendir, malzeme değişir: **Kiremit** (varsayılan), **Çini**, **Mor salkım**, **Bakır**. Kayıtlı tercih anahtarları değişmedi (`mercan`, `zumrut`, `lavanta`, `bakir`).
+Dört palet aynı düzendir, malzeme değişir: **Baskı Kırmızısı** (varsayılan), **Çini Mavisi**, **Sedir Yeşili**, **Safran**. Kayıtlı tercih anahtarları değişmedi (`mercan`, `zumrut`, `lavanta`, `bakir`).
 
 - Zemin `paper`, form alanı `card`, içe çekilmiş yüzey `sunk`.
 - Yazı `ink`, ikinci yazı `ink-2`, üçüncü yazı `ink-3`. Üçü de her zeminde en az 4,5:1.
@@ -30,7 +30,7 @@ Dört palet aynı düzendir, malzeme değişir: **Kiremit** (varsayılan), **Çi
 
 ## Yazı
 
-- **Schibsted Grotesk** arayüz, başlık ve sayı. **Source Serif 4** soru, paragraf, çözüm ve AI yanıtı. İkisi de OFL lisanslıdır ve sitede yerel dosyadır.
+- **Source Sans 3** arayüz, başlık ve sayı. **Source Serif 4** soru, paragraf, çözüm ve AI yanıtı. İkisi de OFL lisanslıdır ve sitede yerel dosyadır.
 - İ, ı, ğ, ş harfleri ve ₂, √, ≤, ′ gibi matematik işaretleri her iki dosyada da vardır.
 - Soru metni 19 px, şık 18 px, satır aralığı 1,55. Satır 64 karakteri geçmez.
 - “Okuma dostu” yazı seçeneği iki aileyi de değiştirir.

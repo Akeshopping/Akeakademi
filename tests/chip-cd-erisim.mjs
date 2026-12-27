@@ -16,7 +16,7 @@ for (const w of [320, 390, 820]) {
   const d = await p.evaluate(() => { const e = document.querySelector(".chip-cd"), r = e.getBoundingClientRect(); const gor = e.innerText.trim();
     return { ad: e.getAttribute("aria-label") || "", rol: e.getAttribute("role") || "", gorunen: gor, sag: Math.round(r.right), tasma: document.documentElement.scrollWidth - innerWidth }; });
   t(`${w}px: rozetin erişilebilir adı yıl + kalan gün söyler`, /YKS 2027.*\d+ gün kaldı/.test(d.ad) && d.rol === "img", JSON.stringify(d));
-  t(`${w}px: görünen metin sayıyı birimiyle verir ("YKS’ye 194 gün")`, /^YKS’ye \d+ gün$/.test(d.gorunen), d.gorunen);
+  t(`${w}px: görünen metin sayıyı birimiyle verir ("YKS’ye kalan gün 174")`, /^YKS’ye kalan gün \d+$/.test(d.gorunen.replace(/\s+/g, " ")), d.gorunen);
   t(`${w}px: yatay taşma yok, rozet ekran içinde`, d.tasma <= 0 && d.sag <= w, JSON.stringify(d));
   await c.close();
 }

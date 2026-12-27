@@ -2,7 +2,7 @@
 import sys,os,json,re,shutil,subprocess
 K=os.path.dirname(os.path.abspath(__file__)); C=sys.argv[1]+"/project"; shutil.rmtree(C,ignore_errors=True); os.makedirs(C+"/fonts")
 g={}; exec(open(K+"/../renk.py",encoding="utf-8").read().split("o=[]; kotu=[]")[0],g); A,G,V,S,D=(g[k] for k in "AGVSD")
-AD={"mercan":("kiremit","Kiremit"),"zumrut":("cini","Çini"),"lavanta":("morsalkim","Mor salkım"),"bakir":("bakir","Bakır")}
+F,X=g["F"],g["X"]; AD={k:(v[1],v[0]) for k,v in g["AD"].items()}
 TH=[(f"{AD[p][0]}{'-koyu' if t else ''}",AD[p][1]+(" koyu" if t else ""),p,t) for p in A for t in(0,1)]
 al=lambda f:{i:f(p,t) for i,_,p,t in TH}
 R=[("paper",0,"Sayfa zemini."),("card",1,"Form alanı, açılır pencere, alt gezinme."),("sunk",2,"İçe çekilmiş yüzey: seçim özeti, etkin satır."),("raised",3,"Koyu temada yükselen yüzey."),("ink",4,"Ana yazı, seçili durum, ilerleme çizgisi."),("ink-2",5,"İkinci yazı ve birimler."),("ink-3",6,"Alt bilgi. En az 4,5:1."),("line",7,"Bölüm ayıran çizgi."),("line-2",8,"Satır ayıran çizgi."),("line-strong",9,"Form ve düğme kenarı. En az 3:1.")]

@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ pencere-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): OLCU_9
+son I/flutter satırı (logcat): 12-28 21:16:35.354 I/flutter ( 8935): 02:40 +2: All tests passed!
+emülatör sarmalı: 21:05:01 SARMAL_BASLADI pid=5279 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+21:16:42 qemu_pid=5283 durum=S rss_kB=3347004 thread=114 adb=device host_bos_MB=13732 swap_kullanilan_MB=0 yuk=7.75 disk_bos_MB=68950
+--- kayıp kanıtı (tani-kayip-pencere-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-pencere-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-28 21:16:41.758 W/WindowManager(  551): 	at com.android.server.wm.Transition.finishTransition(Transition.java:1151)
+12-28 21:16:41.758 W/WindowManager(  551): 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:868)
+12-28 21:16:41.758 W/WindowManager(  551): 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:396)
+12-28 21:16:41.758 W/WindowManager(  551): 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:286)
+12-28 21:16:41.758 W/WindowManager(  551): 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:181)
+12-28 21:16:41.758 W/WindowManager(  551): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-28 21:16:41.758 W/WindowManager(  551): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-28 21:16:41.758 I/Process (  551): Sending signal. PID: 8935 SIG: 9
+12-28 21:16:41.768 W/A       ( 6121): Didn't find the session (MAIN_FEED, true)
+12-28 21:16:41.776 W/A       ( 6121): Didn't find the session (MAIN_FEED, false)
+12-28 21:16:41.829 W/A       ( 6121): RenderableStreamDataSource#loadData - failed precheck
+12-28 21:16:41.829 W/A       ( 6121): DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@c07780e)
+12-28 21:16:41.829 W/A       ( 6121): 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+12-28 21:16:41.829 W/A       ( 6121): 	at com.google.android.apps.search.googleapp.discover.w.ap.invokeSuspend(PG:5)
+12-28 21:16:41.829 W/A       ( 6121): 	at com.google.android.apps.search.googleapp.discover.w.ap.invoke(PG:1)
+12-28 21:16:41.829 W/A       ( 6121): 	at kotlinx.coroutines.f.b.a(PG:1)
+12-28 21:16:41.829 W/A       ( 6121): 	at kotlinx.coroutines.m.a(PG:11)
+12-28 21:16:41.829 W/A       ( 6121): 	at com.google.android.apps.search.googleapp.discover.v.bb.f(PG:2)
+12-28 21:16:41.829 W/A       ( 6121): 	at com.google.android.apps.search.googleapp.discover.v.bb.d(PG:15)
+12-28 21:16:41.829 W/A       ( 6121): 	at com.google.android.apps.search.googleapp.discover.v.an.invokeSuspend(PG:1)
+12-28 21:16:41.829 W/A       ( 6121): 	at i.c.b.a.a.resumeWith(PG:4)
+12-28 21:16:41.829 W/A       ( 6121): 	at kotlinx.coroutines.bk.run(PG:14)
+12-28 21:16:41.829 W/A       ( 6121): 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+12-28 21:16:41.829 W/A       ( 6121): 	at com.google.android.libraries.i.ae.run(PG:1)
+12-28 21:16:41.829 W/A       ( 6121): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-28 21:16:41.829 W/A       ( 6121): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-28 21:16:41.829 W/A       ( 6121): 	at com.google.android.libraries.i.k.run(PG:2)
+12-28 21:16:41.829 W/A       ( 6121): 	at com.google.android.libraries.i.p.run(PG:4)
+12-28 21:16:41.829 W/A       ( 6121): 	at java.lang.Thread.run(Thread.java:1012)
+12-28 21:16:41.849 I/NamespaceManager( 7930): Package com.android.media name not found! Using module version.

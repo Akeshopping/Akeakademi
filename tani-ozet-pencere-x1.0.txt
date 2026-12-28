@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ pencere-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): OLCU_9
+son I/flutter satırı (logcat): 12-28 21:12:20.397 I/flutter ( 4447): 04:25 +2: All tests passed!
+emülatör sarmalı: 21:05:01 SARMAL_BASLADI pid=5279 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+21:12:26 qemu_pid=5283 durum=S rss_kB=3320444 thread=80 adb=device host_bos_MB=13758 swap_kullanilan_MB=0 yuk=7.34 disk_bos_MB=69173
+--- kayıp kanıtı (tani-kayip-pencere-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-pencere-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-28 21:12:25.359 V/WindowManagerShell(  928):  Delegate animation for #30 to null
+12-28 21:12:25.359 V/WindowManagerShell(  928):  try handler com.android.wm.shell.transition.DefaultTransitionHandler@8e687cc
+12-28 21:12:25.359 V/WindowManagerShell(  928): start default transition animation, info = {id=30 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@49fa4dc}
+12-28 21:12:25.365 V/ActivityManager(  551): Got obituary of 4447:com.akeakademi.ake_akademi
+12-28 21:12:25.392 V/WindowManagerShell(  928): loadAnimation: anim=android.view.animation.AnimationSet@861476b animAttr=0x10 type=CLOSE isEntrance=true
+12-28 21:12:25.403 W/adbd    (  442): timeout expired while flushing socket, closing
+12-28 21:12:25.463 I/netd    (  360): setProcSysNet(4, 2, wlan0, retrans_time_ms, 750) <2.22ms>
+12-28 21:12:25.468 W/Looper  (  551): Slow dispatch took 181ms android.fg h=android.os.Handler c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@9b8703d m=0
+12-28 21:12:25.493 I/netd    (  360): setProcSysNet(4, 2, wlan0, ucast_solicit, 10) <0.17ms>
+12-28 21:12:25.497 W/WifiService(  551): Couldn't get PackageInfo for package:com.akeakademi.ake_akademi
+12-28 21:12:25.498 D/WifiService(  551): Remove settings for package:com.akeakademi.ake_akademi
+12-28 21:12:25.504 I/netd    (  360): setProcSysNet(6, 2, wlan0, retrans_time_ms, 750) <0.50ms>
+12-28 21:12:25.505 W/Looper  (  551): Slow delivery took 220ms android.fg h=android.os.Handler c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@1e89032 m=0
+12-28 21:12:25.507 I/netd    (  360): setProcSysNet(6, 2, wlan0, ucast_solicit, 10) <0.18ms>
+12-28 21:12:25.529 D/WifiConfigManager(  551): Remove all networks for app ApplicationInfo{4a0d183 com.akeakademi.ake_akademi}
+12-28 21:12:25.531 I/OpenGLRenderer( 1197): Davey! duration=1980ms; Flags=0, FrameTimelineVsyncId=30325, IntendedVsync=441896058110, Vsync=443396058050, InputEventId=0, HandleInputStart=443429955265, 
+12-28 21:12:25.541 W/TextToSpeechManagerPerUserService(  551): Disconnected from TTS engine
+12-28 21:12:25.543 I/TextToSpeechManagerPerUserService(  551): Failed running callback method: android.os.DeadObjectException
+12-28 21:12:25.547 V/WindowManagerShell(  928): loadAnimation: anim=android.view.animation.AnimationSet@37d3a86 animAttr=0x11 type=CLOSE isEntrance=false
+12-28 21:12:25.599 W/ServiceConnector.Impl(  551): mayInterruptIfRunning not supported - ignoring
+12-28 21:12:25.599 W/Looper  (  551): Slow dispatch took 780ms main h=android.os.Handler c=com.android.internal.infra.ServiceConnector$Impl$$ExternalSyntheticLambda1@1502df m=0
+12-28 21:12:25.607 W/system_server(  551): Long monitor contention with owner main (551) at boolean com.android.server.am.ActivityManagerService.unbindService(android.app.IServiceConnection)(ActivityM
+12-28 21:12:25.613 V/WindowManager(  551): Sent Transition #30 createdAt=12-28 21:12:22.398 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRun
+12-28 21:12:25.613 V/WindowManager(  551):     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=*** taskFragmentOrganizer=null }
+12-28 21:12:25.615 V/WindowManager(  551):     info={id=30 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{c66a7d2 Task{daf1154 #8 type=standard I=com.akeakademi.ake_akademi/.MainActivity}}}
+12-28 21:12:25.616 V/MediaPlayerList( 1127): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_REMOVED
+12-28 21:12:25.629 W/Looper  (  551): Slow delivery took 732ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@74c5b2c m=0
+12-28 21:12:25.669 W/Looper  (  928): Slow delivery took 30ms wmshell.anim h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@380b293 m=0
+12-28 21:12:25.697 I/Choreographer(  551): Skipped 47 frames!  The application may be doing too much work on its main thread.
+12-28 21:12:25.703 W/system_server(  551): Long monitor contention with owner android.anim (574) at void com.android.server.wm.WindowSurfacePlacer$Traverser.run()(WindowSurfacePlacer.java:58) waiters=

@@ -7,8 +7,8 @@ Açılış → ücretsiz giriş (e-postaya gelen 8 haneli kod) → sınav → de
 Hata, boş, yükleniyor, bağlantı yok, soru servisi kapalı, ücretsiz hak bitti ve oturum süresi doldu ekranları vardır. Ödeme/satın alma **yoktur**.
 
 ## Tasarım (sitenin görsel kimliği)
-- **Marka:** K amblemi `docs/tasarim/gen_icons.py` içindeki gerçek SVG path ve gradyanla `lib/ui/marka.dart`'ta çizilir (yaklaşık logo PNG yok). Başlatıcı ikonu, açılış, giriş ve üst çubuk aynı şekli kullanır; ikon dosyaları `kur_ikon.py` ile `kur.sh` içinde uygulanır.
-- **Token'lar:** renk, yüzey ve ders renkleri `docs/tasarim/tokens.css` ile aynıdır (`lib/ui/tema.dart`, açık + koyu). Yazı: AKE Sans (Atkinson), AKE Serif (Newsreader), rakamlar AKE Rakam (Inter); site yığınındaki gibi önce Rakam, harfler Sans'a düşer (`assets/fontlar`, SIL OFL).
+- **Marka:** uygulama içinde Taş ve Işık (`lib/ui/marka.dart`, web `tasarim-2.2/logo-2` ile aynı çizim). Başlatıcı ikonu K amblemidir (`kur_ikon.py`) ve ayrı onay olmadan değişmez.
+- **Token'lar:** renkler `lib/ui/avlu_renk.dart` içindedir; web ile aynı kaynaktan (`tasarim-2.2/renk.py`) üretilir. Yazı: Source Sans 3 (arayüz, rakamlar) ve Source Serif 4 (soru, paragraf, çözüm); OFL metinleri `assets/fontlar/`. Kurallar: `docs/tasarim-sistemi.md`, Avlu bölümü.
 - **Ekranlar:** koyu mürekkep üst çubuk + alt gezinme, sıcak açık zemin, mercan vurgu, ders renkli kartlar, zorluk seçici, soru ekranı (paragraf, beş şık, seçili/doğru/yanlış, açıklamaya kayma, sabit alt eylem alanı).
 - **Açılış animasyonu:** uygulama her yeni çalıştırıldığında bir kez, ≈1,9 sn + 0,25 sn sönme (2,15 sn); "Geç" ilk kareden itibaren; aynı süreçte sekme değiştirme ve arka plandan dönüşte tekrarlanmaz; "hareketi azalt"ta oynamaz.
 - Site → uygulama özellik eşlemesi ve eksikler: `docs/mobil-ozellik-haritasi.md`.

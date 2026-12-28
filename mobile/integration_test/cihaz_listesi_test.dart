@@ -556,7 +556,7 @@ void main() {
     expect(s.belgeler['profile']!['profile'], {'name': 'Ece Şağlı', 'alan': 'EA', 'hedefPuan': 450, 'gunluk': 60, 'ok': true});
     m.menuyeGit(null);
     await t.otur(10);
-    expect(find.text('Eşit Ağırlık · günde 60 soru · hedef 450 puan'), findsOneWidget);
+    expect(find.text('Eşit Ağırlık, günde 60 soru, hedef 450 puan'), findsOneWidget);
     await resim('B1-profil');
   });
 
@@ -633,8 +633,8 @@ void main() {
     await t.bas(find.text('Bitir'));
     await t.bas(find.text('Ana sayfaya dön'));
     await _ac(t, s, ayar: guvenli ? GuvenliAyar() : bellek);
-    if (find.textContaining('Bugünkü sorunu çözdün').evaluate().isEmpty) await t.scrollUntilVisible(find.textContaining('Bugünkü sorunu çözdün'), 220, scrollable: _anaKaydirici(), maxScrolls: 60);
-    expect(find.textContaining('Bugünkü sorunu çözdün'), findsOneWidget);
+    if (find.textContaining('Bugünkünü çözdün').evaluate().isEmpty) await t.scrollUntilVisible(find.textContaining('Bugünkünü çözdün'), 220, scrollable: _anaKaydirici(), maxScrolls: 60);
+    expect(find.textContaining('Bugünkünü çözdün'), findsOneWidget);
     await ayar.yaz('gunsoru_u1', '');
   });
 
@@ -646,7 +646,7 @@ void main() {
     await t.gelsin(find.text('Paylaş'));
     await t.otur(20);
     expect(find.textContaining('Gizli Ad'), findsNothing);
-    expect(find.textContaining('Adın, e-postan ve çözdüğün sorular görünmez'), findsOneWidget);
+    expect(find.textContaining('yalnız sınav adı ve sonucun var; adın görünmez'), findsOneWidget);
     await resim('B6-kart');
     if (!_surucuVar && !_iosSurucu) throw _Yapilmadi('kart ve gizlilik metni doğru; sistem paylaşım penceresini kapatacak sürücü yok');
     final y = _surucu('paylasim', sn: 60);

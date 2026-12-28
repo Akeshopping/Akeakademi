@@ -5979,7 +5979,7 @@ const icerikOzeti = q => {
 };
 /* Karantina: eğitmen kararı bekleyen sorular (tek kaynak: fabrika/karantina.json; tests/web-karantina.test.mjs ikisini eşler). Dosyada kalırlar ama havuza GİRMEZ;
    sayaç, konu stoku, deneme, hata tekrarı ve tüm çalışma yolları aynı havuzdan beslendiği için hepsi tutarlı kalır. Karar gelince kimlikler buradan ve karantina.json'dan çıkarılır. */
-const KARANTINA = new Set(["AKE-MAT-200-YKS-001", "AKE-MAT-200-YKS-002", "AKE-MAT-200-YKS-003", "AKE-MAT-200-YKS-004", "AKE-MAT-200-YKS-005", "AKE-MAT-200-YKS-006", "AKE-MAT-200-YKS-007", "AKE-MAT-200-YKS-008", "AKE-MAT-200-YKS-009", "AKE-MAT-200-YKS-010", "AKE-MAT-200-YKS-011", "AKE-MAT-200-YKS-012", "AKE-MAT-200-YKS-013", "AKE-MAT-200-YKS-014", "AKE-MAT-200-YKS-015", "AKE-MAT-200-YKS-016", "AKE-MAT-200-YKS-017", "AKE-MAT-200-YKS-018", "AKE-MAT-200-YKS-019", "AKE-MAT-200-YKS-020"]);
+const KARANTINA = new Set([]);   /* prova: canlıdaki havuz aynen */
 const hataEntries = () => Object.entries(S.mistakes).filter(([id, m]) => !KARANTINA.has(id) && !(m && m.q && KARANTINA.has(m.q.id)));
 const hataValues = () => hataEntries().map(e => e[1]);
 const HAVUZ = { ekq: null, nB: -1, nE: -1, nA: -1, liste: [], cakisma: [], tekrar: 0, sayi: 0 };

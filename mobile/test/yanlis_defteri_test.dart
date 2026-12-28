@@ -80,8 +80,8 @@ void main() {
       await t.pumpAndSettle();
       await gorunurDokun(t, _f('menu-yanlis'));
       expect(m.menuSayfasi, MenuSayfasi.yanlis);
-      expect(find.text('Tekrar edilecek (2)'), findsOneWidget);
-      expect(find.text('Öğrenilenler (1)'), findsOneWidget);
+      expect(find.text('Tekrar et (2)'), findsOneWidget);
+      expect(find.text('Öğrenildi (1)'), findsOneWidget);
       expect(find.textContaining('3 kez yanlış'), findsOneWidget);
       expect(find.text('Bugün tekrar'), findsOneWidget);
       expect(find.text('3 gün sonra'), findsOneWidget);
@@ -98,7 +98,7 @@ void main() {
     testWidgets('ders süzgeci yalnız o dersi gösterir ve çözülecek soruları da süzer', (t) async {
       final s = _sunucu({'q1': _k('q1'), 'q2': _k('q2', ders: 'fizik', konu: 'Hareket')});
       await _ac(t, s);
-      expect(find.text('Bugünkü 2 tekrarı çöz'), findsOneWidget);
+      expect(find.text('Bugünün 2 sorusunu çöz'), findsOneWidget);
       await gorunurDokun(t, _f('defter-ders-fizik'));
       expect(_f('defter-q1'), findsNothing);
       expect(_f('defter-q2'), findsOneWidget);
@@ -194,12 +194,12 @@ void main() {
       expect(_defter(s)['q1']['learned'], isTrue);
       expect(jsonEncode(_defter(s)['q2']), once);
       expect(s.belgeler['mistakes']!['baskaAlan'], {'x': 1});
-      expect(find.text('Tekrar edilecek (1)'), findsOneWidget);
+      expect(find.text('Tekrar et (1)'), findsOneWidget);
       expect(find.text('Öğrenilenlere taşındı'), findsOneWidget);
       await t.tap(find.text('Geri al'));
       await t.pumpAndSettle();
       expect(_defter(s)['q1']['learned'], isFalse);
-      expect(find.text('Tekrar edilecek (2)'), findsOneWidget);
+      expect(find.text('Tekrar et (2)'), findsOneWidget);
     });
 
     testWidgets('araya site yazması girerse yeniden okunur: sitedeki yeni kayıt silinmez', (t) async {
@@ -247,8 +247,8 @@ void main() {
       final s = _sunucu({'q1': _k('q1', dk: '2020-01-01'), 'q2': _k('q2', dk: '2099-01-01')});
       await ac(t, s, yukseklik: 1800);
       expect(find.text('1 sorunun tekrar zamanı geldi'), findsWidgets);
-      final satir = find.ancestor(of: find.text('Yanlış tekrarı'), matching: find.byType(Row)).first;
-      await gorunurDokun(t, find.descendant(of: satir, matching: find.byType(AkeDugme)));
+      expect(find.text('Yanlış tekrarı'), findsOneWidget); // sıradaki adım: eylemi kapı kartında
+      await gorunurDokun(t, find.byKey(const ValueKey('rota-odagi-eylem')));
       expect(_sonOturum(s)['tekrar'], ['q1']);
     });
 

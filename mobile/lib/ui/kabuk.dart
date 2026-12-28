@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
@@ -191,11 +193,13 @@ class _UstCubuk extends StatelessWidget {
               Semantics(
                 label: 'YKS $yil sınavına $kalanGun gün kaldı',
                 child: ExcludeSemantics(
-                  child: Row(key: const ValueKey('yks-sayaci'), mainAxisSize: MainAxisSize.min, children: [
+                  child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: math.max(60, MediaQuery.sizeOf(context).width - 2 * (genis ? 24 : 16) - 96 - 6 - 64)), // işarete en az 64 dp kalır
+                  child: FittedBox(fit: BoxFit.scaleDown, child: Row(key: const ValueKey('yks-sayaci'), mainAxisSize: MainAxisSize.min, children: [
                     Text('YKS\u2019ye\nkalan gün', textAlign: TextAlign.right, textScaler: TextScaler.noScaling, style: TextStyle(fontSize: 12, height: 1.16, color: t.murekkep2)),
                     const SizedBox(width: 7),
                     Text('$kalanGun', textScaler: TextScaler.noScaling, style: rakamStili(t.murekkep, genis ? 30 : 26, agirlik: FontWeight.w700)),
-                  ]),
+                  ]))),
                 ),
               ),
             ],

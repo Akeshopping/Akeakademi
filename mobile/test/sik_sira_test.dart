@@ -78,7 +78,7 @@ void main() {
       expect(ekranSirasi(t, id), sira, reason: id);
       await t.tap(find.text('secenek $id s$secim'));
       await t.pumpAndSettle();
-      expect(t.widget<Text>(find.byKey(const ValueKey('soru-ipucu'))).data, 'Seçimin: ${'ABCDE'[sira.indexOf(secim)]}');
+      expect(find.byKey(ValueKey('secili-${'ABCDE'[sira.indexOf(secim)]}')), findsOneWidget);
       await t.tap(find.text('Cevapla'));
       await t.pumpAndSettle();
       expect(s.cevaplar.values.single.last, (id, secim));

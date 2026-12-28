@@ -163,7 +163,7 @@ void main() {
       final m = await _ac(t, _hesap(soru: 12, denemeler: [e('a', 'TYT', 30, 17.5, 21), e('b', 'TYT', 30, 22.25, 9), e('c', 'TYT', 120, 71, 3)]), h: 3200);
       m.menuyeGit(MenuSayfasi.gelisim);
       await t.pumpAndSettle();
-      expect(find.textContaining('Mini TYT · 30 soru üzerinden, son 2 deneme. +4,75 net.'), findsOneWidget);
+      expect(find.textContaining('Mini TYT, 30 soru. Son 2 denemede +4,75 net.'), findsOneWidget);
       await _dokun(t, 'net-grup-TYT|tam');
       expect(find.textContaining('TYT: 1 deneme, 71 net.'), findsOneWidget);
       expect(find.byKey(const ValueKey('net-ozet')), findsNothing);

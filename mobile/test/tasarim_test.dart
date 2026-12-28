@@ -179,10 +179,10 @@ void main() {
       expect(m.acilisOynat, isTrue);
       await t.pumpWidget(AkeUygulamasi(model: m));
       await t.pump();
-      expect(find.text('Geç'), findsOneWidget);
+      expect(find.text('Animasyonu geç'), findsOneWidget);
       expect(find.byType(AcilisKatmani), findsOneWidget);
       await t.pump(const Duration(milliseconds: 1100));
-      expect(find.text('Geç'), findsOneWidget, reason: 'ortasında hâlâ oynuyor');
+      expect(find.text('Animasyonu geç'), findsOneWidget, reason: 'ortasında hâlâ oynuyor');
       await t.pump(const Duration(milliseconds: 1200));
       await t.pump(const Duration(milliseconds: 300));
       await t.pump();
@@ -200,11 +200,11 @@ void main() {
 
     testWidgets('"Geç" hemen bitirir ve giriş ekranı kullanılabilir kalır (ve açılış görüldü sayılır)', (t) async {
       ekran(t, 320, yukseklik: 640);
-      final s = SahteSunucu(), m = model(s, ayar: const <String, String>{'acilis_tur': 'ake'}); // yeni kullanıcının varsayılanı artık Eşik Kapısı: esik_kapisi_test.dart
+      final s = SahteSunucu(), m = model(s, ayar: const <String, String>{'acilis_tur': 'ake'}); // yeni kullanıcının varsayılanı artık Eşik Kapısı: acilis_sahneleri_test.dart
       await m.baslat();
       await t.pumpWidget(AkeUygulamasi(model: m));
       await t.pump();
-      await t.tap(find.text('Geç'));
+      await t.tap(find.text('Animasyonu geç'));
       await t.pump();
       await t.pump(const Duration(milliseconds: 10));
       expect(find.byType(AcilisKatmani), findsNothing);
@@ -226,7 +226,7 @@ void main() {
       await t.pumpWidget(AkeUygulamasi(model: m));
       await t.pump();
       await t.pump();
-      expect(find.text('Geç'), findsNothing);
+      expect(find.text('Animasyonu geç'), findsNothing);
       expect(m.acilisOynat, isFalse);
       expect(find.text('Ücretsiz başla'), findsOneWidget);
     });

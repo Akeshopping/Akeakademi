@@ -55,10 +55,10 @@ void main() {
     });
 
     testWidgets('ilk açılışta "Geç" görünür; dokununca biter ve giriş ekranı kalır', (t) async {
-      final m = await _ac(t, ayar: BellekAyar({'acilis_tur': 'ake'})); // yeni kullanıcının varsayılanı artık Eşik Kapısı: esik_kapisi_test.dart
+      final m = await _ac(t, ayar: BellekAyar({'acilis_tur': 'ake'})); // yeni kullanıcının varsayılanı artık Eşik Kapısı: acilis_sahneleri_test.dart
       expect(find.byType(AcilisKatmani), findsOneWidget);
-      expect(find.text('Geç'), findsOneWidget);
-      await t.tap(find.text('Geç'));
+      expect(find.text('Animasyonu geç'), findsOneWidget);
+      await t.tap(find.text('Animasyonu geç'));
       await t.pump(const Duration(milliseconds: 400));
       await t.pump(const Duration(milliseconds: 400));
       expect(m.acilisOynat, isFalse);
@@ -70,7 +70,7 @@ void main() {
       addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
       await _ac(t, ayar: BellekAyar());
       await t.pump(const Duration(milliseconds: 500));
-      expect(find.text('Geç'), findsNothing);
+      expect(find.text('Animasyonu geç'), findsNothing);
       expect(find.text('Ücretsiz başla'), findsOneWidget);
     });
   });

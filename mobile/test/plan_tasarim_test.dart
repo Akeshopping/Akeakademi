@@ -82,7 +82,7 @@ void main() {
       final tamam = t.getRect(find.byKey(const ValueKey('plan-tamamlananlar')));
       expect(t.getRect(find.text('Hareket konu özeti')).bottom, lessThan(tamam.top), reason: 'yarım görevler tamamlananlardan önce');
       expect(t.getRect(find.text('Paragraf: 25 soru')).top, greaterThan(tamam.top));
-      expect(find.text('Tamamlananlar · 1'), findsOneWidget);
+      expect(find.text('Tamamlananlar, 1'), findsOneWidget);
       expect(find.text('1 / 4'), findsOneWidget, reason: 'sayaç yalnız plan görevlerini sayar (haftalık mini deneme sayıya girmez)');
       expect(t.takeException(), isNull);
     });

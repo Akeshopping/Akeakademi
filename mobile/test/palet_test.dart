@@ -167,6 +167,9 @@ void main() {
       await t.pumpAndSettle();
       m.menuyeGit(MenuSayfasi.ayarlar);
       await t.pumpAndSettle();
+      await t.ensureVisible(find.byKey(const ValueKey('ozel-ac')));
+      await t.tap(find.byKey(const ValueKey('ozel-ac')));
+      await t.pumpAndSettle();
       await t.ensureVisible(find.byKey(const ValueKey('ozel-Deniz mavisi')));
       await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('ozel-Deniz mavisi')));
@@ -195,8 +198,8 @@ void main() {
       await t.pumpAndSettle();
       m.menuyeGit(MenuSayfasi.ayarlar);
       await t.pumpAndSettle();
-      expect(find.bySemanticsLabel(RegExp(r'Renk paleti: Mercan.*Seçili')), findsOneWidget);
-      expect(find.bySemanticsLabel(RegExp(r'Renk paleti: Zümrüt(?!.*Seçili)')), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp(r'Renk paleti: Baskı Kırmızısı.*Seçili')), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp(r'Renk paleti: Sedir Yeşili(?!.*Seçili)')), findsOneWidget);
       tutamak.dispose();
     });
   });

@@ -69,7 +69,10 @@ void main() {
           }
           // 3) şıklarla ilişki: sonuna kaydırınca SON şık Cevapla'nın üstünde kalır (örtülmez)
           final sonSik = uzun ? find.textContaining('Beşinci').last : find.text('e');
-          await t.scrollUntilVisible(sonSik, 300, scrollable: find.ancestor(of: sonSik, matching: find.byType(Scrollable)).first);
+          final kaydirici = find.ancestor(of: sonSik, matching: find.byType(Scrollable)).first;
+          await t.scrollUntilVisible(sonSik, 300, scrollable: kaydirici);
+          final konum = t.state<ScrollableState>(kaydirici).position;
+          konum.jumpTo(konum.maxScrollExtent); // sonuna kadar: şık görünür alandan uzun olabilir (test yazı tipi gerçeğinden geniştir)
           await t.pumpAndSettle();
           final son = _r(t, sonSik);
           expect(son.bottom, lessThanOrEqualTo(b.top + 0.5), reason: 'son şık Cevapla tarafından örtülüyor (şık alt ${son.bottom}, düğme üst ${b.top})');
@@ -103,18 +106,18 @@ void main() {
       await t.pumpWidget(const SizedBox());
     });
 
-    testWidgets('Soru Çöz adım rozeti 2× yazıda rakamı kesmez', (t) async {
+    testWidgets('Soru Çöz: bölüm başlıkları 2× yazıda kesilmeden okunur (adım rozetleri kaldırıldı)', (t) async {
       t.platformDispatcher.textScaleFactorTestValue = 2.0;
       addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
       final m = await ac(t, SahteSunucu());
       m.sekmeGit(1);
       await t.pumpAndSettle();
-      final rakam = find.byKey(const ValueKey('adim-no-1'));
-      // Üstte test uzunluğu paneli var; 2× yazıda adım 1 ekran dışına düşebilir, listeyi kaydırarak getir.
-      await t.scrollUntilVisible(rakam, 200, scrollable: find.byType(Scrollable).first);
-      expect(rakam, findsOneWidget);
-      final kutu = t.getSize(find.ancestor(of: rakam, matching: find.byType(Container)).first);
-      expect(t.getSize(rakam).height, lessThanOrEqualTo(kutu.height * 0.75), reason: 'rakam ${t.getSize(rakam).height} dp, rozet ${kutu.height} dp (yazılabilir kare ≈ %72)');
+      for (final ad in ['Kaç soru?', 'Sınav']) {
+        final baslik = find.text(ad);
+        await t.scrollUntilVisible(baslik, 200, scrollable: find.byType(Scrollable).hitTestable().first);
+        expect(t.renderObject<RenderParagraph>(find.descendant(of: baslik, matching: find.byType(RichText))).didExceedMaxLines, isFalse, reason: ad);
+      }
+      expect(t.takeException(), isNull);
       await t.pumpWidget(const SizedBox());
     });
 

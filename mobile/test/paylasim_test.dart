@@ -83,7 +83,7 @@ void main() {
       final (k, yil) = cizilenler.single;
       expect([k.baslik, k.net, k.dogru, k.yanlis, k.bos, yil], ['TYT denemesi · mini', 18, 20, 8, 2, '2028'], reason: 'en son deneme ve hesabın sınav yılı');
       expect(k.baslik.contains('Gizli Ad'), isFalse);
-      expect(find.textContaining('Adın, e-postan ve çözdüğün sorular görünmez'), findsOneWidget);
+      expect(find.textContaining('yalnız sınav adı ve sonucun var; adın görünmez'), findsOneWidget);
       expect(gidenler, isEmpty);
       await t.tap(find.text('Paylaş'));
       await t.pumpAndSettle();

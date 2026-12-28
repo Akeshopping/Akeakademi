@@ -44,7 +44,7 @@ void main() {
     await t.pumpAndSettle();
 
     await sorulariAc(t);
-    expect(find.text('Hangi sınava çalışıyorsun?'), findsOneWidget);
+    expect(find.byKey(const ValueKey('soru-sekme-0')), findsOneWidget);
     await t.tap(find.text('TYT'));
     await t.pumpAndSettle();
     await t.tap(find.text('Matematik'));
@@ -139,7 +139,7 @@ void main() {
     await t.pumpWidget(AkeUygulamasi(model: model));
     await t.pumpAndSettle();
     await sorulariAc(t);
-    expect(find.text('Hangi sınava çalışıyorsun?'), findsOneWidget);
+    expect(find.byKey(const ValueKey('soru-sekme-0')), findsOneWidget);
     await t.tap(find.text('TYT'));
     await t.pumpAndSettle();
     await t.tap(find.text('Matematik'));
@@ -175,7 +175,7 @@ void main() {
     await t.tap(find.text('Tekrar dene'));
     await t.pumpAndSettle();
     await sorulariAc(t);
-    expect(find.text('Hangi sınava çalışıyorsun?'), findsOneWidget);
+    expect(find.byKey(const ValueKey('soru-sekme-0')), findsOneWidget);
   });
 
   testWidgets('soru servisi kapalıysa anlaşılır durum ekranı', (t) async {

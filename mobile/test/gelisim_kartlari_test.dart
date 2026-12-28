@@ -50,7 +50,7 @@ void main() {
     for (final k in ['seri-0-tam', 'seri-1-tam', 'seri-2-korunan', 'seri-3-tam', 'seri-4-bugun', 'seri-5-gelecek', 'seri-6-gelecek']) {
       expect(_f(k), findsOneWidget, reason: k);
     }
-    expect(find.textContaining('Bu haftanın koruması kullanıldı.'), findsOneWidget);
+    expect(find.textContaining('Bu haftaki hak kullanıldı.'), findsOneWidget);
     expect(find.bySemanticsLabel('Çarşamba: seri koruması kullanıldı'), findsOneWidget);
     h.dispose();
   });
@@ -72,7 +72,7 @@ void main() {
     expect(find.bySemanticsLabel('Örnek konu: %60, 5 soru'), findsOneWidget);
     expect(_f('isi-coz'), findsNothing);
     await gorunurDokun(t, _f('isi-Örnek konu'));
-    expect(t.widget<Text>(_f('isi-secili')).data, 'Örnek konu · %60, 5 soru');
+    expect(t.widget<Text>(_f('isi-secili')).data, 'Örnek konu: %60, 5 soru');
     await gorunurDokun(t, _f('isi-Sayılar'));
     await gorunurDokun(t, _f('isi-coz'));
     final s = t.widget<SoruEkrani>(find.byType(SoruEkrani));

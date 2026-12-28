@@ -8256,7 +8256,7 @@ function gunlukProgram() {
   out.push({ id: "hedef", t: `${goal} soru çöz`, s: `Bugün ${day.q}/${goal}`, done: day.q >= goal, a: "quick", k: "mix", l: "Karışık test" });
   if (G.m0 || tekrarBekleyen().length) { const n = tekrarBekleyen().length; out.push({ t: "Yanlış tekrarı", s: n ? `${n} sorunun tekrar zamanı geldi` : "Bugünkü tekrarlar bitti", done: !n, a: "mistDue", l: "Başla" }); }
   if (G.k0 || dueCount()) { const n = dueCount(); out.push({ t: "Kart tekrarı", s: n ? `${n} kart bekliyor` : "Bugünkü kartlar bitti", done: !n, a: "go", h: "kartlar", l: "Aç" }); }
-  G.w.forEach(x => { if (!SUBJ[x.s]) return; const n = tp[x.s + "|" + x.t] || 0; out.push({ t: `${SUBJ[x.s].n}: ${x.t}`, s: `10 soru, bugün ${Math.min(n, 10)}/10`, done: n >= 10, a: "topicStart", ds: x.s, dt: x.t, l: "Çöz" }); });
+  G.w.forEach(x => { if (!SUBJ[x.s]) return; const n = tp[x.s + "|" + x.t] || 0, stok = gensOf(x.s, x.t).length ? 10 : poolOf(x.s, { topic: x.t }).length, h = Math.min(10, stok); if (!h && soruSayisi()) return; const hd = h || 10; out.push({ t: `${SUBJ[x.s].n}: ${x.t}`, s: `${hd} soru, bugün ${Math.min(n, hd)}/${hd}`, done: n >= hd, a: "topicStart", ds: x.s, dt: x.t, l: "Çöz" }); });
   if (G.den && denemeKurulur(defaultExam(), "quarter")) { const ok = S.exams.some(e => dayKey(new Date(e.date)) === bugun); out.push({ t: `Mini ${EXAMS[defaultExam()].n} denemesi`, s: "Haftalık durum kontrolü, süreli", done: ok, a: "quick", k: "mini", l: "Başla", haftalik: true }); }
   return out;
 }

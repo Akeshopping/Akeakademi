@@ -52,7 +52,7 @@ void main() {
     await t.pump(const Duration(seconds: 1));
     final ro = t.renderObject<RenderRepaintBoundary>(find.byKey(k));
     await t.runAsync(() async {
-      final png = await (await ro.toImage(pixelRatio: 1)).toByteData(format: ui.ImageByteFormat.png);
+      final png = await (await ro.toImage(pixelRatio: ro.size.shortestSide < 600 ? 2 : 1.5)).toByteData(format: ui.ImageByteFormat.png);
       File('$_dizin/$ad.png')
         ..createSync(recursive: true)
         ..writeAsBytesSync(png!.buffer.asUint8List());
@@ -60,12 +60,12 @@ void main() {
   }
 
   for (final (ad, w, h, olcek, koyu, palet, dar) in _yapilar) {
-    Future<(UygulamaModeli, GlobalKey)> kur(WidgetTester t, {bool giris = false}) async {
+    Future<(UygulamaModeli, GlobalKey)> kur(WidgetTester t, {bool giris = false, bool abonelik = false}) async {
       t.platformDispatcher.textScaleFactorTestValue = olcek;
       addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
       ekran(t, w, yukseklik: h);
       KapiSahnesi.sonKare = 0;
-      final s = ornekSunucu();
+      final s = ornekSunucu()..magazaPaketAcik = abonelik;
       final api = AkeApi(taban: 'https://test.ake', istemci: s.istemci, depo: BellekDeposu(giris ? null : SahteSunucu.anahtar));
       final m = UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali'}))..magaza = SahteMagaza();
       await m.baslat();
@@ -107,6 +107,15 @@ void main() {
         if (!dar) await kaydir(t, k, s.name);
       }
       expect(t.takeException(), isNull);
+      await t.pumpWidget(const SizedBox());
+    }, skip: _dizin == null);
+
+    testWidgets('$ad: etkin mağaza aboneliği', (t) async {
+      final (m, k) = await kur(t, abonelik: true);
+      m.menuyeGit(MenuSayfasi.paket);
+      await t.pumpAndSettle();
+      await yaz(t, k, '$ad-paket-yonet');
+      expect(find.byKey(const ValueKey('paket-yonet')), findsOneWidget);
       await t.pumpWidget(const SizedBox());
     }, skip: _dizin == null);
 

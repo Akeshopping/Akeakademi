@@ -11361,13 +11361,13 @@ function render() {
 function arkaCiz() {
   const r = route(), act = document.activeElement, SEC = "input,textarea", metin = e => e.tagName === "TEXTAREA" || /^(text|email|search|tel|url|number)$/.test(e.type);
   const ad = e => { const f = e.closest("form"); return [f ? f.dataset.s || f.dataset.f || f.id : "", e.id, e.name].join("|"); };
-  const yazili = [...APP.querySelectorAll(SEC)].filter(e => metin(e) && (e.id || e.name) && e.value !== e.defaultValue).map(e => { let im = null; try { im = [e.selectionStart, e.selectionEnd]; } catch (x) { } return { k: ad(e), v: e.value, odak: e === act, im }; });
+  const yazili = [...APP.querySelectorAll(SEC)].filter(e => metin(e) && (e.id || e.name) && (e.value !== e.defaultValue || e === act)).map(e => { let im = null; try { im = [e.selectionStart, e.selectionEnd]; } catch (x) { } return { k: ad(e), v: e.value === e.defaultValue ? null : e.value, odak: e === act, im }; });   /* dokunulmuş ama henüz yazılmamış alanın yalnız odağı korunur */
   render();
   if (!yazili.length || route() !== r) return;
   const yeni = [...APP.querySelectorAll(SEC)].filter(metin);
   yazili.forEach(y => {
     const e = yeni.find(x => ad(x) === y.k); if (!e) return;
-    e.value = y.v; if (!y.odak) return;
+    if (y.v !== null) e.value = y.v; if (!y.odak) return;
     const d = e.closest("details"); if (d) d.open = true;
     e.focus({ preventScroll: true }); if (y.im && y.im[0] !== null) try { e.setSelectionRange(y.im[0], y.im[1]); } catch (x) { }
   });

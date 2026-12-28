@@ -6,6 +6,9 @@ on:
     branches: [main]
 permissions:
   contents: read
+concurrency:
+  group: testler-${{ github.ref }}
+  cancel-in-progress: true   # aynı dalda art arda push: eski koşu iptal (boşa dakika yanmaz)
 jobs:
   node-testleri:
     runs-on: ubuntu-latest
@@ -14,6 +17,14 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node --import ./tests/yardim/ag-kapali.mjs --test tests/*.test.mjs tests/panel/*.test.mjs
+  karantina-engeli:
+    name: ENGEL · web ve D1 karantina listeleri ayrışamaz
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node --import ./tests/yardim/ag-kapali.mjs --test tests/karantina-ayrisma-engeli.test.mjs tests/web-karantina.test.mjs tests/mat200-kaynak-listesi.test.mjs tests/ais-kabul-esitligi.test.mjs tests/ais-karar-uygula.test.mjs
   tarayici-regresyonlari:
     runs-on: ubuntu-latest
     timeout-minutes: 25

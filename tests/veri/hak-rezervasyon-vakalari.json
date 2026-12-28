@@ -1,0 +1,17 @@
+{
+  "aciklama": "Ücretsiz hesapta testin ayıracağı hak: min(istenen, kalan hak, stok). Aynı tablo hem gerçek sunucu koduyla (tests/hak-rezervasyon-istemci-uyum.test.mjs) hem mobil istemci hesabıyla (mobile/test/test_uzunlugu_test.dart) sınanır. zorlukStok: konudaki çözülebilir soru sayısı (zorluk 1/2/3); zorluk alanı doluysa yalnız o zorluk sayılır.",
+  "gunlukLimit": 20,
+  "vakalar": [
+    { "ad": "stok ve hak yeter", "zorlukStok": { "1": 4, "2": 4, "3": 4 }, "istenen": 5, "zorluk": null, "kalan": 20, "beklenen": 5, "neden": "yok" },
+    { "ad": "10 isteniyor, konuda 12 soru var", "zorlukStok": { "1": 4, "2": 4, "3": 4 }, "istenen": 10, "zorluk": null, "kalan": 20, "beklenen": 10, "neden": "yok" },
+    { "ad": "10 isteniyor, konuda yalnız 3 soru var", "zorlukStok": { "1": 1, "2": 1, "3": 1 }, "istenen": 10, "zorluk": null, "kalan": 20, "beklenen": 3, "neden": "stok" },
+    { "ad": "5 isteniyor, konuda 3 soru var", "zorlukStok": { "1": 1, "2": 1, "3": 1 }, "istenen": 5, "zorluk": null, "kalan": 20, "beklenen": 3, "neden": "stok" },
+    { "ad": "3 isteniyor, konuda 3 soru var (tam sığar)", "zorlukStok": { "1": 1, "2": 1, "3": 1 }, "istenen": 3, "zorluk": null, "kalan": 20, "beklenen": 3, "neden": "yok" },
+    { "ad": "10 isteniyor, kalan hak 4", "zorlukStok": { "1": 10, "2": 10, "3": 10 }, "istenen": 10, "zorluk": null, "kalan": 4, "beklenen": 4, "neden": "hak" },
+    { "ad": "5 isteniyor, kalan hak 4 ve stok 2: stok daha dar", "zorlukStok": { "1": 1, "2": 1, "3": 0 }, "istenen": 5, "zorluk": null, "kalan": 4, "beklenen": 2, "neden": "stok" },
+    { "ad": "kalan hak tam 1", "zorlukStok": { "1": 10, "2": 10, "3": 10 }, "istenen": 10, "zorluk": null, "kalan": 1, "beklenen": 1, "neden": "hak" },
+    { "ad": "zor soru: konuda 10 zor var, 5 isteniyor", "zorlukStok": { "1": 6, "2": 6, "3": 10 }, "istenen": 5, "zorluk": 3, "kalan": 20, "beklenen": 5, "neden": "yok" },
+    { "ad": "zor soru: konuda yalnız 2 zor var, 10 isteniyor", "zorlukStok": { "1": 8, "2": 8, "3": 2 }, "istenen": 10, "zorluk": 3, "kalan": 20, "beklenen": 2, "neden": "stok" },
+    { "ad": "kolay soru: kalan hak 3, stok 9, 5 isteniyor", "zorlukStok": { "1": 9, "2": 0, "3": 0 }, "istenen": 5, "zorluk": 1, "kalan": 3, "beklenen": 3, "neden": "hak" }
+  ]
+}

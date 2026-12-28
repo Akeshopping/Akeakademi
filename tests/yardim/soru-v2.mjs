@@ -72,7 +72,7 @@ export async function kur({ bayrak = "1", ekEnv = {}, kanonik = true } = {}) {
   /* soru API çağrısı. origin: varsayılan aynı-origin; null → Origin başlığı yok */
   async function api(yol, { m = "POST", govde, cookie, origin = KOK, ek = {}, ham } = {}) {
     const basliklar = { "content-type": "application/json", ...(cookie ? { cookie } : {}), ...(origin ? { origin } : {}), ...ek };
-    const r = await soruMod.onRequest({ request: new Request(KOK + "/api/soru/" + yol, { method: m, headers: basliklar, body: m === "GET" ? undefined : (ham !== undefined ? ham : (govde === undefined ? undefined : JSON.stringify(govde))) }), env, params: { yol: yol.split("/") } });
+    const r = await soruMod.onRequest({ request: new Request(KOK + "/api/soru/" + yol, { method: m, headers: basliklar, body: m === "GET" ? undefined : (ham !== undefined ? ham : (govde === undefined ? undefined : JSON.stringify(govde))) }), env, params: { yol: yol.split("?")[0].split("/") } });
     const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch (e) { }
     return { s: r.status, j, t, h: r.headers };
   }
@@ -82,7 +82,7 @@ export async function kur({ bayrak = "1", ekEnv = {}, kanonik = true } = {}) {
 }
 
 /* sentetik soru tohumu (gerçek banka metni YOK). cozum belirteci: "COZUM-<id>" (sızıntı aramaları için) */
-export function tohumla(DB, n, { onek = "t", s = "mat", konular = ["K1"], zorluklar = [1, 2, 3], durum = "banka", kopya = 0 } = {}) {
+export function tohumla(DB, n, { onek = "t", s = "mat", konular = ["K1"], zorluklar = [1, 2, 3], durum = "onayli", kopya = 0 } = {}) {
   const ins = DB.db.prepare("INSERT INTO soru (id, s, t, d, json, durum, tarih, karar, kaynak, rk, h, govde, a, x, kopya_of) VALUES (?, ?, ?, ?, NULL, ?, 0, 0, 'gomulu', ?, ?, ?, ?, ?, ?)");
   DB.db.exec("BEGIN");
   for (let i = 0; i < n; i++) {

@@ -2,6 +2,7 @@
 // (Premium rota/analiz aynı tabloyu okur); çevrimdışıyken kuyrukta bekler, tekrar gönderimde çift gitmez, hesaplar karışmaz; kabul edilmeyen cevap SİLİNMEZ, arşive alınır. Gerçek Chromium + gerçek index.html + SENTETİK arka uç.
 // Çalıştırma: node tests/web-cevap-kuyruk.mjs   (Playwright + chromium gerekir)
 import { createRequire } from "module"; import http from "node:http"; import { readFileSync } from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+import { anahtarEnjekte } from "./yardimci/web-sahte.mjs";
 const require = createRequire(process.cwd() + "/"); const pw = require("playwright");
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const srv = http.createServer((q, r) => { const f = q.url.split("?")[0]; if (f === "/" || f === "/index.html") { r.setHeader("content-type", "text/html; charset=utf-8"); return r.end(readFileSync(KOK + "/index.html")); } r.statusCode = 404; r.end(); });
@@ -48,6 +49,7 @@ async function sayfa(durum, c0) {
     if (y === "/api/hesap/sil") return r.fulfill(J({ ok: true }));
     return r.fulfill(J({}, 404));
   });
+  await anahtarEnjekte(p);
   await p.goto(URL0 + "#bugun", { waitUntil: "load" });
   await p.waitForFunction(() => HESAP.hazir, null, { timeout: 8000 }); await p.waitForTimeout(400);
   return { c, p, web, kayitlar, kotalar, hatalar };
@@ -59,7 +61,7 @@ const coz = (p, n, { yanlis = [], gen = [], onayla = false, once = null } = {}) 
   if (onayla) { for (let i = 0; i < 30 && !RUN; i++) { if (UI.kotaBekleyen) ACT.kotaOnayla(); await new Promise(r => setTimeout(r, 100)); } }
   await new Promise(r => setTimeout(r, 400));
   const secimler = [];
-  for (let i = 0; i < RUN.qs.length; i++) { RUN.cur = i; const o = yanlis.includes(i) ? (RUN.qs[i].a + 1) % RUN.qs[i].o.length : RUN.qs[i].a; secimler.push(o); pickAnswer(o); }
+  for (let i = 0; i < RUN.qs.length; i++) { RUN.cur = i; const o = yanlis.includes(i) ? (RUN.qs[i].a + 1) % RUN.qs[i].o.length : RUN.qs[i].a; secimler.push(o); pickAnswer(o); ACT.answer(); }
   return { id: RUN.id, secimler, n: RUN.qs.length };
 }, [n, yanlis, gen, onayla]);
 const oku = (p, k) => p.evaluate(k => { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch (e) { return "bozuk"; } }, k);

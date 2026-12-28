@@ -52,7 +52,7 @@ for (const [vad, w, h] of VP) for (const tema of ["light", "dark"]) for (const y
   await p.goto(`http://127.0.0.1:${PORT}/#bugun`); await p.waitForTimeout(1800);
   for (const [ead, hedef] of EKRANLAR) {
     if (hedef.startsWith("run")) {
-      await p.evaluate(coz => { const q = findQ("AKE-MAT-200-YKS-005"); startRun({ kind: "practice", title: "Örnek", qs: [q], mode: "study", force: true, canli: true }); if (coz) { const b = document.querySelector('.opt[data-a="pick"]'); b && b.click(); } }, hedef === "run-cozum");
+      await p.evaluate(coz => { const q = findQ("AKE-MAT-200-YKS-005"); startRun({ kind: "practice", title: "Örnek", qs: [q], mode: "study", force: true, canli: true }); if (coz) { const b = document.querySelector('.opt[data-a="pick"]'); b && b.click(); const c = document.querySelector('[data-a="answer"]'); c && c.click(); } }, hedef === "run-cozum");
     } else { await p.evaluate(x => { location.hash = x; }, hedef); }
     await p.waitForTimeout(500);
     const pozisyonlar = [0, 0.5, 1], birlesik = { tasma: [], ortulen: new Set(), kucuk: new Set(), dar: 0 };

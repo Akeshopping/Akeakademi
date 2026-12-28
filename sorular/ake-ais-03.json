@@ -1,0 +1,2674 @@
+[
+ {
+  "id": "AKE-AIS1-AYT-MAT-004",
+  "s": "amat",
+  "t": "Polinomlar",
+  "d": 3,
+  "q": "Gerçel r_{1}, r_{2}, r_{3} sayıları için\n\nP(x) = (x - r_{1})(x - r_{2})(x - r_{3})\n\nbiçiminde tanımlanan üçüncü dereceden bir P(x) polinomunun, P(x^{2}) polinomunu tam böldüğü (yani P(x^{2}) polinomunun P(x) ile bölümünden kalanın 0 olduğu) bilinmektedir.\nBuna göre, bu koşulu sağlayan kaç farklı P(x) polinomu yazılabilir?",
+  "o": [
+   "3",
+   "4",
+   "5",
+   "6",
+   "8"
+  ],
+  "a": 3,
+  "x": "P(x)'in her gerçel kökü r, P(x^{2})'nin de kökü olacağından r^{2} de P(x)'in kökü olmalıdır. |r| > 1 ise r, r^{2}, r^{4}, … ve 0 < |r| < 1 ise r^{2}, r^{4}, r^{8}, … sonsuz sayıda farklı kök üreteceğinden bu mümkün değildir. Dolayısıyla tüm kökler {-1, 0, 1} kümesinden seçilmelidir: P(x) = x^{a}(x - 1)^{b}(x + 1)^{c} (a, b, c ≥ 0 ve a + b + c = 3). Bu durumda P(x^{2}) = x^{2a}(x - 1)^{b}(x + 1)^{b}(x^{2} + 1)^{c} olur. P(x) | P(x^{2}) bölünebilmesi için (x+1) çarpanının kuvveti gereği c ≤ b sağlanmalıdır. a + b + c = 3 ve c ≤ b koşulunu sağlayan (a,b,c) üçlüleri: c = 0 için (3,0,0), (2,1,0), (1,2,0), (0,3,0); c = 1 için (1,1,1), (0,2,1) olmak üzere toplam **6** tanedir."
+ },
+ {
+  "id": "AKE-AIS1-TYT-GEO-005",
+  "s": "geo",
+  "t": "Çokgenler ve dörtgenler",
+  "d": 2,
+  "q": "Bir ABCD yamuğunda [AB] ∥ [DC] olup kenar uzunlukları\n|AB| = 25 cm, |DC| = 15 cm, |AD| = 6 cm ve |BC| = 8 cm'dir.\nBuna göre ABCD yamuğunun alanı kaç cm^{2}'dir?",
+  "o": [
+   "72",
+   "80",
+   "96",
+   "120",
+   "140"
+  ],
+  "a": 2,
+  "x": "C köşesinden [AD]'ye paralel çizilip [AB]'yi K noktasında kessin. AKCD paralelkenar olacağından |AK| = 15 cm, |CK| = 6 cm ve |KB| = 25 - 15 = 10 cm olur. Kenarları 6, 8, 10 olan CKB üçgeni 6^{2} + 8^{2} = 10^{2} eşitliğiyle dik üçgendir (m(∠KCB) = 90°). Bu üçgende [KB] tabanına inen yükseklik h için alan eşitliğinden 6 · 8 = 10 · h ⇒ h = 4,8 cm bulunur. Yamuğun alanı (25 + 15)/(2) · 4,8 = 20 · 4,8 = 96 cm^{2}'dir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-GEO-011",
+  "s": "geo",
+  "t": "Analitik geometri ve doğru denklemleri",
+  "d": 2,
+  "q": "Dik koordinat düzleminde d_{1}: 3x + 4y - 24 = 0 doğrusu x-eksenini A, y-eksenini B noktasında kesmektedir.\nKöşeleri A, B, C olan bir ABC üçgeninde m(∠ACB) = 90° ve |AC| = |BC|'dir.\nC noktası koordinat düzleminin 1. bölgesinde (eksenler hariç) bulunduğuna göre, C noktasının orijine olan uzaklığı kaç birimdir?",
+  "o": [
+   "√{2}",
+   "5",
+   "5√{2}",
+   "7√{2}",
+   "10"
+  ],
+  "a": 3,
+  "x": "3x + 4y = 24 doğrusu eksenleri A(8, 0) ve B(0, 6) noktalarında keser. |AB| = 10 ve [AB]'nin orta noktası M(4, 3)'tür. Dik ve ikizkenar ABC üçgeninde MA⃗ = (4, -3) vektörünü M etrafında 90° döndürerek C için iki aday bulunur: (4, 3) + (3, 4) = (7, 7) ve (4, 3) - (3, 4) = (1, -1). C noktası 1. bölgede olduğundan C(7, 7)'dir. Orijine uzaklığı |OC| = √{7^{2} + 7^{2}} = 7√{2} birimdir."
+ },
+ {
+  "id": "AKE-AIS1-TYT-GEO-016",
+  "s": "geo",
+  "t": "Özel üçgenler ve dik üçgen",
+  "d": 2,
+  "q": "Köşeleri A, B, C, D olan ve A ile C köşeleri BD doğrusunun farklı taraflarında bulunan bir ABCD dışbükey dörtgeninde;\n- m(∠BAD) = 120°,\n- m(∠BCD) = 90°,\n- |AB| = 7 cm, |AD| = 8 cm ve |BC| = 5 cm'dir.\nBuna göre |CD| uzunluğu kaç cm'dir?",
+  "o": [
+   "4√{2}",
+   "8",
+   "4√{6}",
+   "10",
+   "12"
+  ],
+  "a": 4,
+  "x": "△ ABD'de m(∠BAD) = 120° olduğundan BA kenarı A yönünde uzatılıp D'den bu uzantıya DH dikmesi indirilir. △ DAH (30°-60°-90° üçgeni) için |AD| = 8 ⇒ |AH| = 4 cm ve |DH| = 4√{3} cm olur. Dik △ BHD'de |BH| = 7 + 4 = 11 cm olduğundan |BD|^{2} = 11^{2} + (4√{3})^{2} = 121 + 48 = 169 ⇒ |BD| = 13 cm bulunur. Dik △ BCD'de (5-12-13 üçgeni) |CD| = √{13^{2} - 5^{2}} = 12 cm'dir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-017",
+  "s": "amat",
+  "t": "Türev ve uygulamaları",
+  "d": 3,
+  "q": "Gerçel sayılar kümesinde tanımlı ve türevlenebilir bir f fonksiyonunun türevi, a ve b birer tam sayı olmak üzere\n\nf'(x) = (x - 1)(x^{2} - ax + b)\n\nbiçimindedir.\nf fonksiyonunun **yalnızca bir** yerel ekstremum noktası bulunduğu ve f''(1) = 4 olduğu bilindiğine göre, a'nın alabileceği kaç farklı tam sayı değeri vardır?",
+  "o": [
+   "5",
+   "7",
+   "8",
+   "9",
+   "11"
+  ],
+  "a": 3,
+  "x": "Çarpımın türevinden f''(x) = (x^{2} - ax + b) + (x - 1)(2x - a) ⇒ f''(1) = 1 - a + b = 4 ⇒ b = a + 3 bulunur. Her yerde türevlenebilir f fonksiyonunun yerel ekstremumları, f'(x)'in işaret değiştirdiği noktalardır. Q(x) = x^{2} - ax + b için Q(1) = 4 ≠ 0 olduğundan x = 1 basit köktür. Eğer Δ > 0 olsaydı Q(x)'in 1'den farklı iki basit kökü daha olur ve f tam 3 yerel ekstremuma sahip olurdu. Yalnızca 1 ekstremum olması için Δ ≤ 0 (Δ < 0 veya çift katlı kök) olmalıdır: Δ = a^{2} - 4(a + 3) = (a - 6)(a + 2) ≤ 0 ⇒ -2 ≤ a ≤ 6. Bu aralıktaki tam sayılar {-2, -1, 0, 1, 2, 3, 4, 5, 6} olup toplam **9** tanedir."
+ },
+ {
+  "id": "AKE-AIS1-TYT-GEO-025",
+  "s": "geo",
+  "t": "Benzerlik ve üçgende alan",
+  "d": 2,
+  "q": "Bir ABC üçgeninde D ∈ [AB] ve E ∈ [AC] noktaları için [DE] ∥ [BC]'dir.\n|AD| = 4 cm ve |DB| = 2 cm olup [DC] doğru parçası çizilmiştir.\nDEC üçgeninin alanı 6 cm^{2} olduğuna göre, ABC üçgeninin alanı kaç cm^{2}'dir?",
+  "o": [
+   "18",
+   "24",
+   "27",
+   "30",
+   "36"
+  ],
+  "a": 2,
+  "x": "[DE] ∥ [BC] olduğundan Thales teoremi gereği (|AE|)/(|EC|) = (|AD|)/(|DB|) = (4)/(2) = 2'dir. Aynı yüksekliğe sahip △ ADE ve △ DEC için Alan(ADE) = 2 · Alan(DEC) = 12 cm^{2} olur. △ ADE ∼ △ ABC benzerlik oranı (4)/(6) = (2)/(3) olduğundan alan oranı (4)/(9)'dur; buradan Alan(ABC) = 12 · (9)/(4) = 27 cm^{2} bulunur."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-029",
+  "s": "amat",
+  "t": "Diziler",
+  "d": 2,
+  "q": "Pozitif terimli bir (a_{n}) geometrik dizisinin ilk üç terimi sırasıyla a_{1}, a_{2}, a_{3}'tür.\n- a_{1}, a_{2} + 8 ve a_{3} sayıları bu sırayla bir aritmetik dizinin ardışık üç terimidir.\n- a_{1} + a_{2} + a_{3} = 52'dir.\nBuna göre, (a_{n}) geometrik dizisinin 4. terimi olan a_{4}'ün alabileceği değerlerin toplamı kaçtır?",
+  "o": [
+   "(112)/(3)",
+   "(316)/(3)",
+   "108",
+   "(328)/(3)",
+   "112"
+  ],
+  "a": 3,
+  "x": "Aritmetik dizi şartından a_{1} + a_{3} = 2(a_{2} + 8) = 2a_{2} + 16 yazılır. a_{1} + a_{2} + a_{3} = 52 ⇒ 3a_{2} + 16 = 52 ⇒ a_{2} = 12 ve a_{1} + a_{3} = 40 bulunur. Geometrik dizi gereği a_{1} a_{3} = a_{2}^{2} = 144 olduğundan (a_{1}, a_{3}) ikilisi (4, 36) veya (36, 4) olabilir: r = 3 ⇒ a_{4} = 108, r = (1)/(3) ⇒ a_{4} = (4)/(3). Toplam 108 + (4)/(3) = (328)/(3)'tür."
+ },
+ {
+  "id": "AKE-AIS1-TYT-GEO-030",
+  "s": "geo",
+  "t": "Çember ve daire",
+  "d": 3,
+  "q": "Merkezi O olan bir çemberde [AB] ve [CD] kirişleri çemberin içindeki bir P noktasında dik kesişmektedir.\n|AP| = 2 cm, |PB| = 12 cm ve |CP| = 4 cm olduğuna göre, bu dairenin alanı kaç π cm^{2}'dir?",
+  "o": [
+   "26",
+   "40",
+   "49",
+   "50",
+   "74"
+  ],
+  "a": 3,
+  "x": "Kirişler kesişiminden (|AP|·|PB| = |CP|·|PD|) 2 · 12 = 4 · |PD| ⇒ |PD| = 6 cm bulunur. Merkezden [AB] (14 cm) ve [CD] (10 cm) kirişlerine indirilen dikmelerin ayakları sırasıyla orta noktalar olan M ve N olsun; |AM| = 7 cm, |PM| = 7 - 2 = 5 cm, |CN| = 5 cm, |PN| = 5 - 4 = 1 cm olur. OMPN dikdörtgeninden |OM| = |PN| = 1 cm gelir. △ OMA'da R^{2} = 7^{2} + 1^{2} = 50 ⇒ Alan = 50π cm^{2}'dir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-033",
+  "s": "amat",
+  "t": "İntegral ve alan",
+  "d": 3,
+  "q": "Gerçel sayılar kümesinde sürekli bir f fonksiyonu tek fonksiyondur (her x ∈ ℝ için f(-x) = -f(x)) ve x ≥ 0 için\n\nf(x) = x^{2} - ax (a > 0, a ∈ ℝ)\n\nbiçiminde tanımlıdır.\ny = f(x) eğrisi ile x-ekseni arasında [-3, 3] aralığında kalan **toplam alan** 18 birimkare olduğuna göre,\n\n∫_{-3}^{6} f(x) dx\n\nintegralinin değeri kaçtır?",
+  "o": [
+   "-18",
+   "-9",
+   "0",
+   "9",
+   "27"
+  ],
+  "a": 3,
+  "x": "f tek fonksiyon olduğundan [-3, 3]'teki toplam alan [0, 3]'teki alanın 2 katıdır: ∫_{0}^{3} |x^{2} - ax| dx = 9. Eğer 0 < a < 3 olsaydı alan (a^{3})/(3) - (9a)/(2) + 9 < 9 kalacağından çözüm vermez; a ≥ 3 için ∫_{0}^{3} (ax - x^{2}) dx = (9a)/(2) - 9 = 9 ⇒ a = 4 bulunur. Tek fonksiyon simetrisinden ∫_{-3}^{3} f(x) dx = 0 olduğu için ∫_{-3}^{6} f(x) dx = ∫_{3}^{6} (x^{2} - 4x) dx = [(x^{3})/(3) - 2x^{2}]_{3}^{6} = 0 - (9 - 18) = 9'dur."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-035",
+  "s": "mat",
+  "t": "Kümeler",
+  "d": 3,
+  "q": "Bir spor kulübündeki 56 sporcunun her biri yüzme (Y), tenis (T) ve voleybol (V) branşlarından **en az birini** yapmaktadır. Bu sporcularla ilgili aşağıdaki bilgiler verilmektedir:\n- Üç branşı da yapan sporcu yoktur (Y ∩ T ∩ V = ∅).\n- Yalnızca bir branş yapanların sayısı, tam olarak iki branş yapanların sayısının 3 katıdır.\n- Yüzme yapan sporcuların sayısı 10, tenis yapan sporcuların sayısı 17'dir.\n- Hem tenis hem de voleybol yapan sporcuların sayısı, hem yüzme hem de tenis yapan sporcuların sayısının 2 katıdır.\n\nBuna göre **yalnızca voleybol** yapan sporcu sayısı **en az** kaç olabilir?",
+  "o": [
+   "29",
+   "30",
+   "31",
+   "33",
+   "43"
+  ],
+  "a": 2,
+  "x": "Yalnız 1 branş (a+b+c), tam 2 branş (x+y+z) ve Y ∩ T ∩ V = ∅ olmak üzere a+b+c = 3(x+y+z) ve toplam 56 olduğundan x+y+z = 14, a+b+c = 42 elde edilir. x = |Y ∩ T|, y = |Y ∩ V|, z = |T ∩ V| = 2x yazılırsa 3x + y = 14 ⇒ y = 14 - 3x olur. |Y| = a + x + y = 10 ⇒ a + 14 - 2x = 10 ⇒ a = 2x - 4 ≥ 0 ⇒ x ≥ 2 olmalıdır. Öte yandan |Y| + |T| + |V| = 42 + 2(14) = 70 ⇒ |V| = 43'tür. Yalnızca voleybol yapanlar c = |V| - (y + z) = 43 - (14 - x) = 29 + x olduğundan x = 2 için c_{min} = 31 bulunur."
+ },
+ {
+  "id": "AKE-AIS1-AYT-GEO-039",
+  "s": "geo",
+  "t": "Uzay geometri ve katı cisimler",
+  "d": 3,
+  "q": "Taban yarıçapı 4 cm ve yüksekliği 8√{2} cm olan bir dik dairesel koninin tepe noktası T'dir.\nTaban çemberi üzerindeki bir A noktasından hareket eden bir karınca, koninin yanal yüzeyi etrafında bir tam tur dolanarak (yanal yüzeydeki tüm diğer ana doğruları keserek) [TA] ana doğrusunun orta noktası olan M noktasına en kısa yoldan ulaşmak istiyor.\nBuna göre karıncanın alacağı en kısa yol kaç cm'dir?",
+  "o": [
+   "6√{3}",
+   "6√{7}",
+   "18",
+   "12√{3}",
+   "8π"
+  ],
+  "a": 1,
+  "x": "Ana doğru uzunluğu l = √{4^{2} + (8√{2})^{2}} = √{16 + 128} = 12 cm'dir. Yanal yüzey açıldığında oluşan daire diliminin merkez açısı (α)/(360°) = (r)/(l) = (4)/(12) ⇒ α = 120° olur. Açılımda [TA] ve [TA'] yarıçapları arasındaki açı 120°, |TA| = 12 cm ve M' noktası için |TM'| = 6 cm'dir. △ ATM' üçgeninde Kosinüs Teoremi'nden |AM'|^{2} = 12^{2} + 6^{2} - 2(12)(6)cos 120° = 144 + 36 + 72 = 252 ⇒ |AM'| = 6√{7} cm bulunur."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-041",
+  "s": "amat",
+  "t": "Limit ve süreklilik",
+  "d": 3,
+  "q": "Gerçel sayılar kümesi üzerinde tanımlı f fonksiyonu, a ve b birer gerçel sayı olmak üzere\n\nf(x) =\n* x < 2 için: 2x - 1\n* x = 2 için: 0\n* x > 2 için: ax + b\n\nbiçiminde verilmektedir.\n(f ° f) bileşke fonksiyonu x = 2 noktasında **sürekli** olduğuna göre, a + b toplamının alabileceği değerlerin toplamı kaçtır?",
+  "o": [
+   "1",
+   "7",
+   "8",
+   "11",
+   "13"
+  ],
+  "a": 2,
+  "x": "(f ° f)(2) = f(0) = -1'dir. x → 2^- için f(x) = 2x - 1 → 3 > 2 olduğundan lim_{x → 2^-} f(f(x)) = 3a + b olur; süreklilik için 3a + b = -1 ⇒ b = -1 - 3a gereklidir. x → 2^+ iken f(x) → L = 2a + b = -1 - a olur: - L < 2 (a > -3) ise lim_{x → 2^+} f(f(x)) = 2(-1 - a) - 1 = -1 ⇒ a = -1, b = 2 (a+b = 1). - L > 2 (a < -3) ise lim_{x → 2^+} f(f(x)) = a(-1 - a) + (-1 - 3a) = -1 ⇒ a(a+4)=0 ⇒ a = -4, b = 11 (a+b = 7). - L = 2 (a = -3, b = 8) durumunda x > 2 için -3x + 8 < 2 yani f(x) → 2^- olup lim f(f(x)) = 3 ≠ -1 olduğundan sağlamaz. Toplam 1 + 7 = 8'dir."
+ },
+ {
+  "id": "AKE-AIS1-TYT-GEO-045",
+  "s": "geo",
+  "t": "Açıortay ve kenarortay",
+  "d": 2,
+  "q": "Bir ABC üçgeninde A köşesinden [BC] kenarına çizilen iç açıortay [AD] ile B köşesinden [AC] kenarına çizilen kenarortay [BE], üçgenin iç bölgesindeki bir K noktasında kesişmektedir.\n|AB| = 12 cm, |AC| = 16 cm ve |BC| = 14 cm olduğuna göre, (|AK|)/(|KD|) oranı kaçtır?",
+  "o": [
+   "(3)/(2)",
+   "(7)/(4)",
+   "2",
+   "(7)/(3)",
+   "(5)/(2)"
+  ],
+  "a": 3,
+  "x": "[AD] iç açıortay olduğundan (|BD|)/(|DC|) = (12)/(16) = (3)/(4) ⇒ |BD| = 6 cm, |DC| = 8 cm bulunur. E, [AC]'nin orta noktası olduğundan |AE| = |EC| = 8 cm'dir. D'den [BE]'ye paralel [DF] (F ∈ [AC]) çizilirse (|CF|)/(|FE|) = (|CD|)/(|DB|) = (4)/(3) ⇒ |FE| = (24)/(7) cm olur. [KE] ∥ [DF] benzerliğinden (|AK|)/(|KD|) = (|AE|)/(|EF|) = (8)/(24/7) = (7)/(3) bulunur."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-050",
+  "s": "amat",
+  "t": "Parabol ve ikinci dereceden eşitsizlikler",
+  "d": 2,
+  "q": "Gerçel bir a sayısı için dik koordinat düzleminde verilen\n\nf(x) = -x^{2} + 2(a - 1)x - 3a - 7\n\nparabolünün tepe noktası T koordinat düzleminin **4. bölgesinde** (eksenler hariç) yer almaktadır.\nBuna göre, a'nın alabileceği tam sayı değerlerinin toplamı kaçtır?",
+  "o": [
+   "9",
+   "10",
+   "14",
+   "15",
+   "20"
+  ],
+  "a": 2,
+  "x": "Tepe noktası T(r, k) için r = (-2(a - 1))/(2(-1)) = a - 1 ve k = f(a - 1) = (a - 1)^{2} - 3a - 7 = a^{2} - 5a - 6 = (a - 6)(a + 1) bulunur. 4. bölge (eksenler hariç) için r > 0 ⇒ a > 1 ve k < 0 ⇒ -1 < a < 6 olmalıdır. Kesişimdeki tam sayılar {2, 3, 4, 5} olup toplamları 2 + 3 + 4 + 5 = 14'tür."
+ },
+ {
+  "id": "AKE-AIS1-AYT-GEO-054",
+  "s": "geo",
+  "t": "Çemberin analitiği",
+  "d": 3,
+  "q": "Dik koordinat düzleminde hem x-eksenine, hem y-eksenine, hem de 3x + 4y - 12 = 0 doğrusuna teğet olan **tüm** çemberlerin yarıçaplarının toplamı kaç birimdir?",
+  "o": [
+   "6",
+   "7",
+   "10",
+   "11",
+   "12"
+  ],
+  "a": 4,
+  "x": "Eksenlere teğet olan r > 0 yarıçaplı çemberin merkezi 4 bölgede sırasıyla (r, r), (-r, r), (-r, -r), (r, -r) olabilir. Merkezlerin 3x + 4y - 12 = 0 doğrusuna uzaklığı r olmalıdır: - 1. bölge: |7r - 12| = 5r ⇒ r_{1} = 6, r_{2} = 1. - 2. bölge: |r - 12| = 5r ⇒ r_{3} = 2. - 3. bölge: |-7r - 12| = 5r ⇒ pozitif kök yok. - 4. bölge: |-r - 12| = 5r ⇒ r_{4} = 3. Tüm yarıçapların toplamı 6 + 1 + 2 + 3 = 12'dir."
+ },
+ {
+  "id": "AKE-AIS1-TYT-GEO-058",
+  "s": "geo",
+  "t": "Katı cisimler",
+  "d": 3,
+  "q": "Yüksekliği 16 cm olan ağzı açık, dik dairesel silindir biçimindeki bir kap tamamen su ile doludur.\nBu kap, taban düzlemi yatay düzlemle 30°'lik açı yapacak biçimde eğildiğinde kaptan bir miktar su dışarı taşmaktadır.\nKap tekrar dik konuma getirildiğinde içinde kalan suyun yüksekliği 12 cm olarak ölçülmektedir.\nBuna göre, bu silindirin **yanal alanı** kaç π cm^{2}'dir?",
+  "o": [
+   "(128√{3})/(3)",
+   "64√{3}",
+   "96√{3}",
+   "128√{3}",
+   "256"
+  ],
+  "a": 3,
+  "x": "Taban yatay düzlemle 30° açı yaptığında yatay su yüzeyi ile silindirin üst taban çapı (2r) arasındaki açı 30° olur. Dolayısıyla taşma sınırında boş kalan kesik silindir parçasının yan kenar uzunluğu L = 2r tan 30° = (2r)/(√{3})'tür. Kap dik konuma getirildiğinde boşalan kısmın yüksekliği 16 - 12 = 4 cm olduğundan (L)/(2) = 4 ⇒ L = 8 cm (< 16 cm, taban tamamen su altındadır) ve (2r)/(√{3}) = 8 ⇒ r = 4√{3} cm bulunur. Yanal alan 2π r h = 2π(4√{3})(16) = 128√{3}π cm^{2}'dir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-059",
+  "s": "amat",
+  "t": "Permütasyon, kombinasyon ve olasılık",
+  "d": 3,
+  "q": "Yüzleri 1'den 6'ya kadar numaralandırılmış bir küpün her bir yüzü, birbirinden bağımsız ve eşit olasılıkla kırmızı, mavi veya sarı renklerinden biriyle boyanacaktır.\nBuna göre, ortak bir ayrıtı paylaşan herhangi iki komşu yüzün **farklı renkte** olma olasılığı kaçtır?",
+  "o": [
+   "(1)/(243)",
+   "(2)/(243)",
+   "(4)/(243)",
+   "(2)/(81)",
+   "(8)/(243)"
+  ],
+  "a": 1,
+  "x": "Tüm boyamaların sayısı 3^{6} = 729'dur. 3 renkle komşu yüzlerin farklı olması için bir köşede birleşen 3 yüz farklı 3 renk (c_{1}, c_{2}, c_{3}) almalıdır (3! = 6 durum). Bu durumda kalan her yüz diğer iki renge komşu olduğu için karşısındaki yüzle aynı rengi almak zorundadır. Geçerli boyama sayısı yalnızca 6 olup olasılık (6)/(729) = (2)/(243)'tür."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-061",
+  "s": "amat",
+  "t": "Fonksiyonlar",
+  "d": 3,
+  "q": "A = {1, 2, 3, 4, 5} kümesi üzerinde tanımlı bir f: A → A fonksiyonu her x ∈ A için\n\nf(f(f(x))) = f(x)\n\nkoşulunu sağlamaktadır.\nf fonksiyonunun görüntü kümesi f(A) tam 3 elemanlı olduğuna göre, bu koşulları sağlayan kaç farklı f fonksiyonu yazılabilir?",
+  "o": [
+   "90",
+   "240",
+   "270",
+   "360",
+   "540"
+  ],
+  "a": 3,
+  "x": "S = f(A) görüntü kümesi 3 elemanlıdır; C(5, 3) = 10 farklı S seçilebilir. Her y = f(x) ∈ S için f(f(y)) = y olduğundan f|_{S}: S → S kendi tersi (involüsyon) olmalıdır: 3 elemanlı kümede 3 sabit nokta (1) veya 1 sabit nokta ile bir 2-döngü (C(3, 2) = 3) olmak üzere toplam 4 involüsyon vardır. A ∖ S'deki kalan 2 elemanın her biri S'deki 3 elemandan herhangi birine gidebileceğinden 3^{2} = 9 seçim yapılır. Toplam 10 · 4 · 9 = 360 fonksiyon vardır."
+ },
+ {
+  "id": "AKE-AIS1-AYT-GEO-067",
+  "s": "geo",
+  "t": "Dönüşüm geometrisi",
+  "d": 3,
+  "q": "Dik koordinat düzleminde verilen A(5, -1) noktası, P(1, 2) noktası etrafında saat yönünün tersine (pozitif yönde) 90° döndürülerek B noktası elde ediliyor. Ardından B noktasının x + 2y - 6 = 0 doğrusuna göre simetriği (yansıması) alınarak C noktası bulunuyor.\nBuna göre, ABC üçgeninin alanı kaç birimkaredir?",
+  "o": [
+   "9",
+   "14",
+   "18",
+   "24",
+   "36"
+  ],
+  "a": 2,
+  "x": "PA⃗ = (5 - 1, -1 - 2) = (4, -3) vektörü +90° döndürülünce (3, 4) olur; B = (1, 2) + (3, 4) = (4, 6) bulunur. B(4, 6) noktasının x + 2y - 6 = 0 doğrusuna göre simetriği: 4 + 12 - 6 = 10 olduğundan C = (4, 6) - 2 · (10)/(1^{2} + 2^{2})(1, 2) = (0, -2)'dir. AB⃗ = (-1, 7) ve AC⃗ = (-5, -1) için Alan(ABC) = (1)/(2)|(-1)(-1) - 7(-5)| = (36)/(2) = 18'dir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-074",
+  "s": "amat",
+  "t": "İkinci dereceden denklemler",
+  "d": 2,
+  "q": "m bir gerçel sayı olmak üzere,\n\nx^{2} - (m + 1)x + m + 3 = 0\n\ndenkleminin birbirinden farklı iki **gerçel** kökü x_{1} ve x_{2}'dir.\nx_{1}^{2} + x_{2}^{2} = 11 olduğuna göre, m değeri kaçtır?",
+  "o": [
+   "-4",
+   "-3",
+   "0",
+   "3",
+   "4"
+  ],
+  "a": 0,
+  "x": "Kök-katsayı bağıntılarından x_{1} + x_{2} = m + 1 ve x_{1} x_{2} = m + 3'tür. (x_{1} + x_{2})^{2} - 2x_{1} x_{2} = 11 ⇒ (m + 1)^{2} - 2(m + 3) = 11 ⇒ m^{2} - 5 = 11 ⇒ m = ± 4 bulunur. Gerçel iki farklı kök için Δ > 0 olmalıdır: m = 4 için x^{2} - 5x + 7 = 0 ⇒ Δ = -3 < 0 (elenir); m = -4 için x^{2} + 3x - 1 = 0 ⇒ Δ = 13 > 0 (geçerlidir)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-GEO-076",
+  "s": "geo",
+  "t": "Temel analitik geometri",
+  "d": 2,
+  "q": "Dik koordinat düzleminde köşeleri A(-2, 1), B(6, 5) ve C(4, k) olan ABC üçgeninde [AB] kenarına ait kenarortay doğrusu, x-eksenini (5, 0) noktasında kesmektedir.\nBuna göre, ABC üçgeninin alanı kaç birimkaredir?",
+  "o": [
+   "6",
+   "9",
+   "12",
+   "15",
+   "24"
+  ],
+  "a": 2,
+  "x": "[AB] kenarının orta noktası M((-2+6)/(2), (1+5)/(2)) = (2, 3)'tür. M(2, 3), C(4, k) ve (5, 0) noktaları doğrusal olduğundan eğim eşitliğinden (0 - 3)/(5 - 2) = (k - 0)/(4 - 5) ⇒ -1 = -k ⇒ k = 1 bulunur. A(-2, 1) ve C(4, 1) noktalarının ordinatları eşit olduğundan |AC| = 6, B(6, 5)'ten [AC] doğrusuna inen yükseklik h = 5 - 1 = 4 ve Alan(ABC) = (6 · 4)/(2) = 12 birimkaredir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-079",
+  "s": "amat",
+  "t": "Türev ve uygulamaları",
+  "d": 3,
+  "q": "Gerçel sayılar kümesinde tanımlı ve türevlenebilir bir f fonksiyonu her x ∈ ℝ için\n\nf(x) > 0 ve f'(x) < 0\n\nkoşullarını sağlamaktadır.\nHer x ∈ ℝ için g(x) = (x^{2} - 4x + 5)· f(x) olarak tanımlanan g fonksiyonuyla ilgili;\nI. (-∞, 2) aralığında kesinlikle azalandır.\nII. (2, ∞) aralığında kesinlikle artandır.\nIII. x = 2 apsisli noktada yerel ekstremumu yoktur.\nyargılarından hangileri **kesinlikle** doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız III",
+   "I ve II",
+   "II ve III",
+   "I ve III"
+  ],
+  "a": 4,
+  "x": "Çarpımın türevinden g'(x) = (2x - 4)f(x) + (x^{2} - 4x + 5)f'(x) elde edilir. x^{2} - 4x + 5 = (x - 2)^{2} + 1 > 0 ve f(x) > 0, f'(x) < 0 olduğundan x < 2 için iki terim de negatiftir; yani g'(x) < 0 olup g, (-∞, 2)'de kesinlikle azalandır (**I doğru**). x = 2'de g'(2) = 0 + 1 · f'(2) = f'(2) < 0 olduğundan g, x = 2'nin hemen sağında da azalmaya devam eder; dolayısıyla (2, ∞)'da kesinlikle artan değildir (**II yanlış**) ve g'(2) < 0 nedeniyle x = 2'de yerel ekstremum yoktur (**III doğru**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-GEO-085",
+  "s": "geo",
+  "t": "Eşlik",
+  "d": 3,
+  "q": "Bir ABCD karesinin iç bölgesinde, m(∠BEC) = 90° olacak biçimde bir E noktası alınıyor.\n|BE| = 5 cm ve |EC| = 17 cm olduğuna göre, karenin A köşesinin E noktasına olan uzaklığı |AE| kaç cm'dir?",
+  "o": [
+   "12",
+   "13",
+   "15",
+   "17",
+   "√{509}"
+  ],
+  "a": 1,
+  "x": "A'dan [BE] doğrusunun uzantısına [AF] ⊥ BF dikmesi indirilsin. Karenin kenarları |AB| = |BC| ve açı takibinden ∠ABF ≅ ∠BCE (∠ ABF = ∠ ECB) olduğundan △ ABF ≅ △ BCE eşliği elde edilir. Buradan |AF| = |BE| = 5 cm ve |BF| = |EC| = 17 cm olur. E ∈ [BF] olduğundan |EF| = 17 - 5 = 12 cm'dir. Dik △ AFE'de |AE| = √{5^{2} + 12^{2}} = 13 cm bulunur."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-091",
+  "s": "amat",
+  "t": "Permütasyon ve kombinasyon",
+  "d": 3,
+  "q": "Özdeş 14 adet madeni 1 TL, birbirinden farklı 4 kumbaraya (A, B, C ve D kumbaralarına) aşağıdaki koşullarla dağıtılacaktır:\n- Her kumbarada en az 1 TL bulunacaktır.\n- Her kumbarada en fazla 5 TL bulunabilir.\n\nBuna göre, bu dağıtım kaç farklı biçimde yapılabilir?",
+  "o": [
+   "62",
+   "64",
+   "68",
+   "80",
+   "84"
+  ],
+  "a": 2,
+  "x": "z_{i} = 5 - x_{i} dönüşümü yapıldığında 0 ≤ z_{i} ≤ 4 ve z_{1} + z_{2} + z_{3} + z_{4} = 20 - 14 = 6 olur. Sınırsız negatif olmayan tam sayı çözümü C(6 + 4 - 1, 3) = C(9, 3) = 84'tür. Bundan herhangi bir z_{i} ≥ 5 olan durumlar çıkarılır (en fazla bir z_{i} ≥ 5 olabilir): C(4, 1) · C(1 + 4 - 1, 3) = 4 · 4 = 16. Böylece 84 - 16 = 68 dağılım vardır. (Alternatif olarak y_{i} = x_{i} - 1 ile içerme-dışlama: C(13, 3) - 4C(8, 3) + C(4, 2) = 286 - 224 + 6 = 68.)"
+ },
+ {
+  "id": "AKE-AIS1-TYT-GEO-092",
+  "s": "geo",
+  "t": "Çokgenler ve dörtgenler",
+  "d": 2,
+  "q": "Bir kenarının uzunluğu 6 cm olan bir ABCDEF düzgün altıgeninde [BC] kenarının orta noktası M, [ED] kenarının orta noktası N'dir.\nBuna göre, [MN] doğru parçasının uzunluğu kaç cm'dir?",
+  "o": [
+   "3√{3}",
+   "6",
+   "9",
+   "6√{3}",
+   "12"
+  ],
+  "a": 2,
+  "x": "[BC] ve [ED] kenarları dışarı doğru uzatılıp P noktasında kesiştirilsin. Düzgün altıgenin bir dış açısı 60° olduğundan △ PCD eşkenar üçgen (|PC| = |PD| = 6 cm) olur. M ve N orta noktalar olduğundan |PM| = 6 + 3 = 9 cm, |PN| = 6 + 3 = 9 cm ve m(∠MPN) = 60° bulunur. Dolayısıyla △ PMN de eşkenardır ve |MN| = 9 cm'dir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-095",
+  "s": "amat",
+  "t": "Polinomlar",
+  "d": 1,
+  "q": "Gerçel katsayılı bir P(x) polinomunun (x - 1) ile bölümünden kalan 5, (x + 2) ile bölümünden kalan -4'tür.\nBuna göre, P(x) polinomunun (x^{2} + x - 2) ile bölümünden elde edilen kalan aşağıdakilerden hangisidir?",
+  "o": [
+   "3x - 2",
+   "3x + 2",
+   "-3x + 8",
+   "2x + 3",
+   "-20"
+  ],
+  "a": 1,
+  "x": "x^{2} + x - 2 = (x - 1)(x + 2) olduğundan kalan ax + b biçiminde birinci dereceden (en çok) bir polinomdur. P(1) = a + b = 5 ve P(-2) = -2a + b = -4 denklemlerinden 3a = 9 ⇒ a = 3 ve b = 2 bulunur; kalan 3x + 2'dir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-GEO-099",
+  "s": "geo",
+  "t": "Çember ve daire",
+  "d": 3,
+  "q": "Düzlemde birbirine dıştan teğet olan iki çemberden büyük olanın yarıçapı 9 cm, küçük olanın yarıçapı 4 cm'dir. Bu iki çemberin ortak dış teğet doğrularından biri çemberlere sırasıyla A ve B noktalarında teğettir.\nHem büyük çembere, hem küçük çembere, hem de [AB] ortak dış teğet doğru parçasına teğet olan üçüncü küçük çemberin yarıçapı kaç cm'dir?",
+  "o": [
+   "(6)/(5)",
+   "(36)/(25)",
+   "(5)/(2)",
+   "(36)/(13)",
+   "3"
+  ],
+  "a": 1,
+  "x": "R = 9 cm ve r = 4 cm yarıçaplı dıştan teğet iki çemberin ortak dış teğet parçası |AB| = 2√{Rr} = 2√{9 · 4} = 12 cm'dir. Araya yerleştirilen ρ yarıçaplı çemberin teğet noktası C ∈ [AB] için |AC| = 2√{Rρ} ve |CB| = 2√{rρ} olduğundan 2√{Rρ} + 2√{rρ} = 2√{Rr} ⇒ (1)/(√{ρ}) = (1)/(√{9}) + (1)/(√{4}) = (5)/(6) bulunur. Buradan ρ = ((6)/(5))^{2} = (36)/(25) cm elde edilir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-101",
+  "s": "amat",
+  "t": "Trigonometri",
+  "d": 3,
+  "q": "Dar açılı bir ABC üçgeninin iç açıları A, B ve C olmak üzere; tan A, tan B ve tan C değerlerinin birer tam sayı olduğu bilinmektedir.\nBuna göre,\n\nsin(2A) + sin(2B) + sin(2C)\n\ntoplamı kaçtır?",
+  "o": [
+   "(7)/(5)",
+   "(9)/(5)",
+   "(11)/(5)",
+   "(12)/(5)",
+   "(14)/(5)"
+  ],
+  "a": 3,
+  "x": "A + B + C = π olduğundan tan(A + B) = -tan C ⇒ tan A + tan B + tan C = tan A tan B tan C özdeşliği geçerlidir. Dar açılı üçgende üç tanjant da pozitif tam sayı olduğundan x + y + z = xyz (1 ≤ x ≤ y ≤ z) denkleminin tek çözümü {1, 2, 3}'tür. Buradan sin(2θ) = (2tanθ)/(1+tan^{2}θ) bağıntısıyla (2(1))/(2) + (2(2))/(5) + (2(3))/(10) = 1 + (4)/(5) + (3)/(5) = (12)/(5) bulunur."
+ },
+ {
+  "id": "AKE-AIS1-TYT-GEO-106",
+  "s": "geo",
+  "t": "Özel üçgenler ve dik üçgen",
+  "d": 2,
+  "q": "Bir ABC üçgeninde m(∠ABC) = 45° ve m(∠ACB) = 30°'dir.\n[BC] kenarı üzerinde bir D noktası, |AD| = |DC| olacak biçimde alınıyor.\n|AC| = 8√{3} cm olduğuna göre, |BD| uzunluğu kaç cm'dir?",
+  "o": [
+   "4√{3} - 4",
+   "4√{3}",
+   "8",
+   "4√{3} + 4",
+   "8√{3}"
+  ],
+  "a": 3,
+  "x": "△ ADC'de |AD| = |DC| ve m(∠ACD) = 30° olduğundan m(∠DAC) = 30° ve dış açıdan m(∠ADB) = 60° bulunur. [AH] ⊥ [BC] yüksekliği indirildiğinde △ ABD'nin B ve D açıları dar (45° ve 60°) olduğu için H ∈ [BD] olur. 30-60-90 üçgeni AHC'de |AH| = (8√{3})/(2) = 4√{3} cm; 45-45-90 üçgeni AHB'de |BH| = 4√{3} cm; 30-60-90 üçgeni AHD'de |DH| = (4√{3})/(√{3}) = 4 cm'dir. Böylece |BD| = |BH| + |DH| = 4√{3} + 4 cm bulunur."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-110",
+  "s": "amat",
+  "t": "Diziler",
+  "d": 2,
+  "q": "Bir (a_{n}) dizisinin ilk n teriminin toplamı S_{n} = a_{1} + a_{2} + … + a_{n} ile gösterilmektedir.\nHer n ≥ 1 pozitif tam sayısı için\n\nS_{n} = n^{2} + 5n + 4\n\nolduğuna göre, a_{1} + a_{5} + a_{10} toplamı kaçtır?",
+  "o": [
+   "42",
+   "44",
+   "46",
+   "48",
+   "52"
+  ],
+  "a": 3,
+  "x": "a_{1} = S_{1} = 1^{2} + 5(1) + 4 = 10'dur. n ≥ 2 için a_{n} = S_{n} - S_{n-1} = (n^{2} + 5n + 4) - ((n-1)^{2} + 5(n-1) + 4) = 2n + 4 olur. Buradan a_{5} = 2(5) + 4 = 14 ve a_{10} = 2(10) + 4 = 24 bulunur; a_{1} + a_{5} + a_{10} = 10 + 14 + 24 = 48'dir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-GEO-114",
+  "s": "geo",
+  "t": "Üçgen ve dörtgenlerin ileri uygulamaları",
+  "d": 1,
+  "q": "Bir ABCD paralelkenarında |AB| = 10 cm ve |AD| = 6 cm'dir.\n∠DAB açısının iç açıortayı [DC] kenarını bir E noktasında kesmektedir.\nBuna göre, |EC| uzunluğu kaç cm'dir?",
+  "o": [
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "a": 2,
+  "x": "Paralelkenarda [AB] ∥ [DC] olduğundan iç ters açılardan m(∠DEA) = m(∠EAB) = m(∠DAE) olur; △ ADE ikizkenardır ve |DE| = |AD| = 6 cm bulunur. |DC| = |AB| = 10 cm olduğundan |EC| = 10 - 6 = 4 cm'dir."
+ },
+ {
+  "id": "AKE-AIS1-TYT-GEO-118",
+  "s": "geo",
+  "t": "Çember ve daire",
+  "d": 3,
+  "q": "Merkezleri O_{1} ve O_{2} olan iki dairenin yarıçapları sırasıyla 6 cm ve 6√{3} cm'dir.\nMerkezleri arasındaki uzaklık |O_{1} O_{2}| = 12 cm olduğuna göre, bu iki dairenin **kesişim bölgesinin** alanı kaç cm^{2}'dir?",
+  "o": [
+   "24π - 36√{3}",
+   "30π - 36√{3}",
+   "30π - 18√{3}",
+   "42π - 36√{3}",
+   "36π - 18√{3}"
+  ],
+  "a": 1,
+  "x": "Kesişim noktalarından biri A olsun. △ O_{1} A O_{2}'de kenarlar 6, 6√{3}, 12 olduğundan 6^{2} + (6√{3})^{2} = 12^{2} sağlanır; yani m(∠O_{1} A O_{2}) = 90°, m(∠A O_{1} O_{2}) = 60° ve m(∠A O_{2} O_{1}) = 30°'dir. Dolayısıyla ortak kiriş [AB]'yi gören merkez açılar m(∠A O_{1} B) = 120° ve m(∠A O_{2} B) = 60° olur. Kesişim alanı, iki daire diliminin alanları toplamından O_{1} A O_{2} B deltoidinin alanının çıkarılmasıyla bulunur: (120°)/(360°)π(6^{2}) + (60°)/(360°)π(6√{3})^{2} - 2 · (6 · 6√{3})/(2) = 12π + 18π - 36√{3} = 30π - 36√{3} cm^{2}."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-119",
+  "s": "amat",
+  "t": "İntegral ve alan",
+  "d": 3,
+  "q": "Sürekli ve artan bir f: [1, 4] → [2, 8] bire bir ve örten fonksiyonu için f(1) = 2 ve f(4) = 8'dir.\n\n∫_{1}^{4} f(x) dx = 16\n\nolduğuna göre,\n\n∫_{1}^{4} f^{-1}(2x) dx\n\nintegralinin değeri kaçtır?",
+  "o": [
+   "7",
+   "8",
+   "14",
+   "16",
+   "28"
+  ],
+  "a": 0,
+  "x": "Ters fonksiyon alan bağıntısından ∫_{1}^{4} f(x) dx + ∫_{2}^{8} f^{-1}(y) dy = 4· f(4) - 1· f(1) = 32 - 2 = 30 elde edilir; buradan ∫_{2}^{8} f^{-1}(y) dy = 30 - 16 = 14 bulunur. İstenen integralde u = 2x dönüşümü (du = 2 dx; x=1 → u=2, x=4 → u=8) uygulanırsa ∫_{1}^{4} f^{-1}(2x) dx = (1)/(2)∫_{2}^{8} f^{-1}(u) du = (14)/(2) = 7 olur."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-121",
+  "s": "amat",
+  "t": "Limit ve süreklilik",
+  "d": 3,
+  "q": "Gerçel a ve b sayıları için gerçel sayılar kümesi üzerinde tanımlı\n\nf(x) =\n* x < a için: (x^{3} - a^{3})/(3x - 3a)\n* x = a için: b\n* x > a için: (x^{2} - (a - 4)x - 4a)/(√{x - a + 1} - 1)\n\nfonksiyonu **tüm gerçel sayılarda sürekli** olduğuna göre, a + b toplamının alabileceği değerlerin toplamı kaçtır?",
+  "o": [
+   "2",
+   "18",
+   "20",
+   "22",
+   "26"
+  ],
+  "a": 3,
+  "x": "x → a^- için lim (x^{3} - a^{3})/(3(x-a)) = (3a^{2})/(3) = a^{2}'dir. x → a^+ için pay (x-a)(x+4) biçiminde ayrılır ve payda (√{x-a+1}+1) eşleniğiyle çarpılınca lim_{x → a^+} (x+4)(√{x-a+1}+1) = 2(a+4) olur. Süreklilik gereği b = a^{2} = 2a + 8 ⇒ (a-4)(a+2) = 0 ⇒ a = 4 (b = 16, a+b = 20) veya a = -2 (b = 4, a+b = 2) bulunur. Değerler toplamı 20 + 2 = 22'dir."
+ },
+ {
+  "id": "AKE-AIS1-TYT-GEO-125",
+  "s": "geo",
+  "t": "Benzerlik ve üçgende alan",
+  "d": 3,
+  "q": "Bir ABCD paralelkenarında [DC] kenarının orta noktası E, [BC] kenarı üzerinde |BF| = 2|FC| olacak biçimde alınan nokta F'dir. [AE] ve [DF] doğru parçaları paralelkenarın içindeki bir K noktasında kesişmektedir.\nABCD paralelkenarının alanı 168 cm^{2} olduğuna göre, EKFC dörtgeninin alanı kaç cm^{2}'dir?",
+  "o": [
+   "16",
+   "20",
+   "22",
+   "24",
+   "28"
+  ],
+  "a": 2,
+  "x": "[DF] uzantısı ile [AB] uzantısı Q noktasında kesiştirilsin. △ DCF ∼ △ QBF'de |BF| = 2|FC| ⇒ |BQ| = 2|DC| ⇒ |AQ| = 3|DC| = 6|DE| olur. △ AKQ ∼ △ EKD kelebek benzerliğinden (|AK|)/(|KE|) = (|AQ|)/(|DE|) = 6 bulunur. Alan(ADE) = (168)/(4) = 42 cm^{2} olduğundan Alan(DEK) = (42)/(7) = 6 cm^{2}'dir. Alan(DFC) = (1)/(3)·(168)/(2) = 28 cm^{2} olduğundan Alan(EKFC) = 28 - 6 = 22 cm^{2} bulunur."
+ },
+ {
+  "id": "AKE-AIS1-AYT-GEO-127",
+  "s": "geo",
+  "t": "Analitik geometri ve doğru denklemleri",
+  "d": 2,
+  "q": "Dik koordinat düzleminde, bir ABCD karesinin [AB] kenarı d_{1}: 3x - 4y + 20 = 0 doğrusu üzerinde, [CD] kenarı ise d_{2}: 3x - 4y - 30 = 0 doğrusu üzerindedir.\nBu karenin köşegenlerinin kesim noktası y = 1 doğrusu üzerinde bulunduğuna göre, C ve D köşelerinin **apsislerinin toplamı** kaçtır?",
+  "o": [
+   "3",
+   "6",
+   "8",
+   "12",
+   "15"
+  ],
+  "a": 3,
+  "x": "d_{1} ve d_{2}'ye eşit uzaklıktaki orta doğru 3x - 4y - 5 = 0'dır. Merkez M bu doğru ile y = 1'in kesişimi olan (3, 1) noktasıdır. M(3, 1)'den d_{2}: 3x - 4y - 30 = 0 doğrusuna inen dikme ayağı H_{2}, [CD] kenarının orta noktasıdır: H_{2} = (3, 1) - (3(3) - 4(1) - 30)/(3^{2} + (-4)^{2})(3, -4) = (3, 1) + (3, -4) = (6, -3). Orta nokta formülünden x_{C} + x_{D} = 2 · 6 = 12'dir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-133",
+  "s": "amat",
+  "t": "Parabol ve ikinci dereceden eşitsizlikler",
+  "d": 3,
+  "q": "Her x ∈ ℝ gerçel sayısı için\n\n-2 < (x^{2} + mx + 1)/(x^{2} + x + 1) < 3\n\neşitsizliği sağlanmaktadır.\nBuna göre m'nin alabileceği kaç farklı **tam sayı** değeri vardır?",
+  "o": [
+   "3",
+   "4",
+   "5",
+   "6",
+   "7"
+  ],
+  "a": 1,
+  "x": "Payda x^{2} + x + 1 > 0 (Δ = -3 < 0) her x ∈ ℝ için pozitiftir. Sol eşitsizlikten 3x^{2} + (m + 2)x + 3 > 0 ⇒ (m + 2)^{2} - 36 < 0 ⇒ -8 < m < 4; sağ eşitsizlikten 2x^{2} + (3 - m)x + 2 > 0 ⇒ (3 - m)^{2} - 16 < 0 ⇒ -1 < m < 7 bulunur. Kesişim -1 < m < 4 aralığındaki tam sayılar {0, 1, 2, 3} olup 4 tanedir."
+ },
+ {
+  "id": "AKE-AIS1-TYT-GEO-134",
+  "s": "geo",
+  "t": "Katı cisimler",
+  "d": 2,
+  "q": "Bir dikdörtgenler prizmasının tüm ayrıtlarının uzunlukları toplamı 52 cm, yüzey alanı (tüm alanı) ise 94 cm^{2}'dir.\nBuna göre, bu prizmanın **cisim köşegeninin** uzunluğu kaç cm'dir?",
+  "o": [
+   "4√{3}",
+   "5√{3}",
+   "√{94}",
+   "√{122}",
+   "13"
+  ],
+  "a": 1,
+  "x": "Ayrıtlar a, b, c ise 4(a + b + c) = 52 ⇒ a + b + c = 13 ve 2(ab + bc + ca) = 94'tür. Özdeşlikten a^{2} + b^{2} + c^{2} = (a + b + c)^{2} - 2(ab + bc + ca) = 169 - 94 = 75 bulunur; cisim köşegeni √{75} = 5√{3} cm'dir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-139",
+  "s": "amat",
+  "t": "Olasılık",
+  "d": 3,
+  "q": "İçinde 3 kırmızı ve 2 mavi bilye bulunan A torbası ile içinde 2 kırmızı ve 4 mavi bilye bulunan B torbası vardır.\nÖnce A torbasından rastgele **iki bilye** çekilip rengine bakılmaksızın B torbasına atılıyor; ardından B torbasından rastgele **bir bilye** çekiliyor.\nB torbasından çekilen bu son bilyenin **kırmızı** olduğu bilindiğine göre, A torbasından B torbasına atılan iki bilyenin **farklı renklerde** olma olasılığı kaçtır?",
+  "o": [
+   "(9)/(40)",
+   "(1)/(3)",
+   "(3)/(8)",
+   "(9)/(16)",
+   "(3)/(5)"
+  ],
+  "a": 3,
+  "x": "A'dan çekilen 2 bilye için C(5, 2) = 10 durum vardır: P(2K) = (3)/(10), P(1K1M) = (6)/(10), P(2M) = (1)/(10). Son durumda B'den kırmızı çekme olasılıkları sırasıyla (4)/(8), (3)/(8), (2)/(8)'dir. Toplam olasılık P(K) = (3)/(10)·(4)/(8) + (6)/(10)·(3)/(8) + (1)/(10)·(2)/(8) = (32)/(80) olup istenen koşullu olasılık (18/80)/(32/80) = (18)/(32) = (9)/(16)'dır."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-141",
+  "s": "amat",
+  "t": "Fonksiyonlar",
+  "d": 3,
+  "q": "Gerçel sayılar kümesi üzerinde tanımlı f ve g fonksiyonları her x ∈ ℝ için\n\nf(x) + 2f(-x) = -2x - 3\n\n\ng(x) = |f(x) + 3| - 2\n\neşitliklerini sağlamaktadır.\nBuna göre, g(g(x)) = 0 denklemini sağlayan farklı x gerçel sayılarının **toplamı** kaçtır?",
+  "o": [
+   "-4",
+   "-3",
+   "-2",
+   "0",
+   "3"
+  ],
+  "a": 1,
+  "x": "x ↦ -x yazılarak elde edilen f(-x) + 2f(x) = 2x - 3 denklemiyle f(x) + 2f(-x) = -2x - 3 sistemi çözüldüğünde 3f(x) = 6x - 3 ⇒ f(x) = 2x - 1 bulunur. Buradan g(x) = |2x + 2| - 2'dir. g(u) = 0 ⇒ |2u + 2| = 2 ⇒ u = 0 veya u = -2 elde edilir. g(x) = 0 ⇒ |2x + 2| = 2 ⇒ x ∈ {0, -2}; g(x) = -2 ⇒ |2x + 2| = 0 ⇒ x = -1. Kökler {-2, -1, 0} olup toplamları -3'tür."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-150",
+  "s": "amat",
+  "t": "İkinci dereceden denklemler",
+  "d": 2,
+  "q": "Gerçel katsayılı ve baş katsayısı 1 olan ikinci dereceden x^{2} + px + q = 0 denkleminin köklerinden biri\n\nz = (5 - i)/(1 + i) + i^{21}\n\nkarmaşık sayısıdır (i^{2} = -1).\nBuna göre p + q toplamı kaçtır?",
+  "o": [
+   "-4",
+   "2",
+   "4",
+   "8",
+   "12"
+  ],
+  "a": 2,
+  "x": "(5 - i)/(1 + i) = ((5 - i)(1 - i))/(2) = (4 - 6i)/(2) = 2 - 3i ve i^{21} = i olduğundan z = 2 - 2i bulunur. Denklem gerçel katsayılı olduğundan diğer kök z̅ = 2 + 2i'dir. Kök toplamı -p = 4 ⇒ p = -4, kök çarpımı q = (2 - 2i)(2 + 2i) = 8 olup p + q = -4 + 8 = 4'tür."
+ },
+ {
+  "id": "AKE-AIS1-AYT-GEO-154",
+  "s": "geo",
+  "t": "Uzay geometri ve katı cisimler",
+  "d": 3,
+  "q": "Taban ayrıtının uzunluğu 12 cm ve yanal alanı (dört yan yüzünün alanları toplamı) 240 cm^{2} olan bir **düzgün kare dik piramidin** içine, piramidin tabanına ve dört yan yüzünün tamamına içten teğet olacak biçimde yerleştirilebilecek en büyük kürenin hacmi kaç π cm^{3}'tür?",
+  "o": [
+   "(9)/(2)",
+   "(32)/(3)",
+   "27",
+   "36",
+   "(256)/(3)"
+  ],
+  "a": 3,
+  "x": "Dört eş ikizkenar üçgen yan yüzün alanları toplamı 4 · (12 · h_{yan})/(2) = 24 h_{yan} = 240 ⇒ h_{yan} = 10 cm bulunur. Piramidin yüksekliği h = √{10^{2} - 6^{2}} = 8 cm'dir. Karşılıklı kenar orta noktalarından geçen düşey kesit, kenarları 10, 10, 12 ve yüksekliği 8 olan ikizkenar üçgendir; iç teğet çember (küre büyük çemberi) yarıçapı r = (Alan)/(u) = (48)/(16) = 3 cm'dir. Kürenin hacmi (4)/(3)π (3^{3}) = 36π cm^{3} olur."
+ },
+ {
+  "id": "AKE-AIS1-TYT-GEO-158",
+  "s": "geo",
+  "t": "Temel analitik geometri",
+  "d": 3,
+  "q": "Dik koordinat düzleminde A(2, 3) ve B(14, 6) noktaları veriliyor. x-ekseni üzerinde hareketli bir P noktası, |PA| + |PB| toplamı **en küçük** değerini alacak biçimde seçiliyor.\nBuna göre oluşan PAB üçgeninin alanı kaç birimkaredir?",
+  "o": [
+   "15",
+   "18",
+   "24",
+   "27",
+   "48"
+  ],
+  "a": 2,
+  "x": "A(2, 3)'ün x-eksenine göre simetriği A'(2, -3)'tür. |PA| + |PB| = |PA'| + |PB| toplamı, P(x_{0}, 0) noktası A'B doğrusu üzerinde olduğunda minimum olur. Eğim eşitliğinden (0 - (-3))/(x_{0} - 2) = (6 - (-3))/(14 - 2) = (9)/(12) = (3)/(4) ⇒ x_{0} - 2 = 4 ⇒ x_{0} = 6 yani P(6, 0) bulunur. PA⃗ = (-4, 3) ve PB⃗ = (8, 6) için Alan(PAB) = (1)/(2)|(-4)(6) - 3(8)| = 24 birimkaredir."
+ },
+ {
+  "id": "AKE-AIS1-TYT-GEO-165",
+  "s": "geo",
+  "t": "Açıortay ve kenarortay",
+  "d": 2,
+  "q": "Bir ABC üçgeninde |AB| = 8 cm, |AC| = 6 cm ve |BC| = 4 cm'dir.\nA köşesine ait dış açıortay, [BC] kenarının C yönündeki uzantısını bir D noktasında kesmektedir.\nBuna göre, ACD üçgeninin alanı ABC üçgeninin alanının kaç katıdır?",
+  "o": [
+   "(4)/(3)",
+   "3",
+   "4",
+   "6",
+   "8"
+  ],
+  "a": 1,
+  "x": "Dış açıortay teoreminden (|DC|)/(|DB|) = (|AC|)/(|AB|) = (6)/(8) = (3)/(4) olur. |DB| = |DC| + 4 yazılırsa (|DC|)/(|DC| + 4) = (3)/(4) ⇒ |DC| = 12 cm bulunur. △ ACD ile △ ABC aynı yüksekliğe sahip olduğundan (Alan(ACD))/(Alan(ABC)) = (|DC|)/(|BC|) = (12)/(4) = 3'tür."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-170",
+  "s": "amat",
+  "t": "Permütasyon ve kombinasyon",
+  "d": 3,
+  "q": "Dik koordinat düzleminde, koordinatları\n\nA = {(x, y) | x ∈ {1, 2, 3}, y ∈ {1, 2, 3}}\n\nkümesinin elemanları olan 9 nokta verilmektedir.\nKöşeleri bu 9 noktadan seçilen **üç nokta** ile kaç farklı **dik üçgen** oluşturulabilir?",
+  "o": [
+   "36",
+   "40",
+   "44",
+   "48",
+   "76"
+  ],
+  "a": 2,
+  "x": "Dik açının köşesine göre sınıflandırıldığında: - 4 köşeden her birinde 2 × 2 = 4 yatay-düşey dik üçgen (4 · 4 = 16). - 4 kenar orta noktasından her birinde 2 × 2 = 4 yatay-düşey dik üçgen ve 1 eğik dik üçgen [ör. (1,2)-(2,1)-(3,2)] (4 · 5 = 20). - Merkez (2,2) noktasında 4 yatay-düşey ve 4 köşegenel ((± 1, ± 1) doğrultularında) dik üçgen (8). Toplam 16 + 20 + 8 = 44 dik üçgen vardır."
+ },
+ {
+  "id": "AKE-AIS1-AYT-GEO-174",
+  "s": "geo",
+  "t": "Çemberin analitiği",
+  "d": 3,
+  "q": "Dik koordinat düzleminde bir çember;\n- y = x doğrusuna A(6, 6) noktasında teğettir.\n- x-eksenini kestiği iki nokta arasındaki uzaklık (yani x-ekseni üzerinde ayırdığı kirişin uzunluğu) 6 birimdir.\n\nBuna göre, bu koşulları sağlayan **tüm** çemberlerin yarıçaplarının toplamı kaç birimdir?",
+  "o": [
+   "3√{2}",
+   "12√{2}",
+   "15√{2}",
+   "18√{2}",
+   "24√{2}"
+  ],
+  "a": 3,
+  "x": "Çember y = x doğrusuna A(6, 6) noktasında teğet olduğundan merkezi M(a, b), A'dan geçen ve y = x'e dik olan x + y = 12 ⇒ a = 12 - b doğrusu üzerindedir; R^{2} = (a - 6)^{2} + (b - 6)^{2} = 2(6 - b)^{2}. Çember x-ekseninde 6 birim kiriş ayırdığından yarı kiriş 3 ve merkezin x-eksenine uzaklığı |b| için R^{2} = b^{2} + 3^{2} = b^{2} + 9'dur. Eşitlikten 2(6 - b)^{2} = b^{2} + 9 ⇒ b^{2} - 24b + 63 = 0 ⇒ (b - 3)(b - 21) = 0 bulunur. - b = 3 ⇒ a = 9, R_{1} = 3√{2}. - b = 21 ⇒ a = -9, R_{2} = 15√{2}. Yarıçapların toplamı 3√{2} + 15√{2} = 18√{2}'dir."
+ },
+ {
+  "id": "AKE-AIS1-TYT-GEO-178",
+  "s": "geo",
+  "t": "Çokgenler ve dörtgenler",
+  "d": 3,
+  "q": "Kenar uzunlukları |AB| = 16 cm ve |BC| = 12 cm olan bir ABCD dikdörtgeni, [AC] köşegeni boyunca katlanarak B köşesi B' konumuna getiriliyor. (Katlama sonucunda [AB'] ile [DC] kenarları bir E noktasında kesişmektedir.)\nBuna göre, katlama işlemi sonrasında elde edilen yeni şeklin düzlemde kapladığı toplam alan (birleşim bölgesinin alanı) kaç cm^{2}'dir?",
+  "o": [
+   "75",
+   "96",
+   "117",
+   "138",
+   "150"
+  ],
+  "a": 2,
+  "x": "Katlama simetrisinden m(∠EAC) = m(∠CAB) ve paralellikten m(∠ECA) = m(∠CAB) olduğundan △ AEC ikizkenardır: |EA| = |EC| = x olsun. |DE| = 16 - x olup dik △ ADE'de x^{2} = 12^{2} + (16 - x)^{2} ⇒ 32x = 400 ⇒ x = 12,5 cm bulunur. Üst üste binen bölgenin alanı Alan(AEC) = (12,5 · 12)/(2) = 75 cm^{2}'dir. Başlangıçtaki 16 · 12 = 192 cm^{2} alanın 75 cm^{2}'lik kısmı iki kat üst üste geldiğinden düzlemde kaplanan toplam birleşim alanı 192 - 75 = 117 cm^{2}'dir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-179",
+  "s": "amat",
+  "t": "Polinomlar",
+  "d": 2,
+  "q": "Gerçel katsayılı üçüncü dereceden bir P(x) polinomu için\n\nP(1) = 4, P(2) = 7, P(3) = 10\n\nve P(0) = -11 eşitlikleri sağlanmaktadır.\nBuna göre P(4) değeri kaçtır?",
+  "o": [
+   "13",
+   "19",
+   "21",
+   "25",
+   "31"
+  ],
+  "a": 3,
+  "x": "(1, 4), (2, 7), (3, 10) noktaları 3x + 1 doğrusunun üzerindedir; dolayısıyla P(x) - (3x + 1) polinomu 1, 2, 3 köklerine sahiptir ve P(x) = a(x - 1)(x - 2)(x - 3) + 3x + 1 yazılabilir. P(0) = a(-6) + 1 = -11 ⇒ a = 2 bulunur. Buradan P(4) = 2(3)(2)(1) + 3(4) + 1 = 12 + 13 = 25'tir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-181",
+  "s": "amat",
+  "t": "Trigonometri",
+  "d": 3,
+  "q": "2arcsin(x) = arccos(1 - 2x^{2})\n\ndenklemini sağlayan tüm x gerçel sayılarının kümesi aşağıdakilerden hangisidir?",
+  "o": [
+   "{0}",
+   "{0, 1}",
+   "[-1, 0]",
+   "[0, 1]",
+   "[-1, 1]"
+  ],
+  "a": 3,
+  "x": "θ = arcsin(x) ∈ [-(π)/(2), (π)/(2)] yazılırsa 1 - 2x^{2} = 1 - 2sin^{2}θ = cos(2θ) olur; 2θ ∈ [-π, π]'dir. arccos(cos(2θ)) değeri her zaman [0, π] aralığında olduğundan: θ ∈ [0, (π)/(2)] (x ∈ [0, 1]) için arccos(cos(2θ)) = 2θ = 2arcsin(x) sağlanır; θ ∈ [-(π)/(2), 0) (x ∈ [-1, 0)) için sağ taraf -2θ > 0, sol taraf 2θ < 0 olup eşitlik sağlanmaz. Çözüm kümesi [0, 1]'dir."
+ },
+ {
+  "id": "AKE-AIS1-TYT-GEO-185",
+  "s": "geo",
+  "t": "Eşlik",
+  "d": 2,
+  "q": "Doğrusal bir yol üzerinde A, B, C noktaları B noktası A ile C arasında kalacak biçimde sıralanmaktadır (|AB| = 6 cm ve |BC| = 12 cm).\nBu doğrunun aynı tarafında kalacak şekilde [AB] kenarı üzerine ABD, [BC] kenarı üzerine ise BCE eşkenar üçgenleri çiziliyor.\n[AE] doğru parçası [BD] kenarını M noktasında, [CD] doğru parçası ise [BE] kenarını N noktasında kesmektedir.\nBuna göre, |MN| uzunluğu kaç cm'dir?",
+  "o": [
+   "3",
+   "4",
+   "5",
+   "6",
+   "9"
+  ],
+  "a": 1,
+  "x": "|AB|=|DB|=6, |BC|=|BE|=12 ve m(∠ABE) = m(∠DBC) = 120° olduğundan △ ABE ≅ △ DBC (K.A.K.) eşliği vardır; buradan m(∠BAE) = m(∠BDC) olur. Böylece m(∠ABM) = m(∠DBN) = 60° ve |AB|=|DB| gereği △ ABM ≅ △ DBN (A.K.A.) olup |BM| = |BN| bulunur. Aradaki ∠MBN = 60° olduğundan △ MBN eşkenardır (|MN| = |BM|). △ ABE'de 120°'lik açının açıortayı [BM] için alan paylaşımından (1)/(2)(6)(12)sin 120° = (1)/(2)(6 + 12)|BM|sin 60° ⇒ 72 = 18|BM| ⇒ |MN| = 4 cm bulunur."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-190",
+  "s": "amat",
+  "t": "Diziler",
+  "d": 2,
+  "q": "Pozitif terimli bir (a_{n}) dizisinde a_{1} = 2 ve her n ≥ 1 tam sayısı için\n\n(a_{n+1})/(a_{n}) = (n + 2)/(n)\n\nbağıntısı sağlanmaktadır.\nBuna göre, a_{19} değeri kaçtır?",
+  "o": [
+   "190",
+   "210",
+   "342",
+   "380",
+   "420"
+  ],
+  "a": 3,
+  "x": "n = 1'den n = 18'e kadar oranlar çarpıldığında a_{19} = a_{1} · (3)/(1) · (4)/(2) · (5)/(3) ⋯ (19)/(17) · (20)/(18) = 2 · (19 · 20)/(1 · 2) = 380 elde edilir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-GEO-194",
+  "s": "geo",
+  "t": "Dönüşüm geometrisi",
+  "d": 2,
+  "q": "Dik koordinat düzleminde denklemi\n\nd: 2x - y + 4 = 0\n\nolan doğruya sırasıyla aşağıdaki dönüşümler uygulanıyor:\n1. d doğrusu, x-ekseni boyunca pozitif yönde 3 birim, y-ekseni boyunca negatif yönde 2 birim ötelenerek d_{1} doğrusu elde ediliyor.\n2. Ardından d_{1} doğrusunun, A(2, -1) noktasına göre simetriği alınarak d_{2} doğrusu elde ediliyor.\n\nBuna göre, d_{2} doğrusunun x-eksenini kestiği noktanın apsisi kaçtır?",
+  "o": [
+   "-3",
+   "-2",
+   "2",
+   "3",
+   "5"
+  ],
+  "a": 3,
+  "x": "d: 2x - y + 4 = 0 doğrusu +3 sağa, -2 aşağı ötelenince d_{1}: 2(x - 3) - (y + 2) + 4 = 0 ⇒ 2x - y - 4 = 0 olur. d_{1}'in A(2, -1) noktasına göre simetriğinde (x, y) ↦ (4 - x, -2 - y) yazılarak d_{2}: 2(4 - x) - (-2 - y) - 4 = 0 ⇒ 2x - y - 6 = 0 bulunur. y = 0 için x-kesim noktası 3'tür."
+ },
+ {
+  "id": "AKE-AIS1-TYT-GEO-197",
+  "s": "geo",
+  "t": "Çember ve daire",
+  "d": 3,
+  "q": "Bir ABCD dik yamuğunda [AB] ∥ [DC] ve m(∠DAB) = m(∠ADC) = 90°'dir.\nBu yamuğun dört kenarına da içten teğet olan bir çember çizilebilmektedir.\n|DC| = 6 cm ve |AB| = 12 cm olduğuna göre, yamuğun iç bölgesinde olup bu çemberin dışında kalan bölgenin alanı kaç cm^{2}'dir?",
+  "o": [
+   "90 - 25π",
+   "72 - 16π",
+   "54 - 9π",
+   "81 - 16π",
+   "72 - 8π"
+  ],
+  "a": 1,
+  "x": "Teğetler dörtgeninde karşılıklı kenar toplamları eşit olduğundan |AD| + |BC| = 12 + 6 = 18 cm'dir. Dik yamukta iç teğet çemberin çapı yüksekliğe eşittir (|AD| = 2r), dolayısıyla |BC| = 18 - 2r. C'den [AB]'ye inen yükseklik [CH] için |HB| = 12 - 6 = 6 cm olup dik △ CHB'de (18 - 2r)^{2} = (2r)^{2} + 6^{2} ⇒ 72r = 288 ⇒ r = 4 cm bulunur (|AD| = 8 cm). Yamuk alanı (12 + 6)/(2)· 8 = 72 cm^{2}, daire alanı 16π cm^{2} olduğundan kalan alan 72 - 16π cm^{2}'dir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-199",
+  "s": "amat",
+  "t": "İntegral ve alan",
+  "d": 3,
+  "q": "Dik koordinat düzleminde y = x^{2} parabolü ile y = 6x doğrusu arasında kalan kapalı bölge, y = kx (0 < k < 6) doğrusu tarafından iki bölgeye ayrılıyor.\ny = x^{2} parabolü ile y = kx doğrusu arasında kalan kapalı bölgenin alanının, diğer bölgenin alanına oranı (8)/(19) olduğuna göre, k değeri kaçtır?",
+  "o": [
+   "2",
+   "3",
+   "4",
+   "(9)/(2)",
+   "5"
+  ],
+  "a": 2,
+  "x": "y = x^{2} ve y = mx (m > 0) eğrileri x = 0 ve x = m'de kesişir; aralarındaki alan ∫_{0}^{m} (mx - x^{2}) dx = (m^{3})/(6)'dır. m = 6 için toplam alan (216)/(6) = 36'dır. y = kx (0 < k < 6) ile parabol arasındaki alt alan A_{1} = (k^{3})/(6) ve üst alan A_{2} = 36 - A_{1} olup (A_{1})/(A_{2}) = (8)/(19) ⇒ A_{1} = (8)/(27)· 36 = (32)/(3) elde edilir. Buradan (k^{3})/(6) = (32)/(3) ⇒ k^{3} = 64 ⇒ k = 4 bulunur."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-201",
+  "s": "amat",
+  "t": "Limit ve süreklilik",
+  "d": 3,
+  "q": "Gerçel sayılar kümesi üzerinde **sürekli** olan f: ℝ → ℝ fonksiyonu, a, b ve c birer gerçel sayı olmak üzere\n\nf(x) =\n* x ≠ 1 için: (x^{3} + ax^{2} + bx + c)/((x - 1)^{2})\n* x = 1 için: 4\n\nbiçiminde tanımlanmıştır.\nBuna göre c değeri kaçtır?",
+  "o": [
+   "-3",
+   "-1",
+   "1",
+   "3",
+   "4"
+  ],
+  "a": 3,
+  "x": "f, x = 1'de sürekli olduğuna ve payda (x - 1)^{2} içerdiğine göre baş katsayısı 1 olan pay polinomu P(x) = x^{3} + ax^{2} + bx + c = (x - 1)^{2} (x - r) biçiminde olmalıdır. Buradan x ≠ 1 için f(x) = x - r olur. lim_{x → 1} f(x) = 1 - r = 4 ⇒ r = -3 bulunur. Çarpım açılırsa (x - 1)^{2}(x + 3) = (x^{2} - 2x + 1)(x + 3) = x^{3} + x^{2} - 5x + 3 olup sabit terim c = 3'tür."
+ },
+ {
+  "id": "AKE-AIS1-AYT-GEO-204",
+  "s": "geo",
+  "t": "Çember ve daire",
+  "d": 3,
+  "q": "Bir çember üzerine sırasıyla alınan A, B, C ve D noktalarıyla oluşturulan ABCD kirişler dörtgeninin kenar uzunlukları\n\n|AB| = 7 cm, |BC| = 8 cm, |CD| = 15 cm, |DA| = 7 cm\n\nolarak veriliyor.\nBuna göre, [AC] köşegeninin uzunluğu kaç cm'dir?",
+  "o": [
+   "√{57}",
+   "√{113}",
+   "12",
+   "13",
+   "15"
+  ],
+  "a": 3,
+  "x": "Kirişler dörtgeninde karşılıklı açılar bütünlerdir: m(∠ABC) = θ ise m(∠ADC) = 180° - θ olup cos(∠ADC) = -cosθ'dır. △ ABC ve △ ADC'de Kosinüs Teoremi uygulanırsa |AC|^{2} = 7^{2} + 8^{2} - 2(7)(8)cosθ = 15^{2} + 7^{2} + 2(15)(7)cosθ ⇒ 113 - 112cosθ = 274 + 210cosθ ⇒ 322cosθ = -161 ⇒ cosθ = -(1)/(2) bulunur. Buradan |AC|^{2} = 113 - 112(-(1)/(2)) = 169 ⇒ |AC| = 13 cm'dir."
+ },
+ {
+  "id": "AKE-AIS1-TYT-GEO-205",
+  "s": "geo",
+  "t": "Özel üçgenler ve dik üçgen",
+  "d": 2,
+  "q": "Bir ABC dik üçgeninde m(∠BAC) = 90° olup [AH] ⊥ [BC] yüksekliği çizilmiştir.\n[BH] doğru parçası üzerinde |BD| = 4 cm ve |DH| = 5 cm olacak biçimde bir D noktası alınıyor.\n|AD| = 13 cm olduğuna göre, |AC| uzunluğu kaç cm'dir?",
+  "o": [
+   "12",
+   "15",
+   "16",
+   "20",
+   "25"
+  ],
+  "a": 3,
+  "x": "Dik △ AHD'de |DH| = 5 cm, |AD| = 13 cm olduğundan |AH| = 12 cm (5-12-13) ve |BH| = 4 + 5 = 9 cm bulunur. Öklid yükseklik bağıntısından |AH|^{2} = |BH| · |HC| ⇒ 12^{2} = 9 · |HC| ⇒ |HC| = 16 cm'dir. Dik △ AHC'de (12-16-20) |AC| = √{12^{2} + 16^{2}} = 20 cm bulunur."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-210",
+  "s": "amat",
+  "t": "Parabol ve ikinci dereceden eşitsizlikler",
+  "d": 2,
+  "q": "Dik koordinat düzleminde f(x) = x^{2} - 6x + 5 parabolünün tepe noktası T'dir.\nBu parabolü A ve B noktalarında kesen bir d doğrusu, y-eksenini (0, 5) noktasında kesmekte olup doğrunun eğimi 2'dir.\nBuna göre, köşeleri A, B ve T olan ABT üçgeninin alanı kaç birimkaredir?",
+  "o": [
+   "30",
+   "48",
+   "60",
+   "72",
+   "120"
+  ],
+  "a": 2,
+  "x": "f(x) = (x - 3)^{2} - 4 olduğundan tepe noktası T(3, -4)'tür. d doğrusu y = 2x + 5 olup parabolle kesişimi x^{2} - 6x + 5 = 2x + 5 ⇒ x(x - 8) = 0 ⇒ A(0, 5) ve B(8, 21) noktalarını verir. AB⃗ = (8, 16) ve AT⃗ = (3, -9) için Alan(ABT) = (1)/(2)|8(-9) - 16(3)| = (120)/(2) = 60 birimkaredir."
+ },
+ {
+  "id": "AKE-AIS1-TYT-GEO-212",
+  "s": "geo",
+  "t": "Katı cisimler",
+  "d": 3,
+  "q": "Taban yarıçapı 8 cm ve yüksekliği 18 cm olan ağzı açık, dik dairesel silindir biçimindeki bir kabın tabanına; taban yarıçapı 4 cm ve yüksekliği 12 cm olan içi dolu, suya batabilen katı bir metal dik dairesel silindir dikey olarak yerleştiriliyor. Bu durumdayken kaba su doldurulduğunda, suyun yüksekliği büyük kabın tabanından itibaren 8 cm oluyor.\nArdından büyük kabın içindeki bu metal silindir su dışına çıkarılmadan kap tabanına yan yatırılıyor (yatay konuma getiriliyor).\nBuna göre, son durumda büyük kaptaki suyun yüksekliği tabandan itibaren kaç cm olur?",
+  "o": [
+   "6",
+   "7",
+   "8",
+   "9",
+   "11"
+  ],
+  "a": 3,
+  "x": "Küçük silindir dikeyken yüksekliği 12 cm > 8 cm olduğundan yalnızca 8 cm'lik kısmı suyun içindedir. Su hacmi V_{su} = π(8^{2} - 4^{2})· 8 = 48 · 8π = 384π cm^{3}'tür. Metal silindirin tüm hacmi V_{metal} = π(4^{2})(12) = 192π cm^{3} olup yatay yatırıldığında çapı 8 cm yeni yüksekliğin altında tamamen batar: 384π + 192π = π(8^{2}) h_{2} ⇒ 576 = 64 h_{2} ⇒ h_{2} = 9 cm olur (kontrol: 9 cm > 8 cm tam batar)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-219",
+  "s": "amat",
+  "t": "Olasılık",
+  "d": 3,
+  "q": "Hilesiz iki zar aynı anda düz bir zemine atılıyor.\nÜst yüze gelen sayıların **çarpımının 6'ya tam bölündüğü** bilindiğine göre, üst yüze gelen sayıların **toplamının 7'den büyük** olma olasılığı kaçtır?",
+  "o": [
+   "(1)/(4)",
+   "(8)/(15)",
+   "(3)/(5)",
+   "(5)/(8)",
+   "(13)/(15)"
+  ],
+  "a": 2,
+  "x": "İki zarda çarpımın 6'ya tam bölündüğü A olayının eleman sayısı: (1,6), (2,3), (2,6), (3,2), (3,4), (3,6), (4,3), (4,6), (5,6) ve (6,1)…(6,6) olmak üzere 15'tir. Bunlar içinde toplamı 7'den büyük (≥ 8) olanlar: (2,6), (3,6), (4,6), (5,6), (6,2), (6,3), (6,4), (6,5), (6,6) olmak üzere 9 tanedir. Koşullu olasılık (9)/(15) = (3)/(5)'tir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-221",
+  "s": "amat",
+  "t": "Fonksiyonlar",
+  "d": 3,
+  "q": "Gerçel sayılar kümesi üzerinde tanımlı f: ℝ → ℝ fonksiyonu, a ve b birer gerçel sayı olmak üzere\n\nf(x) =\n* x ≤ 2 için: x^{2} - 4x + a\n* x > 2 için: (b - 2)x + 3\n\nbiçiminde tanımlanmıştır.\nf fonksiyonu **bire bir ve örten** olup f^{-1}(-1) = 4 olduğuna göre, a + b toplamı kaçtır?",
+  "o": [
+   "2",
+   "4",
+   "5",
+   "6",
+   "8"
+  ],
+  "a": 3,
+  "x": "x ≤ 2 için f(x) = (x - 2)^{2} + a - 4 azalan olup görüntü kümesi [a - 4, +∞)'dur. f: ℝ → ℝ bire bir ve örten olacaksa x > 2 kolu olan (b - 2)x + 3 de azalan (b - 2 < 0) ve (2, +∞)'da görüntü kümesi (-∞, a - 4) olmalıdır. f^{-1}(-1) = 4 ⇒ f(4) = -1 ⇒ 4(b - 2) + 3 = -1 ⇒ b = 1 (b - 2 = -1 < 0 sağlar). Sınır eşleşmesinden 2(b - 2) + 3 = a - 4 ⇒ 1 = a - 4 ⇒ a = 5 bulunur. Toplam a + b = 5 + 1 = 6'dır."
+ },
+ {
+  "id": "AKE-AIS1-TYT-GEO-225",
+  "s": "geo",
+  "t": "Benzerlik ve üçgende alan",
+  "d": 3,
+  "q": "Bir ABC dik üçgeninde m(∠BAC) = 90°'dir. [BC] hipotenüsü üzerinde B - D - E - C sırasıyla alınan D ve E noktaları ile [AB] üzerinde F ve [AC] üzerinde G noktaları kullanılarak kenarı [DE] üzerinde olan bir DEFG **karesi** oluşturuluyor.\n|BD| = 5 cm ve |EC| = 20 cm olduğuna göre, ABC üçgeninin alanı kaç cm^{2}'dir?",
+  "o": [
+   "175",
+   "210",
+   "225",
+   "245",
+   "280"
+  ],
+  "a": 3,
+  "x": "Karenin kenarı x olsun. Dik △ BDF ∼ △ GEC olduğundan (|BD|)/(|DF|) = (|GE|)/(|EC|) ⇒ (5)/(x) = (x)/(20) ⇒ x = 10 cm bulunur. Böylece |BC| = 5 + 10 + 20 = 35 cm olur. ABC üçgeninin [BC]'ye inen yüksekliği h için [FG] ∥ [BC] benzerliğinden (h - 10)/(h) = (10)/(35) = (2)/(7) ⇒ 5h = 70 ⇒ h = 14 cm elde edilir. Alan(ABC) = (35 · 14)/(2) = 245 cm^{2}'dir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-230",
+  "s": "amat",
+  "t": "İkinci dereceden denklemler",
+  "d": 2,
+  "q": "2x^{2} - 5x - 1 = 0 denkleminin kökleri x_{1} ve x_{2}'dir.\nBuna göre, kökleri (1)/(x_{1} - 1) ve (1)/(x_{2} - 1) olan, baş katsayısı 4 olan ikinci dereceden denklem aşağıdakilerden hangisidir?",
+  "o": [
+   "4x^{2} + x - 2 = 0",
+   "4x^{2} - x - 2 = 0",
+   "4x^{2} - x + 2 = 0",
+   "2x^{2} + x - 4 = 0",
+   "4x^{2} + 9x - 2 = 0"
+  ],
+  "a": 0,
+  "x": "y = (1)/(x - 1) ⇒ x = (y + 1)/(y) dönüşümü 2x^{2} - 5x - 1 = 0'da yazılırsa 2((y+1)/(y))^{2} - 5((y+1)/(y)) - 1 = 0 ⇒ 2(y^{2} + 2y + 1) - 5(y^{2} + y) - y^{2} = 0 ⇒ -4y^{2} - y + 2 = 0 ⇒ 4x^{2} + x - 2 = 0 elde edilir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-GEO-234",
+  "s": "geo",
+  "t": "Üçgen ve dörtgenlerin ileri uygulamaları",
+  "d": 2,
+  "q": "Köşegenleri dik kesişen bir ABCD dışbükey dörtgeninde ([AC] ⊥ [BD]) kenar uzunlukları sırasıyla\n|AB| = 13 cm, |BC| = 20 cm ve |CD| = 34 cm'dir.\n[BD] köşegeninin uzunluğu 42 cm olduğuna göre, ABCD dörtgeninin alanı kaç cm^{2}'dir?",
+  "o": [
+   "231",
+   "336",
+   "420",
+   "441",
+   "882"
+  ],
+  "a": 3,
+  "x": "Köşegen kesimi K için |BK| = p, |KD| = 42 - p, |AK| = u, |KC| = v olsun. Dik üçgenlerden v^{2} = 20^{2} - p^{2} = 34^{2} - (42 - p)^{2} ⇒ (42 - p)^{2} - p^{2} = 1156 - 400 = 756 ⇒ 1764 - 84p = 756 ⇒ 84p = 1008 ⇒ p = 12 cm bulunur. Buradan v = √{20^{2} - 12^{2}} = 16 cm ve u = √{13^{2} - 12^{2}} = 5 cm olup |AC| = 5 + 16 = 21 cm'dir. Alan (|AC| · |BD|)/(2) = (21 · 42)/(2) = 441 cm^{2}'dir."
+ },
+ {
+  "id": "AKE-AIS1-TYT-GEO-235",
+  "s": "geo",
+  "t": "Doğruda ve üçgende açılar",
+  "d": 1,
+  "q": "Bir ABC üçgeninin [BC] kenarı üzerinde bir D noktası alınıyor.\n|AB| = |AD| = |DC| ve m(∠BAC) = 84° olduğuna göre, m(∠ACB) açısı kaç derecedir?",
+  "o": [
+   "24",
+   "28",
+   "32",
+   "48",
+   "64"
+  ],
+  "a": 2,
+  "x": "m(∠ACB) = α alınırsa |AD| = |DC| ⇒ m(∠DAC) = α ve dış açıdan m(∠ADB) = 2α olur. |AB| = |AD| ⇒ m(∠ABD) = 2α'dır. △ ABC'de 2α + α + 84° = 180° ⇒ 3α = 96° ⇒ α = 32° bulunur."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-239",
+  "s": "amat",
+  "t": "Türev ve uygulamaları",
+  "d": 3,
+  "q": "Dik koordinat düzleminde\n\nf(x) = x^{2} ve g(x) = -2x^{2} + 12x - 24\n\nparabollerinin her ikisine de teğet olan iki farklı ortak teğet doğrusu vardır.\nBuna göre, bu iki ortak teğet doğrusunun **kesim noktasının koordinatları toplamı** kaçtır?",
+  "o": [
+   "-6",
+   "-2",
+   "0",
+   "2",
+   "6"
+  ],
+  "a": 1,
+  "x": "f(x) = x^{2}'ye (a, a^{2}) noktasından çizilen teğet y = 2ax - a^{2}; g(x) = -2x^{2} + 12x - 24'e (b, g(b)) noktasından çizilen teğet y = (-4b + 12)x + 2b^{2} - 24'tür. Aynı doğru olmaları için 2a = -4b + 12 ⇒ b = (6 - a)/(2) ve -a^{2} = 2b^{2} - 24 sağlanmalıdır. Yerine konulduğunda a^{2} - 4a - 4 = 0 bulunur (a_{1} + a_{2} = 4). İki ortak teğetin kesim noktası (x_{0}, y_{0}) için 2a_{1} x_{0} - a_{1}^{2} = 2a_{2} x_{0} - a_{2}^{2} ⇒ x_{0} = (a_{1} + a_{2})/(2) = 2 ve y_{0} = 4a_{1} - a_{1}^{2} = -4 (a_{1}^{2} - 4a_{1} - 4 = 0 olduğundan) elde edilir. Koordinatlar toplamı 2 + (-4) = -2'dir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-241",
+  "s": "amat",
+  "t": "Üstel ve logaritmik fonksiyonlar",
+  "d": 3,
+  "q": "a ve b, 1'den büyük birer gerçel sayı olmak üzere,\n\nlog_{a}(b) + 6log_{b}(a) = 5\n\n\nlog_{2}(a) + log_{2}(b) = 12\n\neşitlikleri sağlanmaktadır.\nBuna göre, log_{2}(a) · log_{2}(b) çarpımının alabileceği farklı değerlerin **toplamı** kaçtır?",
+  "o": [
+   "27",
+   "32",
+   "36",
+   "59",
+   "64"
+  ],
+  "a": 3,
+  "x": "x = log_{2}(a) > 0 ve y = log_{2}(b) > 0 yazılırsa x + y = 12 ve log_{a}(b) = (y)/(x) olduğundan (y)/(x) + (6x)/(y) = 5 ⇒ y^{2} - 5xy + 6x^{2} = 0 ⇒ (y - 2x)(y - 3x) = 0 elde edilir. - y = 2x ise (x, y) = (4, 8) ⇒ x · y = 32. - y = 3x ise (x, y) = (3, 9) ⇒ x · y = 27. Değerler toplamı 32 + 27 = 59'dur."
+ },
+ {
+  "id": "AKE-AIS1-TYT-GEO-245",
+  "s": "geo",
+  "t": "Temel analitik geometri",
+  "d": 2,
+  "q": "Dik koordinat düzleminde A(-1, 3) ve B(7, 5) noktalarına **eşit uzaklıkta** bulunan C noktası x-ekseni üzerindedir.\nBuna göre, ABC üçgeninin alanı kaç birimkaredir?",
+  "o": [
+   "12",
+   "16",
+   "17",
+   "24",
+   "34"
+  ],
+  "a": 2,
+  "x": "C(k, 0) için |CA|^{2} = |CB|^{2} ⇒ (k + 1)^{2} + 9 = (k - 7)^{2} + 25 ⇒ 16k = 64 ⇒ k = 4, yani C(4, 0) bulunur. CA⃗ = (-5, 3) ve CB⃗ = (3, 5) vektörleri dik (CA⃗·CB⃗ = 0) ve eşit uzunlukta (√{34}) olduğundan Alan(ABC) = (√{34}·√{34})/(2) = 17 birimkaredir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-250",
+  "s": "amat",
+  "t": "Permütasyon ve kombinasyon",
+  "d": 3,
+  "q": "1, 1, 2, 2, 3, 3 rakamlarının tamamı kullanılarak altı basamaklı doğal sayılar yazılıyor.\nBu sayıların kaç tanesinde, **hiçbir iki aynı rakam yan yana gelmez**?",
+  "o": [
+   "20",
+   "24",
+   "28",
+   "30",
+   "36"
+  ],
+  "a": 3,
+  "x": "{1, 1, 2, 2, 3, 3}'ün tüm sıralamaları (6!)/(2!2!2!) = 90'dır. İçerme-dışlama ilkesiyle: en az bir rakam çiftinin yan yana olduğu C(3, 1)(5!)/(2!2!) = 3 · 30 = 90, en az iki çiftin yan yana olduğu C(3, 2)(4!)/(2!) = 3 · 12 = 36 ve üç çiftin de yan yana olduğu 3! = 6 sıralama vardır. Koşulu sağlayan sayı adedi 90 - 90 + 36 - 6 = 30'dur."
+ },
+ {
+  "id": "AKE-AIS1-AYT-GEO-254",
+  "s": "geo",
+  "t": "Analitik geometri ve doğru denklemleri",
+  "d": 3,
+  "q": "Dik koordinat düzleminde\n\ny = 0, x - y + 2 = 0 ve 3x + y - 18 = 0\n\ndoğrularının sınırladığı üçgenin **diklik merkezi** H, **çevrel çemberinin merkezi** ise O noktasıdır.\nBuna göre, |HO| uzaklığı kaç birimdir?",
+  "o": [
+   "1",
+   "√{2}",
+   "2",
+   "√{5}",
+   "2√{2}"
+  ],
+  "a": 2,
+  "x": "Doğrular kesiştirilerek köşeler bulunur: A(-2, 0), B(6, 0), C(4, 6). Diklik merkezi H için: [AB] (y = 0)'ye inen yükseklik x = 4, BC (m = -3)'ye A'dan inen yükseklik y = (x+2)/(3) olup kesişim H(4, 2)'dir. Çevrel çember merkezi O için: [AB] orta dikmesi x = 2, [AC] orta dikmesi (orta nokta (1, 3), m_⊥ = -1) y = 4 - x olup kesişim O(2, 2)'dir. Uzaklık |HO| = 4 - 2 = 2 birimdir."
+ },
+ {
+  "id": "AKE-AIS1-TYT-GEO-258",
+  "s": "geo",
+  "t": "Çokgenler ve dörtgenler",
+  "d": 3,
+  "q": "Bir ABCD eşkenar dörtgeninin köşegenleri O noktasında kesişmektedir. [DC] kenarının orta noktası E olup, [AE] doğru parçası [BD] köşegenini K noktasında kesmektedir.\n|DK| = 12 cm ve |AE| = 15 cm olduğuna göre, ABCD eşkenar dörtgeninin alanı kaç cm^{2}'dir?",
+  "o": [
+   "144",
+   "216",
+   "288",
+   "360",
+   "576"
+  ],
+  "a": 2,
+  "x": "Eşkenar dörtgende köşegenler dik kesişir ve [AC]'yi O noktasında ortalar. Dolayısıyla △ ADC üçgeninde [DO] ve [AE] birer kenarortay olup kesişimleri olan K noktası △ ADC'nin **ağırlık merkezidir**. Buradan |KO| = (|DK|)/(2) = 6 cm (|DO| = 18 ⇒ |BD| = 36 cm) ve |AK| = (2)/(3)|AE| = 10 cm bulunur. Dik △ AOK'de |AO| = √{10^{2} - 6^{2}} = 8 cm ⇒ |AC| = 16 cm'dir. Alan (16 · 36)/(2) = 288 cm^{2}'dir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-259",
+  "s": "amat",
+  "t": "Polinomlar",
+  "d": 1,
+  "q": "Gerçel katsayılı bir P(x) polinomu için\n\nP(2x - 1) = 8x^{3} - 4x^{2} + 6x - 1\n\neşitliği sağlanmaktadır.\nBuna göre, P(x) polinomunun **katsayıları toplamı** ile **sabit teriminin** toplamı kaçtır?",
+  "o": [
+   "8",
+   "9",
+   "10",
+   "11",
+   "14"
+  ],
+  "a": 3,
+  "x": "Katsayılar toplamı P(1) için 2x - 1 = 1 ⇒ x = 1 yazılarak P(1) = 8 - 4 + 6 - 1 = 9 bulunur. Sabit terim P(0) için 2x - 1 = 0 ⇒ x = (1)/(2) yazılarak P(0) = 8((1)/(8)) - 4((1)/(4)) + 6((1)/(2)) - 1 = 1 - 1 + 3 - 1 = 2'dir. Toplam 9 + 2 = 11'dir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-FIZ-002",
+  "s": "afizik",
+  "t": "Çembersel hareket ve kütle çekimi",
+  "d": 3,
+  "q": "Kütleleri sırasıyla 2m ve m olan K ve L uyduları, kütlesi M (M ≫ m) olan bir gezegenin kütle merkezi etrafında, aynı düzlemde sırasıyla r ve 4r yarıçaplı çembersel yörüngelerde dolanmaktadır. (Uydular arasındaki kütle çekimi ihmal edilmektedir.)\nBuna göre;\nI. L uydusunun dolanım periyodu, K uydusunun dolanım periyodunun 4 katıdır.\nII. K uydusuna etki eden merkezcil kuvvetin büyüklüğü, L uydusuna etki eden merkezcil kuvvetin büyüklüğünün 32 katıdır.\nIII. K ve L uydularının gezegen merkezine göre açısal momentumlarının büyüklükleri eşittir.\nyargılarından hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "II ve III"
+  ],
+  "a": 4,
+  "x": "Çembersel yörüngede T^{2} = (4π^{2})/(GM) R^{3} olduğundan ((T_{L})/(T_{K}))^{2} = ((4r)/(r))^{3} = 64 ⇒ T_{L} = 8T_{K} olur; **I yanlıştır**. Merkezcil kuvvet kütle çekimine eşittir: F_{K} = (GM(2m))/(r^{2}) ve F_{L} = (GMm)/((4r)^{2}) = (GMm)/(16r^{2}) olduğundan (F_{K})/(F_{L}) = 32'dir; **II doğrudur**. Çizgisel sürat v = √{(GM)/(R)} olduğundan v_{K} = 2v_{L} bulunur. Açısal momentumlar L_{K} = (2m)(2v_{L})(r) = 4mv_{L}r ve L_{L} = (m)(v_{L})(4r) = 4mv_{L}r olup eşittir; **III doğrudur**."
+ },
+ {
+  "id": "AKE-AIS1-AYT-BIY-006",
+  "s": "abiyoloji",
+  "t": "DNA–RNA ve protein sentezi",
+  "d": 3,
+  "q": "Bir ökaryot hücrede tek bir polipeptit zincirinin sentezinden sorumlu gen bölgesinde, mRNA sentezine kalıplık eden DNA zincirinin (kalıp zincir) 3' → 5' yönündeki baz dizilimi şöyledir:\n3'-TAC GGC TAT CGA ATC ACT-5'\n\nBu süreçte görev alabilecek bazı mRNA kodonları ve karşılıkları aşağıda verilmiştir:\n- AUG: Metiyonin (başlangıç kodonu)\n- CCG, CCA: Prolin\n- AUA, AUU: İzolösin\n- GCU, GCC: Alanin\n- ACU: Treonin\n- UUC: Fenilalanin\n- UAG, UAA, UGA: Durdurma kodonları\n\nBuna göre, kalıp DNA zinciri üzerinde gerçekleşen aşağıdaki mutasyonlardan hangisi sentezlenecek polipeptit zincirinin **amino asit dizilimini değiştirir, ancak polipeptitteki toplam amino asit sayısını değiştirmez**?",
+  "o": [
+   "4. üçlüdeki CGA dizisinin TGA olması",
+   "2. üçlüdeki GGC dizisinin GGT olması",
+   "3. üçlüdeki TAT dizisinin ATT olması",
+   "5. üçlüdeki ATC dizisinin ATT olması",
+   "5. üçlüdeki ATC dizisinin AAG olması"
+  ],
+  "a": 0,
+  "x": "Kalıp DNA (3'-TAC GGC TAT CGA ATC ACT-5') normalde 5'-AUG CCG AUA GCU UAG UGA-3' mRNA'sını sentezler. Bu dizi `Metiyonin - Prolin - İzolösin - Alanin` şeklinde **4** amino asit üretir ve 5. kodon UAG ile durur. - **A)** 4. üçlü CGA → TGA olursa mRNA'daki 4. kodon ACU (Treonin) olur; zincir `Met - Pro - İle - Tre` hâline gelir. Amino asit dizilimi değişir, ancak sayı yine 4 kalır (doğru)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-KIM-007",
+  "s": "kimya",
+  "t": "Periyodik sistem",
+  "d": 1,
+  "q": "Temel hâldeki nötr _{2}X, _{8}Y ve _{12}Z elementleriyle ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "X ve Z elementlerinin değerlik elektron sayıları birbirine eşittir.",
+   "X ve Z elementleri periyodik sistemde aynı grupta yer alır.",
+   "X elementi periyodik sistemin 1. periyot 8A grubunda bulunan bir soy gazdır.",
+   "Y ve Z elementleri arasında elektron alışverişiyle ZY formülüne sahip iyonik bileşik oluşur.",
+   "Y elementi 2. periyot 6A grubunda bulunan bir ametaldir."
+  ],
+  "a": 1,
+  "x": "Elektron dağılımları _{2}X: 2) (1. periyot 8A, soy gaz, değerlik elektronu 2), _{8}Y: 2) 6) (2. periyot 6A, ametal) ve _{12}Z: 2) 8) 2) (3. periyot 2A, metal) şeklindedir. Dolayısıyla X (8A) ve Z (2A) aynı grupta yer **almaz**; **B yanlıştır**."
+ },
+ {
+  "id": "AKE-AIS1-AYT-KIM-009",
+  "s": "akimya",
+  "t": "Kimyasal denge",
+  "d": 2,
+  "q": "Sabit hacimli kapalı bir kapta belirli bir sıcaklıkta, yeterli miktarda katı karbon bulunduğunda\n\nC(k) + CO_{2}(g) ⇌ 2CO(g) Δ H > 0\n\ntepkimesi dengededir. (Katının kapladığı hacim ihmal edilmekte olup kapta her durumda C(k) artmaktadır ve gazlar ideal davranmaktadır.)\n\nBu denge sistemine tek başına uygulanan işlemler ve sonuçlarıyla ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Sıcaklık sabit tutularak kaba bir miktar CO_{2}(g) eklenirse, yeni denge kurulduğunda CO(g) derişimi artar ve K_{c} değeri değişmez.",
+   "Sıcaklık sabit tutularak kabın hacmi küçültülürse, denge girenler yönüne kayar ve yeni dengede CO(g) mol sayısı azalır.",
+   "Sıcaklık sabit tutularak kaba bir miktar C(k) eklenirse, denge bozulmaz ve gaz fazındaki maddelerin derişimleri değişmez.",
+   "Sabit hacimde sistemin sıcaklığı artırılırsa, hem ileri hız sabiti (k_{i}) hem de geri hız sabiti (k_{g}) artar; ancak K_{c} değeri büyür.",
+   "Sıcaklık sabit tutularak kabın hacmi artırılırsa, denge ürünler yönüne kayar ve yeni denge kurulduğunda CO(g) derişimi ilk denge derişiminden büyük olur."
+  ],
+  "a": 4,
+  "x": "Katı hacmi ihmal edildiğinden C(k) eklemek dengeyi değiştirmez (C doğru). CO_{2} eklemek dengeyi ürünlere kaydırır, T sabit olduğu için K_{c} değişmez (A doğru). Hacim küçülünce basınç artar, denge gaz mol sayısının az olduğu girenlere kayar ve n_{CO} azalır (B doğru). Δ H > 0 için sıcaklık artışı k_{i} ve k_{g}'yi artırır, K_{c} büyür (D doğru). Hacim artırıldığında denge ürünlere kaysa da seyrelmeyi tamamen telafi edemez: K_{c} = ([CO]^{2})/([CO_{2}]) sabit iken [CO]_{yeni} > [CO]_{ilk} olsaydı [CO_{2}]_{yeni} > [CO_{2}]_{ilk} de gerekirdi; hacim arttığı için her iki gazın da mol sayısı artmış olurdu ki kapalı kapta gaz fazındaki oksijen atomu sayısı (n_{CO} + 2n_{CO_{2}}) sabit olduğundan bu imkânsızdır. Dolayısıyla [CO]_{yeni} < [CO]_{ilk} olur; **E yanlıştır**."
+ },
+ {
+  "id": "AKE-AIS1-TYT-FIZ-012",
+  "s": "fizik",
+  "t": "Kaldırma kuvveti",
+  "d": 3,
+  "q": "Düşey kesiti düzgün olan silindirik bir kapta d_{2} özkütleli sıvı bulunmaktadır. Suda/sıvılarda çözünmeyen, içi dolu türdeş ve katı bir K cismi bu sıvı içinde hacminin bir kısmı sıvı dışında kalacak biçimde yüzerek dengededir.\nDaha sonra kaba, d_{2} özkütleli sıvıyla karışmayan, özkütlesi d_{1} (d_{1} < d_{K} < d_{2}) olan başka bir sıvıdan K cisminin üst yüzeyini tamamen örtecek kadar yavaşça ekleniyor ve sistem yeniden dengeye geliyor. (Kap taşmamaktadır ve sıvılar arasında çözünme olmamaktadır.)\n\nİlk denge durumuna göre son denge durumunda;\nI. K cismine etki eden toplam kaldırma kuvveti değişmemiştir.\nII. K cisminin d_{2} özkütleli sıvı içindeki batan hacmi azalmıştır.\nIII. d_{2} özkütleli sıvının, kap tabanı ile iki sıvının ara yüzeyi arasındaki düşey yüksekliği artmıştır.\nyargılarından hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 2,
+  "x": "İlk durumda K yüzerek dengede olduğundan F_{k,ilk} = G_{K} = V_{2,ilk} d_{2} g. Son durumda d_{1} < d_{K} < d_{2} olduğu için K cismi yine askıda (ara yüzeyde) dengede kalır; dolayısıyla toplam kaldırma kuvveti hâlâ G_{K}'ye eşittir (**I doğru**). Yeni dengede G_{K} = V_{1,son} d_{1} g + V_{2,son} d_{2} g ve V_{1,son} > 0 olduğundan V_{2,son} < V_{2,ilk} bulunur; yani d_{2} içindeki batan hacim azalmıştır (**II doğru**). Kaptaki d_{2} sıvısının kendi hacmi sabit olup cismin d_{2} içindeki batan hacmi azaldığından, tabandan ara yüzeye kadar toplam hacim ve dolayısıyla yükseklik **azalmıştır** (**III yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-BIY-014",
+  "s": "biyoloji",
+  "t": "Hücre zarından madde geçişleri",
+  "d": 2,
+  "q": "Kendi sitoplazmasıyla izotonik bir ortamda bulunan canlı bir bitki hücresi, t_{0} anında **X çözeltisine** bırakılıyor ve t_{0} - t_{1} zaman aralığında hücrenin koful hacminin küçüldüğü gözleniyor.\nBu hücre t_{1} anında **Y çözeltisine** aktarılıyor ve t_{1} - t_{2} zaman aralığında hücrenin emme kuvvetinin azalarak t_{0} anındaki değerinin de altına düştüğü belirleniyor. (Hücre her iki ortamda da canlılığını korumakta olup çözünmüş maddeler hücre zarından geçememektedir.)\n\nBuna göre gerçekleşen olaylarla ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "X çözeltisinin madde derişimi, Y çözeltisinin madde derişiminden fazladır.",
+   "t_{1} - t_{2} zaman aralığında hücrenin turgor basıncı ile ozmotik basıncı aynı yönde değişmiştir.",
+   "t_{0} - t_{1} zaman aralığında hücre plazmolize uğramış ve emme kuvveti artmıştır.",
+   "t_{1} - t_{2} zaman aralığında hücre deplazmoliz olarak dış ortamdan su almaya devam etmiştir.",
+   "t_{0} - t_{1} zaman aralığında su geçişi ozmozla gerçekleştiği için hücre tarafından ATP harcanmamıştır."
+  ],
+  "a": 1,
+  "x": "t_{0} - t_{1} aralığında koful küçüldüğü için hücre su kaybetmiş (plazmoliz) ve X çözeltisi hipertonik olmuştur; bu süreçte ozmotik basınç (OB) artmış, turgor basıncı (TB) azalmış ve emme kuvveti (EK = OB - TB) artmıştır (C doğru). t_{1} - t_{2} aralığında emme kuvveti azalarak başlangıç değerinin altına düştüğüne göre hücre hipotonik Y çözeltisinden su almış ve deplazmoliz sonrası turgora geçmiştir (D doğru, A doğru). Su alımı sırasında **turgor basıncı artarken ozmotik basınç azaldığından** bu iki büyüklük **zıt** yönde değişir; **B yanlıştır**."
+ },
+ {
+  "id": "AKE-AIS1-AYT-FIZ-018",
+  "s": "afizik",
+  "t": "İtme ve çizgisel momentum",
+  "d": 1,
+  "q": "Sürtünmesiz yatay bir düzlemde +x yönünde 6 m/s büyüklüğünde sabit hızla hareket etmekte olan 2 kg kütleli K cismi, aynı düzlemde durmakta olan 4 kg kütleli L cismiyle merkezî ve tam esnek olmayan (kenetlenerek) bir çarpışma yapıyor.\nBuna göre, çarpışma sırasında K cisminin L cismine uyguladığı itmenin büyüklüğü kaç N·s'dir?",
+  "o": [
+   "4",
+   "6",
+   "8",
+   "12",
+   "16"
+  ],
+  "a": 2,
+  "x": "Çizgisel momentumun korunumundan P_{ilk} = 2 · 6 + 4 · 0 = (2 + 4) · v_{ortak} ⇒ v_{ortak} = 2 m/s bulunur. K'nin L'ye uyguladığı itmenin büyüklüğü, L'nin momentum değişiminin büyüklüğüne eşittir: I = Δ P_{L} = m_{L} v_{ortak} - 0 = 4 · 2 = 8 N·s."
+ },
+ {
+  "id": "AKE-AIS1-TYT-KIM-027",
+  "s": "kimya",
+  "t": "Mol kavramı ve kimyasal hesaplamalar",
+  "d": 3,
+  "q": "CH_{4}, C_{2}H_{6} ve C_{3}H_{8} gazlarından oluşan bir karışımdaki toplam C atomu sayısı 1,8· N_{A}, toplam H atomu sayısı ise 5,6· N_{A}'dır.\nBu karışım yeterli miktarda O_{2} gazı ile tamamen yakıldığında gerçekleşen olaylarla ilgili;\nI. Karışımdaki toplam gaz mol sayısı 1,0 mol'dür.\nII. Tepkimede harcanan O_{2} gazı 3,2 mol'dür.\nIII. Oluşan CO_{2} ve H_{2}O bileşiklerinin toplam kütlesi 129,6 g'dır.\nyargılarından hangileri doğrudur? (H = 1 g/mol, C = 12 g/mol, O = 16 g/mol, N_{A}: Avogadro sayısı)",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 4,
+  "x": "Karışımdaki alkanların (C_{n}H_{2n+2}) toplam mol sayısı n_{top} ise n_{H} = 2n_{C} + 2n_{top} bağıntısı geçerlidir: 5,6 = 2(1,8) + 2n_{top} ⇒ n_{top} = 1,0 mol (**I doğru**). Tam yanmada 1,8 mol CO_{2} ve (5,6)/(2) = 2,8 mol H_{2}O oluşur. Ürünlerdeki toplam O atomu 2(1,8) + 2,8 = 6,4 mol olduğundan n_{O_{2}} = 3,2 mol harcanır (**II doğru**). Toplam ürün kütlesi 1,8(44) + 2,8(18) = 79,2 + 50,4 = 129,6 g'dır (**III doğru**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-FIZ-032",
+  "s": "afizik",
+  "t": "Manyetizma ve elektromanyetik indüksiyon",
+  "d": 2,
+  "q": "Sayfa düzlemine dik ve sayfa düzleminden içeri (⊗) doğru yönelmiş düzgün bir B⃗ manyetik alanının bulunduğu bölgede, sayfa düzleminde tutulan iletken ve esnemeyen dikdörtgen KLMN tel çerçevesi sabit v⃗ hızıyla +x yönünde hareket ettirilmektedir.\nÇerçeve, alansız bölgeden manyetik alan bölgesine girip tamamı alan içinde bir süre ilerledikten sonra sağ sınırdan alansız bölgeye çıkmaktadır. (Manyetik alan bölgesinin +x yönündeki genişliği, çerçevenin +x yönündeki kenar uzunluğundan büyüktür.)\n\nBuna göre KLMN çerçevesiyle ilgili;\nI. Çerçeve manyetik alana girerken çerçevede saatin dönme yönünün tersine (↺) indüksiyon akımı oluşur.\nII. Çerçevenin tamamı manyetik alan içindeyken çerçevede indüksiyon akımı oluşmaz.\nIII. Çerçeve manyetik alandan çıkarken çerçeveye +x yönünde bir bileşke manyetik kuvvet etki eder.\nyargılarından hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 2,
+  "x": "Çerçeve ⊗ alana girerken içeri doğru akı artar; Lenz yasası gereği ⊙ yönünde indüksiyon manyetik alanı oluşturacak biçimde saatin tersi (↺) akım doğar (**I doğru**). Tamamı düzgün alan içindeyken akı değişimi sıfırdır, indüksiyon akımı oluşmaz (**II doğru**). Çerçeve alandan çıkarken akı azalır; indüksiyon akımı hareketi engelleyecek yönde net manyetik kuvvet doğurur, yani kuvvet -x yönündedir (**III yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-FIZ-034",
+  "s": "fizik",
+  "t": "Elektrik akımı ve devreler",
+  "d": 2,
+  "q": "İç direnci önemsiz bir üreteç ile özdeş K, L, M lambaları kullanılarak kurulan bir devrede; K ve L lambaları birbirine paralel bağlanmış, bu paralel grup ise M lambasına seri bağlanarak üretecin uçlarına bağlanmıştır. Yalnızca L lambasının bulunduğu kolda seri bağlı olan bir S anahtarı başlangıçta kapalıdır.\n\nBuna göre, S anahtarı açıldığında;\nI. K lambasının parlaklığı başlangıçtakinin (9)/(4) katına çıkar.\nII. M lambasının parlaklığı azalır.\nIII. Üretecin birim zamanda devreye verdiği elektrik enerjisi (devrenin toplam gücü) artar.\nyargılarından hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 2,
+  "x": "Başlangıçta R_{eş} = (3R)/(2), ana akım I = (2ε)/(3R) olup I_{K} = (ε)/(3R) ve I_{M} = (2ε)/(3R)'dir. S açılınca R_{eş} = 2R ve I_{K} = I_{M} = (ε)/(2R) olur. P_{K} = I_{K}^{2} R olduğundan (P_{K,son})/(P_{K,ilk}) = ((1/2)/(1/3))^{2} = (9)/(4)'tür (**I doğru**). I_{M} azaldığı için M'nin parlaklığı azalır (**II doğru**). R_{eş} arttığından P_{top} = (ε^{2})/(R_{eş}) azalır (**III yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-BIY-036",
+  "s": "abiyoloji",
+  "t": "Üriner sistem",
+  "d": 2,
+  "q": "Sağlıklı bir insanın böbreğindeki bir nefronda gerçekleşen idrar oluşumu süreciyle ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Glomerulus kılcallarından Bowman kapsülüne doğru gerçekleşen süzülme (filtrasyon) olayında ATP harcanmaz.",
+   "Distal tüp ve idrar toplama kanalından suyun geri emilimini artıran ADH (antidiüretik hormon) eksikliğinde, bireyde yoğunluğu yüksek ve miktarı az idrar oluşur.",
+   "Sağlıklı bir bireyde Bowman kapsülüne geçen glikoz ve amino asitlerin tamamı proksimal tüpten geri emilir.",
+   "Henle kulpunun inen kolu suya geçirgen olmasına karşın tuz (NaCl) iyonlarına geçirgen değildir; çıkan kolu ise suya geçirgen değildir.",
+   "Proksimal ve distal tüp hücreleri; ilaç kalıntıları, H^+ ve NH_{3} gibi bazı maddeleri aktif taşıma (salgılama) ile nefron kanalcığına aktarabilir."
+  ],
+  "a": 1,
+  "x": "ADH suyun geri emilimini artıran hormondur; eksikliğinde su geri emilemez, dolayısıyla bireyde çok miktarda ve seyreltik (yoğunluğu düşük) idrar oluşur (**B yanlış**). Diğer seçenekler nefrondaki filtrasyon, geri emilim ve salgılama süreçlerine uygundur."
+ },
+ {
+  "id": "AKE-AIS1-AYT-KIM-037",
+  "s": "akimya",
+  "t": "Elektrokimya",
+  "d": 3,
+  "q": "25 °C sıcaklıkta kurulan bir elektrokimyasal pilde standart indirgenme potansiyelleri şöyledir:\n\nNi^{2+}(suda) + 2e^- → Ni(k) E° = -0,25 V\n\n\nAg^+(suda) + e^- → Ag(k) E° = +0,80 V\n\nBaşlangıçta 1. yarı hücrede 100 mL 1,0 M Ni(NO_{3})_{2} çözeltisine batırılmış Ni(k) elektrot, 2. yarı hücrede ise 100 mL 0,1 M AgNO_{3} çözeltisine batırılmış Ag(k) elektrot bulunmaktadır. (Nernst eşitliğinde (2,303 RT)/(F) ≈ 0,06 V alınacaktır.)\n\nBuna göre bu pil sistemiyle ilgili;\nI. Başlangıçtaki pil potansiyeli 0,99 V'tur.\nII. Pil çalışmadan önce sabit sıcaklıkta her iki yarı hücreye de 900 mL saf su eklenirse, yeni başlangıç pil potansiyeli 0,96 V olur.\nIII. Pil çalışırken tuz köprüsündeki anyonlar Ni elektrodun bulunduğu yarı hücreye göç eder.\nyargılarından hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 4,
+  "x": "Ni(k) + 2Ag^+(suda) → Ni^{2+}(suda) + 2Ag(k) net tepkimesinde n = 2 ve E°_{pil} = 0,25 + 0,80 = 1,05 V'tur. Başlangıçta Q_{1} = (1,0)/((0,1)^{2}) = 10^{2} ⇒ E_{1} = 1,05 - (0,06)/(2)log(10^{2}) = 0,99 V (**I doğru**). Her iki yarı hücre 100 mL'den 1000 mL'ye (10 kat) seyreltildiğinde [Ni^{2+}] = 0,1 M ve [Ag^+] = 0,01 M olur; [Ag^+] karesiyle girdiği için Q_{2} = (0,1)/((0,01)^{2}) = 10^{3} ⇒ E_{2} = 1,05 - 0,03 · 3 = 0,96 V elde edilir (**II doğru**). Anyonlar anodun bulunduğu Ni yarı hücresine göç eder (**III doğru**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-BIY-042",
+  "s": "biyoloji",
+  "t": "Kalıtım",
+  "d": 3,
+  "q": "Bir ailedeki bireylerin otozomal çekinik olarak kalıtılan **A** fenotipi ile X kromozomuna bağlı çekinik olarak kalıtılan **B** fenotipi bakımından durumları şöyledir:\n- Anne ve babanın her ikisi de **A** ve **B** fenotipleri bakımından sağlıklıdır (çekinik fenotipleri göstermemektedir).\n- Çiftin ilk çocuğu olan **erkek çocuk**, hem **A** hem de **B** fenotipini göstermektedir.\n- Çiftin ikinci çocuğu olan **kız çocuk** **A** fenotipi bakımından sağlıklıdır; **B** fenotipi bakımından taşıyıcı olup olmadığı bilinmemektedir.\n\nBuna göre;\n1. İkinci çocuk olan **kız çocuğun** her iki özellik bakımından da heterozigot (taşıyıcı) olma olasılığı p_{1}'dir.\n2. Bu çiftin doğacak üçüncü çocuklarının **A ve B fenotiplerinden en az birini gösteren bir erkek çocuk** olma olasılığı p_{2}'dir.\n\np_{1} ve p_{2} olasılıkları aşağıdakilerden hangisinde doğru verilmiştir?",
+  "o": [
+   "p_{1} = (1)/(4), p_{2} = (5)/(16)",
+   "p_{1} = (1)/(3), p_{2} = (5)/(16)",
+   "p_{1} = (1)/(3), p_{2} = (3)/(8)",
+   "p_{1} = (1)/(4), p_{2} = (3)/(8)",
+   "p_{1} = (1)/(3), p_{2} = (1)/(16)"
+  ],
+  "a": 1,
+  "x": "İlk erkek çocuk hem A (aa) hem B (X^{b} Y) olduğundan anne Aa X^{B} X^{b}, baba Aa X^{B} Y'dir. Kız çocuk A bakımından sağlıklı olduğu bilindiğinden {AA, Aa, Aa} arasından Aa olma olasılığı (2)/(3), B bakımından {X^{B} X^{B}, X^{B} X^{b}} arasından X^{B} X^{b} olma olasılığı (1)/(2)'dir; p_{1} = (2)/(3) · (1)/(2) = (1)/(3). Üçüncü çocuğun erkek olma olasılığı (1)/(2)'dir; bir erkek çocukta A (aa) olasılığı (1)/(4), B (X^{b} Y) olasılığı (1)/(2) olduğundan en az birini gösterme olasılığı 1 - (3)/(4) · (1)/(2) = (5)/(8) olup p_{2} = (1)/(2) · (5)/(8) = (5)/(16)'dır."
+ },
+ {
+  "id": "AKE-AIS1-AYT-FIZ-044",
+  "s": "afizik",
+  "t": "Fotoelektrik olay ve modern fizik",
+  "d": 2,
+  "q": "Bir fotoelektrik olay deneyinde, eşik enerjisi (bağlanma enerjisi) E_{0} = 2,2 eV olan bir metal yüzeye:\n- Önce tek renkli X ışığı düşürüldüğünde devrede ölçülen kesme potansiyel farkı V_{X} = 1,4 V oluyor.\n- Daha sonra aynı metal yüzeye tek renkli Y ışığı düşürüldüğünde, metalden sökülen fotoelektronların maksimum kinetik enerjisi X ışığı kullanıldığı durumdakinin 2 katı oluyor.\n\nBuna göre;\nI. Y ışığının bir fotonunun enerjisi 5,0 eV'tur.\nII. Y ışığının dalga boyu, X ışığının dalga boyunun yarısına eşittir.\nIII. Aynı metal yüzeye yalnızca X ışığının ışık şiddeti (birim zamanda gelen foton sayısı) artırılarak gönderilirse kesme potansiyel farkı 1,4 V'tan büyük olur.\nyargılarından hangileri doğrudur? (e: elektron yükünün büyüklüğü)",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 0,
+  "x": "E_{X} = E_{0} + E_{k,X} = 2,2 + 1,4 = 3,6 eV'tur. Y için E_{k,Y} = 2 · 1,4 = 2,8 eV olduğundan E_{Y} = 2,2 + 2,8 = 5,0 eV olur (**I doğru**). E = (hc)/(λ) nedeniyle (λ_{Y})/(λ_{X}) = (3,6)/(5,0) ≠ (1)/(2)'dir (**II yanlış**). Işık şiddetini artırmak foton enerjisini değiştirmediğinden kesme potansiyeli değişmez (**III yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-FIZ-047",
+  "s": "fizik",
+  "t": "Optik",
+  "d": 2,
+  "q": "Kırıcılık indisleri farklı olan saydam K, L, M ortamları birbirine paralel düzlem yüzeylerle ayrılmıştır. Tek renkli bir I ışık ışını K ortamından L ortamına geçerken normale yaklaşarak kırılıyor; ardından L ortamından M ortamına geçerken normalden uzaklaşarak kırılıyor. (M ortamındaki kırılma açısı, K ortamındaki gelme açısından büyüktür.)\n\nBuna göre;\nI. Ortamların kırıcılık indisleri arasında n_{L} > n_{K} > n_{M} ilişkisi vardır.\nII. Işığın M ortamındaki ortalama yayılma sürati, K ortamındakinden büyüktür.\nIII. L ortamından M ortamına gönderilen aynı renkli başka bir ışın, gelme açısına bağlı olarak tam yansıma yapabilir.\nyargılarından hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 4,
+  "x": "K → L'de normale yaklaşma n_{L} > n_{K}, L → M'de normalden uzaklaşma n_{L} > n_{M} verir. Paralel yüzeylerde n_{K} sinθ_{K} = n_{M} sinθ_{M} ve θ_{M} > θ_{K} olduğundan n_{K} > n_{M} elde edilir; yani n_{L} > n_{K} > n_{M}'dir (**I doğru**). v = (c)/(n) nedeniyle v_{M} > v_{K} olur (**II doğru**). Çok yoğun L'den az yoğun M'ye geçerken sınır açısından büyük gelme açılarında tam yansıma gerçekleşebilir (**III doğru**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-KIM-051",
+  "s": "akimya",
+  "t": "Çözünürlük dengesi",
+  "d": 3,
+  "q": "Belirli bir sıcaklıkta PbCl_{2} katısının çözünürlük çarpımı K_{çç} = 4 · 10^{-6}'dır.\nAynı sıcaklıkta 200 mL 2 · 10^{-2} M Pb(NO_{3})_{2} sulu çözeltisi ile 200 mL 4 · 10^{-2} M NaCl sulu çözeltisi karıştırılıyor. (Toplam hacmin 400 mL olduğu ve NaNO_{3} tuzunun suda tamamen iyonlaştığı kabul edilmektedir.)\n\nBuna göre oluşan sistem ve PbCl_{2} ile ilgili;\nI. Karıştırma anında hesaplanan iyonlar çarpımı Q_{çç} = 4 · 10^{-6} olup çözelti tam doygunluğa ulaşır ve çökme gerçekleşmez.\nII. Aynı sıcaklıkta 0,1 M MgCl_{2} sulu çözeltisinde, PbCl_{2}'nin kendi çözünürlüğünden gelen Cl^- derişimi ihmal edildiğinde molar çözünürlüğü 4 · 10^{-4} M bulunur.\nIII. PbCl_{2} katısının aynı sıcaklıkta saf sudaki molar çözünürlüğü 10^{-2} M'dir.\nyargılarından hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 3,
+  "x": "Eşit hacimler (200 + 200 = 400 mL) karıştırıldığında derişimler yarıya iner: [Pb^{2+}] = 10^{-2} M, [Cl^-] = 2 · 10^{-2} M. Q_{çç} = (10^{-2})(2 · 10^{-2})^{2} = 4 · 10^{-6} = K_{çç} olduğundan çökme olmaz (**I doğru**). 0,1 M MgCl_{2}'de [Cl^-] = 0,2 M olacağından s · (0,2)^{2} = 4 · 10^{-6} ⇒ s = 10^{-4} M olur (**II yanlış**). Saf suda 4x^{3} = 4 · 10^{-6} ⇒ x = 10^{-2} M'dir (**III doğru**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-KIM-053",
+  "s": "kimya",
+  "t": "Kimyasal türler arası etkileşimler",
+  "d": 2,
+  "q": "Aşağıdaki moleküllerin saf sıvı (yoğun) fazdaki etkileşimleriyle ilgili verilen ifadelerden hangisi **yanlıştır**? (_{1}H, _{6}C, _{7}N, _{8}O, _{16}S, _{17}Cl)",
+  "o": [
+   "HCl molekülleri polar yapılı olduğundan, yoğun fazda kendi molekülleri arasında etkin olan zayıf etkileşim türü hidrojen bağıdır.",
+   "NH_{3} molekülü polar yapılı olup yoğun fazda kendi molekülleri arasında etkin olan zayıf etkileşim türü hidrojen bağıdır.",
+   "CH_{4} molekülü apolar yapılı olduğundan, yoğun fazda kendi molekülleri arasında yalnızca London kuvvetleri etkindir.",
+   "CO_{2} molekülünde molekül içi C=O bağları polar kovalent olmasına karşın molekülün bütünü apolar yapılıdır ve molekülleri arasında yalnızca London kuvvetleri etkindir.",
+   "Aynı dış basınç altında H_{2}O'nun kaynama noktasının H_{2}S'ten yüksek olmasının temel nedeni, H_{2}O molekülleri arasında hidrojen bağlarının bulunmasıdır."
+  ],
+  "a": 0,
+  "x": "Hidrojen bağı yalnızca H atomunun F, O veya N atomlarına doğrudan bağlı olduğu moleküller arasında oluşur. HCl polar bir molekül olmakla birlikte Cl bu elementlerden biri olmadığından molekülleri arasında hidrojen bağı değil, dipol-dipol etkileşimi etkindir (**A yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-BIY-057",
+  "s": "abiyoloji",
+  "t": "Komünite ve popülasyon ekolojisi",
+  "d": 1,
+  "q": "Komünitelerde canlılar arasında görülen ekolojik etkileşimlerle ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "İç parazit (endoparazit) canlıların sindirim sistemleri genellikle çok iyi gelişmiş olup konak canlının büyük yapılı besinlerini kendi enzimleriyle sindirerek kullanırlar.",
+   "Mutualizmde birlikte yaşayan her iki tür de bu ilişkiden karşılıklı olarak fayda sağlar.",
+   "Kommensalizmde bir tür bu birliktelikten fayda sağlarken, diğer tür bu ilişkiden ne fayda görür ne de zarar görür.",
+   "Parazitizm ilişkisinde parazit canlı fayda sağlarken, konak canlı bu birliktelikten zarar görür.",
+   "Aynı türe ait bireyler arasında ışık, su, besin veya eş için görülen tür içi rekabet, popülasyon yoğunluğu arttıkça şiddetlenebilir."
+  ],
+  "a": 0,
+  "x": "İç parazit canlıların sindirim sistemleri körelmiştir veya hiç gelişmemiştir; konak canlının sindirilmiş monomer besinlerini doğrudan emerek kullanırlar (**A yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-FIZ-065",
+  "s": "afizik",
+  "t": "Basit harmonik hareket",
+  "d": 3,
+  "q": "Sürtünmesiz yatay bir düzlemde K ve L noktaları arasında O denge konumu etrafında basit harmonik hareket yapan 2 kg kütleli bir cismin hareket periyodu T = 12 s ve genliği r = 0,6 m'dir. Doğrusal yörünge üzerindeki M noktası [KO]'nun, N noktası ise [OL]'nin orta noktasıdır.\n\nBuna göre bu cisimle ilgili;\nI. Cisim O noktasından geçerken sahip olduğu maksimum kinetik enerji 0,09 J'dür.\nII. Cismin M noktasındaki kinetik enerjisi, maksimum kinetik enerjisinin (3)/(4)'üne eşittir.\nIII. Cisim K noktasından L noktasına doğru harekete başladıktan 1 s sonra M noktasına ulaşır.\nyargılarından hangileri doğrudur? (π = 3 alınız.)",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 2,
+  "x": "ω = (2π)/(T) = (2· 3)/(12) = 0,5 rad/s, v_{max} = ω r = 0,3 m/s olduğundan E_{k,max} = (1)/(2) m v_{max}^{2} = (1)/(2)(2)(0,3)^{2} = 0,09 J'dür (**I doğru**). M noktasında uzanım (r)/(2) olduğundan potansiyel enerji toplam enerjinin ((1)/(2))^{2} = (1)/(4)'üdür; dolayısıyla kinetik enerji maksimum kinetik enerjinin (3)/(4)'üdür (**II doğru**). K → M arası (T)/(6) = 2 s, M → O arası (T)/(12) = 1 s sürer (**III yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-BIY-066",
+  "s": "biyoloji",
+  "t": "Mitoz ve mayoz",
+  "d": 2,
+  "q": "Diploit kromozom sayısı 2n = 16 olan sağlıklı bir hayvan hücresinin geçirdiği **mayoz** bölünme süreciyle ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "İnterfazın S evresinde DNA eşlendiği için profaz I evresindeki hücrede toplam 32 kromatit bulunur.",
+   "Metafaz I evresinde homolog kromozom çiftleri hücrenin ekvator düzleminde karşılıklı olarak dizilir ve bu evrede 8 tetrat gözlenir.",
+   "Anafaz I evresinde homolog kromozomlar zıt kutuplara çekilirken kardeş kromatitler ayrılmaz ve mayoz I sonunda kromozom sayısı yarıya (n = 8) iner.",
+   "Anafaz II evresinde kardeş kromatitlerin ayrılmasıyla her bir hücrede geçici olarak 16 kromozom sayılır ve mayoz II sonunda n = 8 kromozomlu dört hücre oluşur.",
+   "Profaz I evresinde homolog kromozomların kardeş kromatitleri arasında gerçekleşen parça değişimi (krossing over), mayoz bölünme geçiren her hücrede zorunlu olarak meydana gelerek genetik çeşitliliği artırır."
+  ],
+  "a": 4,
+  "x": "Krossing over olayı homolog kromozomların **kardeş olmayan** kromatitleri arasında gerçekleşir ve her mayoz bölünmede meydana gelmek zorunda değildir (**E yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-BIY-070",
+  "s": "abiyoloji",
+  "t": "Hücresel solunum",
+  "d": 3,
+  "q": "Ökaryot bir kas hücresinde glikoz molekülünün **oksijenli solunum** veya **laktik asit fermantasyonu** ile parçalanması sürecinde gerçekleşen olaylarla ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Her iki süreçte de başlangıç basamağı olan glikoliz sitoplazmada gerçekleşir ve substrat düzeyinde fosforilasyonla ATP üretilir.",
+   "Laktik asit fermantasyonunun son ürün evresinde NADH yükseltgenerek NAD^+ yenilenir; ancak CO_{2} çıkışı ve ATP sentezi olmaz.",
+   "Oksijenli solunumda CO_{2} çıkışı hem pirüvatın asetil-CoA'ya dönüşümünde hem de Krebs döngüsü basamaklarında gerçekleşir.",
+   "Oksijenli solunumun elektron taşıma sisteminde son elektron alıcısı O_{2}'dir ve indirgenmesiyle su molekülleri oluşur.",
+   "Oksijenli solunumun ETS aşamasında protonların (H^+) ATP sentaz kanalından zarlar arası boşluğa geçmesiyle ATP sentezlenir."
+  ],
+  "a": 4,
+  "x": "Oksidatif fosforilasyonda elektron taşıma sistemi protonları (H^+) matriksten zarlar arası boşluğa pompalar; ATP sentezi ise protonların ATP sentaz kanalından **zarlar arası boşluktan matrikse geri dönmesiyle** gerçekleşir (**E yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-KIM-071",
+  "s": "kimya",
+  "t": "Asit, baz ve tuzlar",
+  "d": 2,
+  "q": "Oda koşullarında (25 °C) hazırlanan 0,4 mol H_{2}SO_{4} içeren sulu çözelti ile 0,6 mol KOH içeren sulu çözelti aynı kapta karıştırılıyor ve tepkime tam verimle gerçekleşiyor.\n\nBuna göre oluşan son karışımla ilgili;\nI. Tepkimede H_{2}SO_{4} tamamen tükenir ve 0,2 mol KOH artar.\nII. Oluşan tuzun formülü K_{2}SO_{4} olup tepkime sırasında 0,6 mol H_{2}O oluşur.\nIII. Son çözeltinin 25 °C'deki pH değeri 7'den küçüktür ve çözeltiye batırılan mavi turnusol kâğıdının rengi kırmızıya döner.\nyargılarından hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 3,
+  "x": "H_{2}SO_{4} + 2KOH → K_{2}SO_{4} + 2H_{2}O tepkimesine göre 0,6 mol KOH ile 0,3 mol H_{2}SO_{4} tepkimeye girer; KOH tamamen tükenir ve 0,1 mol H_{2}SO_{4} artar (**I yanlış**). Tepkimede K_{2}SO_{4} tuzu ve 0,6 mol H_{2}O oluşur (**II doğru**). Ortamda H_{2}SO_{4} arttığı için çözelti asidiktir (pH < 7) ve mavi turnusolu kırmızıya çevirir (**III doğru**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-KIM-072",
+  "s": "akimya",
+  "t": "Modern atom teorisi",
+  "d": 1,
+  "q": "Temel hâldeki nötr _{24}Cr atomunun elektron dizilimi ve kuantum sayılarıyla ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "3d orbitallerinde 5 elektron bulunur ve bu orbitaller yarı doludur.",
+   "Açısal momentum kuantum sayısı ℓ = 0 olan orbitallerinde toplam 8 elektron vardır.",
+   "Açısal momentum kuantum sayısı ℓ = 1 olan orbitallerinde toplam 12 elektron vardır.",
+   "Baş kuantum sayısı n = 3 olan enerji düzeyinde toplam 13 elektron bulunur.",
+   "Küresel simetri özelliği gösterir."
+  ],
+  "a": 1,
+  "x": "_{24}Cr atomunun temel hâl dizilimi 1s^{2} 2s^{2} 2p^{6} 3s^{2} 3p^{6} 4s^{1} 3d^{5} şeklindedir. Dolayısıyla ℓ = 0 (s) orbitallerinde 2 + 2 + 2 + 1 = 7 elektron bulunur; 8 elektron değil (**B yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-FIZ-077",
+  "s": "afizik",
+  "t": "Tork ve denge",
+  "d": 2,
+  "q": "Ağırlığı P olan düzgün ve türdeş KL çubuğu 6 eşit bölmelidir (K ucu 0, L ucu 6 kabul edildiğinde ağırlık merkezi 3. bölme çizgisindedir). Bu çubuk; 1. bölme çizgisindeki bir destek üzerinde durmakta ve 5. bölme çizgisinden tavana bağlı düşey bir iple yatay dengede tutulmaktadır.\nÇubuğun K ucuna (0. çizgiye) ağırlığı P olan noktasal bir X cismi asıldığında yatay denge bozulmadan sağlanmaktadır.\nBuna göre, X cismi asıldıktan sonraki yeni dengede ipteki gerilme kuvvetinin büyüklüğünün (T), desteğin çubuğa uyguladığı tepki kuvvetinin büyüklüğüne (N) oranı (T)/(N) kaç olur?",
+  "o": [
+   "(1)/(7)",
+   "(1)/(3)",
+   "(1)/(2)",
+   "(3)/(5)",
+   "1"
+  ],
+  "a": 0,
+  "x": "Desteğin bulunduğu 1. çizgiye göre tork dengesi yazılırsa: P · 1 + T · 4 = P · 2 ⇒ 4T = P ⇒ T = (P)/(4) bulunur. Düşey kuvvet dengesinden N + T = P + P = 2P ⇒ N = 2P - (P)/(4) = (7P)/(4) elde edilir. Buradan (T)/(N) = (1/4)/(7/4) = (1)/(7)'dir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-FIZ-084",
+  "s": "afizik",
+  "t": "Elektrik alan ve potansiyel",
+  "d": 2,
+  "q": "Yalıtkan ve yatay bir sayı doğrusu üzerinde, +q yüklü noktasal X cismi 0 noktasına, -4q yüklü noktasal Y cismi ise +6d noktasına sabitlenmiştir. (Sürtünme ve yer çekimi ihmal edilmektedir.)\n\nBuna göre;\nI. Doğru üzerinde net elektrik alanın sıfır olduğu nokta -2d koordinatındadır.\nII. Doğru üzerinde toplam elektriksel potansiyelin sıfır olduğu noktalardan biri +1,2d koordinatındadır.\nIII. 0 ile +6d koordinatları arasındaki tüm noktalarda net elektrik alan +x yönündedir.\nyargılarından hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 3,
+  "x": "Zıt işaretli yükler arasında dış bölgede ve küçük yükün (+q) tarafında x = -a (a > 0) için (kq)/(a^{2}) = (k(4q))/((a + 6d)^{2}) ⇒ a = 6d ⇒ x = -6d noktasında E⃗_{net} = 0⃗ olur (**I yanlış**). 0 < x < 6d aralığında V = (kq)/(x) - (4kq)/(6d - x) = 0 ⇒ x = 1,2d'dir (**II doğru**). 0 ile +6d arasında +q iter (+x), -4q çeker (+x), dolayısıyla net elektrik alan +x yönündedir (**III doğru**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-FIZ-087",
+  "s": "fizik",
+  "t": "Isı, sıcaklık ve genleşme",
+  "d": 1,
+  "q": "Isıl olarak yalıtılmış bir kapta yalnızca 0 °C sıcaklıkta bir miktar buz ile +20 °C sıcaklıkta bir miktar su karıştırılıyor. Sistem ısıl dengeye ulaştığında kapta hem su hem de buz bulunduğu gözleniyor. (Isı alışverişi yalnızca su ile buz arasında gerçekleşmektedir.)\n\nBuna göre;\nI. Başlangıçta sudan buza doğru ısı akışı gerçekleşmiştir.\nII. Isıl denge sürecinde kaptaki buz kütlesi ilk duruma göre artmıştır.\nIII. Isıl denge sağlandığında kaptaki su-buz karışımının sıcaklığı +10 °C'tur.\nyargılarından hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 0,
+  "x": "Sıcaklık farkı nedeniyle +20 °C sudan 0 °C buza doğru ısı akışı olur (**I doğru**). Buz zaten erime sıcaklığında (0 °C) olduğu için aldığı ısı buzun bir kısmını eritir; buz kütlesi artmaz, azalır (**II yanlış**). Dengede su ve buz birlikte bulunduğundan son sıcaklık 0 °C'tur (**III yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-BIY-090",
+  "s": "abiyoloji",
+  "t": "Sinir ve endokrin sistem",
+  "d": 3,
+  "q": "İnsan vücudundaki endokrin bezler ve hormonların düzenlenmesiyle ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Besinlerle yeterli iyot alınamadığında tiroksin sentezi azalır; kanda düşen tiroksin negatif geri bildirimle TSH salgısını da düşürdüğü için basit guatr oluşur.",
+   "Kan ozmotik basıncı arttığında hipofizin arka lobundan kana salınan ADH artar ve böbrek toplama kanallarından suyun geri emilimi hızlanır.",
+   "Hipofizin arka lobundan kana verilen ADH ve oksitosin, hipotalamustaki sinir hücrelerinde sentezlenip aksonlarla arka loba taşınarak depolanır.",
+   "Tiroksin hormonunun kanda yükselmesi, negatif geri bildirim yoluyla hipotalamustan TRH ve hipofizden TSH salgılanmasını baskılar.",
+   "Kandaki Ca^{2+} düzeyi düştüğünde artan parathormon; kemik yıkımını ve böbreklerden Ca^{2+} geri emilimini hızlandırıp D vitaminini aktifleştirir."
+  ],
+  "a": 0,
+  "x": "İyot eksikliğinde tiroksin sentezi azalınca, hipotalamus ve hipofiz üzerindeki negatif geri bildirim baskısı **kalkar** (veya zayıflar); bunun sonucunda TSH salgısı azalmaz, aksine **artar** ve tiroit bezini sürekli uyararak basit guatra yol açar (**A yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-KIM-093",
+  "s": "kimya",
+  "t": "Karışımlar",
+  "d": 2,
+  "q": "Aynı dış basınç altında saf su ve yemek tuzu (NaCl) kullanılarak üç ayrı kapta aşağıdaki doymamış sulu çözeltiler hazırlanıyor:\n- **1. kap:** 160 g saf suda 40 g NaCl tamamen çözülüyor.\n- **2. kap:** Kütlece %25'lik 200 g NaCl çözeltisine sabit sıcaklıkta 50 g saf su ekleniyor.\n- **3. kap:** Kütlece %10'luk 100 g NaCl çözeltisine sabit sıcaklıkta 25 g daha NaCl eklenip tamamen çözülüyor.\n\nBuna göre hazırlanan bu üç çözeltiyle ilgili;\nI. 1. ve 2. kaplardaki çözeltilerin kütlece yüzde derişimleri birbirine eşittir.\nII. Aynı dış basınç altında kaynamaya başlama sıcaklıkları arasında 3 > 1 = 2 ilişkisi vardır.\nIII. Aynı dış basınç altında donmaya başlama sıcaklıkları arasında 1 = 2 > 3 ilişkisi vardır.\nyargılarından hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 4,
+  "x": "1. kapta çözelti kütlesi 160 + 40 = 200 g, tuz oranı (40)/(200) = %20'dir. 2. kapta 50 g tuz ve toplam 250 g çözelti olduğundan oran (50)/(250) = %20'dir (**I doğru**). 3. kapta 10 + 25 = 35 g tuz ve 100 + 25 = 125 g çözelti olup oran (35)/(125) = %28'dir. Derişim arttıkça kaynama noktası yükselir (3 > 1 = 2, **II doğru**) ve donma noktası alçalır (1 = 2 > 3, **III doğru**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-BIY-094",
+  "s": "biyoloji",
+  "t": "Sınıflandırma",
+  "d": 2,
+  "q": "Canlıların sınıflandırılması ve sistematik kategorilerle ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "İkili adlandırma yönteminde *Pinus nigra* ve *Pinus sylvestris* türlerinin ilk adları aynı olduğu için bu iki tür aynı cins (genus) altında yer alır.",
+   "Bakteriler ve arkeler âlemindeki canlıların tamamı prokaryot hücre yapısına sahip olup hücre duvarları aynı kimyasal madde olan peptidoglikandan oluşur.",
+   "Tür basamağından âlem basamağına doğru gidildikçe ortak gen sayısı azalırken birey sayısı ve canlı çeşitliliği artar.",
+   "Aynı takımda yer alan iki farklı canlı türünün; sınıf, şube ve âlem basamaklarının da kesinlikle aynı olması gerekir.",
+   "Mantarlar âlemindeki tüm canlılar ökaryot hücre yapısına sahip heterotrof organizmalar olup tek hücreli veya çok hücreli türler içerebilir."
+  ],
+  "a": 1,
+  "x": "Hem bakteriler hem de arkeler prokaryot olsa da **arkelerin hücre duvarında peptidoglikan bulunmaz** (yalancı peptidoglikan veya farklı yapılar bulunur); peptidoglikan bakterilere özgüdür (**B yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-KIM-097",
+  "s": "akimya",
+  "t": "Organik kimya",
+  "d": 3,
+  "q": "Kapalı formülü C_{5}H_{10} olan açık zincirli bir X hidrokarbonuyla ilgili şu bilgiler verilmektedir:\n- Bromlu suyun rengini gidermektedir.\n- *Cis-trans* (geometrik) izomerisi göstermektedir.\n- Asit katalizörlüğünde H_{2}O katılmasıyla oluşan ana ürün bir tersiyer (üçüncül) alkol değildir; sekonder (ikincil) alkoldür.\n\nBuna göre X bileşiğiyle ilgili;\nI. *Cis* ve *trans* izomerlerinin aynı dış basınç altında kaynama noktaları kesinlikle eşittir.\nII. X bileşiğinin sistematik (IUPAC) adı 2-pentendir.\nIII. X bileşiği, siklopentan ile yapı izomeridir.\nyargılarından hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 3,
+  "x": "C_{5}H_{10} açık zincirli alkenlerinden *cis-trans* izomerisi gösteren **tek** bileşik 2-pentendir (hem 2-metil-2-büten hem de 1-alkenler çift bağ karbonlarından birinde iki özdeş grup taşır). 2-pentene su katıldığında C_{2} ve C_{3} karbonları sekonder yapıda olduğundan sekonder alkoller oluşur (**II doğru**). Siklopentan ile kapalı formülü C_{5}H_{10} olduğundan yapı izomeridir (**III doğru**). *Cis* ve *trans* geometrik izomerlerinin polariteleri ve kaynama noktaları farklıdır (**I yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-BIY-104",
+  "s": "biyoloji",
+  "t": "Hücre ve organeller",
+  "d": 1,
+  "q": "Ökaryot bir hücrede bulunan organeller ve görevleriyle ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Sentrozom, tüm olgun bitki ve hayvan hücrelerinde bulunan ve hücre bölünmesi sırasında iğ ipliklerinin oluşumunu sağlayan zarlı bir organeldir.",
+   "Ribozom zarsız bir organel olup ökaryot hücrelerin yanı sıra prokaryot hücrelerde de protein sentezinin gerçekleştiği yapıdır.",
+   "Kloroplast ve mitokondri çift zarlı organeller olup kendilerine ait DNA, RNA ve ribozom taşırlar.",
+   "Golgi aygıtı, endoplazmik retikulumdan gelen maddeleri işleyip paketleyerek salgılanmaya hazır hâle getirir.",
+   "Lizozom, hücre içi sindirimde görevli hidrolitik enzimler taşır ve yaşlanmış organellerin parçalanmasında rol oynar."
+  ],
+  "a": 0,
+  "x": "Sentrozom zarsız bir organeldir ve gelişmiş (olgun) bitki hücrelerinde bulunmaz (**A yanlış**). Diğer dört seçenek organellerin temel özelliklerini doğru ifade eder."
+ },
+ {
+  "id": "AKE-AIS1-AYT-FIZ-105",
+  "s": "afizik",
+  "t": "Bir ve iki boyutta hareket",
+  "d": 3,
+  "q": "Hava direncinin ihmal edildiği ortamda, yatay düzlemdeki O noktasından v_{0} = 50 m/s büyüklüğündeki hızla yatayla 53°'lik açı yapacak biçimde eğik olarak bir K cismi atılıyor.\nK cismiyle **aynı anda**, O noktasından yatayda 150 m uzaklıkta ve yerden H yüksekliğindeki bir noktadan L cismi serbest bırakılıyor.\nK ve L cisimleri havada çarpıştıklarına göre;\nI. Cisimler t = 5 s anında çarpışır.\nII. L cisminin bırakıldığı yükseklik H = 200 m'dir.\nIII. Çarpışmadan hemen önce K cisminin hızının büyüklüğü 10√{10} m/s'dir.\nyargılarından hangileri doğrudur? (g = 10 m/s^{2}, sin 53° = 0,8, cos 53° = 0,6)",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 4,
+  "x": "K'nin hız bileşenleri v_{0x} = 50· 0,6 = 30 m/s ve v_{0y} = 50· 0,8 = 40 m/s'dir. Yatayda 150 m yolu t = (150)/(30) = 5 s'de alır (**I doğru**). t = 5 s'de y_{K} = 40(5) - 5(25) = 75 m olup L cismi de (1)/(2)(10)(25) = 125 m düşmüştür; yani H = 75 + 125 = 200 m'dir (**II doğru**). t = 5 s'de v_{Ky} = 40 - 10(5) = -10 m/s ve v_{Kx} = 30 m/s olduğundan v_{K} = √{30^{2} + (-10)^{2}} = 10√{10} m/s'dir (**III doğru**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-BIY-107",
+  "s": "abiyoloji",
+  "t": "Dolaşım ve bağışıklık",
+  "d": 2,
+  "q": "Sağlıklı bir insanın dolaşım sisteminde, kılcal kan damarları ile doku sıvısı arasındaki madde alışverişini açıklayan **Starling hipotezi** ve doku sıvısı dengesiyle ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Kılcal damarın atardamar ucunda kan basıncı, kanın protein ozmotik basıncından yüksek olduğu için su ve küçük çözünmüş maddeler doku sıvısına süzülür.",
+   "Kılcal damar boyunca kanın protein ozmotik basıncı sabit kalırken kan basıncı atardamar ucundan toplardamar ucuna doğru azalır.",
+   "Kılcal damarın toplardamar ucunda kanın protein ozmotik basıncı kan basıncından yüksek olduğundan doku sıvısındaki su ve artık maddelerin önemli bir kısmı kana geri emilir.",
+   "Kan proteinlerinin derişiminin azalması veya kan basıncının aşırı yükselmesi doku sıvısı miktarını artırarak ödem oluşumuna yol açabilir.",
+   "Doku sıvısına geçen plazma proteinlerinin kılcal damarlara dönmesini sağlayan tek yapı toplardamarlar olup, lenf kılcalları bu süreçte görev almaz."
+  ],
+  "a": 4,
+  "x": "Doku sıvısına geçen plazma proteinleri ve fazla sıvı doğrudan kan kılcallarına geri dönmez; **lenf kılcalları** tarafından toplanarak lenf dolaşımı üzerinden kan dolaşımına geri kazandırılır (**E yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-FIZ-109",
+  "s": "fizik",
+  "t": "Dalgalar",
+  "d": 2,
+  "q": "Kalınlıkları ve birim uzunluklarının kütleleri farklı, esnek ve türdeş X ve Y yayları O noktasında uç uca eklenmiştir. X yayında oluşturulan baş yukarı bir atma O noktasına geldikten sonra bir kısmı Y yayına iletilmekte, bir kısmı ise X yayına **baş aşağı** dönerek yansımaktadır. (Sistem aynı gerginliktedir ve enerji kaybı ihmal edilmektedir.)\n\nBuna göre;\nI. Y yayı X yayından daha kalındır (ağır yaydır).\nII. İletilen atmanın Y yayındaki yayılma sürati, gelen atmanın X yayındaki yayılma süratinden büyüktür.\nIII. Yansıyan atmanın genliği, gelen atmanın genliğinden büyüktür.\nyargılarından hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 0,
+  "x": "Yansıyan atma baş aşağı döndüğüne göre ek yeri sabit uç gibi davranmıştır; bu da X yayının ince, Y yayının kalın olduğunu gösterir (**I doğru**). Aynı gerginlikteki kalın yayda sürat daha küçüktür (v_{Y} < v_{X}, **II yanlış**). Gelen atmanın enerjisi yansıyan ve iletilen arasında bölündüğünden aynı X ortamındaki yansıyan atmanın genliği gelen atmadan küçüktür (**III yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-KIM-112",
+  "s": "kimya",
+  "t": "Maddenin hâlleri",
+  "d": 3,
+  "q": "Ağzı açık bir kapta 1 atm dış basınç altında kaynamakta olan saf su ile, aynı anda sabit hacimli kapalı başka bir kapta 100 °C'de sıvısıyla dengede bulunan saf su incelenmektedir. (Açık kapta ısıtma işlemi devam etmektedir.)\n\nBuna göre, bu sistemlerle ilgili;\nI. Başlangıçta her iki kaptaki suyun buhar basıncı birbirine eşittir ve 1 atm'dir.\nII. Ağzı açık kaba bir miktar yemek tuzu (NaCl) eklenip tamamen çözülürse, çözeltinin kaynama sırasındaki buhar basıncı 1 atm'den büyük olur.\nIII. Açık kap deniz seviyesinden daha yüksek (dış basıncın 0,8 atm olduğu) bir ortama götürülürse, saf suyun kaynama noktası ve kaynama sırasındaki buhar basıncı azalır.\nyargılarından hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 3,
+  "x": "1 atm altında kaynayan saf suyun buhar basıncı 1 atm'dir ve 100 °C'de kapalı kaptaki saf suyun denge buhar basıncı da 1 atm'dir (**I doğru**). Tuz eklendiğinde çözeltinin kaynama sıcaklığı yükselir, ancak aynı 1 atm dış basınçta kaynarken buhar basıncı yine 1 atm olur (**II yanlış**). Dış basınç 0,8 atm'ye düştüğünde hem kaynama noktası hem de kaynama sırasındaki buhar basıncı (0,8 atm) azalır (**III doğru**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-KIM-116",
+  "s": "akimya",
+  "t": "Asit-baz dengesi",
+  "d": 2,
+  "q": "25 °C sıcaklıkta zayıf bir asit olan HA'nın asitlik sabiti K_{a} = 1 · 10^{-5}'tir.\nAynı sıcaklıkta 0,1 M derişimli 100 mL HA sulu çözeltisiyle ilgili;\nI. Başlangıç çözeltisinin pH değeri 3'tür.\nII. Başlangıç çözeltisindeki HA'nın iyonlaşma yüzdesi %1'dir.\nIII. Bu çözeltiye sabit sıcaklıkta 900 mL saf su eklenirse çözeltinin yeni pH değeri 4 olur.\nyargılarından hangileri doğrudur? (HA'nın iyonlaşan miktarı başlangıç derişimi yanında ihmal edilecektir; K_{su} = 1 · 10^{-14}.)",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 2,
+  "x": "K_{a} = (x^{2})/(0,1) = 10^{-5} ⇒ [H^+] = x = 10^{-3} M ⇒ pH = 3 (**I doğru**) ve iyonlaşma yüzdesi (10^{-3})/(10^{-1}) · 100 = %1'dir (**II doğru**). 900 mL su eklenince hacim 10 katına çıkıp derişim 0,01 M olur; zayıf asit dengesi ürünlere kayacağından K_{a} = (y^{2})/(10^{-2}) = 10^{-5} ⇒ [H^+] = 10^{-3,5} M ⇒ pH = 3,5 olur, 4 değil (**III yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-BIY-117",
+  "s": "abiyoloji",
+  "t": "Bitki biyolojisi",
+  "d": 3,
+  "q": "Kapalı tohumlu (çiçekli) bir bitkide ksilem (odun boruları) ve floem (soymuk boruları) aracılığıyla gerçekleşen madde taşınmasıyla ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Ksilemde su ve mineraller kökten yapraklara doğru tek yönlü taşınır; bunda terleme-kohezyon, kök basıncı ve kılcallık etkilidir.",
+   "Floemdeki basınç-akış taşınımı yalnızca yapraklardan köklere doğru tek yönlü olup ilkbaharda depodan tomurcuklara taşınma ksilemle yapılır.",
+   "Basınç-akış teorisine göre kaynak hücrelerden kalburlu borulara sakkaroz yüklenmesinde ATP harcanır ve floemde ozmotik basınç artar.",
+   "Floeme komşu ksilemden su geçmesiyle artan hidrostatik basınç, şeker çözeltisinin havuz bölgeye doğru toplu akışını sağlar.",
+   "Havuz hücrelere sakkaroz boşaltıldığında kalburlu borulardaki ozmotik basınç azalır ve su ozmozla tekrar ksileme döner."
+  ],
+  "a": 1,
+  "x": "Floemde madde taşınması tek yönlü değildir; kaynak ve havuz organların mevsimsel değişimine göre çift yönlüdür. Örneğin ilkbaharda kök/gövde gibi depo organlarındaki şekerler büyüyen tomurcuklara **floem** aracılığıyla yukarı yönde taşınır, ksilemle değil (**B yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-KIM-122",
+  "s": "kimya",
+  "t": "Atom",
+  "d": 2,
+  "q": "X^{2+} iyonunun elektron sayısı 18, nötron sayısı ise proton sayısından 1 fazladır.\nY^{3-} iyonu X^{2+} iyonu ile izoelektronik olup Y atomunun kütle numarası 31'dir.\nNötr Z atomu ise X atomu ile izoton, ^{40}_{18}Ar atomu ile izobardır.\n\nBuna göre;\nI. Y atomunun çekirdeğindeki nötron sayısı 16'dır.\nII. Z atomunun çekirdek yükü +19'dur.\nIII. X ve Z atomları aynı kimyasal özelliklere sahiptir.\nyargılarından hangileri doğrudur? (İzoelektronik tanecikler için elektron sayılarının eşitliği esas alınacaktır.)",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 2,
+  "x": "X^{2+}'nin elektron sayısı 18 ise p_{X} = 20 ve n_{X} = 21'dir. Y^{3-} izoelektronik (18 elektron) olduğundan p_{Y} = 15 ve n_{Y} = 31 - 15 = 16 bulunur (**I doğru**). Z atomu X ile izoton (n_{Z} = 21) ve ^{40}_{18}Ar ile izobar (A_{Z} = 40) olduğundan p_{Z} = 40 - 21 = 19 ve çekirdek yükü +19'dur (**II doğru**). Proton sayıları farklı (20 ≠ 19) olduğundan X ve Z'nin kimyasal özellikleri farklıdır (**III yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-FIZ-123",
+  "s": "afizik",
+  "t": "Newton yasaları",
+  "d": 3,
+  "q": "Sürtünmesiz yatay bir masa üzerinde durmakta olan m_{L} = 4 kg kütleli L bloğunun üst yüzeyine m_{K} = 2 kg kütleli K bloğu konulmuştur. K ve L blokları arasındaki yüzey sürtünmeli olup statik sürtünme katsayısı μ_{s} = 0,5, kinetik sürtünme katsayısı μ_{k} = 0,4'tür. Üstteki K bloğuna yatay +x yönünde büyüklüğü F olan bir kuvvet uygulanmaktadır.\n\nBuna göre;\nI. Blokların birbirine göre kaymadan birlikte hareket edebilmesi için uygulanabilecek yatay F kuvvetinin en büyük değeri 15 N'dur.\nII. K bloğuna F = 9 N büyüklüğünde kuvvet uygulandığında bloklar arasındaki sürtünme kuvvetinin büyüklüğü 6 N olur.\nIII. K bloğuna F = 24 N büyüklüğünde kuvvet uygulandığında K'nin ivmesi 8 m/s^{2}, L'nin ivmesi 2 m/s^{2} olur.\nyargılarından hangileri doğrudur? (g = 10 m/s^{2})",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 4,
+  "x": "Maksimum statik sürtünme f_{s,max} = 0,5(2· 10) = 10 N, kinetik sürtünme f_{k} = 0,4(20) = 8 N'dur. L'yi hızlandıran yalnızca sürtünme olduğundan a_{max} = (10)/(4) = 2,5 m/s^{2} ve F_{max} = (2+4)· 2,5 = 15 N'dur (**I doğru**). F = 9 N < 15 N iken kayma olmaz; a = (9)/(6) = 1,5 m/s^{2} ve f_{s} = 4 · 1,5 = 6 N'dur (**II doğru**). F = 24 N > 15 N iken kayma olur ve kinetik sürtünme (8 N) devreye girer: a_{K} = (24-8)/(2) = 8 m/s^{2}, a_{L} = (8)/(4) = 2 m/s^{2} (**III doğru**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-FIZ-128",
+  "s": "fizik",
+  "t": "İş, güç ve enerji",
+  "d": 2,
+  "q": "Yerden h = 4,2 m yükseklikteki K noktasından v_{K} = 6 m/s büyüklüğündeki hızla fırlatılan 2 kg kütleli bir cisim; K'den L'ye kadar olan sürtünmesiz eğrisel yolu izleyip yer seviyesindeki L noktasına inmekte, ardından yalnızca sürtünmeli olan yatay LM yolunda ilerleyerek L'den 12 m uzaklıktaki M noktasında durmaktadır.\nBuna göre, yatay LM yolunda cisim ile yüzey arasındaki kinetik sürtünme katsayısı (μ) kaçtır? (g = 10 m/s^{2}, hava direnci ihmal edilmektedir.)",
+  "o": [
+   "0,15",
+   "0,35",
+   "0,50",
+   "0,65",
+   "0,80"
+  ],
+  "a": 2,
+  "x": "K'deki toplam mekanik enerji E_{K} = (1)/(2)(2)(6^{2}) + 2(10)(4,2) = 36 + 84 = 120 J'dür. Bu enerjinin tamamı LM yolunda sürtünmeye dönüşür: W_{f} = μ m g · d = μ(2)(10)(12) = 240μ = 120 ⇒ μ = 0,50."
+ },
+ {
+  "id": "AKE-AIS1-AYT-KIM-129",
+  "s": "akimya",
+  "t": "Tepkime enerjisi",
+  "d": 2,
+  "q": "Standart koşullarda (25 °C, 1 atm) gerçekleşen üç tepkime ve entalpi değişimleri şöyledir:\n1) C(grafit) + O_{2}(g) → CO_{2}(g) Δ H_{1}° = -394 kJ\n2) H_{2}(g) + (1)/(2)O_{2}(g) → H_{2}O(s) Δ H_{2}° = -286 kJ\n3) C_{2}H_{4}(g) + 3O_{2}(g) → 2CO_{2}(g) + 2H_{2}O(s) Δ H_{3}° = -1410 kJ\n\nBuna göre aynı koşullarda;\nI. C_{2}H_{4}(g) gazının standart molar oluşum entalpisi +50 kJ/mol'dür.\nII. 5,6 g C_{2}H_{4}(g) gazı elementlerinden oluşurken çevreye 10 kJ ısı verilir.\nIII. 2 mol H_{2}O(s) sıvısının elementlerine ayrışması sırasında ortama 572 kJ ısı verilir.\nyargılarından hangileri doğrudur? (H = 1 g/mol, C = 12 g/mol)",
+  "o": [
+   "Yalnız I",
+   "Yalnız III",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 0,
+  "x": "2C + 2H_{2} → C_{2}H_{4} için Δ H_{f}° = 2(-394) + 2(-286) - (-1410) = +50 kJ/mol'dür (**I doğru**). Oluşum tepkimesi endotermik (Δ H° > 0) olduğu için 0,2 mol C_{2}H_{4} oluşurken çevreye ısı verilmez, ortamdan 10 kJ ısı alınır (**II yanlış**). 2. tepkimenin tersi de endotermik olup 2 mol H_{2}O ayrışmasında ısı açığa çıkmaz, 572 kJ ısı soğurulur (**III yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-BIY-132",
+  "s": "biyoloji",
+  "t": "Temel bileşikler",
+  "d": 2,
+  "q": "Canlıların yapısına katılan temel organik ve inorganik bileşiklerle ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Suyun yüksek öz ısısı ve buharlaşma ısısı, canlıların vücut sıcaklığının ani değişimlere karşı dengelenmesinde önemli rol oynar.",
+   "Nötral yağların (trigliseritlerin) sentezinde bir molekül gliserol ile üç molekül yağ asidi arasında üç ester bağı kurulur ve üç molekül su açığa çıkar.",
+   "Karbonhidrat, yağ ve proteinlerin eşit kütlelerinin hücre solunumuyla parçalanmasında birim kütle başına en fazla enerji veren besin grubu karbonhidratlardır.",
+   "Yağda çözünen A, D, E ve K vitaminlerinin fazlası karaciğerde depolanabildiği için eksiklik belirtileri suda çözünen B ve C vitaminlerine göre daha geç ortaya çıkar.",
+   "Hayvan hücrelerinde depo polisakkarit olarak glikojen sentezlenebilirken, bitki hücrelerinde hem yapısal selüloz hem de depo nişasta sentezlenebilir."
+  ],
+  "a": 2,
+  "x": "Eşit kütlelerin hücre solunumunda yakılmasında en yüksek enerjiyi karbonhidratlar değil, daha fazla hidrojen (C–H bağı) içerdikleri için **yağlar (lipitler)** verir (**C yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-BIY-135",
+  "s": "abiyoloji",
+  "t": "Solunum",
+  "d": 3,
+  "q": "Sağlıklı bir insanın kan dolaşımında O_{2} ve CO_{2} gazlarının taşınmasıyla ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Alveol kılcallarında hemoglobinin O_{2}'ye bağlanma tepkimesi ve H_{2}CO_{3}'ün H_{2}O ile CO_{2}'ye yıkımı sırasında alyuvarda ATP harcanır.",
+   "Doku kılcallarına giren CO_{2}'nin büyük kısmı alyuvarlarda karbonik anhidraz enzimiyle su ile birleşerek H_{2}CO_{3}'e dönüştürülür.",
+   "Doku kılcallarında H_{2}CO_{3}'ün ayrışmasıyla oluşan HCO_{3}^- iyonları plazmaya geçerken, H^+ iyonları alyuvarda hemoglobine bağlanır.",
+   "Aktif dokularda artan CO_{2}'nin kan pH'sini düşürmesi (Bohr etkisi), hemoglobinin oksijene olan ilgisini azaltarak O_{2} salımını artırır.",
+   "Alveol kılcallarına ulaşan HCO_{3}^- iyonları alyuvara girerek H^+ ile birleşir; oluşan H_{2}CO_{3} karbonik anhidrazla CO_{2} ve suya parçalanır."
+  ],
+  "a": 0,
+  "x": "Alveol ve doku kılcallarında O_{2}'nin hemoglobine bağlanması ve karbonik anhidraz enziminin katalizlediği tepkimeler çift yönlü olup alyuvarda **ATP harcanmadan** gerçekleşir (**A yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-FIZ-137",
+  "s": "afizik",
+  "t": "Sığa",
+  "d": 2,
+  "q": "Plakaları arasında hava bulunan C sığalı paralel plakalı bir kondansatör bir üretece bağlanarak tamamen yükleniyor ve ardından **üreteçten ayrılıyor**.\nDaha sonra plakalar arasındaki uzaklık değiştirilmeden, plakalar arasındaki boşluğun tamamı bağıl dielektrik sabiti ε_{r} = 3 olan yalıtkan bir maddeyle dolduruluyor.\n\nBuna göre, ilk duruma göre son durumda;\nI. Kondansatörün sığası 3 katına çıkmıştır.\nII. Kondansatörün plakaları arasındaki potansiyel fark 3 katına çıkmıştır.\nIII. Kondansatörde depolanan elektriksel potansiyel enerji (1)/(3)'üne inmiştir.\nyargılarından hangileri doğrudur? (Sürtünmeler ve kenar etkileri ihmal edilmektedir.)",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 3,
+  "x": "Üreteçten ayrıldığı için yük Q sabittir. Dielektrik konulunca C_{son} = 3C olur (**I doğru**). V = (Q)/(C) olduğundan potansiyel fark 3 katına çıkmaz, (1)/(3)'üne iner (**II yanlış**). Enerji U = (Q^{2})/(2C) olduğundan C üç katına çıktığı için enerji (1)/(3)'üne düşer (**III doğru**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-KIM-142",
+  "s": "akimya",
+  "t": "Çözeltiler ve derişim",
+  "d": 2,
+  "q": "25 °C sıcaklıkta 200 mL 0,4 M K_{2}SO_{4} sulu çözeltisi ile 300 mL 0,2 M KNO_{3} sulu çözeltisi aynı kapta karıştırılıyor. (Toplam hacmin 500 mL olduğu, tuzların suda tamamen iyonlaştığı ve çökelme gerçekleşmediği kabul edilmektedir.)\n\nBuna göre oluşan yeni çözeltiyle ilgili;\nI. Son çözeltideki K^+ iyonu derişimi 0,44 M'dir.\nII. Son çözeltideki SO_{4}^{2-} iyonu derişimi, NO_{3}^- iyonu derişiminden küçüktür.\nIII. Son çözeltideki toplam anyon molar derişimi 0,44 M'dir.\nyargılarından hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 0,
+  "x": "n_{K^+} = 2(0,2· 0,4) + 0,3· 0,2 = 0,16 + 0,06 = 0,22 mol ⇒ [K^+] = (0,22)/(0,5) = 0,44 M (**I doğru**). [SO_{4}^{2-}] = (0,08)/(0,5) = 0,16 M ve [NO_{3}^-] = (0,06)/(0,5) = 0,12 M olduğundan [SO_{4}^{2-}] > [NO_{3}^-]'tür (**II yanlış**). Toplam anyon molar derişimi 0,16 + 0,12 = 0,28 M olup 0,44 M değildir (**III yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-BIY-144",
+  "s": "biyoloji",
+  "t": "Ekosistem",
+  "d": 2,
+  "q": "Karasal bir ekosistemdeki **azot döngüsü** ve **besin piramidi** ile ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Bir besin piramidinde üreticiden son tüketiciye doğru gidildikçe toplam biyokütle ve aktarılan enerji miktarı artarken, dokularda biriken zehirli madde (biyolojik birikim) oranı azalır.",
+   "Baklagillerin kök yumrularında yaşayan *Rhizobium* bakterileri, atmosferdeki serbest azot gazını (N_{2}) bitkilerin yararlanabileceği azotlu bileşiklere dönüştürebilir.",
+   "Ayrıştırıcı (saprofit) canlılar, ölü organizma ve atıklardaki azotlu organik bileşikleri parçalayarak ortama amonyak (NH_{3}) açığa çıkarırlar.",
+   "Kemosentetik nitrifikasyon bakterileri amonyağı önce nitrite (NO_{2}^-), ardından nitrata (NO_{3}^-) dönüştürerek bitkilerin azot alımına katkı sağlar.",
+   "Denitrifikasyon bakterileri topraktaki nitratı (NO_{3}^-) serbest azot gazına (N_{2}) çevirerek atmosferdeki azot miktarının artmasında rol oynar."
+  ],
+  "a": 0,
+  "x": "Besin piramidinde üreticiden son tüketiciye doğru çıkıldıkça toplam biyokütle ve aktarılan enerji **azalır**, dokulardaki biyolojik birikim ise **artar** (**A yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-FIZ-145",
+  "s": "afizik",
+  "t": "Bağıl hareket",
+  "d": 1,
+  "q": "Doğrusal ve yatay bir yolda birbirine paralel şeritlerde sabit hızlarla hareket eden K ve L araçlarından K aracı doğu yönünde 20 m/s, L aracı ise batı yönünde 15 m/s büyüklüğünde hızla ilerlemektedir.\nBuna göre, L aracındaki bir gözlemci K aracını hangi yönde ve kaç m/s büyüklüğünde hızla gidiyormuş gibi görür?",
+  "o": [
+   "Batı yönünde 35 m/s",
+   "Batı yönünde 5 m/s",
+   "Doğu yönünde 5 m/s",
+   "Doğu yönünde 20 m/s",
+   "Doğu yönünde 35 m/s"
+  ],
+  "a": 4,
+  "x": "Doğu yönü pozitif alınırsa v⃗_{K} = +20 m/s ve v⃗_{L} = -15 m/s'dir. L'ye göre K'nin bağıl hızı v⃗_{bağıl} = v⃗_{K} - v⃗_{L} = (+20) - (-15) = +35 m/s yani **doğu yönünde 35 m/s** bulunur."
+ },
+ {
+  "id": "AKE-AIS1-TYT-KIM-153",
+  "s": "kimya",
+  "t": "Kimyanın temel kanunları",
+  "d": 3,
+  "q": "X ve Y elementlerinden oluşan iki farklı bileşikten:\n- **1. bileşiğin** formülü X_{2} Y olup kütlece %40'ı Y elementidir.\n- **2. bileşiğin** ise kütlece %80'i Y elementidir.\n\nBuna göre;\nI. 2. bileşiğin basit formülü XY_{3}'tür.\nII. Eşit kütlelerde X kullanılarak oluşturulan 1. ve 2. bileşiklerdeki Y kütlelerinin oranı (m_{Y,1})/(m_{Y,2}) = (1)/(6)'dır.\nIII. 18 g X ile 16 g Y tam verimle tepkimeye sokularak yalnızca 1. bileşik elde edildiğinde 4 g Y artar.\nyargılarından hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 4,
+  "x": "1. bileşikte (X_{2} Y) 60 g X ile 40 g Y birleşir: (2X)/(Y) = (3)/(2) ⇒ (X)/(Y) = (3)/(4). 2. bileşikte (X_{a} Y_{b}) (aX)/(bY) = (20)/(80) = (1)/(4) ⇒ (a)/(b) = (1)/(3), yani basit formül XY_{3}'tür (**I doğru**). Eşit X kütlesi (60 g) için 1. bileşikte 40 g Y, 2. bileşikte 240 g Y bulunur; oran (40)/(240) = (1)/(6)'dır (**II doğru**). X_{2} Y'de kütlece birleşme oranı (m_{X})/(m_{Y}) = (3)/(2) olduğundan 18 g X tam olarak 12 g Y ile birleşir ve 16 - 12 = 4 g Y artar (**III doğru**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-BIY-164",
+  "s": "abiyoloji",
+  "t": "Destek ve hareket",
+  "d": 2,
+  "q": "İnsanda çizgili bir iskelet kasının **kasılması (Huxley'in kayan iplikler hipotezi)** ve enerji metabolizmasıyla ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Çizgili kaslarda dinlenme hâlinde depolanan kreatin fosfat, kasılma sırasında doğrudan miyozin başına bağlanarak ATP harcanmadan kasılmayı gerçekleştirir.",
+   "Kasılma sırasında Z çizgileri birbirine yaklaşır, sarkomerin boyu kısalır ve ortadaki H bandı daralarak kaybolabilir.",
+   "Kasılma sırasında I bandı daralırken, yalnızca miyozin filamentlerinin boyuna karşılık gelen A bandının boyu değişmez.",
+   "Kasılma sırasında aktin ve miyozin protein ipliklerinin kendi boyları kısalmaz; iplikler birbirinin üzerinde kayar.",
+   "Kas hücresi uyarıldığında sarkoplazmik retikulumdan sitoplazmaya Ca^{2+} iyonları salınır ve aktin-miyozin etkileşimi başlar."
+  ],
+  "a": 0,
+  "x": "Kreatin fosfat miyozine doğrudan bağlanmaz; yüksek enerjili fosfat grubunu ADP'ye aktararak hızla ATP sentezlenmesini sağlar ve kasılma yine ATP hidroliziyle gerçekleşir (**A yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-FIZ-166",
+  "s": "afizik",
+  "t": "Dalga mekaniği",
+  "d": 3,
+  "q": "Hava ortamında yapılan bir Young (çift yarıkta girişim) deneyinde, yarıklar arası uzaklık d, yarık düzlemi ile perde arası uzaklık L olup tek renkli λ dalga boylu ışık kullanılmaktadır.\nDaha sonra deney düzeneğinde yalnızca aşağıdaki değişiklikler birlikte uygulanıyor:\n- Yarık düzlemi ile perde arasındaki ortam, kırıcılık indisi n = 1,5 olan saydam bir sıvıyla tamamen dolduruluyor.\n- Işık kaynağının havadaki dalga boyu (3)/(2)λ olan başka bir kaynakla değiştiriliyor.\n- Yarıklar arası uzaklık 2d yapılıyor.\n\nBuna göre, son durumda;\nI. Saçak genişliği (Δ x) başlangıçtakinin yarısına inmiştir.\nII. İlk durumda 3. karanlık saçağın bulunduğu noktada, son durumda 5. aydınlık saçak oluşur.\nIII. Yarıklardan birinin önüne ince, saydam bir cam levha konulursa merkezî aydınlık saçak (A_{0}) cam konulan yarık tarafına doğru kayar.\nyargılarından hangileri doğrudur? (n_{hava} = 1)",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 4,
+  "x": "Yeni ortamda dalga boyu λ' = ((3)/(2)λ)/(1,5) = λ'dır. Yarık aralığı 2d yapıldığından Δ x_{2} = (λ L)/(2d) = (1)/(2)Δ x_{1} olur (**I doğru**). İlk 3. karanlık saçak konumu (3 - (1)/(2))Δ x_{1} = 2,5 Δ x_{1} = 2,5 (2 Δ x_{2}) = 5 Δ x_{2} olup son durumda 5. aydınlık saçağa karşılık gelir (**II doğru**). Cam levha ışığı yavaşlatarak o kolda optik yol farkı oluşturduğundan A_{0} cam konulan yarık yönüne kayar (**III doğru**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-FIZ-167",
+  "s": "fizik",
+  "t": "Hareket ve kuvvet",
+  "d": 3,
+  "q": "Yatay ve doğrusal bir yolda başlangıçta (t = 0 anında) durmakta olan m = 3 kg kütleli bir cisme, yola paralel sabit F = 15 N büyüklüğündeki yatay kuvvet 4 s boyunca uygulanıyor. t = 4 s anında kuvvet kaldırılıyor ve cisim yalnızca sürtünme kuvvetinin etkisinde yavaşlayarak t = 10 s anında duruyor. (Kinetik sürtünme kuvveti tüm hareket boyunca sabit olup hava direnci ihmal edilmektedir.)\n\nBuna göre;\nI. Cisim ile yatay yol arasındaki kinetik sürtünme katsayısı μ = 0,2'dir.\nII. Cismin t = 0 ile t = 10 s zaman aralığında aldığı toplam yol 48 m'dir.\nIII. Cismin (0 - 4) s zaman aralığındaki ortalama hızının büyüklüğü, (4 - 10) s aralığındaki ortalama hızının büyüklüğünden fazladır.\nyargılarından hangileri doğrudur? (g = 10 m/s^{2})",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 0,
+  "x": "İlk 4 s'de hız v_{max} = 4 · (F - f_{k})/(m), sonraki 6 s'de v_{max} = 6 · (f_{k})/(m) olduğundan 4(15 - f_{k}) = 6f_{k} ⇒ f_{k} = 6 N bulunur. f_{k} = μ m g ⇒ 6 = μ(3)(10) ⇒ μ = 0,2 (**I doğru**). v_{max} = 4 · (15 - 6)/(3) = 12 m/s olduğundan hız-zaman üçgeninin alanı toplam yolu verir: (10 · 12)/(2) = 60 m (**II yanlış**). İki aralıkta da hız 0 ile 12 m/s arasında doğrusal değiştiğinden ortalama hız her iki aralıkta da (0 + 12)/(2) = 6 m/s olup eşittir (**III yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-KIM-168",
+  "s": "akimya",
+  "t": "Çözünürlük",
+  "d": 2,
+  "q": "Saf bir X katısının sudaki çözünürlüğü 20 °C'de 25 g X / 100 g su, 50 °C'de ise 60 g X / 100 g su'dur.\n50 °C'de hazırlanan 320 g doygun X sulu çözeltisi 20 °C'ye soğutuluyor ve bir miktar X katısı dibe çöküyor.\nBuna göre, 20 °C'deki denge durumunda dibe çöken X katısının tamamını **tekrar çözebilmek için**, sabit sıcaklıkta (20 °C) kaba en az kaç gram saf su eklenmelidir?",
+  "o": [
+   "70",
+   "140",
+   "240",
+   "280",
+   "380"
+  ],
+  "a": 3,
+  "x": "50 °C'de 100 g su + 60 g X = 160 g çözelti olduğundan 320 g doygun çözeltide 200 g su ve 120 g X vardır. 20 °C'de 200 g su en fazla 2 · 25 = 50 g X çözer; dolayısıyla 120 - 50 = 70 g X çöker. Bu 70 g X'i 20 °C'de çözmek için 70 · (100)/(25) = 280 g saf su gerekir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-BIY-177",
+  "s": "abiyoloji",
+  "t": "Sindirim",
+  "d": 1,
+  "q": "İnsan sindirim sisteminde görev alan organlar ve salgılarla ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Karaciğer tarafından üretilen safra sıvısı, içerdiği güçlü lipaz enzimleri sayesinde yağları doğrudan yağ asidi ve gliserole kadar kimyasal olarak sindirir.",
+   "Ağızda tükürük bezlerinden salgılanan amilaz enzimi pişmiş nişasta ve glikojenin kimyasal sindirimini başlatır.",
+   "Midede üretilen pepsinojen enzimi, hidroklorik asit (HCl) yardımıyla aktif pepsine dönüşerek proteinlerin kimyasal sindirimini başlatır.",
+   "İnce bağırsak epitel hücrelerinden salgılanan enterokinaz enzimi, pankreastan gelen inaktif tripsinojeni aktif tripsine dönüştürür.",
+   "Yağların kimyasal sindiriminden oluşan yağ asidi ve gliserol molekülleri ince bağırsak villuslarından emildikten sonra şilomikronlar hâlinde lenf kılcallarına geçer."
+  ],
+  "a": 0,
+  "x": "Safra sıvısı sindirim enzimi (**lipaz**) içermez; yağları mekanik olarak küçük yağ damlacıklarına ayırarak (emülsifikasyon) pankreas lipazının etki yüzeyini artırır (**A yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-FIZ-184",
+  "s": "afizik",
+  "t": "Alternatif akım",
+  "d": 3,
+  "q": "Etkin gerilimi V_{etkin} = 260 V ve açısal frekansı ω = 100 rad/s olan bir alternatif akım (AC) kaynağına; R = 50 Ω'luk ohmik direnç, özindüksiyon katsayısı L = 1,6 H olan ideal bobin ve sığası C = 250 μF (2,5 · 10^{-4} F) olan sığaç birbirine seri bağlanarak bir RLC devresi oluşturulmuştur.\n\nBuna göre bu devreyle ilgili;\nI. Devrenin toplam empedansı Z = 130 Ω'dur.\nII. Devreden geçen etkin akım 2 A olup bobinin uçları arasındaki etkin gerilim 320 V'tur.\nIII. Kaynağın etkin gerilimi sabit tutularak açısal frekansı ω = 50 rad/s değerine düşürülürse devre rezonans durumuna geçer ve devreden geçen etkin akım artar.\nyargılarından hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 4,
+  "x": "ω = 100 rad/s için X_{L} = 100· 1,6 = 160 Ω, X_{C} = (1)/(100 · 2,5· 10^{-4}) = 40 Ω olduğundan Z = √{50^{2} + (160-40)^{2}} = 130 Ω'dur (**I doğru**). I_{etkin} = (260)/(130) = 2 A ve V_{L} = 2 · 160 = 320 V'tur (**II doğru**). ω = 50 rad/s yapıldığında X_{L}' = 80 Ω ve X_{C}' = 80 Ω eşitlendiğinden devre rezonansa girer; empedans R = 50 Ω'a düşeceği için akım artar (**III doğru**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-KIM-186",
+  "s": "akimya",
+  "t": "Enerji ve sürdürülebilirlik",
+  "d": 1,
+  "q": "Enerji kaynakları, çevre ve sürdürülebilirlik kavramlarıyla ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Kömür, petrol ve doğal gaz gibi fosil yakıtların yanmasıyla açığa çıkan CO_{2}, SO_{2} ve NO_{x} gazları sera etkisinin artmasına ve asit yağmurlarına yol açabilir.",
+   "Hidrojen yakıt pillerinde hidrojen gazı ile oksijenin elektrokimyasal tepkimesi sonucunda elektrik enerjisi üretilir ve yan ürün olarak yalnızca su (H_{2}O) oluşur.",
+   "Güneş, rüzgâr ve jeotermal enerji gibi yenilenebilir enerji kaynakları fosil yakıtlara kıyasla çok daha düşük karbon ayak izine sahiptir.",
+   "Lityum-iyon piller tekrar şarj edilebilir (sekonder) piller olup yüksek enerji yoğunlukları sayesinde taşınabilir elektronik cihazlarda ve elektrikli araçlarda yaygın kullanılır.",
+   "Biyodizel ve biyoetanol gibi biyoyakıtlar yer altı madenlerinden doğrudan çıkarılan yenilenemez fosil enerji kaynaklarıdır."
+  ],
+  "a": 4,
+  "x": "Biyodizel ve biyoetanol canlı/tarımsal biyokütleden elde edilen **yenilenebilir** biyoyakıtlardır; yer altından çıkarılan yenilenemez fosil yakıtlar değildir (**E yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-FIZ-187",
+  "s": "fizik",
+  "t": "Madde ve özellikleri",
+  "d": 1,
+  "q": "Madde ve özellikleri ünitesindeki adezyon, kohezyon, yüzey gerilimi ve dayanıklılık kavramlarıyla ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Aynı tür moleküllerin birbirini çekme kuvvetine kohezyon, farklı tür moleküllerin birbirine yapışma kuvvetine adezyon adı verilir.",
+   "Bir sıvının yüzey gerilimi sıvı yüzeyindeki kohezyon kuvvetlerinden kaynaklanır ve sıvının sıcaklığı arttıkça genellikle azalır.",
+   "Kılcal bir borunun kesiti daraldıkça, sıvı ile cam arasındaki adezyon kohezyondan büyükse sıvının boruda yükselme miktarı artar.",
+   "Katı bir küpün kenar uzunluğu iki katına çıkarıldığında, küpün kendi ağırlığına karşı dayanıklılığı da iki katına çıkar.",
+   "Yağmur damlalarının cam yüzeye yapışıp kalmasında adezyon kuvvetleri etkilidir."
+  ],
+  "a": 3,
+  "x": "Katı cisimlerin kendi ağırlığına karşı dayanıklılığı (Kesit Alanı)/(Hacim) ∝ (1)/(Yükseklik) oranıyla değişir; küpün ayrıtı 2 katına çıkarılırsa dayanıklılık yarıya ((1)/(2)) iner, 2 katına çıkmaz (**D yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-BIY-188",
+  "s": "biyoloji",
+  "t": "Çevre ve biyoçeşitlilik",
+  "d": 2,
+  "q": "Güncel çevre sorunları ve biyolojik çeşitliliğin korunmasıyla ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Göllere ve akarsulara azotlu ve fosforlu atıkların aşırı karışmasıyla oluşan ötrofikasyon olayında algler hızla çoğalır; ancak ışığın derinlere ulaşamaması ve ayrıştırıcıların aşırı oksijen tüketmesi sonucu sudaki canlı çeşitliliği azalır.",
+   "Belirli bir coğrafi bölgeye özgü olup dünyanın başka yerlerinde doğal olarak yaşamayan türlere endemik tür denir ve habitat parçalanması bu türlerin neslini tehdit eder.",
+   "Bir bireyin veya toplumun tükettiği kaynakları üretmek ve oluşturduğu atıkları bertaraf etmek için gereken toplam verimli kara ve su alanına ekolojik ayak izi adı verilir.",
+   "Fosil yakıtların aşırı kullanımı atmosferdeki CO_{2}, CH_{4} ve N_{2}O gibi sera gazlarının birikimini artırarak küresel ısınmaya yol açabilir.",
+   "Biyolojik çeşitliliğin artması bir ekosistemin dış etkenlere karşı direncini azaltırken, baskın tür sayısının tek bir türe düşmesi ekosistem kararlılığını her zaman artırır."
+  ],
+  "a": 4,
+  "x": "Biyolojik çeşitlilik arttıkça ekosistemlerin çevresel değişimlere karşı direnci ve kararlılığı **artar**; tür çeşitliliğinin tek bir türe indirgenmesi ekosistem kararlılığını azaltır (**E yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-BIY-192",
+  "s": "abiyoloji",
+  "t": "Biyoteknoloji",
+  "d": 3,
+  "q": "Biyoteknolojide rekombinant DNA teknolojisi ve PCR yöntemleriyle ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Rekombinant DNA oluşturulurken hem hedef geni taşıyan DNA hem de vektör plazmit genellikle aynı restriksiyon (kesici) enzimlerle kesilerek yapışkan uçlar oluşturulur.",
+   "Kesilen hedef gen ile plazmit DNA'sı, DNA ligaz enzimi yardımıyla birbirine bağlanır.",
+   "Rekombinant plazmit bakteri hücresine aktarıldıktan sonra bakteri çoğaldıkça plazmit de eşlenerek genin çok sayıda kopyası üretilir.",
+   "Polimeraz zincir reaksiyonunda (PCR) kısa sürede milyonlarca DNA kopyası elde etmek için yüksek sıcaklığa dayanıklı DNA polimeraz (*Taq* polimeraz) enzimi kullanılır.",
+   "PCR döngüsünün ilk basamağında DNA'nın iki ipliğini yüksek sıcaklıkta (90-95 °C) birbirinden ayırmak için DNA helikaz enzimi kullanılması zorunludur."
+  ],
+  "a": 4,
+  "x": "PCR yönteminde DNA'nın çift sarmal iplikleri enzimle (helikazla) değil, doğrudan **90-95 °C yüksek sıcaklıkta (denatürasyon)** hidrojen bağlarının koparılmasıyla ayrılır (**E yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-KIM-193",
+  "s": "kimya",
+  "t": "Günlük yaşam kimyası",
+  "d": 2,
+  "q": "Günlük yaşamda kullanılan temizlik maddeleri ve polimerlerle ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Sabun ve deterjanların her ikisinin de yapısında suyu seven polar (hidrofil) uç ile yağı seven apolar (hidrofob) hidrokarbon kuyruk bulunur.",
+   "Bitkisel veya hayvansal yağların kuvvetli bazlarla (NaOH veya KOH) tepkimesinden sabun elde edilir; NaOH kullanıldığında sert sabun, KOH kullanıldığında yumuşak sabun oluşur.",
+   "Deterjanlar sert sularda bulunan Ca^{2+} ve Mg^{2+} iyonlarıyla kolayca çökelek oluşturdukları için sert sularda temizleme özelliklerini tamamen yitirirler.",
+   "Polietilen (PE), polivinil klorür (PVC) ve teflon (PTFE) çok sayıda küçük monomer molekülünün kovalent bağlarla birleşmesiyle oluşan yapay polimerlerdir.",
+   "Çamaşır suyu (NaClO) ve kireç kaymağı (Ca(ClO)_{2}) mikrop öldürücü ve ağartıcı özellik gösterir."
+  ],
+  "a": 2,
+  "x": "Sert sulardaki Ca^{2+} ve Mg^{2+} iyonlarıyla çökelek oluşturup temizleme gücünü kaybeden madde deterjanlar değil **sabunlardır**; deterjanlar sert sularda bile köpürüp etkisini korur (**C yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-FIZ-198",
+  "s": "afizik",
+  "t": "Basit makineler",
+  "d": 2,
+  "q": "Ağırlığı G = 600 N olan bir yük, sabit sürtünmeli bir eğik düzlem boyunca tabandan tepeye doğru sabit süratle çıkarılmaktadır. Eğik düzlemin uzunluğu 5 m, yüksekliği 3 m olup yükü eğik düzleme paralel sabit hızla yukarı çekmek için uygulanan kuvvetin büyüklüğü F = 450 N'dur.\n\nBuna göre;\nI. Bu eğik düzlemin verimi %80'dir.\nII. Yük ile eğik düzlem yüzeyi arasındaki sürtünme kuvvetinin büyüklüğü 90 N'dur.\nIII. Eğik düzlemin kuvvet kazancı (5)/(3)'tür.\nyargılarından hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 2,
+  "x": "Yararlı iş W_{yararlı} = G · h = 600 · 3 = 1800 J, yapılan iş W_{yapılan} = F · L = 450 · 5 = 2250 J olduğundan verim (1800)/(2250) = %80'dir (**I doğru**). Sabit hızla hareket için F = Gsinα + f_{k} ⇒ 450 = 600·(3)/(5) + f_{k} ⇒ f_{k} = 90 N'dur (**II doğru**). Sürtünmeli gerçek eğik düzlemde kuvvet kazancı (G)/(F) = (600)/(450) = (4)/(3)'tür, (5)/(3) değildir (**III yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-KIM-206",
+  "s": "akimya",
+  "t": "Kimyasal denge",
+  "d": 3,
+  "q": "Belirli bir sıcaklıkta 2 L hacimli sabit hacimli kapalı bir kaba 0,8 mol PCl_{5}(g) gazı konuluyor. Sabit sıcaklıkta sistem\n\nPCl_{5}(g) ⇌ PCl_{3}(g) + Cl_{2}(g)\n\ntepkimesine göre dengeye ulaştığında kaptaki toplam gaz mol sayısının 1,2 mol olduğu belirleniyor.\n\nBuna göre bu sistemle ilgili;\nI. Başlangıçta konulan PCl_{5}(g) gazının %50'si ayrışmıştır.\nII. Tepkimenin aynı sıcaklıktaki derişimler cinsinden denge sabiti K_{c} = 0,2'dir.\nIII. Denge kurulduktan sonra aynı sıcaklıkta kaba 0,4 mol PCl_{3}(g) ve 0,4 mol Cl_{2}(g) eklenirse tepkime girenler yönüne kayar ve yeni denge kurulduğunda kaptaki toplam gaz basıncı ilk denge basıncından büyük olur.\nyargılarından hangileri doğrudur? (Gazlar ideal davranmaktadır.)",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 4,
+  "x": "Dengede n_{PCl_{5}} = 0,8 - x, n_{PCl_{3}} = x, n_{Cl_{2}} = x olup toplam mol 0,8 + x = 1,2 ⇒ x = 0,4 mol'dür; ayrışma yüzdesi (0,4)/(0,8)· 100 = %50'dir (**I doğru**). V = 2 L olduğundan denge derişimleri 0,2 M olup K_{c} = (0,2 · 0,2)/(0,2) = 0,2'dir (**II doğru**). Kaba 0,4 mol PCl_{3} ve 0,4 mol Cl_{2} eklenince Q_{c} = (0,4 · 0,4)/(0,2) = 0,8 > K_{c} olur; tepkime girenlere kaysa da eklenen 0,8 mol gazın tamamı geri dönemediğinden yeni toplam gaz mol sayısı (ve sabit V, T'de toplam basınç) ilk dengedekinden büyük kalır (**III doğru**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-FIZ-207",
+  "s": "fizik",
+  "t": "Manyetizma",
+  "d": 2,
+  "q": "Mıknatıslar, Yer'in manyetik alanı ve akım geçen iletken tellerle ilgili aşağıdaki yargılardan hangileri doğrudur?\nI. Bir çubuk mıknatısın dış bölgesinde manyetik alan çizgileri N kutbundan S kutbuna doğru yönelmiştir; mıknatısın içinde ise S'den N'ye doğru devam ederek kapalı eğriler oluşturur.\nII. Yer'in manyetik alanında serbestçe dönebilen bir pusula iğnesinin N kutbu coğrafi kuzeyi gösterdiğine göre, Yer'in coğrafi kuzey kutbu yakınında Yer'in manyetik **N** kutbu yer alır.\nIII. Üzerinden akım geçen doğrusal bir telin çevresinde oluşan manyetik alanın büyüklüğü, telden geçen akım şiddetiyle ters orantılıdır.",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve III",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 0,
+  "x": "Mıknatıs dışında alan çizgileri N'den S'ye, içinde S'den N'ye kapalı eğriler oluşturur (**I doğru**). Pusula iğnesinin N kutbu coğrafi kuzeye yöneldiğine göre coğrafi kuzey kutbu yakınında Yer'in manyetik **S** kutbu bulunur (**II yanlış**). Düz telin çevresindeki manyetik alan akım şiddetiyle doğru orantılıdır (**III yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-KIM-209",
+  "s": "akimya",
+  "t": "Elektrokimya",
+  "d": 3,
+  "q": "Seri bağlı iki elektroliz kabından 1. kapta erimiş MgCl_{2} tuzu, 2. kapta ise erimiş AlCl_{3} tuzu bulunmaktadır. Sistemden sabit bir I akımı belirli bir süre geçirildiğinde, 1. kabın katodunda 7,2 g Mg metali toplanmaktadır.\n\nBuna göre aynı sürede;\nI. Devreden 0,6 mol elektron geçmiştir.\nII. 2. kabın katodunda toplanan Al metalinin kütlesi 5,4 g'dır.\nIII. İki kabın anotlarında açığa çıkan **toplam** Cl_{2} gazının normal koşullardaki (NŞA) hacmi 13,44 L'dir.\nyargılarından hangileri doğrudur? (Mg = 24 g/mol, Al = 27 g/mol, gazlar ideal davranmaktadır.)",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 4,
+  "x": "7,2 g Mg = (7,2)/(24) = 0,3 mol olup Mg^{2+} + 2e^- → Mg gereği 0,6 mol elektron geçer (**I doğru**). Seri bağlı 2. kapta da 0,6 mol e^- geçeceğinden Al^{3+} + 3e^- → Al tepkimesiyle (0,6)/(3) = 0,2 mol ⇒ 0,2 · 27 = 5,4 g Al toplanır (**II doğru**). Her iki kabın anodunda 2Cl^- → Cl_{2} + 2e^- tepkimesi gerçekleştiğinden her kapta ayrı ayrı (0,6)/(2) = 0,3 mol, toplamda ise 0,3 + 0,3 = 0,6 mol Cl_{2} gazı açığa çıkar; NŞA hacmi 0,6 · 22,4 = 13,44 L'dir (**III doğru**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-KIM-213",
+  "s": "kimya",
+  "t": "Kimya bilimi ve güvenlik",
+  "d": 2,
+  "q": "Kimya bilimi, yaygın bileşikler ve laboratuvar güvenliğiyle ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Kimya öncesi dönem olan simya (alşimi), teorik temellere ve sistematik deneysel ölçümlere dayandığı için modern anlamda bir bilim dalı kabul edilir.",
+   "Bir kimyasal maddenin şişesi üzerinde bulunan ünlem (!) piktogramı maddenin tahriş edici olduğunu, kurukafa ve çapraz kemik piktogramı ise zehirli (toksik) olduğunu gösterir.",
+   "Yaygın adı yemek sodası olan bileşiğin kimyasal formülü NaHCO_{3}, sönmüş kireç olarak bilinen bileşiğin formülü ise Ca(OH)_{2}'dir.",
+   "Karbon temelli bileşiklerin yapısını, özelliklerini ve tepkimelerini inceleyen kimya alt disiplini organik kimyadır.",
+   "Yaygın adı zaç yağı olan asidin kimyasal formülü H_{2}SO_{4}, tuz ruhu olan asidin formülü ise HCl'dir."
+  ],
+  "a": 0,
+  "x": "Simya teorik temellere ve sistematik nicel deneysel ölçümlere değil, sınama-yanılma yöntemine dayandığı için bir bilim dalı kabul edilmez (**A yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-FIZ-214",
+  "s": "afizik",
+  "t": "Atom fiziği",
+  "d": 2,
+  "q": "Bohr atom modeline göre, hidrojen atomunun bazı enerji düzeyleri:\nn = 1 → -13,6 eV, n = 2 → -3,4 eV, n = 3 → -1,51 eV, n = 4 → -0,85 eV şeklindedir.\nTemel hâldeki (n = 1) hidrojen atomları üzerine enerjisi 12,75 eV olan fotonlar ve enerjisi 12,75 eV olan elektronlar ayrı ayrı gönderiliyor.\n\nBuna göre;\nI. Fotonlarla uyarılan hidrojen atomları temel hâle dönerken en fazla 6 farklı dalga boyunda ışıma yapabilir.\nII. 12,75 eV enerjili elektronlar temel hâldeki hidrojen atomlarını **yalnızca** n = 4 düzeyine uyarabilir, n = 2 veya n = 3 düzeylerine uyaramaz.\nIII. n = 4 düzeyinden n = 1'e doğrudan geçişte salınan fotonun enerjisi, Balmer serisindeki en büyük enerjili fotonun enerjisinden büyüktür.\nyargılarından hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 3,
+  "x": "E_{4} - E_{1} = -0,85 - (-13,6) = 12,75 eV olduğundan fotonlar atomu n = 4'e uyarır; dönüşte (4· 3)/(2) = 6 farklı ışıma yapılabilir (**I doğru**). Elektronlar enerjilerinin bir kısmını aktarabileceğinden n = 2 (10,2 eV) ve n = 3 (12,09 eV) düzeylerine de uyarma yapabilir (**II yanlış**). 4 → 1 geçişi 12,75 eV iken Balmer serisinin (→ n=2) en büyük enerjisi 3,4 eV'tur (**III doğru**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-BIY-218",
+  "s": "abiyoloji",
+  "t": "Üreme ve gelişme",
+  "d": 2,
+  "q": "İnsanda eşeyli üreme sürecinde gerçekleşen gametogenez, döllenme ve erken embriyonik gelişim olaylarıyla ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Segmentasyon evresinde zigot hızla mitoz bölünmeler geçirerek morula ve blastosist yapılarını oluştururken, embriyonun toplam kütlesi sürekli olarak hızla artar.",
+   "Sağlıklı bir erkekte spermatogenez sürecinde bir birincil spermatositten mayoz sonucunda genetik olarak birbirinden farklı olabilen dört adet haploit (n) spermatit oluşur.",
+   "Sağlıklı bir kadında oogenez sırasında mayoz bölünmede sitoplazma eşit dağılmadığı için bir birincil oositten bir büyük yumurta hücresi (ovum) ile küçük kutup hücreleri oluşur.",
+   "Döllenme genellikle dişi bireyin yumurta kanalında (fallopi tüpünde) gerçekleşir ve zigotun ilk mitoz bölünmeleri de burada başlar.",
+   "Hipofiz bezinden salgılanan LH hormonunun kanda ani yükselmesi (pik yapması), olgunlaşmış folikülün yırtılarak ikincil oositin yumurta kanalına atılmasını (ovulasyon) sağlar."
+  ],
+  "a": 0,
+  "x": "Segmentasyon (hızlı mitoz bölünmeler) evresinde embriyonun hücre sayısı geometrik olarak artar; ancak hücre büyümesi gerçekleşmediği için toplam kütlesi artmaz (sabit kalır veya solunum nedeniyle hafifçe azalır) (**A yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-FIZ-224",
+  "s": "afizik",
+  "t": "Vektörler",
+  "d": 1,
+  "q": "Aynı yatay düzlemde bulunan noktasal bir O cismine etki eden dört kuvvetten:\n- F⃗_{1} kuvveti +x yönünde 10 N,\n- F⃗_{2} kuvveti +y yönünde 14 N,\n- F⃗_{3} kuvveti -y yönünde 6 N,\n- F⃗_{4} kuvveti -x yönünde 4 N\nbüyüklüğündedir.\nBuna göre, O cismine etki eden bileşke kuvvetin büyüklüğü kaç N'dur?",
+  "o": [
+   "2",
+   "10",
+   "14",
+   "20",
+   "34"
+  ],
+  "a": 1,
+  "x": "Yatay bileşke R_{x} = 10 - 4 = 6 N (+x) ve düşey bileşke R_{y} = 14 - 6 = 8 N (+y) olduğundan bileşke kuvvet büyüklüğü R = √{6^{2} + 8^{2}} = 10 N'dur."
+ },
+ {
+  "id": "AKE-AIS1-AYT-BIY-226",
+  "s": "abiyoloji",
+  "t": "DNA–RNA ve protein sentezi",
+  "d": 3,
+  "q": "Tüm DNA moleküllerindeki azot atomları ağır azot (^{15}N^{15}N) olan bir bakteri hücresi:\n1. Önce yalnızca normal azotlu (^{14}N) nükleotitlerin bulunduğu besi ortamında **2 kez** bölünmeye bırakılıyor.\n2. Ardından 2. bölünmenin sonunda oluşan tüm bakteriler alınarak yalnızca **ağır azotlu (^{15}N)** nükleotitlerin bulunduğu yeni bir besi ortamına aktarılıyor ve burada da **1 kez** bölünmeleri sağlanıyor.\n\nBuna göre, son durumda elde edilen tüm DNA moleküllerinin santrifüj edilmesiyle oluşan oranlarla ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+  "o": [
+   "Oluşan DNA moleküllerinin %25'i ağır (^{15}N^{15}N), %75'i melez (^{14}N^{15}N) olur.",
+   "Oluşan DNA moleküllerinin %50'si ağır (^{15}N^{15}N), %50'si normal (^{14}N^{14}N) olur.",
+   "Oluşan DNA moleküllerinin %25'i ağır (^{15}N^{15}N), %50'si melez (^{14}N^{15}N), %25'i normal (^{14}N^{14}N) olur.",
+   "Oluşan DNA moleküllerinin %75'i melez (^{14}N^{15}N), %25'i normal (^{14}N^{14}N) olur.",
+   "Oluşan DNA moleküllerinin %50'si ağır (^{15}N^{15}N), %50'si melez (^{14}N^{15}N) olur."
+  ],
+  "a": 0,
+  "x": "Başlangıçtaki (15, 15) molekülü ^{14}N ortamında 2 kez bölününce 4 DNA (2 tane melez (15,14), 2 tane normal (14,14)) oluşur; yani 2 adet ^{15}N ve 6 adet ^{14}N ipliği vardır. Tüm bakteriler ^{15}N ortamında 1 kez bölününce her ipliğin karşısına yeni ^{15}N iplik sentezlenir: 2 adet ağır (15,15) ve 6 adet melez (14,15) DNA oluşur. Oranlar %25 ağır ve %75 melezdir."
+ },
+ {
+  "id": "AKE-AIS1-TYT-FIZ-227",
+  "s": "fizik",
+  "t": "Kaldırma kuvveti",
+  "d": 3,
+  "q": "Ağzı açık, düşey kesiti düzgün olan bir kapta d_{su} özkütleli su bulunmaktadır. Su içinde birbirine gergin ve esnemez bir iple bağlanmış, suda çözünmeyen katı K ve L cisimleri aşağıdaki biçimde dengededir:\n- K cismi su yüzeyinde, hacminin bir kısmı su dışında kalacak biçimde yüzmektedir.\n- L cismi ise tamamen su içindedir ve iki cisim arasındaki düşey ip gergindir (T > 0). (Cisimlerin kap tabanına ve yan duvarlara teması yoktur; kap taşmamaktadır.)\n\nBir süre sonra K ile L arasındaki ip kesiliyor ve cisimler yeni denge konumlarına ulaşıyor.\nBuna göre, ilk duruma göre son durumda;\nI. K cisminin suya batan hacmi azalmıştır.\nII. L cismi kabın tabanına batar.\nIII. Kaptaki su yüksekliği (h) azalmıştır.\nyargılarından hangileri **kesinlikle** doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 4,
+  "x": "İp gergin (T > 0) ve L tamamen batmışken F_{k,L} + T = G_{L} ⇒ d_{L} > d_{su} olduğundan ip kesilince L kabın tabanına batar (**II kesinlikle doğru**). Kesilmeden önce K üzerine aşağı yönde T etkiyordu (F_{k,K,ilk} = G_{K} + T); kesildikten sonra F_{k,K,son} = G_{K} olacağından K'nin suya batan hacmi azalır (**I kesinlikle doğru**). L'nin batan hacmi değişmezken K'nin batan hacmi azaldığından toplam batan hacim ve su yüksekliği h azalır (**III kesinlikle doğru**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-BIY-228",
+  "s": "biyoloji",
+  "t": "Hücre zarından madde geçişleri",
+  "d": 2,
+  "q": "Canlı bir hücrenin zarından madde geçişleriyle ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Kolaylaştırılmış difüzyonda maddeler çok yoğun ortamdan az yoğun ortama doğru taşıyıcı veya kanal proteinleri aracılığıyla ATP harcanmadan geçer.",
+   "Aktif taşımada küçük yapılı moleküller derişim farkına karşı taşınırken taşıyıcı proteinler ile enzimler görev alır ve ATP harcanır.",
+   "Hücre duvarına sahip olan olgun bitki hücreleri, hücre zarından geçemeyecek büyüklükteki polimer besinleri fagositoz yoluyla hücre içine rahatlıkla alabilir.",
+   "Fagositoz ve pinositoz gibi endositoz olaylarında hücre zarından kopan parça koful oluşturduğu için hücre zarının yüzey alanı geçici olarak küçülür.",
+   "Ekzositoz olayıyla hücre dışına salgı verilirken salgı kofulunun zarı hücre zarıyla kaynaştığı için hücre zarının yüzey alanı artar ve ATP harcanır."
+  ],
+  "a": 2,
+  "x": "Hücre duvarına (çepere) sahip olan bitki, mantar ve bakteri hücrelerinde zar içeri doğru çöküntü yapamadığından **endositoz (fagositoz ve pinositoz) gerçekleşemez** (**C yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-KIM-232",
+  "s": "akimya",
+  "t": "Gazlar",
+  "d": 2,
+  "q": "Sürtünmesiz ve yatay, 120 cm uzunluğundaki bir cam borunun sol (A) ucundan 27 °C sıcaklıkta He(g) gazı, sağ (B) ucundan ise aynı anda 927 °C sıcaklıkta SO_{2}(g) gazı serbest bırakılıyor. (Gazlar ideal davranmakta olup tepkime vermemektedir.)\n\nBuna göre, bu iki gaz cam borunun A ucundan kaç cm uzaklıkta ilk kez karşılaşırlar? (He = 4 g/mol, O = 16 g/mol, S = 32 g/mol)",
+  "o": [
+   "40",
+   "60",
+   "80",
+   "96",
+   "100"
+  ],
+  "a": 2,
+  "x": "Sıcaklıklar T_{He} = 300 K ve T_{SO_{2}} = 1200 K'dır. Graham difüzyon yasasından (v_{He})/(v_{SO_{2}}) = √{(M_{SO_{2}} · T_{He})/(M_{He} · T_{SO_{2}})} = √{(64 · 300)/(4 · 1200)} = √{4} = 2 bulunur. 120 cm boruda 2:1 oranıyla A ucundan (2)/(3) · 120 = 80 cm uzaklıkta karşılaşırlar."
+ },
+ {
+  "id": "AKE-AIS1-TYT-KIM-233",
+  "s": "kimya",
+  "t": "Periyodik sistem",
+  "d": 2,
+  "q": "Periyodik sistemdeki elementlerin sınıflandırılması ve özelliklerinin değişimiyle ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Aynı periyotta soldan sağa doğru gidildikçe genellikle atom numarası ve değerlik elektron sayısı artarken metalik özellik azalır.",
+   "Aynı grupta yukarıdan aşağıya doğru inildikçe enerji düzeyi (katman) sayısı artar ve atom yarıçapı büyür.",
+   "Ametaller oda koşullarında katı, sıvı veya gaz hâlde bulunabilir; katı hâldekiler kırılgandır ve grafit dışında elektriği genellikle iletmezler.",
+   "Yarı metaller fiziksel özellik bakımından metallere, kimyasal özellik bakımından ise çoğunlukla ametallere benzerler ve elektrik iletkenlikleri sıcaklıkla artar.",
+   "Aynı grupta yukarıdan aşağıya doğru inildikçe bütün elementlerin erime ve kaynama noktaları istisnasız olarak sürekli artar."
+  ],
+  "a": 4,
+  "x": "Aynı grupta yukarıdan aşağıya inildikçe erime ve kaynama noktaları her grupta artmaz; örneğin 1A (alkali metaller) grubunda atom yarıçapı büyüyüp metalik bağ zayıfladıkça erime ve kaynama noktaları **azalır** (**E yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-BIY-238",
+  "s": "abiyoloji",
+  "t": "Üriner sistem",
+  "d": 2,
+  "q": "İnsan böbreğinin homeostazinin (iç dengenin) korunmasındaki görevleri ve hormonal düzenlenmesiyle ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Böbrek üstü bezinin kabuk bölgesinden salgılanan aldosteron hormonu, distal tüp ve toplama kanalından Na^+ geri emilimini artırırken K^+ atılımını hızlandırır.",
+   "Uzun süreli oksijen yetersizliği durumunda böbreklerden kana salgılanan eritropoietin hormonu, kırmızı kemik iliğini uyararak alyuvar üretimini artırır.",
+   "Böbrek nefronları kanın pH dengesini korumak amacıyla gerektiğinde idrara H^+ salgılayıp HCO_{3}^- iyonlarını geri emebilir.",
+   "Glomerulus kılcalları iki atardamar arasında yer aldığı için kan basıncı vücut kılcallarının aksine damar boyunca oldukça yüksek ve yaklaşık sabittir.",
+   "Sağlıklı bir insanda böbrek toplardamarındaki üre derişimi, böbreğe kan getiren böbrek atardamarındaki üre derişiminden her zaman daha yüksektir."
+  ],
+  "a": 4,
+  "x": "Böbrek atardamarıyla böbreğe gelen ürenin önemli bir kısmı süzülerek idrarla atıldığından, böbrek toplardamarındaki üre derişimi böbrek atardamarındakinden **daha düşüktür** (**E yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-FIZ-244",
+  "s": "afizik",
+  "t": "İş-enerji",
+  "d": 2,
+  "q": "Yerden h = 3,6 m yükseklikteki K noktasından m = 2 kg kütleli bir cisim ilk hızsız bırakılıyor. Cisim sürtünmesiz eğrisel KL yolunu izleyerek yer seviyesindeki yatay yola ulaşıyor. Yatay yolun yalnızca L ile M noktaları arasındaki 5 m'lik bölümü sürtünmeli olup bu bölgedeki kinetik sürtünme katsayısı μ = 0,4'tür.\nCisim sürtünmeli LM yolunu geçtikten sonra sürtünmesiz yatay yolda ilerleyerek, ucu duvara sabitlenmiş ve yay sabiti k = 400 N/m olan ideal bir yaya çarpıp yayı en fazla x kadar sıkıştırarak anlık olarak duruyor.\nBuna göre, yayın maksimum sıkışma miktarı x kaç metredir? (g = 10 m/s^{2}, hava direnci ve yayın kütlesi ihmal edilmektedir.)",
+  "o": [
+   "0,2",
+   "0,3",
+   "0,4",
+   "0,6",
+   "0,8"
+  ],
+  "a": 2,
+  "x": "Başlangıç potansiyel enerjisi E_{K} = mgh = 2 · 10 · 3,6 = 72 J'dür. LM yolunda sürtünmeye dönüşen enerji W_{f} = μ m g · d = 0,4 · 2 · 10 · 5 = 40 J olduğundan yaya aktarılan enerji 72 - 40 = 32 J olur. (1)/(2) k x^{2} = 32 ⇒ (1)/(2)(400)x^{2} = 32 ⇒ x^{2} = 0,16 ⇒ x = 0,4 m'dir."
+ },
+ {
+  "id": "AKE-AIS1-TYT-FIZ-247",
+  "s": "fizik",
+  "t": "Elektrik akımı ve devreler",
+  "d": 3,
+  "q": "İç direnci önemsiz bir üretece; direnci R olan özdeş K ve L lambaları ile toplam direnci 2R olan bir reosta aşağıdaki biçimde bağlanmıştır:\n- K lambası ile reostanın devreye dahil olan aktif direnç kısmı birbirine **paralel** bağlanmıştır.\n- Bu paralel grup L lambasına **seri** olarak bağlanıp tüm sistem üretecin uçlarına bağlanmıştır.\n- İdeal bir A ampermetresi L lambasından geçen ana kol akımını, ideal bir V voltmetresi ise K lambasının uçları arasındaki potansiyel farkı ölçmektedir.\n\nBaşlangıçta reostanın aktif direnci R iken, reosta sürgüsü aktif direnci artıracak yönde (R'den 2R'ye doğru) kaydırılıyor.\nBuna göre, sürgü kaydırılırken;\nI. A ampermetresinin okuduğu değer azalır.\nII. V voltmetresinin okuduğu değer artar.\nIII. K lambasının parlaklığı artarken L lambasının parlaklığı azalır.\nyargılarından hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 4,
+  "x": "Reostanın direnci R'den 2R'ye çıkarılınca paralel kolun eşdeğer direnci (0,5R → (2)/(3)R) ve devrenin toplam direnci (1,5R → (5)/(3)R) artar; dolayısıyla ana kol akımı (A) azalır (**I doğru**). Ana kol akımı azaldığından L lambası üzerindeki gerilim V_{L} = I R azalır ve L'nin parlaklığı düşer. Üreteç gerilimi ε = V_{K} + V_{L} sabit olduğu için V_{K} (V voltmetresi) artar ve K lambasının parlaklığı artar (**II ve III doğru**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-BIY-248",
+  "s": "biyoloji",
+  "t": "Enzimler",
+  "d": 2,
+  "q": "Bir hücrede gerçekleşen enzimatik bir metabolik yol şöyledir:\n\nA —E_{1}→ B —E_{2}→ C —E_{3}→ D —E_{4}→ E\n\n(E_{1}, E_{2}, E_{3}, E_{4} farklı genlerin kontrolünde sentezlenen enzimlerdir; son ürün E maddesi hücrede belirli bir eşik derişiminin üzerine çıktığında E_{1} enzimine bağlanarak etkinliğini geçici olarak durdurmaktadır.)\n\nBuna göre, bu metabolik yolla ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "E_{1} enzimi geri bildirim mekanizmasıyla durdurulduğu anda E_{1} tamamen denatüre olduğu için, hücredeki E maddesi tüketilse bile E_{1} bir daha aktif hâle dönemez.",
+   "Son ürün E maddesinin artarak E_{1}'i baskılaması (son ürün inhibisyonu), hücrede gereksiz yere ara ürünlerin birikmesini önleyen bir düzenleme mekanizmasıdır.",
+   "E_{3} enzimini sentezleyen gende işlev kaybına yol açan bir mutasyon gerçekleşirse, hücrede zamanla C maddesinin birikmesi ve D ile E ürünlerinin oluşamaması beklenir.",
+   "Ortam sıcaklığı E_{2} enziminin optimum değerinin çok üzerine (80 °C gibi) çıkarılırsa E_{2}'nin üç boyutlu protein yapısı bozulur ve tepkime durur.",
+   "E maddesi E_{1}'e bağlanarak aktiviteyi durdurduğunda ortama dışarıdan yalnızca B maddesi eklenirse E_{2}, E_{3} ve E_{4} enzimleri çalıştığı sürece yine E maddesi üretilebilir."
+  ],
+  "a": 0,
+  "x": "Son ürün inhibisyonu (geri bildirim baskılaması) geri dönüşümlü bir düzenlemedir; E_{1} enzimi denatüre olmaz. Hücrede E maddesi azaldığında E_{1}'den ayrılır ve enzim yeniden çalışır (**A yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-BIY-251",
+  "s": "abiyoloji",
+  "t": "Fotosentez",
+  "d": 2,
+  "q": "Bir su bitkisinin fotosentez hızını etkileyen çevresel faktörlerle ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Işık şiddeti dışındaki tüm koşullar yeterli ve sabit tutularak ışık şiddeti artırılırsa, fotosentez hızı bir noktaya kadar artar ve ardından sabit kalır.",
+   "Ortamda CO_{2} derişiminin aşırı düşük olduğu koşullarda yalnızca ışık şiddetini artırmak, fotosentez hızının sınırsızca artmasını sağlar.",
+   "Klorofil pigmenti mor-mavi ve kırmızı ışığı en fazla soğurduğu için yeşil ışık altındaki fotosentez hızı mor ve kırmızı ışığa göre belirgin biçimde düşüktür.",
+   "Sıcaklık optimum değerin üzerine çıktıkça fotosentezde görev alan enzimlerin yapısı bozulacağından fotosentez hızı hızla düşer.",
+   "Fotosentez hızı, gereksinim duyulan faktörlerden ortamda miktarı en düşük olan (sınırlayıcı) faktör tarafından belirlenir."
+  ],
+  "a": 1,
+  "x": "Minimum Yasası gereği ortamda CO_{2} derişimi sınırlayıcı düzeydeyken yalnızca ışık şiddetini artırmak fotosentez hızını sınırsızca artırmaz; hız kısa sürede CO_{2} miktarına bağlı olarak sabitlenir (**B yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-KIM-252",
+  "s": "akimya",
+  "t": "Çözünürlük dengesi",
+  "d": 2,
+  "q": "Belirli bir T sıcaklığında sudaki çözünürlük çarpımları verilen üç az çözünen iyonik katı şöyledir:\n- AgCl (K_{çç} = 1 · 10^{-10})\n- Mg(OH)_{2} (K_{çç} = 4 · 10^{-12})\n- Ag_{2}CrO_{4} (K_{çç} = 3,2 · 10^{-11})\n\nBuna göre, T sıcaklığında bu üç tuzla ilgili;\nI. Saf sudaki molar çözünürlükleri arasındaki sıralama Ag_{2}CrO_{4} > Mg(OH)_{2} > AgCl şeklindedir.\nII. Doygun Mg(OH)_{2} sulu çözeltisine sabit sıcaklıkta birkaç damla kuvvetli asit (HCl) eklenirse Mg(OH)_{2}'nin çözünürlüğü azalır.\nIII. Katısıyla dengede olan doygun AgCl çözeltisine sabit sıcaklıkta bir miktar NaCl katısı eklenip çözülürse çözeltideki Ag^+ derişimi azalır ve K_{çç} değeri küçülür.\nyargılarından hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 0,
+  "x": "Saf su çözünürlükleri: AgCl → s_{1} = √{10^{-10}} = 10^{-5} M, Mg(OH)_{2} → s_{2} = ³√{(4· 10^{-12})/(4)} = 10^{-4} M, Ag_{2}CrO_{4} → s_{3} = ³√{(32· 10^{-12})/(4)} = 2· 10^{-4} M olup Ag_{2}CrO_{4} > Mg(OH)_{2} > AgCl doğrudur (**I doğru**). HCl eklenince OH^- tüketileceğinden Mg(OH)_{2}'nin çözünürlüğü artar (**II yanlış**). NaCl eklenmesi ortak iyon etkisiyle [Ag^+]'yı azaltır ancak sabit sıcaklıkta K_{çç} değişmez (**III yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-KIM-253",
+  "s": "kimya",
+  "t": "Mol kavramı ve kimyasal hesaplamalar",
+  "d": 1,
+  "q": "Normal koşullarda (NŞA, 0 °C, 1 atm) 11,2 L hacim kaplayan SO_{3} gazıyla ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?\n(O = 16 g/mol, S = 32 g/mol, N_{A}: Avogadro sayısı; SO_{3} ideal gaz davranışı göstermektedir.)",
+  "o": [
+   "0,5 mol SO_{3} molekülü içerir.",
+   "Aynı koşullarda 1 mol He gazıyla eşit sayıda molekül içerir.",
+   "Kütlesi 40 gram'dır.",
+   "Toplam 2· N_{A} tane atom içerir.",
+   "Yapısında 1,5 mol O atomu bulunur."
+  ],
+  "a": 1,
+  "x": "n_{SO_{3}} = (11,2)/(22,4) = 0,5 mol'dür. 0,5 mol SO_{3} gazı 0,5· N_{A} tane molekül içerir; aynı koşullarda 1 mol He gazında ise 1· N_{A} tane atom/molekül vardır (**B yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-FIZ-257",
+  "s": "afizik",
+  "t": "Çembersel hareket ve kütle çekimi",
+  "d": 3,
+  "q": "Uzunluğu L = 1,25 m olan esnemez bir ipin ucuna bağlanan m = 2 kg kütleli noktasal bir cisim, sürtünmesiz düşey bir düzlemde çembersel hareket yapmaktadır. Cismin yörüngenin en alt noktasından geçtiği andaki hızının büyüklüğü v_{alt} = 10 m/s'dir. (g = 10 m/s^{2}, hava direnci ihmal edilmektedir.)\n\nBuna göre;\nI. Cisim yörüngenin en üst noktasından geçerken hızının büyüklüğü 5√{2} m/s'dir.\nII. Cismin yörüngenin en alt noktasından geçerken ipte oluşan gerilme kuvvetinin büyüklüğü, en üst noktasından geçerken ipte oluşan gerilme kuvvetinin büyüklüğünden 40 N fazladır.\nIII. Cismin yörüngenin en üst noktasındaki merkezcil ivmesinin büyüklüğü 40 m/s^{2}'dir.\nyargılarından hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 3,
+  "x": "Enerji korunumundan (1)/(2)v_{alt}^{2} = (1)/(2)v_{üst}^{2} + g(2L) ⇒ v_{üst}^{2} = 100 - 4(10)(1,25) = 50 ⇒ v_{üst} = 5√{2} m/s (**I doğru**). En üstteki merkezcil ivme a_{c} = (v_{üst}^{2})/(L) = (50)/(1,25) = 40 m/s^{2}'dir (**III doğru**). İp gerilmeleri: T_{alt} = mg + (mv_{alt}^{2})/(L) = 20 + 160 = 180 N ve T_{üst} = (mv_{üst}^{2})/(L) - mg = 80 - 20 = 60 N olup fark 180 - 60 = 120 N'dur (40 N = 2mg değil, 6mg; **II yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-015",
+  "s": "amat",
+  "t": "Üstel ve logaritmik fonksiyonlar",
+  "d": 2,
+  "q": "log_{2}(x + 1) + log_{(1)/(2)}(x^{2} - 8x + 15) ≥ 0\n\neşitsizliğini sağlayan x tam sayılarının toplamı kaçtır?",
+  "o": [
+   "13",
+   "15",
+   "19",
+   "23",
+   "27"
+  ],
+  "a": 1,
+  "x": "Tanım kümesi için x + 1 > 0 ⇒ x > -1 ve x^{2} - 8x + 15 = (x - 3)(x - 5) > 0 ⇒ x < 3 veya x > 5 olmalıdır. log_{(1)/(2)}(u) = -log_{2}(u) kullanılarak eşitsizlik log_{2}(x + 1) ≥ log_{2}(x^{2} - 8x + 15) biçimine gelir. Taban 2 > 1 olduğundan x + 1 ≥ x^{2} - 8x + 15 ⇒ x^{2} - 9x + 14 ≤ 0 ⇒ (x - 2)(x - 7) ≤ 0 ⇒ 2 ≤ x ≤ 7 bulunur. Tanım kümesiyle kesiştirildiğinde [2, 3) ∪ (5, 7] elde edilir. Tam sayı çözümleri 2, 6, 7 olup toplamları 2 + 6 + 7 = 15'tir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-081",
+  "s": "amat",
+  "t": "Üstel ve logaritmik fonksiyonlar",
+  "d": 3,
+  "q": "log_{x-1}(2x^{2} - 9x + 11) + log_{2x^{2} - 9x + 11}((x - 1)^{2}) = 3\n\ndenklemini sağlayan x gerçel sayılarının toplamı kaçtır?",
+  "o": [
+   "3",
+   "5",
+   "7",
+   "8",
+   "10"
+  ],
+  "a": 3,
+  "x": "Tanım kümesi gereği tabanlar x - 1 > 0, x - 1 ≠ 1 ⇒ x > 1, x ≠ 2 ve 2x^{2} - 9x + 11 ≠ 1 olmalıdır. u = log_{x-1}(2x^{2} - 9x + 11) yazılırsa u + (2)/(u) = 3 ⇒ u = 1 veya u = 2 bulunur. - u = 1: 2x^{2} - 9x + 11 = x - 1 ⇒ 2x^{2} - 10x + 12 = 0 ⇒ x ∈ {2, 3}. - u = 2: 2x^{2} - 9x + 11 = (x - 1)^{2} ⇒ x^{2} - 7x + 10 = 0 ⇒ x ∈ {2, 5}. x = 2 tabanı 1 yaptığı için elenir; x = 3 ve x = 5 tüm şartları sağlar. Toplamları 3 + 5 = 8'dir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-MAT-161",
+  "s": "amat",
+  "t": "Üstel ve logaritmik fonksiyonlar",
+  "d": 3,
+  "q": "(log_{2^{x} - 1}(2· 4^{x} - 12· 2^{x} + 17) - 2) · (2^{x} - 4) = 0\n\ndenklemini sağlayan x gerçel sayılarının toplamı kaçtır?",
+  "o": [
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "a": 3,
+  "x": "Logaritma tabanı gereği 2^{x} - 1 > 0 ve 2^{x} - 1 ≠ 1 ⇒ x > 0 ve x ≠ 1 olmalıdır. İkinci çarpan 2^{x} - 4 = 0 ⇒ x = 2 (geçerlidir: taban 3, argüman 2(16)-12(4)+17 = 1 > 0). Birinci çarpan log_{2^{x} - 1}(2· 4^{x} - 12· 2^{x} + 17) = 2 için t = 2^{x} denirse (t - 1)^{2} = 2t^{2} - 12t + 17 ⇒ t^{2} - 10t + 16 = 0 ⇒ t = 2 (x = 1, tabanı 1 yaptığı için elenir!) veya t = 8 (x = 3, geçerlidir: log_{7} 49 = 2). Geçerli kökler 2 ve 3 olup toplamları 5'tir."
+ },
+ {
+  "id": "AKE-AIS1-TYT-GEO-064",
+  "s": "geo",
+  "t": "Doğruda ve üçgende açılar",
+  "d": 1,
+  "q": "Bir ABC üçgeninde [BD] doğru parçası ∠ABC açısının, [CD] doğru parçası ise ∠ACB açısının iç açıortayıdır.\nm(∠BDC) = 118° ve m(∠ABC) = 48° olduğuna göre, m(∠ACB) kaç derecedir?",
+  "o": [
+   "38",
+   "56",
+   "62",
+   "76",
+   "84"
+  ],
+  "a": 3,
+  "x": "△ BDC'de m(∠DBC) = (48°)/(2) = 24° ve m(∠DCB) = (m(∠ACB))/(2)'dir. İç açılar toplamından 24° + (m(∠ACB))/(2) + 118° = 180° ⇒ (m(∠ACB))/(2) = 38° ⇒ m(∠ACB) = 76° bulunur."
+ },
+ {
+  "id": "AKE-AIS1-TYT-GEO-146",
+  "s": "geo",
+  "t": "Doğruda ve üçgende açılar",
+  "d": 1,
+  "q": "Bir ABC üçgeninde [BD] doğru parçası ∠ABC açısının **iç açıortayı**, [CD] doğru parçası ise ∠ACB açısının **dış açıortayı** olup D noktası üçgenin dış bölgesindedir.\nm(∠BAC) = 72° ve m(∠ABC) = 64° olduğuna göre, m(∠BDC) kaç derecedir?",
+  "o": [
+   "32",
+   "36",
+   "44",
+   "48",
+   "54"
+  ],
+  "a": 1,
+  "x": "△ ABC'de m(∠ACB) = 180° - (72° + 64°) = 44°'dir. İç açıortaydan m(∠DBC) = 32°, dış açıortaydan m(∠ACD) = (180° - 44°)/(2) = 68° ⇒ m(∠BCD) = 44° + 68° = 112° bulunur. △ BDC'den m(∠BDC) = 180° - (32° + 112°) = 36°'dir."
+ },
+ {
+  "id": "AKE-AIS1-TYT-BIY-024",
+  "s": "biyoloji",
+  "t": "Enzimler",
+  "d": 1,
+  "q": "Enzimlerin yapısı ve çalışma mekanizmasıyla ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Ortamdaki enzim derişimi sabit tutulurken substrat derişimi sürekli artırılırsa, tepkime hızı sınırsız bir biçimde sürekli artmaya devam eder.",
+   "Enzimler tepkimelerin aktivasyon enerjisini düşürerek tepkimelerin daha hızlı gerçekleşmesini sağlar.",
+   "Enzimler tepkimelerden değişmeden çıkar ve aynı tepkime çeşidinde tekrar tekrar kullanılabilir.",
+   "Bir enzimin çalışabileceği en uygun (optimum) sıcaklık ve pH değerleri enzimin çeşidine göre farklılık gösterebilir.",
+   "Bileşik enzimlerin (holoenzim) yapısında protein kısımdan (apoenzim) başka vitamin veya mineral yapılı yardımcı bir kısım bulunur."
+  ],
+  "a": 0,
+  "x": "Sabit enzim derişiminde substrat artırıldığında enzimlerin aktif merkezleri doygunluğa ulaşır ve tepkime hızı maksimum bir değerde sabitlenir; sınırsız biçimde sürekli artmaz (**A yanlış**). Diğer tüm seçenekler enzimlerin temel özellikleridir."
+ },
+ {
+  "id": "AKE-AIS1-AYT-BIY-151",
+  "s": "abiyoloji",
+  "t": "Duyu organları",
+  "d": 2,
+  "q": "İnsanda görme ve işitme duyu organlarının yapısı ve çalışma mekanizmasıyla ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Gözün damar tabakasında bulunan iris, ortasındaki göz bebeğinin çapını değiştirerek göze giren ışık miktarını ayarlar.",
+   "Sağlıklı bir gözde görüntünün net oluşabilmesi için ışığın kırıldığı ilk yer saydam tabaka (kornea), ikinci kırılma yeri ise göz merceğidir ve görüntü sarı benekte ters olarak oluşur.",
+   "Kulağın orta kulak kısmında yer alan çekiç, örs ve üzengi kemikleri kulak zarından aldığı ses titreşimlerini yükselterek oval pencereye iletir.",
+   "İç kulakta bulunan yarım daire kanalları, tulumcuk ve kesecik vücudun dengesinin sağlanmasında görev alırken; işitme reseptörleri (Corti organı) salyangozun içinde yer alır.",
+   "Göz küresinin önden arkaya doğru normalden uzun olması veya göz merceğinin normalden fazla şişkinleşmesi hipermetropluk kusuruna yol açar ve bu kusur ince kenarlı mercekle düzeltilir."
+  ],
+  "a": 4,
+  "x": "Göz küresinin önden arkaya uzun olması veya göz merceğinin normalden fazla şişkinleşmesi ışığı retinanın önünde odaklar ve **miyop** kusuruna yol açar; kalın kenarlı mercekle düzeltilir (**E yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-BIY-172",
+  "s": "biyoloji",
+  "t": "Üreme",
+  "d": 2,
+  "q": "Canlılarda görülen üreme çeşitleriyle ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Bölünerek üreme yalnızca tek hücreli canlılarda görülürken, tomurcuklanma ile üreme hem tek hücreli bira mayasında hem de çok hücreli hidra gibi canlılarda gözlenebilir.",
+   "Bal arılarında kraliçe arının mayozla ürettiği döllenmemiş yumurtalardan mitozla erkek arıların gelişmesi olayına partenogenez denir ve erkek arılar haploit (n) kromozomludur.",
+   "Vejetatif üreme yüksek yapılı bitkilerde çelikle, yumruyla, soğanla veya doku kültürüyle gerçekleşebilen ve ana bitkinin kalıtsal özelliklerini koruyan eşeysiz üreme biçimidir.",
+   "Deniz yıldızının kopan bir kolundan yeni bir deniz yıldızı oluşması üreme düzeyinde rejenerasyon iken, kertenkelenin kopan kuyruğunu yenilemesi yalnızca doku/organ düzeyinde onarımdır.",
+   "Bal arılarında haploit (n) erkek arılar sperm üretirken mayoz bölünme geçirirler ve bu durum erkek arı popülasyonunda kalıtsal çeşitliliğin temel nedenini oluşturur."
+  ],
+  "a": 4,
+  "x": "Erkek bal arıları zaten haploit (n) kromozomlu olduklarından spermlerini mayozla değil **mitoz bölünmeyle** üretirler; genetik çeşitlilik kraliçe arının yumurta oluşumundaki mayozdan kaynaklanır (**E yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-BIY-208",
+  "s": "biyoloji",
+  "t": "Canlıların ortak özellikleri",
+  "d": 1,
+  "q": "Canlıların ortak özellikleriyle ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Tüm canlılar yaşamsal faaliyetlerini sürdürebilmek için hücresel solunum veya fermantasyon gibi yollarla kendi ATP moleküllerini üretmek ve tüketmek zorundadır.",
+   "Tüm canlılar dış ortamdan aldıkları ya da kendilerinin ürettikleri besinlerden enerji elde ederler ve bu anlamda bütün canlılar kendi organik besinini fotosentez veya kemosentezle üretir.",
+   "Canlıların değişen çevre koşullarına karşın iç ortamlarını belirli sınırlar içinde kararlı tutmasına homeostazi (iç denge) adı verilir.",
+   "Tüm canlılar bulundukları ortamda yaşama ve üreme şansını artıran kalıtsal uyumlara (adaptasyon) sahiptir.",
+   "Tek hücreli canlılarda büyüme sitoplazma hacminin ve kütlesinin artışıyla gerçekleşirken, çok hücreli canlılarda buna hücre sayısının artışı da eşlik eder."
+  ],
+  "a": 1,
+  "x": "Yalnızca ototrof canlılar kendi organik besinini fotosentez veya kemosentezle üretir; heterotrof canlılar organik besini dışarıdan hazır alır (**B yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-KIM-023",
+  "s": "akimya",
+  "t": "Gazlar",
+  "d": 2,
+  "q": "Aralarında kapalı bir M musluğu bulunan iki cam balondan:\n- 3 L hacimli 1. kapta 27 °C sıcaklıkta 2 atm basınç yapan He(g),\n- 2 L hacimli 2. kapta 127 °C sıcaklıkta 5 atm basınç yapan N_{2}(g)\nbulunmaktadır. (Gazlar ideal davranmakta olup aralarında tepkime gerçekleşmemektedir ve bağlantı borusunun hacmi ihmal edilmektedir.)\n\nM musluğu açılıp sistemin sıcaklığı 227 °C'ye getirildiğinde, yeni denge durumunda kaptaki **toplam basınç** kaç atm olur?",
+  "o": [
+   "3,2",
+   "3,6",
+   "4,0",
+   "4,5",
+   "5,4"
+  ],
+  "a": 3,
+  "x": "Sıcaklıklar Kelvin cinsinden T_{1} = 300 K, T_{2} = 400 K, T_{son} = 500 K'dır. Mol sayıları n_{1} = (2 · 3)/(300R) = (0,02)/(R) ve n_{2} = (5 · 2)/(400R) = (0,025)/(R) olduğundan n_{top} = (0,045)/(R) bulunur. V_{top} = 5 L için P_{son} = (0,045 · 500)/(5) = 4,5 atm olur."
+ },
+ {
+  "id": "AKE-AIS1-AYT-BIY-046",
+  "s": "abiyoloji",
+  "t": "Fotosentez",
+  "d": 2,
+  "q": "Ökaryot bir bitki hücresinin kloroplastında gerçekleşen fotosentezin **ışığa bağımlı** ve **ışıktan bağımsız** tepkimeleriyle ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?",
+  "o": [
+   "Işığa bağımlı tepkimeler kloroplastın tilakoit zar sisteminde, ışıktan bağımsız tepkimeler ise stromada gerçekleşir.",
+   "Işığa bağımlı tepkimelerde sentezlenen ATP ve NADPH molekülleri ışıktan bağımsız tepkimelerde kullanılır; oluşan ADP, P_{i} ve NADP^+ ise tekrar ışığa bağımlı evreye döner.",
+   "Fotosentez sırasında atmosfere verilen O_{2} gazının yapısındaki oksijen atomlarının kaynağı tepkimeye giren CO_{2} değil, H_{2}O molekülüdür.",
+   "Işıktan bağımsız tepkimelerde enzimler görev aldığı için, bu evre ortam sıcaklığındaki değişimlerden genellikle daha hassas biçimde etkilenir.",
+   "Işıktan bağımsız tepkimelerde klorofil pigmenti doğrudan ışık enerjisi soğurarak CO_{2} moleküllerini aktive ettiği için bu evrede ATP harcanmaz."
+  ],
+  "a": 4,
+  "x": "Klorofil pigmenti ışığı ışığa bağımlı evrede (tilakoit zarda) soğurur; ışıktan bağımsız evrede doğrudan ışık kullanılmaz, ancak ATP ve NADPH harcanır (**E yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-KIM-173",
+  "s": "kimya",
+  "t": "Kimyasal tepkimeler",
+  "d": 1,
+  "q": "Aşağıdaki kimyasal tepkime denklemlerinden hangisinin tepkime türü karşısında **yanlış** verilmiştir?",
+  "o": [
+   "CH_{4}(g) + 2O_{2}(g) → CO_{2}(g) + 2H_{2}O(g) : Yanma tepkimesi",
+   "HCl(suda) + NaOH(suda) → NaCl(suda) + H_{2}O(s) : Sentez (oluşum) tepkimesi",
+   "CaCO_{3}(k) —ısı→ CaO(k) + CO_{2}(g) : Analiz (ayrışma) tepkimesi",
+   "N_{2}(g) + 3H_{2}(g) → 2NH_{3}(g) : Sentez (oluşum) tepkimesi",
+   "AgNO_{3}(suda) + NaCl(suda) → AgCl(k) + NaNO_{3}(suda) : Çözünme–çökelme tepkimesi"
+  ],
+  "a": 1,
+  "x": "HCl (asit) ile NaOH (baz) arasında gerçekleşen tepkime bir **asit–baz (nötralleşme)** tepkimesidir; sentez tepkimesi değildir (**B yanlış**)."
+ },
+ {
+  "id": "AKE-AIS1-TYT-MAT-078",
+  "s": "mat",
+  "t": "Tablo ve grafik yorumlama",
+  "d": 2,
+  "q": "Bir teknoloji mağazasında satılan A, B, C ve D marka kulaklıkların bir hafta boyunca satış adetleri, birim fiyatları ve tüm satışlardan elde edilen toplam gelirin dağılımı aşağıda verilmiştir:\n\n- Marka A: Satış Adedi 40; Birim Satış Fiyatı (TL) 300; Tüm Satışlardaki Gelir Payı (%) a\n- Marka B: Satış Adedi x; Birim Satış Fiyatı (TL) 400; Tüm Satışlardaki Gelir Payı (%) 40\n- Marka C: Satış Adedi 45; Birim Satış Fiyatı (TL) y; Tüm Satışlardaki Gelir Payı (%) b\n- Marka D: Satış Adedi 25; Birim Satış Fiyatı (TL) 600; Tüm Satışlardaki Gelir Payı (%) 25\n\nVerilere göre x + y toplamı kaçtır?",
+  "o": [
+   "220",
+   "260",
+   "280",
+   "300",
+   "320"
+  ],
+  "a": 1,
+  "x": "D markasının geliri 25 · 600 = 15 000 TL olup toplam gelirin %25'idir; dolayısıyla toplam gelir 60 000 TL'dir. A markasının geliri 40 · 300 = 12 000 TL olduğundan a = (12 000)/(60 000) · 100 = 20 bulunur. Paylar toplamı 100 olacağından b = 100 - (20 + 40 + 25) = 15'tir. B markasının geliri 60 000 · 0,40 = 24 000 TL ⇒ x = (24 000)/(400) = 60, C markasının geliri 60 000 · 0,15 = 9 000 TL ⇒ y = (9 000)/(45) = 200 olur. Toplam x + y = 260'tır."
+ },
+ {
+  "id": "AKE-AIS1-AYT-KIM-083",
+  "s": "akimya",
+  "t": "Tepkime hızı",
+  "d": 2,
+  "q": "Belirli bir sıcaklıkta gaz fazında gerçekleşen\n\n2X(g) + Y(g) → Z(g) + 2T(g)\n\ntepkimesi için yapılan üç farklı deneyin başlangıç derişimleri ve başlangıç tepkime hızları aşağıda verilmiştir:\n\n- Deney 1: [X] (mol/L) 0,1; [Y] (mol/L) 0,2; Başlangıç Hızı (mol/(L·s)) 4 · 10^{-4}\n- Deney 2: [X] (mol/L) 0,2; [Y] (mol/L) 0,2; Başlangıç Hızı (mol/(L·s)) 1,6 · 10^{-3}\n- Deney 3: [X] (mol/L) 0,2; [Y] (mol/L) 0,6; Başlangıç Hızı (mol/(L·s)) 4,8 · 10^{-3}\n\nBuna göre bu tepkimeyle ilgili;\nI. Tepkimenin hız bağıntısı r = k · [X]^{2} · [Y] şeklindedir.\nII. Hız sabiti k'nin sayısal değeri 0,2 olup birimi (L^{2})/(mol^{2} · s)'dir.\nIII. Aynı sıcaklıkta tepkime kabının hacmi yarıya indirilirse başlangıç tepkime hızı 8 katına çıkar.\nyargılarından hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "II ve III",
+   "I, II ve III"
+  ],
+  "a": 4,
+  "x": "1. ve 2. deneyde [X] 2 katına çıkarken hız 4 katına çıktığından X'in derecesi 2; 2. ve 3. deneyde [Y] 3 katına çıkarken hız 3 katına çıktığından Y'nin derecesi 1'dir (r = k[X]^{2}[Y], **I doğru**). 1. deneyden 4 · 10^{-4} = k(0,1)^{2}(0,2) ⇒ k = 0,2 (L^{2})/(mol^{2}·s) bulunur (**II doğru**). Hacim yarıya inince iki derişim de 2 katına çıkar ve hız 2^{2} · 2 = 8 katına yükselir (**III doğru**)."
+ },
+ {
+  "id": "AKE-AIS1-AYT-KIM-157",
+  "s": "akimya",
+  "t": "Periyodik özellikler",
+  "d": 2,
+  "q": "Periyodik sistemin aynı periyodunda bulunan baş grup (A grubu) elementleri X, Y ve Z'nin ilk dört iyonlaşma enerjisi değerleri (kJ/mol) aşağıda verilmiştir:\n\n- Element X: IE_{1} 496; IE_{2} 4562; IE_{3} 6910; IE_{4} 9543\n- Element Y: IE_{1} 738; IE_{2} 1451; IE_{3} 7733; IE_{4} 10540\n- Element Z: IE_{1} 578; IE_{2} 1817; IE_{3} 2745; IE_{4} 11577\n\nBuna göre;\nI. Z atomunun değerlik elektron sayısı 3'tür.\nII. Bu elementlerin atom yarıçapları arasında Z > Y > X ilişkisi vardır.\nIII. Y^{2+} iyonu soy gaz elektron düzenine sahiptir.\nyargılarından hangileri doğrudur?",
+  "o": [
+   "Yalnız I",
+   "Yalnız II",
+   "I ve II",
+   "I ve III",
+   "I, II ve III"
+  ],
+  "a": 3,
+  "x": "IE_{3} → IE_{4} arasındaki büyük sıçrama Z'nin 3A grubunda (değerlik elektron sayısı 3) olduğunu gösterir (**I doğru**). X (1A), Y (2A) ve Z (3A) aynı periyotta soldan sağa sıralandığından atom yarıçapları X > Y > Z şeklindedir (**II yanlış**). Y'de büyük sıçrama IE_{2} → IE_{3} arasında olduğundan 2 değerlik elektronu veren Y^{2+} soy gaz düzenine ulaşır (**III doğru**)."
+ }
+]

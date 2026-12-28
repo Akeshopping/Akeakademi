@@ -333,12 +333,19 @@ void main() {
       await ek('45-deneme-baslangic-$tema');
       await dokun('Denemeyi başlat');
       await kisa();
-      await bekleBul(find.byKey(const ValueKey('deneme-sik-1')));
+      await bekleBul(find.byKey(const ValueKey('deneme-sik-0')));
+      // Dar ekranda parça ilk şıkkı ekranın altına iter; öğrenci gibi kaydırılır (liste görünmeyen şıkkı kurmaz).
+      for (var i = 0; i < 8 && find.byKey(const ValueKey('deneme-sik-1')).evaluate().isEmpty; i++) {
+        await t.drag(find.byType(Scrollable).hitTestable().first, const Offset(0, -120));
+        await kisa();
+      }
       if (find.byKey(const ValueKey('deneme-sik-1')).evaluate().isEmpty) {
         await binding.takeScreenshot('$g-HATA-deneme-baslamadi-$tema');
         // ignore: avoid_print
         print('TANI deneme-baslamadi metinler: ${find.byType(Text).evaluate().map((e) => (e.widget as Text).data ?? (e.widget as Text).textSpan?.toPlainText()).whereType<String>().take(60).toList()}');
       }
+      await t.ensureVisible(find.byKey(const ValueKey('deneme-sik-1')));
+      await kisa();
       await t.tap(find.byKey(const ValueKey('deneme-sik-1')));
       await kisa();
       expect(t.takeException(), isNull);

@@ -669,11 +669,19 @@ void main() {
 
   // ---- Aşama 2 (D maddeleri) ----
 
+  Future<bool> sanalCihaz() async {
+    if (Platform.isIOS) return Platform.environment.containsKey('SIMULATOR_UDID');
+    final c = _surucuVar ? await _surucu('cihaz').catchError((_) => '') : '';
+    return RegExp(r'sdk_gphone|emulator|generic|ranchu|goldfish', caseSensitive: false).hasMatch(c) || c.isEmpty;
+  }
+
   /// Açılışı gerçek zamanda oynatır; bitince ölçümü döndürür.
   Future<AcilisOlcumu> kapi(WidgetTester t, String palet, {String? goruntu}) async {
     await t.pumpWidget(const SizedBox());
     await _ondeBildir();
     AcilisSahnesi.sonOlcum = null;
+    // Sanal cihaz görüntüleri yazılımla çözer: sahnenin kendisi görülsün diye hazırlık sınırı orada uzatılır. Gerçek cihazda ürünün sınırı geçerlidir.
+    AcilisSahnesi.hazirlikSiniri = await sanalCihaz() ? const Duration(seconds: 15) : AcilisSahnesi.urunSiniri;
     final m = _model(_hesap(), ayar: BellekAyar({'acilis': 'her', 'acilis_tur': 'esik', 'acilis_goruldu': '1', 'palet': palet}));
     await m.baslat();
     expect(m.acilisOynat, isTrue);
@@ -689,12 +697,6 @@ void main() {
     await t.otur(4);
     expect(_k('sekme-0'), findsOneWidget, reason: 'açılıştan sonra uygulama kullanılabilir');
     return AcilisSahnesi.sonOlcum!;
-  }
-
-  Future<bool> sanalCihaz() async {
-    if (Platform.isIOS) return Platform.environment.containsKey('SIMULATOR_UDID');
-    final c = _surucuVar ? await _surucu('cihaz').catchError((_) => '') : '';
-    return RegExp(r'sdk_gphone|emulator|generic|ranchu|goldfish', caseSensitive: false).hasMatch(c) || c.isEmpty;
   }
 
   _madde('D1', 'Eşik Kapısı: dört palette oynar, uygulama açılır; bellekte en çok 5 kare durur', (t) async {
@@ -728,6 +730,7 @@ void main() {
   });
 
   _madde('D3', 'Öteki açılışlar (AKE, Işık İzi, Ders Yörüngesi, Sayfa Akışı) oynar ve kendiliğinden biter; hareket azaltmada hiçbiri oynamaz', (t) async {
+    AcilisSahnesi.hazirlikSiniri = await sanalCihaz() ? const Duration(seconds: 15) : AcilisSahnesi.urunSiniri;
     for (final (tur, az) in [('ake', false), ('iz', false), ('yogunlas', false), ('sayfa', false), ('esik', true)]) {
       await t.pumpWidget(const SizedBox());
       await _ondeBildir();
@@ -787,7 +790,7 @@ void main() {
       await resim('D5-$x');
     }
     await t.bas(_k('isi-Sayılar'));
-    expect(t.widget<Text>(_k('isi-secili')).data, 'Sayılar · %57, 7 soru');
+    expect(t.widget<Text>(_k('isi-secili')).data, 'Sayılar: %57, 7 soru');
     await t.bas(_k('isi-coz'));
     await t.gelsin(find.byType(SoruEkrani));
   });
@@ -833,7 +836,7 @@ void main() {
 
   _madde('D8', 'Net tahmini az veriyle yanıltmaz: tek denemede tahmin yok, iki denemede sınav günü tahmini yok, dört deneme ve üç haftada var', (t) async {
     Map<String, dynamic> d(int gun, int dogru) => {'id': 'g$gun', 'kind': 'exam', 'type': 'TYT', 'title': 'TYT', 'date': DateTime.now().millisecondsSinceEpoch - gun * 86400000, 'd': dogru, 'y': 20, 'b': 100 - dogru, 'net': dogru - 5.0};
-    for (final (l, metin, gun) in [([d(1, 60)], 'en az 2 deneme çözdüğünde', false), ([d(14, 60), d(1, 66)], 'en az 4 deneme ve 3 haftalık kayıt gerekir', false), ([d(30, 58), d(20, 60), d(10, 63), d(1, 66)], '4 deneme, eğilim haftada', true)]) {
+    for (final (l, metin, gun) in [([d(1, 60)], 'Aynı türden 2 deneme çözünce açılır', false), ([d(14, 60), d(1, 66)], 'Sınav günü tahmini için 4 deneme ve 3 hafta gerekir', false), ([d(30, 58), d(20, 60), d(10, 63), d(1, 66)], '4 deneme, eğilim haftada', true)]) {
       final m = await _ac(t, _hesap(soru: 5, ek: {'exams': {'exams': l}}));
       m.menuyeGit(MenuSayfasi.gelisim);
       await t.otur(8);

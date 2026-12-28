@@ -150,7 +150,10 @@ class AcilisSahnesi extends StatefulWidget {
   final GoruntuOku? oku;
   const AcilisSahnesi({super.key, required this.tur, required this.bitti, this.oku});
 
-  static const hazirlikSiniri = Duration(milliseconds: 700);
+  /// Kullanıcının uygulamasında 0,7 sn. Ölçüm derlemesi (AKE_OLCUM) ve emülatör testi daha uzun bekler: hazırlık süresi böylece ölçülür, sahne de
+  /// yazılımla çizen sanal cihazda görülür.
+  static const urunSiniri = Duration(milliseconds: 700);
+  static Duration hazirlikSiniri = const bool.fromEnvironment('AKE_OLCUM') ? const Duration(seconds: 15) : urunSiniri;
   static AcilisOlcumu? sonOlcum;
   @override
   State<AcilisSahnesi> createState() => AcilisSahnesiState();

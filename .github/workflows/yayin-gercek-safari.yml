@@ -1,4 +1,4 @@
-# Güvenlik güncellemesi (PR #143) 87355515d9ca2307458954101b9e66865f46a164, DEĞİŞTİRİLMEDEN, gerçek iPhone ve iPad Safari'sinde (BrowserStack ücretsiz deneme). Deneme dalı; birleştirilmez.
+# Güvenlik güncellemesi (PR #143) 3810e1de6301927b2366fc3007d4ec24cf5aebfa, DEĞİŞTİRİLMEDEN, gerçek iPhone ve iPad Safari'sinde (BrowserStack ücretsiz deneme). Deneme dalı; birleştirilmez.
 # Plan açıkça ücretsiz değilse ya da 60 dakikalık kendi sınırımız dolduysa oturum açılmaz. Kimlik GitHub gizlisidir, günlüğe yazılmaz. Kayıtlar sentetiktir.
 name: Yayın adayı GERÇEK iPhone ve iPad Safari
 on:
@@ -21,12 +21,12 @@ jobs:
           - { ad: iPad, t: bs-ipad }
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "87355515d9ca2307458954101b9e66865f46a164", persist-credentials: false }
+        with: { ref: "3810e1de6301927b2366fc3007d4ec24cf5aebfa", persist-credentials: false }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install --no-save --no-audit --no-fund miniflare@4 esbuild browserstack-local
       - run: node --no-warnings tests/yayin/islev.mjs
-        env: { TARAYICI: "${{ matrix.t }}", SORU: canli, KANIT: kanit, AKE_COMMIT: "87355515d9ca2307458954101b9e66865f46a164", BROWSERSTACK_KULLANICI: "${{ secrets.BROWSERSTACK_KULLANICI }}", BROWSERSTACK_ANAHTAR: "${{ secrets.BROWSERSTACK_ANAHTAR }}" }
+        env: { TARAYICI: "${{ matrix.t }}", SORU: canli, KANIT: kanit, AKE_COMMIT: "3810e1de6301927b2366fc3007d4ec24cf5aebfa", BROWSERSTACK_KULLANICI: "${{ secrets.BROWSERSTACK_KULLANICI }}", BROWSERSTACK_ANAHTAR: "${{ secrets.BROWSERSTACK_ANAHTAR }}" }
       - if: always()
         run: |
           sudo apt-get install -y -qq imagemagick >/dev/null 2>&1 || true

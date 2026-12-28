@@ -694,6 +694,7 @@ select.in{appearance:none;-webkit-appearance:none;padding-right:36px;cursor:poin
 .giris-sayfa{display:grid;gap:20px;max-width:880px;margin:8px auto 0;grid-template-columns:1fr}
 @media (min-width:820px){.giris-sayfa{grid-template-columns:minmax(0,440px) 1fr;align-items:center;gap:40px;margin-top:40px}}
 .giris-kart h1{font-size:24px;margin:0}.giris-logo .logo-tile{width:52px;height:52px}
+p.bolum-notu{color:var(--ink);font-weight:600}.giris-fayda .bolum-notu{margin:6px 0 0}
 .giris-fayda{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
 .giris-fayda li{display:flex;flex-direction:column;gap:2px;padding-left:16px;border-left:3px solid var(--form)}
 .giris-fayda b{font-size:15px}.giris-fayda span{font-size:13.5px;color:var(--ink2);line-height:1.5}
@@ -8298,7 +8299,7 @@ function aiErr(e) {
     images_unavailable: "Bu görünümde görsel gönderilemiyor.", prompt_too_large: "Metin çok uzun. Daha kısa bir parça gönder.",
     empty_completion: "Boş yanıt geldi. Soruyu biraz değiştirip tekrar dene.", cancelled: "",
     kod: "Erişim kodun geçerli değil. Yeni kod için bizimle iletişime geç.", giris: "AI öğretmeni kullanmak için giriş yap.", paket: "AI öğretmen için Atılım ya da Premium paketin olmalı. Kodun varsa Hesabım sayfasından ekle.", baska_hesap: "Bu erişim kodu başka bir hesaba bağlı. Kodlar kişiseldir; bir sorun varsa bize yaz.", suresi: "Paketinin süresi doldu. Devam etmek için Paketler sayfasından yenileyebilirsin.", kota: "Bu ayki AI mesaj hakkın doldu. Yeni ay başında yenilenir.",
-    network: "İnternet bağlantısını kontrol edip tekrar dene.", overloaded: "AI şu an çok yoğun. Birkaç dakika sonra tekrar dene.",
+    network: "İnternet bağlantısını kontrol edip tekrar dene.", overloaded: "AI şu an çok yoğun. Birkaç dakika sonra tekrar dene.", bakim: "AI öğretmen kısa süreliğine kapalı. Mesaj hakkın düşmedi; soru çözmeye devam edebilirsin.",
     yapilandirma: "AI sunucusu henüz ayarlanmamış. Biraz sonra tekrar dene.", server: "AI şu an yanıt veremedi. Tekrar dene." })[code] ?? "Bağlantıda bir sorun oldu. Tekrar dene.";
 }
 function studentCtx() {
@@ -10233,7 +10234,7 @@ async function hesapEsitle() {
     cloud.state = "cloud";
     if (dirty.size) await flush();
   } catch (e) { cloud.state = "local"; cloud.col = null; }
-  render(); wqPlanla(600);   /* bekleyen web cevapları (çevrimdışıyken biriken) hesap doğrulanınca gider */
+  arkaCiz(); wqPlanla(600);   /* bekleyen web cevapları (çevrimdışıyken biriken) hesap doğrulanınca gider */
 }
 /* Hesap durumu: yükleniyor (hazir=false) · ücretli/ücretsiz (user) · oturumsuz (401) · doğrulanamadı (hata) · geliştirme (yok).
    Ağ hatası, zaman aşımı, 5xx ya da beklenmeyen cevap "hesap sistemi yok" demek DEĞİLDİR: hata sayılır, yetki verilmez.
@@ -10260,18 +10261,18 @@ async function initHesap() {
   const d = await hesapBenDene();
   HESAP.hazir = true;
   if (d === "giris" || d === "yok") SAHIP_KONTROL = false; /* oturum yok: yerel ilerleme bu cihazındır */
-  render(); /* hata: doğrulama başarısız görünümü (SAHIP_KONTROL açık kalır) */
-  if (d === "ok") { render(); await hesapEsitle(); sosyalBasla(); }
+  arkaCiz(); /* hata: doğrulama başarısız görünümü (SAHIP_KONTROL açık kalır) */
+  if (d === "ok") { arkaCiz(); await hesapEsitle(); sosyalBasla(); }
   ekSorularYukle();
   const h = location.hash || "";
   if (/giris=ok/.test(h)) { toast("Giriş yapıldı. İlerlemen artık hesabında saklanıyor."); history.replaceState(null, "", "#hesap"); }
   else if (/hata=google/.test(h)) { toast("Google ile giriş tamamlanamadı. Tekrar dene ya da e-postayla giriş yap."); history.replaceState(null, "", "#hesap"); }
-  render();
+  arkaCiz();
 }
 /* Sekme yeniden açılınca (ör. ertesi gün) kalan ücretsiz hak sunucudan tazelenir */
 document.addEventListener("visibilitychange", async () => {
   if (document.visibilityState !== "visible" || !sunucuKota() || !HESAP.user || HESAP.paket) return;
-  try { const { r, j } = await hesapIstek("kota"); if (r.ok) { HESAP.ucr = j; render(); } } catch (e) { }
+  try { const { r, j } = await hesapIstek("kota"); if (r.ok) { HESAP.ucr = j; arkaCiz(); } } catch (e) { }
 });
 async function girisSonrasi(j) {
   hesapUygula(j);
@@ -10323,11 +10324,11 @@ function vHesap() {
   if (H.hata) return `<div class="view"><div class="vhead"><h1>Hesabım</h1></div>${hesapHataKart()}</div>`;
   if (!H.user) return `<div class="view"><div class="giris-sayfa">
     <div class="card stack giris-kart"><div class="giris-logo">${logoTile ? logoTile("lg-giris", "") : ""}</div><h1>AKE Akademi'ye hoş geldin</h1><p class="muted" style="margin:0">Ücretsiz hesapla ilerlemen her cihazda seninle olur.</p>${girisFormu()}</div>
-    <ul class="giris-fayda"><li><b>Her cihazda seninle</b><span>Telefonu değiştirsen de çözdüğün sorular, yanlış defterin ve netlerin kaybolmaz.</span></li><li><b>Arkadaş ligi ve canlı denemeler</b><span>Her pazar Türkiye genelinde sıralamaya gir, rozet kazan.</span></li><li><b>Hesapsız da kullanabilirsin</b><span>Ama verilerin yalnızca bu cihazda kalır; tarayıcı verisi silinirse gider.</span></li></ul></div></div>`;
+    <ul class="giris-fayda"><li><b>Her cihazda seninle</b><span>Telefonu değiştirsen de çözdüğün sorular, yanlış defterin ve netlerin kaybolmaz.</span></li><li><b>Arkadaş ligi ve canlı denemeler</b><span>Her pazar Türkiye genelinde sıralamaya gir, rozet kazan.</span>${bolumNotuHTML()}</li><li><b>Hesapsız da kullanabilirsin</b><span>Ama verilerin yalnızca bu cihazda kalır; tarayıcı verisi silinirse gider.</span></li></ul></div></div>`;
   const [, st] = saveLabel();
   return `<div class="view"><div class="vhead"><h1>Hesabım</h1></div>
     <div class="card stack"><h2>${esc(H.user.ad || "Hesap bilgilerin")}</h2><p><b>E-posta:</b> ${esc(H.user.eposta)}</p><p class="small muted"><b>Kayıt:</b> ${esc(st)}. Çalışma verilerin hesabında saklanır ve giriş yaptığın her cihazda eşitlenir.</p>
-      <div class="row">${H.user.yonetici ? `<a class="btn pri" href="#yonetim">Yönetim</a>` : ""}<button class="btn" data-a="cikis">Çıkış yap</button><button class="btn ghost" data-a="hesapSilAsk">Hesabımı sil</button></div></div>
+      <div class="row">${H.user.yonetici ? `<a class="btn pri" href="#yonetim">Yönetim</a>` : ""}<button class="btn" data-a="cikis">Çıkış yap</button><button class="btn ghost" data-a="hesapSilAsk">Hesabımı sil</button></div><p class="small muted">Başka bir cihazda oturumun açık kaldıysa <button type="button" class="linkbtn small" data-a="oturumlarKapat">öbür cihazlardan çıkış yap</button>.</p></div>
     ${hesapUyariKartlari()}${paketKart()}</div>`;
 }
 function guvenliGorunum() {
@@ -10369,6 +10370,7 @@ Object.assign(OZ_ACT, {
   async hesapTekrarDene() { if (HESAP.busy) return; HESAP.busy = true; render(); let d = "hata"; try { d = await hesapBenDene(); } finally { HESAP.busy = false; } if (d === "ok") { render(); await hesapEsitle(); sosyalBasla(); } else if (d === "hata") toast(HESAP_DOGRULANAMADI); render(); },
   girisGeri() { HESAP.adim = "eposta"; HESAP.err = ""; render(); },
   async girisTekrar() { if (HESAP.busy || !HESAP.eposta) return; HESAP.busy = true; HESAP.err = ""; render(); const { r, j } = await hesapIstek("kod-gonder", { method: "POST", body: JSON.stringify({ eposta: HESAP.eposta }) }).catch(() => ({ r: { status: 0 }, j: {} })); HESAP.busy = false; if (r.ok) toast("Yeni kod gönderildi."); else HESAP.err = hesapHata(j, r); render(); },
+  async oturumlarKapat() { let r = null, j = {}; try { r = await fetch("/api/hesap/oturumlar-kapat", { method: "POST", credentials: "same-origin" }); j = await r.json(); } catch (e) { } toast(!r || !r.ok ? "Yapılamadı, bağlantını kontrol edip tekrar dene." : j.kapatilan ? j.kapatilan + " cihazdan çıkış yapıldı." : "Başka açık oturum yok."); },
   async cikis() {
     const bekle = ms => new Promise(r => setTimeout(r, ms));
     clearTimeout(saveTimer);
@@ -10446,10 +10448,10 @@ async function yonYukle() {
   YON.analitikHata = false;
   try { fetch("/api/yonetim/bildirim", { credentials: "same-origin" }).then(r => r.ok ? r.json() : null).then(j => { if (j) YON.bil = j; else YON.analitikHata = true; render(); }).catch(() => { YON.analitikHata = true; render(); }); } catch (e) { }
   try { fetch("/api/yonetim/maliyet", { credentials: "same-origin" }).then(r => r.ok ? r.json() : null).then(j => { if (j) YON.mal = j; else YON.analitikHata = true; render(); }).catch(() => { YON.analitikHata = true; render(); }); } catch (e) { }
-  try { const r = await fetch("/api/yonetim/durum", { credentials: "same-origin" }); const j = await r.json().catch(() => ({})); if (r.ok) YON.veri = j; else YON.err = j.message || "Yönetim bilgileri alınamadı."; } catch (e) { YON.err = "Bağlantı kurulamadı."; }
+  try { const r = await fetch("/api/yonetim/durum", { credentials: "same-origin" }); const j = await r.json().catch(() => ({})); if (r.ok) { YON.veri = j; YON.kapi = ""; } else if (j.error === "iki_adim") YON.kapi = r.headers.get("x-ake-iki-adim") === "kur" ? "kur" : "kod"; else YON.err = j.message || "Yönetim bilgileri alınamadı."; } catch (e) { YON.err = "Bağlantı kurulamadı."; }
   YON.busy = ""; render();
 }
-const SIP_DURUM = { gonderildi: ["ok", "Kod gönderildi"], deneme: ["", "Deneme"], kod_uretildi: ["warn", "Kod üretildi"], eposta_yok: ["bad", "E-posta yok"], eposta_hatasi: ["bad", "E-posta gitmedi"], paket_yok: ["", "Paket dışı ürün"], odeme_dogrulanamadi: ["bad", "İnceleme bekliyor"], tutar_uyusmuyor: ["bad", "İnceleme bekliyor · tutar uyuşmuyor"], para_dogrulanamadi: ["bad", "İnceleme bekliyor · para birimi"], kod_uretilemedi: ["bad", "Hata · kodlar eksik"], kod_bekliyor: ["warn", "Yarım kalmış olabilir · kodlar"], gonderiliyor: ["warn", "E-posta gönderiliyor"], kod_hatasi_cozuldu: ["ok", "Hata çözüldü"] };
+const SIP_DURUM = { iade: ["", "İade edildi"], iade_inceleme: ["bad", "İade bildirimi · incele"], gonderildi: ["ok", "Kod gönderildi"], deneme: ["", "Deneme"], kod_uretildi: ["warn", "Kod üretildi"], eposta_yok: ["bad", "E-posta yok"], eposta_hatasi: ["bad", "E-posta gitmedi"], paket_yok: ["", "Paket dışı ürün"], odeme_dogrulanamadi: ["bad", "İnceleme bekliyor"], tutar_uyusmuyor: ["bad", "İnceleme bekliyor · tutar uyuşmuyor"], para_dogrulanamadi: ["bad", "İnceleme bekliyor · para birimi"], kod_uretilemedi: ["bad", "Hata · kodlar eksik"], kod_bekliyor: ["warn", "Yarım kalmış olabilir · kodlar"], gonderiliyor: ["warn", "E-posta gönderiliyor"], kod_hatasi_cozuldu: ["ok", "Hata çözüldü"] };
 function bildirimYonKarti() {
   const B = YON.bil; if (!B) return "";
   const u = s => `${B.origin}/api/bildirim/gonder?s=${s}&k=${B.token}`;
@@ -10468,11 +10470,11 @@ function maliyetKarti() {
     <p class="small muted">AI ile soru üretimi kapalıdır; bu kalemde yeni gider oluşmaz.${M.butceUsd ? ` Aylık bütçe: ${d(M.butceUsd)}.` : ""}</p>
     ${asim ? `<p class="note">Aylık bütçenin %80'ine ulaşıldı.</p>` : ""}</div>`;
 }
-const YON_TABS = [["ozet", "Genel Bakış"], ["ogrenci", "Öğrenciler"], ["uye", "Üyelikler"], ["siparis", "Siparişler"], ["kod", "Erişim Kodları"], ["analitik", "Analitik"], ["veli", "Veli Raporları"]];
+const YON_TABS = [["ozet", "Genel Bakış"], ["guvenlik", "Güvenlik"], ["ogrenci", "Öğrenciler"], ["uye", "Üyelikler"], ["siparis", "Siparişler"], ["kod", "Erişim Kodları"], ["analitik", "Analitik"], ["veli", "Veli Raporları"]];
 function yonSiparisler(V) {
   const incele = V.inceleme ? `<div class="card" role="alert" style="border:1px solid var(--bad,#c0392b)"><h2>${V.inceleme} sipariş inceleme bekliyor</h2><p class="small">Bu siparişler için otomatik erişim kodu üretilmedi. Shopier panelinde sipariş durumu "Açık" ise müşteriye elle yardım et; sipariş numarasını listede gör.</p></div>` : "";
   return `${incele}<div class="card"><div class="card-h"><h2>Son siparişler</h2><button class="btn sm ghost" data-a="yonYenile">Yenile</button></div>
-      ${(V.siparisler || []).length ? `<div class="list">${V.siparisler.map(s => { const [c, l] = SIP_DURUM[s.durum] || ["", s.durum]; return `<div class="li mli"><div class="grow"><div class="t">${esc(s.ad || s.eposta || "Alıcı")}${/!/.test(s.id) ? ` <span class="xs muted">#${esc(s.id.split("!")[0])}</span>` : ""}</div><div class="s">${esc(s.eposta || "e-posta yok")} · ${esc((s.paket || "").replace("-", " · "))}${s.tutar ? " · " + esc(s.tutar) + " TL" : ""} · ${fmtDate(s.tarih)}</div></div><div class="li-act"><span class="pill ${c}">${esc(l)}</span>${s.eposta && s.paket ? `<button class="btn sm ghost" data-a="yonTekrar" data-id="${esc(s.id)}">Kodu yeniden gönder</button>` : ""}${/!kod$/.test(s.id) && (s.durum === "kod_uretilemedi" || s.durum === "kod_bekliyor") ? `<button class="btn sm" data-a="yonTamamla" data-id="${esc(s.id)}"${YON.busy ? " disabled" : ""}>${YON.busy === "tamamla" + s.id ? "Tamamlanıyor…" : "Eksik kodları tamamla"}</button>` : ""}</div></div>`; }).join("")}</div>`
+      ${(V.siparisler || []).length ? `<div class="list">${V.siparisler.map(s => { const [c, l] = SIP_DURUM[s.durum] || ["", s.durum]; return `<div class="li mli"><div class="grow"><div class="t">${esc(s.ad || s.eposta || "Alıcı")}${/!/.test(s.id) ? ` <span class="xs muted">#${esc(s.id.split("!")[0])}</span>` : ""}</div><div class="s">${esc(s.eposta || "e-posta yok")} · ${esc((s.paket || "").replace("-", " · "))}${s.tutar ? " · " + esc(s.tutar) + " TL" : ""} · ${fmtDate(s.tarih)}</div></div><div class="li-act"><span class="pill ${c}">${esc(l)}</span>${(s.paket && ["gonderildi", "eposta_hatasi", "eposta_yok", "kod_uretildi"].includes(s.durum)) || s.durum === "iade_inceleme" ? `<button class="btn sm ghost" data-a="yonIade" data-id="${esc(s.id)}">İadeyi işle</button>` : ""}${s.eposta && s.paket && s.durum !== "iade" ? `<button class="btn sm ghost" data-a="yonTekrar" data-id="${esc(s.id)}">Kodu yeniden gönder</button>` : ""}${/!kod$/.test(s.id) && (s.durum === "kod_uretilemedi" || s.durum === "kod_bekliyor") ? `<button class="btn sm" data-a="yonTamamla" data-id="${esc(s.id)}"${YON.busy ? " disabled" : ""}>${YON.busy === "tamamla" + s.id ? "Tamamlanıyor…" : "Eksik kodları tamamla"}</button>` : ""}</div></div>`; }).join("")}</div>`
         : `<div class="empty">Henüz sipariş yok. Shopier'de ödeme alındığında burada görünür.</div>`}</div>`;
 }
 function yonShopier(V) {
@@ -10520,10 +10522,12 @@ async function yonVeliYukle() {
 function vYonetim() {
   if (IN_CLAUDE || !HESAP.user || !HESAP.user.yonetici) return `<div class="view"><div class="vhead"><h1>Yönetim</h1><p>Bu sayfa yalnızca site yöneticisine açık.</p></div></div>`;
   const V = YON.veri, t = YON.tab || "ozet";
+  if (YON.kapi || YON.kurtarma) return `<div class="view yn"><header class="yn-hero"><span class="yn-eb">Yönetim paneli</span><h1>AKE Akademi</h1></header>${yonKapi()}</div>`;
   if (!V && !YON.busy && !YON.err) setTimeout(yonYukle, 0);
   const sek = {
     ozet: () => `<div class="tiles">${tile(V.sayilar.kullanici || 0, "kayıtlı hesap")}${tile(V.sayilar.paket || 0, "paketli hesap")}${tile((V.siparisler || []).filter(s => s.durum === "gonderildi").length, "son siparişler")}${tile(V.webhook ? "Açık" : "Kapalı", "otomatik satış")}</div>${V.inceleme ? `<div class="card" role="alert" style="border:1px solid var(--bad,#c0392b)"><h2>${V.inceleme} sipariş inceleme bekliyor</h2><p class="small">Ayrıntı için <button class="btn sm ghost" data-a="yonTab" data-k="siparis">Siparişler</button> sekmesine bak.</p></div>` : ""}${yonShopier(V)}${maliyetKarti()}`,
     ogrenci: () => `<div class="tiles">${tile(V.sayilar.kullanici || 0, "kayıtlı öğrenci hesabı")}${tile(V.sayilar.paket || 0, "paketli hesap")}${tile(Math.max(0, (V.sayilar.kullanici || 0) - (V.sayilar.paket || 0)), "ücretsiz hesap")}</div><p class="small muted">Gizlilik için bu bölümde öğrenci listesi, ad veya e-posta gösterilmez; yalnızca sayılar yer alır.</p>${canliYonetim()}`,
+    guvenlik: () => guvenlikKarti(),
     uye: () => aboneKarti(),
     siparis: () => yonSiparisler(V),
     kod: () => yonKodGonder(),
@@ -10554,11 +10558,48 @@ async function aboneYukle() {
   try { const r = await fetch("/api/yonetim/aboneler", { credentials: "same-origin" }); const j = await r.json().catch(() => ({})); if (r.ok) YON.abone = j.aboneler || []; else { YON.abone = []; YON.aboneHata = true; } } catch (e) { YON.abone = []; YON.aboneHata = true; }
   YON.aboneBusy = false; render();
 }
+/* ---------- ikinci giriş adımı ve güvenlik bölümü ---------- */
+function yonKapi() {
+  const K = YON.kurulum, kod = (id, et, dugme) => `<form data-s="yonKod" class="stack"><label class="small" for="${id}">${et}</label><div class="row"><input class="in kod-in" id="${id}" name="kod" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="16" required><button class="btn pri"${YON.kapiBusy ? " disabled" : ""}>${dugme}</button></div></form>`;
+  const hata = YON.kapiHata ? `<p class="small" role="alert" style="color:var(--bad)">${esc(YON.kapiHata)}</p>` : "";
+  if (YON.kurtarma) return `<div class="card stack"><h2>Kurtarma kodların</h2><p>Telefonunu kaybedersen bunlardan biriyle girersin. Her kod bir kez çalışır ve bu liste bir daha gösterilmez. Güvenli bir yere kaydet.</p><pre class="mono" style="margin:0;white-space:pre-wrap;user-select:all">${YON.kurtarma.map(esc).join("\n")}</pre><div class="row"><button type="button" class="btn" data-a="yonKurtarmaKopya">Kopyala</button><button type="button" class="btn pri" data-a="yonKurtarmaTamam">Kaydettim, devam et</button></div></div>`;
+  if (YON.kapi === "kur") return `<div class="card stack"><h2>Yönetim için ikinci adım</h2>${K ? `<p>Doğrulama uygulamana AKE Akademi'yi ekle, sonra uygulamadaki 6 haneli kodu yaz.</p><div class="row"><a class="btn" href="${esc(K.adres)}">Bu cihazdaki uygulamaya ekle</a></div><p class="small muted">Başka cihaz kullanıyorsan anahtarı elle gir:</p><p class="mono" style="user-select:all;overflow-wrap:anywhere">${esc(K.anahtar.match(/.{1,4}/g).join(" "))}</p>${kod("yonKodAlan", "Uygulamadaki kod", "Doğrula")}` : `<p>Yönetim paneli artık e-posta girişine ek olarak bir doğrulama kodu ister. Telefonundaki Parolalar, Google Authenticator ya da benzeri bir uygulama yeterlidir.</p><div class="row"><button type="button" class="btn pri" data-a="yonKapiKur"${YON.kapiBusy ? " disabled" : ""}>Kuruluma başla</button></div>`}${hata}</div>`;
+  return `<div class="card stack"><h2>Doğrulama kodu</h2>${kod("yonKodAlan", "Uygulamadaki 6 haneli kod ya da bir kurtarma kodu", "Devam et")}${hata}</div>`;
+}
+function guvenlikKarti() {
+  const G = YON.guv; if (!G && !YON.guvBusy && !YON.guvHata) guvenlikYukle();   /* hatada kendiliğinden yeniden denemez: istek döngüsü olmasın */
+  if (YON.guvHata) return `<div class="card"><div class="empty" role="alert">Güvenlik bilgileri yüklenemedi.<div class="row" style="justify-content:center;margin-top:10px"><button type="button" class="btn pri" data-a="yonGuvYenile">Tekrar dene</button></div></div></div>`;
+  if (!G) return `<div class="card"><div class="empty">Yükleniyor…</div></div>`;
+  const z = t => new Date(t).toLocaleString("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }), on = { bilgi: "", uyari: "Uyarı", kritik: "Önemli" };
+  return `${G.ikiAdim ? "" : `<div class="note" role="alert">İkinci giriş adımı Cloudflare ayarından kapatılmış (AKE_YON_IKI_ADIM). İşin bitince o ayarı sil.</div>`}
+    <div class="card"><h2>Acil durdurma</h2><p class="small muted">Sorun çıkan bölümü tek başına kapatır; site ve öbür bölümler çalışır. Değişiklik 10 saniye içinde her yerde geçerli olur.</p><div class="list">${G.salterler.map(s => `<div class="li mli"><div class="grow"><div class="t">${esc(s.ad)}</div><div class="s">${s.kapali ? "Kapalı" : "Açık"}</div></div><button type="button" class="btn sm${s.kapali ? " pri" : ""}" data-a="yonSalter" data-k="${esc(s.id)}">${s.kapali ? "Yeniden aç" : "Kapat"}</button></div>`).join("")}</div></div>
+    <div class="card"><div class="card-h"><h2>Son güvenlik olayları</h2><button type="button" class="btn sm ghost" data-a="yonGuvYenile">Yenile</button></div>${G.olaylar.length ? `<div class="list">${G.olaylar.map(o => `<div class="li mli"><div class="grow"><div class="t">${esc(o.tur === "yonetim" ? o.ayrinti : o.baslik)}${on[o.onem] ? ` <span class="chip">${on[o.onem]}</span>` : ""}</div><div class="s">${z(o.zaman)}${o.tur !== "yonetim" && o.ayrinti ? " · " + esc(o.ayrinti) : ""}</div></div></div>`).join("")}</div>` : `<div class="empty">Henüz kayıt yok.</div>`}</div>`;
+}
+async function guvenlikYukle() {
+  YON.guvBusy = true; YON.guvHata = false;
+  try { const r = await fetch("/api/yonetim/guvenlik", { credentials: "same-origin" }); const j = r.ok ? await r.json() : null; if (j && Array.isArray(j.salterler) && Array.isArray(j.olaylar)) YON.guv = j; else YON.guvHata = true; }   /* eksik yanıt da hata sayılır: panel çökmesin */ catch (e) { YON.guvHata = true; }
+  YON.guvBusy = false; render();
+}
+HESAP_SUB.yonKod = async fd => {
+  if (YON.kapiBusy) return; YON.kapiBusy = true; YON.kapiHata = ""; render();
+  const { r, j } = await yonIstek("iki-adim-dogrula", { kod: String(fd.get("kod") || "") }).catch(() => ({ r: { ok: false }, j: {} }));
+  YON.kapiBusy = false;
+  if (!r.ok) { YON.kapiHata = j.message || "Kod doğrulanamadı. Bağlantını kontrol edip tekrar dene."; render(); const e = document.getElementById("yonKodAlan"); if (e) e.focus(); return; }
+  YON.kapi = ""; YON.kurulum = null; YON.kurtarma = j.yeniKurtarma || null; YON.err = ""; if (!YON.kurtarma && !YON.veri) yonYukle(); else render();
+};
 async function yonIstek(path, body) {
   const r = await fetch("/api/yonetim/" + path, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body || {}) });
-  let j = {}; try { j = await r.json(); } catch (e) { } return { r, j };
+  let j = {}; try { j = await r.json(); } catch (e) { }
+  if (j.error === "iki_adim" || j.error === "iki_adim_taze") { YON.kapi = "kod"; YON.kapiHata = j.error === "iki_adim_taze" ? "Bu işlem için kodunu yeniden gir, sonra işlemi tekrarla." : ""; }
+  return { r, j };
 }
 Object.assign(OZ_ACT, {
+  async yonKapiKur() { YON.kapiBusy = true; YON.kapiHata = ""; render(); const { r, j } = await yonIstek("iki-adim-kur").catch(() => ({ r: { ok: false }, j: {} })); YON.kapiBusy = false; if (r.ok) YON.kurulum = j; else YON.kapiHata = j.message || "Kurulum başlatılamadı."; render(); },
+  yonKurtarmaKopya() { navigator.clipboard.writeText((YON.kurtarma || []).join("\n")).then(() => toast("Kopyalandı"), () => toast("Kopyalanamadı; elle seç.")); },
+  yonKurtarmaTamam() { YON.kurtarma = null; if (!YON.veri) yonYukle(); else render(); },
+  yonGuvYenile() { YON.guv = null; YON.guvHata = false; render(); },
+  yonSalter(d) { const s = YON.guv && YON.guv.salterler.find(x => x.id === d.k); if (!s) return; YON.salterK = s; if (s.kapali) return OZ_ACT.yonSalterGo(); openModal(esc(s.ad) + " kapatılsın mı?", `<p>Öğrenciler bu bölümü açınca kısa bir bakım iletisi görür. Verileri ve hakları silinmez. İstediğin an yeniden açabilirsin.</p>`, [{ l: "Vazgeç", a: "modalClose" }, { l: "Kapat", a: "yonSalterGo", k: "pri" }]); },
+  async yonSalterGo() { const s = YON.salterK; UI.modal = null; YON.salterK = null; if (!s) return; const { r, j } = await yonIstek("salter", { ad: s.id, kapali: !s.kapali }).catch(() => ({ r: { ok: false }, j: {} })); toast(r.ok ? s.ad + (s.kapali ? " açıldı." : " kapatıldı.") : j.message || "Değiştirilemedi, tekrar dene."); if (r.ok) YON.guv = null; render(); },
   yonTab(d) { if (!YON_TABS.some(x => x[0] === d.k)) return; YON.tab = d.k; render(); window.scrollTo(0, 0); },
   yonVeliYenile() { YON.veli = null; render(); },
   yonAboneYenile() { YON.abone = null; YON.aboneHata = false; render(); },
@@ -10580,19 +10621,22 @@ Object.assign(OZ_ACT, {
   async yonKur() { YON.busy = "kur"; YON.err = ""; YON.msg = ""; render(); const { r, j } = await yonIstek("shopier-kur").catch(() => ({ r: { ok: false }, j: {} })); YON.busy = ""; if (r.ok) { YON.msg = "Otomatik satış kuruldu. Bildirim adresi: " + j.url; await yonYukle(); } else { YON.err = j.message || "Kurulamadı."; render(); } },
   async yonDeneme() { YON.busy = "deneme"; YON.err = ""; YON.msg = ""; render(); const { r, j } = await yonIstek("deneme-siparis", { paket: YON.dpaket, eposta: YON.deposta }).catch(() => ({ r: { ok: false }, j: {} })); YON.busy = ""; if (r.ok && j.kodlar) { YON.msg = j.durum === "deneme" ? `Deneme kodu üretildi ve ${YON.deposta || HESAP.user.eposta} adresine gönderildi: ${j.kodlar[0].kod}` : `Kod üretildi ama e-posta gönderilemedi. Kodu elle ilet: ${j.kodlar[0].kod}`; try { const b = await hesapIstek("ben"); if (b.r.ok) hesapUygula(b.j); } catch (e) { } await yonYukle(); } else { YON.err = j.message || "Deneme siparişi oluşturulamadı."; render(); } },
   async yonTamamla(d) { YON.busy = "tamamla" + d.id; YON.err = ""; render(); const { r, j } = await yonIstek("siparis-tamamla", { id: d.id }).catch(() => ({ r: { ok: false }, j: {} })); YON.busy = ""; if (r.ok) { toast("Eksik kodlar tamamlandı."); await yonYukle(); } else { YON.err = j.message || "Tamamlanamadı."; render(); } },
+  yonIade(d) { YON.iadeId = d.id; openModal("İadeyi işle", `<p><b>#${esc(d.id.split("!")[0])}</b> numaralı siparişin üyeliği kapanacak. Öğrencinin başka siparişten ya da uygulama mağazasından gelen üyeliği sürer.</p><p>Önce Shopier panelinde paranın iade edildiğini kontrol et. Bu işlem para iadesi yapmaz.</p>`, [{ l: "Vazgeç", a: "modalClose" }, { l: "Üyeliği kapat", a: "yonIadeGo", k: "pri" }]); },
+  async yonIadeGo() { const id = YON.iadeId; UI.modal = null; YON.iadeId = ""; render(); if (!id) return; const { r, j } = await yonIstek("siparis-iade", { id }).catch(() => ({ r: { ok: false }, j: {} })); toast(r.ok ? "Bu siparişin üyeliği kapatıldı." : j.message || "İşlenemedi, tekrar dene."); if (r.ok) yonYukle(); else render(); },
   async yonTekrar(d) { const { r } = await yonIstek("tekrar-gonder", { id: d.id }).catch(() => ({ r: { ok: false } })); toast(r.ok ? "Kod e-postası yeniden gönderildi." : "Gönderilemedi."); if (r.ok) yonYukle(); }
 });
 Object.assign(OZ_CHG, { yonPaket(el) { YON.dpaket = el.value; }, yonEposta(el) { YON.deposta = el.value.trim(); } });
 
 /* ===== Onaylı ek sorular: sunucudan al (web) ===== */
 const ekGecerli = q => q && typeof q.id === "string" && SUBJ[q.s] && typeof q.t === "string" && typeof q.q === "string" && Array.isArray(q.o) && q.o.length === 5 && Number.isInteger(q.a) && q.a >= 0 && q.a <= 4;
+var KAPALI_BOLUM = ["canli", "lig"];
 async function ekSorularYukle() {
   if (IN_CLAUDE || HESAP.yok) return;
   try {
     const r = await fetch("/api/sorular", { credentials: "same-origin" }); if (!r.ok) return;
     const j = await r.json(), l = (j.sorular || []).filter(ekGecerli).slice(-3000).map(q => { try { q.t = KONU_ESLE(q.s, q.t); } catch (e) { } return q; });
-    const once = EKQ.length; EKQ = l; LS.set("ake.ek", JSON.stringify(l));
-    if (l.length !== once) render();
+    const once = EKQ.length, notOnce = bolumNotu(); EKQ = l; LS.set("ake.ek", JSON.stringify(l)); if (Array.isArray(j.kapali)) KAPALI_BOLUM = j.kapali;
+    if (l.length !== once || bolumNotu() !== notOnce) arkaCiz();
   } catch (e) { }
 }
 
@@ -10614,7 +10658,7 @@ async function fabrikaYukle() {
         idler.add(q.id); metinler.add(m); BANK.push(q); eklenen++;
       });
     }
-    if (eklenen) render();
+    if (eklenen) arkaCiz();
   } catch (e) { }
 }
 fabrikaYukle();
@@ -10660,7 +10704,7 @@ Object.assign(OZ_ACT, {
 });
 Object.assign(OZ_CHG, { soruDers(el) { SORU.s = el.value; render(); } });
 /* ===== Sosyal: arkadaş ligi, canlı deneme, sınıf (öğretmen paneli), odak odası (akeakademi.com, hesapla) ===== */
-const SOS = { ben: null, lig: null, sinif: null, canli: null, sinifAc: {}, sinifDetay: {}, sonuc: {}, t: {}, busy: "", err: {}, oda: null, odaT: 0, odaBusy: 0 };
+const SOS = { kapali: {}, ben: null, lig: null, sinif: null, canli: null, sinifAc: {}, sinifDetay: {}, sonuc: {}, t: {}, busy: "", err: {}, oda: null, odaT: 0, odaBusy: 0 };
 const sosAktif = () => !IN_CLAUDE && typeof HESAP !== "undefined" && !!HESAP.user && !HESAP.yok && !HESAP.kilit;
 const fmtN = n => Number(n || 0).toLocaleString("tr-TR");
 const hashParam = k => { try { return new URLSearchParams((location.hash.split("?")[1]) || "").get(k) || ""; } catch (e) { return ""; } };
@@ -10678,13 +10722,14 @@ async function sosYukle(k, zorla) {
   try {
     if (k === "lig" || k === "ben") await xpGonder();
     const { r, j } = await sosIstek(k);
+    SOS.kapali[k] = r.status === 503 && j.error === "bakim";
     if (r.ok) { SOS[k] = j; SOS.err[k] = ""; }
     else { SOS.err[k] = r.status === 401 ? "" : (j.message || "Şu an yüklenemedi. Biraz sonra tekrar dene."); if (r.status === 401 && k !== "canli") HESAP.user = null; }
   } catch (e) { SOS.err[k] = "Bağlantı kurulamadı."; }
   SOS.t[k] = Date.now(); SOS.t[k + "_b"] = 0;
   if (k === "canli") pazarOto();
   if (k === "ben" && SOS.ben && SOS.ben.sinif) ozetSoon();
-  render();
+  arkaCiz();
 }
 const sosTaze = (k, ms) => { if (!SOS.t[k + "_b"] && (!SOS.t[k] || Date.now() - SOS.t[k] > (ms || 30000))) setTimeout(() => sosYukle(k, true), 0); };
 function sosyalBasla() {
@@ -10809,6 +10854,7 @@ function vLig() {
   const kod = kodTemizle(hashParam("kod"));
   if (!sosAktif()) { if (kod) LS.set("ake.davet", "lig:" + kod); return `<div class="view">${head}${sosGirisKart("Arkadaş ligi")}</div>`; }
   sosTaze("ben"); sosTaze("lig");
+  if (SOS.kapali.lig) return `<div class="view"><div class="vhead"><h1>Arkadaş ligi</h1></div><section class="card stack" id="ligKapali" role="status"><h2>Arkadaş ligi şu an kapalı</h2><p>Puanın ve liglerin duruyor. Soru çözmeye devam edebilirsin.</p><div class="row"><a class="btn pri" href="#studyo">Soru çöz</a></div></section></div>`;
   const B = SOS.ben, L = SOS.lig, kalan = B ? B.haftaBitis - Date.now() : 0;
   return `<div class="view">${head}
     ${B ? `<div class="card xp-kart"><div class="xp-big"><b class="num">${fmtN(B.xp)}</b><span>bu haftaki puanın</span></div><div class="stack" style="gap:4px"><span class="small muted">Haftanın bitmesine ${kalanYazi(kalan)}</span><span class="xs faint">Günde en fazla 2.500 puan kazanılır.</span></div></div>` : ""}
@@ -10861,6 +10907,7 @@ function canliSatir(d) {
     pill = `<span class="pill ok">Şu an açık</span>`;
     btn = d.benim ? `<button class="btn sm" data-a="canliSonucAc" data-id="${esc(d.id)}">Gönderildi</button>` : !sosAktif() ? `<a class="btn sm pri" href="#hesap">Katılmak için giriş yap</a>` : `<button class="btn sm pri" data-a="canliKatil" data-id="${esc(d.id)}"${busy ? " disabled" : ""}>${busy ? "Açılıyor…" : "Katıl"}</button>`;
   } else { pill = `<span class="pill">${d.sonucZamani && now < d.sonucZamani ? "Sonuçlanıyor" : "Bitti"} · ${fmtN(d.katilan)} kişi</span>`; btn = `<button class="btn sm" data-a="canliSonucAc" data-id="${esc(d.id)}">${d.benim ? "Sıralamam" : "Sıralama"}</button>`; }
+  if (d.onayBekler && dur !== "bitti" && !d.benim) { pill = `<span class="pill">Ertelendi</span>`; btn = `<span class="small muted">Yeni tarih duyurulacak</span>`; }
   return `<div class="li mli"><div class="grow"><div class="t">${esc(d.baslik)}</div><div class="s">${esc(EXAMS[d.tur] ? EXAMS[d.tur].n : d.tur || "Deneme")} · ${d.adet} soru · ${d.sure} dk · ${saatYazi(d.baslangic)}${dur === "acik" ? ` · bitişe ${kalanYazi(d.bitis - now)}` : ""}${d.benim ? (d.benim.net != null ? ` · netin ${nfx(d.benim.net)}` : " · cevapların kaydedildi") : ""}</div></div><div class="li-act">${pill}${btn}</div></div>`;
 }
 async function canliKatil(id) {
@@ -11659,7 +11706,7 @@ var SSS = [
 var GB = { durum: "", mesaj: "" };
 function vSSS() {
   return `<div class="view"><div class="vhead"><span class="eyebrow">Yardım</span><h1>Sık sorulan sorular</h1><p>Aklındakini burada bulamazsan aşağıdaki formdan bize yaz.</p></div>
-  <div class="card stack" style="gap:0;padding:6px 18px">${SSS.map((s, i) => `<details class="sss"${i === 0 ? " open" : ""}><summary>${esc(s[0])}</summary><p>${s[1]}</p></details>`).join("")}</div>
+  <div class="card stack" style="gap:0;padding:6px 18px">${SSS.map((s, i) => `<details class="sss"${i === 0 ? " open" : ""}><summary>${esc(s[0])}</summary><p>${s[1]}</p>${/^Canlı deneme|canlı denemelere/.test(s[0] + s[1]) ? bolumNotuHTML() : ""}</details>`).join("")}</div>
   <form class="card stack" data-s="geriBildirim" id="gbForm"><h2>Bize yaz</h2>
     <p class="muted small">Öneri, hata, soru hatası ya da paketlerle ilgili her şeyi yazabilirsin. E-posta bırakırsan sana dönebiliriz.</p>
     <label class="small" for="gbTur">Konu</label>
@@ -12279,17 +12326,17 @@ function vTanitim() {
 
   /* 6 · ürün özellikleri (hepsi çalışan sayfalara gider) */
   const fe = [["canli", "canli", "Canlı Türkiye denemesi", "Her pazar 20:00'de herkes aynı denemeyi çözer, sıralaman çıkar."], ["osym", "osym", "ÖSYM tarzı sorular", "Öncüllü ve “söylenemez” kalıpları, kitapçık düzeninde."], ["paragraf", "para", "Paragraf", "Uzun metinli sorular için ayrı çalışma alanı."], ["yanlislar", "yanlis", "Yanlış defteri", "Yanlışların kendiliğinden toplanır, tekrar edilir."], ["kartlar", "kart", "Tekrar kartları", "Aralıklı tekrar: doğru günde, doğru kart."], ["plan", "plan", "Çalışma planı", "Hedefine ve kalan güne göre haftalık plan."], ["lig", "lig", "Arkadaş ligi", "Arkadaşlarınla haftalık soru yarışı."], ["banka", "ara", "Soru ara", "Konu ya da kelimeyle bankada soru bul."]];
-  const s6 = sec("ozellik", "Ürün özellikleri", "Dağınık değil. Tek yerde.", "", `<div class="atl-fe atl-rv">${fe.map(f => `<a href="#${f[0]}">${ATL_IC[f[1]]}<b>${f[2]}</b><span>${f[3]}</span></a>`).join("")}</div>`);
+  const s6 = sec("ozellik", "Ürün özellikleri", "Dağınık değil. Tek yerde.", bolumNotu(), `<div class="atl-fe atl-rv">${fe.map(f => `<a href="#${f[0]}">${ATL_IC[f[1]]}<b>${f[2]}</b><span>${f[3]}</span></a>`).join("")}</div>`);
 
   /* 7 · paketler (fiyatlar yönetim panelindeki gerçek ayarlardan) */
   const P = planlar();
-  const s7 = sec("paket", "Abonelik seçenekleri", "Ücretsiz başla. İhtiyacın olursa yükselt.", "Yıllık ödemede bir ay bedava. Ödemeden sonra gelen kodu hesabına bağlayınca paketin açılır.", `<div class="atl-pl">${P.map(p => `<div class="atl-card atl-rv${p.k === "orta" ? " hi" : ""}"><div class="pt"><h3>${p.n}</h3><span class="atl-tag${p.k === "ucretsiz" ? " f" : " g"}">${esc(p.tag)}</span></div>
+  const s7 = sec("paket", "Abonelik seçenekleri", "Ücretsiz başla. İhtiyacın olursa yükselt.", "Yıllık ödemede bir ay bedava. Ödemeden sonra gelen kodu hesabına bağlayınca paketin açılır." + (bolumNotu() ? " " + bolumNotu() + "." : ""), `<div class="atl-pl">${P.map(p => `<div class="atl-card atl-rv${p.k === "orta" ? " hi" : ""}"><div class="pt"><h3>${p.n}</h3><span class="atl-tag${p.k === "ucretsiz" ? " f" : " g"}">${esc(p.tag)}</span></div>
     ${p.k === "ucretsiz" ? `<div class="fi">0 <small>TL</small></div><div class="yi">Ücretsiz girişle</div>` : `<div class="fi">${tl(p.ay)} <small>TL / ay</small></div><div class="yi">ya da yıllık ${tl(p.yil)} TL</div>`}
     <ul>${p.feats.slice(0, 5).map(f => `<li>${f}</li>`).join("")}</ul>
     ${p.k === "ucretsiz" ? `<a class="atl-b" href="#hesap">Ücretsiz hesap aç</a>` : `<a class="atl-b${p.k === "orta" ? " p" : ""}" href="#premium">${p.n} paketini incele</a>`}</div>`).join("")}</div>`);
 
   /* 8 · sss */
-  const s8 = sec("sss", "Sık sorulan sorular", "Aklındaki sorular.", "", `<div class="atl-faq atl-rv">${SSS.slice(0, 6).map(s => `<details><summary>${esc(s[0])}</summary><p>${s[1]}</p></details>`).join("")}</div><a class="atl-link" href="#sss">Tüm soruları gör ${ATL_IC.ok}</a>`);
+  const s8 = sec("sss", "Sık sorulan sorular", "Aklındaki sorular.", "", `<div class="atl-faq atl-rv">${SSS.slice(0, 6).map(s => `<details><summary>${esc(s[0])}</summary><p>${s[1]}</p>${/^Canlı deneme|canlı denemelere/.test(s[0] + s[1]) ? bolumNotuHTML() : ""}</details>`).join("")}</div><a class="atl-link" href="#sss">Tüm soruları gör ${ATL_IC.ok}</a>`);
 
   return `<div class="atl" id="atl">
   <header class="atl-top"><div class="atl-w">
@@ -12623,6 +12670,11 @@ function tutorOff() {
 
 /* Premium: Ücretsiz, Atılım ve Premium paketleri; aylık ya da yıllık (yıllıkta 1 ay bedava) */
 const tl = v => { const n = Number(String(v || "").replace(/[^\d]/g, "")); return n ? n.toLocaleString("tr-TR") : ""; };
+/* Web satışı: yalnız ayar.js içinde satis: "acik" yazıyorsa açılır. Değer yoksa ya da farklıysa KAPALIDIR (yanlışlıkla açılmaz). Üyelikler, erişim kodları ve sipariş bildirimleri bundan etkilenmez. */
+const satisAcik = () => AYAR.satis === "acik";
+/* Geçici olarak kapalı bölümlerin notu. Karar sunucunundur (/api/sorular › kapali); cevap gelene kadar ya da gelmezse not görünür kalır. */
+const bolumNotu = () => { const c = KAPALI_BOLUM.includes("canli"), l = KAPALI_BOLUM.includes("lig"); return IN_CLAUDE || !(c || l) ? "" : (c && l ? "Canlı deneme ve arkadaş ligi" : c ? "Canlı deneme" : "Arkadaş ligi") + " geçici olarak kapalı"; };
+const bolumNotuHTML = () => { const n = bolumNotu(); return n ? `<p class="note bolum-notu">${n}</p>` : ""; };
 const okLink = u => /^https:\/\/\S+$/i.test(String(u || ""));
 function planlar() {
   return [
@@ -12642,6 +12694,13 @@ function uyelikOzet() {
     ${pk && L ? `<span class="small uy-s">Bu ay AI mesajı: <b>${k.mesaj} / ${L.mesaj}</b> · Gelişmiş çözüm: <b>${k.guclu} / ${L.guclu}</b></span>` : ""}</div>
     ${pk ? `<a class="btn" href="#hesap">Hesabımda yönet</a>` : ""}</div>`;
 }
+/* Gereksiz çift ödemeyi önler: aynı ya da daha üst paket sürerken ikinci satın alma. Üst pakete geçiş engellenmez. */
+function uyelikCakisma(k) {
+  const p = !IN_CLAUDE && typeof HESAP !== "undefined" && HESAP.user && HESAP.paket; if (!p || p.deneme || !(p.plan === "premium" || p.plan === k)) return null;
+  const bit = p.bitis ? new Date(p.bitis + "T12:00:00").toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }) : "";
+  if (p.kod === "Mağaza aboneliği") return { engel: true, metin: `${planAd(p.plan)} üyeliğin uygulama mağazasından sürüyor ve oradan yönetiliyor. İki kez ödememen için buradan satın alma kapalı.` };
+  return { engel: false, metin: bit ? `${planAd(p.plan)} üyeliğin ${bit} tarihine kadar sürüyor. Yeni paketin süresi bugün başlar, kalan günlerinin üstüne eklenmez. Bitişe yakın almanı öneririz.` : `${planAd(p.plan)} üyeliğin zaten açık.` };
+}
 function vPremium() {
   const Y = UI.prem.yil, P = planlar(), satici = !!(AYAR.adSoyad && AYAR.eposta);
   const li = t => `<li class="pf"><span class="pf-i on" aria-hidden="true"></span>${t}</li>`;
@@ -12653,23 +12712,25 @@ function vPremium() {
     return Y && y ? `<div class="price"><b>${y}<small> TL</small></b><span>/ yıl</span></div><p class="xs muted">Aylık ${Math.round(ym).toLocaleString("tr-TR")} TL'ye gelir${avantaj ? " · " + (Math.abs(free - fr) < 0.05 && fr >= 1 ? `12 ay yerine ${12 - fr} ay öde` : avantaj) : ""}</p>`
       : `<div class="price"><b>${m}<small> TL</small></b><span>/ ay</span></div><p class="xs muted">Yıllık alırsan ${y ? y + " TL" + (avantaj ? ", " + avantaj : "") : "daha avantajlı"}</p>`;
   };
-  const acik = p => p.link && okLink(Y ? p.link.yil : p.link.ay) && satici;
+  const acik = p => satisAcik() && p.link && okLink(Y ? p.link.yil : p.link.ay) && satici;
   const mevcut = k => !IN_CLAUDE && typeof HESAP !== "undefined" && HESAP.user && (HESAP.paket ? HESAP.paket.plan === k : k === "ucretsiz");
   const kart = p => `<div class="card stack glow${p.k === "premium" ? " prem" : ""}${UI.prem.sel === p.k ? " sel" : ""}${mevcut(p.k) ? " cur" : ""}">
       <div class="card-h" style="margin:0"><h2>${p.n}</h2><span class="pill${p.k === "ucretsiz" ? "" : " form"}">${mevcut(p.k) ? "Mevcut paketin" : p.tag}</span></div>${fiyat(p)}
       <ul class="pfl">${p.feats.map(li).join("")}</ul>
-      ${p.k === "ucretsiz" ? `<a class="btn" href="#bugun">Hemen başla</a>` : acik(p) ? `<button class="btn ${p.k === "premium" ? "acc" : "pri"}" data-a="premSec" data-k="${p.k}">${UI.prem.sel === p.k ? "Seçildi" : "Bu paketi seç"}</button>` : `<button class="btn" disabled>Çok yakında</button>`}
+      ${p.k === "ucretsiz" ? `<a class="btn" href="#bugun">Hemen başla</a>` : acik(p) ? `<button class="btn ${p.k === "premium" ? "acc" : "pri"}" data-a="premSec" data-k="${p.k}">${UI.prem.sel === p.k ? "Seçildi" : "Bu paketi seç"}</button>` : `<button class="btn" disabled>${satisAcik() ? "Çok yakında" : "Satış kapalı"}</button>`}
     </div>`;
-  const S2 = P.find(p => p.k === UI.prem.sel && acik(p));
+  const S2 = P.find(p => p.k === UI.prem.sel && acik(p)), cak = S2 ? uyelikCakisma(S2.k) : null;
   const buy = S2 ? `<div class="card stack" id="odeme">
       <h2>${S2.n} paket · ${Y ? "yıllık" : "aylık"} · ${tl(Y ? S2.yil : S2.ay)} TL</h2>
       <label class="check multi"><input type="checkbox" data-c="premOk" data-k="a"${UI.prem.a ? " checked" : ""}><span><a href="#on-bilgi">Ön Bilgilendirme Formu</a>'nu ve <a href="#mesafeli">Mesafeli Satış Sözleşmesi</a>'ni okudum, onaylıyorum.</span></label>
       <label class="check multi"><input type="checkbox" data-c="premOk" data-k="b"${UI.prem.b ? " checked" : ""}><span>Hizmetin ödemeden hemen sonra başlamasını onaylıyorum; bu nedenle cayma hakkımın bulunmadığını biliyorum.</span></label>
-      <button class="btn acc wide" data-a="premBuy"${UI.prem.a && UI.prem.b ? "" : " disabled"}>Ödemeye geç</button>
+      ${cak ? `<div class="note" role="status">${esc(cak.metin)}</div>${cak.engel ? "" : `<label class="check multi"><input type="checkbox" data-c="premOk" data-k="c"${UI.prem.c ? " checked" : ""}><span>Sürelerin üst üste bineceğini biliyorum, yine de almak istiyorum.</span></label>`}` : ""}
+      <button class="btn acc wide" data-a="premBuy"${UI.prem.a && UI.prem.b && (!cak || (!cak.engel && UI.prem.c)) ? "" : " disabled"}>Ödemeye geç</button>
       <p class="xs muted">Ödeme ${AYAR.odemeAracisi ? esc(AYAR.odemeAracisi) + " " : ""}güvenli ödeme sayfasında yapılır, kart bilgilerin bize ulaşmaz. Ödemen onaylanınca erişim kodun, ödeme sırasında yazdığın e-posta adresine birkaç dakika içinde otomatik gönderilir (en geç 24 saat). Siteye aynı e-postayla giriş yaptığında paket hesabına kendiliğinden tanımlanır; kodu Hesabım sayfasından da girebilirsin. Paket seçtiğin süre boyunca geçerlidir ve kendiliğinden yenilenmez; kartından otomatik çekim yapılmaz. 18 yaşından küçüksen ödemeyi velinle birlikte yap.</p>
-    </div>` : P.some(acik) ? "" : `<div class="card sunk stack"><h2>Ücretli paketler çok yakında açılıyor</h2><p class="muted">Ödeme sistemi hazırlanıyor. Açıldığında Atılım ve Premium paketleri buradan satın alabileceksin; ücretsiz bölümler her zaman ücretsiz kalacak.${AYAR.eposta ? " İlk haber alanlardan olmak istersen bize yaz." : ""}</p>${AYAR.eposta ? `<a class="btn" style="align-self:flex-start" href="mailto:${esc(AYAR.eposta)}?subject=${encodeURIComponent("AKE Akademi paketleri haber ver")}">Bana haber ver</a>` : ""}</div>`;
+    </div>` : P.some(acik) ? "" : !satisAcik() ? `<div class="card sunk stack" id="satisKapali" role="status"><h2>Yeni paket satışı şu an kapalı</h2><p class="muted">Var olan üyeliğin etkilenmez, süresi aynen devam eder. Erişim kodun varsa Hesabım sayfasından girebilirsin.</p><div class="row"><a class="btn" href="#hesap">Erişim kodum var</a>${AYAR.eposta ? `<a class="btn ghost" href="mailto:${esc(AYAR.eposta)}?subject=${encodeURIComponent("AKE Akademi paketleri haber ver")}">Bana haber ver</a>` : ""}</div></div>` : `<div class="card sunk stack"><h2>Ücretli paketler çok yakında açılıyor</h2><p class="muted">Ödeme sistemi hazırlanıyor. Açıldığında Atılım ve Premium paketleri buradan satın alabileceksin; ücretsiz bölümler her zaman ücretsiz kalacak.${AYAR.eposta ? " İlk haber alanlardan olmak istersen bize yaz." : ""}</p>${AYAR.eposta ? `<a class="btn" style="align-self:flex-start" href="mailto:${esc(AYAR.eposta)}?subject=${encodeURIComponent("AKE Akademi paketleri haber ver")}">Bana haber ver</a>` : ""}</div>`;
   return `<div class="view wide">
     <div class="vhead"><span class="eyebrow">AKE Akademi paketleri</span><h1>Ücretsiz başla, AI öğretmenle hızlan</h1><p>Soru bankası, canlı denemeler, arkadaş ligi ve takip araçları herkese ücretsiz. Atılım ve Premium paketler bunların üstüne seni tanıyan bir AI öğretmen ekler.</p></div>
+    ${bolumNotuHTML()}
     ${(!IN_CLAUDE && typeof HESAP !== "undefined") ? uyelikOzet() : ""}
     <div class="segs" role="group" aria-label="Ödeme dönemi"><button type="button" class="${Y ? "" : "on"}" data-a="premDonem" data-k="ay" aria-pressed="${!Y}">Aylık</button><button type="button" class="${Y ? "on" : ""}" data-a="premDonem" data-k="yil" aria-pressed="${Y}">Yıllık${(() => { const a = Number(String(AYAR.fiyatOrta).replace(/[^\d]/g, "")), y = Number(String(AYAR.yillikOrta).replace(/[^\d]/g, "")), f = a && y ? 12 - y / a : 0; return f >= 0.95 && Math.abs(f - Math.round(f)) < 0.05 ? " · " + Math.round(f) + " ay bedava" : ""; })()}</button></div>
     <div class="grid3 plans">${P.map(kart).join("")}</div>
@@ -12842,6 +12903,22 @@ function render() {
   if (UI.scrollChat) { UI.scrollChat = false; chatScrollToLatest(); }
   HRK.sync(r, !!(RUN && UI.inRun));
   presSoon();
+}
+/* Arka plan yüklemesi (hesap, eşitleme, soru listesi, kalan hak) bitince yapılan çizim. Öğrencinin o sırada yazdığı metin, imleç ve açtığı bölüm korunur.
+   Öğrencinin kendi işlemlerinden sonraki çizim render()'dır; orada alanlar bilerek boşalır. */
+function arkaCiz() {
+  const r = route(), act = document.activeElement, SEC = "input,textarea", metin = e => e.tagName === "TEXTAREA" || /^(text|email|search|tel|url|number)$/.test(e.type);
+  const ad = e => { const f = e.closest("form"); return [f ? f.dataset.s || f.dataset.f || f.id : "", e.id, e.name].join("|"); };
+  const yazili = [...APP.querySelectorAll(SEC)].filter(e => metin(e) && (e.id || e.name) && (e.value !== e.defaultValue || e === act)).map(e => { let im = null; try { im = [e.selectionStart, e.selectionEnd]; } catch (x) { } return { k: ad(e), v: e.value === e.defaultValue ? null : e.value, odak: e === act, im }; });   /* dokunulmuş ama henüz yazılmamış alanın yalnız odağı korunur */
+  render();
+  if (!yazili.length || route() !== r) return;
+  const yeni = [...APP.querySelectorAll(SEC)].filter(metin);
+  yazili.forEach(y => {
+    const e = yeni.find(x => ad(x) === y.k); if (!e) return;
+    if (y.v !== null) e.value = y.v; if (!y.odak) return;
+    const d = e.closest("details"); if (d) d.open = true;
+    e.focus({ preventScroll: true }); if (y.im && y.im[0] !== null) try { e.setSelectionRange(y.im[0], y.im[1]); } catch (x) { }
+  });
 }
 const go = h => { if (location.hash === "#" + h) render(); else location.hash = "#" + h; };
 
@@ -13168,9 +13245,9 @@ const SUB = {
 Object.assign(ACT, {
   premBuy() {
     const p = planlar().find(x => x.k === UI.prem.sel), u = p && p.link ? (UI.prem.yil ? p.link.yil : p.link.ay) : "";
-    if (!(UI.prem.a && UI.prem.b) || !okLink(u)) return; window.open(u, "_blank", "noopener");
+    const cak = p && uyelikCakisma(p.k); if (!satisAcik() || !(UI.prem.a && UI.prem.b) || (cak && (cak.engel || !UI.prem.c)) || !okLink(u)) return; window.open(u, "_blank", "noopener");
   },
-  premSec(d) { UI.prem.sel = d.k; UI.prem.a = UI.prem.b = false; render(); const el = document.getElementById("odeme"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); },
+  premSec(d) { UI.prem.sel = d.k; UI.prem.a = UI.prem.b = UI.prem.c = false; render(); const el = document.getElementById("odeme"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); },
   premDonem(d) { UI.prem.yil = d.k === "yil"; render(); }
 });
 Object.assign(CHG, { premOk(el) { UI.prem[el.dataset.k] = el.checked; render(); } });

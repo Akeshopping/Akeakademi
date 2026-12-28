@@ -349,6 +349,7 @@ abstract class AvluSahne {
         hedef,
         Paint()
           ..filterQuality = FilterQuality.medium
+          ..isAntiAlias = false // yan yana parçaların arasında ince çizgi kalmasın
           ..color = Color.fromRGBO(0, 0, 0, alfa),
       );
 
@@ -423,7 +424,7 @@ class IsikIzi extends AvluSahne {
   void ciz(Canvas c, Size s, double ms) {
     final w = s.width, h = s.height, kare = math.max(w, h), tam = Rect.fromLTWH((w - kare) / 2, (h - kare) / 2, kare, kare);
     AvluSahne.resim(c, golge, tam);
-    final y = math.min(math.min(h * .30, w * .46), 300.0), a = _s(180, 1500, ms), ac = _gc(a), net = a * (_boylar.length - 1.001), i = net.floor();
+    final y = math.min(math.min(h * .30, w * .33), 300.0), a = _s(180, 1500, ms), ac = _gc(a), net = a * (_boylar.length - 1.001), i = net.floor();
     final boy = _boylar[i] + (_boylar[math.min(_boylar.length - 1, i + 1)] - _boylar[i]) * (net - i);
     final gx = .035 + .965 * ac, gy = 1 + 1.5 * (1 - ac), eg = -.62 * (1 - ac), mx = w / 2 + w * .20 * (1 - ac), my = h * .47, olcek = y / AkeAmblemYolu.yukseklik;
     final gen = _yum(_s(1640, 2240, ms));
@@ -515,7 +516,7 @@ class DersYorungesi extends AvluSahne {
     if (lg > 0) {
       final y = math.min(u * .15, 130.0), o = y / AkeAmblemYolu.yukseklik;
       c.save();
-      c.translate(w / 2 - AkeAmblemYolu.tamGenislik * o / 2, oy + u * .83 - y / 2);
+      c.translate(w / 2 - AkeAmblemYolu.tamGenislik * o / 2, math.min(oy + u * .83 - y / 2, h - 96 - y)); // "Animasyonu geç" düğmesinin üstünde kalır
       c.scale(o);
       c.drawPath(AvluSahne.isaret, Paint()..color = murekkep.withValues(alpha: lg));
       c.restore();

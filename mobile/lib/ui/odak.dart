@@ -162,7 +162,7 @@ class _OdakKartiState extends State<OdakKarti> with WidgetsBindingObserver {
         ],
         Align(
           alignment: Alignment.centerLeft,
-          child: AkeDugme(_bilgiAcik ? 'Gizle' : 'Nasıl çalışır?', key: const ValueKey('odak-bilgi'), kompakt: true, genis: false, tur: DugmeTuru.metin, basinca: () => setState(() => _bilgiAcik = !_bilgiAcik)),
+          child: Transform.translate(offset: const Offset(-16, 0), child: AkeDugme(_bilgiAcik ? 'Gizle' : 'Nasıl çalışır?', key: const ValueKey('odak-bilgi'), kompakt: true, genis: false, tur: DugmeTuru.metin, basinca: () => setState(() => _bilgiAcik = !_bilgiAcik))),
         ),
       ]),
     );

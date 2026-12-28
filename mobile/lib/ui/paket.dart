@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../durum/uygulama.dart';
+import '../veri/hesap_verisi.dart';
 import '../odeme/odeme.dart';
 import 'ortak.dart';
 import 'tema.dart';
@@ -81,7 +82,7 @@ class _PaketSekmesiState extends State<PaketSekmesi> with WidgetsBindingObserver
       children: [
         const SayfaBasligi('Paketler'),
         const SizedBox(height: 6),
-        Text(h != null && h.paketli ? 'Şu an ${h.plan == 'premium' ? 'Premium' : 'Atılım'} paketindesin${h.bitis.isEmpty ? '' : ', ${h.bitis} tarihine kadar'}.' : 'Şu an ücretsiz paketi kullanıyorsun.', key: const ValueKey('paket-durum'), style: TextStyle(color: t.murekkep2, height: 1.4)),
+        Text(h != null && h.paketli ? 'Şu an ${h.plan == 'premium' ? 'Premium' : 'Atılım'} paketindesin${h.bitis.isEmpty ? '' : ', ${tarihNoktali(h.bitis)} tarihine kadar'}.' : 'Şu an ücretsiz paketi kullanıyorsun.', key: const ValueKey('paket-durum'), style: TextStyle(color: t.murekkep2, height: 1.4)),
         const SizedBox(height: 14),
         if (_o.eskimis) _bilgi(t, Icons.cloud_off_rounded, '${_o.eskimisMesaji} Gördüğün paket bilgisi eski olabilir.', const ValueKey('paket-eski'), hata: true),
         if (_o.eskimis) Padding(padding: const EdgeInsets.only(bottom: 14), child: AkeDugme('Tekrar dene', key: const ValueKey('paket-tazele'), tur: DugmeTuru.cizgili, basinca: _o.tazele)),

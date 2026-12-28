@@ -223,6 +223,12 @@ const gunAdlari = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cum
 const aylarTr = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 
 /// "24 Kasım Salı"
+/// Sunucunun 2027-06-30 biçimindeki tarihi ekranda 30.06.2027 olur; başka biçim olduğu gibi kalır.
+String tarihNoktali(String iso) {
+  final m = RegExp(r'^(\d{4})-(\d{2})-(\d{2})').firstMatch(iso);
+  return m == null ? iso : '${m[3]}.${m[2]}.${m[1]}';
+}
+
 String tarihMetni(DateTime d) => '${d.day} ${aylarTr[d.month - 1]} ${gunAdlari[d.weekday - 1]}';
 
 const alanAdlari = {'SAY': 'Sayısal', 'EA': 'Eşit Ağırlık', 'SOZ': 'Sözel', 'DIL': 'Dil'};

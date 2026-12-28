@@ -204,7 +204,7 @@ class _Kahraman extends StatelessWidget {
         KapiKatmanlari.duragan(context, 40),
         Padding(
           padding: EdgeInsets.fromLTRB(20, ust, 20, 12),
-          child: Align(alignment: Alignment.centerLeft, child: ConstrainedBox(constraints: BoxConstraints(maxWidth: boy.width * 0.5), child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: ConstrainedBox(constraints: BoxConstraints(maxWidth: (boy.width * 0.5).clamp(150.0, 320.0)), child: metin)))),
+          child: Align(alignment: Alignment.centerLeft, child: ConstrainedBox(constraints: BoxConstraints(maxWidth: boy.width * 0.5), child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: ConstrainedBox(constraints: BoxConstraints(maxWidth: (boy.width * 0.44).clamp(150.0, 320.0)), child: metin)))),
         ),
       ]),
     );

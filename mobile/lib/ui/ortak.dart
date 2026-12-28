@@ -265,7 +265,7 @@ class AkeSayfa extends StatelessWidget {
 const double kTabletEsik = 600; // bu genişlikten itibaren yan gezinme (bölünmüş pencerede dar kalırsa telefon düzeni)
 const double kOkumaSutunu = 720; // tek sütunda içerik en çok bu kadar; soru metni ve şıklar her zaman bu sütunda
 const double kGenisIcerik = 1120; // iki sütunlu sayfaların toplam üst sınırı
-const double _kSutunAra = 16;
+const double _kSutunAra = 32;
 
 /// Bir kartın okunabilir kalması için gereken en az sütun genişliği (yazı büyüdükçe artar).
 double enAzSutunGenisligi(BuildContext context) {

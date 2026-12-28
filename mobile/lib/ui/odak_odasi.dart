@@ -105,12 +105,14 @@ class _OdakOdasiState extends State<OdakOdasi> with WidgetsBindingObserver {
     // Dar ekranda görev adı kapının üstüne gelir; sahne varken yazının altında zemin olur.
     final isi = sahne ? Container(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5), decoration: BoxDecoration(color: t.kagit.withValues(alpha: 0.82), borderRadius: BorderRadius.circular(AkeKose.md)), child: isiYazi) : isiYazi;
     final modlar = Align(alignment: yatay ? Alignment.centerLeft : Alignment.center, heightFactor: 1, child: DilimZemini(child: Wrap(spacing: 2, runSpacing: 2, children: [for (final (k, ad) in const [('odak', 'Odak 25 dk'), ('mola', 'Mola 5 dk')]) odakModSecenegi(context, s, k, ad)])));
+    // Çizgili düğme sahnenin üstünde de okunur: altında kâğıt yüzeyi olur.
+    Widget yuzey(Widget w) => DecoratedBox(decoration: BoxDecoration(color: t.kagit.withValues(alpha: sahne ? 0.9 : 1), borderRadius: BorderRadius.circular(AkeKose.md)), child: w);
     final ana = s.calisiyor
-        ? AkeDugme('Duraklat', key: const ValueKey('odak-oda-duraklat'), tur: DugmeTuru.cizgili, basinca: s.duraklat)
+        ? yuzey(AkeDugme('Duraklat', key: const ValueKey('odak-oda-duraklat'), tur: DugmeTuru.cizgili, basinca: s.duraklat))
         : AkeDugme(s.kismenKullanildi ? 'Devam et' : 'Başlat', key: const ValueKey('odak-oda-basla'), basinca: s.basla);
     // Büyük yazıda düğmeler alt alta: etiket harf harf bölünmez.
     final buyuk = MediaQuery.textScalerOf(context).scale(1.0) >= 1.5;
-    Widget sifirla() => AkeDugme('Sıfırla', key: const ValueKey('odak-oda-sifirla'), genis: buyuk, tur: DugmeTuru.cizgili, basinca: s.sifirla);
+    Widget sifirla() => yuzey(AkeDugme('Sıfırla', key: const ValueKey('odak-oda-sifirla'), genis: buyuk, tur: DugmeTuru.cizgili, basinca: s.sifirla));
     final Widget dugmeler = buyuk ? Column(children: [ana, const SizedBox(height: 10), sifirla()]) : Row(children: [Expanded(child: ana), const SizedBox(width: 10), sifirla()]);
     final bugun = not('Bugün ${s.bugunOdakDk(widget.hesapBugunDk)} dakika odaklandın.', key: const ValueKey('odak-oda-bugun'));
     const ara = SizedBox(height: 14);

@@ -225,7 +225,7 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(baslik, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
                         if (ad.isNotEmpty && eposta.isNotEmpty) Text(eposta, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: t.murekkep2, fontSize: 15)),
-                        Text(d == null ? 'Hesap durumu okunuyor…' : (d.paketli ? 'Paketli hesap${d.bitis.isEmpty ? '' : ', ${d.bitis} tarihine kadar'}' : 'Ücretsiz hesap'), style: TextStyle(color: t.murekkep2, fontSize: 15)),
+                        Text(d == null ? 'Hesap durumu okunuyor…' : (d.paketli ? 'Paketli hesap${d.bitis.isEmpty ? '' : ', ${tarihNoktali(d.bitis)} tarihine kadar'}' : 'Ücretsiz hesap'), style: TextStyle(color: t.murekkep2, fontSize: 15)),
                       ]),
                     ),
                   ]),
@@ -700,7 +700,7 @@ class _PaletSeciciDurum extends State<_PaletSecici> {
         return Wrap(spacing: 16, runSpacing: 14, children: [for (final p in akePaletleri) SizedBox(width: en, child: palet(p))]);
       }),
       const SizedBox(height: 6),
-      AkeDugme('Kendi rengini seç', key: const ValueKey('ozel-ac'), tur: DugmeTuru.metin, kompakt: true, genis: false, basinca: () => setState(() => _ozelAcik = !_ozelAcik)),
+      Transform.translate(offset: const Offset(-16, 0), child: AkeDugme('Kendi rengini seç', key: const ValueKey('ozel-ac'), tur: DugmeTuru.metin, kompakt: true, genis: false, basinca: () => setState(() => _ozelAcik = !_ozelAcik))),
       if (_ozelAcik) ...[
       Text('Okunaklı kalması için gerekirse koyulaştırılır ya da açılır.', style: TextStyle(fontSize: 14, color: t.murekkep2)),
       const SizedBox(height: 8),

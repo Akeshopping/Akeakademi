@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-28 21:48:31.214 I/flutter ( 5151): 04:48 +3: All tests passed!
+emülatör sarmalı: 21:41:51 SARMAL_BASLADI pid=5422 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+21:48:40 qemu_pid=5426 durum=S rss_kB=3348088 thread=83 adb=device host_bos_MB=11678 swap_kullanilan_MB=0 yuk=6.38 disk_bos_MB=70789
+--- kayıp kanıtı (tani-kayip-820-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-28 21:48:39.503 W/NetworkScheduler( 5684): 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
+12-28 21:48:39.503 W/NetworkScheduler( 5684): 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:961)
+12-28 21:48:39.503 W/NetworkScheduler( 5684): 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:790)
+12-28 21:48:39.503 W/NetworkScheduler( 5684): 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:89)
+12-28 21:48:39.503 W/NetworkScheduler( 5684): 	at android.database.sqlite.SQLiteDatabase.insertWithOnConflict(SQLiteDatabase.java:1870)
+12-28 21:48:39.503 W/NetworkScheduler( 5684): 	at android.database.sqlite.SQLiteDatabase.insertOrThrow(SQLiteDatabase.java:1765)
+12-28 21:48:39.503 W/NetworkScheduler( 5684): 	at byui.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):59)
+12-28 21:48:39.503 W/NetworkScheduler( 5684): 	at bytb.n(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-28 21:48:39.503 W/NetworkScheduler( 5684): 	at bytb.u(:com.google.android.gms@231818047@23.18.18 (190800-535401451):20)
+12-28 21:48:39.503 W/NetworkScheduler( 5684): 	at bytb.p(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-28 21:48:39.503 W/NetworkScheduler( 5684): 	at bytb.l(:com.google.android.gms@231818047@23.18.18 (190800-535401451):26)
+12-28 21:48:39.503 W/NetworkScheduler( 5684): 	at byso.handleMessage(:com.google.android.gms@231818047@23.18.18 (190800-535401451):13)
+12-28 21:48:39.503 W/NetworkScheduler( 5684): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-28 21:48:39.503 W/NetworkScheduler( 5684): 	at avye.ll(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-28 21:48:39.503 W/NetworkScheduler( 5684): 	at avye.dispatchMessage(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-28 21:48:39.503 W/NetworkScheduler( 5684): 	at android.os.Looper.loopOnce(Looper.java:205)
+12-28 21:48:39.503 W/NetworkScheduler( 5684): 	at android.os.Looper.loop(Looper.java:294)
+12-28 21:48:39.503 W/NetworkScheduler( 5684): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-28 21:48:39.529 I/NetworkScheduler.Stats( 5684): Task com.google.android.gms/com.google.android.gms.phenotype.service.sync.PhenotypeConfigurator started execution. cause:7 exec_start_elapsed_second
+12-28 21:48:39.535 I/ContentMaintenance( 5715): Internal cache bytes used: 0; limit: 100000000; download size: 0
+12-28 21:48:39.541 I/PinnedContentDownloader( 5715): Finished downloading pinned content.
+12-28 21:48:39.544 I/RealtimeCacheCleanup( 5715): Beginning Realtime garbage collection.
+12-28 21:48:39.547 I/RealtimeCacheCleanup( 5715): Finished Realtime garbage collection.
+12-28 21:48:39.560 I/Icing   ( 5715): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30
+12-28 21:48:39.561 I/HeterodyneSyncer( 5684): Removed 0 invalid users [CONTEXT service_id=51 ]
+12-28 21:48:39.566 I/Icing   ( 5715): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-28 21:48:39.568 I/NetworkScheduler.Stats( 5684): Task com.google.android.gms/com.google.android.gms.languageprofile.GcmTaskService started execution. cause:7 exec_start_elapsed_seconds: 407 [CONTEX
+12-28 21:48:39.596 D/Launcher.Model( 1202): package removed received com.akeakademi.ake_akademi
+12-28 21:48:39.597 D/PackageUpdatedTask( 1202): Removing app iconcom.akeakademi.ake_akademi
+12-28 21:48:39.603 I/AiAiEcho( 1856): AppFetcherImplV2 onPackageRemoved com.akeakademi.ake_akademi.

@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-28 20:57:06.859 I/flutter ( 5467): 04:24 +3: All tests passed!
+emülatör sarmalı: 20:50:56 SARMAL_BASLADI pid=5326 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+20:57:16 qemu_pid=5330 durum=S rss_kB=3298064 thread=83 adb=device host_bos_MB=11514 swap_kullanilan_MB=0 yuk=5.61 disk_bos_MB=70771
+--- kayıp kanıtı (tani-kayip-1180-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-28 20:57:14.257 D/SearchTargetUtil( 1187): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-28 20:57:14.257 D/SearchTargetUtil( 1187): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-28 20:57:14.257 D/SearchTargetUtil( 1187): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-28 20:57:14.257 D/SearchTargetUtil( 1187): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-28 20:57:14.257 D/SearchTargetUtil( 1187): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-28 20:57:14.257 D/SearchTargetUtil( 1187): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-28 20:57:14.257 D/SearchTargetUtil( 1187): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-28 20:57:14.257 D/SearchTargetUtil( 1187): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-28 20:57:14.257 D/SearchTargetUtil( 1187): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-28 20:57:14.257 D/SearchTargetUtil( 1187): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-28 20:57:14.257 D/SearchTargetUtil( 1187): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-28 20:57:14.257 D/SearchTargetUtil( 1187): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-28 20:57:14.257 D/SearchTargetUtil( 1187): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-28 20:57:14.265 I/PinnedContentDownloader( 5882): Finished downloading pinned content.
+12-28 20:57:14.270 I/Icing   ( 5882): Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-28 20:57:14.272 I/ContentMaintenance( 5882): Internal cache bytes used: 0; limit: 100000000; download size: 0
+12-28 20:57:14.281 I/Icing   ( 5882): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-28 20:57:14.288 I/Icing   ( 5882): Indexing com.google.android.gms-apps from com.google.android.gms
+12-28 20:57:14.290 I/Icing   ( 5882): Indexing done com.google.android.gms-apps
+12-28 20:57:14.292 I/RealtimeCacheCleanup( 5882): Beginning Realtime garbage collection.
+12-28 20:57:14.293 I/RealtimeCacheCleanup( 5882): Finished Realtime garbage collection.
+12-28 20:57:14.333 D/Launcher.Model( 1187): package removed received com.akeakademi.ake_akademi
+12-28 20:57:14.333 D/PackageUpdatedTask( 1187): Removing app iconcom.akeakademi.ake_akademi
+12-28 20:57:14.338 I/AiAiEcho( 1768): AppFetcherImplV2 onPackageRemoved com.akeakademi.ake_akademi.
+12-28 20:57:14.364 I/AiAiEcho( 1768): [pnb-agg] Reload pnb aggregation on events deleted
+12-28 20:57:14.364 I/AiAiEcho( 1768): [pnb-agg] pnb aggregation disabled.
+12-28 20:57:14.370 D/ModelWriter( 1187): removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.akeakademi.ake_akademi] removed
+12-28 20:57:14.392 D/EGL_emulation( 1187): app_time_stats: avg=676.26ms min=118.90ms max=1493.53ms count=3
+12-28 20:57:14.572 I/AiAiEcho( 1768): EchoSearch: WidgetFetcherImpl is initialized with [28] widgets [reason=package removed for userId: 0]
+12-28 20:57:15.046 D/EGL_emulation( 1187): app_time_stats: avg=95.57ms min=26.34ms max=432.48ms count=9

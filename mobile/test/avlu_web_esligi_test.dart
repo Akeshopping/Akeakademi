@@ -21,7 +21,7 @@ String _sade(String m) => m.replaceAll(RegExp(r'\s*\n+\s*'), ' | ').replaceAll('
 
 /// Ekrandaki yazılar, çizim sırasıyla; satır içi simgelerin yer tutucusu atılır.
 String _ekran(WidgetTester t) => _sade(t
-    .widgetList<RichText>(find.byType(RichText).hitTestable(at: Alignment.topLeft))
+    .widgetList<RichText>(find.byType(RichText))
     .where((r) => !(r.text.style?.fontFamily ?? '').contains('MaterialIcons'))
     .map((r) => r.text.toPlainText(includePlaceholders: false).trim())
     .where((m) => m.isNotEmpty)

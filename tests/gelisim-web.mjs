@@ -38,6 +38,8 @@ async function kur(p, durum) {
     location.hash = "#gelisim"; render(); window.scrollTo(0, 0);
   }, [durum, 0]);
   await p.waitForTimeout(500);
+  /* Eşik 2.2: ayrıntı metinleri açılır satırda durur; öğrencinin açtığı hâl ölçülür. */
+  await p.evaluate(() => { for (const d of document.querySelectorAll(".view details.nasil")) d.open = true; }); await p.waitForTimeout(60);
 }
 const txt = p => p.evaluate(() => document.querySelector(".view").innerText);
 
@@ -62,12 +64,12 @@ const txt = p => p.evaluate(() => document.querySelector(".view").innerText);
 {
   const { c, p } = await sayfa();
   const oneri = async d => { await kur(p, d); return p.evaluate(() => { const e = document.querySelector(".gel-oneri"); return e ? { b: e.querySelector("h2").innerText, btn: !!e.querySelector(".btn"), t: e.innerText } : null; }); };
-  let o = await oneri("dolu"); ok(o && /Hareket · 10 soru çöz/.test(o.b) && o.btn, "zayıf konu (≥5 soru, <%70) → o konuda 10 soru: " + (o && o.b));
-  ok(/Dayanak: Hareket konusunda kaydettiğin 30 sorunun %20'i doğru/.test(o.t) && !/ölçülmüş|eğitmen onayı/i.test(o.t), "öneri kartı kısa ve doğru DAYANAK yazar; 'ölçülmüş etki/eğitmen onayı' cümlesi arayüzde YOK (sınır docs'ta)");
-  o = await oneri("az"); ok(o && o.b === "Bugünkü hedefe 34 soru kaldı" && /Henüz az kayıt var/.test(o.t) && !/Türev/.test(o.t), "yeterli kayıt yok (<30 soru): kişisel konu çıkarımı yok, genel başlangıç + dayanak: " + (o && o.b));
-  o = await oneri("hedef"); ok(o && o.b === "Bugünkü hedefe 28 soru kaldı", "zayıf konu yok + hedefin altı → kalan soru: " + (o && o.b));
+  let o = await oneri("dolu"); ok(o && /^Tekrar et: Hareket$/.test(o.b) && o.btn, "zayıf konu (≥5 soru, <%70) → o konuda 10 soru: " + (o && o.b));
+  ok(/30 soruda %20 doğru, en düşük konun/.test(o.t) && !/ölçülmüş|eğitmen onayı/i.test(o.t), "öneri kartı kısa ve doğru DAYANAK yazar; 'ölçülmüş etki/eğitmen onayı' cümlesi arayüzde YOK (sınır docs'ta)");
+  o = await oneri("az"); ok(o && o.b === "34 soru kaldı" && /Konu önerisi daha çok soruyla çıkar/.test(o.t) && !/Türev/.test(o.t), "yeterli kayıt yok (<30 soru): kişisel konu çıkarımı yok, genel başlangıç + dayanak: " + (o && o.b));
+  o = await oneri("hedef"); ok(o && o.b === "28 soru kaldı", "zayıf konu yok + hedefin altı → kalan soru: " + (o && o.b));
   o = await oneri("deneme-yok"); ok(o && o.b === "İlk denemeni çöz", "hedef tamam + deneme yok → ilk deneme");
-  o = await oneri("tamam"); ok(o && o.b === "Bugünkü hedefin tamam" && !o.btn, "hepsi tamam → eylem düğmesi yok");
+  o = await oneri("tamam"); ok(o && o.b === "Hedef tamam" && !o.btn, "hepsi tamam → eylem düğmesi yok");
   await kur(p, "dolu"); await p.click(".gel-oneri .btn"); await p.waitForTimeout(500);
   ok(await p.evaluate(() => /studyo|quiz|run|soru/i.test(location.hash) || !!document.querySelector(".run,.quiz,#runBox") || document.body.innerText.includes("Hareket")), "öneri düğmesi o konunun soru oturumunu açar");
   await c.close();

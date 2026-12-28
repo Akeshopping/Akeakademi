@@ -40,7 +40,7 @@ const durumOf = p => p.evaluate(() => (document.querySelector(".plan-bugun") || 
   for (const [d, k] of Object.entries(beklenen)) { await kur(p, d); ok(await durumOf(p) === k, `durum ${d} → ${k}`); metin[d] = await p.evaluate(() => document.querySelector(".plan-bugun").innerText); }
   ok(/Henüz planın yok/.test(metin.bos) && !/yüklenemedi/.test(metin.bos), "gerçek boş durum: 'Henüz planın yok', hata gibi görünmez");
   ok(/Planın yüklenemedi/.test(metin["yuk-hata"]) && /Tekrar dene/.test(metin["yuk-hata"]) && !/Henüz planın yok/.test(metin["yuk-hata"]), "yükleme hatası: ayrı metin + 'Tekrar dene', boş durum metni yok");
-  ok(/Bugünkü görevlerin tamam/.test(metin.tamam) && !/Henüz planın yok/.test(metin.tamam), "tüm günlük görevler tamam: ayrı durum");
+  ok(/Görevler tamamlandı/.test(metin.tamam) && !/Henüz planın yok/.test(metin.tamam), "tüm günlük görevler tamam: ayrı durum");
   ok(/Bugün için görev yok/.test(metin["gun-bos"]) && /Bu güne görev ekle/.test(metin["gun-bos"]), "bugün görev yok ama plan dolu: ayrı durum + eylem");
   await kur(p, "dolu"); const sira = await p.evaluate(() => [...document.querySelectorAll(".plan-bugun .pg-gorev")].map(e => (e.classList.contains("siradaki") ? "S:" : e.classList.contains("done") ? "D:" : "Y:") + e.querySelector(".tt").firstChild.textContent.trim()));
   ok(JSON.stringify(sira) === JSON.stringify(["S:Türev tekrarı", "Y:Hareket konu özeti", "D:Paragraf: 25 soru", "D:Kelime kartları"]), "sıradaki = ilk yarım görev; yarımlar önce, tamamlananlar altta: " + sira.join(" | "));

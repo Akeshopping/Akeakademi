@@ -6665,7 +6665,7 @@ function vExam() {
       <label class="f">Süre (dakika)<input class="in" type="number" min="0" max="300" data-c="exDur" placeholder="${auto}" value="${esc(E.dur)}"><span class="xs faint">Boş bırakırsan ${auto} dk. Süresiz çalışmak için 0 yaz.</span></label>
     </div>
     <label class="check"><input type="checkbox" data-c="exUnsolved"${E.unsolved ? " checked" : ""}> Önce çözmediğim soruları seç</label>
-    <p class="note">${E.mode === "exam" ? "Cevaplar bitişte açılır. Süre dolunca deneme otomatik değerlendirilir. Sayfadan ayrılmak süreyi durdurmaz." : "Her sorudan sonra doğru cevap ve çözüm hemen gösterilir."} Yanlış ve boşların yanlış defterine eklenir. Özgün soru yetmeyen derslerde, cevabı otomatik hesaplanan soru kalıplarından yeni soru üretilir.</p>
+    <p class="note">${E.mode === "exam" ? "Cevaplar bitişte açılır. Süre dolunca deneme otomatik değerlendirilir. Sayfadan ayrılmak süreyi durdurmaz." : "Her sorudan sonra doğru cevap ve çözüm hemen gösterilir."} Yanlış ve boşların yanlış defterine eklenir. Onaylı sorusu yetmeyen derslerde deneme eksik kurulur; hangi derslerin eksik olduğu başlarken yazar.</p>
     <button class="btn pri wide" data-a="startExam" ${total ? "" : "disabled"}>${total} soruluk ${esc(ex.n)} denemesini başlat</button>
   </div>
   <div class="card"><div class="card-h"><h2>Geçmiş denemeler</h2>${S.exams.length ? `<a class="btn sm ghost" href="#gelisim">Net grafiği</a>` : ""}</div>

@@ -1,0 +1,36 @@
+// Yerel uçtan uca sunucu: gerçek index.html + _headers + gerçek sunucu kodu (workerd) + yerel D1. İnternete çıkmaz; AI ve e-posta sahte, bütün kayıtlar sentetik.
+// Paketler depoya eklenmez: YUK_PAKET=/yol/node_modules (miniflare 4, esbuild)
+import { createServer } from "node:http";
+import { createRequire } from "node:module";
+import { createHash } from "node:crypto";
+import { readFileSync, existsSync, statSync } from "node:fs";
+import path from "node:path";
+const g = createRequire((process.env.YUK_PAKET || process.cwd() + "/node_modules") + "/x.js"), { Miniflare } = g("miniflare"), esbuild = g("esbuild");
+export const sha = s => createHash("sha256").update(s).digest("hex"), GUN = 86400000;
+const TUR = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".png": "image/png", ".ico": "image/x-icon", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json", ".css": "text/css", ".xml": "text/xml", ".txt": "text/plain", ".webp": "image/webp", ".glb": "model/gltf-binary" };
+/* TYT ve AYT'nin her dersinden onaylı sentetik soru; "az" kipinde canlıdaki gibi yalnız 166 soru, dört ders */
+const HEP = ["turkce", "tarih", "cografya", "felsefe", "din", "mat", "geo", "fizik", "kimya", "biyoloji", "amat", "afizik", "akimya", "abiyoloji", "edebiyat", "tarih2", "cografya2", "psikoloji", "sosyoloji", "mantik", "ingilizce"];
+export async function baslat({ port = 0, soru = "tam", csp = true } = {}) {
+  const b = await esbuild.build({ entryPoints: ["tests/yayin/isci.mjs"], bundle: true, format: "esm", write: false, platform: "neutral", target: "es2022", logLevel: "error" }), posta = new Map(); let ai = 0;
+  const dis = async r => { if (r.url.startsWith("https://api.resend.com/")) { const m = await r.json(), kod = /\b(\d{8})\b/.exec(m.subject + " " + (m.text || "") + " " + String(m.html || "").replace(/<style[\s\S]*?<\/style>|<[^>]+>|#[0-9a-f]{3,8}\b/gi, " ")); posta.set([].concat(m.to)[0], kod && kod[1]); return Response.json({ id: "x" }); }
+    if (r.url.startsWith("https://api.anthropic.com/")) { ai++; const s = ['{"type":"message_start","message":{"usage":{"input_tokens":50,"output_tokens":1}}}', '{"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"Sentetik AI yanıtı"}}', '{"type":"message_delta","delta":{"stop_reason":"end_turn"},"usage":{"output_tokens":9}}', '{"type":"message_stop"}'], q = await r.json(); return q.stream ? new Response(s.map(x => "event: " + JSON.parse(x).type + "\ndata: " + x + "\n\n").join(""), { headers: { "content-type": "text/event-stream" } }) : Response.json({ content: [{ type: "text", text: "Sentetik AI yanıtı" }], usage: { input_tokens: 50, output_tokens: 9 }, stop_reason: "end_turn" }); }
+    return new Response("ağ kapalı", { status: 599 }); };
+  const mf = new Miniflare({ modules: true, script: b.outputFiles[0].text, compatibilityDate: "2026-08-01", d1Databases: ["DB"], outboundService: dis, bindings: { AKE_GIZLI: "ab".repeat(32), AKE_SORU_V2: "1", AKE_YONETICI: "yonetici@ornek.test", ANTHROPIC_API_KEY: "sahte", RESEND_API_KEY: "sahte" } }); await mf.ready;
+  const D = await mf.getD1Database("DB"), sql = async s => { for (const x of s.split(/;\s*(?:\n|$)/).map(x => x.replace(/^\s*--.*$/gm, "").trim()).filter(Boolean)) await D.prepare(x).run(); };
+  await mf.dispatchFetch("https://akeakademi.com/api/hesap/ben");   // /api/sorular tohumdan önce çağrılmaz: boş liste 2 dakika önbellekte kalırdı
+  await D.prepare("CREATE TABLE IF NOT EXISTS soru (id TEXT PRIMARY KEY, s TEXT, t TEXT, d INTEGER, json TEXT, durum TEXT, tarih INTEGER, karar INTEGER)").run();
+  await sql(readFileSync("migrations/yayin-2027-01/1b-sutunlar.sql", "utf8")); 
+  const l = soru === "az" ? Array.from({ length: 166 }, (_, i) => [i < 77 ? "turkce" : ["din", "biyoloji", "tarih"][i % 3], i]) : HEP.flatMap(d => Array.from({ length: 45 }, (_, i) => [d, i]));
+  for (let i = 0; i < l.length; i += 90) await D.batch(l.slice(i, i + 90).map(([s, n]) => { const id = "p-" + s + "-" + n, q = { id, s, t: "Konu " + (n % 4 + 1), d: n % 3 + 1, q: `Sentetik ${s} sorusu ${n}: doğru seçenek hangisidir?`, o: [0, 1, 2, 3, 4].map(k => (k === n % 5 ? "Doğru " : "Yanlış ") + k + " " + s + n), a: n % 5, x: "COZUM " + id }; return D.prepare("INSERT INTO soru (id, s, t, d, json, durum, tarih, karar) VALUES (?, ?, ?, ?, ?, 'onayli', 1, 1)").bind(id, s, q.t, q.d, JSON.stringify(q)); }));
+  await sql(readFileSync("migrations/yayin-2027-01/2-gecis.sql", "utf8"));
+  const hd = {}; { let y = null; for (const s of readFileSync("_headers", "utf8").split("\n")) { if (/^\S/.test(s) && !s.startsWith("#")) y = s.trim(); else if (y === "/*" && /^\s+\S/.test(s)) { const i = s.indexOf(":"); hd[s.slice(0, i).trim()] = s.slice(i + 1).trim(); } } delete hd["Strict-Transport-Security"]; if (!csp) delete hd["Content-Security-Policy"]; }
+  const kok = process.cwd(), srv = createServer(async (q, r) => { const u = new URL(q.url, "http://" + q.headers.host);
+    if (u.pathname.startsWith("/api/")) { const p = []; for await (const c of q) p.push(c); const bas = Object.fromEntries(Object.entries(q.headers).filter(([k]) => !["connection", "transfer-encoding", "content-length", "host"].includes(k))), y = await mf.dispatchFetch(u.href, { method: q.method, headers: { ...bas, "cf-connecting-ip": "10.2.0.1" }, body: p.length ? Buffer.concat(p) : undefined }), h = { ...hd }; y.headers.forEach((v, k) => { if (!["set-cookie", "content-encoding", "content-length", "transfer-encoding"].includes(k)) h[k] = v; }); const ck = y.headers.getSetCookie ? y.headers.getSetCookie() : []; if (ck.length) h["set-cookie"] = ck.map(x => x.replace(/;\s*Secure/i, ""));   /* yerel http: Safari güvenli çerezi http'de saklamaz */ r.writeHead(y.status, h); return r.end(Buffer.from(await y.arrayBuffer())); }
+    let f = path.join(kok, decodeURIComponent(u.pathname)); if (u.pathname === "/") f = path.join(kok, "index.html"); if (!f.startsWith(kok) || /^\/(functions|lib|tests|docs|fabrika|migrations|mobile|sorular|\.)/.test(u.pathname) || !existsSync(f) || statSync(f).isDirectory()) { r.writeHead(404, hd); return r.end("yok"); }
+    r.writeHead(200, { ...hd, "content-type": TUR[path.extname(f)] || "application/octet-stream", "cache-control": "no-store" }); r.end(readFileSync(f)); });
+  await new Promise(c => srv.listen(port, c)); const url = "http://localhost:" + srv.address().port;
+  /* hazır oturum: Premium ve ücretsiz hesaplar */
+  const hesap = async (ad, plan) => { const t = sha("t" + ad + Math.random()), kid = "u" + ad; await D.batch([D.prepare("INSERT OR REPLACE INTO kullanici (id, eposta, ad, olusturma, son) VALUES (?, ?, ?, 1, 1)").bind(kid, ad + "@ornek.test", "Sentetik"), D.prepare("INSERT INTO oturum (hash, kid, bitis) VALUES (?, ?, ?)").bind(sha(t), kid, Date.now() + 60 * GUN), ...(plan ? [D.prepare("INSERT OR REPLACE INTO kod (anahtar, kid, plan, bitis, tarih) VALUES (?, ?, ?, '2027-12-31', 1)").bind("K-" + ad, kid, plan)] : [])]); return t; };
+  return { url, D, posta, hesap, aiSay: () => ai, kapat: async () => { srv.closeAllConnections?.(); srv.close(); await mf.dispose(); } };
+}
+if (process.argv[1] && process.argv[1].endsWith("sunucu.mjs")) { const S = await baslat({ port: +process.env.PORT || 8788, soru: process.env.SORU || "tam" }); console.log(S.url); }

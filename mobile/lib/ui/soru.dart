@@ -403,7 +403,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
         TextSpan(children: [
           WidgetSpan(alignment: PlaceholderAlignment.middle, child: Padding(padding: const EdgeInsets.only(right: 8), child: DersKaresi(r.metin))),
           TextSpan(text: Katalog.dersAdi(soru.ders)),
-          TextSpan(text: '  ${soru.konu}, ${const ['kolay', 'orta', 'zor'][soru.zorluk.clamp(1, 3).toInt() - 1]}'),
+          TextSpan(text: ', ${soru.konu}, ${const ['kolay', 'orta', 'zor'][soru.zorluk.clamp(1, 3).toInt() - 1]}'),
         ]),
         key: const ValueKey('soru-kunye'),
         style: TextStyle(color: t.murekkep2, fontSize: 14, height: 1.35),

@@ -174,7 +174,7 @@ ThemeData akeTema({required bool koyu, String palet = 'mercan', Color? ozel, boo
     scaffoldBackgroundColor: t.kagit,
     canvasColor: t.kagit,
     extensions: <ThemeExtension<dynamic>>[t],
-    textTheme: temel.textTheme.apply(bodyColor: t.murekkep, displayColor: t.murekkep, fontFamily: AkeYazi.govde, fontFamilyFallback: AkeYazi.yedek),
+    textTheme: _harfAraliksiz(temel.textTheme.apply(bodyColor: t.murekkep, displayColor: t.murekkep, fontFamily: AkeYazi.govde, fontFamilyFallback: AkeYazi.yedek)),
     dividerColor: t.cizgi,
     splashFactory: NoSplash.splashFactory,
     highlightColor: Colors.transparent,
@@ -562,3 +562,15 @@ class Bolmeli<T> extends StatelessWidget {
 /// Sayılar: arayüz yazısı, eşit genişlikte rakamlar.
 TextStyle rakamStili(Color renk, double boyut, {FontWeight agirlik = FontWeight.w700}) =>
     TextStyle(fontFamily: AkeYazi.rakam, fontFamilyFallback: AkeYazi.yedek, fontSize: boyut, fontWeight: agirlik, color: renk, height: 1.05, letterSpacing: boyut >= 24 ? -0.035 * boyut : 0, fontFeatures: const [FontFeature.liningFigures(), FontFeature.tabularFigures()]);
+
+/// Material'in yazı stilleri harfleri açar (0,1–0,5); Source Sans 3 sitede olduğu gibi kendi aralığıyla dizilir.
+TextTheme _harfAraliksiz(TextTheme y) {
+  TextStyle? s(TextStyle? x) => x?.copyWith(letterSpacing: 0);
+  return TextTheme(
+    displayLarge: s(y.displayLarge), displayMedium: s(y.displayMedium), displaySmall: s(y.displaySmall),
+    headlineLarge: s(y.headlineLarge), headlineMedium: s(y.headlineMedium), headlineSmall: s(y.headlineSmall),
+    titleLarge: s(y.titleLarge), titleMedium: s(y.titleMedium), titleSmall: s(y.titleSmall),
+    bodyLarge: s(y.bodyLarge), bodyMedium: s(y.bodyMedium), bodySmall: s(y.bodySmall),
+    labelLarge: s(y.labelLarge), labelMedium: s(y.labelMedium), labelSmall: s(y.labelSmall),
+  );
+}

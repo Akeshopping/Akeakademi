@@ -42,10 +42,15 @@ jobs:
           for l in open('/tmp/sonuc.json', encoding='utf-8'):
               e = json.loads(l)
               if e['type'] == 'testStart': ad[e['test']['id']] = (e['test']['name'], e['test'].get('root_url') or e['test'].get('url') or '')
-              elif e['type'] == 'error': hata.setdefault(e['testID'], []).append(e['error'])
+              elif e['type'] == 'print' and 'EXCEPTION CAUGHT' in e['message']:
+                  sat = [x.strip() for x in e['message'].split('\n')]
+                  iz = [x.split('mobile/')[-1] for x in sat if 'mobile/test/' in x or 'mobile/lib/' in x or 'package:ake_akademi' in x][:3]
+                  oz = ' '.join(x for x in sat[1:26] if x and not x.startswith('#') and 'When the exception' not in x)[:520]
+                  hata.setdefault(e['testID'], []).append(oz + ' @@ ' + ' > '.join(iz))
+              elif e['type'] == 'error' and 'Test failed. See exception' not in e['error']: hata.setdefault(e['testID'], []).append(e['error'])
               elif e['type'] == 'testDone' and not e['hidden']: n['atlandi' if e['skipped'] else e['result']] += 1
           print('OZET', n)
-          for i, h in hata.items(): print('DUSTU |', ad[i][1].split('/')[-1], '|', ad[i][0], '|', ' // '.join(' '.join(x.split())[:420] for x in h[:2]))
+          for i, h in hata.items(): print('DUSTU |', ad[i][1].split('/')[-1], '|', ad[i][0], '|', ' // '.join(' '.join(x.split())[:760] for x in h[:2]))
           P
           exit $kod
       - name: Ekran görüntüleri

@@ -113,12 +113,12 @@ void main() {
     testWidgets('$ad: soru, deneme, odak, giriş', (t) async {
       var (m, k) = await kur(t);
       NavigatorState gezgin() => t.state<NavigatorState>(find.byType(Navigator).first);
-      gezgin().push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: m, ders: 'fizik', adet: 3)));
+      gezgin().push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: m, ders: 'mat', adet: 3)));
       await t.pumpAndSettle();
       await yaz(t, k, '$ad-soru');
-      await t.ensureVisible(find.text('100').first);
+      await t.ensureVisible(find.text('3').first);
       await t.pumpAndSettle();
-      await t.tap(find.text('100').first);
+      await t.tap(find.text('3').first);
       await t.pumpAndSettle();
       if (!dar) await yaz(t, k, '$ad-soru-secili');
       await t.tap(find.text('Cevapla'));

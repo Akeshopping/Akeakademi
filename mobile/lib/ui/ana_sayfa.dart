@@ -457,7 +457,7 @@ class _RotaOdagi extends StatelessWidget {
         icerik: (context, sahnede) {
           // Sahnenin üzerinde ikincil metin daha koyu/açık tona geçer (duvar ve zemin tonlarında ≥4,5:1).
           final ikincil = sahnede ? Color.lerp(t.murekkep2, t.murekkep, 0.6)! : t.murekkep2;
-          Widget dar(Widget w) => sahnede ? ConstrainedBox(constraints: BoxConstraints(maxWidth: math.min(400, k.maxWidth * 0.54)), child: w) : w;
+          Widget dar(Widget w) => sahnede ? ConstrainedBox(constraints: BoxConstraints(maxWidth: math.min(400, k.maxWidth * 0.48)), child: w) : w;
           return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             if (bilinen)
               Semantics(

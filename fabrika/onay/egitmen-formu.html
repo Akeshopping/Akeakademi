@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AKE Akademi · Eğitmen inceleme formu</title>
+<style>
+:root{--z:#f6f2ea;--k:#fffdf8;--m:#1c2436;--s:#5b6475;--c:#d9d2c4;--v:#1f3a6e;--iyi:#1d6b46;--uy:#8a5a00;--kotu:#a02c2c;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--z:#12161f;--k:#1a202c;--m:#edeae2;--s:#a5adbb;--c:#343c4b;--v:#a9c1f2;--iyi:#7fd0a6;--uy:#e6bd6a;--kotu:#f0a0a0;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--z);color:var(--m);font:17px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:760px;margin:0 auto;padding:28px 18px 120px}h1{font-size:28px;line-height:1.2;margin:0 0 6px}h2{font-size:19px;margin:0}
+p{margin:0 0 12px}.s{color:var(--s);font-size:15px}label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+input[type=text],textarea,select{width:100%;font:inherit;color:inherit;background:var(--k);border:1px solid var(--c);border-radius:6px;padding:10px 12px;min-height:44px}
+textarea{min-height:84px}.iki{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}@media(max-width:560px){.iki{grid-template-columns:1fr}}
+button,.dosya{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:9px 16px;border-radius:6px;border:1px solid var(--c);background:var(--k);color:var(--m);cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--v);outline-offset:2px}button:disabled{opacity:.5;cursor:default}
+.ana{background:var(--v);color:var(--k);border-color:var(--v)}article{background:var(--k);border:1px solid var(--c);border-radius:8px;padding:20px;margin:18px 0}
+.ust{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--s);font-size:14px;margin-bottom:10px;overflow-wrap:anywhere}.metin{border-left:3px solid var(--c);padding-left:14px;margin-bottom:12px}
+ol{list-style:upper-alpha;padding-left:26px;margin:12px 0}ol li{padding:3px 0}.dogru{color:var(--iyi);font-weight:700}.sira{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sec[aria-pressed=true][data-k=kabul]{background:var(--iyi);color:var(--k);border-color:var(--iyi)}.sec[aria-pressed=true][data-k=duzelt]{background:var(--uy);color:var(--k);border-color:var(--uy)}.sec[aria-pressed=true][data-k=red]{background:var(--kotu);color:var(--k);border-color:var(--kotu)}
+.alt{position:fixed;inset:auto 0 0;background:var(--k);border-top:1px solid var(--c);padding:10px 18px calc(10px + env(safe-area-inset-bottom))}.alt div{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.uyari{color:var(--kotu);font-weight:700}.beyan{display:flex;gap:10px;align-items:flex-start;font-weight:400}.beyan input{width:22px;height:22px;margin-top:2px}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Eğitmen inceleme formu</h1>
+<p class="s">Soruları bu sayfada inceleyin, sonunda karar dosyasını indirip gönderin. Sayfa internete bir şey göndermez.</p>
+<div id="ac"><label for="dosya">Soru dosyasını seçin (.json)</label><input id="dosya" type="file" accept=".json,application/json"><p id="hata" class="uyari" role="alert"></p></div>
+<div id="is" hidden>
+<div class="iki"><div><label for="ad">Adınız ve soyadınız</label><input id="ad" type="text" autocomplete="name"></div><div><label for="brans">Branşınız</label><input id="brans" type="text"></div>
+<div><label for="ders">Ders</label><select id="ders"></select></div><div><label for="goster">Göster</label><select id="goster"><option value="bekleyen">Karar bekleyenler</option><option value="hepsi">Hepsi</option></select></div></div>
+<p class="s"><b>Kabul:</b> tek doğru cevap var, çözüm doğru, konu ve zorluk uygun. <b>Düzeltilmeli</b> ve <b>Ret</b> için kısa bir gerekçe yazın.</p>
+<div id="liste"></div><div class="sira"><button id="fazla">Sonraki 10 soru</button></div>
+<label class="beyan" style="margin-top:22px"><input id="beyan" type="checkbox"><span>Bu dosyadaki kararları, soruları tek tek inceleyerek ben verdim.</span></label>
+</div>
+</main>
+<div class="alt" id="alt" hidden><div><span id="say" role="status"></span><button class="ana" id="indir">Karar dosyasını indir</button></div></div>
+<script>
+"use strict";
+const $ = i => document.getElementById(i), DERS = { turkce: "Türkçe", din: "Din Kültürü", mat: "TYT Matematik", geo: "Geometri", amat: "AYT Matematik", fizik: "TYT Fizik", afizik: "AYT Fizik", kimya: "TYT Kimya", akimya: "AYT Kimya", biyoloji: "TYT Biyoloji", abiyoloji: "AYT Biyoloji", tarih: "TYT Tarih", tarih2: "AYT Tarih", cografya: "TYT Coğrafya", cografya2: "AYT Coğrafya", felsefe: "Felsefe", edebiyat: "Edebiyat", ingilizce: "İngilizce", psikoloji: "Psikoloji", sosyoloji: "Sosyoloji", mantik: "Mantık" }, ZOR = ["", "Kolay", "Orta", "Zor"];
+let S = [], K = {}, adet = 10, anahtar = "";
+const kac = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const yaz = s => kac(s).replace(/√\{([^}]*)\}/g, "√($1)").replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>").replace(/_\{([^}]*)\}/g, "<sub>$1</sub>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
+const bugun = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const sakla = () => { try { localStorage.setItem(anahtar, JSON.stringify({ K, ad: $("ad").value, brans: $("brans").value })); } catch (e) { } };
+const tamMi = k => k && k.karar && (k.karar === "kabul" || (k.aciklama || "").trim().length >= 10);
+function ozet() { const n = S.filter(q => tamMi(K[q.id])).length, eksik = S.filter(q => K[q.id] && K[q.id].karar && !tamMi(K[q.id])).length; $("say").textContent = `${S.length} sorudan ${n} karar hazır` + (eksik ? ` · ${eksik} soruda gerekçe eksik` : ""); $("indir").disabled = !(n && $("ad").value.trim().length >= 5 && $("brans").value.trim().length >= 2 && $("beyan").checked); }
+function ciz() {
+  const d = $("ders").value, g = $("goster").value, l = S.filter(q => (!d || q.s === d) && (g === "hepsi" || !tamMi(K[q.id]) || K[q.id].acikKal));
+  $("liste").innerHTML = l.slice(0, adet).map(q => { const k = K[q.id] || {}; return `<article data-id="${kac(q.id)}"><div class="ust"><span>${kac(DERS[q.s] || q.s)} · ${kac(q.t)} · ${ZOR[q.d] || ""}</span><span>${kac(q.id)}</span></div>${q.p ? `<div class="metin">${yaz(q.p)}</div>` : ""}<div><b>${yaz(q.q)}</b></div><ol>${q.o.map((o, i) => `<li class="${k.acik && i === q.a ? "dogru" : ""}">${yaz(o)}${k.acik && i === q.a ? " (cevap)" : ""}</li>`).join("")}</ol>${k.acik ? `<p><b>Çözüm:</b> ${yaz(q.x)}</p><div class="sira" role="group" aria-label="Karar">${[["kabul", "Kabul"], ["duzelt", "Düzeltilmeli"], ["red", "Ret"]].map(([a, b]) => `<button class="sec" data-k="${a}" aria-pressed="${k.karar === a}">${b}</button>`).join("")}</div>${k.karar && k.karar !== "kabul" ? `<label style="margin-top:12px">Gerekçe (en az 10 harf)<textarea>${kac(k.aciklama)}</textarea></label>` : ""}` : `<div class="sira"><button class="ac">Cevabı ve çözümü göster</button></div>`}</article>`; }).join("") || `<p>Bu seçimde karar bekleyen soru yok.</p>`;
+  $("fazla").hidden = l.length <= adet; ozet();
+}
+$("dosya").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return; $("hata").textContent = "";
+  try { const j = JSON.parse(await f.text()), l = (Array.isArray(j) ? j : j.sorular || []).filter(q => q && q.id && q.q && Array.isArray(q.o) && q.o.length === 5 && Number.isInteger(q.a) && q.x); if (!l.length) throw 0;
+    S = l; anahtar = "ake-egitmen-" + l.length + "-" + l[0].id; try { const o = JSON.parse(localStorage.getItem(anahtar) || "{}"); K = o.K || {}; $("ad").value = o.ad || ""; $("brans").value = o.brans || ""; } catch (x) { }
+    const say = {}; l.forEach(q => say[q.s] = (say[q.s] || 0) + 1); $("ders").innerHTML = `<option value="">Tüm dersler (${l.length})</option>` + Object.keys(say).map(s => `<option value="${kac(s)}">${kac(DERS[s] || s)} (${say[s]})</option>`).join("");
+    $("ac").hidden = true; $("is").hidden = $("alt").hidden = false; ciz();
+  } catch (x) { $("hata").textContent = "Bu dosyada incelenecek soru bulunamadı. Doğru dosyayı seçtiğinizden emin olun."; }
+});
+$("liste").addEventListener("click", e => { const b = e.target.closest("button"), a = e.target.closest("article"); if (!b || !a) return; const id = a.dataset.id, k = K[id] = K[id] || {}; if (b.classList.contains("ac")) k.acik = 1; else { k.karar = b.dataset.k; k.inceleme = bugun(); k.acikKal = 1; if (k.karar === "kabul") k.aciklama = ""; } sakla(); ciz(); const y = [...document.querySelectorAll("article")].find(x => x.dataset.id === id); if (y) { const t = y.querySelector("textarea") || y.querySelector('.sec[aria-pressed="true"]') || y.querySelector("button"); if (t) t.focus({ preventScroll: true }); } });
+$("liste").addEventListener("input", e => { const a = e.target.closest("article"); if (a && e.target.tagName === "TEXTAREA") { K[a.dataset.id].aciklama = e.target.value; sakla(); ozet(); } });
+for (const i of ["ders", "goster"]) $(i).addEventListener("change", () => { adet = 10; Object.values(K).forEach(k => delete k.acikKal); ciz(); });
+for (const i of ["ad", "brans", "beyan"]) $(i).addEventListener("input", () => { sakla(); ozet(); });
+$("fazla").addEventListener("click", () => { adet += 10; ciz(); });
+$("indir").addEventListener("click", () => {
+  const kararlar = S.filter(q => tamMi(K[q.id])).map(q => ({ soru: { id: q.id, s: q.s, t: q.t, d: q.d, ...(q.p ? { p: q.p } : {}), q: q.q, o: q.o, a: q.a, x: q.x }, karar: K[q.id].karar, aciklama: (K[q.id].aciklama || "").trim(), inceleme: K[q.id].inceleme }));
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ tur: "ake-egitmen-karari", egitmen: $("ad").value.trim(), brans: $("brans").value.trim(), beyan: $("beyan").checked, kararlar }, null, 1)], { type: "application/json" })); a.download = "ake-egitmen-karari-" + bugun() + ".json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+});
+</script>
+</body>
+</html>

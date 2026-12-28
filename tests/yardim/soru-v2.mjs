@@ -4,9 +4,11 @@
 import { DatabaseSync } from "node:sqlite";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { sha256 } from "../../lib/ortak.js";
 import { soruKanonikSema } from "../../lib/soru-kanonik.js";
+import { ONAY_SQL } from "../../lib/soru-onay-sema.js";
 
 const tick = () => new Promise(r => setImmediate(r));
 
@@ -45,6 +47,19 @@ export function d1() {
 }
 
 const KOK = "https://akeakademi.com";
+/* Yöneticinin ikinci adımını GERÇEK uçlarla kurar (iki-adim-kur → iki-adim-dogrula); bu oturum onaylı olur. İkinci çağrıda (aynı yönetici, yeni oturum) yalnız onay satırı yazılır. */
+export async function ikiAdimKur(env, cookie) {
+  const mod = await import(pathToFileURL(resolve("functions/api/yonetim/[[yol]].js")).href), { totp, b32oku } = await import("../../lib/iki-adim.js");
+  const c = async (yol, govde) => { const r = await mod.onRequest({ request: new Request(KOK + "/api/yonetim/" + yol, { method: "POST", headers: { "content-type": "application/json", origin: KOK, cookie }, body: JSON.stringify(govde || {}) }), env, params: { yol: [yol] } }); return { s: r.status, j: await r.json() }; };
+  const db = env.DB.db || env.DB.raw;
+  db.exec(readFileSync("migrations/0001_hiz_siniri.sql", "utf8"));   // sınırlayıcı tablosu yoksa kod denemesi kapalıdır (canlıda bu tablo var)
+  const k = await c("iki-adim-kur");
+  if (k.s !== 200) {
+    const hash = await sha256(decodeURIComponent(cookie.split("=")[1])), kid = db.prepare("SELECT kid FROM oturum WHERE hash = ?").get(hash).kid;
+    db.prepare("INSERT OR REPLACE INTO yonetici_onay (hash, kid, zaman) VALUES (?, ?, ?)").run(hash, kid, Date.now()); return null;
+  }
+  const d = await c("iki-adim-dogrula", { kod: await totp(b32oku(k.j.anahtar), Math.floor(Date.now() / 30000)) }); assert.equal(d.s, 200); return { anahtar: k.j.anahtar, kurtarma: d.j.yeniKurtarma };
+}
 export async function kur({ bayrak = "1", ekEnv = {}, kanonik = true } = {}) {
   const DB = d1();
   const env = { DB, AKE_GIZLI: "test-gizli", ...(bayrak == null ? {} : { AKE_SORU_V2: bayrak }), ...ekEnv };
@@ -57,7 +72,7 @@ export async function kur({ bayrak = "1", ekEnv = {}, kanonik = true } = {}) {
   let sema = false;
   const hazirla = async () => { if (sema) return; await hesapIstek("ben"); if (kanonik) await soruKanonikSema(DB); sema = true; };
   /* gerçek hesap ucuyla giriş: giriş satırına bilinen kod yazılır, kod-dogrula çağrılır */
-  async function giris(eposta) {
+  async function giris(eposta, { ikiAdim = true } = {}) {
     await hazirla();
     const kod = "123456", hash = await sha256(eposta + ":" + kod + ":" + env.AKE_GIZLI);
     DB.db.prepare("INSERT INTO giris (eposta, hash, bitis, deneme, son_gonderim, pencere, sayac) VALUES (?, ?, ?, 0, 0, 0, 0) ON CONFLICT (eposta) DO UPDATE SET hash = excluded.hash, bitis = excluded.bitis, deneme = 0").run(eposta, hash, Date.now() + 600000);
@@ -65,6 +80,7 @@ export async function kur({ bayrak = "1", ekEnv = {}, kanonik = true } = {}) {
     assert.equal(r.status, 200); const j = await r.json();
     const cookie = r.headers.get("set-cookie").split(";")[0];
     const kid = DB.db.prepare("SELECT id FROM kullanici WHERE eposta = ?").get(eposta).id;
+    if (j.kullanici.yonetici && ikiAdim) await ikiAdimKur(env, cookie);   // yönetici uçları ikinci adım ister: gerçek uçlarla kurulur
     return { cookie, kid, j };
   }
   const hesapKota = async (cookie, tur, adet) => { const r = await hesapIstek("kota", { m: "POST", govde: { tur, adet }, cookie }); return { s: r.status, j: await r.json() }; };
@@ -72,7 +88,7 @@ export async function kur({ bayrak = "1", ekEnv = {}, kanonik = true } = {}) {
   /* soru API çağrısı. origin: varsayılan aynı-origin; null → Origin başlığı yok */
   async function api(yol, { m = "POST", govde, cookie, origin = KOK, ek = {}, ham } = {}) {
     const basliklar = { "content-type": "application/json", ...(cookie ? { cookie } : {}), ...(origin ? { origin } : {}), ...ek };
-    const r = await soruMod.onRequest({ request: new Request(KOK + "/api/soru/" + yol, { method: m, headers: basliklar, body: m === "GET" ? undefined : (ham !== undefined ? ham : (govde === undefined ? undefined : JSON.stringify(govde))) }), env, params: { yol: yol.split("/") } });
+    const r = await soruMod.onRequest({ request: new Request(KOK + "/api/soru/" + yol, { method: m, headers: basliklar, body: m === "GET" ? undefined : (ham !== undefined ? ham : (govde === undefined ? undefined : JSON.stringify(govde))) }), env, params: { yol: yol.split("?")[0].split("/") } });
     const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch (e) { }
     return { s: r.status, j, t, h: r.headers };
   }
@@ -81,8 +97,13 @@ export async function kur({ bayrak = "1", ekEnv = {}, kanonik = true } = {}) {
   return { DB, env, giris, hesapKota, premiumYap, api, yeniIstek, hazirla };
 }
 
+/* Sentetik soruya GERÇEK yoldan belge: defterde kabul kaydı açılır, soru.onay'ı tetikleyici doldurur. 'durum' değişmez; belgeli ama 'banka' olan soru yine sunulmaz. */
+export function belgele(db, kosul = "1") { db.exec(ONAY_SQL.join(";")); return db.prepare(belgeSql(kosul)).run().changes; }
+export const belgeSql = (kosul = "1") => `INSERT INTO soru_onay (id, soru_id, surum, s, t, d, govde, a, x, karar, egitmen, brans, inceleme, aciklama, kaydeden, kayit)
+    SELECT 'eo-' || lower(hex(randomblob(8))), id, 'sentetik', s, t, d, govde, a, x, 'kabul', 'Sentetik Eğitmen', 'Test', '2026-12-28', '', 'test', 1 FROM soru WHERE onay IS NULL AND s IS NOT NULL AND t IS NOT NULL AND d IS NOT NULL AND govde IS NOT NULL AND a IS NOT NULL AND x IS NOT NULL AND (${kosul})`;
+
 /* sentetik soru tohumu (gerçek banka metni YOK). cozum belirteci: "COZUM-<id>" (sızıntı aramaları için) */
-export function tohumla(DB, n, { onek = "t", s = "mat", konular = ["K1"], zorluklar = [1, 2, 3], durum = "banka", kopya = 0 } = {}) {
+export function tohumla(DB, n, { onek = "t", s = "mat", konular = ["K1"], zorluklar = [1, 2, 3], durum = "onayli", kopya = 0, belge = true } = {}) {
   const ins = DB.db.prepare("INSERT INTO soru (id, s, t, d, json, durum, tarih, karar, kaynak, rk, h, govde, a, x, kopya_of) VALUES (?, ?, ?, ?, NULL, ?, 0, 0, 'gomulu', ?, ?, ?, ?, ?, ?)");
   DB.db.exec("BEGIN");
   for (let i = 0; i < n; i++) {
@@ -90,6 +111,7 @@ export function tohumla(DB, n, { onek = "t", s = "mat", konular = ["K1"], zorluk
     ins.run(id, s, konular[i % konular.length], zorluklar[i % zorluklar.length], durum, Math.floor(Math.random() * 2147483647), "h-" + id,
       JSON.stringify({ q: "Soru metni " + id, o }), i % 5, "COZUM-" + id, i < kopya ? "t-ana" : null);
   }
+  if (belge) belgele(DB.db, `id LIKE '${onek}-%'`);
   DB.db.exec("COMMIT");
 }
 
@@ -130,5 +152,6 @@ export async function canliYaz(env, aday, opt = {}) {
   const { soruYazKanonik } = await import("../../lib/soru-yaz.js");
   const r = await soruYazKanonik(env, aday, opt);
   if (!opt.durum && r.id && (r.durum === "yazildi" || r.durum === "kopya")) env.DB.db.prepare("UPDATE soru SET durum = 'onayli' WHERE id = ?").run(r.id);
+  if (!opt.durum && r.id) belgele(env.DB.db, `id = '${r.id}'`);
   return r;
 }

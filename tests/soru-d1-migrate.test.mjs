@@ -120,8 +120,8 @@ test("yedekten sonra veri değişirse (admin yazdı) apply RED; yedek başka DB'
 test("18) migration AKE_SORU_V2'yi / ortam değişkenlerini değiştirmez; yalnız soru tablosu + soru_sec indeksleri", async () => {
   const env0 = JSON.stringify(process.env), T = yeni(legacyDb()), iz = izle(T.surucu); const r = await tamApply(T); assert.equal(r.cikis, 0);
   assert.equal(JSON.stringify(process.env), env0); assert.ok(!process.env.AKE_SORU_V2);
-  const yazan = iz.sql.filter(s => !/^\s*(SELECT|PRAGMA)/i.test(s)); assert.ok(yazan.every(s => /INSERT INTO soru |UPDATE soru |ALTER TABLE soru |CREATE (TABLE|INDEX) IF NOT EXISTS (soru|soru_h|soru_sec_)/.test(s)), yazan.filter(s => !/INSERT INTO soru |UPDATE soru /.test(s)).join(" | "));
-  assert.ok(!iz.sql.some(s => /DROP|DELETE|soru_oturum|ake_gizli|ayar|kod /i.test(s)));   // yıkıcı/ilgisiz SQL yok
+  const yazan = iz.sql.filter(s => !/^\s*(SELECT|PRAGMA)/i.test(s)); assert.ok(yazan.every(s => /INSERT INTO soru |UPDATE soru |ALTER TABLE soru |CREATE (TABLE|INDEX|TRIGGER) IF NOT EXISTS (soru|soru_h|soru_sec_|soru_onay)/.test(s)), yazan.filter(s => !/INSERT INTO soru |UPDATE soru /.test(s)).join(" | "));
+  assert.ok(!iz.sql.some(s => /DROP|DELETE FROM|soru_oturum|ake_gizli|ayar|kod /i.test(s)));   // yıkıcı/ilgisiz SQL yok
   assert.equal(r.cikti.at(-1).includes("AKE_SORU_V2 DEĞİŞTİRİLMEDİ"), true);
 });
 test("Cloudflare REST sürücüsü (sahte fetch): token yalnız Authorization'da; hata mesajlarında/loglarda token yok; batch gövdesi", async () => {

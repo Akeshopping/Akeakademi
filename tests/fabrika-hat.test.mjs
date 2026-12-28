@@ -2,7 +2,7 @@
 // Gerçek Anthropic çağrısı YOK: modeli enjekte edilen sahte işlev temsil eder. Sorular sentetik.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { kur, yonetimIstek, sentetik } from "./yardim/soru-v2.mjs";
+import { kur, yonetimIstek, sentetik, belgele } from "./yardim/soru-v2.mjs";
 import { fabrikaSema, robotAyarla, pilotBaslat, pilotDurdur, isIsle, fabrikaDurum, adaylar, PILOT_AZAMI } from "../lib/fabrika.js";
 import { yayimKarariUzmanli as yayimKarari } from "./yardim/uzman.mjs";
 import { soruOnayla } from "../lib/soru-yaz.js";
@@ -174,5 +174,6 @@ test("öğrenci uçları: taslak/inceleme sorusu hiçbir öğrenci yolunda gör�
   const u = await T.giris("ogrenci3@ornek.com"); T.premiumYap(u.kid);
   const o = await T.api("oturum", { cookie: u.cookie, govde: { istek: T.yeniIstek(), ders: "mat", mod: "practice", adet: 5 } }); assert.ok(!/SENTETIK-SORU/.test(o.t));
   const id = DB.db.prepare("SELECT soru_id FROM fabrika_soru LIMIT 1").get().soru_id; assert.equal((await yayimKarari(env, [id], "yayin", "y")).ok, true);
-  assert.equal((await liste()).length, 1);
+  assert.equal((await liste()).length, 0, "yayım kararı var ama belgelenmiş eğitmen onayı yok: öğrenci görmez");
+  belgele(DB.db, `id = '${id}'`); assert.equal((await liste()).length, 1);
 });

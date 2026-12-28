@@ -1,0 +1,170 @@
+{
+ "tarih": "2026-12-28T15:54:48.759Z",
+ "sonuc": [
+  {
+   "ad": "Yedek alınır ve sağlam çıkar (wrangler d1 export)",
+   "ok": true,
+   "not": "22 tablo, 244 satır"
+  },
+  {
+   "ad": "Ön kontrol yalnız okur",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Geçiş uygulanır; hesap, üyelik, sipariş ve ilerleme tabloları birebir aynı kalır",
+   "ok": true,
+   "not": "12 yeni tablo"
+  },
+  {
+   "ad": "89 eski sorunun gövdesi, cevabı ve çözümü kendi kaydından eksiksiz dolar; öbür satırlar değişmez",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Belgelenmiş onay yokken doğrulama DUR der ve yeni sürüm hiçbir soru sunmaz",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Eğitmen karar dosyası SQL ile işlenir: yalnız kabul edilen açılır, ret kapalı kalır, içeriği tutmayan satır eklenmez",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Doğrulama sorgusu: açılan her sorunun geçerli kabulü var, eksik tablo 0",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Geçiş ikinci kez çalışır; hiçbir tabloda tek satır değişmez",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Yedek boş bir veritabanına geri yüklenir; geçişten önceki hâliyle birebir aynıdır",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Geri yüklenen veritabanında bugünkü sürüm çalışır",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Geri yüklenen veritabanına geçiş yeniden uygulanabilir",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Bugünkü sürüm yeni şemayla çalışır: giriş, Premium, veri, sorular, sipariş, AI, yönetim",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Yeni sürüm: eski oturum, Premium ve kayıtlı veriler aynen açılır",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Yeni sürüm: soru listesi cevap ve çözüm taşımaz; 166 sorunun tamamı izinli",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Çalışma: 166 sorunun hepsinde cevap ancak yanıttan sonra gelir ve doğrudur",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Deneme: bitene kadar cevap verilmez, bitince hepsi açılır",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Ücretsiz hesap günde 20 soruda durur; ücretli hesap durmaz",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Lig: puan yalnız sunucudaki cevaplardan; uydurma puan yok sayılır",
+   "ok": true,
+   "not": "çözen 936, uyduran 0"
+  },
+  {
+   "ad": "Yönetici: ikinci adım kurulmadan panel kapalı; kurulumdan sonra açılır",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Yönetici: telefon kaybolursa kurtarma kodu yeni oturumu açar ve ikinci kez geçmez",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "AI acil durdurma: kapalıyken sağlayıcıya istek gitmez ve hak düşmez; açılınca çalışır",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Canlı deneme: onaysız soruyla kurulmaz; onaylıyla kurulur; süre bitmeden cevap sızmaz",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Canlı deneme acil durdurma: yeni açılış durur, başlamış öğrencinin gönderimi kabul edilir",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Shopier: bildirim doğru hesaba tek üyelik açar; 20 tekrar ikinci üyelik açmaz",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Shopier: elle iade yalnız o siparişi kapatır; aynı öğrencinin öbür paketi ve başkaları sürer",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Başka siteden gelen yazma isteği reddedilir",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Geri dönüş: yeni sürüm kullanıldıktan sonra bugünkü sürüm aynı veritabanıyla çalışır",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Geri dönüşten sonra yeni sürüm yeniden açılır; ikinci adım ve üyelikler durur",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Son hâlin yedeği alınır ve sağlam çıkar",
+   "ok": true,
+   "not": "35 tablo"
+  },
+  {
+   "ad": "Geçişten sonra: yeni sipariş, yeni ilerleme, silinen hesap ve 300 KB'lık canlı deneme kaydı oluşur",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Bakım anahtarı: AKE_BAKIM=1 iken hiçbir kayıt yazılmaz; soru listesi açık kalır; sipariş bildirimi 503 alır",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Yalnız sorular bozulursa: soru tablosu geri gelir, sonradan gelen öğrenci ve sipariş kayıtlarının tek satırı değişmez",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Veritabanı tümden geri sarılırsa: sonraki yedekteki öğrenci, üyelik, sipariş ve silinen hesap birebir geri konur",
+   "ok": true,
+   "not": "en uzun ifade 36070 bayt"
+  }
+ ]
+}

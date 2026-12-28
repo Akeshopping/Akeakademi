@@ -2,6 +2,7 @@
 // onaylanmadan hak düşmemeli; "Kaydet ve çık" + "Devam et" ikinci kez hak düşmemeli. Gerçek Chromium + gerçek index.html + SENTETİK arka uç.
 // Çalıştırma: node tests/kota-rezervasyon-bildirim.mjs
 import { createRequire } from "module"; import http from "node:http"; import { readFileSync } from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+import { anahtarEnjekte } from "./yardimci/web-sahte.mjs";
 const require = createRequire(process.cwd() + "/"); const pw = require("playwright");
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const srv = http.createServer((q, r) => { const f = q.url.split("?")[0]; if (f === "/" || f === "/index.html") { r.setHeader("content-type", "text/html; charset=utf-8"); return r.end(readFileSync(KOK + "/index.html")); } r.statusCode = 404; r.end(); });
@@ -26,6 +27,7 @@ async function sayfa(ucretli) {
     }
     return r.fulfill(J({}, y === "veri" ? 200 : 404));
   });
+  await anahtarEnjekte(p);
   await p.goto(URL0 + "#bugun", { waitUntil: "load" }); await p.waitForFunction(() => HESAP.hazir, null, { timeout: 8000 }); await p.waitForTimeout(400);
   return { c, p, kota };
 }
@@ -44,7 +46,7 @@ const dene = (p, n, mod = "study") => p.evaluate(async ([n, mod]) => {
   await dene(s.p, 10); await s.p.evaluate(() => ACT.kotaOnayla()); await s.p.waitForTimeout(500);
   t("1e onayla: tek kota çağrısı (10 soru) ve test başladı", s.kota.length === 1 && s.kota[0].adet === 10 && (await s.p.evaluate(() => RUN && RUN.qs.length)) === 10, JSON.stringify(s.kota));
   /* bir soru çöz, kaydet ve çık, sayfayı yenile, devam et: ikinci hak düşmez */
-  await s.p.evaluate(() => { pickAnswer(RUN.qs[0].a); ACT.runSaveExit(); }); await s.p.reload({ waitUntil: "load" });
+  await s.p.evaluate(() => { pickAnswer(RUN.qs[0].a); ACT.answer(); ACT.runSaveExit(); }); await s.p.reload({ waitUntil: "load" });
   await s.p.waitForFunction(() => HESAP.hazir, null, { timeout: 8000 }); await s.p.evaluate(() => ACT.resume()); await s.p.waitForTimeout(400);
   t("1f 'Kaydet ve çık' sonrası devam: yeni hak düşmedi, ilerleme duruyor", s.kota.length === 1 && (await s.p.evaluate(() => RUN && RUN.ans.filter(a => a != null).length)) === 1, JSON.stringify(s.kota));
   await s.c.close(); }

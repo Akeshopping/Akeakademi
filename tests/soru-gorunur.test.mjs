@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { numaraliBozukMu } from "../lib/soru-gorunur.js";
-import { kur } from "./yardim/soru-v2.mjs";
+import { kur, belgele } from "./yardim/soru-v2.mjs";
 
 /* Referans: dar düzeltmeden ÖNCEKİ süzgeç (functions/api/sorular.js, f2e5225) — birebir. */
 const eskiGizli = q => { const nm = (((q.p || "") + "\n" + q.q).match(/(^|\n)\s*(I{1,3}|IV|V)[.)]\s|\((I{1,3}|IV|V)\)/g) || []).length >= 2; return !!(nm && (q.o || []).filter(x => /^(yalnız\s+)?(I{1,3}|IV|V)(\s|,|$)/i.test(String(x).trim())).length < 3); };
@@ -42,8 +42,8 @@ test("yeni süzgeç eskisinden FAZLA gizlemez (tüm olgular + depodaki tüm soru
 
 test("uç nokta: /api/sorular yanlış pozitifleri gösterir, bozuk öncül sorusunu GİZLER", async () => {
   const T = await kur(); await T.hazirla();
-  const ekle = (q, i) => T.DB.db.prepare("INSERT INTO soru (id, s, t, d, json, durum, tarih, karar) VALUES (?, ?, ?, ?, ?, 'onayli', ?, ?)").run(q.id, q.s, q.t, q.d, JSON.stringify(q), 1000 + i, 1000 + i);
-  Object.values(OLGULAR).forEach(([q], i) => ekle(q, i));
+  const ekle = (q, i) => T.DB.db.prepare("INSERT INTO soru (id, s, t, d, json, durum, tarih, karar, govde, a, x) VALUES (?, ?, ?, ?, ?, 'onayli', ?, ?, ?, ?, ?)").run(q.id, q.s ?? "mat", q.t ?? "K", q.d ?? 1, JSON.stringify(q), 1000 + i, 1000 + i, JSON.stringify({ ...(q.p ? { p: q.p } : {}), q: q.q, o: q.o }), q.a ?? 0, q.x ?? "Çözüm");
+  Object.values(OLGULAR).forEach(([q], i) => ekle(q, i)); belgele(T.DB.db);
   const m = await import("../functions/api/sorular.js");
   const j = await (await m.onRequest({ request: new Request("https://akeakademi.com/api/sorular"), env: T.env })).json();
   const gorunen = new Set(j.sorular.map(q => q.id));

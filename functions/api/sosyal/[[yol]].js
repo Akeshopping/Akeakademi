@@ -5,7 +5,7 @@
 // Uçlar:
 //   GET  ben                         takma ad, bu haftanın puanı, üyelik sayıları
 //   POST takma {takma}               liglerde ve sıralamalarda görünen ad
-//   POST xp {d, y, deneme, odak}     çalışma puanı ekler (günlük üst sınır var)
+//   POST xp                          haftalık puanı sunucu kayıtlarından yeniden hesaplar (gövde YOK SAYILIR; eski sürümler sayı göndermeyi sürdürür)
 //   GET  lig                         liglerim ve haftalık sıralamaları
 //   POST lig/kur {ad}  · lig/katil {kod}  · lig/ayril {id}
 //   GET  sinif                       katıldığım ve öğretmeni olduğum sınıflar
@@ -17,15 +17,21 @@
 //   GET  canli/<id>/sorular          (deneme açıkken) cevapsız sorular; öğrencinin açılış anı D1'e kaydedilir
 //   POST canli/<id>/gonder {cevap}   (süre istemciden alınmaz; yanıt yalnızca {kaydedildi:true}, puan sonucZamani'ndan önce verilmez)
 //   GET  canli/<id>/sonuc            sıralama, cevap anahtarı ve çözümler yalnızca yeni gönderim kabul edilmeyen aşamada (sonucZamani)
-//   POST canli/olustur · canli/<id>/sil   (yönetici)
+//   POST canli/olustur · canli/<id>/sil   (yönetici; yalnız eğitmen onaylı sorular kabul edilir, içerik bankadan alınır)
+//   GET  canli/onayli                (yönetici) onaylı soru kimlikleri
 //   GET/POST oda {id}                odak odasında şu an kaç kişi var
 
-import { json, fail, sema, oturum, yoneticiMi, bugunIso } from "../../../lib/ortak.js";
+import { json, fail, sema, oturum, yoneticiMi } from "../../../lib/ortak.js";
+import { onayDurumu } from "../../../lib/iki-adim.js";
 import { ipHiz, hizSinir, bekleBaslik } from "../../../lib/hiz.js";
+import { onayliSorular, hepsiOnayli, onayliKimlikler } from "../../../lib/canli-soru.js";
 import { sosyalSema, haftaAnahtar, haftaBitis, davetKodu, kodTemiz, yeniId, net, takmaTemiz, takmaAl } from "../../../lib/sosyal.js";
+import { ligPuanlari, GUN_SINIR } from "../../../lib/lig-puan.js";
 
 const ODA_TAVAN = 20000;
-const SINIR = { ligUye: 8, ligKur: 3, ligKisi: 50, sinifKur: 10, sinifKisi: 300, sinifUye: 3, gunXp: 2500 };
+const SINIR = { ligUye: 8, ligKur: 3, ligKisi: 50, sinifKur: 10, sinifKisi: 300, sinifUye: 3 };
+const SAYIM = new Map();
+const ONAY = new Map();
 const ONBELLEK = new Map(); /* canlı deneme sıralaması önbelleği (bu sunucu örneğinde) */
 /* Sınırlar D1'de (lib/hiz.js): tüm Worker örneklerinde ortak ve atomik. Tablo yoksa engellemez (bellek içi yedek). */
 async function ipSinir(env, request, anahtar, adet, ms) { const h = await ipHiz(env, request, "s:" + anahtar, adet, ms); return h.izin ? null : fail(429, "cok_istek", "", bekleBaslik(h)); }
@@ -46,10 +52,6 @@ const durumOf = (c, now) => now < c.baslangic ? "yakinda" : now < bitisOf(c) ? "
 async function benzersizKod(env, tablo) {
   for (let i = 0; i < 6; i++) { const k = davetKodu(); if (!await env.DB.prepare(`SELECT 1 FROM ${tablo} WHERE kod = ?`).bind(k).first()) return k; }
   throw new Error("kod üretilemedi");
-}
-async function haftalikXp(env, kid, hafta) {
-  const r = await env.DB.prepare("SELECT xp FROM xp WHERE kid = ? AND hafta = ?").bind(kid, hafta).first();
-  return r ? r.xp || 0 : 0;
 }
 /* Öğretmen ekranında gösterilen çalışma özeti: yalnızca bilinen alanlar, sayılar sayı, metinler kısa düz metin olarak saklanır */
 const ozSayi = (v, ust) => { const n = Number(v); return Number.isFinite(n) ? Math.max(0, Math.min(ust || 1e6, n)) : 0; };
@@ -100,15 +102,21 @@ export async function onRequest({ request, env, params }) {
     const say = {}, benim = {};
     if (ids.length) {
       const q = ids.map(() => "?").join(",");
-      const s = await env.DB.prepare(`SELECT canli, COUNT(*) AS n FROM canli_sonuc WHERE canli IN (${q}) GROUP BY canli`).bind(...ids).all();
-      (s.results || []).forEach(r => say[r.canli] = r.n);
+      /* Katılım sayısı: kalabalık denemede sayım 20 sn bellekte tutulur (her liste isteği binlerce satır saymasın); az katılımda her zaman taze. */
+      const eksik = ids.filter(id => { const k = SAYIM.get(id); if (k && now - k.t < 20000) { say[id] = k.n; return false; } return true; });
+      if (eksik.length) { const s = await env.DB.prepare(`SELECT canli, COUNT(*) AS n FROM canli_sonuc WHERE canli IN (${eksik.map(() => "?").join(",")}) GROUP BY canli`).bind(...eksik).all(); if (SAYIM.size > 200) SAYIM.clear(); (s.results || []).forEach(r => { say[r.canli] = r.n; if (r.n >= 300) SAYIM.set(r.canli, { t: now, n: r.n }); }); }
       if (u) { const b = await env.DB.prepare(`SELECT canli, d, y, b, net FROM canli_sonuc WHERE kid = ? AND canli IN (${q})`).bind(u.id, ...ids).all(); const sz = {}; l.forEach(c => sz[c.id] = sonucOf(c)); (b.results || []).forEach(r => benim[r.canli] = now >= sz[r.canli] ? { kaydedildi: true, d: r.d, y: r.y, b: r.b, net: r.net } : { kaydedildi: true }); }
     }
-    return json(200, { simdi: now, denemeler: l.map(c => ({ id: c.id, baslik: c.baslik, tur: c.tur, baslangic: c.baslangic, bitis: bitisOf(c), sure: c.sure, adet: c.adet, durum: durumOf(c, now), sonucZamani: sonucOf(c), katilan: say[c.id] || 0, benim: benim[c.id] || null })) }, { "cache-control": "no-store" });
+    /* Soruları (hâlâ) onaylı olmayan gelecek ya da süren deneme öğrenciye "Ertelendi" görünür; açılış kapısı aşağıda ayrıca durur. Karar 60 sn bellekte tutulur. */
+    const bekler = {};
+    for (const c of l) { if (c.baslangic + c.sure * 60000 <= now) continue; const k = ONAY.get(c.id); if (k && now - k.t < 60000) { bekler[c.id] = k.v; continue; }
+      const r = await env.DB.prepare("SELECT sorular FROM canli WHERE id = ?").bind(c.id).first(); let v = true; try { v = !(await hepsiOnayli(env, JSON.parse(r.sorular))); } catch (e) { }
+      if (ONAY.size > 100) ONAY.clear(); ONAY.set(c.id, { t: now, v }); bekler[c.id] = v; }
+    return json(200, { simdi: now, denemeler: l.map(c => ({ ...(bekler[c.id] ? { onayBekler: true } : {}), id: c.id, baslik: c.baslik, tur: c.tur, baslangic: c.baslangic, bitis: bitisOf(c), sure: c.sure, adet: c.adet, durum: durumOf(c, now), sonucZamani: sonucOf(c), katilan: say[c.id] || 0, benim: benim[c.id] || null })) }, { "cache-control": "no-store" });
   }
 
   if (!u) return fail(401, "giris", "Bu özellik için giriş yap.");
-  const yon = yoneticiMi(env, u);
+  const yon = yoneticiMi(env, u) && (await onayDurumu(env, request, u.id)).gecti;   // yönetici yetkisi ikinci adım ister; geçmediyse sıradan öğrenci gibi davranılır
   /* Suistimale açık yazma işlemleri (kullanıcı başına, D1'de atomik): genel yazma bütçesi saatte 240; lig/sınıf kurma ve takma ad değiştirme saatte 10.
      Kur→ayrıl→kur döngüsüyle tablo şişirme ve takma ad değiştirme spamı bu sınırlarla kesilir; normal kullanımın çok üstündedir. */
   if (m === "POST" && YAZMA_YOLLARI.has(ad)) {
@@ -121,7 +129,7 @@ export async function onRequest({ request, env, params }) {
   if (ad === "ben" && m === "GET") {
     const hafta = haftaAnahtar(now);
     const [xp, lig, sinif, ogr] = await Promise.all([
-      haftalikXp(env, u.id, hafta),
+      ligPuanlari(env, [u.id], now, now).then(p => p.get(u.id)),
       env.DB.prepare("SELECT COUNT(*) AS n FROM lig_uye WHERE kid = ?").bind(u.id).first(),
       env.DB.prepare("SELECT COUNT(*) AS n FROM sinif_uye WHERE kid = ?").bind(u.id).first(),
       env.DB.prepare("SELECT COUNT(*) AS n FROM sinif WHERE ogretmen = ?").bind(u.id).first()
@@ -137,26 +145,22 @@ export async function onRequest({ request, env, params }) {
   }
   if (ad === "xp" && m === "POST") {
     { const red = await kisiSinir(env, u.id, "xp", 30, 60000); if (red) return red; }
-    const b = await govde(request);
-    const ham = tamSayi(b.d, 400) * 10 + tamSayi(b.y, 400) * 2 + tamSayi(b.deneme, 2) * 50 + tamSayi(b.odak, 6) * 25;
-    const hafta = haftaAnahtar(now), gun = bugunIso();
-    const r = await env.DB.prepare("SELECT xp, gun, gunxp FROM xp WHERE kid = ? AND hafta = ?").bind(u.id, hafta).first();
-    const gunxp = r && r.gun === gun ? r.gunxp || 0 : 0, ekle = Math.max(0, Math.min(ham, SINIR.gunXp - gunxp));
-    await env.DB.prepare("INSERT INTO xp (kid, hafta, xp, gun, gunxp) VALUES (?, ?, ?, ?, ?) ON CONFLICT (kid, hafta) DO UPDATE SET xp = xp + excluded.xp, gun = excluded.gun, gunxp = ?")
-      .bind(u.id, hafta, ekle, gun, gunxp + ekle, gunxp + ekle).run();
-    return json(200, { hafta, eklenen: ekle, xp: (r ? r.xp || 0 : 0) + ekle, sinir: gunxp + ekle >= SINIR.gunXp });
+    const hafta = haftaAnahtar(now), r = await env.DB.prepare("SELECT puan FROM lig_puan WHERE kid = ? AND hafta = ?").bind(u.id, hafta).first();
+    const xp = (await ligPuanlari(env, [u.id], now, now, true)).get(u.id);
+    return json(200, { hafta, eklenen: Math.max(0, xp - (r ? r.puan : 0)), xp, gunSiniri: GUN_SINIR });
   }
 
   /* ---------- arkadaş ligi ---------- */
   if (ad === "lig") {
     const alt = yol[1] || "";
     if (!alt && m === "GET") {
-      const hafta = haftaAnahtar(now), gecen = haftaAnahtar(now - 7 * 86400000);
+      const hafta = haftaAnahtar(now), gecen = now - 7 * 86400000;
       const { results: ligler } = await env.DB.prepare("SELECT l.id, l.ad, l.kod, l.sahip FROM lig_uye u JOIN lig l ON l.id = u.lig WHERE u.kid = ? ORDER BY u.tarih").bind(u.id).all();
       const out = [];
       for (const l of ligler || []) {
-        const { results: uy } = await env.DB.prepare("SELECT u.kid, COALESCE(t.ad, u.takma) AS takma, COALESCE(x.xp, 0) AS xp, COALESCE(g.xp, 0) AS gxp FROM lig_uye u LEFT JOIN takma t ON t.kid = u.kid LEFT JOIN xp x ON x.kid = u.kid AND x.hafta = ? LEFT JOIN xp g ON g.kid = u.kid AND g.hafta = ? WHERE u.lig = ?").bind(hafta, gecen, l.id).all();
-        const list = (uy || []).map(r => ({ takma: r.takma || "Öğrenci", xp: r.xp, gxp: r.gxp, ben: r.kid === u.id })).sort((a, b) => b.xp - a.xp || a.takma.localeCompare(b.takma, "tr"));
+        const { results: uy } = await env.DB.prepare("SELECT u.kid, COALESCE(t.ad, u.takma) AS takma FROM lig_uye u LEFT JOIN takma t ON t.kid = u.kid WHERE u.lig = ?").bind(l.id).all();
+        const kidler = (uy || []).map(r => r.kid), bu = await ligPuanlari(env, kidler, now, now), once = await ligPuanlari(env, kidler, gecen, now);
+        const list = (uy || []).map(r => ({ takma: r.takma || "Öğrenci", xp: bu.get(r.kid) || 0, gxp: once.get(r.kid) || 0, ben: r.kid === u.id })).sort((a, b) => b.xp - a.xp || a.takma.localeCompare(b.takma, "tr"));
         const g = list.slice().sort((a, b) => b.gxp - a.gxp)[0];
         out.push({ id: l.id, ad: l.ad, kod: l.kod, sahip: l.sahip === u.id, uyeler: list.map(({ gxp, ...r }) => r), gecenBirinci: g && g.gxp > 0 ? { takma: g.takma, xp: g.gxp, ben: g.ben } : null });
       }
@@ -275,13 +279,23 @@ export async function onRequest({ request, env, params }) {
 
   /* ---------- canlı deneme ---------- */
   if (ad === "canli") {
+    if (yol[1] === "onayli" && m === "GET") {
+      if (!yon) return fail(403, "yetki");
+      return json(200, { idler: await onayliKimlikler(env) }, { "cache-control": "no-store" });
+    }
     if (yol[1] === "olustur" && m === "POST") {
       if (!yon) return fail(403, "yetki");
       const b = await govde(request), sorular = Array.isArray(b.sorular) ? b.sorular : [];
       const baslangic = Math.floor(+b.baslangic || 0), sure = tamSayi(b.sure, 300), baslik = adTemiz(b.baslik);
       if (!baslik || baslangic < now - 3600000 || sure < 5) return fail(400, "gecersiz", "Başlık, başlangıç zamanı ve süreyi kontrol et.");
-      if (sorular.length < 5 || sorular.length > 200 || !sorular.every(q => q && typeof q.q === "string" && Array.isArray(q.o) && q.o.length === 5 && Number.isInteger(q.a) && q.a >= 0 && q.a < 5)) return fail(400, "sorular", "Sorular eksik ya da hatalı.");
-      const js = JSON.stringify(sorular); if (js.length > 2500000) return fail(413, "buyuk");
+      if (sorular.length < 5 || sorular.length > 200 || !sorular.every(q => q && typeof q === "object")) return fail(400, "sorular", "Sorular eksik ya da hatalı.");
+      /* Eğitmen onayı SUNUCUDA doğrulanır. İstemcinin gönderdiği metin, cevap ve çözüm yok sayılır; onaylı kayıttakiler kullanılır.
+         Bankadaki kayıtta şekil alanı yoktur: şekilli bir soru için onay, gönderilen şekli kapsamaz, o yüzden reddedilir. */
+      const idler = sorular.map(q => q.id), cift = idler.filter(id => typeof id === "string" && id);
+      if (new Set(cift).size !== cift.length) return fail(400, "sorular", "Aynı soru denemede iki kez olamaz.");
+      const onayli = await onayliSorular(env, idler), onaysiz = sorular.filter(q => !onayli.has(q.id) || q.fig);
+      if (onaysiz.length) return json(409, { error: "onaysiz_soru", message: `${onaysiz.length} soru onay bekliyor. Canlı deneme yalnız onayı tamamlanmış sorularla kurulabilir.`, onaysizAdet: onaysiz.length });
+      const js = JSON.stringify(idler.map(id => onayli.get(id))); if (js.length > 2500000) return fail(413, "buyuk");
       const secs = Array.isArray(b.secs) ? b.secs.slice(0, 20).map(x => ({ n: adTemiz(x.n), from: tamSayi(x.from, 200), to: tamSayi(x.to, 200) })) : [{ n: baslik, from: 0, to: sorular.length }];
       const id = yeniId("c");
       await env.DB.prepare("INSERT INTO canli (id, baslik, tur, baslangic, sure, adet, sorular, secs, tarih) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(id, baslik, adTemiz(b.tur).slice(0, 8), baslangic, sure, sorular.length, js, JSON.stringify(secs), now).run();
@@ -300,6 +314,9 @@ export async function onRequest({ request, env, params }) {
       if (durum === "yakinda") return fail(425, "erken", "Deneme henüz başlamadı.");
       if (benim) return fail(409, "gonderildi", "Bu denemeyi zaten gönderdin.");
       if (now > bitis - 60000) return fail(410, "bitti", "Deneme bitti.");
+      /* Onay kapısı ilk açılışta yeniden denetlenir: kurulduktan sonra onayı kalkan soru yeni öğrenciye gösterilmez. Denemeyi açmış öğrenci yarıda kalmaz. */
+      const acmis = await env.DB.prepare("SELECT 1 FROM canli_acilis WHERE canli = ? AND kid = ?").bind(c.id, u.id).first();
+      if (!acmis && !(await hepsiOnayli(env, JSON.parse(c.sorular)))) return fail(409, "onay_bekliyor", "Bu denemenin soruları eğitmen onayında; deneme şu an açılamıyor.");
       /* Açılış kaydı (kullanıcı + deneme bazında, İLK kayıt geçerli): cihaz/istek sayısı ne olursa olsun sıfırlanamaz, değiştirilemez. Kayıt yazılamazsa sorular VERİLMEZ. */
       await env.DB.prepare("INSERT OR IGNORE INTO canli_acilis (canli, kid, acilis) VALUES (?, ?, ?)").bind(c.id, u.id, now).run();
       const qs = JSON.parse(c.sorular).map(({ a, x, ...q }) => q);
@@ -342,15 +359,18 @@ export async function onRequest({ request, env, params }) {
       const temel = { id: c.id, baslik: c.baslik, tur: c.tur, baslangic: c.baslangic, bitis, sonucZamani: sonucOf(c), sure: c.sure, adet: c.adet, durum, katilan: say.n };
       if (!acikMi) return json(200, Object.assign(temel, { benim: benim ? { kaydedildi: true } : null, acik: false }), { "cache-control": "no-store" });
       let results;
+      let dagilim = taze ? onb.dagilim : null;
       if (taze) results = onb.results;
       else {
+        /* Sıra, her öğrenci için ayrı sayım yapmadan bellekteki dağılımdan bulunur: 10.000 kişi aynı anda bakınca D1 yalnız bir kez okunur */
+        dagilim = (await env.DB.prepare("SELECT net, sure, COUNT(*) AS n FROM canli_sonuc WHERE canli = ? GROUP BY net, sure").bind(c.id).all()).results || [];
         const r0 = await env.DB.prepare("SELECT s.kid, COALESCE(t.ad, 'Öğrenci') AS takma, s.d, s.y, s.b, s.net, s.sure FROM canli_sonuc s LEFT JOIN takma t ON t.kid = s.kid WHERE s.canli = ? ORDER BY s.net DESC, s.sure ASC LIMIT 100").bind(c.id).all();
-        results = r0.results; if (ONBELLEK.size > 50) ONBELLEK.clear(); ONBELLEK.set(c.id, { t: now, say, results });
+        results = r0.results; if (ONBELLEK.size > 50) ONBELLEK.clear(); ONBELLEK.set(c.id, { t: now, say, results, dagilim });
       }
       let sira = null;
-      if (ben) { const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM canli_sonuc WHERE canli = ? AND (net > ? OR (net = ? AND sure < ?))").bind(c.id, ben.net, ben.net, ben.sure).first(); sira = r.n + 1; }
+      if (ben) sira = 1 + dagilim.reduce((a, r) => a + (r.net > ben.net || (r.net === ben.net && r.sure < ben.sure) ? r.n : 0), 0);
       const ilk = (results || []).map((r, i) => ({ sira: i + 1, takma: String(r.takma || "Öğrenci").split(" ")[0], d: r.d, y: r.y, b: r.b, net: r.net, ben: r.kid === u.id }));
-      return json(200, Object.assign(temel, { benim: ben ? Object.assign({ kaydedildi: true }, ben) : null, acik: true, sira, siralama: ilk, sorular: JSON.parse(c.sorular), secs: JSON.parse(c.secs || "[]"), cevabim: benim ? JSON.parse(benim.cevap || "[]") : null }));
+      return json(200, Object.assign(temel, { benim: ben ? Object.assign({ kaydedildi: true }, ben) : null, acik: true, sira, siralama: ilk, sorular: ben || await hepsiOnayli(env, JSON.parse(c.sorular)) ? JSON.parse(c.sorular) : null, secs: JSON.parse(c.secs || "[]"), cevabim: benim ? JSON.parse(benim.cevap || "[]") : null }));
     }
     return fail(404, "yok");
   }

@@ -39,7 +39,7 @@ function panelYaz() {
 }
 
 /* ---------- ana başlatıcı ---------- */
-export function baslat({ kavram, sure = 2.6, kur, fov = 35, yolculuk = false }) {
+export function baslat({ kavram, sure = 2.6, sureSinema = 0, kur, fov = 35, yolculuk = false }) {
   panelYaz();
   const azHareket = (() => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches || depo("ake.hareket") === "kapali"; } catch (e) { return false; } })();
   const mobil = Math.min(innerWidth, innerHeight) < 700 || matchMedia("(pointer: coarse)").matches;
@@ -84,7 +84,7 @@ export function baslat({ kavram, sure = 2.6, kur, fov = 35, yolculuk = false }) 
     const d = "M6 60V32A26 26 0 0 1 32 6H58V60z M25 28v28h6V45.5l14.5 14.5H54L36 41.5 54 22.5v-.1h-8.3L31 38V28z";
     m.innerHTML = `<div class="mf-in"><svg class="mf-logo" viewBox="0 0 64 64"><defs><linearGradient id="mfg" gradientUnits="userSpaceOnUse" x1="-40" y1="0" x2="0" y2="40"><stop offset="0" stop-color="${(window.AKE_ACILIS||{}).isik||"#f27d6d"}"/><stop offset=".5" stop-color="${(window.AKE_ACILIS||{}).pale||"#fad6d0"}"/><stop offset="1" stop-color="${(window.AKE_ACILIS||{}).isik||"#f27d6d"}"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="110 0" dur="1.9s" begin="0.5s" fill="freeze"/></linearGradient></defs><path fill-rule="evenodd" fill="url(#mfg)" d="${d}"/><path class="mf-edge" fill="none" stroke="${(window.AKE_ACILIS||{}).pale||"#fad6d0"}" stroke-width=".9" stroke-linejoin="round" pathLength="100" d="${d}"/></svg><b class="mf-wm">AKE <span>Akademi</span></b></div>`;
     document.body.appendChild(m); void m.offsetWidth; m.classList.add("on");
-    setTimeout(bitir, 3000);
+    setTimeout(bitir, 1900); /* logo 1,8 sn'de tamamlanır; eskiden 3 sn bekliyordu */
   }
   function acilisBitir(kaydet, hizli) {
     oynuyor = false; D.classList.remove("oynuyor", "kilit"); setTimeout(() => kutu && kutu.classList.add("serbest"), 1000); durum.g = 1; if (kaydet !== false && !sinema) depo(anahtar, "goruldu");
@@ -127,7 +127,7 @@ export function baslat({ kavram, sure = 2.6, kur, fov = 35, yolculuk = false }) 
   function adim(z) {
     dongu = 0; if (kayit) return;
     const dt = son ? Math.min(.05, (z - son) / 1000) : .016; son = z; durum.dt = dt; durum.t += dt;
-    if (oynuyor) { acilisT += Math.min(dt, .066); durum.g = clamp(acilisT / sure); if (durum.g > .72) D.classList.remove("oynuyor"); if (durum.g >= 1) acilisBitir(); }
+    if (oynuyor) { /* ana sitedeki açılış GERÇEK süreyle ilerler: yavaş GL'de kare atlar ama süre uzamaz */ if (sinema) { if (!acilisBasi) acilisBasi = z; acilisT = (z - acilisBasi) / 1000; } else acilisT += Math.min(dt, .066); durum.g = clamp(acilisT / (sinema && sureSinema ? sureSinema : sure)); if (durum.g > .72) D.classList.remove("oynuyor"); if (durum.g >= 1) acilisBitir(); }
     const k = 1 - Math.exp(-dt * 3); durum.fx += (hedefFare.x - durum.fx) * k; durum.fy += (hedefFare.y - durum.fy) * k;
     if (mobil) { durum.fx = Math.sin(durum.t * .25) * .25; durum.fy = Math.cos(durum.t * .2) * .12; }
     ciz();

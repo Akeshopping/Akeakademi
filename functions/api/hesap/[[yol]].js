@@ -15,6 +15,7 @@
 //   GET  kota                         ücretsiz kalan hak (günlük soru, aylık deneme)
 //   POST kota {tur, adet}             ücretsiz hak ayırır (tur: soru | deneme); biterse 402
 //   POST cikis                        oturumu kapatır
+//   GET  oturumlar / POST oturumlar-kapat   açık oturum sayısı / bu cihaz dışındakileri kapatır
 //   GET  google / google-donus        Google ile giriş
 //   GET  veri                         hesaptaki çalışma verisi (alanlar) + her alanın sürümü (u)
 //   PUT  veri/<alan>                  bir alanı kaydeder; gövdede "_b" (okunan sürüm) varsa KOŞULLU yazar (araya yazma girdiyse 409)
@@ -25,7 +26,8 @@
 //   POST sil                          hesabı ve verilerini siler
 
 import { ipHiz, bekleBaslik, kodDenemeSinir } from "../../../lib/hiz.js";
-import { json, fail, sha256, sema, oturum, bearerToken, oturumAc, cerez, cerezYaz, kullaniciBulVeyaAc, yoneticiMi, aktifPaket, kodBagla, kullanimAl, limitler, epostaGonder, epostaSablon, bekleyenKodlariBagla } from "../../../lib/ortak.js";
+import { kapaliOlanlar, bakimYaniti } from "../../../lib/salter.js";
+import { json, fail, sha256, rastgele, esitMi, sema, oturum, bearerToken, oturumAc, cerez, cerezYaz, kullaniciBulVeyaAc, yoneticiMi, aktifPaket, kodBagla, kullanimAl, limitler, epostaGonder, epostaSablon, bekleyenKodlariBagla } from "../../../lib/ortak.js";
 import { sosyalSilIslemleri } from "../../../lib/sosyal.js";
 import { magazaModu, URUNLER, satisaAcikUrunler, hesapKimligi, dogrula, uygula, googleOnayla, hesapIslemleri, islemJson, yenile as magazaYenile } from "../../../lib/magaza.js";
 import { kotaDurum, kotaAl, kotaKorumaYaz, kotaTemizle, ucretsizLimit } from "../../../lib/kota.js";
@@ -54,6 +56,8 @@ async function govde(request) { try { return await request.json(); } catch (e) {
 /* IP başına sınır: bellek içi Map yerine D1 (lib/hiz.js) — tüm Worker örneklerinde ortak, atomik. Tablo yoksa engellemez (bellek içi yedek). */
 /* Sınır aşıldıysa 429 yanıtı (Retry-After ile), değilse null döner. */
 async function ipSinir(env, request, anahtar, adet, ms) { const h = await ipHiz(env, request, "h:" + anahtar, adet, ms); return h.izin ? null : fail(429, "cok_istek", "", bekleBaslik(h)); }
+const yeniKapali = async (env, alan, deger) => (await kapaliOlanlar(env)).has("kayit") && !(await env.DB.prepare(`SELECT 1 FROM kullanici WHERE ${alan === "google" ? "google" : "eposta"} = ?`).bind(deger).first());
+const s256 = async v => btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v))))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const kullaniciJson = (env, u) => ({ id: u.id, eposta: u.eposta || "", ad: u.ad || "", yonetici: yoneticiMi(env, u) });
 
 export async function onRequest({ request, env, params }) {
@@ -112,6 +116,7 @@ export async function onRequest({ request, env, params }) {
     if (hash !== kayit.hash) return kodHatasi();
     const tuk = await env.DB.prepare("UPDATE giris SET hash = NULL, deneme = 0 WHERE eposta = ? AND hash = ? AND bitis > ?").bind(eposta, hash, Date.now()).run();
     if (!degisti(tuk)) return kodHatasi();
+    if (await yeniKapali(env, "eposta", eposta)) return bakimYaniti("kayit");
     const kid = await kullaniciBulVeyaAc(env, { eposta }), c = await oturumAc(env, kid);
     await bekleyenKodlariBagla(env, kid, eposta).catch(() => { });
     const u = { id: kid, eposta, ad: "" }, y = { kullanici: kullaniciJson(env, u), paket: await aktifPaket(env, kid), ucretsiz: await kotaDurum(env, kid).catch(() => null) };
@@ -123,22 +128,25 @@ export async function onRequest({ request, env, params }) {
   /* ---------- Google ile giriş ---------- */
   if (ad === "google" && m === "GET") {
     if (!env.GOOGLE_CLIENT_ID) return Response.redirect(url.origin + "/#hesap", 302);
-    const state = crypto.randomUUID(), redir = url.origin + "/api/hesap/google-donus";
-    const q = new URLSearchParams({ client_id: env.GOOGLE_CLIENT_ID, redirect_uri: redir, response_type: "code", scope: "openid email profile", state, prompt: "select_account" });
-    return new Response(null, { status: 302, headers: { location: "https://accounts.google.com/o/oauth2/v2/auth?" + q, "set-cookie": cerezYaz("ake_g", state, 600) } });
+    const state = rastgele(16), dogrulayici = rastgele(32), nonce = rastgele(16), redir = url.origin + "/api/hesap/google-donus";
+    const q = new URLSearchParams({ client_id: env.GOOGLE_CLIENT_ID, redirect_uri: redir, response_type: "code", scope: "openid email profile", state, nonce, code_challenge: await s256(dogrulayici), code_challenge_method: "S256", prompt: "select_account" });
+    return new Response(null, { status: 302, headers: { location: "https://accounts.google.com/o/oauth2/v2/auth?" + q, "set-cookie": cerezYaz("ake_g", [state, dogrulayici, nonce].join("."), 600) } });
   }
   if (ad === "google-donus" && m === "GET") {
     const hata = r => new Response(null, { status: 302, headers: { location: url.origin + "/#hesap?hata=" + r, "set-cookie": cerezYaz("ake_g", "", 0) } });
     const code = url.searchParams.get("code"), state = url.searchParams.get("state");
-    if (!code || !state || state !== cerez(request, "ake_g")) return hata("google");
+    const gz = cerez(request, "ake_g").split(".");
+    if (!code || !state || gz.length !== 3 || !gz[1] || !gz[2] || !esitMi(state, gz[0])) return hata("google");
     const t = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({ code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET || "", redirect_uri: url.origin + "/api/hesap/google-donus", grant_type: "authorization_code" }) }).catch(() => null);
+      body: new URLSearchParams({ code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET || "", redirect_uri: url.origin + "/api/hesap/google-donus", grant_type: "authorization_code", code_verifier: gz[1] }) }).catch(() => null);
     if (!t || !t.ok) { console.error("google token", t && t.status, t && (await t.text().catch(() => "")).slice(0, 200)); return hata("google"); }
     const tj = await t.json().catch(() => ({}));
     let p = {};
     try { let s = String(tj.id_token || "").split(".")[1].replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; p = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s), c => c.charCodeAt(0)))); } catch (e) { return hata("google"); }
     /* Belirteç doğrudan Google'ın sunucusundan alındı; yine de temel alanlar kontrol edilir */
     if (p.aud !== env.GOOGLE_CLIENT_ID || !/accounts\.google\.com$/.test(p.iss || "") || (p.exp || 0) * 1000 < Date.now() || !p.email || !p.email_verified) return hata("google");
+    if (p.nonce !== gz[2]) return hata("google");   // bu giriş isteği için üretilmiş belirteç
+    if (await yeniKapali(env, "google", "g:" + p.sub) && await yeniKapali(env, "eposta", String(p.email).toLowerCase())) return hata("bakim");
     const kid = await kullaniciBulVeyaAc(env, { eposta: p.email, ad: p.given_name || p.name || "", google: "g:" + p.sub });
     await bekleyenKodlariBagla(env, kid, p.email).catch(() => { });
     const c = await oturumAc(env, kid);
@@ -161,6 +169,11 @@ export async function onRequest({ request, env, params }) {
     const b = await govde(request), r = await kotaAl(env, u.id, String(b.tur || ""), b.adet);
     if (r.hata) return json(r.durum || 400, { error: r.hata, ...r });
     return json(200, r);
+  }
+  if (ad === "oturumlar" && m === "GET") { const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM oturum WHERE kid = ? AND bitis > ?").bind(u.id, Date.now()).first(); return json(200, { adet: r.n }); }
+  if (ad === "oturumlar-kapat" && m === "POST") {   // bu cihaz açık kalır; öbürlerinin anahtarı o anda geçersiz olur
+    const t = bearerToken(request) !== null ? bearerToken(request) : cerez(request, "ake_s"), r = await env.DB.prepare("DELETE FROM oturum WHERE kid = ? AND hash != ?").bind(u.id, await sha256(t)).run();
+    return json(200, { ok: true, kapatilan: r.meta.changes });
   }
   if (ad === "cikis" && m === "POST") {
     const t = bearerToken(request) !== null ? bearerToken(request) : cerez(request, "ake_s"); if (t) await env.DB.prepare("DELETE FROM oturum WHERE hash = ?").bind(await sha256(t)).run();
@@ -188,7 +201,7 @@ export async function onRequest({ request, env, params }) {
        Yeni sürüm sunucuda atanır (>= b+1) ve belgenin _u alanına yazılır. "_b" yoksa eski (son-yazan-kazanır, _u karşılaştırmalı) davranış sürer. */
     if (o && typeof o === "object" && Object.prototype.hasOwnProperty.call(o, "_b")) {
       const b = o._b; if (!Number.isSafeInteger(b) || b < 0) return fail(400, "_b");
-      const yeni = Math.max(Date.now(), b + 1); delete o._b; o._u = yeni;
+      const simdiB = Date.now(), yeni = b > simdiB + 600000 ? simdiB : Math.max(simdiB, b + 1); delete o._b;   /* ileri tarihli (bozuk) sürüm yayılmaz: sınırın üstündeki b yerine sunucu saati */ o._u = yeni;
       const ham2 = JSON.stringify(o); if (ham2.length > 262144) return fail(413, "buyuk");
       const yaz = b === 0
         ? await env.DB.prepare("INSERT INTO veri (kid, alan, json, u) VALUES (?, ?, ?, ?) ON CONFLICT (kid, alan) DO NOTHING").bind(u.id, alan, ham2, yeni).run()
@@ -196,10 +209,13 @@ export async function onRequest({ request, env, params }) {
       if (!degisti(yaz)) { const var_ = await env.DB.prepare("SELECT u FROM veri WHERE kid = ? AND alan = ?").bind(u.id, alan).first(); return json(409, { error: "eski", u: var_ ? var_.u : 0 }); }
       return json(200, { ok: true, u: yeni });
     }
-    const yeniU = Number(o && o._u) || Date.now();
+    /* İSTEMCİ SAATİ SINIRI: yanlış saatli (ya da kurcalanmış) cihaz _u'yu çok ileri yazarsa, sonraki tüm yazmalar "daha yeni kayıt var" diye 409 alıp hesap verisi kilitlenirdi.
+       Sürüm en çok sunucu saatinin 10 dakika ilerisine çekilir; geçmiş zaman damgaları olduğu gibi kalır (çevrimdışı yazılmış kayıtlar eski kalır). */
+    const yeniU = Math.min(Number(o && o._u) || Date.now(), Date.now() + 600000);
     /* Daha yeni kayıt varsa üzerine yazma (iki cihaz aynı anda). Karşılaştırma ve yazma TEK atomik komuttur (önce oku, sonra yaz yarışı yok):
        eşzamanlı iki yazmadan eskisi, sıralama ne olursa olsun yenisinin üstüne yazamaz. Etkilenen satır 0 ise daha yeni kayıt vardır → 409. */
-    const yaz = await env.DB.prepare("INSERT INTO veri (kid, alan, json, u) VALUES (?, ?, ?, ?) ON CONFLICT (kid, alan) DO UPDATE SET json = excluded.json, u = excluded.u WHERE veri.u <= excluded.u").bind(u.id, alan, ham1, yeniU).run();
+    /* KURTARMA: kayıtlı sürüm sınırın ÜSTÜNDEYSE (eski sürümün ya da yanlış saatin bıraktığı bozuk kayıt) yazma kabul edilir; yoksa hesap kalıcı 409'da kalırdı. */
+    const yaz = await env.DB.prepare("INSERT INTO veri (kid, alan, json, u) VALUES (?, ?, ?, ?) ON CONFLICT (kid, alan) DO UPDATE SET json = excluded.json, u = excluded.u WHERE veri.u <= excluded.u OR veri.u > ?").bind(u.id, alan, ham1, yeniU, Date.now() + 600000).run();
     if (!degisti(yaz)) { const var_ = await env.DB.prepare("SELECT u FROM veri WHERE kid = ? AND alan = ?").bind(u.id, alan).first(); return json(409, { error: "eski", u: var_ ? var_.u : 0 }); }
     return json(200, { ok: true });
   }
@@ -214,7 +230,7 @@ export async function onRequest({ request, env, params }) {
     if (!alt && m === "GET") {
       await magazaYenile(env, u.id).catch(() => { });
       const kim = await hesapKimligi(env, u.id);
-      return json(200, { mod, urunler: satisaAcikUrunler(env).map(id => ({ id, plan: URUNLER[id].plan, donem: URUNLER[id].donem })), hesapKimligi: kim, islemler: (await hesapIslemleri(env, u.id)).map(islemJson), paket: await aktifPaket(env, u.id), haklar: haklarJson(env) });
+      return json(200, { mod, urunler: ((await kapaliOlanlar(env)).has("odeme") ? [] : satisaAcikUrunler(env)).map(id => ({ id, plan: URUNLER[id].plan, donem: URUNLER[id].donem })), hesapKimligi: kim, islemler: (await hesapIslemleri(env, u.id)).map(islemJson), paket: await aktifPaket(env, u.id), haklar: haklarJson(env) });
     }
     if ((alt === "dogrula" || alt === "geri-yukle") && m === "POST") {
       { const red = await ipSinir(env, request, "magaza", 60, 3600000); if (red) return red; }
@@ -259,6 +275,9 @@ export async function onRequest({ request, env, params }) {
       ["net_kurtarma_neden", "DELETE FROM net_kurtarma_neden WHERE kid = ?"],
       ["net_kurtarma_gorev", "DELETE FROM net_kurtarma_gorev WHERE kid = ?"],
       ["soru_rapor", "DELETE FROM soru_rapor WHERE kid = ?"],
+      ["yonetici_2fa", "DELETE FROM yonetici_2fa WHERE kid = ?"],
+      ["yonetici_onay", "DELETE FROM yonetici_onay WHERE kid = ?"],
+      ["guvenlik_olay", "UPDATE guvenlik_olay SET kid = NULL WHERE kid = ?"],
       ["magaza_islem", "UPDATE magaza_islem SET kid = 'silindi' WHERE kid = ?"]   // işlem başka hesaba geçmesin; abonelik mağazadan iptal edilmelidir
     ];
     let varOlan;
@@ -278,6 +297,7 @@ export async function onRequest({ request, env, params }) {
       env.DB.prepare("DELETE FROM veri WHERE kid = ?").bind(u.id),
       env.DB.prepare("DELETE FROM oturum WHERE kid = ?").bind(u.id),
       env.DB.prepare("DELETE FROM kullanim WHERE kid = ?").bind(u.id),
+      env.DB.prepare("DELETE FROM ai_sayac WHERE anahtar IN (?, ?)").bind("k:" + u.id, "x:" + u.id),
       env.DB.prepare("DELETE FROM ucretsiz WHERE kid = ?").bind(u.id),
       env.DB.prepare("UPDATE kod SET kid = 'silindi' WHERE kid = ?").bind(u.id),
       env.DB.prepare("DELETE FROM giris WHERE eposta = ?").bind(u.eposta || ""),

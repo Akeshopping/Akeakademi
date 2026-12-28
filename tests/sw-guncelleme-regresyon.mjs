@@ -58,7 +58,7 @@ S.s = "V2"; const stale = await p.evaluate(() => fetch("/index.html").then(r => 
 console.log("BİLGİ  B0 (hata yeniden üretimi) eski worker V2 yayınlanmışken alt istek:", /V1/.test(stale) && !/V2/.test(stale) ? "V1 (eski hata gözlendi)" : "V2 (arka plan güncellemesi öne geçti, zamanlama)");
 yuk = 0; await p.goto(B + "/");
 t("B1 normal yeniden açışta V2 geldi", (await surum()) === "V2", String(await surum()));
-const gecti = await bekle(async () => { const k = Object.keys(await onbellek()); const ctrl = await p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return r && r.active ? r.active.scriptURL : ""; }); return k.includes("ake-s2") && !k.includes("ake-b7d41e09c2"); });
+const gecti = await bekle(async () => { const k = Object.keys(await onbellek()); const ctrl = await p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return r && r.active ? r.active.scriptURL : ""; }); return k.includes("ake-s3") && !k.includes("ake-b7d41e09c2"); });
 t("B2 yeni worker devraldı, eski önbellek (ake-b7d41e09c2) silindi", gecti, JSON.stringify(Object.keys(await onbellek())));
 await bekle(async () => (await surum()) === "V2");
 const v2fetch = await p.evaluate(() => fetch("/index.html").then(r => r.text())); t("B3 alt istek de artık V2 veriyor (eski sürüm takılı kalmıyor)", /content="V2"/.test(v2fetch) && !/content="V1"/.test(v2fetch));

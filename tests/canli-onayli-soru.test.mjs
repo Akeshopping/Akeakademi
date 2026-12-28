@@ -64,6 +64,11 @@ test("denetimden önce kurulmuş, kimliği olmayan sorulu eski deneme açılmaz"
   O.T.DB.db.prepare("INSERT INTO canli (id, baslik, tur, baslangic, sure, adet, sorular, secs, tarih) VALUES ('ceski', 'eski', 'TYT', ?, 60, 5, ?, '[]', 0)").run(Date.now() - 60000, JSON.stringify(T5.map(() => ({ q: "ESKI", o: ["1", "2", "3", "4", "5"], a: 0, x: "" }))));
   const r = await O.sos("canli/ceski/sorular", { m: "GET", u: O.A }); assert.equal(r.s, 409); assert.ok(!r.t.includes("ESKI"));
 });
+test("listede: soruları onaylı olmayan gelecek deneme 'onayBekler' taşır, onaylı olan taşımaz; soru metni listeye girmez", async () => {
+  const O = await ortam(), t = Date.now(), ek = (id, idler) => O.T.DB.db.prepare("INSERT INTO canli (id, baslik, tur, baslangic, sure, adet, sorular, secs, tarih) VALUES (?, 'plan', 'TYT', ?, 60, 5, ?, '[]', 0)").run(id, t + 6 * 864e5, JSON.stringify(idler.map(x => soru(x))));
+  ek("cplan1", ["b-0", "b-1", "b-2", "b-3", "b-4"]); ek("cplan2", T5); ek("cplan3", T5.map(() => undefined));
+  const r = await O.sos("canli", { m: "GET", u: O.A }), k = id => r.j.denemeler.find(x => x.id === id).onayBekler; assert.deepEqual([k("cplan1"), k("cplan2"), k("cplan3")], [true, undefined, true]); assert.ok(!r.t.includes("istemci"));
+});
 test("biten denemede onaysız soruların metni ve anahtarı katılmayan hesaba verilmez; katılan kendi sonucunu tam görür", async () => {
   const O = await ortam(), t = Date.now();
   O.T.DB.db.prepare("INSERT INTO canli (id, baslik, tur, baslangic, sure, adet, sorular, secs, tarih) VALUES ('cbitti', 'biten', 'TYT', ?, 10, 5, ?, '[]', 0)").run(t - 3600000, JSON.stringify(["b-0", "b-1", "b-2", "b-3", "b-4"].map(id => soru(id))));

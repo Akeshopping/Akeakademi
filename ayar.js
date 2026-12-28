@@ -6,6 +6,7 @@
    Ödeme linkleri Shopier ürün linkleridir. Fiyat değiştirirsen Shopier'deki ürün fiyatını da aynı yap. */
 window.AKE_AYAR = {
   satis: "kapali",    // Web'de yeni paket satışı: "acik" ya da "kapali". Kapalıyken var olan üyelikler, erişim kodları ve gelen siparişler çalışmaya devam eder.
+  sinif: "kapali",    // Sınıfım ve veli raporu: "acik" ya da "kapali". KVKK kararı gelene kadar kapalı. Açmak için ayrıca Cloudflare'de AKE_ACIK=sinif gerekir.
   adSoyad: "Ali Kaan Eren",   // Ad soyad ya da şirket unvanı (satıcı / veri sorumlusu)
   adres: "Güneşler Yeni Mahalle 5203. Sokak No:4 Kat:1 Adapazarı/Sakarya",   // Açık adres
   eposta: "info@akeakademi.com",   // İletişim e-postası

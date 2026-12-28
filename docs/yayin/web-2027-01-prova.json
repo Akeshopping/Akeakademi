@@ -1,5 +1,5 @@
 {
- "tarih": "2026-12-28T10:31:01.828Z",
+ "tarih": "2026-12-28T13:20:35.897Z",
  "sonuc": [
   {
    "ad": "Yedek alınır ve sağlam çıkar (wrangler d1 export)",
@@ -135,6 +135,26 @@
    "ad": "Son hâlin yedeği alınır ve sağlam çıkar",
    "ok": true,
    "not": "34 tablo"
+  },
+  {
+   "ad": "Geçişten sonra: yeni sipariş, yeni ilerleme, silinen hesap ve 300 KB'lık canlı deneme kaydı oluşur",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Bakım anahtarı: AKE_BAKIM=1 iken hiçbir kayıt yazılmaz; soru listesi açık kalır; sipariş bildirimi 503 alır",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Yalnız sorular bozulursa: soru tablosu geri gelir, sonradan gelen öğrenci ve sipariş kayıtlarının tek satırı değişmez",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Veritabanı tümden geri sarılırsa: sonraki yedekteki öğrenci, üyelik, sipariş ve silinen hesap birebir geri konur",
+   "ok": true,
+   "not": "en uzun ifade 36070 bayt"
   }
  ]
 }

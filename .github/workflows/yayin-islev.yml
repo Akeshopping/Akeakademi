@@ -20,6 +20,7 @@ jobs:
       matrix:
         include:
           - { ad: "Chrome · masaüstü", os: ubuntu-latest, t: chrome, c: masaustu }
+          - { ad: "Chrome · masaüstü · tam soru havuzu", os: ubuntu-latest, t: chrome, c: masaustu, soru: tam }
           - { ad: "Edge · masaüstü", os: ubuntu-latest, t: msedge, c: masaustu }
           - { ad: "Firefox · masaüstü", os: ubuntu-latest, t: firefox, c: masaustu }
           - { ad: "WebKit motoru · masaüstü (Safari DEĞİL)", os: ubuntu-latest, t: webkit, c: masaustu }
@@ -33,21 +34,21 @@ jobs:
       - run: npm install --no-save --no-audit --no-fund playwright miniflare@4 esbuild
       - run: npx playwright install --with-deps ${{ matrix.t }}
       - name: İşlev testi
-        env: { TARAYICI: "${{ matrix.t }}", CIHAZ: "${{ matrix.c }}", KANIT: kanit }
+        env: { TARAYICI: "${{ matrix.t }}", CIHAZ: "${{ matrix.c }}", KANIT: kanit, SORU: "${{ matrix.soru || 'canli' }}" }
         run: node --no-warnings tests/yayin/islev.mjs
   apple:
     if: github.event.label.name == 'yayin-islev'
     name: "${{ matrix.ad }}"
-    runs-on: macos-latest
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
       max-parallel: 1   # macOS makinesi az: sırada 15 dakika bekleyen iş GitHub'ca iptal ediliyor (koşu 52285020914)
       matrix:
         include:
-          - { ad: "Gerçek Safari · macOS", t: safari, c: masaustu }
-          - { ad: "Safari · iPhone SİMÜLATÖRÜ", t: ios-iphone, c: iphone }
-          - { ad: "Safari · iPad SİMÜLATÖRÜ", t: ios-ipad, c: ipad }
+          - { ad: "Gerçek Safari · macOS 15", t: safari, c: masaustu, os: macos-15 }   # macOS 26 makinesi düz sayfayı da çizmiyor (koşu 52296733768)
+          - { ad: "Safari · iPhone SİMÜLATÖRÜ", t: ios-iphone, c: iphone, os: macos-latest }
+          - { ad: "Safari · iPad SİMÜLATÖRÜ", t: ios-ipad, c: ipad, os: macos-latest }
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ github.event.pull_request.head.sha }}" }
@@ -62,7 +63,7 @@ jobs:
           U=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('$T')][-1])")
           xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" -b; xcrun simctl list devices booted
       - name: İşlev testi
-        env: { TARAYICI: "${{ matrix.t }}", CIHAZ: "${{ matrix.c }}", KANIT: kanit }
+        env: { TARAYICI: "${{ matrix.t }}", CIHAZ: "${{ matrix.c }}", KANIT: kanit, SORU: "${{ matrix.soru || 'canli' }}" }
         run: node --no-warnings tests/yayin/islev.mjs
       - name: Küçük kanıt görüntüleri (günlüğe; sentetik hesap)
         if: always()

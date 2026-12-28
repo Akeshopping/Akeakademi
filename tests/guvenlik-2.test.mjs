@@ -72,7 +72,7 @@ test("başka siteden gelen yazma isteği bütün API uçlarında reddedilir", as
   const c = { cookie: "ake_s=" + "a".repeat(64) };
   for (const y of ["/api/hesap/sil", "/api/hesap/cikis", "/api/hesap/oturumlar-kapat", "/api/hesap/kod-bagla", "/api/hesap/veri/plan", "/api/ai", "/api/sosyal/sinif/katil", "/api/soru/oturum", "/api/bildirim/iptal", "/api/yonetim/salter"]) {
     for (const ek of [{ origin: "https://kotu.example" }, { origin: "null" }, { origin: "https://www.akeakademi.com" }, { origin: "http://akeakademi.com" }, { "sec-fetch-site": "cross-site" }, { referer: "https://kotu.example/x" }, {}]) assert.equal((await iste(y, { ek: { ...c, ...ek } })).status, 403, y + JSON.stringify(ek));
-    for (const ek of [{ origin: KOK }, { "sec-fetch-site": "same-origin" }, { referer: KOK + "/" }]) assert.equal((await iste(y, { ek: { ...c, ...ek } })).status, 200, y);
+    for (const ek of [{ origin: KOK }, { "sec-fetch-site": "same-origin" }, { referer: KOK + "/" }]) assert.equal((await iste(y, { ek: { ...c, ...ek }, env: { ...T.env, AKE_ACIK: "sinif" } })).status, 200, y);   /* sınıf ilk sürümde kapalı gelir: kaynak denetimi açık hâlinde sınanır */
   }
   assert.equal((await iste("/api/hesap/kod-dogrula", { ek: { origin: "https://kotu.example" } })).status, 403, "başka hesaba sokma");
 });
@@ -87,6 +87,7 @@ test("her bölüm ayrı kapanır; kapanan bölüm anlaşılır 503 verir, öbür
   assert.equal((await s("ai", true)).s, 200); let r = await iste("/api/ai"); assert.equal(r.status, 503); assert.equal((await r.json()).error, "bakim"); assert.equal((await iste("/api/sosyal/lig", { m: "GET" })).status, 200);
   assert.equal((await s("ai", false)).s, 200); assert.equal((await iste("/api/ai")).status, 200);
   await s("canli", true); assert.equal((await iste("/api/sosyal/canli/c1/sorular", { m: "GET" })).status, 503); assert.equal((await iste("/api/sosyal/canli/c1/gonder")).status, 200, "başlayan öğrencinin cevabı kabul edilir"); assert.equal((await iste("/api/sosyal/canli/c1/sonuc", { m: "GET" })).status, 200); await s("canli", false);
+  { const r = await s("sinif", false); assert.deepEqual([r.s, r.j.error], [409, "karar_bekliyor"], "KVKK kararını bekleyen bölüm düğmeyle açılmaz"); assert.equal((await iste("/api/sosyal/sinif", { m: "GET" })).status, 503); }
   assert.equal((await s("yok", true)).s, 400); assert.equal((await s("__proto__", true)).s, 400); assert.equal((await s("ai", "evet")).s, 400);
   for (const y of ["/api/shopier", "/api/magaza/google", "/api/hesap/ben", "/api/soru/oturum", "/api/yonetim/salter"]) assert.equal(yolSalteri(y, "POST"), null, y + " şalterle kapanmaz");
 });
@@ -126,4 +127,14 @@ test("yöneticinin hesabı silinince ikinci adım ve kimliği de silinir", async
   const h = await al("functions/api/hesap/[[yol]].js"); assert.equal(sql("SELECT 1 FROM yonetici_2fa").length, 1);
   assert.equal((await h.onRequest({ request: new Request(KOK + "/api/hesap/sil", { method: "POST", headers: { cookie: T.y.cookie } }), env: T.env, params: { yol: ["sil"] } })).status, 200);
   assert.equal(sql("SELECT (SELECT COUNT(*) FROM yonetici_2fa) + (SELECT COUNT(*) FROM yonetici_onay) + (SELECT COUNT(*) FROM guvenlik_olay WHERE kid IS NOT NULL) AS n")[0].n, 0);
+});
+test("ilk sürüm: sınıf kapalı gelir, öğrenci ayrılabilir; AKE_ACIK ile açılır", async () => {
+  hizSil(); for (const y of ["/api/sosyal/sinif", "/api/sosyal/sinif/kur", "/api/sosyal/sinif/katil", "/api/sosyal/sinif/s1", "/api/sosyal/ozet"]) for (const m of ["GET", "POST"]) assert.equal((await iste(y, { m })).status, 503, y);
+  assert.equal((await iste("/api/sosyal/sinif/ayril")).status, 200, "ayrılmak serbest"); assert.equal((await iste("/api/sosyal/lig", { m: "GET" })).status, 200);
+  assert.equal((await iste("/api/sosyal/sinif", { m: "GET", env: { ...T.env, AKE_ACIK: "sinif" } })).status, 200);
+});
+test("ilk sürüm: güvenlik kaydına kimlik, IP özeti ve sipariş numarası yazılmaz; AKE_OLAY_KIMLIK=1 ile yazılır", async () => {
+  const istek = new Request(KOK + "/x", { headers: { "cf-connecting-ip": "10.9.8.7" } }), son = () => sql("SELECT kid, ip, ayrinti FROM guvenlik_olay ORDER BY id DESC LIMIT 1")[0], b = { kid: "u0123456789", request: istek, ayrinti: "Sipariş 987654321: 1 üyelik kapatıldı" };
+  await olayYaz({ ...T.env, AKE_OLAY_KIMLIK: "" }, { tur: "odeme_iade", ...b }); let o = son(); assert.deepEqual([o.kid, o.ip, o.ayrinti], [null, null, "Sipariş [kimlik] 1 üyelik kapatıldı"]);
+  await olayYaz({ ...T.env, AKE_OLAY_KIMLIK: "1" }, { tur: "odeme_iade", ...b }); o = son(); assert.equal(o.kid, "u0123456789"); assert.match(o.ip, /^[0-9a-f]{12}$/); assert.match(o.ayrinti, /987654321/);
 });

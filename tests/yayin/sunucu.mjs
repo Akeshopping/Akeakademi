@@ -8,7 +8,7 @@ import path from "node:path";
 const g = createRequire((process.env.YUK_PAKET || process.cwd() + "/node_modules") + "/x.js"), { Miniflare } = g("miniflare"), esbuild = g("esbuild");
 export const sha = s => createHash("sha256").update(s).digest("hex"), GUN = 86400000;
 const TUR = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".png": "image/png", ".ico": "image/x-icon", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json", ".css": "text/css", ".xml": "text/xml", ".txt": "text/plain", ".webp": "image/webp", ".glb": "model/gltf-binary" };
-/* TYT ve AYT'nin her dersinden onaylı sentetik soru; "az" kipinde canlıdaki gibi yalnız 166 soru, dört ders */
+/* TYT ve AYT'nin her dersinden onaylı sentetik soru; "canli" kipinde canlıdaki 166 sorunun gerçek ders, konu ve zorluk dağılımı (metinler yine sentetik) */
 const HEP = ["turkce", "tarih", "cografya", "felsefe", "din", "mat", "geo", "fizik", "kimya", "biyoloji", "amat", "afizik", "akimya", "abiyoloji", "edebiyat", "tarih2", "cografya2", "psikoloji", "sosyoloji", "mantik", "ingilizce"];
 export async function baslat({ port = 0, soru = "tam", csp = true } = {}) {
   const b = await esbuild.build({ entryPoints: ["tests/yayin/isci.mjs"], bundle: true, format: "esm", write: false, platform: "neutral", target: "es2022", logLevel: "error" }), posta = new Map(); let ai = 0;
@@ -20,8 +20,8 @@ export async function baslat({ port = 0, soru = "tam", csp = true } = {}) {
   await mf.dispatchFetch("https://akeakademi.com/api/hesap/ben");   // /api/sorular tohumdan önce çağrılmaz: boş liste 2 dakika önbellekte kalırdı
   await D.prepare("CREATE TABLE IF NOT EXISTS soru (id TEXT PRIMARY KEY, s TEXT, t TEXT, d INTEGER, json TEXT, durum TEXT, tarih INTEGER, karar INTEGER)").run();
   await sql(readFileSync("migrations/yayin-2027-01/1b-sutunlar.sql", "utf8")); 
-  const l = soru === "az" ? Array.from({ length: 166 }, (_, i) => [i < 77 ? "turkce" : ["din", "biyoloji", "tarih"][i % 3], i]) : HEP.flatMap(d => Array.from({ length: 45 }, (_, i) => [d, i]));
-  for (let i = 0; i < l.length; i += 90) await D.batch(l.slice(i, i + 90).map(([s, n]) => { const id = "p-" + s + "-" + n, q = { id, s, t: "Konu " + (n % 4 + 1), d: n % 3 + 1, q: `Sentetik ${s} sorusu ${n}: doğru seçenek hangisidir?`, o: [0, 1, 2, 3, 4].map(k => (k === n % 5 ? "Doğru " : "Yanlış ") + k + " " + s + n), a: n % 5, x: "COZUM " + id }; return D.prepare("INSERT INTO soru (id, s, t, d, json, durum, tarih, karar) VALUES (?, ?, ?, ?, ?, 'onayli', 1, 1)").bind(id, s, q.t, q.d, JSON.stringify(q)); }));
+  const l = soru === "canli" ? JSON.parse(readFileSync("tests/yayin/canli-dagilim.json", "utf8")).satirlar.flatMap(([s, t, d, n]) => Array.from({ length: n }, () => [s, 0, t, d])).map((x, i) => [x[0], i, x[2], x[3]]) : HEP.flatMap(d => Array.from({ length: 45 }, (_, i) => [d, i]));
+  for (let i = 0; i < l.length; i += 90) await D.batch(l.slice(i, i + 90).map(([s, n, konu, zor]) => { const id = "p-" + s + "-" + n, q = { id, s, t: konu || "Konu " + (n % 4 + 1), d: zor || n % 3 + 1, q: `Sentetik ${s} sorusu ${n}: doğru seçenek hangisidir?`, o: [0, 1, 2, 3, 4].map(k => (k === n % 5 ? "Doğru " : "Yanlış ") + k + " " + s + n), a: n % 5, x: "COZUM " + id }; return D.prepare("INSERT INTO soru (id, s, t, d, json, durum, tarih, karar) VALUES (?, ?, ?, ?, ?, 'onayli', 1, 1)").bind(id, s, q.t, q.d, JSON.stringify(q)); }));
   await sql(readFileSync("migrations/yayin-2027-01/2-gecis.sql", "utf8"));
   const hd = {}; { let y = null; for (const s of readFileSync("_headers", "utf8").split("\n")) { if (/^\S/.test(s) && !s.startsWith("#")) y = s.trim(); else if (y === "/*" && /^\s+\S/.test(s)) { const i = s.indexOf(":"); hd[s.slice(0, i).trim()] = s.slice(i + 1).trim(); } } delete hd["Strict-Transport-Security"]; if (!csp) delete hd["Content-Security-Policy"]; }
   const kok = process.cwd(), srv = createServer(async (q, r) => { const u = new URL(q.url, "http://" + q.headers.host);

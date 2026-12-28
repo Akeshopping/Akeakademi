@@ -472,7 +472,7 @@ class _RotaOdagi extends StatelessWidget {
                   ),
                 ),
               ),
-            if (bilinen) SizedBox(height: genis ? 14 : 6),
+            if (bilinen) SizedBox(height: genis ? 14 : (buyuk ? 0 : 6)),
             dar(Text(baslik, style: TextStyle(color: t.murekkep, fontSize: genis ? 26 : 19, fontWeight: FontWeight.w700, height: 1.2, letterSpacing: -0.3))),
             if (alt.isNotEmpty) ...[const SizedBox(height: 4), dar(Text(alt, key: const ValueKey('rota-odagi-sirada'), style: TextStyle(color: ikincil, fontSize: genis ? 17 : 15, height: 1.35)))],
             if (eylem.isNotEmpty) ...[

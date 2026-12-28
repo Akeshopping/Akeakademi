@@ -88,7 +88,7 @@ void main() {
 
     await t.tap(find.text('Gelişimimi gör'));
     await t.pumpAndSettle();
-    expect(find.text('1 doğru · 1 yanlış · %50'), findsOneWidget);
+    expect(find.text('Matematik, 1 doğru, 1 yanlış, %50'), findsOneWidget);
     // Cevap anahtarı hiçbir istek gövdesinde ya da istemci modelinde yok; çerez hiç gönderilmedi
     expect(s.istekler.any((r) => r.headers.containsKey('cookie')), isFalse);
   });

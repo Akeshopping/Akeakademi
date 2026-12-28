@@ -510,12 +510,15 @@ class _SoruEkraniState extends State<SoruEkrani> {
     final ipucu = cevaplandi || _secili != null ? null : 'Cevaplamak için bir şık seç';
     final panel = _paneller(context, mq.size.width);
     final padL = math.max(16.0, mq.padding.left + 8), padR = math.max(16.0, mq.padding.right + 8);
-    final icerik = Column(mainAxisSize: MainAxisSize.min, children: [
-      if (ipucu != null) Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(ipucu, key: const ValueKey('soru-ipucu'), textAlign: TextAlign.center, style: TextStyle(color: t.murekkep2, fontSize: 14))),
-      cevaplandi
-          ? AkeDugme(_gonderiliyor ? 'Bekle…' : (son ? 'Bitir' : 'Sonraki soru'), basinca: _gonderiliyor ? null : _ileri, simge: son ? Icons.flag_rounded : Icons.arrow_forward_rounded)
-          : AkeDugme(_gonderiliyor ? 'Gönderiliyor…' : 'Cevapla', basinca: (_secili == null || _gonderiliyor) ? null : _cevapla),
-    ]);
+    final dugme = cevaplandi
+        ? AkeDugme(_gonderiliyor ? 'Bekle…' : (son ? 'Bitir' : 'Sonraki soru'), basinca: _gonderiliyor ? null : _ileri, simge: son ? Icons.flag_rounded : Icons.arrow_forward_rounded)
+        : AkeDugme(_gonderiliyor ? 'Gönderiliyor…' : 'Cevapla', basinca: (_secili == null || _gonderiliyor) ? null : _cevapla);
+    Widget not(TextAlign hiza) => Text(ipucu!, key: const ValueKey('soru-ipucu'), textAlign: hiza, style: TextStyle(color: t.murekkep2, fontSize: 14));
+    // Yatay telefonda yükseklik azdır: açıklama düğmenin üstünde değil yanında durur, soruya bir satır daha kalır.
+    final basik = panel == null && mq.size.height < 480 && mq.size.width >= 600 && MediaQuery.textScalerOf(context).scale(1.0) < 1.3;
+    final Widget icerik = basik
+        ? Row(children: [Expanded(child: ipucu == null ? const SizedBox.shrink() : not(TextAlign.start)), const SizedBox(width: 16), SizedBox(width: 280, child: dugme)])
+        : Column(mainAxisSize: MainAxisSize.min, children: [if (ipucu != null) Padding(padding: const EdgeInsets.only(bottom: 8), child: not(TextAlign.center)), dugme]);
     final Widget konum = panel != null
         ? Padding(padding: EdgeInsets.only(left: panel.sagBas, right: math.max(padR, mq.size.width - panel.sagBas - panel.sagEn)), child: icerik)
         // Çubuk tam genişlikte kalır; düğme ve ipucu soru/şık sütunuyla (≤ 720 dp) aynı hizada durur.

@@ -47,14 +47,12 @@ class _AkeUygulamasiState extends State<AkeUygulamasi> {
   /// Kendiliğinden biten açılışta kalkan yoktur.
   static const _kalkan = Duration(milliseconds: 300);
   Timer? _kalkanSuresi;
-  bool _dokunuldu = false, _oynuyordu = false;
+  bool _dokunuldu = false; // yalnız açılış ekrandayken yazılır
   void _gecisiIzle() {
-    if (_oynuyordu && !model.acilisOynat && _dokunuldu) {
-      _kalkanSuresi?.cancel();
-      _kalkanSuresi = Timer(_kalkan, () => setState(() => _kalkanSuresi = null));
-    }
-    if (!model.acilisOynat) _dokunuldu = false;
-    _oynuyordu = model.acilisOynat;
+    if (model.acilisOynat || !_dokunuldu) return;
+    _dokunuldu = false;
+    _kalkanSuresi?.cancel();
+    _kalkanSuresi = Timer(_kalkan, () => setState(() => _kalkanSuresi = null));
   }
 
   ThemeData _tema(bool koyu, bool kontrast) => akeTema(koyu: koyu, palet: model.palet, ozel: model.ozelRenk, kontrast: kontrast, hareket: model.hareket);

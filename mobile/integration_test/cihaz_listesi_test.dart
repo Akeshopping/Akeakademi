@@ -14,6 +14,7 @@ import 'package:ake_akademi/ui/deneme.dart';
 import 'package:ake_akademi/ui/esik.dart';
 import 'package:ake_akademi/ui/acilis_sahneleri.dart';
 import 'package:ake_akademi/ui/kok.dart';
+import 'package:ake_akademi/ui/marka.dart' show AkeYaziMarka;
 import 'package:ake_akademi/ui/palet.dart';
 import 'package:ake_akademi/ui/soru.dart';
 import 'package:ake_akademi/ui/tema.dart' show AkeDokun;
@@ -32,6 +33,9 @@ import 'package:http/http.dart' as http;
 import 'package:integration_test/integration_test.dart';
 
 import '../test/destek/kaydirici_secici.dart';
+import '../test/destek/sira_oku.dart';
+import '../test/gorsel/ornek_ogrenci.dart';
+import 'acilis_olcer.dart';
 import 'hata_kaydi.dart';
 import '../test/sahte_magaza.dart';
 import '../test/sahte_sunucu.dart';
@@ -89,6 +93,12 @@ Future<String> _surucu(String komut, {int sn = 45}) async {
     await Future<void>.delayed(const Duration(milliseconds: 200));
   }
   throw _Yapilmadi('sürücü $sn sn içinde yanıt vermedi ($komut)');
+}
+
+Future<bool> sanalMi() async {
+  if (Platform.isIOS) return _simSurucu || Platform.environment.containsKey('SIMULATOR_UDID'); // XCTest içinde ortam değişkeni yok: test yardımcısının yanıtı esas
+  final c = _surucuVar ? await _surucu('cihaz').catchError((_) => '') : '';
+  return RegExp(r'sdk_gphone|emulator|generic|ranchu|goldfish', caseSensitive: false).hasMatch(c) || c.isEmpty;
 }
 
 /// Cihazın güvenli deposu (Keystore / Anahtar Zinciri) kullanılabiliyor mu? İmzasız iOS SİMÜLATÖR uygulaması -34018 alır: bu bir ortam sınırıdır, "YAPILMADI" yazılır.
@@ -303,6 +313,54 @@ void main() {
   Future<void> resim(String ad) async {
     if (_surucuVar || _iosSurucu) await _surucu('ekran|$ad', sn: 15).catchError((_) => '');
   }
+
+  /// Açılışı kayıtlı seçimle, ürünün 0,7 sn sınırıyla açar.
+  Future<UygulamaModeli> acilisla(WidgetTester t, String tur, {Map<String, String> ek = const {}, SahteSunucu? sunucu}) async {
+    await t.pumpWidget(const SizedBox());
+    await _ondeBildir();
+    AcilisSahnesi.hazirlikSiniri = AcilisSahnesi.urunSiniri;
+    AcilisSahnesi.sonOlcum = null;
+    final m = _model(sunucu ?? _hesap(), ayar: BellekAyar({'acilis': 'her', 'acilis_tur': tur, 'acilis_goruldu': '1', ...ek}));
+    await m.baslat();
+    await t.pumpWidget(AkeUygulamasi(model: m));
+    return m;
+  }
+
+  Future<void> bitsin(UygulamaModeli m) async {
+    for (var i = 0; i < 80 && m.acilisOynat; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+    }
+    expect(m.acilisOynat, isFalse, reason: 'açılış 4 sn içinde bitmedi');
+  }
+
+  // Listenin ilk maddesi: yazı tipleri ve çizim yolu henüz ısınmamıştır, öğrencinin uygulamayı ilk açtığı ana en yakın ölçüm budur.
+  _madde('E1', 'Sayfa Akışı: 0,7 sn içinde hazırsa oynar ve biter; hazır değilse oynamaz ve ana sayfa bekletilmez (ilk açılış ve beş tekrar)', (t) async {
+    final sanal = await sanalMi();
+    var oynadi = 0;
+    for (var i = 0; i < 6; i++) {
+      final m = await acilisla(t, 'sayfa');
+      expect(m.acilisOynat, isTrue);
+      var gorundu = false;
+      for (var j = 0; j < 80 && m.acilisOynat; j++) {
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+        gorundu = gorundu || _k('acilis-sahne-sayfa').evaluate().isNotEmpty;
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 400));
+      final o = AcilisSahnesi.sonOlcum!;
+      _yaz('AKE_ORTAM|E1 ${i == 0 ? 'ilk açılış' : 'tekrar $i'} ${gorundu ? 'oynadı' : 'oynamadı'} ${o.toJson()}');
+      if (gorundu) {
+        oynadi++;
+        expect((o.bitis, o.hazirMs <= 700), ('tamam', true), reason: '${o.toJson()}');
+      } else {
+        expect(o.bitis, 'hazir_degil', reason: '${o.toJson()}');
+        expect(o.toplamMs, lessThanOrEqualTo(1000), reason: 'ana sayfa bekletilmez');
+      }
+      await t.otur(2);
+      expect(_k('sekme-0'), findsOneWidget);
+    }
+    if (sanal && oynadi == 0) throw _Yapilmadi('sanal cihaz hiçbir denemede 0,7 sn içinde hazırlayamadı; oynadığı burada görülmedi');
+    if (!sanal) expect(oynadi, 6, reason: 'gerçek cihazda her açılışta oynar');
+  });
 
   _madde('A1', 'Uygulama kurulur ve açılır', (t) async {
     await _ac(t, _hesap());
@@ -669,10 +727,12 @@ void main() {
 
   // ---- Aşama 2 (D maddeleri) ----
 
-  Future<bool> sanalCihaz() async {
-    if (Platform.isIOS) return _simSurucu || Platform.environment.containsKey('SIMULATOR_UDID'); // XCTest içinde ortam değişkeni yok: test yardımcısının yanıtı esas
-    final c = _surucuVar ? await _surucu('cihaz').catchError((_) => '') : '';
-    return RegExp(r'sdk_gphone|emulator|generic|ranchu|goldfish', caseSensitive: false).hasMatch(c) || c.isEmpty;
+  Future<bool> sanalCihaz() => sanalMi();
+
+  /// Android emülatörü görüntüleri yazılımla çözer ve 0,7 sn'ye yetişemeyebilir. O zaman sahne orada görülmemiştir: madde GEÇTİ değil YAPILMADI yazılır.
+  /// iPhone simülatöründe ve gerçek cihazda böyle bir ayrıcalık yoktur.
+  Future<void> yavasEmulator(AcilisOlcumu o) async {
+    if (o.bitis == 'hazir_degil' && Platform.isAndroid && await sanalCihaz()) throw _Yapilmadi('emülatör 0,7 sn içinde hazırlayamadı, sahne görülmedi: ${o.toJson()}');
   }
 
   /// Açılışı gerçek zamanda oynatır; bitince ölçümü döndürür.
@@ -680,8 +740,7 @@ void main() {
     await t.pumpWidget(const SizedBox());
     await _ondeBildir();
     AcilisSahnesi.sonOlcum = null;
-    // Sanal cihaz görüntüleri yazılımla çözer: sahnenin kendisi görülsün diye hazırlık sınırı orada uzatılır. Gerçek cihazda ürünün sınırı geçerlidir.
-    AcilisSahnesi.hazirlikSiniri = await sanalCihaz() ? const Duration(seconds: 15) : AcilisSahnesi.urunSiniri;
+    AcilisSahnesi.hazirlikSiniri = AcilisSahnesi.urunSiniri; // her ortamda öğrencinin gördüğü 0,7 sn sınırı
     final m = _model(_hesap(), ayar: BellekAyar({'acilis': 'her', 'acilis_tur': 'esik', 'acilis_goruldu': '1', 'palet': palet}));
     await m.baslat();
     expect(m.acilisOynat, isTrue);
@@ -696,6 +755,7 @@ void main() {
     expect(m.acilisOynat, isFalse, reason: 'açılış 20 sn içinde bitmedi');
     await t.otur(4);
     expect(_k('sekme-0'), findsOneWidget, reason: 'açılıştan sonra uygulama kullanılabilir');
+    await yavasEmulator(AcilisSahnesi.sonOlcum!);
     return AcilisSahnesi.sonOlcum!;
   }
 
@@ -730,7 +790,7 @@ void main() {
   });
 
   _madde('D3', 'Öteki açılışlar (AKE, Işık İzi, Ders Yörüngesi, Sayfa Akışı) oynar ve kendiliğinden biter; hareket azaltmada hiçbiri oynamaz', (t) async {
-    AcilisSahnesi.hazirlikSiniri = await sanalCihaz() ? const Duration(seconds: 15) : AcilisSahnesi.urunSiniri;
+    AcilisSahnesi.hazirlikSiniri = AcilisSahnesi.urunSiniri;
     for (final (tur, az) in [('ake', false), ('iz', false), ('yogunlas', false), ('sayfa', false), ('esik', true)]) {
       await t.pumpWidget(const SizedBox());
       await _ondeBildir();
@@ -740,6 +800,7 @@ void main() {
       await t.pumpWidget(AkeUygulamasi(model: m));
       if (!az) {
         await Future<void>.delayed(const Duration(milliseconds: 1100));
+        if (!m.acilisOynat && AcilisSahnesi.sonOlcum != null) await yavasEmulator(AcilisSahnesi.sonOlcum!);
         // Animasyonları kapalı telefonda açılış atlanıyor, madde yine de geçiyordu (matrix-27cq6yy0brwn6): gerçekten oynadığına bakılır.
         expect(m.acilisOynat, isTrue, reason: '$tur: açılış oynamadan kapandı (${AcilisSahnesi.sonOlcum?.toJson()})');
         await resim('D3-$tur');
@@ -750,6 +811,159 @@ void main() {
       expect(m.acilisOynat, isFalse, reason: tur);
       await t.otur(3);
       expect(t.takeException(), isNull, reason: tur);
+    }
+  });
+
+  // ---- Avlu (E maddeleri) ----
+
+  _madde('E2', 'Görüntüler hiç gelmezse ana sayfa 0,7 sn sonra kullanılır (dört sahne)', (t) async {
+    addTearDown(() => AcilisSahnesi.testOku = null);
+    AcilisSahnesi.testOku = (_) => Completer<ui.Image>().future;
+    for (final tur in kAcilisSureleri.keys) {
+      final m = await acilisla(t, tur);
+      expect(_k('sekme-0'), findsOneWidget, reason: '$tur: ana sayfa animasyonla aynı anda kurulur');
+      await bitsin(m);
+      final o = AcilisSahnesi.sonOlcum!;
+      _yaz('AKE_ORTAM|E2 $tur ${o.toJson()}');
+      expect(o.bitis, 'hazir_degil', reason: tur);
+      expect(o.toplamMs, inInclusiveRange(690, 1000), reason: tur);
+      await t.otur(2);
+      await t.tap(_k('sekme-4'));
+      await t.otur(2);
+      expect(m.sekme, 4, reason: '$tur: ana sayfa dokunuşa yanıt verir');
+    }
+  });
+
+  _madde('E3', 'Açılışı geçmek: düğme, ekrana dokunma ve çift dokunma açılışı bitirir, alttaki hiçbir düğmeyi tetiklemez', (t) async {
+    for (final (tur, _) in kAcilisTurleri) {
+      for (final yer in ['düğme', 'alt menünün üstü', 'ana düğmenin üstü', 'çift dokunma']) {
+        final s = _hesap(), m = await acilisla(t, tur, sunucu: s);
+        await Future<void>.delayed(const Duration(milliseconds: 650)); // ana sayfa altta yüklenir, dokunulan yerde gerçek düğme vardır
+        if (!m.acilisOynat) {
+          await yavasEmulator(AcilisSahnesi.sonOlcum!);
+          throw TestFailure('$tur: dokunmadan önce kapandı ${AcilisSahnesi.sonOlcum?.toJson()}');
+        }
+        final p = t.getCenter(_k(yer == 'alt menünün üstü' ? 'sekme-4' : yer == 'ana düğmenin üstü' ? 'rota-odagi-eylem' : 'acilis-gec'));
+        final once = s.cevaplar.length;
+        await t.tapAt(p);
+        if (yer == 'çift dokunma') {
+          await Future<void>.delayed(const Duration(milliseconds: 90));
+          await t.tapAt(p);
+        }
+        await Future<void>.delayed(const Duration(milliseconds: 60));
+        expect(m.acilisOynat, isFalse, reason: '$tur, $yer: dokununca biter');
+        await t.otur(6);
+        expect((m.sekme, m.menuSayfasi, find.byType(SoruEkrani).evaluate().length, s.cevaplar.length), (0, null, 0, once), reason: '$tur, $yer: alttaki düğme tetiklenmez');
+        await t.tap(_k('sekme-4'));
+        await t.otur(2);
+        expect(m.sekme, 4, reason: '$tur, $yer: sonraki dokunuş çalışır');
+      }
+    }
+    _yaz('AKE_ORTAM|E3 ${kAcilisTurleri.length} açılış × 4 dokunma yeri');
+  });
+
+  _madde('E4', 'Eşik Kapısı ve güneş saati: ekran kaydı ve ayrı ölçüm (hazırlık, oynatma, çizim)', (t) async {
+    final olcer = AcilisOlcer();
+    for (final (tur, ad) in [('esik', 'Eşik Kapısı'), ('yogunlas', 'Ders Yörüngesi · güneş saati'), ('sayfa', 'Sayfa Akışı')]) {
+      for (final tur2 in [1, 2, 3]) {
+        // Ekran kaydında bölümün başı bulunabilsin diye ad kartı
+        await t.pumpWidget(Directionality(textDirection: TextDirection.ltr, child: ColoredBox(color: const Color(0xFF000000), child: Center(child: Text('$ad\n$tur2. oynatma', textAlign: TextAlign.center, style: const TextStyle(fontSize: 24, color: Color(0xFFFFFFFF)))))));
+        await Future<void>.delayed(const Duration(milliseconds: 1500));
+        olcer.basla();
+        final m = await acilisla(t, tur);
+        await bitsin(m);
+        final o = AcilisSahnesi.sonOlcum!;
+        _yaz('AKE_ORTAM|E4 $tur2 ${await olcer.bitir(o)}');
+        await yavasEmulator(o);
+        expect(o.bitis, 'tamam', reason: '$tur ${o.toJson()}');
+        expect(o.hazirMs, lessThanOrEqualTo(700), reason: tur);
+        expect(o.toplamMs, lessThanOrEqualTo(3500), reason: tur);
+        await t.otur(3);
+      }
+    }
+  });
+
+  _madde('E5', 'Uygulamadaki "Azalt" ve "Kapalı" hareket seçimi: hiçbir açılış oynamaz, ana sayfa hemen gelir, seçim durur', (t) async {
+    for (final h in ['azalt', 'kapali']) {
+      for (final (tur, _) in kAcilisTurleri) {
+        final m = await acilisla(t, tur, ek: {'hareket': h});
+        expect(m.acilisOynat, isFalse, reason: '$h $tur');
+        await t.otur(1);
+        expect(find.byType(AcilisSahnesi), findsNothing, reason: '$h $tur');
+        expect(_k('sekme-0'), findsOneWidget);
+        expect((await m.ayar.oku('hareket'), await m.ayar.oku('acilis_tur')), (h, tur), reason: 'kayıtlı seçim değişmez');
+      }
+    }
+  });
+
+  _madde('E5b', 'Telefonun kendi hareketi azaltma ayarı: hiçbir açılış oynamaz', (t) async {
+    if (!_surucuVar) throw _Yapilmadi('iPhone ve iPad\'in sistem ayarı test içinden değiştirilemiyor');
+    expect(await _surucu('animasyon|0'), startsWith('tamam'));
+    try {
+      await t.otur(4);
+      for (final (tur, _) in kAcilisTurleri) {
+        final m = await acilisla(t, tur);
+        await t.otur(1);
+        expect(find.byType(AcilisSahnesi), findsNothing, reason: tur);
+        expect(m.acilisOynat, isFalse, reason: tur);
+      }
+    } finally {
+      await _surucu('animasyon|1');
+      await t.otur(4);
+    }
+  });
+
+  _madde('E6', 'Üst şerit: logo, hesap, tema ve YKS sayacı büyük yazıda da ayrı ve tam görünür', (t) async {
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    for (final (yazi, tema) in [(1.0, 'acik'), (1.0, 'koyu'), (1.35, 'acik'), (2.0, 'acik'), (2.0, 'koyu')]) {
+      t.platformDispatcher.textScaleFactorTestValue = yazi;
+      await _ac(t, ornekSunucu(), ayar: BellekAyar({'acilis': 'kapali', 'tema': tema}));
+      final marka = find.byType(AkeYaziMarka).first, sayac = _k('yks-sayaci');
+      final r = {'logo': t.getRect(marka), 'hesap': t.getRect(_k('hesap-dugmesi')), 'tema': t.getRect(_k('tema-dugmesi')), 'sayac': t.getRect(sayac)};
+      final ust = MediaQuery.paddingOf(t.element(find.byType(Scaffold).first)).top;
+      final ozet = [for (final e in r.entries) '${e.key} ${e.value.left.round()}–${e.value.right.round()} (${e.value.width.round()}×${e.value.height.round()})'].join(', ');
+      _yaz('AKE_ORTAM|E6 yazı $yazi $tema en ${t.gen.round()} dp: $ozet, sayaç ölçeği ${(r['sayac']!.width / t.getSize(sayac).width).toStringAsFixed(2)}, logo ölçeği ${(r['logo']!.width / t.getSize(marka).width).toStringAsFixed(2)}');
+      final l = r.values.toList();
+      for (var i = 0; i < l.length; i++) {
+        expect(l[i].left >= 0 && l[i].right <= t.gen + .5 && l[i].top >= ust - .5, isTrue, reason: 'ekranın dışında ya da çentiğin altında: $ozet');
+        if (i > 0) expect(l[i].left, greaterThanOrEqualTo(l[i - 1].right - .5), reason: 'üst üste biniyor: $ozet');
+      }
+      expect(r['sayac']!.width / t.getSize(sayac).width, greaterThan(.95), reason: 'sayaç küçülmez');
+      expect(r['logo']!.width, greaterThanOrEqualTo(64), reason: 'logo okunur kalır');
+      expect(t.takeException(), isNull);
+      await resim('E6-yazi${(yazi * 100).round()}-$tema');
+    }
+  });
+
+  _madde('E7', '"Sıradaki adım": aynı örnek öğrencinin gününde satırlar, sıra ve işaret web ile aynıdır', (t) async {
+    for (final (i, a) in (siraAkisi()['adimlar'] as List).cast<Map<String, dynamic>>().indexed) {
+      await _ac(t, siraSunucusu(a));
+      await t.gelsin(_k('bugunun-programi'));
+      await t.otur(4);
+      expect(siraFarki(t, a), isNull, reason: a['ad'] as String);
+      _yaz('AKE_ORTAM|E7 ${a['ad']}: ${siraKarti(t)}');
+      await resim('E7-${i + 1}');
+    }
+  });
+
+  _madde('E8', 'Örnek öğrenciyle Ana Sayfa, Soru Çöz, Plan, Ayarlar ve soru ekranı: açık ve koyu', (t) async {
+    for (final (palet, tema) in [('mercan', 'acik'), ('mercan', 'koyu'), ('zumrut', 'acik')]) {
+      final s = ornekSunucu(), m = await _ac(t, s, ayar: BellekAyar({'acilis': 'kapali', 'palet': palet, 'tema': tema}));
+      await t.otur(8);
+      await resim('E8-$palet-$tema-ana');
+      m.sekmeGit(1);
+      await t.otur(10);
+      await resim('E8-$palet-$tema-soru-coz');
+      for (final (ad, sayfa) in [('plan', MenuSayfasi.plan), ('ayarlar', MenuSayfasi.ayarlar)]) {
+        m.menuyeGit(sayfa);
+        await t.otur(10);
+        await resim('E8-$palet-$tema-$ad');
+      }
+      s.sorular.removeRange(1, s.sorular.length);
+      Navigator.of(t.element(find.byType(Scaffold).first)).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: m, ders: 'mat', adet: 1)));
+      await t.otur(12);
+      await resim('E8-$palet-$tema-soru');
+      expect(t.takeException(), isNull, reason: '$palet $tema');
     }
   });
 

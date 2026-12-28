@@ -23,11 +23,18 @@ const Map<String, (double, int)> kAcilisSureleri = {'esik': (3100, 2600), 'iz': 
 
 /// Son oynatmanın ölçümü (cihaz testleri ve ölçüm derlemesi okur).
 class AcilisOlcumu {
+  /// [cizilenKare]: hazır kapı ya da saat görüntülerinden kaçı gösterildi (en çok 24). [ekranKaresi]: animasyonun kaç kez ilerletildiği; ekranın gerçekten
+  /// kaç kare çizdiği bu değildir, onu FrameTiming söyler ([ilkKareNo]–[sonKareNo] arası).
   int cizilenKare = 0, ekranKaresi = 0, enCokBellekteKare = 0, enCokBellekBayt = 0, hazirMs = 0, toplamMs = 0, rssOnce = 0, rssEnCok = 0;
+  /// Hazırlığın parçaları (ms, sahne başından): bütün görüntüler çözüldü, kitapçık çizildi, kitapçığın çizimi tek başına ne kadar sürdü.
+  int goruntuMs = 0, kitapMs = 0, kitapSureMs = 0;
+  /// Sahne sınırı aşıp kapandıysa hazırlığın gerçekte bittiği an (ms).
+  int gecHazirMs = 0;
+  int? ilkKareNo, sonKareNo;
   double cozmeOrtMs = 0, cozmeEnCokMs = 0;
   String sahne = '', bitis = '';
   Map<String, Object> toJson() => {
-        'sahne': sahne, 'bitis': bitis, 'hazir_ms': hazirMs, 'toplam_ms': toplamMs, 'cizilen_kare': cizilenKare, 'ekran_karesi': ekranKaresi,
+        'sahne': sahne, 'bitis': bitis, 'hazir_ms': hazirMs, if (gecHazirMs > 0) 'gec_hazir_ms': gecHazirMs, 'goruntu_ms': goruntuMs, if (kitapMs > 0) 'kitap_ms': kitapMs, if (kitapMs > 0) 'kitap_sure_ms': kitapSureMs, 'toplam_ms': toplamMs, 'cizilen_kare': cizilenKare, 'ekran_karesi': ekranKaresi,
         'cozme_ort_ms': double.parse(cozmeOrtMs.toStringAsFixed(1)), 'cozme_en_cok_ms': double.parse(cozmeEnCokMs.toStringAsFixed(1)),
         'bellekte_en_cok_kare': enCokBellekteKare, 'kare_bellek_mb': double.parse((enCokBellekBayt / 1048576).toStringAsFixed(1)),
         'rss_artis_mb': double.parse((math.max(0, rssEnCok - rssOnce) / 1048576).toStringAsFixed(1)),
@@ -155,6 +162,9 @@ class AcilisSahnesi extends StatefulWidget {
   static const urunSiniri = Duration(milliseconds: 700);
   static Duration hazirlikSiniri = const bool.fromEnvironment('AKE_OLCUM') ? const Duration(seconds: 15) : urunSiniri;
   static AcilisOlcumu? sonOlcum;
+  /// Yalnız test: uygulamanın içindeki sahneye yavaş ya da bozuk okuyucu verir.
+  @visibleForTesting
+  static GoruntuOku? testOku;
   @override
   State<AcilisSahnesi> createState() => AcilisSahnesiState();
 }
@@ -174,7 +184,12 @@ class AcilisSahnesiState extends State<AcilisSahnesi> with SingleTickerProviderS
   void initState() {
     super.initState();
     _c
-      ..addListener(() => _o.ekranKaresi++)
+      ..addListener(() {
+        _o.ekranKaresi++;
+        final no = ui.PlatformDispatcher.instance.frameData.frameNumber;
+        _o.ilkKareNo ??= no;
+        _o.sonKareNo = no;
+      })
       ..addStatusListener((s) {
         if (s == AnimationStatus.completed) _bitir('tamam');
       });
@@ -207,7 +222,7 @@ class AcilisSahnesiState extends State<AcilisSahnesi> with SingleTickerProviderS
   }
 
   Future<void> _hazirla(AkeTok t) async {
-    final oku = widget.oku ?? _varliktanOku, koyu = t.koyu;
+    final oku = widget.oku ?? AcilisSahnesi.testOku ?? _varliktanOku, koyu = t.koyu;
     String ad(String a, [int? no]) => avluGorseli(a, koyu: koyu, no: no);
     try {
       final sabitYol = switch (widget.tur) {
@@ -218,9 +233,19 @@ class AcilisSahnesiState extends State<AcilisSahnesi> with SingleTickerProviderS
       };
       final kareAdi = switch (widget.tur) { 'esik' => 'kapi', 'yogunlas' => 'saat', _ => null };
       if (kareAdi != null) _akis = _KareAkisi([for (var i = 0; i < kKapiKareSayisi; i++) ad(kareAdi, i)], oku, _o);
-      final hazir = await Future.wait<Object?>([for (final y in sabitYol) oku(y), if (_akis != null) _akis!.baslat(), if (widget.tur == 'sayfa') Kitapcik.hazirla(t)]);
+      Future<T> olc<T>(Future<T> f) => f.whenComplete(() => _o.goruntuMs = _saat.elapsedMilliseconds);
+      Future<Kitapcik> kitapcik() async {
+        final bas = _saat.elapsedMilliseconds, k = await Kitapcik.hazirla(t);
+        _o
+          ..kitapMs = _saat.elapsedMilliseconds
+          ..kitapSureMs = _o.kitapMs - bas;
+        return k;
+      }
+
+      final hazir = await Future.wait<Object?>([for (final y in sabitYol) olc(oku(y)), if (_akis != null) olc(_akis!.baslat()), if (widget.tur == 'sayfa') kitapcik()]);
       final gorseller = hazir.whereType<ui.Image>().toList(), kitap = hazir.whereType<Kitapcik>().firstOrNull;
       if (_bitirildi || !mounted) {
+        _o.gecHazirMs = _saat.elapsedMilliseconds;
         for (final g in gorseller) {
           g.dispose();
         }

@@ -9,12 +9,9 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: avlu-mobil
-  cancel-in-progress: true
-
 jobs:
   denetim:
+    concurrency: { group: avlu-mobil, cancel-in-progress: true }
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -83,3 +80,18 @@ jobs:
           echo "Flutter widget görüntüleri, commit ${GITHUB_SHA::8}. Emülatör ya da cihaz kanıtı DEĞİLDİR." > OKU.md
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "Avlu mobil ekran görüntüleri ${GITHUB_SHA::8} (widget, cihaz değil) [skip ci]" && git push -q "$adres" HEAD:refs/heads/kanit/avlu-mobil
+
+  acilis-ios:
+    name: Açılış kanıtı · iPhone SİMÜLATÖRÜ (gerçek cihaz DEĞİL; yalnız commit iletisinde [acilis-ios] varsa)
+    if: contains(github.event.head_commit.message, '[acilis-ios]')
+    concurrency: { group: avlu-acilis-ios, cancel-in-progress: false }
+    runs-on: macos-latest
+    timeout-minutes: 45
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: flutter config --no-enable-swift-package-manager; ./kur.sh > /dev/null
+      - run: bash tool/acilis_kanit_ios.sh
+        env: { AKE_COMMIT: "${{ github.sha }}" }

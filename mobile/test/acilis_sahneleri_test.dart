@@ -179,6 +179,27 @@ void main() {
     h.dispose();
   });
 
+  testWidgets('hızlı çift dokunuşta ikinci dokunuş da alttaki düğmeye basmaz; hemen sonraki dokunuş çalışır', (t) async {
+    ekran(t, 390, yukseklik: 844);
+    for (final (tur, _) in kAcilisTurleri) {
+      final m = await _model({'acilis_tur': tur});
+      await t.pumpWidget(AkeUygulamasi(key: UniqueKey(), model: m));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 300));
+      final p = t.getCenter(find.byKey(const ValueKey('acilis-gec')));
+      await t.tapAt(p);
+      await t.pump(const Duration(milliseconds: 90));
+      await t.tapAt(p);
+      await t.pump();
+      expect((m.acilisOynat, m.sekme, m.menuSayfasi), (false, 0, null), reason: tur);
+      await t.pump(const Duration(milliseconds: 350));
+      await t.tap(find.byKey(const ValueKey('sekme-4')));
+      await t.pump();
+      expect(m.sekme, 4, reason: tur);
+      await t.pumpAndSettle();
+    }
+  });
+
   testWidgets('AKE açılışı 1,4 saniyede biter', (t) async {
     ekran(t, 390, yukseklik: 844);
     final m = await _model({'acilis_tur': 'ake'});

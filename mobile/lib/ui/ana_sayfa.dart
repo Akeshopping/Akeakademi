@@ -62,6 +62,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
   Future<HesapVerisi> _yukle() async {
     final v = await widget.model.hesapVerisi();
     widget.veriGeldi(v);
+    if (zayifKonular(v.konular).isNotEmpty) unawaited(widget.model.havuzuOku());
     _tanisma = v.tanismaTamam || !AnaSayfa.tanismaAcik ? null : (_tanisma ?? v); // yazılan taslak, sayfa yenilenince kaybolmaz
     return v;
   }
@@ -134,7 +135,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
     final zayif = zayifKonular(v.konular);
     return (<Widget>[
       const SizedBox(height: 28),
-      _Program(model: widget.model, veri: v, gorevIsaretle: _gorevIsaretle, mesgul: _gorevMesgul),
+      ListenableBuilder(listenable: widget.model, builder: (_, __) => _Program(model: widget.model, veri: v, gorevIsaretle: _gorevIsaretle, mesgul: _gorevMesgul)),
       const SizedBox(height: 28),
       GunSorusuKarti(key: const ValueKey('gun-sorusu'), model: widget.model, veri: v),
       ], <Widget>[
@@ -168,12 +169,14 @@ class ProgramMaddesi {
   final String eylem; // Çöz / Başla
   final VoidCallback? calistir;
   final String? ders;
+  /// Bu konuda çözülecek soru yok (havuz özeti okunduysa bilinir): satır listede kalır ama "sırada" olmaz (web `siradakiCalisma`).
+  final bool sorusuz;
   final String? gorevKimligi;
   /// Haftalık madde (mini deneme): listede görünür ama günün tamamlanmasını beklemez (web `gunlukProgram` ile aynı kural).
   final bool haftalik;
   /// Günlük soru hedefi: sayısı zaten kapı kartında büyük yazılır, listede ayrıca satır olmaz.
   final bool hedef;
-  const ProgramMaddesi({required this.baslik, required this.alt, required this.bitti, required this.eylem, this.calistir, this.ders, this.gorevKimligi, this.haftalik = false, this.hedef = false});
+  const ProgramMaddesi({required this.baslik, required this.alt, required this.bitti, required this.eylem, this.calistir, this.ders, this.sorusuz = false, this.gorevKimligi, this.haftalik = false, this.hedef = false});
 }
 
 List<ProgramMaddesi> programMaddeleri(HesapVerisi v, DateTime simdi, {required UygulamaModeli model, required BuildContext context}) {
@@ -196,6 +199,7 @@ List<ProgramMaddesi> programMaddeleri(HesapVerisi v, DateTime simdi, {required U
       bitti: n >= 10,
       eylem: 'Çöz',
       ders: k.ders,
+      sorusuz: model.konudaSoruYok(k.ders, k.konu),
       calistir: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: model, ders: k.ders, konu: k.konu))),
     ));
   }
@@ -225,11 +229,11 @@ List<ProgramMaddesi> programMaddeleri(HesapVerisi v, DateTime simdi, {required U
   return cikti;
 }
 
-/// Kapı kartındaki ana düğmenin götüreceği adım (web `siradakiCalisma`): önce konu, sonra tekrar ve kart, en son günlük hedef.
+/// Kapı kartındaki ana düğmenin götüreceği adım (web `siradakiCalisma`): önce sorusu olan konu, sonra tekrar ve kart, en son günlük hedef.
 /// Haftalık deneme buraya girmez. Hepsi bittiyse null.
 ProgramMaddesi? siradakiAdim(List<ProgramMaddesi> l) {
   final acik = l.where((m) => !m.bitti && !m.haftalik);
-  return acik.where((m) => m.ders != null).firstOrNull ?? acik.where((m) => !m.hedef).firstOrNull ?? acik.firstOrNull;
+  return acik.where((m) => m.ders != null && !m.sorusuz).firstOrNull ?? acik.where((m) => m.ders == null && !m.hedef).firstOrNull ?? acik.where((m) => m.hedef).firstOrNull;
 }
 
 /// Pazartesi'den bugüne çözülen soru; sütun boyu günlük hedefe göredir (web `haftaKart`).

@@ -240,6 +240,22 @@ class UygulamaModeli extends ChangeNotifier {
     return v;
   }
 
+  /// Soru havuzunun özeti (ders → konu → soru sayısı). Uygulama açıkken bir kez okunur; okunamazsa boş kalır ve her konuda soru var sayılır.
+  Ozet? havuz;
+  bool _havuzOkunuyor = false;
+  bool konudaSoruYok(String ders, String konu) => havuz != null && havuz!.konular.isNotEmpty && (havuz!.konular[ders]?[konu] ?? 0) == 0;
+  Future<void> havuzuOku() async {
+    if (havuz != null || _havuzOkunuyor) return;
+    _havuzOkunuyor = true;
+    try {
+      havuz = await api.ozet();
+      notifyListeners();
+    } catch (_) {
+    } finally {
+      _havuzOkunuyor = false;
+    }
+  }
+
   /// Son okunan hesap verisi: üst çubuk, Menü ve Ayarlar'daki öğrenci profili için. Hesap değişince sıfırlanır.
   HesapVerisi? sonVeri;
   void _veriBildir(HesapVerisi v) {

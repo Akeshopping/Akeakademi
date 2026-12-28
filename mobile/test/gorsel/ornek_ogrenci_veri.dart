@@ -1,3 +1,5 @@
+// ornek-json.mjs üretir; elle düzenlenmez. Bütün veri uydurmadır.
+const ornekOgrenciJson = r'''
 {
  "gun": "2026-12-28",
  "alanlar": {
@@ -1548,4 +1550,77 @@
    "x": "Nöronlar arası bağlantı bölgesine sinaps denir."
   }
  ]
-}
+}''';
+
+// tasarim-2.2/onizleme/sira-akisi.json
+const siraAkisiJson = r'''
+{
+ "_": "\"Sıradaki adım\" sırası: aynı örnek öğrencinin günü. web: sira-web.mjs · uygulama: test/avlu_sira_test.dart ve cihaz listesi E7. sorusuz: örnek havuzda sorusu olmayan konu.",
+ "sorusuz": [
+  "fizik|Hareket"
+ ],
+ "adimlar": [
+  {
+   "ad": "gün başı",
+   "q": 12,
+   "biten": [],
+   "tekrar": false,
+   "sirada": "Geometri, Çember ve daire",
+   "satir": [
+    ["Geometri: Çember ve daire", "Sırada"],
+    ["Fizik: Hareket", "Çöz"],
+    ["Yanlış tekrarı", "Başla"]
+   ]
+  },
+  {
+   "ad": "birinci konu bitti, ikincinin sorusu yok",
+   "q": 22,
+   "biten": [
+    "geo|Çember ve daire"
+   ],
+   "tekrar": false,
+   "sirada": "yanlış tekrarı",
+   "satir": [
+    ["Geometri: Çember ve daire", "Tamam"],
+    ["Fizik: Hareket", "Çöz"],
+    ["Yanlış tekrarı", "Sırada"]
+   ]
+  },
+  {
+   "ad": "iki konu bitti",
+   "q": 32,
+   "biten": ["geo|Çember ve daire", "fizik|Hareket"],
+   "tekrar": false,
+   "sirada": "yanlış tekrarı",
+   "satir": [
+    ["Geometri: Çember ve daire", "Tamam"],
+    ["Fizik: Hareket", "Tamam"],
+    ["Yanlış tekrarı", "Sırada"]
+   ]
+  },
+  {
+   "ad": "tekrar da bitti, hedef sürüyor",
+   "q": 32,
+   "biten": ["geo|Çember ve daire", "fizik|Hareket"],
+   "tekrar": true,
+   "sirada": "hedef",
+   "satir": [
+    ["Geometri: Çember ve daire", "Tamam"],
+    ["Fizik: Hareket", "Tamam"],
+    ["Yanlış tekrarı", "Tamam"]
+   ]
+  },
+  {
+   "ad": "hedef tamam",
+   "q": 40,
+   "biten": ["geo|Çember ve daire", "fizik|Hareket"],
+   "tekrar": true,
+   "sirada": null,
+   "satir": [
+    ["Geometri: Çember ve daire", "Tamam"],
+    ["Fizik: Hareket", "Tamam"],
+    ["Yanlış tekrarı", "Tamam"]
+   ]
+  }
+ ]
+}''';

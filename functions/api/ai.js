@@ -16,7 +16,8 @@
 
 import { hizSinir, bekleBaslik, kodDenemeSinir } from "../../lib/hiz.js";
 import { json, fail, sema, oturum, aktifPaket, kodBagla, kullanimAl, limitler, kodCoz, giderYaz } from "../../lib/ortak.js";
-import { hakAyir, hakIade, karmasikAyir, karmasikIade, butceAyir, butceKapat, ustTutar, mikroTutar, gecmisKisalt, YUMUSAK } from "../../lib/ai-butce.js";
+import { olayYaz } from "../../lib/olay.js";
+import { hakAyir, hakIade, karmasikAyir, karmasikIade, butceAyir, butceKapat, ayOrani, ustTutar, mikroTutar, gecmisKisalt, YUMUSAK } from "../../lib/ai-butce.js";
 
 const MAX_IMAGE_BASE64 = 5_000_000;
 const MAX_REQUEST_BYTES = 7_000_000;
@@ -144,7 +145,7 @@ export async function onRequest({ request, env }) {
         }
       }
       if (!butce) butce = await butceAyir(env, kid, ustTutar(env, "hizli", merged, !!b.image, cikisSiniri(false)));
-      if (!butce) { await iade(); return fail(503, "overloaded", "AI öğretmen şu an kullanılamıyor. Mesaj hakkın düşmedi; daha sonra tekrar dene."); }
+      if (!butce) { await iade(); await olayYaz(env, { tur: "ai_butce", onem: "kritik", tekMs: 3600000, ayrinti: "AI isteği bütçe sınırı nedeniyle reddedildi" }); return fail(503, "overloaded", "AI öğretmen şu an kullanılamıyor. Mesaj hakkın düşmedi; daha sonra tekrar dene."); }
     } catch (e) { console.error("ai-butce", e); await iade().catch(() => { }); return fail(503, "gecici", "Servis geçici olarak kullanılamıyor. Mesaj hakkın düşmedi; biraz sonra tekrar dene."); }
   }
   const effort = b.tier === "quick" ? "low" : !strong ? "high" : b.tier === "solve" ? EFOR : "medium";
@@ -177,7 +178,9 @@ export async function onRequest({ request, env }) {
   if (hak) { modelHdr["x-ake-mesaj"] = String(hak.mesajSay); modelHdr["x-ake-guclu"] = String(hak.gucluSay); }
   const mod = strong ? "guclu" : "hizli";
   /* Gerçek kullanım biliniyorsa ayrılan pay gerçeğe iner; bilinmiyorsa (kullanım bilgisi yok, bağlantı koptu) üst sınır olarak kalır. */
-  const kapat = async (g, c) => { if (butce && g > 0 && c > 0) { try { await butceKapat(env, butce, mikroTutar(env, mod, g, c)); } catch (e) { console.error("butce", e); } } await giderYaz(env, "ai", mod, g, c); };
+  /* Erken uyarı: isteklerin yaklaşık yirmide birinde ayın oranına bakılır; %80'i geçtiyse yöneticiye günde bir kez haber verilir. */
+  const erkenUyari = async () => { if (!kid || Math.random() >= 0.05) return; const o = await ayOrani(env).catch(() => 0); if (o >= YUMUSAK) await olayYaz(env, { tur: "ai_butce_80", onem: "kritik", tekMs: 86400000, ayrinti: `Aylık AI bütçesinin %${Math.round(o * 100)} kadarı kullanıldı` }); };
+  const kapat = async (g, c) => { await erkenUyari(); if (butce && g > 0 && c > 0) { try { await butceKapat(env, butce, mikroTutar(env, mod, g, c)); } catch (e) { console.error("butce", e); } } await giderYaz(env, "ai", mod, g, c); };
   if (b.json) {
     const j = await r.json().catch(() => ({}));
     const text = (j.content || []).filter(c => c.type === "text").map(c => c.text).join("");

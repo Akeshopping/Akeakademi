@@ -2,6 +2,7 @@
 // Shopier, ödeme alınan her siparişte buraya imzalı bir bildirim gönderir. İmza, webhook kurulurken Shopier'in verdiği
 // anahtarla (veritabanında saklanır) doğrulanır; geçersiz imzalı istekler işlenmez.
 import { json, fail, sema, ayarOku, hmacHex, esitMi, siparisIsle } from "../../lib/ortak.js";
+import { olayYaz } from "../../lib/olay.js";
 
 export async function onRequest({ request, env }) {
   if (request.method !== "POST") return fail(405, "method");
@@ -12,7 +13,7 @@ export async function onRequest({ request, env }) {
   const token = await ayarOku(env, "shopier_webhook_token");
   if (!token) return fail(503, "kurulmadi");
   const imza = request.headers.get("shopier-signature") || "", h = await hmacHex(token, ham);
-  if (!imza || !(esitMi(h.hex, imza) || esitMi(h.b64, imza))) return fail(401, "imza");
+  if (!imza || !(esitMi(h.hex, imza) || esitMi(h.b64, imza))) { await olayYaz(env, { tur: "odeme_imza", onem: "uyari", request, tekMs: 600000 }); return fail(401, "imza"); }
   const olay = request.headers.get("shopier-event") || "";
   if (olay && olay !== "order.created") return json(200, { ok: true, yok_sayildi: olay });
   let o; try { o = JSON.parse(ham); } catch (e) { return fail(400, "json"); }

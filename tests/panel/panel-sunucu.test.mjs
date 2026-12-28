@@ -8,6 +8,7 @@ import { DatabaseSync } from "node:sqlite";
 import { sema, kullaniciBulVeyaAc, oturumAc, aktifPaket, ayarOku, ayarYaz, hmacHex } from "../../lib/ortak.js";
 import { onRequest as shopierIstek } from "../../functions/api/shopier.js";
 import { onRequest } from "../../functions/api/yonetim/[[yol]].js";
+import { ikiAdimKur } from "../yardim/soru-v2.mjs";
 
 function d1() {
   const db = new DatabaseSync(":memory:");
@@ -15,7 +16,7 @@ function d1() {
     run: async () => { const r = db.prepare(sql).run(...a); return { meta: { changes: Number(r.changes) } }; }, _run: () => { const r = db.prepare(sql).run(...a); return { meta: { changes: Number(r.changes) } }; } });
   return { raw: db, prepare: sql => mk(sql, []), batch: async l => { db.exec("BEGIN"); try { const o = l.map(s => s._run()); db.exec("COMMIT"); return o; } catch (e) { db.exec("ROLLBACK"); throw e; } } };
 }
-const SEMA = [];
+const SEMA = [], SEMA_IKI = readFileSync("migrations/0008_guvenlik.sql", "utf8");   // yönetici uçları ikinci adım ister
 const ag = []; let resend = 200, shopierDavranis = null;
 globalThis.fetch = async (url, opt = {}) => {
   url = String(url);
@@ -28,7 +29,7 @@ async function ortam(ek = {}) {
   const db = d1(), env = { DB: db, AKE_GIZLI: "a".repeat(64), RESEND_API_KEY: "re_test", AKE_YONETICI: "yonetici@test.dev", ...ek };
   if (!SEMA.length) { const ham = db.prepare; db.prepare = q => { SEMA.push(q); return ham(q); }; await sema(env); db.prepare = ham; } else SEMA.forEach(q => db.raw.exec(q));
   const kisi = async (eposta) => { const kid = await kullaniciBulVeyaAc(env, { eposta, ad: eposta.split("@")[0] }); const cookie = (await oturumAc(env, kid)).split(";")[0]; return { kid, cookie }; };
-  env.yonetici = await kisi("yonetici@test.dev"); env.ogrenci = await kisi("ogrenci@test.dev"); env.diger = await kisi("diger@test.dev"); ag.length = 0; resend = 200; shopierDavranis = null; return env;
+  env.yonetici = await kisi("yonetici@test.dev"); env.ogrenci = await kisi("ogrenci@test.dev"); env.diger = await kisi("diger@test.dev"); db.raw.exec(SEMA_IKI); await ikiAdimKur(env, env.yonetici.cookie); ag.length = 0; resend = 200; shopierDavranis = null; return env;
 }
 const ORIGIN = "https://akeakademi.com";
 // Tarayıcı gibi: durum değiştiren isteklerde varsayılan olarak doğru Origin gönderilir. origin: null → Origin başlığı hiç yok. ek: ek başlıklar. host: istek adresi.

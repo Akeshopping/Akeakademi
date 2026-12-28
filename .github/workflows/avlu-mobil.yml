@@ -35,7 +35,7 @@ jobs:
         id: test
         if: always()
         run: |
-          flutter test --reporter failures-only --file-reporter json:/tmp/sonuc.json > /tmp/test.log 2>&1; kod=$?
+          kod=0; flutter test --reporter failures-only --file-reporter json:/tmp/sonuc.json > /tmp/test.log 2>&1 || kod=$?
           python3 - <<'P'
           import json
           ad, hata, n = {}, {}, {'success': 0, 'failure': 0, 'error': 0, 'atlandi': 0}
@@ -52,7 +52,7 @@ jobs:
         if: always()
         env:
           GORSEL_DIZIN: ${{ github.workspace }}/gorsel-cikti
-        run: flutter test test/gorsel/avlu_ekranlar_test.dart --reporter expanded
+        run: flutter test test/gorsel/avlu_ekranlar_test.dart test/gorsel/acilis_sahneleri_gorsel_test.dart --reporter expanded
       - name: Görüntüleri kanıt dalına ekle
         if: always()
         working-directory: .

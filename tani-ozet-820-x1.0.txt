@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-28 21:01:33.125 I/flutter ( 4504): 07:27 +3: All tests passed!
+emülatör sarmalı: 20:50:29 SARMAL_BASLADI pid=5199 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+21:01:47 qemu_pid=5203 durum=S rss_kB=3165432 thread=84 adb=device host_bos_MB=13420 swap_kullanilan_MB=0 yuk=5.55 disk_bos_MB=72555
+--- kayıp kanıtı (tani-kayip-820-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-28 21:01:46.831 W/ProvidersCache( 3687): android.os.DeadObjectException: Transaction failed on small parcel; remote process probably died, but this could also be caused by running out of binder buf
+12-28 21:01:46.831 W/ProvidersCache( 3687): 	at android.os.BinderProxy.transactNative(Native Method)
+12-28 21:01:46.831 W/ProvidersCache( 3687): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-28 21:01:46.831 W/ProvidersCache( 3687): 	at android.content.ContentProviderProxy.query(ContentProviderNative.java:493)
+12-28 21:01:46.831 W/ProvidersCache( 3687): 	at android.content.ContentProviderClient.query(ContentProviderClient.java:196)
+12-28 21:01:46.831 W/ProvidersCache( 3687): 	at android.content.ContentProviderClient.query(ContentProviderClient.java:178)
+12-28 21:01:46.831 W/ProvidersCache( 3687): 	at android.content.ContentProviderClient.query(ContentProviderClient.java:168)
+12-28 21:01:46.831 W/ProvidersCache( 3687): 	at com.android.documentsui.roots.ProvidersCache.loadRootsForAuthority(ProvidersCache.java:365)
+12-28 21:01:46.831 W/ProvidersCache( 3687): 	at com.android.documentsui.roots.ProvidersCache.-$$Nest$mloadRootsForAuthority(ProvidersCache.java:0)
+12-28 21:01:46.831 W/ProvidersCache( 3687): 	at com.android.documentsui.roots.ProvidersCache$MultiProviderUpdateTask.handleDocumentsProvider(ProvidersCache.java:644)
+12-28 21:01:46.831 W/ProvidersCache( 3687): 	at com.android.documentsui.roots.ProvidersCache$MultiProviderUpdateTask.startSingleProviderUpdateTask(ProvidersCache.java:620)
+12-28 21:01:46.831 W/ProvidersCache( 3687): 	at com.android.documentsui.roots.ProvidersCache$MultiProviderUpdateTask.lambda$doInBackground$0(ProvidersCache.java:566)
+12-28 21:01:46.831 W/ProvidersCache( 3687): 	at com.android.documentsui.roots.ProvidersCache$MultiProviderUpdateTask.$r8$lambda$JoZYG_i4kbsZkEOv7jFikTYLS9c(ProvidersCache.java:0)
+12-28 21:01:46.831 W/ProvidersCache( 3687): 	at com.android.documentsui.roots.ProvidersCache$MultiProviderUpdateTask$$ExternalSyntheticLambda0.run(R8$$SyntheticClass:0)
+12-28 21:01:46.831 W/ProvidersCache( 3687): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-28 21:01:46.831 W/ProvidersCache( 3687): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-28 21:01:46.831 W/ProvidersCache( 3687): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-28 21:01:46.831 W/ProvidersCache( 3687): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-28 21:01:46.831 W/ProvidersCache( 3687): 	at java.lang.Thread.run(Thread.java:1012)
+12-28 21:01:46.835 W/oid.documentsui( 3687): Long monitor contention with owner pool-8-thread-1 (6819) at void com.android.documentsui.roots.ProvidersCache$MultiProviderUpdateTask.handleDocumentsProvi
+12-28 21:01:46.837 W/oid.documentsui( 3687): Long monitor contention with owner pool-8-thread-1 (6819) at void com.android.documentsui.roots.ProvidersCache$MultiProviderUpdateTask.handleDocumentsProvi
+12-28 21:01:46.873 D/Zygote  (  361): Forked child process 6838
+12-28 21:01:46.878 W/ActivityManager(  550): Slow operation: 786ms so far, now at startProcess: returned from zygote!
+12-28 21:01:46.882 I/RoleService(  550): Granting default roles...
+12-28 21:01:46.891 W/ActivityManager(  550): Slow operation: 798ms so far, now at startProcess: done updating battery stats
+12-28 21:01:46.891 W/ActivityManager(  550): Slow operation: 799ms so far, now at startProcess: building log message
+12-28 21:01:46.891 I/ActivityManager(  550): Start proc 6838:com.android.chrome/u0a150 for broadcast {com.android.chrome/org.chromium.chrome.browser.browserservices.InstalledWebappBroadcastReceiver}
+12-28 21:01:46.891 W/ActivityManager(  550): Slow operation: 799ms so far, now at startProcess: starting to update pids map
+12-28 21:01:46.891 W/ActivityManager(  550): Slow operation: 799ms so far, now at startProcess: done updating pids map
+12-28 21:01:46.906 D/ControlsListingControllerImpl(  941): ServiceConfig reloaded, count: 0

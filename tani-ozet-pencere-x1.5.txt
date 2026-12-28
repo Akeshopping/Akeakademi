@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ pencere-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): OLCU_9
+son I/flutter satırı (logcat): 12-28 21:52:43.827 I/flutter ( 7577): 02:40 +2: All tests passed!
+emülatör sarmalı: 21:40:43 SARMAL_BASLADI pid=5194 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+21:52:52 qemu_pid=5198 durum=S rss_kB=3443964 thread=89 adb=device host_bos_MB=13644 swap_kullanilan_MB=0 yuk=5.97 disk_bos_MB=69022
+--- kayıp kanıtı (tani-kayip-pencere-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-pencere-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-28 21:52:51.248 W/A       ( 2114): 	at com.google.android.apps.search.googleapp.discover.v.an.invokeSuspend(PG:1)
+12-28 21:52:51.248 W/A       ( 2114): 	at i.c.b.a.a.resumeWith(PG:4)
+12-28 21:52:51.248 W/A       ( 2114): 	at kotlinx.coroutines.bk.run(PG:14)
+12-28 21:52:51.248 W/A       ( 2114): 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+12-28 21:52:51.248 W/A       ( 2114): 	at com.google.android.libraries.i.ae.run(PG:1)
+12-28 21:52:51.248 W/A       ( 2114): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-28 21:52:51.248 W/A       ( 2114): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-28 21:52:51.248 W/A       ( 2114): 	at com.google.android.libraries.i.k.run(PG:2)
+12-28 21:52:51.248 W/A       ( 2114): 	at com.google.android.libraries.i.p.run(PG:4)
+12-28 21:52:51.248 W/A       ( 2114): 	at java.lang.Thread.run(Thread.java:1012)
+12-28 21:52:51.253 D/WifiConfigStore(  551): Writing to stores completed in 152 ms.
+12-28 21:52:51.253 I/PhenotypeProcessReaper( 1652): Memory state is: 300
+12-28 21:52:51.256 I/PasspointManager(  551): No app ops listener found for com.akeakademi.ake_akademi
+12-28 21:52:51.259 E/.android.chrome( 8240): Not starting debugger since process cannot load the jdwp agent.
+12-28 21:52:51.388 E/OpenGLRenderer( 2114): Unable to match the desired swap behavior.
+12-28 21:52:51.422 D/BtGatt.ScanManager( 1129): uid 10128 isForeground true scanMode -1
+12-28 21:52:51.424 I/ConditionProviders(  551): Disallowing condition provider com.akeakademi.ake_akademi (userSet: true)
+12-28 21:52:51.437 D/BtGatt.ScanManager( 1129): uid 10128 isForeground true scanMode -1
+12-28 21:52:51.484 W/system_server(  551): Long monitor contention with owner ActivityManager (582) at void com.android.server.am.BroadcastQueueModernImpl.checkPendingColdStartValidity()(BroadcastQueu
+12-28 21:52:51.488 D/CompatibilityChangeReporter(  551): Compat change id reported: 168419799; UID 10149; state: DISABLED
+12-28 21:52:51.489 D/CompatibilityChangeReporter(  551): Compat change id reported: 273564678; UID 10149; state: DISABLED
+12-28 21:52:51.494 I/netd    (  359): tetherGetStats() -> {[]} <22.88ms>
+12-28 21:52:51.513 D/Zygote  (  360): Forked child process 8258
+12-28 21:52:51.515 W/ActivityManager(  551): Slow operation: 1470ms so far, now at startProcess: returned from zygote!
+12-28 21:52:51.518 W/ActivityManager(  551): Slow operation: 1472ms so far, now at startProcess: done updating battery stats
+12-28 21:52:51.518 W/ActivityManager(  551): Slow operation: 1472ms so far, now at startProcess: building log message
+12-28 21:52:51.518 I/ActivityManager(  551): Start proc 8258:com.android.keychain/1000 for service {com.android.keychain/com.android.keychain.KeyChainService}
+12-28 21:52:51.518 W/ActivityManager(  551): Slow operation: 1472ms so far, now at startProcess: starting to update pids map
+12-28 21:52:51.518 W/ActivityManager(  551): Slow operation: 1472ms so far, now at startProcess: done updating pids map
+12-28 21:52:51.522 W/Looper  (  551): Slow dispatch took 142ms android.fg h=com.android.server.DropBoxManagerService$DropBoxManagerBroadcastHandler c=null m=2

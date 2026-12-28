@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ pencere-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): OLCU_9
+son I/flutter satırı (logcat): 12-28 21:48:34.927 I/flutter ( 4410): 04:49 +2: All tests passed!
+emülatör sarmalı: 21:40:43 SARMAL_BASLADI pid=5194 ppid=1 argc=15
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+21:48:47 qemu_pid=5198 durum=S rss_kB=3272108 thread=91 adb=device host_bos_MB=13790 swap_kullanilan_MB=0 yuk=7.33 disk_bos_MB=69128
+--- kayıp kanıtı (tani-kayip-pencere-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-pencere-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-28 21:48:46.982 W/.android.chrome( 7243): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-28 21:48:47.013 D/BoundBrokerSvc( 1652): onUnbind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerS
+12-28 21:48:47.028 D/EGL_emulation( 1195): app_time_stats: avg=1275.18ms min=1275.18ms max=1275.18ms count=1
+12-28 21:48:47.102 I/OpenGLRenderer( 1195): Davey! duration=1298ms; Flags=0, FrameTimelineVsyncId=34409, IntendedVsync=481073673423, Vsync=482273673375, InputEventId=0, HandleInputStart=482281505463, 
+12-28 21:48:47.211 W/Looper  (  551): Slow dispatch took 826ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambd
+12-28 21:48:47.212 W/Looper  (  551): Slow delivery took 787ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambd
+12-28 21:48:47.212 W/Looper  (  551): Drained
+12-28 21:48:47.268 D/Zygote  (  360): Forked child process 7250
+12-28 21:48:47.321 E/.android.chrome( 7243): Not starting debugger since process cannot load the jdwp agent.
+12-28 21:48:47.363 W/ActivityManager(  551): Slow operation: 430ms so far, now at startProcess: returned from zygote!
+12-28 21:48:47.365 W/ActivityManager(  551): Slow operation: 432ms so far, now at startProcess: done updating battery stats
+12-28 21:48:47.365 W/ActivityManager(  551): Slow operation: 432ms so far, now at startProcess: building log message
+12-28 21:48:47.365 I/ActivityManager(  551): Start proc 7250:com.android.keychain/1000 for service {com.android.keychain/com.android.keychain.KeyChainService}
+12-28 21:48:47.365 W/ActivityManager(  551): Slow operation: 432ms so far, now at startProcess: starting to update pids map
+12-28 21:48:47.365 W/ActivityManager(  551): Slow operation: 432ms so far, now at startProcess: done updating pids map
+12-28 21:48:47.394 I/ndroid.keychain( 7250): Using CollectorTypeCC GC.
+12-28 21:48:47.401 W/ndroid.keychain( 7250): Unexpected CPU variant for x86: x86_64.
+12-28 21:48:47.401 W/ndroid.keychain( 7250): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-28 21:48:47.405 W/Looper  (  551): Slow delivery took 867ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@b8403c4 m=0
+12-28 21:48:47.405 W/Looper  (  551): Slow dispatch took 423ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@b8403c4 m=0
+12-28 21:48:47.409 W/ActivityTaskManager(  551): takeTaskSnapshot: taskId=9 not found or not visible
+12-28 21:48:47.416 W/Looper  (  551): Drained
+12-28 21:48:47.417 W/ActivityTaskManager(  551): takeTaskSnapshot: taskId=11 not found or not visible
+12-28 21:48:47.464 W/ChimeraUtils( 6096): Module com.google.android.gms.nearby_en missing resource null(0)
+12-28 21:48:47.487 E/ndroid.keychain( 7250): Not starting debugger since process cannot load the jdwp agent.
+12-28 21:48:47.497 D/ControlsListingControllerImpl(  928): ServiceConfig reloaded, count: 0
+12-28 21:48:47.501 I/NamespaceManager( 6096): Package com.android.refreshratecontrol name not found! Using module version.
+12-28 21:48:47.557 D/ActivityManager(  551): sync unfroze 2250 com.google.process.gapps for 7
+12-28 21:48:47.613 I/earchbox:search( 2114): JIT allocated 50KB for compiled code of java.lang.Object com.google.android.apps.gsa.binaries.velvet.app.mw.a()
+12-28 21:48:47.632 W/Looper  (  551): Slow dispatch took 107ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@952733a m=0

@@ -114,6 +114,8 @@ void main() {
       final (m, k) = await kur(t, abonelik: true);
       m.menuyeGit(MenuSayfasi.paket);
       await t.pumpAndSettle();
+      await t.scrollUntilVisible(find.byKey(const ValueKey('paket-yonet')), 150, scrollable: find.byType(Scrollable).hitTestable().first); // büyük yazıda ilk ekranın altındadır
+      await t.pumpAndSettle();
       await yaz(t, k, '$ad-paket-yonet');
       expect(find.byKey(const ValueKey('paket-yonet')), findsOneWidget);
       await t.pumpWidget(const SizedBox());

@@ -12665,6 +12665,8 @@ function tutorOff() {
 
 /* Premium: Ücretsiz, Atılım ve Premium paketleri; aylık ya da yıllık (yıllıkta 1 ay bedava) */
 const tl = v => { const n = Number(String(v || "").replace(/[^\d]/g, "")); return n ? n.toLocaleString("tr-TR") : ""; };
+/* Web satışı: yalnız ayar.js içinde satis: "acik" yazıyorsa açılır. Değer yoksa ya da farklıysa KAPALIDIR (yanlışlıkla açılmaz). Üyelikler, erişim kodları ve sipariş bildirimleri bundan etkilenmez. */
+const satisAcik = () => AYAR.satis === "acik";
 const okLink = u => /^https:\/\/\S+$/i.test(String(u || ""));
 function planlar() {
   return [
@@ -12702,12 +12704,12 @@ function vPremium() {
     return Y && y ? `<div class="price"><b>${y}<small> TL</small></b><span>/ yıl</span></div><p class="xs muted">Aylık ${Math.round(ym).toLocaleString("tr-TR")} TL'ye gelir${avantaj ? " · " + (Math.abs(free - fr) < 0.05 && fr >= 1 ? `12 ay yerine ${12 - fr} ay öde` : avantaj) : ""}</p>`
       : `<div class="price"><b>${m}<small> TL</small></b><span>/ ay</span></div><p class="xs muted">Yıllık alırsan ${y ? y + " TL" + (avantaj ? ", " + avantaj : "") : "daha avantajlı"}</p>`;
   };
-  const acik = p => p.link && okLink(Y ? p.link.yil : p.link.ay) && satici;
+  const acik = p => satisAcik() && p.link && okLink(Y ? p.link.yil : p.link.ay) && satici;
   const mevcut = k => !IN_CLAUDE && typeof HESAP !== "undefined" && HESAP.user && (HESAP.paket ? HESAP.paket.plan === k : k === "ucretsiz");
   const kart = p => `<div class="card stack glow${p.k === "premium" ? " prem" : ""}${UI.prem.sel === p.k ? " sel" : ""}${mevcut(p.k) ? " cur" : ""}">
       <div class="card-h" style="margin:0"><h2>${p.n}</h2><span class="pill${p.k === "ucretsiz" ? "" : " form"}">${mevcut(p.k) ? "Mevcut paketin" : p.tag}</span></div>${fiyat(p)}
       <ul class="pfl">${p.feats.map(li).join("")}</ul>
-      ${p.k === "ucretsiz" ? `<a class="btn" href="#bugun">Hemen başla</a>` : acik(p) ? `<button class="btn ${p.k === "premium" ? "acc" : "pri"}" data-a="premSec" data-k="${p.k}">${UI.prem.sel === p.k ? "Seçildi" : "Bu paketi seç"}</button>` : `<button class="btn" disabled>Çok yakında</button>`}
+      ${p.k === "ucretsiz" ? `<a class="btn" href="#bugun">Hemen başla</a>` : acik(p) ? `<button class="btn ${p.k === "premium" ? "acc" : "pri"}" data-a="premSec" data-k="${p.k}">${UI.prem.sel === p.k ? "Seçildi" : "Bu paketi seç"}</button>` : `<button class="btn" disabled>${satisAcik() ? "Çok yakında" : "Satış kapalı"}</button>`}
     </div>`;
   const S2 = P.find(p => p.k === UI.prem.sel && acik(p)), cak = S2 ? uyelikCakisma(S2.k) : null;
   const buy = S2 ? `<div class="card stack" id="odeme">
@@ -12717,7 +12719,7 @@ function vPremium() {
       ${cak ? `<div class="note" role="status">${esc(cak.metin)}</div>${cak.engel ? "" : `<label class="check multi"><input type="checkbox" data-c="premOk" data-k="c"${UI.prem.c ? " checked" : ""}><span>Sürelerin üst üste bineceğini biliyorum, yine de almak istiyorum.</span></label>`}` : ""}
       <button class="btn acc wide" data-a="premBuy"${UI.prem.a && UI.prem.b && (!cak || (!cak.engel && UI.prem.c)) ? "" : " disabled"}>Ödemeye geç</button>
       <p class="xs muted">Ödeme ${AYAR.odemeAracisi ? esc(AYAR.odemeAracisi) + " " : ""}güvenli ödeme sayfasında yapılır, kart bilgilerin bize ulaşmaz. Ödemen onaylanınca erişim kodun, ödeme sırasında yazdığın e-posta adresine birkaç dakika içinde otomatik gönderilir (en geç 24 saat). Siteye aynı e-postayla giriş yaptığında paket hesabına kendiliğinden tanımlanır; kodu Hesabım sayfasından da girebilirsin. Paket seçtiğin süre boyunca geçerlidir ve kendiliğinden yenilenmez; kartından otomatik çekim yapılmaz. 18 yaşından küçüksen ödemeyi velinle birlikte yap.</p>
-    </div>` : P.some(acik) ? "" : `<div class="card sunk stack"><h2>Ücretli paketler çok yakında açılıyor</h2><p class="muted">Ödeme sistemi hazırlanıyor. Açıldığında Atılım ve Premium paketleri buradan satın alabileceksin; ücretsiz bölümler her zaman ücretsiz kalacak.${AYAR.eposta ? " İlk haber alanlardan olmak istersen bize yaz." : ""}</p>${AYAR.eposta ? `<a class="btn" style="align-self:flex-start" href="mailto:${esc(AYAR.eposta)}?subject=${encodeURIComponent("AKE Akademi paketleri haber ver")}">Bana haber ver</a>` : ""}</div>`;
+    </div>` : P.some(acik) ? "" : !satisAcik() ? `<div class="card sunk stack" id="satisKapali" role="status"><h2>Yeni paket satışı şu an kapalı</h2><p class="muted">Var olan üyeliğin etkilenmez, süresi aynen devam eder. Erişim kodun varsa Hesabım sayfasından girebilirsin.</p><div class="row"><a class="btn" href="#hesap">Erişim kodum var</a>${AYAR.eposta ? `<a class="btn ghost" href="mailto:${esc(AYAR.eposta)}?subject=${encodeURIComponent("AKE Akademi paketleri haber ver")}">Bana haber ver</a>` : ""}</div></div>` : `<div class="card sunk stack"><h2>Ücretli paketler çok yakında açılıyor</h2><p class="muted">Ödeme sistemi hazırlanıyor. Açıldığında Atılım ve Premium paketleri buradan satın alabileceksin; ücretsiz bölümler her zaman ücretsiz kalacak.${AYAR.eposta ? " İlk haber alanlardan olmak istersen bize yaz." : ""}</p>${AYAR.eposta ? `<a class="btn" style="align-self:flex-start" href="mailto:${esc(AYAR.eposta)}?subject=${encodeURIComponent("AKE Akademi paketleri haber ver")}">Bana haber ver</a>` : ""}</div>`;
   return `<div class="view wide">
     <div class="vhead"><span class="eyebrow">AKE Akademi paketleri</span><h1>Ücretsiz başla, AI öğretmenle hızlan</h1><p>Soru bankası, canlı denemeler, arkadaş ligi ve takip araçları herkese ücretsiz. Atılım ve Premium paketler bunların üstüne seni tanıyan bir AI öğretmen ekler.</p></div>
     ${(!IN_CLAUDE && typeof HESAP !== "undefined") ? uyelikOzet() : ""}
@@ -13218,7 +13220,7 @@ const SUB = {
 Object.assign(ACT, {
   premBuy() {
     const p = planlar().find(x => x.k === UI.prem.sel), u = p && p.link ? (UI.prem.yil ? p.link.yil : p.link.ay) : "";
-    const cak = p && uyelikCakisma(p.k); if (!(UI.prem.a && UI.prem.b) || (cak && (cak.engel || !UI.prem.c)) || !okLink(u)) return; window.open(u, "_blank", "noopener");
+    const cak = p && uyelikCakisma(p.k); if (!satisAcik() || !(UI.prem.a && UI.prem.b) || (cak && (cak.engel || !UI.prem.c)) || !okLink(u)) return; window.open(u, "_blank", "noopener");
   },
   premSec(d) { UI.prem.sel = d.k; UI.prem.a = UI.prem.b = UI.prem.c = false; render(); const el = document.getElementById("odeme"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); },
   premDonem(d) { UI.prem.yil = d.k === "yil"; render(); }

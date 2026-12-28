@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
-const html = readFileSync(process.env.INDEX_YOLU || "index.html", "utf8"), ayar = readFileSync("ayar.js", "utf8");
+const html = readFileSync(process.env.INDEX_YOLU || "index.html", "utf8"), ayar = readFileSync("ayar.js", "utf8").replace(/satis: "\w+"/, 'satis: "acik"');   // satış açıkken davranış; kapalı hâli: satis-kapali-web
 const b = await chromium.launch(process.env.CHROME_YOLU ? { executablePath: process.env.CHROME_YOLU } : {}), hata = [], giden = []; let paket = null;
 const DURUM = { pat: true, eposta: true, webhook: true, inceleme: 1, sayilar: { kullanici: 2, paket: 1 }, siparisler: [{ id: "77!iade", eposta: "", ad: "", paket: "", tutar: "", tarih: 1e12, durum: "iade_inceleme" }, { id: "78", eposta: "a@ornek.test", ad: "Ada", paket: "orta-ay", tutar: "199", tarih: 1e12, durum: "gonderildi" }, { id: "79", eposta: "b@ornek.test", ad: "Bora", paket: "orta-ay", tutar: "199", tarih: 1e12, durum: "iade" }] };
 async function ac(hash) {

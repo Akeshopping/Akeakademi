@@ -324,6 +324,11 @@ class _ProgramSatiri extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
+    // Dar ekranda büyük yazı: durum ya da düğme metnin altına iner, konu adı kesilmez.
+    final alta = MediaQuery.textScalerOf(context).scale(1.0) >= 1.5 && MediaQuery.sizeOf(context).width < kTabletEsik;
+    final Widget yan = madde.bitti || siradaki
+        ? Text(madde.bitti ? 'Tamam' : 'Sırada', style: TextStyle(color: t.murekkep2, fontSize: 15))
+        : AkeDugme(madde.eylem, kompakt: true, genis: false, tur: DugmeTuru.cizgili, basinca: madde.calistir);
     return Container(
       constraints: const BoxConstraints(minHeight: 60),
       padding: const EdgeInsets.symmetric(vertical: 8),
@@ -333,16 +338,13 @@ class _ProgramSatiri extends StatelessWidget {
         const SizedBox(width: 14),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(madde.baslik, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16, height: 1.25, color: madde.bitti ? t.murekkep2 : t.murekkep)),
+            Text(madde.baslik, maxLines: alta ? null : 2, overflow: alta ? null : TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16, height: 1.25, color: madde.bitti ? t.murekkep2 : t.murekkep)),
             const SizedBox(height: 1),
             Text(madde.alt, style: TextStyle(color: t.murekkep2, fontSize: 14, height: 1.3)),
+            if (alta) Padding(padding: const EdgeInsets.only(top: 6), child: yan),
           ]),
         ),
-        const SizedBox(width: 8),
-        if (madde.bitti || siradaki)
-          Text(madde.bitti ? 'Tamam' : 'Sırada', style: TextStyle(color: t.murekkep2, fontSize: 15))
-        else
-          AkeDugme(madde.eylem, kompakt: true, genis: false, tur: DugmeTuru.cizgili, basinca: madde.calistir),
+        if (!alta) ...[const SizedBox(width: 8), yan],
       ]),
     );
   }

@@ -591,12 +591,7 @@ class _Gorev extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.ake;
     final r = g.ders.isEmpty ? null : dersRengi(context, g.ders);
-    return Container(
-      constraints: const BoxConstraints(minHeight: 52),
-      decoration: ustCizgi ? BoxDecoration(border: Border(top: BorderSide(color: t.cizgi2))) : null,
-      child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-        Expanded(
-          child: Semantics(
+    final govde = Semantics(
           button: true,
           checked: g.bitti,
           label: '${g.metin}, ${g.bitti ? 'tamamlandı' : 'tamamlanmadı'}. Değiştirmek için dokun.',
@@ -627,8 +622,8 @@ class _Gorev extends StatelessWidget {
               ),
             ),
           ),
-        ),
-        ),
+        );
+    final eylemler = <Widget>[
         MergeSemantics(child: Semantics(
           button: true,
           label: 'Görevi düzenle: ${g.metin}',
@@ -645,7 +640,15 @@ class _Gorev extends StatelessWidget {
             child: SizedBox(key: ValueKey('gorev-sil-${g.id}'), width: 48, height: 48, child: Icon(Icons.delete_outline_rounded, color: t.murekkep2, size: 21)),
           ),
         )),
-      ]),
+    ];
+    // Dar ekranda büyük yazı: düzenle ve sil düğmeleri metnin altına iner, görev adı harf harf bölünmez.
+    final alta = MediaQuery.textScalerOf(context).scale(1.0) >= 1.5 && MediaQuery.sizeOf(context).width < kTabletEsik;
+    return Container(
+      constraints: const BoxConstraints(minHeight: 52),
+      decoration: ustCizgi ? BoxDecoration(border: Border(top: BorderSide(color: t.cizgi2))) : null,
+      child: alta
+          ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [govde, Row(mainAxisAlignment: MainAxisAlignment.end, children: eylemler)])
+          : Row(children: [Expanded(child: govde), ...eylemler]),
     );
   }
 }

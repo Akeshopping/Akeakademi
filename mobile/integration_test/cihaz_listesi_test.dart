@@ -670,7 +670,7 @@ void main() {
   // ---- Aşama 2 (D maddeleri) ----
 
   Future<bool> sanalCihaz() async {
-    if (Platform.isIOS) return Platform.environment.containsKey('SIMULATOR_UDID');
+    if (Platform.isIOS) return _simSurucu || Platform.environment.containsKey('SIMULATOR_UDID'); // XCTest içinde ortam değişkeni yok: test yardımcısının yanıtı esas
     final c = _surucuVar ? await _surucu('cihaz').catchError((_) => '') : '';
     return RegExp(r'sdk_gphone|emulator|generic|ranchu|goldfish', caseSensitive: false).hasMatch(c) || c.isEmpty;
   }
@@ -741,7 +741,7 @@ void main() {
       if (!az) {
         await Future<void>.delayed(const Duration(milliseconds: 1100));
         // Animasyonları kapalı telefonda açılış atlanıyor, madde yine de geçiyordu (matrix-27cq6yy0brwn6): gerçekten oynadığına bakılır.
-        expect(m.acilisOynat, isTrue, reason: '$tur: açılış oynamadan kapandı');
+        expect(m.acilisOynat, isTrue, reason: '$tur: açılış oynamadan kapandı (${AcilisSahnesi.sonOlcum?.toJson()})');
         await resim('D3-$tur');
       }
       for (var i = 0; i < 120 && m.acilisOynat; i++) {

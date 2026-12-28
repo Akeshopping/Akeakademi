@@ -2,6 +2,7 @@
 // Yanıt YALNIZ soru metnidir: id, s, t, d, p?, q, o. Doğru şık (a) ve çözüm (x) bu uçtan HİÇ çıkmaz; web, cevabı soru API'sinin web uçlarıyla
 // sunucudan alır (pratikte cevaptan sonra, denemede bitişten sonra; bkz. web-cevap / web-bitir). Gömülü banka (kaynak 'gomulu') sayfa paketinde cevapsız olarak zaten bulunur; burada tekrarlanmaz.
 import { json, fail, sema, soruSema } from "../../lib/ortak.js";
+import { ortakYanit } from "../../lib/onbellek.js";
 import { karisabilir } from "../../lib/sik-sira.js";
 import { numaraliBozukMu } from "../../lib/soru-gorunur.js";
 
@@ -12,9 +13,13 @@ export function cevapsiz(id, s, t, d, k, x) {
   o.q = k.q; o.o = k.o.map(String); if (karisabilir({ q: k.q, p: k.p, o: k.o, x })) o.ks = 1;   // yalnız işaret; x çıkmaz
   return o;
 }
-export async function onRequest({ request, env }) {
+/* Yanıt herkese aynıdır: aynı bölgedeki öğrenciler 2 dakika ortak kopyayı alır (lib/onbellek.js). Öğrenciye ait hiçbir bilgi içermez. */
+export async function onRequest({ request, env, waitUntil }) {
   if (request.method !== "GET") return fail(405, "method");
   if (!env.DB) return json(200, { sorular: [], izinli: [], s: 0 });
+  return ortakYanit("sorular-v1", 120, () => havuz(env), { waitUntil });
+}
+async function havuz(env) {
   await sema(env); await soruSema(env);
   let satirlar;
   try {   // kanonik şema (göç sonrası): uygun, kopya olmayan, gömülü olmayan; göç edilmemiş eski onaylı satırlar json'dan okunur

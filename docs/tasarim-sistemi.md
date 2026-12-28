@@ -1,5 +1,7 @@
 # AKE Rotası — Ortak tasarım kuralları (web + Flutter)
 
+> **Eşik 2.2 önerisi (onay bekliyor):** renk, dört palet, yazı ve kurallar `tasarim-2.2/sistem/README.md` ve `tasarim-2.2/renk.py` dosyalarındadır. Web karşılığı `index.html` içindeki `ake-ritmi` bloğunun `avlu:bas … avlu:son` bölümüdür; `python3 tasarim-2.2/uygula.py` ile üretilir, elle düzenlenmez. Aşağıdaki değerler onaya kadar Eşik 2.1 ve Flutter için geçerlidir.
+
 Bu belge web (`index.html`, `--ake-*` değişkenleri) ve Flutter (`mobile/lib/ui`) için aynı adları kullanır.
 
 | Grup | Ad | Değer |

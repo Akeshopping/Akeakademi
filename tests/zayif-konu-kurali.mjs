@@ -8,5 +8,5 @@ t("tam %70 zayıf sayılmaz", !w.some(x => x.startsWith("Paragraf")), w);
 t("%69 zayıf sayılır", w.includes("Noktalama:100:69"), w);
 t("boş bırakılanlar soru sayısına girer; en düşük doğruluk başta", w[0] === "Elektrik:5:0", w);
 await p.evaluate(() => { S.topic = { "turkce|Paragraf": [9, 1, 0] }; S.profile.ok = true; location.hash = "#gelisim"; render(); }); await p.waitForTimeout(150); await p.evaluate(() => { location.hash = "#bugun"; }); await p.waitForTimeout(250);
-t("zayıf konu yoksa bunu söyler, uydurmaz", /en az 5 soru/.test(await p.locator("#main").innerText()));
+t("zayıf konu yoksa bunu söyler, uydurmaz", /Zayıf görünen konun yok/.test(await p.locator("#main").innerText()) && /en az 5 soru/.test(await p.locator("#main").textContent()));
 await kapat(); sonuc();

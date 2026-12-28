@@ -10,7 +10,7 @@ const T = await kur({ ekEnv: { AKE_YONETICI: "y@ornek.test" } }); await T.hazirl
 const planla = async f => { const hazirla = T.DB.prepare, p = []; T.DB.prepare = s => { const x = hazirla(s), b = x.bind; return { ...x, bind: (...a) => { p.push(T.DB.db.prepare("EXPLAIN QUERY PLAN " + s).all(...a).map(r => r.detail).join(" | ")); return b(...a); } }; }; try { await f(); } finally { T.DB.prepare = hazirla; } return p; };
 
 test("soru seçimi her süzgeçte kendi indeksini kullanır; bütün havuzu okumaz", async () => {
-  for (const [f, i] of [[{}, "soru_sec_onayli_rk"], [{ ders: "mat" }, "soru_sec_onayli_s_rk"], [{ ders: "mat", konu: "K2" }, "soru_sec_onayli_st_rk"], [{ ders: "mat", zorluk: [2], kid: u0.kid }, "soru_sec_onayli_s_rk"]]) {
+  for (const [f, i] of [[{}, "soru_sec_belgeli_rk"], [{ ders: "mat" }, "soru_sec_belgeli_s_rk"], [{ ders: "mat", konu: "K2" }, "soru_sec_belgeli_st_rk"], [{ ders: "mat", zorluk: [2], kid: u0.kid }, "soru_sec_belgeli_s_rk"]]) {
     const p = await planla(async () => { const r = await soruSec(T.env, f, 10); assert.equal(r.length, 10); assert.ok(r.every(x => (!f.ders || x.s === f.ders) && (!f.konu || x.t === f.konu) && (!f.zorluk || f.zorluk.includes(x.d)))); }); assert.ok(p.every(x => x.includes(i) && !/TEMP B-TREE/.test(x)), JSON.stringify(f) + p); }
 });
 test("kimlikle arama birincil anahtardan yapılır; onaysız ve kopya soru yine dönmez", async () => {

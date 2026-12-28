@@ -2,6 +2,7 @@
 // Gerekli paketler depoya eklenmez: YUK_PAKET=/yol/node_modules (miniflare, esbuild)
 import { createRequire } from "node:module";
 import { createHash } from "node:crypto";
+import { belgeSql } from "../yardim/soru-v2.mjs";
 const gerek = createRequire((process.env.YUK_PAKET || process.cwd() + "/node_modules") + "/x.js"), { Miniflare } = gerek("miniflare"), esbuild = gerek("esbuild");
 export const belirtec = i => createHash("sha256").update("yuk" + i).digest("hex"), sha = s => createHash("sha256").update(s).digest("hex");
 export async function kur({ port = 0, ek = {} } = {}) {
@@ -18,6 +19,7 @@ export async function tohumla(D, { ogrenci = 1000, soru = 10000, ders = ["mat", 
   for (let b = 0; b < ogrenci; b += P) await D.exec(`${seri(Math.min(ogrenci, b + P), b)} INSERT INTO veri (kid, alan, json, u) SELECT 'y' || i, 'stats', '{"_u":1,"gun":{}}', 1 FROM s`);
   for (let b = 0; b < soru; b += P) await D.exec(`${seri(Math.min(soru, b + P), b)} INSERT INTO soru (id, s, t, d, durum, tarih, karar, kaynak, rk, h, govde, a, x) SELECT 'q' || i, CASE i % ${ders.length} ${ders.map((d, k) => `WHEN ${k} THEN '${d}'`).join(" ")} END, 'K' || (i / ${ders.length} % ${konu}), i % 3 + 1, CASE WHEN i % 1000 < ${onayli * 1000} THEN 'onayli' ELSE 'banka' END, 0, 1, 'havuz', abs(random()) % 2147483647, 'h' || i, '{"q":"Sentetik soru metni ' || i || ' için ortalama uzunlukta bir gövde. Aşağıdakilerden hangisi doğrudur?","o":["birinci secenek ' || i || '","ikinci secenek ' || i || '","ucuncu secenek ' || i || '","dorduncu secenek ' || i || '","besinci secenek ' || i || '"]}', i % 5, 'Sentetik cozum ' || i FROM s`);
 }
+export const yukBelgele = D => D.prepare(belgeSql("durum = 'onayli'")).run();
 export async function oturumAc(D, n, premium = 0.2) {   // tek komutta binlerce satır (json_each); satır satır eklemek yerel D1'de dakikalar sürüyordu
   const bitis = Date.now() + 864e5;
   for (let i = 0; i < n; i += 2000) { const l = Array.from({ length: Math.min(2000, n - i) }, (_, k) => i + k), P = l.filter(x => x % 100 < premium * 100);

@@ -4,7 +4,7 @@
 import test from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs";
 import { planla, uygula, rapor, statikKaynaklar, BEKLENEN } from "../fabrika/soru-migrate.mjs";
 import { DERSLER } from "../fabrika/lib.mjs";
-import { kur } from "./yardim/soru-v2.mjs";
+import { kur, belgele } from "./yardim/soru-v2.mjs";
 
 const KOK = new URL("../", import.meta.url).pathname, oku = y => JSON.parse(readFileSync(KOK + y, "utf8"));
 import { existsSync } from "node:fs";
@@ -72,7 +72,7 @@ test("MOBİL ORTAK API: göçten sonra /api/soru her konu için YALNIZ kabul edi
     const r0 = await T.api("oturum", { cookie, govde: { istek: T.yeniIstek(), mod: "practice", adet: 5, ders: b0.s, konu: b0.t } });
     assert.equal(r0.s, 503, "onaysız (banka) soru sunuldu"); assert.equal(r0.j.error, "banka_yok"); }
   /* eğitmen onayı simülasyonu: yalnız kabul edilen AIS kimlikleri 'onayli' olur; sonra API tam bunları ve statikle aynı gövdeyi verir */
-  T.DB.db.exec("UPDATE soru SET durum = 'onayli' WHERE id LIKE 'AKE-AIS%'");
+  T.DB.db.exec("UPDATE soru SET durum = 'onayli' WHERE id LIKE 'AKE-AIS%'"); belgele(T.DB.db, "id LIKE 'AKE-AIS%'");
   const konular = [...new Set(dosya.map(q => q.t))], gorulen = new Set(), say = new Map(dosya.map(q => [q.id, q]));
   let n = 0;
   for (const t of konular) {

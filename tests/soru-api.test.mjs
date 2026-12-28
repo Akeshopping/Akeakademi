@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { kur, tohumla, sizintiBul } from "./yardim/soru-v2.mjs";
+import { kur, tohumla, sizintiBul, belgele } from "./yardim/soru-v2.mjs";
 
 const T = await kur();
 const { DB, api, giris, yeniIstek } = T;
@@ -252,7 +252,7 @@ test("ara: metin araması doğru filtreler; joker karakter etkisiz; geçersiz ar
   const K = T;
   tohumla(K.DB, 24, { onek: "ar", s: "kimya", konular: ["Asitler"], zorluklar: [1, 2] });
   K.DB.db.exec("UPDATE soru SET govde = json_set(govde, '$.q', 'Mol kavramı nedir ar-3') WHERE id = 'ar-3'");
-  K.DB.db.exec("UPDATE soru SET govde = json_set(govde, '$.q', '100% saf %_ madde') WHERE id = 'ar-5'");
+  K.DB.db.exec("UPDATE soru SET govde = json_set(govde, '$.q', '100% saf %_ madde') WHERE id = 'ar-5'"); assert.equal(K.DB.db.prepare("SELECT COUNT(*) AS n FROM soru WHERE id IN ('ar-3','ar-5') AND onay IS NULL").get().n, 2, "içeriği değişen sorunun onayı düşer"); belgele(K.DB.db, "id IN ('ar-3','ar-5')");
   const k = await K.giris("ara@ornek.com"); K.premiumYap(k.kid);
   const al = async g => K.api("oturum", { cookie: k.cookie, govde: { istek: K.yeniIstek(), mod: "practice", adet: 10, ...g } });
   const a = await al({ ders: "kimya", ara: "mol kavramı" }); assert.equal(a.s, 200); assert.deepEqual(a.j.sorular.map(q => q.id), ["ar-3"]);

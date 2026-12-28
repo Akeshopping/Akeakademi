@@ -5,6 +5,7 @@ import { createRequire } from "node:module";
 import { createHash } from "node:crypto";
 import { readFileSync, existsSync, statSync } from "node:fs";
 import path from "node:path";
+import { ONAY_SQL } from "../../lib/soru-onay-sema.js"; import { belgeSql } from "../yardim/soru-v2.mjs";
 const g = createRequire((process.env.YUK_PAKET || process.cwd() + "/node_modules") + "/x.js"), { Miniflare } = g("miniflare"), esbuild = g("esbuild");
 export const sha = s => createHash("sha256").update(s).digest("hex"), GUN = 86400000;
 const TUR = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".png": "image/png", ".ico": "image/x-icon", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json", ".css": "text/css", ".xml": "text/xml", ".txt": "text/plain", ".webp": "image/webp", ".glb": "model/gltf-binary" };
@@ -22,7 +23,8 @@ export async function baslat({ port = 0, soru = "tam", csp = true } = {}) {
   await sql(readFileSync("migrations/yayin-2027-01/1b-sutunlar.sql", "utf8")); 
   const l = soru === "canli" ? JSON.parse(readFileSync("tests/yayin/canli-dagilim.json", "utf8")).satirlar.flatMap(([s, t, d, n]) => Array.from({ length: n }, () => [s, 0, t, d])).map((x, i) => [x[0], i, x[2], x[3]]) : HEP.flatMap(d => Array.from({ length: 45 }, (_, i) => [d, i]));
   for (let i = 0; i < l.length; i += 90) await D.batch(l.slice(i, i + 90).map(([s, n, konu, zor]) => { const id = "p-" + s + "-" + n, q = { id, s, t: konu || "Konu " + (n % 4 + 1), d: zor || n % 3 + 1, q: `Sentetik ${s} sorusu ${n}: doğru seçenek hangisidir?`, o: [0, 1, 2, 3, 4].map(k => (k === n % 5 ? "Doğru " : "Yanlış ") + k + " " + s + n), a: n % 5, x: "COZUM " + id }; return D.prepare("INSERT INTO soru (id, s, t, d, json, durum, tarih, karar) VALUES (?, ?, ?, ?, ?, 'onayli', 1, 1)").bind(id, s, q.t, q.d, JSON.stringify(q)); }));
-  await sql(readFileSync("migrations/yayin-2027-01/2-gecis.sql", "utf8"));
+  for (const x of ONAY_SQL) await D.prepare(x).run();
+  await sql(readFileSync("migrations/yayin-2027-01/2-gecis.sql", "utf8")); await D.prepare(belgeSql()).run();   // her sentetik sorunun sentetik eğitmen kabulü vardır
   const hd = {}; { let y = null; for (const s of readFileSync("_headers", "utf8").split("\n")) { if (/^\S/.test(s) && !s.startsWith("#")) y = s.trim(); else if (y === "/*" && /^\s+\S/.test(s)) { const i = s.indexOf(":"); hd[s.slice(0, i).trim()] = s.slice(i + 1).trim(); } } delete hd["Strict-Transport-Security"]; if (!csp) delete hd["Content-Security-Policy"]; }
   const kok = process.cwd(), srv = createServer(async (q, r) => { const u = new URL(q.url, "http://" + q.headers.host);
     if (u.pathname.startsWith("/api/")) { const p = []; for await (const c of q) p.push(c); const bas = Object.fromEntries(Object.entries(q.headers).filter(([k]) => !["connection", "transfer-encoding", "content-length", "host"].includes(k))), y = await mf.dispatchFetch(u.href, { method: q.method, headers: { ...bas, "cf-connecting-ip": "10.2.0.1" }, body: p.length ? Buffer.concat(p) : undefined }), h = { ...hd }; y.headers.forEach((v, k) => { if (!["set-cookie", "content-encoding", "content-length", "transfer-encoding"].includes(k)) h[k] = v; }); const ck = y.headers.getSetCookie ? y.headers.getSetCookie() : []; if (ck.length) h["set-cookie"] = ck.map(x => x.replace(/;\s*Secure/i, ""));   /* yerel http: Safari güvenli çerezi http'de saklamaz */ r.writeHead(y.status, h); return r.end(Buffer.from(await y.arrayBuffer())); }

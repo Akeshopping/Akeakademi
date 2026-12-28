@@ -5,7 +5,7 @@
 // 0004 ve 0006 migrasyonları · kapılar · tekrar çalıştırılabilirlik · parça hatası · geri dönüş (yalnız-ekleme + yedek eşitliği) · onay kapısı.
 import test from "node:test"; import assert from "node:assert/strict";
 import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import crypto from "node:crypto";
-import { kur } from "./yardim/soru-v2.mjs";
+import { kur, belgele } from "./yardim/soru-v2.mjs";
 import { sqliteSurucu, calistir, yedekOku } from "../fabrika/soru-d1-migrate.mjs";
 import { statikKaynaklar, gomuluBankaCikar } from "../fabrika/soru-migrate.mjs";
 import { SORU_TABLO_SQL } from "../lib/soru-kanonik.js";
@@ -98,6 +98,7 @@ test("PROVA 3: tekrar çalıştırılabilirlik (ikinci apply no-op) + 0004/0006 
   const { T, db, a, b } = await canliBenzeri({ orijinal: true }), kay = await kaynaklar();
   const r1 = await tamApply(db, kay); assert.equal(r1.cikis, 0, r1.cikti.join("\n"));
   // göç sonrası uygulama gerçek bir soru oturumu açar (soru_oturum şemasını uygulama kurar) → ilerleme tablosu dolar
+  belgele(db, "durum = 'onayli'");
   const ac = await T.api("oturum", { cookie: a.cookie, govde: { istek: T.yeniIstek(), mod: "practice", adet: 5, ders: "mat" } }); assert.equal(ac.s, 200, ac.t);
   const oturumOnce = tabloOzeti(db, "soru_oturum"), oturumSoruOnce = tabloOzeti(db, "soru_oturum_soru");
   const sut = () => db.prepare("PRAGMA table_info(soru_oturum)").all().map(k => k.name);

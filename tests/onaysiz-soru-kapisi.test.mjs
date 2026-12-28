@@ -5,7 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
-import { kur, tohumla } from "./yardim/soru-v2.mjs";
+import { kur, tohumla, belgele } from "./yardim/soru-v2.mjs";
 
 const T = await kur();
 const { giris, api, DB, premiumYap, yeniIstek } = T;
@@ -30,6 +30,8 @@ test("2) özet sayıları yalnız onaylı soruyu sayar", async () => {
 test("3) web havuzu /api/sorular: yalnız onaylı; 'izinli' liste yalnız onaylı kimlikleri içerir; cevap/çözüm yok", async () => {
   const ins = DB.db.prepare("INSERT INTO soru (id, s, t, d, json, durum, tarih, karar, kaynak, rk, h, govde, a, x, kopya_of) VALUES (?, 'mat', 'Sayılar', 1, NULL, ?, 0, 0, 'statik', 1, ?, ?, 0, 'COZUM-x', NULL)");
   for (const [id, d] of [["st-ok-1", "onayli"], ["st-ok-2", "onayli"], ["st-bk-1", "banka"]]) ins.run(id, d, "h-" + id, JSON.stringify({ q: "Soru " + id, o: ["a", "b", "c", "d", "e"] }));
+  assert.deepEqual((await sorularUc()).j.sorular, [], "'onayli' etiketli ama belgesi olmayan soru sunulmaz");
+  belgele(DB.db, "id LIKE 'st-%'");
   const r = await sorularUc(); assert.equal(r.s, 200);
   const sorular = r.j.sorular.map(q => q.id), izinli = r.j.izinli;
   assert.deepEqual([...sorular].sort(), ["st-ok-1", "st-ok-2"], "yalnız onaylı statik/sunucu soruları gövdeyle gelir (gömülüler sayfa paketindedir)");

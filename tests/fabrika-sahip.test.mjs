@@ -2,7 +2,7 @@
 // Buradaki sahip/uzman kayıtları SENTETİK sınama verisidir: gerçek öğretmen/uzman onayı değildir.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { kur, yonetimIstek } from "./yardim/soru-v2.mjs";
+import { kur, yonetimIstek, belgele } from "./yardim/soru-v2.mjs";
 import { ADAY10_V2 } from "./yardim/cevrimdisi-aday10.mjs";
 import { fabrikaSema, semaGecisi, uzmanSema, yayimKarari, sahipKabulu, geriCek } from "../lib/fabrika.js";
 import { cevrimdisiIceAl, cevrimdisiDurum } from "../lib/fabrika-cevrimdisi.js";
@@ -37,7 +37,8 @@ test("uçtan uca: yalnız proje sahibi kabul eder/yayımlar/geri çeker; uzman v
   const d = (await cevrimdisiDurum(T.env)).find(x => x.id === id); assert.equal(d.sahip_kabul, true); assert.equal(d.uzman_kabul, false);
   /* yayım → öğrenci uç noktası görür */
   assert.equal((await y("fabrika-karar", sahip, { id: [id], karar: "yayin", sahipKabul: true })).s, 200);
-  assert.equal(onayli(T), 1); assert.deepEqual(await sorularUc(T), [id]);
+  assert.equal(onayli(T), 1); assert.deepEqual(await sorularUc(T), [], "proje sahibi kabulü eğitmen onayı değildir: öğrenci görmez");
+  belgele(T.DB.db, `id = '${id}'`); assert.deepEqual(await sorularUc(T), [id]);
   for (const t of ["fabrika_uzman", "fabrika_cevrimdisi"]) assert.equal(T.DB.db.prepare(`SELECT COUNT(*) n FROM ${t}`).get().n, 0, t);
   /* geri çekme: kısa gerekçe reddedilir; sonra öğrenciden kalkar; kayıt değiştirilemez; ikinci kez çekilemez */
   assert.equal((await y("fabrika-geri-cek", sahip, { soru_id: id, gerekce: "kısa" })).s, 409);

@@ -1,6 +1,6 @@
 -- Web yayını 2027-01 · D1 geçişi. OTOMATİK ÇALIŞMAZ; canlıda yalnız ayrı onayla uygulanır (sıra: docs/yayin/web-2027-01-gecis.md).
 -- Yalnız yeni tablo ve indeks ekler, onaylı eski soruların boş yeni sütunlarını kendi json kaydından doldurur. Satır silmez, dolu alanı değiştirmez.
--- İkinci kez çalıştırılabilir: ikinci koşuda hiçbir satır değişmez. ÖN KOŞUL: 1-on-kontrol.sql'deki sekiz sütun var olmalı; yoksa önce 1b-sutunlar.sql.
+-- İkinci kez çalıştırılabilir: ikinci koşuda hiçbir satır değişmez. ÖN KOŞUL: 1-on-kontrol.sql'deki dokuz sütun var olmalı; yoksa önce 1b-sutunlar.sql. Önce 2a-onay-defteri.sql çalışır.
 -- Tablo tanımları koddakiyle birebir aynıdır (tests/yayin-gecis.test.mjs denetler).
 
 -- 0001_hiz_siniri.sql
@@ -28,9 +28,9 @@ CREATE TABLE IF NOT EXISTS soru_oturum (id TEXT PRIMARY KEY, kid TEXT NOT NULL, 
 CREATE INDEX IF NOT EXISTS soru_oturum_kid ON soru_oturum (kid, durum, sona_erme);
 CREATE TABLE IF NOT EXISTS ilerleme_olay (kid TEXT NOT NULL, oturum TEXT NOT NULL, soru_id TEXT NOT NULL, zaman INTEGER NOT NULL, PRIMARY KEY (kid, oturum, soru_id)) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS soru_oturum_soru (oturum TEXT NOT NULL, sira INTEGER NOT NULL, soru_id TEXT NOT NULL, secim INTEGER, cevap_zamani INTEGER, dogru INTEGER, PRIMARY KEY (oturum, sira), UNIQUE (oturum, soru_id));
-CREATE INDEX IF NOT EXISTS soru_sec_onayli_rk ON soru (rk) WHERE durum = 'onayli' AND kopya_of IS NULL AND govde IS NOT NULL AND a IS NOT NULL AND x IS NOT NULL;
-CREATE INDEX IF NOT EXISTS soru_sec_onayli_s_rk ON soru (s, rk) WHERE durum = 'onayli' AND kopya_of IS NULL AND govde IS NOT NULL AND a IS NOT NULL AND x IS NOT NULL;
-CREATE INDEX IF NOT EXISTS soru_sec_onayli_st_rk ON soru (s, t, rk) WHERE durum = 'onayli' AND kopya_of IS NULL AND govde IS NOT NULL AND a IS NOT NULL AND x IS NOT NULL;
+CREATE INDEX IF NOT EXISTS soru_sec_belgeli_rk ON soru (rk) WHERE durum = 'onayli' AND kopya_of IS NULL AND govde IS NOT NULL AND a IS NOT NULL AND x IS NOT NULL AND onay IS NOT NULL;
+CREATE INDEX IF NOT EXISTS soru_sec_belgeli_s_rk ON soru (s, rk) WHERE durum = 'onayli' AND kopya_of IS NULL AND govde IS NOT NULL AND a IS NOT NULL AND x IS NOT NULL AND onay IS NOT NULL;
+CREATE INDEX IF NOT EXISTS soru_sec_belgeli_st_rk ON soru (s, t, rk) WHERE durum = 'onayli' AND kopya_of IS NULL AND govde IS NOT NULL AND a IS NOT NULL AND x IS NOT NULL AND onay IS NOT NULL;
 CREATE TABLE IF NOT EXISTS web_bitis (oturum TEXT PRIMARY KEY, zaman INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS soru_rapor (kid TEXT NOT NULL, soru_id TEXT NOT NULL, neden TEXT NOT NULL, aciklama TEXT, tarih INTEGER NOT NULL, durum TEXT NOT NULL DEFAULT 'acik', PRIMARY KEY (kid, soru_id));
 

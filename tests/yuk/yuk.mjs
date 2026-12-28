@@ -3,11 +3,11 @@
 import http from "node:http";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { execSync } from "node:child_process";
-import { kur, tohumla, oturumAc, belirtec } from "./ortam.mjs";
+import { kur, tohumla, yukBelgele, oturumAc, belirtec } from "./ortam.mjs";
 const KADEME = (process.argv[2] || "100,500,1000").split(",").map(Number), SN = +process.argv[3] || 15, EN = Math.max(...KADEME), SINIR = 10000, { mf, url, D, iste } = await kur({ ek: { SAY: "0" } });
 await iste("/api/hesap/ben"); await iste("/api/sosyal/oda"); const { soruSema } = await import("../../lib/ortak.js"), { soruKanonikSema } = await import("../../lib/soru-kanonik.js"); await soruSema({ DB: D }); await soruKanonikSema(D);
 for (const f of readdirSync("migrations").filter(x => /\.sql$/.test(x)).sort()) for (const s of readFileSync("migrations/" + f, "utf8").replace(/--.*$/gm, "").split(";").map(x => x.trim()).filter(Boolean)) try { await D.prepare(s).run(); } catch (e) { }
-console.error("tablolar hazır"); await tohumla(D, { ogrenci: 100000, soru: 50000 }); console.error("tohum hazır"); await oturumAc(D, EN, 1); console.error("oturumlar hazır");
+console.error("tablolar hazır"); await tohumla(D, { ogrenci: 100000, soru: 50000 }); await yukBelgele(D); console.error("tohum hazır"); await oturumAc(D, EN, 1); console.error("oturumlar hazır");
 const ajan = new http.Agent({ keepAlive: true, maxSockets: 4000 }), u = new URL(url);
 const cagir = (yol, m, kim, govde) => new Promise(coz => { const t = performance.now(), g = govde ? JSON.stringify(govde) : null, bit = (s, j) => coz({ s, ms: performance.now() - t, j });   // yarıda kesilen yanıt da sayılır: "close" her durumda gelir (ilk sonuç geçerlidir)
   const q = http.request({ host: u.hostname, port: u.port, path: yol, method: m, agent: ajan, headers: { authorization: "Bearer " + belirtec(kim), "cf-connecting-ip": `10.${kim >> 16 & 255}.${kim >> 8 & 255}.${kim & 255}`, ...(g ? { "content-type": "application/json", "content-length": Buffer.byteLength(g) } : {}) } }, r => { const p = []; r.on("data", x => p.push(x)); r.on("end", () => { let j = null; try { j = JSON.parse(Buffer.concat(p).toString()); } catch (e) { } bit(r.statusCode, j); }); });

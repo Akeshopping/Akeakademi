@@ -8942,7 +8942,7 @@ function vYonetim() {
     uye: () => aboneKarti(),
     siparis: () => yonSiparisler(V),
     kod: () => yonKodGonder(),
-    analitik: () => `${YON.analitikHata ? `<div class="note" role="alert">Bazı analitik verileri yüklenemedi. <button type="button" class="btn sm" data-a="yonYenile">Tekrar dene</button></div>` : ""}${maliyetKarti()}${bildirimYonKarti()}${soruBolumu()}${hataYonetim()}`,
+    analitik: () => `${YON.analitikHata ? `<div class="note" role="alert">Bazı analitik verileri yüklenemedi. <button type="button" class="btn sm" data-a="yonYenile">Tekrar dene</button></div>` : ""}${maliyetKarti()}${bildirimYonKarti()}${onayBolumu()}${soruBolumu()}${hataYonetim()}`,
     veli: () => yonVeli()
   };
   return `<div class="view yn"><header class="yn-hero"><span class="yn-eb">Yönetim paneli</span><h1>AKE Akademi</h1><p>Satışlar, üyelikler ve site kurulumu. Bu sayfa yalnızca sana görünür.</p></header>
@@ -9075,7 +9075,7 @@ function soruKart(q) {
 function soruBolumu() {
   if (!SORU.veri && !SORU.err) { setTimeout(soruYukle, 0); return `<div class="card"><h2>Soru havuzu</h2><div class="empty">Yükleniyor…</div></div>`; }
   const V = SORU.veri || { bekleyen: [], sayi: {} }, eks = eksikKonular();
-  return `<div class="card stack"><div class="card-h" style="margin:0"><h2>Soru havuzu</h2><span class="small muted">${V.sayi.onayli || 0} onaylı soru</span></div>
+  return `<div class="card stack"><div class="card-h" style="margin:0"><h2>Soru havuzu</h2></div>
     <p class="small muted">AI ile soru üretimi kapatıldı: yönetim ekranından ve öğrenci ekranından üretim başlatılamaz. Hazırlanmış sorular denetimden geçirilip kontrollü içe aktarma ile eklenir. Aşağıda hazır sorusu az olan konular salt okunur gösterilir.</p>
     ${SORU.err ? `<p class="small" style="color:var(--bad)">${esc(SORU.err)}</p>` : ""}
     <select class="in" data-c="soruDers" style="max-width:240px"><option value="">Tüm dersler</option>${Object.keys(SUBJ).map(k => `<option value="${k}"${SORU.s === k ? " selected" : ""}>${esc(SUBJ[k].n)}</option>`).join("")}</select>
@@ -9094,6 +9094,47 @@ Object.assign(OZ_ACT, {
   soruHepsi() { const ids = ((SORU.veri && SORU.veri.bekleyen) || []).slice(0, 30).map(q => q.id); if (ids.length) soruKarar(ids, "onay"); }
 });
 Object.assign(OZ_CHG, { soruDers(el) { SORU.s = el.value; render(); } });
+/* ===== Yönetim: belgelenmiş eğitmen onayı =====
+   Yönetici onay veremez; yalnız eğitmenin doldurduğu karar dosyasını yükler. Açılacak testler sabit bir sayıdan değil, defterdeki geçerli kabullerden hesaplanır. */
+const ONAY = { veri: null, err: "", busy: "", sonuc: null };
+async function yonOku(path) { const r = await fetch("/api/yonetim/" + path, { credentials: "same-origin" }), j = await r.json().catch(() => ({})); if (j.error === "iki_adim") YON.kapi = "kod"; return { r, j }; }
+async function onayYukle() { const { r, j } = await yonOku("onay-durumu").catch(() => ({ r: { ok: false }, j: {} })); if (r.ok) { ONAY.veri = j; ONAY.err = ""; } else ONAY.err = j.message || "Onay durumu alınamadı."; render(); }
+/* sayim: {ders: soru sayısı}. Bölüm testi resmî soru sayısını, deneme her dersin gereken sayısını ister. */
+function onayKapsami(sayim) {
+  const v = s => sayim[s] || 0, bolum = [], gor = new Set(), eksik = rows => { const i = {}; rows.forEach(r => { i[r.s] = (i[r.s] || 0) + r.n; }); return Object.entries(i).filter(([s, n]) => v(s) < n).map(([s, n]) => ({ s, n: n - v(s) })); };
+  Object.keys(EXAMS).forEach(k => EXAMS[k].sec.flatMap(x => x.p).forEach(([s, n]) => { if (n < 5 || gor.has(s + n)) return; gor.add(s + n); bolum.push({ sinav: k, s, n, var: v(s), acik: v(s) >= n }); }));
+  return { bolum, deneme: Object.keys(EXAMS).flatMap(k => Object.keys(DENEME_ORAN).map(b => { const e = eksik(denemeSatir(k, b)); return { sinav: k, boy: b, eksik: e, acik: !e.length }; })) };
+}
+const DENEME_BOY = { full: "tam", half: "yarım", quarter: "mini" };
+function onayBolumu() {
+  if (!ONAY.veri && !ONAY.err) { setTimeout(onayYukle, 0); return `<div class="card"><h2>Eğitmen onayı</h2><div class="empty">Yükleniyor…</div></div>`; }
+  const V = ONAY.veri || { isaretli: 0, belgeli: 0, bekleyen: 0, dersler: [] }, al = k => Object.fromEntries(V.dersler.map(x => [x.s, x[k]])), simdi = onayKapsami(al("belgeli")), sonra = onayKapsami(Object.fromEntries(V.dersler.map(x => [x.s, x.belgeli + x.bekleyen])));
+  const ad = s => esc(SUBJ[s] ? SUBJ[s].n : s), hal = (a, b, e) => a ? "Açık" : b ? "Kuyruk onaylanırsa açılır" : e, S = ONAY.sonuc;
+  const NEDEN = { icerik_degismis: "soru, eğitmen inceledikten sonra değişmiş", bankada_yok: "bankada böyle bir soru yok", aciklama_gerekli: "gerekçe yazılmamış", tarih_gecersiz: "inceleme tarihi geçersiz", karar_gecersiz: "karar okunamadı", soru_bozuk: "soru eksik", ayni_soru_iki_kez: "aynı soru iki kez yazılmış", soru_yok: "soru yok" };
+  return `<div class="card stack" id="onayKarti"><div class="card-h" style="margin:0"><h2>Eğitmen onayı</h2><span class="small muted">${V.belgeli} belgeli soru açık</span></div>
+    <p class="small">Öğrenci yalnız belgelenmiş eğitmen onayı olan soruyu görür. "Onaylı" işaretli ${V.isaretli} soru var; ${V.belgeli} tanesinin kaydı tam, ${V.bekleyen} tanesi eğitmen kararı bekliyor.</p>
+    ${ONAY.err ? `<p class="note" role="alert">${esc(ONAY.err)}</p>` : ""}
+    <div class="tbl-wrap"><table class="sectbl"><thead><tr><th>Ders</th><th style="text-align:right">İşaretli</th><th style="text-align:right">Belgeli</th><th style="text-align:right">Bekleyen</th></tr></thead><tbody>${V.dersler.map(x => `<tr><td>${ad(x.s)}</td><td class="n">${x.isaretli}</td><td class="n">${x.belgeli}</td><td class="n">${x.bekleyen}</td></tr>`).join("")}</tbody></table></div>
+    <div class="row"><button class="btn" data-a="onayPaket"${ONAY.busy || !V.bekleyen ? " disabled" : ""}>Bekleyen soruları indir</button><button class="btn" data-a="onayDefter"${ONAY.busy ? " disabled" : ""}>Onay defterini indir</button></div>
+    <div><label class="small" for="onayDosya"><b>Eğitmenin karar dosyasını yükle</b></label><input class="in" id="onayDosya" type="file" accept=".json,application/json" data-c="onayDosya"${ONAY.busy ? " disabled" : ""}><p class="small muted" style="margin:6px 0 0">Bekleyen soruları ve inceleme formunu eğitmene gönder; dönen dosyayı buradan yükle. Yönetici soru onaylayamaz.</p></div>
+    ${S ? `<div class="note" role="status">${S.yazilan} karar kaydedildi.${S.hatalar.length ? ` ${S.hatalar.length} karar işlenmedi: ${S.hatalar.slice(0, 10).map(h => esc(h.id + " (" + (NEDEN[h.neden] || h.neden) + ")")).join(", ")}${S.hatalar.length > 10 ? " …" : ""}` : ""}</div>` : ""}
+    <h3 style="margin:6px 0 0">Bölüm testleri</h3>
+    <div class="tbl-wrap"><table class="sectbl"><thead><tr><th>Test</th><th style="text-align:right">Belgeli</th><th>Durum</th></tr></thead><tbody>${simdi.bolum.map((b, i) => `<tr><td>${EXAMS[b.sinav].n} · ${ad(b.s)}</td><td class="n">${b.var} / ${b.n}</td><td class="small">${hal(b.acik, sonra.bolum[i].acik, "Yeni soru gerekli")}</td></tr>`).join("")}</tbody></table></div>
+    <h3 style="margin:6px 0 0">Denemeler</h3>
+    <div class="tbl-wrap"><table class="sectbl"><thead><tr><th>Deneme</th><th>Durum</th></tr></thead><tbody>${simdi.deneme.map((d, i) => `<tr><td>${EXAMS[d.sinav].n} · ${DENEME_BOY[d.boy]}</td><td class="small">${hal(d.acik, sonra.deneme[i].acik, "Kuyruk bitse de eksik: " + sonra.deneme[i].eksik.map(x => ad(x.s) + " " + x.n).join(", "))}</td></tr>`).join("")}</tbody></table></div></div>`;
+}
+function dosyaIndir(ad, metin, tur) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([metin], { type: tur })); a.download = ad; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+Object.assign(OZ_ACT, {
+  async onayPaket() { const { r, j } = await yonOku("onay-paketi").catch(() => ({ r: { ok: false }, j: {} })); if (!r.ok) { toast("İndirilemedi, tekrar dene."); return; } dosyaIndir("ake-egitmen-sorulari.json", JSON.stringify(j, null, 1), "application/json"); },
+  async onayDefter() { const { r, j } = await yonOku("onay-defteri").catch(() => ({ r: { ok: false }, j: {} })); if (!r.ok) { toast("İndirilemedi, tekrar dene."); return; } const h = v => { v = String(v == null ? "" : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; }; dosyaIndir("ake-onay-defteri.csv", "\ufeff" + [["Soru", "Ders", "Konu", "İçerik sürümü", "Durum", "İnceleme tarihi", "Eğitmen", "Branş", "Karar kaydı"], ...j.sorular.map(q => [q.id, SUBJ[q.s] ? SUBJ[q.s].n : q.s, q.t, q.surum, q.durum, q.inceleme, q.egitmen, q.brans, q.kayit])].map(x => x.map(h).join(";")).join("\r\n"), "text/csv;charset=utf-8"); }
+});
+Object.assign(OZ_CHG, { async onayDosya(el) {
+  const f = el.files && el.files[0]; if (!f || ONAY.busy) return; ONAY.busy = "1"; ONAY.err = ""; ONAY.sonuc = null;
+  try { const d = JSON.parse(await f.text()), l = d && Array.isArray(d.kararlar) ? d.kararlar : [], T = { yazilan: 0, hatalar: [] }; if (d.tur !== "ake-egitmen-karari" || !l.length) throw new Error("Bu dosya eğitmen karar dosyası değil.");
+    for (let i = 0; i < l.length; i += 50) { const { r, j } = await yonIstek("egitmen-karari", { egitmen: d.egitmen, brans: d.brans, beyan: d.beyan, kararlar: l.slice(i, i + 50) }); if (!r.ok) { ONAY.sonuc = T; throw new Error(j.message || "Karar dosyası işlenemedi."); } T.yazilan += j.yazilan; T.hatalar.push(...j.hatalar); }
+    ONAY.sonuc = T; } catch (e) { ONAY.err = e instanceof SyntaxError ? "Dosya okunamadı." : e.message; }
+  ONAY.busy = ""; const er = ONAY.err; await onayYukle(); if (er) { ONAY.err = er; render(); }
+} });
 /* ===== Sosyal: arkadaş ligi, canlı deneme, sınıf (öğretmen paneli), odak odası (akeakademi.com, hesapla) ===== */
 const SOS = { ben: null, lig: null, sinif: null, canli: null, sinifAc: {}, sinifDetay: {}, sonuc: {}, t: {}, busy: "", err: {}, oda: null, odaT: 0, odaBusy: 0 };
 const sosAktif = () => !IN_CLAUDE && typeof HESAP !== "undefined" && !!HESAP.user && !HESAP.yok && !HESAP.kilit;

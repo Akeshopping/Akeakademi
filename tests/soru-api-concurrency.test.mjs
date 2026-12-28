@@ -2,7 +2,7 @@
 // Kabuk: batch = tek işlem (hata → ROLLBACK), her okuma/yazma bir tick bekler → Promise.all istekleri gerçekten iç içe geçer.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { kur, tohumla, d1 } from "./yardim/soru-v2.mjs";
+import { kur, tohumla, d1, belgele } from "./yardim/soru-v2.mjs";
 import { soruSec, SEMA_SQL, UYGUN } from "../lib/soru-api.js";
 import { soruKanonikSema } from "../lib/soru-kanonik.js";
 
@@ -171,7 +171,7 @@ test("35) 200k soruluk fixture: seçim sınırlı (LIMIT), indeksli, TEMP B-TREE
   const ins = B.db.prepare("INSERT INTO soru (id, s, t, d, durum, kaynak, rk, h, govde, a, x, kopya_of) VALUES (?, ?, ?, ?, ?, 'gomulu', ?, ?, ?, ?, ?, ?)");
   B.db.exec("BEGIN");
   for (let i = 0; i < N; i++) ins.run("n-" + i, DERS[i % 5], "T" + (i % 40), 1 + (i % 3), i % 7 === 0 ? "onayli" : "banka", Math.floor(Math.random() * 2147483647), "h" + i, '{"q":"q","o":["1","2","3","4","5"]}', i % 5, "x", i % 50 === 0 ? "n-1" : null);
-  B.db.exec("COMMIT"); B.db.exec("ANALYZE");
+  belgele(B.db, "durum = 'onayli' AND kopya_of IS NULL"); B.db.exec("COMMIT"); B.db.exec("ANALYZE");
   const kayit = [], cekilen = [];
   const sarma = { prepare: sql => { const st = B.prepare(sql); return { bind: (...a) => { const b = st.bind(...a); return { all: async () => { const r = await b.all(); kayit.push([sql, a]); cekilen.push(r.results.length); return r; } }; } }; } };
   for (const f of [{}, { ders: "mat" }, { ders: "mat", konu: "T5" }, { ders: "kimya", zorluk: [1, 3] }, { ders: "mat", konu: "T5", zorluk: [2] }, { zorluk: [2] }]) {

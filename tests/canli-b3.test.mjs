@@ -2,6 +2,8 @@
 // Çalıştırma: node --test tests/canli-b3.test.mjs   (Node >= 22: node:sqlite)
 // Gerçek yerel D1 (Miniflare) ile: MF_DIR=<miniflare kurulu klasör> node --test tests/canli-b3.test.mjs
 // Ağ isteği yok (e-posta sahte); üretim/Preview veritabanına dokunulmaz.
+import { belgeSql } from "./yardim/soru-v2.mjs";
+import { ONAY_SQL } from "../lib/soru-onay-sema.js";
 import test, { after } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -74,6 +76,7 @@ async function denemeKur(db, { basla = T0 + BASLA, sure = SURE } = {}) {
   /* canlı deneme yalnız eğitmen onaylı sorularla açılır (lib/canli-soru.js): sentetik sorular bankada onaylı durur */
   await soruKanonikSema(db);
   for (const q of sorular) await db.prepare("INSERT OR IGNORE INTO soru (id, s, t, d, durum, govde, a, x) VALUES (?, 'mat', 'K', 1, 'onayli', ?, ?, ?)").bind(q.id, JSON.stringify({ q: q.q, o: q.o }), q.a, q.x).run();
+  for (const x of [...ONAY_SQL, belgeSql()]) await db.prepare(x).run();
   await db.prepare("INSERT INTO canli (id, baslik, tur, baslangic, sure, adet, sorular, secs, tarih) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(id, "B3 deneme", "tyt", basla, sure, sorular.length, JSON.stringify(sorular), JSON.stringify([{ n: "Genel", from: 0, to: 6 }]), T0).run();
   return id;
 }

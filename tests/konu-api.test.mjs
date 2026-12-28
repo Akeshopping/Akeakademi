@@ -1,7 +1,7 @@
 // Konu Anlatımı API (taslak dalı) · bayrak, erişim kuralı (sunucuda), sızıntı, yoklama, ilerleme · çalıştırma: node --test tests/konu-api.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { kur, tohumla, sizintiBul } from "./yardim/soru-v2.mjs";
+import { kur, tohumla, sizintiBul, belgele } from "./yardim/soru-v2.mjs";
 import { konuApi, ETIKET_TASLAK } from "../lib/konu-api.js";
 import { KONULAR } from "../lib/konu-icerik/index.js";
 import { konuSemaKur } from "./yardim/konu-sema.mjs";
@@ -112,7 +112,7 @@ test("8) ilgili sorular yalnız SAYI döner (soru kimliği/gövde/cevap anahtar�
   const once = DB.db.prepare("SELECT COUNT(*) n FROM soru").get().n;
   /* konu adıyla eşleşen 12 sıradan soru var; İNCELENEN kimliklerden 2'si bankada ama yalnız 1'i eğitmen onaylı → sayı 1 olmalı (etiket sayacı 12 sunulmaz) */
   const ins = DB.db.prepare("INSERT INTO soru (id, s, t, d, json, durum, tarih, karar, kaynak, rk, h, govde, a, x, kopya_of) VALUES (?, 'mat', 'Üslü sayılar', 1, NULL, ?, 0, 0, 'gomulu', 1, ?, ?, 0, 'COZUM-x', NULL)");
-  for (const [id, durum] of [["f1-mat-001", "onayli"], ["mat-13", "banka"]]) ins.run(id, durum, "h-" + id, JSON.stringify({ q: "Soru " + id, o: ["a", "b", "c", "d", "e"] }));   /* banka (inceleme kuyruğu) uygun sayılmaz */
+  for (const [id, durum] of [["f1-mat-001", "onayli"], ["mat-13", "banka"]]) ins.run(id, durum, "h-" + id, JSON.stringify({ q: "Soru " + id, o: ["a", "b", "c", "d", "e"] })); belgele(DB.db, "id IN ('f1-mat-001','mat-13')");   /* banka (inceleme kuyruğu) uygun sayılmaz */
   const once2 = DB.db.prepare("SELECT COUNT(*) n FROM soru").get().n;
   const r = await api(MAT.id + "/ilgili", { cookie }); assert.equal(r.s, 200); assert.equal(r.j.uygunSayi, 1); assert.notEqual(r.j.uygunSayi, MAT.ilgiliSoru.adet, "gösterilen sayı taslaktaki adet değil, sunucudaki bankadan sayılan uygunSayi");
   assert.match(r.j.etiket, /eğitmen incelemesi bekliyor/); assert.equal(r.j.kimlikDurumu, "ai-onerisi");

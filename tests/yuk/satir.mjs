@@ -1,12 +1,12 @@
 // İstek başına D1 yükü: sorgu, okunan ve yazılan satır. Süre bu bilgisayara aittir; SATIR SAYISI Cloudflare'de de aynıdır (faturanın ve tek iş parçacıklı D1 sınırının ölçüsü).
 // Çalıştırma: YUK_PAKET=... node tests/yuk/satir.mjs [soru sayısı] [öğrenci sayısı]
 import { readFileSync, readdirSync } from "node:fs";
-import { kur, tohumla, oturumAc } from "./ortam.mjs";
+import { kur, tohumla, yukBelgele, oturumAc } from "./ortam.mjs";
 const SORU = +process.argv[2] || 10000, OGR = +process.argv[3] || 10000, { mf, D, iste } = await kur();
 await iste("/api/hesap/ben"); await iste("/api/sosyal/oda");
 export const goc = async D => { for (const f of readdirSync("migrations").filter(x => /\.sql$/.test(x)).sort()) for (const s of readFileSync("migrations/" + f, "utf8").replace(/--.*$/gm, "").split(";").map(x => x.trim()).filter(Boolean)) try { await D.prepare(s).run(); } catch (e) { if (!/duplicate column|already exists|no such table/i.test(e.message)) console.error(f, e.message.slice(0, 120)); } };
 await iste("/api/sorular"); { const { soruKanonikSema } = await import("../../lib/soru-kanonik.js"); await soruKanonikSema(D); } await goc(D);
-let t = performance.now(); await tohumla(D, { ogrenci: OGR, soru: SORU }); await oturumAc(D, 300); console.error("tohum", Math.round((performance.now() - t) / 1000), "sn");
+let t = performance.now(); await tohumla(D, { ogrenci: OGR, soru: SORU }); await yukBelgele(D); await oturumAc(D, 300); console.error("tohum", Math.round((performance.now() - t) / 1000), "sn");
 let k = 0; const no = () => `istek-yuk-${++k}-0123456789abcdef`, sonuc = {};
 const yaz = (ad, l) => { const o = x => l.reduce((a, r) => a + r[x], 0) / l.length, s = l.map(r => r.ms).sort((a, b) => a - b); sonuc[ad] = { durum: [...new Set(l.map(r => r.s))].join("/"), sorgu: +o("q").toFixed(1), okunan: Math.round(o("oku")), yazilan: +o("yaz").toFixed(1), d1_ms: +o("dms").toFixed(2), p95_ms: +s[Math.floor(s.length * .95)].toFixed(1), kb: +(o("boy") / 1024).toFixed(1) }; };
 const coklu = async (ad, n, f) => { const l = []; for (let i = 0; i < n; i++) l.push(await f(i)); yaz(ad, l); return l; };

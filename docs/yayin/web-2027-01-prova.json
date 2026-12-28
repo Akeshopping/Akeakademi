@@ -1,5 +1,5 @@
 {
- "tarih": "2026-12-28T13:20:35.897Z",
+ "tarih": "2026-12-28T15:54:48.759Z",
  "sonuc": [
   {
    "ad": "Yedek alınır ve sağlam çıkar (wrangler d1 export)",
@@ -14,7 +14,7 @@
   {
    "ad": "Geçiş uygulanır; hesap, üyelik, sipariş ve ilerleme tabloları birebir aynı kalır",
    "ok": true,
-   "not": "11 yeni tablo"
+   "not": "12 yeni tablo"
   },
   {
    "ad": "89 eski sorunun gövdesi, cevabı ve çözümü kendi kaydından eksiksiz dolar; öbür satırlar değişmez",
@@ -22,7 +22,17 @@
    "not": ""
   },
   {
-   "ad": "Doğrulama sorgusu: 166 onaylı, 166 sunulabilir, eksik tablo 0",
+   "ad": "Belgelenmiş onay yokken doğrulama DUR der ve yeni sürüm hiçbir soru sunmaz",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Eğitmen karar dosyası SQL ile işlenir: yalnız kabul edilen açılır, ret kapalı kalır, içeriği tutmayan satır eklenmez",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Doğrulama sorgusu: açılan her sorunun geçerli kabulü var, eksik tablo 0",
    "ok": true,
    "not": ""
   },
@@ -134,7 +144,7 @@
   {
    "ad": "Son hâlin yedeği alınır ve sağlam çıkar",
    "ok": true,
-   "not": "34 tablo"
+   "not": "35 tablo"
   },
   {
    "ad": "Geçişten sonra: yeni sipariş, yeni ilerleme, silinen hesap ve 300 KB'lık canlı deneme kaydı oluşur",

@@ -5,7 +5,7 @@ import test from "node:test"; import assert from "node:assert/strict"; import { 
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), oku = f => readFileSync(path.join(KOK, f), "utf8");
 /* dosya → en az test sayısı */
 const TESTLER = { "tests/surum-defteri.test.mjs": 6, "tests/pr86-koruma-esligi.test.mjs": 10, "tests/web-anahtar.test.mjs": 9, "tests/web-cevap-guvenlik.test.mjs": 11, "tests/web-toplu-koruma.test.mjs": 7, "tests/yol-koruma.test.mjs": 10, "tests/web-cevap.test.mjs": 8,
-  "tests/guvenlik-2.test.mjs": 16, "tests/odeme-butunluk.test.mjs": 9, "tests/lig-puan.test.mjs": 14, "tests/canli-onayli-soru.test.mjs": 11, "tests/ai-gider-siniri.test.mjs": 16 };
+  "tests/guvenlik-2.test.mjs": 16, "tests/odeme-butunluk.test.mjs": 9, "tests/lig-puan.test.mjs": 14, "tests/canli-onayli-soru.test.mjs": 11, "tests/ai-gider-siniri.test.mjs": 16, "tests/egitmen-onay-defteri.test.mjs": 8 };
 const ARACLAR = { "fabrika/surum-defteri.mjs": ["defterUret", "farkla", "kararTasi"], "fabrika/sizinti-olcum.mjs": ["olcDavranis"], "lib/yol-koruma.js": ["korunanMi"] };
 /* [korumanın adı, dosya, bugünkü kod, bozuk hâli] */
 const BOZ = [
@@ -21,7 +21,11 @@ const BOZ = [
   ["yönetim ikinci adım ister", "functions/api/yonetim/[[yol]].js", "if (!onay.gecti)", "if (false)"],
   ["kritik işlem taze kod ister", "functions/api/yonetim/[[yol]].js", "if (KRITIK.has(ad) && !onay.taze)", "if (false)"],
   ["tek kalem iadesi bütün siparişi kapatmaz", "lib/iade.js", 'const tum = m[2] !== undefined && m[2] !== "!iade" ? null : m[1];', "const tum = m[1];"],
-  ["onaysız soru canlı denemeye girmez", "lib/canli-soru.js", "return idler.every(id => m.has(id));", "return true;"]];
+  ["onaysız soru canlı denemeye girmez", "lib/canli-soru.js", "return idler.every(id => m.has(id));", "return true;"],
+  /* belgelenmiş eğitmen onayı (28 Aralık 2026 kararı) */
+  ["belgesiz soru sunulmaz", "lib/soru-onay-sema.js", "AND x IS NOT NULL AND onay IS NOT NULL", "AND x IS NOT NULL"],
+  ["incelenen içerik bankadakiyle aynı olmalı", "lib/soru-onay.js", 'h("icerik_degismis"); continue;', ""],
+  ["içerik değişince onay düşer", "lib/soru-onay-sema.js", "BEGIN UPDATE soru SET onay = NULL WHERE id = NEW.id; END", "BEGIN SELECT 1; END"]];
 test("1) araçlar ve belgeler yerinde, işlevleri dışa açık", async () => {
   for (const [f, L] of Object.entries(ARACLAR)) { assert.ok(existsSync(path.join(KOK, f)), "eksik: " + f); const m = await import(path.join(KOK, f)); for (const x of L) assert.equal(typeof m[x], "function", f + " · " + x); }
   for (const f of ["docs/pr86-karsilastirma.md", "docs/merkezi-havuz-sizinti-ve-surum.md", "tests/web-anahtar-tarayici.mjs"]) assert.ok(existsSync(path.join(KOK, f)), "eksik: " + f);

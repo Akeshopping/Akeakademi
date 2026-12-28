@@ -25,6 +25,7 @@ import { onayDurumu, kurulumBaslat, kodDogrula, sifirla } from "../../../lib/iki
 import { olayYaz, olayListe } from "../../../lib/olay.js";
 import { iadeIsle } from "../../../lib/iade.js";
 import { ilkKapali, SALTERLER, kapaliOlanlar, salterYaz } from "../../../lib/salter.js";
+import { onayDurumu as onayOzeti, onayPaketi, onayDefteri, kararlariYaz } from "../../../lib/soru-onay.js";
 import { yoneticiSaltOkunur, taslakOku } from "../../../lib/fabrika-okuma.js";
 import { raporListe, raporKarar } from "../../../lib/soru-rapor.js";
 import { fiyatlar, sinirlar } from "../../../lib/ai-butce.js";
@@ -40,7 +41,7 @@ async function shopier(env, path, opt) {
 }
 
 /* Geri alınması zor ya da para/erişim etkileyen işlemler */
-const KRITIK = new Set(["abone-iptal", "shopier-kur", "siparis-tamamla", "siparis-iade", "salter", "iki-adim-sifirla", "fabrika-sema-gecis"]);
+const KRITIK = new Set(["abone-iptal", "shopier-kur", "siparis-tamamla", "siparis-iade", "egitmen-karari", "salter", "iki-adim-sifirla", "fabrika-sema-gecis"]);
 const IKI_HATA = { kilit: [429, "Çok fazla yanlış deneme. 15 dakika sonra tekrar dene."], gecici: [503, "Doğrulama şu an yapılamıyor. Biraz sonra tekrar dene."], kod: [400, "Kod hatalı ya da kullanılmış. Uygulamadaki yeni kodu yaz."], kurulu_degil: [409, "Önce ikinci adımı kur."], yeniden_gir: [403, "Güvenlik için çıkış yapıp yeniden giriş yap, sonra 15 dakika içinde kur."], iki_adim: [403, "Önce doğrulama kodunu gir."], kurulu: [409, "İkinci adım zaten kurulu."] };
 const ikiHata = h => fail(IKI_HATA[h][0], h, IKI_HATA[h][1]);
 
@@ -252,6 +253,15 @@ async function isle({ request, env, params }, iz) {
     const say = await env.DB.prepare("SELECT (SELECT COUNT(*) FROM soru WHERE durum = 'onayli') AS onayli, (SELECT COUNT(*) FROM soru WHERE durum = 'bekliyor') AS bekliyor").first();
     const sayim = {}; ((await env.DB.prepare("SELECT s, t, COUNT(*) AS n FROM soru WHERE durum = 'onayli' GROUP BY s, t").all()).results || []).forEach(r => { sayim[r.s + "|" + r.t] = r.n; });
     return json(200, { bekleyen: (results || []).map(r => JSON.parse(r.json)), sayi: say || {}, onayliKonu: sayim });
+  }
+  /* Belgelenmiş eğitmen onayı: yönetici yalnız eğitmenin doldurduğu karar dosyasını yükler; onayı kendisi veremez, toplu onay düğmesi yoktur. */
+  if (ad === "onay-durumu" && m === "GET") return json(200, await onayOzeti(env), { "cache-control": "private, no-store" });
+  if (ad === "onay-paketi" && m === "GET") return json(200, await onayPaketi(env, (new URL(request.url).searchParams.get("s") || "").slice(0, 40)), { "cache-control": "private, no-store" });
+  if (ad === "onay-defteri" && m === "GET") return json(200, { sorular: await onayDefteri(env) }, { "cache-control": "private, no-store" });
+  if (ad === "egitmen-karari" && m === "POST") {
+    let b = {}; try { b = (await request.json()) || {}; } catch (e) { }
+    const r = await kararlariYaz(env, b, u.id);
+    return r.ok ? json(200, r) : fail(400, r.neden, "Karar dosyası işlenmedi: eğitmen adı, branşı, beyanı ve en az bir karar gerekli.");
   }
   if (ad === "soru-rapor" && m === "GET") return raporListe(env, json);                       // öğrenci raporları (yalnız okuma)
   if (ad === "soru-rapor-karar" && m === "POST") { let b = {}; try { b = await request.json(); } catch (e) { } return raporKarar(env, json, b); }   // yalnız rapor durumu; soruya dokunmaz

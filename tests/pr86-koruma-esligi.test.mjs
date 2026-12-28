@@ -2,7 +2,7 @@
 // GERÇEK sunucu kodu + node:sqlite; yalnız sentetik sorular. Sızıntı ölçütü: yanıtta "COZUM-<kimlik>" metni ya da a/x alanı.
 // Karşılaştırma tablosu ve #86'ya özgü araçlar: docs/pr86-karsilastirma.md
 import test from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs";
-import { kur, tohumla, sizintiBul } from "./yardim/soru-v2.mjs";
+import { kur, tohumla, sizintiBul, belgele } from "./yardim/soru-v2.mjs";
 import { onRequest as sorularUcu } from "../functions/api/sorular.js";
 import { onRequest as araKatman } from "../functions/_middleware.js";
 import { onRequest as hesapUcu } from "../functions/api/hesap/[[yol]].js";
@@ -18,7 +18,7 @@ const kalan = async c => (await (await hesapUcu({ request: new Request(KOK + "/a
 
 test("E1) soru listesi cevapsız: V2 açık, kapalı ve #86'nın geri dönüş bayrağıyla da a/x çıkmaz", async () => {
   const eski = { id: "ESKI-1", s: "mat", t: "Sayılar", d: 1, q: "KOK", o: ["a", "b", "c", "d", "e"], a: 2, x: "COZUM-ESKI" };
-  T.DB.db.prepare("INSERT INTO soru (id, s, t, d, json, durum, tarih, karar) VALUES ('ESKI-1', 'mat', 'Sayılar', 1, ?, 'onayli', 1, 1)").run(JSON.stringify(eski));   // göç edilmemiş satır (canlıda 89 tane)
+  T.DB.db.prepare("INSERT INTO soru (id, s, t, d, json, durum, tarih, karar, govde, a, x) VALUES ('ESKI-1', 'mat', 'Sayılar', 1, ?, 'onayli', 1, 1, ?, 2, 'COZUM-ESKI')").run(JSON.stringify(eski), JSON.stringify({ q: eski.q, o: eski.o })); belgele(T.DB.db, "id = 'ESKI-1'");   // json'unda cevap duran eski satır (canlıda 89 tane)
   for (const env of [T.env, { ...T.env, AKE_SORU_V2: "0" }, { ...T.env, AKE_SORU_V2: "0", AKE_ESKI_ANAHTARLI_UC: "1" }]) {
     const j = await (await sorularUcu({ request: new Request(KOK + "/api/sorular"), env })).json();
     assert.ok(j.sorular.some(q => q.id === "ESKI-1") && j.sorular.length > 30); assert.deepEqual(sizintiBul(j), []); assert.ok(!JSON.stringify(j).includes("COZUM-"));

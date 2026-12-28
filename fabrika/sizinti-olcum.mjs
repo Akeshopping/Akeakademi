@@ -14,7 +14,7 @@ export async function olcDavranis() {
   const istek = y => new Request("https://olcum.test" + y);
   const dosya = await ara({ request: istek("/sorular/liste.json"), env: {}, next: () => new Response("dosya") });
   const k = { id: "OLCUM-1", s: "mat", t: "Sayılar", d: 1, q: "SENTETIK", o: ["1", "2", "3", "4", "5"], a: 2, x: "SENTETIK-COZUM" };
-  const satir = { ...k, json: JSON.stringify(k), govde: null, durum: "onayli", karar: 1, kaynak: "statik", kopya_of: null };
+  const satir = { ...k, json: JSON.stringify(k), govde: JSON.stringify({ q: k.q, o: k.o, a: k.a, x: k.x }), onay: "olcum", durum: "onayli", karar: 1, kaynak: "statik", kopya_of: null };
   const P = { bind: () => P, all: async () => ({ results: [satir] }), first: async () => null, run: async () => ({}) };
   const g = await (await uc({ request: istek("/api/sorular"), env: { DB: { prepare: () => P, batch: async () => [], exec: async () => ({}) } } })).text();
   return { soruDosyasi: dosya.status === 404 ? "kapalı (404)" : "AÇIK", herkeseAcikUc: !g.includes("OLCUM-1") ? "ölçülemedi (satır dönmedi)" : /"a":|"x":|SENTETIK-COZUM/.test(g) ? "CEVAP SIZDIRIYOR" : "cevapsız" };

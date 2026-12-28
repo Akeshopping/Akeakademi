@@ -2,7 +2,7 @@
 // Sahip/uzman kayıtları SENTETİK sınama verisidir: gerçek öğretmen/uzman onayı değildir.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { kur, yonetimIstek } from "./yardim/soru-v2.mjs";
+import { kur, yonetimIstek, belgele } from "./yardim/soru-v2.mjs";
 import { ADAY10_V2 } from "./yardim/cevrimdisi-aday10.mjs";
 import { fabrikaSema, yayimKarari } from "../lib/fabrika.js";
 import { cevrimdisiIceAl } from "../lib/fabrika-cevrimdisi.js";
@@ -38,7 +38,8 @@ test("yeniden yayım: yalnız sahip, gerekçeli; eski geri çekme KORUNUR; içer
   const once = sql(T, "SELECT id, gerekce, kayit, icerik_h FROM fabrika_geri_cekme WHERE soru_id = ?", id);
   const r = await y("fabrika-yeniden-yayim", sahip, RY(id));
   assert.equal(r.s, 200); assert.equal(r.j.uzman_onayi, false); assert.equal(r.j.geri_cekme_id, once.id);
-  assert.deepEqual(await ids(T), [id], "öğrenci ekranı görür");
+  assert.deepEqual(await ids(T), [], "yeniden yayım eğitmen onayı değildir"); belgele(T.DB.db, `id = '${id}'`);
+  assert.deepEqual(await ids(T), [id], "öğrenci ekranı belgelenmiş onayla görür");
   /* eski geri çekme kaydı aynen duruyor ve yenisi ona bağlı */
   assert.deepEqual(sql(T, "SELECT id, gerekce, kayit, icerik_h FROM fabrika_geri_cekme WHERE soru_id = ?", id), once);
   assert.equal(sql(T, "SELECT COUNT(*) n FROM fabrika_geri_cekme").n, 1);

@@ -3,6 +3,7 @@
 // sunucudan alır (pratikte cevaptan sonra, denemede bitişten sonra; bkz. web-cevap / web-bitir). Gömülü banka (kaynak 'gomulu') sayfa paketinde cevapsız olarak zaten bulunur; burada tekrarlanmaz.
 import { json, fail, sema, soruSema } from "../../lib/ortak.js";
 import { ortakYanit } from "../../lib/onbellek.js";
+import { UYGUN } from "../../lib/soru-onay-sema.js";
 import { numaraliBozukMu } from "../../lib/soru-gorunur.js";
 
 export function cevapsiz(id, s, t, d, k) {
@@ -20,22 +21,16 @@ export async function onRequest({ request, env, waitUntil }) {
 }
 async function havuz(env) {
   await sema(env); await soruSema(env);
-  let satirlar;
-  try {   // kanonik şema (göç sonrası): uygun, kopya olmayan, gömülü olmayan; göç edilmemiş eski onaylı satırlar json'dan okunur
-    satirlar = (await env.DB.prepare("SELECT id, s, t, d, json, govde, a, x, kaynak, kopya_of, durum, karar FROM soru WHERE durum = 'onayli' ORDER BY karar ASC, id ASC LIMIT 20000").all()).results || [];
-  } catch (e) {   // göç öncesi şema
-    satirlar = (await env.DB.prepare("SELECT id, s, t, d, json, durum, karar FROM soru WHERE durum = 'onayli' ORDER BY karar ASC LIMIT 20000").all()).results || [];
-  }
-  /* ÖĞRENCİYE YALNIZ eğitmen onaylı ('onayli') soru sunulur; 'banka' (inceleme kuyruğu) ve teknik kabul sunulmaz (karar 2026-12-20).
+  /* Yalnız belgelenmiş eğitmen onayı olan sorular (UYGUN: onay sütunu dolu). Onay defteri henüz kurulmamış veritabanında kapı KAPALI kalır: liste boş döner. */
+  let satirlar = [];
+  try { satirlar = (await env.DB.prepare(`SELECT id, s, t, d, govde, kaynak, karar FROM soru WHERE ${UYGUN} ORDER BY karar ASC, id ASC LIMIT 20000`).all()).results || []; }
+  catch (e) { if (!/no such (table|column)/i.test(String(e && e.message))) throw e; }
+  /* 'onayli' etiketi tek başına yetmez; 'banka', teknik kabul ve proje sahibi kabulü de eğitmen onayı değildir (kararlar 2026-12-20 ve 2026-12-28).
      izinli: onaylı VE sunulabilir TÜM kimlikler (gömülü olanlar dahil, yalnız kimlik); web istemcisi sayfa paketindeki gömülü soruları bu listeyle süzer. */
   const sorular = [], izinli = []; let son = 0;
   for (const r of satirlar) {
-    let ham;
-    if (r.durum !== "onayli") continue;
-    if (r.govde) { if (r.kopya_of || r.a == null || r.x == null) continue; ham = r.govde; }
-    else ham = r.json;   // json içindeki a/x cevapsiz() ile ATILIR
     if (r.kaynak === "gomulu") { izinli.push(r.id); continue; }
-    let k; try { k = JSON.parse(ham); } catch (e) { continue; }
+    let k; try { k = JSON.parse(r.govde); } catch (e) { continue; }
     const q = cevapsiz(r.id, r.s, r.t, r.d, k); if (!q || numaraliBozukMu(q)) continue;
     sorular.push(q); izinli.push(r.id); son = Math.max(son, r.karar || 0);
     if (sorular.length >= 5000) break;

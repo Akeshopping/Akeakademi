@@ -8,6 +8,7 @@ import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { sha256 } from "../../lib/ortak.js";
 import { soruKanonikSema } from "../../lib/soru-kanonik.js";
+import { ONAY_SQL } from "../../lib/soru-onay-sema.js";
 
 const tick = () => new Promise(r => setImmediate(r));
 
@@ -96,8 +97,13 @@ export async function kur({ bayrak = "1", ekEnv = {}, kanonik = true } = {}) {
   return { DB, env, giris, hesapKota, premiumYap, api, yeniIstek, hazirla };
 }
 
+/* Sentetik soruya GERÇEK yoldan belge: defterde kabul kaydı açılır, soru.onay'ı tetikleyici doldurur. 'durum' değişmez; belgeli ama 'banka' olan soru yine sunulmaz. */
+export function belgele(db, kosul = "1") { db.exec(ONAY_SQL.join(";")); return db.prepare(belgeSql(kosul)).run().changes; }
+export const belgeSql = (kosul = "1") => `INSERT INTO soru_onay (id, soru_id, surum, s, t, d, govde, a, x, karar, egitmen, brans, inceleme, aciklama, kaydeden, kayit)
+    SELECT 'eo-' || lower(hex(randomblob(8))), id, 'sentetik', s, t, d, govde, a, x, 'kabul', 'Sentetik Eğitmen', 'Test', '2026-12-28', '', 'test', 1 FROM soru WHERE onay IS NULL AND s IS NOT NULL AND t IS NOT NULL AND d IS NOT NULL AND govde IS NOT NULL AND a IS NOT NULL AND x IS NOT NULL AND (${kosul})`;
+
 /* sentetik soru tohumu (gerçek banka metni YOK). cozum belirteci: "COZUM-<id>" (sızıntı aramaları için) */
-export function tohumla(DB, n, { onek = "t", s = "mat", konular = ["K1"], zorluklar = [1, 2, 3], durum = "onayli", kopya = 0 } = {}) {
+export function tohumla(DB, n, { onek = "t", s = "mat", konular = ["K1"], zorluklar = [1, 2, 3], durum = "onayli", kopya = 0, belge = true } = {}) {
   const ins = DB.db.prepare("INSERT INTO soru (id, s, t, d, json, durum, tarih, karar, kaynak, rk, h, govde, a, x, kopya_of) VALUES (?, ?, ?, ?, NULL, ?, 0, 0, 'gomulu', ?, ?, ?, ?, ?, ?)");
   DB.db.exec("BEGIN");
   for (let i = 0; i < n; i++) {
@@ -105,6 +111,7 @@ export function tohumla(DB, n, { onek = "t", s = "mat", konular = ["K1"], zorluk
     ins.run(id, s, konular[i % konular.length], zorluklar[i % zorluklar.length], durum, Math.floor(Math.random() * 2147483647), "h-" + id,
       JSON.stringify({ q: "Soru metni " + id, o }), i % 5, "COZUM-" + id, i < kopya ? "t-ana" : null);
   }
+  if (belge) belgele(DB.db, `id LIKE '${onek}-%'`);
   DB.db.exec("COMMIT");
 }
 
@@ -145,5 +152,6 @@ export async function canliYaz(env, aday, opt = {}) {
   const { soruYazKanonik } = await import("../../lib/soru-yaz.js");
   const r = await soruYazKanonik(env, aday, opt);
   if (!opt.durum && r.id && (r.durum === "yazildi" || r.durum === "kopya")) env.DB.db.prepare("UPDATE soru SET durum = 'onayli' WHERE id = ?").run(r.id);
+  if (!opt.durum && r.id) belgele(env.DB.db, `id = '${r.id}'`);
   return r;
 }

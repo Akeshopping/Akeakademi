@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
+import { soruKanonikSema } from "../lib/soru-kanonik.js";
 
 const sqlDeyim = f => readFileSync(resolve(f), "utf8").split("\n").filter(l => !l.trim().startsWith("--")).join("\n").split(";").map(x => x.trim()).filter(Boolean);
 const M1 = sqlDeyim("migrations/0001_hiz_siniri.sql"), M2 = sqlDeyim("migrations/0002_canli_acilis.sql");
@@ -68,8 +69,11 @@ const DK = 60000, BASLA = 60 * DK, SURE = 20, BITIS = BASLA + SURE * DK, KAPANIS
 const ANAHTAR = [0, 1, 2, 3, 4, 0], DOGRU = ANAHTAR, YANLIS = ANAHTAR.map(a => (a + 1) % 5);
 let cn = 0;
 async function denemeKur(db, { basla = T0 + BASLA, sure = SURE } = {}) {
-  const id = `c_b3_${++cn}`, sorular = ANAHTAR.map((a, i) => ({ q: "Soru " + i, o: ["A", "B", "C", "D", "E"], a, x: "ÇÖZÜM-" + i }));
+  const id = `c_b3_${++cn}`, sorular = ANAHTAR.map((a, i) => ({ id: "b3-" + i, q: "Soru " + i, o: ["A", "B", "C", "D", "E"], a, x: "ÇÖZÜM-" + i }));
   await sosyalIstek(ENV(db), "ben", { m: "GET" });   /* şema kurulumu */
+  /* canlı deneme yalnız eğitmen onaylı sorularla açılır (lib/canli-soru.js): sentetik sorular bankada onaylı durur */
+  await soruKanonikSema(db);
+  for (const q of sorular) await db.prepare("INSERT OR IGNORE INTO soru (id, s, t, d, durum, govde, a, x) VALUES (?, 'mat', 'K', 1, 'onayli', ?, ?, ?)").bind(q.id, JSON.stringify({ q: q.q, o: q.o }), q.a, q.x).run();
   await db.prepare("INSERT INTO canli (id, baslik, tur, baslangic, sure, adet, sorular, secs, tarih) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(id, "B3 deneme", "tyt", basla, sure, sorular.length, JSON.stringify(sorular), JSON.stringify([{ n: "Genel", from: 0, to: 6 }]), T0).run();
   return id;
 }

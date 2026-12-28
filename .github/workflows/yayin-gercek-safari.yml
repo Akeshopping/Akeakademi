@@ -1,0 +1,33 @@
+# Web adayı 11a3b6c118addc9b1b4aaf9f265db80d4cfbdb60, DEĞİŞTİRİLMEDEN, gerçek iPhone ve iPad Safari'sinde (BrowserStack ücretsiz deneme). Deneme dalı; birleştirilmez.
+# Plan açıkça ücretsiz değilse ya da 60 dakikalık kendi sınırımız dolduysa oturum açılmaz. Kimlik GitHub gizlisidir, günlüğe yazılmaz. Kayıtlar sentetiktir.
+name: Yayın adayı GERÇEK iPhone ve iPad Safari
+on:
+  push:
+    branches: [deneme/gercek-safari-11a3b6c1]
+permissions:
+  contents: read
+concurrency: { group: ipad-browserstack, cancel-in-progress: false }
+jobs:
+  gercek:
+    name: "GERÇEK ${{ matrix.ad }} · Safari"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - { ad: iPhone, t: bs-iphone }
+          - { ad: iPad, t: bs-ipad }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "11a3b6c118addc9b1b4aaf9f265db80d4cfbdb60", persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save --no-audit --no-fund miniflare@4 esbuild browserstack-local
+      - run: node --no-warnings tests/yayin/islev.mjs
+        env: { TARAYICI: "${{ matrix.t }}", SORU: canli, KANIT: kanit, AKE_COMMIT: "11a3b6c118addc9b1b4aaf9f265db80d4cfbdb60", BROWSERSTACK_KULLANICI: "${{ secrets.BROWSERSTACK_KULLANICI }}", BROWSERSTACK_ANAHTAR: "${{ secrets.BROWSERSTACK_ANAHTAR }}" }
+      - if: always()
+        run: |
+          sudo apt-get install -y -qq imagemagick >/dev/null 2>&1 || true
+          for f in kanit/*.png; do [ -f "$f" ] || continue; convert "$f" -resize 460x -quality 45 /tmp/k.jpg && echo "GORUNTU $(basename "$f" .png) $(base64 -w0 /tmp/k.jpg)"; done

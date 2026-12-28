@@ -3,14 +3,14 @@
 // bağlantı yokken deneme bitmez ve cevaplar korunur; bağlantı gelince değerlendirilir.
 // Çalıştırma: CHROME_YOLU=/usr/bin/google-chrome AKE_SORU_V2=1 node tests/web-anahtar-tarayici.mjs
 import { createRequire } from "module"; import http from "node:http"; import { readFileSync } from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
-import { kur } from "./yardim/soru-v2.mjs"; import { gomulu } from "./yardimci/web-sahte.mjs";
+import { kur, belgele } from "./yardim/soru-v2.mjs"; import { gomulu } from "./yardimci/web-sahte.mjs";
 const require = createRequire(process.cwd() + "/"); const pw = require("playwright");
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const T = await kur(); await T.hazirla();
 /* gerçek banka metniyle sunucu havuzu (ilk 40 gömülü soru, paragrafsız) */
 const SEC = gomulu.filter(q => !q.p && q.o.length === 5).slice(0, 40), DOGRU = new Map(SEC.map(q => [q.id, q]));
 { const ins = T.DB.db.prepare("INSERT INTO soru (id, s, t, d, json, durum, tarih, karar, kaynak, rk, h, govde, a, x, kopya_of) VALUES (?, ?, ?, ?, NULL, 'onayli', 0, 0, 'gomulu', ?, ?, ?, ?, ?, NULL)");
-  T.DB.db.exec("BEGIN"); SEC.forEach((q, i) => ins.run(q.id, q.s, q.t, q.d, i + 1, "h-" + q.id, JSON.stringify({ q: q.q, o: q.o }), q.a, q.x)); T.DB.db.exec("COMMIT"); }
+  T.DB.db.exec("BEGIN"); SEC.forEach((q, i) => ins.run(q.id, q.s, q.t, q.d, i + 1, "h-" + q.id, JSON.stringify({ q: q.q, o: q.o }), q.a, q.x)); belgele(T.DB.db); T.DB.db.exec("COMMIT"); }
 const kul = await T.giris("tarayici@ornek.com"); T.premiumYap(kul.kid);
 const html = readFileSync(KOK + "/index.html", "utf8");
 const srv = http.createServer((q, r) => { const f = q.url.split("?")[0]; if (f === "/" || f === "/index.html") { r.setHeader("content-type", "text/html; charset=utf-8"); return r.end(html); } r.statusCode = 404; r.end("yok"); });

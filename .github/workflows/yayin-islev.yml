@@ -25,9 +25,6 @@ jobs:
           - { ad: "WebKit motoru · masaüstü (Safari DEĞİL)", os: ubuntu-latest, t: webkit, c: masaustu }
           - { ad: "WebKit motoru · iPhone boyutu (benzetim)", os: ubuntu-latest, t: webkit, c: iphone }
           - { ad: "WebKit motoru · iPad boyutu (benzetim)", os: ubuntu-latest, t: webkit, c: ipad }
-          - { ad: "Gerçek Safari · macOS", os: macos-latest, t: safari, c: masaustu }
-          - { ad: "Safari · iPhone SİMÜLATÖRÜ", os: macos-latest, t: ios-iphone, c: iphone }
-          - { ad: "Safari · iPad SİMÜLATÖRÜ", os: macos-latest, t: ios-ipad, c: ipad }
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ github.event.pull_request.head.sha }}" }
@@ -35,9 +32,29 @@ jobs:
         with: { node-version: 22 }
       - run: npm install --no-save --no-audit --no-fund playwright miniflare@4 esbuild
       - run: npx playwright install --with-deps ${{ matrix.t }}
-        if: matrix.os == 'ubuntu-latest'
+      - name: İşlev testi
+        env: { TARAYICI: "${{ matrix.t }}", CIHAZ: "${{ matrix.c }}", KANIT: kanit }
+        run: node --no-warnings tests/yayin/islev.mjs
+  apple:
+    if: github.event.label.name == 'yayin-islev'
+    name: "${{ matrix.ad }}"
+    runs-on: macos-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 1   # macOS makinesi az: sırada 15 dakika bekleyen iş GitHub'ca iptal ediliyor (koşu 52285020914)
+      matrix:
+        include:
+          - { ad: "Gerçek Safari · macOS", t: safari, c: masaustu }
+          - { ad: "Safari · iPhone SİMÜLATÖRÜ", t: ios-iphone, c: iphone }
+          - { ad: "Safari · iPad SİMÜLATÖRÜ", t: ios-ipad, c: ipad }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.pull_request.head.sha }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save --no-audit --no-fund playwright miniflare@4 esbuild
       - run: sudo safaridriver --enable
-        if: matrix.os == 'macos-latest'
       - name: Simülatörü aç
         if: startsWith(matrix.t, 'ios-')
         run: |
@@ -48,6 +65,6 @@ jobs:
         env: { TARAYICI: "${{ matrix.t }}", CIHAZ: "${{ matrix.c }}", KANIT: kanit }
         run: node --no-warnings tests/yayin/islev.mjs
       - name: Küçük kanıt görüntüleri (günlüğe; sentetik hesap)
-        if: always() && matrix.os == 'macos-latest'
+        if: always()
         run: |
-          for f in kanit/3-soru-cozum.png kanit/5-deneme.png kanit/7-plan.png kanit/9-ai.png kanit/KALDI*.png; do [ -f "$f" ] || continue; sips -Z 560 -s format jpeg -s formatOptions 45 "$f" --out /tmp/k.jpg >/dev/null; echo "GORUNTU $(basename "$f") $(base64 -i /tmp/k.jpg | tr -d '\n')"; done
+          for f in kanit/3-soru-cozum*.png kanit/5-deneme*.png kanit/7-plan*.png kanit/KALDI*.png; do [ -f "$f" ] || continue; sips -Z 560 -s format jpeg -s formatOptions 45 "$f" --out /tmp/k.jpg >/dev/null; echo "GORUNTU $(basename "$f" .png) $(base64 -i /tmp/k.jpg | tr -d '\n')"; done

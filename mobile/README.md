@@ -9,8 +9,8 @@ Hata, boş, yükleniyor, bağlantı yok, soru servisi kapalı, ücretsiz hak bit
 ## Tasarım (sitenin görsel kimliği)
 - **Marka:** uygulama içinde Taş ve Işık (`lib/ui/marka.dart`, web `tasarim-2.2/logo-2` ile aynı çizim). Başlatıcı ikonu K amblemidir (`kur_ikon.py`) ve ayrı onay olmadan değişmez.
 - **Token'lar:** renkler `lib/ui/avlu_renk.dart` içindedir; web ile aynı kaynaktan (`tasarim-2.2/renk.py`) üretilir. Yazı: Source Sans 3 (arayüz, rakamlar) ve Source Serif 4 (soru, paragraf, çözüm); OFL metinleri `assets/fontlar/`. Kurallar: `docs/tasarim-sistemi.md`, Avlu bölümü.
-- **Ekranlar:** koyu mürekkep üst çubuk + alt gezinme, sıcak açık zemin, mercan vurgu, ders renkli kartlar, zorluk seçici, soru ekranı (paragraf, beş şık, seçili/doğru/yanlış, açıklamaya kayma, sabit alt eylem alanı).
-- **Açılış animasyonu:** uygulama her yeni çalıştırıldığında bir kez, ≈1,9 sn + 0,25 sn sönme (2,15 sn); "Geç" ilk kareden itibaren; aynı süreçte sekme değiştirme ve arka plandan dönüşte tekrarlanmaz; "hareketi azalt"ta oynamaz.
+- **Ekranlar:** sayfa renginde üst çubuk (işaret, hesap, tema, kalan gün), telefonda alt menü, geniş ekranda sol menü. Bölümler ince çizgiyle ayrılır; soru ekranında metin, şıklar ve ana düğme öne çıkar.
+- **Açılış animasyonu:** beş seçenek (Ayarlar). En uzunu 2,6 sn, kısa AKE açılışı 1,4 sn. "Animasyonu geç" ilk kareden itibaren görünür, ekrana dokunmak da bitirir; hareket azaltmada oynamaz; görüntüler 0,7 sn içinde hazır değilse atlanır. Ana ekran animasyonun altında aynı anda yüklenir.
 - Site → uygulama özellik eşlemesi ve eksikler: `docs/mobil-ozellik-haritasi.md`.
 
 ## Nasıl konuşur

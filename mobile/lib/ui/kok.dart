@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../durum/uygulama.dart';
@@ -25,17 +27,34 @@ class _AkeUygulamasiState extends State<AkeUygulamasi> {
   void initState() {
     super.initState();
     model.addListener(_faziIzle);
+    model.addListener(_gecisiIzle);
   }
 
   @override
   void dispose() {
     model.removeListener(_faziIzle);
+    model.removeListener(_gecisiIzle);
+    _kalkanSuresi?.cancel();
     super.dispose();
   }
 
   /// Oturum bitince (ya da çıkışta) açık soru/ders ekranları kapanır; kullanıcı doğrudan giriş ekranına düşer.
   void _faziIzle() {
     if (model.faz != Faz.ana) _gezgin.currentState?.popUntil((r) => r.isFirst);
+  }
+
+  /// Açılışı dokunarak geçen öğrencinin hızlı ikinci dokunuşu alttaki düğmeye (çoğu telefonda "Deneme" sekmesi) düşmesin: kısa süre dokunuş alınmaz.
+  /// Kendiliğinden biten açılışta kalkan yoktur.
+  static const _kalkan = Duration(milliseconds: 300);
+  Timer? _kalkanSuresi;
+  bool _dokunuldu = false, _oynuyordu = false;
+  void _gecisiIzle() {
+    if (_oynuyordu && !model.acilisOynat && _dokunuldu) {
+      _kalkanSuresi?.cancel();
+      _kalkanSuresi = Timer(_kalkan, () => setState(() => _kalkanSuresi = null));
+    }
+    if (!model.acilisOynat) _dokunuldu = false;
+    _oynuyordu = model.acilisOynat;
   }
 
   ThemeData _tema(bool koyu, bool kontrast) => akeTema(koyu: koyu, palet: model.palet, ozel: model.ozelRenk, kontrast: kontrast, hareket: model.hareket);
@@ -72,7 +91,8 @@ class _AkeUygulamasiState extends State<AkeUygulamasi> {
               data: mq.copyWith(highContrast: model.kontrast == null ? mq.highContrast : model.kontrast == 'yuksek', disableAnimations: mq.disableAnimations || model.hareket == 'kapali', textScaler: yaziOlcegi(mq.textScaler, model.yazi)),
               child: CamAlani(cam: model.cam, child: _EnAzBoy(boy: mq.size.height, pay: mq.padding.vertical, child: Stack(children: [
                 Positioned.fill(child: child ?? const SizedBox.shrink()),
-                if (model.acilisOynat) Positioned.fill(child: _acilis()),
+                if (model.acilisOynat) Positioned.fill(child: Listener(onPointerDown: (_) => _dokunuldu = true, child: _acilis())),
+                if (!model.acilisOynat && _kalkanSuresi != null) const Positioned.fill(child: AbsorbPointer(key: ValueKey('gecis-kalkani'), child: SizedBox.expand())),
               ]))),
             ),
           );

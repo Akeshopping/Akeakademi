@@ -175,7 +175,7 @@ void main() {
           if (durum == 'acilis-orta') {
             await t.pump(const Duration(milliseconds: 1100));
             await _yaz(t, k, '$etiket-0-ust');
-            await t.tap(find.text('Geç'));
+            await t.tap(find.text('Animasyonu geç'));
             await t.pump(const Duration(milliseconds: 600));
             await t.pumpAndSettle();
             await _yaz(t, k, '$etiket-1-sonra');

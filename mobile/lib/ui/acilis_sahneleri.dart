@@ -554,17 +554,20 @@ class DersYorungesi extends AvluSahne {
 
 /// Kitapçığın önceden çizilmiş sayfaları (Sayfa Akışı).
 class Kitapcik {
-  static const en = 420.0, boy = 594.0, _olcek = 1.5;
-  final List<ui.Image> sag, sol; // sağ sayfalar 1–3 ve boş kapanış; sol sayfalar ve boş
+  static const en = 420.0, boy = 594.0, olcek = 1.5;
+  final List<ui.Image?> sag = List.filled(4, null), sol = List.filled(4, null); // sağ sayfalar 1–3 ve kapanış; sol sayfalar ve boş. Henüz çizilmeyen: null
   final Color kagit;
-  Kitapcik._(this.sag, this.sol, this.kagit);
+  bool _birakildi = false;
+  Kitapcik._(this.kagit);
 
+  /// Açılışta görünen iki sayfa hazır olunca tamamlanır; kalan altı sayfa, kareler arasında birer birer çizilir. Hepsi birden çizilince ana iş parçacığı
+  /// ilk açılışta 263–485 ms duruyor, masa görüntüsü 0,7 sn sınırını aşıp açılış oynamıyordu (iPhone simülatörü, 6367de41).
   static Future<Kitapcik> hazirla(AkeTok t) async {
     // Kâğıt ve mürekkep, web sahnesindeki kitapçığın kendi renkleridir (arayüz paleti değil).
     final kagit = t.koyu ? const Color(0xFFD9D2C4) : const Color(0xFFFBFAF6);
     const murekkep = Color(0xFF1F1E1B);
     ui.Image yap(int no, String ders, List<(String, List<String>, bool)> sorular) {
-      final r = ui.PictureRecorder(), c = Canvas(r)..scale(_olcek);
+      final r = ui.PictureRecorder(), c = Canvas(r)..scale(olcek);
       c.drawRect(const Rect.fromLTWH(0, 0, en, boy), Paint()..color = kagit);
       double yaz(String m, double x, double y, {double boyut = 15.5, bool serif = true, bool kalin = false, double gen = 320, bool saga = false}) {
         final p = TextPainter(
@@ -608,32 +611,46 @@ class Kitapcik {
         c.drawPath(AvluSahne.isaret, Paint()..color = t.koyu ? murekkep : t.murekkep);
       }
       final resim = r.endRecording();
-      final g = resim.toImageSync((en * _olcek).round(), (boy * _olcek).round());
+      final g = resim.toImageSync((en * olcek).round(), (boy * olcek).round());
       resim.dispose();
       return g;
     }
 
     const roma = ['I', 'II', 'III', 'IV', 'V'];
-    return Kitapcik._(
-      [
-        yap(1, 'Türkçe', [('Aşağıdaki cümlelerin hangisinde neden-sonuç ilişkisi vardır?', roma, false), ('Bu parçada asıl anlatılmak istenen aşağıdakilerden hangisidir?', roma, false)]),
-        yap(2, 'Matematik', [('Dik kenarları 9 ve 12 olan üçgende hipotenüse ait yükseklik kaçtır?', const ['6', '6,8', '7,2', '7,5', '8'], true), ('log₂8 + log₃9 işleminin sonucu kaçtır?', const ['3', '4', '5', '6', '8'], false)]),
-        yap(3, 'Fen Bilimleri', [('72 km/sa sabit hızla giden bir araç 10 saniyede kaç metre yol alır?', const ['72', '100', '200', '360', '720'], false), ('36 gram su kaç moldür?', const ['0,5', '1', '1,5', '2', '3'], false)]),
-        yap(4, '', const []),
-      ],
-      [
-        yap(6, 'Sosyal Bilimler', [('Akdeniz ikliminin doğal bitki örtüsü aşağıdakilerden hangisidir?', const ['Bozkır', 'Maki', 'Çayır', 'Tundra', 'Savan'], false), ('“Düşünüyorum, öyleyse varım.” sözü hangi filozofa aittir?', const ['Platon', 'Descartes', 'Kant', 'Hume', 'Nietzsche'], false)]),
-        yap(7, 'Türkçe', [('Aşağıdaki sözcüklerden hangisinin yazımı yanlıştır?', const ['herkes', 'yalnız', 'birçok', 'hiçbir', 'birşey'], false), ('Aşağıdaki cümlelerin hangisinde amaç-sonuç ilişkisi vardır?', roma, false)]),
-        yap(8, 'Matematik', [('%20 indirimle 240 liraya satılan çantanın ilk fiyatı kaç liradır?', const ['260', '280', '288', '300', '320'], false), ('f(x) = x³ − 3x² + 2 için f′(2) kaçtır?', const ['−2', '0', '2', '4', '6'], false)]),
-        yap(0, '', const []),
-      ],
-      kagit,
-    );
+    final sag = <ui.Image Function()>[
+      () => yap(1, 'Türkçe', [('Aşağıdaki cümlelerin hangisinde neden-sonuç ilişkisi vardır?', roma, false), ('Bu parçada asıl anlatılmak istenen aşağıdakilerden hangisidir?', roma, false)]),
+      () => yap(2, 'Matematik', [('Dik kenarları 9 ve 12 olan üçgende hipotenüse ait yükseklik kaçtır?', const ['6', '6,8', '7,2', '7,5', '8'], true), ('log₂8 + log₃9 işleminin sonucu kaçtır?', const ['3', '4', '5', '6', '8'], false)]),
+      () => yap(3, 'Fen Bilimleri', [('72 km/sa sabit hızla giden bir araç 10 saniyede kaç metre yol alır?', const ['72', '100', '200', '360', '720'], false), ('36 gram su kaç moldür?', const ['0,5', '1', '1,5', '2', '3'], false)]),
+      () => yap(4, '', const []),
+    ];
+    final sol = <ui.Image Function()>[
+      () => yap(6, 'Sosyal Bilimler', [('Akdeniz ikliminin doğal bitki örtüsü aşağıdakilerden hangisidir?', const ['Bozkır', 'Maki', 'Çayır', 'Tundra', 'Savan'], false), ('“Düşünüyorum, öyleyse varım.” sözü hangi filozofa aittir?', const ['Platon', 'Descartes', 'Kant', 'Hume', 'Nietzsche'], false)]),
+      () => yap(7, 'Türkçe', [('Aşağıdaki sözcüklerden hangisinin yazımı yanlıştır?', const ['herkes', 'yalnız', 'birçok', 'hiçbir', 'birşey'], false), ('Aşağıdaki cümlelerin hangisinde amaç-sonuç ilişkisi vardır?', roma, false)]),
+      () => yap(8, 'Matematik', [('%20 indirimle 240 liraya satılan çantanın ilk fiyatı kaç liradır?', const ['260', '280', '288', '300', '320'], false), ('f(x) = x³ − 3x² + 2 için f′(2) kaçtır?', const ['−2', '0', '2', '4', '6'], false)]),
+      () => yap(0, '', const []),
+    ];
+    final k = Kitapcik._(kagit);
+    k.sag[0] = sag[0]();
+    await Future<void>.delayed(Duration.zero); // masa görüntüsünün çözümü araya girebilsin
+    k.sol[0] = sol[0]();
+    unawaited(k._kalani(sag, sol));
+    return k;
+  }
+
+  Future<void> _kalani(List<ui.Image Function()> sagYap, List<ui.Image Function()> solYap) async {
+    for (var i = 1; i < 4; i++) {
+      for (final (hedef, yap) in [(sag, sagYap), (sol, solYap)]) {
+        await Future<void>.delayed(const Duration(milliseconds: 8));
+        if (_birakildi) return;
+        hedef[i] = yap[i]();
+      }
+    }
   }
 
   void birak() {
+    _birakildi = true;
     for (final g in [...sag, ...sol]) {
-      g.dispose();
+      g?.dispose();
     }
   }
 }
@@ -651,18 +668,20 @@ class SayfaAkisi extends AvluSahne {
   void birak() => kitap.birak();
 
   /// Yaprak: sırttan dışa şeritler; kök açısı önde, uç geriden gelir (kâğıt bükülür).
-  void _yaprak(Canvas c, ui.Image on, ui.Image arka, double sx, double sy, double k, double p) {
-    final kok = math.pi * _yum(_s(0, .86, p)), uc = math.pi * _yum(_s(.14, 1, p)), d = _sw / _dil, w = d * k, ortaY = sy + _sh * k / 2, ko = on.width / _sw;
+  void _yaprak(Canvas c, ui.Image? on, ui.Image? arka, double sx, double sy, double k, double p) {
+    final kok = math.pi * _yum(_s(0, .86, p)), uc = math.pi * _yum(_s(.14, 1, p)), d = _sw / _dil, w = d * k, ortaY = sy + _sh * k / 2;
+    const ko = Kitapcik.olcek;
     var x = 0.0, z = 0.0;
     for (var i = 0; i < _dil; i++) {
       final a = kok + (uc - kok) * (i + .5) / _dil, dx = math.cos(a) * w, z0 = z, z1 = z + math.sin(a) * w;
-      final g = 1 + (z0 + z1) / 2 / (_sw * k * 4.2), xa = x, xb = x + dx;
+      final yakin = 1 + (z0 + z1) / 2 / (_sw * k * 4.2), xa = x, xb = x + dx;
       x = xb;
       z = z1;
-      final yuz = math.cos(a) > 0, sol = sx + math.min(xa, xb), en = (xb - xa).abs(), h = _sh * k * g;
+      final yuz = math.cos(a) > 0, sol = sx + math.min(xa, xb), en = (xb - xa).abs(), h = _sh * k * yakin;
       if (en < .3) continue;
       final hedef = Rect.fromLTWH(sol, ortaY - h / 2, en + .5, h);
-      AvluSahne.resim(c, yuz ? on : arka, hedef, kaynak: Rect.fromLTWH((yuz ? i * d : _sw - (i + 1) * d) * ko, 0, d * ko, _sh * ko));
+      final g = yuz ? on : arka;
+      g == null ? c.drawRect(hedef, Paint()..color = kitap.kagit) : AvluSahne.resim(c, g, hedef, kaynak: Rect.fromLTWH((yuz ? i * d : _sw - (i + 1) * d) * ko, 0, d * ko, _sh * ko));
       c.drawRect(hedef, Paint()..color = Color.fromRGBO(31, 24, 16, yuz ? .30 * (1 - math.cos(a)) : .10 + .16 * (1 + math.cos(a))));
     }
   }
@@ -686,8 +705,9 @@ class SayfaAkisi extends AvluSahne {
     c.drawRect(defter, Paint()..color = kitap.kagit);
     final p = [_s(240, 980, ms), _s(640, 1400, ms), _s(1080, 1880, ms)];
     final alt = p[2] > 0 ? 3 : (p[1] > 0 ? 2 : (p[0] > 0 ? 1 : 0)), solNo = p[2] >= 1 ? 3 : (p[1] >= 1 ? 2 : (p[0] >= 1 ? 1 : 0));
-    AvluSahne.resim(c, kitap.sag[alt], Rect.fromLTWH(cx, sy, _sw * k, _sh * k));
-    AvluSahne.resim(c, kitap.sol[solNo], Rect.fromLTWH(cx - _sw * k, sy, _sw * k, _sh * k));
+    // Çizilmesi yetişmeyen sayfa boş kâğıt görünür (altında kâğıt rengi var).
+    if (kitap.sag[alt] case final g?) AvluSahne.resim(c, g, Rect.fromLTWH(cx, sy, _sw * k, _sh * k));
+    if (kitap.sol[solNo] case final g?) AvluSahne.resim(c, g, Rect.fromLTWH(cx - _sw * k, sy, _sw * k, _sh * k));
     final sirt = Rect.fromLTWH(cx - 26 * k, sy, 56 * k, _sh * k);
     c.drawRect(sirt, Paint()..shader = ui.Gradient.linear(sirt.centerLeft, sirt.centerRight, const [Color.fromRGBO(31, 24, 16, 0), Color.fromRGBO(31, 24, 16, .26), Color.fromRGBO(31, 24, 16, 0)], const [0, .46, 1]));
     for (final x in p) {

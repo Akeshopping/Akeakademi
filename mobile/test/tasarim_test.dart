@@ -209,6 +209,7 @@ void main() {
       await t.pump(const Duration(milliseconds: 10));
       expect(find.byType(AcilisKatmani), findsNothing);
       expect(m.acilisOynat, isFalse);
+      await t.pump(const Duration(milliseconds: 310)); // geçişten sonraki 0,3 sn dokunuş alınmaz: hızlı ikinci dokunuş alttaki düğmeye düşmesin
       await t.tap(find.text('Ücretsiz başla'));
       await t.pumpAndSettle();
       expect(find.byType(TextField), findsOneWidget);

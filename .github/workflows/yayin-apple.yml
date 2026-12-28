@@ -1,4 +1,4 @@
-# Boş ekran teşhisi: macOS Safari'de sayfa neden çizilmiyor. Deneme dalı; birleştirilmez.
+# Web adayı 8157ad01'i DEĞİŞTİRMEDEN macOS 15 + Safari'de dener (macOS 26 makinesi düz sayfayı da çizmiyor: koşu 52296733768). Deneme dalı; birleştirilmez.
 name: Yayın adayı Apple testi
 on:
   push:
@@ -6,18 +6,19 @@ on:
 permissions:
   contents: read
 jobs:
-  teshis:
-    name: "Boş ekran teşhisi · ${{ matrix.os }}"
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix: { os: [macos-latest, macos-15] }
+  safari:
+    name: "Gerçek Safari · macOS 15"
+    runs-on: macos-15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
+        with: { ref: "8157ad016909278fb6b21bdba224df12557aa718" }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: git show f390054b:index.html > /tmp/main-index.html
+      - run: npm install --no-save --no-audit --no-fund playwright miniflare@4 esbuild
       - run: sudo safaridriver --enable
-      - run: node tests/yayin/bos-ekran.mjs
+      - run: node --no-warnings tests/yayin/islev.mjs
+        env: { TARAYICI: safari, CIHAZ: masaustu, KANIT: kanit }
+      - if: always()
+        run: |
+          for f in kanit/[0-9]*.png kanit/KALDI*.png; do case "$f" in *-ekran.png) continue;; esac; [ -f "$f" ] || continue; sips -Z 560 -s format jpeg -s formatOptions 45 "$f" --out /tmp/k.jpg >/dev/null; echo "GORUNTU $(basename "$f" .png) $(base64 -i /tmp/k.jpg | tr -d '\n')"; done

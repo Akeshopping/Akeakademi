@@ -28,7 +28,7 @@ import 'ornek_ogrenci.dart';
 final String? _dizin = Platform.environment['GORSEL_DIZIN'];
 
 /// (ad, en, boy, yazı ölçeği, koyu, palet, dar küme)
-const _yapilar = <(String, double, double, double, bool, String, bool)>[
+final _yapilar = <(String, double, double, double, bool, String, bool)>[
   ('390-acik', 390, 844, 1, false, 'mercan', false),
   ('390-koyu', 390, 844, 1, true, 'mercan', false),
   ('1180-acik', 1180, 820, 1, false, 'mercan', false),

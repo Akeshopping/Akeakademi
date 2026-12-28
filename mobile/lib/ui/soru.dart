@@ -550,7 +550,6 @@ class _SecenekSatiri extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.ake;
     final etiket = durum == SikDurumu.dogru ? ', doğru cevap' : (durum == SikDurumu.yanlis ? ', yanlış seçim' : (secili ? ', seçili' : ''));
     return Semantics(
       selected: secili,

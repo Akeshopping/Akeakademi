@@ -27,7 +27,7 @@ void main() {
     gidenler.clear();
     cizilenler.clear();
     DenemePaylasimi.gonder = (p, ad, k) async => gidenler.add((p.length, ad, k));
-    DenemePaylasimi.ciz = (k, {String yil = '', Color vurgu = Colors.red}) async {
+    DenemePaylasimi.ciz = (k, {String yil = '', Color? vurgu}) async {
       cizilenler.add((k, yil));
       return _png;
     };
@@ -105,7 +105,7 @@ void main() {
       expect(find.textContaining('açılamadı'), findsOneWidget);
       await t.tap(_f('paylas-kapat'));
       await t.pumpAndSettle();
-      DenemePaylasimi.ciz = (k, {String yil = '', Color vurgu = Colors.red}) async {
+      DenemePaylasimi.ciz = (k, {String yil = '', Color? vurgu}) async {
         await Future<void>.delayed(const Duration(milliseconds: 10));
         throw Exception('çizilemedi');
       };

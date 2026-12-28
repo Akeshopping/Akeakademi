@@ -12,7 +12,7 @@ import 'package:ake_akademi/durum/uygulama.dart';
 import 'package:ake_akademi/ui/ana_sayfa.dart';
 import 'package:ake_akademi/ui/deneme.dart';
 import 'package:ake_akademi/ui/esik.dart';
-import 'package:ake_akademi/ui/esik_kapisi.dart';
+import 'package:ake_akademi/ui/acilis_sahneleri.dart';
 import 'package:ake_akademi/ui/kok.dart';
 import 'package:ake_akademi/ui/palet.dart';
 import 'package:ake_akademi/ui/soru.dart';
@@ -308,7 +308,7 @@ void main() {
     await _ac(t, _hesap());
     await t.gelsin(_k('sekme-0'), sn: 40);
     _yaz('AKE_ORTAM|ekran=${t.gen.round()}x${t.yuk.round()} dp @${t.view.devicePixelRatio}');
-    for (final p in ['assets/esik/', 'assets/odak/']) {
+    for (final p in ['assets/avlu/kapi-', 'assets/avlu/odak-']) {
       final l = (await AssetManifest.loadFromAssetBundle(rootBundle)).listAssets().where((a) => a.startsWith(p)).toList();
       expect(l, isNotEmpty);
       final k = await (await ui.instantiateImageCodec((await rootBundle.load(l.first)).buffer.asUint8List())).getNextFrame();
@@ -670,10 +670,10 @@ void main() {
   // ---- Aşama 2 (D maddeleri) ----
 
   /// Açılışı gerçek zamanda oynatır; bitince ölçümü döndürür.
-  Future<KapiOlcumu> kapi(WidgetTester t, String palet, {String? goruntu}) async {
+  Future<AcilisOlcumu> kapi(WidgetTester t, String palet, {String? goruntu}) async {
     await t.pumpWidget(const SizedBox());
     await _ondeBildir();
-    EsikKapisi.sonOlcum = null;
+    AcilisSahnesi.sonOlcum = null;
     final m = _model(_hesap(), ayar: BellekAyar({'acilis': 'her', 'acilis_tur': 'esik', 'acilis_goruldu': '1', 'palet': palet}));
     await m.baslat();
     expect(m.acilisOynat, isTrue);
@@ -688,7 +688,7 @@ void main() {
     expect(m.acilisOynat, isFalse, reason: 'açılış 20 sn içinde bitmedi');
     await t.otur(4);
     expect(_k('sekme-0'), findsOneWidget, reason: 'açılıştan sonra uygulama kullanılabilir');
-    return EsikKapisi.sonOlcum!;
+    return AcilisSahnesi.sonOlcum!;
   }
 
   Future<bool> sanalCihaz() async {
@@ -701,18 +701,17 @@ void main() {
     for (final p in akePaletleri) {
       final o = await kapi(t, p.kod, goruntu: 'D1-${p.kod}');
       _yaz('AKE_ORTAM|D1 ${o.toJson()}');
-      expect(o.paket, endsWith(p.kod));
       expect(o.bitis, 'tamam');
-      expect(o.cizilen, greaterThan(0), reason: 'kareler hazır olmadı, yalnız marka finali oynadı');
+      expect(o.cizilenKare, greaterThan(0), reason: 'kareler hazır olmadı');
       expect(o.enCokBellekteKare, lessThanOrEqualTo(5));
     }
   });
 
-  _madde('D2', 'Eşik Kapısı süresi ve akıcılığı: 97 karenin en az 88\'i çizilir, ilk kare 1 sn içinde gelir, toplam en çok 6,6 sn', (t) async {
+  _madde('D2', 'Eşik Kapısı süresi ve akıcılığı: 24 karenin en az 20\'si çizilir, ilk kare 0,7 sn içinde gelir, toplam en çok 3,5 sn', (t) async {
     final kare = <ui.FrameTiming>[];
     void topla(List<ui.FrameTiming> l) => kare.addAll(l);
     WidgetsBinding.instance.addTimingsCallback(topla);
-    final KapiOlcumu o;
+    final AcilisOlcumu o;
     try {
       o = await kapi(t, 'mercan');
       await Future<void>.delayed(const Duration(milliseconds: 1200)); // zamanlama kayıtları toplu gelir
@@ -723,12 +722,12 @@ void main() {
     final ozet = '${o.toJson()} ekran_karesi=${ms.length} ortanca_ms=${ms.isEmpty ? '-' : ms[ms.length ~/ 2].toStringAsFixed(1)} p95_ms=${ms.isEmpty ? '-' : ms[(ms.length * .95).floor()].toStringAsFixed(1)} 33ms_ustu=${ms.where((x) => x > 33.4).length}';
     _yaz('AKE_ORTAM|D2 $ozet');
     if (await sanalCihaz()) throw _Yapilmadi('sanal cihazın ekran kartı yazılımdır, akıcılık ölçümü sayılmaz: $ozet');
-    expect(o.hazirMs, lessThanOrEqualTo(1000));
-    expect(o.toplamMs, inInclusiveRange(5300, 6600));
-    expect(o.cizilen, greaterThanOrEqualTo(88));
+    expect(o.hazirMs, lessThanOrEqualTo(700));
+    expect(o.toplamMs, inInclusiveRange(2500, 3500));
+    expect(o.cizilenKare, greaterThanOrEqualTo(20));
   });
 
-  _madde('D3', 'Öteki açılışlar (eski AKE, Işık İzi, Ders Yörüngesi, Sayfa Akışı) oynar ve kendiliğinden biter; hareket azaltmada hiçbiri oynamaz', (t) async {
+  _madde('D3', 'Öteki açılışlar (AKE, Işık İzi, Ders Yörüngesi, Sayfa Akışı) oynar ve kendiliğinden biter; hareket azaltmada hiçbiri oynamaz', (t) async {
     for (final (tur, az) in [('ake', false), ('iz', false), ('yogunlas', false), ('sayfa', false), ('esik', true)]) {
       await t.pumpWidget(const SizedBox());
       await _ondeBildir();

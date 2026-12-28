@@ -4,6 +4,7 @@
 import { DatabaseSync } from "node:sqlite";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { sha256 } from "../../lib/ortak.js";
 import { soruKanonikSema } from "../../lib/soru-kanonik.js";
@@ -45,6 +46,19 @@ export function d1() {
 }
 
 const KOK = "https://akeakademi.com";
+/* Yöneticinin ikinci adımını GERÇEK uçlarla kurar (iki-adim-kur → iki-adim-dogrula); bu oturum onaylı olur. İkinci çağrıda (aynı yönetici, yeni oturum) yalnız onay satırı yazılır. */
+export async function ikiAdimKur(env, cookie) {
+  const mod = await import(pathToFileURL(resolve("functions/api/yonetim/[[yol]].js")).href), { totp, b32oku } = await import("../../lib/iki-adim.js");
+  const c = async (yol, govde) => { const r = await mod.onRequest({ request: new Request(KOK + "/api/yonetim/" + yol, { method: "POST", headers: { "content-type": "application/json", origin: KOK, cookie }, body: JSON.stringify(govde || {}) }), env, params: { yol: [yol] } }); return { s: r.status, j: await r.json() }; };
+  const db = env.DB.db || env.DB.raw;
+  db.exec(readFileSync("migrations/0001_hiz_siniri.sql", "utf8"));   // sınırlayıcı tablosu yoksa kod denemesi kapalıdır (canlıda bu tablo var)
+  const k = await c("iki-adim-kur");
+  if (k.s !== 200) {
+    const hash = await sha256(decodeURIComponent(cookie.split("=")[1])), kid = db.prepare("SELECT kid FROM oturum WHERE hash = ?").get(hash).kid;
+    db.prepare("INSERT OR REPLACE INTO yonetici_onay (hash, kid, zaman) VALUES (?, ?, ?)").run(hash, kid, Date.now()); return null;
+  }
+  const d = await c("iki-adim-dogrula", { kod: await totp(b32oku(k.j.anahtar), Math.floor(Date.now() / 30000)) }); assert.equal(d.s, 200); return { anahtar: k.j.anahtar, kurtarma: d.j.yeniKurtarma };
+}
 export async function kur({ bayrak = "1", ekEnv = {}, kanonik = true } = {}) {
   const DB = d1();
   const env = { DB, AKE_GIZLI: "test-gizli", ...(bayrak == null ? {} : { AKE_SORU_V2: bayrak }), ...ekEnv };
@@ -57,7 +71,7 @@ export async function kur({ bayrak = "1", ekEnv = {}, kanonik = true } = {}) {
   let sema = false;
   const hazirla = async () => { if (sema) return; await hesapIstek("ben"); if (kanonik) await soruKanonikSema(DB); sema = true; };
   /* gerçek hesap ucuyla giriş: giriş satırına bilinen kod yazılır, kod-dogrula çağrılır */
-  async function giris(eposta) {
+  async function giris(eposta, { ikiAdim = true } = {}) {
     await hazirla();
     const kod = "123456", hash = await sha256(eposta + ":" + kod + ":" + env.AKE_GIZLI);
     DB.db.prepare("INSERT INTO giris (eposta, hash, bitis, deneme, son_gonderim, pencere, sayac) VALUES (?, ?, ?, 0, 0, 0, 0) ON CONFLICT (eposta) DO UPDATE SET hash = excluded.hash, bitis = excluded.bitis, deneme = 0").run(eposta, hash, Date.now() + 600000);
@@ -65,6 +79,7 @@ export async function kur({ bayrak = "1", ekEnv = {}, kanonik = true } = {}) {
     assert.equal(r.status, 200); const j = await r.json();
     const cookie = r.headers.get("set-cookie").split(";")[0];
     const kid = DB.db.prepare("SELECT id FROM kullanici WHERE eposta = ?").get(eposta).id;
+    if (j.kullanici.yonetici && ikiAdim) await ikiAdimKur(env, cookie);   // yönetici uçları ikinci adım ister: gerçek uçlarla kurulur
     return { cookie, kid, j };
   }
   const hesapKota = async (cookie, tur, adet) => { const r = await hesapIstek("kota", { m: "POST", govde: { tur, adet }, cookie }); return { s: r.status, j: await r.json() }; };

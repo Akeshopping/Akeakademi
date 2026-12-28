@@ -6421,7 +6421,7 @@ function aiErr(e) {
     images_unavailable: "Bu görünümde görsel gönderilemiyor.", prompt_too_large: "Metin çok uzun. Daha kısa bir parça gönder.",
     empty_completion: "Boş yanıt geldi. Soruyu biraz değiştirip tekrar dene.", cancelled: "",
     kod: "Erişim kodun geçerli değil. Yeni kod için bizimle iletişime geç.", giris: "AI öğretmeni kullanmak için giriş yap.", paket: "AI öğretmen için Atılım ya da Premium paketin olmalı. Kodun varsa Hesabım sayfasından ekle.", baska_hesap: "Bu erişim kodu başka bir hesaba bağlı. Kodlar kişiseldir; bir sorun varsa bize yaz.", suresi: "Paketinin süresi doldu. Devam etmek için Paketler sayfasından yenileyebilirsin.", kota: "Bu ayki AI mesaj hakkın doldu. Yeni ay başında yenilenir.",
-    network: "İnternet bağlantısını kontrol edip tekrar dene.", overloaded: "AI şu an çok yoğun. Birkaç dakika sonra tekrar dene.",
+    network: "İnternet bağlantısını kontrol edip tekrar dene.", overloaded: "AI şu an çok yoğun. Birkaç dakika sonra tekrar dene.", bakim: "AI öğretmen kısa süreliğine kapalı. Mesaj hakkın düşmedi; soru çözmeye devam edebilirsin.",
     yapilandirma: "AI sunucusu henüz ayarlanmamış. Biraz sonra tekrar dene.", server: "AI şu an yanıt veremedi. Tekrar dene." })[code] ?? "Bağlantıda bir sorun oldu. Tekrar dene.";
 }
 function studentCtx() {
@@ -8703,7 +8703,7 @@ function vHesap() {
   const [, st] = saveLabel();
   return `<div class="view"><div class="vhead"><h1>Hesabım</h1></div>
     <div class="card stack"><h2>${esc(H.user.ad || "Hesap bilgilerin")}</h2><p><b>E-posta:</b> ${esc(H.user.eposta)}</p><p class="small muted"><b>Kayıt:</b> ${esc(st)}. Çalışma verilerin hesabında saklanır ve giriş yaptığın her cihazda eşitlenir.</p>
-      <div class="row">${H.user.yonetici ? `<a class="btn pri" href="#yonetim">Yönetim</a>` : ""}<button class="btn" data-a="cikis">Çıkış yap</button><button class="btn ghost" data-a="hesapSilAsk">Hesabımı sil</button></div></div>
+      <div class="row">${H.user.yonetici ? `<a class="btn pri" href="#yonetim">Yönetim</a>` : ""}<button class="btn" data-a="cikis">Çıkış yap</button><button class="btn ghost" data-a="hesapSilAsk">Hesabımı sil</button></div><p class="small muted">Başka bir cihazda oturumun açık kaldıysa <button type="button" class="linkbtn small" data-a="oturumlarKapat">öbür cihazlardan çıkış yap</button>.</p></div>
     ${hesapUyariKartlari()}${paketKart()}</div>`;
 }
 function guvenliGorunum() {
@@ -8745,6 +8745,7 @@ Object.assign(OZ_ACT, {
   async hesapTekrarDene() { if (HESAP.busy) return; HESAP.busy = true; render(); let d = "hata"; try { d = await hesapBenDene(); } finally { HESAP.busy = false; } if (d === "ok") { render(); await hesapEsitle(); sosyalBasla(); } else if (d === "hata") toast(HESAP_DOGRULANAMADI); render(); },
   girisGeri() { HESAP.adim = "eposta"; HESAP.err = ""; render(); const el = document.querySelector('input[name="eposta"]'); if (el) el.focus(); },
   async girisTekrar() { if (HESAP.busy || !HESAP.eposta) return; HESAP.busy = true; HESAP.err = ""; render(); const { r, j } = await hesapIstek("kod-gonder", { method: "POST", body: JSON.stringify({ eposta: HESAP.eposta }) }).catch(() => ({ r: { status: 0 }, j: {} })); HESAP.busy = false; if (r.ok) toast("Yeni kod gönderildi."); else HESAP.err = hesapHata(j, r); render(); },
+  async oturumlarKapat() { let r = null, j = {}; try { r = await fetch("/api/hesap/oturumlar-kapat", { method: "POST", credentials: "same-origin" }); j = await r.json(); } catch (e) { } toast(!r || !r.ok ? "Yapılamadı, bağlantını kontrol edip tekrar dene." : j.kapatilan ? j.kapatilan + " cihazdan çıkış yapıldı." : "Başka açık oturum yok."); },
   async cikis() {
     const bekle = ms => new Promise(r => setTimeout(r, ms));
     clearTimeout(saveTimer);
@@ -8822,7 +8823,7 @@ async function yonYukle() {
   YON.analitikHata = false;
   try { fetch("/api/yonetim/bildirim", { credentials: "same-origin" }).then(r => r.ok ? r.json() : null).then(j => { if (j) YON.bil = j; else YON.analitikHata = true; render(); }).catch(() => { YON.analitikHata = true; render(); }); } catch (e) { }
   try { fetch("/api/yonetim/maliyet", { credentials: "same-origin" }).then(r => r.ok ? r.json() : null).then(j => { if (j) YON.mal = j; else YON.analitikHata = true; render(); }).catch(() => { YON.analitikHata = true; render(); }); } catch (e) { }
-  try { const r = await fetch("/api/yonetim/durum", { credentials: "same-origin" }); const j = await r.json().catch(() => ({})); if (r.ok) YON.veri = j; else YON.err = j.message || "Yönetim bilgileri alınamadı."; } catch (e) { YON.err = "Bağlantı kurulamadı."; }
+  try { const r = await fetch("/api/yonetim/durum", { credentials: "same-origin" }); const j = await r.json().catch(() => ({})); if (r.ok) { YON.veri = j; YON.kapi = ""; } else if (j.error === "iki_adim") YON.kapi = r.headers.get("x-ake-iki-adim") === "kur" ? "kur" : "kod"; else YON.err = j.message || "Yönetim bilgileri alınamadı."; } catch (e) { YON.err = "Bağlantı kurulamadı."; }
   YON.busy = ""; render();
 }
 const SIP_DURUM = { gonderildi: ["ok", "Kod gönderildi"], deneme: ["", "Deneme"], kod_uretildi: ["warn", "Kod üretildi"], eposta_yok: ["bad", "E-posta yok"], eposta_hatasi: ["bad", "E-posta gitmedi"], paket_yok: ["", "Paket dışı ürün"], odeme_dogrulanamadi: ["bad", "İnceleme bekliyor"], tutar_uyusmuyor: ["bad", "İnceleme bekliyor · tutar uyuşmuyor"], para_dogrulanamadi: ["bad", "İnceleme bekliyor · para birimi"], kod_uretilemedi: ["bad", "Hata · kodlar eksik"], kod_bekliyor: ["warn", "Yarım kalmış olabilir · kodlar"], gonderiliyor: ["warn", "E-posta gönderiliyor"], kod_hatasi_cozuldu: ["ok", "Hata çözüldü"] };
@@ -8844,7 +8845,7 @@ function maliyetKarti() {
     <p class="small muted">AI ile soru üretimi kapalıdır; bu kalemde yeni gider oluşmaz.${M.butceUsd ? ` Aylık bütçe: ${d(M.butceUsd)}.` : ""}${M.aiSinir ? ` AI öğretmen sınırı: günde ${d(M.aiSinir.gunUsd)}, ayda ${d(M.aiSinir.ayUsd)}.` : ""}</p>
     ${asim ? `<p class="note">Aylık bütçenin %80'ine ulaşıldı.</p>` : ""}</div>`;
 }
-const YON_TABS = [["ozet", "Genel Bakış"], ["ogrenci", "Öğrenciler"], ["uye", "Üyelikler"], ["siparis", "Siparişler"], ["kod", "Erişim Kodları"], ["analitik", "Analitik"], ["veli", "Veli Raporları"]];
+const YON_TABS = [["ozet", "Genel Bakış"], ["guvenlik", "Güvenlik"], ["ogrenci", "Öğrenciler"], ["uye", "Üyelikler"], ["siparis", "Siparişler"], ["kod", "Erişim Kodları"], ["analitik", "Analitik"], ["veli", "Veli Raporları"]];
 function yonSiparisler(V) {
   const incele = V.inceleme ? `<div class="card" role="alert" style="border:1px solid var(--bad,#c0392b)"><h2>${V.inceleme} sipariş inceleme bekliyor</h2><p class="small">Bu siparişler için otomatik erişim kodu üretilmedi. Shopier panelinde sipariş durumu "Açık" ise müşteriye elle yardım et; sipariş numarasını listede gör.</p></div>` : "";
   return `${incele}<div class="card"><div class="card-h"><h2>Son siparişler</h2><button class="btn sm ghost" data-a="yonYenile">Yenile</button></div>
@@ -8896,10 +8897,12 @@ async function yonVeliYukle() {
 function vYonetim() {
   if (IN_CLAUDE || !HESAP.user || !HESAP.user.yonetici) return `<div class="view"><div class="vhead"><h1>Yönetim</h1><p>Bu sayfa yalnızca site yöneticisine açık.</p></div></div>`;
   const V = YON.veri, t = YON.tab || "ozet";
+  if (YON.kapi || YON.kurtarma) return `<div class="view yn"><header class="yn-hero"><span class="yn-eb">Yönetim paneli</span><h1>AKE Akademi</h1></header>${yonKapi()}</div>`;
   if (!V && !YON.busy && !YON.err) setTimeout(yonYukle, 0);
   const sek = {
     ozet: () => `<div class="tiles">${tile(V.sayilar.kullanici || 0, "kayıtlı hesap")}${tile(V.sayilar.paket || 0, "paketli hesap")}${tile((V.siparisler || []).filter(s => s.durum === "gonderildi").length, "son siparişler")}${tile(V.webhook ? "Açık" : "Kapalı", "otomatik satış")}</div>${V.inceleme ? `<div class="card" role="alert" style="border:1px solid var(--bad,#c0392b)"><h2>${V.inceleme} sipariş inceleme bekliyor</h2><p class="small">Ayrıntı için <button class="btn sm ghost" data-a="yonTab" data-k="siparis">Siparişler</button> sekmesine bak.</p></div>` : ""}${yonShopier(V)}${maliyetKarti()}`,
     ogrenci: () => `<div class="tiles">${tile(V.sayilar.kullanici || 0, "kayıtlı öğrenci hesabı")}${tile(V.sayilar.paket || 0, "paketli hesap")}${tile(Math.max(0, (V.sayilar.kullanici || 0) - (V.sayilar.paket || 0)), "ücretsiz hesap")}</div><p class="small muted">Gizlilik için bu bölümde öğrenci listesi, ad veya e-posta gösterilmez; yalnızca sayılar yer alır.</p>${canliYonetim()}`,
+    guvenlik: () => guvenlikKarti(),
     uye: () => aboneKarti(),
     siparis: () => yonSiparisler(V),
     kod: () => yonKodGonder(),
@@ -8930,11 +8933,48 @@ async function aboneYukle() {
   try { const r = await fetch("/api/yonetim/aboneler", { credentials: "same-origin" }); const j = await r.json().catch(() => ({})); if (r.ok) YON.abone = j.aboneler || []; else { YON.abone = []; YON.aboneHata = true; } } catch (e) { YON.abone = []; YON.aboneHata = true; }
   YON.aboneBusy = false; render();
 }
+/* ---------- ikinci giriş adımı ve güvenlik bölümü ---------- */
+function yonKapi() {
+  const K = YON.kurulum, kod = (id, et, dugme) => `<form data-s="yonKod" class="stack"><label class="small" for="${id}">${et}</label><div class="row"><input class="in kod-in" id="${id}" name="kod" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="16" required><button class="btn pri"${YON.kapiBusy ? " disabled" : ""}>${dugme}</button></div></form>`;
+  const hata = YON.kapiHata ? `<p class="small" role="alert" style="color:var(--bad)">${esc(YON.kapiHata)}</p>` : "";
+  if (YON.kurtarma) return `<div class="card stack"><h2>Kurtarma kodların</h2><p>Telefonunu kaybedersen bunlardan biriyle girersin. Her kod bir kez çalışır ve bu liste bir daha gösterilmez. Güvenli bir yere kaydet.</p><pre class="mono" style="margin:0;white-space:pre-wrap;user-select:all">${YON.kurtarma.map(esc).join("\n")}</pre><div class="row"><button type="button" class="btn" data-a="yonKurtarmaKopya">Kopyala</button><button type="button" class="btn pri" data-a="yonKurtarmaTamam">Kaydettim, devam et</button></div></div>`;
+  if (YON.kapi === "kur") return `<div class="card stack"><h2>Yönetim için ikinci adım</h2>${K ? `<p>Doğrulama uygulamana AKE Akademi'yi ekle, sonra uygulamadaki 6 haneli kodu yaz.</p><div class="row"><a class="btn" href="${esc(K.adres)}">Bu cihazdaki uygulamaya ekle</a></div><p class="small muted">Başka cihaz kullanıyorsan anahtarı elle gir:</p><p class="mono" style="user-select:all;overflow-wrap:anywhere">${esc(K.anahtar.match(/.{1,4}/g).join(" "))}</p>${kod("yonKodAlan", "Uygulamadaki kod", "Doğrula")}` : `<p>Yönetim paneli artık e-posta girişine ek olarak bir doğrulama kodu ister. Telefonundaki Parolalar, Google Authenticator ya da benzeri bir uygulama yeterlidir.</p><div class="row"><button type="button" class="btn pri" data-a="yonKapiKur"${YON.kapiBusy ? " disabled" : ""}>Kuruluma başla</button></div>`}${hata}</div>`;
+  return `<div class="card stack"><h2>Doğrulama kodu</h2>${kod("yonKodAlan", "Uygulamadaki 6 haneli kod ya da bir kurtarma kodu", "Devam et")}${hata}</div>`;
+}
+function guvenlikKarti() {
+  const G = YON.guv; if (!G && !YON.guvBusy && !YON.guvHata) guvenlikYukle();   /* hatada kendiliğinden yeniden denemez: istek döngüsü olmasın */
+  if (YON.guvHata) return `<div class="card"><div class="empty" role="alert">Güvenlik bilgileri yüklenemedi.<div class="row" style="justify-content:center;margin-top:10px"><button type="button" class="btn pri" data-a="yonGuvYenile">Tekrar dene</button></div></div></div>`;
+  if (!G) return `<div class="card"><div class="empty">Yükleniyor…</div></div>`;
+  const z = t => new Date(t).toLocaleString("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }), on = { bilgi: "", uyari: "Uyarı", kritik: "Önemli" };
+  return `${G.ikiAdim ? "" : `<div class="note" role="alert">İkinci giriş adımı Cloudflare ayarından kapatılmış (AKE_YON_IKI_ADIM). İşin bitince o ayarı sil.</div>`}
+    <div class="card"><h2>Acil durdurma</h2><p class="small muted">Sorun çıkan bölümü tek başına kapatır; site ve öbür bölümler çalışır. Değişiklik 10 saniye içinde her yerde geçerli olur.</p><div class="list">${G.salterler.map(s => `<div class="li mli"><div class="grow"><div class="t">${esc(s.ad)}</div><div class="s">${s.kapali ? "Kapalı" : "Açık"}</div></div><button type="button" class="btn sm${s.kapali ? " pri" : ""}" data-a="yonSalter" data-k="${esc(s.id)}">${s.kapali ? "Yeniden aç" : "Kapat"}</button></div>`).join("")}</div></div>
+    <div class="card"><div class="card-h"><h2>Son güvenlik olayları</h2><button type="button" class="btn sm ghost" data-a="yonGuvYenile">Yenile</button></div>${G.olaylar.length ? `<div class="list">${G.olaylar.map(o => `<div class="li mli"><div class="grow"><div class="t">${esc(o.tur === "yonetim" ? o.ayrinti : o.baslik)}${on[o.onem] ? ` <span class="chip">${on[o.onem]}</span>` : ""}</div><div class="s">${z(o.zaman)}${o.tur !== "yonetim" && o.ayrinti ? " · " + esc(o.ayrinti) : ""}</div></div></div>`).join("")}</div>` : `<div class="empty">Henüz kayıt yok.</div>`}</div>`;
+}
+async function guvenlikYukle() {
+  YON.guvBusy = true; YON.guvHata = false;
+  try { const r = await fetch("/api/yonetim/guvenlik", { credentials: "same-origin" }); const j = r.ok ? await r.json() : null; if (j && Array.isArray(j.salterler) && Array.isArray(j.olaylar)) YON.guv = j; else YON.guvHata = true; }   /* eksik yanıt da hata sayılır: panel çökmesin */ catch (e) { YON.guvHata = true; }
+  YON.guvBusy = false; render();
+}
+HESAP_SUB.yonKod = async fd => {
+  if (YON.kapiBusy) return; YON.kapiBusy = true; YON.kapiHata = ""; render();
+  const { r, j } = await yonIstek("iki-adim-dogrula", { kod: String(fd.get("kod") || "") }).catch(() => ({ r: { ok: false }, j: {} }));
+  YON.kapiBusy = false;
+  if (!r.ok) { YON.kapiHata = j.message || "Kod doğrulanamadı. Bağlantını kontrol edip tekrar dene."; render(); const e = document.getElementById("yonKodAlan"); if (e) e.focus(); return; }
+  YON.kapi = ""; YON.kurulum = null; YON.kurtarma = j.yeniKurtarma || null; YON.err = ""; if (!YON.kurtarma && !YON.veri) yonYukle(); else render();
+};
 async function yonIstek(path, body) {
   const r = await fetch("/api/yonetim/" + path, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body || {}) });
-  let j = {}; try { j = await r.json(); } catch (e) { } return { r, j };
+  let j = {}; try { j = await r.json(); } catch (e) { }
+  if (j.error === "iki_adim" || j.error === "iki_adim_taze") { YON.kapi = "kod"; YON.kapiHata = j.error === "iki_adim_taze" ? "Bu işlem için kodunu yeniden gir, sonra işlemi tekrarla." : ""; }
+  return { r, j };
 }
 Object.assign(OZ_ACT, {
+  async yonKapiKur() { YON.kapiBusy = true; YON.kapiHata = ""; render(); const { r, j } = await yonIstek("iki-adim-kur").catch(() => ({ r: { ok: false }, j: {} })); YON.kapiBusy = false; if (r.ok) YON.kurulum = j; else YON.kapiHata = j.message || "Kurulum başlatılamadı."; render(); },
+  yonKurtarmaKopya() { navigator.clipboard.writeText((YON.kurtarma || []).join("\n")).then(() => toast("Kopyalandı"), () => toast("Kopyalanamadı; elle seç.")); },
+  yonKurtarmaTamam() { YON.kurtarma = null; if (!YON.veri) yonYukle(); else render(); },
+  yonGuvYenile() { YON.guv = null; YON.guvHata = false; render(); },
+  yonSalter(d) { const s = YON.guv && YON.guv.salterler.find(x => x.id === d.k); if (!s) return; YON.salterK = s; if (s.kapali) return OZ_ACT.yonSalterGo(); openModal(esc(s.ad) + " kapatılsın mı?", `<p>Öğrenciler bu bölümü açınca kısa bir bakım iletisi görür. Verileri ve hakları silinmez. İstediğin an yeniden açabilirsin.</p>`, [{ l: "Vazgeç", a: "modalClose" }, { l: "Kapat", a: "yonSalterGo", k: "pri" }]); },
+  async yonSalterGo() { const s = YON.salterK; UI.modal = null; YON.salterK = null; if (!s) return; const { r, j } = await yonIstek("salter", { ad: s.id, kapali: !s.kapali }).catch(() => ({ r: { ok: false }, j: {} })); toast(r.ok ? s.ad + (s.kapali ? " açıldı." : " kapatıldı.") : j.message || "Değiştirilemedi, tekrar dene."); if (r.ok) YON.guv = null; render(); },
   yonTab(d) { if (!YON_TABS.some(x => x[0] === d.k)) return; YON.tab = d.k; render(); window.scrollTo(0, 0); },
   yonVeliYenile() { YON.veli = null; render(); },
   yonAboneYenile() { YON.abone = null; YON.aboneHata = false; render(); },

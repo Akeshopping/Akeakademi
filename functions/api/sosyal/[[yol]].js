@@ -22,6 +22,7 @@
 //   GET/POST oda {id}                odak odasında şu an kaç kişi var
 
 import { json, fail, sema, oturum, yoneticiMi } from "../../../lib/ortak.js";
+import { onayDurumu } from "../../../lib/iki-adim.js";
 import { ipHiz, hizSinir, bekleBaslik } from "../../../lib/hiz.js";
 import { onayliSorular, hepsiOnayli, onayliKimlikler } from "../../../lib/canli-soru.js";
 import { sosyalSema, haftaAnahtar, haftaBitis, davetKodu, kodTemiz, yeniId, net, takmaTemiz, takmaAl } from "../../../lib/sosyal.js";
@@ -107,7 +108,7 @@ export async function onRequest({ request, env, params }) {
   }
 
   if (!u) return fail(401, "giris", "Bu özellik için giriş yap.");
-  const yon = yoneticiMi(env, u);
+  const yon = yoneticiMi(env, u) && (await onayDurumu(env, request, u.id)).gecti;   // yönetici yetkisi ikinci adım ister; geçmediyse sıradan öğrenci gibi davranılır
   /* Suistimale açık yazma işlemleri (kullanıcı başına, D1'de atomik): genel yazma bütçesi saatte 240; lig/sınıf kurma ve takma ad değiştirme saatte 10.
      Kur→ayrıl→kur döngüsüyle tablo şişirme ve takma ad değiştirme spamı bu sınırlarla kesilir; normal kullanımın çok üstündedir. */
   if (m === "POST" && YAZMA_YOLLARI.has(ad)) {

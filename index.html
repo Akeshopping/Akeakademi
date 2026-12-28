@@ -694,6 +694,7 @@ select.in{appearance:none;-webkit-appearance:none;padding-right:36px;cursor:poin
 .giris-sayfa{display:grid;gap:20px;max-width:880px;margin:8px auto 0;grid-template-columns:1fr}
 @media (min-width:820px){.giris-sayfa{grid-template-columns:minmax(0,440px) 1fr;align-items:center;gap:40px;margin-top:40px}}
 .giris-kart h1{font-size:24px;margin:0}.giris-logo .logo-tile{width:52px;height:52px}
+p.bolum-notu{color:var(--ink);font-weight:600}.giris-fayda .bolum-notu{margin:6px 0 0}
 .giris-fayda{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
 .giris-fayda li{display:flex;flex-direction:column;gap:2px;padding-left:16px;border-left:3px solid var(--form)}
 .giris-fayda b{font-size:15px}.giris-fayda span{font-size:13.5px;color:var(--ink2);line-height:1.5}
@@ -10323,7 +10324,7 @@ function vHesap() {
   if (H.hata) return `<div class="view"><div class="vhead"><h1>Hesabım</h1></div>${hesapHataKart()}</div>`;
   if (!H.user) return `<div class="view"><div class="giris-sayfa">
     <div class="card stack giris-kart"><div class="giris-logo">${logoTile ? logoTile("lg-giris", "") : ""}</div><h1>AKE Akademi'ye hoş geldin</h1><p class="muted" style="margin:0">Ücretsiz hesapla ilerlemen her cihazda seninle olur.</p>${girisFormu()}</div>
-    <ul class="giris-fayda"><li><b>Her cihazda seninle</b><span>Telefonu değiştirsen de çözdüğün sorular, yanlış defterin ve netlerin kaybolmaz.</span></li><li><b>Arkadaş ligi ve canlı denemeler</b><span>Her pazar Türkiye genelinde sıralamaya gir, rozet kazan.</span></li><li><b>Hesapsız da kullanabilirsin</b><span>Ama verilerin yalnızca bu cihazda kalır; tarayıcı verisi silinirse gider.</span></li></ul></div></div>`;
+    <ul class="giris-fayda"><li><b>Her cihazda seninle</b><span>Telefonu değiştirsen de çözdüğün sorular, yanlış defterin ve netlerin kaybolmaz.</span></li><li><b>Arkadaş ligi ve canlı denemeler</b><span>Her pazar Türkiye genelinde sıralamaya gir, rozet kazan.</span>${bolumNotuHTML()}</li><li><b>Hesapsız da kullanabilirsin</b><span>Ama verilerin yalnızca bu cihazda kalır; tarayıcı verisi silinirse gider.</span></li></ul></div></div>`;
   const [, st] = saveLabel();
   return `<div class="view"><div class="vhead"><h1>Hesabım</h1></div>
     <div class="card stack"><h2>${esc(H.user.ad || "Hesap bilgilerin")}</h2><p><b>E-posta:</b> ${esc(H.user.eposta)}</p><p class="small muted"><b>Kayıt:</b> ${esc(st)}. Çalışma verilerin hesabında saklanır ve giriş yaptığın her cihazda eşitlenir.</p>
@@ -10628,13 +10629,14 @@ Object.assign(OZ_CHG, { yonPaket(el) { YON.dpaket = el.value; }, yonEposta(el) {
 
 /* ===== Onaylı ek sorular: sunucudan al (web) ===== */
 const ekGecerli = q => q && typeof q.id === "string" && SUBJ[q.s] && typeof q.t === "string" && typeof q.q === "string" && Array.isArray(q.o) && q.o.length === 5 && Number.isInteger(q.a) && q.a >= 0 && q.a <= 4;
+var KAPALI_BOLUM = ["canli", "lig"];
 async function ekSorularYukle() {
   if (IN_CLAUDE || HESAP.yok) return;
   try {
     const r = await fetch("/api/sorular", { credentials: "same-origin" }); if (!r.ok) return;
     const j = await r.json(), l = (j.sorular || []).filter(ekGecerli).slice(-3000).map(q => { try { q.t = KONU_ESLE(q.s, q.t); } catch (e) { } return q; });
-    const once = EKQ.length; EKQ = l; LS.set("ake.ek", JSON.stringify(l));
-    if (l.length !== once) arkaCiz();
+    const once = EKQ.length, notOnce = bolumNotu(); EKQ = l; LS.set("ake.ek", JSON.stringify(l)); if (Array.isArray(j.kapali)) KAPALI_BOLUM = j.kapali;
+    if (l.length !== once || bolumNotu() !== notOnce) arkaCiz();
   } catch (e) { }
 }
 
@@ -11704,7 +11706,7 @@ var SSS = [
 var GB = { durum: "", mesaj: "" };
 function vSSS() {
   return `<div class="view"><div class="vhead"><span class="eyebrow">Yardım</span><h1>Sık sorulan sorular</h1><p>Aklındakini burada bulamazsan aşağıdaki formdan bize yaz.</p></div>
-  <div class="card stack" style="gap:0;padding:6px 18px">${SSS.map((s, i) => `<details class="sss"${i === 0 ? " open" : ""}><summary>${esc(s[0])}</summary><p>${s[1]}</p></details>`).join("")}</div>
+  <div class="card stack" style="gap:0;padding:6px 18px">${SSS.map((s, i) => `<details class="sss"${i === 0 ? " open" : ""}><summary>${esc(s[0])}</summary><p>${s[1]}</p>${/^Canlı deneme|canlı denemelere/.test(s[0] + s[1]) ? bolumNotuHTML() : ""}</details>`).join("")}</div>
   <form class="card stack" data-s="geriBildirim" id="gbForm"><h2>Bize yaz</h2>
     <p class="muted small">Öneri, hata, soru hatası ya da paketlerle ilgili her şeyi yazabilirsin. E-posta bırakırsan sana dönebiliriz.</p>
     <label class="small" for="gbTur">Konu</label>
@@ -12324,17 +12326,17 @@ function vTanitim() {
 
   /* 6 · ürün özellikleri (hepsi çalışan sayfalara gider) */
   const fe = [["canli", "canli", "Canlı Türkiye denemesi", "Her pazar 20:00'de herkes aynı denemeyi çözer, sıralaman çıkar."], ["osym", "osym", "ÖSYM tarzı sorular", "Öncüllü ve “söylenemez” kalıpları, kitapçık düzeninde."], ["paragraf", "para", "Paragraf", "Uzun metinli sorular için ayrı çalışma alanı."], ["yanlislar", "yanlis", "Yanlış defteri", "Yanlışların kendiliğinden toplanır, tekrar edilir."], ["kartlar", "kart", "Tekrar kartları", "Aralıklı tekrar: doğru günde, doğru kart."], ["plan", "plan", "Çalışma planı", "Hedefine ve kalan güne göre haftalık plan."], ["lig", "lig", "Arkadaş ligi", "Arkadaşlarınla haftalık soru yarışı."], ["banka", "ara", "Soru ara", "Konu ya da kelimeyle bankada soru bul."]];
-  const s6 = sec("ozellik", "Ürün özellikleri", "Dağınık değil. Tek yerde.", "", `<div class="atl-fe atl-rv">${fe.map(f => `<a href="#${f[0]}">${ATL_IC[f[1]]}<b>${f[2]}</b><span>${f[3]}</span></a>`).join("")}</div>`);
+  const s6 = sec("ozellik", "Ürün özellikleri", "Dağınık değil. Tek yerde.", bolumNotu(), `<div class="atl-fe atl-rv">${fe.map(f => `<a href="#${f[0]}">${ATL_IC[f[1]]}<b>${f[2]}</b><span>${f[3]}</span></a>`).join("")}</div>`);
 
   /* 7 · paketler (fiyatlar yönetim panelindeki gerçek ayarlardan) */
   const P = planlar();
-  const s7 = sec("paket", "Abonelik seçenekleri", "Ücretsiz başla. İhtiyacın olursa yükselt.", "Yıllık ödemede bir ay bedava. Ödemeden sonra gelen kodu hesabına bağlayınca paketin açılır.", `<div class="atl-pl">${P.map(p => `<div class="atl-card atl-rv${p.k === "orta" ? " hi" : ""}"><div class="pt"><h3>${p.n}</h3><span class="atl-tag${p.k === "ucretsiz" ? " f" : " g"}">${esc(p.tag)}</span></div>
+  const s7 = sec("paket", "Abonelik seçenekleri", "Ücretsiz başla. İhtiyacın olursa yükselt.", "Yıllık ödemede bir ay bedava. Ödemeden sonra gelen kodu hesabına bağlayınca paketin açılır." + (bolumNotu() ? " " + bolumNotu() + "." : ""), `<div class="atl-pl">${P.map(p => `<div class="atl-card atl-rv${p.k === "orta" ? " hi" : ""}"><div class="pt"><h3>${p.n}</h3><span class="atl-tag${p.k === "ucretsiz" ? " f" : " g"}">${esc(p.tag)}</span></div>
     ${p.k === "ucretsiz" ? `<div class="fi">0 <small>TL</small></div><div class="yi">Ücretsiz girişle</div>` : `<div class="fi">${tl(p.ay)} <small>TL / ay</small></div><div class="yi">ya da yıllık ${tl(p.yil)} TL</div>`}
     <ul>${p.feats.slice(0, 5).map(f => `<li>${f}</li>`).join("")}</ul>
     ${p.k === "ucretsiz" ? `<a class="atl-b" href="#hesap">Ücretsiz hesap aç</a>` : `<a class="atl-b${p.k === "orta" ? " p" : ""}" href="#premium">${p.n} paketini incele</a>`}</div>`).join("")}</div>`);
 
   /* 8 · sss */
-  const s8 = sec("sss", "Sık sorulan sorular", "Aklındaki sorular.", "", `<div class="atl-faq atl-rv">${SSS.slice(0, 6).map(s => `<details><summary>${esc(s[0])}</summary><p>${s[1]}</p></details>`).join("")}</div><a class="atl-link" href="#sss">Tüm soruları gör ${ATL_IC.ok}</a>`);
+  const s8 = sec("sss", "Sık sorulan sorular", "Aklındaki sorular.", "", `<div class="atl-faq atl-rv">${SSS.slice(0, 6).map(s => `<details><summary>${esc(s[0])}</summary><p>${s[1]}</p>${/^Canlı deneme|canlı denemelere/.test(s[0] + s[1]) ? bolumNotuHTML() : ""}</details>`).join("")}</div><a class="atl-link" href="#sss">Tüm soruları gör ${ATL_IC.ok}</a>`);
 
   return `<div class="atl" id="atl">
   <header class="atl-top"><div class="atl-w">
@@ -12670,6 +12672,9 @@ function tutorOff() {
 const tl = v => { const n = Number(String(v || "").replace(/[^\d]/g, "")); return n ? n.toLocaleString("tr-TR") : ""; };
 /* Web satışı: yalnız ayar.js içinde satis: "acik" yazıyorsa açılır. Değer yoksa ya da farklıysa KAPALIDIR (yanlışlıkla açılmaz). Üyelikler, erişim kodları ve sipariş bildirimleri bundan etkilenmez. */
 const satisAcik = () => AYAR.satis === "acik";
+/* Geçici olarak kapalı bölümlerin notu. Karar sunucunundur (/api/sorular › kapali); cevap gelene kadar ya da gelmezse not görünür kalır. */
+const bolumNotu = () => { const c = KAPALI_BOLUM.includes("canli"), l = KAPALI_BOLUM.includes("lig"); return IN_CLAUDE || !(c || l) ? "" : (c && l ? "Canlı deneme ve arkadaş ligi" : c ? "Canlı deneme" : "Arkadaş ligi") + " geçici olarak kapalı"; };
+const bolumNotuHTML = () => { const n = bolumNotu(); return n ? `<p class="note bolum-notu">${n}</p>` : ""; };
 const okLink = u => /^https:\/\/\S+$/i.test(String(u || ""));
 function planlar() {
   return [
@@ -12725,6 +12730,7 @@ function vPremium() {
     </div>` : P.some(acik) ? "" : !satisAcik() ? `<div class="card sunk stack" id="satisKapali" role="status"><h2>Yeni paket satışı şu an kapalı</h2><p class="muted">Var olan üyeliğin etkilenmez, süresi aynen devam eder. Erişim kodun varsa Hesabım sayfasından girebilirsin.</p><div class="row"><a class="btn" href="#hesap">Erişim kodum var</a>${AYAR.eposta ? `<a class="btn ghost" href="mailto:${esc(AYAR.eposta)}?subject=${encodeURIComponent("AKE Akademi paketleri haber ver")}">Bana haber ver</a>` : ""}</div></div>` : `<div class="card sunk stack"><h2>Ücretli paketler çok yakında açılıyor</h2><p class="muted">Ödeme sistemi hazırlanıyor. Açıldığında Atılım ve Premium paketleri buradan satın alabileceksin; ücretsiz bölümler her zaman ücretsiz kalacak.${AYAR.eposta ? " İlk haber alanlardan olmak istersen bize yaz." : ""}</p>${AYAR.eposta ? `<a class="btn" style="align-self:flex-start" href="mailto:${esc(AYAR.eposta)}?subject=${encodeURIComponent("AKE Akademi paketleri haber ver")}">Bana haber ver</a>` : ""}</div>`;
   return `<div class="view wide">
     <div class="vhead"><span class="eyebrow">AKE Akademi paketleri</span><h1>Ücretsiz başla, AI öğretmenle hızlan</h1><p>Soru bankası, canlı denemeler, arkadaş ligi ve takip araçları herkese ücretsiz. Atılım ve Premium paketler bunların üstüne seni tanıyan bir AI öğretmen ekler.</p></div>
+    ${bolumNotuHTML()}
     ${(!IN_CLAUDE && typeof HESAP !== "undefined") ? uyelikOzet() : ""}
     <div class="segs" role="group" aria-label="Ödeme dönemi"><button type="button" class="${Y ? "" : "on"}" data-a="premDonem" data-k="ay" aria-pressed="${!Y}">Aylık</button><button type="button" class="${Y ? "on" : ""}" data-a="premDonem" data-k="yil" aria-pressed="${Y}">Yıllık${(() => { const a = Number(String(AYAR.fiyatOrta).replace(/[^\d]/g, "")), y = Number(String(AYAR.yillikOrta).replace(/[^\d]/g, "")), f = a && y ? 12 - y / a : 0; return f >= 0.95 && Math.abs(f - Math.round(f)) < 0.05 ? " · " + Math.round(f) + " ay bedava" : ""; })()}</button></div>
     <div class="grid3 plans">${P.map(kart).join("")}</div>

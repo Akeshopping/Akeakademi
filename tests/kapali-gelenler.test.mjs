@@ -15,3 +15,8 @@ test("planlı canlı deneme açılmaz ve listede ertelendi görünür; açmış 
   const y = await iste("canli/suren/sorular"); assert.equal(y.s, 503); assert.ok(!JSON.stringify(y.j).includes("S0")); assert.equal((await iste("canli/olustur", { m: "POST" })).s, 503);
   assert.equal((await iste("canli/suren/sorular", { env: ACIK })).s, 200); const g = await iste("canli/suren/gonder", { m: "POST", govde: { cevap: [0, 1, 2, 3, 4] } }); assert.equal(g.s, 200, JSON.stringify(g.j)); assert.equal(db.prepare("SELECT COUNT(*) AS n FROM canli_sonuc").get().n, 1); assert.equal((await iste("canli/biten/sonuc")).s, 200); assert.equal(db.prepare("SELECT COUNT(*) AS n FROM canli").get().n, 3);
 });
+test("/api/sorular sitenin notu için gerçek kapalı bölümleri söyler; soru listesi değişmez", async () => {
+  const uc = await al("functions/api/sorular.js"), oku = async env => { _salterSifirla(); return (await uc.onRequest({ request: new Request(KOK + "/api/sorular"), env })).json(); };
+  const k = await oku(T.env); assert.deepEqual(k.kapali, ["canli", "lig"]); assert.deepEqual((await oku({ ...T.env, AKE_ACIK: "lig" })).kapali, ["canli"]); const a = await oku(ACIK); assert.deepEqual(a.kapali, []); assert.deepEqual(a.sorular, k.sorular);
+  assert.deepEqual((await oku({ ...ACIK, AKE_KAPALI: "lig,ai" })).kapali, ["lig"], "yalnız not verilen bölümler; öbür şalterler herkese açılmaz");
+});

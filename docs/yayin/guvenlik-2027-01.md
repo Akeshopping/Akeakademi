@@ -11,6 +11,7 @@ Hiçbir adım bu belgeyle başlamaz. D1 geçişi ve canlı yayın ayrı ayrı, b
 | Ödeme | Aynı ödeme bir üyelik açar; iade yalnız ilgili siparişi kapatır; web'de yeni satış kapalı gelir | Var olan üyelik ve ödenmiş sipariş sürer |
 | Canlı deneme | Kapalı gelir; planlı olanlar "Ertelendi" görünür | Başlamış öğrencinin cevabı kabul edilir, bitmiş sonuçlar durur |
 | Arkadaş ligi | Kapalı gelir | Ligler ve puanlar durur |
+| Not | Paketler, giriş, tanıtım ve SSS'de "Canlı deneme ve arkadaş ligi geçici olarak kapalı" yazar | Sunucu kararını izler (`/api/sorular` › `kapali`); `AKE_ACIK` ile açılan bölüm en geç 5 dakikada nottan düşer |
 | Yazılan metin | Yavaş bağlantıda giriş ve plan alanındaki yazı silinmez | Düzeltme |
 
 Soru havuzu, denemeler, yanlış defteri, plan ve ilerleme akışı değişmez. Kapalı gelen bölüm yalnız Cloudflare ayarı `AKE_ACIK=lig` (ya da `canli`) ile açılır.

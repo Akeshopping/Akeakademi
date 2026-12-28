@@ -1,0 +1,130 @@
+{
+ "tarih": "2026-12-28T16:25:45.747Z",
+ "sonuc": [
+  {
+   "ad": "Yedek alınır ve sağlam çıkar (wrangler d1 export)",
+   "ok": true,
+   "not": "22 tablo, 244 satır"
+  },
+  {
+   "ad": "Ön kontrol yalnız okur ve DEVAM der",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Geçiş uygulanır; var olan bütün tablolar (sorular dahil) birebir aynı kalır",
+   "ok": true,
+   "not": "yeni: ai_sayac, guvenlik_olay, hiz, yonetici_2fa, yonetici_onay"
+  },
+  {
+   "ad": "Doğrulama sorgusu DEVAM der",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Geçiş ikinci kez çalışır; hiçbir tabloda tek satır değişmez",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Yedek boş bir veritabanına geri yüklenir; geçişten önceki hâliyle birebir aynıdır",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Geri yüklenen veritabanında bugünkü sürüm çalışır",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Geri yüklenen veritabanına geçiş yeniden uygulanabilir",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Bugünkü sürüm yeni şemayla çalışır: giriş, Premium, veri, sorular, sipariş, AI, yönetim",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Yeni sürüm: eski oturum, Premium ve kayıtlı veriler aynen açılır",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Yeni sürüm: soru akışı değişmez; liste eski sürümün verdiğiyle birebir aynı",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "AI gider sınırı: günlük bütçe dolunca sağlayıcıya istek gitmez ve öğrencinin hakkı düşmez",
+   "ok": true,
+   "not": "yanıt 503"
+  },
+  {
+   "ad": "Yönetici: ikinci adım kurulmadan panel kapalı; kurulumdan sonra açılır",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Yönetici: telefon kaybolursa kurtarma kodu yeni oturumu açar ve ikinci kez geçmez",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "AI acil durdurma: kapalıyken sağlayıcıya istek gitmez ve hak düşmez; açılınca çalışır",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Canlı deneme ve lig kapalı gelir; planlı deneme listede Ertelendi, kayıt durur",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Shopier: bildirim doğru hesaba tek üyelik açar; 20 tekrar ikinci üyelik açmaz",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Shopier: elle iade yalnız o siparişi kapatır; aynı öğrencinin öbür paketi ve başkaları sürer",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Başka siteden gelen yazma isteği reddedilir",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Geri dönüş: yeni sürüm kullanıldıktan sonra bugünkü sürüm aynı veritabanıyla çalışır",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Geri dönüşten sonra yeni sürüm yeniden açılır; ikinci adım ve üyelikler durur",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Son hâlin yedeği alınır ve sağlam çıkar",
+   "ok": true,
+   "not": "28 tablo"
+  },
+  {
+   "ad": "Geçişten sonra: yeni sipariş, yeni ilerleme, silinen hesap ve 300 KB'lık canlı deneme kaydı oluşur",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Bakım anahtarı: AKE_BAKIM=1 iken hiçbir kayıt yazılmaz; soru listesi açık kalır; sipariş bildirimi 503 alır",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "Veritabanı tümden geri sarılırsa: sonraki yedekteki öğrenci, üyelik, sipariş ve silinen hesap birebir geri konur",
+   "ok": true,
+   "not": "en uzun ifade 36070 bayt"
+  }
+ ]
+}

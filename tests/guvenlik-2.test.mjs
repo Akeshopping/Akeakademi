@@ -28,7 +28,7 @@ test("e-posta oturumu tek başına yönetici yetkisi vermez; bütün uçlar kapa
   for (const u of ["shopier-kur", "deneme-siparis", "abone-iptal", "soru-karar", "tekrar-gonder", "siparis-tamamla", "salter", "iki-adim-sifirla", "fabrika-robot"]) assert.equal((await yon(u, { cookie: y.cookie })).j.error, "iki_adim", u);
   const h = await al("functions/api/hata.js"), i = (m, y2) => h.onRequest({ request: new Request(KOK + "/api/hata" + y2, { method: m, headers: { cookie: y.cookie } }), env: T.env });
   assert.equal((await i("GET", "")).status, 403); assert.equal((await i("POST", "/temizle")).status, 403);
-  const s = await al("functions/api/sosyal/[[yol]].js"); assert.equal((await s.onRequest({ request: new Request(KOK + "/api/sosyal/canli/onayli", { headers: { cookie: y.cookie } }), env: T.env, params: { yol: ["canli", "onayli"] } })).status, 403);
+  const s = await al("functions/api/sosyal/[[yol]].js"); assert.equal((await s.onRequest({ request: new Request(KOK + "/api/sosyal/canli/olustur", { method: "POST", headers: { cookie: y.cookie, origin: KOK, "content-type": "application/json" }, body: "{}" }), env: T.env, params: { yol: ["canli", "olustur"] } })).status, 403);
   const o = await T.giris("ogrenci@ornek.test"); for (const u of ["iki-adim-kur", "iki-adim-dogrula", "salter"]) assert.equal((await yon(u, { cookie: o.cookie })).j.error, "yetki", "öğrenci " + u);
 });
 test("eski oturumla kurulum yapılamaz; yeni girişte kurulur, gizli anahtar veritabanında açık durmaz", async () => {
@@ -84,9 +84,9 @@ test("mobil uygulama, okuma ve ödeme bildirimleri etkilenmez", async () => {
 });
 test("her bölüm ayrı kapanır; kapanan bölüm anlaşılır 503 verir, öbürleri çalışır", async () => {
   hizSil(); const s = (ad, kapali) => yon("salter", { cookie: T.y.cookie, govde: { ad, kapali } });
-  assert.equal((await s("ai", true)).s, 200); let r = await iste("/api/ai"); assert.equal(r.status, 503); assert.equal((await r.json()).error, "bakim"); assert.equal((await iste("/api/sosyal/lig", { m: "GET" })).status, 200);
+  assert.equal((await s("ai", true)).s, 200); let r = await iste("/api/ai"); assert.equal(r.status, 503); assert.equal((await r.json()).error, "bakim"); assert.equal((await iste("/api/sosyal/sinif", { m: "GET" })).status, 200);
   assert.equal((await s("ai", false)).s, 200); assert.equal((await iste("/api/ai")).status, 200);
-  await s("canli", true); assert.equal((await iste("/api/sosyal/canli/c1/sorular", { m: "GET" })).status, 503); assert.equal((await iste("/api/sosyal/canli/c1/gonder")).status, 200, "başlayan öğrencinin cevabı kabul edilir"); assert.equal((await iste("/api/sosyal/canli/c1/sonuc", { m: "GET" })).status, 200); await s("canli", false);
+  await s("canli", true); assert.equal((await iste("/api/sosyal/canli/c1/sorular", { m: "GET" })).status, 503); assert.equal((await iste("/api/sosyal/canli/c1/gonder")).status, 200, "başlayan öğrencinin cevabı kabul edilir"); assert.equal((await iste("/api/sosyal/canli/c1/sonuc", { m: "GET" })).status, 200); assert.equal((await s("canli", false)).j.error, "karar_bekliyor", "kapalı gelen bölüm panelden açılmaz");
   assert.equal((await s("yok", true)).s, 400); assert.equal((await s("__proto__", true)).s, 400); assert.equal((await s("ai", "evet")).s, 400);
   for (const y of ["/api/shopier", "/api/magaza/google", "/api/hesap/ben", "/api/soru/oturum", "/api/yonetim/salter"]) assert.equal(yolSalteri(y, "POST"), null, y + " şalterle kapanmaz");
 });

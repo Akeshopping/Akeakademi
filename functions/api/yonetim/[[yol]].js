@@ -24,7 +24,7 @@ import { ayniKaynak } from "../../../lib/koken.js";
 import { onayDurumu, kurulumBaslat, kodDogrula, sifirla } from "../../../lib/iki-adim.js";
 import { olayYaz, olayListe } from "../../../lib/olay.js";
 import { iadeIsle } from "../../../lib/iade.js";
-import { SALTERLER, kapaliOlanlar, salterYaz } from "../../../lib/salter.js";
+import { ilkKapali, SALTERLER, kapaliOlanlar, salterYaz } from "../../../lib/salter.js";
 import { yoneticiSaltOkunur, taslakOku } from "../../../lib/fabrika-okuma.js";
 import { raporListe, raporKarar } from "../../../lib/soru-rapor.js";
 import { fiyatlar, sinirlar } from "../../../lib/ai-butce.js";
@@ -95,6 +95,7 @@ async function isle({ request, env, params }, iz) {
   if (ad === "salter" && m === "POST") {
     let b = {}; try { b = (await request.json()) || {}; } catch (e) { }
     if (typeof b.kapali !== "boolean" || !Object.hasOwn(SALTERLER, String(b.ad))) return fail(400, "gecersiz");
+    if (!b.kapali && ilkKapali(env, b.ad)) return fail(409, "karar_bekliyor", "Bu bölüm güvenlik nedeniyle kapalı geldi; buradan açılmaz.");
     await salterYaz(env, b.ad, b.kapali); await olayYaz(env, { tur: "salter", onem: "kritik", kid: u.id, request, ayrinti: SALTERLER[b.ad][0] + (b.kapali ? " kapatıldı" : " açıldı") });
     return json(200, { ok: true });
   }

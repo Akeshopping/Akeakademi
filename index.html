@@ -10233,7 +10233,7 @@ async function hesapEsitle() {
     cloud.state = "cloud";
     if (dirty.size) await flush();
   } catch (e) { cloud.state = "local"; cloud.col = null; }
-  render(); wqPlanla(600);   /* bekleyen web cevapları (çevrimdışıyken biriken) hesap doğrulanınca gider */
+  arkaCiz(); wqPlanla(600);   /* bekleyen web cevapları (çevrimdışıyken biriken) hesap doğrulanınca gider */
 }
 /* Hesap durumu: yükleniyor (hazir=false) · ücretli/ücretsiz (user) · oturumsuz (401) · doğrulanamadı (hata) · geliştirme (yok).
    Ağ hatası, zaman aşımı, 5xx ya da beklenmeyen cevap "hesap sistemi yok" demek DEĞİLDİR: hata sayılır, yetki verilmez.
@@ -10260,18 +10260,18 @@ async function initHesap() {
   const d = await hesapBenDene();
   HESAP.hazir = true;
   if (d === "giris" || d === "yok") SAHIP_KONTROL = false; /* oturum yok: yerel ilerleme bu cihazındır */
-  render(); /* hata: doğrulama başarısız görünümü (SAHIP_KONTROL açık kalır) */
-  if (d === "ok") { render(); await hesapEsitle(); sosyalBasla(); }
+  arkaCiz(); /* hata: doğrulama başarısız görünümü (SAHIP_KONTROL açık kalır) */
+  if (d === "ok") { arkaCiz(); await hesapEsitle(); sosyalBasla(); }
   ekSorularYukle();
   const h = location.hash || "";
   if (/giris=ok/.test(h)) { toast("Giriş yapıldı. İlerlemen artık hesabında saklanıyor."); history.replaceState(null, "", "#hesap"); }
   else if (/hata=google/.test(h)) { toast("Google ile giriş tamamlanamadı. Tekrar dene ya da e-postayla giriş yap."); history.replaceState(null, "", "#hesap"); }
-  render();
+  arkaCiz();
 }
 /* Sekme yeniden açılınca (ör. ertesi gün) kalan ücretsiz hak sunucudan tazelenir */
 document.addEventListener("visibilitychange", async () => {
   if (document.visibilityState !== "visible" || !sunucuKota() || !HESAP.user || HESAP.paket) return;
-  try { const { r, j } = await hesapIstek("kota"); if (r.ok) { HESAP.ucr = j; render(); } } catch (e) { }
+  try { const { r, j } = await hesapIstek("kota"); if (r.ok) { HESAP.ucr = j; arkaCiz(); } } catch (e) { }
 });
 async function girisSonrasi(j) {
   hesapUygula(j);
@@ -10634,7 +10634,7 @@ async function ekSorularYukle() {
     const r = await fetch("/api/sorular", { credentials: "same-origin" }); if (!r.ok) return;
     const j = await r.json(), l = (j.sorular || []).filter(ekGecerli).slice(-3000).map(q => { try { q.t = KONU_ESLE(q.s, q.t); } catch (e) { } return q; });
     const once = EKQ.length; EKQ = l; LS.set("ake.ek", JSON.stringify(l));
-    if (l.length !== once) render();
+    if (l.length !== once) arkaCiz();
   } catch (e) { }
 }
 
@@ -10656,7 +10656,7 @@ async function fabrikaYukle() {
         idler.add(q.id); metinler.add(m); BANK.push(q); eklenen++;
       });
     }
-    if (eklenen) render();
+    if (eklenen) arkaCiz();
   } catch (e) { }
 }
 fabrikaYukle();
@@ -10702,7 +10702,7 @@ Object.assign(OZ_ACT, {
 });
 Object.assign(OZ_CHG, { soruDers(el) { SORU.s = el.value; render(); } });
 /* ===== Sosyal: arkadaş ligi, canlı deneme, sınıf (öğretmen paneli), odak odası (akeakademi.com, hesapla) ===== */
-const SOS = { ben: null, lig: null, sinif: null, canli: null, sinifAc: {}, sinifDetay: {}, sonuc: {}, t: {}, busy: "", err: {}, oda: null, odaT: 0, odaBusy: 0 };
+const SOS = { kapali: {}, ben: null, lig: null, sinif: null, canli: null, sinifAc: {}, sinifDetay: {}, sonuc: {}, t: {}, busy: "", err: {}, oda: null, odaT: 0, odaBusy: 0 };
 const sosAktif = () => !IN_CLAUDE && typeof HESAP !== "undefined" && !!HESAP.user && !HESAP.yok && !HESAP.kilit;
 const fmtN = n => Number(n || 0).toLocaleString("tr-TR");
 const hashParam = k => { try { return new URLSearchParams((location.hash.split("?")[1]) || "").get(k) || ""; } catch (e) { return ""; } };
@@ -10720,13 +10720,14 @@ async function sosYukle(k, zorla) {
   try {
     if (k === "lig" || k === "ben") await xpGonder();
     const { r, j } = await sosIstek(k);
+    SOS.kapali[k] = r.status === 503 && j.error === "bakim";
     if (r.ok) { SOS[k] = j; SOS.err[k] = ""; }
     else { SOS.err[k] = r.status === 401 ? "" : (j.message || "Şu an yüklenemedi. Biraz sonra tekrar dene."); if (r.status === 401 && k !== "canli") HESAP.user = null; }
   } catch (e) { SOS.err[k] = "Bağlantı kurulamadı."; }
   SOS.t[k] = Date.now(); SOS.t[k + "_b"] = 0;
   if (k === "canli") pazarOto();
   if (k === "ben" && SOS.ben && SOS.ben.sinif) ozetSoon();
-  render();
+  arkaCiz();
 }
 const sosTaze = (k, ms) => { if (!SOS.t[k + "_b"] && (!SOS.t[k] || Date.now() - SOS.t[k] > (ms || 30000))) setTimeout(() => sosYukle(k, true), 0); };
 function sosyalBasla() {
@@ -10851,6 +10852,7 @@ function vLig() {
   const kod = kodTemizle(hashParam("kod"));
   if (!sosAktif()) { if (kod) LS.set("ake.davet", "lig:" + kod); return `<div class="view">${head}${sosGirisKart("Arkadaş ligi")}</div>`; }
   sosTaze("ben"); sosTaze("lig");
+  if (SOS.kapali.lig) return `<div class="view"><div class="vhead"><h1>Arkadaş ligi</h1></div><section class="card stack" id="ligKapali" role="status"><h2>Arkadaş ligi şu an kapalı</h2><p>Puanın ve liglerin duruyor. Soru çözmeye devam edebilirsin.</p><div class="row"><a class="btn pri" href="#studyo">Soru çöz</a></div></section></div>`;
   const B = SOS.ben, L = SOS.lig, kalan = B ? B.haftaBitis - Date.now() : 0;
   return `<div class="view">${head}
     ${B ? `<div class="card xp-kart"><div class="xp-big"><b class="num">${fmtN(B.xp)}</b><span>bu haftaki puanın</span></div><div class="stack" style="gap:4px"><span class="small muted">Haftanın bitmesine ${kalanYazi(kalan)}</span><span class="xs faint">Günde en fazla 2.500 puan kazanılır.</span></div></div>` : ""}
@@ -10903,6 +10905,7 @@ function canliSatir(d) {
     pill = `<span class="pill ok">Şu an açık</span>`;
     btn = d.benim ? `<button class="btn sm" data-a="canliSonucAc" data-id="${esc(d.id)}">Gönderildi</button>` : !sosAktif() ? `<a class="btn sm pri" href="#hesap">Katılmak için giriş yap</a>` : `<button class="btn sm pri" data-a="canliKatil" data-id="${esc(d.id)}"${busy ? " disabled" : ""}>${busy ? "Açılıyor…" : "Katıl"}</button>`;
   } else { pill = `<span class="pill">${d.sonucZamani && now < d.sonucZamani ? "Sonuçlanıyor" : "Bitti"} · ${fmtN(d.katilan)} kişi</span>`; btn = `<button class="btn sm" data-a="canliSonucAc" data-id="${esc(d.id)}">${d.benim ? "Sıralamam" : "Sıralama"}</button>`; }
+  if (d.onayBekler && dur !== "bitti" && !d.benim) { pill = `<span class="pill">Ertelendi</span>`; btn = `<span class="small muted">Yeni tarih duyurulacak</span>`; }
   return `<div class="li mli"><div class="grow"><div class="t">${esc(d.baslik)}</div><div class="s">${esc(EXAMS[d.tur] ? EXAMS[d.tur].n : d.tur || "Deneme")} · ${d.adet} soru · ${d.sure} dk · ${saatYazi(d.baslangic)}${dur === "acik" ? ` · bitişe ${kalanYazi(d.bitis - now)}` : ""}${d.benim ? (d.benim.net != null ? ` · netin ${nfx(d.benim.net)}` : " · cevapların kaydedildi") : ""}</div></div><div class="li-act">${pill}${btn}</div></div>`;
 }
 async function canliKatil(id) {
@@ -12894,6 +12897,22 @@ function render() {
   if (UI.scrollChat) { UI.scrollChat = false; chatScrollToLatest(); }
   HRK.sync(r, !!(RUN && UI.inRun));
   presSoon();
+}
+/* Arka plan yüklemesi (hesap, eşitleme, soru listesi, kalan hak) bitince yapılan çizim. Öğrencinin o sırada yazdığı metin, imleç ve açtığı bölüm korunur.
+   Öğrencinin kendi işlemlerinden sonraki çizim render()'dır; orada alanlar bilerek boşalır. */
+function arkaCiz() {
+  const r = route(), act = document.activeElement, SEC = "input,textarea", metin = e => e.tagName === "TEXTAREA" || /^(text|email|search|tel|url|number)$/.test(e.type);
+  const ad = e => { const f = e.closest("form"); return [f ? f.dataset.s || f.dataset.f || f.id : "", e.id, e.name].join("|"); };
+  const yazili = [...APP.querySelectorAll(SEC)].filter(e => metin(e) && (e.id || e.name) && e.value !== e.defaultValue).map(e => { let im = null; try { im = [e.selectionStart, e.selectionEnd]; } catch (x) { } return { k: ad(e), v: e.value, odak: e === act, im }; });
+  render();
+  if (!yazili.length || route() !== r) return;
+  const yeni = [...APP.querySelectorAll(SEC)].filter(metin);
+  yazili.forEach(y => {
+    const e = yeni.find(x => ad(x) === y.k); if (!e) return;
+    e.value = y.v; if (!y.odak) return;
+    const d = e.closest("details"); if (d) d.open = true;
+    e.focus({ preventScroll: true }); if (y.im && y.im[0] !== null) try { e.setSelectionRange(y.im[0], y.im[1]); } catch (x) { }
+  });
 }
 const go = h => { if (location.hash === "#" + h) render(); else location.hash = "#" + h; };
 

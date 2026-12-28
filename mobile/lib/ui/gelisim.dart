@@ -355,12 +355,12 @@ class _SonGunler extends StatelessWidget {
           ]),
           const SizedBox(height: 10),
           SizedBox(
-            height: 120,
+            height: 128,
             child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
               for (final g in gunler)
                 Expanded(
                   child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
-                    Text(g.soru == 0 ? '' : '${g.soru}', textScaler: TextScaler.noScaling, style: rakamStili(t.murekkep, 13, agirlik: FontWeight.w600)),
+                    Text(g.soru == 0 ? '' : '${g.soru}', maxLines: 1, textScaler: TextScaler.noScaling, style: rakamStili(t.murekkep, 13, agirlik: FontWeight.w600)),
                     const SizedBox(height: 3),
                     AnimatedContainer(
                       duration: gecisSuresi(context, const Duration(milliseconds: 360)),
@@ -370,7 +370,7 @@ class _SonGunler extends StatelessWidget {
                       color: g == gunler.last ? t.murekkep : (g.soru == 0 ? t.cizgiGuclu : t.murekkep.withValues(alpha: 0.26)),
                     ),
                     const SizedBox(height: 6),
-                    Text(_kisa[DateTime.parse(g.gun).weekday - 1], textScaler: TextScaler.noScaling, style: TextStyle(color: g == gunler.last ? t.murekkep : t.murekkep2, fontSize: 14, fontWeight: g == gunler.last ? FontWeight.w700 : FontWeight.w400)),
+                    Text(_kisa[DateTime.parse(g.gun).weekday - 1], maxLines: 1, softWrap: false, textScaler: TextScaler.noScaling, style: TextStyle(color: g == gunler.last ? t.murekkep : t.murekkep2, fontSize: 14, fontWeight: g == gunler.last ? FontWeight.w700 : FontWeight.w400)),
                   ]),
                 ),
             ]),

@@ -212,11 +212,11 @@ void main() {
           expect(r.right, lessThanOrEqualTo(w), reason: 'gün $i yatay taşıyor');
         }
         // son kart alt gezinmenin altında kalmaz
-        await t.dragUntilVisible(find.textContaining('AI ile plan hazırlama mobilde henüz yok'), find.byType(Scrollable).first, const Offset(0, -400), maxIteration: 200);
+        await t.dragUntilVisible(find.text('Site ile aynı mı?'), find.byType(Scrollable).first, const Offset(0, -400), maxIteration: 200);
         await t.drag(find.byType(Scrollable).first, const Offset(0, -5000));
         await t.pumpAndSettle();
-        expect(find.textContaining('AI ile plan hazırlama mobilde henüz yok'), findsOneWidget);
-        expect(t.getRect(find.textContaining('AI ile plan hazırlama mobilde henüz yok')).bottom, lessThanOrEqualTo(h - 60.0), reason: 'son satır alt gezinme altında');
+        expect(find.text('Site ile aynı mı?'), findsOneWidget);
+        expect(t.getRect(find.text('Site ile aynı mı?')).bottom, lessThanOrEqualTo(h - 60.0), reason: 'son satır alt gezinme altında');
         expect(t.takeException(), isNull);
       });
     }

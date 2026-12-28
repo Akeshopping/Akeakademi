@@ -569,10 +569,12 @@ void main() {
             },
           },
         };
+      final okuyucu = t.ensureSemantics();
       await ac(t, s, yukseklik: 2200);
       expect(find.text('Sıradaki adım'), findsOneWidget);
       expect(find.text('26 soru kaldı'), findsOneWidget);
       expect(find.bySemanticsLabel('Bugün 14 soru, hedef 40'), findsOneWidget);
+      okuyucu.dispose();
       expect(find.text('Matematik: Problemler'), findsOneWidget);
       expect(find.text('10 soru, bugün 4/10'), findsOneWidget);
       expect(find.text('Türkçe: Paragraf'), findsOneWidget);

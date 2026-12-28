@@ -448,12 +448,12 @@ class _RotaOdagi extends StatelessWidget {
       }
     }
     return LayoutBuilder(builder: (context, k) {
-      final boy = MediaQuery.sizeOf(context).height, genis = k.maxWidth >= 560 && boy > 480;
+      final boy = MediaQuery.sizeOf(context).height, genis = k.maxWidth >= 560 && boy > 480, olcek = MediaQuery.textScalerOf(context).scale(16) / 16, buyuk = olcek >= 1.3;
       return EsikKart(
         key: const ValueKey('rota-odagi'),
         oran: bilinen ? soru / g.gunlukHedef : null,
         enAzBoy: genis ? 300 : 212,
-        padding: genis ? const EdgeInsets.fromLTRB(32, 28, 32, 28) : const EdgeInsets.all(18),
+        padding: genis ? const EdgeInsets.fromLTRB(32, 28, 32, 28) : EdgeInsets.all(buyuk ? 14 : 18),
         icerik: (context, sahnede) {
           // Sahnenin üzerinde ikincil metin daha koyu/açık tona geçer (duvar ve zemin tonlarında ≥4,5:1).
           final ikincil = sahnede ? Color.lerp(t.murekkep2, t.murekkep, 0.6)! : t.murekkep2;
@@ -467,8 +467,8 @@ class _RotaOdagi extends StatelessWidget {
                     fit: BoxFit.scaleDown,
                     child: Text.rich(TextSpan(children: [
                       TextSpan(text: '$soru', style: rakamStili(t.murekkep, genis ? 72 : 46)),
-                      TextSpan(text: ' / ${g.gunlukHedef}', style: TextStyle(color: ikincil, fontSize: genis ? 24 : 18)),
-                    ]), key: const ValueKey('hedef-sayisi')),
+                      TextSpan(text: ' / ${g.gunlukHedef}', style: TextStyle(color: ikincil, fontSize: genis ? 24 : (18 * olcek).clamp(18.0, 28.0).toDouble())),
+                    ]), key: const ValueKey('hedef-sayisi'), textScaler: genis ? null : TextScaler.noScaling), // sayı zaten 46 dp; büyük yazıda ana düğme ilk ekranda kalsın
                   ),
                 ),
               ),
@@ -476,7 +476,7 @@ class _RotaOdagi extends StatelessWidget {
             dar(Text(baslik, style: TextStyle(color: t.murekkep, fontSize: genis ? 26 : 19, fontWeight: FontWeight.w700, height: 1.2, letterSpacing: -0.3))),
             if (alt.isNotEmpty) ...[const SizedBox(height: 4), dar(Text(alt, key: const ValueKey('rota-odagi-sirada'), style: TextStyle(color: ikincil, fontSize: genis ? 17 : 15, height: 1.35)))],
             if (eylem.isNotEmpty) ...[
-              SizedBox(height: genis ? 40 : 18),
+              SizedBox(height: genis ? 40 : (buyuk ? 10 : 18)),
               Wrap(spacing: 10, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
                 AkeDugme(eylem, key: const ValueKey('rota-odagi-eylem'), basinca: calistir, genis: false, simge: bilinen ? Icons.play_arrow_outlined : null),
                 if (ikinci != null) AkeDugme(ikinci, key: const ValueKey('rota-odagi-ikinci'), basinca: ikinciEylem, genis: false, tur: DugmeTuru.cizgili),

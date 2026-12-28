@@ -3,7 +3,6 @@
 import 'dart:convert';
 
 import 'package:ake_akademi/durum/uygulama.dart';
-import 'package:ake_akademi/ui/tema.dart';
 import 'package:ake_akademi/ui/yanlis.dart';
 import 'package:ake_akademi/veri/hesap_verisi.dart';
 import 'package:ake_akademi/veri/yanlis_defteri.dart';

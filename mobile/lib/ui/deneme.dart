@@ -15,6 +15,7 @@ import 'mat_metin.dart';
 import 'ortak.dart';
 import 'paylasim.dart';
 import 'ses.dart';
+import 'sik.dart';
 import 'tema.dart';
 
 
@@ -162,12 +163,11 @@ class _DenemeSekmesiState extends State<DenemeSekmesi> {
           decoration: BoxDecoration(color: t.kart, border: Border(top: BorderSide(color: t.cizgi))),
           padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(serbest ? 'Serbest deneme' : (_uzunluk == DenemeUzunluk.tam ? tur.ad : '${tur.ad} · ${_uzunluk.ad}'), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
-            Text(ozetMetni, key: const ValueKey('deneme-ozet'), style: TextStyle(color: t.murekkep2, fontSize: 12.5)),
+            Text(serbest ? 'Serbest deneme' : (_uzunluk == DenemeUzunluk.tam ? tur.ad : '${tur.ad} · ${_uzunluk.ad}'), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
+            Text(ozetMetni, key: const ValueKey('deneme-ozet'), style: TextStyle(color: t.murekkep2, fontSize: 14)),
             const SizedBox(height: 8),
             AkeDugme(
               'Denemeyi başlat',
-              simge: Icons.play_arrow_rounded,
               basinca: hakYok || plan == null
                   ? null
                   : () async {
@@ -182,89 +182,71 @@ class _DenemeSekmesiState extends State<DenemeSekmesi> {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
               children: [
-                const Text('Deneme merkezi', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15)),
-                const SizedBox(height: 4),
-                Text('Süreyi yönet, dersleri karıştır; sonucunu ders ders incele. Cevaplar bitene kadar açıklanmaz.', style: TextStyle(color: t.murekkep2, height: 1.4)),
-                const SizedBox(height: 14),
-                KartKutu(
-                  renk: hakYok ? t.uyariZemin : null,
-                  kenar: hakYok ? t.uyari : null,
-                  child: Row(children: [
-                    Icon(hesap.paketli ? Icons.verified_rounded : Icons.timer_outlined, color: hakYok ? t.uyari : t.murekkep2),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        hesap.paketli
-                            ? 'Paketin aktif: aylık deneme sınırı yok.'
-                            : (hesap.kalanDeneme == null ? 'Ücretsiz hesap: bu ay deneme hakkı sunucudan okunamadı.' : (hakYok ? 'Bu ayki ücretsiz deneme hakkın bitti. Ay değişince hakkın yenilenir; Paketle sınırsız deneme çözebilirsin.' : 'Ücretsiz hesap: bu ay ${hesap.kalanDeneme} deneme hakkın var. Deneme başlarken hak düşer; yarım bırakırsan geri verilmez.')),
-                        style: TextStyle(color: hakYok ? t.uyari : t.murekkep, height: 1.35),
-                      ),
-                    ),
-                  ]),
+                const SayfaBasligi('Denemeler'),
+                const SizedBox(height: 8),
+                Text(
+                  hesap.paketli
+                      ? 'Paketinde aylık deneme sınırı yok.'
+                      : (hesap.kalanDeneme == null ? 'Bu ayki deneme hakkın okunamadı.' : (hakYok ? 'Bu ayki ücretsiz deneme hakkın bitti. Ay değişince yenilenir.' : 'Bu ay ${hesap.kalanDeneme} deneme hakkın var. Başlayınca düşer, yarım kalırsa geri verilmez.')),
+                  key: const ValueKey('deneme-hak'),
+                  style: TextStyle(color: hakYok ? t.uyari : t.murekkep2, height: 1.4),
                 ),
                 if (hakYok) ...[
                   const SizedBox(height: 10),
                   AkeDugme('Paketleri gör', key: const ValueKey('deneme-paketler'), tur: DugmeTuru.cizgili, basinca: () => widget.model.menuyeGit(MenuSayfasi.paket)),
                 ],
-                const SizedBox(height: 12),
+                const SizedBox(height: 22),
                 KartKutu(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    const Text('Oturum', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                    const BolumBasligi('Oturum'),
                     const SizedBox(height: 10),
-                    Wrap(spacing: 8, runSpacing: 8, children: [
-                      for (final x in DenemeKatalogu.turler) _Secenek(ad: x.ad, secili: _tur == x.kod, basinca: () => _turSec(x.kod), anahtar: 'deneme-tur-${x.kod}'),
-                      _Secenek(ad: 'Serbest', secili: serbest, basinca: () => _turSec(_serbest), anahtar: 'deneme-tur-serbest'),
-                    ]),
+                    Bolmeli<String>(secenekler: [for (final x in DenemeKatalogu.turler) (x.kod, x.ad), (_serbest, 'Serbest')], secili: _tur, secince: _turSec, anahtar: (k) => 'deneme-tur-${k == _serbest ? 'serbest' : k}'),
                     const SizedBox(height: 10),
                     Text(
-                      serbest ? 'Tek ders ya da karışık, 20/40/80 soru.' : '${tur.uzun} · resmî oturum ${tur.tamSoru} soru, ${tur.dakika} dakika',
+                      serbest ? 'Tek ders ya da karışık.' : '${tur.uzun} · resmî oturum ${tur.tamSoru} soru, ${tur.dakika} dakika',
                       key: const ValueKey('deneme-tur-aciklama'),
-                      style: TextStyle(color: t.murekkep2, fontSize: 13, height: 1.35),
+                      style: TextStyle(color: t.murekkep2, fontSize: 15, height: 1.35),
                     ),
                   ]),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 24),
                 if (serbest)
                   KartKutu(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      const Text('Ders', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                      const BolumBasligi('Ders'),
                       const SizedBox(height: 10),
                       Wrap(spacing: 8, runSpacing: 8, children: [
-                        _Secenek(ad: 'Karışık', secili: _ders == null, basinca: () => setState(() => _ders = null), anahtar: 'deneme-ders-karisik'),
-                        for (final d in dersler) _Secenek(ad: Katalog.dersAdi(d), secili: _ders == d, basinca: () => setState(() => _ders = d), anahtar: 'deneme-ders-$d'),
+                        SecimCipi('Karışık', key: const ValueKey('deneme-ders-karisik'), secili: _ders == null, basinca: () => setState(() => _ders = null)),
+                        for (final d in dersler) SecimCipi(Katalog.dersAdi(d), key: ValueKey('deneme-ders-$d'), secili: _ders == d, basinca: () => setState(() => _ders = d)),
                       ]),
                       const SizedBox(height: 16),
-                      const Text('Soru sayısı', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                      const BolumBasligi('Soru sayısı'),
                       const SizedBox(height: 10),
-                      Wrap(spacing: 8, runSpacing: 8, children: [
-                        for (final a in adetler) _Secenek(ad: '$a soru · ${denemeSuresiDk(a)} dk', secili: adetS == a, basinca: () => setState(() => _adet = a), anahtar: 'deneme-adet-$a'),
-                      ]),
+                      Bolmeli<int>(secenekler: [for (final a in adetler) (a, '$a soru, ${denemeSuresiDk(a)} dk')], secili: adetS, secince: (a) => setState(() => _adet = a), anahtar: (a) => 'deneme-adet-$a'),
                     ]),
                   )
                 else ...[
                   KartKutu(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      const Text('Uzunluk', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                      const BolumBasligi('Uzunluk'),
                       const SizedBox(height: 10),
-                      Wrap(spacing: 8, runSpacing: 8, children: [
-                        for (final u in DenemeUzunluk.values) _Secenek(ad: u.ad, secili: _uzunluk == u, basinca: () => setState(() { _uzunluk = u; _sureDk = null; }), anahtar: 'deneme-uzunluk-${u.kod}'),
-                      ]),
+                      Bolmeli<DenemeUzunluk>(secenekler: [for (final u in DenemeUzunluk.values) (u, u.ad)], secili: _uzunluk, secince: (u) => setState(() { _uzunluk = u; _sureDk = null; }), anahtar: (u) => 'deneme-uzunluk-${u.kod}'),
                     ]),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 24),
                   _BolumTablosu(satirlar: satirlar, ozet: ozet, ozel: _uzunluk == DenemeUzunluk.ozel, toplam: istenen, degistir: (r, d) => setState(() { _ozel[r.anahtar] = (r.n + d).clamp(0, r.tam).toInt(); _sureDk = null; })),
                   if (eksik.isNotEmpty) ...[
                     const SizedBox(height: 8),
-                    Text('Havuzda yeterli soru olmayan dersler (en çok o kadar gelir): ${eksik.join(', ')}.', key: const ValueKey('deneme-havuz-uyari'), style: TextStyle(color: t.uyari, fontSize: 12.5, height: 1.4)),
+                    Text('Havuzda daha az soru var: ${eksik.join(', ')}.', key: const ValueKey('deneme-havuz-uyari'), style: TextStyle(color: t.uyari, fontSize: 14, height: 1.4)),
                   ],
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 24),
                   KartKutu(
                     child: Row(children: [
                       Expanded(
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          const Text('Süre', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                          const BolumBasligi('Süre'),
                           const SizedBox(height: 2),
-                          Text(_sureDk == null ? 'Otomatik: $otomatik dk' : (sure == 0 ? 'Süresiz çalışma' : 'Kendi süren'), key: const ValueKey('deneme-sure-aciklama'), style: TextStyle(color: t.murekkep2, fontSize: 13)),
+                          Text(_sureDk == null ? 'Otomatik: $otomatik dk' : (sure == 0 ? 'Süresiz çalışma' : 'Kendi süren'), key: const ValueKey('deneme-sure-aciklama'), style: TextStyle(color: t.murekkep2, fontSize: 15)),
                         ]),
                       ),
                       _Adimlayici(
@@ -277,11 +259,11 @@ class _DenemeSekmesiState extends State<DenemeSekmesi> {
                   ),
                 ],
                 if (_gecmis.isNotEmpty) ...[
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 28),
                   DenemeGecmisiKarti(denemeler: _gecmis),
                 ],
                 const SizedBox(height: 10),
-                Text('Canlı deneme bu sürümde yok. Deneme sonucu bitince Gelişim geçmişine kaydedilir.', style: TextStyle(color: t.murekkep3, fontSize: 12.5, height: 1.4)),
+                Text('Canlı deneme şimdilik yalnız akeakademi.com\'da.', style: TextStyle(color: t.murekkep3, fontSize: 14, height: 1.4)),
                 if (kisa) ...[const SizedBox(height: 12), baslat],
               ],
             ),
@@ -311,17 +293,18 @@ class _BolumTablosu extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         BaslikSatiri(
-          baslik: const BolunmezMetin('Bölümler', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-          yan: Text('Havuz · Soru', style: TextStyle(color: t.murekkep3, fontSize: 12)),
+          baslik: const BolumBasligi('Bölümler'),
+          yan: Text('Havuz ve soru', style: TextStyle(color: t.murekkep3, fontSize: 14)),
         ),
         const SizedBox(height: 4),
         for (final r in satirlar) ...[
-          if (r.bolum != (son)) Padding(padding: const EdgeInsets.only(top: 10), child: Text((son = r.bolum), style: TextStyle(color: t.murekkep, fontWeight: FontWeight.w800, fontSize: 13.5))),
+          if (r.bolum != (son)) Padding(padding: const EdgeInsets.only(top: 10), child: Text((son = r.bolum), style: TextStyle(color: t.murekkep, fontWeight: FontWeight.w700, fontSize: 15))),
           Container(
-            constraints: const BoxConstraints(minHeight: 40),
+            constraints: const BoxConstraints(minHeight: 44),
+            decoration: BoxDecoration(border: Border(bottom: BorderSide(color: t.cizgi2))),
             child: Row(children: [
-              Expanded(child: BolunmezMetin(Katalog.dersAdi(r.ders), style: TextStyle(color: t.murekkep2, fontSize: 14))),
-              Text('${ozet.dersToplami(r.ders)}', key: ValueKey('deneme-havuz-${r.ders}'), style: TextStyle(color: t.murekkep3, fontSize: 12.5)),
+              Expanded(child: BolunmezMetin(Katalog.dersAdi(r.ders), style: TextStyle(color: t.murekkep, fontSize: 16))),
+              Text('${ozet.dersToplami(r.ders)}', key: ValueKey('deneme-havuz-${r.ders}'), style: TextStyle(color: t.murekkep3, fontSize: 14)),
               const SizedBox(width: 12),
               if (ozel)
                 _Adimlayici(anahtar: 'deneme-satir-${r.ders}', metin: '${r.n}', azalt: r.n <= 0 ? null : () => degistir(r, -1), arttir: r.n >= r.tam ? null : () => degistir(r, 1))
@@ -335,8 +318,8 @@ class _BolumTablosu extends StatelessWidget {
           padding: const EdgeInsets.only(top: 8),
           decoration: BoxDecoration(border: Border(top: BorderSide(color: t.cizgi))),
           child: Row(children: [
-            const Expanded(child: Text('Toplam', style: TextStyle(fontWeight: FontWeight.w800))),
-            Text('$toplam', key: const ValueKey('deneme-toplam'), style: const TextStyle(fontWeight: FontWeight.w800)),
+            const Expanded(child: Text('Toplam', style: TextStyle(fontWeight: FontWeight.w700))),
+            Text('$toplam', key: const ValueKey('deneme-toplam'), style: const TextStyle(fontWeight: FontWeight.w700)),
           ]),
         ),
       ]),
@@ -360,51 +343,15 @@ class _Adimlayici extends StatelessWidget {
           child: ExcludeSemantics(
             child: AkeDokun(
               basinca: f,
-              child: Container(key: ValueKey(k), width: 44, height: 44, alignment: Alignment.center, child: Icon(ic, size: 22, color: f == null ? t.cizgi : t.murekkep)),
+              child: Container(key: ValueKey(k), width: 44, height: 44, alignment: Alignment.center, child: Icon(ic, size: 22, color: f == null ? t.cizgiGuclu : t.murekkep)),
             ),
           ),
         );
     return Row(mainAxisSize: MainAxisSize.min, children: [
       dugme('Azalt', Icons.remove_rounded, azalt, '$anahtar-eksi'),
-      SizedBox(width: 38, child: Text(metin, key: ValueKey('$anahtar-deger'), textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15))),
+      SizedBox(width: 38, child: Text(metin, key: ValueKey('$anahtar-deger'), textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15))),
       dugme('Artır', Icons.add_rounded, arttir, '$anahtar-arti'),
     ]);
-  }
-}
-
-class _Secenek extends StatelessWidget {
-  final String ad;
-  final bool secili;
-  final VoidCallback basinca;
-  final String anahtar;
-  const _Secenek({required this.ad, required this.secili, required this.basinca, required this.anahtar});
-  @override
-  Widget build(BuildContext context) {
-    final t = context.ake;
-    return Semantics(
-      button: true,
-      selected: secili,
-      label: ad,
-      child: ExcludeSemantics(
-        child: AkeDokun(
-          basinca: basinca,
-          child: Container(
-            key: ValueKey(anahtar),
-            constraints: const BoxConstraints(minHeight: 44, minWidth: 64),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            // Sitedeki gibi hap biçimli seçenek: genişliği metni kadar (Container.alignment tam genişliğe yayardı).
-            decoration: BoxDecoration(
-              color: secili ? t.murekkep : t.kart,
-              borderRadius: BorderRadius.circular(999),
-              border: Border.all(color: secili ? t.murekkep : t.cizgi),
-            ),
-            child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
-              Flexible(child: Text(ad, textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: secili ? t.kart : t.murekkep2))),
-            ]),
-          ),
-        ),
-      ),
-    );
   }
 }
 
@@ -630,17 +577,15 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
       },
       child: AkeSayfa(
         kendiKenari: true,
-        baslik: 'Deneme',
+        baslik: o == null ? 'Deneme' : 'Soru ${_sira + 1} / ${o.sorular.length}',
         sag: o == null
             ? null
             : Padding(
                 padding: const EdgeInsets.only(right: 8),
-                child: Container(
-                  key: const ValueKey('deneme-sure'),
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(999), color: Colors.white.withValues(alpha: 0.08)),
-                  child: Text(sureMetni(_kalanSn), style: rakamStili(_plan.sureDk > 0 && _kalanSn < 300 ? context.ake.mercanAcik : AkeTok.porselen, 15, agirlik: FontWeight.w700)),
-                ),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  Container(key: const ValueKey('deneme-sure'), child: Text(sureMetni(_kalanSn), style: rakamStili(_plan.sureDk > 0 && _kalanSn < 300 ? t.yanlis : t.murekkep2, 16, agirlik: FontWeight.w600))),
+                  if (widget.model.ses != null) SesDugmesi(model: widget.model, anahtar: 'soru-${o.sorular[_sira].id}', metin: () => soruSesi(o.sorular[_sira]), dil: o.sorular[_sira].ders == 'ingilizce' ? 'en' : 'tr'),
+                ]),
               ),
         govde: _yukleniyor
             ? const Yukleniyor(metin: 'Deneme hazırlanıyor…')
@@ -674,30 +619,22 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
         child: ListView(
           padding: EdgeInsets.fromLTRB(sol, 14, sag, 12),
           children: [
-            if (widget.model.ses == null)
-              Row(children: [
-                Text('Soru ${_sira + 1} / ${o.sorular.length}', style: const TextStyle(fontWeight: FontWeight.w700)),
-                const Spacer(),
-                Text('${_cevaplar.length} cevaplandı', style: TextStyle(color: t.murekkep2, fontSize: 13)),
-              ])
-            else
-              Row(children: [
-                Expanded(
-                  child: Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, spacing: 10, children: [
-                    Text('Soru ${_sira + 1} / ${o.sorular.length}', style: const TextStyle(fontWeight: FontWeight.w700)),
-                    Text('${_cevaplar.length} cevaplandı', style: TextStyle(color: t.murekkep2, fontSize: 13)),
-                  ]),
-                ),
-                const SizedBox(width: 10),
-                SesDugmesi(model: widget.model, anahtar: 'soru-${soru.id}', metin: () => soruSesi(soru), dil: soru.ders == 'ingilizce' ? 'en' : 'tr'),
-              ]),
-            const SizedBox(height: 10),
-            if (soru.paragraf != null) ...[
-              SolSeritKutu(serit: t.mercanDeko, seritGenisligi: 3, renk: t.girinti, kenar: Colors.transparent, yaricap: 14, child: Text(soru.paragraf!, style: const TextStyle(fontFamily: AkeYazi.serif, fontFamilyFallback: AkeYazi.yedek, fontSize: 16.5, height: 1.55))),
-              const SizedBox(height: 12),
-            ],
-            MatMetin(soru.metin, stil: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600, height: 1.45)),
+            Row(children: [
+              DersKaresi(dersRengi(context, soru.ders).metin),
+              const SizedBox(width: 8),
+              Expanded(child: Text(Katalog.dersAdi(soru.ders), style: TextStyle(color: t.murekkep2, fontSize: 14))),
+              Text('${_cevaplar.length} cevaplandı', style: TextStyle(color: t.murekkep2, fontSize: 14)),
+            ]),
             const SizedBox(height: 14),
+            if (soru.paragraf != null) ...[
+              Text(soru.paragraf!, style: AkeYazi.parca.copyWith(color: t.murekkep)),
+              const SizedBox(height: 18),
+              Divider(height: 1, thickness: 1, color: t.cizgi),
+              const SizedBox(height: 18),
+            ],
+            MatMetin(soru.metin, stil: AkeYazi.soru),
+            const SizedBox(height: 18),
+            Divider(height: 1, thickness: 1, color: t.cizgi),
             for (final i in soru.sira) ...[ // i: özgün şık numarası; harf ekrandaki yerdir
               Semantics(
                 button: true,
@@ -706,30 +643,15 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
                 child: ExcludeSemantics(
                   child: AkeDokun(
                     basinca: _kaydediliyor || _bitiyor ? null : () => _sec(i),
-                    child: Container(
-                      key: ValueKey('deneme-sik-$i'),
-                      constraints: const BoxConstraints(minHeight: 56),
-                      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-                      decoration: BoxDecoration(
-                        color: secili == i ? t.girinti : t.kart,
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: secili == i ? t.murekkep : t.cizgi, width: secili == i ? 2 : 1),
-                      ),
-                      child: Row(children: [
-                        Container(width: 30, height: 30, alignment: Alignment.center, decoration: BoxDecoration(shape: BoxShape.circle, color: secili == i ? t.murekkep : t.girinti), child: Text(soru.harf(i), style: TextStyle(fontWeight: FontWeight.w700, color: secili == i ? t.kart : t.murekkep2))),
-                        const SizedBox(width: 12),
-                        Expanded(child: MatMetin(soru.secenekler[i], stil: const TextStyle(height: 1.35))),
-                      ]),
-                    ),
+                    child: KeyedSubtree(key: ValueKey('deneme-sik-$i'), child: SikCizimi(harf: soru.harf(i), metin: soru.secenekler[i], secili: secili == i)),
                   ),
                 ),
               ),
-              const SizedBox(height: 8),
             ],
             if (_cevapHatasi != null)
-              KartKutu(renk: t.uyariZemin, kenar: t.uyari, child: Text(hataMetni(_cevapHatasi!), style: TextStyle(color: t.uyari))),
-            const SizedBox(height: 8),
-            Text('Soru paleti', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w700, fontSize: 13)),
+              KartKutu(renk: t.uyariZemin, child: Text(hataMetni(_cevapHatasi!), style: TextStyle(color: t.uyari))),
+            const SizedBox(height: 22),
+            Text('Sorular', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w600, fontSize: 15)),
             const SizedBox(height: 8),
             Wrap(spacing: 6, runSpacing: 6, children: [
               for (var i = 0; i < o.sorular.length; i++)
@@ -745,11 +667,11 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
                         height: 44,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: i == _sira ? t.murekkep : (_cevaplar.containsKey(o.sorular[i].id) ? t.mercanYumusak : t.kart),
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: i == _sira ? t.murekkep : (_cevaplar.containsKey(o.sorular[i].id) ? t.mercan : t.cizgi)),
+                          color: _cevaplar.containsKey(o.sorular[i].id) ? t.girinti : null,
+                          borderRadius: BorderRadius.circular(AkeKose.sm),
+                          border: Border.all(color: i == _sira ? t.murekkep : Colors.transparent, width: 1.5),
                         ),
-                        child: Text('${i + 1}', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: i == _sira ? t.kart : t.murekkep)),
+                        child: Text('${i + 1}', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15, color: i == _sira || _cevaplar.containsKey(o.sorular[i].id) ? t.murekkep : t.murekkep2)),
                       ),
                     ),
                   ),
@@ -795,24 +717,20 @@ class DenemeSonucEkrani extends StatelessWidget {
       govde: ListView(
         padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
         children: [
-          KartKutu(
-            padding: const EdgeInsets.all(22),
-            child: Column(children: [
-              if (sureDoldu) Padding(padding: const EdgeInsets.only(bottom: 10), child: Text('Süre doldu, deneme otomatik bitirildi.', style: TextStyle(color: t.uyari, fontWeight: FontWeight.w600))),
-              Text('NET', style: TextStyle(color: t.murekkep3, fontWeight: FontWeight.w700, letterSpacing: 1.2, fontSize: 12)),
-              Text(sonuc.net.toStringAsFixed(2).replaceAll('.', ','), key: const ValueKey('deneme-net'), style: rakamStili(t.murekkep, 44)),
-              const SizedBox(height: 8),
-              Text('${sonuc.dogru} doğru · ${sonuc.yanlis} yanlış · ${sonuc.bos} boş', style: TextStyle(color: t.murekkep2)),
-              const SizedBox(height: 4),
-              Text('Süre: ${sureMetni(harcananSn)}', style: TextStyle(color: t.murekkep3, fontSize: 13)),
-            ]),
-          ),
+          if (sureDoldu) Padding(padding: const EdgeInsets.only(bottom: 10), child: Text('Süre doldu, deneme otomatik bitirildi.', style: TextStyle(color: t.uyari, fontWeight: FontWeight.w600))),
+          Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
+            Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: Text(sonuc.net.toStringAsFixed(2).replaceAll('.', ','), key: const ValueKey('deneme-net'), style: rakamStili(t.murekkep, 52)))),
+            const SizedBox(width: 10),
+            Text('net', style: TextStyle(color: t.murekkep2, fontSize: 18)),
+          ]),
+          const SizedBox(height: 6),
+          Text('${sonuc.dogru} doğru, ${sonuc.yanlis} yanlış, ${sonuc.bos} boş. Süre ${sureMetni(harcananSn)}', key: const ValueKey('deneme-dyb'), style: TextStyle(color: t.murekkep2)),
           if (plan.bolumlu && plan.bolumAdlari.length > 1) ...[
-            const SizedBox(height: 14),
+            const SizedBox(height: 24),
             _DersDers(plan: plan, sorular: sorular, satirlar: satirlar),
           ],
-          const SizedBox(height: 16),
-          const Text('Soru soru çözümler', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 28),
+          const BolumBasligi('Çözümler'),
           const SizedBox(height: 10),
           for (var i = 0; i < sorular.length; i++) _SatirKarti(no: i + 1, soru: sorular[i], satir: satirlar[sorular[i].id]),
           const SizedBox(height: 12),
@@ -854,16 +772,16 @@ class _DersDers extends StatelessWidget {
     }
     final adlar = plan.bolumAdlari.where((a) => (d[a] ?? 0) + (y[a] ?? 0) + (b[a] ?? 0) > 0).toList();
     if (adlar.length < 2) return const SizedBox.shrink(); // site gibi: tek bölüm varsa ders ders tablosu gösterilmez
-    Widget hucre(String m, {bool kalin = false, double genislik = 34}) => SizedBox(width: genislik, child: Text(m, textAlign: TextAlign.right, style: TextStyle(fontWeight: kalin ? FontWeight.w800 : FontWeight.w500, fontSize: 13.5)));
+    Widget hucre(String m, {bool kalin = false, double genislik = 34}) => SizedBox(width: genislik, child: Text(m, textAlign: TextAlign.right, style: TextStyle(fontWeight: kalin ? FontWeight.w700 : FontWeight.w400, fontSize: 15)));
     String net(double v) => v.toStringAsFixed(2).replaceAll('.', ',');
     return KartKutu(
       key: const ValueKey('deneme-ders-ders'),
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Ders ders', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+        const BolumBasligi('Ders ders'),
         const SizedBox(height: 8),
         Row(children: [
-          Expanded(child: Text('Bölüm', style: TextStyle(color: t.murekkep3, fontSize: 12, fontWeight: FontWeight.w700))),
+          Expanded(child: Text('Bölüm', style: TextStyle(color: t.murekkep2, fontSize: 14))),
           for (final h in ['D', 'Y', 'B']) hucre(h),
           hucre('Net', genislik: 52),
         ]),
@@ -876,7 +794,7 @@ class _DersDers extends StatelessWidget {
               hucre('${d[a] ?? 0}'),
               hucre('${y[a] ?? 0}'),
               hucre('${b[a] ?? 0}'),
-              SizedBox(width: 52, child: Text(net((d[a] ?? 0) - (y[a] ?? 0) / 4), key: ValueKey('deneme-bolum-net-$a'), textAlign: TextAlign.right, style: const TextStyle(fontWeight: FontWeight.w800))),
+              SizedBox(width: 52, child: Text(net((d[a] ?? 0) - (y[a] ?? 0) / 4), key: ValueKey('deneme-bolum-net-$a'), textAlign: TextAlign.right, style: const TextStyle(fontWeight: FontWeight.w700))),
             ]),
           ),
       ]),
@@ -903,21 +821,21 @@ class _SatirKarti extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Icon(bos ? Icons.remove_circle_outline : (dogru ? Icons.check_circle_rounded : Icons.cancel_rounded), color: renk, size: 20),
+            Icon(bos ? Icons.remove_rounded : (dogru ? Icons.check_rounded : Icons.close_rounded), color: renk, size: 20),
             const SizedBox(width: 8),
-            Text('Soru $no · ${Katalog.dersAdi(soru.ders)}', style: TextStyle(fontWeight: FontWeight.w700, color: t.murekkep2, fontSize: 13)),
+            Expanded(child: Text('Soru $no, ${Katalog.dersAdi(soru.ders)}', style: TextStyle(color: t.murekkep2, fontSize: 14))),
           ]),
           const SizedBox(height: 8),
-          MatMetin(soru.metin, maxLines: 4, overflow: TextOverflow.ellipsis, stil: const TextStyle(height: 1.4)),
+          MatMetin(soru.metin, maxLines: 4, overflow: TextOverflow.ellipsis, stil: AkeYazi.cozum),
           const SizedBox(height: 8),
           Text(
             bos ? 'Boş bıraktın' : 'Senin cevabın: ${soru.harf(secim)}',
-            style: TextStyle(color: renk, fontWeight: FontWeight.w600, fontSize: 13.5),
+            style: TextStyle(color: renk, fontWeight: FontWeight.w600, fontSize: 15),
           ),
-          if (dogruS != null && dogruS >= 0 && dogruS < 5) MatMetin('Doğru cevap: ${soru.harf(dogruS)}  ${soru.secenekler[dogruS]}', stil: TextStyle(color: t.dogru, fontWeight: FontWeight.w600, fontSize: 13.5, height: 1.35)),
+          if (dogruS != null && dogruS >= 0 && dogruS < 5) MatMetin('Doğru cevap: ${soru.harf(dogruS)}  ${soru.secenekler[dogruS]}', stil: TextStyle(color: t.dogru, fontWeight: FontWeight.w600, fontSize: 15, height: 1.35)),
           if (satir?.aciklama != null) ...[
             const SizedBox(height: 8),
-            MatMetin(satir!.aciklama!, stil: TextStyle(color: t.murekkep2, height: 1.45, fontSize: 14)),
+            MatMetin(satir!.aciklama!, stil: AkeYazi.cozum.copyWith(color: t.murekkep2, fontSize: 16)),
           ],
         ]),
       ),

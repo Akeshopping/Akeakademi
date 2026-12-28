@@ -80,8 +80,8 @@ class _YaziOlcegi extends TextScaler {
 
 const List<String> kCamDegerleri = ['opak', 'dengeli', 'berrak'];
 
-/// [cam]: 'opak' | 'dengeli' | 'berrak'. Koyu gezinme yüzeyinde en kötü arka plan (beyaz) üzerinde bile pasif etiket ≥ 4.5:1
-/// kalacak değerler (bkz. docs/tasarim-sistemi.md): Berrak %84 örtü, Dengeli %96.
+/// [cam]: 'opak' | 'dengeli' | 'berrak'. Gezinme yüzeyinde en kötü arka plan (açık temada mürekkep, koyu temada beyaz) üzerinde bile pasif
+/// etiket ≥ 4.5:1 kalacak değerler (test/avlu_test.dart ölçer): Berrak %84 örtü + bulanıklık, Dengeli %96.
 CamYuzeyi camYuzeyiHesapla(BuildContext context, String cam, {bool yan = false}) {
   // Yalnız CİHAZIN hareket azaltma ayarı opak yapar; uygulamadaki Hareket seçimi şeffaflık tercihini değiştirmez (site ile aynı).
   final zorunlu = MediaQuery.highContrastOf(context) || (HareketAlani.maybeOf(context)?.sistemAz ?? MediaQuery.disableAnimationsOf(context));

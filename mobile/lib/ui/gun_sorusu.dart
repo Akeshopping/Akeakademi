@@ -101,10 +101,10 @@ class _GunSorusuKartiState extends State<GunSorusuKarti> {
     final t = context.ake;
     return KartKutu(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Günün sorusu', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
+        const BolumBasligi('Günün sorusu'),
         const SizedBox(height: 4),
         Text(
-          _bitti ? 'Bugünkü sorunu çözdün. Yarın başka bir dersten yeni soru gelir.' : 'Her gün alanındaki derslerden birinden tek soru. Bir soru hakkı kullanır.',
+          _bitti ? 'Bugünkünü çözdün. Yenisi yarın.' : 'Alanından tek soru. Bir soru hakkı kullanır.',
           key: const ValueKey('gun-sorusu-metin'),
           style: TextStyle(color: t.murekkep2, height: 1.4),
         ),

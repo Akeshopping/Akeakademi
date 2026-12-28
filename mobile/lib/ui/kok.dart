@@ -4,7 +4,6 @@ import '../durum/uygulama.dart';
 import 'acilis.dart';
 import 'acilis_sahneleri.dart';
 import 'ake_tasarim.dart';
-import 'esik_kapisi.dart';
 import 'giris.dart';
 import 'ortak.dart';
 import 'kabuk.dart';
@@ -42,10 +41,9 @@ class _AkeUygulamasiState extends State<AkeUygulamasi> {
   ThemeData _tema(bool koyu, bool kontrast) => akeTema(koyu: koyu, palet: model.palet, ozel: model.ozelRenk, kontrast: kontrast, hareket: model.hareket);
 
   Widget _acilis() => !model.acilisTurBelli
-      ? const ColoredBox(color: AkeTok.murekkepSabit) // kayıtlı seçim okunana kadar (birkaç kare): yanlış animasyon başlayıp değişmesin
+      ? Builder(builder: (c) => ColoredBox(color: c.ake.kagit)) // kayıtlı seçim okunana kadar (birkaç kare): yanlış animasyon başlayıp değişmesin
       : switch (model.acilisTur) {
           'ake' => AcilisKatmani(bitti: model.acilisBitti),
-          'esik' => EsikKapisi(key: const ValueKey('acilis-esik'), palet: model.ozelRenk == null ? model.palet : 'ozel', bitti: model.acilisBitti),
           _ => AcilisSahnesi(key: ValueKey('acilis-${model.acilisTur}'), tur: model.acilisTur, bitti: model.acilisBitti),
         };
 
@@ -88,7 +86,7 @@ class _AkeUygulamasiState extends State<AkeUygulamasi> {
                 body: DurumKutusu(
                   simge: Icons.wifi_off,
                   baslik: 'Bağlantı yok',
-                  aciklama: 'AKE sunucusuna ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene. Hesabın ve ilerlemen güvende.',
+                  aciklama: 'İnternetini kontrol edip tekrar dene. İlerlemen güvende.',
                   dugme: 'Tekrar dene',
                   basinca: model.baslat,
                 ),

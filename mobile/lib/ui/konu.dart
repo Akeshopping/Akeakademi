@@ -192,20 +192,20 @@ class _KonuEkraniState extends State<KonuEkrani> {
     if (k != null) return _konuSayfasi(t, k);
     final c = _kat!;
     return OkumaSutunu(child: ListView(padding: const EdgeInsets.fromLTRB(16, 12, 16, 24), children: [
-      Semantics(container: true, child: Text('Konu durumu: toplam ${c.toplam} aday konu adı · taslak ${c.taslak} · onaylı ${c.onayli} · yayında ${c.yayinda}. Resmî kazanım eşlemeleri eğitmen doğrulaması bekliyor.', style: TextStyle(color: t.murekkep2, fontSize: 13))),
+      Semantics(container: true, child: Text('${c.toplam} konu, ${c.yayinda} yayında. Resmî kazanım eşlemeleri eğitmen doğrulaması bekliyor.', key: const ValueKey('konu-durum'), style: TextStyle(color: t.murekkep2, fontSize: 15))),
       if (c.erisim.isNotEmpty)
-        Padding(padding: const EdgeInsets.only(top: 12), child: KartKutu(child: Semantics(container: true, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text('Ne açık, ne kapalı?', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
-          for (final e in c.erisim) Padding(padding: const EdgeInsets.only(top: 6), child: Text('${e.baslik}${e.sende ? ' · sende açık' : ''}: ${e.metin}${e.ek.isEmpty ? '' : ' ${e.ek}'}', style: const TextStyle(fontSize: 14))),
+        Padding(padding: const EdgeInsets.only(top: 12), child: KartKutu(padding: const EdgeInsets.symmetric(vertical: 18), child: Semantics(container: true, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const BolumBasligi('Ne açık, ne kapalı?'),
+          for (final e in c.erisim) Padding(padding: const EdgeInsets.only(top: 6), child: Text('${e.baslik}${e.sende ? ', sende açık' : ''}: ${e.metin}${e.ek.isEmpty ? '' : ' ${e.ek}'}', style: const TextStyle(fontSize: 14))),
         ])))),
       for (final sn in const ['TYT', 'AYT', 'YDT']) ...[
-        Padding(padding: const EdgeInsets.only(top: 16, bottom: 6), child: Text(sn, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700))),
+        Padding(padding: const EdgeInsets.only(top: 16, bottom: 6), child: BolumBasligi(sn)),
         for (final d in c.dersler.where((d) => d.sinav == sn))
-          KartKutu(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          KartKutu(padding: const EdgeInsets.symmetric(vertical: 18), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(d.ad, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
-            if (d.konular.isEmpty) Text('${d.bos} (soru bankasında ${d.adayKonu} konu adı var)', style: TextStyle(color: t.murekkep2, fontSize: 13)),
+            if (d.konular.isEmpty) Text('${d.bos} (soru bankasında ${d.adayKonu} konu adı var)', style: TextStyle(color: t.murekkep2, fontSize: 14)),
             for (final o in d.konular)
-              Material(type: MaterialType.transparency, child: ListTile(contentPadding: EdgeInsets.zero, title: Text(o.konu), subtitle: Text([if (o.etiket != null) o.etiket!, o.altKonu].where((x) => x.isNotEmpty).join(' · ')), trailing: const Icon(Icons.chevron_right_rounded), onTap: () => _ac(o))),
+              Material(type: MaterialType.transparency, child: ListTile(contentPadding: EdgeInsets.zero, title: Text(o.konu), subtitle: Text([if (o.etiket != null) o.etiket!, o.altKonu].where((x) => x.isNotEmpty).join(', ')), trailing: const Icon(Icons.chevron_right_rounded), onTap: () => _ac(o))),
           ])),
       ],
     ]));
@@ -215,28 +215,28 @@ class _KonuEkraniState extends State<KonuEkrani> {
     return OkumaSutunu(child: ListView(controller: _kaydirma, padding: const EdgeInsets.fromLTRB(16, 12, 16, 32), children: [
       // Açılış kaydı uyarısı EN ÜSTTE: uzun anlatımı kaydırmadan görünür; okumayı engellemez.
       if (_acHata)
-        KartKutu(child: Semantics(liveRegion: true, container: true, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        KartKutu(padding: const EdgeInsets.symmetric(vertical: 18), child: Semantics(liveRegion: true, container: true, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Text('Bu konunun açılışı ilerlemene kaydedilemedi.', style: TextStyle(fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
           // Eylem başlığın hemen altında: büyük yazı/320 dp'de de ilk görünümde kalır; ipucu eylemin ALTINDA.
           AkeDugme('Kaydı tekrar dene', basinca: () => _acKaydet(k.ozet.id)),
           const SizedBox(height: 6),
-          const Text('Okumaya devam edebilirsin.', style: TextStyle(fontSize: 13)),
+          const Text('Okumaya devam edebilirsin.', style: TextStyle(fontSize: 14)),
         ]))),
-      if (k.ozet.etiket != null) KartKutu(child: Semantics(liveRegion: true, child: Text('${k.ozet.etiket}${k.ozet.kazanimNotu != null ? '\n${k.ozet.kazanimNotu}' : ''}', style: const TextStyle(fontWeight: FontWeight.w700)))),
-      KartKutu(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('1 dakikalık özet', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
-        const SizedBox(height: 6), Text(k.kisaMetin, style: const TextStyle(height: 1.5)),
+      if (k.ozet.etiket != null) KartKutu(padding: const EdgeInsets.symmetric(vertical: 18), child: Semantics(liveRegion: true, child: Text('${k.ozet.etiket}${k.ozet.kazanimNotu != null ? '\n${k.ozet.kazanimNotu}' : ''}', style: const TextStyle(fontWeight: FontWeight.w700)))),
+      KartKutu(padding: const EdgeInsets.symmetric(vertical: 18), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const BolumBasligi('1 dakikalık özet'),
+        const SizedBox(height: 6), Text(k.kisaMetin, style: AkeYazi.cozum),
         for (final m in k.kisaMaddeler) Text('• $m'),
       ])),
       if (!k.tamAcik && _kilit == null) Padding(padding: const EdgeInsets.only(top: 12), child: AkeDugme(_tamYukleniyor ? 'Açılıyor…' : 'Tam anlatımı aç', basinca: _tamYukleniyor ? null : _tamAc)),
       if (_kilit != null) _kilitKutusu(t, _kilit!),
       if (k.tamAcik) ...[
-        for (var i = 0; i < k.bolumler.length; i++) KartKutu(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('${i + 1}. ${k.bolumler[i].baslik}', style: const TextStyle(fontWeight: FontWeight.w700)), const SizedBox(height: 4), Text(k.bolumler[i].govde, style: const TextStyle(height: 1.5))])),
-        for (final o in k.ornekler) KartKutu(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text('Çözümlü örnek', style: TextStyle(fontWeight: FontWeight.w700)), Text(o.soru, style: const TextStyle(fontWeight: FontWeight.w600)), for (var i = 0; i < o.adimlar.length; i++) Text('${i + 1}. ${o.adimlar[i]}'), Text('Sonuç: ${o.sonuc}')])),
-        KartKutu(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text('Sık yapılan hatalar', style: TextStyle(fontWeight: FontWeight.w700)), for (final h in k.hatalar) Padding(padding: const EdgeInsets.only(top: 6), child: Text('Hata: ${h.hata}\nDoğrusu: ${h.duzeltme}'))])),
-        KartKutu(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text('3 soruluk kontrol', style: TextStyle(fontWeight: FontWeight.w700)),
+        for (var i = 0; i < k.bolumler.length; i++) KartKutu(padding: const EdgeInsets.symmetric(vertical: 18), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [BolumBasligi(k.bolumler[i].baslik), const SizedBox(height: 6), Text(k.bolumler[i].govde, style: AkeYazi.cozum)])),
+        for (final o in k.ornekler) KartKutu(padding: const EdgeInsets.symmetric(vertical: 18), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const BolumBasligi('Çözümlü örnek'), Text(o.soru, style: const TextStyle(fontWeight: FontWeight.w600)), for (var i = 0; i < o.adimlar.length; i++) Text('${i + 1}. ${o.adimlar[i]}'), Text('Sonuç: ${o.sonuc}')])),
+        KartKutu(padding: const EdgeInsets.symmetric(vertical: 18), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const BolumBasligi('Sık yapılan hatalar'), for (final h in k.hatalar) Padding(padding: const EdgeInsets.only(top: 6), child: Text('Hata: ${h.hata}\nDoğrusu: ${h.duzeltme}'))])),
+        KartKutu(padding: const EdgeInsets.symmetric(vertical: 18), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const BolumBasligi('3 soruluk kontrol'),
           for (var i = 0; i < k.yoklama.length; i++) Semantics(container: true, label: '${i + 1}. soru', child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Padding(padding: const EdgeInsets.only(top: 10), child: Text('${i + 1}. ${k.yoklama[i].soru}', style: const TextStyle(fontWeight: FontWeight.w600))),
             for (var j = 0; j < k.yoklama[i].secenekler.length; j++)
@@ -248,7 +248,7 @@ class _KonuEkraniState extends State<KonuEkrani> {
                   dense: true,
                   contentPadding: EdgeInsets.zero,
                   minVerticalPadding: 12,
-                  leading: Icon(_sec[i] == j ? Icons.radio_button_checked_rounded : Icons.radio_button_unchecked_rounded, color: _sec[i] == j ? t.mercan : t.murekkep3),
+                  leading: Icon(_sec[i] == j ? Icons.radio_button_checked_rounded : Icons.radio_button_unchecked_rounded, color: _sec[i] == j ? t.murekkep : t.cizgiGuclu),
                   title: Text(k.yoklama[i].secenekler[j]),
                   onTap: _sonuc != null ? null : () => setState(() => _sec[i] = j),
                 )),
@@ -259,13 +259,13 @@ class _KonuEkraniState extends State<KonuEkrani> {
           if (_sonuc == null) AkeDugme('Kontrol et', basinca: _sec.length == k.yoklama.length ? _kontrol : null) else Semantics(liveRegion: true, child: Text('${_sonuc!.skor}/${_sonuc!.toplam} doğru. ${_sonuc!.kisiselMesaj ?? ''}', style: const TextStyle(fontWeight: FontWeight.w700))),
         ])),
         if (_ilgili != null && _ilgili!.gorunur)
-          Semantics(container: true, child: Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text('${_ilgili!.etiket}: ${_ilgili!.uygunSayi} soru. Bu sayı konu adından değil, tek tek incelenen soru kimliklerinden gelir.', style: TextStyle(color: t.murekkep2, fontSize: 13)))),
-        if (k.tekrarBaslik.isNotEmpty) KartKutu(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Semantics(container: true, child: Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text('${_ilgili!.etiket}: ${_ilgili!.uygunSayi} soru. Bu sayı konu adından değil, tek tek incelenen soru kimliklerinden gelir.', style: TextStyle(color: t.murekkep2, fontSize: 14)))),
+        if (k.tekrarBaslik.isNotEmpty) KartKutu(padding: const EdgeInsets.symmetric(vertical: 18), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('Tekrar adımı: ${k.tekrarBaslik} (${k.tekrarDakika} dk)', style: const TextStyle(fontSize: 14)),
           const SizedBox(height: 8),
           AkeDugme(_planYaziyor ? 'Ekleniyor…' : 'İlk tekrarı planıma ekle', basinca: _planYaziyor ? null : _planaEkle),
           const SizedBox(height: 6),
-          Text('Plana yalnız İLK tekrar (${k.tekrarGunleri.isEmpty || k.tekrarGunleri.first == 0 ? 1 : k.tekrarGunleri.first}. gün sonrası) eklenir.${k.tekrarGunleri.length > 1 ? ' Sonraki tekrarlar (${k.tekrarGunleri.skip(1).join('. ve ')}. gün) için tarihli tekrar henüz yok.' : ''}', style: TextStyle(color: t.murekkep2, fontSize: 13)),
+          Text('Plana yalnız İLK tekrar (${k.tekrarGunleri.isEmpty || k.tekrarGunleri.first == 0 ? 1 : k.tekrarGunleri.first}. gün sonrası) eklenir.${k.tekrarGunleri.length > 1 ? ' Sonraki tekrarlar (${k.tekrarGunleri.skip(1).join('. ve ')}. gün) için tarihli tekrar henüz yok.' : ''}', style: TextStyle(color: t.murekkep2, fontSize: 14)),
         ])),
         AkeDugme('Konuyu bitir', basinca: _bitir),
         if (_bitti) Padding(padding: const EdgeInsets.only(top: 12), child: Semantics(liveRegion: true, child: const Text('Konu tamamlandı.', style: TextStyle(fontWeight: FontWeight.w700)))),
@@ -274,11 +274,11 @@ class _KonuEkraniState extends State<KonuEkrani> {
     ]));
   }
 
-  Widget _kilitKutusu(AkeTok t, KonuKilidi l) => KartKutu(child: Semantics(container: true, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Sonraki konular kilitli', style: TextStyle(fontWeight: FontWeight.w700)),
+  Widget _kilitKutusu(AkeTok t, KonuKilidi l) => KartKutu(padding: const EdgeInsets.symmetric(vertical: 18), child: Semantics(container: true, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const BolumBasligi('Sonraki konular kilitli'),
         const SizedBox(height: 4), Text(l.mesaj),
         const SizedBox(height: 8),
         // "Satın al" yalnız sunucu satın almanın çalıştığını bildirirse; aksi hâlde işlevsiz düğme gösterilmez. Mobilde satın alma yalnız mağaza (Paketler) üzerinden.
-        if (l.satinAlmaAcik) AkeDugme('Paketleri gör', basinca: () { Navigator.of(context).maybePop(); widget.model.menuyeGit(MenuSayfasi.paket); }) else Text('Satın alma henüz açılmadı.', style: TextStyle(color: t.murekkep2, fontSize: 13)),
+        if (l.satinAlmaAcik) AkeDugme('Paketleri gör', basinca: () { Navigator.of(context).maybePop(); widget.model.menuyeGit(MenuSayfasi.paket); }) else Text('Satın alma henüz açılmadı.', style: TextStyle(color: t.murekkep2, fontSize: 14)),
       ])));
 }

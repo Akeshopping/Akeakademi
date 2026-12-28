@@ -2,149 +2,112 @@ import 'package:flutter/material.dart';
 
 import 'tema.dart';
 
-/// AKE'nin K amblemi. Şekil, sitedeki `docs/tasarim/gen_icons.py` içindeki SVG path'in (D) birebir aynısıdır:
-///   M6 60V32A26 26 0 0 1 32 6H58V60z  M25 28v28h6V45.5l14.5 14.5H54L36 41.5 54 22.5v-.1h-8.3L31 38V28z   (fill-rule: evenodd)
-/// viewBox 64×64; şeklin kutusu (6,6)–(58,60). Gradyan: kullanıcı uzayında (6,6)→(58,60).
+/// "Taş ve Işık" işareti (Eşik 2.2). Şekil, `tasarim-2.2/logo-2/tas-ve-isik.svg` içindeki yolun birebir aynısıdır (viewBox 227×100, evenodd).
+/// Küçük işaret yalnız kemerli A'dır (0,0)–(82,100). Mağaza ve başlatıcı simgeleri bundan etkilenmez (`kur_ikon.py`, ayrı onay bekliyor).
 class AkeAmblemYolu {
-  static const double sol = 6, ust = 6, sag = 58, alt = 60;
-  static const double genislik = sag - sol; // 52
-  static const double yukseklik = alt - ust; // 54
+  static const double sol = 0, ust = 0, sag = 82, alt = 100;
+  static const double genislik = sag - sol;
+  static const double yukseklik = alt - ust;
+  static const double tamGenislik = 227;
 
+  static void _cokgen(Path p, List<double> n) {
+    p.moveTo(n[0], n[1]);
+    for (var i = 2; i < n.length; i += 2) {
+      p.lineTo(n[i], n[i + 1]);
+    }
+    p.close();
+  }
+
+  /// Kemerli A.
   static Path olustur() {
     final p = Path()..fillType = PathFillType.evenOdd;
-    // M6 60 V32 A26 26 0 0 1 32 6 H58 V60 z
-    p.moveTo(6, 60);
-    p.lineTo(6, 32);
-    p.arcToPoint(const Offset(32, 6), radius: const Radius.circular(26), clockwise: true);
-    p.lineTo(58, 6);
-    p.lineTo(58, 60);
+    p.moveTo(0, 100);
+    p.lineTo(0, 59.03);
+    p.arcToPoint(const Offset(41, 0), radius: const Radius.circular(63), clockwise: true);
+    p.arcToPoint(const Offset(82, 59.03), radius: const Radius.circular(63), clockwise: true);
+    p.lineTo(82, 100);
     p.close();
-    // M25 28 v28 h6 V45.5 l14.5 14.5 H54 L36 41.5 54 22.5 v-.1 h-8.3 L31 38 V28 z
-    p.moveTo(25, 28);
-    p.lineTo(25, 56);
-    p.lineTo(31, 56);
-    p.lineTo(31, 45.5);
-    p.lineTo(45.5, 60);
-    p.lineTo(54, 60);
-    p.lineTo(36, 41.5);
-    p.lineTo(54, 22.5);
-    p.lineTo(54, 22.4);
-    p.lineTo(45.7, 22.4);
-    p.lineTo(31, 38);
-    p.lineTo(31, 28);
-    p.close();
+    _cokgen(p, const [38.5, 29, 43.5, 29, 50.6, 57, 31.4, 57]);
+    _cokgen(p, const [28.36, 69, 53.64, 69, 61.5, 100, 20.5, 100]);
+    return p;
+  }
+
+  /// "KE" harfleri.
+  static Path harfler() {
+    final p = Path()..fillType = PathFillType.evenOdd;
+    _cokgen(p, const [89.5, 0, 162.5, 0, 162.5, 100, 89.5, 100]);
+    _cokgen(p, const [113.5, 0, 133.5, 0, 120.5, 39, 113.5, 39]);
+    _cokgen(p, const [113.5, 100, 135.5, 100, 120.5, 62, 113.5, 62]);
+    _cokgen(p, const [162.5, 11, 162.5, 89, 137.5, 54, 137.5, 46]);
+    _cokgen(p, const [170, 0, 227, 0, 227, 100, 170, 100]);
+    _cokgen(p, const [227, 21, 227, 39, 194, 36, 194, 25]);
+    _cokgen(p, const [227, 61, 227, 79, 194, 75, 194, 64]);
     return p;
   }
 }
 
-/// Gradyan renkleri. Koyu zeminde (mürekkep kutu, koyu tema): mercan-açık → pembe-soluk (gen_icons `tile`).
-/// Açık zeminde (çıplak amblem): koyu mercan → mercan-açık (gen_icons `bare`).
-class AkeAmblemRenk {
-  final Color baslangic;
-  final Color bitis;
-  const AkeAmblemRenk(this.baslangic, this.bitis);
-  static const koyuZemin = AkeAmblemRenk(Color(0xFFF27D6D), Color(0xFFFAD6D0));
-  static const acikZemin = AkeAmblemRenk(Color(0xFFD94F43), Color(0xFFF27D6D));
-}
+class _IsaretBoyaci extends CustomPainter {
+  final Color kemer;
+  final Color? harf; // null: yalnız A
+  const _IsaretBoyaci(this.kemer, this.harf);
 
-class _AmblemBoyaci extends CustomPainter {
-  final AkeAmblemRenk renk;
-  /// 0..1: şeklin ne kadarının çizildiği (açılış animasyonu için; 1 = tam). Tam çizimde bölgeleme yok.
-  final double saydamlik;
-  const _AmblemBoyaci(this.renk, this.saydamlik);
+  static final Path _a = AkeAmblemYolu.olustur(), _ke = AkeAmblemYolu.harfler();
 
   @override
   void paint(Canvas canvas, Size size) {
-    final olcek = size.width / AkeAmblemYolu.genislik;
     canvas.save();
-    canvas.scale(olcek, olcek);
-    canvas.translate(-AkeAmblemYolu.sol, -AkeAmblemYolu.ust);
-    const kutu = Rect.fromLTRB(AkeAmblemYolu.sol, AkeAmblemYolu.ust, AkeAmblemYolu.sag, AkeAmblemYolu.alt);
-    final boya = Paint()
-      ..isAntiAlias = true
-      ..shader = LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [renk.baslangic.withValues(alpha: saydamlik), renk.bitis.withValues(alpha: saydamlik)],
-      ).createShader(kutu);
-    canvas.drawPath(AkeAmblemYolu.olustur(), boya);
+    canvas.scale(size.height / AkeAmblemYolu.yukseklik);
+    canvas.drawPath(_a, Paint()..color = kemer);
+    if (harf != null) canvas.drawPath(_ke, Paint()..color = harf!);
     canvas.restore();
   }
 
   @override
-  bool shouldRepaint(_AmblemBoyaci eski) => eski.renk != renk || eski.saydamlik != saydamlik;
+  bool shouldRepaint(_IsaretBoyaci eski) => eski.kemer != kemer || eski.harf != harf;
 }
 
-/// Çıplak K amblemi (kutusuz). [yukseklik] verilmez; genişlikten, şeklin 52:54 oranıyla hesaplanır.
+/// Kemerli A işareti, seçili paletin vurgusuyla. Yükseklik 82:100 oranından hesaplanır.
 class AkeAmblem extends StatelessWidget {
   final double genislik;
-  final AkeAmblemRenk renk;
-  final double saydamlik;
-  const AkeAmblem({super.key, required this.genislik, this.renk = AkeAmblemRenk.koyuZemin, this.saydamlik = 1});
+  final Color? renk;
+  const AkeAmblem({super.key, required this.genislik, this.renk});
 
   @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      label: 'AKE Akademi K amblemi',
-      image: true,
-      child: ExcludeSemantics(
-        child: CustomPaint(
-          size: Size(genislik, genislik * AkeAmblemYolu.yukseklik / AkeAmblemYolu.genislik),
-          painter: _AmblemBoyaci(renk, saydamlik),
-        ),
-      ),
-    );
-  }
-}
-
-/// Sitedeki `.logo-tile`: mürekkep zeminli, %28 yuvarlak köşeli kutuda K (kutunun %70'i).
-class AmblemKutu extends StatelessWidget {
-  final double boyut;
-  const AmblemKutu({super.key, this.boyut = 32});
-
-  @override
-  Widget build(BuildContext context) {
-    final k = boyut * 0.62;
-    return Semantics(
-      label: 'AKE Akademi amblemi',
-      image: true,
-      child: ExcludeSemantics(
-        child: Container(
-          width: boyut,
-          height: boyut,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(boyut * 0.28),
-            gradient: const RadialGradient(center: Alignment(0, -1), radius: 1.3, colors: [AkeTok.murekkepAcik, AkeTok.murekkepSabit, AkeTok.murekkepSabit], stops: [0, 0.6, 1]),
-            border: Border.all(color: const Color(0x1FFFFFFF)),
-            boxShadow: const [BoxShadow(color: Color(0x9928232C), blurRadius: 14, spreadRadius: -6, offset: Offset(0, 6))],
+  Widget build(BuildContext context) => Semantics(
+        label: 'AKE Akademi amblemi',
+        image: true,
+        child: ExcludeSemantics(
+          child: CustomPaint(
+            size: Size(genislik, genislik * AkeAmblemYolu.yukseklik / AkeAmblemYolu.genislik),
+            painter: _IsaretBoyaci(renk ?? context.ake.mercan, null),
           ),
-          alignment: Alignment.center,
-          // K'nin optik merkezi şeklin kutusunun biraz üstünde: sitedeki ikonlarla aynı küçük düzeltme.
-          child: Transform.translate(offset: Offset(0, -boyut * 0.008), child: AkeAmblem(genislik: k)),
         ),
-      ),
-    );
-  }
+      );
 }
 
-/// "AKE Akademi" yazısı (site `.wm`): koyu üst çubukta porselen renk, "Akademi" biraz soluk.
+/// "AKE" yazı işareti: A vurguda, KE mürekkepte; istenirse yanında "Akademi" (web `.wm`).
 class AkeYaziMarka extends StatelessWidget {
+  /// Harflerin yüksekliği.
   final double boyut;
-  final Color renk;
+  final Color? renk;
+  final Color? kemer;
   final bool akademiGoster;
-  const AkeYaziMarka({super.key, this.boyut = 19, required this.renk, this.akademiGoster = true});
+  const AkeYaziMarka({super.key, this.boyut = 22, this.renk, this.kemer, this.akademiGoster = true});
 
   @override
   Widget build(BuildContext context) {
-    return Text.rich(
-      TextSpan(children: [
-        const TextSpan(text: 'AKE'),
-        if (akademiGoster) TextSpan(text: ' Akademi', style: TextStyle(color: renk.withValues(alpha: 0.86))),
-      ]),
-      maxLines: 1,
-      overflow: TextOverflow.fade,
-      softWrap: false,
-      style: TextStyle(fontFamily: AkeYazi.govde, fontFamilyFallback: AkeYazi.yedek, fontSize: boyut, fontWeight: FontWeight.w700, letterSpacing: -0.2, color: renk, height: 1),
+    final t = context.ake, r = renk ?? t.murekkep;
+    return Semantics(
+      label: 'AKE Akademi',
+      child: ExcludeSemantics(
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          CustomPaint(size: Size(boyut * AkeAmblemYolu.tamGenislik / AkeAmblemYolu.yukseklik, boyut), painter: _IsaretBoyaci(kemer ?? t.mercan, r)),
+          if (akademiGoster) ...[
+            SizedBox(width: boyut * 0.41),
+            Text('Akademi', maxLines: 1, softWrap: false, textScaler: TextScaler.noScaling, style: TextStyle(fontFamily: AkeYazi.govde, fontSize: boyut * 0.92, fontWeight: FontWeight.w600, letterSpacing: -0.012 * boyut, color: r, height: 1)),
+          ],
+        ]),
+      ),
     );
   }
 }

@@ -1,52 +1,180 @@
+import 'dart:async';
+import 'dart:io' show ProcessInfo;
 import 'dart:math' as math;
-import 'dart:ui' show ImageFilter;
+import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
+import 'acilis_olcum.dart';
 import 'ake_tasarim.dart';
+import 'esik.dart';
 import 'marka.dart';
 import 'tema.dart';
 
-/// Sitedeki açılış sahneleri (acilis/alternatifler.css): Işık İzi, Ders Yörüngesi, Sayfa Akışı. Süreler, eğriler ve ölçüler sitedekiyle aynıdır.
-/// 'esik' = Eşik Kapısı, hazır karelerle (esik_kapisi.dart) · 'ake' = uygulamanın eski girişi (acilis.dart).
+/// Avlu açılışları (web `acilis/avlu/acilis.js` ile aynı koreografi ve aynı görüntüler). Doğal ışık, gölge ve malzeme: taş, ahşap, kâğıt.
+/// 'esik' kapı açılır ve avluya yürünür · 'iz' duvara düşen ışık işarete döner · 'yogunlas' (Ders Yörüngesi) güneş saatinin gölgesi derslerin
+/// üstünden geçer · 'sayfa' masadaki kitapçığın yaprakları döner · 'ake' kısa işaret (acilis.dart).
 const List<(String, String)> kAcilisTurleri = [('esik', 'Eşik Kapısı'), ('ake', 'AKE açılışı'), ('iz', 'Işık İzi'), ('yogunlas', 'Ders Yörüngesi'), ('sayfa', 'Sayfa Akışı')];
 
-const double _sureMs = 3400, _sonmeMs = 420;
-const Cubic _egri = Cubic(.2, .7, .2, 1);
-const List<Color> _dersRenkleri = [Color(0xFF7B4A9B), Color(0xFF2F5FA7), Color(0xFF17717A), Color(0xFF7C5A0B), Color(0xFFA33C73)];
+/// Sahnenin web süresi ve uygulamadaki süresi (ms). Uygulamada aynı hareket daha kısadır: öğrenci çalışmaya geç başlamaz.
+const Map<String, (double, int)> kAcilisSureleri = {'esik': (3100, 2600), 'iz': (2700, 2300), 'yogunlas': (2900, 2200), 'sayfa': (3000, 2600)};
 
-double _u(double ms, double gecikme, double sure) => ((ms - gecikme) / sure).clamp(0.0, 1.0).toDouble();
-
-/// CSS @keyframes gibi: eğri her aralığa ayrı uygulanır.
-double _kare(double u, List<(double, double)> k, Curve egri) {
-  for (var i = 1; i < k.length; i++) {
-    if (u <= k[i].$1) {
-      final o = ((u - k[i - 1].$1) / (k[i].$1 - k[i - 1].$1)).clamp(0.0, 1.0).toDouble();
-      return k[i - 1].$2 + (k[i].$2 - k[i - 1].$2) * egri.transform(o);
-    }
-  }
-  return k.last.$2;
+/// Son oynatmanın ölçümü (cihaz testleri ve ölçüm derlemesi okur).
+class AcilisOlcumu {
+  int cizilenKare = 0, ekranKaresi = 0, enCokBellekteKare = 0, enCokBellekBayt = 0, hazirMs = 0, toplamMs = 0, rssOnce = 0, rssEnCok = 0;
+  double cozmeOrtMs = 0, cozmeEnCokMs = 0;
+  String sahne = '', bitis = '';
+  Map<String, Object> toJson() => {
+        'sahne': sahne, 'bitis': bitis, 'hazir_ms': hazirMs, 'toplam_ms': toplamMs, 'cizilen_kare': cizilenKare, 'ekran_karesi': ekranKaresi,
+        'cozme_ort_ms': double.parse(cozmeOrtMs.toStringAsFixed(1)), 'cozme_en_cok_ms': double.parse(cozmeEnCokMs.toStringAsFixed(1)),
+        'bellekte_en_cok_kare': enCokBellekteKare, 'kare_bellek_mb': double.parse((enCokBellekBayt / 1048576).toStringAsFixed(1)),
+        'rss_artis_mb': double.parse((math.max(0, rssEnCok - rssOnce) / 1048576).toStringAsFixed(1)),
+      };
 }
 
-/// Uygulamanın üstünde duran küçük kart; altındaki ekran bu sırada kullanılabilir. "Animasyonu geç" her an bitirir.
+typedef GoruntuOku = Future<ui.Image> Function(String yol);
+
+Future<ui.Image> _varliktanOku(String yol) async {
+  final t = await ui.ImmutableBuffer.fromAsset(yol);
+  final c = await ui.instantiateImageCodecFromBuffer(t);
+  try {
+    return (await c.getNextFrame()).image;
+  } finally {
+    c.dispose();
+  }
+}
+
+double _s(double a, double b, double t) => ((t - a) / (b - a)).clamp(0.0, 1.0).toDouble();
+double _yum(double t) => t * t * (3 - 2 * t);
+double _gc(double t) => t < .5 ? 4 * t * t * t : 1 - math.pow(-2 * t + 2, 3) / 2;
+
+/// Art arda kareler, bellekte en çok [enCok] tanesi: oynatmanın önünde çözülür, geçilen kare bırakılır. Cihaz yetişemezse sahne durmaz,
+/// elde olan en yakın kare gösterilir.
+class _KareAkisi {
+  final List<String> yollar;
+  final GoruntuOku oku;
+  final AcilisOlcumu olcum;
+  static const enCok = 5;
+  _KareAkisi(this.yollar, this.oku, this.olcum);
+
+  final Map<int, ui.Image> _el = {};
+  int _istenen = 0, _cozulen = 0, _cozmeUs = 0, _sonGosterilen = -1;
+  bool _birakildi = false;
+  Completer<void>? _yer;
+
+  /// İlk iki kare hazır olunca tamamlanır; gerisi arkada sürer.
+  Future<void> baslat() async {
+    final ilk = Completer<void>();
+    unawaited(() async {
+      var i = 0;
+      while (i < yollar.length && !_birakildi) {
+        if (_el.length >= enCok) {
+          await (_yer = Completer<void>()).future;
+          continue;
+        }
+        if (i < _istenen) i = _istenen;
+        final w = Stopwatch()..start();
+        try {
+          final g = await oku(yollar[i]);
+          if (_birakildi) {
+            g.dispose();
+            return;
+          }
+          _el[i] = g;
+          _cozulen++;
+          _cozmeUs += w.elapsedMicroseconds;
+          olcum
+            ..cozmeEnCokMs = math.max(olcum.cozmeEnCokMs, w.elapsedMicroseconds / 1000)
+            ..cozmeOrtMs = _cozmeUs / 1000 / _cozulen
+            ..enCokBellekteKare = math.max(olcum.enCokBellekteKare, _el.length)
+            ..enCokBellekBayt = math.max(olcum.enCokBellekBayt, _el.length * g.width * g.height * 4);
+        } catch (e) {
+          if (!ilk.isCompleted) {
+            ilk.completeError(e);
+            return;
+          }
+        }
+        if (i >= 1 && !ilk.isCompleted) ilk.complete();
+        i++;
+      }
+    }());
+    return ilk.future;
+  }
+
+  /// [f]: kesirli kare. Görünen kare, sonraki kare (varsa) ve aralarındaki geçiş oranı.
+  (ui.Image?, ui.Image?, double) al(double f) {
+    final i = math.min(yollar.length - 1, f.floor());
+    var j = i;
+    while (j >= 0 && !_el.containsKey(j)) {
+      j--;
+    }
+    if (j < 0) j = _el.keys.fold(yollar.length, math.min);
+    final simdi = _el[j];
+    _istenen = i;
+    if (simdi != null && j != _sonGosterilen) {
+      _sonGosterilen = j;
+      olcum.cizilenKare++;
+    }
+    final gecen = [for (final k in _el.keys) if (k < j) k];
+    for (final k in gecen) {
+      final g = _el.remove(k)!;
+      WidgetsBinding.instance.addPostFrameCallback((_) => g.dispose());
+    }
+    if (gecen.isNotEmpty) {
+      final y = _yer;
+      _yer = null;
+      if (y != null && !y.isCompleted) y.complete();
+    }
+    return (simdi, j == i ? _el[i + 1] : null, f - i);
+  }
+
+  void birak() {
+    _birakildi = true;
+    final y = _yer;
+    if (y != null && !y.isCompleted) y.complete();
+    for (final g in _el.values) {
+      g.dispose();
+    }
+    _el.clear();
+  }
+}
+
+/// Uygulamanın üstünde tek geçiş. Alttaki ekran bu sırada yüklenir; sonda sahne solar ve uygulama görünür.
+/// Görüntüler [hazirlikSiniri] içinde gelmezse hiç oynamaz: açılış uygulamayı bekletmez. Ekrana dokunmak ya da düğme her an bitirir.
 class AcilisSahnesi extends StatefulWidget {
   final String tur;
   final VoidCallback bitti;
-  const AcilisSahnesi({super.key, required this.tur, required this.bitti});
+  /// Test için: varlık yerine verilen okuyucu.
+  final GoruntuOku? oku;
+  const AcilisSahnesi({super.key, required this.tur, required this.bitti, this.oku});
+
+  static const hazirlikSiniri = Duration(milliseconds: 700);
+  static AcilisOlcumu? sonOlcum;
   @override
-  State<AcilisSahnesi> createState() => _AcilisSahnesiState();
+  State<AcilisSahnesi> createState() => AcilisSahnesiState();
 }
 
-class _AcilisSahnesiState extends State<AcilisSahnesi> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: Duration(milliseconds: (_sureMs + _sonmeMs).round()));
-  bool _bitirildi = false, _basladi = false;
+class AcilisSahnesiState extends State<AcilisSahnesi> with SingleTickerProviderStateMixin {
+  late final (double, int) _sure = kAcilisSureleri[widget.tur] ?? kAcilisSureleri['esik']!;
+  late final AnimationController _c = AnimationController(vsync: this, duration: Duration(milliseconds: _sure.$2));
+  final AcilisOlcumu _o = AcilisOlcumu();
+  final Stopwatch _saat = Stopwatch();
+  final List<ui.Image> _sabit = [];
+  _KareAkisi? _akis;
+  AvluSahne? _sahne;
+  Timer? _sinir;
+  bool _basladi = false, _bitirildi = false;
 
   @override
   void initState() {
     super.initState();
-    _c.addStatusListener((s) {
-      if (s == AnimationStatus.completed) _bitir();
-    });
+    _c
+      ..addListener(() => _o.ekranKaresi++)
+      ..addStatusListener((s) {
+        if (s == AnimationStatus.completed) _bitir('tamam');
+      });
   }
 
   @override
@@ -55,249 +183,495 @@ class _AcilisSahnesiState extends State<AcilisSahnesi> with SingleTickerProvider
     if (_basladi) return;
     _basladi = true;
     if (hareketAz(context)) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _bitir());
-    } else {
-      _c.forward();
+      WidgetsBinding.instance.addPostFrameCallback((_) => _bitir('hareket_azalt'));
+      return;
+    }
+    acilisOlcumBasla();
+    _saat.start();
+    _o
+      ..sahne = '${widget.tur}-${context.ake.koyu ? 'koyu' : 'acik'}'
+      ..rssOnce = _rss();
+    _sinir = Timer(AcilisSahnesi.hazirlikSiniri, () => _bitir('hazir_degil'));
+    unawaited(_hazirla(context.ake));
+  }
+
+  static int _rss() {
+    try {
+      return kIsWeb ? 0 : ProcessInfo.currentRss;
+    } catch (_) {
+      return 0;
     }
   }
 
-  void _bitir() {
+  Future<void> _hazirla(AkeTok t) async {
+    final oku = widget.oku ?? _varliktanOku, koyu = t.koyu;
+    String ad(String a, [int? no]) => avluGorseli(a, koyu: koyu, no: no);
+    try {
+      final sabitYol = switch (widget.tur) {
+        'esik' => [ad('avlu'), ad('duvar')],
+        'iz' => [ad('siva-golge'), ad('siva-isik')],
+        'sayfa' => [ad('masa')],
+        _ => <String>[],
+      };
+      final kareAdi = switch (widget.tur) { 'esik' => 'kapi', 'yogunlas' => 'saat', _ => null };
+      if (kareAdi != null) _akis = _KareAkisi([for (var i = 0; i < kKapiKareSayisi; i++) ad(kareAdi, i)], oku, _o);
+      final hazir = await Future.wait<Object?>([for (final y in sabitYol) oku(y), if (_akis != null) _akis!.baslat(), if (widget.tur == 'sayfa') Kitapcik.hazirla(t)]);
+      final gorseller = hazir.whereType<ui.Image>().toList(), kitap = hazir.whereType<Kitapcik>().firstOrNull;
+      if (_bitirildi || !mounted) {
+        for (final g in gorseller) {
+          g.dispose();
+        }
+        kitap?.birak();
+        return;
+      }
+      _sabit.addAll(gorseller);
+      _sinir?.cancel();
+      _o.hazirMs = _saat.elapsedMilliseconds;
+      setState(() => _sahne = switch (widget.tur) {
+            'iz' => IsikIzi(_sabit[0], _sabit[1], t.murekkep),
+            'yogunlas' => DersYorungesi(_akis!.al, t.murekkep),
+            'sayfa' => SayfaAkisi(_sabit[0], kitap!),
+            _ => KapiSahne(_sabit[0], _sabit[1], _akis!.al),
+          });
+      unawaited(_c.forward());
+    } catch (_) {
+      _bitir('okunamadi'); // görüntü okunamadı: uygulama yine açılır
+    }
+  }
+
+  void _bitir(String neden) {
     if (_bitirildi) return;
     _bitirildi = true;
+    _sinir?.cancel();
+    _c.stop();
+    _o
+      ..bitis = neden
+      ..toplamMs = _saat.elapsedMilliseconds
+      ..rssEnCok = _rss();
+    AcilisSahnesi.sonOlcum = _o;
+    acilisOlcumBitir(neden, ek: 'sahne ${_o.toJson()}');
     widget.bitti();
   }
 
   @override
   void dispose() {
+    _bitirildi = true;
+    _sinir?.cancel();
     _c.dispose();
+    _akis?.birak();
+    _sahne?.birak();
+    for (final g in _sabit) {
+      g.dispose();
+    }
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     if (hareketAz(context)) return const SizedBox.shrink();
-    final t = context.ake, mq = MediaQuery.of(context);
-    final koyu = t.koyu, w = math.min(300.0, mq.size.width - 36);
-    return Material(
-      type: MaterialType.transparency,
-      child: AnimatedBuilder(
-        animation: _c,
-        builder: (context, _) {
-          final ms = _c.value * (_sureMs + _sonmeMs);
-          return Opacity(
-            opacity: 1 - Curves.ease.transform(_u(ms, _sureMs, _sonmeMs)),
-            child: Stack(children: [
-              IgnorePointer(
-                child: Center(
+    final t = context.ake, s = _sahne;
+    return AnimatedBuilder(
+      animation: _c,
+      builder: (context, _) {
+        final ms = _c.value * _sure.$1;
+        return Opacity(
+          opacity: s == null ? 1 : 1 - s.solma(ms),
+          child: Material(
+            color: t.kagit,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              excludeFromSemantics: true,
+              onTap: () => _bitir('gecildi'),
+              child: Stack(children: [
+                Positioned.fill(
                   child: Semantics(
+                    container: true,
                     label: 'AKE Akademi açılış animasyonu',
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(borderRadius: BorderRadius.circular(28), boxShadow: [BoxShadow(color: koyu ? const Color(0x33000000) : const Color(0x1F28232C), blurRadius: 46, offset: const Offset(0, 18))]),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(28),
-                        child: BackdropFilter(
-                          filter: ImageFilter.blur(sigmaX: 7, sigmaY: 7),
-                          child: Container(
-                            width: w,
-                            height: 270,
-                            decoration: BoxDecoration(color: t.kagit.withValues(alpha: koyu ? .55 : .64), borderRadius: BorderRadius.circular(28), border: Border.all(color: t.murekkep.withValues(alpha: .17))),
-                            child: CustomPaint(key: ValueKey('acilis-sahne-${widget.tur}'), painter: AcilisSahneBoyaci(widget.tur, ms, t)),
-                          ),
-                        ),
-                      ),
-                    ),
+                    child: s == null ? const SizedBox.expand() : CustomPaint(key: ValueKey('acilis-sahne-${widget.tur}'), painter: AvluBoyaci(s, ms), size: Size.infinite),
                   ),
                 ),
+                AcilisGecDugmesi(gec: () => _bitir('gecildi')),
+              ]),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// "Animasyonu geç": her açılışta aynı yerde, düz zeminde.
+class AcilisGecDugmesi extends StatelessWidget {
+  final VoidCallback gec;
+  const AcilisGecDugmesi({super.key, required this.gec});
+  @override
+  Widget build(BuildContext context) {
+    final t = context.ake;
+    return Positioned(
+      left: 0,
+      right: 0,
+      bottom: 24 + MediaQuery.paddingOf(context).bottom,
+      child: Center(
+        child: Semantics(
+          container: true,
+          button: true,
+          label: 'Animasyonu geç',
+          onTap: gec,
+          child: ExcludeSemantics(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: gec,
+              child: Container(
+                key: const ValueKey('acilis-gec'),
+                constraints: const BoxConstraints(minHeight: 48),
+                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                decoration: BoxDecoration(color: t.kart, borderRadius: BorderRadius.circular(AkeKose.md)),
+                child: Text('Animasyonu geç', style: TextStyle(color: t.murekkep, fontWeight: FontWeight.w600, fontSize: 15)),
               ),
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 28 + mq.padding.bottom,
-                child: Center(
-                  child: Semantics(
-                    button: true,
-                    label: 'Animasyonu geç',
-                    child: ExcludeSemantics(
-                      child: GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onTap: _bitir,
-                        child: Container(
-                          key: const ValueKey('acilis-gec'),
-                          constraints: const BoxConstraints(minHeight: 48),
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                          decoration: BoxDecoration(color: t.kart, borderRadius: BorderRadius.circular(99), border: Border.all(color: t.cizgi), boxShadow: const [BoxShadow(color: Color(0x1F28232C), blurRadius: 15, offset: Offset(0, 4))]),
-                          child: Text('Animasyonu geç', style: TextStyle(color: t.murekkep, fontWeight: FontWeight.w600, fontSize: 13)),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ]),
-          );
-        },
+            ),
+          ),
+        ),
       ),
     );
   }
 }
 
-class AcilisSahneBoyaci extends CustomPainter {
-  final String tur;
+/// Bir sahnenin [ms] anındaki resmi. Süreler web dosyasındaki değerlerdir.
+abstract class AvluSahne {
+  void ciz(Canvas c, Size s, double ms);
+  /// 0 sahne tam görünür, 1 uygulama görünür.
+  double solma(double ms);
+  void birak() {}
+
+  static void resim(Canvas c, ui.Image g, Rect hedef, {Rect? kaynak, double alfa = 1}) => c.drawImageRect(
+        g,
+        kaynak ?? Rect.fromLTWH(0, 0, g.width.toDouble(), g.height.toDouble()),
+        hedef,
+        Paint()
+          ..filterQuality = FilterQuality.medium
+          ..color = Color.fromRGBO(0, 0, 0, alfa),
+      );
+
+  static final Path isaret = Path()
+    ..fillType = PathFillType.evenOdd
+    ..addPath(AkeAmblemYolu.olustur(), Offset.zero)
+    ..addPath(AkeAmblemYolu.harfler(), Offset.zero);
+}
+
+class AvluBoyaci extends CustomPainter {
+  final AvluSahne sahne;
   final double ms;
-  final AkeTok t;
-  AcilisSahneBoyaci(this.tur, this.ms, this.t);
-
-  static final Path _k = AkeAmblemYolu.olustur();
-  static const double _logo = 96, _logoUst = 67.5;
-
+  const AvluBoyaci(this.sahne, this.ms);
   @override
   void paint(Canvas c, Size s) {
-    final x = s.width / 2;
-    switch (tur) {
-      case 'iz':
-        _iz(c, x);
-      case 'yogunlas':
-        _yorunge(c, Offset(x, _logoUst + _logo / 2));
-      case 'sayfa':
-        _sayfalar(c, x);
-    }
-    _logoCiz(c, x);
-    _yazi(c, x);
-  }
-
-  /// Amblem 64×64 birimlik kutuda çizilir (site SVG'siyle aynı).
-  void _amblemde(Canvas c, double x, VoidCallback ciz) {
     c.save();
-    c.translate(x - _logo / 2, _logoUst);
-    c.scale(_logo / 64);
-    ciz();
+    c.clipRect(Offset.zero & s);
+    sahne.ciz(c, s, ms);
     c.restore();
   }
 
-  void _iz(Canvas c, double x) {
-    if (ms < 250) return;
-    final gor = _kare(_u(ms, 250, 1400), const [(0, 1), (.72, 1), (1, 0)], Curves.linear);
-    if (gor <= 0) return;
-    final cizim = const Cubic(.25, .7, .15, 1).transform(_u(ms, 250, 1450));
-    final olcum = _k.computeMetrics().toList(), toplam = olcum.fold(0.0, (a, m) => a + m.length);
-    _amblemde(c, x, () {
-      var kalan = toplam * cizim;
-      final p = Path();
-      for (final m in olcum) {
-        if (kalan <= 0) break;
-        p.addPath(m.extractPath(0, math.min(kalan, m.length)), Offset.zero);
-        kalan -= m.length;
-      }
-      Paint f(double g, double a, [MaskFilter? b]) => Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = g
-        ..strokeJoin = StrokeJoin.round
-        ..color = t.mercan.withValues(alpha: gor * a)
-        ..maskFilter = b;
-      c.drawPath(p, f(2.4, .7, const MaskFilter.blur(BlurStyle.normal, 2.6)));
-      c.drawPath(p, f(1.3, 1));
-    });
-  }
+  @override
+  bool shouldRepaint(AvluBoyaci e) => e.ms != ms || e.sahne != sahne;
+}
 
-  void _yorunge(Canvas c, Offset m) {
-    for (final (yaricap, gecikme) in const [(76.0, 120.0), (56.0, 270.0)]) {
-      final u = _u(ms, gecikme, 1500);
-      final a = _kare(u, const [(0, 0), (.2, .8), (.75, .6), (1, 0)], Curves.ease), o = _kare(u, const [(0, 1), (.2, .8), (1, 1.35)], Curves.ease);
-      if (a > 0) {
-        c.drawCircle(
-            m,
-            yaricap * o,
-            Paint()
-              ..style = PaintingStyle.stroke
-              ..color = t.mercan.withValues(alpha: .25 * a));
-      }
-    }
-    for (var i = 0; i < 5; i++) {
-      final u = _u(ms, i * 90.0, 1650);
-      final a = _kare(u, const [(0, 0), (.25, 1), (.72, 1), (1, 0)], _egri);
-      if (a <= 0) continue;
-      final aci = (i * 72 + _kare(u, const [(0, -90), (.72, 54), (1, 110)], _egri)) * math.pi / 180;
-      final r = _kare(u, const [(0, 104), (.72, 75), (1, 10)], _egri), o = _kare(u, const [(0, .5), (.72, 1), (1, .35)], _egri);
-      final p = m + Offset(math.cos(aci) * r, math.sin(aci) * r), renk = t.koyu ? Color.lerp(_dersRenkleri[i], const Color(0xFFFFFFFF), .28)! : _dersRenkleri[i];
-      c.drawCircle(
-          p,
-          9 * o,
-          Paint()
-            ..color = renk.withValues(alpha: .55 * a)
-            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6));
-      c.drawCircle(p, 6 * o, Paint()..color = renk.withValues(alpha: a));
-    }
-  }
+typedef KareAl = (ui.Image?, ui.Image?, double) Function(double f);
 
-  void _sayfalar(Canvas c, double x) {
-    for (var i = 0; i < 3; i++) {
-      final u = _u(ms, i * 100.0, 1750), y = i - 1;
-      final a = _kare(u, const [(0, 0), (.25, 1), (.72, 1), (1, 0)], _egri);
-      if (a <= 0) continue;
-      final dx = y * _kare(u, const [(0, 130), (.72, 80), (1, 0)], _egri), dy = _kare(u, const [(0, 28), (.72, 0), (1, 12)], _egri), o = _kare(u, const [(0, 1), (.72, 1), (1, .6)], _egri);
-      final aci = y * _kare(u, const [(0, -18), (.72, -11), (1, 0)], _egri) * math.pi / 180;
+/// Eşik Kapısı: kanatlar açılır, gün ışığı eşikten içeri düşer, avluya yürünür.
+class KapiSahne extends AvluSahne {
+  final ui.Image avlu, duvar;
+  final KareAl kare;
+  KapiSahne(this.avlu, this.duvar, this.kare);
+  static const _en = 7.4, _yuk = 3.7, _x0 = -.4, _sol = -8.1, _sag = 3.3, _z0 = 1.08, _kx0 = -2.5, _kx1 = 1.3, _oy = 1.16;
+
+  @override
+  double solma(double ms) => _yum(_s(2450, 3100, ms));
+
+  @override
+  void ciz(Canvas c, Size s, double ms) {
+    final w = s.width, h = s.height;
+    // m0: 1 metre kaç piksel. Dar ekranda kapı ortada, geniş ekranda sahnenin tamamı görünür.
+    final m0 = math.max(w / (_sag - _sol), h / _yuk), dar = w < m0 * 5.6;
+    final cx0 = dar ? 0.0 : math.max(_sol + w / 2 / m0, math.min(-.45, _sag - w / 2 / m0));
+    final ac = _gc(_s(260, 1500, ms)), yuru = _gc(_s(780, 2750, ms)), b = 1 + 5.2 * yuru * yuru * yuru + .3 * yuru, ba = 1 + .34 * yuru;
+    final cx = cx0 * (1 - yuru);
+    void yerles(ui.Image g, double x0, double x1, double k, {bool arka = false, double alfa = 1}) {
+      final m = m0 * k, sx = w / 2 + (x0 - cx * (arka ? .5 : 1)) * m, sy = h / 2 - (_z0 + _yuk / 2 - _oy) * m + (_z0 - _oy) * m0 * (1 - yuru);
+      AvluSahne.resim(c, g, Rect.fromLTWH(sx, sy, (x1 - x0) * m, _yuk * m), alfa: alfa);
+    }
+
+    yerles(avlu, _x0 - _en / 2, _x0 + _en / 2, ba, arka: true);
+    final on = 1 - _yum(_s(.74, .98, yuru)); // geçerken kapı gözün yanından akıp gider
+    final (k0, k1, gec) = kare(ac * (kKapiKareSayisi - 1));
+    if (on <= .01) return;
+    yerles(duvar, _sol, _sag, b, alfa: on);
+    if (k0 != null) yerles(k0, _kx0, _kx1, b, alfa: on);
+    if (k1 != null && gec > .02) yerles(k1, _kx0, _kx1, b, alfa: gec * on);
+  }
+}
+
+/// Işık İzi: gölgedeki sıvaya alçak güneşin ince ışığı vurur, güneş yükseldikçe işaretin kendisi olur.
+class IsikIzi extends AvluSahne {
+  final ui.Image golge, isik;
+  final Color murekkep;
+  IsikIzi(this.golge, this.isik, this.murekkep);
+  static const _boylar = [10.0, 18.0, 34.0, 70.0, 170.0, 420.0];
+
+  @override
+  double solma(double ms) => _yum(_s(2300, 2700, ms));
+
+  @override
+  void ciz(Canvas c, Size s, double ms) {
+    final w = s.width, h = s.height, kare = math.max(w, h), tam = Rect.fromLTWH((w - kare) / 2, (h - kare) / 2, kare, kare);
+    AvluSahne.resim(c, golge, tam);
+    final y = math.min(math.min(h * .30, w * .46), 300.0), a = _s(180, 1500, ms), ac = _gc(a), net = a * (_boylar.length - 1.001), i = net.floor();
+    final boy = _boylar[i] + (_boylar[math.min(_boylar.length - 1, i + 1)] - _boylar[i]) * (net - i);
+    final gx = .035 + .965 * ac, gy = 1 + 1.5 * (1 - ac), eg = -.62 * (1 - ac), mx = w / 2 + w * .20 * (1 - ac), my = h * .47, olcek = y / AkeAmblemYolu.yukseklik;
+    final gen = _yum(_s(1640, 2240, ms));
+    if (gen < 1) {
+      c.saveLayer(Offset.zero & s, Paint());
       c.save();
-      c.translate(x + dx, 42 + 48 + dy);
-      c.scale(o);
-      c.rotate(aci);
-      c.translate(-37, -48);
-      final r = RRect.fromRectAndRadius(const Rect.fromLTWH(0, 0, 74, 96), const Radius.circular(7));
-      c.drawRRect(
-          r.shift(const Offset(0, 7)),
+      c.transform((Matrix4.identity()
+            ..setEntry(0, 0, gx)
+            ..setEntry(0, 1, eg)
+            ..setEntry(1, 1, gy)
+            ..setEntry(0, 3, mx)
+            ..setEntry(1, 3, my))
+          .storage);
+      c.scale(olcek);
+      c.translate(-AkeAmblemYolu.tamGenislik / 2, -AkeAmblemYolu.yukseklik / 2);
+      // Yarı gölge: güneş alçakken kenar yumuşak, yükseldikçe keskinleşir.
+      c.drawPath(
+          AvluSahne.isaret,
           Paint()
-            ..color = const Color(0xFF28232C).withValues(alpha: .1 * a)
-            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 9));
-      c.drawRRect(r, Paint()..color = t.kart.withValues(alpha: .92 * a));
-      c.drawRRect(
-          r,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..color = t.cizgiGuclu.withValues(alpha: .5 * a));
-      void cizgi(double ust, double en, double kalin, Color renk) => c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(12, ust, en, kalin), const Radius.circular(3)), Paint()..color = renk);
-      cizgi(15, 50, 4, t.mercan.withValues(alpha: .7 * a));
-      for (var k = 0; k < 3; k++) {
-        cizgi(29 + k * 10.0, k == 2 ? 34 : 50, 3, t.cizgiGuclu.withValues(alpha: .45 * a));
-      }
+            ..color = Color.fromRGBO(0, 0, 0, _s(120, 420, ms))
+            ..maskFilter = boy > 300 ? null : MaskFilter.blur(BlurStyle.normal, 62 / boy));
+      c.restore();
+      c.drawImageRect(isik, Rect.fromLTWH(0, 0, isik.width.toDouble(), isik.height.toDouble()), tam, Paint()..blendMode = BlendMode.srcIn);
+      c.restore();
+    }
+    if (gen > 0) {
+      AvluSahne.resim(c, isik, tam, alfa: gen);
+      c.save();
+      c.translate(w / 2 - AkeAmblemYolu.tamGenislik * olcek / 2, my - y / 2);
+      c.scale(olcek);
+      c.drawPath(AvluSahne.isaret, Paint()..color = murekkep.withValues(alpha: gen));
       c.restore();
     }
   }
+}
 
-  static const Map<String, double> _logoGecikme = {'iz': 1450, 'yogunlas': 1600, 'sayfa': 1700};
+/// Ders Yörüngesi: güneş saati. Yörünge güneşinkidir; çubuğun gölgesi günün derslerini sırayla gösterir. Yazılar yerinde durur, yalnız gölge gezer.
+class DersYorungesi extends AvluSahne {
+  final KareAl kare;
+  final Color murekkep;
+  DersYorungesi(this.kare, this.murekkep);
 
-  void _logoCiz(Canvas c, double x) {
-    final u = _egri.transform(_u(ms, _logoGecikme[tur] ?? 1300, 900));
-    if (u <= 0) return;
-    final o = .84 + .16 * u;
-    c.save();
-    c.translate(x, _logoUst + _logo / 2 + 10 * (1 - u));
-    c.scale(o);
-    c.translate(-x, -(_logoUst + _logo / 2));
-    _amblemde(c, x, () {
-      final renk = [t.koyu ? t.mercanAcik : t.mercanDeko, t.koyu ? Color.lerp(t.mercanAcik, const Color(0xFFFFFFFF), .6)! : t.mercanAcik];
-      c.drawPath(
-          _k.shift(const Offset(0, 4)),
-          Paint()
-            ..color = t.mercan.withValues(alpha: .2 * u)
-            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5));
-      c.drawPath(_k, Paint()..shader = LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [for (final r in renk) r.withValues(alpha: u)]).createShader(const Rect.fromLTRB(6, 6, 58, 60)));
-    });
-    c.restore();
+  @override
+  double solma(double ms) => _yum(_s(2440, 2900, ms));
+
+  @override
+  void ciz(Canvas c, Size s, double ms) {
+    final w = s.width, h = s.height;
+    final (k0, k1, gec) = kare(_gc(_s(120, 2050, ms)) * (kKapiKareSayisi - 1));
+    if (k0 == null) return;
+    final buyu = 1 + .05 * (1 - math.pow(1 - _s(0, 2600, ms), 3));
+    final u = math.min(h * 1.04, w * .92) * buyu, en = u * k0.width / k0.height, ox = (w - en) / 2, oy = h * (w < h ? .47 : .5) - u / 2;
+    void ciz1(ui.Image g, double alfa) {
+      final gw = g.width.toDouble(), gh = g.height.toDouble();
+      // Kadran her ekrana sığar; kalan yer görüntünün boş sıva şeritleri aynalanarak doldurulur.
+      void serit(Rect kaynak, Rect hedef, {bool dikey = false, bool ters = false}) {
+        c.save();
+        c.translate(hedef.left + (!dikey && ters ? hedef.width : 0), hedef.top + (dikey && ters ? hedef.height : 0));
+        c.scale(!dikey && ters ? -1 : 1, dikey && ters ? -1 : 1);
+        AvluSahne.resim(c, g, Offset.zero & hedef.size, kaynak: kaynak, alfa: alfa);
+        c.restore();
+      }
+
+      AvluSahne.resim(c, g, Rect.fromLTWH(ox, oy, en, u), alfa: alfa);
+      final ustPay = .14 * u, altPay = .20 * u;
+      var y = oy;
+      for (var n = 0; y > 0; n++, y -= ustPay) {
+        serit(Rect.fromLTWH(0, 0, gw, .14 * gh), Rect.fromLTWH(ox, y - ustPay, en, ustPay + .6), dikey: true, ters: n.isEven);
+      }
+      y = oy + u;
+      for (var n = 0; y < h; n++, y += altPay) {
+        serit(Rect.fromLTWH(0, .8 * gh, gw, .2 * gh), Rect.fromLTWH(ox, y, en, altPay + .6), dikey: true, ters: n.isEven);
+      }
+      if (ox > 0) {
+        final pw = .08 * gw, sw = pw * en / gw;
+        for (final sol in [true, false]) {
+          var q = sol ? ox : ox + en;
+          for (var n = 0; sol ? q > 0 : q < w; n++) {
+            serit(Rect.fromLTWH(sol ? 0 : gw - pw, 0, pw, gh), Rect.fromLTWH(sol ? q - sw : q, oy, sw + .6, u), ters: n.isEven);
+            q += sol ? -sw : sw;
+          }
+        }
+      }
+    }
+
+    ciz1(k0, 1);
+    if (k1 != null && gec > .02) ciz1(k1, gec);
+    final lg = _yum(_s(1750, 2250, ms));
+    if (lg > 0) {
+      final y = math.min(u * .15, 130.0), o = y / AkeAmblemYolu.yukseklik;
+      c.save();
+      c.translate(w / 2 - AkeAmblemYolu.tamGenislik * o / 2, oy + u * .83 - y / 2);
+      c.scale(o);
+      c.drawPath(AvluSahne.isaret, Paint()..color = murekkep.withValues(alpha: lg));
+      c.restore();
+    }
+  }
+}
+
+/// Kitapçığın önceden çizilmiş sayfaları (Sayfa Akışı).
+class Kitapcik {
+  static const en = 420.0, boy = 594.0, _olcek = 1.5;
+  final List<ui.Image> sag, sol; // sağ sayfalar 1–3 ve boş kapanış; sol sayfalar ve boş
+  final Color kagit;
+  Kitapcik._(this.sag, this.sol, this.kagit);
+
+  static Future<Kitapcik> hazirla(AkeTok t) async {
+    // Kâğıt ve mürekkep, web sahnesindeki kitapçığın kendi renkleridir (arayüz paleti değil).
+    final kagit = t.koyu ? const Color(0xFFD9D2C4) : const Color(0xFFFBFAF6);
+    const murekkep = Color(0xFF1F1E1B);
+    ui.Image yap(int no, String ders, List<(String, List<String>, bool)> sorular) {
+      final r = ui.PictureRecorder(), c = Canvas(r)..scale(_olcek);
+      c.drawRect(const Rect.fromLTWH(0, 0, en, boy), Paint()..color = kagit);
+      double yaz(String m, double x, double y, {double boyut = 15.5, bool serif = true, bool kalin = false, double gen = 320, bool saga = false}) {
+        final p = TextPainter(
+          text: TextSpan(text: m, style: TextStyle(fontFamily: serif ? AkeYazi.serif : AkeYazi.govde, fontFamilyFallback: serif ? AkeYazi.serifYedek : AkeYazi.yedek, fontSize: boyut, fontWeight: kalin ? FontWeight.w600 : FontWeight.w400, color: murekkep, height: 1.42)),
+          textDirection: TextDirection.ltr,
+        )..layout(maxWidth: gen);
+        p.paint(c, Offset(saga ? x - p.width : x, y));
+        final b = p.height;
+        p.dispose();
+        return b;
+      }
+
+      if (ders.isNotEmpty) {
+        yaz(ders, 36, 32, boyut: 17, serif: false, kalin: true);
+        yaz('$no', en - 36, 32, boyut: 17, serif: false, kalin: true, saga: true);
+        c.drawRect(const Rect.fromLTWH(36, 62, en - 72, 1.2), Paint()..color = murekkep);
+        var q = 80.0;
+        for (final (i, (soru, siklar, sekil)) in sorular.indexed) {
+          yaz('${(no - 1) * 2 + i + 1}.', 36, q, boyut: 15, serif: false, kalin: true);
+          q += yaz(soru, 62, q) + 6;
+          if (sekil) {
+            final f = Paint()
+              ..color = murekkep
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 1.5;
+            c.drawPath(Path()..addPolygon([Offset(62, q + 84), Offset(62, q + 12), Offset(180, q + 84)], true), f);
+            c.drawRect(Rect.fromLTWH(62, q + 74, 10, 10), f);
+            yaz('9', 49, q + 38, boyut: 13);
+            yaz('12', 112, q + 86, boyut: 13);
+            q += 108;
+          }
+          for (final (j, z) in siklar.indexed) {
+            yaz('${'ABCDE'[j]}) $z', 62 + (j % 3) * 104, q + (j ~/ 3) * 24, gen: 110);
+          }
+          q += 78;
+        }
+      } else if (no > 0) {
+        const o = 150 / AkeAmblemYolu.yukseklik;
+        c.translate(en / 2 - AkeAmblemYolu.tamGenislik * o / 2, 205);
+        c.scale(o);
+        c.drawPath(AvluSahne.isaret, Paint()..color = t.koyu ? murekkep : t.murekkep);
+      }
+      final resim = r.endRecording();
+      final g = resim.toImageSync((en * _olcek).round(), (boy * _olcek).round());
+      resim.dispose();
+      return g;
+    }
+
+    const roma = ['I', 'II', 'III', 'IV', 'V'];
+    return Kitapcik._(
+      [
+        yap(1, 'Türkçe', [('Aşağıdaki cümlelerin hangisinde neden-sonuç ilişkisi vardır?', roma, false), ('Bu parçada asıl anlatılmak istenen aşağıdakilerden hangisidir?', roma, false)]),
+        yap(2, 'Matematik', [('Dik kenarları 9 ve 12 olan üçgende hipotenüse ait yükseklik kaçtır?', const ['6', '6,8', '7,2', '7,5', '8'], true), ('log₂8 + log₃9 işleminin sonucu kaçtır?', const ['3', '4', '5', '6', '8'], false)]),
+        yap(3, 'Fen Bilimleri', [('72 km/sa sabit hızla giden bir araç 10 saniyede kaç metre yol alır?', const ['72', '100', '200', '360', '720'], false), ('36 gram su kaç moldür?', const ['0,5', '1', '1,5', '2', '3'], false)]),
+        yap(4, '', const []),
+      ],
+      [
+        yap(6, 'Sosyal Bilimler', [('Akdeniz ikliminin doğal bitki örtüsü aşağıdakilerden hangisidir?', const ['Bozkır', 'Maki', 'Çayır', 'Tundra', 'Savan'], false), ('“Düşünüyorum, öyleyse varım.” sözü hangi filozofa aittir?', const ['Platon', 'Descartes', 'Kant', 'Hume', 'Nietzsche'], false)]),
+        yap(7, 'Türkçe', [('Aşağıdaki sözcüklerden hangisinin yazımı yanlıştır?', const ['herkes', 'yalnız', 'birçok', 'hiçbir', 'birşey'], false), ('Aşağıdaki cümlelerin hangisinde amaç-sonuç ilişkisi vardır?', roma, false)]),
+        yap(8, 'Matematik', [('%20 indirimle 240 liraya satılan çantanın ilk fiyatı kaç liradır?', const ['260', '280', '288', '300', '320'], false), ('f(x) = x³ − 3x² + 2 için f′(2) kaçtır?', const ['−2', '0', '2', '4', '6'], false)]),
+        yap(0, '', const []),
+      ],
+      kagit,
+    );
   }
 
-  void _yazi(Canvas c, double x) {
-    final u = Curves.ease.transform(_u(ms, 1750, 550));
-    if (u <= 0) return;
-    final tp = TextPainter(
-      text: TextSpan(children: [
-        TextSpan(text: 'AKE', style: TextStyle(color: t.murekkep.withValues(alpha: u), fontWeight: FontWeight.w700)),
-        TextSpan(text: ' Akademi', style: TextStyle(color: t.mercan.withValues(alpha: u), fontWeight: FontWeight.w600)),
-      ], style: const TextStyle(fontFamily: AkeYazi.govde, fontFamilyFallback: AkeYazi.yedek, fontSize: 23, height: 1.1, letterSpacing: -.5)),
-      textDirection: TextDirection.ltr,
-    )..layout();
-    tp.paint(c, Offset(x - tp.width / 2, _logoUst + _logo + 14 + 7 * (1 - u)));
-    tp.dispose();
+  void birak() {
+    for (final g in [...sag, ...sol]) {
+      g.dispose();
+    }
+  }
+}
+
+/// Sayfa Akışı: masadaki kitapçığın üç yaprağı döner, son boş sayfa ekranı kaplar.
+class SayfaAkisi extends AvluSahne {
+  final ui.Image masa;
+  final Kitapcik kitap;
+  SayfaAkisi(this.masa, this.kitap);
+  static const _sw = Kitapcik.en, _sh = Kitapcik.boy, _dil = 26;
+
+  @override
+  double solma(double ms) => _yum(_s(2560, 3000, ms));
+  @override
+  void birak() => kitap.birak();
+
+  /// Yaprak: sırttan dışa şeritler; kök açısı önde, uç geriden gelir (kâğıt bükülür).
+  void _yaprak(Canvas c, ui.Image on, ui.Image arka, double sx, double sy, double k, double p) {
+    final kok = math.pi * _yum(_s(0, .86, p)), uc = math.pi * _yum(_s(.14, 1, p)), d = _sw / _dil, w = d * k, ortaY = sy + _sh * k / 2, ko = on.width / _sw;
+    var x = 0.0, z = 0.0;
+    for (var i = 0; i < _dil; i++) {
+      final a = kok + (uc - kok) * (i + .5) / _dil, dx = math.cos(a) * w, z0 = z, z1 = z + math.sin(a) * w;
+      final g = 1 + (z0 + z1) / 2 / (_sw * k * 4.2), xa = x, xb = x + dx;
+      x = xb;
+      z = z1;
+      final yuz = math.cos(a) > 0, sol = sx + math.min(xa, xb), en = (xb - xa).abs(), h = _sh * k * g;
+      if (en < .3) continue;
+      final hedef = Rect.fromLTWH(sol, ortaY - h / 2, en + .5, h);
+      AvluSahne.resim(c, yuz ? on : arka, hedef, kaynak: Rect.fromLTWH((yuz ? i * d : _sw - (i + 1) * d) * ko, 0, d * ko, _sh * ko));
+      c.drawRect(hedef, Paint()..color = Color.fromRGBO(31, 24, 16, yuz ? .30 * (1 - math.cos(a)) : .10 + .16 * (1 + math.cos(a))));
+    }
   }
 
   @override
-  bool shouldRepaint(AcilisSahneBoyaci e) => e.ms != ms || e.tur != tur || e.t != t;
+  void ciz(Canvas c, Size s, double ms) {
+    final w = s.width, h = s.height, dar = w < 700;
+    final kare = math.max(w, h) * 1.12, k = math.min(h * .66 / _sh, w * .80 / (_sw * (dar ? 1.15 : 2))), zt = _s(1980, 2820, ms), z = zt * zt * zt;
+    final b = 1 + z * (math.max(w / (_sw * k), h / (_sh * k)) * 1.25 - 1), sag = _sw * k / 2, cx = w / 2 + (dar ? -sag : -sag * z), sy = h * .47 - _sh * k / 2;
+    c.save();
+    c.translate(w / 2, h * .47);
+    c.scale(b);
+    c.translate(-w / 2, -h * .47);
+    AvluSahne.resim(c, masa, Rect.fromLTWH((w - kare) / 2, (h - kare) / 2, kare, kare));
+    final defter = Rect.fromLTWH(cx - _sw * k, sy, 2 * _sw * k, _sh * k);
+    c.drawRect(
+        defter.shift(Offset(10 * k, 14 * k)),
+        Paint()
+          ..color = const Color.fromRGBO(24, 16, 8, .42)
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, 24 * k));
+    c.drawRect(defter, Paint()..color = kitap.kagit);
+    final p = [_s(240, 980, ms), _s(640, 1400, ms), _s(1080, 1880, ms)];
+    final alt = p[2] > 0 ? 3 : (p[1] > 0 ? 2 : (p[0] > 0 ? 1 : 0)), solNo = p[2] >= 1 ? 3 : (p[1] >= 1 ? 2 : (p[0] >= 1 ? 1 : 0));
+    AvluSahne.resim(c, kitap.sag[alt], Rect.fromLTWH(cx, sy, _sw * k, _sh * k));
+    AvluSahne.resim(c, kitap.sol[solNo], Rect.fromLTWH(cx - _sw * k, sy, _sw * k, _sh * k));
+    final sirt = Rect.fromLTWH(cx - 26 * k, sy, 56 * k, _sh * k);
+    c.drawRect(sirt, Paint()..shader = ui.Gradient.linear(sirt.centerLeft, sirt.centerRight, const [Color.fromRGBO(31, 24, 16, 0), Color.fromRGBO(31, 24, 16, .26), Color.fromRGBO(31, 24, 16, 0)], const [0, .46, 1]));
+    for (final x in p) {
+      if (x <= 0 || x >= 1) continue;
+      final ko = math.sin(math.pi * x), e = math.cos(math.pi * x) * _sw * k;
+      c.drawRect(Rect.fromLTWH(cx, sy, math.max(0, e) + 24 * k * ko, _sh * k), Paint()..color = Color.fromRGBO(24, 16, 8, .13 * ko));
+    }
+    for (var i = 2; i >= 0; i--) {
+      if (p[i] > 0 && p[i] < .5) _yaprak(c, kitap.sag[i], kitap.sol[i + 1], cx, sy, k, p[i]);
+    }
+    for (var i = 0; i < 3; i++) {
+      if (p[i] >= .5 && p[i] < 1) _yaprak(c, kitap.sag[i], kitap.sol[i + 1], cx, sy, k, p[i]);
+    }
+    c.restore();
+  }
 }

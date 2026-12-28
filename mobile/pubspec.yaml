@@ -28,35 +28,22 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  # Eşik kapısı (21 kare × açık/koyu × 4 palet, ~620 KB) ve Odak Odası (loş/aydınlık × dikey/yatay × açık/koyu × 4 palet, ~380 KB): sitedeki sahneler
+  # Avlu sahnesi (kapı, güneş saati, sıva, masa, Odak Odası): web ile aynı dosyalar (icons/avlu); paletten bağımsızdır
   assets:
-    - assets/esik/
-    - assets/odak/
-    - assets/acilis/
-  # Yazı tipleri sitedeki gömülü yazı tiplerinin (AKE Sans = Atkinson Hyperlegible Next, AKE Serif = Newsreader, AKE Rakam = Inter rakamları;
-  # üçü de SIL Open Font License) statik örnekleridir. Yaklaşık logo kullanılmaz: K amblemi lib/ui/marka.dart içinde gerçek path ile çizilir.
+    - assets/avlu/
+  # Yazı tipleri web ile aynı kaynaktan (tasarim-2.2/yazi, SIL Open Font License) üretilen sabit ağırlıklardır.
   fonts:
-    - family: AkeSans
+    - family: AkeArayuz   # Source Sans 3 (OFL) alt kümesi; web ile aynı kaynak: tasarim-2.2/yazi
       fonts:
-        - asset: assets/fontlar/AkeSans-400.ttf
+        - asset: assets/fontlar/AkeArayuz-400.ttf
           weight: 400
-        - asset: assets/fontlar/AkeSans-600.ttf
+        - asset: assets/fontlar/AkeArayuz-600.ttf
           weight: 600
-        - asset: assets/fontlar/AkeSans-700.ttf
+        - asset: assets/fontlar/AkeArayuz-700.ttf
           weight: 700
-    - family: AkeSerif
+    - family: AkeMetin   # Source Serif 4 (OFL) alt kümesi: soru, şık, çözüm ve AI yanıtı
       fonts:
-        - asset: assets/fontlar/AkeSerif-400.ttf
+        - asset: assets/fontlar/AkeMetin-400.ttf
           weight: 400
-        - asset: assets/fontlar/AkeSerif-600.ttf
+        - asset: assets/fontlar/AkeMetin-600.ttf
           weight: 600
-    - family: AkeRakam
-      fonts:
-        - asset: assets/fontlar/AkeRakam-400.ttf
-          weight: 400
-        - asset: assets/fontlar/AkeRakam-500.ttf
-          weight: 500
-        - asset: assets/fontlar/AkeRakam-600.ttf
-          weight: 600
-        - asset: assets/fontlar/AkeRakam-700.ttf
-          weight: 700

@@ -10,7 +10,7 @@ const String kYapiNo = String.fromEnvironment('AKE_BUILD', defaultValue: 'yerel'
 /// Ücretsiz hesapta bugünkü soru hakkı bitti mi? Bilinmiyorsa (yükleniyor/hata) false: sunucu zaten reddeder.
 bool testHakBitti(HesapDurumu? h) => h != null && h.ucretsizVar && !h.paketli && h.kalanSoru != null && h.kalanSoru! <= 0;
 
-/// "Kaç soru çözeceksin?" paneli: 3 · 5 · 10 seçimi + AYRI satırlarda soru stoku ve bugün kalan hak + bu testin ayıracağı hak.
+/// Test uzunluğu paneli: 3 · 5 · 10 seçimi + AYRI satırlarda soru stoku ve bugün kalan hak + bu testin ayıracağı hak.
 /// Konuya girmeden ÖNCE görünür (Soru çöz sekmesinin üstü ve konu listesi). Ayrılacak sayı, sunucunun fiilî kuralıyla aynıdır (hak_hesabi.dart).
 class TestAyari extends StatelessWidget {
   final int adet;
@@ -26,14 +26,14 @@ class TestAyari extends StatelessWidget {
     final satirlar = <Widget>[];
     Widget satir(String anahtar, String metin, {bool vurgu = false}) => Padding(
           padding: const EdgeInsets.only(top: 6),
-          child: Text(metin, key: ValueKey(anahtar), style: TextStyle(color: vurgu ? t.murekkep : t.murekkep2, fontSize: 13, height: 1.35, fontWeight: vurgu ? FontWeight.w700 : FontWeight.w400)),
+          child: Text(metin, key: ValueKey(anahtar), style: TextStyle(color: vurgu ? t.murekkep : t.murekkep2, fontSize: 14, height: 1.35, fontWeight: vurgu ? FontWeight.w600 : FontWeight.w400)),
         );
     if (stok != null) satirlar.add(satir('ayar-stok', 'Bu seçimde soru stoku: $stok soru'));
     if (sinirli && hak!.kalanSoru != null) {
       final kalan = hak!.kalanSoru!;
       satirlar.add(satir('ayar-hak', 'Bugün kalan hakkın: $kalan soru'));
       if (kalan <= 0) {
-        satirlar.add(satir('ayar-hak-bitti', 'Bugünkü ücretsiz soru hakkın bitti, test başlatılamaz. Hak yarın (Türkiye saatiyle gece yarısı) yenilenir.', vurgu: true));
+        satirlar.add(satir('ayar-hak-bitti', 'Bugünkü ücretsiz hakkın bitti. Gece yarısı yenilenir.', vurgu: true));
       } else {
         final h = hakHesabi(istenen: adet, kalan: kalan, stok: stok);
         if (h.ayrilacak == 0) {
@@ -50,14 +50,12 @@ class TestAyari extends StatelessWidget {
     } else if (hak != null && hak!.paketli) {
       satirlar.add(satir('ayar-hak', 'Paketinde günlük soru sınırı yok.'));
     }
-    return KartKutu(
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Kaç soru çözeceksin?', key: ValueKey('ayar-baslik'), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
-        const SizedBox(height: 10),
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Text('Kaç soru?', key: ValueKey('ayar-baslik'), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 8),
         AdetSecici(secili: adet, stok: stok, degisti: degisti),
         ...satirlar,
-      ]),
-    );
+      ]);
   }
 }
 
@@ -74,12 +72,7 @@ class AdetSecici extends StatelessWidget {
     return Semantics(
       container: true,
       label: 'Test uzunluğu seçimi',
-      child: Row(children: [
-        for (var i = 0; i < testUzunluklari.length; i++) ...[
-          if (i > 0) const SizedBox(width: 8),
-          Expanded(child: _secenek(t, testUzunluklari[i])),
-        ],
-      ]),
+      child: DilimZemini(child: Row(children: [for (final a in testUzunluklari) Expanded(child: _secenek(t, a))])),
     );
   }
 
@@ -98,12 +91,8 @@ class AdetSecici extends StatelessWidget {
             key: ValueKey('adet-$a'),
             height: 48,
             alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: isaretli && acik ? t.girinti : t.kart,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: isaretli && acik ? t.murekkep : t.cizgi, width: isaretli && acik ? 1.6 : 1),
-            ),
-            child: Text('$a soru', maxLines: 1, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: !acik ? t.murekkep3 : (isaretli ? t.murekkep : t.murekkep2))),
+            decoration: dilimSusu(t, isaretli && acik),
+            child: FittedBox(fit: BoxFit.scaleDown, child: Text('$a soru', maxLines: 1, style: dilimYazisi(t, isaretli, kapali: !acik))),
           ),
         ),
       ),

@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import '../durum/odak.dart';
 import '../durum/uygulama.dart';
 import 'odak_odasi.dart';
+import 'ortak.dart';
 import 'tema.dart';
 
 String odakSaati(int sn) {
@@ -14,7 +15,7 @@ String odakSaati(int sn) {
 }
 
 /// Odak / Mola seçici düğmesi (kart ve Odak Odası ortak kullanır). Sayaç çalışırken kapalıdır.
-Widget odakModSecenegi(BuildContext context, OdakSayaci s, String k, String ad, {Color? zemin}) {
+Widget odakModSecenegi(BuildContext context, OdakSayaci s, String k, String ad) {
   final t = context.ake;
   final on = s.mod == k;
   return Semantics(
@@ -26,14 +27,10 @@ Widget odakModSecenegi(BuildContext context, OdakSayaci s, String k, String ad, 
         basinca: s.calisiyor ? null : () => s.modSec(k),
         child: Container(
           key: ValueKey('odak-mod-$k'),
-          constraints: const BoxConstraints(minHeight: 44, minWidth: 96),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          decoration: BoxDecoration(
-            color: on ? t.murekkep : (zemin ?? Colors.transparent),
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: on ? t.murekkep : t.cizgi),
-          ),
-          child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [Flexible(child: Text(ad, textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: on ? t.kart : (s.calisiyor ? t.murekkep3 : t.murekkep2))))]),
+          constraints: const BoxConstraints(minHeight: 48, minWidth: 96),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          decoration: dilimSusu(t, on),
+          child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [Flexible(child: Text(ad, textAlign: TextAlign.center, style: dilimYazisi(t, on, kapali: s.calisiyor && !on)))]),
         ),
       ),
     ),
@@ -132,7 +129,7 @@ class _OdakKartiState extends State<OdakKarti> with WidgetsBindingObserver {
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const Expanded(child: Text('Odak odası', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700))),
+          const Expanded(child: BolumBasligi('Odak odası')),
           MergeSemantics(
             child: Semantics(
               button: true,
@@ -141,12 +138,12 @@ class _OdakKartiState extends State<OdakKarti> with WidgetsBindingObserver {
             ),
           ),
         ]),
-        Wrap(spacing: 8, runSpacing: 8, children: [mod('odak', 'Odak 25 dk'), mod('mola', 'Mola 5 dk')]),
+        DilimZemini(child: Wrap(spacing: 2, runSpacing: 2, children: [mod('odak', 'Odak 25 dk'), mod('mola', 'Mola 5 dk')])),
         const SizedBox(height: 8),
         Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 12, runSpacing: 4, children: [
           Semantics(
             label: s.mod == 'odak' ? 'Odak sayacı' : 'Mola sayacı',
-            child: Text(odakSaati(s.kalanSn), key: const ValueKey('odak-saat'), style: rakamStili(s.mod == 'mola' ? t.dogru : t.murekkep, 40, agirlik: FontWeight.w700)),
+            child: Text(odakSaati(s.kalanSn), key: const ValueKey('odak-saat'), style: rakamStili(t.murekkep, 48, agirlik: FontWeight.w700)),
           ),
           calisiyor
               ? AkeDugme('Duraklat', key: const ValueKey('odak-duraklat'), kompakt: true, genis: false, tur: DugmeTuru.cizgili, basinca: s.duraklat)
@@ -154,14 +151,14 @@ class _OdakKartiState extends State<OdakKarti> with WidgetsBindingObserver {
           AkeDugme('Sıfırla', key: const ValueKey('odak-sifirla'), kompakt: true, genis: false, tur: DugmeTuru.metin, basinca: s.sifirla),
         ]),
         const SizedBox(height: 6),
-        Text('Bugün odaklı çalışma: $bugun dk.', key: const ValueKey('odak-bugun'), style: TextStyle(color: t.murekkep2, fontSize: 13, height: 1.4)),
+        Text('Bugün odaklı çalışma: $bugun dk.', key: const ValueKey('odak-bugun'), style: TextStyle(color: t.murekkep2, fontSize: 14, height: 1.4)),
         if (s.bekleyen.isNotEmpty) ...[
           const SizedBox(height: 4),
-          Text('${s.bekleyen.length} tur hesabına yazılmayı bekliyor; bağlantı gelince otomatik yazılır.', key: const ValueKey('odak-bekleyen'), style: TextStyle(color: t.murekkep2, fontSize: 12.5, height: 1.4)),
+          Text('${s.bekleyen.length} tur hesabına yazılmayı bekliyor; bağlantı gelince otomatik yazılır.', key: const ValueKey('odak-bekleyen'), style: TextStyle(color: t.murekkep2, fontSize: 14, height: 1.4)),
         ],
         if (_bilgiAcik) ...[
           const SizedBox(height: 6),
-          Text('Telefonu bırak, 25 dakika tek bir işe odaklan; sayaç bitince mola zamanı. Süre gerçek saate göre sayılır: uygulamayı arka plana alsan da kalan süre doğru görünür. Süre dolunca bildirim gelmez; uygulamayı açınca tur tamamlanmış olur.', style: TextStyle(color: t.murekkep2, fontSize: 12.5, height: 1.4)),
+          Text('25 dakika tek bir işe odaklan, sonra 5 dakika mola. Uygulama arka plandayken de sayılır; süre dolunca bildirim gelmez.', style: TextStyle(color: t.murekkep2, fontSize: 14, height: 1.4)),
         ],
         Align(
           alignment: Alignment.centerLeft,
@@ -184,13 +181,13 @@ class _OdakKartiState extends State<OdakKarti> with WidgetsBindingObserver {
       key: const ValueKey('odak-odasi'),
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
       child: Column(children: [
-        const Align(alignment: Alignment.centerLeft, child: Text('Odak odası', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700))),
+        const Align(alignment: Alignment.centerLeft, child: const BolumBasligi('Odak odası')),
         const SizedBox(height: 12),
-        Wrap(spacing: 8, runSpacing: 8, alignment: WrapAlignment.center, children: [mod('odak', 'Odak 25 dk'), mod('mola', 'Mola 5 dk')]),
+        DilimZemini(child: Wrap(spacing: 2, runSpacing: 2, alignment: WrapAlignment.center, children: [mod('odak', 'Odak 25 dk'), mod('mola', 'Mola 5 dk')])),
         const SizedBox(height: 10),
         Semantics(
           label: s.mod == 'odak' ? 'Odak sayacı' : 'Mola sayacı',
-          child: Text(odakSaati(s.kalanSn), key: const ValueKey('odak-saat'), style: rakamStili(s.mod == 'mola' ? t.dogru : t.murekkep, 56, agirlik: FontWeight.w700)),
+          child: Text(odakSaati(s.kalanSn), key: const ValueKey('odak-saat'), style: rakamStili(t.murekkep, 64, agirlik: FontWeight.w700)),
         ),
         const SizedBox(height: 10),
         Wrap(alignment: WrapAlignment.center, crossAxisAlignment: WrapCrossAlignment.center, spacing: 10, runSpacing: 6, children: [
@@ -202,13 +199,13 @@ class _OdakKartiState extends State<OdakKarti> with WidgetsBindingObserver {
         const SizedBox(height: 10),
         AkeDugme('Odak Odası’nı aç', key: const ValueKey('odak-tam'), kompakt: true, genis: false, tur: DugmeTuru.cizgili, simge: Icons.open_in_full_rounded, basinca: _odayiAc),
         const SizedBox(height: 12),
-        Text('Bugün odaklı çalışma: $bugun dk. Telefonu bırak, 25 dakika tek bir işe odaklan; sayaç bitince mola zamanı.', key: const ValueKey('odak-bugun'), textAlign: TextAlign.center, style: TextStyle(color: t.murekkep2, fontSize: 13, height: 1.4)),
+        Text('Bugün odaklı çalışma: $bugun dk.', key: const ValueKey('odak-bugun'), textAlign: TextAlign.center, style: TextStyle(color: t.murekkep2, fontSize: 14, height: 1.4)),
         if (s.bekleyen.isNotEmpty) ...[
           const SizedBox(height: 6),
-          Text('${s.bekleyen.length} tur hesabına yazılmayı bekliyor; bağlantı gelince otomatik yazılır.', key: const ValueKey('odak-bekleyen'), textAlign: TextAlign.center, style: TextStyle(color: t.uyari, fontSize: 12.5, height: 1.35)),
+          Text('${s.bekleyen.length} tur hesabına yazılmayı bekliyor; bağlantı gelince otomatik yazılır.', key: const ValueKey('odak-bekleyen'), textAlign: TextAlign.center, style: TextStyle(color: t.uyari, fontSize: 14, height: 1.35)),
         ],
         const SizedBox(height: 6),
-        Text('Süre gerçek saate göre sayılır: uygulamayı arka plana alsan da kalan süre doğru görünür. Süre dolunca bildirim gelmez; uygulamayı açınca tur tamamlanmış olur.', textAlign: TextAlign.center, style: TextStyle(color: t.murekkep3, fontSize: 12, height: 1.4)),
+        Text('Uygulama arka plandayken de sayılır; süre dolunca bildirim gelmez.', textAlign: TextAlign.center, style: TextStyle(color: t.murekkep3, fontSize: 14, height: 1.4)),
       ]),
     );
   }

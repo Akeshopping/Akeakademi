@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import '../durum/odak.dart';
 import '../durum/uygulama.dart';
 import 'ake_tasarim.dart';
+import 'esik.dart';
 import 'odak.dart';
 import 'tema.dart';
 
@@ -81,8 +82,8 @@ class _OdakOdasiState extends State<OdakOdasi> with WidgetsBindingObserver {
     final sahne = !MediaQuery.highContrastOf(context);
     final m = widget.model;
     final isik = odakIsikDegeri(acik: m.odakIsik, hareketAz: hareketAz(context), mod: s.mod, kalanSn: s.kalanSn, tamSn: s.tamSn);
-    Widget kat(int i) => Image.asset('assets/odak/odak-${yatay ? 'yatay' : 'dikey'}-${t.koyu ? 'koyu' : 'acik'}-$i${m.palet == 'mercan' ? '' : '-${m.palet}'}.webp',
-        fit: BoxFit.cover, alignment: const Alignment(0.24, 0.2), gaplessPlayback: true, excludeFromSemantics: true, opacity: i == 0 ? null : AlwaysStoppedAnimation(isik));
+    Widget kat(int i) => Image.asset(odakGorseli(yatay: yatay, koyu: t.koyu, isik: i),
+        fit: BoxFit.cover, alignment: yatay ? const Alignment(1, 0.4) : const Alignment(0.24, 0.44), gaplessPlayback: true, excludeFromSemantics: true, opacity: i == 0 ? null : AlwaysStoppedAnimation(isik));
     Widget simge(String anahtar, String etiket, IconData ic, VoidCallback f, {bool? secili}) => MergeSemantics(
           child: Semantics(
             button: true,
@@ -93,17 +94,17 @@ class _OdakOdasiState extends State<OdakOdasi> with WidgetsBindingObserver {
         );
     Widget not(String metin, {Key? key}) => Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-          decoration: BoxDecoration(color: t.kagit.withValues(alpha: sahne ? 0.82 : 1), borderRadius: BorderRadius.circular(8)),
-          child: Text(metin, key: key, textAlign: yatay ? TextAlign.start : TextAlign.center, style: TextStyle(color: t.murekkep, fontSize: 13.5, height: 1.4)),
+          decoration: BoxDecoration(color: t.kagit.withValues(alpha: sahne ? 0.82 : 1), borderRadius: BorderRadius.circular(AkeKose.md)),
+          child: Text(metin, key: key, textAlign: yatay ? TextAlign.start : TextAlign.center, style: TextStyle(color: t.murekkep, fontSize: 14, height: 1.4)),
         );
     final saat = Semantics(
       label: s.mod == 'odak' ? 'Odak sayacı' : 'Mola sayacı',
-      child: FittedBox(fit: BoxFit.scaleDown, child: Text(odakSaati(s.kalanSn), key: const ValueKey('odak-oda-saat'), textScaler: TextScaler.noScaling, style: rakamStili(t.murekkep, 104))),
+      child: FittedBox(fit: BoxFit.scaleDown, child: Text(odakSaati(s.kalanSn), key: const ValueKey('odak-oda-saat'), textScaler: TextScaler.noScaling, style: rakamStili(t.murekkep, 112))),
     );
-    final isiYazi = Text(s.mod == 'mola' ? 'Mola zamanı' : (widget.gorev ?? 'Tek bir işe odaklan'), key: const ValueKey('odak-oda-is'), textAlign: yatay ? TextAlign.start : TextAlign.center, maxLines: 3, overflow: TextOverflow.ellipsis, style: TextStyle(color: t.murekkep, fontSize: 18, fontWeight: FontWeight.w700, height: 1.3));
+    final isiYazi = Text(s.mod == 'mola' ? 'Mola zamanı' : (widget.gorev ?? 'Tek bir işe odaklan'), key: const ValueKey('odak-oda-is'), textAlign: yatay ? TextAlign.start : TextAlign.center, maxLines: 3, overflow: TextOverflow.ellipsis, style: TextStyle(color: t.murekkep, fontSize: 18, fontWeight: FontWeight.w600, height: 1.3));
     // Dar ekranda görev adı kapının üstüne gelir; sahne varken yazının altında zemin olur.
-    final isi = sahne ? Container(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5), decoration: BoxDecoration(color: t.kagit.withValues(alpha: 0.82), borderRadius: BorderRadius.circular(10)), child: isiYazi) : isiYazi;
-    final modlar = Wrap(spacing: 8, runSpacing: 8, alignment: yatay ? WrapAlignment.start : WrapAlignment.center, children: [for (final (k, ad) in const [('odak', 'Odak 25 dk'), ('mola', 'Mola 5 dk')]) odakModSecenegi(context, s, k, ad, zemin: t.kart)]);
+    final isi = sahne ? Container(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5), decoration: BoxDecoration(color: t.kagit.withValues(alpha: 0.82), borderRadius: BorderRadius.circular(AkeKose.md)), child: isiYazi) : isiYazi;
+    final modlar = Align(alignment: yatay ? Alignment.centerLeft : Alignment.center, heightFactor: 1, child: DilimZemini(child: Wrap(spacing: 2, runSpacing: 2, children: [for (final (k, ad) in const [('odak', 'Odak 25 dk'), ('mola', 'Mola 5 dk')]) odakModSecenegi(context, s, k, ad)])));
     final ana = s.calisiyor
         ? AkeDugme('Duraklat', key: const ValueKey('odak-oda-duraklat'), tur: DugmeTuru.cizgili, basinca: s.duraklat)
         : AkeDugme(s.kismenKullanildi ? 'Devam et' : 'Başlat', key: const ValueKey('odak-oda-basla'), basinca: s.basla);

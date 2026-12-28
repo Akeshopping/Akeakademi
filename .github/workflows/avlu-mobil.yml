@@ -1,0 +1,69 @@
+name: Avlu mobil · hızlı denetim (çözümleme, test, ekran görüntüsü)
+
+# Yalnız bu tasarım dalında çalışır. Emülatör, simülatör ve gerçek cihaz işleri burada YOKTUR; onlar mobil.yml'dedir (tam-ci etiketi).
+on:
+  push:
+    branches: ['tasarim/avlu-mobil']
+    paths: ['mobile/**', 'tasarim-2.2/**', '.github/workflows/avlu-mobil.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: avlu-mobil
+  cancel-in-progress: true
+
+jobs:
+  denetim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write   # yalnız kanit/avlu-mobil dalına ekran görüntüsü eklenir (üzerine yazma yok)
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: ./kur.sh > /dev/null
+      - name: Çözümleme
+        run: flutter analyze --no-fatal-infos
+      - name: Testler
+        id: test
+        if: always()
+        run: |
+          flutter test --reporter failures-only --file-reporter json:/tmp/sonuc.json > /tmp/test.log 2>&1; kod=$?
+          python3 - <<'P'
+          import json
+          ad, hata, n = {}, {}, {'success': 0, 'failure': 0, 'error': 0, 'atlandi': 0}
+          for l in open('/tmp/sonuc.json', encoding='utf-8'):
+              e = json.loads(l)
+              if e['type'] == 'testStart': ad[e['test']['id']] = (e['test']['name'], e['test'].get('root_url') or e['test'].get('url') or '')
+              elif e['type'] == 'error': hata.setdefault(e['testID'], []).append(e['error'])
+              elif e['type'] == 'testDone' and not e['hidden']: n['atlandi' if e['skipped'] else e['result']] += 1
+          print('OZET', n)
+          for i, h in hata.items(): print('DUSTU |', ad[i][1].split('/')[-1], '|', ad[i][0], '|', ' // '.join(' '.join(x.split())[:420] for x in h[:2]))
+          P
+          exit $kod
+      - name: Ekran görüntüleri
+        if: always()
+        env:
+          GORSEL_DIZIN: ${{ github.workspace }}/gorsel-cikti
+        run: flutter test test/gorsel/avlu_ekranlar_test.dart --reporter expanded
+      - name: Görüntüleri kanıt dalına ekle
+        if: always()
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          test -d gorsel-cikti || exit 0
+          adres="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone -q --depth 1 --branch kanit/avlu-mobil "$adres" /tmp/kanit 2>/dev/null || { git init -q -b kanit/avlu-mobil /tmp/kanit; }
+          cd /tmp/kanit
+          rm -rf ekranlar && cp -r "$GITHUB_WORKSPACE/gorsel-cikti" ekranlar
+          echo "Flutter widget görüntüleri, commit ${GITHUB_SHA::8}. Emülatör ya da cihaz kanıtı DEĞİLDİR." > OKU.md
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Avlu mobil ekran görüntüleri ${GITHUB_SHA::8} (widget, cihaz değil) [skip ci]" && git push -q "$adres" HEAD:refs/heads/kanit/avlu-mobil

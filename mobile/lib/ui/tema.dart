@@ -4,19 +4,26 @@ import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 
 import 'ake_tasarim.dart';
+import 'avlu_renk.dart';
 import 'palet.dart';
 
-/// AKE Ritmi — site tasarım token'larının (docs/tasarim/tokens.css) mobil karşılığı. Açık ve koyu tema aynı adlarla.
-/// Renk değerleri tokens.css'den alınmıştır; her yüzey/metin çifti orada ölçülmüş kontrasta sahiptir.
+/// Avlu renk jetonları. Bütün değerler `avlu_renk.dart`'tan gelir; o dosya web ile aynı kaynaktan (`tasarim-2.2/renk.py`) üretilir.
+/// Burada HEX yazılmaz. Alan adları eski sürümle aynıdır: [mercan] seçili paletin vurgusudur (yazı ve çizgi), [dolgu] ana düğmenin yüzeyidir.
 @immutable
 class AkeTok extends ThemeExtension<AkeTok> {
   final bool koyu;
   final Color kagit, kart, girinti, yukselen;
   final Color murekkep, murekkep2, murekkep3;
-  final Color cizgi, cizgiGuclu;
-  final Color mercan, mercanUstu, mercanYumusak, mercanDeko, mercanAcik;
+  final Color cizgi, cizgi2, cizgiGuclu;
+  final Color mercan, mercanUstu, mercanYumusak, mercanDeko;
+  /// Ana düğme ve seçim yüzeyi ile üstündeki yazı (Safran'da vurgudan farklıdır).
+  final Color dolgu, dolguUst;
+  /// Vurgunun her zaman koyu olan yüzeylerdeki (açılış sahnesi, paylaşım görseli) karşılığı.
+  final Color koyudaVurgu;
   final Color dogru, dogruZemin, yanlis, yanlisZemin, uyari, uyariZemin;
-  final Color ustCubuk, ustMetin, ustMetin2;
+  final Color dersTr, dersMat, dersFen, dersSos, dersDil;
+  /// Üst çubuk ve gezinme: sayfayla aynı yüzey.
+  final Color ustCubuk;
 
   const AkeTok({
     required this.koyu,
@@ -28,113 +35,53 @@ class AkeTok extends ThemeExtension<AkeTok> {
     required this.murekkep2,
     required this.murekkep3,
     required this.cizgi,
+    required this.cizgi2,
     required this.cizgiGuclu,
     required this.mercan,
     required this.mercanUstu,
     required this.mercanYumusak,
     required this.mercanDeko,
-    required this.mercanAcik,
+    required this.dolgu,
+    required this.dolguUst,
+    required this.koyudaVurgu,
     required this.dogru,
     required this.dogruZemin,
     required this.yanlis,
     required this.yanlisZemin,
     required this.uyari,
     required this.uyariZemin,
+    required this.dersTr,
+    required this.dersMat,
+    required this.dersFen,
+    required this.dersSos,
+    required this.dersDil,
     required this.ustCubuk,
-    required this.ustMetin,
-    required this.ustMetin2,
   });
 
-  /// Sabit mürekkep tonları (temadan etkilenmez): üst çubuk, kahraman kartı, K amblem kutusu.
-  static const murekkepSabit = Color(0xFF28232C);
-  static const murekkepAcik = Color(0xFF3A3340);
-  static const porselen = Color(0xFFF8F5F0);
-  static const uzerindeKoyu2 = Color(0xFFD2CAD4);
-  static const uzerindeKoyu3 = Color(0xFFB3AAB8);
+  /// Sabit koyu yüzey tonları (temadan etkilenmez): yalnız açılış sahnesi ve paylaşım görseli.
+  static const murekkepSabit = AvluSabit.zemin;
+  static const murekkepAcik = AvluSabit.yukselen;
+  static const porselen = AvluSabit.yazi;
+  static const uzerindeKoyu2 = AvluSabit.yazi2;
+  static const uzerindeKoyu3 = AvluSabit.yazi3;
 
-  static const acik = AkeTok(
-    koyu: false,
-    kagit: Color(0xFFF8F5F0),
-    kart: Color(0xFFFFFFFF),
-    girinti: Color(0xFFF0EBE3),
-    yukselen: Color(0xFFFFFFFF),
-    murekkep: Color(0xFF28232C),
-    murekkep2: Color(0xFF5C5560),
-    murekkep3: Color(0xFF6B6370),
-    cizgi: Color(0xFFE8E1D9),
-    cizgiGuclu: Color(0xFF8A8290),
-    mercan: Color(0xFFB73F36),
-    mercanUstu: Color(0xFFFFFFFF),
-    mercanYumusak: Color(0xFFF9E5E1),
-    mercanDeko: Color(0xFFD94F43),
-    mercanAcik: Color(0xFFF27D6D),
-    dogru: Color(0xFF476650),
-    dogruZemin: Color(0xFFE6EEE8),
-    yanlis: Color(0xFF9E1B4B),
-    yanlisZemin: Color(0xFFFBE9EE),
-    uyari: Color(0xFF7A4300),
-    uyariZemin: Color(0xFFFBEBD6),
-    ustCubuk: Color(0xFF28232C),
-    ustMetin: Color(0xFFF8F5F0),
-    ustMetin2: Color(0xFFD2CAD4),
-  );
+  /// Varsayılan palet (Baskı Kırmızısı).
+  static final AkeTok acik = akeJetonu(koyu: false);
+  static final AkeTok koyuTema = akeJetonu(koyu: true);
 
-  static const koyuTema = AkeTok(
-    koyu: true,
-    kagit: Color(0xFF1E1A21),
-    kart: Color(0xFF28232C),
-    girinti: Color(0xFF221D26),
-    yukselen: Color(0xFF322C37),
-    murekkep: Color(0xFFF8F5F0),
-    murekkep2: Color(0xFFD2CAD4),
-    murekkep3: Color(0xFFB3AAB8),
-    cizgi: Color(0xFF3C3541),
-    cizgiGuclu: Color(0xFF8B8290),
-    mercan: Color(0xFFF27D6D),
-    mercanUstu: Color(0xFF28232C),
-    mercanYumusak: Color(0x24F27D6D),
-    mercanDeko: Color(0xFFF27D6D),
-    mercanAcik: Color(0xFFF27D6D),
-    dogru: Color(0xFF8FBF9F),
-    dogruZemin: Color(0x248FBF9F),
-    yanlis: Color(0xFFF28AA8),
-    yanlisZemin: Color(0x24F28AA8),
-    uyari: Color(0xFFE8B65A),
-    uyariZemin: Color(0x24E8B65A),
-    ustCubuk: Color(0xFF1E1A21),
-    ustMetin: Color(0xFFF8F5F0),
-    ustMetin2: Color(0xFFD2CAD4),
-  );
+  AkeTok _kopya({Color? murekkep2, Color? murekkep3, Color? cizgi, Color? cizgi2, Color? cizgiGuclu}) => AkeTok(
+        koyu: koyu, kagit: kagit, kart: kart, girinti: girinti, yukselen: yukselen, murekkep: murekkep,
+        murekkep2: murekkep2 ?? this.murekkep2, murekkep3: murekkep3 ?? this.murekkep3, cizgi: cizgi ?? this.cizgi, cizgi2: cizgi2 ?? this.cizgi2, cizgiGuclu: cizgiGuclu ?? this.cizgiGuclu,
+        mercan: mercan, mercanUstu: mercanUstu, mercanYumusak: mercanYumusak, mercanDeko: mercanDeko, dolgu: dolgu, dolguUst: dolguUst, koyudaVurgu: koyudaVurgu,
+        dogru: dogru, dogruZemin: dogruZemin, yanlis: yanlis, yanlisZemin: yanlisZemin, uyari: uyari, uyariZemin: uyariZemin,
+        dersTr: dersTr, dersMat: dersMat, dersFen: dersFen, dersSos: dersSos, dersDil: dersDil,
+        ustCubuk: ustCubuk,
+      );
 
   /// Yüksek kontrast: ikincil yazı ve çizgiler mürekkebe yaklaşır (site `data-kontrast="yuksek"` ile aynı oranlar). Durum ve vurgu renkleri değişmez.
   AkeTok yuksekKontrast() {
     Color k(double a) => Color.lerp(kagit, murekkep, a)!;
-    return AkeTok(
-      koyu: koyu,
-      kagit: kagit,
-      kart: kart,
-      girinti: girinti,
-      yukselen: yukselen,
-      murekkep: murekkep,
-      murekkep2: k(0.92),
-      murekkep3: k(0.84),
-      cizgi: k(0.66),
-      cizgiGuclu: murekkep,
-      mercan: mercan,
-      mercanUstu: mercanUstu,
-      mercanYumusak: mercanYumusak,
-      mercanDeko: mercanDeko,
-      mercanAcik: mercanAcik,
-      dogru: dogru,
-      dogruZemin: dogruZemin,
-      yanlis: yanlis,
-      yanlisZemin: yanlisZemin,
-      uyari: uyari,
-      uyariZemin: uyariZemin,
-      ustCubuk: ustCubuk,
-      ustMetin: ustMetin,
-      ustMetin2: ustMetin2,
-    );
+    return _kopya(murekkep2: k(0.92), murekkep3: k(0.84), cizgi: k(0.66), cizgi2: k(0.66), cizgiGuclu: murekkep);
   }
 
   @override
@@ -181,28 +128,28 @@ DersGrubu dersGrubu(String ders) {
 }
 
 DersRengi dersRengi(BuildContext c, String ders) {
-  final koyu = c.ake.koyu;
-  switch (dersGrubu(ders)) {
-    case DersGrubu.tr:
-      return koyu ? const DersRengi(Color(0xFFC79BE0), Color(0xFF413649)) : const DersRengi(Color(0xFF7B4A9B), Color(0xFFF2EDF5));
-    case DersGrubu.mat:
-      return koyu ? const DersRengi(Color(0xFF8FB4F0), Color(0xFF383A4B)) : const DersRengi(Color(0xFF2F5FA7), Color(0xFFEAEFF6));
-    case DersGrubu.fen:
-      return koyu ? const DersRengi(Color(0xFF5FC4CC), Color(0xFF313D46)) : const DersRengi(Color(0xFF17717A), Color(0xFFE8F1F2));
-    case DersGrubu.sos:
-      return koyu ? const DersRengi(Color(0xFFE0B050), Color(0xFF453A32)) : const DersRengi(Color(0xFF7C5A0B), Color(0xFFF2EEE7));
-    case DersGrubu.dil:
-      return koyu ? const DersRengi(Color(0xFFEE8FBF), Color(0xFF483444)) : const DersRengi(Color(0xFFA33C73), Color(0xFFF6ECF1));
-  }
+  final t = c.ake;
+  final m = switch (dersGrubu(ders)) { DersGrubu.tr => t.dersTr, DersGrubu.mat => t.dersMat, DersGrubu.fen => t.dersFen, DersGrubu.sos => t.dersSos, DersGrubu.dil => t.dersDil };
+  return DersRengi(m, Color.lerp(t.kagit, m, t.koyu ? 0.16 : 0.11)!); // web: --s-*-bg ile aynı karışım
 }
 
-/// Site yığını (tokens.css --f-body): önce "AKE Rakam" (yalnız U+0030-0039, Inter rakamları), harfler "AKE Sans" (Atkinson).
-/// AkeRakam dosyaları yalnız rakam içerdiği için harfler otomatik yedeğe (AkeSans) düşer; böylece sitedeki gibi sıfır eğik çizgisiz çizilir.
+/// Web ile aynı iki aile: arayüz Source Sans 3, soru ve çözüm metni Source Serif 4 (`tasarim-2.2/yazi`, SIL OFL).
 class AkeYazi {
-  static const govde = 'AkeRakam';
-  static const yedek = <String>['AkeSans'];
-  static const serif = 'AkeSerif';
-  static const rakam = 'AkeRakam';
+  static const govde = 'AkeArayuz';
+  static const yedek = <String>['AkeMetin'];
+  static const serif = 'AkeMetin';
+  static const serifYedek = <String>['AkeArayuz'];
+  static const rakam = 'AkeArayuz';
+  // Okuma metinleri: soru kökü, okuma parçası, şık, çözüm
+  static const soru = TextStyle(fontFamily: serif, fontFamilyFallback: serifYedek, fontSize: 19, height: 1.5);
+  static const parca = TextStyle(fontFamily: serif, fontFamilyFallback: serifYedek, fontSize: 18, height: 1.65);
+  static const sik = TextStyle(fontFamily: serif, fontFamilyFallback: serifYedek, fontSize: 18, height: 1.4);
+  static const cozum = TextStyle(fontFamily: serif, fontFamilyFallback: serifYedek, fontSize: 17, height: 1.55);
+}
+
+/// Köşe yarıçapları (web: --ake-kose-*).
+class AkeKose {
+  static const double sm = 4, md = 6, lg = 10;
 }
 
 /// [palet] ve [ozel]: Ayarlar → Görünüm seçimi (bkz. palet.dart). Varsayılan Mercan, özel renk yok = eski görünüm.
@@ -212,10 +159,10 @@ ThemeData akeTema({required bool koyu, String palet = 'mercan', Color? ozel, boo
   final t = kontrast ? taban.yuksekKontrast() : taban;
   final sema = ColorScheme(
     brightness: koyu ? Brightness.dark : Brightness.light,
-    primary: t.mercan,
-    onPrimary: t.mercanUstu,
-    secondary: t.mercanDeko,
-    onSecondary: t.mercanUstu,
+    primary: t.dolgu,
+    onPrimary: t.dolguUst,
+    secondary: t.murekkep,
+    onSecondary: t.kagit,
     error: t.yanlis,
     onError: t.kart,
     surface: t.kagit,
@@ -237,17 +184,22 @@ ThemeData akeTema({required bool koyu, String palet = 'mercan', Color? ozel, boo
             TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
           })
         : PageTransitionsTheme(builders: {for (final p in TargetPlatform.values) p: _SadeGecis(solma: hareket == 'azalt')}),
+    appBarTheme: AppBarTheme(backgroundColor: t.ustCubuk, foregroundColor: t.murekkep, surfaceTintColor: Colors.transparent, elevation: 0, scrolledUnderElevation: 0, shape: Border(bottom: BorderSide(color: t.cizgi)), titleTextStyle: TextStyle(fontFamily: AkeYazi.govde, fontFamilyFallback: AkeYazi.yedek, color: t.murekkep, fontSize: 18, fontWeight: FontWeight.w700)),
+    dialogTheme: DialogThemeData(backgroundColor: t.kart, surfaceTintColor: Colors.transparent, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AkeKose.lg)), titleTextStyle: TextStyle(fontFamily: AkeYazi.govde, fontFamilyFallback: AkeYazi.yedek, color: t.murekkep, fontSize: 20, fontWeight: FontWeight.w700), contentTextStyle: TextStyle(fontFamily: AkeYazi.govde, fontFamilyFallback: AkeYazi.yedek, color: t.murekkep2, fontSize: 16, height: 1.4)),
+    bottomSheetTheme: BottomSheetThemeData(backgroundColor: t.kart, surfaceTintColor: Colors.transparent, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AkeKose.lg)))),
+    snackBarTheme: SnackBarThemeData(backgroundColor: t.murekkep, contentTextStyle: TextStyle(fontFamily: AkeYazi.govde, fontFamilyFallback: AkeYazi.yedek, color: t.kagit, fontSize: 15, fontWeight: FontWeight.w600), actionTextColor: t.kagit, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AkeKose.md))),
+    textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: t.murekkep, textStyle: const TextStyle(fontFamily: AkeYazi.govde, fontFamilyFallback: AkeYazi.yedek, fontSize: 16, fontWeight: FontWeight.w600))),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: t.kart,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       labelStyle: TextStyle(color: t.murekkep2),
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide(color: t.cizgiGuclu)),
-      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide(color: t.cizgiGuclu)),
-      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide(color: t.mercan, width: 2)),
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(AkeKose.md), borderSide: BorderSide(color: t.cizgiGuclu)),
+      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AkeKose.md), borderSide: BorderSide(color: t.cizgiGuclu)),
+      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AkeKose.md), borderSide: BorderSide(color: t.murekkep, width: 2)),
     ),
-    textSelectionTheme: TextSelectionThemeData(cursorColor: t.mercan, selectionHandleColor: t.mercan),
-    progressIndicatorTheme: ProgressIndicatorThemeData(color: t.mercan, linearTrackColor: t.cizgi),
+    textSelectionTheme: TextSelectionThemeData(cursorColor: t.murekkep, selectionHandleColor: t.murekkep, selectionColor: t.mercan.withValues(alpha: 0.24)),
+    progressIndicatorTheme: ProgressIndicatorThemeData(color: t.mercanDeko, linearTrackColor: t.cizgi),
   );
 }
 
@@ -307,7 +259,7 @@ class _AkeDokunState extends State<AkeDokun> {
             duration: gecisSuresi(context, const Duration(milliseconds: 120), solma: true),
             child: DecoratedBox(
               position: DecorationPosition.foreground,
-              decoration: BoxDecoration(borderRadius: widget.yaricap ?? BorderRadius.circular(14), border: _odak ? Border.all(color: context.ake.mercan, width: 2) : null),
+              decoration: BoxDecoration(borderRadius: widget.yaricap ?? BorderRadius.circular(AkeKose.md), border: _odak ? Border.all(color: context.ake.murekkep, width: 2) : null),
               child: widget.child,
             ),
           ),
@@ -319,7 +271,7 @@ class _AkeDokunState extends State<AkeDokun> {
 
 enum DugmeTuru { dolu, cizgili, metin }
 
-/// Site düğmeleri: dolu mercan, çizgili, metin. 52 dp yükseklik, 10 dp yarıçap (AKE Design System 1.0).
+/// Düğmeler: dolu (ekranın asıl eylemi), çizgili, metin. 52 dp yükseklik, 6 dp yarıçap (Avlu).
 class AkeDugme extends StatelessWidget {
   final String etiket;
   final VoidCallback? basinca;
@@ -337,8 +289,8 @@ class AkeDugme extends StatelessWidget {
     Color zemin, yazi, kenar;
     switch (tur) {
       case DugmeTuru.dolu:
-        zemin = aktif ? t.mercan : t.girinti;
-        yazi = aktif ? t.mercanUstu : t.murekkep3;
+        zemin = aktif ? t.dolgu : t.girinti;
+        yazi = aktif ? t.dolguUst : t.murekkep3;
         kenar = Colors.transparent;
       case DugmeTuru.cizgili:
         zemin = Colors.transparent;
@@ -351,19 +303,19 @@ class AkeDugme extends StatelessWidget {
         }
       case DugmeTuru.metin:
         zemin = Colors.transparent;
-        yazi = aktif ? t.mercan : t.murekkep3;
+        yazi = aktif ? t.murekkep : t.murekkep3;
         kenar = Colors.transparent;
     }
     final govde = Container(
       constraints: BoxConstraints(minHeight: kompakt ? 48 : 52, minWidth: genis ? double.infinity : 0),
       padding: EdgeInsets.symmetric(horizontal: kompakt ? 16 : 20, vertical: kompakt ? 8 : 12),
-      decoration: BoxDecoration(color: zemin, borderRadius: BorderRadius.circular(10), border: Border.all(color: kenar)),
+      decoration: BoxDecoration(color: zemin, borderRadius: BorderRadius.circular(AkeKose.md), border: Border.all(color: kenar)),
       child: Row(mainAxisSize: genis ? MainAxisSize.max : MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
         if (simge != null) ...[Icon(simge, size: 20, color: yazi), const SizedBox(width: 8)],
-        Flexible(child: Text(etiket, textAlign: TextAlign.center, style: TextStyle(color: yazi, fontSize: kompakt ? 14 : 16, fontWeight: FontWeight.w700))),
+        Flexible(child: Text(etiket, textAlign: TextAlign.center, style: TextStyle(color: yazi, fontSize: kompakt ? 15 : 17, fontWeight: FontWeight.w600))),
       ]),
     );
-    final yuzey = camli ? ClipRRect(borderRadius: BorderRadius.circular(10), child: BackdropFilter(filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14), child: govde)) : govde;
+    final yuzey = camli ? ClipRRect(borderRadius: BorderRadius.circular(AkeKose.md), child: BackdropFilter(filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14), child: govde)) : govde;
     return AkeDokun(basinca: basinca, child: yuzey);
   }
 
@@ -371,7 +323,8 @@ class AkeDugme extends StatelessWidget {
   static bool aktifCam(BuildContext context) => camYuzeyiHesapla(context, CamAlani.of(context)).cam;
 }
 
-/// Kart: beyaz/koyu yüzey, ince çizgi, 12 dp yarıçap. [basinca] verilirse dokunulabilir kart olur.
+/// Bölüm: kutu yerine üstte tek ince çizgi (Avlu). İçerik sayfa kenarına hizalanır; [padding]'in yatay payı kullanılmaz.
+/// [renk], [kenar] ya da [basinca] verilirse gerçekten ayrı bir nesnedir ve düz yüzeyli kutu olarak çizilir.
 class KartKutu extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry padding;
@@ -379,28 +332,37 @@ class KartKutu extends StatelessWidget {
   final Color? kenar;
   final VoidCallback? basinca;
   final double yaricap;
-  const KartKutu({super.key, required this.child, this.padding = const EdgeInsets.all(16), this.renk, this.kenar, this.basinca, this.yaricap = 12});
+  /// Kutu biçimini açıkça seçer (boşsa renk/kenar/basinca'ya göre karar verilir).
+  final bool? kutu;
+  const KartKutu({super.key, required this.child, this.padding = const EdgeInsets.all(16), this.renk, this.kenar, this.basinca, this.yaricap = AkeKose.md, this.kutu});
 
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
-    final kutu = Container(
+    if (!(kutu ?? (renk != null || kenar != null || basinca != null))) {
+      final p = padding.resolve(Directionality.of(context));
+      return Container(
+        width: double.infinity,
+        padding: EdgeInsets.only(top: p.top, bottom: p.bottom),
+        decoration: BoxDecoration(border: Border(top: BorderSide(color: t.cizgi))),
+        child: child,
+      );
+    }
+    final ic = Container(
       width: double.infinity,
       padding: padding,
       decoration: BoxDecoration(
-        color: renk ?? t.kart,
+        color: renk ?? (basinca != null ? null : t.girinti),
         borderRadius: BorderRadius.circular(yaricap),
-        border: Border.all(color: kenar ?? t.cizgi),
-        boxShadow: t.koyu ? null : const [BoxShadow(color: Color(0x0D28232C), blurRadius: 2, offset: Offset(0, 1))],
+        border: kenar != null || basinca != null ? Border.all(color: kenar ?? t.cizgi) : null,
       ),
       child: child,
     );
-    return basinca == null ? kutu : AkeDokun(basinca: basinca, child: kutu);
+    return basinca == null ? ic : AkeDokun(basinca: basinca, child: ic);
   }
 }
 
-/// Solda renkli şerit taşıyan kart (sitedeki ders/konu kartları). Flutter, renkleri farklı kenarlığa
-/// yuvarlak köşe vermeyi desteklemez; bu yüzden kenarlık tek renk, şerit ise kırpılmış ayrı bir katmandır.
+/// Ders ya da konu satırı: solda ders renginde küçük kare, altta ince çizgi. Şerit ve renkli kutu yok (Avlu).
 class SolSeritKutu extends StatelessWidget {
   final Widget child;
   final Color serit;
@@ -417,9 +379,9 @@ class SolSeritKutu extends StatelessWidget {
     this.seritGenisligi = 4,
     this.renk,
     this.kenar,
-    this.yaricap = 12,
+    this.yaricap = AkeKose.sm,
     this.minYukseklik = 0,
-    this.padding = const EdgeInsets.fromLTRB(14, 12, 12, 12),
+    this.padding = const EdgeInsets.fromLTRB(0, 12, 0, 12),
   });
 
   @override
@@ -429,17 +391,62 @@ class SolSeritKutu extends StatelessWidget {
     return Container(
       width: double.infinity,
       constraints: BoxConstraints(minHeight: minYukseklik),
-      clipBehavior: Clip.antiAlias,
+      padding: EdgeInsets.only(top: ic.top, bottom: ic.bottom, left: renk == null ? 0 : 10, right: renk == null ? 0 : 10),
       decoration: BoxDecoration(
-        color: renk ?? t.kart,
-        borderRadius: BorderRadius.circular(yaricap),
-        border: Border.all(color: kenar ?? t.cizgi),
+        color: renk,
+        borderRadius: renk == null ? null : BorderRadius.circular(yaricap),
+        border: renk == null ? Border(bottom: BorderSide(color: kenar ?? t.cizgi)) : null,
       ),
-      child: Stack(children: [
-        Padding(padding: ic.copyWith(left: ic.left + seritGenisligi - 1), child: child),
-        Positioned(left: 0, top: 0, bottom: 0, width: seritGenisligi, child: ColoredBox(color: serit)),
+      child: Row(children: [
+        DersKaresi(serit),
+        const SizedBox(width: 10),
+        Expanded(child: child),
       ]),
     );
+  }
+}
+
+/// Ders rengi yalnız bu küçük karede görünür (web: `.pill[data-g]::before`).
+class DersKaresi extends StatelessWidget {
+  final Color renk;
+  final double boyut;
+  const DersKaresi(this.renk, {super.key, this.boyut = 8});
+  @override
+  Widget build(BuildContext context) => SizedBox(width: boyut, height: boyut, child: ColoredBox(color: renk));
+}
+
+/// Açıldığında kısa açıklamayı gösteren satır ("Nasıl hesaplanır?"). Öğrenciye gereken ayrıntı ekranda durmaz, istenince açılır.
+class KisaBilgi extends StatefulWidget {
+  final String baslik;
+  final String metin;
+  const KisaBilgi({super.key, required this.baslik, required this.metin});
+  @override
+  State<KisaBilgi> createState() => _KisaBilgiState();
+}
+
+class _KisaBilgiState extends State<KisaBilgi> {
+  bool _acik = false;
+  @override
+  Widget build(BuildContext context) {
+    final t = context.ake;
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Semantics(
+        button: true,
+        expanded: _acik,
+        label: widget.baslik,
+        excludeSemantics: true,
+        onTap: () => setState(() => _acik = !_acik),
+        child: AkeDokun(
+          basinca: () => setState(() => _acik = !_acik),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 48),
+            alignment: Alignment.centerLeft,
+            child: Text(widget.baslik, style: TextStyle(color: t.murekkep2, fontSize: 15, decoration: TextDecoration.underline, decorationColor: t.cizgiGuclu)),
+          ),
+        ),
+      ),
+      if (_acik) Padding(padding: const EdgeInsets.only(bottom: 10), child: Text(widget.metin, style: TextStyle(color: t.murekkep2, fontSize: 15, height: 1.45))),
+    ]);
   }
 }
 
@@ -462,15 +469,15 @@ class SecimCipi extends StatelessWidget {
           child: Container(
             constraints: const BoxConstraints(minHeight: 48, minWidth: 56),
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-            decoration: BoxDecoration(color: secili ? t.girinti : t.kart, borderRadius: BorderRadius.circular(12), border: Border.all(color: secili ? t.murekkep : t.cizgiGuclu, width: secili ? 1.6 : 1)),
+            decoration: BoxDecoration(color: secili ? t.murekkep : null, borderRadius: BorderRadius.circular(AkeKose.md), border: Border.all(color: secili ? t.murekkep : t.cizgiGuclu)),
             // Align(widthFactor: 1): Wrap içinde tam genişliğe yayılmaz, içeriği kadar geniş kalır.
             child: Align(
               alignment: Alignment.center,
               widthFactor: 1,
               heightFactor: 1,
               child: Row(mainAxisSize: MainAxisSize.min, children: [
-                if (secili) ...[Icon(Icons.check_rounded, size: 16, color: t.murekkep), const SizedBox(width: 4)],
-                Flexible(child: Text(etiket, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: secili ? t.murekkep : t.murekkep2))),
+                if (secili) ...[Icon(Icons.check_rounded, size: 16, color: t.kagit), const SizedBox(width: 4)],
+                Flexible(child: Text(etiket, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15, color: secili ? t.kagit : t.murekkep))),
               ]),
             ),
           ),
@@ -480,7 +487,7 @@ class SecimCipi extends StatelessWidget {
   }
 }
 
-/// Küçük hap biçimli etiket (örn. "0/5 tamam").
+/// Kısa durum yazısı (örn. "0/5 tamam"). Kapsül değildir; [zemin] yalnız durum rengi taşıyan küçük etiketlerde kullanılır.
 class Hap extends StatelessWidget {
   final String metin;
   final Color? zemin;
@@ -490,13 +497,68 @@ class Hap extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.ake;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(color: zemin ?? t.mercanYumusak, borderRadius: BorderRadius.circular(999)),
-      child: Text(metin, style: TextStyle(color: yazi ?? t.mercan, fontWeight: FontWeight.w700, fontSize: 12.5)),
+      padding: zemin == null ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: zemin == null ? null : BoxDecoration(color: zemin, borderRadius: BorderRadius.circular(AkeKose.sm)),
+      child: Text(metin, style: TextStyle(color: yazi ?? t.murekkep2, fontWeight: FontWeight.w600, fontSize: 14)),
     );
   }
 }
 
-/// Rakamlar için site yazı tipi (AKE Rakam).
+/// Bölmeli seçicide bir dilimin yüzeyi (web `.seg button`).
+BoxDecoration dilimSusu(AkeTok t, bool secili) => BoxDecoration(
+      color: secili ? (t.koyu ? t.yukselen : t.kart) : null,
+      borderRadius: BorderRadius.circular(AkeKose.sm),
+      border: Border.all(color: secili && !t.koyu ? t.cizgi : Colors.transparent),
+    );
+
+/// Dilim yazısı: seçili mürekkep ve kalın, öbürü ikincil.
+TextStyle dilimYazisi(AkeTok t, bool secili, {bool kapali = false, double boyut = 15}) => TextStyle(fontSize: boyut, fontWeight: secili && !kapali ? FontWeight.w700 : FontWeight.w600, color: kapali ? t.murekkep3 : (secili ? t.murekkep : t.murekkep2));
+
+/// Bölmeli seçicinin girintili zemini.
+class DilimZemini extends StatelessWidget {
+  final Widget child;
+  const DilimZemini({super.key, required this.child});
+  @override
+  Widget build(BuildContext context) => Container(padding: const EdgeInsets.all(3), decoration: BoxDecoration(color: context.ake.girinti, borderRadius: BorderRadius.circular(AkeKose.md)), child: child);
+}
+
+/// Bölmeli seçici (web `.seg`): girintili zemin üstünde seçili dilim yükselir. Sığmazsa ikinci satıra geçer; her dilim en az 48 dp.
+class Bolmeli<T> extends StatelessWidget {
+  final List<(T, String)> secenekler;
+  final T secili;
+  final ValueChanged<T>? secince;
+  final String Function(T)? anahtar;
+  const Bolmeli({super.key, required this.secenekler, required this.secili, required this.secince, this.anahtar});
+  @override
+  Widget build(BuildContext context) {
+    final t = context.ake;
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(color: t.girinti, borderRadius: BorderRadius.circular(AkeKose.md)),
+      child: Wrap(spacing: 2, runSpacing: 2, children: [
+        for (final (k, ad) in secenekler)
+          Semantics(
+            key: anahtar == null ? null : ValueKey(anahtar!(k)),
+            button: true,
+            selected: k == secili,
+            label: ad,
+            child: ExcludeSemantics(
+              child: AkeDokun(
+                basinca: secince == null ? null : () => secince!(k),
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  decoration: dilimSusu(t, k == secili),
+                  child: Align(widthFactor: 1, heightFactor: 1, child: Text(ad, style: dilimYazisi(t, k == secili))),
+                ),
+              ),
+            ),
+          ),
+      ]),
+    );
+  }
+}
+
+/// Sayılar: arayüz yazısı, eşit genişlikte rakamlar.
 TextStyle rakamStili(Color renk, double boyut, {FontWeight agirlik = FontWeight.w700}) =>
-    TextStyle(fontFamily: AkeYazi.rakam, fontFamilyFallback: AkeYazi.yedek, fontSize: boyut, fontWeight: agirlik, color: renk, height: 1.05);
+    TextStyle(fontFamily: AkeYazi.rakam, fontFamilyFallback: AkeYazi.yedek, fontSize: boyut, fontWeight: agirlik, color: renk, height: 1.05, letterSpacing: boyut >= 24 ? -0.035 * boyut : 0, fontFeatures: const [FontFeature.liningFigures(), FontFeature.tabularFigures()]);

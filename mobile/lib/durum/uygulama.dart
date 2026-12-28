@@ -57,7 +57,7 @@ class UygulamaModeli extends ChangeNotifier {
   String yazi = 'n';
   /// Açılış animasyonu sıklığı: 'ilk' | 'gun' | 'her' | 'kapali'. Mevcut 'acilis' kaydı kullanılır (eski 'kapali' aynen geçerli; eski '1' = 'ilk').
   String acilisSiklik = 'ilk';
-  /// Hangi açılış oynasın: 'esik' (Eşik Kapısı; yeni kullanıcıda varsayılan) | 'ake' (uygulamanın eski girişi; eski kullanıcıda varsayılan) | 'iz' | 'yogunlas' | 'sayfa' (site `ake.acilis` değerleri). Yalnız bu cihazda saklanır.
+  /// Hangi açılış oynasın: 'esik' (Eşik Kapısı; yeni kullanıcıda varsayılan) | 'ake' (kısa işaret; eski kullanıcıda varsayılan) | 'iz' | 'yogunlas' | 'sayfa' (site `ake.acilis` değerleri). Yalnız bu cihazda saklanır.
   String acilisTur = 'ake';
   /// Kayıtlı seçim okundu mu (okunmadan hiçbir animasyon başlamaz).
   bool acilisTurBelli = false;

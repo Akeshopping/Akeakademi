@@ -536,7 +536,7 @@ main.adm-main{padding-block:18px calc(48px + env(safe-area-inset-bottom,0px))}
 /* ---- dar ekran güvenliği: giriş düğmesi ve sayaç logo yazısının üstüne binmesin ---- */
 .brand{flex:0 1 auto;overflow:hidden}.top-in>.giris-btn,.top-in>.tema-btn,.top-in>.chip-cd{flex-shrink:0}
 @media (max-width:350px){.brand .wm span{display:none}}
-@media (max-width:360px){.top-in .brand .wm,.top-in .tema-btn{display:none}}
+@media (max-width:360px){.top-in:has(.giris-btn) .tema-btn{display:none}}   /* logo her genişlikte görünür; misafirde giriş düğmesine yer açmak için tema düğmesi gizlenir (Ayarlar'da var) */
 .hak-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .veri-uyari{display:flex;gap:12px;align-items:flex-start}
 

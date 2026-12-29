@@ -18,6 +18,22 @@ ISLER = [dict(ad='telefon', grup='telefon', **APK), dict(ad='iphone-2', grup='ip
          dict(ad='ipad', grup='ipad', **IOS), dict(ad='ipad-safari', grup='ipad', **SAF)]   # iPad: sağlayıcının kataloğunda yoksa CIHAZ_YOK yazılır; iPhone sonucu iPad yerine geçmez
 
 
+def is_sec(istenen, isler=ISLER):
+    """AKE_ISLER: virgülle ayrılmış iş adları, yazılan sırayla. Boşsa hepsi. Bilinmeyen ad kota harcamadan durdurur."""
+    adlar = [x.strip() for x in (istenen or '').split(',') if x.strip()]
+    yok = [a for a in adlar if a not in {i['ad'] for i in isler}]
+    if yok: raise Durdu('bilinmeyen iş: ' + ', '.join(yok))
+    return [next(i for i in isler if i['ad'] == a) for a in adlar] or isler
+
+
+def video_kucult(d):
+    """Koşunun ekran kaydı kanıt dalına sığacak boya iner (kare sayısı korunur). Olmazsa asıl dosya kalır."""
+    for v in [x for x in d.rglob('*.mp4') if not x.name.startswith('kayit-')]:
+        y = d / f'kayit-{v.stem}.mp4'
+        r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(v), '-an', '-vf', 'scale=-2:1100', '-c:v', 'libx264', '-crf', '30', '-preset', 'veryfast', '-fps_mode', 'passthrough', str(y)], capture_output=True)
+        if r.returncode == 0 and y.stat().st_size: v.unlink()
+
+
 def ayar_oku(yol='cihaz_paketi/fiziksel.json'):
     a = json.loads(pathlib.Path(yol).read_text(encoding='utf-8')); s = a.get('saglayici')
     if not s: raise Durdu('FİZİKSEL SAĞLAYICI BAĞLI DEĞİL: hiçbir gerçek cihazda test yapılmadı (docs/cihaz-testleri.md)')
@@ -72,7 +88,7 @@ def yurut(sg, defter, isler=ISLER, kok=pathlib.Path('kanit-cihaz'), commit='', o
             sg.maliyet_denetimi(); yer = defter.ayir({'is': is_['ad'], 'commit': commit, 'cihaz': c, 'kosu': os.environ.get('GITHUB_RUN_ID', 'yerel'), 'deneme': os.environ.get('GITHUB_RUN_ATTEMPT', '1')}, sg.son24_kosu)
         except Durdu as e: dur = e; satir.append({**r, 'sonuc': 'KOTA' if isinstance(e, KotaDoldu) else 'DURDU', 'neden': str(e)}); continue
         d = kok / f'fiziksel-{is_["ad"]}'; d.mkdir(parents=True, exist_ok=True); bas = dt.datetime.now(dt.timezone.utc)
-        k = sg.kos(is_, c, d); goruntu(d)
+        k = sg.kos(is_, c, d); goruntu(d); video_kucult(d)
         k = {**r, 'cihaz': c['ad'], 'model': c['model'], 'isletim_sistemi': ('iOS ' if is_['tur'] == 'ios' else 'Android API ') + c['surum'], 'kota_yeri': yer, 'baslangic': bas.isoformat(timespec='seconds'), 'bitis': dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'), **k}
         (d / 'cihaz.txt').write_text(f"AKE_ORTAM|FIZIKSEL ({sg.ad}) {c['ad']} [{c['model']}] {k['isletim_sistemi']}\nAKE_ORTAM|commit {commit} · matris {k['matris']} · {k['adres'] or ''}\n", encoding='utf-8')
         if ozetle(is_, d): k['sonuc'] = 'KALDI'
@@ -124,7 +140,7 @@ def main(k):
             m = '## Kurtarılan koşu kaydı (YENİ TEST KOŞMADI, kota harcanmadı)\n' + '\n'.join('- ' + x for x in sg.kurtar(os.environ['AKE_KOVA'], ad, d)) + '\n'; print(m); (d / 'cihaz.txt').write_text(f'AKE_ORTAM|kurtarılan koşu {ad}\n', encoding='utf-8'); ozetle({}, d); print((d / 'ozet.md').read_text(encoding='utf-8') if (d / 'ozet.md').exists() else 'özet yok')
             if oz: open(oz, 'a', encoding='utf-8').write(m)
             return 0
-        satir = yurut(sg, Defter(os.environ['GITHUB_REPOSITORY'], sg.ad, commit), commit=commit)
+        satir = yurut(sg, Defter(os.environ['GITHUB_REPOSITORY'], sg.ad, commit), commit=commit, isler=is_sec(os.environ.get('AKE_ISLER')))
     except Durdu as e:
         if k != 'kos': print('DURDU:', e); return 1
         satir = [dict(tur='FIZIKSEL', saglayici='-', commit=commit, sonuc='DURDU', neden=str(e), **{'is': i['ad']}) for i in ISLER]

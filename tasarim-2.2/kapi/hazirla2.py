@@ -48,3 +48,5 @@ for e,t in(("gun","acik"),("gece","koyu")):
     for k in range(24): yaz([f"acilis/saat-{k:02d}-{e}.png",f"adene/saat-{min(3,k*4//24):02d}-{e}.png"],f"saat-{t}-{k:02d}",1300,72)
     for a in(0,1): yaz([f"odak/yatay-{e}-{a}.png"],f"odak-yatay-{t}-{a}",1700,86); yaz([f"odak/dikey-{e}-{a}.png"],f"odak-dikey-{t}-{a}",820,86)
 print(round(top/1e6,2),"MB  eksik:",len(eksik),eksik[:6])
+# duvara işlenen sabit kapı kaldırılır (çift kapı olmasın): tek_kapi.py
+import subprocess; subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),"tek_kapi.py")],check=True)

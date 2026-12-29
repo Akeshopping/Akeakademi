@@ -73,9 +73,10 @@ jobs:
           kalan=0
           for T in iPhone iPad; do
             U=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('$T')][-1])")
-            xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" -b; xcrun simctl list devices booted
+            xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" -b; xcrun simctl list devices booted | grep Booted
+            xcrun simctl launch "$U" com.apple.mobilesafari || true; sleep 60   # ilk açılıştaki veri taşıma işi sürerken sürücü düşüyordu (koşu 52621337644)
             k=$(echo "$T" | tr A-Z a-z); TARAYICI="ios-$k" CIHAZ="$k" KANIT="kanit/$k" node --no-warnings tests/yayin/islev.mjs || kalan=1
-            xcrun simctl shutdown "$U"
+            pkill -9 -x safaridriver || true; xcrun simctl shutdown "$U"
           done
           exit $kalan
       - name: Küçük kanıt görüntüleri (günlüğe; sentetik hesap)

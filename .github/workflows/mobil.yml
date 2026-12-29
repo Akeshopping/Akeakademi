@@ -27,6 +27,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
+      - run: git fetch -q --depth=1 origin f390054bb3906aedc6faeb73b0e662fa2bfa3d0c   # soruların cevaplı kaynağı yalnız geçmişte: testler karşılaştırma için okur
       - uses: actions/setup-node@v5
         with:
           node-version: '22'

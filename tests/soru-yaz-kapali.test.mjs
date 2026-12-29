@@ -37,6 +37,6 @@ test("19-24) bayrak yokken V2 API 404 ve D1 şeması dokunulmaz; /api/sorular le
   const mod = await import("../functions/api/sorular.js");
   const r = await mod.onRequest({ request: new Request("https://akeakademi.com/api/sorular"), env: T.env });
   const j = await r.json(); const liste = Array.isArray(j) ? j : (j.sorular || j.q || []);
-  assert.ok(liste.length >= 3 && liste.every(q => q.q && q.a !== undefined)); assert.deepEqual(sutunlar().filter(c => KANONIK.includes(c)), []);
+  assert.ok(liste.length >= 3 && liste.every(q => q.q && q.a === undefined && q.x === undefined)); assert.deepEqual(sutunlar().filter(c => KANONIK.includes(c)), []);
   assert.equal(DB.sayac.sql.filter(s => /ALTER TABLE|soru_oturum|soru_sec_/i.test(s)).length, 0);
 });

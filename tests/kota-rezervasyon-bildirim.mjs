@@ -2,6 +2,7 @@
 // onaylanmadan hak düşmemeli; "Kaydet ve çık" + "Devam et" ikinci kez hak düşmemeli. Gerçek Chromium + gerçek index.html + SENTETİK arka uç.
 // Çalıştırma: node tests/kota-rezervasyon-bildirim.mjs
 import { createRequire } from "module"; import http from "node:http"; import { readFileSync } from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+import { anahtarEnjekte } from "./yardimci/web-sahte.mjs";
 const require = createRequire(process.cwd() + "/"); const pw = require("playwright");
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const srv = http.createServer((q, r) => { const f = q.url.split("?")[0]; if (f === "/" || f === "/index.html") { r.setHeader("content-type", "text/html; charset=utf-8"); return r.end(readFileSync(KOK + "/index.html")); } r.statusCode = 404; r.end(); });
@@ -26,6 +27,7 @@ async function sayfa(ucretli) {
     }
     return r.fulfill(J({}, y === "veri" ? 200 : 404));
   });
+  await anahtarEnjekte(p);
   await p.goto(URL0 + "#bugun", { waitUntil: "load" }); await p.waitForFunction(() => HESAP.hazir, null, { timeout: 8000 }); await p.waitForTimeout(400);
   return { c, p, kota };
 }

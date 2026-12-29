@@ -28,6 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ github.event.pull_request.head.sha }}" }
+      - run: git fetch -q --depth=1 origin f390054bb3906aedc6faeb73b0e662fa2bfa3d0c   # soruların cevaplı kaynağı yalnız geçmişte: testler karşılaştırma için okur
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install --no-save --no-audit --no-fund playwright miniflare@4 esbuild
@@ -35,6 +36,12 @@ jobs:
       - name: İşlev testi
         env: { TARAYICI: "${{ matrix.t }}", CIHAZ: "${{ matrix.c }}", KANIT: kanit, SORU: "${{ matrix.soru || 'canli' }}" }
         run: node --no-warnings tests/yayin/islev.mjs
+      - name: Cevap gizliliği (yalnız Chrome)
+        if: matrix.t == 'chrome'
+        env: { KANIT: kanit/cevap-gizli, YUK_PAKET: "${{ github.workspace }}/node_modules" }
+        run: |
+          mkdir -p "$RUNNER_TEMP/ana" && git archive f390054bb3906aedc6faeb73b0e662fa2bfa3d0c index.html ayar.js sorular functions lib | tar x -C "$RUNNER_TEMP/ana"
+          CHROME_YOLU="$(which google-chrome)" ANA="$RUNNER_TEMP/ana" node --no-warnings tests/yayin/cevap-gizli.mjs
   apple:
     if: github.event.label.name == 'yayin-islev'
     name: "${{ matrix.ad }}"
@@ -51,6 +58,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ github.event.pull_request.head.sha }}" }
+      - run: git fetch -q --depth=1 origin f390054bb3906aedc6faeb73b0e662fa2bfa3d0c   # soruların cevaplı kaynağı yalnız geçmişte: testler karşılaştırma için okur
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install --no-save --no-audit --no-fund playwright miniflare@4 esbuild

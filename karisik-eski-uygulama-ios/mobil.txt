@@ -1,0 +1,42 @@
+getpwuid_r did not find a match for uid 501
+Filtering the log data using "process == "Runner" AND (composedMessage CONTAINS "AKE_UCTAN" OR composedMessage CONTAINS "flutter:")"
+Timestamp               Ty Process[PID:TID]
+2026-12-29 14:40:39.014 Df Runner[60273:2ad5f] (Flutter) flutter: The Dart VM service is listening on http://127.0.0.1:50288/WXUrPQO5T4o=/
+2026-12-29 14:40:39.968 Df Runner[60273:2ad02] (Flutter) flutter: 00:00 +0: karışık test: site ve uygulama gerçek sunucu koduyla
+2026-12-29 14:40:41.235 Df Runner[60273:2ad02] (Flutter) flutter: AKE_UCTAN|kip: eski-uygulama
+2026-12-29 14:41:14.612 Df Runner[60273:2ad02] (Flutter) flutter: AKE_UCTAN|geçti: DIL: günün iki konusu sitede ve uygulamada aynı
+2026-12-29 14:41:43.557 Df Runner[60273:2ad02] (Flutter) flutter: AKE_UCTAN|KALDI|Expected: true   Actual: <false> öneriler bitti kartı ekrana gelmedi  · #4      _extension#0.gelsin (file:///Users/runner/work/Akeakademi/onceki/mobile/integration_test/karisik_uctan_uca_test.dart:64:69) ← #5      main.gunSonu (file:///Users/runner/work/Akeakademi/onceki/mobile/integration_test/karisik_uctan_uca_test.dart:152:5) ← #6      main.uyum (file:///Users/runner/work/Akeakademi/onceki/mobile/integration_test/karisik_uctan_uca_test.dart:199:45) ← #7      main.<anonymous closure> (file:///Users/runner/work/Akeakademi/onceki/mobile/integration_test/karisik_uctan_uca_test.dart:337:37)
+2026-12-29 14:41:46.375 Df Runner[60273:2ad02] (Flutter) flutter: ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+2026-12-29 14:41:46.375 Df Runner[60273:2ad02] (Flutter) flutter: The following TestFailure was thrown running a test:
+2026-12-29 14:41:46.375 Df Runner[60273:2ad02] (Flutter) flutter: Expected: true
+2026-12-29 14:41:46.375 Df Runner[60273:2ad02] (Flutter) flutter:   Actual: <false>
+2026-12-29 14:41:46.375 Df Runner[60273:2ad02] (Flutter) flutter: öneriler bitti kartı ekrana gelmedi
+2026-12-29 14:41:46.375 Df Runner[60273:2ad02] (Flutter) flutter:
+2026-12-29 14:41:46.375 Df Runner[60273:2ad02] (Flutter) flutter: When the exception was thrown, this was the stack:
+2026-12-29 14:41:46.375 Df Runner[60273:2ad02] (Flutter) flutter: #4      _extension#0.gelsin (file:///Users/runner/work/Akeakademi/onceki/mobile/integration_test/karisik_uctan_uca_test.dart:64:69)
+2026-12-29 14:41:46.375 Df Runner[60273:2ad02] (Flutter) flutter: <asynchronous suspension>
+2026-12-29 14:41:46.376 Df Runner[60273:2ad02] (Flutter) flutter: #5      main.gunSonu (file:///Users/runner/work/Akeakademi/onceki/mobile/integration_test/karisik_uctan_uca_test.dart:152:5)
+2026-12-29 14:41:46.376 Df Runner[60273:2ad02] (Flutter) flutter: <asynchronous suspension>
+2026-12-29 14:41:46.376 Df Runner[60273:2ad02] (Flutter) flutter: #6      main.uyum (file:///Users/runner/work/Akeakademi/onceki/mobile/integration_test/karisik_uctan_uca_test.dart:199:45)
+2026-12-29 14:41:46.376 Df Runner[60273:2ad02] (Flutter) flutter: <asynchronous suspension>
+2026-12-29 14:41:46.376 Df Runner[60273:2ad02] (Flutter) flutter: #7      main.<anonymous closure> (file:///Users/runner/work/Akeakademi/onceki/mobile/integration_test/karisik_uctan_uca_test.dart:337:37)
+2026-12-29 14:41:46.376 Df Runner[60273:2ad02] (Flutter) flutter: <asynchronous suspension>
+2026-12-29 14:41:46.376 Df Runner[60273:2ad02] (Flutter) flutter: #8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+2026-12-29 14:41:46.376 Df Runner[60273:2ad02] (Flutter) flutter: <asynchronous suspension>
+2026-12-29 14:41:46.376 Df Runner[60273:2ad02] (Flutter) flutter: #9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+2026-12-29 14:41:46.377 Df Runner[60273:2ad02] (Flutter) flutter: <asynchronous suspension>
+2026-12-29 14:41:46.377 Df Runner[60273:2ad02] (Flutter) flutter: #10     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+2026-12-29 14:41:46.377 Df Runner[60273:2ad02] (Flutter) flutter: <asynchronous suspension>
+2026-12-29 14:41:46.377 Df Runner[60273:2ad02] (Flutter) flutter:
+2026-12-29 14:41:46.377 Df Runner[60273:2ad02] (Flutter) flutter: This was caught by the test expectation on the following line:
+2026-12-29 14:41:46.377 Df Runner[60273:2ad02] (Flutter) flutter:   file:///Users/runner/work/Akeakademi/onceki/mobile/integration_test/karisik_uctan_uca_test.dart line 64
+2026-12-29 14:41:46.377 Df Runner[60273:2ad02] (Flutter) flutter: The test description was:
+2026-12-29 14:41:46.377 Df Runner[60273:2ad02] (Flutter) flutter:   karışık test: site ve uygulama gerçek sunucu koduyla
+2026-12-29 14:41:46.377 Df Runner[60273:2ad02] (Flutter) flutter: ════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-29 14:41:46.380 Df Runner[60273:2ad02] (Flutter) flutter: 01:06 +0: karışık test: site ve uygulama gerçek sunucu koduyla [E]
+2026-12-29 14:41:46.380 Df Runner[60273:2ad02] (Flutter) flutter:   Test failed. See exception logs above.
+  The test description was: karışık test: site ve uygulama gerçek sunucu koduyla
+2026-12-29 14:41:46.381 Df Runner[60273:2ad02] (Flutter) flutter:
+2026-12-29 14:41:46.390 Df Runner[60273:2ad02] (Flutter) flutter: 01:06 +0 -1: (tearDownAll)
+2026-12-29 14:41:46.398 Df Runner[60273:2ad02] (Flutter) flutter: 01:06 +1 -1: Some tests failed.
+Child process terminated with signal 15: Terminated

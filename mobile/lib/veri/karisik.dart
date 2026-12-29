@@ -12,9 +12,13 @@ const Map<String, Map<String, int>> kKarisik = {
 
 String karisikAlan(String alan) => kKarisik.containsKey(alan) ? alan : 'TYT';
 
-/// Havuzda bu test için bulunan soru sayısı; havuz okunmadıysa ya da hiç soru yoksa null (sayıyı sunucu belirler).
+/// Havuzda bu test için bulunan soru sayısı (ders başına en çok tablodaki kadar; öğrencinin bildirdiği sorular sayılmaz).
+/// Havuz okunmadıysa ya da hiç soru yoksa null (sayıyı sunucu belirler).
 int? karisikStok(String alan, Ozet? havuz) {
   if (havuz == null) return null;
-  final n = kKarisik[karisikAlan(alan)]!.entries.fold(0, (a, e) { final s = havuz.dersToplami(e.key); return a + (s < e.value ? s : e.value); });
+  var n = 0;
+  for (final e in kKarisik[karisikAlan(alan)]!.entries) {
+    n += (havuz.dersToplami(e.key) - (havuz.bildirilen[e.key] ?? 0)).clamp(0, e.value);
+  }
   return n == 0 ? null : n;
 }

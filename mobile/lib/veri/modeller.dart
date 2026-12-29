@@ -289,7 +289,9 @@ class Ozet {
   final Map<String, Map<String, int>> konular;
   /// ders → konu → zorluk (1 kolay · 2 orta · 3 zor) → soru sayısı. Sunucu özeti zorluk kırılımı vermediyse boştur (stok bilinmez).
   final Map<String, Map<String, Map<int, int>>> zorlukStoku;
-  const Ozet({required this.toplam, required this.konular, this.zorlukStoku = const {}});
+  /// ders → bu hesabın bildirdiği (artık kendisine gelmeyen) soru sayısı. Eski sunucu göndermez: boş kalır.
+  final Map<String, int> bildirilen;
+  const Ozet({required this.toplam, required this.konular, this.zorlukStoku = const {}, this.bildirilen = const {}});
   factory Ozet.fromJson(Map<String, dynamic> j) {
     final k = <String, Map<String, int>>{};
     final z = <String, Map<String, Map<int, int>>>{};
@@ -313,7 +315,7 @@ class Ozet {
       if (m.isNotEmpty) k[ders] = m;
       if (zm.isNotEmpty) z[ders] = zm;
     });
-    return Ozet(toplam: (j['toplam'] as num?)?.toInt() ?? 0, konular: k, zorlukStoku: z);
+    return Ozet(toplam: (j['toplam'] as num?)?.toInt() ?? 0, konular: k, zorlukStoku: z, bildirilen: {if (j['bildirilen'] is Map) for (final e in (j['bildirilen'] as Map).entries) if (e.value is num) '${e.key}': (e.value as num).toInt()});
   }
   int dersToplami(String ders) => (konular[ders] ?? const <String, int>{}).values.fold(0, (a, b) => a + b);
 

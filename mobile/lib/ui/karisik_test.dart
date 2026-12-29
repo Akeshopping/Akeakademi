@@ -35,8 +35,7 @@ Future<void> karisikTestBaslat(BuildContext context, UygulamaModeli model) async
       // Liste okunamadı: yarım test silinmediği için yenisini açmak onu bozmaz; bağlantı yoksa hatayı soru ekranı söyler.
     }
     if (!context.mounted || model.kullanici?.id != hesap) return;
-    final alan = karisikAlan(model.sonVeri?.alan ?? '');
-    Widget ekran = SoruEkrani(model: model, adet: kKarisikAdet, karisik: alan, stok: karisikStok(alan, model.havuz));
+    Widget ekran = SoruEkrani(model: model, adet: kKarisikAdet, karisik: karisikAlan(model.sonVeri?.alan ?? ''));
     if (yarim != null) {
       final a = yarim, secim = await showDialog<_Secim>(context: context, builder: (c) => _YarimTest(a));
       if (secim == null || !context.mounted || model.kullanici?.id != hesap) return;

@@ -11,6 +11,7 @@ import '../veri/api.dart';
 import '../veri/hak_hesabi.dart';
 import '../veri/ilerleme.dart';
 import '../veri/katalog.dart';
+import '../veri/karisik.dart';
 import '../veri/modeller.dart';
 import '../veri/ses_metni.dart';
 import 'ake_tasarim.dart';
@@ -82,6 +83,9 @@ class _SoruEkraniState extends State<SoruEkrani> {
 
   AkeApi get _api => widget.model.api;
 
+  /// Seçimin stoku; karışık testte havuz özetinden hesaplanır.
+  int? get _stok => widget.karisik == null ? widget.stok : karisikStok(widget.karisik!, widget.model.havuz);
+
   @override
   void initState() {
     super.initState();
@@ -98,11 +102,13 @@ class _SoruEkraniState extends State<SoruEkrani> {
     }
     if (SoruEkrani.hakBildirimiAcik) {
       HesapDurumu? d;
+      final havuz = widget.karisik == null ? null : widget.model.havuzuYenile().timeout(const Duration(seconds: 5), onTimeout: () {}); // düşecek hak güncel sayıyla gösterilir
       try {
         d = await _api.hesapDurumu(beklenenHesap: widget.model.kullanici?.id);
       } catch (_) {
         d = widget.model.hesapDurumu;
       }
+      await havuz;
       if (!mounted) return;
       if (d != null && d.ucretsizVar && !d.paketli && (d.kalanSoru ?? 0) >= 1) {
         setState(() {
@@ -241,7 +247,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
     try {
       final s = await _api.bitir(o.oturum);
       if (!mounted) return;
-      await Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => SonucEkrani(model: widget.model, sonuc: s, oturum: o.oturum, yeni: widget.yeni, ders: widget.ders, konu: widget.konu, zorluk: widget.zorluk, ara: widget.ara, adet: widget.adet, stok: widget.stok, donusEtiketi: widget.donusEtiketi, donusBildir: widget.donusBildir, tekrar: widget.tekrar != null, haric: widget.haric, karisik: widget.karisik)));
+      await Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => SonucEkrani(model: widget.model, sonuc: s, oturum: o.oturum, yeni: widget.yeni, ders: widget.ders, konu: widget.konu, zorluk: widget.zorluk, ara: widget.ara, adet: widget.adet, stok: _stok, donusEtiketi: widget.donusEtiketi, donusBildir: widget.donusBildir, tekrar: widget.tekrar != null, haric: widget.haric, karisik: widget.karisik)));
     } catch (e) {
       if (mounted) {
         setState(() => _cevapHatasi = e);
@@ -302,11 +308,11 @@ class _SoruEkraniState extends State<SoruEkrani> {
   }
 
   Widget _hakBildirimi() {
-    final h = hakHesabi(istenen: widget.adet, kalan: _hak?.kalanSoru ?? 0, stok: widget.stok);
+    final h = hakHesabi(istenen: widget.adet, kalan: _hak?.kalanSoru ?? 0, stok: _stok);
     final n = h.ayrilacak;
     final kisaltma = switch (h.neden) {
       HakKisaltma.yok => '',
-      HakKisaltma.stok => ' (bu seçimde ${widget.stok} soru var)',
+      HakKisaltma.stok => ' (bu seçimde $_stok soru var)',
       HakKisaltma.hak => ' (kalan hakkına göre kısaldı)',
     };
     return KeyedSubtree(

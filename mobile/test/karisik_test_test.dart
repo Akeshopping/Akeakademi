@@ -86,6 +86,15 @@ void main() {
     await t.tap(_dugme);
     await t.pumpAndSettle();
     expect(find.text('Başla · 4 soru hakkı'), findsOneWidget, reason: 'geometriden 2, fizikten 2');
+    await t.tap(find.text('Vazgeç'));
+    await t.pumpAndSettle();
+    // Uygulama açıkken sayılar değişti ve öğrenci fizikten bir soru bildirdi: bildirim güncel sayıyı söyler.
+    ((s.ozetOzel!['dersler'] as Map)).remove('geo');
+    final f = ((s.ozetOzel!['dersler'] as Map)['fizik'] as Map)['toplam'] as int;
+    s.ozetOzel!['bildirilen'] = {'fizik': f - 1};
+    await t.tap(_dugme);
+    await t.pumpAndSettle();
+    expect(find.text('Başla · 1 soru hakkı'), findsOneWidget);
     await t.pumpWidget(const SizedBox());
   });
 

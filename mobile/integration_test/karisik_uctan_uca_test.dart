@@ -1,6 +1,6 @@
 // GERÇEK UÇTAN UCA · karışık test, uygulama yarısı. Ana sayfadaki düğmeden başlar; gerçek HTTP ile YALITILMIŞ sunucuya (tests/uctan-uca/karisik.mjs: gerçek functions/ kodu, bellekte veritabanı) bağlanır.
 // Aynı yapay hesapta site de aynı testi açar; sonuçlar veritabanından okunur. Sahte sunucu yoktur, Production adresinde çalışmaz.
-// Kip sunucudan okunur: tam · eski-uygulama · eski-sunucu. Yalnız iki sürümde de bulunan arayüz kullanılır: aynı dosya önceki uygulama sürümüyle de derlenir.
+// Kip sunucudan okunur: tam · eski-uygulama · eski-sunucu · gecis-1 · gecis-2 (yayın sırası provası). Yalnız iki sürümde de bulunan arayüz kullanılır: aynı dosya önceki uygulama sürümüyle de derlenir.
 // Çalıştırma: SENARYO=karisik mobile/tool/uctan_uca.sh (Android emülatörü) · mobile/tool/uctan_uca_ios.sh (iPhone simülatörü)
 import 'dart:convert';
 import 'dart:io';
@@ -101,9 +101,9 @@ extension on WidgetTester {
 
 class _Hesap {
   final String eposta;
-  final BellekDeposu depo = BellekDeposu();
-  final BellekAyar ayar = BellekAyar({'acilis': 'kapali'});
-  _Hesap(this.eposta);
+  final OturumDeposu depo;
+  final AyarDeposu ayar;
+  _Hesap(this.eposta, {OturumDeposu? depo, AyarDeposu? ayar}) : depo = depo ?? BellekDeposu(), ayar = ayar ?? BellekAyar({'acilis': 'kapali'});
 }
 
 void main() {
@@ -128,10 +128,7 @@ void main() {
     return m;
   }
 
-  /// Hesap sitede açılır; öğrenci sabah uygulamaya girer (günün iki konusu seçilir), konuları bitirir ve uygulamayı yeniden açar.
-  Future<UygulamaModeli> gunSonu(WidgetTester t, _Hesap h, String alan, {bool paket = false}) async {
-    final web = (await _kumanda('profil', {'eposta': h.eposta, 'alan': alan, 'paket': paket ? '1' : '0'}))['konular'];
-    await ac(t, h);
+  Future<void> giris(WidgetTester t, _Hesap h) async {
     if (_k('giris-baslat').evaluate().isNotEmpty) await t.bas(_k('giris-baslat'));
     await t.metin('giris-eposta', h.eposta);
     await _kumanda('beklemesiz', {'eposta': h.eposta});
@@ -140,6 +137,13 @@ void main() {
     await t.metin('giris-kod', (await _kumanda('kod', {'eposta': h.eposta}))['kod'] as String);
     await t.bas(_k('giris-dogrula'));
     await t.gelsin(_k('sekme-0'), ad: 'ana sayfa');
+  }
+
+  /// Hesap sitede açılır; öğrenci sabah uygulamaya girer (günün iki konusu seçilir), konuları bitirir ve uygulamayı yeniden açar.
+  Future<UygulamaModeli> gunSonu(WidgetTester t, _Hesap h, String alan, {bool paket = false}) async {
+    final web = (await _kumanda('profil', {'eposta': h.eposta, 'alan': alan, 'paket': paket ? '1' : '0'}))['konular'];
+    await ac(t, h);
+    await giris(t, h);
     String? g;
     for (var i = 0; i < 160 && (g = await h.ayar.oku('gun_konulari')) == null; i++) {
       await t.otur(1);
@@ -191,6 +195,134 @@ void main() {
     final d = await durum(h);
     await dene('ders seçerek başlayan olağan test açılıyor; gösterilen $n hak, düşen ${once - (d['hak'] as int)}', acildi && n == 5 && once - (d['hak'] as int) == 5 && oturumlar(d).length == 1, d);
     await geri(t);
+  }
+
+  /// Yayın sırası provası. Bütün adımlar AYNI test veritabanındadır; hesap verisi arada değiştirilmez.
+  int cevapSayisi(Map o) => (o['sorular'] as List).where((q) => (q as Map)['secim'] != null).length;
+  String kayit(Map<String, dynamic> d) => jsonEncode([d['hak'], d['oturumlar']]);
+  const oturumE = 'gecis@ornek.com', paketE = 'gecis-paket@ornek.com';
+
+  /// Cihazın gerçek güvenli deposu: yeni sürüm üstüne kurulunca oturum ve ayar kalır. İmzasız iOS simülatöründe bu depo çalışmaz (-34018): bellekte tutulur, yeni uygulamada yeniden girilir.
+  Future<bool> guvenliDepoVar() async {
+    try {
+      await GuvenliAyar().yaz('gecis_deneme', '1');
+      return await GuvenliAyar().oku('gecis_deneme') == '1';
+    } catch (e) {
+      if (!(Platform.isIOS && '$e'.contains('34018'))) rethrow;
+      return false;
+    }
+  }
+
+  Future<String> yarimBirak(WidgetTester t, _Hesap h, {required bool paket}) async {
+    final m = await gunSonu(t, h, 'DIL', paket: paket);
+    Navigator.of(t.element(find.byType(Scaffold).first)).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: m, adet: 5, ders: 'turkce')));
+    if (!paket) await t.bas(find.text('Başla · 5 soru hakkı'));
+    await t.gelsin(find.text('Soru 1 / 5'));
+    await cevapla(t, 'ilk');
+    await t.bas(find.text('Sonraki soru'));
+    await cevapla(t, 'ikinci');
+    await geri(t);
+    final d = await durum(h), o = oturumlar(d).single;
+    await dene('ESKİ sürüm: ${paket ? 'paketli' : 'ücretsiz'} hesapta yarım test, 5 soruda 2 cevap${paket ? '' : ', kalan hak ${d['hak']}'}', cevapSayisi(o) == 2 && (paket || d['hak'] == 15), d);
+    await _kumanda('sakla', {'ad': h.eposta, 'v': kayit(d)});
+    return o['id'] as String;
+  }
+
+  Future<void> gecis1(WidgetTester t) async {
+    expect((await _kumanda('surum'))['surum'], 'eski');
+    await yarimBirak(t, _Hesap(paketE), paket: true);
+    final gercek = await guvenliDepoVar(), h = gercek ? _Hesap(oturumE, depo: GuvenliDepo(), ayar: GuvenliAyar()) : _Hesap(oturumE);
+    if (gercek) {
+      await GuvenliDepo().sil();
+      await GuvenliAyar().yaz('acilis', 'kapali');
+    }
+    final id = await yarimBirak(t, h, paket: false), once = await durum(h);
+    await _kumanda('sakla', {'ad': 'konular', 'v': (await h.ayar.oku('gun_konulari'))!});
+
+    // Sunucu güncellenir; eski uygulama açık kalır.
+    await _kumanda('surumGec');
+    Map<String, dynamic>? s;
+    for (var i = 0; i < 240 && s?['surum'] != 'yeni'; i++) {
+      await t.otur(3);
+      try {
+        s = await _kumanda('surum');
+      } catch (_) {/* sunucu yeniden başlıyor */}
+    }
+    await dene('sunucu aynı veritabanıyla güncellendi', s?['surum'] == 'yeni', s);
+    await dene('güncelleme yarım testi ve hakkı değiştirmedi', kayit(await durum(h)) == kayit(once), await durum(h));
+    await t.bas(_k('devam-et-$id'), ad: 'Sürdür');
+    await t.gelsin(find.text('Soru 3 / 5'), ad: 'üçüncü soru');
+    await _kumanda('goruntu', {'ad': 'eski-uygulama-yeni-sunucu'});
+    await cevapla(t, 'üçüncü');
+    await geri(t);
+    var d = await durum(h);
+    final o = oturumlar(d).single, ilk = [for (final q in (oturumlar(once).single['sorular'] as List).take(2)) (q as Map)['secim']];
+    await dene('ESKİ uygulama + YENİ sunucu: yarım test cevaplarıyla sürdü, üçüncü cevap yazıldı, hak düşmedi (${d['hak']})',
+        o['id'] == id && cevapSayisi(o) == 3 && d['hak'] == once['hak'] && jsonEncode([for (final q in (o['sorular'] as List).take(2)) (q as Map)['secim']]) == jsonEncode(ilk), d);
+    await ac(t, h);
+    await t.gelsin(_k('devam-et-$id'), ad: 'yeniden açılışta Sürdür');
+    await dene('eski uygulama kapanıp açılınca oturum açık, yarım test listede', _k('sekme-0').evaluate().isNotEmpty);
+    await _kumanda('sakla', {'ad': oturumE, 'v': kayit(await durum(h))});
+    await _kumanda('sakla', {'ad': 'gercek', 'v': gercek ? '1' : '0'});
+  }
+
+  Future<void> gecis2(WidgetTester t) async {
+    expect((await _kumanda('surum'))['surum'], 'yeni');
+    final gercek = (await _kumanda('oku', {'ad': 'gercek'}))['v'] == '1', konular = (await _kumanda('oku', {'ad': 'konular'}))['v'] as String;
+    final h = gercek ? _Hesap(oturumE, depo: GuvenliDepo(), ayar: GuvenliAyar()) : _Hesap(oturumE, ayar: BellekAyar({'acilis': 'kapali', 'gun_konulari': konular}));
+    await ac(t, h);
+    if (gercek) {
+      await dene('yeni sürüm üstüne kuruldu: giriş istemeden açıldı', await t.gelir(_k('sekme-0')));
+    } else {
+      await _kumanda('bilgi', {'ad': 'güvenli depo YAPILMADI (imzasız simülatör): yeni uygulamada yeniden giriş yapıldı'});
+      await giris(t, h);
+    }
+    var once = await durum(h);
+    await dene('yeni uygulama açılınca eski kayıtlar aynı', kayit(once) == (await _kumanda('oku', {'ad': oturumE}))['v'], once);
+    final eski = oturumlar(once).single;
+    await t.gelsin(find.text('Sırada karışık test'));
+    await t.gelsin(_k('devam-et-${eski['id']}'), ad: 'eski test ana sayfada');
+    await t.bas(_dugme);
+    await t.bas(_k('yarim-yeni'));
+    await t.gelsin(_k('hak-bildirimi'));
+    final n = gosterilen(t);
+    await _kumanda('goruntu', {'ad': 'yeni-uygulama-hak'});
+    await hizliCift(t, find.text('Başla · $n soru hakkı'));
+    await t.gelsin(find.text('Soru 1 / $n'));
+    var d = await durum(h);
+    final k = oturumlar(d).last, say = <String, int>{};
+    for (final q in k['sorular'] as List) {
+      say.update((q as Map)['s'] as String, (x) => x + 1, ifAbsent: () => 1);
+    }
+    const dil = {'ingilizce': 14, 'turkce': 4, 'mat': 2};
+    await dene('YENİ uygulama: karışık test kalan hakka göre $n soru; dersler $say; kalan hak ${once['hak']} → ${d['hak']}', n == 15 && d['hak'] == 0 && oturumlar(d).length == 2 && (k['sorular'] as List).length == 15 && say.entries.every((e) => e.value <= (dil[e.key] ?? 0)), d);
+    await dene('eski oturum aynen korundu', jsonEncode(oturumlar(d).first) == jsonEncode(eski), d);
+    await geri(t);
+    await t.bas(_k('devam-et-${eski['id']}'), ad: 'eski testin Sürdür düğmesi');
+    await t.gelsin(find.text('Soru 4 / 5'));
+    await cevapla(t, 'dördüncü');
+    await t.bas(find.text('Sonraki soru'));
+    await cevapla(t, 'beşinci');
+    await t.bas(find.text('Bitir'));
+    for (var i = 0; i < 80 && oturumlar(d = await durum(h)).first['durum'] != 'bitti'; i++) {
+      await t.otur(3);
+    }
+    final b = oturumlar(d);
+    await dene('eski sürümde başlayan test yeni sürümde bitirildi: 5 cevap, yeni hak düşmedi, karışık test duruyor', b.first['durum'] == 'bitti' && cevapSayisi(b.first) == 5 && d['hak'] == 0 && b.last['durum'] == 'acik', d);
+    await _kumanda('goruntu', {'ad': 'eski-test-bitti'});
+
+    // paketli hesap: tam 20 soruluk dağılım, siteyle yan yana
+    final p = _Hesap(paketE, ayar: BellekAyar({'acilis': 'kapali', 'gun_konulari': (await _kumanda('konuKaydi', {'eposta': paketE}))['v'] as String}));
+    await ac(t, p);
+    await giris(t, p);
+    once = await durum(p);
+    await t.gelsin(find.text('Sırada karışık test'));
+    final kartYazisi = kart(t);
+    await t.bas(_dugme);
+    await t.bas(_k('yarim-yeni'));
+    await t.gelsin(find.text('Soru 1 / 20'));
+    await _kumanda('dagilim', {'eposta': paketE, 'alan': 'DIL', 'ad': 'geçişten sonra Dil', 'kart': kartYazisi, 'kac': '2'});
+    await dene('paketli hesabın eski yarım testi aynen duruyor', jsonEncode(oturumlar(await durum(p)).first) == jsonEncode(oturumlar(once).first));
   }
 
   Future<void> uyum(WidgetTester t, String kip) async {
@@ -332,7 +464,16 @@ void main() {
       expect(['10.0.2.2', '127.0.0.1'].contains(u.host) && u.scheme == 'http', isTrue, reason: 'yalnız yalıtılmış yerel sunucu');
       final kip = (await _kumanda('kip'))['kip'] as String;
       adim('kip: $kip');
-      kip == 'tam' ? await tam(t) : await uyum(t, kip);
+      switch (kip) {
+        case 'tam':
+          await tam(t);
+        case 'gecis-1':
+          await gecis1(t);
+        case 'gecis-2':
+          await gecis2(t);
+        default:
+          await uyum(t, kip);
+      }
       expect(t.takeException(), isNull, reason: 'taşma ya da çizim hatası');
       expect(kotu, 0, reason: '$kotu madde düştü');
       adim('TAMAM');

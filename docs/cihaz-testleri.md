@@ -107,7 +107,7 @@ Test Lab 30 Eylül 2027'de kapanıyor; o tarihten sonra betik koşu başlatmaz. 
 
 Yerelde yalnız site yarısı: `node --import ./tests/yardim/izinli-onyukle.mjs tests/uctan-uca/web.mjs` (uygulama adımları `YAPILMADI` yazılır). İkisi birlikte: `.github/workflows/uctan-uca.yml` (etiket: `cihaz-testi` ya da `uctan-uca`), Android emülatörü ve iPhone simülatörü.
 
-Karışık test ayrı bir senaryodur (`tests/uctan-uca/karisik.mjs`, `mobile/integration_test/karisik_uctan_uca_test.dart`): beş alanda ders dağılımı, az stok, hak, yarım test ve çift dokunuş, sonuçlar veritabanından okunur. `surum-uyumu` etiketi önceki uygulamayı bu sunucuyla, bu uygulamayı önceki sunucuyla da koşturur (`mobile/tool/uctan_uca_sira.sh`).
+Karışık test ayrı bir senaryodur (`tests/uctan-uca/karisik.mjs`, `mobile/integration_test/karisik_uctan_uca_test.dart`): beş alanda ders dağılımı, az stok, hak, yarım test ve çift dokunuş, sonuçlar veritabanından okunur. `surum-uyumu` etiketi önceki uygulamayı bu sunucuyla, bu uygulamayı önceki sunucuyla da koşturur (`mobile/tool/uctan_uca_sira.sh`). Aynı etiket yayın sırasını da prova eder: tek test veritabanında eski uygulama + eski sunucu, sonra yeni sunucu, sonra üstüne kurulan yeni uygulama.
 
 ## Test sayfası neden Production'da açılmaz
 

@@ -12,6 +12,7 @@ Tabanı #143'tür (`e6906253`); onun yönetici, ödeme ve AI korumalarını içe
 | Deneme | Bitişte açılır, ama cevaplar baştan sayfadadır | Bitişte sunucudan gelir; inceleme kuralı aynı |
 | Çözüm harfi | Alıştırmada şıklar karışır, "B'de…" başka şıkkı gösterebilir | Alıştırmada özgün sıra; denemede karıştırma sürer |
 | Bağlantı | Test çevrimdışı çözülebilir | Cevabı görmek ve denemeyi bitirmek için bağlantı gerekir; seçimler cihazda kalır |
+| Başlarken bağlantı kopması | Yanıt yolda kaybolursa ücretsiz hak iki kez düşebilir | Aynı test yeniden denenir, hak bir kez düşer |
 | Üretilmiş sorular | Cevabı tarayıcıda hesaplanır | Kapalı. 392 konunun 81'inde soru kalmaz; beş sınavın tam denemesi kurulur |
 | Giriş sayfası örneği, Koç'un çözümlü örnekleri | Cevabı baştan gösterir | Soru çözmeye yönlendirir |
 
@@ -41,6 +42,7 @@ Bu değişiklik cevapların bundan sonra gönderilmesini durdurur; daha önce ya
 ## Prova
 
 - `tests/yayin/cevap-gizli.mjs`: gerçek sayfa, gerçek sunucu kodu, yerel D1.
+- `tests/yayin/baglanti.mjs`: internet kesilmesi, yavaş hesap sunucusu, yanıtın yolda kaybolması; gerçek alan adı gibi bir adreste.
 - `tests/yayin/anahtar-d1-prova.mjs`: yerel Cloudflare D1 ve gerçek `wrangler`, sentetik öğrenci kayıtları, iki başlangıç. Sonuç `docs/yayin/anahtar-2027-01-prova.json` (17/17).
 
 | Canlıdaki başlangıç | #143 geçişi | Bu geçiş |

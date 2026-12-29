@@ -6021,7 +6021,7 @@ function wqEkle(q, chosen, ctx) {
   wqYaz(wqOku().concat([g]).slice(-WQ_MAKS)); wqPlanla();
 }
 function wqPlanla(ms) { clearTimeout(wqT); wqT = setTimeout(() => { wqGonder().catch(() => { }); }, ms == null ? 1200 : ms); }
-function wqTemizle(h) { if (h) { wqYaz(wqOku().filter(x => x.h !== h)); wqYazA(WQ_ESKI, wqOkuA(WQ_ESKI).filter(x => x.h !== h)); wcYaz(wcOku().filter(x => x.h !== h)); } }
+function wqTemizle(h) { if (h) { askidaSil(); wqYaz(wqOku().filter(x => x.h !== h)); wqYazA(WQ_ESKI, wqOkuA(WQ_ESKI).filter(x => x.h !== h)); wcYaz(wcOku().filter(x => x.h !== h)); } }
 const wcAyar = { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" } };
 async function wcKayitAc(e) {   /* tembel kayıt (Premium / hak ayrılmadan başlayan test). Dönüş: ok | ag | bekle | red | kapali */
   let r; try { r = await fetch("/api/soru/web-calisma", Object.assign({ body: JSON.stringify({ calisma: e.c, mod: e.m, sorular: e.ids, basla: e.b, surum: e.m === "exam" ? 2 : undefined }) }, wcAyar)); } catch (x) { return "ag"; }
@@ -6927,7 +6927,20 @@ function startRun(cfg) {
 }
 /* Ücretsiz pakette hak, test BAŞLARKEN soru sayısı kadar ayrılır (yarım bırakılan geri verilmez; mobil/sunucu oturumuyla aynı kural). Bu kasıtlı rezervasyon
    öğrenciye başlamadan açıkça gösterilir; hak ancak "Başla" ile düşer. Hesap/kota bilgisi yoksa (yükleniyor, oturumsuz, hata) eski akış çalışır: giriş/hata penceresi. */
+/* Hak ayırma isteğinin yanıtı yolda kaybolursa sunucu hakkı düşmüş olabilir. Test aynı çalışma kimliğiyle saklanır; yeniden denenince sunucu ikinci kez düşmez (web-calisma aynı kimlikte tekrardır). */
+const ASKIDA = "ake.askida";
+const askidaSil = () => LS.del(ASKIDA);
+const askidaOku = () => { try { const a = JSON.parse(LS.get(ASKIDA) || "null"); return a && a.h === hesapKimlik() && Date.now() - a.z < 86400000 && a.cfg && a.cfg.cid && Array.isArray(a.cfg.qs) && a.cfg.qs.length ? a.cfg : null; } catch (e) { return null; } };
+function askidaSor(cfg) {
+  LS.set(ASKIDA, JSON.stringify({ h: hesapKimlik(), z: Date.now(), cfg: Object.assign({}, cfg, { qs: cfg.qs.map(snap) }) })); UI.kotaBekleyen = cfg; UI.toast = null;
+  openModal("Test başlatılamadı", `<p>Bağlantı koptu. "${esc(cfg.title)}" için hakkın ayrılmış olabilir. Tekrar denersen ikinci kez düşmez.</p>`, [{ l: "Vazgeç", a: "modalClose" }, { l: "Tekrar dene", a: "kotaOnayla", k: "pri" }]);
+}
 function kotaBildirimIste(cfg) {
+  const onceki = askidaOku();
+  if (onceki && onceki.cid !== cfg.cid) {
+    UI.kotaYeni = cfg; UI.kotaBekleyen = onceki;
+    openModal("Önceki testin bekliyor", `<p>"${esc(onceki.title)}" başlarken bağlantı kopmuştu ve hakkın ayrılmış olabilir. O testi açarsan ikinci kez düşmez.</p>`, [{ l: "Yeni test başlat", a: "askidaGec" }, { l: "Önceki testi aç", a: "kotaOnayla", k: "pri" }]); return;
+  }
   const u = HESAP.user && HESAP.hazir && !HESAP.hata && HESAP.ucr && !HESAP.ucr.sinirsiz ? HESAP.ucr : null;
   if (!u) { kotaIste(cfg); return; }
   const exam = cfg.mode === "exam", kalanHak = exam ? u.kalanDeneme : u.kalanSoru;
@@ -6960,7 +6973,7 @@ async function kotaAl(tur, adet, cal) {   /* cal: {c, m, ids} — web çalışma
     return -1;
   }
   if (!HESAP.user) { kotaGirisModal(); return -1; }
-  if (UI.kotaBusy) return -1; UI.kotaBusy = true;
+  if (UI.kotaBusy) return -1; UI.kotaBusy = true; UI.kotaBelirsiz = false;
   try {
     let r, j, h = hesapKimlik();
     if (cal && !wqKapali) {
@@ -6971,16 +6984,17 @@ async function kotaAl(tur, adet, cal) {   /* cal: {c, m, ids} — web çalışma
     if (!r) ({ r, j } = await hesapIstek("kota", { method: "POST", body: JSON.stringify({ tur, adet }) }));
     if (r.status === 401) { HESAP.user = null; HESAP.ucr = null; kotaGirisModal(); return -1; }
     if (r.status === 402) { HESAP.ucr = j; return 0; }
+    if (r.status >= 500) UI.kotaBelirsiz = true;
     if (!r.ok) { toast(r.status === 429 ? "Bugün çok fazla test başlattın. Yarın tekrar dene." : "Bağlantı kurulamadı. Birazdan tekrar dene."); return -1; }
     HESAP.ucr = j.sinirsiz ? { sinirsiz: true } : j; return j.verildi;
-  } catch (e) { toast("Bağlantı kurulamadı. Birazdan tekrar dene."); return -1; }
+  } catch (e) { UI.kotaBelirsiz = true; toast("Bağlantı kurulamadı. Birazdan tekrar dene."); return -1; }
   finally { UI.kotaBusy = false; }
 }
 async function kotaIste(cfg) {
   const exam = cfg.mode === "exam", cid = cfg.cid || uid();
   const v = await kotaAl(exam ? "deneme" : "soru", exam ? 1 : cfg.qs.length, { c: cid, m: exam ? "exam" : "practice", ids: cfg.qs.map(q => String(q.id).slice(0, 100)) });
-  if (v < 0) { render(); return; }
-  if (v === 0) { kotaLimitModal(exam); return; }
+  if (v < 0) { if (UI.kotaBelirsiz) { UI.kotaBelirsiz = false; askidaSor(Object.assign({}, cfg, { cid })); return; } render(); return; }
+  askidaSil(); if (v === 0) { kotaLimitModal(exam); return; }
   cfg = Object.assign({}, cfg, { cid });
   if (!exam && cfg.qs.length > v) { cfg = Object.assign({}, cfg, { qs: cfg.qs.slice(0, v) }); toast("Ücretsiz pakette bugün " + v + " soru hakkın kaldı."); }   /* sunucudaki izinli liste de ilk v soru */
   baslatRun(cfg);
@@ -9258,7 +9272,7 @@ function rozetCtx() {
 function rozetVer(ids) {
   if (!S.badges) S.badges = {}; const yeni = ROZET.filter(r => ids.includes(r.id) && !S.badges[r.id]);
   if (!yeni.length) return; yeni.forEach(r => { S.badges[r.id] = Date.now(); }); touch("stats"); try { KROM.pop(); } catch (e) { }
-  toast(yeni.length > 2 ? `${yeni.length} yeni rozet kazandın! Gelişimim sayfasında.` : "Yeni rozet: " + yeni.map(r => r.n).join(", "));
+  const goster = () => UI.toast ? setTimeout(goster, 1000) : toast(yeni.length > 2 ? `${yeni.length} yeni rozet kazandın! Gelişimim sayfasında.` : "Yeni rozet: " + yeni.map(r => r.n).join(", ")); goster();   /* bağlantı uyarısının üstüne yazmaz */
 }
 function rozetKontrol() { const c = rozetCtx(); rozetVer(ROZET.filter(r => !r.ozel && r.ok(c)).map(r => r.id)); }
 function rozetSonuc(R) { /* canlı sonuç açılınca: podyum ve Türkiye ilk 10 */
@@ -11077,6 +11091,7 @@ const ACT = {
     openModal("Oturumdan çıkılsın mı?", `<p>${RUN.mode === "exam" && RUN.dur ? "Kaydedip çıkarsan süre işlemeye devam eder. " : ""}Kaldığın yerden Çalışma alanım ya da Deneme merkezi'nden devam edebilirsin.</p>`,
       [{ l: "Vazgeç", a: "modalClose" }, { l: "Bitir ve değerlendir", a: "finishGo" }, { l: "Kaydet ve çık", a: "runSaveExit", k: "pri" }]);
   },
+  askidaGec() { askidaSil(); UI.modal = null; const c = UI.kotaYeni; UI.kotaYeni = null; if (c) kotaBildirimIste(c); else render(); },
   kotaOnayla() { const c = UI.kotaBekleyen; UI.kotaBekleyen = null; UI.modal = null; if (c) kotaIste(c); else render(); },
   runSaveExit() { UI.modal = null; UI.inRun = false; saveRun(); render(); window.scrollTo(0, 0); },
   finishAsk() {

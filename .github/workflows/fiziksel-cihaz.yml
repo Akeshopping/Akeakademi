@@ -13,7 +13,7 @@ permissions:
   contents: read
 env:
   # `fiziksel-avlu`: Avlu mobil tasarımının (PR #144) sabitlenmiş commit'i. Bu dalın kendi adayından ayrıdır: paketler, koşu defteri ve kanıt dalı o commit'in adıyla tutulur.
-  AKE_COMMIT: ${{ github.event.label.name == 'fiziksel-avlu' && 'e997fafbd2177de110d51cc922dc15e2d0d5198f' || github.event.pull_request.head.sha || github.sha }}
+  AKE_COMMIT: ${{ github.event.label.name == 'fiziksel-avlu' && 'c9e27c7bdec112a03e64f36620dbdf96e97f2832' || github.event.pull_request.head.sha || github.sha }}
   AKE_ISLER: ${{ github.event.label.name == 'fiziksel-avlu' && 'telefon,iphone,tablet' || '' }}
 
 jobs:

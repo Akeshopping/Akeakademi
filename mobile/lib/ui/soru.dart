@@ -578,7 +578,7 @@ class _SecenekSatiri extends StatelessWidget {
           child: AnimatedOpacity(
             opacity: soluk ? 0.78 : 1, // 0.62 iken koyu temada harf kontrastı 4,8:1 (silik); 0.78 ile 6,8:1
             duration: gecisSuresi(context, const Duration(milliseconds: 200), solma: true),
-            child: SikCizimi(harf: harf, metin: metin, secili: secili, durum: durum),
+            child: SikCizimi(harf: harf, metin: metin, secili: secili, durum: durum, alcak: yatayTelefon(context)),
           ),
         ),
       ),

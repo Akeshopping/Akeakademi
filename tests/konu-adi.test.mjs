@@ -10,8 +10,9 @@ import { konuAdi } from "../lib/konu-adi.js";
 test("tablo site ile aynı: gömülü banka, kalıplar ve soru dosyalarındaki bütün adlar", () => {
   const h = readFileSync("index.html", "utf8"), i = h.indexOf("var KONU_ESLE = (function"), w = {};
   vm.createContext(w); vm.runInContext(h.slice(i, h.indexOf("})();", i) + 5) + ";this.E = KONU_ESLE;", w);
-  const adlar = JSON.parse(/^const BANK = (\[.*?\]);?$/m.exec(h)[1]).map(b => [b.s, b.t]).concat([...h.matchAll(/^\s*G\("[^"]+", (\[[^\]]*\]), "([^"]+)"/gm)].map(m => [JSON.parse(m[1])[0], m[2]]));
-  assert.ok(adlar.length > 500);
+  const kalip = [...h.matchAll(/^\s*(?:G|\w+Gen[A-Z]?)\("[^"]+", (\[[^\]]*\]), "([^"]+)"/gm)].map(m => [JSON.parse(m[1])[0], m[2]]);
+  const adlar = JSON.parse(/^const BANK = (\[.*?\]);?$/m.exec(h)[1]).map(b => [b.s, b.t]).concat(kalip);
+  assert.equal(kalip.length, 428, "sitedeki bütün kalıplar okunmalı (sayfada GENS.length)");
   for (let tur = 0; tur < 2; tur++) adlar.forEach(([s, t]) => w.E(s, t));   // site açılışta iki kez geçer
   const dosya = readdirSync("sorular").filter(f => f.endsWith(".json")).flatMap(f => { const d = JSON.parse(readFileSync("sorular/" + f)), l = Array.isArray(d) ? d : d.sorular; return Array.isArray(l) ? l.filter(q => q && q.s && q.t).map(q => [q.s, q.t]) : []; });
   const fark = adlar.concat(dosya).filter(([s, t]) => w.E(s, t) !== konuAdi(s, t)).map(([s, t]) => `${s}|${t}: site ${w.E(s, t)}, sunucu ${konuAdi(s, t)}`);

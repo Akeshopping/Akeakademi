@@ -104,7 +104,7 @@ void main() {
       });
     }
 
-    // Gerçek Galaxy S25'te yatayda gövde 91 dp'den başlar, altta 15 dp gezinme payı vardır (matrix-2hmegx1ikgdpb, C2-yatay.png): beş şıkka 254 dp kalır.
+    // Gerçek Galaxy S25'te yatayda üstte 28, altta 15 dp sistem payı vardır (matrix-2hmegx1ikgdpb, C2-yatay.png): beş şıkka yaklaşık 254 dp kalır, 58 dp'lik satırlar sığmaz.
     for (final uzunluk in ['soru', 'deneme']) {
       testWidgets('Galaxy S25 güvenli alanlarıyla $uzunluk: beş şıkkın satırı bütünüyle görünür, dokunma boyu en az 48 dp', (t) async {
         const pay = FakeViewPadding(left: 35, top: 28, bottom: 15);
@@ -126,7 +126,7 @@ void main() {
         expect(sik, findsNWidgets(5));
         for (var i = 0; i < 5; i++) {
           final r = _r(t, sik.at(i));
-          expect(r.top >= 87 && r.bottom <= 360 - 15 + .5, isTrue, reason: '${i + 1}. şık: $r');
+          expect(r.top >= 28 + kToolbarHeight && r.bottom <= 360 - 15 + .5, isTrue, reason: '${i + 1}. şık: $r');
           expect(r.height, greaterThanOrEqualTo(48));
         }
         await t.pumpWidget(const SizedBox());

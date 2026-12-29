@@ -13,7 +13,9 @@ class SikCizimi extends StatelessWidget {
   final String metin;
   final bool secili;
   final SikDurumu durum;
-  const SikCizimi({super.key, required this.harf, required this.metin, required this.secili, this.durum = SikDurumu.normal});
+  /// Yatay telefonda satır 58 yerine 48 dp: beş şık kaydırmadan sığar, dokunma boyu yeterli kalır.
+  final bool alcak;
+  const SikCizimi({super.key, required this.harf, required this.metin, required this.secili, this.durum = SikDurumu.normal, this.alcak = false});
 
   @override
   Widget build(BuildContext context) {
@@ -24,8 +26,8 @@ class SikCizimi extends StatelessWidget {
     return AnimatedContainer(
       duration: gecisSuresi(context, const Duration(milliseconds: 180)),
       curve: Curves.easeOut,
-      constraints: const BoxConstraints(minHeight: 58),
-      padding: EdgeInsets.symmetric(horizontal: dolu != null ? 10 : 0, vertical: 10),
+      constraints: BoxConstraints(minHeight: alcak ? 48 : 58),
+      padding: EdgeInsets.symmetric(horizontal: dolu != null ? 10 : 0, vertical: alcak ? 8 : 10),
       decoration: BoxDecoration(color: zemin, border: Border(bottom: BorderSide(color: t.cizgi))),
       child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
         Container(

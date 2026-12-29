@@ -641,7 +641,7 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
           child: ExcludeSemantics(
             child: AkeDokun(
               basinca: _kaydediliyor || _bitiyor ? null : () => _sec(i),
-              child: KeyedSubtree(key: ValueKey('deneme-sik-$i'), child: SikCizimi(harf: soru.harf(i), metin: soru.secenekler[i], secili: secili == i)),
+              child: KeyedSubtree(key: ValueKey('deneme-sik-$i'), child: SikCizimi(harf: soru.harf(i), metin: soru.secenekler[i], secili: secili == i, alcak: yatayTelefon(context))),
             ),
           ),
         ),

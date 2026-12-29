@@ -1,0 +1,83 @@
+### fiziksel-iphone-2-safari
+- AKE CİHAZ TESTİ
+- CIHAZ_SONUC gecti=79 kaldi=0 yapilmadi=2
+- GEÇTİ · 11 ekranda yatay taşma yok
+- GEÇTİ · 8 soruda şık, harf, doğru cevap ve çözüm aynı soruya ait
+- GEÇTİ · Koyu tema uygulanır
+- GEÇTİ · Sistemle aynı seçeneği cihazın temasını izler
+- GEÇTİ · alt çubuk düğmeleri en az 44 piksel
+- GEÇTİ · alt çubuk son düğmeyi örtmüyor
+- GEÇTİ · ana sayfa görselleri açılıyor
+- GEÇTİ · ayarlar: sayfa hatası yok
+- GEÇTİ · açılış: sayfa hatası yok
+- GEÇTİ · bağlantı gelince aynı cevap değerlendirilir
+- GEÇTİ · bağlantı uyarısı görünür
+- GEÇTİ · bağlantı yokken cevap silinmez, çözüm uydurulmaz
+- GEÇTİ · bozuk sayı ya da metin yok
+- GEÇTİ · büyük yazı + yüksek kontrast + koyu: taşma yok, şıklar en az 44 piksel
+- GEÇTİ · büyük yazı: sayfa hatası yok
+- GEÇTİ · büyük yazı: taşma yok, şıklar en az 44 piksel
+- GEÇTİ · defter: sayfa hatası yok
+- GEÇTİ · deneme neti doğru
+- GEÇTİ · deneme sonucu paylaşım kartı çizilir
+- GEÇTİ · deneme sürerken çözüm görünmez
+- GEÇTİ · deneme süresi arka planda da gerçek saatle ilerledi
+- GEÇTİ · deneme: sayfa hatası yok
+- GEÇTİ · deneme: süre sıfırlanmaz
+- GEÇTİ · deneme: yenileyince aynı sorular, cevaplar, yer ve şık sırası
+- GEÇTİ · doğru kodla giriş yapılır
+- GEÇTİ · döndürme: sayfa hatası yok
+- GEÇTİ · düzenlenen görev kaydedilir, süresi değişmez
+- GEÇTİ · geri gelince seçim ve deneme duruyor
+- GEÇTİ · gezinme: sayfa hatası yok
+- GEÇTİ · görev düzenleme formu açılır
+- GEÇTİ · günün sorusu cevaplanır ve doğru şık işaretlenir
+- GEÇTİ · günün sorusu ve tanışma: sayfa hatası yok
+- GEÇTİ · hesap: sayfa hatası yok
+- GEÇTİ · iki sekmede aynı anda yapılan yanlışların hepsi sayılır (3)
+- GEÇTİ · iki sekmede eklenen plan görevleri birlikte kalır
+- GEÇTİ · kod adımı açılır
+- GEÇTİ · kod alanı 16 piksel ve üstü (Safari yakınlaştırmaz)
+- GEÇTİ · odak: sayfa hatası yok
+- GEÇTİ · oturum düşerse yazma reddedilir, hesap verisi değişmez
+- GEÇTİ · oturum düşünce cihazdaki kayıt silinmez
+- GEÇTİ · palet bakir, açık: yazılar okunur (4,5:1)
+- GEÇTİ · palet bakir, koyu: yazılar okunur (4,5:1)
+- GEÇTİ · palet lavanta, açık: yazılar okunur (4,5:1)
+- GEÇTİ · palet lavanta, koyu: yazılar okunur (4,5:1)
+- GEÇTİ · palet mercan, açık: yazılar okunur (4,5:1)
+- GEÇTİ · palet mercan, koyu: yazılar okunur (4,5:1)
+- GEÇTİ · palet zumrut, açık: yazılar okunur (4,5:1)
+- GEÇTİ · palet zumrut, koyu: yazılar okunur (4,5:1)
+- GEÇTİ · plana görev eklenir
+- GEÇTİ · profil değişikliği hesaba yazılır
+- GEÇTİ · sahne açılır, taşma yok
+- GEÇTİ · sayaç gerçek saatle ilerler
+- GEÇTİ · sayfa değişince sayaç bozulmaz
+- GEÇTİ · sonuç: doğru, yanlış, boş sayısı
+- GEÇTİ · soru: sayfa hatası yok
+- GEÇTİ · sunucuya özgün şık numarası gider
+- GEÇTİ · tam ekran desteklenmiyorsa düğme gösterilmez
+- GEÇTİ · tanışma bilgileri kaydedilir (Türkçe harflerle)
+- GEÇTİ · tarayıcı depolaması yazılıp okunuyor
+- GEÇTİ · test: sayfa hatası yok
+- GEÇTİ · test: süre sıfırlanmaz
+- GEÇTİ · test: yenileyince aynı sorular, cevaplar, yer ve şık sırası
+- GEÇTİ · uygun sorular karışıyor, belirsiz sorular özgün sırada
+- GEÇTİ · webp görseller çözülüyor
+- GEÇTİ · yanlış defteri ekranı soruyu gösterir
+- GEÇTİ · yanlış kod giriş yapmaz, nedeni yazar
+- GEÇTİ · yanlışlar deftere girdi
+- GEÇTİ · yazarken yeniden çizilince ad silinmez
+- GEÇTİ · yazı alanları 16 piksel ve üstü (Safari yakınlaştırmaz)
+- GEÇTİ · yazı alanları kullanıldıktan sonra sayfa yakınlaşmış kalmadı
+- GEÇTİ · yazı tipi yüklendi
+- GEÇTİ · yenileyince görev ve ad duruyor
+- GEÇTİ · yenileyince sayaç sürer
+- GEÇTİ · yenileyince seçimler durur
+- GEÇTİ · çevrimdışı eklenen plan görevi hesaba ulaşır
+- GEÇTİ · çevrimdışı: sayfa hatası yok
+- GEÇTİ · çıkışta öğrencinin adı ekranda kalmaz
+- GEÇTİ · üç tema ve üç hareket seçeneği var
+- YAPILMADI · geri tuşu bir önceki ekrana döner · iOS Safari dokunuşsuz geçmişi atlıyor; elle denenmeli
+- YAPILMADI · yatay ve dikey · hareket yapılmadı

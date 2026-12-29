@@ -1,0 +1,749 @@
+Command line invocation:
+    /Volumes/persist/Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /usr/local/google/omnilab/mh_lab_tmp/mh_lab_gen_files/9185894b-871c-4a90-ae35-4587d60db0f0/test_fb042a7e-664d-390f-b853-17a667f9e6c2/nitro.xctestrun -destination id=00008140-00011C142108801C,arch=arm64 -derivedDataPath /var/log/mh_lab_gen_files/9185894b-871c-4a90-ae35-4587d60db0f0/test_fb042a7e-664d-390f-b853-17a667f9e6c2/mh_utp_runner_output/driver -parallel-testing-enabled NO -collect-test-diagnostics never
+
+2026-12-28 16:24:23.710 xcodebuild[55768:25011681]  IDEDownloadableMetalToolchainCoordinator: Failed to remount the Metal Toolchain: No downloaded assets found: You don’t have permission to save the file “MetalToolchain” in the folder “Assets”.
+2026-12-28 16:24:23.730 xcodebuild[55768:25011672] Error Domain=com.apple.CoreSimulator.SimError Code=400 "Unable to determine SimDeviceSet for subscriptions, set_path=/Users/mtaas/Library/Developer/CoreSimulator/Devices" UserInfo={NSLocalizedDescription=Unable to determine SimDeviceSet for subscriptions, set_path=/Users/mtaas/Library/Developer/CoreSimulator/Devices, NSUnderlyingError=0x8b8541f80 {Error Domain=NSPOSIXErrorDomain Code=12 "Cannot allocate memory" UserInfo={NSLocalizedFailureReason=Allocation or initialization failed., NSLocalizedDescription=Failed to initialize simulator device set.}}}
+2026-12-28 16:24:23.730 xcodebuild[55768:25011672]  iOSSimulator: [SimServiceContext defaultDeviceSetWithError:] returned nil (Error Domain=com.apple.CoreSimulator.SimError Code=400 "Failed to initialize simulator device set." UserInfo={NSLocalizedFailureReason=Failed to subscribe to notifications from CoreSimulatorService., NSLocalizedDescription=Failed to initialize simulator device set., NSUnderlyingError=0x8b8541e60 {Error Domain=com.apple.CoreSimulator.SimError Code=400 "Unable to determine SimDeviceSet for subscriptions, set_path=/Users/mtaas/Library/Developer/CoreSimulator/Devices" UserInfo={NSLocalizedDescription=Unable to determine SimDeviceSet for subscriptions, set_path=/Users/mtaas/Library/Developer/CoreSimulator/Devices, NSUnderlyingError=0x8b8541f80 {Error Domain=NSPOSIXErrorDomain Code=12 "Cannot allocate memory" UserInfo={NSLocalizedFailureReason=Allocation or initialization failed., NSLocalizedDescription=Failed to initialize simulator device set.}}}}}). Simulator device support disabled.
+2026-12-28 16:24:23.731 xcodebuild[55768:25011650] Error Domain=com.apple.CoreSimulator.SimError Code=400 "Unable to determine SimDeviceSet for subscriptions, set_path=/Users/mtaas/Library/Developer/CoreSimulator/Devices" UserInfo={NSLocalizedDescription=Unable to determine SimDeviceSet for subscriptions, set_path=/Users/mtaas/Library/Developer/CoreSimulator/Devices, NSUnderlyingError=0x8b8541560 {Error Domain=NSPOSIXErrorDomain Code=12 "Cannot allocate memory" UserInfo={NSLocalizedFailureReason=Allocation or initialization failed., NSLocalizedDescription=Failed to initialize simulator device set.}}}
+2026-12-28 16:24:23.732 xcodebuild[55768:25011650]  IDESimulatorAvailability: startObservingSimulatorUpdates() FAILED to register SimDeviceSet observer
+2026-12-28 16:24:23.839 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:24:23.842 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:24:23.945 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:24:24.262 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:24:24.542 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:24:26.229530-0800 AkeSafari-Runner[754:34132] The EDOHostService (0x30116c1b0) is created and listening on 11237
+2026-12-28 16:24:27.131336-0800 AkeSafari-Runner[754:34132] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-28 16:24:27.701.
+Test Suite 'AkeSafari.xctest' started at 2026-12-28 16:24:27.708.
+Test Suite 'SafariTesti' started at 2026-12-28 16:24:27.711.
+Test Case '-[AkeSafari.SafariTesti testSafari]' started.
+    t =     0.01s Start Test at 2026-12-28 16:24:27.721
+    t =     0.01s Set Up
+    t =     0.01s Setting device orientation to Portrait
+    t =     0.01s     Device orientation changed to Portrait
+    t =     0.02s     Device orientation changed to Landscape Left
+    t =     0.04s     Wait for com.apple.springboard to idle
+2026-12-28 16:24:27.910 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =     0.45s Opening default application for URL https://test-cihaz-otomasyonu.akeakademi-test.pages.dev/cihaz-testi/?sn=40
+    t =     0.54s     Interface orientation changed to Landscape Right
+    t =     0.55s     Wait for com.apple.mobilesafari to idle
+2026-12-28 16:24:28.413 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =     0.94s Wait for com.apple.mobilesafari to become Running Foreground
+    t =     0.94s Wait for com.apple.mobilesafari to become Running Foreground
+    t =     0.94s Checking existence of `Button (First Match)`
+    t =     1.02s Checking existence of `Button (First Match)`
+    t =     1.06s Checking existence of `Button (First Match)`
+    t =     1.09s Checking existence of `Button (First Match)`
+    t =     1.13s Checking existence of `Button (First Match)`
+    t =     1.17s Checking existence of `Button (First Match)`
+AKE_ORTAM|cihaz=iPhone iOS 18.3.2 ekran=(320.0, 480.0)
+    t =     1.21s Checking existence of `StaticText (First Match)`
+    t =     1.25s Checking existence of `StaticText (First Match)`
+    t =     1.32s Checking existence of `StaticText (First Match)`
+    t =     1.36s Checking existence of `StaticText (First Match)`
+    t =     1.43s Checking existence of `StaticText (First Match)`
+    t =     1.48s Find the Application 'com.apple.mobilesafari'
+    t =     1.64s Added attachment named 'safari-0'
+    t =     2.65s Checking existence of `StaticText (First Match)`
+    t =     2.73s Checking existence of `StaticText (First Match)`
+    t =     2.80s Checking existence of `StaticText (First Match)`
+    t =     2.85s Checking existence of `StaticText (First Match)`
+    t =     2.91s Checking existence of `StaticText (First Match)`
+    t =     3.98s Checking existence of `StaticText (First Match)`
+    t =     4.09s Checking existence of `StaticText (First Match)`
+    t =     4.17s Checking existence of `StaticText (First Match)`
+    t =     5.26s Checking existence of `StaticText (First Match)`
+    t =     5.42s Checking existence of `StaticText (First Match)`
+    t =     5.51s Checking existence of `StaticText (First Match)`
+    t =     6.59s Checking existence of `StaticText (First Match)`
+    t =     6.73s Checking existence of `StaticText (First Match)`
+    t =     6.80s Checking existence of `StaticText (First Match)`
+    t =     7.89s Checking existence of `StaticText (First Match)`
+    t =     8.04s Checking existence of `StaticText (First Match)`
+    t =     8.07s Checking existence of `StaticText (First Match)`
+    t =     9.12s Checking existence of `StaticText (First Match)`
+    t =     9.27s Checking existence of `StaticText (First Match)`
+    t =     9.31s Checking existence of `StaticText (First Match)`
+    t =    10.43s Checking existence of `StaticText (First Match)`
+    t =    10.54s Checking existence of `StaticText (First Match)`
+    t =    10.61s Checking existence of `StaticText (First Match)`
+    t =    11.68s Checking existence of `StaticText (First Match)`
+    t =    11.80s Checking existence of `StaticText (First Match)`
+    t =    11.89s Checking existence of `StaticText (First Match)`
+    t =    12.97s Checking existence of `StaticText (First Match)`
+    t =    13.09s Checking existence of `StaticText (First Match)`
+    t =    13.19s Checking existence of `StaticText (First Match)`
+    t =    14.29s Checking existence of `StaticText (First Match)`
+    t =    14.40s Checking existence of `StaticText (First Match)`
+    t =    14.49s Checking existence of `StaticText (First Match)`
+2026-12-28 16:24:42.411 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =    15.58s Checking existence of `StaticText (First Match)`
+    t =    15.69s Checking existence of `StaticText (First Match)`
+    t =    15.77s Checking existence of `StaticText (First Match)`
+    t =    16.86s Checking existence of `StaticText (First Match)`
+    t =    16.98s Checking existence of `StaticText (First Match)`
+    t =    17.08s Checking existence of `StaticText (First Match)`
+    t =    17.18s Find the Application 'com.apple.mobilesafari'
+    t =    17.32s Added attachment named 'safari-1'
+    t =    18.32s Checking existence of `StaticText (First Match)`
+    t =    18.44s Checking existence of `StaticText (First Match)`
+    t =    18.53s Checking existence of `StaticText (First Match)`
+    t =    19.60s Checking existence of `StaticText (First Match)`
+    t =    19.74s Checking existence of `StaticText (First Match)`
+    t =    19.83s Checking existence of `StaticText (First Match)`
+    t =    20.91s Checking existence of `StaticText (First Match)`
+    t =    21.05s Checking existence of `StaticText (First Match)`
+    t =    21.16s Checking existence of `StaticText (First Match)`
+    t =    22.26s Checking existence of `StaticText (First Match)`
+    t =    22.40s Checking existence of `StaticText (First Match)`
+    t =    22.50s Checking existence of `StaticText (First Match)`
+    t =    23.58s Checking existence of `StaticText (First Match)`
+    t =    23.72s Checking existence of `StaticText (First Match)`
+    t =    23.82s Checking existence of `StaticText (First Match)`
+    t =    24.90s Checking existence of `StaticText (First Match)`
+2026-12-28 16:24:52.755 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =    25.03s Checking existence of `StaticText (First Match)`
+    t =    25.13s Checking existence of `StaticText (First Match)`
+2026-12-28 16:24:52.922 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =    26.21s Checking existence of `StaticText (First Match)`
+    t =    26.35s Checking existence of `StaticText (First Match)`
+    t =    26.43s Checking existence of `StaticText (First Match)`
+    t =    27.48s Checking existence of `StaticText (First Match)`
+    t =    27.54s Checking existence of `StaticText (First Match)`
+    t =    27.60s Checking existence of `StaticText (First Match)`
+2026-12-28 16:24:55.348 xcodebuild[55768:25011649] [MT] DVTDeviceOperation: Encountered a build number "" that is incompatible with DVTBuildVersion.
+2026-12-28 16:24:55.355 xcodebuild[55768:25011649] [MT] DVTDeviceOperation: Encountered a build number "" that is incompatible with DVTBuildVersion.
+2026-12-28 16:24:55.454 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =    28.66s Checking existence of `StaticText (First Match)`
+    t =    28.75s Checking existence of `StaticText (First Match)`
+    t =    28.82s Checking existence of `StaticText (First Match)`
+2026-12-28 16:24:56.631 xcodebuild[55768:25011649] [MT] DVTDeviceOperation: Encountered a build number "" that is incompatible with DVTBuildVersion.
+2026-12-28 16:24:56.632 xcodebuild[55768:25011649] [MT] DVTDeviceOperation: Encountered a build number "" that is incompatible with DVTBuildVersion.
+2026-12-28 16:24:56.743 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =    29.88s Checking existence of `StaticText (First Match)`
+    t =    29.96s Checking existence of `StaticText (First Match)`
+    t =    30.04s Checking existence of `StaticText (First Match)`
+2026-12-28 16:24:57.803 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =    31.10s Checking existence of `StaticText (First Match)`
+2026-12-28 16:24:58.912 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =    31.24s Checking existence of `StaticText (First Match)`
+    t =    31.35s Checking existence of `StaticText (First Match)`
+2026-12-28 16:25:00.118 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =    32.40s Checking existence of `StaticText (First Match)`
+    t =    32.58s Checking existence of `StaticText (First Match)`
+    t =    32.65s Checking existence of `StaticText (First Match)`
+    t =    32.83s Find the Application 'com.apple.mobilesafari'
+    t =    32.94s Added attachment named 'safari-2'
+2026-12-28 16:25:00.886 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:25:01.494 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:25:01.644 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =    33.95s Checking existence of `StaticText (First Match)`
+2026-12-28 16:25:01.772 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =    34.04s Checking existence of `StaticText (First Match)`
+    t =    34.12s Checking existence of `StaticText (First Match)`
+    t =    35.19s Checking existence of `StaticText (First Match)`
+    t =    35.28s Checking existence of `StaticText (First Match)`
+    t =    35.37s Checking existence of `StaticText (First Match)`
+    t =    36.44s Checking existence of `StaticText (First Match)`
+    t =    36.53s Checking existence of `StaticText (First Match)`
+    t =    36.59s Checking existence of `StaticText (First Match)`
+    t =    37.65s Checking existence of `StaticText (First Match)`
+    t =    37.72s Checking existence of `StaticText (First Match)`
+    t =    37.80s Checking existence of `StaticText (First Match)`
+    t =    38.87s Checking existence of `StaticText (First Match)`
+    t =    39.01s Checking existence of `StaticText (First Match)`
+    t =    39.10s Checking existence of `StaticText (First Match)`
+    t =    40.18s Checking existence of `StaticText (First Match)`
+    t =    40.32s Checking existence of `StaticText (First Match)`
+    t =    40.41s Checking existence of `StaticText (First Match)`
+    t =    41.48s Checking existence of `StaticText (First Match)`
+    t =    41.62s Checking existence of `StaticText (First Match)`
+    t =    41.74s Checking existence of `StaticText (First Match)`
+2026-12-28 16:25:09.542 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =    42.85s Checking existence of `StaticText (First Match)`
+    t =    43.03s Checking existence of `StaticText (First Match)`
+    t =    43.16s Checking existence of `StaticText (First Match)`
+    t =    44.27s Checking existence of `StaticText (First Match)`
+    t =    44.45s Checking existence of `StaticText (First Match)`
+    t =    44.57s Checking existence of `StaticText (First Match)`
+    t =    45.68s Checking existence of `StaticText (First Match)`
+    t =    45.86s Checking existence of `StaticText (First Match)`
+    t =    45.98s Checking existence of `StaticText (First Match)`
+    t =    47.09s Checking existence of `StaticText (First Match)`
+    t =    47.27s Checking existence of `StaticText (First Match)`
+    t =    47.39s Checking existence of `StaticText (First Match)`
+    t =    48.51s Checking existence of `StaticText (First Match)`
+    t =    48.69s Checking existence of `StaticText (First Match)`
+    t =    48.81s Checking existence of `StaticText (First Match)`
+    t =    48.91s Find the Application 'com.apple.mobilesafari'
+    t =    49.02s Added attachment named 'safari-3'
+    t =    50.03s Checking existence of `StaticText (First Match)`
+    t =    50.21s Checking existence of `StaticText (First Match)`
+    t =    50.34s Checking existence of `StaticText (First Match)`
+    t =    51.45s Checking existence of `StaticText (First Match)`
+    t =    51.63s Checking existence of `StaticText (First Match)`
+    t =    51.75s Checking existence of `StaticText (First Match)`
+    t =    52.86s Checking existence of `StaticText (First Match)`
+    t =    53.03s Checking existence of `StaticText (First Match)`
+    t =    53.16s Checking existence of `StaticText (First Match)`
+2026-12-28 16:25:21.840 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =    54.27s Checking existence of `StaticText (First Match)`
+    t =    54.45s Checking existence of `StaticText (First Match)`
+2026-12-28 16:25:22.306 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =    54.59s Checking existence of `StaticText (First Match)`
+    t =    55.70s Checking existence of `StaticText (First Match)`
+    t =    55.87s Checking existence of `StaticText (First Match)`
+    t =    55.99s Checking existence of `StaticText (First Match)`
+    t =    57.11s Checking existence of `StaticText (First Match)`
+2026-12-28 16:25:24.877 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =    57.29s Checking existence of `StaticText (First Match)`
+    t =    57.42s Checking existence of `StaticText (First Match)`
+    t =    58.53s Checking existence of `StaticText (First Match)`
+    t =    58.71s Checking existence of `StaticText (First Match)`
+    t =    58.85s Checking existence of `StaticText (First Match)`
+2026-12-28 16:25:27.362 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =    59.97s Checking existence of `StaticText (First Match)`
+    t =    60.15s Checking existence of `StaticText (First Match)`
+    t =    60.29s Checking existence of `StaticText (First Match)`
+    t =    61.41s Checking existence of `StaticText (First Match)`
+    t =    61.59s Checking existence of `StaticText (First Match)`
+    t =    61.72s Checking existence of `StaticText (First Match)`
+    t =    62.84s Checking existence of `StaticText (First Match)`
+    t =    62.98s Checking existence of `StaticText (First Match)`
+    t =    63.08s Checking existence of `StaticText (First Match)`
+    t =    64.17s Checking existence of `StaticText (First Match)`
+    t =    64.25s Checking existence of `StaticText (First Match)`
+    t =    64.32s Checking existence of `StaticText (First Match)`
+    t =    65.39s Checking existence of `StaticText (First Match)`
+    t =    65.48s Checking existence of `StaticText (First Match)`
+    t =    65.54s Checking existence of `StaticText (First Match)`
+    t =    65.60s Find the Application 'com.apple.mobilesafari'
+    t =    65.72s Added attachment named 'safari-4'
+    t =    66.72s Checking existence of `StaticText (First Match)`
+    t =    66.82s Checking existence of `StaticText (First Match)`
+    t =    66.90s Checking existence of `StaticText (First Match)`
+    t =    67.97s Checking existence of `StaticText (First Match)`
+    t =    68.05s Checking existence of `StaticText (First Match)`
+    t =    68.13s Checking existence of `StaticText (First Match)`
+    t =    69.21s Checking existence of `StaticText (First Match)`
+    t =    69.30s Checking existence of `StaticText (First Match)`
+    t =    69.36s Checking existence of `StaticText (First Match)`
+    t =    70.43s Checking existence of `StaticText (First Match)`
+    t =    70.51s Checking existence of `StaticText (First Match)`
+    t =    70.59s Checking existence of `StaticText (First Match)`
+    t =    71.66s Checking existence of `StaticText (First Match)`
+    t =    71.77s Checking existence of `StaticText (First Match)`
+    t =    71.86s Checking existence of `StaticText (First Match)`
+    t =    72.94s Checking existence of `StaticText (First Match)`
+    t =    73.01s Checking existence of `StaticText (First Match)`
+    t =    73.16s Checking existence of `StaticText (First Match)`
+    t =    74.25s Checking existence of `StaticText (First Match)`
+    t =    74.36s Checking existence of `StaticText (First Match)`
+    t =    74.45s Checking existence of `StaticText (First Match)`
+    t =    75.54s Checking existence of `StaticText (First Match)`
+    t =    75.65s Checking existence of `StaticText (First Match)`
+    t =    75.73s Checking existence of `StaticText (First Match)`
+    t =    76.83s Checking existence of `StaticText (First Match)`
+    t =    76.95s Checking existence of `StaticText (First Match)`
+    t =    77.05s Checking existence of `StaticText (First Match)`
+    t =    78.14s Checking existence of `StaticText (First Match)`
+    t =    78.37s Checking existence of `StaticText (First Match)`
+    t =    78.46s Checking existence of `StaticText (First Match)`
+    t =    79.53s Checking existence of `StaticText (First Match)`
+    t =    79.66s Checking existence of `StaticText (First Match)`
+    t =    79.76s Checking existence of `StaticText (First Match)`
+    t =    80.86s Checking existence of `StaticText (First Match)`
+    t =    80.98s Checking existence of `StaticText (First Match)`
+    t =    81.09s Checking existence of `StaticText (First Match)`
+    t =    81.16s Find the Application 'com.apple.mobilesafari'
+    t =    81.29s Added attachment named 'safari-5'
+    t =    82.30s Checking existence of `StaticText (First Match)`
+    t =    82.40s Checking existence of `StaticText (First Match)`
+    t =    82.47s Checking existence of `StaticText (First Match)`
+    t =    83.53s Checking existence of `StaticText (First Match)`
+    t =    83.61s Checking existence of `StaticText (First Match)`
+    t =    83.68s Checking existence of `StaticText (First Match)`
+    t =    84.75s Checking existence of `StaticText (First Match)`
+    t =    84.93s Checking existence of `StaticText (First Match)`
+    t =    85.00s Checking existence of `StaticText (First Match)`
+    t =    86.06s Checking existence of `StaticText (First Match)`
+    t =    86.14s Checking existence of `StaticText (First Match)`
+    t =    86.25s Checking existence of `StaticText (First Match)`
+    t =    87.32s Checking existence of `StaticText (First Match)`
+    t =    87.40s Checking existence of `StaticText (First Match)`
+    t =    87.47s Checking existence of `StaticText (First Match)`
+    t =    88.53s Checking existence of `StaticText (First Match)`
+    t =    88.66s Checking existence of `StaticText (First Match)`
+    t =    88.76s Checking existence of `StaticText (First Match)`
+    t =    89.84s Checking existence of `StaticText (First Match)`
+    t =    90.04s Checking existence of `StaticText (First Match)`
+    t =    90.13s Checking existence of `StaticText (First Match)`
+2026-12-28 16:25:58.332 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =    91.23s Checking existence of `StaticText (First Match)`
+    t =    91.40s Checking existence of `StaticText (First Match)`
+    t =    91.48s Checking existence of `StaticText (First Match)`
+    t =    92.56s Checking existence of `StaticText (First Match)`
+    t =    92.64s Checking existence of `StaticText (First Match)`
+    t =    92.71s Checking existence of `StaticText (First Match)`
+    t =    93.77s Checking existence of `StaticText (First Match)`
+    t =    93.87s Checking existence of `StaticText (First Match)`
+    t =    93.95s Checking existence of `StaticText (First Match)`
+    t =    95.02s Checking existence of `StaticText (First Match)`
+    t =    95.16s Checking existence of `StaticText (First Match)`
+    t =    95.24s Checking existence of `StaticText (First Match)`
+    t =    96.33s Checking existence of `StaticText (First Match)`
+    t =    96.47s Checking existence of `StaticText (First Match)`
+    t =    96.55s Checking existence of `StaticText (First Match)`
+    t =    96.62s Find the Application 'com.apple.mobilesafari'
+    t =    96.73s Added attachment named 'safari-6'
+    t =    97.73s Checking existence of `StaticText (First Match)`
+    t =    97.88s Checking existence of `StaticText (First Match)`
+    t =    97.98s Checking existence of `StaticText (First Match)`
+    t =    99.06s Checking existence of `StaticText (First Match)`
+    t =    99.20s Checking existence of `StaticText (First Match)`
+    t =    99.31s Checking existence of `StaticText (First Match)`
+    t =   100.39s Checking existence of `StaticText (First Match)`
+    t =   100.47s Checking existence of `StaticText (First Match)`
+    t =   100.54s Checking existence of `StaticText (First Match)`
+    t =   101.62s Checking existence of `StaticText (First Match)`
+    t =   101.75s Checking existence of `StaticText (First Match)`
+    t =   101.84s Checking existence of `StaticText (First Match)`
+    t =   102.93s Checking existence of `StaticText (First Match)`
+    t =   103.05s Checking existence of `StaticText (First Match)`
+    t =   103.13s Checking existence of `StaticText (First Match)`
+    t =   104.21s Checking existence of `StaticText (First Match)`
+2026-12-28 16:26:12.008 xcodebuild[55768:25011649] [MT] DVTDeviceOperation: Encountered a build number "" that is incompatible with DVTBuildVersion.
+2026-12-28 16:26:12.012 xcodebuild[55768:25011649] [MT] DVTDeviceOperation: Encountered a build number "" that is incompatible with DVTBuildVersion.
+    t =   104.36s Checking existence of `StaticText (First Match)`
+2026-12-28 16:26:12.102 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =   104.44s Checking existence of `StaticText (First Match)`
+2026-12-28 16:26:12.220 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =   105.52s Checking existence of `StaticText (First Match)`
+    t =   105.62s Checking existence of `StaticText (First Match)`
+    t =   105.72s Checking existence of `StaticText (First Match)`
+    t =   106.81s Checking existence of `StaticText (First Match)`
+    t =   107.00s Checking existence of `StaticText (First Match)`
+    t =   107.07s Checking existence of `StaticText (First Match)`
+    t =   108.11s Checking existence of `StaticText (First Match)`
+    t =   108.29s Checking existence of `StaticText (First Match)`
+    t =   108.40s Checking existence of `StaticText (First Match)`
+    t =   109.48s Checking existence of `StaticText (First Match)`
+    t =   109.57s Checking existence of `StaticText (First Match)`
+    t =   109.64s Checking existence of `StaticText (First Match)`
+    t =   110.71s Checking existence of `StaticText (First Match)`
+    t =   110.80s Checking existence of `StaticText (First Match)`
+    t =   110.87s Checking existence of `StaticText (First Match)`
+    t =   111.94s Checking existence of `StaticText (First Match)`
+    t =   112.03s Checking existence of `StaticText (First Match)`
+    t =   112.10s Checking existence of `StaticText (First Match)`
+    t =   112.17s Find the Application 'com.apple.mobilesafari'
+    t =   112.29s Added attachment named 'safari-7'
+    t =   113.30s Checking existence of `StaticText (First Match)`
+    t =   113.38s Checking existence of `StaticText (First Match)`
+    t =   113.45s Checking existence of `StaticText (First Match)`
+    t =   114.53s Checking existence of `StaticText (First Match)`
+    t =   114.61s Checking existence of `StaticText (First Match)`
+    t =   114.68s Checking existence of `StaticText (First Match)`
+    t =   115.75s Checking existence of `StaticText (First Match)`
+    t =   115.84s Checking existence of `StaticText (First Match)`
+    t =   115.91s Checking existence of `StaticText (First Match)`
+    t =   116.98s Checking existence of `StaticText (First Match)`
+    t =   117.06s Checking existence of `StaticText (First Match)`
+    t =   117.13s Checking existence of `StaticText (First Match)`
+    t =   118.21s Checking existence of `StaticText (First Match)`
+    t =   118.29s Checking existence of `StaticText (First Match)`
+    t =   118.36s Checking existence of `StaticText (First Match)`
+    t =   119.42s Checking existence of `StaticText (First Match)`
+    t =   119.50s Checking existence of `StaticText (First Match)`
+    t =   119.57s Checking existence of `StaticText (First Match)`
+    t =   120.65s Checking existence of `StaticText (First Match)`
+    t =   120.73s Checking existence of `StaticText (First Match)`
+    t =   120.80s Checking existence of `StaticText (First Match)`
+2026-12-28 16:26:29.086 xcodebuild[55768:25011649] [MT] DVTDeviceOperation: Encountered a build number "" that is incompatible with DVTBuildVersion.
+2026-12-28 16:26:29.189 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =   121.88s Checking existence of `StaticText (First Match)`
+    t =   121.96s Checking existence of `StaticText (First Match)`
+    t =   122.04s Checking existence of `StaticText (First Match)`
+    t =   123.10s Checking existence of `StaticText (First Match)`
+    t =   123.18s Checking existence of `StaticText (First Match)`
+    t =   123.26s Checking existence of `StaticText (First Match)`
+2026-12-28 16:26:31.253 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =   124.33s Checking existence of `StaticText (First Match)`
+    t =   124.42s Checking existence of `StaticText (First Match)`
+    t =   124.49s Checking existence of `StaticText (First Match)`
+    t =   125.56s Checking existence of `StaticText (First Match)`
+    t =   125.65s Checking existence of `StaticText (First Match)`
+    t =   125.72s Checking existence of `StaticText (First Match)`
+    t =   126.80s Checking existence of `StaticText (First Match)`
+    t =   126.88s Checking existence of `StaticText (First Match)`
+    t =   126.95s Checking existence of `StaticText (First Match)`
+    t =   127.02s Find the Application 'com.apple.mobilesafari'
+    t =   127.15s Added attachment named 'safari-8'
+    t =   128.16s Checking existence of `StaticText (First Match)`
+    t =   128.24s Checking existence of `StaticText (First Match)`
+    t =   128.31s Checking existence of `StaticText (First Match)`
+    t =   129.37s Checking existence of `StaticText (First Match)`
+    t =   129.46s Checking existence of `StaticText (First Match)`
+    t =   129.53s Checking existence of `StaticText (First Match)`
+2026-12-28 16:26:38.267 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =   130.60s Checking existence of `StaticText (First Match)`
+    t =   130.68s Checking existence of `StaticText (First Match)`
+    t =   130.76s Checking existence of `StaticText (First Match)`
+2026-12-28 16:26:38.624 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =   131.82s Checking existence of `StaticText (First Match)`
+    t =   131.91s Checking existence of `StaticText (First Match)`
+    t =   131.98s Checking existence of `StaticText (First Match)`
+    t =   133.05s Checking existence of `StaticText (First Match)`
+    t =   133.13s Checking existence of `StaticText (First Match)`
+    t =   133.20s Checking existence of `StaticText (First Match)`
+    t =   134.27s Checking existence of `StaticText (First Match)`
+    t =   134.34s Checking existence of `StaticText (First Match)`
+    t =   134.41s Checking existence of `StaticText (First Match)`
+    t =   135.47s Checking existence of `StaticText (First Match)`
+    t =   135.55s Checking existence of `StaticText (First Match)`
+    t =   135.62s Checking existence of `StaticText (First Match)`
+    t =   136.70s Checking existence of `StaticText (First Match)`
+    t =   136.78s Checking existence of `StaticText (First Match)`
+    t =   136.86s Checking existence of `StaticText (First Match)`
+    t =   137.93s Checking existence of `StaticText (First Match)`
+    t =   138.02s Checking existence of `StaticText (First Match)`
+    t =   138.09s Checking existence of `StaticText (First Match)`
+    t =   139.17s Checking existence of `StaticText (First Match)`
+    t =   139.25s Checking existence of `StaticText (First Match)`
+    t =   139.33s Checking existence of `StaticText (First Match)`
+2026-12-28 16:26:47.822 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =   140.39s Checking existence of `StaticText (First Match)`
+    t =   140.47s Checking existence of `StaticText (First Match)`
+    t =   140.54s Checking existence of `StaticText (First Match)`
+    t =   141.61s Checking existence of `StaticText (First Match)`
+    t =   141.80s Checking existence of `StaticText (First Match)`
+    t =   141.87s Checking existence of `StaticText (First Match)`
+    t =   141.95s Find the Application 'com.apple.mobilesafari'
+    t =   142.08s Added attachment named 'safari-9'
+2026-12-28 16:26:50.069 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:26:50.737 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =   143.09s Checking existence of `StaticText (First Match)`
+    t =   143.17s Checking existence of `StaticText (First Match)`
+    t =   143.24s Checking existence of `StaticText (First Match)`
+    t =   144.32s Checking existence of `StaticText (First Match)`
+    t =   144.40s Checking existence of `StaticText (First Match)`
+    t =   144.48s Checking existence of `StaticText (First Match)`
+    t =   145.55s Checking existence of `StaticText (First Match)`
+    t =   145.63s Checking existence of `StaticText (First Match)`
+    t =   145.70s Checking existence of `StaticText (First Match)`
+    t =   146.78s Checking existence of `StaticText (First Match)`
+    t =   146.85s Checking existence of `StaticText (First Match)`
+    t =   146.93s Checking existence of `StaticText (First Match)`
+    t =   148.00s Checking existence of `StaticText (First Match)`
+    t =   148.08s Checking existence of `StaticText (First Match)`
+    t =   148.16s Checking existence of `StaticText (First Match)`
+    t =   149.23s Checking existence of `StaticText (First Match)`
+    t =   149.31s Checking existence of `StaticText (First Match)`
+    t =   149.38s Checking existence of `StaticText (First Match)`
+    t =   150.44s Checking existence of `StaticText (First Match)`
+    t =   150.52s Checking existence of `StaticText (First Match)`
+    t =   150.59s Checking existence of `StaticText (First Match)`
+    t =   150.65s Pressing Home button
+    t =   151.05s     Interface orientation changed to Portrait
+2026-12-28 16:26:58.823 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =   157.14s Open com.apple.mobilesafari
+    t =   157.14s     Activate com.apple.mobilesafari
+    t =   157.18s         Wait for com.apple.mobilesafari to idle
+2026-12-28 16:27:05.062 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:27:07.021 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =   160.19s Checking existence of `StaticText (First Match)`
+    t =   160.20s     Interface orientation changed to Landscape Right
+    t =   160.36s Checking existence of `StaticText (First Match)`
+    t =   160.48s Setting device orientation to Portrait
+    t =   160.48s     Device orientation changed to Portrait
+    t =   160.52s     Interface orientation changed to Portrait
+    t =   160.53s     Wait for com.apple.mobilesafari to idle
+2026-12-28 16:27:08.351 xcodebuild[55768:25011649] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+    t =   164.56s Waiting 60.0s for StaticText (First Match) to exist
+    t =   165.59s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   165.59s         Checking existence of `StaticText (First Match)`
+    t =   165.76s Get all elements bound by index for: Descendants matching type StaticText
+    t =   165.84s Find the StaticText (Element at index 0)
+    t =   165.92s Find the StaticText (Element at index 1)
+    t =   166.01s Find the StaticText (Element at index 2)
+    t =   166.09s Find the StaticText (Element at index 3)
+    t =   166.17s Find the StaticText (Element at index 4)
+    t =   166.26s Find the StaticText (Element at index 5)
+    t =   166.34s Find the StaticText (Element at index 6)
+    t =   166.43s Find the StaticText (Element at index 7)
+    t =   166.51s Find the StaticText (Element at index 8)
+    t =   166.59s Find the StaticText (Element at index 9)
+    t =   166.68s Find the StaticText (Element at index 10)
+    t =   166.76s Find the StaticText (Element at index 11)
+    t =   166.84s Find the StaticText (Element at index 12)
+    t =   166.92s Find the StaticText (Element at index 13)
+    t =   167.00s Find the StaticText (Element at index 14)
+    t =   167.07s Find the StaticText (Element at index 15)
+    t =   167.16s Find the StaticText (Element at index 16)
+    t =   167.23s Find the StaticText (Element at index 17)
+    t =   167.31s Find the StaticText (Element at index 18)
+    t =   167.39s Find the StaticText (Element at index 19)
+    t =   167.48s Find the StaticText (Element at index 20)
+    t =   167.56s Find the StaticText (Element at index 21)
+    t =   167.63s Find the StaticText (Element at index 22)
+    t =   167.71s Find the StaticText (Element at index 23)
+    t =   167.79s Find the StaticText (Element at index 24)
+    t =   167.87s Find the StaticText (Element at index 25)
+    t =   167.95s Find the StaticText (Element at index 26)
+    t =   168.03s Find the StaticText (Element at index 27)
+    t =   168.11s Find the StaticText (Element at index 28)
+    t =   168.19s Find the StaticText (Element at index 29)
+    t =   168.27s Find the StaticText (Element at index 30)
+    t =   168.35s Find the StaticText (Element at index 31)
+    t =   168.43s Find the StaticText (Element at index 32)
+    t =   168.50s Find the StaticText (Element at index 33)
+    t =   168.58s Find the StaticText (Element at index 34)
+    t =   168.66s Find the StaticText (Element at index 35)
+    t =   168.74s Find the StaticText (Element at index 36)
+    t =   168.82s Find the StaticText (Element at index 37)
+    t =   168.90s Find the StaticText (Element at index 38)
+    t =   168.98s Find the StaticText (Element at index 39)
+    t =   169.07s Find the StaticText (Element at index 40)
+    t =   169.15s Find the StaticText (Element at index 41)
+    t =   169.23s Find the StaticText (Element at index 42)
+    t =   169.31s Find the StaticText (Element at index 43)
+    t =   169.39s Find the StaticText (Element at index 44)
+    t =   169.47s Find the StaticText (Element at index 45)
+    t =   169.55s Find the StaticText (Element at index 46)
+    t =   169.64s Find the StaticText (Element at index 47)
+    t =   169.72s Find the StaticText (Element at index 48)
+    t =   169.80s Find the StaticText (Element at index 49)
+    t =   169.88s Find the StaticText (Element at index 50)
+    t =   169.96s Find the StaticText (Element at index 51)
+    t =   170.04s Find the StaticText (Element at index 52)
+    t =   170.12s Find the StaticText (Element at index 53)
+    t =   170.21s Find the StaticText (Element at index 54)
+    t =   170.29s Find the StaticText (Element at index 55)
+    t =   170.37s Find the StaticText (Element at index 56)
+    t =   170.45s Find the StaticText (Element at index 57)
+    t =   170.53s Find the StaticText (Element at index 58)
+    t =   170.61s Find the StaticText (Element at index 59)
+    t =   170.69s Find the StaticText (Element at index 60)
+    t =   170.77s Find the StaticText (Element at index 61)
+    t =   170.85s Find the StaticText (Element at index 62)
+    t =   170.93s Find the StaticText (Element at index 63)
+    t =   171.00s Find the StaticText (Element at index 64)
+    t =   171.08s Find the StaticText (Element at index 65)
+    t =   171.16s Find the StaticText (Element at index 66)
+    t =   171.24s Find the StaticText (Element at index 67)
+    t =   171.31s Find the StaticText (Element at index 68)
+    t =   171.39s Find the StaticText (Element at index 69)
+    t =   171.47s Find the StaticText (Element at index 70)
+    t =   171.55s Find the StaticText (Element at index 71)
+    t =   171.63s Find the StaticText (Element at index 72)
+    t =   171.71s Find the StaticText (Element at index 73)
+    t =   171.79s Find the StaticText (Element at index 74)
+    t =   171.87s Find the StaticText (Element at index 75)
+    t =   171.95s Find the StaticText (Element at index 76)
+    t =   172.03s Find the StaticText (Element at index 77)
+    t =   172.11s Find the StaticText (Element at index 78)
+    t =   172.20s Find the StaticText (Element at index 79)
+    t =   172.28s Find the StaticText (Element at index 80)
+    t =   172.37s Find the StaticText (Element at index 81)
+    t =   172.45s Find the StaticText (Element at index 82)
+    t =   172.53s Find the StaticText (Element at index 83)
+    t =   172.61s Find the StaticText (Element at index 84)
+AKE_SAFARI|CIHAZ_SONUC gecti=79 kaldi=0 yapilmadi=2
+AKE_SAFARI|AKE CİHAZ TESTİ
+gecti=79 kaldi=0 yapilmadi=2
+cihaz: iPhone
+sistem: OS 18_3_2
+tarayici: Mozilla/5.0 (iPhone; CPU iPhone OS 18_3_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.3.1 Mobile/15E148 Safari/604.1
+ekran: 402x874@3
+pencere: 874x352
+guvenliAlan: 0px/62px/21px/62px
+adres: test-cihaz-otomasyonu.akeakademi-test.pages.dev
+sayfa: 227e4afb6132c672a6e3eb805994a30f98a1e631
+zaman: 2026-12-29T00:24:29.576Z
+sure: 158 sn
+GEÇTİ · Açılış, görseller ve depolama · açılış: sayfa hatası yok
+GEÇTİ · Açılış, görseller ve depolama · ana sayfa görselleri açılıyor
+GEÇTİ · Açılış, görseller ve depolama · webp görseller çözülüyor
+GEÇTİ · Açılış, görseller ve depolama · tarayıcı depolaması yazılıp okunuyor
+GEÇTİ · Açılış, görseller ve depolama · yazı tipi yüklendi
+GEÇTİ · Gezinme, geri tuşu, taşma, alt çubuk · 11 ekranda yatay taşma yok
+GEÇTİ · Gezinme, geri tuşu, taşma, alt çubuk · alt çubuk son düğmeyi örtmüyor
+GEÇTİ · Gezinme, geri tuşu, taşma, alt çubuk · bozuk sayı ya da metin yok
+GEÇTİ · Gezinme, geri tuşu, taşma, alt çubuk · yazı alanları 16 piksel ve üstü (Safari yakınlaştırmaz)
+YAPILMADI · Gezinme, geri tuşu, taşma, alt çubuk · geri tuşu bir önceki ekrana döner · iOS Safari dokunuşsuz geçmişi atlıyor; elle denenmeli
+GEÇTİ · Gezinme, geri tuşu, taşma, alt çubuk · alt çubuk düğmeleri en az 44 piksel
+GEÇTİ · Gezinme, geri tuşu, taşma, alt çubuk · gezinme: sayfa hatası yok
+GEÇTİ · Hesap ve oturum güvenliği · kod adımı açılır
+GEÇTİ · Hesap ve oturum güvenliği · kod alanı 16 piksel ve üstü (Safari yakınlaştırmaz)
+GEÇTİ · Hesap ve oturum güvenliği · yanlış kod giriş yapmaz, nedeni yazar
+GEÇTİ · Hesap ve oturum güvenliği · doğru kodla giriş yapılır
+GEÇTİ · Hesap ve oturum güvenliği · çıkışta öğrencinin adı ekranda kalmaz
+GEÇTİ · Hesap ve oturum güvenliği · oturum düşerse yazma reddedilir, hesap verisi değişmez
+GEÇTİ · Hesap ve oturum güvenliği · oturum düşünce cihazdaki kayıt silinmez
+GEÇTİ · Hesap ve oturum güvenliği · hesap: sayfa hatası yok
+GEÇTİ · Soru, şık, cevap ve çözüm tutarlılığı · 8 soruda şık, harf, doğru cevap ve çözüm aynı soruya ait
+GEÇTİ · Soru, şık, cevap ve çözüm tutarlılığı · uygun sorular karışıyor, belirsiz sorular özgün sırada
+GEÇTİ · Soru, şık, cevap ve çözüm tutarlılığı · sunucuya özgün şık numarası gider
+GEÇTİ · Soru, şık, cevap ve çözüm tutarlılığı · sonuç: doğru, yanlış, boş sayısı
+GEÇTİ · Soru, şık, cevap ve çözüm tutarlılığı · yanlışlar deftere girdi
+GEÇTİ · Soru, şık, cevap ve çözüm tutarlılığı · soru: sayfa hatası yok
+GEÇTİ · Yarım kalan test ve deneme · test: yenileyince aynı sorular, cevaplar, yer ve şık sırası
+GEÇTİ · Yarım kalan test ve deneme · test: süre sıfırlanmaz
+GEÇTİ · Yarım kalan test ve deneme · test: sayfa hatası yok
+GEÇTİ · Yarım kalan test ve deneme · deneme: yenileyince aynı sorular, cevaplar, yer ve şık sırası
+GEÇTİ · Yarım kalan test ve deneme · deneme: süre sıfırlanmaz
+GEÇTİ · Yarım kalan test ve deneme · deneme sürerken çözüm görünmez
+GEÇTİ · Yarım kalan test ve deneme · deneme neti doğru
+GEÇTİ · Yarım kalan test ve deneme · deneme sonucu paylaşım kartı çizilir
+GEÇTİ · Yarım kalan test ve deneme · deneme: sayfa hatası yok
+GEÇTİ · Yanlış defteri ve iki sekmede eşitleme · iki sekmede aynı anda yapılan yanlışların hepsi sayılır (3)
+GEÇTİ · Yanlış defteri ve iki sekmede eşitleme · iki sekmede eklenen plan görevleri birlikte kalır
+GEÇTİ · Yanlış defteri ve iki sekmede eşitleme · profil değişikliği hesaba yazılır
+GEÇTİ · Yanlış defteri ve iki sekmede eşitleme · yanlış defteri ekranı soruyu gösterir
+GEÇTİ · Yanlış defteri ve iki sekmede eşitleme · defter: sayfa hatası yok
+GEÇTİ · Çevrimdışı ve yeniden bağlantı · bağlantı yokken cevap silinmez, çözüm uydurulmaz
+GEÇTİ · Çevrimdışı ve yeniden bağlantı · bağlantı uyarısı görünür
+GEÇTİ · Çevrimdışı ve yeniden bağlantı · bağlantı gelince aynı cevap değerlendirilir
+GEÇTİ · Çevrimdışı ve yeniden bağlantı · çevrimdışı eklenen plan görevi hesaba ulaşır
+GEÇTİ · Çevrimdışı ve yeniden bağlantı · çevrimdışı: sayfa hatası yok
+GEÇTİ · Günün sorusu, tanışma, profil, plan · günün sorusu cevaplanır ve doğru şık işaretlenir
+GEÇTİ · Günün sorusu, tanışma, profil, plan · yazarken yeniden çizilince ad silinmez
+GEÇTİ · Günün sorusu, tanışma, profil, plan · tanışma bilgileri kaydedilir (Türkçe harflerle)
+GEÇTİ · Günün sorusu, tanışma, profil, plan · plana görev eklenir
+GEÇTİ · Günün sorusu, tanışma, profil, plan · yenileyince görev ve ad duruyor
+GEÇTİ · Günün sorusu, tanışma, profil, plan · görev düzenleme formu açılır
+GEÇTİ · Günün sorusu, tanışma, profil, plan · düzenlenen görev kaydedilir, süresi değişmez
+GEÇTİ · Günün sorusu, tanışma, profil, plan · yazı alanları kullanıldıktan sonra sayfa yakınlaşmış kalmadı
+GEÇTİ · Günün sorusu, tanışma, profil, plan · günün sorusu ve tanışma: sayfa hatası yok
+GEÇTİ · Odak Odası · sahne açılır, taşma yok
+GEÇTİ · Odak Odası · sayaç gerçek saatle ilerler
+GEÇTİ · Odak Odası · sayfa değişince sayaç bozulmaz
+GEÇTİ · Odak Odası · yenileyince sayaç sürer
+GEÇTİ · Odak Odası · tam ekran desteklenmiyorsa düğme gösterilmez
+GEÇTİ · Odak Odası · odak: sayfa hatası yok
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet mercan, açık: yazılar okunur (4,5:1)
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet mercan, koyu: yazılar okunur (4,5:1)
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet zumrut, açık: yazılar okunur (4,5:1)
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet zumrut, koyu: yazılar okunur (4,5:1)
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet lavanta, açık: yazılar okunur (4,5:1)
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet lavanta, koyu: yazılar okunur (4,5:1)
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet bakir, açık: yazılar okunur (4,5:1)
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · palet bakir, koyu: yazılar okunur (4,5:1)
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · büyük yazı: taşma yok, şıklar en az 44 piksel
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · büyük yazı: sayfa hatası yok
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · büyük yazı + yüksek kontrast + koyu: taşma yok, şıklar en az 44 piksel
+GEÇTİ · Dört palet, tema, büyük yazı, yüksek kontrast · büyük yazı: sayfa hatası yok
+GEÇTİ · Ayarlar: tema ve hareket seçenekleri · üç tema ve üç hareket seçeneği var
+GEÇTİ · Ayarlar: tema ve hareket seçenekleri · Koyu tema uygulanır
+GEÇTİ · Ayarlar: tema ve hareket seçenekleri · yenileyince seçimler durur
+GEÇTİ · Ayarlar: tema ve hareket seçenekleri · Sistemle aynı seçeneği cihazın temasını izler
+GEÇTİ · Ayarlar: tema ve hareket seçenekleri · ayarlar: sayfa hatası yok
+YAPILMADI · Döndürme ve arka plan (gerçek hareket) · yatay ve dikey · hareket yapılmadı
+GEÇTİ · Döndürme ve arka plan (gerçek hareket) · geri gelince seçim ve deneme duruyor
+GEÇTİ · Döndürme ve arka plan (gerçek hareket) · deneme süresi arka planda da gerçek saatle ilerledi
+GEÇTİ · Döndürme ve arka plan (gerçek hareket) · döndürme: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · açılış: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · ana sayfa görselleri açılıyor
+AKE_SAFARI|GEÇTİ · webp görseller çözülüyor
+AKE_SAFARI|GEÇTİ · tarayıcı depolaması yazılıp okunuyor
+AKE_SAFARI|GEÇTİ · yazı tipi yüklendi
+AKE_SAFARI|GEÇTİ · 11 ekranda yatay taşma yok
+AKE_SAFARI|GEÇTİ · alt çubuk son düğmeyi örtmüyor
+AKE_SAFARI|GEÇTİ · bozuk sayı ya da metin yok
+AKE_SAFARI|GEÇTİ · yazı alanları 16 piksel ve üstü (Safari yakınlaştırmaz)
+AKE_SAFARI|YAPILMADI · geri tuşu bir önceki ekrana döner · iOS Safari dokunuşsuz geçmişi atlıyor; elle denenmeli
+AKE_SAFARI|GEÇTİ · alt çubuk düğmeleri en az 44 piksel
+AKE_SAFARI|GEÇTİ · gezinme: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · kod adımı açılır
+AKE_SAFARI|GEÇTİ · kod alanı 16 piksel ve üstü (Safari yakınlaştırmaz)
+AKE_SAFARI|GEÇTİ · yanlış kod giriş yapmaz, nedeni yazar
+AKE_SAFARI|GEÇTİ · doğru kodla giriş yapılır
+AKE_SAFARI|GEÇTİ · çıkışta öğrencinin adı ekranda kalmaz
+AKE_SAFARI|GEÇTİ · oturum düşerse yazma reddedilir, hesap verisi değişmez
+AKE_SAFARI|GEÇTİ · oturum düşünce cihazdaki kayıt silinmez
+AKE_SAFARI|GEÇTİ · hesap: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · 8 soruda şık, harf, doğru cevap ve çözüm aynı soruya ait
+AKE_SAFARI|GEÇTİ · uygun sorular karışıyor, belirsiz sorular özgün sırada
+AKE_SAFARI|GEÇTİ · sunucuya özgün şık numarası gider
+AKE_SAFARI|GEÇTİ · sonuç: doğru, yanlış, boş sayısı
+AKE_SAFARI|GEÇTİ · yanlışlar deftere girdi
+AKE_SAFARI|GEÇTİ · soru: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · test: yenileyince aynı sorular, cevaplar, yer ve şık sırası
+AKE_SAFARI|GEÇTİ · test: süre sıfırlanmaz
+AKE_SAFARI|GEÇTİ · test: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · deneme: yenileyince aynı sorular, cevaplar, yer ve şık sırası
+AKE_SAFARI|GEÇTİ · deneme: süre sıfırlanmaz
+AKE_SAFARI|GEÇTİ · deneme sürerken çözüm görünmez
+AKE_SAFARI|GEÇTİ · deneme neti doğru
+AKE_SAFARI|GEÇTİ · deneme sonucu paylaşım kartı çizilir
+AKE_SAFARI|GEÇTİ · deneme: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · iki sekmede aynı anda yapılan yanlışların hepsi sayılır (3)
+AKE_SAFARI|GEÇTİ · iki sekmede eklenen plan görevleri birlikte kalır
+AKE_SAFARI|GEÇTİ · profil değişikliği hesaba yazılır
+AKE_SAFARI|GEÇTİ · yanlış defteri ekranı soruyu gösterir
+AKE_SAFARI|GEÇTİ · defter: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · bağlantı yokken cevap silinmez, çözüm uydurulmaz
+AKE_SAFARI|GEÇTİ · bağlantı uyarısı görünür
+AKE_SAFARI|GEÇTİ · bağlantı gelince aynı cevap değerlendirilir
+AKE_SAFARI|GEÇTİ · çevrimdışı eklenen plan görevi hesaba ulaşır
+AKE_SAFARI|GEÇTİ · çevrimdışı: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · günün sorusu cevaplanır ve doğru şık işaretlenir
+AKE_SAFARI|GEÇTİ · yazarken yeniden çizilince ad silinmez
+AKE_SAFARI|GEÇTİ · tanışma bilgileri kaydedilir (Türkçe harflerle)
+AKE_SAFARI|GEÇTİ · plana görev eklenir
+AKE_SAFARI|GEÇTİ · yenileyince görev ve ad duruyor
+AKE_SAFARI|GEÇTİ · görev düzenleme formu açılır
+AKE_SAFARI|GEÇTİ · düzenlenen görev kaydedilir, süresi değişmez
+AKE_SAFARI|GEÇTİ · yazı alanları kullanıldıktan sonra sayfa yakınlaşmış kalmadı
+AKE_SAFARI|GEÇTİ · günün sorusu ve tanışma: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · sahne açılır, taşma yok
+AKE_SAFARI|GEÇTİ · sayaç gerçek saatle ilerler
+AKE_SAFARI|GEÇTİ · sayfa değişince sayaç bozulmaz
+AKE_SAFARI|GEÇTİ · yenileyince sayaç sürer
+AKE_SAFARI|GEÇTİ · tam ekran desteklenmiyorsa düğme gösterilmez
+AKE_SAFARI|GEÇTİ · odak: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · palet mercan, açık: yazılar okunur (4,5:1)
+AKE_SAFARI|GEÇTİ · palet mercan, koyu: yazılar okunur (4,5:1)
+AKE_SAFARI|GEÇTİ · palet zumrut, açık: yazılar okunur (4,5:1)
+AKE_SAFARI|GEÇTİ · palet zumrut, koyu: yazılar okunur (4,5:1)
+AKE_SAFARI|GEÇTİ · palet lavanta, açık: yazılar okunur (4,5:1)
+AKE_SAFARI|GEÇTİ · palet lavanta, koyu: yazılar okunur (4,5:1)
+AKE_SAFARI|GEÇTİ · palet bakir, açık: yazılar okunur (4,5:1)
+AKE_SAFARI|GEÇTİ · palet bakir, koyu: yazılar okunur (4,5:1)
+AKE_SAFARI|GEÇTİ · büyük yazı: taşma yok, şıklar en az 44 piksel
+AKE_SAFARI|GEÇTİ · büyük yazı: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · büyük yazı + yüksek kontrast + koyu: taşma yok, şıklar en az 44 piksel
+AKE_SAFARI|GEÇTİ · büyük yazı: sayfa hatası yok
+AKE_SAFARI|GEÇTİ · üç tema ve üç hareket seçeneği var
+AKE_SAFARI|GEÇTİ · Koyu tema uygulanır
+AKE_SAFARI|GEÇTİ · yenileyince seçimler durur
+AKE_SAFARI|GEÇTİ · Sistemle aynı seçeneği cihazın temasını izler
+AKE_SAFARI|GEÇTİ · ayarlar: sayfa hatası yok
+AKE_SAFARI|YAPILMADI · yatay ve dikey · hareket yapılmadı
+AKE_SAFARI|GEÇTİ · geri gelince seçim ve deneme duruyor
+AKE_SAFARI|GEÇTİ · deneme süresi arka planda da gerçek saatle ilerledi
+AKE_SAFARI|GEÇTİ · döndürme: sayfa hatası yok
+    t =   172.70s Added attachment named 'safari-sonuc'
+    t =   172.70s Find the Application 'com.apple.mobilesafari'
+    t =   172.86s Added attachment named 'safari-sonuc'
+    t =   172.86s Find the StaticText (First Match)
+    t =   173.00s Tear Down
+Test Case '-[AkeSafari.SafariTesti testSafari]' passed (173.002 seconds).
+Test Suite 'SafariTesti' passed at 2026-12-28 16:27:20.720.
+	 Executed 1 test, with 0 failures (0 unexpected) in 173.002 (173.008) seconds
+Test Suite 'AkeSafari.xctest' passed at 2026-12-28 16:27:20.721.
+	 Executed 1 test, with 0 failures (0 unexpected) in 173.002 (173.013) seconds
+Test Suite 'All tests' passed at 2026-12-28 16:27:20.723.
+	 Executed 1 test, with 0 failures (0 unexpected) in 173.002 (173.021) seconds
+2026-12-28 16:27:20.726006-0800 AkeSafari-Runner[754:34132] The EDOHostService (0x30116c1b0) is invalidated on port 11237
+2026-12-28 16:27:21.082 xcodebuild[55768:25011649] [MT] IDETestOperationsObserverDebug: 176.818 elapsed -- Testing started completed.
+2026-12-28 16:27:21.082 xcodebuild[55768:25011649] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 16:27:21.082 xcodebuild[55768:25011649] [MT] IDETestOperationsObserverDebug: 176.818 sec, +176.818 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/log/mh_lab_gen_files/9185894b-871c-4a90-ae35-4587d60db0f0/test_fb042a7e-664d-390f-b853-17a667f9e6c2/mh_utp_runner_output/driver/Logs/Test/Test-AkeSafari-2026.12.28_16-24-24--0800.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

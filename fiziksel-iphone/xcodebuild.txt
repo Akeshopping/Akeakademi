@@ -1,0 +1,312 @@
+Command line invocation:
+    /Volumes/persist/Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /usr/local/google/omnilab/mh_lab_tmp/mh_lab_gen_files/ddc455bb-288d-4e4b-b8da-55979b84b546/test_0af978b7-e07d-3dd8-82f2-22eac26d1d60/nitro.xctestrun -destination id=00008110-000044CE1E30A01E,arch=arm64 -derivedDataPath /var/log/mh_lab_gen_files/ddc455bb-288d-4e4b-b8da-55979b84b546/test_0af978b7-e07d-3dd8-82f2-22eac26d1d60/mh_utp_runner_output/driver -parallel-testing-enabled NO -collect-test-diagnostics never
+
+2026-12-28 16:15:18.700 xcodebuild[77009:6880102]  IDEDownloadableMetalToolchainCoordinator: Failed to remount the Metal Toolchain: No downloaded assets found: You don’t have permission to save the file “MetalToolchain” in the folder “Assets”.
+2026-12-28 16:15:18.720 xcodebuild[77009:6880091] Error Domain=com.apple.CoreSimulator.SimError Code=400 "Unable to determine SimDeviceSet for subscriptions, set_path=/Users/mtaas/Library/Developer/CoreSimulator/Devices" UserInfo={NSLocalizedDescription=Unable to determine SimDeviceSet for subscriptions, set_path=/Users/mtaas/Library/Developer/CoreSimulator/Devices, NSUnderlyingError=0xc06d1c5d0 {Error Domain=NSPOSIXErrorDomain Code=12 "Cannot allocate memory" UserInfo={NSLocalizedFailureReason=Allocation or initialization failed., NSLocalizedDescription=Failed to initialize simulator device set.}}}
+2026-12-28 16:15:18.721 xcodebuild[77009:6880091]  iOSSimulator: [SimServiceContext defaultDeviceSetWithError:] returned nil (Error Domain=com.apple.CoreSimulator.SimError Code=400 "Failed to initialize simulator device set." UserInfo={NSLocalizedFailureReason=Failed to subscribe to notifications from CoreSimulatorService., NSLocalizedDescription=Failed to initialize simulator device set., NSUnderlyingError=0xc06d1c4b0 {Error Domain=com.apple.CoreSimulator.SimError Code=400 "Unable to determine SimDeviceSet for subscriptions, set_path=/Users/mtaas/Library/Developer/CoreSimulator/Devices" UserInfo={NSLocalizedDescription=Unable to determine SimDeviceSet for subscriptions, set_path=/Users/mtaas/Library/Developer/CoreSimulator/Devices, NSUnderlyingError=0xc06d1c5d0 {Error Domain=NSPOSIXErrorDomain Code=12 "Cannot allocate memory" UserInfo={NSLocalizedFailureReason=Allocation or initialization failed., NSLocalizedDescription=Failed to initialize simulator device set.}}}}}). Simulator device support disabled.
+2026-12-28 16:15:18.723 xcodebuild[77009:6880060] Error Domain=com.apple.CoreSimulator.SimError Code=400 "Unable to determine SimDeviceSet for subscriptions, set_path=/Users/mtaas/Library/Developer/CoreSimulator/Devices" UserInfo={NSLocalizedDescription=Unable to determine SimDeviceSet for subscriptions, set_path=/Users/mtaas/Library/Developer/CoreSimulator/Devices, NSUnderlyingError=0xc06306a60 {Error Domain=NSPOSIXErrorDomain Code=12 "Cannot allocate memory" UserInfo={NSLocalizedFailureReason=Allocation or initialization failed., NSLocalizedDescription=Failed to initialize simulator device set.}}}
+2026-12-28 16:15:18.723 xcodebuild[77009:6880060]  IDESimulatorAvailability: startObservingSimulatorUpdates() FAILED to register SimDeviceSet observer
+2026-12-28 16:15:19.019 xcodebuild[77009:6880059] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:15:19.022 xcodebuild[77009:6880059] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:15:19.127 xcodebuild[77009:6880059] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:15:19.441 xcodebuild[77009:6880059] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:15:19.717 xcodebuild[77009:6880059] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+objc[818]: Class PodsDummy_flutter_tts is implemented in both /private/var/containers/Bundle/Application/938F29B2-6208-482B-B967-1DB85BE6D999/Runner.app/Runner (0x100f253d0) and /private/var/containers/Bundle/Application/938F29B2-6208-482B-B967-1DB85BE6D999/Runner.app/PlugIns/RunnerTests.xctest/RunnerTests (0x101dadc50). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[818]: Class FlutterTtsPlugin is implemented in both /private/var/containers/Bundle/Application/938F29B2-6208-482B-B967-1DB85BE6D999/Runner.app/Runner (0x100f25420) and /private/var/containers/Bundle/Application/938F29B2-6208-482B-B967-1DB85BE6D999/Runner.app/PlugIns/RunnerTests.xctest/RunnerTests (0x101dadca0). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[818]: Class _TtC11flutter_tts21SwiftFlutterTtsPlugin is implemented in both /private/var/containers/Bundle/Application/938F29B2-6208-482B-B967-1DB85BE6D999/Runner.app/Runner (0x100f254a8) and /private/var/containers/Bundle/Application/938F29B2-6208-482B-B967-1DB85BE6D999/Runner.app/PlugIns/RunnerTests.xctest/RunnerTests (0x101dadd28). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-28 16:15:23.627887-0800 Runner[818:56585] The EDOHostService (0x1037516d0) is created and listening on 11237
+2026-12-28 16:15:24.254928-0800 Runner[818:56585] Warning: Unable to create restoration in progress marker file
+2026-12-28 16:15:24.304891-0800 Runner[818:56585] [UIFocus] FlutterView implements focusItemsInRect: - caching for linear focus movement is limited as long as this view is on screen.
+2026-12-28 16:15:24.328890-0800 Runner[818:56585] [IMPORTANT:flutter/shell/platform/darwin/graphics/FlutterDarwinContextMetalImpeller.mm(45)] Using the Impeller rendering backend (Metal).
+2026-12-28 16:15:24.334591-0800 Runner[818:56585] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-28 16:15:24.334607-0800 Runner[818:56585] Errors found! Invalidating cache...
+2026-12-28 16:15:24.433180-0800 Runner[818:56585] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-28 16:15:24.433199-0800 Runner[818:56585] Errors found! Invalidating cache...
+2026-12-28 16:15:24.601108-0800 Runner[818:56585] flutter: 00:00 +0: (setUpAll)
+2026-12-28 16:15:26.384067-0800 Runner[818:56585] [] Hang detected: 1.76s (overlaps extended launch)
+Test Suite 'All tests' started at 2026-12-28 16:15:26.403.
+Test Suite 'RunnerTests.xctest' started at 2026-12-28 16:15:26.407.
+Test Suite 'RunnerTests' started at 2026-12-28 16:15:26.410.
+Test Case '-[RunnerTests testCihazListesi]' started.
+2026-12-28 16:15:36.507316-0800 Runner[818:56585] flutter: AKE_ORTAM|sistem=ios Version 26.3.1 (Build 23D8133)|commit=10e35ef9842a2feda0188f5a342cf114c8f8da5c|surucu=false
+2026-12-28 16:15:36.523591-0800 Runner[818:56585] AKE_SURUCU: cihaz -> FIZIKSEL iPhone iOS 26.3.1
+2026-12-28 16:15:36.724807-0800 Runner[818:56585] flutter: AKE_ORTAM|cihaz=FIZIKSEL iPhone iOS 26.3.1
+2026-12-28 16:15:36.726794-0800 Runner[818:56585] flutter: 00:12 +1: A1 · Uygulama kurulur ve açılır
+2026-12-28 16:15:38.440989-0800 Runner[818:56585] flutter: AKE_ORTAM|ekran=375x667 dp @2.0
+2026-12-28 16:15:38.562834-0800 Runner[818:56585] AKE_SURUCU: ekran|A1-ana -> tamam
+2026-12-28 16:15:38.671781-0800 Runner[818:56585] flutter: AKE_MADDE|A1|GECTI|Uygulama kurulur ve açılır|
+2026-12-28 16:15:38.690457-0800 Runner[818:56585] flutter: 00:14 +2: A2 · E-posta koduyla giriş; yanlış kod girmez; oturum bu cihazın güvenli deposunda kalır
+2026-12-28 16:15:41.136855-0800 Runner[818:56639] [carc] Reporter disconnected. { function=sendMessage, reporterID=3513283248129 }
+2026-12-28 16:15:41.139846-0800 Runner[818:56639] [carc] Reporter disconnected. { function=sendMessage, reporterID=3513283248129 }
+2026-12-28 16:15:41.141123-0800 Runner[818:56639] [carc] Reporter disconnected. { function=sendMessage, reporterID=3513283248129 }
+2026-12-28 16:15:41.141951-0800 Runner[818:56639] [carc] Reporter disconnected. { function=sendMessage, reporterID=3513283248129 }
+2026-12-28 16:15:41.143843-0800 Runner[818:56639] [carc] Reporter disconnected. { function=sendMessage, reporterID=3513283248129 }
+2026-12-28 16:15:41.144541-0800 Runner[818:56639] [carc] Reporter disconnected. { function=sendMessage, reporterID=3513283248129 }
+2026-12-28 16:15:41.145076-0800 Runner[818:56639] [carc] Reporter disconnected. { function=sendMessage, reporterID=3513283248129 }
+2026-12-28 16:15:41.145703-0800 Runner[818:56639] [carc] Reporter disconnected. { function=sendMessage, reporterID=3513283248129 }
+2026-12-28 16:15:41.146155-0800 Runner[818:56639] [carc] Reporter disconnected. { function=sendMessage, reporterID=3513283248129 }
+2026-12-28 16:15:41.248549-0800 Runner[818:56791] [CandidateGeneration] containerToPush is nil, will not push anything to candidate receiver for request token: 0633F6A5
+2026-12-28 16:15:44.556725-0800 Runner[818:56585] AKE_SURUCU: gir|cihaz@ornek.com -> tamam
+2026-12-28 16:15:49.173571-0800 Runner[818:56585] AKE_SURUCU: gir|00000000 -> tamam
+2026-12-28 16:15:53.779823-0800 Runner[818:56585] AKE_SURUCU: sil|8 -> tamam
+2026-12-28 16:15:54.573506-0800 Runner[818:56585] AKE_SURUCU: gir|12345678 -> tamam
+2026-12-28 16:15:58.729082-0800 Runner[818:56585] flutter: AKE_MADDE|A2|GECTI|E-posta koduyla giriş; yanlış kod girmez; oturum bu cihazın güvenli deposunda kalır|
+2026-12-28 16:15:58.758465-0800 Runner[818:56585] flutter: 00:34 +3: A3 · Soru cevaplanınca ana sayfadaki kapı açılır; şık, cevap ve çözüm aynı soruya ait
+2026-12-28 16:16:07.865724-0800 Runner[818:56585] AKE_SURUCU: ekran|A3-cozum -> tamam
+2026-12-28 16:16:07.984623-0800 Runner[818:56585] flutter: AKE_MADDE|A3|GECTI|Soru cevaplanınca ana sayfadaki kapı açılır; şık, cevap ve çözüm aynı soruya ait|
+2026-12-28 16:16:08.009377-0800 Runner[818:56585] flutter: 00:43 +4: A4 · Plan görevi düzenlenir: gün ve metin kaydedilir, öbür görev ve "yapıldı" işareti kalır
+2026-12-28 16:16:14.309198-0800 Runner[818:56585] AKE_SURUCU: sil|6 -> tamam
+2026-12-28 16:16:15.325424-0800 Runner[818:56585] AKE_SURUCU: gir|Turev15soru -> tamam
+2026-12-28 16:16:17.689 xcodebuild[77009:6880059] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:16:19.268209-0800 Runner[818:56585] AKE_SURUCU: ekran|A4-plan -> tamam
+2026-12-28 16:16:19.353592-0800 Runner[818:56585] flutter: AKE_MADDE|A4|GECTI|Plan görevi düzenlenir: gün ve metin kaydedilir, öbür görev ve "yapıldı" işareti kalır|
+2026-12-28 16:16:19.375422-0800 Runner[818:56585] flutter: 00:54 +5: A5 · Odak Odası: ekran kilitlenip açılınca süre gerçek saatle doğru
+2026-12-28 16:16:23.663 xcodebuild[77009:6880059] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:16:27.389339-0800 Runner[818:56585] AKE_SURUCU: ekran|A5-odak -> tamam
+2026-12-28 16:16:27.436570-0800 Runner[818:56585] flutter: AKE_MADDE|A5|YAPILMADI|Odak Odası: ekran kilitlenip açılınca süre gerçek saatle doğru|bu ortamda cihaz sürücüsü yok (kilit|15)
+2026-12-28 16:16:27.437457-0800 Runner[818:56585] flutter:   YAPILMADI: bu ortamda cihaz sürücüsü yok (kilit|15)
+2026-12-28 16:16:27.458494-0800 Runner[818:56585] flutter: 01:02 +6: A6 · Tema, kontrast, hareket ve açılış seçimleri uygulama kapanıp açılınca durur (cihazın güvenli deposu)
+2026-12-28 16:16:32.866 xcodebuild[77009:6880059] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:16:38.158518-0800 Runner[818:56585] AKE_SURUCU: ekran|A6-ayarlar -> tamam
+2026-12-28 16:16:38.311097-0800 Runner[818:56585] flutter: AKE_MADDE|A6|GECTI|Tema, kontrast, hareket ve açılış seçimleri uygulama kapanıp açılınca durur (cihazın güvenli deposu)|
+2026-12-28 16:16:38.326182-0800 Runner[818:56585] flutter: 01:13 +7: A7 · Uçak modu: gerçek ağ isteği hata verir, uygulama kapanmaz; bağlantı gelince aynı istek çalışır
+2026-12-28 16:16:38.736464-0800 Runner[818:56585] flutter: AKE_MADDE|A7|YAPILMADI|Uçak modu: gerçek ağ isteği hata verir, uygulama kapanmaz; bağlantı gelince aynı istek çalışır|bu ortamda cihaz sürücüsü yok (ucak|1)
+2026-12-28 16:16:38.738617-0800 Runner[818:56585] flutter:   YAPILMADI: bu ortamda cihaz sürücüsü yok (ucak|1)
+2026-12-28 16:16:38.760294-0800 Runner[818:56585] flutter: 01:14 +8: A7b · Bağlantı kesikken soru cevaplanır: anlaşılır hata, seçim durur; bağlantı gelince aynı cevap bir kez kaydedilir
+2026-12-28 16:16:43.562224-0800 Runner[818:56585] AKE_SURUCU: ekran|A7b-hata -> tamam
+2026-12-28 16:16:45.011364-0800 Runner[818:56585] flutter: AKE_MADDE|A7b|GECTI|Bağlantı kesikken soru cevaplanır: anlaşılır hata, seçim durur; bağlantı gelince aynı cevap bir kez kaydedilir|
+2026-12-28 16:16:45.043731-0800 Runner[818:56585] flutter: 01:20 +9: A8 · Sistem yazı boyutu en büyük: hiçbir ekran taşmaz
+2026-12-28 16:16:46.492 xcodebuild[77009:6880059] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:16:46.693193-0800 Runner[818:56585] flutter: AKE_MADDE|A8|YAPILMADI|Sistem yazı boyutu en büyük: hiçbir ekran taşmaz|bu ortamda cihaz sürücüsü yok (yazi|2.0)
+2026-12-28 16:16:46.695474-0800 Runner[818:56585] flutter:   YAPILMADI: bu ortamda cihaz sürücüsü yok (yazi|2.0)
+2026-12-28 16:16:46.727210-0800 Runner[818:56585] flutter: 01:22 +10: A8b · Yazı 2 kat (uygulama içi benzetim), yüksek kontrast, dört palet × açık/koyu: taşma yok
+2026-12-28 16:16:53.622 xcodebuild[77009:6880059] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:17:02.801 xcodebuild[77009:6880059] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:17:03.224 xcodebuild[77009:6880059] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:17:36.761 xcodebuild[77009:6880059] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:17:40.478642-0800 Runner[818:56585] flutter: AKE_MADDE|A8b|GECTI|Yazı 2 kat (uygulama içi benzetim), yüksek kontrast, dört palet × açık/koyu: taşma yok|
+2026-12-28 16:17:40.514041-0800 Runner[818:56585] flutter: 02:15 +11: A9 · Geri tuşu bir önceki ekrana döner, uygulamadan atmaz
+2026-12-28 16:17:45.496375-0800 Runner[818:56585] flutter: AKE_MADDE|A9|GECTI|Geri tuşu bir önceki ekrana döner, uygulamadan atmaz|
+2026-12-28 16:17:45.529996-0800 Runner[818:56585] flutter: 02:20 +12: B1 · Tanışma: ad, alan, hedef puan ve günlük hedef kaydedilir, Menü'de aynı görünür
+2026-12-28 16:17:49.362829-0800 Runner[818:56585] AKE_SURUCU: gir|Ece Şağlı -> tamam
+2026-12-28 16:17:50.873 xcodebuild[77009:6880059] [MT] DVTDeviceOperation: Encountered a build number "" that is incompatible with DVTBuildVersion.
+2026-12-28 16:17:50.887 xcodebuild[77009:6880059] [MT] DVTDeviceOperation: Encountered a build number "" that is incompatible with DVTBuildVersion.
+2026-12-28 16:17:50.892 xcodebuild[77009:6880059] [MT] DVTDeviceOperation: Encountered a build number "" that is incompatible with DVTBuildVersion.
+2026-12-28 16:17:50.985 xcodebuild[77009:6880059] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:17:58.203 xcodebuild[77009:6880059] [MT] DVTDeviceOperation: Encountered a build number "" that is incompatible with DVTBuildVersion.
+2026-12-28 16:17:58.317 xcodebuild[77009:6880059] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:18:00.062876-0800 Runner[818:56585] AKE_SURUCU: ekran|B1-profil -> tamam
+2026-12-28 16:18:00.176890-0800 Runner[818:56585] flutter: AKE_MADDE|B1|GECTI|Tanışma: ad, alan, hedef puan ve günlük hedef kaydedilir, Menü'de aynı görünür|
+2026-12-28 16:18:00.196894-0800 Runner[818:56585] flutter: 02:35 +13: B2 · Yanlış yapılan soru Yanlış defterim'de çıkar
+2026-12-28 16:18:05.152307-0800 Runner[818:56585] AKE_SURUCU: ekran|B2-defter -> tamam
+2026-12-28 16:18:05.225573-0800 Runner[818:56585] flutter: AKE_MADDE|B2|GECTI|Yanlış yapılan soru Yanlış defterim'de çıkar|
+2026-12-28 16:18:05.246314-0800 Runner[818:56585] flutter: 02:40 +14: B3 · Defterde Çöz ve Benzerini çöz soru açar; Öğrendim taşır; öbür kayıt değişmez
+2026-12-28 16:18:11.796852-0800 Runner[818:56585] flutter: AKE_MADDE|B3|GECTI|Defterde Çöz ve Benzerini çöz soru açar; Öğrendim taşır; öbür kayıt değişmez|
+2026-12-28 16:18:11.831137-0800 Runner[818:56585] flutter: 02:47 +15: B4 · Eşitleme: araya başka cihazın yazması girince kayıt ezilmez ve iki kez yazılmaz
+2026-12-28 16:18:17.597057-0800 Runner[818:56585] flutter: AKE_MADDE|B4|GECTI|Eşitleme: araya başka cihazın yazması girince kayıt ezilmez ve iki kez yazılmaz|
+2026-12-28 16:18:17.631537-0800 Runner[818:56585] flutter: 02:53 +16: B5 · Günün sorusu cevaplanır; uygulama kapanıp açılınca hatırlanır (cihazın güvenli deposu)
+2026-12-28 16:18:19.214 xcodebuild[77009:6880059] [MT] DVTDeviceOperation: Encountered a build number "" that is incompatible with DVTBuildVersion.
+2026-12-28 16:18:19.215 xcodebuild[77009:6880059] [MT] DVTDeviceOperation: Encountered a build number "" that is incompatible with DVTBuildVersion.
+2026-12-28 16:18:19.330 xcodebuild[77009:6880059] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:18:22.909 xcodebuild[77009:6880059] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:18:29.416679-0800 Runner[818:56585] flutter: AKE_MADDE|B5|GECTI|Günün sorusu cevaplanır; uygulama kapanıp açılınca hatırlanır (cihazın güvenli deposu)|
+2026-12-28 16:18:29.448856-0800 Runner[818:56585] flutter: 03:04 +17: B6 · Deneme biter, sonuç paylaşım kartı 1080×1920 çizilir; öğrencinin adı yok; sistem paylaşım penceresi açılır
+2026-12-28 16:18:37.664318-0800 Runner[818:56585] AKE_SURUCU: ekran|B6-kart -> tamam
+2026-12-28 16:18:37.950057-0800 Runner[818:56751] [default] Failed to locate container app bundle record. The process may not be entitled to access the LaunchServices database or the app may have moved.
+2026-12-28 16:18:37.975830-0800 Runner[818:56751] [Runner] writeImageAtIndex:1094: ⭕️ ERROR: 'Runner' is trying to save an opaque image (120x120) with 'AlphaLast'. This would unnecessarily increase the file size and will double (!!!) the required memory when decoding the image --> ignoring alpha.
+2026-12-28 16:18:37.997427-0800 Runner[818:56585] [default] could not find answer for domain 8: Error Domain=NSOSStatusErrorDomain Code=-54 "com.apple.private.coreservices.canmaplsdatabase" UserInfo={_LSLine=1095, _LSFunction=-[_LSDReadClient getEligibilityAnswerForDomain:withCompletionHandler:], _LSFile=LSDReadService.mm, NSDebugDescription=com.apple.private.coreservices.canmaplsdatabase}
+2026-12-28 16:18:37.997461-0800 Runner[818:56585] [default] Couldn't get answer for domain 8: Error Domain=NSOSStatusErrorDomain Code=-54 "com.apple.private.coreservices.canmaplsdatabase" UserInfo={_LSLine=1095, _LSFunction=-[_LSDReadClient getEligibilityAnswerForDomain:withCompletionHandler:], _LSFile=LSDReadService.mm, NSDebugDescription=com.apple.private.coreservices.canmaplsdatabase}
+2026-12-28 16:18:38.061993-0800 Runner[818:56585] [default] could not find answer for domain 8: Error Domain=NSOSStatusErrorDomain Code=-54 "com.apple.private.coreservices.canmaplsdatabase" UserInfo={_LSLine=1095, _LSFunction=-[_LSDReadClient getEligibilityAnswerForDomain:withCompletionHandler:], _LSFile=LSDReadService.mm, NSDebugDescription=com.apple.private.coreservices.canmaplsdatabase}
+2026-12-28 16:18:38.062024-0800 Runner[818:56585] [default] Couldn't get answer for domain 8: Error Domain=NSOSStatusErrorDomain Code=-54 "com.apple.private.coreservices.canmaplsdatabase" UserInfo={_LSLine=1095, _LSFunction=-[_LSDReadClient getEligibilityAnswerForDomain:withCompletionHandler:], _LSFile=LSDReadService.mm, NSDebugDescription=com.apple.private.coreservices.canmaplsdatabase}
+2026-12-28 16:18:40.443030-0800 Runner[818:56585] AKE_SURUCU: paylasim -> ACILDI UIActivityViewController
+2026-12-28 16:18:41.831562-0800 Runner[818:56585] flutter: AKE_MADDE|B6|GECTI|Deneme biter, sonuç paylaşım kartı 1080×1920 çizilir; öğrencinin adı yok; sistem paylaşım penceresi açılır|
+2026-12-28 16:18:41.866473-0800 Runner[818:56585] flutter: 03:17 +18: B7 · Gelişim'de haftalık hata analizi görünür ve yanlış defterini açar
+2026-12-28 16:18:46.183619-0800 Runner[818:56585] flutter: AKE_MADDE|B7|GECTI|Gelişim'de haftalık hata analizi görünür ve yanlış defterini açar|
+2026-12-28 16:18:46.216298-0800 Runner[818:56585] flutter: 03:21 +19: D1 · Eşik Kapısı: dört palette oynar, uygulama açılır; bellekte en çok 5 kare durur
+2026-12-28 16:18:47.254432-0800 Runner[818:56585] AKE_SURUCU: ekran|D1-mercan -> tamam
+2026-12-28 16:18:52.416403-0800 Runner[818:56585] flutter: AKE_ORTAM|D1 {paket: dikey-mercan, bitis: tamam, hazir_ms: 37, toplam_ms: 5578, cizilen: 96, atlanan: 1, cozme_ort_ms: 8.5, cozme_en_cok_ms: 10.5, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 17.5}
+2026-12-28 16:18:53.455990-0800 Runner[818:56585] AKE_SURUCU: ekran|D1-zumrut -> tamam
+2026-12-28 16:18:58.616679-0800 Runner[818:56585] flutter: AKE_ORTAM|D1 {paket: dikey-zumrut, bitis: tamam, hazir_ms: 35, toplam_ms: 5579, cizilen: 96, atlanan: 1, cozme_ort_ms: 8.6, cozme_en_cok_ms: 11.1, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 17.1}
+2026-12-28 16:18:59.653247-0800 Runner[818:56585] AKE_SURUCU: ekran|D1-lavanta -> tamam
+2026-12-28 16:19:04.816995-0800 Runner[818:56585] flutter: AKE_ORTAM|D1 {paket: dikey-lavanta, bitis: tamam, hazir_ms: 34, toplam_ms: 5579, cizilen: 96, atlanan: 1, cozme_ort_ms: 8.6, cozme_en_cok_ms: 12.7, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 6.8}
+2026-12-28 16:19:05.852431-0800 Runner[818:56585] AKE_SURUCU: ekran|D1-bakir -> tamam
+2026-12-28 16:19:11.017375-0800 Runner[818:56585] flutter: AKE_ORTAM|D1 {paket: dikey-bakir, bitis: tamam, hazir_ms: 33, toplam_ms: 5579, cizilen: 96, atlanan: 1, cozme_ort_ms: 8.6, cozme_en_cok_ms: 10.3, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 8.1}
+2026-12-28 16:19:11.019682-0800 Runner[818:56585] flutter: AKE_MADDE|D1|GECTI|Eşik Kapısı: dört palette oynar, uygulama açılır; bellekte en çok 5 kare durur|
+2026-12-28 16:19:11.050703-0800 Runner[818:56585] flutter: 03:46 +20: D2 · Eşik Kapısı süresi ve akıcılığı: 97 karenin en az 88'i çizilir, ilk kare 1 sn içinde gelir, toplam en çok 6,6 sn
+2026-12-28 16:19:18.454027-0800 Runner[818:56585] flutter: AKE_ORTAM|D2 {paket: dikey-mercan, bitis: tamam, hazir_ms: 26, toplam_ms: 5562, cizilen: 97, atlanan: 0, cozme_ort_ms: 8.9, cozme_en_cok_ms: 10.9, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 14.0} ekran_karesi=365 ortanca_ms=2.1 p95_ms=4.4 33ms_ustu=0
+2026-12-28 16:19:18.456521-0800 Runner[818:56585] flutter: AKE_MADDE|D2|GECTI|Eşik Kapısı süresi ve akıcılığı: 97 karenin en az 88'i çizilir, ilk kare 1 sn içinde gelir, toplam en çok 6,6 sn|
+2026-12-28 16:19:18.484488-0800 Runner[818:56585] flutter: 03:53 +21: D3 · Öteki açılışlar (eski AKE, Işık İzi, Ders Yörüngesi, Sayfa Akışı) oynar ve kendiliğinden biter; hareket azaltmada hiçbiri oynamaz
+2026-12-28 16:19:19.778841-0800 Runner[818:56585] AKE_SURUCU: ekran|D3-ake -> tamam
+2026-12-28 16:19:22.472838-0800 Runner[818:56585] AKE_SURUCU: ekran|D3-iz -> tamam
+2026-12-28 16:19:26.771177-0800 Runner[818:56585] AKE_SURUCU: ekran|D3-yogunlas -> tamam
+2026-12-28 16:19:31.073794-0800 Runner[818:56585] AKE_SURUCU: ekran|D3-sayfa -> tamam
+2026-12-28 16:19:34.584081-0800 Runner[818:56585] flutter: AKE_MADDE|D3|GECTI|Öteki açılışlar (eski AKE, Işık İzi, Ders Yörüngesi, Sayfa Akışı) oynar ve kendiliğinden biter; hareket azaltmada hiçbiri oynamaz|
+2026-12-28 16:19:34.618481-0800 Runner[818:56585] flutter: 04:10 +22: D4 · Tekrar kartı çalışılır, hesaba yazılır, uygulama kapanıp açılınca durur
+2026-12-28 16:19:39.866485-0800 Runner[818:56585] AKE_SURUCU: ekran|D4-kart -> tamam
+2026-12-28 16:19:42.918423-0800 Runner[818:56585] flutter: AKE_MADDE|D4|GECTI|Tekrar kartı çalışılır, hesaba yazılır, uygulama kapanıp açılınca durur|
+2026-12-28 16:19:42.952201-0800 Runner[818:56585] flutter: 04:18 +23: D5 · Gelişim: seri, net tahmini, ısı haritası ve rozetler görünür; ısı karesinden soru açılır
+2026-12-28 16:19:46.765797-0800 Runner[818:56585] AKE_SURUCU: ekran|D5-seri-gun -> tamam
+2026-12-28 16:19:47.569193-0800 Runner[818:56585] AKE_SURUCU: ekran|D5-tahmin-TYT -> tamam
+2026-12-28 16:19:48.371308-0800 Runner[818:56585] AKE_SURUCU: ekran|D5-gelisim-isi -> tamam
+2026-12-28 16:19:49.061540-0800 Runner[818:56585] AKE_SURUCU: ekran|D5-rozet-sayi -> tamam
+2026-12-28 16:19:51.886203-0800 Runner[818:56585] flutter: AKE_MADDE|D5|GECTI|Gelişim: seri, net tahmini, ısı haritası ve rozetler görünür; ısı karesinden soru açılır|
+2026-12-28 16:19:51.919818-0800 Runner[818:56585] flutter: 04:27 +24: D6 · Yazı boyutu "Çok büyük" seçilir, kaydedilir, ana ekranlar taşmaz
+2026-12-28 16:19:53.766 xcodebuild[77009:6880059] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:20:16.264972-0800 Runner[818:56585] AKE_SURUCU: ekran|D6-yazi -> tamam
+2026-12-28 16:20:16.330351-0800 Runner[818:56585] flutter: AKE_MADDE|D6|GECTI|Yazı boyutu "Çok büyük" seçilir, kaydedilir, ana ekranlar taşmaz|
+2026-12-28 16:20:16.353194-0800 Runner[818:56585] flutter: 04:51 +25: D7 · Sesli okuma: cihazda çevrimdışı Türkçe ses varsa soru okunur ve durdurulur; yoksa açıklama görünür
+2026-12-28 16:20:16.530052-0800 Runner[818:56585] flutter: AKE_ORTAM|D7 çevrimdışı Türkçe ses: Yelda
+2026-12-28 16:20:19.324390-0800 Runner[818:57754] [i-aa]           IPCAUClient.cpp:139   IPCAUClient: can't connect to server (-66748)
+/Users/runner/work/Akeakademi/Akeakademi/mobile/ios/RunnerTests/RunnerTests.m:13: warning: -[RunnerTests testCihazListesi] : [Internal] Thread running at User-interactive quality-of-service class waiting on a lower QoS thread running at Default quality-of-service class. Investigate ways to avoid priority inversions
+2026-12-28 16:20:19.424860-0800 Runner[818:56585] WARNING: Runtime Issue at RunnerTests.m:13: [Internal] Thread running at User-interactive quality-of-service class waiting on a lower QoS thread running at Default quality-of-service class. Investigate ways to avoid priority inversions
+2026-12-28 16:20:20.011618-0800 Runner[818:57858] [AVAB]          AVAudioBuffer.mm:281   mBuffers[0].mDataByteSize (0) should be non-zero
+2026-12-28 16:20:25.419474-0800 Runner[818:56585] flutter: AKE_ORTAM|D7 okuma süresi 5333 ms
+2026-12-28 16:20:25.421902-0800 Runner[818:56585] flutter: AKE_MADDE|D7|GECTI|Sesli okuma: cihazda çevrimdışı Türkçe ses varsa soru okunur ve durdurulur; yoksa açıklama görünür|
+2026-12-28 16:20:25.453886-0800 Runner[818:56585] flutter: 05:00 +26: D8 · Net tahmini az veriyle yanıltmaz: tek denemede tahmin yok, iki denemede sınav günü tahmini yok, dört deneme ve üç haftada var
+2026-12-28 16:20:28.961127-0800 Runner[818:56585] AKE_SURUCU: ekran|D8-1-deneme -> tamam
+2026-12-28 16:20:32.666774-0800 Runner[818:56585] AKE_SURUCU: ekran|D8-2-deneme -> tamam
+2026-12-28 16:20:36.263257-0800 Runner[818:56585] AKE_SURUCU: ekran|D8-4-deneme -> tamam
+2026-12-28 16:20:36.368783-0800 Runner[818:56585] flutter: AKE_MADDE|D8|GECTI|Net tahmini az veriyle yanıltmaz: tek denemede tahmin yok, iki denemede sınav günü tahmini yok, dört deneme ve üç haftada var|
+2026-12-28 16:20:36.388129-0800 Runner[818:56585] flutter: 05:11 +27: D9 · Döndürme: açılış oynarken ve Kartlar, Gelişim, Ayarlar ekranlarında taşma yok; metin çentik ve sistem çubuğu altında kalmaz
+2026-12-28 16:20:36.978547-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:20:36.978592-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:20:36.978608-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:20:36.978622-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:20:36.980286-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:20:37.160 xcodebuild[77009:6880059] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:20:44.253987-0800 Runner[818:56585] AKE_SURUCU: ekran|D9-kart-yatay -> tamam
+2026-12-28 16:20:45.860430-0800 Runner[818:56585] AKE_SURUCU: ekran|D9-gelisim-yatay -> tamam
+2026-12-28 16:20:47.382965-0800 Runner[818:56585] AKE_SURUCU: ekran|D9-ayarlar-yatay -> tamam
+2026-12-28 16:20:47.548474-0800 Runner[818:56585] Failed to change device orientation: Error Domain=UISceneErrorDomain Code=101 "None of the requested orientations are supported by the view controller. Requested: portrait; Supported: landscapeLeft" UserInfo={NSLocalizedDescription=None of the requested orientations are supported by the view controller. Requested: portrait; Supported: landscapeLeft}
+2026-12-28 16:20:47.582859-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:20:47.582914-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:20:47.582938-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:20:47.582958-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:20:47.585657-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:20:47.726 xcodebuild[77009:6880059] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:20:49.252633-0800 Runner[818:56585] AKE_SURUCU: ekran|D9-kart-dikey -> tamam
+2026-12-28 16:20:50.863096-0800 Runner[818:56585] AKE_SURUCU: ekran|D9-gelisim-dikey -> tamam
+2026-12-28 16:20:52.361158-0800 Runner[818:56585] AKE_SURUCU: ekran|D9-ayarlar-dikey -> tamam
+2026-12-28 16:20:52.527971-0800 Runner[818:56585] flutter: AKE_MADDE|D9|GECTI|Döndürme: açılış oynarken ve Kartlar, Gelişim, Ayarlar ekranlarında taşma yok; metin çentik ve sistem çubuğu altında kalmaz|
+2026-12-28 16:20:52.555903-0800 Runner[818:56585] flutter: 05:27 +28: D10 · Eski kullanıcının kayıtlı tercihleri cihazın güvenli deposunda aynen kalır ve açılışı değişmez; yeni kullanıcı Eşik Kapısı ile başlar
+2026-12-28 16:20:52.637659-0800 Runner[818:56585] flutter: AKE_MADDE|D10|GECTI|Eski kullanıcının kayıtlı tercihleri cihazın güvenli deposunda aynen kalır ve açılışı değişmez; yeni kullanıcı Eşik Kapısı ile başlar|
+2026-12-28 16:20:52.670801-0800 Runner[818:56585] flutter: 05:28 +29: D11 · Aynı hesap iki oturumda aynı anda: kartlar ve yanlış defteri birleşir, hiçbir kayıt kaybolmaz ve iki kez yazılmaz
+2026-12-28 16:20:54.313819-0800 Runner[818:56585] flutter: AKE_MADDE|D11|GECTI|Aynı hesap iki oturumda aynı anda: kartlar ve yanlış defteri birleşir, hiçbir kayıt kaybolmaz ve iki kez yazılmaz|
+2026-12-28 16:20:54.338467-0800 Runner[818:56585] flutter: 05:29 +30: D12 · Erişilebilirlik: Kartlar, Gelişim ve Ayarlar ekranlarında dokunma alanları yeterli ve her düğmenin adı var
+2026-12-28 16:21:00.021825-0800 Runner[818:56585] flutter: AKE_MADDE|D12|GECTI|Erişilebilirlik: Kartlar, Gelişim ve Ayarlar ekranlarında dokunma alanları yeterli ve her düğmenin adı var|
+2026-12-28 16:21:00.056419-0800 Runner[818:56585] flutter: 05:35 +31: C1 · Yarım kalan deneme: arka plana alınıp dönünce cevap, soru ve süre doğru; bitişte puan doğru
+2026-12-28 16:21:08.772870-0800 Runner[818:56585] flutter: AKE_MADDE|C1|YAPILMADI|Yarım kalan deneme: arka plana alınıp dönünce cevap, soru ve süre doğru; bitişte puan doğru|puan doğru; arka plana alma için sürücü yok
+2026-12-28 16:21:08.775036-0800 Runner[818:56585] flutter:   YAPILMADI: puan doğru; arka plana alma için sürücü yok
+2026-12-28 16:21:08.806818-0800 Runner[818:56585] flutter: 05:44 +32: C2 · Döndürme: soru seçiliyken yatay ve dikeyde taşma yok, seçim kaybolmaz
+2026-12-28 16:21:12.173200-0800 Runner[818:56585] Failed to change device orientation: Error Domain=UISceneErrorDomain Code=101 "None of the requested orientations are supported by the view controller. Requested: landscapeLeft; Supported: portrait" UserInfo={NSLocalizedDescription=None of the requested orientations are supported by the view controller. Requested: landscapeLeft; Supported: portrait}
+2026-12-28 16:21:12.216303-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:21:12.216400-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:21:12.216467-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:21:12.216508-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:21:12.219512-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:21:12.340 xcodebuild[77009:6880059] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:21:13.957 xcodebuild[77009:6880059] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:21:14.070842-0800 Runner[818:56585] flutter: AKE_ORTAM|C2 yatay iki yarılı düzen=false
+2026-12-28 16:21:14.156567-0800 Runner[818:56585] AKE_SURUCU: ekran|C2-yatay -> tamam
+2026-12-28 16:21:14.284223-0800 Runner[818:56585] Failed to change device orientation: Error Domain=UISceneErrorDomain Code=101 "None of the requested orientations are supported by the view controller. Requested: portrait; Supported: landscapeLeft" UserInfo={NSLocalizedDescription=None of the requested orientations are supported by the view controller. Requested: portrait; Supported: landscapeLeft}
+2026-12-28 16:21:14.319096-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:21:14.319167-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:21:14.319203-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:21:14.319226-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:21:14.322412-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:21:14.448 xcodebuild[77009:6880059] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:21:16.169915-0800 Runner[818:56585] flutter: AKE_ORTAM|C2 dikey iki yarılı düzen=false
+2026-12-28 16:21:16.258185-0800 Runner[818:56585] AKE_SURUCU: ekran|C2-dikey -> tamam
+2026-12-28 16:21:17.706973-0800 Runner[818:56585] flutter: AKE_MADDE|C2|GECTI|Döndürme: soru seçiliyken yatay ve dikeyde taşma yok, seçim kaybolmaz|
+2026-12-28 16:21:17.744815-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:21:17.744884-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:21:17.744909-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:21:17.744929-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:21:17.747451-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:21:17.752896-0800 Runner[818:56585] flutter: 05:53 +33: C3 · Bölünmüş ekran: soru ve plan taşmaz, seçim durur
+2026-12-28 16:21:17.879 xcodebuild[77009:6880059] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:21:18.125966-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:21:18.126022-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:21:18.126058-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:21:18.126089-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:21:18.130256-0800 Runner[818:56585] [TrackingElementWindowController] Tracking element window has a non-placeholder input view: (null)
+2026-12-28 16:21:18.571 xcodebuild[77009:6880059] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-28 16:21:21.122444-0800 Runner[818:56585] flutter: AKE_MADDE|C3|YAPILMADI|Bölünmüş ekran: soru ve plan taşmaz, seçim durur|bu ortamda cihaz sürücüsü yok (bol|1)
+2026-12-28 16:21:21.124729-0800 Runner[818:56585] flutter:   YAPILMADI: bu ortamda cihaz sürücüsü yok (bol|1)
+2026-12-28 16:21:21.157030-0800 Runner[818:56585] flutter: 05:56 +34: C4 · Oturum başka yerde kapanınca giriş istenir, önceki öğrencinin adı kalmaz
+2026-12-28 16:21:24.189954-0800 Runner[818:56585] flutter: AKE_MADDE|C4|GECTI|Oturum başka yerde kapanınca giriş istenir, önceki öğrencinin adı kalmaz|
+2026-12-28 16:21:24.237189-0800 Runner[818:56585] flutter: 05:59 +35: A9b · Ekranın kenarından geri kaydırma: Plan → Menü → Ana sayfa, uygulama kapanmaz
+2026-12-28 16:21:24.237754-0800 Runner[818:56585] flutter: AKE_MADDE|A9b|YAPILMADI|Ekranın kenarından geri kaydırma: Plan → Menü → Ana sayfa, uygulama kapanmaz|yalnız Android hareketi
+2026-12-28 16:21:24.238157-0800 Runner[818:56585] flutter:   YAPILMADI: yalnız Android hareketi
+2026-12-28 16:21:24.256432-0800 Runner[818:56585] flutter: 05:59 +36: (tearDownAll)
+2026-12-28 16:21:24.257149-0800 Runner[818:56585] flutter: 05:59 +37: All tests passed!
+Test Case '-[RunnerTests testCihazListesi]' passed (358.385 seconds).
+Test Suite 'RunnerTests' passed at 2026-12-28 16:21:24.805.
+	 Executed 1 test, with 0 failures (0 unexpected) in 358.385 (358.395) seconds
+Test Suite 'ZAkeGunluk' started at 2026-12-28 16:21:24.812.
+Test Case '-[ZAkeGunluk testSonuclariYaz]' started.
+AKE_ORTAM|sistem=ios Version 26.3.1 (Build 23D8133)|commit=10e35ef9842a2feda0188f5a342cf114c8f8da5c|surucu=false
+AKE_ORTAM|cihaz=FIZIKSEL iPhone iOS 26.3.1
+AKE_ORTAM|ekran=375x667 dp @2.0
+AKE_MADDE|A1|GECTI|Uygulama kurulur ve açılır|
+AKE_MADDE|A2|GECTI|E-posta koduyla giriş; yanlış kod girmez; oturum bu cihazın güvenli deposunda kalır|
+AKE_MADDE|A3|GECTI|Soru cevaplanınca ana sayfadaki kapı açılır; şık, cevap ve çözüm aynı soruya ait|
+AKE_MADDE|A4|GECTI|Plan görevi düzenlenir: gün ve metin kaydedilir, öbür görev ve "yapıldı" işareti kalır|
+AKE_MADDE|A5|YAPILMADI|Odak Odası: ekran kilitlenip açılınca süre gerçek saatle doğru|bu ortamda cihaz sürücüsü yok (kilit|15)
+AKE_MADDE|A6|GECTI|Tema, kontrast, hareket ve açılış seçimleri uygulama kapanıp açılınca durur (cihazın güvenli deposu)|
+AKE_MADDE|A7|YAPILMADI|Uçak modu: gerçek ağ isteği hata verir, uygulama kapanmaz; bağlantı gelince aynı istek çalışır|bu ortamda cihaz sürücüsü yok (ucak|1)
+AKE_MADDE|A7b|GECTI|Bağlantı kesikken soru cevaplanır: anlaşılır hata, seçim durur; bağlantı gelince aynı cevap bir kez kaydedilir|
+AKE_MADDE|A8|YAPILMADI|Sistem yazı boyutu en büyük: hiçbir ekran taşmaz|bu ortamda cihaz sürücüsü yok (yazi|2.0)
+AKE_MADDE|A8b|GECTI|Yazı 2 kat (uygulama içi benzetim), yüksek kontrast, dört palet × açık/koyu: taşma yok|
+AKE_MADDE|A9|GECTI|Geri tuşu bir önceki ekrana döner, uygulamadan atmaz|
+AKE_MADDE|B1|GECTI|Tanışma: ad, alan, hedef puan ve günlük hedef kaydedilir, Menü'de aynı görünür|
+AKE_MADDE|B2|GECTI|Yanlış yapılan soru Yanlış defterim'de çıkar|
+AKE_MADDE|B3|GECTI|Defterde Çöz ve Benzerini çöz soru açar; Öğrendim taşır; öbür kayıt değişmez|
+AKE_MADDE|B4|GECTI|Eşitleme: araya başka cihazın yazması girince kayıt ezilmez ve iki kez yazılmaz|
+AKE_MADDE|B5|GECTI|Günün sorusu cevaplanır; uygulama kapanıp açılınca hatırlanır (cihazın güvenli deposu)|
+AKE_MADDE|B6|GECTI|Deneme biter, sonuç paylaşım kartı 1080×1920 çizilir; öğrencinin adı yok; sistem paylaşım penceresi açılır|
+AKE_MADDE|B7|GECTI|Gelişim'de haftalık hata analizi görünür ve yanlış defterini açar|
+AKE_ORTAM|D1 {paket: dikey-mercan, bitis: tamam, hazir_ms: 37, toplam_ms: 5578, cizilen: 96, atlanan: 1, cozme_ort_ms: 8.5, cozme_en_cok_ms: 10.5, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 17.5}
+AKE_ORTAM|D1 {paket: dikey-zumrut, bitis: tamam, hazir_ms: 35, toplam_ms: 5579, cizilen: 96, atlanan: 1, cozme_ort_ms: 8.6, cozme_en_cok_ms: 11.1, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 17.1}
+AKE_ORTAM|D1 {paket: dikey-lavanta, bitis: tamam, hazir_ms: 34, toplam_ms: 5579, cizilen: 96, atlanan: 1, cozme_ort_ms: 8.6, cozme_en_cok_ms: 12.7, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 6.8}
+AKE_ORTAM|D1 {paket: dikey-bakir, bitis: tamam, hazir_ms: 33, toplam_ms: 5579, cizilen: 96, atlanan: 1, cozme_ort_ms: 8.6, cozme_en_cok_ms: 10.3, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 8.1}
+AKE_MADDE|D1|GECTI|Eşik Kapısı: dört palette oynar, uygulama açılır; bellekte en çok 5 kare durur|
+AKE_ORTAM|D2 {paket: dikey-mercan, bitis: tamam, hazir_ms: 26, toplam_ms: 5562, cizilen: 97, atlanan: 0, cozme_ort_ms: 8.9, cozme_en_cok_ms: 10.9, bellekte_en_cok_kare: 5, kare_bellek_mb: 20.6, rss_artis_mb: 14.0} ekran_karesi=365 ortanca_ms=2.1 p95_ms=4.4 33ms_ustu=0
+AKE_MADDE|D2|GECTI|Eşik Kapısı süresi ve akıcılığı: 97 karenin en az 88'i çizilir, ilk kare 1 sn içinde gelir, toplam en çok 6,6 sn|
+AKE_MADDE|D3|GECTI|Öteki açılışlar (eski AKE, Işık İzi, Ders Yörüngesi, Sayfa Akışı) oynar ve kendiliğinden biter; hareket azaltmada hiçbiri oynamaz|
+AKE_MADDE|D4|GECTI|Tekrar kartı çalışılır, hesaba yazılır, uygulama kapanıp açılınca durur|
+AKE_MADDE|D5|GECTI|Gelişim: seri, net tahmini, ısı haritası ve rozetler görünür; ısı karesinden soru açılır|
+AKE_MADDE|D6|GECTI|Yazı boyutu "Çok büyük" seçilir, kaydedilir, ana ekranlar taşmaz|
+AKE_ORTAM|D7 çevrimdışı Türkçe ses: Yelda
+AKE_ORTAM|D7 okuma süresi 5333 ms
+AKE_MADDE|D7|GECTI|Sesli okuma: cihazda çevrimdışı Türkçe ses varsa soru okunur ve durdurulur; yoksa açıklama görünür|
+AKE_MADDE|D8|GECTI|Net tahmini az veriyle yanıltmaz: tek denemede tahmin yok, iki denemede sınav günü tahmini yok, dört deneme ve üç haftada var|
+AKE_MADDE|D9|GECTI|Döndürme: açılış oynarken ve Kartlar, Gelişim, Ayarlar ekranlarında taşma yok; metin çentik ve sistem çubuğu altında kalmaz|
+AKE_MADDE|D10|GECTI|Eski kullanıcının kayıtlı tercihleri cihazın güvenli deposunda aynen kalır ve açılışı değişmez; yeni kullanıcı Eşik Kapısı ile başlar|
+AKE_MADDE|D11|GECTI|Aynı hesap iki oturumda aynı anda: kartlar ve yanlış defteri birleşir, hiçbir kayıt kaybolmaz ve iki kez yazılmaz|
+AKE_MADDE|D12|GECTI|Erişilebilirlik: Kartlar, Gelişim ve Ayarlar ekranlarında dokunma alanları yeterli ve her düğmenin adı var|
+AKE_MADDE|C1|YAPILMADI|Yarım kalan deneme: arka plana alınıp dönünce cevap, soru ve süre doğru; bitişte puan doğru|puan doğru; arka plana alma için sürücü yok
+AKE_ORTAM|C2 yatay iki yarılı düzen=false
+AKE_ORTAM|C2 dikey iki yarılı düzen=false
+AKE_MADDE|C2|GECTI|Döndürme: soru seçiliyken yatay ve dikeyde taşma yok, seçim kaybolmaz|
+AKE_MADDE|C3|YAPILMADI|Bölünmüş ekran: soru ve plan taşmaz, seçim durur|bu ortamda cihaz sürücüsü yok (bol|1)
+AKE_MADDE|C4|GECTI|Oturum başka yerde kapanınca giriş istenir, önceki öğrencinin adı kalmaz|
+AKE_MADDE|A9b|YAPILMADI|Ekranın kenarından geri kaydırma: Plan → Menü → Ana sayfa, uygulama kapanmaz|yalnız Android hareketi
+Test Case '-[ZAkeGunluk testSonuclariYaz]' passed (0.062 seconds).
+Test Suite 'ZAkeGunluk' passed at 2026-12-28 16:21:24.881.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.062 (0.068) seconds
+Test Suite 'RunnerTests.xctest' passed at 2026-12-28 16:21:24.883.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 358.447 (358.475) seconds
+Test Suite 'All tests' passed at 2026-12-28 16:21:24.885.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 358.447 (358.482) seconds
+2026-12-28 16:21:24.891296-0800 Runner[818:56585] The EDOHostService (0x1037516d0) is invalidated on port 11237
+2026-12-28 16:21:25.816 xcodebuild[77009:6880059] [MT] IDETestOperationsObserverDebug: 366.373 elapsed -- Testing started completed.
+2026-12-28 16:21:25.816 xcodebuild[77009:6880059] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 16:21:25.816 xcodebuild[77009:6880059] [MT] IDETestOperationsObserverDebug: 366.373 sec, +366.373 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/log/mh_lab_gen_files/ddc455bb-288d-4e4b-b8da-55979b84b546/test_0af978b7-e07d-3dd8-82f2-22eac26d1d60/mh_utp_runner_output/driver/Logs/Test/Test-Runner-2026.12.28_16-15-19--0800.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

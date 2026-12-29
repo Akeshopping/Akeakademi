@@ -212,7 +212,8 @@ void main() {
       expect(find.text('15 soru kaldı'), findsOneWidget, reason: 'odak kartında bir kez; program listesinde yok');
       await t.tap(find.byKey(const ValueKey('rota-odagi-eylem')));
       await t.pumpAndSettle();
-      expect(m.sekme, 1, reason: 'eylem Soru çöz sekmesini açar');
+      expect(find.byType(SoruEkrani), findsOneWidget, reason: 'öneri kalmadıysa eylem karışık testi doğrudan açar (site kuralı; ayrıntı karisik_test_test.dart)');
+      expect(m.sekme, 0);
     });
 
     testWidgets('gün tamam: günlük hedef bitince haftalık mini deneme beklemeden "adımlar tamam" der; mini deneme ayrı satırda kalır', (t) async {

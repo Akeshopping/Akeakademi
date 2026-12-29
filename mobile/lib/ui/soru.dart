@@ -121,7 +121,18 @@ class _SoruEkraniState extends State<SoruEkrani> {
     super.dispose();
   }
 
+  bool _aciliyor = false; // "Başla"ya hızlı çift dokunuş ikinci istek göndermez
   Future<void> _baslat() async {
+    if (_aciliyor) return;
+    _aciliyor = true;
+    try {
+      await _oturumAc();
+    } finally {
+      _aciliyor = false;
+    }
+  }
+
+  Future<void> _oturumAc() async {
     setState(() {
       _evre = _Evre.yukleniyor;
       _hata = null;

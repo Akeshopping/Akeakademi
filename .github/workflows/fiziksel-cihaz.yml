@@ -13,8 +13,8 @@ permissions:
   contents: read
 env:
   # `fiziksel-avlu`: Avlu mobil tasarımının (PR #144) sabitlenmiş commit'i. Bu dalın kendi adayından ayrıdır: paketler, koşu defteri ve kanıt dalı o commit'in adıyla tutulur.
-  AKE_COMMIT: ${{ github.event.label.name == 'fiziksel-avlu' && 'c9e27c7bdec112a03e64f36620dbdf96e97f2832' || github.event.pull_request.head.sha || github.sha }}
-  AKE_ISLER: ${{ github.event.label.name == 'fiziksel-avlu' && 'telefon,iphone,tablet' || '' }}
+  AKE_COMMIT: ${{ github.event.label.name == 'fiziksel-avlu' && '823b1a62caeffb9979d9cafc4758a95c5367b61e' || github.event.pull_request.head.sha || github.sha }}
+  AKE_ISLER: ${{ github.event.label.name == 'fiziksel-avlu' && 'iphone,tablet,tablet-olcum,telefon' || '' }}
 
 jobs:
   prova:
@@ -56,6 +56,12 @@ jobs:
         run: AKE_AG_ADRESI="https://$(echo "$DAL" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi-test.pages.dev" MIMARI=android-arm64 tool/cihaz_android_derle.sh
       - uses: actions/upload-artifact@v4
         with: { name: fiziksel-android, path: mobile/cihaz-apk, retention-days: 7 }
+      - name: Açılış ölçüm paketi (önceden derlenmiş; yalnız Avlu)
+        if: github.event.label.name == 'fiziksel-avlu'
+        run: AKE_KIP=profile LISTE=acilis_olcum_test CIKTI=cihaz-apk-olcum MIMARI=android-arm64 tool/cihaz_android_derle.sh
+      - uses: actions/upload-artifact@v4
+        if: github.event.label.name == 'fiziksel-avlu'
+        with: { name: fiziksel-android-olcum, path: mobile/cihaz-apk-olcum, retention-days: 7 }
 
   ios-paket:
     name: iPhone ve iPad paketi (fiziksel koşu için)
@@ -91,6 +97,10 @@ jobs:
       - uses: actions/download-artifact@v5
         continue-on-error: true
         with: { name: fiziksel-android, path: mobile/cihaz-apk }
+      - uses: actions/download-artifact@v5
+        if: github.event.label.name == 'fiziksel-avlu'
+        continue-on-error: true
+        with: { name: fiziksel-android-olcum, path: mobile/cihaz-apk-olcum }
       - uses: actions/download-artifact@v5
         continue-on-error: true
         with: { name: fiziksel-ios, path: mobile/cihaz-ios }

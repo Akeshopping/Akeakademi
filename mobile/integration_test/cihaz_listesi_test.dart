@@ -929,7 +929,7 @@ void main() {
         if (i > 0) expect(l[i].left, greaterThanOrEqualTo(l[i - 1].right - .5), reason: 'üst üste biniyor: $ozet');
       }
       expect(r['sayac']!.width / t.getSize(sayac).width, greaterThan(.95), reason: 'sayaç küçülmez');
-      expect(r['logo']!.width, greaterThanOrEqualTo(64), reason: 'logo okunur kalır');
+      expect(r['logo']!.width / t.getSize(marka).width, greaterThan(.95), reason: 'logo küçülmez');
       expect(t.takeException(), isNull);
       await resim('E6-yazi${(yazi * 100).round()}-$tema');
     }

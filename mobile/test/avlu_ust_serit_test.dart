@@ -43,7 +43,7 @@ void main() {
             if (i > 0) expect(l[i].left, greaterThanOrEqualTo(l[i - 1].right - .5), reason: '$l');
           }
           expect(l[3].width / t.getSize(sayac).width, greaterThan(.95), reason: 'sayaç küçülmez');
-          expect(l[0].width, greaterThanOrEqualTo(64), reason: 'logo okunur kalır');
+          expect(l[0].width / t.getSize(marka).width, greaterThan(.95), reason: 'logo küçülmez');
           expect(find.descendant(of: sayac, matching: find.text('${m.sonVeri!.kalanGun(DateTime.now())}')), findsOneWidget);
           expect(t.takeException(), isNull);
           if (dizin != null) {

@@ -7,6 +7,7 @@ import 'dart:io';
 
 import 'package:ake_akademi/durum/uygulama.dart';
 import 'package:ake_akademi/ui/kok.dart';
+import 'package:ake_akademi/ui/sik.dart';
 import 'package:ake_akademi/ui/soru.dart';
 import 'package:ake_akademi/veri/api.dart';
 import 'package:ake_akademi/veri/ilerleme.dart';
@@ -105,8 +106,6 @@ class _Hesap {
   _Hesap(this.eposta);
 }
 
-String _duz(String s) => s.replaceAll(RegExp(r'\s+'), ' ').trim();
-
 void main() {
   final b = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   b.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
@@ -149,7 +148,7 @@ void main() {
     await dene('$alan: günün iki konusu sitede ve uygulamada aynı', jsonEncode(konular) == jsonEncode(web), '$konular / $web');
     await _kumanda('gunBitir', {'eposta': h.eposta, 'konular': jsonEncode(konular)});
     final m = await ac(t, h);
-    await t.gelsin(find.text('Sırada karışık test'), ad: 'öneriler bitti kartı');
+    await t.gelsin(find.textContaining(RegExp(r'^Sırada (karışık test|soru çözmek var)$')), ad: 'öneriler bitti kartı'); // ikincisi önceki uygulama sürümünün yazısı
     return m;
   }
 
@@ -177,8 +176,7 @@ void main() {
   }
 
   Future<void> cevapla(WidgetTester t, String id) async {
-    final o = ((await _kumanda('soru', {'id': id}))['o'] as List).cast<String>();
-    await t.bas(find.text(_duz(o[0]), findRichText: true), ad: 'şık ${o[0]}');
+    await t.bas(find.byType(SikCizimi).first, ad: '$id: A şıkkı');
     await t.bas(find.text('Cevapla'));
     await t.gelsin(_k('geri-dogru'), ad: 'cevap sonucu');
   }

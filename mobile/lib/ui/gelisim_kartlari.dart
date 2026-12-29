@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../durum/uygulama.dart';
 import '../veri/gelisim_kurallari.dart';
+import '../veri/gunun_konulari.dart';
 import '../veri/hesap_verisi.dart';
 import '../veri/katalog.dart';
 import '../veri/modeller.dart';
@@ -175,7 +176,7 @@ class _IsiHaritasiKartiState extends State<IsiHaritasiKarti> {
       }
     }
     final cozum = {for (final k in widget.veri.konular) if (k.ders == ders && k.konu.isNotEmpty) k.konu: k};
-    final konular = {...?_ozet?.konular[ders]?.keys, ...cozum.keys}.toList()..sort(_trSira);
+    final konular = {...?_ozet?.konular[ders]?.keys, ...cozum.keys}.toList()..sort(turkceSira);
     final secili = konular.contains(_konu) ? _konu : null;
     String bilgi(String k) => cozum[k] == null || cozum[k]!.cozulen == 0 ? 'henüz çözülmedi' : '%${cozum[k]!.yuzde}, ${cozum[k]!.cozulen} soru';
     int basamak(String k) => isiBasamagi((cozum[k]?.cozulen ?? 0) == 0 ? null : cozum[k]!.yuzde);
@@ -269,21 +270,4 @@ Color uzerineYazi(Color zemin) {
   }
 
   return const [AkeTok.murekkepSabit, Color(0xFFFFFFFF), Color(0xFF000000)].firstWhere((r) => oran(r) >= 4.5);
-}
-
-/// Türkçe alfabe sırası (site `localeCompare(…, "tr")`).
-int _trSira(String a, String b) {
-  const alfabe = 'aâbcçdefgğhıiîjklmnoöpqrsştuûüvwxyz';
-  String kucuk(String s) => s.replaceAll('I', 'ı').replaceAll('İ', 'i').toLowerCase();
-  final x = kucuk(a), y = kucuk(b);
-  int sira(String c) {
-    final i = alfabe.indexOf(c);
-    return i < 0 ? c.codeUnitAt(0) - 1000 : i;
-  }
-
-  for (var i = 0; i < x.length && i < y.length; i++) {
-    final f = sira(x[i]) - sira(y[i]);
-    if (f != 0) return f;
-  }
-  return x.length - y.length;
 }

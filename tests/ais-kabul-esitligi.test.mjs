@@ -8,6 +8,7 @@ import { kur } from "./yardim/soru-v2.mjs";
 
 const KOK = new URL("../", import.meta.url).pathname, oku = y => JSON.parse(readFileSync(KOK + y, "utf8"));
 import { existsSync } from "node:fs";
+import { konuAdi } from "../lib/konu-adi.js";   // konu adı sitenin gösterdiği tek yazımdır; metin, şık ve kimlik statikle birebir aynıdır
 const inceleme = oku("fabrika/ais/inceleme.json"), liste = oku("sorular/liste.json"), egitmen = oku("fabrika/ais/kabul-egitmen.json");
 const karantina = Object.values(oku("fabrika/karantina.json")).flatMap(k => k.idler);
 /* kaynaklar: ake-ais-01 + ake-ais-03 (TEKNİK kabul: bağımsız çözüm; eğitmen onayı DEĞİL); ake-ais-02 (eğitmen kabulü) yalnız eğitmen kararı işlendiyse */
@@ -73,14 +74,14 @@ test("MOBİL ORTAK API: göçten sonra /api/soru her konu için YALNIZ kabul edi
     assert.equal(r0.s, 503, "onaysız (banka) soru sunuldu"); assert.equal(r0.j.error, "banka_yok"); }
   /* eğitmen onayı simülasyonu: yalnız kabul edilen AIS kimlikleri 'onayli' olur; sonra API tam bunları ve statikle aynı gövdeyi verir */
   T.DB.db.exec("UPDATE soru SET durum = 'onayli' WHERE id LIKE 'AKE-AIS%'");
-  const konular = [...new Set(dosya.map(q => q.t))], gorulen = new Set(), say = new Map(dosya.map(q => [q.id, q]));
+  const konular = [...new Set(dosya.map(q => konuAdi(q.s, q.t)))], gorulen = new Set(), say = new Map(dosya.map(q => [q.id, q]));
   let n = 0;
   for (const t of konular) {
     const { cookie, kid } = await T.giris(`ais-test${++n}@ornek.com`); T.premiumYap(kid);   /* açık oturum sınırı için her konuya ayrı hesap */
-    const beklenen = dosya.filter(q => q.t === t), r = await T.api("oturum", { cookie, govde: { istek: T.yeniIstek(), mod: "practice", adet: beklenen.length, ders: beklenen[0].s, konu: t } });
+    const beklenen = dosya.filter(q => konuAdi(q.s, q.t) === t), r = await T.api("oturum", { cookie, govde: { istek: T.yeniIstek(), mod: "practice", adet: beklenen.length, ders: beklenen[0].s, konu: t } });
     assert.equal(r.s, 200, t + " " + r.t); const gelen = r.j.sorular;
     assert.deepEqual(gelen.map(q => q.id).sort(), beklenen.map(q => q.id).sort(), t);
-    for (const g of gelen) { const s = say.get(g.id); assert.deepEqual([g.q, g.o, g.p ?? undefined, g.t, g.s], [s.q, s.o, s.p ?? undefined, s.t, s.s], g.id + " gövdesi statikten farklı"); assert.ok(!("a" in g) && !("x" in g), "cevap sızdı"); gorulen.add(g.id); }
+    for (const g of gelen) { const s = say.get(g.id); assert.deepEqual([g.q, g.o, g.p ?? undefined, g.t, g.s], [s.q, s.o, s.p ?? undefined, konuAdi(s.s, s.t), s.s], g.id + " gövdesi statikten farklı"); assert.ok(!("a" in g) && !("x" in g), "cevap sızdı"); gorulen.add(g.id); }
   }
   assert.equal(gorulen.size, kabul.idler.length, "API hiç döndürmediği kabul edilmiş soru var");
 });

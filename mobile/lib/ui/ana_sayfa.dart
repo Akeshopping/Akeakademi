@@ -60,9 +60,12 @@ class _AnaSayfaState extends State<AnaSayfa> {
   }
 
   Future<HesapVerisi> _yukle() async {
-    final v = await widget.model.hesapVerisi();
+    final m = widget.model;
+    // Program, soru havuzunu ve paketi de okur. Hesap verisiyle birlikte istenir; geç kalırlarsa ana sayfa beklemez, gelince kendiliğinden yenilenir.
+    final yan = Future.wait<void>([m.havuzuOku(), if (m.hesapDurumu == null) m.planiTazele(), m.gununKonulariniOku()]);
+    final v = await m.hesapVerisi();
     widget.veriGeldi(v);
-    if (zayifKonular(v.konular).isNotEmpty) unawaited(widget.model.havuzuOku());
+    await yan.timeout(const Duration(milliseconds: 1500), onTimeout: () => const <void>[]);
     _tanisma = v.tanismaTamam || !AnaSayfa.tanismaAcik ? null : (_tanisma ?? v); // yazılan taslak, sayfa yenilenince kaybolmaz
     return v;
   }
@@ -140,7 +143,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
       GunSorusuKarti(key: const ValueKey('gun-sorusu'), model: widget.model, veri: v),
       ], <Widget>[
       const SizedBox(height: 28),
-      HaftaKarti(veri: v),
+      ListenableBuilder(listenable: widget.model, builder: (_, __) => HaftaKarti(veri: v, hedef: widget.model.gunlukHedef(v))),
       const SizedBox(height: 28),
       KartKutu(
         padding: const EdgeInsets.only(top: 18),
@@ -160,7 +163,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
   }
 }
 
-/// Web ana sayfasındaki günlük adımlar: günlük hedef, zayıf konular (10 soru), plandaki bugünkü görevler ve haftalık mini deneme.
+/// Web ana sayfasındaki günlük adımlar: günlük hedef, günün iki konusu (zayıf ya da önerilen, 10 soru), plandaki bugünkü görevler ve haftalık mini deneme.
 /// Hepsi hesaptaki gerçek veriden hesaplanır; "Sıradaki" ilk bitmemiş maddedir.
 class ProgramMaddesi {
   final String baslik;
@@ -180,27 +183,26 @@ class ProgramMaddesi {
 }
 
 List<ProgramMaddesi> programMaddeleri(HesapVerisi v, DateTime simdi, {required UygulamaModeli model, required BuildContext context}) {
-  final bugun = v.bugun(simdi);
+  final bugun = v.bugun(simdi), hedef = model.gunlukHedef(v);
   final cikti = <ProgramMaddesi>[];
   cikti.add(ProgramMaddesi(
-    baslik: '${v.gunlukHedef} soru çöz',
-    alt: 'Bugün ${bugun.soru}/${v.gunlukHedef}',
-    bitti: bugun.soru >= v.gunlukHedef,
+    baslik: '$hedef soru çöz',
+    alt: 'Bugün ${bugun.soru}/$hedef',
+    bitti: bugun.soru >= hedef,
     eylem: 'Çöz',
     hedef: true,
     calistir: () => model.sekmeGit(1),
   ));
-  final zayif = zayifKonular(v.konular);
-  for (final k in zayif.take(2)) {
-    final n = bugun.konuSayisi['${k.ders}|${k.konu}'] ?? 0;
+  for (final (ders, konu) in model.gununKonulari(v, simdi)) {
+    final n = bugun.konuSayisi['$ders|$konu'] ?? 0;
     cikti.add(ProgramMaddesi(
-      baslik: '${Katalog.dersAdi(k.ders)}: ${k.konu}',
+      baslik: '${Katalog.dersAdi(ders)}: $konu',
       alt: '10 soru, bugün ${n > 10 ? 10 : n}/10',
       bitti: n >= 10,
       eylem: 'Çöz',
-      ders: k.ders,
-      sorusuz: model.konudaSoruYok(k.ders, k.konu),
-      calistir: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: model, ders: k.ders, konu: k.konu))),
+      ders: ders,
+      sorusuz: model.konudaSoruYok(ders, konu),
+      calistir: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: model, ders: ders, konu: konu))),
     ));
   }
   final tekrar = v.tekrarBekleyen(simdi);
@@ -239,7 +241,8 @@ ProgramMaddesi? siradakiAdim(List<ProgramMaddesi> l) {
 /// Pazartesi'den bugüne çözülen soru; sütun boyu günlük hedefe göredir (web `haftaKart`).
 class HaftaKarti extends StatelessWidget {
   final HesapVerisi veri;
-  const HaftaKarti({super.key, required this.veri});
+  final int hedef;
+  const HaftaKarti({super.key, required this.veri, required this.hedef});
   static const _gunler = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
   @override
   Widget build(BuildContext context) {
@@ -249,7 +252,7 @@ class HaftaKarti extends StatelessWidget {
       key: const ValueKey('hafta-karti'),
       padding: const EdgeInsets.only(top: 18),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        BaslikSatiri(baslik: const BolumBasligi('Bu hafta'), yan: Text('Hedef ${veri.gunlukHedef}', style: TextStyle(color: t.murekkep2, fontSize: 15))),
+        BaslikSatiri(baslik: const BolumBasligi('Bu hafta'), yan: Text('Hedef $hedef', style: TextStyle(color: t.murekkep2, fontSize: 15))),
         const SizedBox(height: 10),
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
           for (var i = 0; i < 7; i++)
@@ -267,7 +270,7 @@ class HaftaKarti extends StatelessWidget {
                       decoration: BoxDecoration(border: Border(bottom: BorderSide(color: t.cizgiGuclu))),
                       child: FractionallySizedBox(
                         widthFactor: 0.64,
-                        heightFactor: (soru(i) ?? 0) == 0 ? 0 : (soru(i)! / math.max(1, veri.gunlukHedef)).clamp(0.06, 1.0).toDouble(),
+                        heightFactor: (soru(i) ?? 0) == 0 ? 0 : (soru(i)! / math.max(1, hedef)).clamp(0.06, 1.0).toDouble(),
                         child: ColoredBox(color: i == bugun ? t.murekkep : t.murekkep.withValues(alpha: 0.26)),
                       ),
                     ),
@@ -418,10 +421,10 @@ class _RotaOdagi extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.ake;
     final simdi = DateTime.now();
-    final g = veri;
+    final g = veri, hedef = g == null ? 0 : model.gunlukHedef(g);
     // İlerleme okunmadıysa (yükleniyor/hata) sayı ve kapı çizilmez: "0" ya da "kapalı" gibi yanlış bir ilerleme gösterilmez.
-    final bilinen = g != null && g.gunlukHedef > 0 && (durum == _OdakDurumu.veri || durum == _OdakDurumu.bos);
-    final soru = bilinen ? g.bugun(simdi).soru : 0, kalan = bilinen ? math.max(0, g.gunlukHedef - soru) : 0;
+    final bilinen = g != null && hedef > 0 && (durum == _OdakDurumu.veri || durum == _OdakDurumu.bos);
+    final soru = bilinen ? g.bugun(simdi).soru : 0, kalan = bilinen ? math.max(0, hedef - soru) : 0;
     String baslik = kalan > 0 ? '$kalan soru kaldı' : 'Hedef tamam', alt, eylem;
     VoidCallback? calistir;
     String? ikinci;
@@ -457,7 +460,7 @@ class _RotaOdagi extends StatelessWidget {
       final boy = MediaQuery.sizeOf(context).height, genis = k.maxWidth >= 560 && boy > 480, olcek = MediaQuery.textScalerOf(context).scale(16) / 16, buyuk = olcek >= 1.3;
       return EsikKart(
         key: const ValueKey('rota-odagi'),
-        oran: bilinen ? soru / g.gunlukHedef : null,
+        oran: bilinen ? soru / hedef : null,
         enAzBoy: genis ? 300 : 212,
         padding: genis ? const EdgeInsets.fromLTRB(32, 28, 32, 28) : EdgeInsets.all(buyuk ? 14 : 18),
         icerik: (context, sahnede) {
@@ -467,13 +470,13 @@ class _RotaOdagi extends StatelessWidget {
           return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             if (bilinen)
               Semantics(
-                label: 'Bugün $soru soru, hedef ${g.gunlukHedef}',
+                label: 'Bugün $soru soru, hedef $hedef',
                 child: ExcludeSemantics(
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Text.rich(TextSpan(children: [
                       TextSpan(text: '$soru', style: rakamStili(t.murekkep, genis ? 72 : 46)),
-                      TextSpan(text: ' / ${g.gunlukHedef}', style: TextStyle(color: ikincil, fontSize: genis ? 24 : (18 * olcek).clamp(18.0, 28.0).toDouble())),
+                      TextSpan(text: ' / $hedef', style: TextStyle(color: ikincil, fontSize: genis ? 24 : (18 * olcek).clamp(18.0, 28.0).toDouble())),
                     ]), key: const ValueKey('hedef-sayisi'), textScaler: genis ? null : TextScaler.noScaling), // sayı zaten 46 dp; büyük yazıda ana düğme ilk ekranda kalsın
                   ),
                 ),

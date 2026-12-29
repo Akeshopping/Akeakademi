@@ -2,6 +2,7 @@
 import 'dart:convert';
 
 import 'package:ake_akademi/ui/gun_sorusu.dart';
+import 'package:ake_akademi/veri/gunun_konulari.dart';
 import 'package:ake_akademi/veri/katalog.dart';
 import 'package:ake_akademi/veri/modeller.dart';
 import 'package:flutter/material.dart';

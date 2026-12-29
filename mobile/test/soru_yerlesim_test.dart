@@ -1,9 +1,12 @@
 // Soru ekranında "Cevapla" konumu/ilişkisi + tablet iyileştirme ölçümleri (WIDGET TESTİ: emülatör/gerçek cihaz değil).
 import 'package:ake_akademi/durum/uygulama.dart';
+import 'package:ake_akademi/ui/deneme.dart';
 import 'package:ake_akademi/ui/ortak.dart';
+import 'package:ake_akademi/ui/sik.dart';
 import 'package:ake_akademi/ui/soru.dart';
 import 'package:ake_akademi/ui/tema.dart';
 import 'package:ake_akademi/veri/api.dart';
+import 'package:ake_akademi/veri/deneme_plani.dart';
 import 'package:ake_akademi/veri/ilerleme.dart';
 import 'package:ake_akademi/veri/oturum_deposu.dart';
 import 'package:flutter/material.dart';
@@ -97,6 +100,35 @@ void main() {
           expect(r.left, greaterThan(b.right), reason: 'şıklar sağda, düğme solda');
         }
         expect(t.takeException(), isNull);
+        await t.pumpWidget(const SizedBox());
+      });
+    }
+
+    // Gerçek Galaxy S25'te yatayda gövde 91 dp'den başlar, altta 15 dp gezinme payı vardır (matrix-2hmegx1ikgdpb, C2-yatay.png): beş şıkka 254 dp kalır.
+    for (final uzunluk in ['soru', 'deneme']) {
+      testWidgets('Galaxy S25 güvenli alanlarıyla $uzunluk: beş şıkkın satırı bütünüyle görünür, dokunma boyu en az 48 dp', (t) async {
+        const pay = FakeViewPadding(left: 35, top: 28, bottom: 15);
+        t.view.padding = pay;
+        t.view.viewPadding = pay;
+        addTearDown(t.view.resetPadding);
+        addTearDown(t.view.resetViewPadding);
+        if (uzunluk == 'soru') {
+          await _soruAc(t, w: 780, h: 360, olcek: 1, uzun: false);
+        } else {
+          ekran(t, 780, yukseklik: 360);
+          final s = SahteSunucu()..paketli = true, api = AkeApi(taban: 'https://test.ake', istemci: s.istemci, depo: BellekDeposu(SahteSunucu.anahtar)), m = UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali'}));
+          await m.baslat();
+          await t.pumpWidget(MaterialApp(theme: akeTema(koyu: false), home: DenemeEkrani(model: m, plan: const DenemePlani(sureDk: 10, adet: 2))));
+          await t.pump(const Duration(seconds: 1));
+          await t.pump(const Duration(seconds: 1));
+        }
+        final sik = find.byType(SikCizimi);
+        expect(sik, findsNWidgets(5));
+        for (var i = 0; i < 5; i++) {
+          final r = _r(t, sik.at(i));
+          expect(r.top >= 87 && r.bottom <= 360 - 15 + .5, isTrue, reason: '${i + 1}. şık: $r');
+          expect(r.height, greaterThanOrEqualTo(48));
+        }
         await t.pumpWidget(const SizedBox());
       });
     }

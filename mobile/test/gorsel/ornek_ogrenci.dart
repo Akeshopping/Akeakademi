@@ -1,6 +1,9 @@
 // Web önizlemesiyle AYNI örnek öğrenci ve sorular (kaynak: tasarim-2.2/onizleme/ornek.js → ornek-json.mjs). Bütün veri uydurmadır.
 import 'dart:convert';
 
+import 'package:ake_akademi/veri/hesap_verisi.dart';
+import 'package:ake_akademi/veri/katalog.dart';
+
 import '../sahte_sunucu.dart';
 import 'ornek_ogrenci_veri.dart';
 
@@ -58,4 +61,42 @@ SahteSunucu siraSunucusu(Map<String, dynamic> adim) {
     }
   }
   return s;
+}
+
+Map<String, dynamic> oneriAkisi() => jsonDecode(oneriAkisiJson) as Map<String, dynamic>;
+
+/// Öneri listesindeki uydurma hesap, bugünün [adim] anında. Önerilen konular SİTEDEN okunmuş listeden gelir (`gunler`, ayın günü).
+/// Çözülen konular konu sayaçlarına da işlenir: konu artık "yeni" ya da zayıf değildir, yine de günün listesinden düşmemelidir.
+SahteSunucu oneriSunucusu(Map<String, dynamic> h, Map<String, dynamic> adim) {
+  final simdi = DateTime.now(), konular = ((h['gunler'] as Map)['${simdi.day}'] as List).cast<String>(), biten = [for (final i in adim['biten'] as List) konular[i as int]];
+  final havuz = (oneriAkisi()['havuz'] as Map).map((d, k) => MapEntry('$d', (k as List).cast<String>()));
+  return SahteSunucu()
+    ..paketli = h['paket'] == true
+    ..ozetOzel = {
+      'toplam': havuz.values.fold<int>(0, (a, l) => a + l.length),
+      'dersler': {for (final e in havuz.entries) e.key: {'toplam': e.value.length, 'konular': {for (final k in e.value) k: {'toplam': 1, 'zorluk': {'2': 1}}}}},
+    }
+    ..veriAlanlari = {
+      'profile': {'_u': 1, 'profile': {'name': 'Örnek', 'ok': true, 'alan': h['alan'], 'gunluk': h['gunluk']}},
+      'stats': {
+        '_u': 1,
+        'daily': {HesapVerisi.gunAnahtari(simdi): {'q': adim['hedefTamam'] == true ? h['hedef'] : [(h['hedef'] as int) - 1, biten.length * 10].reduce((a, b) => a < b ? a : b), 'c': 0, 'tp': {for (final k in biten) k: 10}}},
+        'topic': {
+          if (h['hepsi'] != null) for (final e in havuz.entries) for (final k in e.value) '${e.key}|$k': h['hepsi'],
+          ...(h['konular'] as Map).cast<String, dynamic>(),
+          for (final k in biten) k: [9, 1, 0],
+        },
+      },
+    };
+}
+
+/// Ana sayfada beklenen kart ve liste (sira_oku.dart [siraFarki] biçimi).
+Map<String, dynamic> oneriBeklenen(Map<String, dynamic> h, Map<String, dynamic> adim) {
+  final ad = [for (final k in ((h['gunler'] as Map)['${DateTime.now().day}'] as List).cast<String>()) (Katalog.dersAdi(k.split('|').first), k.substring(k.indexOf('|') + 1))];
+  final sira = adim['sirada'], biten = adim['biten'] as List;
+  return {
+    'sirada': sira is int ? '${ad[sira].$1}, ${ad[sira].$2}' : sira,
+    'haftalik': true, // hiç deneme yok: haftalık mini deneme satırı açık durur
+    'satir': [for (final (i, (d, k)) in ad.indexed) ['$d: $k', biten.contains(i) ? 'Tamam' : i == sira ? 'Sırada' : 'Çöz'], ['Mini deneme', 'Başla']],
+  };
 }

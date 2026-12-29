@@ -21,10 +21,14 @@ ISLER = [dict(ad='telefon', grup='telefon', **APK), dict(ad='iphone-2', grup='ip
 OLCUM = [dict(ad=a + '-olcum', grup=a, tur='android', paket='cihaz-apk-olcum/app-debug.apk', test='cihaz-apk-olcum/app-debug-androidTest.apk', olcum=True) for a in ('telefon', 'tablet')]
 
 
+# Yalnız adıyla istenince koşar: listenin TAMAMI yayın hızına yakın (profile) paketle. Süre ve akıcılık burada gerçek değerine yakındır; taşma yerleşimden ölçülür (integration_test/tasma.dart).
+YAYIN = [dict(ad=a + '-yayin', grup=a, tur='android', paket='cihaz-apk-yayin/app-debug.apk', test='cihaz-apk-yayin/app-debug-androidTest.apk') for a in ('telefon', 'tablet')]
+
+
 def is_sec(istenen, isler=ISLER):
     """AKE_ISLER: virgülle ayrılmış iş adları, yazılan sırayla. Boşsa hepsi. Bilinmeyen ad kota harcamadan durdurur."""
     adlar = [x.strip() for x in (istenen or '').split(',') if x.strip()]
-    hepsi = [*isler, *OLCUM]; yok = [a for a in adlar if a not in {i['ad'] for i in hepsi}]
+    hepsi = [*isler, *OLCUM, *YAYIN]; yok = [a for a in adlar if a not in {i['ad'] for i in hepsi}]
     if yok: raise Durdu('bilinmeyen iş: ' + ', '.join(yok))
     return [next(i for i in hepsi if i['ad'] == a) for a in adlar] or isler
 

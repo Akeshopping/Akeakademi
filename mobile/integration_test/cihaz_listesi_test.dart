@@ -16,8 +16,9 @@ import 'package:ake_akademi/ui/acilis_sahneleri.dart';
 import 'package:ake_akademi/ui/kok.dart';
 import 'package:ake_akademi/ui/marka.dart' show AkeYaziMarka;
 import 'package:ake_akademi/ui/palet.dart';
+import 'package:ake_akademi/ui/sik.dart';
 import 'package:ake_akademi/ui/soru.dart';
-import 'package:ake_akademi/ui/tema.dart' show AkeDokun;
+import 'package:ake_akademi/ui/tema.dart' show AkeDokun, AkeDugme;
 import 'package:ake_akademi/veri/api.dart';
 import 'package:ake_akademi/veri/deneme_plani.dart';
 import 'package:ake_akademi/veri/hesap_verisi.dart';
@@ -37,12 +38,20 @@ import '../test/destek/sira_oku.dart';
 import '../test/gorsel/ornek_ogrenci.dart';
 import 'acilis_olcer.dart';
 import 'hata_kaydi.dart';
+import 'tasma.dart';
 import '../test/sahte_magaza.dart';
 import '../test/sahte_sunucu.dart';
 
 const _commit = String.fromEnvironment('AKE_COMMIT', defaultValue: 'yerel');
 const _surucuVar = bool.fromEnvironment('AKE_SURUCU');
 const _agAdresi = String.fromEnvironment('AKE_AG_ADRESI'); // yalnız https://*.akeakademi-test.pages.dev
+
+bool _icinde(RenderObject o, RenderObject ata) {
+  for (RenderObject? x = o; x != null; x = x.parent) {
+    if (x == ata) return true;
+  }
+  return false;
+}
 
 class _Yapilmadi implements Exception {
   final String neden;
@@ -145,7 +154,7 @@ void _madde(String kod, String ad, Future<void> Function(WidgetTester t) f) => t
       final birak = hataYeriniYaz(_yaz, () => kod);
       try {
         await f(t);
-        expect(t.takeException(), isNull, reason: 'taşma ya da çizim hatası');
+        _tasmaYok(t, 'taşma ya da çizim hatası');
         _yaz('AKE_MADDE|$kod|GECTI|$ad|');
       } on _Yapilmadi catch (y) {
         _yaz('AKE_MADDE|$kod|YAPILMADI|$ad|${y.neden}');
@@ -164,6 +173,12 @@ void _madde(String kod, String ad, Future<void> Function(WidgetTester t) f) => t
     });
 
 Finder _k(String k) => find.byKey(ValueKey(k));
+
+/// Hem Flutter'ın kendi hata bildirimi hem yerleşim ölçümü (tasma.dart): önceden derlenmiş pakette yalnız ikincisi konuşur.
+void _tasmaYok(WidgetTester t, String neden) {
+  expect(t.takeException(), isNull, reason: neden);
+  expect(tasma(), isNull, reason: neden);
+}
 
 /// Sayfanın ana dikey kaydırıcısı: yazı alanlarının ve yatay şeritlerin kendi kaydırıcıları değil, en yüksek dikey olan.
 Finder _anaKaydirici() {
@@ -366,6 +381,9 @@ void main() {
       }
       await t.otur(2);
       expect(_k('sekme-0'), findsOneWidget);
+      await t.tap(_k('sekme-4'));
+      await t.otur(1);
+      expect(m.sekme, 4, reason: 'ana sayfa kullanıma açık');
     }
     if (sanal && oynadi == 0) throw _Yapilmadi('sanal cihaz hiçbir denemede 0,7 sn içinde hazırlayamadı; oynadığı burada görülmedi');
     if (!sanal) expect(oynadi, 6, reason: 'gerçek cihazda her açılışta oynar');
@@ -541,18 +559,18 @@ void main() {
     for (var i = 0; i < 4; i++) {
       m.sekmeGit(i);
       await t.otur(8);
-      expect(t.takeException(), isNull, reason: '$ad: sekme $i taşıyor');
+      _tasmaYok(t, '$ad: sekme $i taşıyor');
     }
     for (final y in MenuSayfasi.values) {
       m.menuyeGit(y);
       await t.otur(8);
-      expect(t.takeException(), isNull, reason: '$ad: ${y.name} taşıyor');
+      _tasmaYok(t, '$ad: ${y.name} taşıyor');
       final k = sayfaKaydiricilari();
       if (k.evaluate().isNotEmpty) {
         await t.drag(k.first, const Offset(0, -900), warnIfMissed: false);
         await t.otur(4);
       }
-      expect(t.takeException(), isNull, reason: '$ad: ${y.name} alt bölümü taşıyor');
+      _tasmaYok(t, '$ad: ${y.name} alt bölümü taşıyor');
     }
   }
 
@@ -584,7 +602,7 @@ void main() {
             m.menuyeGit(MenuSayfasi.gelisim);
             await t.otur(8);
           }
-          expect(t.takeException(), isNull, reason: '${p.kod} $tema');
+          _tasmaYok(t, '${p.kod} $tema');
         }
       }
     } finally {
@@ -819,7 +837,7 @@ void main() {
       }
       expect(m.acilisOynat, isFalse, reason: tur);
       await t.otur(3);
-      expect(t.takeException(), isNull, reason: tur);
+      _tasmaYok(t, tur);
     }
   });
 
@@ -940,7 +958,7 @@ void main() {
       }
       expect(r['sayac']!.width / t.getSize(sayac).width, greaterThan(.95), reason: 'sayaç küçülmez');
       expect(r['logo']!.width / t.getSize(marka).width, greaterThan(.95), reason: 'logo küçülmez');
-      expect(t.takeException(), isNull);
+      _tasmaYok(t, 'taşma');
       await resim('E6-yazi${(yazi * 100).round()}-$tema');
     }
   });
@@ -953,6 +971,20 @@ void main() {
       expect(siraFarki(t, a), isNull, reason: a['ad'] as String);
       _yaz('AKE_ORTAM|E7 ${a['ad']}: ${siraKarti(t)}');
       await resim('E7-${i + 1}');
+    }
+  });
+
+  _madde('E9', 'Günün konu önerisi: boş hesap, az veri, zayıf konu ve sorusu olmayan konuda site ile aynı iki konu, aynı sıra', (t) async {
+    for (final (i, h) in (oneriAkisi()['hesaplar'] as List).cast<Map<String, dynamic>>().indexed) {
+      final ayar = BellekAyar({'acilis': 'kapali'});
+      for (final a in (h['adimlar'] as List).cast<Map<String, dynamic>>()) {
+        await _ac(t, oneriSunucusu(h, a), ayar: ayar);
+        await t.gelsin(_k('bugunun-programi'));
+        await t.otur(4);
+        expect(siraFarki(t, oneriBeklenen(h, a)), isNull, reason: '${h['ad']}, biten ${a['biten']}');
+        _yaz('AKE_ORTAM|E9 ${h['ad']}, biten ${(a['biten'] as List).length}: ${siraKarti(t)}');
+        if ((a['biten'] as List).isEmpty) await resim('E9-${i + 1}');
+      }
     }
   });
 
@@ -973,7 +1005,7 @@ void main() {
       Navigator.of(t.element(find.byType(Scaffold).first)).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: m, ders: 'mat', adet: 1)));
       await t.otur(12);
       await resim('E8-$palet-$tema-soru');
-      expect(t.takeException(), isNull, reason: '$palet $tema');
+      _tasmaYok(t, '$palet $tema');
     }
   });
 
@@ -1102,7 +1134,7 @@ void main() {
         for (final (sayfa, ad) in [(MenuSayfasi.kart, 'kart'), (MenuSayfasi.gelisim, 'gelisim'), (MenuSayfasi.ayarlar, 'ayarlar')]) {
           m.menuyeGit(sayfa);
           await t.otur(10);
-          expect(t.takeException(), isNull, reason: '$ad ${t.gen.round()}x${t.yuk.round()} taşıyor');
+          _tasmaYok(t, '$ad ${t.gen.round()}x${t.yuk.round()} taşıyor');
           final pay = MediaQuery.paddingOf(t.element(find.byType(Scaffold).last)), ortulen = <String>[];
           for (final e in find.byType(Text).evaluate()) {
             final k = t.getRect(find.byElementPredicate((x) => x == e));
@@ -1244,7 +1276,7 @@ void main() {
       }
       if ((t.gen > t.yuk) != yatay) throw _Yapilmadi('ekran dönmedi (${t.gen.round()}x${t.yuk.round()})');
       await t.otur(12);
-      expect(t.takeException(), isNull, reason: '${t.gen.round()}x${t.yuk.round()} taşıyor');
+      _tasmaYok(t, '${t.gen.round()}x${t.yuk.round()} taşıyor');
       expect(find.textContaining('Cevapla'), findsWidgets);
       final pay = MediaQuery.paddingOf(t.element(find.byType(Scaffold).last)), ortulen = <String>[];
       for (final f in [find.byType(Text), find.byType(Icon)]) {
@@ -1271,6 +1303,62 @@ void main() {
     await SystemChrome.setPreferredOrientations([]);
   });
 
+  _madde('E10', 'Soru ekranı dikey ve yatay: normal yazıda beş şık ve "Cevapla" yatayda aynı anda görünür; büyük yazıda hepsine ulaşılır, cevap kaydedilir', (t) async {
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    final ilk = t.gen > t.yuk;
+    try {
+      for (final yatay in [false, true]) {
+        await t.pumpWidget(const SizedBox());
+        await _yonVer(t, yatay);
+        for (var i = 0; i < 60 && (t.gen > t.yuk) != yatay; i++) {
+          await t.otur(2);
+        }
+        if ((t.gen > t.yuk) != yatay) throw _Yapilmadi('ekran dönmedi (${t.gen.round()}x${t.yuk.round()})');
+        for (final yazi in [1.0, 1.35, 2.0]) {
+          t.platformDispatcher.textScaleFactorTestValue = yazi;
+          final s = ornekSunucu(), m = await _ac(t, s), yer = '${yatay ? 'yatay' : 'dikey'}, yazı $yazi';
+          s.sorular.removeRange(1, s.sorular.length);
+          Navigator.of(t.element(find.byType(Scaffold).first)).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: m, ders: 'mat', adet: 1)));
+          await t.gelsin(find.text('Cevapla'));
+          await t.otur(10);
+          final sik = find.byType(SikCizimi), dugme = find.ancestor(of: find.text('Cevapla'), matching: find.byType(AkeDugme)).first;
+          expect(sik.evaluate().length, 5);
+          // Tam görünür: kenarları ekranın güvenli alanında ve üstünü başka bir şey örtmüyor (üst ve alt kenarına da dokunulabilir).
+          final pay = MediaQuery.viewPaddingOf(t.element(find.byType(Scaffold).last));
+          bool tam(Finder f) {
+            final r = t.getRect(f);
+            if (r.top < pay.top - .5 || r.bottom > t.yuk - pay.bottom + .5 || r.left < pay.left - .5 || r.right > t.gen - pay.right + .5) return false;
+            final kutu = t.renderObject(f);
+            return [r.topCenter + const Offset(0, 3), r.bottomCenter - const Offset(0, 3)].every((p) => t.hitTestOnBinding(p).path.any((e) => e.target == kutu || (e.target is RenderObject && _icinde(e.target as RenderObject, kutu))));
+          }
+
+          final gorunen = [for (var i = 0; i < 5; i++) tam(sik.at(i))].where((x) => x).length;
+          _yaz('AKE_ORTAM|E10 $yer (${t.gen.round()}x${t.yuk.round()} dp): kaydırmadan $gorunen/5 şık, Cevapla ${tam(dugme) ? 'görünür' : 'GÖRÜNMEZ'}, şık boyu ${t.getSize(sik.first).height.round()} dp');
+          await resim('E10-${yatay ? 'yatay' : 'dikey'}-${(yazi * 100).round()}');
+          expect(tam(dugme), isTrue, reason: '$yer: Cevapla her zaman görünür');
+          if (yatay && yazi == 1.0) expect(gorunen, 5, reason: '$yer: beş şık aynı anda görünür');
+          for (var i = 0; i < 5; i++) {
+            await t.bas(sik.at(i), ad: '$yer: ${i + 1}. şık');
+            expect(t.widget<SikCizimi>(sik.at(i)).secili, isTrue, reason: '$yer: ${i + 1}. şık seçilir');
+          }
+          _tasmaYok(t, '$yer taşıyor');
+          await t.bas(find.text('Cevapla'), ad: '$yer: Cevapla');
+          await t.gelsin(find.textContaining('Doğru cevap'), ad: '$yer: sonuç');
+          expect(s.cevaplar.values.expand((e) => e).length, 1, reason: '$yer: cevap bir kez kaydedilir');
+          await t.gelsin(find.text('Bitir'));
+          _tasmaYok(t, '$yer sonuç taşıyor');
+        }
+      }
+    } finally {
+      t.platformDispatcher.clearTextScaleFactorTestValue();
+      await _yonVer(t, ilk).catchError((_) {});
+      for (var i = 0; i < 40 && (t.gen > t.yuk) != ilk; i++) {
+        await t.otur(2);
+      }
+      if (_surucuVar) await SystemChrome.setPreferredOrientations([]);
+    }
+  });
+
   _madde('C3', 'Bölünmüş ekran: soru ve plan taşmaz, seçim durur', (t) async {
     final s = _hesap(), m = await _ac(t, s);
     Navigator.of(t.element(find.byType(Scaffold).first)).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: m, adet: 2)));
@@ -1285,14 +1373,14 @@ void main() {
       }
       if (t.gen * t.yuk > alan * .8) throw _Yapilmadi('sistem ekranı bölmedi');
       await t.otur(12);
-      expect(t.takeException(), isNull, reason: 'bölünmüş ${t.gen.round()}x${t.yuk.round()} taşıyor');
+      _tasmaYok(t, 'bölünmüş ${t.gen.round()}x${t.yuk.round()} taşıyor');
       await resim('C3-bolunmus');
       await t.bas(find.text('Cevapla'));
       expect(s.cevaplar.values.single.single, ('q1', 1));
       Navigator.of(t.element(find.byType(Scaffold).last)).popUntil((r) => r.isFirst);
       m.menuyeGit(MenuSayfasi.plan);
       await t.otur(12);
-      expect(t.takeException(), isNull, reason: 'bölünmüş plan taşıyor');
+      _tasmaYok(t, 'bölünmüş plan taşıyor');
     } finally {
       await _surucu('bol|0', sn: 60);
       await t.otur(15);
@@ -1300,7 +1388,7 @@ void main() {
       // Taşma, bölme kapanırken pencere bir an kısalınca çıkmıştı (gerçek Lenovo Tab P12, matrix-1cihdf13u6ysg): hangi boylardan geçildiği yazılır
       _yaz('AKE_ORTAM|C3 pencere boyları (dp)=${boylar.gorulen.join(', ')}');
     }
-    expect(t.takeException(), isNull, reason: 'bölme kapanırken taşma: ${boylar.gorulen.join(', ')}');
+    _tasmaYok(t, 'bölme kapanırken taşma: ${boylar.gorulen.join(', ')}');
     await resim('C3-kapandi');
   });
 

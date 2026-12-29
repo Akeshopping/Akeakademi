@@ -24,7 +24,7 @@ Map<String, dynamic> _stats({Map<int, List<int>> gun = const {}, Map<String, Lis
 Future<SahteSunucu> _ac(WidgetTester t, {Map<String, dynamic>? stats, List<Map<String, dynamic>> denemeler = const [], bool hata = false, double w = 390, double h = 900, double olcek = 1}) async {
   t.platformDispatcher.textScaleFactorTestValue = olcek;
   addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
-  final s = SahteSunucu();
+  final s = SahteSunucu()..paketli = true; // günlük hedef 40: ücretsiz hesapta en çok 20 gösterilir
   if (hata) {
     s.veriHata = true;
   } else {

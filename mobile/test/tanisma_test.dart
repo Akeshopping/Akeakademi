@@ -45,7 +45,7 @@ void main() {
       expect(s.veriYazmalari.length, 1);
       expect(_profil(s), {'name': 'Elif', 'alan': 'EA', 'hedefPuan': 450, 'gunluk': 60, 'ok': true});
       expect(_f('tanisma'), findsNothing);
-      expect(find.text('60 soru kaldı'), findsWidgets, reason: 'program yeni hedefle hesaplanır');
+      expect(find.text('20 soru kaldı'), findsWidgets, reason: 'hedef 60 kaydedildi; ücretsiz hesapta gösterilen hedef site gibi günde 20 soruyu geçmez');
       m.menuyeGit(null);
       await t.pumpAndSettle();
       expect(find.text('Elif'), findsOneWidget);

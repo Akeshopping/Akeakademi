@@ -552,6 +552,7 @@ void main() {
       final simdi = DateTime.now();
       final gun = '${simdi.year}-${simdi.month.toString().padLeft(2, '0')}-${simdi.day.toString().padLeft(2, '0')}';
       final s = SahteSunucu()
+        ..paketli = true // günlük hedef 40: ücretsiz hesapta en çok 20 gösterilir
         ..veriAlanlari = {
           'profile': {'_u': 1, 'profile': {'name': 'Test', 'alan': 'SAY', 'gunluk': 40}},
           'stats': {

@@ -78,7 +78,7 @@ class _GelisimSekmesiState extends State<GelisimSekmesi> {
           }
           final v = s.data!;
           final simdi = widget.model.saat();
-          final o = GelisimOzeti.hesapla(v, simdi);
+          final o = GelisimOzeti.hesapla(v, simdi, hedef: widget.model.gunlukHedef(v));
           if (o.seviye == GelisimSeviyesi.bos) return _Bos(model: widget.model);
           final liste = v.konular.where((k) => k.cozulen > 0).toList()..sort((a, b) => b.cozulen.compareTo(a.cozulen));
           return SayfaListesi(
@@ -166,7 +166,7 @@ class GelisimOzeti {
 
   bool get donemKarsilastirilabilir => son7Soru >= 10 && onceki7Soru >= 10;
 
-  static GelisimOzeti hesapla(HesapVerisi v, DateTime simdi) {
+  static GelisimOzeti hesapla(HesapVerisi v, DateTime simdi, {required int hedef}) {
     final toplam = v.toplamSoru;
     final g14 = v.sonGunler(simdi, 14);
     final onceki = g14.take(7).toList(), son = g14.skip(7).toList();
@@ -189,7 +189,7 @@ class GelisimOzeti {
       toplamSoru: toplam,
       oran: toplam == 0 ? null : (v.toplamDogru * 100 / toplam).round(),
       bugunSoru: v.bugun(simdi).soru,
-      hedef: v.gunlukHedef,
+      hedef: hedef,
       denemeSayisi: v.denemeler.length,
       zayif: zayifListe.isEmpty ? null : zayifListe.first,
       son7Soru: topla(son, (g) => g.soru),

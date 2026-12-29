@@ -240,6 +240,8 @@ class IsSecimi(unittest.TestCase):
         self.assertEqual([i['ad'] for i in kos.is_sec('iphone, telefon')], ['iphone', 'telefon'])
         self.assertEqual([i['paket'] for i in kos.is_sec('tablet-olcum')], ['cihaz-apk-olcum/app-debug.apk'])
         self.assertNotIn('tablet-olcum', [i['ad'] for i in kos.ISLER])
+        y = kos.is_sec('tablet-yayin')[0]; self.assertEqual((y['paket'], y['grup'], y.get('olcum')), ('cihaz-apk-yayin/app-debug.apk', 'tablet', None))   # tam liste: ölçüm kaydı değil, madde tablosu beklenir
+        self.assertNotIn('tablet-yayin', [i['ad'] for i in kos.ISLER])
         self.assertIs(kos.is_sec(''), kos.ISLER)
         self.assertIs(kos.is_sec(None), kos.ISLER)
         with self.assertRaises(kos.Durdu): kos.is_sec('telefon,yok')

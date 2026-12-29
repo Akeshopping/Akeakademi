@@ -45,6 +45,9 @@ Future<UygulamaModeli> _ac(WidgetTester t, SahteSunucu s, BellekAyar ayar, {doub
   return m;
 }
 
+/// Önerilecek konu yok: kart günlük hedefe düşer. Konu önerisi: oneri_test.dart.
+const _bosHavuz = {'toplam': 0, 'dersler': <String, dynamic>{}};
+
 Map<String, dynamic> _alanlar({required int cozulen, bool gorevBitti = false, bool denemeBugun = false}) {
   final simdi = DateTime.now();
   return {
@@ -202,7 +205,7 @@ void main() {
 
   group('Ana sayfa · odak kartı durumları (sahte sunucu verisi)', () {
     testWidgets('sıradaki adım: tek odak kartı, program listesi aynı görevi tekrar etmez, eylem çalışır', (t) async {
-      final s = SahteSunucu()..veriAlanlari = _alanlar(cozulen: 5);
+      final s = SahteSunucu()..ozetOzel = _bosHavuz..veriAlanlari = _alanlar(cozulen: 5);
       final m = await _ac(t, s, BellekAyar({'acilis': 'kapali'}), h: 1600);
       expect(find.byKey(const ValueKey('rota-odagi')), findsOneWidget);
       expect(find.byKey(const ValueKey('rota-odagi-sirada')), findsOneWidget);
@@ -213,7 +216,7 @@ void main() {
     });
 
     testWidgets('gün tamam: günlük hedef bitince haftalık mini deneme beklemeden "adımlar tamam" der; mini deneme ayrı satırda kalır', (t) async {
-      final s = SahteSunucu()..veriAlanlari = _alanlar(cozulen: 20, gorevBitti: true);
+      final s = SahteSunucu()..ozetOzel = _bosHavuz..veriAlanlari = _alanlar(cozulen: 20, gorevBitti: true);
       final m = await _ac(t, s, BellekAyar({'acilis': 'kapali'}), h: 1600);
       expect(find.text('Hedef tamam'), findsOneWidget, reason: 'haftalık madde günü tamamlanmamış göstermez');
       expect(find.textContaining('Haftalık mini deneme hazır'), findsOneWidget);
@@ -225,7 +228,7 @@ void main() {
     });
 
     testWidgets('gün tamam: bugün mini deneme de yapıldıysa satır "Tamam" görünür ve sayaç değişmez', (t) async {
-      final s = SahteSunucu()..veriAlanlari = _alanlar(cozulen: 20, gorevBitti: true, denemeBugun: true);
+      final s = SahteSunucu()..ozetOzel = _bosHavuz..veriAlanlari = _alanlar(cozulen: 20, gorevBitti: true, denemeBugun: true);
       await _ac(t, s, BellekAyar({'acilis': 'kapali'}), h: 1600);
       expect(find.text('Hedef tamam'), findsOneWidget);
       expect(find.textContaining('Haftalık mini deneme hazır'), findsNothing);
@@ -235,7 +238,7 @@ void main() {
     });
 
     testWidgets('hiç çalışma verisi yok (hesap okundu): ilk adım söylenir ve düğmesi vardır, hata gibi görünmez', (t) async {
-      final s = SahteSunucu()..veriAlanlari = _alanlar(cozulen: 0);
+      final s = SahteSunucu()..ozetOzel = _bosHavuz..veriAlanlari = _alanlar(cozulen: 0);
       final m = await _ac(t, s, BellekAyar({'acilis': 'kapali'}), h: 1600);
       expect(find.text('Bir konu seçip başla'), findsOneWidget);
       expect(find.text('İlk soruyu çöz'), findsOneWidget);

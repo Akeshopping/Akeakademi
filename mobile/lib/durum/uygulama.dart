@@ -1,10 +1,12 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 
 import '../veri/api.dart';
 import '../veri/devam_kaydi.dart';
+import '../veri/gunun_konulari.dart';
 import '../veri/hesap_verisi.dart';
 import '../veri/ilerleme.dart';
 import '../veri/kartlar.dart';
@@ -242,18 +244,46 @@ class UygulamaModeli extends ChangeNotifier {
 
   /// Soru havuzunun özeti (ders → konu → soru sayısı). Uygulama açıkken bir kez okunur; okunamazsa boş kalır ve her konuda soru var sayılır.
   Ozet? havuz;
-  bool _havuzOkunuyor = false;
+  Future<void>? _havuzIsi;
   bool konudaSoruYok(String ders, String konu) => havuz != null && havuz!.konular.isNotEmpty && (havuz!.konular[ders]?[konu] ?? 0) == 0;
-  Future<void> havuzuOku() async {
-    if (havuz != null || _havuzOkunuyor) return;
-    _havuzOkunuyor = true;
+  Future<void> havuzuOku() => havuz != null ? Future.value() : (_havuzIsi ??= _havuzOku());
+  Future<void> _havuzOku() async {
     try {
       havuz = await api.ozet();
       notifyListeners();
     } catch (_) {
     } finally {
-      _havuzOkunuyor = false;
+      _havuzIsi = null;
     }
+  }
+
+  /// Günlük soru hedefi (site `gunlukHedef`): ücretsiz hesapta günde 20 soru sınırını aşan hedef gösterilmez. Paket henüz okunmadıysa ücretsiz sayılır.
+  int gunlukHedef(HesapVerisi v) => hesapDurumu?.paketli == true ? v.gunlukHedef : min(v.gunlukHedef, 20);
+
+  /// Günün konuları gün boyu aynı kalır (site `ake.gp`): konu çözülünce zayıf ya da yeni olmaktan çıkar ama bugünün listesinden düşmez. Bu cihazda, hesap ve gün ile saklanır.
+  ({String hesap, String gun, List<(String, String)> konular})? _gunKonulari;
+  bool _gunKonulariOkundu = false;
+  Future<void> gununKonulariniOku() async {
+    if (_gunKonulariOkundu) return;
+    try {
+      final j = jsonDecode(await ayar.oku('gun_konulari') ?? 'null');
+      if (j is Map && _gunKonulari == null) _gunKonulari = (hesap: '${j['h']}', gun: '${j['d']}', konular: [for (final k in j['w'] as List) ('${(k as List)[0]}', '${k[1]}')]);
+    } catch (_) {
+      // okunamayan kayıt yok sayılır, konular yeniden seçilir
+    }
+    _gunKonulariOkundu = true;
+  }
+
+  List<(String, String)> gununKonulari(HesapVerisi v, DateTime simdi) {
+    final h = kullanici?.id ?? '', g = HesapVerisi.gunAnahtari(simdi), k = _gunKonulari;
+    if (k != null && k.hesap == h && k.gun == g) return k.konular;
+    final l = gununKonulariSec(v, simdi, havuz?.konular ?? const {});
+    if ((havuz?.konular.isNotEmpty ?? false) && _gunKonulariOkundu) {
+      // Havuz gelmeden seçim saklanmaz: yoksa öğrenci bütün gün önerisiz kalır.
+      _gunKonulari = (hesap: h, gun: g, konular: l);
+      unawaited(ayar.yaz('gun_konulari', jsonEncode({'h': h, 'd': g, 'w': [for (final (s, t) in l) [s, t]]})).catchError((Object _) {}));
+    }
+    return l;
   }
 
   /// Son okunan hesap verisi: üst çubuk, Menü ve Ayarlar'daki öğrenci profili için. Hesap değişince sıfırlanır.

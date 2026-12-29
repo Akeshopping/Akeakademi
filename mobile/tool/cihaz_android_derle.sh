@@ -11,7 +11,7 @@ flutter build apk --debug --config-only --target="$HEDEF" --target-platform "$MI
 b64() { printf '%s' "$1" | base64 -w0; }
 TANIM="$(b64 "AKE_SURUCU=true"),$(b64 "AKE_COMMIT=${AKE_COMMIT:-yerel}"),$(b64 "AKE_AG_ADRESI=${AKE_AG_ADRESI:-}")"
 cd android
-# AKE_KIP=profile: önceden derlenmiş (yayındaki gibi hızlı) kod; süre ve akıcılık ölçümü için. Taşma denetimi yalnız debug derlemede çalışır, bu yüzden asıl liste debug koşar.
+# AKE_KIP=profile: önceden derlenmiş (yayındaki gibi hızlı) kod; süre ve akıcılık ölçümü için. Flutter'ın kendi taşma bildirimi yalnız debug derlemede çalışır; liste her derlemede taşmayı yerleşimden de ölçer (integration_test/tasma.dart).
 KIP=${AKE_KIP:-debug}; BUYUK="$(tr '[:lower:]' '[:upper:]' <<< "${KIP:0:1}")${KIP:1}"
 AKE_KIP=$KIP ./gradlew --no-daemon "app:assemble$BUYUK" "app:assemble${BUYUK}AndroidTest" -Ptarget="$HEDEF" -Pdart-defines="$TANIM" -Ptarget-platform="$MIMARI"
 cd ..

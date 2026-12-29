@@ -508,7 +508,8 @@ class DersYorungesi extends AvluSahne {
     final (k0, k1, gec) = kare(_gc(_s(120, 2050, ms)) * (kKapiKareSayisi - 1));
     if (k0 == null) return;
     final buyu = 1 + .05 * (1 - math.pow(1 - _s(0, 2600, ms), 3));
-    final u = math.min(h * 1.04, w * .92) * buyu, en = u * k0.width / k0.height, ox = (w - en) / 2, oy = h * (w < h ? .47 : .5) - u / 2;
+    // Kadranın yazıları görüntünün ortasından %0,8 sağdadır; dar telefonda (360 dp) "Edebiyat" kenara 4 dp kalıyordu.
+    final u = math.min(h * 1.04, w * .88) * buyu, en = u * k0.width / k0.height, ox = (w - en) / 2 - .008 * en, oy = h * (w < h ? .47 : .5) - u / 2;
     void ciz1(ui.Image g, double alfa) {
       final gw = g.width.toDouble(), gh = g.height.toDouble();
       // Kadran her ekrana sığar; kalan yer görüntünün boş sıva şeritleri aynalanarak doldurulur.

@@ -19,7 +19,7 @@ def android():
 // AKE: cihaz testi (yalnız androidTest; yayın derlemesine girmez)
 // integration_test eklentisi eski androidx.test sürümlerini (runner 1.3.0) sabitliyor; onlar Android 12+ hedefinde çalışmaz. Yalnız bu test derlemesinde yenisi zorlanır.
 configurations.all { resolutionStrategy { force("androidx.test:runner:1.6.2", "androidx.test:rules:1.6.1", "androidx.test:core:1.6.1", "androidx.test:monitor:1.7.2", "androidx.test.espresso:espresso-core:3.6.1", "androidx.test.espresso:espresso-idling-resource:3.6.1") } }
-android { defaultConfig { testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" } }
+android { defaultConfig { testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }; testBuildType = System.getenv("AKE_KIP") ?: "debug" }
 dependencies {
     androidTestImplementation("androidx.test:runner:1.6.2")
     androidTestImplementation("androidx.test:rules:1.6.1")

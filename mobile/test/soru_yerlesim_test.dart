@@ -84,6 +84,31 @@ void main() {
     }
   });
 
+  group('Yatay telefon', () {
+    for (final (w, h) in [(780.0, 360.0), (844.0, 390.0), (667.0, 375.0)]) {
+      testWidgets('${w.toInt()}×${h.toInt()}: soru, beş şık ve Cevapla aynı anda görünür', (t) async {
+        await _soruAc(t, w: w, h: h, olcek: 1, uzun: false);
+        expect(find.byKey(const ValueKey('soru-iki-panel')), findsOneWidget);
+        final b = _r(t, find.ancestor(of: find.text('Cevapla'), matching: find.byType(AkeDugme)).first);
+        expect(b.bottom <= h && b.height >= 48, isTrue, reason: '$b');
+        for (final s in ['a', 'b', 'c', 'd', 'e']) {
+          final r = _r(t, find.text(s));
+          expect(r.top >= 0 && r.bottom <= h, isTrue, reason: '$s şıkkı görünmüyor: $r');
+          expect(r.left, greaterThan(b.right), reason: 'şıklar sağda, düğme solda');
+        }
+        expect(t.takeException(), isNull);
+        await t.pumpWidget(const SizedBox());
+      });
+    }
+
+    testWidgets('844×390, 2× yazı: tek sütun sürer', (t) async {
+      await _soruAc(t, w: 844, h: 390, olcek: 2, uzun: false);
+      expect(find.byKey(const ValueKey('soru-tek-panel')), findsOneWidget);
+      expect(t.takeException(), isNull);
+      await t.pumpWidget(const SizedBox());
+    });
+  });
+
   group('Tablet iyileştirme ölçümleri', () {
     testWidgets('Ayarlar: Alan/hedef seçenekleri tam genişlik DEĞİL, satıra sığanlar yan yana (820 dp)', (t) async {
       final m = await ac(t, SahteSunucu(), genislik: 820, yukseklik: 1180);

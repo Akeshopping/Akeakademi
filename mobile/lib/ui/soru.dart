@@ -284,8 +284,15 @@ class _SoruEkraniState extends State<SoruEkrani> {
             )
           : null,
       govde: _govde(),
-      alt: gosterIlerleme ? _altEylem(o) : null,
+      alt: gosterIlerleme && !_basik(context) ? _altEylem(o) : null, // yatay telefonda düğme sorunun altındadır
     ));
+  }
+
+  /// Yatay tutulan telefon: yükseklik az, genişlik çok. Solda soru ve "Cevapla", sağda bütün yükseklikte şıklar (site de yatayda iki sütundur).
+  /// Büyük yazıda sütunlar dar kalır; orada tek sütun sürer.
+  bool _basik(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    return mq.size.height < 480 && mq.size.width >= 600 && mq.textScaler.scale(1) < 1.3 && dikeyKatlama(context) == null && yatayKatlama(context) == null;
   }
 
   Widget _hakBildirimi() {
@@ -468,6 +475,19 @@ class _SoruEkraniState extends State<SoruEkrani> {
           );
         }
       }
+      if (_basik(context)) {
+        final padL = math.max(16.0, mq.padding.left + 8), padR = math.max(16.0, mq.padding.right + 8), alt = mq.padding.bottom;
+        return Row(key: const ValueKey('soru-iki-panel'), crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Expanded(child: SingleChildScrollView(key: const ValueKey('soru-sol-panel'), controller: _kaydirmaSol, padding: EdgeInsets.fromLTRB(padL, 12, 16, 12), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: soruBolumu))),
+              Padding(key: const ValueKey('soru-alt-eylem'), padding: EdgeInsets.fromLTRB(padL, 0, 16, 8 + alt), child: _eylem(o)),
+            ]),
+          ),
+          VerticalDivider(width: 1, thickness: 1, color: t.cizgi),
+          Expanded(child: SingleChildScrollView(key: const ValueKey('soru-sag-panel'), controller: _kaydirma, padding: EdgeInsets.fromLTRB(16, 0, padR, 12 + alt), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: cevapBolumu.skip(1).toList()))),
+        ]);
+      }
       final p = _paneller(context, k.maxWidth);
       if (p != null) {
         // İki panel: solda soru, sağda şıklar + açıklama; her biri kendi kaydırmasıyla, soru ile şıklar aynı anda görünür.
@@ -504,21 +524,9 @@ class _SoruEkraniState extends State<SoruEkrani> {
     final t = context.ake;
     final mq = MediaQuery.of(context);
     final y = camYuzeyiHesapla(context, widget.model.cam);
-    final cevaplandi = _sonuc != null;
-    final son = _sira + 1 == o.sorular.length;
-    // Düğme pasifken nedeni söylenir (yalnız gri bir düğme "neden basamıyorum?" sorusunu açık bırakıyordu).
-    final ipucu = cevaplandi || _secili != null ? null : 'Cevaplamak için bir şık seç';
     final panel = _paneller(context, mq.size.width);
     final padL = math.max(16.0, mq.padding.left + 8), padR = math.max(16.0, mq.padding.right + 8);
-    final dugme = cevaplandi
-        ? AkeDugme(_gonderiliyor ? 'Bekle…' : (son ? 'Bitir' : 'Sonraki soru'), basinca: _gonderiliyor ? null : _ileri, simge: son ? Icons.flag_rounded : Icons.arrow_forward_rounded)
-        : AkeDugme(_gonderiliyor ? 'Gönderiliyor…' : 'Cevapla', basinca: (_secili == null || _gonderiliyor) ? null : _cevapla);
-    Widget not(TextAlign hiza) => Text(ipucu!, key: const ValueKey('soru-ipucu'), textAlign: hiza, style: TextStyle(color: t.murekkep2, fontSize: 14));
-    // Yatay telefonda yükseklik azdır: açıklama düğmenin üstünde değil yanında durur, soruya bir satır daha kalır.
-    final basik = panel == null && mq.size.height < 480 && mq.size.width >= 600 && MediaQuery.textScalerOf(context).scale(1.0) < 1.3;
-    final Widget icerik = basik
-        ? Row(children: [Expanded(child: ipucu == null ? const SizedBox.shrink() : not(TextAlign.start)), const SizedBox(width: 16), SizedBox(width: 280, child: dugme)])
-        : Column(mainAxisSize: MainAxisSize.min, children: [if (ipucu != null) Padding(padding: const EdgeInsets.only(bottom: 8), child: not(TextAlign.center)), dugme]);
+    final Widget icerik = _eylem(o);
     final Widget konum = panel != null
         ? Padding(padding: EdgeInsets.only(left: panel.sagBas, right: math.max(padR, mq.size.width - panel.sagBas - panel.sagEn)), child: icerik)
         // Çubuk tam genişlikte kalır; düğme ve ipucu soru/şık sütunuyla (≤ 720 dp) aynı hizada durur.
@@ -530,6 +538,20 @@ class _SoruEkraniState extends State<SoruEkrani> {
       child: konum,
     );
     return y.cam ? ClipRect(child: BackdropFilter(filter: ImageFilter.blur(sigmaX: y.bulaniklik, sigmaY: y.bulaniklik), child: kutu)) : kutu;
+  }
+
+  /// "Cevapla", sonra "Sonraki soru" / "Bitir"; pasifken üstünde nedeni.
+  Widget _eylem(OturumYaniti o) {
+    final t = context.ake;
+    final cevaplandi = _sonuc != null;
+    final son = _sira + 1 == o.sorular.length;
+    // Düğme pasifken nedeni söylenir (yalnız gri bir düğme "neden basamıyorum?" sorusunu açık bırakıyordu).
+    final ipucu = cevaplandi || _secili != null ? null : 'Cevaplamak için bir şık seç';
+    final dugme = cevaplandi
+        ? AkeDugme(_gonderiliyor ? 'Bekle…' : (son ? 'Bitir' : 'Sonraki soru'), basinca: _gonderiliyor ? null : _ileri, simge: son ? Icons.flag_rounded : Icons.arrow_forward_rounded)
+        : AkeDugme(_gonderiliyor ? 'Gönderiliyor…' : 'Cevapla', basinca: (_secili == null || _gonderiliyor) ? null : _cevapla);
+    Widget not(TextAlign hiza) => Text(ipucu!, key: const ValueKey('soru-ipucu'), textAlign: hiza, style: TextStyle(color: t.murekkep2, fontSize: 14));
+    return Column(mainAxisSize: MainAxisSize.min, children: [if (ipucu != null) Padding(padding: const EdgeInsets.only(bottom: 8), child: not(TextAlign.center)), dugme]);
   }
 
   SikDurumu _secenekDurumu(int i) {

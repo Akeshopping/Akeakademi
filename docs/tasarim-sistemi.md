@@ -152,5 +152,7 @@ Web kuralları `tasarim-2.2/README.md` içindedir. Uygulama karşılığı:
 | Görseller | `mobile/assets/avlu/`, web dosyalarıyla birebir aynı (test denetler), paletten bağımsız |
 | Kutu | Bölümler kutu değil üstte ince çizgidir. Kutu yalnız ayrı bir nesnedir: seçilebilen kart, kapı sahnesi, iletişim penceresi |
 | Köşe | 4 / 6 / 10 |
-| Açılışlar | `acilis_sahneleri.dart`: site koreografisi, uygulamada en çok 2,6 sn. Görüntüler 0,7 sn içinde hazır değilse oynamaz. Ekrana dokunmak bitirir ve alttaki düğmeye basmaz |
+| Açılışlar | `acilis_sahneleri.dart`: site koreografisi, uygulamada en çok 2,6 sn. Görüntüler 0,7 sn içinde hazır değilse oynamaz; ana iş parçacığı meşgul olup sınırı geçirdiyse de başlamaz. Ekrana dokunmak bitirir, alttaki düğmeye basmaz; hızlı ikinci dokunuş da 0,3 sn alınmaz. Sayfa Akışı'nın sayfaları hazır görüntüdür (`assets/kitap`, kaynağı `test/gorsel/kitapcik_uret_test.dart`) |
+| Sıradaki adım | Web `siradakiCalisma` ile aynı sıra: sorusu olan konu, tekrar ve kart, günlük hedef. Ortak liste `tasarim-2.2/onizleme/sira-akisi.json`; web `sira-web.mjs`, uygulama `avlu_sira_test.dart` ve cihaz listesi E7 |
+| Açılış ölçümü | `integration_test/acilis_olcer.dart`: hazırlık, oynatma ve çizim ayrı yazılır. Çizim hızı motorun kare kaydından (`FrameTiming`) gelir; `cizilenKare` yalnız kaç hazır görüntünün gösterildiğidir |
 | Yardım metni | Tekrarlanan açıklama yerine `KisaBilgi` (dokununca açılır) |

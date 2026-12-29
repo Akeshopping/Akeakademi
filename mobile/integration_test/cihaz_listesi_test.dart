@@ -135,6 +135,13 @@ class _PencereBoylari with WidgetsBindingObserver {
 }
 
 void _madde(String kod, String ad, Future<void> Function(WidgetTester t) f) => testWidgets('$kod · $ad', (t) async {
+      // Ekran bölünüp kapanınca Android uygulamayı yeniden kurar ve liste baştan başlar. Bu kurulumda sonucu yazılmış madde ikinci kez koşmaz (cihaz süresi); ilk sonucu geçerlidir.
+      final biten = File('${Directory.systemTemp.path}/ake_biten.txt');
+      if (Platform.isAndroid && biten.existsSync() && biten.readAsLinesSync().contains(kod)) return markTestSkipped('önceki turda koştu');
+      void bitti() {
+        if (Platform.isAndroid) biten.writeAsStringSync('$kod\n', mode: FileMode.append, flush: true);
+      }
+
       final birak = hataYeriniYaz(_yaz, () => kod);
       try {
         await f(t);
@@ -148,6 +155,7 @@ void _madde(String kod, String ad, Future<void> Function(WidgetTester t) f) => t
         if (_surucuVar || _iosSurucu) await _surucu('ekran|HATA-$kod', sn: 10).catchError((_) => '');
         rethrow;
       } finally {
+        bitti();
         AnaSayfa.tanismaAcik = false;
         await t.pumpWidget(const SizedBox());
         await t.pump();

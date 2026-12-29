@@ -67,47 +67,51 @@ class _KareAkisi {
   _KareAkisi(this.yollar, this.oku, this.olcum);
 
   final Map<int, ui.Image> _el = {};
-  int _istenen = 0, _cozulen = 0, _cozmeUs = 0, _sonGosterilen = -1;
+  final Completer<void> _ilk = Completer<void>();
+  int _istenen = 0, _siradaki = 0, _yolda = 0, _cozulen = 0, _cozmeUs = 0, _sonGosterilen = -1;
   bool _birakildi = false;
-  Completer<void>? _yer;
+
+  /// Aynı anda çözülen kare. Tek tek çözünce yavaş tablet yetişemiyordu: kare başına 104–155 ms, 24 kapı karesinin 12–14'ü göründü (gerçek Lenovo Tab P12, c9e27c7b).
+  static const _es = 3;
 
   /// İlk iki kare hazır olunca tamamlanır; gerisi arkada sürer.
-  Future<void> baslat() async {
-    final ilk = Completer<void>();
-    unawaited(() async {
-      var i = 0;
-      while (i < yollar.length && !_birakildi) {
-        if (_el.length >= enCok) {
-          await (_yer = Completer<void>()).future;
-          continue;
-        }
-        if (i < _istenen) i = _istenen;
-        final w = Stopwatch()..start();
-        try {
-          final g = await oku(yollar[i]);
-          if (_birakildi) {
-            g.dispose();
-            return;
-          }
-          _el[i] = g;
-          _cozulen++;
-          _cozmeUs += w.elapsedMicroseconds;
-          olcum
-            ..cozmeEnCokMs = math.max(olcum.cozmeEnCokMs, w.elapsedMicroseconds / 1000)
-            ..cozmeOrtMs = _cozmeUs / 1000 / _cozulen
-            ..enCokBellekteKare = math.max(olcum.enCokBellekteKare, _el.length)
-            ..enCokBellekBayt = math.max(olcum.enCokBellekBayt, _el.length * g.width * g.height * 4);
-        } catch (e) {
-          if (!ilk.isCompleted) {
-            ilk.completeError(e);
-            return;
-          }
-        }
-        if (i >= 1 && !ilk.isCompleted) ilk.complete();
-        i++;
+  Future<void> baslat() {
+    _besle();
+    return _ilk.future;
+  }
+
+  void _besle() {
+    while (!_birakildi && _yolda < _es && _el.length + _yolda < enCok) {
+      if (_siradaki < _istenen) _siradaki = _istenen;
+      if (_siradaki >= yollar.length) return;
+      _yolda++;
+      unawaited(_coz(_siradaki++));
+    }
+  }
+
+  Future<void> _coz(int i) async {
+    final w = Stopwatch()..start();
+    try {
+      final g = await oku(yollar[i]);
+      if (_birakildi || i < _sonGosterilen) {
+        g.dispose(); // geç geldi: daha ileri bir kare zaten görünüyor
+      } else {
+        _el[i] = g;
+        _cozulen++;
+        _cozmeUs += w.elapsedMicroseconds;
+        olcum
+          ..cozmeEnCokMs = math.max(olcum.cozmeEnCokMs, w.elapsedMicroseconds / 1000)
+          ..cozmeOrtMs = _cozmeUs / 1000 / _cozulen
+          ..enCokBellekteKare = math.max(olcum.enCokBellekteKare, _el.length)
+          ..enCokBellekBayt = math.max(olcum.enCokBellekBayt, _el.length * g.width * g.height * 4);
+        if (_el.length >= 2 && !_ilk.isCompleted && _el.containsKey(0) && _el.containsKey(1)) _ilk.complete();
       }
-    }());
-    return ilk.future;
+    } catch (e) {
+      if (!_ilk.isCompleted) _ilk.completeError(e);
+    } finally {
+      _yolda--;
+      _besle();
+    }
   }
 
   /// [f]: kesirli kare. Görünen kare, sonraki kare (varsa) ve aralarındaki geçiş oranı.
@@ -129,18 +133,12 @@ class _KareAkisi {
       final g = _el.remove(k)!;
       WidgetsBinding.instance.addPostFrameCallback((_) => g.dispose());
     }
-    if (gecen.isNotEmpty) {
-      final y = _yer;
-      _yer = null;
-      if (y != null && !y.isCompleted) y.complete();
-    }
+    if (gecen.isNotEmpty) _besle();
     return (simdi, j == i ? _el[i + 1] : null, f - i);
   }
 
   void birak() {
     _birakildi = true;
-    final y = _yer;
-    if (y != null && !y.isCompleted) y.complete();
     for (final g in _el.values) {
       g.dispose();
     }

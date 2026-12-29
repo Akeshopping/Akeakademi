@@ -6,13 +6,15 @@ python3 cihaz_paketi/hazirla.py android
 MIMARI=${MIMARI:-android-arm64,android-x64}
 mkdir -p cihaz-apk
 if [ -n "${GERI:-}" ]; then flutter build apk --debug --target="$PWD/integration_test/geri_ana.dart" --target-platform android-x64; cp build/app/outputs/flutter-apk/app-debug.apk cihaz-apk/geri.apk; fi   # test altyapısız geri tuşu denetimi (yalnız emülatör)
-HEDEF=$PWD/integration_test/cihaz_listesi_test.dart
+HEDEF=$PWD/integration_test/${LISTE:-cihaz_listesi_test}.dart
 flutter build apk --debug --config-only --target="$HEDEF" --target-platform "$MIMARI" || flutter build apk --debug --target="$HEDEF" --target-platform "$MIMARI"
 b64() { printf '%s' "$1" | base64 -w0; }
 TANIM="$(b64 "AKE_SURUCU=true"),$(b64 "AKE_COMMIT=${AKE_COMMIT:-yerel}"),$(b64 "AKE_AG_ADRESI=${AKE_AG_ADRESI:-}")"
 cd android
-./gradlew --no-daemon app:assembleDebug app:assembleAndroidTest -Ptarget="$HEDEF" -Pdart-defines="$TANIM" -Ptarget-platform="$MIMARI"
+# AKE_KIP=profile: önceden derlenmiş (yayındaki gibi hızlı) kod; süre ve akıcılık ölçümü için. Taşma denetimi yalnız debug derlemede çalışır, bu yüzden asıl liste debug koşar.
+KIP=${AKE_KIP:-debug}; BUYUK="$(tr '[:lower:]' '[:upper:]' <<< "${KIP:0:1}")${KIP:1}"
+AKE_KIP=$KIP ./gradlew --no-daemon "app:assemble$BUYUK" "app:assemble${BUYUK}AndroidTest" -Ptarget="$HEDEF" -Pdart-defines="$TANIM" -Ptarget-platform="$MIMARI"
 cd ..
-cp build/app/outputs/apk/debug/app-debug.apk cihaz-apk/ 2>/dev/null || cp build/app/outputs/flutter-apk/app-debug.apk cihaz-apk/
-cp build/app/outputs/apk/androidTest/debug/app-debug-androidTest.apk cihaz-apk/
+cp "build/app/outputs/apk/$KIP/app-$KIP.apk" cihaz-apk/app-debug.apk 2>/dev/null || cp "build/app/outputs/flutter-apk/app-$KIP.apk" cihaz-apk/app-debug.apk   # dosya adı sabit: koşu araçları aynı adı bekler
+cp "build/app/outputs/apk/androidTest/$KIP/app-$KIP-androidTest.apk" cihaz-apk/app-debug-androidTest.apk; echo "$KIP" > cihaz-apk/kip.txt
 ls -l cihaz-apk

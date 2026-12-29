@@ -77,3 +77,27 @@ test("karisik geçersiz değerle, deneme modunda ya da başka seçimle birlikte 
   const ck = (await D.giris("alan-kotu@ornek.com")).cookie;
   for (const [k, ek] of [["LGS", {}], ["", {}], ["constructor", {}], [1, {}], ["SAY", { mod: "exam" }], ["SAY", { ders: "mat" }], ["SAY", { ara: "kelime" }], ["SAY", { zorluk: 1 }], ["SAY", { bolumler: [{ bolum: "A", ders: "mat", adet: 20 }] }], ["SAY", { yeni: true }], ["SAY", { adet: 51 }]]) { const r = await kar(ck, k, ek); assert.equal(r.s, 400, JSON.stringify([k, ek])); }
 });
+
+/* ---- site buildSet kuralı: önce hiç çözülmemiş, yetmezse en uzun süredir görülmeyen; bildirilen soru gelmez; stok azsa başka dersle doldurulmaz ---- */
+const cevapla = async (ck, r, idler) => { for (const id of idler) assert.equal((await T.api("cevap", { cookie: ck, govde: { oturum: r.j.oturum, soru: id, secim: 1 } })).s, 200); };
+const havuz = f => { const once = T.DB.db.prepare("SELECT id, durum FROM soru").all(); T.DB.db.exec("UPDATE soru SET durum = 'banka'"); const ac = T.DB.db.prepare("UPDATE soru SET durum = 'onayli' WHERE id IN (SELECT id FROM soru WHERE s = ? ORDER BY id LIMIT ?)"); return (async () => { for (const [s, n] of Object.entries(f.stok)) ac.run(s, n); try { await f.is(); } finally { const g = T.DB.db.prepare("UPDATE soru SET durum = ? WHERE id = ?"); for (const x of once) g.run(x.durum, x.id); } })(); };
+const idler = r => r.j.sorular.map(q => q.id);
+test("önce çözülmemiş sorular gelir; bitince en eski çözülen döner", () => havuz({ stok: { ingilizce: 14, turkce: 4, mat: 4 }, is: async () => {
+  const g = await T.giris("taze@ornek.com"); T.premiumYap(g.kid);
+  const mat = r => r.j.sorular.filter(q => q.s === "mat").map(q => q.id).sort();
+  const a = await kar(g.cookie, "DIL"), m1 = mat(a); assert.equal(m1.length, 2); await cevapla(g.cookie, a, m1);
+  const b = await kar(g.cookie, "DIL"), m2 = mat(b); assert.equal(m2.length, 2); assert.equal(m2.filter(x => m1.includes(x)).length, 0, "çözülmüş soru, çözülmemişi varken gelmez"); await cevapla(g.cookie, b, [m2[1], m2[0]]);
+  T.DB.db.prepare("UPDATE soru_oturum_soru SET cevap_zamani = CASE soru_id WHEN ? THEN 10 WHEN ? THEN 20 WHEN ? THEN 30 ELSE 40 END WHERE dogru IS NOT NULL AND soru_id IN (?, ?, ?, ?)").run(m2[0], m1[1], m1[0], ...m1, ...m2);
+  assert.deepEqual(mat(await kar(g.cookie, "DIL")), [m2[0], m1[1]].sort(), "hepsi çözülmüşse en uzun süredir görülmeyenler");
+} }));
+test("stok az: ders başına eldeki kadar, eksik başka dersle dolmaz; hak gelen soru kadar düşer; bildirilen soru ne gelir ne sayılır", () => havuz({ stok: { ingilizce: 4, turkce: 2, mat: 1, afizik: 9, fizik: 9 }, is: async () => {
+  const g = await T.giris("azstok@ornek.com"), a = await kar(g.cookie, "DIL");
+  assert.deepEqual(say(a.j.sorular), { ingilizce: 4, turkce: 2, mat: 1 }); assert.equal(a.j.kota.kalan, a.j.kota.limit - 7);
+  const x = a.j.sorular.find(q => q.s === "ingilizce").id; await cevapla(g.cookie, a, [x]); assert.equal((await T.api("rapor", { cookie: g.cookie, govde: { soru: x, neden: "cevap" } })).s, 200);
+  const o = await T.api("ozet", { m: "GET", cookie: g.cookie }); assert.equal(o.j.dersler.ingilizce.toplam, 4, "genel sayı değişmez"); assert.deepEqual(o.j.bildirilen, { ingilizce: 1 });
+  const b = await kar(g.cookie, "DIL"); assert.deepEqual(say(b.j.sorular), { ingilizce: 3, turkce: 2, mat: 1 }); assert.ok(!idler(b).includes(x)); assert.equal(b.j.kota.kalan, a.j.kota.kalan - 6);
+  const y = await T.giris("baska@ornek.com"); assert.deepEqual((await T.api("ozet", { m: "GET", cookie: y.cookie })).j.bildirilen, {}, "başkasının bildirimi sayılmaz");
+} }));
+test("en kalabalık alanda bile açılış 50 sorgu sınırının altında kalır", () => havuz({ stok: Object.fromEntries(dersler.map(s => [s, 1])), is: async () => {
+  const g = await T.giris("sorgu@ornek.com"); await kar(g.cookie, "SOZ"); const once = T.DB.sayac.prepare; await kar(g.cookie, "SOZ"); const n = T.DB.sayac.prepare - once; assert.ok(n < 45, "sorgu: " + n);
+} }));

@@ -11,7 +11,7 @@
 | `POST /api/soru/bitir` | Sahibi atomik bitirir; idempotent. Sınav: tüm sorular + `secim, a, x, dogru`; pratik: yalnız cevaplananların anahtarı. |
 | `GET /api/soru/acik` | Çağıranın açık (bitmemiş, süresi dolmamış) oturumları, en yeni önce, en çok 10: `{oturumlar:[{oturum, mod, adet, cevaplanan, olusturma, sonaErme}]}`. Salt okuma. |
 | `POST /api/soru/devam` | `{oturum}` → `/oturum` yanıtı (`sorular` aynı sıra, anahtarsız) + `cevaplar:[{soru, secim}]`, `simdi` (sunucu saati, ms), `olusturma` (oturum açılışı, ms; süre cihaz saatine bağlanmasın diye); **pratikte** cevaplanmış sorular için ayrıca `dogru, a, x` (öğrenci o cevabı zaten görmüştü), cevaplanmamışta anahtar YOK; sınavda yalnız seçim. Kota/oturum DEĞİŞMEZ (hak oturum açılırken ayrılmıştı; ikinci kez düşmez). Başkasının/var olmayan 404; bitti 409 `oturum_bitti`; süre doldu 410 `sure_doldu`. |
-| `GET /api/soru/ozet` | Yalnız sayılar (ders/konu/zorluk); metin, şık, a/x yok. |
+| `GET /api/soru/ozet` | Yalnız sayılar (ders/konu/zorluk); metin, şık, a/x yok. `bildirilen`: bu hesabın bildirdiği, artık kendisine gelmeyen uygun soruların ders başına sayısı. |
 
 Sıra: **bayrak → yöntem/yol → aynı-origin (CSRF) → oturum (çerezden kid) → şema → iş.** Tüm yanıtlar `Cache-Control: private, no-store`. Bilinmeyen alan (örn. `idler`, `kid`, `oturum`/`id` ile kendi kimliğini seçme) `400`.
 
@@ -71,7 +71,7 @@ Doğrulama: yerel SQLite kabuğunda (iç içe geçen istekler, her noktada hata 
 
 - `POST ilerleme`: uygulamada cevaplanan sorular istatistikle **aynı işlemde** hesabın `mistakes` belgesine de işlenir (`lib/yanlis-defteri.js`). Kural sitedekiyle aynıdır: yanlış ya da boş soru girer, 1/3/7 gün arayla üç doğru tekrar "öğrenildi" yapar. Deneme yalnız bitişten sonra işlenir.
 - `POST oturum` → `tekrar: ["id", …]` (1–30): yalnız hesabın kendi defterindeki sorular; tek başına ve pratik modunda. Günlük hak ve "anahtar cevaptan sonra" kuralı değişmez.
-- `POST oturum` → `karisik: "SAY" | "EA" | "SOZ" | "DIL" | "TYT"` (yalnız pratik, başka seçim alanıyla birlikte verilemez): karışık test. Dersleri sunucu, sitenin `mixParts` tablosuna göre dağıtır (toplam 20). Hak kuralı öbür pratik testlerle aynıdır.
+- `POST oturum` → `karisik: "SAY" | "EA" | "SOZ" | "DIL" | "TYT"` (yalnız pratik, başka seçim alanıyla birlikte verilemez): karışık test. Dersleri sunucu, sitenin `mixParts` tablosuna göre dağıtır (toplam 20): önce hiç çözülmemiş, yetmezse en uzun süredir görülmeyen sorular; stok azsa başka dersle doldurulmaz. Hak kuralı öbür pratik testlerle aynıdır.
 - `POST oturum` → `haric: ["id", …]` (1–30), `ders` ve `konu` ile: aynı konudan başka sorular. Kalmadıysa `banka_yok`.
 - Defterdeki "öğrendim" işareti `PUT /api/hesap/veri/mistakes` ile koşullu (`_b`, `_h`) yazılır.
 - Site yanlış defteri, deneme, profil ve plan belgelerini koşullu yazar ve çakışmada üç yönlü birleştirir (`index.html`, ALAN-SENKRON bloğu).

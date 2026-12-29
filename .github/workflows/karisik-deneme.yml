@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { fetch-depth: 0 }
-      - run: git checkout -q HEAD~1 && git log -1 --format='SINANAN %H %s'
+      - run: git checkout -q fddc523722240dc89781da2ccdf1273c7216fee5 && git log -1 --format='SINANAN %H %s'
         working-directory: .
       - uses: subosito/flutter-action@v2
         with: { channel: stable, cache: true }

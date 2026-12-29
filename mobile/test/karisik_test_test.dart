@@ -40,6 +40,8 @@ SahteSunucu _gunSonu({bool paketli = false, int hak = 12}) {
 }
 
 Future<UygulamaModeli> _ac(WidgetTester t, SahteSunucu s) async {
+  SoruEkrani.hakBildirimiAcik = true; // uygulamadaki gerçek değer; SahteSunucu öbür testler için kapatır
+  addTearDown(() => SoruEkrani.hakBildirimiAcik = false);
   t.view.physicalSize = const Size(390, 1600);
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
@@ -95,7 +97,7 @@ void main() {
     await t.pumpAndSettle();
     expect(_k('hak-bildirimi'), findsOneWidget);
     expect(find.text('Başla · 12 soru hakkı'), findsOneWidget, reason: '20 soruluk test, kalan 12 hakka kısalır');
-    expect((s.oturumIstekleri, s.kalanSoruHak), (<String>[], 12));
+    expect((s.oturumIstekleri.length, s.kalanSoruHak), (0, 12));
     await t.tap(find.text('Başla · 12 soru hakkı'));
     await t.pumpAndSettle();
     expect(find.text('Soru 1 / 12'), findsOneWidget);
@@ -112,7 +114,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.text('Vazgeç'));
     await t.pumpAndSettle();
-    expect((find.byType(SoruEkrani).evaluate().length, s.oturumIstekleri, s.kalanSoruHak), (0, <String>[], 12));
+    expect((find.byType(SoruEkrani).evaluate().length, s.oturumIstekleri.length, s.kalanSoruHak), (0, 0, 12));
     expect(siraKarti(t), 'Sırada karışık test');
     await t.pumpWidget(const SizedBox());
   });
@@ -160,8 +162,10 @@ void main() {
         await t.pumpAndSettle();
         expect(_k('yarim-test'), findsNothing);
         expect(find.byType(SoruEkrani), findsNothing);
-        expect((s.oturumIstekleri, s.devamIstekleri, s.kalanSoruHak), (<String>[], 0, 7));
-        expect((s.oturumSahibi.keys.toList(), s.oturumDurumu, s.cevaplar[o]!.length), ([o], <String, String>{}, 1));
+        expect((s.oturumIstekleri.length, s.devamIstekleri, s.kalanSoruHak), (0, 0, 7));
+        expect(s.oturumSahibi.keys, [o]);
+        expect(s.oturumDurumu, isEmpty);
+        expect(s.cevaplar[o], hasLength(1));
         await t.tap(_dugme); // düğme kilitli kalmaz
         await t.pumpAndSettle();
         expect(_k('yarim-test'), findsOneWidget);
@@ -178,7 +182,7 @@ void main() {
       await t.pumpAndSettle();
       expect(t.widget<SoruEkrani>(find.byType(SoruEkrani)).devam, o);
       expect(find.text('Soru 2 / 25'), findsOneWidget, reason: 'ilk soru zaten cevaplı');
-      expect((s.oturumIstekleri, s.devamIstekleri, s.kalanSoruHak), (<String>[], 1, 7));
+      expect((s.oturumIstekleri.length, s.devamIstekleri, s.kalanSoruHak), (0, 1, 7));
       await t.pumpWidget(const SizedBox());
     });
 
@@ -203,7 +207,7 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(_k('yarim-yeni'));
       await t.pumpAndSettle();
-      expect((_k('hak-bildirimi').evaluate().length, s.oturumIstekleri, s.kalanSoruHak), (1, <String>[], 7));
+      expect((_k('hak-bildirimi').evaluate().length, s.oturumIstekleri.length, s.kalanSoruHak), (1, 0, 7));
       await t.tap(find.text('Başla · 7 soru hakkı'));
       await t.pumpAndSettle();
       expect(find.text('Soru 1 / 7'), findsOneWidget);

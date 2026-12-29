@@ -1,0 +1,39 @@
+getpwuid_r did not find a match for uid 501
+Filtering the log data using "process == "Runner" AND (composedMessage CONTAINS "AKE_UCTAN" OR composedMessage CONTAINS "flutter:")"
+Timestamp               Ty Process[PID:TID]
+2026-12-29 10:44:25.090 Df Runner[22155:fd8c] (Flutter) flutter: 00:00 +0: site ile uygulama aynı hesapta
+2026-12-29 10:44:25.750 Df Runner[22155:febf] (Flutter) flutter: The Dart VM service is listening on http://127.0.0.1:51434/V_L9wN-xQG8=/
+2026-12-29 10:44:52.563 Df Runner[22155:fd8c] (Flutter) flutter: AKE_UCTAN|giriş tamam
+2026-12-29 10:44:54.471 Df Runner[22155:fd8c] (Flutter) flutter: AKE_UCTAN|profil=true plan=true defter=true
+2026-12-29 10:45:13.471 Df Runner[22155:fd8c] (Flutter) flutter: AKE_UCTAN|plan ve defter değişti
+2026-12-29 10:45:20.155 Df Runner[22155:fd8c] (Flutter) flutter: AKE_UCTAN|soru 1: biyoloji-15 · Doğru cevap: D) Yağları küçük damlacıklara ayırır, enzim içermez.
+2026-12-29 10:45:27.589 Df Runner[22155:fd8c] (Flutter) flutter: AKE_UCTAN|soru 2: biyoloji-7 · Doğru cevap: C) Krossing-over
+2026-12-29 10:45:42.738 Df Runner[22155:fd8c] (Flutter) flutter: AKE_UCTAN|soru 3: biyoloji-11 · Doğru cevap: D) Trombosit (kan pulcuğu)
+2026-12-29 10:46:23.608 Df Runner[22155:fd8c] (Flutter) flutter: AKE_UCTAN|aynı anda düzenleme ve kesik bağlantı tamam
+2026-12-29 10:47:01.949 Df Runner[22155:fd8c] (Flutter) flutter: AKE_UCTAN|kartlar çalışıldı
+2026-12-29 10:47:11.240 Df Runner[22155:fd8c] (Flutter) flutter: AKE_UCTAN|gelişim, rozet ve kart karşılaştırması gönderildi
+2026-12-29 10:47:13.838 Df Runner[22155:fd8c] (Flutter) flutter: AKE_UCTAN|uygulama yeniden açıldı, oturum ve veri duruyor
+2026-12-29 10:48:35.524 Df Runner[22155:fd8c] (Flutter) flutter: AKE_UCTAN|TAMAM
+2026-12-29 10:48:35.654 Df Runner[22155:fd8c] (Flutter) flutter: ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+2026-12-29 10:48:35.654 Df Runner[22155:fd8c] (Flutter) flutter: The following assertion was thrown running a test:
+2026-12-29 10:48:35.654 Df Runner[22155:fd8c] (Flutter) flutter: A SemanticsHandle was active at the end of the test.
+2026-12-29 10:48:35.654 Df Runner[22155:fd8c] (Flutter) flutter: All SemanticsHandle instances must be disposed by calling dispose() on the SemanticsHandle.
+2026-12-29 10:48:35.654 Df Runner[22155:fd8c] (Flutter) flutter:
+2026-12-29 10:48:35.654 Df Runner[22155:fd8c] (Flutter) flutter: When the exception was thrown, this was the stack:
+2026-12-29 10:48:35.654 Df Runner[22155:fd8c] (Flutter) flutter: #0      WidgetTester._verifySemanticsHandlesWereDisposed (package:flutter_test/src/widget_tester.dart:1075:7)
+2026-12-29 10:48:35.655 Df Runner[22155:fd8c] (Flutter) flutter: #1      WidgetTester._endOfTestVerifications (package:flutter_test/src/widget_tester.dart:1064:5)
+2026-12-29 10:48:35.655 Df Runner[22155:fd8c] (Flutter) flutter: #2      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1984:22)
+2026-12-29 10:48:35.655 Df Runner[22155:fd8c] (Flutter) flutter: <asynchronous suspension>
+2026-12-29 10:48:35.655 Df Runner[22155:fd8c] (Flutter) flutter: #3      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+2026-12-29 10:48:35.656 Df Runner[22155:fd8c] (Flutter) flutter: <asynchronous suspension>
+2026-12-29 10:48:35.656 Df Runner[22155:fd8c] (Flutter) flutter:
+2026-12-29 10:48:35.656 Df Runner[22155:fd8c] (Flutter) flutter: The test description was:
+2026-12-29 10:48:35.656 Df Runner[22155:fd8c] (Flutter) flutter:   site ile uygulama aynı hesapta
+2026-12-29 10:48:35.657 Df Runner[22155:fd8c] (Flutter) flutter: ════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-29 10:48:35.661 Df Runner[22155:fd8c] (Flutter) flutter: 04:10 +0: site ile uygulama aynı hesapta [E]
+2026-12-29 10:48:35.662 Df Runner[22155:fd8c] (Flutter) flutter:   Test failed. See exception logs above.
+  The test description was: site ile uygulama aynı hesapta
+2026-12-29 10:48:35.662 Df Runner[22155:fd8c] (Flutter) flutter:
+2026-12-29 10:48:35.672 Df Runner[22155:fd8c] (Flutter) flutter: 04:10 +0 -1: (tearDownAll)
+2026-12-29 10:48:35.684 Df Runner[22155:fd8c] (Flutter) flutter: 04:10 +1 -1: Some tests failed.
+Child process terminated with signal 15: Terminated

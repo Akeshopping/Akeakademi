@@ -635,9 +635,17 @@ class SayfaAkisi extends AvluSahne {
       if (en < .3) continue;
       final hedef = Rect.fromLTWH(sol, ortaY - h / 2, en + .5, h);
       final g = yuz ? on : arka;
-      c.drawRect(hedef, Paint()..color = kitap.kagit);
+      c.drawRect(
+          hedef,
+          Paint()
+            ..color = kitap.kagit
+            ..isAntiAlias = false); // şeritlerin arasında ince çizgi kalmasın
       if (g != null) AvluSahne.resim(c, g, hedef, kaynak: Rect.fromLTWH((yuz ? i * d : _sw - (i + 1) * d) * ko, 0, d * ko, _sh * ko));
-      c.drawRect(hedef, Paint()..color = Color.fromRGBO(31, 24, 16, yuz ? .30 * (1 - math.cos(a)) : .10 + .16 * (1 + math.cos(a))));
+      c.drawRect(
+          hedef,
+          Paint()
+            ..color = Color.fromRGBO(31, 24, 16, yuz ? .30 * (1 - math.cos(a)) : .10 + .16 * (1 + math.cos(a)))
+            ..isAntiAlias = false);
     }
   }
 

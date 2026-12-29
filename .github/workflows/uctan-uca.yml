@@ -10,6 +10,9 @@ permissions:
   contents: read
 env:
   AKE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+  # `surum-uyumu` etiketi: önceki uygulama + bu sunucu ve bu uygulama + önceki sunucu da koşar. ONCEKI: karışık testin sunucu seçeneğinden önceki commit.
+  UYUM: ${{ contains(github.event.pull_request.labels.*.name, 'surum-uyumu') && '1' || '' }}
+  ONCEKI: 7bf7d1a747e3399632adf0a157a501b4f8e9a729
 
 jobs:
   paket:
@@ -17,23 +20,27 @@ jobs:
     name: Uygulama paketi (test sunucusu adresiyle)
     if: github.event_name == 'workflow_dispatch' || (github.event.action == 'labeled' && contains(fromJSON('["cihaz-testi","uctan-uca"]'), github.event.label.name)) || (github.event.action != 'labeled' && (contains(github.event.pull_request.labels.*.name, 'cihaz-testi') || contains(github.event.pull_request.labels.*.name, 'uctan-uca')))
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: '17' }
       - uses: subosito/flutter-action@v2
         with: { channel: stable, cache: true }
-      - run: cd mobile && ./kur.sh && flutter analyze --no-fatal-infos && flutter build apk --debug --target-platform android-x64 --target integration_test/uctan_uca_test.dart --dart-define=AKE_API=http://10.0.2.2:8790
+      - run: |
+          derle() { (cd "$1/mobile" && flutter build apk --debug --target-platform android-x64 --target "integration_test/$2.dart" --dart-define=AKE_API=http://10.0.2.2:8790 && cp build/app/outputs/flutter-apk/app-debug.apk "$P/$3.apk"); }
+          P=$PWD/paketler; mkdir -p "$P"; (cd mobile && ./kur.sh && flutter analyze --no-fatal-infos)
+          derle . uctan_uca_test app-debug; derle . karisik_uctan_uca_test karisik
+          if [ "$UYUM" = 1 ]; then mobile/tool/onceki_agac.sh "$PWD/../onceki"; (cd ../onceki/mobile && ./kur.sh); derle ../onceki uctan_uca_test onceki; derle ../onceki karisik_uctan_uca_test onceki-karisik; fi
       - uses: actions/upload-artifact@v4
-        with: { name: uctan-uca-paket, path: mobile/build/app/outputs/flutter-apk/app-debug.apk, retention-days: 7 }
+        with: { name: uctan-uca-paket, path: paketler, retention-days: 7 }
 
   kos:
     concurrency: { group: "uctan-uca-kos-${{ github.ref }}", cancel-in-progress: true }
     name: Site + uygulama aynı hesapta (Android emülatörü; gerçek cihaz DEĞİL)
     needs: [paket]   # paket ayrı makinede derlenir: Gradle belleği emülatörün sistemini çökertiyordu (koşu 51565247962)
     runs-on: ubuntu-latest
-    timeout-minutes: 80
+    timeout-minutes: 110
     permissions: { contents: write }   # yalnız kanit/cihaz-* dalı
     steps:
       - uses: actions/checkout@v5
@@ -55,7 +62,7 @@ jobs:
           ram-size: 6144M
           disable-animations: false
           emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4
-          script: bash mobile/tool/uctan_uca.sh
+          script: bash mobile/tool/uctan_uca_sira.sh
       - name: Kanıt dalı (main'e ve Production'a yazmaz)
         if: always()
         env: { GH_TOKEN: "${{ github.token }}", AD: uctan-uca }
@@ -69,7 +76,7 @@ jobs:
     name: Site + uygulama aynı hesapta (iPhone SİMÜLATÖRÜ; gerçek cihaz DEĞİL)
     if: github.event_name == 'workflow_dispatch' || (github.event.action == 'labeled' && contains(fromJSON('["cihaz-testi","uctan-uca"]'), github.event.label.name)) || (github.event.action != 'labeled' && (contains(github.event.pull_request.labels.*.name, 'cihaz-testi') || contains(github.event.pull_request.labels.*.name, 'uctan-uca')))
     runs-on: macos-latest
-    timeout-minutes: 75
+    timeout-minutes: 110
     permissions: { contents: write }   # yalnız kanit/cihaz-* dalı
     steps:
       - uses: actions/checkout@v5
@@ -80,8 +87,8 @@ jobs:
       - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install chromium
       - run: sudo systemsetup -settimezone Europe/Istanbul || true   # simülatör saat dilimini bilgisayardan alır; site de aynı dilimde
       - run: cd mobile && ./kur.sh
-      - run: bash mobile/tool/uctan_uca_ios.sh
-        env: { AKE_TEKRAR: "${{ contains(github.event.pull_request.labels.*.name, 'uctan-uca-tekrar') && '6' || '1' }}" }
+      - run: bash mobile/tool/uctan_uca_sira.sh
+        env: { PLATFORM: ios, AKE_TEKRAR: "${{ contains(github.event.pull_request.labels.*.name, 'uctan-uca-tekrar') && '6' || '1' }}" }
       - name: Kanıt dalı (main'e ve Production'a yazmaz)
         if: always()
         env: { GH_TOKEN: "${{ github.token }}", AD: uctan-uca-ios }

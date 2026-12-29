@@ -49,9 +49,11 @@ class SoruEkrani extends StatefulWidget {
   final List<String>? tekrar;
   /// "Benzerini çöz": ders ve konudan, bu sorular dışında.
   final List<String>? haric;
+  /// Karışık test: öğrencinin alanı (SAY, EA, SOZ, DIL; TYT = seçilmemiş). Dersleri sunucu dağıtır.
+  final String? karisik;
   /// Üretimde HEP açık. Yalnız eski testlerin (hak bildirimi olmadan açılan akışlar) kapatması için: yeni bildirim testi açık bırakır.
   static bool hakBildirimiAcik = true;
-  const SoruEkrani({super.key, required this.model, this.ders, this.konu, this.adet = 10, this.zorluk, this.ara, this.donusEtiketi, this.donusBildir, this.yeni = false, this.devam, this.stok, this.tekrar, this.haric});
+  const SoruEkrani({super.key, required this.model, this.ders, this.konu, this.adet = 10, this.zorluk, this.ara, this.donusEtiketi, this.donusBildir, this.yeni = false, this.devam, this.stok, this.tekrar, this.haric, this.karisik});
   @override
   State<SoruEkrani> createState() => _SoruEkraniState();
 }
@@ -139,7 +141,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
     });
     if (widget.devam != null) return _devamEt();
     try {
-      final o = await _api.oturumOlustur(istek: _istekKimligi, adet: widget.adet, ders: widget.ders, konu: widget.konu, zorluk: widget.zorluk, ara: widget.ara, yeni: widget.yeni, tekrar: widget.tekrar, haric: widget.haric);
+      final o = await _api.oturumOlustur(istek: _istekKimligi, adet: widget.adet, ders: widget.ders, konu: widget.konu, zorluk: widget.zorluk, ara: widget.ara, yeni: widget.yeni, tekrar: widget.tekrar, haric: widget.haric, karisik: widget.karisik);
       if (!mounted) return;
       setState(() {
         _oturum = o;
@@ -239,7 +241,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
     try {
       final s = await _api.bitir(o.oturum);
       if (!mounted) return;
-      await Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => SonucEkrani(model: widget.model, sonuc: s, oturum: o.oturum, yeni: widget.yeni, ders: widget.ders, konu: widget.konu, zorluk: widget.zorluk, ara: widget.ara, adet: widget.adet, stok: widget.stok, donusEtiketi: widget.donusEtiketi, donusBildir: widget.donusBildir, tekrar: widget.tekrar != null, haric: widget.haric)));
+      await Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => SonucEkrani(model: widget.model, sonuc: s, oturum: o.oturum, yeni: widget.yeni, ders: widget.ders, konu: widget.konu, zorluk: widget.zorluk, ara: widget.ara, adet: widget.adet, stok: widget.stok, donusEtiketi: widget.donusEtiketi, donusBildir: widget.donusBildir, tekrar: widget.tekrar != null, haric: widget.haric, karisik: widget.karisik)));
     } catch (e) {
       if (mounted) {
         setState(() => _cevapHatasi = e);
@@ -654,7 +656,8 @@ class SonucEkrani extends StatelessWidget {
   /// Yanlış defteri tekrarı: aynı liste hemen yeniden açılmaz (sıradaki tekrar günü sunucuda belirlenir), "Yeni N soru" gösterilmez.
   final bool tekrar;
   final List<String>? haric;
-  const SonucEkrani({super.key, required this.model, required this.sonuc, this.oturum, this.yeni = false, this.ders, this.konu, this.zorluk, this.ara, this.adet = 10, this.stok, this.donusEtiketi, this.donusBildir, this.tekrar = false, this.haric});
+  final String? karisik;
+  const SonucEkrani({super.key, required this.model, required this.sonuc, this.oturum, this.yeni = false, this.ders, this.konu, this.zorluk, this.ara, this.adet = 10, this.stok, this.donusEtiketi, this.donusBildir, this.tekrar = false, this.haric, this.karisik});
 
   @override
   Widget build(BuildContext context) {
@@ -705,7 +708,7 @@ class SonucEkrani extends StatelessWidget {
           AkeDugme(donusEtiketi!, key: const ValueKey('sonuc-don'), simge: Icons.arrow_back_rounded, basinca: () => Navigator.of(context).pop()),
           const SizedBox(height: 12),
         ],
-        if (!tekrar) AkeDugme('Yeni ${stoklaSinirla(adet, stok)} soru', tur: donusEtiketi != null ? DugmeTuru.cizgili : DugmeTuru.dolu, basinca: () => Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: model, ders: ders, konu: konu, zorluk: zorluk, ara: ara, adet: adet, stok: stok, donusEtiketi: donusEtiketi, donusBildir: donusBildir, haric: haric))), simge: Icons.refresh_rounded),
+        if (!tekrar) AkeDugme('Yeni ${stoklaSinirla(adet, stok)} soru', tur: donusEtiketi != null ? DugmeTuru.cizgili : DugmeTuru.dolu, basinca: () => Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: model, ders: ders, konu: konu, zorluk: zorluk, ara: ara, adet: adet, stok: stok, donusEtiketi: donusEtiketi, donusBildir: donusBildir, haric: haric, karisik: karisik))), simge: Icons.refresh_rounded),
         if (!tekrar) const SizedBox(height: 12),
         AkeDugme('Gelişimimi gör', tur: DugmeTuru.cizgili, basinca: () {
           Navigator.of(context).popUntil((r) => r.isFirst);

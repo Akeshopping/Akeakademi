@@ -2,7 +2,9 @@
 // yarım test açık kalır ve sürdürmek hak düşürmez. Uygulama: mobile/test/karisik_test_test.dart. Çalıştırma: node --test tests/karisik-test-oturumu.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { kur, tohumla } from "./yardim/soru-v2.mjs";
+import { KARISIK } from "../lib/soru-api.js";
 
 const T = await kur(); await T.hazirla();
 tohumla(T.DB, 40, { onek: "m", s: "mat", konular: ["Limit"], zorluklar: [2] });
@@ -14,7 +16,7 @@ const acik = async ck => (await T.api("acik", { m: "GET", cookie: ck })).j.oturu
 test("20 soruluk karışık test: birden çok dersten gelir, hak soru sayısı kadar bir kez düşer, sonraki test 402", async () => {
   const ck = await ogr(), a = await ac(ck);
   assert.equal(a.s, 200); assert.equal(a.j.sorular.length, 20); assert.equal(a.j.kota.kalan, a.j.kota.limit - 20);
-  assert.equal(new Set(a.j.sorular.map(q => q.s)).size, 2);
+  assert.ok(new Set(a.j.sorular.map(q => q.s)).size > 1);
   const b = await ac(ck); assert.equal(b.s, 402); assert.equal(b.j.error, "limit"); assert.equal(b.j.kota.kalan, 0);
   assert.equal((await acik(ck)).length, 1, "402 yeni oturum bırakmaz");
 });
@@ -41,4 +43,37 @@ test("üç açık test varken dördüncüsü açılmaz ve hak düşmez", async (
   const ck = await ogr(); let son; for (let i = 0; i < 3; i++) son = await ac(ck, undefined, 2);
   const r = await ac(ck, undefined, 2); assert.equal(r.s, 429); assert.equal(r.j.error, "cok_acik_oturum"); assert.ok(r.j.message);
   const o = (await acik(ck))[0]; assert.equal((await T.api("devam", { cookie: ck, govde: { oturum: o.oturum } })).j.kota.kalan, son.j.kota.kalan);
+});
+
+/* ---- alana göre ders dağılımı (site mixParts) ---- */
+const D = T;
+const dersler = [...new Set(Object.values(KARISIK).flat().map(x => x[0]))]; dersler.concat("afizik").forEach(s => tohumla(D.DB, 20, { onek: "a-" + s, s, konular: ["K"], zorluklar: [2] }));
+const kar = (ck, karisik, ek = {}) => D.api("oturum", { cookie: ck, govde: { istek: D.yeniIstek(), mod: "practice", adet: 20, karisik, ...ek } });
+const say = l => Object.fromEntries(dersler.map(s => [s, l.filter(q => q.s === s).length]).filter(x => x[1]));
+
+test("dağılım tablosu site ile aynı", () => {
+  const h = readFileSync("index.html", "utf8"), i = h.indexOf("function mixParts()"), oku = new Function("S", h.slice(i, h.indexOf("\n}", i) + 2) + "; return mixParts();");
+  for (const [alan, l] of Object.entries(KARISIK)) { assert.deepEqual(l, oku({ profile: { alan: alan === "TYT" ? "" : alan } }), alan); assert.equal(l.reduce((a, x) => a + x[1], 0), 20, alan); }
+});
+test("her alan yalnız kendi derslerinden, sitedeki sayılarla 20 soru alır; dersler karışık sırada gelir", async () => {
+  for (const alan of Object.keys(KARISIK)) {
+    const g = await D.giris(`alan-${alan.toLowerCase()}@ornek.com`), r = await kar(g.cookie, alan); assert.equal(r.s, 200, r.t);
+    assert.deepEqual(say(r.j.sorular), Object.fromEntries(dersler.map(s => [s, (KARISIK[alan].find(x => x[0] === s) || [])[1]]).filter(x => x[1])), alan);
+    assert.equal(new Set(r.j.sorular.map(q => q.id)).size, 20); assert.equal(r.j.kota.kalan, r.j.kota.limit - 20);
+    for (const q of r.j.sorular) assert.ok(!("a" in q) && !("x" in q));
+    if (alan === "SAY") assert.notDeepEqual(r.j.sorular.map(q => q.s), KARISIK.SAY.flatMap(([s, n]) => Array(n).fill(s)));
+  }
+});
+test("az hak: karışık listenin kalan hak kadarı gelir ve o kadar düşer", async () => {
+  const g = await D.giris("alan-az@ornek.com"); await D.api("oturum", { cookie: g.cookie, govde: { istek: D.yeniIstek(), mod: "practice", adet: 13 } });
+  const r = await kar(g.cookie, "SAY"); assert.equal(r.j.sorular.length, r.j.kota.limit - 13); assert.equal(r.j.kota.kalan, 0);
+  assert.equal((await kar(g.cookie, "SAY")).s, 402);
+});
+test("eşzamanlı aynı istek tek oturum ve tek hak; farklı alanla aynı kimlik 409", async () => {
+  const g = await D.giris("alan-cift@ornek.com"); D.premiumYap(g.kid); const istek = D.yeniIstek(), [a, b] = await Promise.all([kar(g.cookie, "EA", { istek }), kar(g.cookie, "EA", { istek })]);
+  assert.equal(a.j.oturum, b.j.oturum); assert.deepEqual(a.j.sorular.map(q => q.id), b.j.sorular.map(q => q.id)); assert.equal((await kar(g.cookie, "SOZ", { istek })).s, 409);
+});
+test("karisik geçersiz değerle, deneme modunda ya da başka seçimle birlikte reddedilir", async () => {
+  const ck = (await D.giris("alan-kotu@ornek.com")).cookie;
+  for (const [k, ek] of [["LGS", {}], ["", {}], ["constructor", {}], [1, {}], ["SAY", { mod: "exam" }], ["SAY", { ders: "mat" }], ["SAY", { ara: "kelime" }], ["SAY", { zorluk: 1 }], ["SAY", { bolumler: [{ bolum: "A", ders: "mat", adet: 20 }] }], ["SAY", { yeni: true }], ["SAY", { adet: 51 }]]) { const r = await kar(ck, k, ek); assert.equal(r.s, 400, JSON.stringify([k, ek])); }
 });

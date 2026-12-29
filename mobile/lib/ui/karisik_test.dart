@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../durum/uygulama.dart';
 import '../veri/deneme_plani.dart';
+import '../veri/karisik.dart';
 import '../veri/modeller.dart';
 import 'deneme.dart';
 import 'soru.dart';
@@ -34,7 +35,8 @@ Future<void> karisikTestBaslat(BuildContext context, UygulamaModeli model) async
       // Liste okunamadı: yarım test silinmediği için yenisini açmak onu bozmaz; bağlantı yoksa hatayı soru ekranı söyler.
     }
     if (!context.mounted || model.kullanici?.id != hesap) return;
-    Widget ekran = SoruEkrani(model: model, adet: kKarisikAdet);
+    final alan = karisikAlan(model.sonVeri?.alan ?? '');
+    Widget ekran = SoruEkrani(model: model, adet: kKarisikAdet, karisik: alan, stok: karisikStok(alan, model.havuz));
     if (yarim != null) {
       final a = yarim, secim = await showDialog<_Secim>(context: context, builder: (c) => _YarimTest(a));
       if (secim == null || !context.mounted || model.kullanici?.id != hesap) return;

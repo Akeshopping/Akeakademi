@@ -1,0 +1,33 @@
+getpwuid_r did not find a match for uid 501
+Filtering the log data using "process == "Runner" AND (composedMessage CONTAINS "AKE_UCTAN" OR composedMessage CONTAINS "flutter:")"
+Timestamp               Ty Process[PID:TID]
+2026-12-29 15:32:23.764 Df Runner[63612:2bece] (Flutter) flutter: The Dart VM service is listening on http://127.0.0.1:50940/vvfby8rWQPM=/
+2026-12-29 15:32:25.540 Df Runner[63612:2be2e] (Flutter) flutter: 00:00 +0: karışık test: site ve uygulama gerçek sunucu koduyla
+2026-12-29 15:32:26.805 Df Runner[63612:2be2e] (Flutter) flutter: AKE_UCTAN|kip: eski-uygulama
+2026-12-29 15:33:09.306 Df Runner[63612:2be2e] (Flutter) flutter: AKE_UCTAN|geçti: DIL: günün iki konusu sitede ve uygulamada aynı
+2026-12-29 15:33:15.693 Df Runner[63612:2be2e] (Flutter) flutter: AKE_UCTAN|geçti: eski uygulama + yeni sunucu: ana düğme eskisi gibi Soru Çöz sekmesini açıyor, hak düşmüyor
+2026-12-29 15:33:22.160 Df Runner[63612:2be2e] (Flutter) flutter: AKE_UCTAN|geçti: ders seçerek başlayan olağan test açılıyor; gösterilen 5 hak, düşen 5
+2026-12-29 15:33:23.554 Df Runner[63612:2be2e] (Flutter) flutter: AKE_UCTAN|TAMAM
+2026-12-29 15:33:23.599 Df Runner[63612:2be2e] (Flutter) flutter: ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+2026-12-29 15:33:23.599 Df Runner[63612:2be2e] (Flutter) flutter: The following assertion was thrown running a test:
+2026-12-29 15:33:23.600 Df Runner[63612:2be2e] (Flutter) flutter: A SemanticsHandle was active at the end of the test.
+2026-12-29 15:33:23.600 Df Runner[63612:2be2e] (Flutter) flutter: All SemanticsHandle instances must be disposed by calling dispose() on the SemanticsHandle.
+2026-12-29 15:33:23.600 Df Runner[63612:2be2e] (Flutter) flutter:
+2026-12-29 15:33:23.600 Df Runner[63612:2be2e] (Flutter) flutter: When the exception was thrown, this was the stack:
+2026-12-29 15:33:23.600 Df Runner[63612:2be2e] (Flutter) flutter: #0      WidgetTester._verifySemanticsHandlesWereDisposed (package:flutter_test/src/widget_tester.dart:1075:7)
+2026-12-29 15:33:23.600 Df Runner[63612:2be2e] (Flutter) flutter: #1      WidgetTester._endOfTestVerifications (package:flutter_test/src/widget_tester.dart:1064:5)
+2026-12-29 15:33:23.600 Df Runner[63612:2be2e] (Flutter) flutter: #2      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1984:22)
+2026-12-29 15:33:23.600 Df Runner[63612:2be2e] (Flutter) flutter: <asynchronous suspension>
+2026-12-29 15:33:23.600 Df Runner[63612:2be2e] (Flutter) flutter: #3      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+2026-12-29 15:33:23.600 Df Runner[63612:2be2e] (Flutter) flutter: <asynchronous suspension>
+2026-12-29 15:33:23.600 Df Runner[63612:2be2e] (Flutter) flutter:
+2026-12-29 15:33:23.601 Df Runner[63612:2be2e] (Flutter) flutter: The test description was:
+2026-12-29 15:33:23.601 Df Runner[63612:2be2e] (Flutter) flutter:   karışık test: site ve uygulama gerçek sunucu koduyla
+2026-12-29 15:33:23.601 Df Runner[63612:2be2e] (Flutter) flutter: ════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-29 15:33:23.602 Df Runner[63612:2be2e] (Flutter) flutter: 00:58 +0: karışık test: site ve uygulama gerçek sunucu koduyla [E]
+2026-12-29 15:33:23.602 Df Runner[63612:2be2e] (Flutter) flutter:   Test failed. See exception logs above.
+  The test description was: karışık test: site ve uygulama gerçek sunucu koduyla
+2026-12-29 15:33:23.602 Df Runner[63612:2be2e] (Flutter) flutter:
+2026-12-29 15:33:23.605 Df Runner[63612:2be2e] (Flutter) flutter: 00:58 +0 -1: (tearDownAll)
+2026-12-29 15:33:23.611 Df Runner[63612:2be2e] (Flutter) flutter: 00:58 +1 -1: Some tests failed.
+Child process terminated with signal 15: Terminated

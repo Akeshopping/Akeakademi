@@ -258,6 +258,8 @@ class UygulamaModeli extends ChangeNotifier {
   Future<void>? _havuzIsi;
   bool konudaSoruYok(String ders, String konu) => havuz != null && havuz!.konular.isNotEmpty && (havuz!.konular[ders]?[konu] ?? 0) == 0;
   Future<void> havuzuOku() => havuz != null ? Future.value() : (_havuzIsi ??= _havuzOku());
+  /// Karışık testte düşecek hak gösterilmeden önce sayılar tazelenir; okunamazsa eldeki sayılar kalır.
+  Future<void> havuzuYenile() => _havuzIsi ??= _havuzOku();
   Future<void> _havuzOku() async {
     try {
       havuz = await api.ozet();

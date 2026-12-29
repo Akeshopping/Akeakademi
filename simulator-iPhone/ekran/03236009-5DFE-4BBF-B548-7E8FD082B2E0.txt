@@ -1,0 +1,28 @@
+failed - testE1SayfaAkışı07SnIçindeHazırsaOynarVeBiterHazırDeğilseOynamazVeAnaSayfaBekletilmezIlkAçılışVeBeşTekrar: ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following TestFailure was thrown running a test:
+Expected: (String, bool):<(tamam, true)>
+  Actual: (String, bool):<(tamam, false)>
+{sahne: sayfa-acik, bitis: tamam, hazir_ms: 707, goruntu_ms: 705,
+kitap_ms: 309, kitap_sure_ms: 304, toplam_ms: 3323, cizilen_kare:
+0, ekran_karesi: 111, cozme_ort_ms: 0.0, cozme_en_cok_ms: 0.0,
+bellekte_en_cok_kare: 0, kare_bellek_mb: 0.0, rss_artis_mb: 44.3}
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Users/runner/work/Akeakademi/Akeakademi/mobile/integration_test/cihaz_listesi_test.dart:353:9)
+<asynchronous suspension>
+#5      _madde.<anonymous closure> (file:///Users/runner/work/Akeakademi/Akeakademi/mobile/integration_test/cihaz_listesi_test.dart:140:9)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+<asynchronous suspension>
+
+This was caught by the test expectation on the following line:
+  file:///Users/runner/work/Akeakademi/Akeakademi/mobile/integration_test/cihaz_listesi_test.dart line 353
+The test description was:
+  E1 · Sayfa Akışı: 0,7 sn içinde hazırsa oynar ve biter; hazır
+  değilse oynamaz ve ana sayfa bekletilmez (ilk açılış ve beş
+  tekrar)
+═════════════════════════════════════════════════════════════════

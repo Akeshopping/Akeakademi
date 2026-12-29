@@ -1,0 +1,41 @@
+name: Karışık test · geçici deneme dalı (çözümleme ve uygulama testleri)
+# Yalnız deneme/karisik-test dalında. Bu dosyayı ekleyen commit #144'e TAŞINMAZ; sınanan ağaç bir önceki commit'tir (kod commit'i).
+on:
+  push:
+    branches: ['deneme/karisik-test']
+permissions:
+  contents: read
+jobs:
+  denetim:
+    concurrency: { group: karisik-deneme, cancel-in-progress: true }
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - run: git checkout -q HEAD~1 && git log -1 --format='SINANAN %H %s'
+        working-directory: .
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: ./kur.sh > /dev/null
+      - run: flutter analyze --no-fatal-infos
+      - name: Testler
+        if: always()
+        run: |
+          kod=0; flutter test --reporter failures-only --file-reporter json:/tmp/sonuc.json > /tmp/test.log 2>&1 || kod=$?
+          python3 - <<'P'
+          import json
+          ad, hata, n = {}, {}, {'success': 0, 'failure': 0, 'error': 0, 'atlandi': 0}
+          for l in open('/tmp/sonuc.json', encoding='utf-8'):
+              e = json.loads(l)
+              if e['type'] == 'testStart': ad[e['test']['id']] = (e['test']['name'], e['test'].get('root_url') or e['test'].get('url') or '')
+              elif e['type'] == 'print' and 'EXCEPTION CAUGHT' in e['message']: hata.setdefault(e['testID'], []).append(' '.join(e['message'].split())[:900])
+              elif e['type'] == 'error' and 'Test failed. See exception' not in e['error']: hata.setdefault(e['testID'], []).append(e['error'])
+              elif e['type'] == 'testDone' and not e['hidden']: n['atlandi' if e['skipped'] else e['result']] += 1
+          print('OZET', n)
+          for i, (a, u) in ad.items():
+              if 'karisik_test_test' in u: print('KARISIK |', a, '|', 'DUSTU' if i in hata else 'gecti')
+          for i, h in hata.items(): print('DUSTU |', ad[i][1].split('/')[-1], '|', ad[i][0], '|', ' // '.join(' '.join(x.split())[:700] for x in h[:2]))
+          P
+          exit $kod

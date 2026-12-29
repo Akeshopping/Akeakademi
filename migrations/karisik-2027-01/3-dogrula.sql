@@ -1,0 +1,3 @@
+-- Yalnız okur. DUR yazan varsa yayına geçilmez. Sayılar 1-on-kontrol.sql'dekilerden küçük olmamalı, soru sayısı aynı kalmalı.
+SELECT 'Tablo ve dizinler tamam (beklenen 10)' AS kontrol, COUNT(*) AS deger, CASE WHEN COUNT(*) = 10 THEN 'DEVAM' ELSE 'DUR' END AS sonuc FROM sqlite_master WHERE name IN ('soru_oturum','soru_oturum_soru','ilerleme_olay','soru_rapor','net_kurtarma_neden','net_kurtarma_gorev','web_bitis','soru_sec_onayli_rk','soru_sec_onayli_s_rk','soru_sec_onayli_st_rk');
+SELECT (SELECT COUNT(*) FROM kullanici) AS kullanici, (SELECT COUNT(*) FROM veri) AS veri, (SELECT COUNT(*) FROM kod) AS kod, (SELECT COUNT(*) FROM siparis) AS siparis, (SELECT COUNT(*) FROM soru) AS soru;

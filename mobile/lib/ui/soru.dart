@@ -125,7 +125,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
 
   bool _aciliyor = false; // "Başla"ya hızlı çift dokunuş ikinci istek göndermez
   Future<void> _baslat() async {
-    if (_aciliyor) return;
+    if (_aciliyor || _oturum != null) return; // açılış sürüyor ya da oturum geldi, düğme henüz ekrandan kalkmadı
     _aciliyor = true;
     try {
       await _oturumAc();

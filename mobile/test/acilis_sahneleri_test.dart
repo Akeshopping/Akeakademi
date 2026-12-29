@@ -148,11 +148,11 @@ void main() {
         }),
       ));
       await _hazir(t, tur);
-      await _ilerlet(t, 2700);
+      await _ilerlet(t, 2700, adim: 16); // telefonun 60 Hz'i. 33 ms'lik adımda bütün kareler hazır olsa bile hızlı bölümde en çok 19'u ekrana düşer
       expect(bitti, 1, reason: tur);
       final o = AcilisSahnesi.sonOlcum!;
       expect((o.sahne, o.bitis), ('$tur-${koyu ? 'koyu' : 'acik'}', 'tamam'));
-      expect(o.cizilenKare, greaterThanOrEqualTo(20), reason: '24 karenin çoğu görünür: $koyu ${o.toJson()} okunan ${[for (final y in yollar) y.split('/').last]}');
+      expect(o.cizilenKare, greaterThanOrEqualTo(20), reason: '24 karenin çoğu görünür: ${o.toJson()}');
       expect(o.enCokBellekteKare, lessThanOrEqualTo(5));
       expect(yollar.where((y) => !y.contains(koyu ? '-koyu' : '-acik')), isEmpty);
       for (final p in akePaletleri) {

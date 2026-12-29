@@ -17,13 +17,16 @@ ISLER = [dict(ad='telefon', grup='telefon', **APK), dict(ad='iphone-2', grup='ip
          dict(ad='iphone', grup='iphone', **IOS), dict(ad='iphone-2-safari', grup='iphone-2', **SAF),
          dict(ad='ipad', grup='ipad', **IOS), dict(ad='ipad-safari', grup='ipad', **SAF)]   # iPad: sağlayıcının kataloğunda yoksa CIHAZ_YOK yazılır; iPhone sonucu iPad yerine geçmez
 
+# Yalnız adıyla istenince koşar: açılış ölçümü, önceden derlenmiş (profile) paketle. Ayrı paket klasörü, ayrı koşu adı.
+OLCUM = [dict(ad=a + '-olcum', grup=a, tur='android', paket='cihaz-apk-olcum/app-debug.apk', test='cihaz-apk-olcum/app-debug-androidTest.apk', olcum=True) for a in ('telefon', 'tablet')]
+
 
 def is_sec(istenen, isler=ISLER):
     """AKE_ISLER: virgülle ayrılmış iş adları, yazılan sırayla. Boşsa hepsi. Bilinmeyen ad kota harcamadan durdurur."""
     adlar = [x.strip() for x in (istenen or '').split(',') if x.strip()]
-    yok = [a for a in adlar if a not in {i['ad'] for i in isler}]
+    hepsi = [*isler, *OLCUM]; yok = [a for a in adlar if a not in {i['ad'] for i in hepsi}]
     if yok: raise Durdu('bilinmeyen iş: ' + ', '.join(yok))
-    return [next(i for i in isler if i['ad'] == a) for a in adlar] or isler
+    return [next(i for i in hepsi if i['ad'] == a) for a in adlar] or isler
 
 
 def video_kucult(d):
@@ -47,7 +50,7 @@ def kanit_denetle(d, k):
     return e
 
 
-def calisti(d): return any(x in f.read_text(encoding='utf-8', errors='replace') for f in d.glob('*.txt') if f.name != 'cihaz.txt' for x in ('AKE_MADDE|', 'AKE_SAFARI|'))
+def calisti(d): return any(x in f.read_text(encoding='utf-8', errors='replace') for f in d.glob('*.txt') if f.name != 'cihaz.txt' for x in ('AKE_MADDE|', 'AKE_SAFARI|', 'AKE_OLCUM|'))
 
 
 def goruntu_cikar(d):
@@ -62,6 +65,9 @@ def ozetle(is_, d):
     if is_.get('safari'):
         m = ''.join(f.read_text(encoding='utf-8', errors='replace') for f in d.glob('*.txt')); s = sorted({x.split('AKE_SAFARI|', 1)[1].strip() for x in m.splitlines() if 'AKE_SAFARI|' in x})
         (d / 'ozet.md').write_text('\n'.join(['### ' + d.name, *('- ' + x for x in s)]) + '\n', encoding='utf-8'); return 0 if any('kaldi=0' in x for x in s) else 1
+    if is_.get('olcum'):
+        s = list(dict.fromkeys(x.split('AKE_OLCUM|', 1)[1].strip() for f in d.glob('*.txt') for x in f.read_text(encoding='utf-8', errors='replace').splitlines() if 'AKE_OLCUM|' in x))
+        (d / 'ozet.md').write_text('\n'.join(['### ' + d.name + ' (açılış ölçümü; önceden derlenmiş paket)', *('- ' + x for x in s)]) + '\n', encoding='utf-8'); return 0 if 'BITTI' in s else 1
     return subprocess.run([sys.executable, 'tool/cihaz_ozet.py', str(d)]).returncode
 
 

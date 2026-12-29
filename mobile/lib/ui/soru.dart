@@ -284,15 +284,8 @@ class _SoruEkraniState extends State<SoruEkrani> {
             )
           : null,
       govde: _govde(),
-      alt: gosterIlerleme && !_basik(context) ? _altEylem(o) : null, // yatay telefonda düğme sorunun altındadır
+      alt: gosterIlerleme && !yatayTelefon(context) ? _altEylem(o) : null, // yatay telefonda düğme sorunun altındadır
     ));
-  }
-
-  /// Yatay tutulan telefon: yükseklik az, genişlik çok. Solda soru ve "Cevapla", sağda bütün yükseklikte şıklar (site de yatayda iki sütundur).
-  /// Büyük yazıda sütunlar dar kalır; orada tek sütun sürer.
-  bool _basik(BuildContext context) {
-    final mq = MediaQuery.of(context);
-    return mq.size.height < 480 && mq.size.width >= 600 && mq.textScaler.scale(1) < 1.3 && dikeyKatlama(context) == null && yatayKatlama(context) == null;
   }
 
   Widget _hakBildirimi() {
@@ -475,7 +468,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
           );
         }
       }
-      if (_basik(context)) {
+      if (yatayTelefon(context)) {
         final padL = math.max(16.0, mq.padding.left + 8), padR = math.max(16.0, mq.padding.right + 8), alt = mq.padding.bottom;
         return Row(key: const ValueKey('soru-iki-panel'), crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Expanded(

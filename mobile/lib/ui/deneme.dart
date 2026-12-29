@@ -10,6 +10,7 @@ import '../veri/katalog.dart';
 import '../veri/modeller.dart';
 import '../veri/ses_metni.dart';
 import '../veri/hesap_verisi.dart';
+import 'ake_tasarim.dart' show yatayTelefon;
 import 'gelisim.dart' show DenemeGecmisiKarti;
 import 'mat_metin.dart';
 import 'ortak.dart';
@@ -577,6 +578,7 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
       },
       child: AkeSayfa(
         kendiKenari: true,
+        sinirsiz: o != null && yatayTelefon(context),
         baslik: o == null ? 'Deneme' : 'Soru ${_sira + 1} / ${o.sorular.length}',
         sag: o == null
             ? null
@@ -614,84 +616,98 @@ class _DenemeEkraniState extends State<DenemeEkrani> {
     final secili = _cevaplar[soru.id];
     final mq = MediaQuery.paddingOf(context); // yatayda çentik / sistem gezinme çubuğu payı (dikeyde 0)
     final sol = math.max(16.0, mq.left + 8), sag = math.max(16.0, mq.right + 8);
+    final soruBolumu = <Widget>[
+      Row(children: [
+        DersKaresi(dersRengi(context, soru.ders).metin),
+        const SizedBox(width: 8),
+        Expanded(child: Text(Katalog.dersAdi(soru.ders), style: TextStyle(color: t.murekkep2, fontSize: 14))),
+        Text('${_cevaplar.length} cevaplandı', style: TextStyle(color: t.murekkep2, fontSize: 14)),
+      ]),
+      const SizedBox(height: 14),
+      if (soru.paragraf != null) ...[
+        Text(soru.paragraf!, style: AkeYazi.parca.copyWith(color: t.murekkep)),
+        const SizedBox(height: 18),
+        Divider(height: 1, thickness: 1, color: t.cizgi),
+        const SizedBox(height: 18),
+      ],
+      MatMetin(soru.metin, stil: AkeYazi.soru),
+    ];
+    final sikBolumu = <Widget>[
+      for (final i in soru.sira) ...[ // i: özgün şık numarası; harf ekrandaki yerdir
+        Semantics(
+          button: true,
+          selected: secili == i,
+          label: 'Şık ${soru.harf(i)}: ${matOkunus(soru.secenekler[i])}',
+          child: ExcludeSemantics(
+            child: AkeDokun(
+              basinca: _kaydediliyor || _bitiyor ? null : () => _sec(i),
+              child: KeyedSubtree(key: ValueKey('deneme-sik-$i'), child: SikCizimi(harf: soru.harf(i), metin: soru.secenekler[i], secili: secili == i)),
+            ),
+          ),
+        ),
+      ],
+      if (_cevapHatasi != null)
+        KartKutu(renk: t.uyariZemin, child: Text(hataMetni(_cevapHatasi!), style: TextStyle(color: t.uyari))),
+      const SizedBox(height: 22),
+      Text('Sorular', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w600, fontSize: 15)),
+      const SizedBox(height: 8),
+      Wrap(spacing: 6, runSpacing: 6, children: [
+        for (var i = 0; i < o.sorular.length; i++)
+          Semantics(
+            button: true,
+            label: 'Soru ${i + 1}${_cevaplar.containsKey(o.sorular[i].id) ? ', cevaplandı' : ''}',
+            child: ExcludeSemantics(
+              child: AkeDokun(
+                basinca: () => _soruyaGit(i),
+                child: Container(
+                  key: ValueKey('palet-$i'),
+                  width: 44,
+                  height: 44,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: _cevaplar.containsKey(o.sorular[i].id) ? t.girinti : null,
+                    borderRadius: BorderRadius.circular(AkeKose.sm),
+                    border: Border.all(color: i == _sira ? t.murekkep : Colors.transparent, width: 1.5),
+                  ),
+                  child: Text('${i + 1}', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15, color: i == _sira || _cevaplar.containsKey(o.sorular[i].id) ? t.murekkep : t.murekkep2)),
+                ),
+              ),
+            ),
+          ),
+      ]),
+    ];
+    final dugmeler = Row(children: [
+      Expanded(child: AkeDugme('Önceki', tur: DugmeTuru.cizgili, basinca: _sira == 0 ? null : () => _soruyaGit(_sira - 1))),
+      const SizedBox(width: 10),
+      Expanded(
+        child: _sira + 1 < o.sorular.length
+            ? AkeDugme('Sonraki', basinca: () => _soruyaGit(_sira + 1))
+            : AkeDugme(_bitiyor ? 'Bitiriliyor…' : 'Bitir', basinca: _bitiyor ? null : _bitirSor),
+      ),
+    ]);
+    if (yatayTelefon(context)) {
+      return Row(key: const ValueKey('deneme-iki-panel'), crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Expanded(child: ListView(primary: false, padding: EdgeInsets.fromLTRB(sol, 12, 16, 12), children: soruBolumu)),
+            Padding(padding: EdgeInsets.fromLTRB(sol, 0, 16, 8 + mq.bottom), child: dugmeler),
+          ]),
+        ),
+        VerticalDivider(width: 1, thickness: 1, color: t.cizgi),
+        Expanded(child: ListView(padding: EdgeInsets.fromLTRB(16, 0, sag, 12 + mq.bottom), children: sikBolumu)),
+      ]);
+    }
     return Column(children: [
       Expanded(
         child: ListView(
           padding: EdgeInsets.fromLTRB(sol, 14, sag, 12),
-          children: [
-            Row(children: [
-              DersKaresi(dersRengi(context, soru.ders).metin),
-              const SizedBox(width: 8),
-              Expanded(child: Text(Katalog.dersAdi(soru.ders), style: TextStyle(color: t.murekkep2, fontSize: 14))),
-              Text('${_cevaplar.length} cevaplandı', style: TextStyle(color: t.murekkep2, fontSize: 14)),
-            ]),
-            const SizedBox(height: 14),
-            if (soru.paragraf != null) ...[
-              Text(soru.paragraf!, style: AkeYazi.parca.copyWith(color: t.murekkep)),
-              const SizedBox(height: 18),
-              Divider(height: 1, thickness: 1, color: t.cizgi),
-              const SizedBox(height: 18),
-            ],
-            MatMetin(soru.metin, stil: AkeYazi.soru),
-            const SizedBox(height: 18),
-            Divider(height: 1, thickness: 1, color: t.cizgi),
-            for (final i in soru.sira) ...[ // i: özgün şık numarası; harf ekrandaki yerdir
-              Semantics(
-                button: true,
-                selected: secili == i,
-                label: 'Şık ${soru.harf(i)}: ${matOkunus(soru.secenekler[i])}',
-                child: ExcludeSemantics(
-                  child: AkeDokun(
-                    basinca: _kaydediliyor || _bitiyor ? null : () => _sec(i),
-                    child: KeyedSubtree(key: ValueKey('deneme-sik-$i'), child: SikCizimi(harf: soru.harf(i), metin: soru.secenekler[i], secili: secili == i)),
-                  ),
-                ),
-              ),
-            ],
-            if (_cevapHatasi != null)
-              KartKutu(renk: t.uyariZemin, child: Text(hataMetni(_cevapHatasi!), style: TextStyle(color: t.uyari))),
-            const SizedBox(height: 22),
-            Text('Sorular', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w600, fontSize: 15)),
-            const SizedBox(height: 8),
-            Wrap(spacing: 6, runSpacing: 6, children: [
-              for (var i = 0; i < o.sorular.length; i++)
-                Semantics(
-                  button: true,
-                  label: 'Soru ${i + 1}${_cevaplar.containsKey(o.sorular[i].id) ? ', cevaplandı' : ''}',
-                  child: ExcludeSemantics(
-                    child: AkeDokun(
-                      basinca: () => _soruyaGit(i),
-                      child: Container(
-                        key: ValueKey('palet-$i'),
-                        width: 44,
-                        height: 44,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: _cevaplar.containsKey(o.sorular[i].id) ? t.girinti : null,
-                          borderRadius: BorderRadius.circular(AkeKose.sm),
-                          border: Border.all(color: i == _sira ? t.murekkep : Colors.transparent, width: 1.5),
-                        ),
-                        child: Text('${i + 1}', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15, color: i == _sira || _cevaplar.containsKey(o.sorular[i].id) ? t.murekkep : t.murekkep2)),
-                      ),
-                    ),
-                  ),
-                ),
-            ]),
-          ],
+          children: [...soruBolumu, const SizedBox(height: 18), Divider(height: 1, thickness: 1, color: t.cizgi), ...sikBolumu],
         ),
       ),
       Container(
         decoration: BoxDecoration(color: t.kart, border: Border(top: BorderSide(color: t.cizgi))),
         padding: EdgeInsets.fromLTRB(sol, 10, sag, 10 + mq.bottom),
-        child: Row(children: [
-          Expanded(child: AkeDugme('Önceki', tur: DugmeTuru.cizgili, basinca: _sira == 0 ? null : () => _soruyaGit(_sira - 1))),
-          const SizedBox(width: 10),
-          Expanded(
-            child: _sira + 1 < o.sorular.length
-                ? AkeDugme('Sonraki', basinca: () => _soruyaGit(_sira + 1))
-                : AkeDugme(_bitiyor ? 'Bitiriliyor…' : 'Bitir', basinca: _bitiyor ? null : _bitirSor),
-          ),
-        ]),
+        child: dugmeler,
       ),
     ]);
   }

@@ -238,6 +238,8 @@ class Ayar(unittest.TestCase):
 class IsSecimi(unittest.TestCase):
     def test_secim_ve_sira(self):
         self.assertEqual([i['ad'] for i in kos.is_sec('iphone, telefon')], ['iphone', 'telefon'])
+        self.assertEqual([i['paket'] for i in kos.is_sec('tablet-olcum')], ['cihaz-apk-olcum/app-debug.apk'])
+        self.assertNotIn('tablet-olcum', [i['ad'] for i in kos.ISLER])
         self.assertIs(kos.is_sec(''), kos.ISLER)
         self.assertIs(kos.is_sec(None), kos.ISLER)
         with self.assertRaises(kos.Durdu): kos.is_sec('telefon,yok')

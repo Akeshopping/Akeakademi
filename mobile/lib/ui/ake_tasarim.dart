@@ -202,3 +202,10 @@ class _AltKatmanKabiState extends State<AltKatmanKabi> {
     ]);
   }
 }
+
+/// Yatay tutulan telefon: yükseklik az, genişlik çok. Soru ekranları burada iki sütundur: solda soru ve düğme, sağda bütün yükseklikte şıklar
+/// (site de yatayda iki sütundur). Büyük yazıda sütunlar dar kalacağı için tek sütun sürer.
+bool yatayTelefon(BuildContext context) {
+  final mq = MediaQuery.of(context);
+  return mq.size.height < 480 && mq.size.width >= 600 && mq.textScaler.scale(1) < 1.3 && dikeyKatlama(context) == null && yatayKatlama(context) == null;
+}

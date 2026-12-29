@@ -72,7 +72,7 @@ class _KareAkisi {
   bool _birakildi = false;
 
   /// Aynı anda çözülen kare. Tek tek çözünce yavaş tablet yetişemiyordu: kare başına 104–155 ms, 24 kapı karesinin 12–14'ü göründü (gerçek Lenovo Tab P12, c9e27c7b).
-  static const _es = 2;
+  static const _es = 4;
 
   /// İlk iki kare hazır olunca tamamlanır; gerisi arkada sürer.
   Future<void> baslat() {

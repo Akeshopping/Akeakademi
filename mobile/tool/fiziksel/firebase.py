@@ -128,7 +128,7 @@ class Firebase(Saglayici):
         is_['xcode'] = surum
 
     def kos(self, is_, cihaz, dizin):
-        ortak = ['--project', self.proje, '--device', f"model={cihaz['model']},version={cihaz['surum']},locale=tr,orientation=portrait", '--timeout', '40m', '--num-flaky-test-attempts', '0', '--results-dir', is_['ad'] + '-' + os.environ.get('GITHUB_RUN_ID', 'yerel') + '-' + os.environ.get('GITHUB_RUN_ATTEMPT', '1')]
+        ortak = ['--project', self.proje, '--device', f"model={cihaz['model']},version={cihaz['surum']},locale=tr,orientation=portrait", '--timeout', '44m', '--num-flaky-test-attempts', '0', '--results-dir', is_['ad'] + '-' + os.environ.get('GITHUB_RUN_ID', 'yerel') + '-' + os.environ.get('GITHUB_RUN_ATTEMPT', '1')]
         a = ['android', 'run', '--type', 'instrumentation', '--app', is_['paket'], '--test', is_['test'], '--directories-to-pull', '/sdcard/Download/ake', '--no-auto-google-login'] if is_['tur'] == 'android' else ['ios', 'run', '--type', 'xctest', '--test', is_['paket'], '--xcode-version', is_['xcode']]
         k, o, e = self.komut('firebase', 'test', *a, *ortak); (dizin / 'gcloud.log').write_text(o + e, encoding='utf-8')
         m, yer, adres = re.search(r'matrix-[a-z0-9]+', e + o), re.search(r'storage/browser/([^\]\s]+)', e), re.search(r'https://console\.firebase\.google\.com/\S+?(?=[\]\s])', e)

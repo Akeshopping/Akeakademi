@@ -631,7 +631,6 @@ class Kitapcik {
     ];
     final k = Kitapcik._(kagit);
     k.sag[0] = sag[0]();
-    await Future<void>.delayed(Duration.zero); // masa görüntüsünün çözümü araya girebilsin
     k.sol[0] = sol[0]();
     unawaited(k._kalani(sag, sol));
     return k;

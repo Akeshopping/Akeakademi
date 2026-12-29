@@ -254,6 +254,12 @@ class AcilisSahnesiState extends State<AcilisSahnesi> with SingleTickerProviderS
       }
       _sabit.addAll(gorseller);
       _sinir?.cancel();
+      if (_saat.elapsed > AcilisSahnesi.hazirlikSiniri) {
+        // Ana iş parçacığı meşgulken sınırın saati geç çalabilir (iPhone simülatörü: 771 ms'de başlamıştı). Süreyi aşan açılış yine oynamaz.
+        _o.gecHazirMs = _saat.elapsedMilliseconds;
+        kitap?.birak();
+        return _bitir('hazir_degil');
+      }
       _o.hazirMs = _saat.elapsedMilliseconds;
       setState(() => _sahne = switch (widget.tur) {
             'iz' => IsikIzi(_sabit[0], _sabit[1], t.murekkep),

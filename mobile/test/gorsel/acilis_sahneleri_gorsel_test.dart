@@ -17,6 +17,7 @@ final String? _dizin = Platform.environment['GORSEL_DIZIN'];
 Future<ui.Image> _oku(String yol) async => (await (await ui.instantiateImageCodec(File(yol).readAsBytesSync())).getNextFrame()).image;
 
 void main() {
+  AcilisSahnesi.hazirlikSiniri = const Duration(minutes: 1); // görüntü üretimi: sahte ve gerçek saat karşılaştırılamaz
   for (final (cihaz, w, h) in const [('telefon', 390.0, 844.0), ('tablet', 1180.0, 820.0)]) {
     for (final (tur, _) in kAcilisTurleri) {
       for (final koyu in [false, true]) {

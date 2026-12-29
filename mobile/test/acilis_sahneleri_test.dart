@@ -52,6 +52,27 @@ Widget _tek(String tur, VoidCallback bitti, {bool koyu = false, String palet = '
 
 void main() {
   setUpAll(fontlariYukle);
+  // Widget testinde sahne sahte saatle, görüntü çözme gerçek saatle ilerler; ikisi karşılaştırılamaz. Ürünün 0,7 sn sınırı kendi testlerinde (aşağıda) ve cihaz listesinde (E1, E2) denenir.
+  setUp(() => AcilisSahnesi.hazirlikSiniri = const Duration(minutes: 1));
+  tearDown(() => AcilisSahnesi.hazirlikSiniri = AcilisSahnesi.urunSiniri);
+
+  testWidgets('ana iş parçacığı meşgulken 0,7 sn geçtiyse görüntüler hazır olsa da açılış başlamaz', (t) async {
+    AcilisSahnesi.hazirlikSiniri = AcilisSahnesi.urunSiniri;
+    var bitti = 0;
+    await t.pumpWidget(_tek('iz', () => bitti++, oku: (y) async {
+      final g = await _dosyadan(y);
+      sleep(const Duration(milliseconds: 400)); // iki görüntü: 0,8 sn; sınırın saati bu sırada çalamaz
+      return g;
+    }));
+    for (var i = 0; i < 100 && bitti == 0; i++) {
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+      await t.pump();
+      expect(find.byKey(const ValueKey('acilis-sahne-iz')), findsNothing, reason: 'sahne görünmez');
+    }
+    expect((bitti, AcilisSahnesi.sonOlcum!.bitis), (1, 'hazir_degil'));
+    expect(AcilisSahnesi.sonOlcum!.gecHazirMs, greaterThan(700));
+    await t.pumpWidget(const SizedBox());
+  });
 
   test('kayıtlı seçim geçerlidir; bozuk kayıt kısa açılışa döner', () async {
     expect((await _model({'acilis_tur': 'bozuk'})).acilisTur, 'ake');
@@ -143,6 +164,7 @@ void main() {
   });
 
   testWidgets('görüntü bozuk ya da çok yavaşsa uygulama en çok 0,7 sn bekler', (t) async {
+    AcilisSahnesi.hazirlikSiniri = AcilisSahnesi.urunSiniri;
     for (final (oku, neden) in <(GoruntuOku, String)>[((_) => Future<ui.Image>.error('bozuk'), 'okunamadi'), ((_) => Completer<ui.Image>().future, 'hazir_degil')]) {
       for (final tur in kAcilisSureleri.keys) {
         var bitti = 0;

@@ -2,6 +2,8 @@ name: Uçtan uca test (site + uygulama + yalıtılmış gerçek sunucu)
 
 # `cihaz-testi` ya da `uctan-uca` etiketi olan PR'da ya da elle çalışır. Android EMÜLATÖRÜ kullanır; gerçek cihaz DEĞİLDİR. Production'a, canlı veritabanına ve gerçek öğrenci verisine bağlanmaz (docs/cihaz-testleri.md).
 on:
+  push:
+    branches: ['deneme/karisik-test']   # GEÇİCİ: #144'e taşınmaz
   pull_request:
     types: [labeled, synchronize]
   workflow_dispatch:
@@ -9,20 +11,21 @@ on:
 permissions:
   contents: read
 env:
-  AKE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+  AKE_COMMIT: 8bd9ac0076b0cc75f701402cce3b7d891c7dc976
   # `surum-uyumu` etiketi: önceki uygulama + bu sunucu ve bu uygulama + önceki sunucu da koşar. ONCEKI: karışık testin sunucu seçeneğinden önceki commit.
-  UYUM: ${{ contains(github.event.pull_request.labels.*.name, 'surum-uyumu') && '1' || '' }}
+  UYUM: '1'
   ONCEKI: 7bf7d1a747e3399632adf0a157a501b4f8e9a729
 
 jobs:
   paket:
     concurrency: { group: "uctan-uca-paket-${{ github.ref }}", cancel-in-progress: true }   # iş düzeyinde: başka bir etiketin atlanan koşusu süreni iptal etmesin
     name: Uygulama paketi (test sunucusu adresiyle)
-    if: github.event_name == 'workflow_dispatch' || (github.event.action == 'labeled' && contains(fromJSON('["cihaz-testi","uctan-uca"]'), github.event.label.name)) || (github.event.action != 'labeled' && (contains(github.event.pull_request.labels.*.name, 'cihaz-testi') || contains(github.event.pull_request.labels.*.name, 'uctan-uca')))
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event.action == 'labeled' && contains(fromJSON('["cihaz-testi","uctan-uca"]'), github.event.label.name)) || (github.event.action != 'labeled' && (contains(github.event.pull_request.labels.*.name, 'cihaz-testi') || contains(github.event.pull_request.labels.*.name, 'uctan-uca')))
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
+        with: { ref: 8bd9ac0076b0cc75f701402cce3b7d891c7dc976 }
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: '17' }
       - uses: subosito/flutter-action@v2
@@ -44,6 +47,7 @@ jobs:
     permissions: { contents: write }   # yalnız kanit/cihaz-* dalı
     steps:
       - uses: actions/checkout@v5
+        with: { ref: 8bd9ac0076b0cc75f701402cce3b7d891c7dc976 }
       - uses: actions/download-artifact@v5
         with: { name: uctan-uca-paket, path: mobile/cihaz-apk }
       - uses: actions/setup-node@v5
@@ -74,12 +78,13 @@ jobs:
   ios:
     concurrency: { group: "uctan-uca-ios-${{ github.ref }}", cancel-in-progress: true }
     name: Site + uygulama aynı hesapta (iPhone SİMÜLATÖRÜ; gerçek cihaz DEĞİL)
-    if: github.event_name == 'workflow_dispatch' || (github.event.action == 'labeled' && contains(fromJSON('["cihaz-testi","uctan-uca"]'), github.event.label.name)) || (github.event.action != 'labeled' && (contains(github.event.pull_request.labels.*.name, 'cihaz-testi') || contains(github.event.pull_request.labels.*.name, 'uctan-uca')))
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event.action == 'labeled' && contains(fromJSON('["cihaz-testi","uctan-uca"]'), github.event.label.name)) || (github.event.action != 'labeled' && (contains(github.event.pull_request.labels.*.name, 'cihaz-testi') || contains(github.event.pull_request.labels.*.name, 'uctan-uca')))
     runs-on: macos-latest
     timeout-minutes: 110
     permissions: { contents: write }   # yalnız kanit/cihaz-* dalı
     steps:
       - uses: actions/checkout@v5
+        with: { ref: 8bd9ac0076b0cc75f701402cce3b7d891c7dc976 }
       - uses: actions/setup-node@v5
         with: { node-version: '22' }
       - uses: subosito/flutter-action@v2

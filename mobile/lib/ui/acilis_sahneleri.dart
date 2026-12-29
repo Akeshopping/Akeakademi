@@ -235,7 +235,7 @@ class AcilisSahnesiState extends State<AcilisSahnesi> with SingleTickerProviderS
       if (kareAdi != null) _akis = _KareAkisi([for (var i = 0; i < kKapiKareSayisi; i++) ad(kareAdi, i)], oku, _o);
       Future<T> olc<T>(Future<T> f) => f.whenComplete(() => _o.goruntuMs = _saat.elapsedMilliseconds);
       Future<Kitapcik> kitapcik() async {
-        final bas = _saat.elapsedMilliseconds, k = await Kitapcik.hazirla(t);
+        final bas = _saat.elapsedMilliseconds, k = await Kitapcik.hazirla(t, oku);
         _o
           ..kitapMs = _saat.elapsedMilliseconds
           ..kitapSureMs = _o.kitapMs - bas;
@@ -558,98 +558,48 @@ class DersYorungesi extends AvluSahne {
   }
 }
 
-/// Kitapçığın önceden çizilmiş sayfaları (Sayfa Akışı).
+/// Masadaki deneme kitapçığı. Sayfaların yazısı hazır görüntüdür (saydam zeminde mürekkep; kaynağı test/gorsel/kitapcik_uret_test.dart). Uygulama
+/// açılırken yazı dizmek ana iş parçacığını ilk açılışta 170–485 ms durduruyor, 0,7 sn sınırı aşılınca Sayfa Akışı oynamıyordu (iPhone simülatörü, 6367de41).
 class Kitapcik {
   static const en = 420.0, boy = 594.0, olcek = 1.5;
-  final List<ui.Image?> sag = List.filled(4, null), sol = List.filled(4, null); // sağ sayfalar 1–3 ve kapanış; sol sayfalar ve boş. Henüz çizilmeyen: null
+  static String gorsel(String yan, int i) => 'assets/kitap/$yan-$i.webp';
+  /// Sağ sayfalar 1–3 ve işaretli kapanış; sol sayfalar 1–3 ve boş arka. Henüz okunmayan ya da boş sayfa: null (altındaki kâğıt görünür).
+  final List<ui.Image?> sag = List.filled(4, null), sol = List.filled(4, null);
   final Color kagit;
   bool _birakildi = false;
   Kitapcik._(this.kagit);
 
-  /// Açılışta görünen iki sayfa hazır olunca tamamlanır; kalan altı sayfa, kareler arasında birer birer çizilir. Hepsi birden çizilince ana iş parçacığı
-  /// ilk açılışta 263–485 ms duruyor, masa görüntüsü 0,7 sn sınırını aşıp açılış oynamıyordu (iPhone simülatörü, 6367de41).
-  static Future<Kitapcik> hazirla(AkeTok t) async {
-    // Kâğıt ve mürekkep, web sahnesindeki kitapçığın kendi renkleridir (arayüz paleti değil).
-    final kagit = t.koyu ? const Color(0xFFD9D2C4) : const Color(0xFFFBFAF6);
-    const murekkep = Color(0xFF1F1E1B);
-    ui.Image yap(int no, String ders, List<(String, List<String>, bool)> sorular) {
-      final r = ui.PictureRecorder(), c = Canvas(r)..scale(olcek);
-      c.drawRect(const Rect.fromLTWH(0, 0, en, boy), Paint()..color = kagit);
-      double yaz(String m, double x, double y, {double boyut = 15.5, bool serif = true, bool kalin = false, double gen = 320, bool saga = false}) {
-        final p = TextPainter(
-          text: TextSpan(text: m, style: TextStyle(fontFamily: serif ? AkeYazi.serif : AkeYazi.govde, fontFamilyFallback: serif ? AkeYazi.serifYedek : AkeYazi.yedek, fontSize: boyut, fontWeight: kalin ? FontWeight.w600 : FontWeight.w400, color: murekkep, height: 1.42)),
-          textDirection: TextDirection.ltr,
-        )..layout(maxWidth: gen);
-        p.paint(c, Offset(saga ? x - p.width : x, y));
-        final b = p.height;
-        p.dispose();
-        return b;
-      }
-
-      if (ders.isNotEmpty) {
-        yaz(ders, 36, 32, boyut: 17, serif: false, kalin: true);
-        yaz('$no', en - 36, 32, boyut: 17, serif: false, kalin: true, saga: true);
-        c.drawRect(const Rect.fromLTWH(36, 62, en - 72, 1.2), Paint()..color = murekkep);
-        var q = 80.0;
-        for (final (i, (soru, siklar, sekil)) in sorular.indexed) {
-          yaz('${(no - 1) * 2 + i + 1}.', 36, q, boyut: 15, serif: false, kalin: true);
-          q += yaz(soru, 62, q) + 6;
-          if (sekil) {
-            final f = Paint()
-              ..color = murekkep
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = 1.5;
-            c.drawPath(Path()..addPolygon([Offset(62, q + 84), Offset(62, q + 12), Offset(180, q + 84)], true), f);
-            c.drawRect(Rect.fromLTWH(62, q + 74, 10, 10), f);
-            yaz('9', 49, q + 38, boyut: 13);
-            yaz('12', 112, q + 86, boyut: 13);
-            q += 108;
-          }
-          for (final (j, z) in siklar.indexed) {
-            yaz('${'ABCDE'[j]}) $z', 62 + (j % 3) * 104, q + (j ~/ 3) * 24, gen: 110);
-          }
-          q += 78;
-        }
-      } else if (no > 0) {
-        const o = 150 / AkeAmblemYolu.yukseklik;
-        c.translate(en / 2 - AkeAmblemYolu.tamGenislik * o / 2, 205);
-        c.scale(o);
-        c.drawPath(AvluSahne.isaret, Paint()..color = t.koyu ? murekkep : t.murekkep);
-      }
-      final resim = r.endRecording();
-      final g = resim.toImageSync((en * olcek).round(), (boy * olcek).round());
-      resim.dispose();
-      return g;
+  /// Açılışta görünen iki sayfa okununca tamamlanır; ötekiler oynarken gelir (ilk yaprak 160 ms sonra kalkar).
+  static Future<Kitapcik> hazirla(AkeTok t, GoruntuOku oku) async {
+    // Kâğıt, web sahnesindeki kitapçığın kendi rengidir (arayüz paleti değil).
+    final k = Kitapcik._(t.koyu ? const Color(0xFFD9D2C4) : const Color(0xFFFBFAF6));
+    Future<void> al(List<ui.Image?> hedef, String yan, int i) async {
+      final g = await oku(gorsel(yan, i));
+      k._birakildi ? g.dispose() : hedef[i] = g;
     }
 
-    const roma = ['I', 'II', 'III', 'IV', 'V'];
-    final sag = <ui.Image Function()>[
-      () => yap(1, 'Türkçe', [('Aşağıdaki cümlelerin hangisinde neden-sonuç ilişkisi vardır?', roma, false), ('Bu parçada asıl anlatılmak istenen aşağıdakilerden hangisidir?', roma, false)]),
-      () => yap(2, 'Matematik', [('Dik kenarları 9 ve 12 olan üçgende hipotenüse ait yükseklik kaçtır?', const ['6', '6,8', '7,2', '7,5', '8'], true), ('log₂8 + log₃9 işleminin sonucu kaçtır?', const ['3', '4', '5', '6', '8'], false)]),
-      () => yap(3, 'Fen Bilimleri', [('72 km/sa sabit hızla giden bir araç 10 saniyede kaç metre yol alır?', const ['72', '100', '200', '360', '720'], false), ('36 gram su kaç moldür?', const ['0,5', '1', '1,5', '2', '3'], false)]),
-      () => yap(4, '', const []),
-    ];
-    final sol = <ui.Image Function()>[
-      () => yap(6, 'Sosyal Bilimler', [('Akdeniz ikliminin doğal bitki örtüsü aşağıdakilerden hangisidir?', const ['Bozkır', 'Maki', 'Çayır', 'Tundra', 'Savan'], false), ('“Düşünüyorum, öyleyse varım.” sözü hangi filozofa aittir?', const ['Platon', 'Descartes', 'Kant', 'Hume', 'Nietzsche'], false)]),
-      () => yap(7, 'Türkçe', [('Aşağıdaki sözcüklerden hangisinin yazımı yanlıştır?', const ['herkes', 'yalnız', 'birçok', 'hiçbir', 'birşey'], false), ('Aşağıdaki cümlelerin hangisinde amaç-sonuç ilişkisi vardır?', roma, false)]),
-      () => yap(8, 'Matematik', [('%20 indirimle 240 liraya satılan çantanın ilk fiyatı kaç liradır?', const ['260', '280', '288', '300', '320'], false), ('f(x) = x³ − 3x² + 2 için f′(2) kaçtır?', const ['−2', '0', '2', '4', '6'], false)]),
-      () => yap(0, '', const []),
-    ];
-    final k = Kitapcik._(kagit);
-    k.sag[0] = sag[0]();
-    k.sol[0] = sol[0]();
-    unawaited(k._kalani(sag, sol));
+    await Future.wait([al(k.sag, 'sag', 0), al(k.sol, 'sol', 0)]);
+    unawaited(() async {
+      try {
+        for (var i = 1; i < 3 && !k._birakildi; i++) {
+          await Future.wait([al(k.sag, 'sag', i), al(k.sol, 'sol', i)]);
+        }
+        if (!k._birakildi) k.sag[3] = _kapanis(t.koyu ? const Color(0xFF1F1E1B) : t.murekkep);
+      } catch (_) {} // okunamayan sayfa boş kâğıt görünür
+    }());
     return k;
   }
 
-  Future<void> _kalani(List<ui.Image Function()> sagYap, List<ui.Image Function()> solYap) async {
-    for (var i = 1; i < 4; i++) {
-      for (final (hedef, yap) in [(sag, sagYap), (sol, solYap)]) {
-        await Future<void>.delayed(const Duration(milliseconds: 8));
-        if (_birakildi) return;
-        hedef[i] = yap[i]();
-      }
-    }
+  /// Son sayfa: ortada işaret (yazı yok, tek yol çizimi).
+  static ui.Image _kapanis(Color renk) {
+    final r = ui.PictureRecorder(), c = Canvas(r)..scale(olcek);
+    const o = 150 / AkeAmblemYolu.yukseklik;
+    c.translate(en / 2 - AkeAmblemYolu.tamGenislik * o / 2, 205);
+    c.scale(o);
+    c.drawPath(AvluSahne.isaret, Paint()..color = renk);
+    final resim = r.endRecording(), g = resim.toImageSync((en * olcek).round(), (boy * olcek).round());
+    resim.dispose();
+    return g;
   }
 
   void birak() {
@@ -660,7 +610,6 @@ class Kitapcik {
   }
 }
 
-/// Sayfa Akışı: masadaki kitapçığın üç yaprağı döner, son boş sayfa ekranı kaplar.
 class SayfaAkisi extends AvluSahne {
   final ui.Image masa;
   final Kitapcik kitap;
@@ -686,7 +635,8 @@ class SayfaAkisi extends AvluSahne {
       if (en < .3) continue;
       final hedef = Rect.fromLTWH(sol, ortaY - h / 2, en + .5, h);
       final g = yuz ? on : arka;
-      g == null ? c.drawRect(hedef, Paint()..color = kitap.kagit) : AvluSahne.resim(c, g, hedef, kaynak: Rect.fromLTWH((yuz ? i * d : _sw - (i + 1) * d) * ko, 0, d * ko, _sh * ko));
+      c.drawRect(hedef, Paint()..color = kitap.kagit);
+      if (g != null) AvluSahne.resim(c, g, hedef, kaynak: Rect.fromLTWH((yuz ? i * d : _sw - (i + 1) * d) * ko, 0, d * ko, _sh * ko));
       c.drawRect(hedef, Paint()..color = Color.fromRGBO(31, 24, 16, yuz ? .30 * (1 - math.cos(a)) : .10 + .16 * (1 + math.cos(a))));
     }
   }

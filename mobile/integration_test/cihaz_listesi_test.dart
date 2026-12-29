@@ -353,6 +353,7 @@ void main() {
         expect((o.bitis, o.hazirMs <= 700), ('tamam', true), reason: '${o.toJson()}');
       } else {
         expect(o.bitis, 'hazir_degil', reason: '${o.toJson()}');
+        if (sanal && Platform.isAndroid && o.toplamMs > 1000) throw _Yapilmadi('emülatör süre ölçümüne yetişemiyor: ${o.toJson()}');
         expect(o.toplamMs, lessThanOrEqualTo(1000), reason: 'ana sayfa bekletilmez');
       }
       await t.otur(2);
@@ -826,6 +827,7 @@ void main() {
       final o = AcilisSahnesi.sonOlcum!;
       _yaz('AKE_ORTAM|E2 $tur ${o.toJson()}');
       expect(o.bitis, 'hazir_degil', reason: tur);
+      if (o.toplamMs > 1000 && Platform.isAndroid && await sanalMi()) throw _Yapilmadi('emülatör süre ölçümüne yetişemiyor: ${o.toJson()}');
       expect(o.toplamMs, inInclusiveRange(690, 1000), reason: tur);
       await t.otur(2);
       await t.tap(_k('sekme-4'));

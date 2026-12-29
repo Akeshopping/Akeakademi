@@ -56,7 +56,7 @@ jobs:
         if: always()
         env:
           GORSEL_DIZIN: ${{ github.workspace }}/gorsel-cikti
-        run: flutter test test/gorsel/avlu_ekranlar_test.dart test/gorsel/acilis_sahneleri_gorsel_test.dart test/avlu_ust_serit_test.dart --reporter expanded
+        run: flutter test test/gorsel/avlu_ekranlar_test.dart test/gorsel/acilis_sahneleri_gorsel_test.dart test/avlu_ust_serit_test.dart test/gorsel/kitapcik_uret_test.dart --reporter expanded
       - name: Önceki açılışların kareleri (yan yana karşılaştırma için; yalnız commit iletisinde [onceki] varsa)
         if: always() && contains(github.event.head_commit.message, '[onceki]')
         env:

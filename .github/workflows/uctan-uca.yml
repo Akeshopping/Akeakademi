@@ -11,9 +11,10 @@ on:
 permissions:
   contents: read
 env:
-  AKE_COMMIT: ee13982d2973e3293b242e1927c2e4912f7aaae5
+  AKE_COMMIT: 30c223dc782bcb0a3601aed1db72f4d1ca18bf09
   # `surum-uyumu` etiketi: önceki uygulama + bu sunucu ve bu uygulama + önceki sunucu da koşar. ONCEKI: karışık testin sunucu seçeneğinden önceki commit.
   UYUM: '1'
+  YALNIZ: 'gecis'
   ONCEKI: 7bf7d1a747e3399632adf0a157a501b4f8e9a729
 
 jobs:
@@ -25,7 +26,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
-        with: { ref: ee13982d2973e3293b242e1927c2e4912f7aaae5 }
+        with: { ref: 30c223dc782bcb0a3601aed1db72f4d1ca18bf09 }
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: '17' }
       - uses: subosito/flutter-action@v2
@@ -47,7 +48,7 @@ jobs:
     permissions: { contents: write }   # yalnız kanit/cihaz-* dalı
     steps:
       - uses: actions/checkout@v5
-        with: { ref: ee13982d2973e3293b242e1927c2e4912f7aaae5 }
+        with: { ref: 30c223dc782bcb0a3601aed1db72f4d1ca18bf09 }
       - uses: actions/download-artifact@v5
         with: { name: uctan-uca-paket, path: mobile/cihaz-apk }
       - uses: actions/setup-node@v5
@@ -84,7 +85,7 @@ jobs:
     permissions: { contents: write }   # yalnız kanit/cihaz-* dalı
     steps:
       - uses: actions/checkout@v5
-        with: { ref: ee13982d2973e3293b242e1927c2e4912f7aaae5 }
+        with: { ref: 30c223dc782bcb0a3601aed1db72f4d1ca18bf09 }
       - uses: actions/setup-node@v5
         with: { node-version: '22' }
       - uses: subosito/flutter-action@v2

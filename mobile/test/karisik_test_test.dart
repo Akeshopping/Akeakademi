@@ -9,6 +9,7 @@ import 'package:ake_akademi/ui/karisik_test.dart';
 import 'package:ake_akademi/ui/kok.dart';
 import 'package:ake_akademi/ui/soru.dart';
 import 'package:ake_akademi/veri/api.dart';
+import 'package:ake_akademi/veri/hesap_verisi.dart';
 import 'package:ake_akademi/veri/ilerleme.dart';
 import 'package:ake_akademi/veri/karisik.dart';
 import 'package:ake_akademi/veri/oturum_deposu.dart';
@@ -43,7 +44,10 @@ Future<UygulamaModeli> _ac(WidgetTester t, SahteSunucu s) async {
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
   final api = AkeApi(taban: 'https://test.ake', istemci: s.istemci, depo: BellekDeposu(SahteSunucu.anahtar));
-  final m = UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali'}))..magaza = SahteMagaza();
+  // Öğrenci bugünün iki konusunu bu cihazda çözdü: günün konuları sabahtan saklıdır (yeni cihazda site gibi iki yeni konu önerilirdi).
+  final bugun = DateTime.now(), tp = ((((s.veriAlanlari!['stats'] as Map)['daily'] as Map).values.single as Map)['tp'] as Map).keys.cast<String>();
+  final gun = jsonEncode({'h': s.hesapId, 'd': HesapVerisi.gunAnahtari(bugun), 'w': [for (final k in tp) k.split('|')]});
+  final m = UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali', 'gun_konulari': gun}))..magaza = SahteMagaza();
   await m.baslat();
   await t.pumpWidget(AkeUygulamasi(model: m));
   await t.pumpAndSettle();

@@ -152,7 +152,7 @@ void main() {
       expect(bitti, 1, reason: tur);
       final o = AcilisSahnesi.sonOlcum!;
       expect((o.sahne, o.bitis), ('$tur-${koyu ? 'koyu' : 'acik'}', 'tamam'));
-      expect(o.cizilenKare, greaterThanOrEqualTo(20), reason: '24 karenin çoğu görünür');
+      expect(o.cizilenKare, greaterThanOrEqualTo(20), reason: '24 karenin çoğu görünür: $koyu ${o.toJson()} okunan ${[for (final y in yollar) y.split('/').last]}');
       expect(o.enCokBellekteKare, lessThanOrEqualTo(5));
       expect(yollar.where((y) => !y.contains(koyu ? '-koyu' : '-acik')), isEmpty);
       for (final p in akePaletleri) {

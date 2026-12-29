@@ -386,6 +386,7 @@ class SahteSunucu {
           if (tekrar.any((id) => !m.containsKey(id))) return _y(400, {'error': 'tekrar'});
         }
         oturumIstekleri.add('${b['istek']}');
+        if (b['karisik'] != null && (b['mod'] != 'practice' || b.keys.any((k) => !const {'istek', 'mod', 'adet', 'karisik'}.contains(k)) || !const {'SAY', 'EA', 'SOZ', 'DIL', 'TYT'}.contains(b['karisik']))) return _y(400, {'error': 'karisik'});
         var verilen = sorular.where((q) => (tekrar == null || tekrar.contains(q['id'])) && !haric.contains(q['id'])).toList();
         if (verilen.isEmpty) return _y(503, {'error': 'banka_yok', 'message': 'Uygun soru yok.'});
         final anahtarIstek = '$hesapId|${b['istek']}';

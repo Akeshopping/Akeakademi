@@ -1,13 +1,16 @@
 // Günün önerileri bitince ana sayfa düğmesi karışık testi doğrudan başlatır (site `quick mix` → `startRun`). SAHTE sunucuyla; gerçek cihaz testi DEĞİLDİR.
 // Aynı kurallar: site tasarim-2.2/onizleme/karisik-web.mjs, gerçek sunucu kodu tests/karisik-test-oturumu.test.mjs
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:ake_akademi/durum/uygulama.dart';
 import 'package:ake_akademi/ui/deneme.dart';
+import 'package:ake_akademi/ui/karisik_test.dart';
 import 'package:ake_akademi/ui/kok.dart';
 import 'package:ake_akademi/ui/soru.dart';
 import 'package:ake_akademi/veri/api.dart';
 import 'package:ake_akademi/veri/ilerleme.dart';
+import 'package:ake_akademi/veri/karisik.dart';
 import 'package:ake_akademi/veri/oturum_deposu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -60,6 +63,26 @@ Future<String> _yarim(SahteSunucu s, {bool sinav = false}) async {
 void main() {
   setUpAll(fontlariYukle);
 
+  test('ders dağılımı site ve sunucuyla aynı, toplam 20', () {
+    final site = File('../index.html').readAsStringSync(), i = site.indexOf('function mixParts()'), g = site.substring(i, site.indexOf('\n}', i));
+    Map<String, int> oku(String l) => {for (final m in RegExp(r'\["(\w+)", (\d+)\]').allMatches(l)) m[1]!: int.parse(m[2]!)};
+    for (final e in kKarisik.entries) {
+      final l = e.key == 'TYT' ? g.substring(g.lastIndexOf('||')) : RegExp('${e.key}: (\\[\\[.*?\\]\\])').firstMatch(g)![1]!;
+      expect(e.value, oku(l), reason: e.key);
+      expect(e.value.values.fold(0, (a, b) => a + b), kKarisikAdet, reason: e.key);
+    }
+  });
+
+  testWidgets('havuzda az soru varsa bildirim gerçekten düşecek hakkı söyler', (t) async {
+    final s = _gunSonu();
+    ((s.ozetOzel!['dersler'] as Map)).removeWhere((d, _) => d != 'geo' && d != 'fizik');
+    await _ac(t, s);
+    await t.tap(_dugme);
+    await t.pumpAndSettle();
+    expect(find.text('Başla · 4 soru hakkı'), findsOneWidget, reason: 'geometriden 2, fizikten 2');
+    await t.pumpWidget(const SizedBox());
+  });
+
   testWidgets('ücretsiz hesap: düşecek hak önce gösterilir, onaydan önce istek gitmez; onayla bir kez düşer ve test başlar', (t) async {
     final s = _gunSonu();
     await _ac(t, s);
@@ -74,7 +97,7 @@ void main() {
     expect(find.text('Soru 1 / 12'), findsOneWidget);
     expect((s.oturumIstekleri.length, s.kalanSoruHak), (1, 0));
     final g = jsonDecode(s.sonOturumGovdesi!) as Map;
-    expect((g['mod'], g['adet'], g['ders'], g['konu']), ('practice', 20, null, null));
+    expect((g['mod'], g['adet'], g['karisik'], g['ders']), ('practice', 20, 'SAY', null));
     await t.pumpWidget(const SizedBox());
   });
 
@@ -111,7 +134,8 @@ void main() {
     await t.pumpAndSettle();
     expect(_k('hak-bildirimi'), findsNothing);
     expect(find.textContaining('Soru 1 / '), findsOneWidget);
-    expect((jsonDecode(s.sonOturumGovdesi!) as Map)['adet'], 20);
+    final g = jsonDecode(s.sonOturumGovdesi!) as Map;
+    expect((g['adet'], g['karisik']), (20, 'TYT'), reason: 'alan seçilmemiş');
     await t.pumpWidget(const SizedBox());
   });
 

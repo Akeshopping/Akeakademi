@@ -1,1 +1,1 @@
-Flutter widget görüntüleri, commit bb58babe. Emülatör ya da cihaz kanıtı DEĞİLDİR.
+Flutter widget görüntüleri, commit e997fafb. Emülatör ya da cihaz kanıtı DEĞİLDİR.

@@ -5,14 +5,13 @@ import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/material.dart';
 
 import '../durum/uygulama.dart';
-import '../veri/deneme_plani.dart';
 import '../veri/hesap_verisi.dart';
 import '../veri/modeller.dart';
 import '../veri/katalog.dart';
 import '../veri/yanlis_defteri.dart';
-import 'deneme.dart' show DenemeEkrani, denemeSuresiDk;
 import 'esik.dart';
 import 'gun_sorusu.dart';
+import 'karisik_test.dart';
 import 'ortak.dart';
 import 'plan.dart';
 import 'soru.dart';
@@ -191,7 +190,7 @@ List<ProgramMaddesi> programMaddeleri(HesapVerisi v, DateTime simdi, {required U
     bitti: bugun.soru >= hedef,
     eylem: 'Çöz',
     hedef: true,
-    calistir: () => model.sekmeGit(1),
+    calistir: () => unawaited(karisikTestBaslat(context, model)),
   ));
   for (final (ders, konu) in model.gununKonulari(v, simdi)) {
     final n = bugun.konuSayisi['$ders|$konu'] ?? 0;
@@ -451,9 +450,10 @@ class _RotaOdagi extends StatelessWidget {
         calistir = () => model.sekmeGit(1);
       } else {
         final ilk = soru == 0 && !maddeler.any((m) => m.bitti);
-        alt = sira.hedef ? (durum == _OdakDurumu.bos ? 'Bir konu seçip başla' : 'Sırada soru çözmek var') : 'Sırada ${sira.ders != null ? sira.baslik.replaceFirst(': ', ', ') : sira.baslik.replaceFirst('Y', 'y').replaceFirst('K', 'k')}';
+        final konuSec = sira.hedef && durum == _OdakDurumu.bos; // hiç veri ve önerilecek konu yok: konu listesine gidilir
+        alt = sira.hedef ? (konuSec ? 'Bir konu seçip başla' : 'Sırada karışık test') : 'Sırada ${sira.ders != null ? sira.baslik.replaceFirst(': ', ', ') : sira.baslik.replaceFirst('Y', 'y').replaceFirst('K', 'k')}';
         eylem = ilk ? 'İlk soruyu çöz' : 'Devam et';
-        calistir = sira.calistir;
+        calistir = konuSec ? () => model.sekmeGit(1) : (sira.hedef && model.karisikAciliyor ? null : sira.calistir);
       }
     }
     return LayoutBuilder(builder: (context, k) {
@@ -581,7 +581,14 @@ class _DevamKartiState extends State<DevamKarti> {
   @override
   void initState() {
     super.initState();
+    widget.model.acikOturumlarDegisti.addListener(_yukle);
     unawaited(_yukle());
+  }
+
+  @override
+  void dispose() {
+    widget.model.acikOturumlarDegisti.removeListener(_yukle);
+    super.dispose();
   }
 
   Future<void> _yukle() async {
@@ -599,12 +606,7 @@ class _DevamKartiState extends State<DevamKarti> {
     if (_mesgul) return;
     setState(() => _mesgul = true);
     try {
-      final rota = MaterialPageRoute<void>(
-        builder: (_) => a.sinav
-            ? DenemeEkrani(model: widget.model, plan: DenemePlani(adet: a.adet, sureDk: denemeSuresiDk(a.adet)), devam: a.oturum)
-            : SoruEkrani(model: widget.model, adet: a.adet, devam: a.oturum),
-      );
-      await Navigator.of(context).push(rota);
+      await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => oturumuSurdur(widget.model, a)));
     } finally {
       if (mounted) setState(() => _mesgul = false);
     }

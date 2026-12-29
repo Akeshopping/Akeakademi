@@ -52,6 +52,9 @@ class SahteSunucu {
   // ---- paket / AI ----
   bool paketli = false;
   int kalanDeneme = 3;
+  /// true: ücretsiz hesapta pratik oturumu, sunucudaki gibi min(istenen, kalan, stok) hakkı oturum AÇILIRKEN bir kez düşer; hak yoksa 402 (lib/soru-api.js).
+  bool hakIsler = false;
+  final List<String> oturumIstekleri = []; // gelen her /soru/oturum isteğinin `istek` kimliği (yinelenenler dahil)
   int kalanSoruHak = 12; // /api/hesap/ben ücretsiz kalan soru hakkı (0 = bugünkü hak bitti)
   bool aiKotaDoldu = false;
   final List<List<Map<String, dynamic>>> aiIstekleri = [];
@@ -382,13 +385,19 @@ class SahteSunucu {
           final m = ((veriAlanlari ?? belgeler)['mistakes']?['mistakes'] as Map?) ?? const {};
           if (tekrar.any((id) => !m.containsKey(id))) return _y(400, {'error': 'tekrar'});
         }
-        final verilen = sorular.where((q) => (tekrar == null || tekrar.contains(q['id'])) && !haric.contains(q['id'])).toList();
+        oturumIstekleri.add('${b['istek']}');
+        var verilen = sorular.where((q) => (tekrar == null || tekrar.contains(q['id'])) && !haric.contains(q['id'])).toList();
         if (verilen.isEmpty) return _y(503, {'error': 'banka_yok', 'message': 'Uygun soru yok.'});
         final anahtarIstek = '$hesapId|${b['istek']}';
         var oturum = istekOturum[anahtarIstek];
         if (oturum == null) {
           if (limitDoldu || (b['mod'] == 'exam' && !paketli && kalanDeneme < 1)) return _y(402, {'error': 'limit', 'message': 'Ücretsiz hakkın bitti.'});
           if (b['mod'] == 'exam' && !paketli) kalanDeneme--;
+          if (hakIsler && !paketli && b['mod'] == 'practice') {
+            if (kalanSoruHak < 1) return _y(402, {'error': 'limit', 'message': 'Ücretsiz hakkın bitti.'});
+            verilen = verilen.take([b['adet'] as int, kalanSoruHak].reduce((a, b) => a < b ? a : b)).toList();
+            kalanSoruHak -= verilen.length;
+          }
           kotaKullanilan++;
           oturum = 'o${kotaKullanilan.toString().padLeft(47, '0')}';
           istekOturum[anahtarIstek] = oturum;

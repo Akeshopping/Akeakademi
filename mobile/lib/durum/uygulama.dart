@@ -242,6 +242,17 @@ class UygulamaModeli extends ChangeNotifier {
     return v;
   }
 
+  /// Karışık test açılırken (yarım test sorgusu sürerken) ana düğme ikinci dokunuşu almaz.
+  bool karisikAciliyor = false;
+  void karisikAciliyorYap(bool v) {
+    if (karisikAciliyor == v) return;
+    karisikAciliyor = v;
+    notifyListeners();
+  }
+
+  /// Bir test ekranından dönülünce artar: "Kaldığın yerden devam et" kartı listesini yeniden okur.
+  final acikOturumlarDegisti = ValueNotifier<int>(0);
+
   /// Soru havuzunun özeti (ders → konu → soru sayısı). Uygulama açıkken bir kez okunur; okunamazsa boş kalır ve her konuda soru var sayılır.
   Ozet? havuz;
   Future<void>? _havuzIsi;

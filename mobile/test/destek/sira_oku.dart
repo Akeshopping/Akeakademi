@@ -8,7 +8,7 @@ String siraKarti(WidgetTester t) => t.widget<Text>(find.byKey(const ValueKey('ro
 
 /// Fark yoksa null; varsa okunabilir açıklama.
 String? siraFarki(WidgetTester t, Map<String, dynamic> a) {
-  final beklenenKart = a['sirada'] == null ? (a['haftalik'] == true ? 'Haftalık mini deneme hazır' : 'Bugünkü adımlar bitti') : a['sirada'] == 'hedef' ? 'Sırada soru çözmek var' : 'Sırada ${a['sirada']}';
+  final beklenenKart = a['sirada'] == null ? (a['haftalik'] == true ? 'Haftalık mini deneme hazır' : 'Bugünkü adımlar bitti') : a['sirada'] == 'hedef' ? 'Sırada karışık test' : 'Sırada ${a['sirada']}';
   final kart = siraKarti(t);
   final yazilar = [
     for (final e in find.descendant(of: find.byKey(const ValueKey('bugunun-programi'), skipOffstage: false), matching: find.byType(Text, skipOffstage: false), skipOffstage: false).evaluate())

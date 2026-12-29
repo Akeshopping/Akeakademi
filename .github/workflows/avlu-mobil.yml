@@ -3,19 +3,18 @@ name: Avlu mobil · hızlı denetim (çözümleme, test, ekran görüntüsü)
 # Yalnız bu tasarım dalında çalışır. Emülatör, simülatör ve gerçek cihaz işleri burada YOKTUR; onlar mobil.yml'dedir (tam-ci etiketi).
 on:
   push:
-    branches: ['tasarim/avlu-mobil']
-    paths: ['mobile/**', 'tasarim-2.2/**', '.github/workflows/avlu-mobil.yml']
+    branches: ['deneme/tek-kapi']   # GEÇİCİ: taşınmaz
 
 permissions:
   contents: read
 
 jobs:
   denetim:
-    concurrency: { group: avlu-mobil, cancel-in-progress: true }
+    concurrency: { group: deneme-tek-kapi, cancel-in-progress: true }
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
-      contents: write   # yalnız kanit/avlu-mobil dalına ekran görüntüsü eklenir (üzerine yazma yok)
+      contents: write   # yalnız kanit/tek-kapi dalına ekran görüntüsü eklenir (üzerine yazma yok)
     defaults:
       run:
         working-directory: mobile
@@ -73,13 +72,13 @@ jobs:
         run: |
           test -d gorsel-cikti || exit 0
           adres="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git clone -q --depth 1 --branch kanit/avlu-mobil "$adres" /tmp/kanit 2>/dev/null || { git init -q -b kanit/avlu-mobil /tmp/kanit; }
+          git clone -q --depth 1 --branch kanit/tek-kapi "$adres" /tmp/kanit 2>/dev/null || { git init -q -b kanit/tek-kapi /tmp/kanit; }
           cd /tmp/kanit
           rm -rf ekranlar && cp -r "$GITHUB_WORKSPACE/gorsel-cikti" ekranlar
           if [ -d "$GITHUB_WORKSPACE/onceki-cikti" ]; then rm -rf onceki && cp -r "$GITHUB_WORKSPACE/onceki-cikti" onceki; fi
           echo "Flutter widget görüntüleri, commit ${GITHUB_SHA::8}. Emülatör ya da cihaz kanıtı DEĞİLDİR." > OKU.md
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A && git commit -q -m "Avlu mobil ekran görüntüleri ${GITHUB_SHA::8} (widget, cihaz değil) [skip ci]" && git push -q "$adres" HEAD:refs/heads/kanit/avlu-mobil
+          git add -A && git commit -q -m "Avlu mobil ekran görüntüleri ${GITHUB_SHA::8} (widget, cihaz değil) [skip ci]" && git push -q "$adres" HEAD:refs/heads/kanit/tek-kapi
 
   acilis-ios:
     name: Açılış kanıtı · iPhone SİMÜLATÖRÜ (gerçek cihaz DEĞİL; yalnız commit iletisinde [acilis-ios] varsa)

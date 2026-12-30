@@ -53,6 +53,34 @@ Future<ui.Image> _varliktanOku(String yol) async {
   }
 }
 
+/// Kapı ve duvarın yükseklikleri (piksel). Uygulamanın açılışında bu iki görsel saydamsız dosyadan okunur: üst yarı renk, alt yarı saydamlık; yarılar 16'nın
+/// katına tamamlanmıştır (tasarim-2.2/kapi/cift.py). Saydam WebP'yi açmak yavaş tablette on kat uzun sürüyordu: kapı karesi 108 ms, duvar 330 ms; ondan büyük
+/// saydamsız saat karesi 11 ms (gerçek Lenovo Tab P12, 7ea3276e, matrix-1i0h2cxyn6jsu).
+const _saydamBoy = {'kapi': 798, 'duvar': 876};
+
+/// İki yarıyı tek saydam görüntüde birleştirir (ekran kartında, tek çizim). [cift] bırakılır.
+@visibleForTesting
+ui.Image saydamBirlestir(ui.Image cift, int boy) {
+  final en = cift.width.toDouble(), b = boy.toDouble(), yari = cift.height / 2, hedef = Rect.fromLTWH(0, 0, en, b), kayit = ui.PictureRecorder();
+  Canvas(kayit)
+    ..drawImageRect(cift, hedef, hedef, Paint())
+    ..drawImageRect(
+        cift,
+        Rect.fromLTWH(0, yari, en, b),
+        hedef,
+        Paint()
+          ..blendMode = BlendMode.dstIn
+          // Grinin değeri saydamlık olur; sıkıştırmanın uçlardaki 1-2 birimlik sapması tam 0'a ve tam 255'e çekilir.
+          ..colorFilter = const ColorFilter.matrix(<double>[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1.02, 0, 0, 0, -2.5]));
+  final resim = kayit.endRecording();
+  try {
+    return resim.toImageSync(cift.width, boy);
+  } finally {
+    resim.dispose();
+    cift.dispose();
+  }
+}
+
 double _s(double a, double b, double t) => ((t - a) / (b - a)).clamp(0.0, 1.0).toDouble();
 double _yum(double t) => t * t * (3 - 2 * t);
 double _gc(double t) => t < .5 ? 4 * t * t * t : 1 - math.pow(-2 * t + 2, 3) / 2;
@@ -222,15 +250,17 @@ class AcilisSahnesiState extends State<AcilisSahnesi> with SingleTickerProviderS
   Future<void> _hazirla(AkeTok t) async {
     final oku = widget.oku ?? AcilisSahnesi.testOku ?? _varliktanOku, koyu = t.koyu;
     String ad(String a, [int? no]) => avluGorseli(a, koyu: koyu, no: no);
+    Future<ui.Image> saydam(String y) async => saydamBirlestir(await oku(y), _saydamBoy[y.contains('/kapi-') ? 'kapi' : 'duvar']!);
     try {
       final sabitYol = switch (widget.tur) {
-        'esik' => [ad('avlu'), ad('duvar')],
+        'esik' => [ad('avlu')],
         'iz' => [ad('siva-golge'), ad('siva-isik')],
         'sayfa' => [ad('masa')],
         _ => <String>[],
       };
       final kareAdi = switch (widget.tur) { 'esik' => 'kapi', 'yogunlas' => 'saat', _ => null };
-      if (kareAdi != null) _akis = _KareAkisi([for (var i = 0; i < kKapiKareSayisi; i++) ad(kareAdi, i)], oku, _o);
+      final kapi = kareAdi == 'kapi';
+      if (kareAdi != null) _akis = _KareAkisi([for (var i = 0; i < kKapiKareSayisi; i++) ad(kapi ? 'cift/$kareAdi' : kareAdi, i)], kapi ? saydam : oku, _o);
       Future<T> olc<T>(Future<T> f) => f.whenComplete(() => _o.goruntuMs = _saat.elapsedMilliseconds);
       Future<Kitapcik> kitapcik() async {
         final bas = _saat.elapsedMilliseconds, k = await Kitapcik.hazirla(t, oku);
@@ -240,7 +270,7 @@ class AcilisSahnesiState extends State<AcilisSahnesi> with SingleTickerProviderS
         return k;
       }
 
-      final hazir = await Future.wait<Object?>([for (final y in sabitYol) olc(oku(y)), if (_akis != null) olc(_akis!.baslat()), if (widget.tur == 'sayfa') kitapcik()]);
+      final hazir = await Future.wait<Object?>([for (final y in sabitYol) olc(oku(y)), if (kapi) olc(saydam(ad('cift/duvar'))), if (_akis != null) olc(_akis!.baslat()), if (widget.tur == 'sayfa') kitapcik()]);
       final gorseller = hazir.whereType<ui.Image>().toList(), kitap = hazir.whereType<Kitapcik>().firstOrNull;
       if (_bitirildi || !mounted) {
         _o.gecHazirMs = _saat.elapsedMilliseconds;

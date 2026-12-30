@@ -37,11 +37,11 @@ Future<void> _parcalar(void Function(String) yaz) async {
   }
 
   for (var tekrar = 1; tekrar <= 2; tekrar++) {
-    for (final y in [avluGorseli('avlu', koyu: false), avluGorseli('duvar', koyu: false)]) {
+    for (final y in [avluGorseli('avlu', koyu: false), avluGorseli('duvar', koyu: false), avluGorseli('cift/duvar', koyu: false)]) {
       final u = await ms(() async => (await oku(y)).dispose());
       yaz('PARCA|$tekrar|$y tek=${u.toStringAsFixed(1)}');
     }
-    for (final ad in ['kapi', 'saat']) {
+    for (final ad in ['kapi', 'cift/kapi', 'saat']) {
       final yol = [for (var i = 0; i < 24; i++) avluGorseli(ad, koyu: false, no: i)];
       late ui.Image ilk;
       final tek = await ms(() async {

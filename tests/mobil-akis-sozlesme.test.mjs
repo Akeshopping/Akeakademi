@@ -19,7 +19,7 @@ test("özet → oturum → cevap → bitir: yalnız Bearer ile; anahtar cevaptan
   assert.equal(oz.s, 200); assert.equal(oz.j.dersler.mat.konular["Sayılar"].toplam > 0, true);
   const o = await m(tok, "oturum", { istek: yeniIstek(), mod: "practice", adet: 3, ders: "mat", konu: "Sayılar" });
   assert.equal(o.s, 200); assert.equal(o.j.sorular.length, 3);
-  for (const s of o.j.sorular) { assert.deepEqual(Object.keys(s).sort().filter(k => !["p"].includes(k)), ["d", "id", "o", "q", "s", "t"], "istemciye giden soruda a/x (cevap anahtarı) yok"); assert.equal(s.o.length, 5); }
+  for (const s of o.j.sorular) { assert.deepEqual(Object.keys(s).sort().filter(k => !["p", "ks"].includes(k)), ["d", "id", "o", "q", "s", "t"], "istemciye giden soruda a/x (cevap anahtarı) yok"); assert.ok(s.ks === undefined || s.ks === 1, "ks yalnız işarettir"); assert.equal(s.o.length, 5); }
   const s0 = o.j.sorular[0];
   const c = await m(tok, "cevap", { oturum: o.j.oturum, soru: s0.id, secim: 0 });
   assert.equal(c.s, 200); assert.equal(typeof c.j.dogru, "boolean"); assert.equal(typeof c.j.a, "number");

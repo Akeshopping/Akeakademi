@@ -1,0 +1,12 @@
+file:///home/runner/work/Akeakademi/Akeakademi/fabrika/web-banka-uret.mjs:14
+  catch (e) { throw Object.assign(new Error("Cevaplı kaynak git geçmişinde yok: önce `git fetch origin " + commit + "`"), { kod: "gecmis_yok" }); }
+                                  ^
+
+Error: Cevaplı kaynak git geçmişinde yok: önce `git fetch origin f390054bb3906aedc6faeb73b0e662fa2bfa3d0c`
+    at bankaCikar (file:///home/runner/work/Akeakademi/Akeakademi/fabrika/web-banka-uret.mjs:14:35)
+    at baslat (file:///home/runner/work/Akeakademi/Akeakademi/tests/uctan-uca/sunucu.mjs:24:17)
+    at async file:///home/runner/work/Akeakademi/Akeakademi/tests/uctan-uca/karisik.mjs:6:11 {
+  kod: 'gecmis_yok'
+}
+
+Node.js v22.24.0

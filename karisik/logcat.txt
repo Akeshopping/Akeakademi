@@ -1,0 +1,550 @@
+--------- beginning of kernel
+12-30 21:34:25.122 I/logd    (    0): logdr: UID=0 GID=0 PID=7936 b tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+--------- beginning of main
+12-30 21:34:32.373 D/StatusBarIconController( 3471): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 21:34:40.574 D/StatusBarIconController( 3471): ignoring old pipeline callback because the new wifi icon is enabled
+12-30 21:34:42.390 D/StatusBarIconController( 3471): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 21:34:43.521 D/StatusBarIconController( 3471): ignoring old pipeline callback because the new wifi icon is enabled
+--------- beginning of system
+12-30 21:34:49.085 D/ActivityManager(  554): sync unfroze 7030 com.google.android.gms for 3
+12-30 21:34:49.093 D/OomAdjuster(  554): Not killing cached processes
+12-30 21:34:49.222 D/ActivityManager(  554): sync unfroze 3638 com.google.android.dialer for 6
+12-30 21:34:49.269 I/ContentMaintenance( 7030): Internal cache bytes used: 0; limit: 100000000; download size: 0
+12-30 21:34:49.328 D/ConnectivityService(  554): requestNetwork for uid/pid:10130/3638 activeRequest: null callbackRequest: 184 [NetworkRequest [ REQUEST id=185, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 10130 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-30 21:34:49.340 D/WifiNetworkFactory(  554): got request NetworkRequest [ REQUEST id=185, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 10130 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-30 21:34:49.341 D/UntrustedWifiNetworkFactory(  554): got request NetworkRequest [ REQUEST id=185, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 10130 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-30 21:34:49.345 D/OemPaidWifiNetworkFactory(  554): got request NetworkRequest [ REQUEST id=185, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 10130 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-30 21:34:49.345 D/ConnectivityService(  554): NetReassign [185 : null → 100] [c 1] [a 7] [i 7]
+12-30 21:34:49.345 D/MultiInternetWifiNetworkFactory(  554): got request NetworkRequest [ REQUEST id=185, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 10130 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-30 21:34:49.349 I/ChimeraConfigurator( 7030): Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-30 21:34:49.354 I/RealtimeCacheCleanup( 7030): Beginning Realtime garbage collection.
+12-30 21:34:49.364 I/RealtimeCacheCleanup( 7030): Finished Realtime garbage collection.
+12-30 21:34:49.382 I/NetworkScheduler.Stats( 7011): Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:4 exec_start_elapsed_seconds: 605 [CONTEXT service_id=218 ]
+12-30 21:34:49.390 V/NFC     ( 7011): this device does not have NFC support
+12-30 21:34:49.395 W/TapAndPay( 7011): NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+12-30 21:34:49.395 W/TapAndPay( 7011): java.lang.NullPointerException: NfcAdapter is null
+12-30 21:34:49.395 W/TapAndPay( 7011): 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:152)
+12-30 21:34:49.395 W/TapAndPay( 7011): 	at cdoy.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 21:34:49.395 W/TapAndPay( 7011): 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-30 21:34:49.395 W/TapAndPay( 7011): 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-30 21:34:49.395 W/TapAndPay( 7011): 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-30 21:34:49.395 W/TapAndPay( 7011): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-30 21:34:49.395 W/TapAndPay( 7011): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-30 21:34:49.395 W/TapAndPay( 7011): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-30 21:34:49.395 W/TapAndPay( 7011): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-30 21:34:49.395 W/TapAndPay( 7011): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-30 21:34:49.395 W/TapAndPay( 7011): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 21:34:49.395 W/TapAndPay( 7011): 	at java.lang.Thread.run(Thread.java:1012)
+12-30 21:34:49.403 I/ChimeraConfigurator( 7030): Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-30 21:34:49.414 I/DialerConstellationSyncWorker( 3638): com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.startWork:66 starting work
+12-30 21:34:49.416 I/NetworkScheduler.Stats( 7011): Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:4 result: 3 elapsed_millis: 55 uptime_millis: 55 exec_start_elapsed_seconds: 605 [CONTEXT service_id=218 ]
+12-30 21:34:49.422 I/GmsDebugLogger( 7030): [73] 1801
+12-30 21:34:49.425 I/DialerCountryCodeProvider( 3638): com.android.dialer.businessvoice.verifiedcall.impl.i18n.CountryCodeProvider.getSimCountryCodeInternal:85 returning Redacted-2-chars
+12-30 21:34:49.428 I/DialerCachedVerifiedNumberProvider( 3638): com.android.dialer.businessvoice.verifiedcall.impl.constellation.CachedVerifiedNumberProvider.refreshConstellationInfo:190 Retrieving constellation info and refreshing the cache.
+12-30 21:34:49.436 W/ZappDownloader( 7030): No successful module downloads for requested features [vision.ocr].
+12-30 21:34:49.437 I/GmsDebugLogger( 7030): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-30 21:34:49.449 W/ChimeraConfigService( 7030): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-30 21:34:49.449 I/GmsDebugLogger( 7030): [83] 1 [vision.ocr]
+12-30 21:34:49.455 W/Vision  ( 7030): Request for optional module download of ocr failed. Request again.
+12-30 21:34:49.455 W/Vision  ( 7030): Would have logged:
+12-30 21:34:49.455 W/Vision  ( 7030): # dsae@37884fe7
+12-30 21:34:49.457 I/Vision  ( 7030): Schedule retrying download ocr at 606067 with backoff 160 seconds
+12-30 21:34:49.473 D/BoundBrokerSvc( 7030): onBind: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
+12-30 21:34:49.473 D/BoundBrokerSvc( 7030): Loading bound service for intent: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
+12-30 21:34:49.498 I/NetworkScheduler.Stats( 7011): Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService started execution. cause:5 exec_start_elapsed_seconds: 606 [CONTEXT service_id=218 ]
+12-30 21:34:49.556 D/ActivityManager(  554): sync unfroze 4435 com.google.android.gms.unstable for 6
+12-30 21:34:49.558 W/ProcessStats(  554): Tracking association SourceState{c0d3c85 com.google.android.gms.persistent/10128 BFgs #15324} whose proc state 4 is better than process ProcessState{dbef754 com.google.android.gms.unstable/10128 pkg=com.google.android.gms} proc state 14 (2 skipped)
+12-30 21:34:49.592 D/BoundBrokerSvc( 7030): onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-30 21:34:49.593 D/BoundBrokerSvc( 7030): Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-30 21:34:49.595 D/BoundBrokerSvc( 7030): onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-30 21:34:49.600 E/constellation( 7030): [api_verify_phone_operation] Failed to generate Client Signature
+12-30 21:34:49.600 E/constellation( 7030): acwp: Stored private key deleted
+12-30 21:34:49.600 E/constellation( 7030): 	at acos.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-30 21:34:49.600 E/constellation( 7030): 	at acos.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-30 21:34:49.600 E/constellation( 7030): 	at acoa.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+12-30 21:34:49.600 E/constellation( 7030): 	at acoa.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):12)
+12-30 21:34:49.600 E/constellation( 7030): 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-30 21:34:49.600 E/constellation( 7030): 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-30 21:34:49.600 E/constellation( 7030): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-30 21:34:49.600 E/constellation( 7030): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-30 21:34:49.600 E/constellation( 7030): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-30 21:34:49.600 E/constellation( 7030): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-30 21:34:49.600 E/constellation( 7030): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-30 21:34:49.600 E/constellation( 7030): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 21:34:49.600 E/constellation( 7030): 	at java.lang.Thread.run(Thread.java:1012)
+12-30 21:34:49.603 W/DialerVerifiedNumberProvider( 3638): com.android.dialer.businessvoice.verifiedcall.impl.constellation.VerifiedNumberProvider.lambda$getConstellationResponse$1:155 Failed to get constellation token.
+12-30 21:34:49.603 W/DialerVerifiedNumberProvider( 3638): nkq: 5004: 
+12-30 21:34:49.603 W/DialerVerifiedNumberProvider( 3638): 	at nov.au(PG:1)
+12-30 21:34:49.603 W/DialerVerifiedNumberProvider( 3638): 	at nnf.g(PG:2)
+12-30 21:34:49.603 W/DialerVerifiedNumberProvider( 3638): 	at npo.a(Unknown Source:2)
+12-30 21:34:49.603 W/DialerVerifiedNumberProvider( 3638): 	at npy.dm(PG:9)
+12-30 21:34:49.603 W/DialerVerifiedNumberProvider( 3638): 	at ncz.onTransact(PG:4)
+12-30 21:34:49.603 W/DialerVerifiedNumberProvider( 3638): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-30 21:34:49.603 W/DialerVerifiedNumberProvider( 3638): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-30 21:34:49.610 W/DialerConstellationSyncWorker( 3638): com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.lambda$syncConstellation$2:110 Constellation api request failed, status code: 5004
+12-30 21:34:49.612 I/WM-WorkerWrapper( 3638): Worker result RETRY for Work [ id=d960adfc-7d0a-4c35-a9b5-2d03945935a7, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker } ]
+12-30 21:34:49.716 I/resolv  (  360): GetAddrInfoHandler::run: {100 786532 100 983140 10128 0}
+12-30 21:34:49.717 D/TrafficStats( 4435): tagSocket(109) with statsTag=0x1809, statsUid=-1
+12-30 21:34:49.778 W/libc    ( 4435): Access denied finding property "persist.adb.tls_server.enable"
+12-30 21:34:49.779 W/libc    ( 4435): Access denied finding property "service.adb.tls.port"
+12-30 21:34:49.775 W/binder:4435_C( 4435): type=1400 audit(0.0:48): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=292 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-30 21:34:49.775 W/binder:4435_C( 4435): type=1400 audit(0.0:49): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=60 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-30 21:34:49.806 W/GmsUrlRequestImpl( 7011): Content-Type header is overwritten.
+12-30 21:34:49.827 I/resolv  (  360): GetAddrInfoHandler::run: {100 786532 100 983140 10128 0}
+12-30 21:34:49.829 I/resolv  (  360): res_nmkquery: (QUERY, IN, AAAA)
+12-30 21:34:49.830 I/resolv  (  360): res_nmkquery: (QUERY, IN, A)
+12-30 21:34:49.833 I/resolv  (  360): resolv_cache_lookup: FOUND IN CACHE entry=0x790b35a0b390
+12-30 21:34:49.833 I/resolv  (  360): doQuery: rcode=0, ancount=8, return value=264
+12-30 21:34:49.869 I/resolv  (  360): res_nsend: used send_dg 168 terrno: 0
+12-30 21:34:49.869 I/resolv  (  360): doQuery: rcode=0, ancount=8, return value=168
+12-30 21:34:49.879 D/TrafficStats( 7011): tagSocket(136) with statsTag=0x401, statsUid=10128
+12-30 21:34:49.990 W/GLSUser ( 7011): [AppCertManager] Exception while requesting key: 
+12-30 21:34:49.990 W/GLSUser ( 7011): java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at dlnv.s(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at dlnv.get(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at oub.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):78)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at otz.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at otu.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at otx.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at lzq.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at java.lang.Thread.run(Thread.java:1012)
+12-30 21:34:49.990 W/GLSUser ( 7011): Caused by: avvw: Parse Proto Exception.
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at avxk.onSucceeded(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at jf.onSucceeded(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):0)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at ie.run(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):4)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	... 6 more
+12-30 21:34:49.990 W/GLSUser ( 7011): Caused by: dzfz: Protocol message contained an invalid tag (zero).
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at dzdb.k(:com.google.android.gms@231818047@23.18.18 (190800-535401451):13)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at dzha.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):47)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at dzha.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):45)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at dzfd.A(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at dzex.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at dzcx.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at dzcx.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at dzcx.n(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at avwn.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-30 21:34:49.990 W/GLSUser ( 7011): 	... 9 more
+12-30 21:34:50.005 I/NetworkScheduler.Stats( 7011): Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService finished executing. cause:5 result: 3 elapsed_millis: 517 uptime_millis: 518 exec_start_elapsed_seconds: 606 [CONTEXT service_id=218 ]
+12-30 21:34:52.359 D/StatusBarIconController( 3471): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 21:34:54.842 D/OomAdjuster(  554): Not killing cached processes
+12-30 21:34:57.424 D/BtGatt.ScanManager( 1132): regularScanTimeout - client scan time was too long
+12-30 21:34:57.431 W/BtGatt.ScanManager( 1132): Moving filtered scan client to downgraded scan (scannerId 3)
+12-30 21:34:57.488 D/BtGatt.ScanManager( 1132): configureRegularScanParams() - queue=3
+12-30 21:34:57.510 I/bt_stack( 1132): [INFO:le_scanning_manager.cc(168)] Scan in shim layer stopped
+12-30 21:34:57.514 I/bluetooth( 1132): packages/modules/Bluetooth/system/gd/hci/le_address_manager.cc:193 unregister_client: Client unregistered
+12-30 21:34:57.515 I/bluetooth( 1132): packages/modules/Bluetooth/system/gd/hci/le_address_manager.cc:197 unregister_client: Cancelled address rotation alarm
+12-30 21:34:57.516 D/BtGatt.ScanManager( 1132): Start gattClientScanNative with old scanMode 1 new scanMode 0 ( in MS: 1400 / 140, in scan unit: 2240 / 224 ) [ScanClient scanModeApp 1 scanModeUsed 0 [appScanStats com.google.uid.shared:10128]]
+12-30 21:34:57.516 I/bt_stack( 1132): [INFO:le_scanning_manager.cc(346)] SetScanParameters in shim layer
+12-30 21:34:57.516 I/bt_stack( 1132): [INFO:le_scanning_manager.cc(168)] Scan in shim layer started
+12-30 21:34:57.526 I/bluetooth( 1132): packages/modules/Bluetooth/system/gd/hci/le_scanning_manager.cc:588 stop_scan: Scanning already stopped, return!
+12-30 21:34:57.527 D/BtGatt.GattService( 1132): onScanParamSetupCompleted : 0
+12-30 21:34:57.528 I/bluetooth( 1132): packages/modules/Bluetooth/system/gd/hci/le_address_manager.cc:175 register_client: Scheduled address rotation for first client registered
+12-30 21:34:57.528 I/bluetooth( 1132): packages/modules/Bluetooth/system/gd/hci/le_address_manager.cc:178 register_client: Client registered
+12-30 21:34:58.536 W/healthd (    0): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-30 21:34:59.165 D/ActivityManager(  554): freezing 4533 com.google.android.apps.wellbeing
+12-30 21:34:59.935 D/ActivityManager(  554): freezing 3638 com.google.android.dialer
+12-30 21:35:00.407 I/AiAiEcho( 3509): Predicting[0]: 
+12-30 21:35:00.407 I/AiAiEcho( 3509): EchoTargets: 
+12-30 21:35:00.407 I/AiAiEcho( 3509): Filtered by AiAi flag check: 
+12-30 21:35:00.409 I/AiAiEcho( 3509): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-30 21:35:00.416 D/EGL_emulation( 3471): app_time_stats: avg=60101.57ms min=60101.57ms max=60101.57ms count=1
+12-30 21:35:00.421 I/AiAiEcho( 3509): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 21:35:00.428 W/PageIndicator( 3471): Total number of pages invalid: 0. Assuming 1 page.
+12-30 21:35:00.941 I/ndroid.systemui( 3471): Background young concurrent copying GC freed 122590(6396KB) AllocSpace objects, 36(720KB) LOS objects, 28% free, 18MB/25MB, paused 5.473ms,143us total 870.451ms
+12-30 21:35:02.351 D/StatusBarIconController( 3471): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 21:35:04.531 D/OomAdjuster(  554): Not killing cached processes
+12-30 21:35:04.896 D/ActivityManager(  554): freezing 4435 com.google.android.gms.unstable
+12-30 21:35:06.508 D/ActivityManager(  554): freezing 7030 com.google.android.gms
+12-30 21:35:12.377 D/StatusBarIconController( 3471): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 21:35:22.371 D/StatusBarIconController( 3471): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 21:35:32.379 D/StatusBarIconController( 3471): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 21:35:32.488 D/EGL_emulation( 3471): app_time_stats: avg=32070.79ms min=32070.79ms max=32070.79ms count=1
+12-30 21:35:42.372 D/StatusBarIconController( 3471): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 21:35:52.729 D/StatusBarIconController( 3471): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 21:35:53.660 D/StatusBarIconController( 3471): ignoring old pipeline callback because the new wifi icon is enabled
+12-30 21:35:56.755 D/StatusBarIconController( 3471): ignoring old pipeline callback because the new wifi icon is enabled
+12-30 21:35:58.535 W/healthd (    0): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-30 21:36:00.223 I/AiAiEcho( 3509): Predicting[0]: 
+12-30 21:36:00.224 I/AiAiEcho( 3509): EchoTargets: 
+12-30 21:36:00.224 I/AiAiEcho( 3509): Filtered by AiAi flag check: 
+12-30 21:36:00.225 I/AiAiEcho( 3509): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-30 21:36:00.230 I/AiAiEcho( 3509): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 21:36:00.234 W/PageIndicator( 3471): Total number of pages invalid: 0. Assuming 1 page.
+12-30 21:36:00.480 D/EGL_emulation( 3471): app_time_stats: avg=27991.86ms min=27991.86ms max=27991.86ms count=1
+12-30 21:36:02.358 D/StatusBarIconController( 3471): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 21:36:12.378 D/StatusBarIconController( 3471): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 21:36:12.611 D/EGL_emulation( 3471): app_time_stats: avg=12129.17ms min=12129.17ms max=12129.17ms count=1
+12-30 21:36:22.383 D/StatusBarIconController( 3471): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 21:36:23.795 I/ActivityManager(  554): Killing 4894:com.google.android.rkpdapp/u0a187 (adj 975): empty #17
+12-30 21:36:23.805 I/ActivityManager(  554): Killing 5754:com.google.android.apps.messaging/u0a131 (adj 925): empty #18
+12-30 21:36:23.815 I/ActivityManager(  554): Killing 6918:com.android.settings/1000 (adj 985): empty #19
+12-30 21:36:23.818 I/ActivityManager(  554): Killing 6516:com.google.android.settings.intelligence/u0a118 (adj 935): empty #20
+12-30 21:36:23.821 I/ActivityManager(  554): Killing 2010:com.google.android.youtube/u0a138 (adj 935): empty #21
+12-30 21:36:23.827 I/ActivityManager(  554): Killing 5496:com.google.android.gm/u0a144 (adj 945): empty #22
+12-30 21:36:23.831 I/ActivityManager(  554): Killing 6459:com.google.android.googlequicksearchbox/u0a132 (adj 945): empty #23
+12-30 21:36:23.833 I/ActivityManager(  554): Killing 5786:com.google.android.marvin.talkback/u0a139 (adj 955): empty #24
+12-30 21:36:23.834 I/ActivityManager(  554): Killing 2980:com.google.android.tts/u0a150 (adj 955): empty #25
+12-30 21:36:23.838 I/ActivityManager(  554): Killing 5153:com.google.android.configupdater/u0a129 (adj 999): empty #26
+12-30 21:36:23.841 I/ActivityManager(  554): Killing 2011:com.google.android.partnersetup/u0a124 (adj 965): empty #27
+12-30 21:36:23.843 I/ActivityManager(  554): Killing 2333:com.google.android.as.oss/u0a121 (adj 999): empty #28
+12-30 21:36:23.844 I/ActivityManager(  554): Killing 6432:com.google.android.webview/u0a133 (adj 999): empty #29
+12-30 21:36:23.845 I/ActivityManager(  554): Killing 5784:com.google.android.healthconnect.controller/u0a188 (adj 999): empty #30
+12-30 21:36:23.846 I/ActivityManager(  554): Killing 5738:com.android.emergency/u0a165 (adj 999): empty #31
+12-30 21:36:23.847 I/ActivityManager(  554): Killing 3440:com.google.android.devicelockcontroller/u0a171 (adj 999): empty #32
+12-30 21:36:23.850 I/ActivityManager(  554): Killing 3129:com.android.providers.calendar/u0a90 (adj 999): empty #33
+12-30 21:36:23.851 I/ActivityManager(  554): Killing 5082:com.android.shell/2000 (adj 999): empty #34
+12-30 21:36:23.852 I/ActivityManager(  554): Killing 5025:com.android.dynsystem:dynsystem/1000 (adj 999): empty #35
+12-30 21:36:23.854 I/ActivityManager(  554): Killing 3575:com.android.imsserviceentitlement/u0a117 (adj 999): empty #36
+12-30 21:36:23.855 I/ActivityManager(  554): Killing 4989:com.android.dynsystem/1000 (adj 999): empty #37
+12-30 21:36:23.856 I/ActivityManager(  554): Killing 2229:com.android.managedprovisioning/u0a98 (adj 999): empty #38
+12-30 21:36:23.857 I/ActivityManager(  554): Killing 1313:com.google.android.cellbroadcastreceiver/u0a182 (adj 999): empty #39
+12-30 21:36:23.860 I/ActivityManager(  554): Killing 4944:com.android.camera2/u0a146 (adj 999): empty #40
+12-30 21:36:23.863 I/ActivityManager(  554): Killing 4279:com.google.android.onetimeinitializer/u0a126 (adj 999): empty #41
+12-30 21:36:23.865 I/ActivityManager(  554): Killing 4206:com.android.traceur/u0a116 (adj 999): empty #42
+12-30 21:36:23.866 I/ActivityManager(  554): Killing 3342:com.android.carrierdefaultapp/u0a107 (adj 999): empty #43
+12-30 21:36:23.867 I/ActivityManager(  554): Killing 2964:com.google.android.webview:webview_service/u0a133 (adj 999): empty #44
+12-30 21:36:23.869 I/ActivityManager(  554): Killing 1562:com.android.carrierconfig/u0a164 (adj 999): empty #45
+12-30 21:36:23.870 I/ActivityManager(  554): Killing 2157:com.android.printspooler/u0a104 (adj 999): empty #46
+12-30 21:36:23.871 I/ActivityManager(  554): Killing 1932:com.google.android.googlesdksetup/u0a158 (adj 999): empty #47
+12-30 21:36:23.872 I/ActivityManager(  554): Killing 2186:com.android.localtransport/1000 (adj 999): empty #48
+12-30 21:36:23.874 I/ActivityManager(  554): Killing 1382:com.android.cellbroadcastreceiver/u0a91 (adj 999): empty #49
+12-30 21:36:23.874 I/ActivityManager(  554): Killing 1261:com.android.bluetooth/1002 (adj 999): empty #50
+12-30 21:36:23.877 W/ProcessStats(  554): Tracking association SourceState{32942fa com.google.android.googlequicksearchbox:search/10132 BTop #15351} whose proc state 2 is better than process ProcessState{eb181a7 com.google.android.googlequicksearchbox:interactor/10132 pkg=com.google.android.googlequicksearchbox} proc state 4 (11 skipped)
+12-30 21:36:23.916 I/BgTaskExecutorImpl( 3552): Starting EXCLUSIVE background task UPLOAD_ASSISTANT_DEVICE_SETTINGS.
+12-30 21:36:23.949 I/NetworkRecognitionRnr( 3552): Using pair HTTP connection
+12-30 21:36:23.957 W/LocationOracle( 3552): getBestLocation(): no location is available
+12-30 21:36:23.980 I/libprocessgroup(  554): Successfully killed process cgroup uid 10187 pid 4894 in 158ms
+12-30 21:36:24.259 I/A       ( 3552): [Upload] Connected
+12-30 21:36:24.268 W/CronetNetworkRqstWrppr( 3552): Upload request without a content type.
+12-30 21:36:24.294 D/BtGatt.ScanManager( 1132): uid 10128 isForeground true scanMode -1
+12-30 21:36:24.295 D/BtGatt.ScanManager( 1132): uid 10128 isForeground true scanMode -1
+12-30 21:36:24.372 W/LocationOracle( 3552): No location returned by GMS core getLastLocation()
+12-30 21:36:24.375 E/A       ( 3552): onError
+12-30 21:36:24.375 E/A       ( 3552): com.google.android.apps.gsa.shared.speech.a.m: errorCode: 65561, engine: 2
+12-30 21:36:24.375 E/A       ( 3552): 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:3)
+12-30 21:36:24.375 E/A       ( 3552): 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-30 21:36:24.375 E/A       ( 3552): 	at com.google.cd.g.a.f.e(PG:2)
+12-30 21:36:24.375 E/A       ( 3552): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-30 21:36:24.375 E/A       ( 3552): 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-30 21:36:24.375 E/A       ( 3552): 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-30 21:36:24.375 E/A       ( 3552): 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-30 21:36:24.375 E/A       ( 3552): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-30 21:36:24.375 E/A       ( 3552): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-30 21:36:24.375 E/A       ( 3552): 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-30 21:36:24.375 E/A       ( 3552): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-30 21:36:24.375 E/A       ( 3552): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-30 21:36:24.375 E/A       ( 3552): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-30 21:36:24.375 E/A       ( 3552): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-30 21:36:24.375 E/A       ( 3552): 	at java.lang.Thread.run(Thread.java:1012)
+12-30 21:36:24.375 E/A       ( 3552): 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-30 21:36:24.375 E/A       ( 3552): Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+12-30 21:36:24.375 E/A       ( 3552): 	... 15 more
+12-30 21:36:24.375 E/A       ( 3552): Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+12-30 21:36:24.375 E/A       ( 3552): 	at com.google.android.apps.gsa.assistant.shared.n.h.a(PG:5)
+12-30 21:36:24.375 E/A       ( 3552): 	at com.google.android.apps.gsa.s3.producers.j.hE(PG:2)
+12-30 21:36:24.375 E/A       ( 3552): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:16)
+12-30 21:36:24.375 E/A       ( 3552): 	... 12 more
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): Exception in upload method
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): com.google.android.apps.gsa.shared.r.d: Error code: 262182
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.android.apps.gsa.shared.ab.bk.d(PG:5)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.android.libraries.gsa.c.a.ar.d(PG:1)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.android.libraries.gsa.c.a.bo.b(PG:5)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.android.libraries.gsa.c.a.e.a(PG:2)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.android.libraries.gsa.c.a.a.run(PG:2)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.i(PG:1)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.l(PG:12)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.m(PG:2)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.j.a(PG:1)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.l(PG:3)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.m(PG:2)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.j.a(PG:1)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.l(PG:3)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.m(PG:2)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.j.a(PG:1)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.l(PG:3)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.m(PG:2)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.j.a(PG:1)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.l(PG:3)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.m(PG:2)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.c.a(PG:1)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.l(PG:3)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.bu.cancel(PG:1)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.cancel(PG:17)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.android.apps.gsa.staticplugins.bk.b.h.run(PG:2)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.i(PG:1)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.l(PG:12)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.m(PG:2)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.j.a(PG:1)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.l(PG:3)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.android.apps.gsa.shared.util.c.aj.a(PG:2)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.l(PG:3)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.m(PG:2)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.c.a(PG:1)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.l(PG:3)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.android.apps.gsa.s3.o.c(PG:2)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.android.apps.gsa.s3.r.a(PG:1)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.android.apps.gsa.staticplugins.dc.a.c.e(PG:2)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.android.apps.gsa.staticplugins.dc.a.c.c(PG:3)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:5)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.cd.g.a.f.e(PG:2)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at java.lang.Thread.run(Thread.java:1012)
+12-30 21:36:24.383 E/cr_CronetUrlRequestContext( 3552): 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-30 21:36:24.383 I/NetworkRecognitionRnr( 3552): Using pair HTTP connection
+12-30 21:36:24.385 I/A       ( 3552): [Upload] Connected
+12-30 21:36:24.388 W/A       ( 3552): Failed to sync device settings.
+12-30 21:36:24.388 I/A       ( 3552): Retrying to sync device settings.
+12-30 21:36:24.409 W/JobScheduler(  554): Job didn't exist in JobStore: 9ada4b6 #u0a132/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-30 21:36:25.274 I/binder  (    0): undelivered transaction 858608, process died.
+12-30 21:36:25.275 I/binder  (    0): undelivered transaction 858981, process died.
+12-30 21:36:25.278 I/binder  (    0): undelivered transaction 858985, process died.
+12-30 21:36:25.288 I/binder  (    0): undelivered transaction 784582, process died.
+12-30 21:36:25.289 I/binder  (    0): undelivered transaction 792066, process died.
+12-30 21:36:25.290 I/binder  (    0): undelivered transaction 797698, process died.
+12-30 21:36:25.291 I/binder  (    0): undelivered transaction 881364, process died.
+12-30 21:36:25.117 I/Zygote  (  361): Process 5496 exited due to signal 9 (Killed)
+12-30 21:36:25.122 D/DisplayManagerService(  554): Drop pending events for gone uid 10144
+12-30 21:36:25.148 I/ActivityManager(  554): Killing 2293:com.google.android.contacts/u0a155 (adj 985): empty #17
+12-30 21:36:25.151 I/ActivityManager(  554): Killing 2274:com.google.process.gapps/u0a128 (adj 985): empty #18
+12-30 21:36:25.614 I/binder  (    0): undelivered transaction 881394, process died.
+12-30 21:36:25.616 I/binder  (    0): undelivered transaction 303985, process died.
+12-30 21:36:25.618 I/binder  (    0): undelivered transaction 881381, process died.
+12-30 21:36:25.447 D/DisplayManagerService(  554): Drop pending events for gone uid 2000
+12-30 21:36:25.450 I/Zygote  (  361): Process 3342 exited due to signal 9 (Killed)
+12-30 21:36:25.454 I/Zygote  (  361): Process 5082 exited due to signal 9 (Killed)
+12-30 21:36:25.455 D/DisplayManagerService(  554): Drop pending events for gone uid 10090
+12-30 21:36:25.455 I/Zygote  (  361): Process 3129 exited due to signal 9 (Killed)
+12-30 21:36:25.457 D/DisplayManagerService(  554): Drop pending events for gone uid 10107
+12-30 21:36:25.462 I/Zygote  (  361): Process 4944 exited due to signal 9 (Killed)
+12-30 21:36:25.465 D/DisplayManagerService(  554): Drop pending events for gone uid 10146
+12-30 21:36:25.467 I/Zygote  (  361): Process 5025 exited due to signal 9 (Killed)
+12-30 21:36:25.468 D/DisplayManagerService(  554): Drop pending events for gone uid 10129
+12-30 21:36:25.472 I/Zygote  (  361): Process 5153 exited due to signal 9 (Killed)
+12-30 21:36:25.479 D/DisplayManagerService(  554): Drop pending events for gone uid 10117
+12-30 21:36:25.485 I/Zygote  (  361): Process 3575 exited due to signal 9 (Killed)
+12-30 21:36:25.486 I/Zygote  (  361): Process 6918 exited due to signal 9 (Killed)
+12-30 21:36:25.490 D/DisplayManagerService(  554): Drop pending events for gone uid 10164
+12-30 21:36:25.491 I/Zygote  (  361): Process 1562 exited due to signal 9 (Killed)
+12-30 21:36:25.497 D/DisplayManagerService(  554): Drop pending events for gone uid 10104
+12-30 21:36:25.497 I/Zygote  (  361): Process 2157 exited due to signal 9 (Killed)
+12-30 21:36:25.500 I/Zygote  (  361): Process 6432 exited due to signal 9 (Killed)
+12-30 21:36:25.506 D/DisplayManagerService(  554): Drop pending events for gone uid 10187
+12-30 21:36:25.510 I/Zygote  (  361): Process 1261 exited due to signal 9 (Killed)
+12-30 21:36:25.511 I/Zygote  (  361): Process 4894 exited due to signal 9 (Killed)
+12-30 21:36:25.513 I/libprocessgroup(  554): Successfully killed process cgroup uid 10131 pid 5754 in 0ms
+12-30 21:36:25.551 I/Zygote  (  361): Process 1382 exited due to signal 9 (Killed)
+12-30 21:36:25.551 D/DisplayManagerService(  554): Drop pending events for gone uid 10091
+12-30 21:36:25.556 D/DisplayManagerService(  554): Drop pending events for gone uid 10124
+12-30 21:36:25.558 I/Zygote  (  361): Process 2011 exited due to signal 9 (Killed)
+12-30 21:36:25.566 D/DisplayManagerService(  554): Drop pending events for gone uid 10098
+12-30 21:36:25.567 I/Zygote  (  361): Process 2229 exited due to signal 9 (Killed)
+12-30 21:36:25.569 D/DisplayManagerService(  554): Drop pending events for gone uid 10171
+12-30 21:36:25.576 I/Zygote  (  361): Process 3440 exited due to signal 9 (Killed)
+12-30 21:36:25.586 I/Zygote  (  361): Process 4206 exited due to signal 9 (Killed)
+12-30 21:36:25.588 D/DisplayManagerService(  554): Drop pending events for gone uid 10118
+12-30 21:36:25.589 I/Zygote  (  361): Process 6516 exited due to signal 9 (Killed)
+12-30 21:36:25.589 D/DisplayManagerService(  554): Drop pending events for gone uid 10116
+12-30 21:36:25.643 I/Zygote  (  361): Process 4989 exited due to signal 9 (Killed)
+12-30 21:36:25.666 I/Zygote  (  361): Process 2274 exited due to signal 9 (Killed)
+12-30 21:36:25.703 D/DisplayManagerService(  554): Drop pending events for gone uid 10139
+12-30 21:36:25.726 D/DisplayManagerService(  554): Drop pending events for gone uid 10126
+12-30 21:36:25.735 I/Zygote  (  361): Process 5786 exited due to signal 9 (Killed)
+12-30 21:36:25.748 D/DisplayManagerService(  554): Drop pending events for gone uid 10155
+12-30 21:36:25.753 I/Zygote  (  361): Process 2293 exited due to signal 9 (Killed)
+12-30 21:36:25.769 I/Zygote  (  361): Process 4279 exited due to signal 9 (Killed)
+12-30 21:36:25.775 I/StatusBarManagerService(  554): binder died for pkg=com.google.android.googlesdksetup
+12-30 21:36:25.776 D/DisplayManagerService(  554): Drop pending events for gone uid 10158
+12-30 21:36:25.778 I/Zygote  (  361): Process 1932 exited due to signal 9 (Killed)
+12-30 21:36:25.827 D/DisplayManagerService(  554): Drop pending events for gone uid 10188
+12-30 21:36:25.830 I/Zygote  (  361): Process 5784 exited due to signal 9 (Killed)
+12-30 21:36:25.835 I/Zygote  (  361): Process 2186 exited due to signal 9 (Killed)
+12-30 21:36:25.838 I/Zygote  (  361): Process 2333 exited due to signal 9 (Killed)
+12-30 21:36:25.839 D/DisplayManagerService(  554): Drop pending events for gone uid 10121
+12-30 21:36:25.858 D/DisplayManagerService(  554): Drop pending events for gone uid 10182
+12-30 21:36:25.862 I/Zygote  (  361): Process 1313 exited due to signal 9 (Killed)
+12-30 21:36:25.865 D/DisplayManagerService(  554): Drop pending events for gone uid 10165
+12-30 21:36:25.866 I/Zygote  (  361): Process 5738 exited due to signal 9 (Killed)
+12-30 21:36:25.868 D/DisplayManagerService(  554): Drop pending events for gone uid 10133
+12-30 21:36:25.872 I/Zygote  (  361): Process 2964 exited due to signal 9 (Killed)
+12-30 21:36:25.897 I/MediaSessionStack(  554): removeSession | record: com.google.android.youtube/YouTube playerlib (userId=0)
+12-30 21:36:25.898 I/Zygote  (  361): Process 2010 exited due to signal 9 (Killed)
+12-30 21:36:25.898 D/ConnectivityService(  554): releasing NetworkRequest [ REQUEST id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10138 RequestorUid: 10138 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ] (release request)
+12-30 21:36:25.900 D/ActivityManager(  554): sync unfroze 2924 com.android.chrome for 5
+12-30 21:36:25.905 D/ConnectivityService(  554): releasing NetworkRequest [ REQUEST id=58, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10138 RequestorUid: 10138 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ] (release request)
+12-30 21:36:25.905 D/ConnectivityService(  554): releasing NetworkRequest [ REQUEST id=43, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10138 RequestorUid: 10138 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ] (release request)
+12-30 21:36:25.905 D/ConnectivityService(  554): releasing NetworkRequest [ REQUEST id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10138 RequestorUid: 10138 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ] (release request)
+12-30 21:36:25.909 D/DisplayManagerService(  554): Drop pending events for gone uid 10138
+12-30 21:36:25.915 V/MediaPlayerList( 1132): onActiveSessionsChanged: number of controllers: 0
+12-30 21:36:25.915 V/MediaPlayerList( 1132): onActiveSessionsChanged: number of controllers: 0
+12-30 21:36:25.925 D/AvrcpTargetJni( 1132): sendPlayerSettingsNative
+12-30 21:36:25.927 I/bt_stack( 1132): [INFO:avrcp_service.cc(551)] virtual void bluetooth::avrcp::AvrcpService::SendPlayerSettingsChanged(std::vector<PlayerAttribute>, std::vector<uint8_t>)
+12-30 21:36:25.927 I/bt_stack( 1132): [INFO:avrcp_service.cc(565)] attribute=PlayerAttribute::REPEAT : value=PlayerRepeatValue::OFF
+12-30 21:36:25.927 I/bt_stack( 1132): attribute=PlayerAttribute::SHUFFLE : value=PlayerShuffleValue::OFF
+12-30 21:36:25.927 I/bt_stack( 1132): 
+12-30 21:36:25.933 I/Zygote  (  361): Process 5754 exited due to signal 9 (Killed)
+12-30 21:36:25.936 D/ConnectivityService(  554): releasing NetworkRequest [ REQUEST id=163, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.apps.messaging UnderlyingNetworks: Null] ] (release request)
+12-30 21:36:25.938 I/libprocessgroup(  554): Successfully killed process cgroup uid 1000 pid 6918 in 0ms
+12-30 21:36:25.938 I/libprocessgroup(  554): Successfully killed process cgroup uid 10118 pid 6516 in 0ms
+12-30 21:36:25.938 I/libprocessgroup(  554): Successfully killed process cgroup uid 10138 pid 2010 in 0ms
+12-30 21:36:25.939 I/libprocessgroup(  554): Successfully killed process cgroup uid 10144 pid 5496 in 0ms
+12-30 21:36:25.939 I/libprocessgroup(  554): Successfully killed process cgroup uid 10132 pid 6459 in 0ms
+12-30 21:36:25.952 I/Zygote  (  361): Process 6459 exited due to signal 9 (Killed)
+12-30 21:36:25.955 I/libprocessgroup(  554): Successfully killed process cgroup uid 10139 pid 5786 in 0ms
+12-30 21:36:25.955 I/libprocessgroup(  554): Successfully killed process cgroup uid 10150 pid 2980 in 0ms
+12-30 21:36:26.065 D/DisplayManagerService(  554): Drop pending events for gone uid 10150
+12-30 21:36:26.065 I/libprocessgroup(  554): Successfully killed process cgroup uid 10129 pid 5153 in 0ms
+12-30 21:36:26.066 I/Zygote  (  361): Process 2980 exited due to signal 9 (Killed)
+12-30 21:36:26.066 I/libprocessgroup(  554): Successfully killed process cgroup uid 10124 pid 2011 in 0ms
+12-30 21:36:26.067 I/libprocessgroup(  554): Successfully killed process cgroup uid 10121 pid 2333 in 0ms
+12-30 21:36:26.068 I/libprocessgroup(  554): Successfully killed process cgroup uid 10133 pid 6432 in 0ms
+12-30 21:36:26.068 I/libprocessgroup(  554): Successfully killed process cgroup uid 10188 pid 5784 in 0ms
+12-30 21:36:26.069 I/libprocessgroup(  554): Successfully killed process cgroup uid 10165 pid 5738 in 0ms
+12-30 21:36:26.069 I/libprocessgroup(  554): Successfully killed process cgroup uid 10171 pid 3440 in 0ms
+12-30 21:36:26.074 I/libprocessgroup(  554): Successfully killed process cgroup uid 10090 pid 3129 in 1ms
+12-30 21:36:26.077 I/libprocessgroup(  554): Successfully killed process cgroup uid 2000 pid 5082 in 0ms
+12-30 21:36:26.078 I/libprocessgroup(  554): Successfully killed process cgroup uid 1000 pid 5025 in 0ms
+12-30 21:36:26.078 I/libprocessgroup(  554): Successfully killed process cgroup uid 10117 pid 3575 in 0ms
+12-30 21:36:26.079 I/libprocessgroup(  554): Successfully killed process cgroup uid 1000 pid 4989 in 0ms
+12-30 21:36:26.079 I/libprocessgroup(  554): Successfully killed process cgroup uid 10098 pid 2229 in 0ms
+12-30 21:36:26.080 I/libprocessgroup(  554): Successfully killed process cgroup uid 10182 pid 1313 in 0ms
+12-30 21:36:26.080 I/libprocessgroup(  554): Successfully killed process cgroup uid 10146 pid 4944 in 0ms
+12-30 21:36:26.080 I/libprocessgroup(  554): Successfully killed process cgroup uid 10126 pid 4279 in 0ms
+12-30 21:36:26.080 I/libprocessgroup(  554): Successfully killed process cgroup uid 10116 pid 4206 in 0ms
+12-30 21:36:26.081 I/libprocessgroup(  554): Successfully killed process cgroup uid 10107 pid 3342 in 0ms
+12-30 21:36:26.081 I/libprocessgroup(  554): Successfully killed process cgroup uid 10133 pid 2964 in 0ms
+12-30 21:36:26.081 I/libprocessgroup(  554): Successfully killed process cgroup uid 10164 pid 1562 in 0ms
+12-30 21:36:26.082 I/libprocessgroup(  554): Successfully killed process cgroup uid 10104 pid 2157 in 0ms
+12-30 21:36:26.082 I/libprocessgroup(  554): Successfully killed process cgroup uid 10158 pid 1932 in 0ms
+12-30 21:36:26.082 I/libprocessgroup(  554): Successfully killed process cgroup uid 1000 pid 2186 in 0ms
+12-30 21:36:26.083 I/libprocessgroup(  554): Successfully killed process cgroup uid 10091 pid 1382 in 0ms
+12-30 21:36:26.083 I/libprocessgroup(  554): Successfully killed process cgroup uid 1002 pid 1261 in 0ms
+12-30 21:36:26.084 I/libprocessgroup(  554): Successfully killed process cgroup uid 10155 pid 2293 in 0ms
+12-30 21:36:26.084 I/libprocessgroup(  554): Successfully killed process cgroup uid 10128 pid 2274 in 0ms
+12-30 21:36:26.417 D/ConnectivityService(  554): requestNetwork for uid/pid:10132/3552 activeRequest: null callbackRequest: 186 [NetworkRequest [ REQUEST id=186, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-30 21:36:26.454 I/netd    (  360): networkSetPermissionForNetwork(101, 0) <28.52ms>
+12-30 21:36:26.494 D/ConnectivityService(  554): NetReassign [186 : null → 101] [c 0] [a 70] [i 3]
+12-30 21:36:26.494 D/ConnectivityService(  554): reportNetworkConnectivity(100, false) by 10132
+12-30 21:36:26.514 D/NetworkMonitor/100( 1103): Forcing reevaluation for UID 10132. Dns signal count: 0
+12-30 21:36:26.603 D/TrafficStats( 1103): tagSocket(107) with statsTag=0xffffff81, statsUid=-1
+12-30 21:36:26.604 D/TrafficStats( 1103): tagSocket(75) with statsTag=0xffffff81, statsUid=-1
+12-30 21:36:26.608 D/TrafficStats( 1103): tagSocket(107) with statsTag=0xffffff81, statsUid=-1
+12-30 21:36:26.608 D/TrafficStats( 1103): tagSocket(75) with statsTag=0xffffff81, statsUid=-1
+12-30 21:36:26.614 I/resolv  (  360): ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-30 21:36:26.614 I/resolv  (  360): ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-30 21:36:26.615 I/resolv  (  360): resolv_cache_lookup: FOUND IN CACHE entry=0x790a55a13bd0
+12-30 21:36:26.616 I/resolv  (  360): ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-30 21:36:26.619 I/resolv  (  360): res_nsend: used send_dg 160 terrno: 0
+12-30 21:36:26.620 I/resolv  (  360): res_nsend: used send_dg 256 terrno: 0
+12-30 21:36:26.620 D/TrafficStats( 1103): tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-30 21:36:26.620 I/resolv  (  360): ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-30 21:36:26.621 I/resolv  (  360): resolv_cache_lookup: FOUND IN CACHE entry=0x790a55a12270
+12-30 21:36:26.622 D/TrafficStats( 1103): tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-30 21:36:26.628 D/TrafficStats( 1103): tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-30 21:36:26.630 D/TrafficStats( 1103): tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-30 21:36:26.631 D/TrafficStats( 1103): tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-30 21:36:26.634 D/TrafficStats( 1103): tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-30 21:36:26.635 D/TrafficStats( 1103): tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-30 21:36:26.636 D/TrafficStats( 1103): tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-30 21:36:26.637 D/TrafficStats( 1103): tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-30 21:36:26.638 D/TrafficStats( 1103): tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-30 21:36:26.639 D/TrafficStats( 1103): tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-30 21:36:26.640 D/TrafficStats( 1103): tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-30 21:36:26.641 D/TrafficStats( 1103): tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-30 21:36:26.642 D/TrafficStats( 1103): tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-30 21:36:26.643 D/TrafficStats( 1103): tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-30 21:36:26.644 D/TrafficStats( 1103): tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-30 21:36:26.644 D/TrafficStats( 1103): tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-30 21:36:26.645 D/NetworkMonitor/100( 1103): PROBE_DNS www.google.com 115ms OK 142.251.155.119,142.251.157.119,142.251.151.119,142.251.152.119,142.251.153.119,142.251.154.119,142.251.150.119,142.251.156.119,2001:4860:4828:7700::,2001:4860:482d:7700::,2001:4860:4826:7700::,2001:4860:482a:7700::,2001:4860:4827:7700::,2001:4860:482b:7700::,2001:4860:482c:7700::,2001:4860:4829:7700::
+12-30 21:36:26.650 D/TrafficStats( 1103): tagSocket(75) with statsTag=0xffffffff, statsUid=-1
+12-30 21:36:26.654 D/NetworkMonitor/100( 1103): PROBE_DNS connectivitycheck.gstatic.com 118ms OK 142.251.150.120,2001:4860:4826:7800::
+12-30 21:36:26.655 I/resolv  (  360): GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-30 21:36:26.656 I/resolv  (  360): res_nmkquery: (QUERY, IN, A)
+12-30 21:36:26.656 I/resolv  (  360): res_nmkquery: (QUERY, IN, AAAA)
+12-30 21:36:26.656 I/resolv  (  360): resolv_cache_lookup: FOUND IN CACHE entry=0x790b05a10010
+12-30 21:36:26.656 I/resolv  (  360): doQuery: rcode=0, ancount=8, return value=160
+12-30 21:36:26.656 I/resolv  (  360): resolv_cache_lookup: FOUND IN CACHE entry=0x790b35a0d310
+12-30 21:36:26.656 I/resolv  (  360): doQuery: rcode=0, ancount=8, return value=256
+12-30 21:36:26.658 I/resolv  (  360): GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-30 21:36:26.658 I/resolv  (  360): res_nmkquery: (QUERY, IN, AAAA)
+12-30 21:36:26.658 I/resolv  (  360): resolv_cache_lookup: FOUND IN CACHE entry=0x790a55a13bd0
+12-30 21:36:26.658 I/resolv  (  360): doQuery: rcode=0, ancount=1, return value=75
+12-30 21:36:26.658 D/TrafficStats( 1103): tagSocket(75) with statsTag=0xffffff81, statsUid=-1
+12-30 21:36:26.660 I/resolv  (  360): res_nmkquery: (QUERY, IN, A)
+12-30 21:36:26.661 I/resolv  (  360): resolv_cache_lookup: FOUND IN CACHE entry=0x790a55a12270
+12-30 21:36:26.661 I/resolv  (  360): doQuery: rcode=0, ancount=1, return value=63
+12-30 21:36:26.662 D/TrafficStats( 1103): tagSocket(107) with statsTag=0xffffff81, statsUid=-1
+12-30 21:36:26.697 D/NetworkMonitor/100( 1103): PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=41ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Wed, 30 Dec 2026 18:36:27 GMT], X-Android-Received-Millis=[1798655786693], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798655786673]}
+12-30 21:36:26.743 D/NetworkMonitor/100( 1103): PROBE_HTTPS https://www.google.com/generate_204 time=90ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Wed, 30 Dec 2026 18:36:27 GMT], X-Android-Received-Millis=[1798655786733], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798655786727]}
+12-30 21:36:26.750 D/NetworkMonitor/100( 1103): isCaptivePortal: isSuccessful()=true isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=227ms
+12-30 21:36:26.753 D/ConnectivityService(  554): [100 WIFI] validation passed
+12-30 21:36:28.041 W/A       ( 3552): [Download] response code: 400
+12-30 21:36:32.372 D/StatusBarIconController( 3471): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 21:36:34.270 D/WifiNl80211Manager(  554): Scan result ready event
+12-30 21:36:34.271 D/WifiNative(  554): Scan result ready event
+12-30 21:36:35.200 D/ActivityManager(  554): freezing 1732 com.google.process.gservices
+12-30 21:36:35.213 D/ActivityManager(  554): freezing 2753 com.google.android.apps.wallpaper
+12-30 21:36:35.980 D/ActivityManager(  554): freezing 2924 com.android.chrome
+12-30 21:36:36.002 D/StatusBarIconController( 3471): ignoring old pipeline callback because the new wifi icon is enabled
+12-30 21:36:37.071 W/DeviceIdleController(  554): motion timeout went off and device isn't stationary
+12-30 21:36:39.018 D/StatusBarIconController( 3471): ignoring old pipeline callback because the new wifi icon is enabled
+12-30 21:36:39.621 D/BtGatt.ScanManager( 1132): uid 10128 isForeground true scanMode -1
+12-30 21:36:39.621 D/BtGatt.ScanManager( 1132): uid 10128 isForeground true scanMode -1
+12-30 21:36:42.357 D/StatusBarIconController( 3471): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 21:36:52.372 D/StatusBarIconController( 3471): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 21:36:52.422 D/EGL_emulation( 3471): app_time_stats: avg=39810.38ms min=39810.38ms max=39810.38ms count=1
+12-30 21:36:55.763 W/TimedProcessReaper( 5947): Memory state is: 125
+12-30 21:36:58.537 W/healthd (    0): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-30 21:37:00.026 I/PhenotypeProcessReaper( 4510): Memory state is: 200
+12-30 21:37:00.098 E/WifiStaIfaceAidlImpl(  554): installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-30 21:37:00.177 I/AiAiEcho( 3509): Predicting[0]: 
+12-30 21:37:00.177 D/EGL_emulation( 3471): app_time_stats: avg=7755.26ms min=7755.26ms max=7755.26ms count=1
+12-30 21:37:00.179 I/AiAiEcho( 3509): EchoTargets: 
+12-30 21:37:00.179 I/AiAiEcho( 3509): Filtered by AiAi flag check: 
+12-30 21:37:00.180 I/AiAiEcho( 3509): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-30 21:37:00.186 I/AiAiEcho( 3509): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 21:37:00.189 W/PageIndicator( 3471): Total number of pages invalid: 0. Assuming 1 page.
+12-30 21:37:02.499 D/StatusBarIconController( 3471): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 21:37:06.436 D/ConnectivityService(  554): releasing NetworkRequest [ REQUEST id=186, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ] (release request)
+12-30 21:37:06.442 I/ConnectivityService(  554): Update capabilities for net 101 : -FOREGROUND
+12-30 21:37:06.467 I/netd    (  360): networkSetPermissionForNetwork(101, 1) <22.59ms>
+12-30 21:37:12.368 D/StatusBarIconController( 3471): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 21:37:22.368 D/StatusBarIconController( 3471): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 21:37:25.493 D/ControlsListingControllerImpl( 3471): Subscribing callback, service count: 0
+12-30 21:37:25.521 D/ControlsListingControllerImpl( 3471): Unsubscribing callback
+12-30 21:37:30.422 D/StatusBarIconController( 3471): ignoring old pipeline callback because the new wifi icon is enabled
+12-30 21:37:32.364 D/StatusBarIconController( 3471): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 21:37:33.434 D/StatusBarIconController( 3471): ignoring old pipeline callback because the new wifi icon is enabled
+12-30 21:37:36.454 D/StatusBarIconController( 3471): ignoring old pipeline callback because the new wifi icon is enabled
+12-30 21:37:39.482 D/StatusBarIconController( 3471): ignoring old pipeline callback because the new wifi icon is enabled
+12-30 21:37:42.370 D/StatusBarIconController( 3471): ignoring old pipeline callbacks, because the new mobile icons are enabled

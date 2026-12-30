@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-30 21:11:55.617 I/flutter ( 6264): 03:44 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+21:12:08 qemu_pid=4018 durum=S rss_kB=7048344 thread=149 adb=device host_bos_MB=3546 swap_kullanilan_MB=1658 yuk=2.77 disk_bos_MB=71026
+--- kayıp kanıtı (tani-kayip-820-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-30 21:12:07.055 I/MediaSessionStack(  544): removeSession | record: com.google.android.youtube/YouTube playerlib (userId=0)
+12-30 21:12:07.059 D/ConnectivityService(  544): releasing NetworkRequest [ REQUEST id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10140 RequestorUid: 10140 RequestorPkg: 
+12-30 21:12:07.060 D/ConnectivityService(  544): releasing NetworkRequest [ REQUEST id=49, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10140 RequestorUid: 10140 RequestorPkg: 
+12-30 21:12:07.060 D/ConnectivityService(  544): releasing NetworkRequest [ REQUEST id=51, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10140 RequestorUid: 10140 RequestorPkg: 
+12-30 21:12:07.060 D/ConnectivityService(  544): releasing NetworkRequest [ REQUEST id=55, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10140 RequestorUid: 10140 RequestorPkg: 
+12-30 21:12:07.069 D/DisplayManagerService(  544): Drop pending events for gone uid 10140
+12-30 21:12:07.077 V/MediaPlayerList( 1112): onActiveSessionsChanged: number of controllers: 1
+12-30 21:12:07.085 D/MediaPlayerList( 1112): onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-30 21:12:07.085 V/MediaPlayerList( 1112): onActiveSessionsChanged: number of controllers: 1
+12-30 21:12:07.090 I/libprocessgroup(  544): Successfully killed process cgroup uid 10139 pid 4076 in 0ms
+12-30 21:12:07.091 D/MediaPlayerList( 1112): onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-30 21:12:07.093 I/libprocessgroup(  544): Successfully killed process cgroup uid 10131 pid 4496 in 0ms
+12-30 21:12:07.096 D/ConnectivityService(  544): releasing NetworkRequest [ REQUEST id=120, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg:
+12-30 21:12:07.098 I/Zygote  (  356): Process 4496 exited due to signal 9 (Killed)
+12-30 21:12:07.108 I/MediaPlayerList( 1112): sendMediaUpdate: Creating a one item queue for a player with no queue
+12-30 21:12:07.108 D/MediaPlayerList( 1112): sendMediaUpdate state=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=41160, actions=2409991, custom actions=[Action:mNam
+12-30 21:12:07.108 D/AvrcpTargetJni( 1112): sendMediaUpdateNative
+12-30 21:12:07.108 I/bt_stack( 1112): [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=0 :  queue=0
+12-30 21:12:07.218 D/CompatibilityChangeReporter(  544): Compat change id reported: 172251878; UID 10120; state: ENABLED
+12-30 21:12:07.220 D/TileServices(  909): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+12-30 21:12:07.437 I/ActivityManager(  544): Killing 3884:com.google.android.rkpdapp/u0a170 (adj 975): empty #17
+12-30 21:12:07.447 I/libprocessgroup(  544): Successfully killed process cgroup uid 10170 pid 3884 in 0ms
+12-30 21:12:07.469 I/AidlLazyServiceRegistrar( 6614): Process has 0 (of 1 available) client(s) in use after notification artd has clients: 0
+12-30 21:12:07.469 I/AidlLazyServiceRegistrar( 6614): Trying to shut down the service. No clients in use for any service in process.
+12-30 21:12:07.476 I/AidlLazyServiceRegistrar( 6614): Unregistered all clients and exiting
+12-30 21:12:07.482 I/Zygote  (  356): Process 3884 exited due to signal 9 (Killed)
+12-30 21:12:07.482 W/adbd    (  437): timeout expired while flushing socket, closing
+12-30 21:12:07.483 D/DisplayManagerService(  544): Drop pending events for gone uid 10170
+12-30 21:12:08.161 D/ControlsListingControllerImpl(  909): Subscribing callback, service count: 0
+12-30 21:12:08.165 D/ControlsListingControllerImpl(  909): Unsubscribing callback

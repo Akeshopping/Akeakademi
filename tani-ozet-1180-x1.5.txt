@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-30 19:05:16.468 I/flutter ( 6425): 03:33 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+19:05:23 qemu_pid=4025 durum=S rss_kB=7059556 thread=104 adb=device host_bos_MB=2879 swap_kullanilan_MB=679 yuk=3.85 disk_bos_MB=70984
+--- kayıp kanıtı (tani-kayip-1180-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-30 19:05:21.278 D/CompatibilityChangeReporter( 6870): Compat change id reported: 183155436; UID 10119; state: ENABLED
+12-30 19:05:21.278 I/Icing   ( 5612): Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-30 19:05:21.346 I/ContentMaintenance( 5612): Internal cache bytes used: 0; limit: 100000000; download size: 0
+12-30 19:05:21.351 I/PinnedContentDownloader( 5612): Finished downloading pinned content.
+12-30 19:05:21.361 I/RealtimeCacheCleanup( 5612): Beginning Realtime garbage collection.
+12-30 19:05:21.361 I/RealtimeCacheCleanup( 5612): Finished Realtime garbage collection.
+12-30 19:05:21.462 D/CompatibilityChangeReporter(  547): Compat change id reported: 172251878; UID 10119; state: ENABLED
+12-30 19:05:21.462 D/TileServices(  912): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+12-30 19:05:21.789 D/StatusBarIconController(  912): ignoring old pipeline callback because the new wifi icon is enabled
+12-30 19:05:21.789 W/adbd    (  439): timeout expired while flushing socket, closing
+12-30 19:05:21.825 D/SearchTargetUtil( 1195):  query= size=15
+12-30 19:05:21.825 D/SearchTargetUtil( 1195): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 19:05:21.825 D/SearchTargetUtil( 1195): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 19:05:21.825 D/SearchTargetUtil( 1195): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 19:05:21.825 D/SearchTargetUtil( 1195): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 19:05:21.825 D/SearchTargetUtil( 1195): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 19:05:21.825 D/SearchTargetUtil( 1195): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 19:05:21.825 D/SearchTargetUtil( 1195): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 19:05:21.825 D/SearchTargetUtil( 1195): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 19:05:21.825 D/SearchTargetUtil( 1195): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 19:05:21.825 D/SearchTargetUtil( 1195): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 19:05:21.825 D/SearchTargetUtil( 1195): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 19:05:21.825 D/SearchTargetUtil( 1195): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 19:05:21.825 D/SearchTargetUtil( 1195): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 19:05:21.825 D/SearchTargetUtil( 1195): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 19:05:21.825 D/SearchTargetUtil( 1195): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 19:05:21.858 I/AidlLazyServiceRegistrar( 6832): Process has 0 (of 1 available) client(s) in use after notification artd has clients: 0
+12-30 19:05:21.858 I/AidlLazyServiceRegistrar( 6832): Trying to shut down the service. No clients in use for any service in process.
+12-30 19:05:21.863 I/AidlLazyServiceRegistrar( 6832): Unregistered all clients and exiting
+12-30 19:05:23.020 D/EGL_emulation( 1195): app_time_stats: avg=135.29ms min=4.19ms max=1000.04ms count=13

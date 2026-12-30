@@ -81,19 +81,25 @@ void main() {
     final olcer = AcilisOlcer();
     var n = 0;
     // Yalnız Eşik Kapısı: öbür açılışlar aynı tablette sınırların içinde kaldı (Lenovo Tab P12, 7bf7d1a7, matrix-3dosl4apvi1h3).
-    for (final tur in List.filled(8, 'esik')) {
+    for (final tur in List.filled(9, 'esik')) {
       await t.pumpWidget(Directionality(textDirection: TextDirection.ltr, child: ColoredBox(color: const Color(0xFF000000), child: Center(child: Text('${++n}\n$tur', textAlign: TextAlign.center, style: const TextStyle(fontSize: 24, color: Color(0xFFFFFFFF)))))));
       await Future<void>.delayed(const Duration(milliseconds: 1500));
       AcilisSahnesi.sonOlcum = null;
       final api = AkeApi(taban: 'https://test.ake', istemci: SahteSunucu().istemci, depo: BellekDeposu(SahteSunucu.anahtar));
       final m = UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'her', 'acilis_tur': tur, 'acilis_goruldu': '1'}))..magaza = SahteMagaza();
       await m.baslat();
-      olcer.basla();
+      if (n < 9) olcer.basla();
       await t.pumpWidget(AkeUygulamasi(model: m));
+      // Dokuzuncu oynatma ölçüm değildir: kapı açılırken ekran görüntüsü istenir (kanıt denetimi görüntü arar), görüntü almak süreyi bozar.
+      if (n == 9) unawaited(Future<void>.delayed(const Duration(milliseconds: 1500), () => print('AKE_ISTE|2|ekran|KAPI-olcum'))); // ignore: avoid_print
       for (var j = 0; j < 80 && m.acilisOynat; j++) {
         await Future<void>.delayed(const Duration(milliseconds: 50));
       }
       final o = AcilisSahnesi.sonOlcum;
+      if (n == 9) {
+        await Future<void>.delayed(const Duration(seconds: 4));
+        continue;
+      }
       yaz('$n|${n == 1 ? 'soğuk' : 'sıcak'}|${o == null ? '$tur oynamadı (sistem animasyonları kapalı olabilir)' : '${await olcer.bitir(o)} | ${o.toJson()}'}');
     }
     await t.pumpWidget(const SizedBox());

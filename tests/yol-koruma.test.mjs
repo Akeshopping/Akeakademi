@@ -11,7 +11,7 @@ test("1) korunan klasörler: tüm biçimler (kodlu, çift eğik çizgi, nokta-no
   for (const y of ["/.git/config", "/.gitignore", "/.env", "/a/.dev.vars", "/_headers", "/_redirects", "/_routes.json", "/_worker.js", "/%2egit/config", "/%E0%A4%A"]) assert.equal(korunanMi(y), true, y);
 });
 test("2) herkese açık yollar ve API'ler korunmaz", () => {
-  for (const y of ["/", "/index.html", "/sw.js", "/ayar.js", "/manifest.webmanifest", "/icons/icon-192.png", "/sss/", "/matematik-yks-sorulari/", "/acilis/", "/acilis/vendor/three.module.min.js", "/sorular/liste.json", "/api/hesap/ben", "/api/soru/oturum", "/api/sorular", "/api/sosyal/lig", "/api/yonetim/ozet", "/robots.txt", "/sitemap.xml", "/.well-known/security.txt", "/fabrikasyon", "/docsis/x", "/library/x"]) assert.equal(korunanMi(y), false, y);
+  for (const y of ["/", "/index.html", "/sw.js", "/ayar.js", "/manifest.webmanifest", "/icons/icon-192.png", "/sss/", "/matematik-yks-sorulari/", "/acilis/", "/acilis/vendor/three.module.min.js", "/api/hesap/ben", "/api/soru/oturum", "/api/sorular", "/api/sosyal/lig", "/api/yonetim/ozet", "/robots.txt", "/sitemap.xml", "/.well-known/security.txt", "/fabrikasyon", "/docsis/x", "/library/x"]) assert.equal(korunanMi(y), false, y);
 });
 test("3) kapatma yanıtı: 404 + no-store + nosniff, kaynak içermez", async () => {
   const r = korumaYaniti(); assert.equal(r.status, 404); assert.match(r.headers.get("cache-control"), /no-store/); assert.equal(r.headers.get("x-content-type-options"), "nosniff"); assert.equal(await r.text(), "Not found");
@@ -29,8 +29,8 @@ test("5) _middleware: korunan yolu keser, diğerini next()'e geçirir", async ()
   const { onRequest } = await mod("functions/_middleware.js"); let gecti = 0; const next = () => { gecti++; return new Response("tamam"); };
   for (const y of ["//fabrika/yazim/r01-mat.mjs", "/%66abrika/x", "/sss/..%2flib/ortak.js", "/.git/config"]) { const r = await onRequest({ request: new Request("https://x.test" + y), next }); assert.equal(r.status, 404, y); }
   assert.equal(gecti, 0);
-  for (const y of ["/", "/api/hesap/ben", "/sorular/liste.json", "/icons/icon-192.png"]) { const r = await onRequest({ request: new Request("https://x.test" + y), next }); assert.equal(await r.text(), "tamam", y); }
-  assert.equal(gecti, 4);
+  for (const y of ["/", "/api/hesap/ben", "/icons/icon-192.png"]) { const r = await onRequest({ request: new Request("https://x.test" + y), next }); assert.equal(await r.text(), "tamam", y); }
+  assert.equal(gecti, 3);
 });
 test("6) yapısal: depodaki her üst düzey öğe 'korunan' ya da 'bilerek herkese açık' olarak sınıflandırılmış (yeni klasör sessizce yayına girmesin)", () => {
   const ust = [...new Set(izlenen.map(f => f.split("/")[0] + (f.includes("/") ? "/" : "")))], bilinen = new Set([...KORUNAN_KLASORLER.map(k => k + "/"), ...HERKESE_ACIK_KLASORLER.map(k => k + "/"), ...HERKESE_ACIK_DOSYALAR, ...YAYIN_DISI_DOSYALAR, "_routes.json"]);
@@ -51,4 +51,12 @@ test("9) hassas dosya taraması: izlenen dosyalarda sır/özel anahtar/.env/sqli
   const ad = izlenen.filter(f => /(^|\/)\.env|\.dev\.vars$|\.pem$|\.key$|\.sqlite|\.db$|\.bak$|\.log$|\.zip$/i.test(f)); assert.deepEqual(ad, []);
   const sir = /(sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|xox[bp]-[A-Za-z0-9-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY|AIza[0-9A-Za-z_-]{30,})/;
   for (const f of izlenen.filter(f => /\.(js|mjs|json|md|html|sql|txt|css|webmanifest)$/.test(f) && !f.startsWith("acilis/vendor/"))) assert.ok(!sir.test(fs.readFileSync(path.join(KOK, f), "utf8")), "sır benzeri içerik: " + f);
+});
+
+test("9) sorular/ (cevap anahtarı içeren kaynak soru dosyaları) web'den sunulmaz: her yazım biçimiyle korunur, /api/sorular açık kalır", async () => {
+  for (const y of ["/sorular/liste.json", "/sorular/ake-mat-200.json", "//sorular/r01.json", "/%73orular/pilot-100.json", "/sorular%2fake-ais-03.json", "/a/../sorular/x.json", "/SORULAR/r01.json"]) assert.equal(korunanMi(y), true, y);
+  assert.equal(korunanMi("/api/sorular"), false); assert.equal(korunanMi("/sorularim"), false);
+  const { onRequest } = await import("../functions/sorular/[[yol]].js");
+  const r = await onRequest({ request: new Request("https://x.test/sorular/liste.json") }); assert.equal(r.status, 404); assert.equal(r.headers.get("cache-control"), "no-store");
+  const rotalar = JSON.parse(fs.readFileSync(path.join(KOK, "_routes.json"), "utf8")); assert.deepEqual(rotalar.exclude.filter(e => e.startsWith("/sorular")), []);
 });

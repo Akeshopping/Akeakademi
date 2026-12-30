@@ -2,6 +2,7 @@
 // ve görünen metin, işaretleme çıkarılmış özgün metinle aynıdır (anlam/harf kaybı yok). Gerçek Chromium + gerçek index.html + SENTETİK arka uç.
 // Çalıştırma: CHROME_YOLU=/usr/bin/google-chrome node tests/mat-gosterim-web.mjs
 // SHOT_DIR=klasör: ek olarak gerçek soru ekranından 320/390/820 px, açık/koyu ekran görüntüsü alır (önce/sonra kanıtı; INDEX_YOLU ile eski sürüm).
+import { anahtarEnjekte } from "./yardimci/web-sahte.mjs";
 import { createRequire } from "module"; import http from "node:http"; import { readFileSync, mkdirSync } from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const require = createRequire(process.cwd() + "/"); const pw = require("playwright");
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), INDEX = readFileSync(process.env.INDEX_YOLU || KOK + "/index.html");
@@ -20,6 +21,7 @@ const br = await pw.chromium.launch({ executablePath: process.env.CHROME_YOLU ||
 const c = await br.newContext({ viewport: { width: 1280, height: 900 } });
 await c.route(/https:\/\/(fonts\.|static\.cloudflare).*/, r => r.fulfill({ status: 200, body: "", contentType: "text/css" }));
 const sf = await c.newPage(); const hatalar = []; sf.on("pageerror", e => hatalar.push(String(e)));
+await anahtarEnjekte(sf);
 await sf.addInitScript(() => { localStorage.setItem("ake.intro", "1"); localStorage.setItem("ake.intro3d", "1"); });
 await sf.goto(`http://127.0.0.1:${PORT}/`); await sf.waitForTimeout(2500);
 

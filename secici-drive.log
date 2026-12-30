@@ -1,0 +1,50 @@
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): flutter_tts, share_plus
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Running Gradle task 'assembleDebug'...                             14.7s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...          540ms
+I/flutter ( 6779): The Dart VM service is listening on http://127.0.0.1:40391/t6c-d7jSp9I=/
+D/FlutterRenderer( 6779): Width is zero. 0,0
+D/FlutterRenderer( 6779): Width is zero. 0,0
+D/FlutterJNI( 6779): Sending viewport metrics to the engine.
+I/Choreographer( 6779): Skipped 58 frames!  The application may be doing too much work on its main thread.
+D/FlutterJNI( 6779): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:38263/AKQeDqae8Eo=/
+VMServiceFlutterDriver: Isolate found with number: 3455129874297615
+VMServiceFlutterDriver: Isolate 3455129874297615 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 6779): 00:00 +0: seçici görünür: kalan hak 12
+VMServiceFlutterDriver: Connected to Flutter application.
+D/CompatibilityChangeReporter( 6779): Compat change id reported: 236825255; UID 10194; state: ENABLED
+I/Choreographer( 6779): Skipped 86 frames!  The application may be doing too much work on its main thread.
+I/Choreographer( 6779): Skipped 43 frames!  The application may be doing too much work on its main thread.
+D/FlutterJNI( 6779): Sending viewport metrics to the engine.
+I/OpenGLRenderer( 6779): Davey! duration=754ms; Flags=0, FrameTimelineVsyncId=120301, IntendedVsync=636623501905, Vsync=637340168543, InputEventId=0, HandleInputStart=637345392866, AnimationStart=637345396303, PerformTraversalsStart=637345397920, DrawStart=637350650001, FrameDeadline=636640168571, FrameInterval=637344898196, FrameStartTime=16666666, SyncQueued=637350947116, SyncStart=637350958472, IssueDrawCommandsStart=637351001586, SwapBuffers=637364917492, FrameCompleted=637377526969, DequeueBufferDuration=6122162, QueueBufferDuration=422183, GpuCompleted=637377526969, SwapBuffersCompleted=637376648970, DisplayPresentTime=0, CommandSubmissionCompleted=637364917492, 
+D/ProfileInstaller( 6779): Installing profile for com.akeakademi.ake_akademi
+W/WindowOnBackDispatcher( 6779): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 6779): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 6779): app_time_stats: avg=414.68ms min=38.69ms max=710.46ms count=5
+I/flutter ( 6779): YAPI_NO=yerel
+I/emi.ake_akademi( 6779): Background concurrent copying GC freed 201507(9936KB) AllocSpace objects, 3(60KB) LOS objects, 49% free, 2833KB/5667KB, paused 53us,8us total 140.078ms
+D/EGL_emulation( 6779): app_time_stats: avg=2172.26ms min=2133.75ms max=2210.76ms count=2
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+D/EGL_emulation( 6779): app_time_stats: avg=90.97ms min=10.74ms max=322.49ms count=11
+D/EGL_emulation( 6779): app_time_stats: avg=725.58ms min=273.50ms max=1177.67ms count=2
+D/EGL_emulation( 6779): app_time_stats: avg=87.44ms min=9.51ms max=318.70ms count=12
+I/flutter ( 6779): 00:06 +1: seçici görünür, hak 0: başlatma pasif ve sebep yazılı
+I/flutter ( 6779): YAPI_NO=yerel
+D/EGL_emulation( 6779): app_time_stats: avg=302.50ms min=3.42ms max=1028.74ms count=5
+D/EGL_emulation( 6779): app_time_stats: avg=102.51ms min=15.98ms max=223.28ms count=12
+D/EGL_emulation( 6779): app_time_stats: avg=56.51ms min=13.41ms max=143.27ms count=18
+D/EGL_emulation( 6779): app_time_stats: avg=682.15ms min=215.63ms max=1148.66ms count=2
+I/flutter ( 6779): 00:09 +2: (tearDownAll)
+I/flutter ( 6779): 00:09 +3: All tests passed!
+All tests passed.

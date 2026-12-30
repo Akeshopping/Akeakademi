@@ -1,6 +1,6 @@
 # Mobil uygulamanın sunucu uçları 2027-01
 
-Hiçbir adım bu belgeyle başlamaz; canlı yayın ayrı onay ister. Tabanı web adayıdır (#146). Site davranışı değişmez.
+Hiçbir adım bu belgeyle başlamaz; canlı yayın ayrı onay ister. Tabanı web adayıdır (#146). Site kodu değişmez; tek görünür fark, başka cihazın kaydı artık ezilmez.
 
 | Uç | Uygulama ne için kullanır |
 |---|---|
@@ -9,6 +9,7 @@ Hiçbir adım bu belgeyle başlamaz; canlı yayın ayrı onay ister. Tabanı web
 | `ilerleme` | Uygulamadaki yanlış ve boşları hesabın Yanlış Defteri'ne aynı işlemde yazar |
 | `rozet` | Hesaptaki çalışmadan kazanılan rozetleri ekler; istemci rozet adı gönderemez |
 | `ozet` · `bildirilen` | Hesabın bildirdiği soru sayısı; ortak önbelleğe girmez |
+| `hesap/veri/<alan>` | Site ve uygulama aynı hesapta sırayla yazınca kayıtlar birleşir; açık kalmış sekme uygulamanın planını, yanlışını, denemesini, kartını silemez |
 | Soru · `ks` | "Şıkları karışabilir" işareti; cevap bilgisi taşımaz |
 
 **D1:** ayrı geçiş gerekmez. #143 ve #145 geçişleri yeter (`tests/mobil-sunucu-gecis.test.mjs`, canlıda okunan şemayla). `migrations/karisik-2027-01` (#144) yalnız eğitmen onaylı havuz (#142) içindir, bu yolda uygulanmaz.

@@ -1,0 +1,127 @@
+name: Mağaza paketleri (AAB, Xcode arşivi, ekran görüntüleri)
+
+# `magaza-paketi` etiketi olan PR'da ya da elle çalışır. Paketler CANLI site adresini taşır ama hiçbir mağazaya YÜKLENMEZ ve canlı siteye istek atılmaz.
+# Android: yükleme anahtarı GitHub Secrets'ta varsa imzalı, yoksa dosya adı "IMZASIZ" ile başlar. iOS: arşiv her zaman imzasızdır (Apple Developer üyeliği gerekir).
+on:
+  pull_request:
+    types: [labeled, synchronize]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  AKE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+
+jobs:
+  android:
+    name: Android sürüm AAB'si
+    if: github.event_name == 'workflow_dispatch' || (github.event.action == 'labeled' && github.event.label.name == 'magaza-paketi') || (github.event.action != 'labeled' && contains(github.event.pull_request.labels.*.name, 'magaza-paketi'))
+    concurrency: { group: "magaza-android-${{ github.ref }}", cancel-in-progress: true }
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc   # v2.24.0
+        with: { channel: stable, cache: true }
+      - run: ./kur.sh
+      - name: Yükleme anahtarı (yalnız GitHub Secrets'ta varsa; değerler günlüğe yazılmaz)
+        id: anahtar
+        env:
+          KS_B64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
+          KS_SIFRE: ${{ secrets.ANDROID_UPLOAD_STORE_PASSWORD }}
+          KS_TAKMA: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
+          KS_ANAHTAR_SIFRE: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
+        run: |
+          set +x
+          if [ -n "$KS_B64" ] && [ -n "$KS_SIFRE" ] && [ -n "$KS_TAKMA" ] && [ -n "$KS_ANAHTAR_SIFRE" ]; then
+            umask 077; printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/yukleme.jks"
+            printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$RUNNER_TEMP/yukleme.jks" "$KS_SIFRE" "$KS_TAKMA" "$KS_ANAHTAR_SIFRE" > android/key.properties
+            echo "imzali=evet" >> "$GITHUB_OUTPUT"; echo "ad=ake-akademi-play-yuklenebilir" >> "$GITHUB_OUTPUT"
+          else echo "imzali=hayir" >> "$GITHUB_OUTPUT"; echo "ad=IMZASIZ-ake-akademi-play-e-yuklenemez" >> "$GITHUB_OUTPUT"; fi
+      - run: flutter build appbundle --release --dart-define=AKE_API=https://akeakademi.com --dart-define=AKE_MAGAZA_PAKETI=evet --build-number=${{ github.run_number }}
+      - name: Doğrulama (kimlik, sürüm, izinler, adres, imza) ve sır taraması
+        run: |
+          mkdir -p paket; cp build/app/outputs/bundle/release/app-release.aab "paket/${{ steps.anahtar.outputs.ad }}.aab"
+          ./tool/aab_dogrula.sh "paket/${{ steps.anahtar.outputs.ad }}.aab" com.akeakademi.ake_akademi https://akeakademi.com ${{ github.run_number }} ${{ steps.anahtar.outputs.imzali }} paket/kayit.txt
+          python3 tool/paket_sir_tara.py "paket/${{ steps.anahtar.outputs.ad }}.aab" --surum | tee -a paket/kayit.txt
+      - name: Anahtar dosyalarını sil
+        if: always()
+        run: rm -f android/key.properties "$RUNNER_TEMP/yukleme.jks"
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ steps.anahtar.outputs.ad }}", path: mobile/paket, retention-days: 90 }
+
+  ios:
+    name: iOS Xcode arşivi (imzasız) ve iPhone, iPad ekran görüntüleri
+    if: github.event_name == 'workflow_dispatch' || (github.event.action == 'labeled' && github.event.label.name == 'magaza-paketi') || (github.event.action != 'labeled' && contains(github.event.pull_request.labels.*.name, 'magaza-paketi'))
+    concurrency: { group: "magaza-ios-${{ github.ref }}", cancel-in-progress: true }
+    runs-on: macos-latest
+    timeout-minutes: 90
+    permissions: { contents: write }   # yalnız kanit/cihaz-* dalı
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc   # v2.24.0
+        with: { channel: stable, cache: true }
+      - run: cd mobile && ./kur.sh && ruby tool/ios_gizlilik_ekle.rb
+      - name: Arşiv
+        working-directory: mobile
+        run: flutter build ipa --release --no-codesign --dart-define=AKE_API=https://akeakademi.com --dart-define=AKE_MAGAZA_PAKETI=evet --build-number=${{ github.run_number }}
+      - name: Doğrulama ve sır taraması
+        working-directory: mobile
+        run: |
+          mkdir -p paket; bash tool/arsiv_dogrula.sh build/ios/archive/Runner.xcarchive paket/kayit.txt
+          python3 tool/paket_sir_tara.py build/ios/archive/Runner.xcarchive --surum | tee -a paket/kayit.txt
+          ditto -c -k --keepParent build/ios/archive/Runner.xcarchive paket/IMZASIZ-ake-akademi.xcarchive.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: IMZASIZ-ake-akademi-ios-arsivi, path: mobile/paket, retention-days: 90 }
+      - name: Ekran görüntüleri (SİMÜLATÖR)
+        if: always()
+        working-directory: mobile
+        run: flutter build ios --debug --simulator --target integration_test/magaza_goruntu_test.dart && bash tool/magaza_goruntu.sh ios
+      - name: Görüntü dalı (main'e ve Production'a yazmaz)
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}", AD: magaza-goruntu-ios }
+        run: bash mobile/tool/cihaz_kanit.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: magaza-goruntu-ios, path: mobile/kanit-cihaz, retention-days: 30 }
+
+  android-goruntu:
+    name: Android ekran görüntüleri (EMÜLATÖR; telefon, 7 ve 10 inç tablet)
+    if: github.event_name == 'workflow_dispatch' || (github.event.action == 'labeled' && github.event.label.name == 'magaza-paketi') || (github.event.action != 'labeled' && contains(github.event.pull_request.labels.*.name, 'magaza-paketi'))
+    concurrency: { group: "magaza-goruntu-${{ github.ref }}", cancel-in-progress: true }
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    permissions: { contents: write }   # yalnız kanit/cihaz-* dalı
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc   # v2.24.0
+        with: { channel: stable, cache: true }
+      - run: |
+          cd mobile && ./kur.sh && flutter build apk --debug --target-platform android-x64 --target integration_test/magaza_goruntu_test.dart
+          cp build/app/outputs/flutter-apk/app-debug.apk "$RUNNER_TEMP/magaza.apk"; (cd android && ./gradlew --stop) || true
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d   # v2.38.0
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          emulator-build: 13823996
+          ram-size: 4096M
+          disable-animations: false
+          emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4
+          script: bash mobile/tool/magaza_goruntu.sh android "$RUNNER_TEMP/magaza.apk"
+      - name: Görüntü dalı (main'e ve Production'a yazmaz)
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}", AD: magaza-goruntu-android }
+        run: bash mobile/tool/cihaz_kanit.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: magaza-goruntu-android, path: mobile/kanit-cihaz, retention-days: 30 }

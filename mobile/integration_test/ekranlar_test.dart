@@ -10,9 +10,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
+import '../test/destek/kaydirici_secici.dart';
 import '../test/sahte_sunucu.dart';
 
 const _beklenenGenislik = int.fromEnvironment('GENISLIK', defaultValue: 0);
+
+String _ayrinti(Object? e) => e is FlutterError ? e.diagnostics.map((d) => d.toStringDeep()).join('\n') : '$e';
 
 String _gun(DateTime d) => '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
@@ -52,7 +55,12 @@ Map<String, dynamic> _veri() {
 }
 
 void _sunucuHazirla(SahteSunucu s, {required bool uzunAciklama}) {
-  s.veriAlanlari = _veri();
+  s.veriAlanlari = _veri()
+    ..['mistakes'] = {
+      'mistakes': {
+        'q2': {'q': {'id': 'q2', 's': 'mat', 't': 'Sayılar', 'd': 2, 'q': 'x ve y pozitif tam sayılardır. x + y = 12 ve x · y = 35 ise |x − y| kaçtır?', 'o': ['1', '2', '3', '4', '5'], 'a': 1, 'x': 'Sayılar 5 ve 7’dir; farkları 2 bulunur.'}, 'n': 2, 'ts': 1, 'ok': 1, 'learned': false, 'last': 3, 'dk': '2026-01-01'},
+      },
+    };
   s.ozetOzel = {
     'toplam': 90,
     'dersler': {
@@ -84,13 +92,39 @@ void _sunucuHazirla(SahteSunucu s, {required bool uzunAciklama}) {
     ]);
   s.dogruSecenek
     ..clear()
-    ..addAll({'q1': 0, 'q2': 1});
-  s.aciklama = uzunAciklama
-      ? 'Parçada anlamın yalnızca sözcüklerde değil, sözcükler arasındaki ilişkide ve okurun yaşantısında oluştuğu söyleniyor. Bu nedenle doğru yargı, anlamı okurun katkısıyla tamamlanan bir süreç olarak gören seçenektir. '
-          'Diğer seçenekler parçadaki düşünceyle çelişir: sözcüklerin tek başına yeterli olduğunu, herkesin aynı yorumu yaptığını ya da yalnızca yazarın niyetinin belirleyici olduğunu savunmak, parçanın ana düşüncesine ters düşer. '
-          'Ayrıca paragrafların yaşantıdan bağımsız yazılması gerektiği düşüncesi parçada hiç geçmez. Bu tür sorularda önce ana düşünceyi tek cümleyle yaz, sonra her seçeneği bu cümleyle karşılaştır; çelişen seçenekleri eleyince doğru cevap kendiliğinden kalır.'
-      : 'x + y = 12 ve x · y = 35 olduğundan sayılar 5 ve 7’dir. |x − y| = 2 bulunur.';
+    ..addAll({'q1': 0, 'q2': 1, 'q4': 1});
+  // Çözüm sorunun kendisine aittir (gerçek sunucu da kendi kaydından döndürür).
+  s.aciklamalar.addAll({
+    'q1': uzunAciklama ? _uzunCozum : 'Okurun yaşantısı anlama katkı verir; doğru yargı budur.',
+    'q2': 'x + y = 12 ve x · y = 35 olduğundan sayılar 5 ve 7’dir. |x − y| = 2 bulunur.',
+    'q4': _denemeYaziCozumu,
+  });
 }
+
+const _uzunCozum = 'Parçada anlamın yalnızca sözcüklerde değil, sözcükler arasındaki ilişkide ve okurun yaşantısında oluştuğu söyleniyor. Bu nedenle doğru yargı, anlamı okurun katkısıyla tamamlanan bir süreç olarak gören seçenektir. '
+    'Diğer seçenekler parçadaki düşünceyle çelişir: sözcüklerin tek başına yeterli olduğunu, herkesin aynı yorumu yaptığını ya da yalnızca yazarın niyetinin belirleyici olduğunu savunmak, parçanın ana düşüncesine ters düşer. '
+    'Ayrıca paragrafların yaşantıdan bağımsız yazılması gerektiği düşüncesi parçada hiç geçmez. Bu tür sorularda önce ana düşünceyi tek cümleyle yaz, sonra her seçeneği bu cümleyle karşılaştır; çelişen seçenekleri eleyince doğru cevap kendiliğinden kalır.';
+const _denemeYaziCozumu = 'Parça, deneme yazarının kesin sonuç vermediğini, okuru birlikte düşünmeye çağırdığını söylüyor.';
+
+/// Gerçek sunucu gibi: Paragraf çalışmasında yalnız Paragraf soruları (q1, q4); denemede Türkçe ve Matematik (q1, q2).
+void _havuz(SahteSunucu s, {required bool paragraf}) {
+  final ilk = s.sorular.firstWhere((q) => q['id'] == 'q1');
+  s.sorular
+    ..clear()
+    ..addAll([ilk, paragraf ? Map.of(_paragraf2) : Map.of(_matSorusu)]);
+}
+
+const Map<String, dynamic> _paragraf2 = {
+  'id': 'q4', 's': 'turkce', 't': 'Paragraf', 'd': 1,
+  'p': 'Deneme yazarı kesin sonuçlar vermez; bir düşüncenin çevresinde dolaşır ve okuru birlikte düşünmeye çağırır.',
+  'q': 'Bu parçaya göre deneme yazarının amacı aşağıdakilerden hangisidir?',
+  'o': ['Bilimsel bir gerçeği kanıtlamak', 'Okuru birlikte düşünmeye çağırmak', 'Bir olayı sırasıyla anlatmak', 'Okura kurallar koymak', 'Kesin yargılara varmak'],
+};
+const Map<String, dynamic> _matSorusu = {
+  'id': 'q2', 's': 'mat', 't': 'Sayılar', 'd': 2,
+  'q': 'x ve y pozitif tam sayılardır. x + y = 12 ve x · y = 35 ise |x − y| kaçtır?',
+  'o': ['|x − y| = 1', '|x − y| = 2', '|x − y| = 3', '|x − y| = 4', '|x − y| = 5'],
+};
 
 UygulamaModeli _model(SahteSunucu s) {
   final api = AkeApi(taban: 'https://test.ake', istemci: s.istemci, depo: BellekDeposu());
@@ -115,11 +149,42 @@ void main() {
     await t.pumpWidget(AkeUygulamasi(model: m));
     await t.pumpAndSettle();
 
+    String olcuMetni() {
+      final dpr = t.view.devicePixelRatio;
+      final b = t.view.physicalSize / dpr;
+      final k = t.view.viewInsets, p = t.view.padding;
+      String d(double v) => (v / dpr).toStringAsFixed(1);
+      return 'boyut=${b.width.toStringAsFixed(1)}x${b.height.toStringAsFixed(1)} dp dpr=$dpr yaziOlcegi=${t.platformDispatcher.textScaleFactor} '
+          'klavye(viewInsets.bottom)=${d(k.bottom)} dp guvenliAlan(ust/alt/sol/sag)=${d(p.top)}/${d(p.bottom)}/${d(p.left)}/${d(p.right)} dp';
+    }
+
+    /// Dokunma hedefinin o andaki durumu: konumu, dokunulabilir mi, en yakın kaydırıcının konumu/sınırı/görünür yüksekliği, klavye ve güvenli alan.
+    /// Hata yakalanmaz; yalnız kanıt yazar.
+    String durum(Finder f) {
+      if (f.evaluate().isEmpty) return 'bulucu bos; ${olcuMetni()}';
+      final el = f.evaluate().first;
+      final k = Scrollable.maybeOf(el);
+      final r = t.getRect(f);
+      final kay = k == null
+          ? 'kaydirici yok'
+          : 'kaydirici pixels=${k.position.pixels.toStringAsFixed(1)} max=${k.position.maxScrollExtent.toStringAsFixed(1)} gorunenYukseklik=${k.position.viewportDimension.toStringAsFixed(1)}';
+      return 'hedefUst=${r.top.toStringAsFixed(1)} hedefAlt=${r.bottom.toStringAsFixed(1)} dokunulabilir=${f.hitTestable().evaluate().isNotEmpty} $kay ${olcuMetni()}';
+    }
+
     Future<void> ek(String ad) async {
       await t.pumpAndSettle();
       await t.pump(const Duration(milliseconds: 600)); // sayfa geçişi ve sekme göstergesi tamamen otursun
       await t.pumpAndSettle();
-      expect(t.takeException(), isNull, reason: 'ekranda taşma/çizim hatası: $ad');
+      final hata = t.takeException();
+      // 41-soru-ara: ölçüler HER koşuda bu koşudan ÖLÇÜLÜR ve yazılır (taşma olsun olmasın). Başka kaynaktan gelen değer burada yoktur.
+      // ignore: avoid_print
+      if (ad.startsWith('41-soru-ara')) print('OLCU_$ad (bu koşudan ölçüldü): ${olcuMetni()}');
+      if (hata != null) {
+        // Hata YAKALANIP geçirilmez: tam Flutter ayrıntısı (taşan RenderFlex, kısıtlar, oluşturucu zinciri) ve ölçüler yazılır, sonra test düşer.
+        // ignore: avoid_print
+        print('TASMA_AYRINTI_$ad: ${olcuMetni()}\n${_ayrinti(hata)}');
+      }
+      expect(hata, isNull, reason: 'ekranda taşma/çizim hatası: $ad\n${_ayrinti(hata)}');
       await binding.takeScreenshot('$g-$ad');
     }
 
@@ -127,7 +192,7 @@ void main() {
       final f = find.text(metin);
       if (f.evaluate().isEmpty) {
         // liste tembel çizilir: ekran dışındaki öğe için kaydır
-        await t.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).first);
+        await t.scrollUntilVisible(f, 200, scrollable: sayfaKaydiriciIlk());
       }
       expect(f, findsWidgets, reason: '"$metin" ekranda yok');
       await t.ensureVisible(f.first);
@@ -158,19 +223,67 @@ void main() {
       await kisa(3);
     }
 
-    Future<void> sekme(int i) async {
-      await t.tap(find.byKey(ValueKey('sekme-$i')));
+    /// Klavye/yerleşim animasyonu bitmeden dokunmayı önler: düğme dokunulabilir (hitTestable) ve
+    /// konumu art arda 5 çerçeve değişmeyene dek gerçek zamanda bekler. Süre yetmezse test AÇIKÇA düşer (adım atlanmaz).
+    Future<void> dokunSabit(Finder f, String ad) async {
+      await bekleBul(f);
+      expect(f, findsOneWidget, reason: '"$ad" ekranda yok');
+      Offset? onceki;
+      var sabit = 0;
+      for (var i = 0; i < 100 && sabit < 5; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        await t.pump(const Duration(milliseconds: 100));
+        if (f.evaluate().isEmpty) {
+          sabit = 0;
+          onceki = null;
+          continue;
+        }
+        await t.ensureVisible(f);
+        final p = t.getCenter(f);
+        final dokunulabilir = f.hitTestable().evaluate().isNotEmpty;
+        sabit = (dokunulabilir && onceki != null && (p - onceki).distance < 0.5) ? sabit + 1 : 0;
+        onceki = p;
+      }
+      // ignore: avoid_print
+      print('DOKUNMA_DURUMU_$ad (bu koşudan ölçüldü): ${durum(f)}');
+      expect(sabit, greaterThanOrEqualTo(5), reason: '"$ad" düğmesi dokunulabilir ve yerinde sabit olmadı (klavye/yerleşim): ${durum(f)}');
+      await t.tap(f);
       await t.pumpAndSettle();
+    }
+
+    /// Klavye açılma/kapanma animasyonu bitene dek (alt boşluk art arda 5 çerçeve aynı; en çok ~20 sn) gerçek zamanda bekler.
+    Future<void> klavyeOtursun() async {
+      double? onceki;
+      var sabit = 0;
+      for (var i = 0; i < 100 && sabit < 5; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        await t.pump(const Duration(milliseconds: 100));
+        final alt = t.view.viewInsets.bottom;
+        sabit = alt == onceki ? sabit + 1 : 0;
+        onceki = alt;
+      }
+    }
+
+    Future<void> sekme(int i) async {
+      // Önceki adımda yazı alanı odaktaysa klavye açıktır ve yan menü/alt çubuk daralır; kullanıcı gibi önce klavyeyi kapat,
+      // sonra sekme görünür + dokunulabilir + yerinde sabit olana dek (açık hatayla, sessiz atlamadan) bekle.
+      FocusManager.instance.primaryFocus?.unfocus();
+      await t.pumpAndSettle();
+      await dokunSabit(find.byKey(ValueKey('sekme-$i')), 'sekme-$i');
     }
 
     // giriş (açık tema; sistem teması açık)
     await ek('01-giris-acik');
     await dokun('Ücretsiz başla');
     await ek('02-giris-eposta-acik');
-    await t.enterText(find.byType(TextField), 'ogrenci@ornek.com');
-    await dokun('Giriş kodu gönder');
-    await t.enterText(find.byType(TextField), '12345678');
-    await dokun('Giriş yap');
+    await t.enterText(find.byKey(const ValueKey('giris-eposta')), 'ogrenci@ornek.com');
+    await dokunSabit(find.byKey(const ValueKey('giris-kod-gonder')), 'Giriş kodu gönder'); // klavye açıkken düğme kaydırılıp dokunulabilir olana dek
+    // Kod adımı sahte sunucudan gerçek zamanda gelir; çıkmadan yazmaya çalışma.
+    await bekleBul(find.byKey(const ValueKey('giris-kod')));
+    expect(find.byKey(const ValueKey('giris-kod')), findsOneWidget, reason: 'kod adımı açılmadı');
+    await t.enterText(find.byKey(const ValueKey('giris-kod')), '12345678');
+    await dokunSabit(find.byKey(const ValueKey('giris-dogrula')), 'Giriş yap');
+    await bekleBul(find.byKey(const ValueKey('sekme-0'))); // oturum açılıp kabuk çizilene dek (gerçek zaman)
 
     Future<void> yuru(String tema) async {
       await sekme(0);
@@ -183,12 +296,19 @@ void main() {
       await t.enterText(find.byKey(const ValueKey('ara-girdi')), 'asal sayı');
       await t.pumpAndSettle();
       await ek('41-soru-ara-$tema');
-      await t.tap(find.byKey(const ValueKey('soru-sekme-0')));
-      await t.pumpAndSettle();
+      // Klavye açıkken liste kaydı; sekme satırı görünene dek yukarı çek (TestAyari paneli üstü uzattı). Yavaş emülatörde klavye hâlâ açılıyor
+      // olabilir: önce yerleşim oturur, satır hâlâ yoksa yeniden çekilir (en çok 5 kez; bulunamazsa test düşer).
+      await klavyeOtursun();
+      for (var i = 0; i < 5 && (i == 0 || find.byKey(const ValueKey('soru-sekme-0')).evaluate().isEmpty); i++) {
+        await t.drag(find.byType(ListView).first, const Offset(0, 900));
+        await t.pumpAndSettle();
+      }
+      await dokunSabit(find.byKey(const ValueKey('soru-sekme-0')), 'soru-sekme-0');
       await dokun('TYT');
       await ek('21-soru-sec-ders-$tema');
       await dokun('Türkçe');
       await ek('22-soru-sec-konu-$tema');
+      _havuz(s, paragraf: true);
       await dokun('Paragraf');
       await ek('30-soru-okuma-$tema');
       await dokun('Sözcükler tek başına yeterli bir anlam taşır.'); // B: yanlış şık (doğru: A)
@@ -197,24 +317,35 @@ void main() {
       await ek('32-soru-yanlis-aciklama-$tema');
       await dokun('Sonraki soru');
       await ek('33-soru-2-$tema');
-      await dokun('|x – y| = 2'); // doğru şık (ekranda eksi işareti kısa çizgi olarak çizilir: MatMetin)
+      await dokun('Okuru birlikte düşünmeye çağırmak'); // doğru şık (B)
       await dokun('Cevapla');
+      // Ekrandaki doğru cevap ve çözüm bu soruya ait olmalı (22 Aralık'ta test verisi matematik cevabını paragraf çözümüyle gösteriyordu).
+      expect(find.textContaining('Doğru cevap: B) Okuru birlikte düşünmeye çağırmak'), findsOneWidget);
+      expect(find.textContaining(_denemeYaziCozumu, findRichText: true), findsWidgets);
       await ek('34-soru-dogru-$tema');
       await dokun('Bitir');
       await ek('40-sonuc-$tema');
       await dokun('Ana sayfaya dön');
+      _havuz(s, paragraf: false);
       // Deneme (süreli; zamanlayıcı çalıştığı için sabit bekleme yok)
       await sekme(2);
       await dokunKisa(find.byKey(const ValueKey('deneme-tur-TYT'))); // test havuzunda yalnız TYT dersleri var (profil alanı Sayısal olsa da)
       await ek('45-deneme-baslangic-$tema');
       await dokun('Denemeyi başlat');
       await kisa();
-      await bekleBul(find.byKey(const ValueKey('deneme-sik-1')));
+      await bekleBul(find.byKey(const ValueKey('deneme-sik-0')));
+      // Dar ekranda parça ilk şıkkı ekranın altına iter; öğrenci gibi kaydırılır (liste görünmeyen şıkkı kurmaz).
+      for (var i = 0; i < 8 && find.byKey(const ValueKey('deneme-sik-1')).evaluate().isEmpty; i++) {
+        await t.drag(find.byType(Scrollable).hitTestable().first, const Offset(0, -120));
+        await kisa();
+      }
       if (find.byKey(const ValueKey('deneme-sik-1')).evaluate().isEmpty) {
         await binding.takeScreenshot('$g-HATA-deneme-baslamadi-$tema');
         // ignore: avoid_print
         print('TANI deneme-baslamadi metinler: ${find.byType(Text).evaluate().map((e) => (e.widget as Text).data ?? (e.widget as Text).textSpan?.toPlainText()).whereType<String>().take(60).toList()}');
       }
+      await t.ensureVisible(find.byKey(const ValueKey('deneme-sik-1')));
+      await kisa();
       await t.tap(find.byKey(const ValueKey('deneme-sik-1')));
       await kisa();
       expect(t.takeException(), isNull);
@@ -253,6 +384,12 @@ void main() {
         await Future<void>.delayed(const Duration(milliseconds: 100));
         await t.pump(const Duration(milliseconds: 100));
       }
+      if (find.byKey(const ValueKey('ai-girdi')).evaluate().isEmpty) {
+        // Kanıt: girdi gelmediyse ekranda ne var (hangi sekme/kapı/yükleniyor/hata) günlüğe yazılır; süre artırılmaz.
+        final metinler = t.widgetList<Text>(find.byType(Text)).map((x) => (x.data ?? x.textSpan?.toPlainText() ?? '').replaceAll('\n', ' ')).where((x) => x.trim().isNotEmpty).take(40).join(' | ');
+        print('AI_TANI|$tema|ai-kod=${find.byKey(const ValueKey('ai-kod')).evaluate().length}|yukleniyor=${find.byType(CircularProgressIndicator).evaluate().length}|metinler=$metinler');
+        await ek('50x-ai-girdi-yok-$tema');
+      }
       expect(find.byKey(const ValueKey('ai-girdi')), findsOneWidget, reason: 'AI sohbet girdisi 40 sn içinde gelmedi ($tema)');
       await ek('50b-ai-bos-$tema'); // site ile aynı durum: henüz mesaj yok
       await t.enterText(find.byKey(const ValueKey('ai-girdi')), 'Asal sayı nedir?');
@@ -271,6 +408,16 @@ void main() {
       await ek('61-gelisim-$tema');
       await t.tap(find.byKey(const ValueKey('menu-geri')));
       await t.pumpAndSettle();
+      await t.ensureVisible(find.byKey(const ValueKey('menu-yanlis')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('menu-yanlis')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('defter-q2')), findsOneWidget, reason: 'yanlış defteri kaydı görünmeli');
+      await ek('61b-yanlis-defteri-$tema');
+      await t.tap(find.byKey(const ValueKey('menu-geri')));
+      await t.pumpAndSettle();
+      await t.ensureVisible(find.byKey(const ValueKey('menu-plan')));
+      await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('menu-plan')));
       await t.pumpAndSettle();
       await ek('63-plan-gorevli-$tema'); // site ile aynı durum: yalnız test verisindeki 5 görev, henüz eklenen yok
@@ -281,10 +428,17 @@ void main() {
       if (find.byKey(const ValueKey('gorev-kaydet')).evaluate().isEmpty) {
         await t.scrollUntilVisible(find.byKey(const ValueKey('gorev-kaydet')), 200, scrollable: find.byType(Scrollable).last);
       }
-      await t.ensureVisible(find.byKey(const ValueKey('gorev-kaydet')));
-      await t.pumpAndSettle();
-      await t.tap(find.byKey(const ValueKey('gorev-kaydet')));
+      await dokunSabit(find.byKey(const ValueKey('gorev-kaydet')), 'gorev-kaydet'); // klavye açılıp kapanırken yerleşim kayar
       await ek('64-plan-gorev-eklendi-$tema');
+      // Odak Odası: aynı sayaç, tam sayfa (sayaç başlatılmadan görüntülenir)
+      if (find.byKey(const ValueKey('odak-tam')).evaluate().isEmpty) {
+        await t.scrollUntilVisible(find.byKey(const ValueKey('odak-tam')), 250, scrollable: sayfaKaydiriciIlk());
+      }
+      await dokunSabit(find.byKey(const ValueKey('odak-tam')), 'odak-tam'); // klavye açılıp kapanırken yerleşim kayar
+      await ek('65-odak-odasi-$tema');
+      expect(find.byKey(const ValueKey('odak-odasi-sayfa')), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('odak-oda-geri')));
+      await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('menu-geri')));
       await t.pumpAndSettle();
       // Premium hesapta menüye iki giriş eklenir; dar ekranda Ayarlar kıvrımın altında kalabilir.
@@ -296,7 +450,9 @@ void main() {
       await t.tap(find.byKey(const ValueKey('menu-ayarlar')));
       await ek('70-ayarlar-$tema');
       if (find.byKey(const ValueKey('hesap-sil')).evaluate().isEmpty) {
-        await t.scrollUntilVisible(find.byKey(const ValueKey('hesap-sil')), 300, scrollable: find.byType(Scrollable).first);
+        // ignore: avoid_print
+        print('KAYDIRICI_ENVANTERI_hesap-sil (bu koşudan ölçüldü): ${kaydiriciEnvanteri()}');
+        await t.scrollUntilVisible(find.byKey(const ValueKey('hesap-sil')), 300, scrollable: sayfaKaydiriciIlk());
       }
       await t.ensureVisible(find.byKey(const ValueKey('hesap-sil')));
       await t.pumpAndSettle();
@@ -346,9 +502,8 @@ void main() {
       return m;
     }
 
-    Future<void> menudenGit(String anahtar) async {
-      await t.tap(find.byKey(const ValueKey('sekme-4')));
-      await t.pumpAndSettle();
+    /// Menü açıkken satırı bulur (kısa ekranda alt satırlar tembel listede henüz kurulmamış olabilir: öğrenci gibi kaydırılır) ve dokunur.
+    Future<void> menuSatiri(String anahtar) async {
       if (find.byKey(ValueKey('menu-$anahtar')).evaluate().isEmpty) await t.scrollUntilVisible(find.byKey(ValueKey('menu-$anahtar')), 200, scrollable: find.byType(Scrollable).last);
       await t.ensureVisible(find.byKey(ValueKey('menu-$anahtar')));
       await t.pumpAndSettle();
@@ -356,9 +511,15 @@ void main() {
       await t.pumpAndSettle();
     }
 
+    Future<void> menudenGit(String anahtar) async {
+      await t.tap(find.byKey(const ValueKey('sekme-4')));
+      await t.pumpAndSettle();
+      await menuSatiri(anahtar);
+    }
+
     Future<void> dokun(String metin) async {
       final f = find.text(metin);
-      if (f.evaluate().isEmpty) await t.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).first);
+      if (f.evaluate().isEmpty) await t.scrollUntilVisible(f, 200, scrollable: sayfaKaydiriciIlk());
       expect(f, findsWidgets, reason: '"$metin" ekranda yok');
       await t.ensureVisible(f.first);
       await t.pumpAndSettle();
@@ -430,8 +591,7 @@ void main() {
       expect(s.premiumIstekleri.where((e) => e.startsWith('POST /rota-yenile')), isEmpty, reason: 'vazgeçince istek yok');
       await t.tap(find.byKey(const ValueKey('menu-geri')));
       await t.pumpAndSettle();
-      await t.tap(find.byKey(const ValueKey('menu-analiz')));
-      await t.pumpAndSettle();
+      await menuSatiri('analiz'); // Menü'ye profil kartı eklendi: 320 dp'de bu satır ilk görünümün altında
       expect(find.byKey(const ValueKey('analiz-devam')), findsOneWidget);
       await ek('87-premium-analiz-$tema');
       await t.scrollUntilVisible(find.byKey(const ValueKey('analiz-denemeler')), 300, scrollable: find.byType(Scrollable).last);
@@ -477,6 +637,10 @@ SahteSunucu _premiumSunucu() {
   s.dogruSecenek
     ..clear()
     ..addAll({'q2': 1, 'q3': 0});
+  s.aciklamalar.addAll({
+    'q2': 'x + y = 12 ve x · y = 35 olduğundan sayılar 5 ve 7’dir. |x − y| = 2 bulunur.',
+    'q3': 'a + b = 9 ve a · b = 20 olduğundan sayılar 4 ve 5’tir. |a − b| = 1 bulunur.',
+  });
   return s;
 }
 

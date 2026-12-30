@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../durum/uygulama.dart';
+import '../veri/hesap_verisi.dart';
 import '../odeme/odeme.dart';
+import '../yapilandirma.dart';
 import 'ortak.dart';
 import 'tema.dart';
 
@@ -53,12 +55,12 @@ class _PaketSekmesiState extends State<PaketSekmesi> with WidgetsBindingObserver
           case OdemeFazi.yukleniyor:
             return const Yukleniyor(metin: 'Paketler okunuyor…');
           case OdemeFazi.sunucuKapali:
-            return ListView(key: const ValueKey('paket-kapali'), padding: const EdgeInsets.all(24), children: const [
-              DurumKutusu(simge: Icons.lock_clock_rounded, baslik: 'Paket satın alma henüz açık değil', aciklama: 'Mağaza satın alma açıldığında fiyatları ve satın alma seçeneklerini burada göreceksin.'),
-              SizedBox(height: 16),
-              Text('Ücretsiz: günlük soru ve aylık deneme hakkı, çalışma planı ve gelişim.'),
-              SizedBox(height: 8),
-              Text('Atılım: günlük soru ve aylık deneme sınırı yok, her ay belirli sayıda AI öğretmen mesajı.'),
+            return ListView(key: const ValueKey('paket-kapali'), padding: const EdgeInsets.all(24), children: [
+              const DurumKutusu(simge: Icons.lock_clock_rounded, baslik: 'Paket satın alma henüz açık değil', aciklama: 'Mağaza satın alma açıldığında fiyatları ve satın alma seçeneklerini burada göreceksin.'),
+              const SizedBox(height: 16),
+              const Text('Ücretsiz: günlük soru ve aylık deneme hakkı, çalışma planı ve gelişim.'),
+              // Mağaza paketinde satın alınamayan paket tanıtılmaz.
+              if (!Yapilandirma.magazaPaketi) const Padding(padding: EdgeInsets.only(top: 8), child: Text('Atılım: günlük soru ve aylık deneme sınırı yok, her ay belirli sayıda AI öğretmen mesajı.')),
             ]);
           case OdemeFazi.magazaYok:
             return DurumKutusu(simge: Icons.storefront_rounded, baslik: 'Mağazaya ulaşılamıyor', aciklama: 'Bu cihazda Google Play ya da App Store satın alma şu an kullanılamıyor. Mağaza hesabına giriş yaptığından emin olup tekrar dene.', dugme: 'Tekrar dene', basinca: _o.yenile);
@@ -79,9 +81,9 @@ class _PaketSekmesiState extends State<PaketSekmesi> with WidgetsBindingObserver
       key: const ValueKey('paket-liste'),
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
       children: [
-        const Text('Paketler', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15)),
+        const SayfaBasligi('Paketler'),
         const SizedBox(height: 6),
-        Text(h != null && h.paketli ? 'Şu an ${h.plan == 'premium' ? 'Premium' : 'Atılım'} paketindesin${h.bitis.isEmpty ? '' : ' · ${h.bitis} tarihine kadar'}.' : 'Şu an ücretsiz paketi kullanıyorsun.', key: const ValueKey('paket-durum'), style: TextStyle(color: t.murekkep2, height: 1.4)),
+        Text(h != null && h.paketli ? 'Şu an ${h.plan == 'premium' ? 'Premium' : 'Atılım'} paketindesin${h.bitis.isEmpty ? '' : ', ${tarihNoktali(h.bitis)} tarihine kadar'}.' : 'Şu an ücretsiz paketi kullanıyorsun.', key: const ValueKey('paket-durum'), style: TextStyle(color: t.murekkep2, height: 1.4)),
         const SizedBox(height: 14),
         if (_o.eskimis) _bilgi(t, Icons.cloud_off_rounded, '${_o.eskimisMesaji} Gördüğün paket bilgisi eski olabilir.', const ValueKey('paket-eski'), hata: true),
         if (_o.eskimis) Padding(padding: const EdgeInsets.only(bottom: 14), child: AkeDugme('Tekrar dene', key: const ValueKey('paket-tazele'), tur: DugmeTuru.cizgili, basinca: _o.tazele)),
@@ -98,20 +100,20 @@ class _PaketSekmesiState extends State<PaketSekmesi> with WidgetsBindingObserver
         if (_o.dogrulanamayan != null) Padding(padding: const EdgeInsets.only(bottom: 14), child: AkeDugme('Yeniden dene', key: const ValueKey('paket-yeniden'), tur: DugmeTuru.cizgili, basinca: mesgul ? null : _o.yenidenDene)),
         KartKutu(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('Ücretsiz', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+            const BolumBasligi('Ücretsiz'),
             const SizedBox(height: 4),
             Text(_ucretsizMetni(), style: TextStyle(color: t.murekkep2, height: 1.4)),
           ]),
         ),
         // Premium kartı yalnız sunucu Premium ürünleri listelediyse görünür (ilk satış: yalnız Atılım).
-        for (final plan in ['orta', if (_o.paketler.any((p) => p.plan == 'premium')) 'premium']) ...[const SizedBox(height: 14), _planKarti(t, plan, mesgul || _o.satinAlmaEngelli)],
+        for (final plan in ['orta', if (_o.paketler.any((p) => p.plan == 'premium')) 'premium']) ...[const SizedBox(height: 26), _planKarti(t, plan, mesgul || _o.satinAlmaEngelli)],
         // Satışa kapalıyken Premium yalnız TANITILIR: fiyat ve satın alma düğmesi yok; ne sağladığı ve hangi veriye ihtiyaç duyduğu yazılır.
-        if (!_o.paketler.any((p) => p.plan == 'premium')) ...[const SizedBox(height: 14), _premiumTanitim(t, h?.plan == 'premium')],
+        if (!_o.paketler.any((p) => p.plan == 'premium')) ...[const SizedBox(height: 26), _premiumTanitim(t, h?.plan == 'premium')],
         const SizedBox(height: 14),
-        AkeDugme(_o.islemdeUrun == null && !mesgul ? 'Satın almalarımı geri yükle' : 'İşlem sürüyor…', key: const ValueKey('paket-geri-yukle'), tur: DugmeTuru.cizgili, simge: Icons.restore_rounded, basinca: mesgul ? null : _o.geriYukle),
+        AkeDugme(_o.islemdeUrun == null && !mesgul ? 'Satın almalarımı geri yükle' : 'İşlem sürüyor…', key: const ValueKey('paket-geri-yukle'), tur: DugmeTuru.cizgili, basinca: mesgul ? null : _o.geriYukle),
         const SizedBox(height: 14),
-        Text('Abonelik mağaza hesabına bağlıdır ve süre bitiminde kendiliğinden yenilenir. İptal etmek için Google Play ya da App Store\'daki abonelikler bölümünü kullan; iptal edersen süre bitene kadar erişimin sürer. Erişim kodların paketle birlikte çalışmaya devam eder; en yüksek paket geçerli olur.', style: TextStyle(color: t.murekkep2, fontSize: 13, height: 1.45)),
-        if (_o.islemler.any((i) => i.test)) Padding(padding: const EdgeInsets.only(top: 10), child: Text('Bu hesapta mağaza TEST satın alması var; gerçek ücret alınmaz.', key: const ValueKey('paket-test'), style: TextStyle(color: t.murekkep2, fontSize: 13))),
+        Text('Abonelik mağaza hesabına bağlıdır ve süre bitiminde kendiliğinden yenilenir. İptal etmek için Google Play ya da App Store\'daki abonelikler bölümünü kullan; iptal edersen süre bitene kadar erişimin sürer. En yüksek paketin geçerli olur.', style: TextStyle(color: t.murekkep2, fontSize: 14, height: 1.45)),
+        if (_o.islemler.any((i) => i.test)) Padding(padding: const EdgeInsets.only(top: 10), child: Text('Bu hesapta mağaza TEST satın alması var; gerçek ücret alınmaz.', key: const ValueKey('paket-test'), style: TextStyle(color: t.murekkep2, fontSize: 14))),
       ],
     );
   }
@@ -121,9 +123,9 @@ class _PaketSekmesiState extends State<PaketSekmesi> with WidgetsBindingObserver
         child: Container(
           key: anahtar,
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(color: hata ? t.yanlis.withValues(alpha: 0.08) : t.mercanYumusak, borderRadius: BorderRadius.circular(12), border: Border.all(color: t.cizgi)),
+          decoration: BoxDecoration(color: hata ? t.yanlisZemin : t.girinti, borderRadius: BorderRadius.circular(AkeKose.md)),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Icon(simge, size: 20, color: hata ? t.yanlis : t.mercan),
+            Icon(simge, size: 20, color: hata ? t.yanlis : t.murekkep),
             const SizedBox(width: 10),
             Expanded(child: Text(metin, style: const TextStyle(height: 1.4))),
           ]),
@@ -145,12 +147,12 @@ class _PaketSekmesiState extends State<PaketSekmesi> with WidgetsBindingObserver
         ? 'Aboneliğin iptal edilmiş; süre bitimine kadar$tarih erişimin sürer, sonra yenilenmez.'
         : 'Aboneliğin her dönem sonunda kendiliğinden yenilenir$tarih; iptal etmezsen mağaza hesabından ücret alınır. İptal ve ödeme yöntemi mağazanın abonelik sayfasındadır.';
     return Padding(
-      padding: const EdgeInsets.only(bottom: 14),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      padding: const EdgeInsets.only(bottom: 24),
+      child: KartKutu(renk: t.girinti, padding: const EdgeInsets.all(18), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(metin, key: const ValueKey('paket-abonelik-bilgi'), style: TextStyle(color: t.murekkep2, height: 1.45)),
         const SizedBox(height: 10),
-        AkeDugme('Aboneliğimi yönet', key: const ValueKey('paket-yonet'), tur: DugmeTuru.cizgili, simge: Icons.open_in_new_rounded, basinca: _o.abonelikleriYonet),
-      ]),
+        AkeDugme('Aboneliğimi yönet', key: const ValueKey('paket-yonet'), tur: DugmeTuru.cizgili, genis: false, basinca: _o.abonelikleriYonet),
+      ])),
     );
   }
 
@@ -164,8 +166,8 @@ class _PaketSekmesiState extends State<PaketSekmesi> with WidgetsBindingObserver
       key: const ValueKey('paket-premium-tanitim'),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
-          const Text('Premium', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
-          if (!zatenPremium) Hap('Şu an satışa açık değil', zemin: t.girinti, yazi: t.murekkep2),
+          const BolumBasligi('Premium'),
+          if (!zatenPremium) const Hap('Şu an satışa açık değil'),
         ]),
         const SizedBox(height: 6),
         Text(
@@ -179,13 +181,13 @@ class _PaketSekmesiState extends State<PaketSekmesi> with WidgetsBindingObserver
           const SizedBox(height: 10),
           Text(o.$1, style: const TextStyle(fontWeight: FontWeight.w700)),
           const SizedBox(height: 2),
-          Text(o.$2, style: TextStyle(color: t.murekkep2, fontSize: 13.5, height: 1.4)),
+          Text(o.$2, style: TextStyle(color: t.murekkep2, fontSize: 14, height: 1.4)),
         ],
         const SizedBox(height: 10),
-        Text('Kişisel sonuçlar en az 20 cevap ve en az bir zayıf konu olduktan sonra oluşur; o zamana kadar bu ekranlar boş görünür. Ölçülmemiş bir başarı artışı vaat edilmez.', key: const ValueKey('paket-premium-sart'), style: TextStyle(color: t.murekkep3, fontSize: 13, height: 1.4)),
+        Text('Kişisel sonuçlar en az 20 cevap ve en az bir zayıf konu olduktan sonra oluşur; o zamana kadar bu ekranlar boş görünür. Ölçülmemiş bir başarı artışı vaat edilmez.', key: const ValueKey('paket-premium-sart'), style: TextStyle(color: t.murekkep3, fontSize: 14, height: 1.4)),
         if (!zatenPremium && _o.aktifMagazaAboneligi) ...[
           const SizedBox(height: 8),
-          Text('Etkin bir Atılım aboneliğin varken Premium\'a geçiş henüz kurulmadı; ikinci bir abonelik başlatılmaz.', key: const ValueKey('paket-premium-gecis'), style: TextStyle(color: t.murekkep2, fontSize: 13, height: 1.4)),
+          Text('Etkin bir Atılım aboneliğin varken Premium\'a geçiş henüz kurulmadı; ikinci bir abonelik başlatılmaz.', key: const ValueKey('paket-premium-gecis'), style: TextStyle(color: t.murekkep2, fontSize: 14, height: 1.4)),
         ],
       ]),
     );
@@ -198,7 +200,7 @@ class _PaketSekmesiState extends State<PaketSekmesi> with WidgetsBindingObserver
     final aciklama = mesaj == null ? 'Günlük soru ve aylık deneme sınırı yok; AI öğretmen mesaj hakkı.' : 'Günlük soru ve aylık deneme sınırı yok; ayda $mesaj AI öğretmen mesajı.';
     return KartKutu(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(ad, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+        BolumBasligi(ad),
         const SizedBox(height: 4),
         Text(aciklama, style: TextStyle(color: t.murekkep2, height: 1.4)),
         if (plan == 'premium') ...[
@@ -208,7 +210,7 @@ class _PaketSekmesiState extends State<PaketSekmesi> with WidgetsBindingObserver
         for (final s in satirlar) ...[
           const SizedBox(height: 10),
           AkeDugme(
-            s.urun == null ? '${s.donemAdi} · mağazada hazır değil' : '${s.donemAdi} abonelik · ${s.urun!.fiyat} / ${s.donem == 'yil' ? 'yıl' : 'ay'}',
+            s.urun == null ? '${s.donemAdi}, mağazada hazır değil' : '${s.donemAdi} abonelik · ${s.urun!.fiyat} / ${s.donem == 'yil' ? 'yıl' : 'ay'}',
             key: ValueKey('paket-satin-${s.id}'),
             tur: s.donem == 'yil' ? DugmeTuru.dolu : DugmeTuru.cizgili,
             basinca: s.urun == null || mesgul ? null : () => _o.satinAl(s.id),

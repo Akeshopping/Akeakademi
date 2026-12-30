@@ -16,6 +16,9 @@ if m.exists():
     s = re.sub(r'android:label="[^"]*"', 'android:label="AKE Akademi"', s, count=1)
     if 'com.android.vending.BILLING' not in s:   # Google Play Billing (eklenti de ekler; açıkça yazmak denetimi kolaylaştırır)
         s = s.replace('<application', '<uses-permission android:name="com.android.vending.BILLING"/>\n    <application', 1)
+    if 'android.intent.action.TTS_SERVICE' not in s:   # Android 11+: telefonun ses motorunu görebilmek için (sesli okuma)
+        tts = '<intent>\n            <action android:name="android.intent.action.TTS_SERVICE"/>\n        </intent>'
+        s = s.replace('<queries>', '<queries>\n        ' + tts, 1) if '<queries>' in s else s.replace('<application', '<queries>\n        ' + tts + '\n    </queries>\n    <application', 1)
     if 'android:allowBackup' not in s:
         s = s.replace('<application', '<application android:allowBackup="false"', 1)
     m.write_text(s, encoding='utf-8')
@@ -38,6 +41,7 @@ print('Platform ayarları uygulandı.')
 PY
 python3 tool/android_imza_ayari.py   # release imzası key.properties'ten; anahtar yoksa AAB imzasız (repoda anahtar YOK)
 python3 kur_ikon.py   # sitedeki K amblemi: başlatıcı ikonu + koyu açılış zemini
+python3 kur_ios.py    # iOS simgesi, dışa aktarma beyanı, gizlilik bildirimi
 rm -f test/widget_test.dart   # flutter create şablon testi (bu uygulamaya ait değil)
 flutter pub get
 echo "Hazır. Test: flutter test | Çalıştır: flutter run --dart-define=AKE_API=<Preview adresi>"

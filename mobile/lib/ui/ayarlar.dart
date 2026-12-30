@@ -1,12 +1,19 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 
 import '../durum/uygulama.dart';
 import '../veri/api.dart';
 import '../veri/hesap_verisi.dart';
 import '../veri/modeller.dart';
 import '../yapilandirma.dart';
+import 'acilis_sahneleri.dart';
+import 'ake_tasarim.dart';
 import 'ortak.dart';
+import 'ses.dart';
 import 'palet.dart';
+import 'test_ayari.dart';
 import 'tema.dart';
 
 /// Profil belgesini (web ile aynı `profile` alanı) sürümüyle okuyup KOŞULLU yazar; bilinmeyen alanlar korunur.
@@ -21,7 +28,7 @@ class ProfilDeposu {
     return (belge['profile'] is Map ? Map<String, dynamic>.from(belge['profile'] as Map) : <String, dynamic>{}, u['profile'] ?? 0);
   }
 
-  /// Yalnızca verilen alanlar değişir (name, alan, gunluk, examDate).
+  /// Yalnızca verilen alanlar değişir (name, alan, gunluk, examDate, hedefPuan, ok); ötekiler o an sunucuda ne ise öyle kalır.
   Future<void> kaydet(Map<String, Object> degisen) async {
     for (var deneme = 0; deneme < 3; deneme++) {
       final (belge, surum) = await oku();
@@ -52,6 +59,9 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
   late Future<(HesapVerisi, HesapDurumu)> _f;
   final TextEditingController _ad = TextEditingController();
   final TextEditingController _kod = TextEditingController();
+  final TextEditingController _puan = TextEditingController();
+  Map<String, Object> _ilk = const {}; // formun açıldığı andaki değerler: yalnız değişen alan yazılır, başka cihazın değişikliği ezilmez
+  bool _tanismaTamam = false;
   String _alan = '';
   int _hedef = 40;
   String _sinav = HesapVerisi.varsayilanSinav;
@@ -75,6 +85,7 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
   void dispose() {
     _ad.dispose();
     _kod.dispose();
+    _puan.dispose();
     super.dispose();
   }
 
@@ -86,25 +97,55 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
       _alan = v.alan;
       _hedef = v.gunlukHedef;
       _sinav = v.sinavTarihi;
+      _puan.text = v.hedefPuan > 0 ? '${v.hedefPuan}' : '';
+      _tanismaTamam = v.tanismaTamam;
+      _ilk = _form();
       _dolduruldu = true;
     }
     _durum = d;
     return (v, d);
   }
 
+  Map<String, Object> _form() {
+    final ad = _ad.text.trim();
+    return {'name': ad.length > 60 ? ad.substring(0, 60) : ad, 'alan': _alan, 'gunluk': _hedef, 'examDate': _sinav, 'hedefPuan': int.tryParse(_puan.text) ?? 0};
+  }
+
   Future<void> _kaydet() async {
     if (_kaydediliyor) return;
+    final form = _form();
+    final puan = form['hedefPuan'] as int;
+    if (puan != 0 && (puan < 150 || puan > 500)) {
+      setState(() {
+        _mesaj = 'Hedef puan 150 ile 500 arasında olmalı; bilmiyorsan boş bırak.';
+        _mesajHata = true;
+      });
+      return;
+    }
+    final degisen = <String, Object>{
+      for (final e in form.entries)
+        if (_ilk[e.key] != e.value) e.key: e.value,
+      if (!_tanismaTamam && _alan.isNotEmpty) 'ok': true, // profilini buradan dolduran öğrenciye tanışma adımları yeniden sorulmaz
+    };
+    if (degisen.isEmpty) {
+      setState(() {
+        _mesaj = 'Değişiklik yok, profilin güncel.';
+        _mesajHata = false;
+      });
+      return;
+    }
     setState(() {
       _kaydediliyor = true;
       _mesaj = null;
     });
     try {
-      final ad = _ad.text.trim();
-      await _profil.kaydet({'name': ad.length > 60 ? ad.substring(0, 60) : ad, 'alan': _alan, 'gunluk': _hedef, 'examDate': _sinav});
-      widget.model.sinavTarihiBildir(_sinav); // yalnız kayıt BAŞARILI olunca: üst geri sayım hemen yeni tarihi gösterir
+      await _profil.kaydet(degisen);
+      _ilk = form;
+      _tanismaTamam = _tanismaTamam || degisen['ok'] == true;
+      widget.model.profilKaydedildi({...degisen, 'examDate': _sinav}); // yalnız kayıt BAŞARILI olunca: üst geri sayım hemen yeni tarihi gösterir
       if (mounted) {
         setState(() {
-          _mesaj = 'Kaydedildi. Siteyle aynı profil güncellendi.';
+          _mesaj = 'Kaydedildi.';
           _mesajHata = false;
         });
       }
@@ -159,35 +200,37 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
     return ListenableBuilder(
       listenable: model,
       builder: (context, _) {
-        final ad = model.kullanici?.ad.trim() ?? '';
+        final ad = model.gorunenAd;
         final eposta = model.kullanici?.eposta ?? '';
         final baslik = ad.isNotEmpty ? ad : eposta;
-        final bas = baslik.isEmpty ? '?' : baslik.substring(0, 1).toUpperCase();
+        final bas = basHarf(baslik);
         return FutureBuilder<(HesapVerisi, HesapDurumu)>(
           future: _f,
           builder: (context, s) {
             final yuklendi = s.connectionState == ConnectionState.done && !s.hasError;
             final d = _durum;
             return SayfaListesi(
+              dengeli: true,
               ust: [
-                const Text('Ayarlar ve hesap', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15)),
-                const SizedBox(height: 14),
+                const SayfaBasligi('Ayarlar'),
+                const SizedBox(height: 18),
               ],
               sol: [
                 KartKutu(
+                  padding: const EdgeInsets.only(top: 18),
                   child: Row(children: [
-                    Container(width: 48, height: 48, alignment: Alignment.center, decoration: BoxDecoration(color: AkeTok.acik.mercanAcik, shape: BoxShape.circle), child: Text(bas, style: const TextStyle(color: AkeTok.murekkepSabit, fontWeight: FontWeight.w700, fontSize: 18))),
+                    BasHarfi(bas),
                     const SizedBox(width: 14),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(baslik, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
-                        if (ad.isNotEmpty && eposta.isNotEmpty) Text(eposta, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: t.murekkep2, fontSize: 13)),
-                        Text(d == null ? 'Hesap durumu okunuyor…' : (d.paketli ? 'Paketli hesap${d.bitis.isEmpty ? '' : ' · ${d.bitis} tarihine kadar'}' : 'Ücretsiz hesap'), style: TextStyle(color: t.murekkep3, fontSize: 12.5)),
+                        if (ad.isNotEmpty && eposta.isNotEmpty) Text(eposta, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: t.murekkep2, fontSize: 15)),
+                        Text(d == null ? 'Hesap durumu okunuyor…' : (d.paketli ? 'Paketli hesap${d.bitis.isEmpty ? '' : ', ${tarihNoktali(d.bitis)} tarihine kadar'}' : 'Ücretsiz hesap'), style: TextStyle(color: t.murekkep2, fontSize: 15)),
                       ]),
                     ),
                   ]),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 28),
                 if (s.connectionState != ConnectionState.done)
                   const KartKutu(child: Row(children: [SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)), SizedBox(width: 12), Flexible(child: Text('Profilin getiriliyor…'))]))
                 else if (s.hasError)
@@ -203,36 +246,39 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
                     ]),
                   )
                 else if (yuklendi) _profilKarti(t),
-                const SizedBox(height: 14),
-                if (d != null) AkeDugme('Paketleri gör', key: const ValueKey('ayar-paketler'), tur: DugmeTuru.cizgili, simge: Icons.workspace_premium_rounded, basinca: () => model.menuyeGit(MenuSayfasi.paket)),
-                if (d != null) const SizedBox(height: 14),
-                if (d != null && !d.paketli) _kodKarti(t),
-                if (d != null && !d.paketli) const SizedBox(height: 14),
+                const SizedBox(height: 28),
+                if (d != null) AkeDugme('Paketleri gör', key: const ValueKey('ayar-paketler'), tur: DugmeTuru.cizgili, basinca: () => model.menuyeGit(MenuSayfasi.paket)),
+                if (d != null) const SizedBox(height: 28),
+                if (d != null && !d.paketli && !Yapilandirma.magazaPaketi) _kodKarti(t),
+                if (d != null && !d.paketli && !Yapilandirma.magazaPaketi) const SizedBox(height: 28),
               ],
               sag: [
                 KartKutu(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    const Text('Görünüm', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+                    const BolumBasligi('Görünüm'),
                     const SizedBox(height: 12),
                     _TemaSecici(model: model),
                     const SizedBox(height: 16),
                     _PaletSecici(model: model),
+                    const SizedBox(height: 16),
+                    _CamSecici(model: model),
                   ]),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 28),
+                _HareketVeErisim(model: model),
+                const SizedBox(height: 28),
+                if (model.ses != null) ...[SesAyari(ses: model.ses!), const SizedBox(height: 28)],
                 KartKutu(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    const Text('Hesap', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
-                    const SizedBox(height: 6),
-                    Text('Bildirim ayarları mobilde henüz yok.', style: TextStyle(color: t.murekkep2, height: 1.4)),
+                    const BolumBasligi('Hesap'),
                     const SizedBox(height: 14),
-                    AkeDugme('Çıkış yap', tur: DugmeTuru.cizgili, simge: Icons.logout_rounded, basinca: () => _cikisSor(context)),
+                    AkeDugme('Çıkış yap', tur: DugmeTuru.cizgili, basinca: () => _cikisSor(context)),
                     const SizedBox(height: 10),
-                    AkeDugme('Hesabımı sil', key: const ValueKey('hesap-sil'), tur: DugmeTuru.cizgili, simge: Icons.delete_forever_rounded, basinca: () => _silSor(context)),
+                    AkeDugme('Hesabımı sil', key: const ValueKey('hesap-sil'), tur: DugmeTuru.metin, basinca: () => _silSor(context)),
                   ]),
                 ),
                 const SizedBox(height: 18),
-                Center(child: Text('AKE Akademi · test sürümü · sunucu: ${Yapilandirma.apiKisa()}', textAlign: TextAlign.center, style: TextStyle(color: t.murekkep3, fontSize: 12))),
+                Center(child: Text('Test sürümü, yapı $kYapiNo, sunucu ${Yapilandirma.apiKisa()}', textAlign: TextAlign.center, style: TextStyle(color: t.murekkep3, fontSize: 14))),
               ],
             );
           },
@@ -242,45 +288,27 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
   }
 
   Widget _profilKarti(AkeTok t) {
-    Widget chip(String ad, bool secili, VoidCallback f, String anahtar) => Semantics(
-          button: true,
-          selected: secili,
-          label: ad,
-          child: ExcludeSemantics(
-            child: AkeDokun(
-              basinca: f,
-              child: Container(
-                key: ValueKey(anahtar),
-                constraints: const BoxConstraints(minHeight: 44, minWidth: 56),
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                // Align(widthFactor: 1): Container(alignment) Wrap içinde tam genişliğe yayılıyordu; seçenekler artık içeriği kadar geniş.
-                decoration: BoxDecoration(color: secili ? t.girinti : t.kart, borderRadius: BorderRadius.circular(12), border: Border.all(color: secili ? t.murekkep : t.cizgi, width: secili ? 1.6 : 1)),
-                child: Align(alignment: Alignment.center, widthFactor: 1, child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  if (secili) ...[Icon(Icons.check_rounded, size: 16, color: t.murekkep), const SizedBox(width: 4)], // seçili durum yalnız renkle değil, işaretle de görünür
-                  Flexible(child: Text(ad, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: secili ? t.murekkep : t.murekkep2))),
-                ])),
-              ),
-            ),
-          ),
-        );
+    Widget chip(String ad, bool secili, VoidCallback f, String anahtar) => SecimCipi(ad, key: ValueKey(anahtar), secili: secili, basinca: f);
     return KartKutu(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Profil ve hedef', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+        const BolumBasligi('Profil ve hedef'),
         const SizedBox(height: 12),
         TextField(key: const ValueKey('profil-ad'), controller: _ad, maxLength: 60, decoration: const InputDecoration(labelText: 'Adın', border: OutlineInputBorder(), counterText: '')),
         const SizedBox(height: 12),
-        Text('Alanın', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w700, fontSize: 13)),
+        Text('Alanın', style: TextStyle(color: t.murekkep, fontWeight: FontWeight.w600, fontSize: 16)),
         const SizedBox(height: 6),
         Wrap(spacing: 6, runSpacing: 6, children: [for (final e in alanAdlari.entries) chip(e.value, _alan == e.key, () => setState(() => _alan = e.key), 'alan-${e.key}')]),
         const SizedBox(height: 12),
-        Text('Günlük soru hedefi', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w700, fontSize: 13)),
+        Text('Günlük soru hedefi', style: TextStyle(color: t.murekkep, fontWeight: FontWeight.w600, fontSize: 16)),
         const SizedBox(height: 6),
-        Wrap(spacing: 6, runSpacing: 6, children: [for (final h in [20, 30, 40, 60, 80, 100]) chip('$h', _hedef == h, () => setState(() => _hedef = h), 'hedef-$h')]),
+        Wrap(spacing: 6, runSpacing: 6, children: [for (final h in {20, 30, 40, 60, 80, 100, _hedef}.toList()..sort()) chip('$h', _hedef == h, () => setState(() => _hedef = h), 'hedef-$h')]),
         const SizedBox(height: 12),
-        Text('Sınav tarihi', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w700, fontSize: 13)),
+        TextField(key: const ValueKey('profil-puan'), controller: _puan, keyboardType: TextInputType.number, maxLength: 3, inputFormatters: [FilteringTextInputFormatter.digitsOnly], decoration: const InputDecoration(labelText: 'Hedef YKS puanın (150-500)', helperText: 'Bilmiyorsan boş bırak', border: OutlineInputBorder(), counterText: '')),
+        const SizedBox(height: 12),
+        Text('Sınav tarihi', style: TextStyle(color: t.murekkep, fontWeight: FontWeight.w600, fontSize: 16)),
         const SizedBox(height: 6),
         AkeDugme(_sinav.split('-').reversed.join('.'), key: const ValueKey('profil-tarih'), tur: DugmeTuru.cizgili, simge: Icons.event_rounded, basinca: _tarihSec),
-        const SizedBox(height: 14),
+        const SizedBox(height: 28),
         AkeDugme(_kaydediliyor ? 'Kaydediliyor…' : 'Kaydet', key: const ValueKey('profil-kaydet'), basinca: _kaydediliyor ? null : _kaydet),
         if (_mesaj != null) Padding(padding: const EdgeInsets.only(top: 10), child: Text(_mesaj!, style: TextStyle(color: _mesajHata ? t.yanlis : t.dogru, fontWeight: FontWeight.w600))),
       ]),
@@ -290,9 +318,9 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
   Widget _kodKarti(AkeTok t) {
     return KartKutu(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Erişim kodu', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+        const BolumBasligi('Erişim kodu'),
         const SizedBox(height: 6),
-        Text('Paket erişim kodun varsa hesabına bağla; AI öğretmen açılır, günlük soru sınırı kalkar.', style: TextStyle(color: t.murekkep2, height: 1.4)),
+        Text('Paket kodun varsa hesabına bağla.', style: TextStyle(color: t.murekkep2, height: 1.4)),
         const SizedBox(height: 12),
         TextField(key: const ValueKey('ayar-kod'), controller: _kod, textCapitalization: TextCapitalization.characters, autocorrect: false, enableSuggestions: false, decoration: const InputDecoration(labelText: 'Kod', border: OutlineInputBorder())),
         if (_kodHatasi != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(_kodHatasi!, style: TextStyle(color: t.yanlis))),
@@ -348,20 +376,73 @@ class _SilOnayiState extends State<_SilOnayi> {
   Widget build(BuildContext context) {
     final t = context.ake;
     final tamam = _sade(_c.text) == 'SIL';
-    return AlertDialog(
-      title: const Text('Hesabın silinsin mi?'),
-      content: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Hesabın ve hesabında saklanan tüm çalışma verilerin sunucudan kalıcı olarak silinir. Bu işlem geri alınamaz. Hesabına bağlı paket kodu başka hesapta kullanılabilir hâle gelmeyebilir.'),
-        const SizedBox(height: 12),
-        Text('Onaylamak için SİL yaz.', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w600)),
-        const SizedBox(height: 8),
-        TextField(key: const ValueKey('sil-yaz'), controller: _c, autofocus: true, autocorrect: false, enableSuggestions: false, textCapitalization: TextCapitalization.characters, decoration: const InputDecoration(border: OutlineInputBorder()), onChanged: (_) => setState(() {})),
-      ])),
-      actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(false), child: const Text('Vazgeç')),
-        TextButton(key: const ValueKey('sil-onay'), onPressed: tamam ? () => Navigator.of(context).pop(true) : null, child: Text('Hesabı kalıcı sil', style: TextStyle(color: tamam ? t.yanlis : null))),
-      ],
+    // Başlık + metin + alan + eylemler TEK kaydırılabilir gövdede: klavye açık, dar ekran ya da büyük yazıda hiçbir parça taşmaz,
+    // her şeye kaydırarak ulaşılır. Güvenli eylem (Vazgeç) üstte ve dolu; silme eylemi altta, çizgili ve "SİL" yazılana kadar kapalı.
+    return Dialog(
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 420),
+        child: SingleChildScrollView(
+          key: const ValueKey('sil-kaydirma'),
+          padding: const EdgeInsets.all(20),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Semantics(header: true, child: BolumBasligi('Hesabın silinsin mi?')),
+            const SizedBox(height: 12),
+            const Text('Hesabın ve hesabında saklanan tüm çalışma verilerin sunucudan kalıcı olarak silinir. Bu işlem geri alınamaz. Hesabına bağlı paket kodu başka hesapta kullanılabilir hâle gelmeyebilir.', style: TextStyle(height: 1.4)),
+            const SizedBox(height: 28),
+            Text('Onaylamak için SİL yaz.', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w600)),
+            const SizedBox(height: 8),
+            TextField(key: const ValueKey('sil-yaz'), controller: _c, autofocus: true, autocorrect: false, enableSuggestions: false, textCapitalization: TextCapitalization.characters, decoration: const InputDecoration(border: OutlineInputBorder()), onChanged: (_) => setState(() {})),
+            const SizedBox(height: 18),
+            AkeDugme('Vazgeç', key: const ValueKey('sil-vazgec'), basinca: () => Navigator.of(context).pop(false)),
+            const SizedBox(height: 16),
+            AkeDugme('Hesabı kalıcı sil', key: const ValueKey('sil-onay'), tur: DugmeTuru.cizgili, basinca: tamam ? () => Navigator.of(context).pop(true) : null),
+          ]),
+        ),
+      ),
     );
+  }
+}
+
+/// Tek seçimli ayar satırı: bölmeli seçici; dilimler içeriği kadar geniş, en az 48 dp. Seçili dilim yükselir ve kalınlaşır.
+class _AyarSecimi extends StatelessWidget {
+  final String baslik;
+  final String? aciklama;
+  final String anahtar;
+  final String secili;
+  final List<(String, String)> secenekler; // (kod, ad)
+  final ValueChanged<String> sec;
+  const _AyarSecimi({required this.baslik, required this.anahtar, required this.secili, required this.secenekler, required this.sec, this.aciklama});
+  @override
+  Widget build(BuildContext context) {
+    final t = context.ake;
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(baslik, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: t.murekkep)),
+      if (aciklama != null) ...[const SizedBox(height: 2), Text(aciklama!, style: TextStyle(fontSize: 14, height: 1.4, color: t.murekkep2))],
+      const SizedBox(height: 8),
+      DilimZemini(
+        child: Wrap(spacing: 2, runSpacing: 2, children: [
+          for (final (kod, ad) in secenekler)
+            Semantics(
+              selected: kod == secili,
+              button: true,
+              label: '$baslik: $ad',
+              child: ExcludeSemantics(
+                child: AkeDokun(
+                  key: ValueKey('$anahtar-$kod'),
+                  basinca: () => sec(kod),
+                  child: Container(
+                    constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                    decoration: dilimSusu(t, kod == secili),
+                    child: Align(widthFactor: 1, heightFactor: 1, child: Text(ad, style: dilimYazisi(t, kod == secili))),
+                  ),
+                ),
+              ),
+            ),
+        ]),
+      ),
+    ]);
   }
 }
 
@@ -369,33 +450,111 @@ class _TemaSecici extends StatelessWidget {
   final UygulamaModeli model;
   const _TemaSecici({required this.model});
   @override
+  Widget build(BuildContext context) => _AyarSecimi(
+        baslik: 'Tema',
+        anahtar: 'tema',
+        secili: model.tema.name,
+        secenekler: const [('light', 'Açık'), ('dark', 'Koyu'), ('system', 'Sistemle aynı')],
+        sec: (k) => model.temaDegistir(ThemeMode.values.byName(k)),
+      );
+}
+
+/// Kontrast, arayüz hareketleri ve açılış sıklığı. Her biri tek kayıt kullanır; birbirinin ve şeffaflığın seçimini değiştirmez.
+class _HareketVeErisim extends StatelessWidget {
+  final UygulamaModeli model;
+  const _HareketVeErisim({required this.model});
+  @override
   Widget build(BuildContext context) {
     final t = context.ake;
-    Widget secenek(String ad, IconData ic, ThemeMode m) {
-      final secili = model.tema == m;
+    return KartKutu(
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const BolumBasligi('Okuma ve hareket'),
+        const SizedBox(height: 12),
+        _AyarSecimi(
+          baslik: 'Yazı boyutu',
+          aciklama: 'Telefonunun yazı ayarına eklenir.',
+          anahtar: 'yazi',
+          secili: model.yazi,
+          secenekler: const [('n', 'Normal'), ('l', 'Büyük'), ('xl', 'Çok büyük')],
+          sec: model.yaziDegistir,
+        ),
+        const SizedBox(height: 16),
+        _AyarSecimi(
+          baslik: 'Kontrast',
+          anahtar: 'kontrast',
+          secili: MediaQuery.highContrastOf(context) ? 'yuksek' : 'standart',
+          secenekler: const [('standart', 'Standart'), ('yuksek', 'Yüksek')],
+          sec: model.kontrastDegistir,
+        ),
+        const SizedBox(height: 16),
+        _AyarSecimi(
+          baslik: 'Arayüz hareketleri',
+          aciklama: 'Azaltılmışta yalnız yumuşak solma kalır.',
+          anahtar: 'hareket',
+          secili: model.hareket,
+          secenekler: const [('normal', 'Normal'), ('azalt', 'Azaltılmış'), ('kapali', 'Kapalı')],
+          sec: model.hareketDegistir,
+        ),
+        const SizedBox(height: 16),
+        _AyarSecimi(
+          baslik: 'Açılış animasyonu',
+          anahtar: 'acilis-tur',
+          secili: model.acilisTur,
+          secenekler: kAcilisTurleri,
+          sec: model.acilisTurDegistir,
+        ),
+        const SizedBox(height: 10),
+        AkeDugme('Önizle', key: const ValueKey('acilis-onizle'), kompakt: true, genis: false, tur: DugmeTuru.cizgili, basinca: hareketAz(context) ? null : model.acilisOnizle),
+        const SizedBox(height: 16),
+        _AyarSecimi(
+          baslik: 'Ne zaman oynasın?',
+          anahtar: 'acilis',
+          secili: model.acilisSiklik,
+          secenekler: const [('ilk', 'Yalnızca ilk açılış'), ('gun', 'Her gün ilk giriş'), ('her', 'Her giriş'), ('kapali', 'Animasyonu kapat')],
+          sec: model.acilisSiklikDegistir,
+        ),
+        if (hareketAz(context)) ...[
+          const SizedBox(height: 8),
+          Text('Hareket azaltıldığı için açılış şu an oynatılmaz; seçimin saklanır.', key: const ValueKey('acilis-notu'), style: TextStyle(fontSize: 14, height: 1.4, color: t.murekkep2)),
+        ],
+      ]),
+    );
+  }
+}
+
+/// Şeffaflık: Opak / Dengeli / Berrak. Palet ve tema seçiminden bağımsızdır (kendi anahtarı 'cam'). Altta canlı önizleme:
+/// renkli lekeler üzerinde gerçek gezinme yüzeyi + ana ve ikincil düğme. Ana düğme hiçbir modda şeffaflaşmaz.
+class _CamSecici extends StatelessWidget {
+  final UygulamaModeli model;
+  const _CamSecici({required this.model});
+
+  static const _adlar = {'opak': 'Opak', 'dengeli': 'Dengeli', 'berrak': 'Berrak'};
+  static const _ipucu = {
+    'opak': 'Düz yüzeyler, bulanıklık yok.',
+    'dengeli': 'Hafif örtülü yüzeyler.',
+    'berrak': 'Menüde cam etkisi.',
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.ake;
+    final y = camYuzeyiHesapla(context, model.cam);
+    Widget secenek(String kod) {
+      final secili = model.cam == kod;
       return Expanded(
         child: Semantics(
           selected: secili,
           button: true,
-          label: 'Tema: $ad',
+          label: 'Şeffaflık: ${_adlar[kod]}${secili ? '. Seçili' : ''}',
           child: ExcludeSemantics(
             child: AkeDokun(
-              basinca: () => model.temaDegistir(m),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 180),
-                height: 52,
-                margin: const EdgeInsets.symmetric(horizontal: 3),
-                decoration: BoxDecoration(
-                  color: secili ? t.mercanYumusak : t.kart,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: secili ? t.mercan : t.cizgiGuclu, width: secili ? 2 : 1),
-                ),
-                child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Icon(ic, size: 18, color: secili ? t.mercan : t.murekkep2),
-                  const SizedBox(width: 6),
-                  Flexible(child: Text(ad, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: secili ? t.mercan : t.murekkep))),
-                  if (secili) ...[const SizedBox(width: 4), Icon(Icons.check_rounded, size: 16, color: t.mercan)],
-                ]),
+              key: ValueKey('cam-$kod'),
+              basinca: () => model.camDegistir(kod),
+              child: Container(
+                height: 48,
+                alignment: Alignment.center,
+                decoration: dilimSusu(t, secili),
+                child: Text(_adlar[kod]!, maxLines: 1, overflow: TextOverflow.ellipsis, style: dilimYazisi(t, secili)),
               ),
             ),
           ),
@@ -403,15 +562,70 @@ class _TemaSecici extends StatelessWidget {
       );
     }
 
-    return Row(children: [
-      secenek('Sistem', Icons.brightness_auto_rounded, ThemeMode.system),
-      secenek('Açık', Icons.light_mode_outlined, ThemeMode.light),
-      secenek('Koyu', Icons.dark_mode_outlined, ThemeMode.dark),
+    final nav = Container(
+      key: ValueKey('cam-onizleme-nav-${y.cam ? 'berrak' : (y.alfa < 1 ? 'dengeli' : 'opak')}'),
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+      decoration: BoxDecoration(color: t.kart.withValues(alpha: y.alfa), borderRadius: BorderRadius.circular(AkeKose.md), border: Border.all(color: t.cizgi)),
+      child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
+        for (final e in const ['Ana sayfa', 'Soru çöz', 'Deneme'])
+          Flexible(child: Text(e, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14, color: t.murekkep2))),
+      ]),
+    );
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text('Şeffaflık', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: t.murekkep)),
+      const SizedBox(height: 8),
+      DilimZemini(child: Row(children: [for (final k in kCamDegerleri) secenek(k)])),
+      const SizedBox(height: 8),
+      Text(y.zorunluOpak ? 'Yüksek kontrast ya da hareket azaltma açık; yüzeyler opak gösteriliyor.' : _ipucu[model.cam]!, key: const ValueKey('cam-aciklama'), style: TextStyle(fontSize: 14, height: 1.4, color: t.murekkep2)),
+      const SizedBox(height: 10),
+      Semantics(
+        container: true,
+        label: 'Şeffaflık önizlemesi: ${_adlar[model.cam]}',
+        child: ExcludeSemantics(
+          child: ClipRRect(
+            key: const ValueKey('cam-onizleme'),
+            borderRadius: BorderRadius.circular(AkeKose.md),
+            child: Container(
+              color: t.girinti,
+              padding: const EdgeInsets.all(12),
+              child: Stack(children: [
+                Positioned(left: -24, top: -16, child: _Leke(t.dersMat, 110)),
+                Positioned(right: -10, top: 18, child: _Leke(t.dersFen, 96)),
+                Positioned(left: 90, bottom: -30, child: _Leke(t.dersTr, 90)),
+                Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  y.cam ? ClipRRect(borderRadius: BorderRadius.circular(AkeKose.md), child: BackdropFilter(filter: ImageFilter.blur(sigmaX: y.bulaniklik, sigmaY: y.bulaniklik), child: nav)) : nav,
+                  const SizedBox(height: 10),
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(color: t.kagit, borderRadius: BorderRadius.circular(AkeKose.md)),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text('Sıradaki adım', style: TextStyle(fontWeight: FontWeight.w600, color: t.murekkep)),
+                      const SizedBox(height: 10),
+                      Wrap(spacing: 8, runSpacing: 8, children: [
+                        AkeDugme('Başla', genis: false, kompakt: true, basinca: () {}),
+                        AkeDugme('Plana bak', genis: false, kompakt: true, tur: DugmeTuru.cizgili, basinca: () {}),
+                      ]),
+                    ]),
+                  ),
+                ]),
+              ]),
+            ),
+          ),
+        ),
+      ),
     ]);
   }
 }
 
-/// Sitedeki dört palet + isteğe bağlı özel vurgu rengi. Seçim bu cihazda saklanır; sitedeki seçimle otomatik eşlenmez.
+class _Leke extends StatelessWidget {
+  final Color renk;
+  final double boy;
+  const _Leke(this.renk, this.boy);
+  @override
+  Widget build(BuildContext context) => Container(width: boy, height: boy, decoration: BoxDecoration(color: renk, shape: BoxShape.circle));
+}
+
+/// Dört palet (web ile aynı kaynak) + isteğe bağlı özel vurgu rengi. Seçim bu cihazda saklanır; sitedeki seçimle otomatik eşlenmez.
 /// Doğru / yanlış / uyarı renkleri palete göre değişmez.
 class _PaletSecici extends StatefulWidget {
   final UygulamaModeli model;
@@ -423,6 +637,7 @@ class _PaletSecici extends StatefulWidget {
 class _PaletSeciciDurum extends State<_PaletSecici> {
   late final TextEditingController _hex = TextEditingController(text: widget.model.ozelRenk == null ? '' : akeRenkMetni(widget.model.ozelRenk!));
   String? _hata;
+  late bool _ozelAcik = widget.model.ozelRenk != null;
 
   @override
   void dispose() {
@@ -455,34 +670,39 @@ class _PaletSeciciDurum extends State<_PaletSecici> {
           child: AkeDokun(
             key: ValueKey('palet-${p.kod}'),
             basinca: () => m.paletDegistir(p.kod),
-            child: Container(
-              constraints: const BoxConstraints(minHeight: 52),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              decoration: BoxDecoration(
-                color: secili ? t.mercanYumusak : t.kart,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: secili ? t.mercan : t.cizgiGuclu, width: secili ? 2 : 1),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Container(
+                height: 56,
+                padding: const EdgeInsets.all(3),
+                decoration: BoxDecoration(borderRadius: BorderRadius.circular(AkeKose.lg), border: Border.all(color: secili ? t.murekkep : Colors.transparent, width: 2)),
+                child: Container(
+                  clipBehavior: Clip.antiAlias,
+                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(AkeKose.md)),
+                  foregroundDecoration: BoxDecoration(borderRadius: BorderRadius.circular(AkeKose.md), border: Border.all(color: t.cizgiGuclu)),
+                  child: Row(children: [
+                    for (final (oran, renk) in [(2, (t.koyu ? p.koyu : p.acik).zemin), (1, (t.koyu ? p.koyu : p.acik).murekkep), (1, (t.koyu ? p.koyu : p.acik).dolgu)]) Expanded(flex: oran, child: ColoredBox(color: renk, child: const SizedBox.expand())),
+                  ]),
+                ),
               ),
-              child: Row(mainAxisSize: MainAxisSize.min, children: [
-                Container(width: 22, height: 22, decoration: BoxDecoration(color: t.koyu ? p.koyuVurgu : p.acikVurgu, shape: BoxShape.circle, border: Border.all(color: t.cizgiGuclu))),
-                const SizedBox(width: 8),
-                Text(p.ad, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: secili ? t.mercan : t.murekkep)),
-                if (secili) ...[const SizedBox(width: 6), Icon(Icons.check_rounded, size: 18, color: t.mercan)],
-              ]),
-            ),
+              const SizedBox(height: 4),
+              BolunmezMetin(p.ad, style: TextStyle(fontWeight: secili ? FontWeight.w700 : FontWeight.w600, fontSize: 15, color: t.murekkep)),
+            ]),
           ),
         ),
       );
     }
 
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      const Text('Renk paleti', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+      Text('Renk paleti', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: t.murekkep)),
       const SizedBox(height: 8),
-      Wrap(spacing: 8, runSpacing: 8, children: [for (final p in akePaletleri) palet(p)]),
-      const SizedBox(height: 14),
-      const Text('Özel vurgu rengi (isteğe bağlı)', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
-      const SizedBox(height: 4),
-      Text('Okunaklı kalması için renk gerekirse otomatik koyulaştırılır ya da açılır.', style: TextStyle(fontSize: 13, color: t.murekkep2)),
+      LayoutBuilder(builder: (context, k) {
+        final en = (k.maxWidth - 16) / 2;
+        return Wrap(spacing: 16, runSpacing: 14, children: [for (final p in akePaletleri) SizedBox(width: en, child: palet(p))]);
+      }),
+      const SizedBox(height: 6),
+      Transform.translate(offset: const Offset(-16, 0), child: AkeDugme('Kendi rengini seç', key: const ValueKey('ozel-ac'), tur: DugmeTuru.metin, kompakt: true, genis: false, basinca: () => setState(() => _ozelAcik = !_ozelAcik))),
+      if (_ozelAcik) ...[
+      Text('Okunaklı kalması için gerekirse koyulaştırılır ya da açılır.', style: TextStyle(fontSize: 14, color: t.murekkep2)),
       const SizedBox(height: 8),
       Wrap(spacing: 8, runSpacing: 8, children: [
         for (final (ad, renk) in akeOzelOneriler)
@@ -532,8 +752,7 @@ class _PaletSeciciDurum extends State<_PaletSecici> {
           m.ozelRenkAyarla(null);
         }),
       ],
-      const SizedBox(height: 10),
-      Text('Bu seçim yalnız bu cihazda saklanır; sitedeki seçimle otomatik eşlenmez. Doğru, yanlış ve uyarı renkleri paletten etkilenmez.', style: TextStyle(fontSize: 13, color: t.murekkep2)),
+      ],
     ]);
   }
 }

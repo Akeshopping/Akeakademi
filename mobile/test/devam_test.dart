@@ -183,7 +183,7 @@ void main() {
 
     await _goster(t, Scaffold(body: DevamKarti(model: m)));
     expect(find.text('Kaldığın yerden devam et'), findsOneWidget);
-    expect(find.text('Soru çözme · 1/2 cevaplandı'), findsOneWidget);
+    expect(find.text('Soru çözme, 1/2 cevap'), findsOneWidget);
 
     final dugme = find.byKey(ValueKey('devam-et-${o.oturum}'));
     await t.tap(dugme);

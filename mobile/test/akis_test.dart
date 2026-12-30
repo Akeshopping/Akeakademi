@@ -44,7 +44,7 @@ void main() {
     await t.pumpAndSettle();
 
     await sorulariAc(t);
-    expect(find.text('Hangi sınava çalışıyorsun?'), findsOneWidget);
+    expect(find.byKey(const ValueKey('soru-sekme-0')), findsOneWidget);
     await t.tap(find.text('TYT'));
     await t.pumpAndSettle();
     await t.tap(find.text('Matematik'));
@@ -69,11 +69,11 @@ void main() {
     await t.pump();
     await t.tap(find.text('Cevapla'));
     await t.pumpAndSettle();
-    expect(find.textContaining('Yanlış — doğru cevap A'), findsOneWidget);
+    expect(t.widget<Text>(find.byKey(const ValueKey('geri-baslik'))).data, 'Yanlış');
     // Yanlışta açıklama tek renkli blok değil: GERÇEK alanlardan (doğru şık, seçilen şık, çözüm) ayrı satırlar. "Neden?/Diğer şıklar" gibi veride OLMAYAN bölümler uydurulmaz.
     expect(t.widget<Text>(find.byKey(const ValueKey('geri-dogru'))).data, startsWith('Doğru cevap: A'));
     expect(t.widget<Text>(find.byKey(const ValueKey('geri-senin'))).data, startsWith('Senin cevabın: B'));
-    expect(find.text('AÇIKLAMA'), findsOneWidget);
+    expect(find.byKey(const ValueKey('geri-cozum')), findsOneWidget);
     expect(find.text('Neden?'), findsNothing);
     expect(find.text('Diğer şıklar'), findsNothing);
 
@@ -88,7 +88,7 @@ void main() {
 
     await t.tap(find.text('Gelişimimi gör'));
     await t.pumpAndSettle();
-    expect(find.text('1 doğru · 1 yanlış · %50'), findsOneWidget);
+    expect(find.text('Matematik, 1 doğru, 1 yanlış, %50'), findsOneWidget);
     // Cevap anahtarı hiçbir istek gövdesinde ya da istemci modelinde yok; çerez hiç gönderilmedi
     expect(s.istekler.any((r) => r.headers.containsKey('cookie')), isFalse);
   });
@@ -139,7 +139,7 @@ void main() {
     await t.pumpWidget(AkeUygulamasi(model: model));
     await t.pumpAndSettle();
     await sorulariAc(t);
-    expect(find.text('Hangi sınava çalışıyorsun?'), findsOneWidget);
+    expect(find.byKey(const ValueKey('soru-sekme-0')), findsOneWidget);
     await t.tap(find.text('TYT'));
     await t.pumpAndSettle();
     await t.tap(find.text('Matematik'));
@@ -175,7 +175,7 @@ void main() {
     await t.tap(find.text('Tekrar dene'));
     await t.pumpAndSettle();
     await sorulariAc(t);
-    expect(find.text('Hangi sınava çalışıyorsun?'), findsOneWidget);
+    expect(find.byKey(const ValueKey('soru-sekme-0')), findsOneWidget);
   });
 
   testWidgets('soru servisi kapalıysa anlaşılır durum ekranı', (t) async {

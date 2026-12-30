@@ -175,7 +175,7 @@ List<InlineSpan> _spanlar(BuildContext context, List<MatParca> p, TextStyle stil
     if (x.tur == MatTur.duz) {
       r.add(TextSpan(text: x.metin));
     } else if (x.tur == MatTur.kalin) {
-      r.add(TextSpan(style: const TextStyle(fontWeight: FontWeight.w800), children: _spanlar(context, x.cocuk, stil)));
+      r.add(TextSpan(style: const TextStyle(fontWeight: FontWeight.w700), children: _spanlar(context, x.cocuk, stil)));
     } else if (x.tur == MatTur.kok) {
       r.add(TextSpan(children: [
         const TextSpan(text: '√'),

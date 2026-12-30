@@ -4,9 +4,9 @@ import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
 
-/// Test motoru varsayılan olarak "Ahem" (kutu) yazı tipini kullanır; gerçek AkeSans/AkeSerif/AkeRakam ve Material simgeleri yüklenir.
+/// Test motoru varsayılan olarak "Ahem" (kutu) yazı tipini kullanır; gerçek AkeArayuz/AkeMetin ve Material simgeleri yüklenir.
 Future<void> fontlariYukle() async {
-  for (final aile in ['AkeSans', 'AkeSerif', 'AkeRakam']) {
+  for (final aile in ['AkeArayuz', 'AkeMetin']) {
     final y = FontLoader(aile);
     for (final f in Directory('assets/fontlar').listSync().whereType<File>().where((f) => f.path.contains('/$aile-'))) {
       y.addFont(Future.value(ByteData.sublistView(f.readAsBytesSync())));

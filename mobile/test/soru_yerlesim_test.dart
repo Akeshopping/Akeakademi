@@ -1,9 +1,12 @@
 // Soru ekranında "Cevapla" konumu/ilişkisi + tablet iyileştirme ölçümleri (WIDGET TESTİ: emülatör/gerçek cihaz değil).
 import 'package:ake_akademi/durum/uygulama.dart';
+import 'package:ake_akademi/ui/deneme.dart';
 import 'package:ake_akademi/ui/ortak.dart';
+import 'package:ake_akademi/ui/sik.dart';
 import 'package:ake_akademi/ui/soru.dart';
 import 'package:ake_akademi/ui/tema.dart';
 import 'package:ake_akademi/veri/api.dart';
+import 'package:ake_akademi/veri/deneme_plani.dart';
 import 'package:ake_akademi/veri/ilerleme.dart';
 import 'package:ake_akademi/veri/oturum_deposu.dart';
 import 'package:flutter/material.dart';
@@ -55,15 +58,24 @@ void main() {
           expect(b.bottom, lessThanOrEqualTo(h), reason: 'Cevapla ekran dışında (alt ${b.bottom} > $h)');
           expect(b.top, greaterThanOrEqualTo(0));
           expect(b.height, greaterThanOrEqualTo(48), reason: 'dokunma yüksekliği ${b.height}');
-          // 2) tablette düğme, soru/şık sütunuyla (≤720 dp, ortalı) aynı sütunda: tam genişliğe yayılmaz
-          if (w > kOkumaSutunu) {
+          // 2) geniş pencerede (≥ 900 dp ve her panel okunur genişlikte) iki panel: düğme SAĞ panelin (şıkların) hizasında;
+          //    aksi halde tek sütun: düğme soru/şık sütunuyla (≤720 dp, ortalı) aynı sütunda, tam genişliğe yayılmaz.
+          final ikiPanel = find.byKey(const ValueKey('soru-iki-panel')).evaluate().isNotEmpty;
+          if (ikiPanel) {
+            final sag = _r(t, find.byKey(const ValueKey('soru-sag-panel')));
+            expect(b.left, greaterThanOrEqualTo(sag.left - 0.5), reason: 'Cevapla sağ panelin solundan taşıyor (${b.left} < ${sag.left})');
+            expect(b.right, lessThanOrEqualTo(sag.right + 0.5), reason: 'Cevapla sağ panelin sağından taşıyor (${b.right} > ${sag.right})');
+          } else if (w > kOkumaSutunu) {
             final sol = (w - kOkumaSutunu) / 2;
             expect(b.left, greaterThanOrEqualTo(sol - 0.5), reason: 'Cevapla okuma sütununun soluna taşıyor (${b.left} < $sol)');
             expect(b.right, lessThanOrEqualTo(w - sol + 0.5), reason: 'Cevapla okuma sütununun sağına taşıyor (${b.right} > ${w - sol})');
           }
           // 3) şıklarla ilişki: sonuna kaydırınca SON şık Cevapla'nın üstünde kalır (örtülmez)
           final sonSik = uzun ? find.textContaining('Beşinci').last : find.text('e');
-          await t.scrollUntilVisible(sonSik, 300, scrollable: find.byType(Scrollable).first);
+          final kaydirici = find.ancestor(of: sonSik, matching: find.byType(Scrollable)).first;
+          await t.scrollUntilVisible(sonSik, 300, scrollable: kaydirici);
+          final konum = t.state<ScrollableState>(kaydirici).position;
+          konum.jumpTo(konum.maxScrollExtent); // sonuna kadar: şık görünür alandan uzun olabilir (test yazı tipi gerçeğinden geniştir)
           await t.pumpAndSettle();
           final son = _r(t, sonSik);
           expect(son.bottom, lessThanOrEqualTo(b.top + 0.5), reason: 'son şık Cevapla tarafından örtülüyor (şık alt ${son.bottom}, düğme üst ${b.top})');
@@ -73,6 +85,60 @@ void main() {
         });
       }
     }
+  });
+
+  group('Yatay telefon', () {
+    for (final (w, h) in [(780.0, 360.0), (844.0, 390.0), (667.0, 375.0)]) {
+      testWidgets('${w.toInt()}×${h.toInt()}: soru, beş şık ve Cevapla aynı anda görünür', (t) async {
+        await _soruAc(t, w: w, h: h, olcek: 1, uzun: false);
+        expect(find.byKey(const ValueKey('soru-iki-panel')), findsOneWidget);
+        final b = _r(t, find.ancestor(of: find.text('Cevapla'), matching: find.byType(AkeDugme)).first);
+        expect(b.bottom <= h && b.height >= 48, isTrue, reason: '$b');
+        for (final s in ['a', 'b', 'c', 'd', 'e']) {
+          final r = _r(t, find.text(s));
+          expect(r.top >= 0 && r.bottom <= h, isTrue, reason: '$s şıkkı görünmüyor: $r');
+          expect(r.left, greaterThan(b.right), reason: 'şıklar sağda, düğme solda');
+        }
+        expect(t.takeException(), isNull);
+        await t.pumpWidget(const SizedBox());
+      });
+    }
+
+    // Gerçek Galaxy S25'te yatayda üstte 28, altta 15 dp sistem payı vardır (matrix-2hmegx1ikgdpb, C2-yatay.png): beş şıkka yaklaşık 254 dp kalır, 58 dp'lik satırlar sığmaz.
+    for (final uzunluk in ['soru', 'deneme']) {
+      testWidgets('Galaxy S25 güvenli alanlarıyla $uzunluk: beş şıkkın satırı bütünüyle görünür, dokunma boyu en az 48 dp', (t) async {
+        const pay = FakeViewPadding(left: 35, top: 28, bottom: 15);
+        t.view.padding = pay;
+        t.view.viewPadding = pay;
+        addTearDown(t.view.resetPadding);
+        addTearDown(t.view.resetViewPadding);
+        if (uzunluk == 'soru') {
+          await _soruAc(t, w: 780, h: 360, olcek: 1, uzun: false);
+        } else {
+          ekran(t, 780, yukseklik: 360);
+          final s = SahteSunucu()..paketli = true, api = AkeApi(taban: 'https://test.ake', istemci: s.istemci, depo: BellekDeposu(SahteSunucu.anahtar)), m = UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali'}));
+          await m.baslat();
+          await t.pumpWidget(MaterialApp(theme: akeTema(koyu: false), home: DenemeEkrani(model: m, plan: const DenemePlani(sureDk: 10, adet: 2))));
+          await t.pump(const Duration(seconds: 1));
+          await t.pump(const Duration(seconds: 1));
+        }
+        final sik = find.byType(SikCizimi);
+        expect(sik, findsNWidgets(5));
+        for (var i = 0; i < 5; i++) {
+          final r = _r(t, sik.at(i));
+          expect(r.top >= 28 + kToolbarHeight && r.bottom <= 360 - 15 + .5, isTrue, reason: '${i + 1}. şık: $r');
+          expect(r.height, greaterThanOrEqualTo(48));
+        }
+        await t.pumpWidget(const SizedBox());
+      });
+    }
+
+    testWidgets('844×390, 2× yazı: tek sütun sürer', (t) async {
+      await _soruAc(t, w: 844, h: 390, olcek: 2, uzun: false);
+      expect(find.byKey(const ValueKey('soru-tek-panel')), findsOneWidget);
+      expect(t.takeException(), isNull);
+      await t.pumpWidget(const SizedBox());
+    });
   });
 
   group('Tablet iyileştirme ölçümleri', () {
@@ -97,16 +163,18 @@ void main() {
       await t.pumpWidget(const SizedBox());
     });
 
-    testWidgets('Soru Çöz adım rozeti 2× yazıda rakamı kesmez', (t) async {
+    testWidgets('Soru Çöz: bölüm başlıkları 2× yazıda kesilmeden okunur (adım rozetleri kaldırıldı)', (t) async {
       t.platformDispatcher.textScaleFactorTestValue = 2.0;
       addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
       final m = await ac(t, SahteSunucu());
       m.sekmeGit(1);
       await t.pumpAndSettle();
-      final rakam = find.byKey(const ValueKey('adim-no-1'));
-      expect(rakam, findsOneWidget);
-      final kutu = t.getSize(find.ancestor(of: rakam, matching: find.byType(Container)).first);
-      expect(t.getSize(rakam).height, lessThanOrEqualTo(kutu.height * 0.75), reason: 'rakam ${t.getSize(rakam).height} dp, rozet ${kutu.height} dp (yazılabilir kare ≈ %72)');
+      for (final ad in ['Kaç soru?', 'Sınav']) {
+        final baslik = find.text(ad);
+        await t.scrollUntilVisible(baslik, 200, scrollable: find.byType(Scrollable).hitTestable().first);
+        expect(t.renderObject<RenderParagraph>(find.descendant(of: baslik, matching: find.byType(RichText))).didExceedMaxLines, isFalse, reason: ad);
+      }
+      expect(t.takeException(), isNull);
       await t.pumpWidget(const SizedBox());
     });
 

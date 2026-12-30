@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-30 21:41:44.136 I/flutter ( 6508): 03:22 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+21:41:53 qemu_pid=4022 durum=S rss_kB=6915444 thread=104 adb=device host_bos_MB=3470 swap_kullanilan_MB=1111 yuk=3.06 disk_bos_MB=70962
+--- kayıp kanıtı (tani-kayip-820-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-30 21:41:52.802 D/b/260135164( 1208): updateIconAlphaForHome - setIconsAlpha(1), isTaskbarPresent: true
+12-30 21:41:52.808 W/TextView( 1208): onProvideContentCaptureStructure(): calling assumeLayout()
+12-30 21:41:52.808 W/TextView( 1208): onProvideContentCaptureStructure(): calling assumeLayout()
+12-30 21:41:52.808 W/TextView( 1208): onProvideContentCaptureStructure(): calling assumeLayout()
+12-30 21:41:52.808 D/SearchTargetUtil( 1208):  query= size=15
+12-30 21:41:52.809 D/SearchTargetUtil( 1208): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 21:41:52.809 D/SearchTargetUtil( 1208): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 21:41:52.809 D/SearchTargetUtil( 1208): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 21:41:52.820 D/SearchTargetUtil( 1208): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 21:41:52.820 D/SearchTargetUtil( 1208): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 21:41:52.820 D/SearchTargetUtil( 1208): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 21:41:52.820 D/SearchTargetUtil( 1208): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 21:41:52.821 D/SearchTargetUtil( 1208): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 21:41:52.821 D/SearchTargetUtil( 1208): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 21:41:52.821 D/SearchTargetUtil( 1208): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 21:41:52.821 D/SearchTargetUtil( 1208): layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,/9j/4
+12-30 21:41:52.821 D/SearchTargetUtil( 1208): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 21:41:52.821 D/SearchTargetUtil( 1208): layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,/9j/4
+12-30 21:41:52.821 D/SearchTargetUtil( 1208): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 21:41:52.821 D/SearchTargetUtil( 1208): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 21:41:52.826 I/OpenGLRenderer( 1208): Davey! duration=1439ms; Flags=0, FrameTimelineVsyncId=55717, IntendedVsync=588612238313, Vsync=588795571639, InputEventId=0, HandleInputStart=588807824482, 
+12-30 21:41:52.827 D/EGL_emulation( 1208): app_time_stats: avg=666.05ms min=117.22ms max=1214.87ms count=2
+12-30 21:41:52.832 I/OpenGLRenderer( 1208): Davey! duration=1265ms; Flags=0, FrameTimelineVsyncId=55778, IntendedVsync=588812238305, Vsync=590045571589, InputEventId=0, HandleInputStart=590054325705, 
+12-30 21:41:52.839 D/Launcher.Model( 1208): package removed received com.akeakademi.ake_akademi
+12-30 21:41:52.840 D/PackageUpdatedTask( 1208): Removing app iconcom.akeakademi.ake_akademi
+12-30 21:41:52.887 D/ModelWriter( 1208): removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.akeakademi.ake_akademi] removed
+12-30 21:41:53.510 I/AidlLazyServiceRegistrar( 6824): Process has 0 (of 1 available) client(s) in use after notification artd has clients: 0
+12-30 21:41:53.510 I/AidlLazyServiceRegistrar( 6824): Trying to shut down the service. No clients in use for any service in process.
+12-30 21:41:53.510 W/adbd    (  435): timeout expired while flushing socket, closing
+12-30 21:41:53.513 I/AidlLazyServiceRegistrar( 6824): Unregistered all clients and exiting

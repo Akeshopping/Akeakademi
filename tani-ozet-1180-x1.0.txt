@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-30 19:04:51.332 I/flutter ( 6512): 03:29 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+19:05:01 qemu_pid=4481 durum=S rss_kB=7114384 thread=102 adb=device host_bos_MB=3141 swap_kullanilan_MB=1114 yuk=4.57 disk_bos_MB=70977
+--- kayıp kanıtı (tani-kayip-1180-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-30 19:05:00.113 D/TrafficStats( 1087): tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-30 19:05:00.113 D/TrafficStats( 1087): tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-30 19:05:00.113 D/TrafficStats( 1087): tagSocket(106) with statsTag=0xffffffff, statsUid=-1
+12-30 19:05:00.114 D/TrafficStats( 1087): tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-30 19:05:00.115 D/TrafficStats( 1087): tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-30 19:05:00.116 D/TrafficStats( 1087): tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-30 19:05:00.117 D/TrafficStats( 1087): tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-30 19:05:00.117 D/TrafficStats( 1087): tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-30 19:05:00.118 D/TrafficStats( 1087): tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-30 19:05:00.119 D/TrafficStats( 1087): tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-30 19:05:00.119 D/TrafficStats( 1087): tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-30 19:05:00.120 D/TrafficStats( 1087): tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-30 19:05:00.121 D/TrafficStats( 1087): tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-30 19:05:00.123 D/TrafficStats( 1087): tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-30 19:05:00.123 D/TrafficStats( 1087): tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-30 19:05:00.124 D/NetworkMonitor/100( 1087): PROBE_DNS www.google.com 20ms OK 142.251.154.119,142.251.155.119,142.251.150.119,142.251.153.119,142.251.156.119,142.251.157.119,142.251.151.119,142.251
+12-30 19:05:00.125 I/resolv  (  357): GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-30 19:05:00.125 I/resolv  (  357): res_nmkquery: (QUERY, IN, AAAA)
+12-30 19:05:00.125 I/resolv  (  357): res_nmkquery: (QUERY, IN, A)
+12-30 19:05:00.125 I/resolv  (  357): resolv_cache_lookup: FOUND IN CACHE entry=0x7cb0c9a125d0
+12-30 19:05:00.125 I/resolv  (  357): doQuery: rcode=0, ancount=8, return value=368
+12-30 19:05:00.125 I/resolv  (  357): resolv_cache_lookup: FOUND IN CACHE entry=0x7cb1b9a0e010
+12-30 19:05:00.125 I/resolv  (  357): doQuery: rcode=0, ancount=8, return value=272
+12-30 19:05:00.126 D/TrafficStats( 1087): tagSocket(68) with statsTag=0xffffff81, statsUid=-1
+12-30 19:05:00.137 D/NetworkMonitor/100( 1087): PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=26ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) 
+12-30 19:05:00.268 D/NetworkMonitor/100( 1087): PROBE_HTTPS https://www.google.com/generate_204 time=144ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/
+12-30 19:05:00.270 D/NetworkMonitor/100( 1087): isCaptivePortal: isSuccessful()=true isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=167ms
+12-30 19:05:00.271 D/ConnectivityService(  547): [100 WIFI] validation passed
+12-30 19:05:00.442 D/ActivityManager(  547): freezing 1608 android.process.acore
+12-30 19:05:00.442 D/ActivityManager(  547): freezing 4547 com.google.android.apps.messaging

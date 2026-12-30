@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-30 18:37:12.901 I/flutter ( 7005): 03:21 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+18:37:19 qemu_pid=4018 durum=S rss_kB=7096300 thread=104 adb=device host_bos_MB=2794 swap_kullanilan_MB=692 yuk=3.03 disk_bos_MB=70935
+--- kayıp kanıtı (tani-kayip-820-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-30 18:37:19.273 D/TrafficStats( 1069): tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-30 18:37:19.274 D/TrafficStats( 1069): tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-30 18:37:19.274 D/TrafficStats( 1069): tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-30 18:37:19.275 D/TrafficStats( 1069): tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-30 18:37:19.275 D/TrafficStats( 1069): tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-30 18:37:19.276 D/NetworkMonitor/101( 1069): PROBE_DNS www.google.com 15ms OK 142.251.157.119,142.251.152.119,142.251.156.119,142.251.151.119,142.251.154.119,142.251.150.119,142.251.153.119,142.251
+12-30 18:37:19.277 I/resolv  (  358): GetAddrInfoHandler::run: {101 983141 101 983141 1073 1}
+12-30 18:37:19.277 I/resolv  (  358): res_nmkquery: (QUERY, IN, AAAA)
+12-30 18:37:19.277 I/resolv  (  358): res_nmkquery: (QUERY, IN, A)
+12-30 18:37:19.277 I/resolv  (  358): resolv_cache_lookup: FOUND IN CACHE entry=0x7424688306d0
+12-30 18:37:19.277 I/resolv  (  358): doQuery: rcode=0, ancount=8, return value=160
+12-30 18:37:19.277 I/resolv  (  358): resolv_cache_lookup: FOUND IN CACHE entry=0x742508834ed0
+12-30 18:37:19.277 I/resolv  (  358): doQuery: rcode=0, ancount=8, return value=256
+12-30 18:37:19.278 D/TrafficStats( 1069): tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-30 18:37:19.281 I/resolv  (  358): res_nsend: used send_dg 75 terrno: 0
+12-30 18:37:19.281 D/TrafficStats( 1069): tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-30 18:37:19.282 D/TrafficStats( 1069): tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-30 18:37:19.282 D/NetworkMonitor/101( 1069): PROBE_DNS connectivitycheck.gstatic.com 22ms OK 142.251.150.120,2001:4860:4826:7800::
+12-30 18:37:19.283 I/resolv  (  358): GetAddrInfoHandler::run: {101 983141 101 983141 1073 1}
+12-30 18:37:19.283 I/resolv  (  358): res_nmkquery: (QUERY, IN, AAAA)
+12-30 18:37:19.283 I/resolv  (  358): resolv_cache_lookup: FOUND IN CACHE entry=0x74245882e150
+12-30 18:37:19.283 I/resolv  (  358): res_nmkquery: (QUERY, IN, A)
+12-30 18:37:19.283 I/resolv  (  358): doQuery: rcode=0, ancount=1, return value=75
+12-30 18:37:19.283 I/resolv  (  358): resolv_cache_lookup: FOUND IN CACHE entry=0x74245882c550
+12-30 18:37:19.283 I/resolv  (  358): doQuery: rcode=0, ancount=1, return value=63
+12-30 18:37:19.284 D/TrafficStats( 1069): tagSocket(68) with statsTag=0xffffff81, statsUid=-1
+12-30 18:37:19.311 D/NetworkMonitor/101( 1069): PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=28ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) 
+12-30 18:37:19.329 D/NetworkMonitor/101( 1069): PROBE_HTTPS https://www.google.com/generate_204 time=53ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/5
+12-30 18:37:19.330 D/NetworkMonitor/101( 1069): isCaptivePortal: isSuccessful()=true isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=70ms
+12-30 18:37:19.330 D/ConnectivityService(  543): [101 WIFI] validation passed

@@ -13,7 +13,7 @@ async function ac(c, alan, id = "k1", gec = false) {
     if (y === "/api/hesap/ben") return alan !== null ? r.fulfill({ json: { kullanici: { id, eposta: "y@ornek.test", ad: "Y" }, paket: null } }) : r.fulfill({ status: 401, json: {} });
     if (y === "/api/hesap/veri") { await kapi.veri; return r.fulfill({ json: { alanlar: { profile: profil(alan) } } }); }
     if (y.startsWith("/api/hesap/veri/")) return r.fulfill({ json: { ok: true } });
-    if (y === "/api/sorular") { await kapi.soru; return r.fulfill({ json: { sorular: gec ? ekSoru : [], kapali: [] } }); }
+    if (y === "/api/sorular") { await kapi.soru; return r.fulfill({ json: { sorular: gec ? ekSoru : [], kapali: ["canli", "lig"] } }); }
     return y.startsWith("/api/") ? r.fulfill({ status: 404, json: {} }) : r.abort(); });
   await p.goto("https://akeakademi.com/#ana"); await p.waitForSelector(".view"); await p.waitForTimeout(500); return { p, kapi };
 }
@@ -31,6 +31,9 @@ const hesapSecimi = (p, id) => p.waitForFunction(h => (JSON.parse(localStorage.g
 /* 5. Soru listesi hesaptan sonra gelir: seçim konu listesi tamamlanınca kesinleşir (uygulama bütün havuzla seçer, ikisi aynı olmalı) */
 { const c = await b.newContext(), { p, kapi } = await ac(c, "", "k3", true); kapi.ac(); await p.waitForFunction(() => cloud.state === "cloud"); await p.waitForTimeout(400); assert.ok(!(await oku(p)).h, "liste gelmeden kesinleşmez");
   kapi.soruAc(); await p.waitForFunction(() => EKQ.length === 3); await hesapSecimi(p, "k3"); const g = await oku(p); assert.equal(g.h, "k3"); assert.deepEqual(g.w, await beklenen(p)); await c.close(); }
+/* 6. Liste hesaptan sonra gelir ve cihazdakiyle aynıdır (değişen soru yok): seçim yine kesinleşir. CI'da görüldü: o durumda sayfa yeniden çizilmiyordu */
+{ const c = await b.newContext(); let { p, kapi } = await ac(c, "SAY", "k1", true); kapi.ac(); kapi.soruAc(); await hesapSecimi(p, "k1"); await p.waitForFunction(() => EKQ.length === 3); await p.evaluate(() => { const g = JSON.parse(localStorage.getItem("ake.gp")); g.h = null; localStorage.setItem("ake.gp", JSON.stringify(g)); }); await p.close();
+  ({ p, kapi } = await ac(c, "SAY", "k1", true)); kapi.ac(); await p.waitForFunction(() => cloud.state === "cloud"); await p.waitForTimeout(400); kapi.soruAc(); await hesapSecimi(p, "k1"); assert.equal((await oku(p)).h, "k1", "liste aynı olsa da kesinleşir"); await c.close(); }
 /* 4. Girişsiz öğrenci: seçim eskisi gibi hemen yapılır ve sabittir */
 { const c = await b.newContext(), { p } = await ac(c, null), g = await oku(p); assert.equal(g.w.length, 2); await p.evaluate(() => gunlukProgram()); assert.deepEqual((await oku(p)).w, g.w); await c.close(); }
 assert.deepEqual(hata, []); await b.close(); console.log("gunluk-konu-web: GEÇTİ");

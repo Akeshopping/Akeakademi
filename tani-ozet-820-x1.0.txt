@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-30 19:05:55.689 I/flutter ( 6488): 03:28 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+19:06:06 qemu_pid=4294 durum=S rss_kB=7001548 thread=101 adb=device host_bos_MB=3360 swap_kullanilan_MB=1901 yuk=4.23 disk_bos_MB=70996
+--- kayıp kanıtı (tani-kayip-820-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-30 19:06:04.060 I/Icing   ( 5548): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-30 19:06:04.061 D/ModelWriter( 1186): removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.akeakademi.ake_akademi] removed
+12-30 19:06:04.062 D/EGL_emulation( 1186): app_time_stats: avg=426.60ms min=184.31ms max=849.63ms count=3
+12-30 19:06:04.066 I/Icing   ( 5548): doRemovePackageData com.akeakademi.ake_akademi
+12-30 19:06:04.086 D/CompatibilityChangeReporter( 6797): Compat change id reported: 183155436; UID 10120; state: ENABLED
+12-30 19:06:04.178 I/Fitness ( 5497): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_REMOVED [CONTEXT service_id=17 ]
+12-30 19:06:04.203 I/s.nexuslauncher( 1186): Background concurrent copying GC freed 114786(5603KB) AllocSpace objects, 4(72KB) LOS objects, 49% free, 6810KB/13MB, paused 2.122ms,18us total 159.251ms
+12-30 19:06:04.223 D/ConnectivityService(  544): NetReassign [no changes] [c 1] [a 6] [i 1]
+12-30 19:06:04.232 D/PersistedStoragePackageUninstalledReceiver(  913): Received android.intent.action.PACKAGE_FULLY_REMOVED for com.akeakademi.ake_akademi for u0
+12-30 19:06:04.239 I/Icing   ( 5548): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
+12-30 19:06:04.290 W/DriveInitializer( 5548): Awaiting to be initialized
+12-30 19:06:04.322 I/system_server(  544): Background concurrent copying GC freed 815231(33MB) AllocSpace objects, 103(2568KB) LOS objects, 44% free, 30MB/54MB, paused 4.788ms,93us total 1.060s
+12-30 19:06:04.322 W/JavaBinder(  544): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipien
+12-30 19:06:04.322 I/BpBinder(  544): onLastStrongRef automatically unlinking death recipients: 
+12-30 19:06:04.329 I/ActivityTaskManager(  544): Destroy timeout of remove-task, attempt to kill Task{fd1408a #8 type=standard I=com.akeakademi.ake_akademi/.MainActivity}
+12-30 19:06:04.330 W/JavaBinder(  544): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipien
+12-30 19:06:04.330 I/BpBinder(  544): onLastStrongRef automatically unlinking death recipients: 
+12-30 19:06:04.340 W/adbd    (  433): timeout expired while flushing socket, closing
+12-30 19:06:04.359 I/Icing   ( 5548): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-30 19:06:04.362 I/Icing   ( 5548): Indexing com.google.android.gms-apps from com.google.android.gms
+12-30 19:06:04.407 W/SQLiteLog( 5548): (28) double-quoted string literal: "com.akeakademi.ake_akademi"
+12-30 19:06:04.431 I/Icing   ( 5548): Indexing done com.google.android.gms-apps
+12-30 19:06:04.454 I/DropBoxManagerService(  544): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-30 19:06:04.471 I/PinnedContentDownloader( 5548): Finished downloading pinned content.
+12-30 19:06:04.478 I/ContentMaintenance( 5548): Internal cache bytes used: 0; limit: 100000000; download size: 0
+12-30 19:06:04.481 D/CompatibilityChangeReporter(  544): Compat change id reported: 172251878; UID 10120; state: ENABLED
+12-30 19:06:04.482 D/TileServices(  910): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+12-30 19:06:04.509 I/RealtimeCacheCleanup( 5548): Beginning Realtime garbage collection.
+12-30 19:06:04.510 I/RealtimeCacheCleanup( 5548): Finished Realtime garbage collection.
+12-30 19:06:05.930 D/StatusBarIconController(  910): ignoring old pipeline callbacks, because the new mobile icons are enabled

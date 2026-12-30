@@ -47,14 +47,14 @@ jobs:
     if: github.event.label.name == 'yayin-islev'
     name: "${{ matrix.ad }}"
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 75
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       max-parallel: 1   # macOS makinesi az: sırada 15 dakika bekleyen iş GitHub'ca iptal ediliyor (koşu 52285020914)
       matrix:
         include:
-          - { ad: "Gerçek Safari · macOS 15", t: safari, c: masaustu, os: macos-15 }   # macOS 26 makinesi düz sayfayı da çizmiyor (koşu 52296733768)
-          - { ad: "Safari · iPhone ve iPad SİMÜLATÖRÜ", t: ios, os: macos-latest }   # tek makinede sırayla: iki ayrı iş makine beklerken iptal ediliyordu (koşu 52601243635)
+          # Tek makine: "macos-latest" sırası 15 dakikada dolmayınca GitHub işi iptal ediyordu (koşu 52636242324, iki deneme); macos-15 dakikalar içinde geliyor. macOS 26 makinesi düz sayfayı da çizmiyor (koşu 52296733768).
+          - { ad: "Gerçek Safari · macOS 15, ardından iPhone ve iPad SİMÜLATÖRÜ", os: macos-15 }
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ github.event.pull_request.head.sha }}" }
@@ -64,11 +64,10 @@ jobs:
       - run: npm install --no-save --no-audit --no-fund playwright miniflare@4 esbuild
       - run: sudo safaridriver --enable
       - name: İşlev testi · Safari
-        if: matrix.t == 'safari'
         env: { TARAYICI: safari, CIHAZ: masaustu, KANIT: kanit }
         run: node --no-warnings tests/yayin/islev.mjs
       - name: İşlev testi · iPhone, sonra iPad simülatörü
-        if: matrix.t == 'ios'
+        if: always()   # Safari kalsa da simülatör sonucu ayrı görülür
         run: |
           kalan=0
           for T in iPhone iPad; do

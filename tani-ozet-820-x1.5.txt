@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-30 18:37:43.275 I/flutter ( 6446): 03:29 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+18:37:53 qemu_pid=4723 durum=S rss_kB=6907996 thread=98 adb=device host_bos_MB=3289 swap_kullanilan_MB=1020 yuk=3.44 disk_bos_MB=71063
+--- kayıp kanıtı (tani-kayip-820-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-30 18:37:51.898 W/WindowManager(  548): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-30 18:37:51.898 W/WindowManager(  548): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-30 18:37:51.898 I/Process (  548): Sending signal. PID: 6446 SIG: 9
+12-30 18:37:51.908 W/ActivityManager(  548): setHasOverlayUi called on unknown pid: 6446
+12-30 18:37:51.918 I/OpenGLRenderer( 1189): Davey! duration=1614ms; Flags=0, FrameTimelineVsyncId=56199, IntendedVsync=625196118439, Vsync=626162785067, InputEventId=0, HandleInputStart=626172010156, 
+12-30 18:37:51.920 V/WindowManagerShell(  918): Track 0 became idle
+12-30 18:37:51.920 V/WindowManagerShell(  918): All active transition animations finished
+12-30 18:37:51.920 W/Looper  (  918): Slow dispatch took 33ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@88f44b7 m=0
+12-30 18:37:51.943 E/BpTransactionCompletedListener(  427): Failed to transact (-32)
+12-30 18:37:51.943 E/BpTransactionCompletedListener(  427): Failed to transact (-32)
+12-30 18:37:51.948 D/ModelWriter( 1189): removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.akeakademi.ake_akademi] removed
+12-30 18:37:52.039 D/SearchTargetUtil( 1189):  query= size=15
+12-30 18:37:52.040 D/SearchTargetUtil( 1189): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 18:37:52.040 D/SearchTargetUtil( 1189): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 18:37:52.040 D/SearchTargetUtil( 1189): layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,/9j/4
+12-30 18:37:52.040 D/SearchTargetUtil( 1189): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 18:37:52.040 D/SearchTargetUtil( 1189): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 18:37:52.040 D/SearchTargetUtil( 1189): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 18:37:52.040 D/SearchTargetUtil( 1189): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 18:37:52.040 D/SearchTargetUtil( 1189): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 18:37:52.040 D/SearchTargetUtil( 1189): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 18:37:52.040 D/SearchTargetUtil( 1189): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 18:37:52.040 D/SearchTargetUtil( 1189): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 18:37:52.040 D/SearchTargetUtil( 1189): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 18:37:52.040 D/SearchTargetUtil( 1189): layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,/9j/4
+12-30 18:37:52.040 D/SearchTargetUtil( 1189): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 18:37:52.040 D/SearchTargetUtil( 1189): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 18:37:52.069 D/CompatibilityChangeReporter(  548): Compat change id reported: 172251878; UID 10119; state: ENABLED
+12-30 18:37:52.069 D/TileServices(  918): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+12-30 18:37:53.284 D/StatusBarIconController(  918): ignoring old pipeline callbacks, because the new mobile icons are enabled

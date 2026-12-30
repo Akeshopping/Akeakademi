@@ -58,6 +58,13 @@ async function govde(request) { try { return await request.json(); } catch (e) {
 async function ipSinir(env, request, anahtar, adet, ms) { const h = await ipHiz(env, request, "h:" + anahtar, adet, ms); return h.izin ? null : fail(429, "cok_istek", "", bekleBaslik(h)); }
 const yeniKapali = async (env, alan, deger) => (await kapaliOlanlar(env)).has("kayit") && !(await env.DB.prepare(`SELECT 1 FROM kullanici WHERE ${alan === "google" ? "google" : "eposta"} = ?`).bind(deger).first());
 const s256 = async v => btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v))))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+/* MAĞAZA İNCELEME HESABI: Google ve Apple inceleyicisi e-postaya gelen kodu göremez. Üç ayar birlikte verilirse yalnız BU adrese üretilen kod sabittir ve e-posta gönderilmez.
+   Kapalı gelir. Kod yine 10 dakika geçerli, tek kullanımlık ve 5 denemeliktir; IP sınırları aynıdır. Yönetici adresi olamaz; bitiş tarihi en çok 60 gün ilerisi olabilir. */
+const INCELEME_EN_COK_MS = 60 * 86400000;
+export function incelemeKodu(env, eposta, simdi) {
+  const e = String(env.AKE_INCELEME_EPOSTA || "").trim().toLowerCase(), kod = String(env.AKE_INCELEME_KOD || ""), bitis = Date.parse(String(env.AKE_INCELEME_BITIS || ""));
+  return e && e === eposta && /^\d{8}$/.test(kod) && !/^(\d)\1+$/.test(kod) && bitis > simdi && bitis - simdi <= INCELEME_EN_COK_MS && !yoneticiMi(env, { eposta }) ? kod : null;
+}
 const kullaniciJson = (env, u) => ({ id: u.id, eposta: u.eposta || "", ad: u.ad || "", yonetici: yoneticiMi(env, u) });
 
 export async function onRequest({ request, env, params }) {
@@ -71,7 +78,7 @@ export async function onRequest({ request, env, params }) {
     const b = await govde(request), eposta = String(b.eposta || "").trim().toLowerCase();
     if (!EPOSTA_RE.test(eposta)) return fail(400, "eposta_gecersiz");
     { const red = await ipSinir(env, request, "kod", IP_KOD, 3600000); if (red) return red; }
-    const now = Date.now(), kod = girisKodu(), hash = await sha256(eposta + ":" + kod + ":" + (env.AKE_GIZLI || "ake"));
+    const now = Date.now(), sabit = incelemeKodu(env, eposta, now), kod = sabit || girisKodu(), hash = await sha256(eposta + ":" + kod + ":" + (env.AKE_GIZLI || "ake"));
     /* Bekleme süresi ve saatlik sınır TEK atomik komutta uygulanır (önce oku, sonra yaz yarışı yok): eşzamanlı istekler bekleme süresini
        atlayıp her seferinde deneme sayacını sıfırlayamaz. Şartlar sağlanmazsa satıra dokunulmaz ve etkilenen satır 0 olur. */
     const talep = await env.DB.prepare(`INSERT INTO giris (eposta, hash, bitis, deneme, son_gonderim, pencere, sayac) VALUES (?, ?, ?, 0, ?, ?, 1)
@@ -85,6 +92,7 @@ export async function onRequest({ request, env, params }) {
       const g = await env.DB.prepare("SELECT son_gonderim FROM giris WHERE eposta = ?").bind(eposta).first();
       return now - ((g && g.son_gonderim) || 0) < BEKLEME_MS ? fail(429, "bekle", "Yeni kod için 1 dakika bekle.") : fail(429, "cok_istek", "Bir saat içinde en fazla 5 kod istenebilir.");
     }
+    if (sabit) return json(200, { ok: true });
     const r = await epostaGonder(env, {
       zamanAsimiMs: Number(env.AKE_EPOSTA_ZAMAN_ASIMI_MS) || 8000, /* istemci 20 sn bekler; sunucu ondan önce yanıt verir */
       to: eposta, subject: `AKE Akademi giriş kodun: ${kod}`,

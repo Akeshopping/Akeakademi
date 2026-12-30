@@ -101,3 +101,8 @@ test("stok az: ders başına eldeki kadar, eksik başka dersle dolmaz; hak gelen
 test("en kalabalık alanda bile açılış 50 sorgu sınırının altında kalır", () => havuz({ stok: Object.fromEntries(dersler.map(s => [s, 1])), is: async () => {
   const g = await T.giris("sorgu@ornek.com"); await kar(g.cookie, "SOZ"); const once = T.DB.sayac.prepare; await kar(g.cookie, "SOZ"); const n = T.DB.sayac.prepare - once; assert.ok(n < 45, "sorgu: " + n);
 } }));
+test("bütün soruları çözmüş öğrencide ve bakım silmeleri de denk gelince açılış 45 sorgunun altında", () => havuz({ stok: Object.fromEntries(dersler.map(s => [s, 1])), is: async () => {
+  const g = await T.giris("hepsi@ornek.com"), a = await kar(g.cookie, "SOZ"); await cevapla(g.cookie, a, idler(a));
+  const eski = Math.random; Math.random = () => 0;   // hız sınırı ve olay kaydı bakım silmeleri kesin çalışsın
+  try { const once = T.DB.sayac.prepare, b = await kar(g.cookie, "SOZ"), n = T.DB.sayac.prepare - once; assert.equal(b.j.sorular.length, 8); assert.ok(n < 45, "sorgu: " + n); } finally { Math.random = eski; }
+} }));

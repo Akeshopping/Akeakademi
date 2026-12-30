@@ -1,0 +1,58 @@
+12-29 17:15:11.889 22998 23021 I TestRunner: started: D2 · Eşik Kapısı süresi ve akıcılığı: 24 karenin en az 20'si çizilir, ilk kare 0,7 sn içinde gelir, toplam en çok 3,5 sn(com.akeakademi.ake_akademi.CihazListesiTest)
+12-29 17:15:11.890  5528  5528 I om.zui.recorder: Using CollectorTypeCC GC.
+12-29 17:15:11.893 22998 22998 D View    : [Warning] assignParent to null: this = DecorView@894022e[MainActivity]
+12-29 17:15:11.898  5528  5528 E om.zui.recorder: Not starting debugger since process cannot load the jdwp agent.
+12-29 17:15:11.899 22584 22651 D PipelineWatcher: onInputBufferReleased: frameIndex not found (25225); ignored
+12-29 17:15:11.899  1404  4364 W InputManager-JNI: Input channel object '866fe28 com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity (client)' was disposed without first being removed with the input manager!
+12-29 17:15:11.900  1404  4364 I WindowManager: Window{866fe28 u0 com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity} state from HAS_DRAWN to NO_SURFACE; reason: destroySurface
+12-29 17:15:11.900  1404  4364 D WindowManager: setParent old=ActivityRecord{a1b4540 u0 com.akeakademi.ake_akademi/.MainActivity t12 f}, isEmbedded=false},new=null,this window=Window{866fe28 u0 com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity},callers=com.android.server.wm.WindowContainer.removeChild:857 com.android.server.wm.ActivityRecord.removeChild:5131 com.android.server.wm.ActivityRecord.removeChild:460 com.android.server.wm.WindowContainer.removeImmediately:915 com.android.server.wm.WindowState.removeImmediately:2476 com.android.server.wm.WindowState.removeIfPossible:2636 
+12-29 17:15:11.904   853   853 I lowmemorykiller: critical pressure event polling check
+12-29 17:15:11.907   853   853 I lowmemorykiller: medium pressure event triggered
+12-29 17:15:11.910  5528  5528 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-29 17:15:11.910  1404  1561 E PackageManager: Optimistic bind failed.
+12-29 17:15:11.910  1404  1561 E PackageManager: java.util.concurrent.TimeoutException: [Optimistic Bind] Didn't bind to resolver in time!
+12-29 17:15:11.910  1404  1561 E PackageManager: 	at com.android.server.pm.InstantAppResolverConnection.waitForBindLocked(InstantAppResolverConnection.java:160)
+12-29 17:15:11.910  1404  1561 E PackageManager: 	at com.android.server.pm.InstantAppResolverConnection.bind(InstantAppResolverConnection.java:230)
+12-29 17:15:11.910  1404  1561 E PackageManager: 	at com.android.server.pm.InstantAppResolverConnection.lambda$optimisticBind$0(InstantAppResolverConnection.java:260)
+12-29 17:15:11.910  1404  1561 E PackageManager: 	at com.android.server.pm.InstantAppResolverConnection.$r8$lambda$66W2s2mMKe4pk_xXCScH9RCqav8(InstantAppResolverConnection.java:0)
+12-29 17:15:11.910  1404  1561 E PackageManager: 	at com.android.server.pm.InstantAppResolverConnection$$ExternalSyntheticLambda0.run(R8$$SyntheticClass:0)
+12-29 17:15:11.910  1404  1561 E PackageManager: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-29 17:15:11.910  1404  1561 E PackageManager: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-29 17:15:11.910  1404  1561 E PackageManager: 	at android.os.Looper.loopOnce(Looper.java:233)
+12-29 17:15:11.910  1404  1561 E PackageManager: 	at android.os.Looper.loop(Looper.java:318)
+12-29 17:15:11.910  1404  1561 E PackageManager: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-29 17:15:11.914  1404  1552 E ApplicationHelper: Fail to get PackageManager
+12-29 17:15:11.915  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.location.geocode.GeocodeService in 9526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.lenovo.lsf.device/com.lenovo.lsf.push.service.PushService in 29526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.huaqin.factoryservice/.FactorySetService in 49526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.zui.desktoplauncher/.notification.NotificationListener in 69526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.setupwizard/.notification.SetupNotificationService in 89526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.cast.media.CastRemoteDisplayProviderService_Persistent in 109526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.location.persistent.LocationPersistentService in 129526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService in 149526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.presencemanager.service.PresenceManagerPresenceReportService in 169526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.fido.authenticator.service.AuthenticatorService in 189526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.gcm.GcmService in 209526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.dtdi.lifecycle.LifecycleService in 229526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/com.google.android.location.network.NetworkLocationService in 249526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.GoogleLocationService in 269526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.GoogleLocationManagerService in 289526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.crisisalerts.init.CrisisAlertsPersistentService in 309526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/com.google.android.contextmanager.service.ContextManagerService in 329526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.nearby.sharing.SendSurfaceService in 349526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.nearby.sharing.ReceiveSurfaceService in 369526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.gcm.nts.SchedulerService in 389526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.nearby.presence.service.LifeCycleService in 409526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.cast.service.CastPersistentService_Persistent in 429526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.auth.account.authenticator.GoogleAccountAuthenticatorService in 449526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.play.integrity.api.service.IntegrityApiPersistentService in 469526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.auth.setup.devicesignals.LockScreenService in 489526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.remotegestures.api.RemoteGesturesService in 509526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.thunderbird.EmergencyPersistentService in 529526ms for mem-pressure-event
+12-29 17:15:11.916  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.chimera.PersistentApiService in 549526ms for mem-pressure-event
+12-29 17:15:11.917  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.common.stats.GmsCoreStatsService in 569526ms for mem-pressure-event
+12-29 17:15:11.917  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/com.google.android.location.fused.FusedLocationService in 589526ms for mem-pressure-event
+12-29 17:15:11.917  1404  1561 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.geotimezone.GeoTimeZoneService in 609526ms for mem-pressure-event
+12-29 17:15:11.917  1404  4364 V ActivityManager: New death recipient com.android.server.am.ActivityManagerService$AppDeathRecipient@9f00616 for thread android.os.BinderProxy@8117b97
+12-29 17:15:11.918 22998 23021 W TraceRunListener: Span name exceeds limits: CihazListesiTest#D2 · Eşik Kapısı süresi ve akıcılığı: 24 karenin en az 20'si çizilir, ilk kare 0,7 sn içinde gelir, toplam en çok 3,5 sn
+12-29 17:15:11.918 22998 23021 I TestRunner: finished: D2 · Eşik Kapısı süresi ve akıcılığı: 24 karenin en az 20'si çizilir, ilk kare 0,7 sn içinde gelir, toplam en çok 3,5 sn(com.akeakademi.ake_akademi.CihazListesiTest)

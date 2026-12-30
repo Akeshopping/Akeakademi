@@ -17,14 +17,15 @@ async function ac(c, alan, id = "k1") {
 }
 const oku = p => p.evaluate(() => JSON.parse(localStorage.getItem("ake.gp") || "null")), cizilen = p => p.evaluate(() => gunlukProgram().filter(x => x.a === "topicStart" || x.t).map(x => x.t + "|" + (x.s || "")).join("\n"));
 const beklenen = p => p.evaluate(() => { const eski = localStorage.getItem("ake.gp"); localStorage.removeItem("ake.gp"); gunlukProgram(); const y = JSON.parse(localStorage.getItem("ake.gp")).w; localStorage.setItem("ake.gp", eski); return y; });
+const hesapSecimi = (p, id) => p.waitForFunction(h => (JSON.parse(localStorage.getItem("ake.gp") || "{}")).h === h, id, { timeout: 15000 }).catch(() => {});   // süre dolarsa aşağıdaki karşılaştırma kalır
 /* 1. DIL öğrencisi yeni cihazda: kayıt geç gelir */
-{ const c = await b.newContext(), { p, kapi } = await ac(c, "DIL"), once = await oku(p); kapi.ac(); await p.waitForFunction(() => S.profile.alan === "DIL" && cloud.state === "cloud"); await p.waitForTimeout(400);
+{ const c = await b.newContext(), { p, kapi } = await ac(c, "DIL"), once = await oku(p); kapi.ac(); await p.waitForFunction(() => S.profile.alan === "DIL" && cloud.state === "cloud"); await hesapSecimi(p, "k1");
   const sonra = await oku(p), dogru = await beklenen(p); assert.deepEqual(sonra.w, dogru, "kayıt gelince konular öğrencinin alanına göre: " + JSON.stringify([once && once.w, sonra.w, dogru]));
   /* 2. Aynı gün yeniden açılış: konular değişmez, kayıt gelmeden de aynısı görünür */
   await p.close(); const { p: q, kapi: k } = await ac(c, "DIL"); assert.deepEqual((await oku(q)).w, sonra.w); k.ac(); await q.waitForFunction(() => cloud.state === "cloud"); await q.waitForTimeout(400); assert.deepEqual((await oku(q)).w, sonra.w, "gün içinde konular sabit"); await c.close(); }
 /* 3. Aynı bilgisayarda başka hesap: öncekinin konuları kalmaz */
-{ const c = await b.newContext(), { p, kapi } = await ac(c, "SAY", "k1"); kapi.ac(); await p.waitForFunction(() => cloud.state === "cloud"); await p.waitForTimeout(300); const h1 = (await oku(p)).h; await p.evaluate(() => { const g = localStorage.getItem("ake.gp"); localStorage.clear(); localStorage.setItem("ake.gp", g); }); await p.close();
-  const { p: q, kapi: k } = await ac(c, "DIL", "k2"); k.ac(); await q.waitForFunction(() => S.profile.alan === "DIL" && cloud.state === "cloud"); await q.waitForTimeout(400); const g = await oku(q); assert.notEqual(g.h, h1); assert.deepEqual(g.w, await beklenen(q)); await c.close(); }
+{ const c = await b.newContext(), { p, kapi } = await ac(c, "SAY", "k1"); kapi.ac(); await p.waitForFunction(() => cloud.state === "cloud"); await hesapSecimi(p, "k1"); const h1 = (await oku(p)).h; await p.evaluate(() => { const g = localStorage.getItem("ake.gp"); localStorage.clear(); localStorage.setItem("ake.gp", g); }); await p.close();
+  const { p: q, kapi: k } = await ac(c, "DIL", "k2"); k.ac(); await q.waitForFunction(() => S.profile.alan === "DIL" && cloud.state === "cloud"); await hesapSecimi(q, "k2"); const g = await oku(q); assert.notEqual(g.h, h1); assert.deepEqual(g.w, await beklenen(q)); await c.close(); }
 /* 4. Girişsiz öğrenci: seçim eskisi gibi hemen yapılır ve sabittir */
 { const c = await b.newContext(), { p } = await ac(c, null), g = await oku(p); assert.equal(g.w.length, 2); await p.evaluate(() => gunlukProgram()); assert.deepEqual((await oku(p)).w, g.w); await c.close(); }
 assert.deepEqual(hata, []); await b.close(); console.log("gunluk-konu-web: GEÇTİ");

@@ -1,0 +1,44 @@
+getpwuid_r did not find a match for uid 501
+Filtering the log data using "process == "Runner" AND (composedMessage CONTAINS "AKE_UCTAN" OR composedMessage CONTAINS "flutter:")"
+Timestamp               Ty Process[PID:TID]
+2026-12-30 21:34:20.113 Df Runner[21127:f851] (Flutter) flutter: The Dart VM service is listening on http://127.0.0.1:51272/pFoXu14igXw=/
+2026-12-30 21:34:21.895 Df Runner[21127:f800] (Flutter) flutter: 00:00 +0: site ile uygulama aynı hesapta
+2026-12-30 21:34:22.235 Df Runner[21127:f800] (Flutter) flutter: AKE_UCTAN|KALDI|SocketException: Connection refused (OS Error: Connection refused, errno = 61), address = 127.0.0.1, port = 51276 · #10     _kumanda (file:///Users/runner/work/Akeakademi/Akeakademi/mobile/integration_test/uctan_uca_test.dart:33:23) ← #11     _asamaBekle (file:///Users/runner/work/Akeakademi/Akeakademi/mobile/integration_test/uctan_uca_test.dart:44:16) ← #12     main.senaryo (file:///Users/runner/work/Akeakademi/Akeakademi/mobile/integration_test/uctan_uca_test.dart:169:11) ← #13     main.<anonymous closure> (file:///Users/runner/work/Akeakademi/Akeakademi/mobile/integration_test/uctan_uca_test.dart:343:7)
+2026-12-30 21:34:22.274 Df Runner[21127:f800] (Flutter) flutter: ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+2026-12-30 21:34:22.274 Df Runner[21127:f800] (Flutter) flutter: The following SocketException was thrown running a test:
+2026-12-30 21:34:22.274 Df Runner[21127:f800] (Flutter) flutter: Connection refused (OS Error: Connection refused, errno = 61), address = 127.0.0.1, port = 51276
+2026-12-30 21:34:22.274 Df Runner[21127:f800] (Flutter) flutter:
+2026-12-30 21:34:22.274 Df Runner[21127:f800] (Flutter) flutter: When the exception was thrown, this was the stack:
+2026-12-30 21:34:22.274 Df Runner[21127:f800] (Flutter) flutter: #0      _NativeSocket.startConnect (dart:io-patch/socket_patch.dart:849:35)
+2026-12-30 21:34:22.274 Df Runner[21127:f800] (Flutter) flutter: #1      _RawSocket.startConnect (dart:io-patch/socket_patch.dart:2313:26)
+2026-12-30 21:34:22.274 Df Runner[21127:f800] (Flutter) flutter: #2      RawSocket.startConnect (dart:io-patch/socket_patch.dart:41:23)
+2026-12-30 21:34:22.274 Df Runner[21127:f800] (Flutter) flutter: #3      Socket._startConnect (dart:io-patch/socket_patch.dart:2574:22)
+2026-12-30 21:34:22.275 Df Runner[21127:f800] (Flutter) flutter: #4      Socket.startConnect (dart:io/socket.dart:918:21)
+2026-12-30 21:34:22.275 Df Runner[21127:f800] (Flutter) flutter: #5      _ConnectionTarget.connect (dart:_http/http_impl.dart:2701:20)
+2026-12-30 21:34:22.275 Df Runner[21127:f800] (Flutter) flutter: #6      _HttpClient._getConnection.connect (dart:_http/http_impl.dart:3200:12)
+2026-12-30 21:34:22.275 Df Runner[21127:f800] (Flutter) flutter: #7      _HttpClient._getConnection (dart:_http/http_impl.dart:3205:12)
+2026-12-30 21:34:22.275 Df Runner[21127:f800] (Flutter) flutter: #8      _HttpClient._openUrl (dart:_http/http_impl.dart:3026:12)
+2026-12-30 21:34:22.275 Df Runner[21127:f800] (Flutter) flutter: #9      _HttpClient.getUrl (dart:_http/http_impl.dart:2873:48)
+2026-12-30 21:34:22.275 Df Runner[21127:f800] (Flutter) flutter: #10     _kumanda (file:///Users/runner/work/Akeakademi/Akeakademi/mobile/integration_test/uctan_uca_test.dart:33:23)
+2026-12-30 21:34:22.275 Df Runner[21127:f800] (Flutter) flutter: #11     _asamaBekle (file:///Users/runner/work/Akeakademi/Akeakademi/mobile/integration_test/uctan_uca_test.dart:44:16)
+2026-12-30 21:34:22.275 Df Runner[21127:f800] (Flutter) flutter: #12     main.senaryo (file:///Users/runner/work/Akeakademi/Akeakademi/mobile/integration_test/uctan_uca_test.dart:169:11)
+2026-12-30 21:34:22.275 Df Runner[21127:f800] (Flutter) flutter: <asynchronous suspension>
+2026-12-30 21:34:22.275 Df Runner[21127:f800] (Flutter) flutter: #13     main.<anonymous closure> (file:///Users/runner/work/Akeakademi/Akeakademi/mobile/integration_test/uctan_uca_test.dart:343:7)
+2026-12-30 21:34:22.275 Df Runner[21127:f800] (Flutter) flutter: <asynchronous suspension>
+2026-12-30 21:34:22.275 Df Runner[21127:f800] (Flutter) flutter: #14     testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+2026-12-30 21:34:22.275 Df Runner[21127:f800] (Flutter) flutter: <asynchronous suspension>
+2026-12-30 21:34:22.276 Df Runner[21127:f800] (Flutter) flutter: #15     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+2026-12-30 21:34:22.276 Df Runner[21127:f800] (Flutter) flutter: <asynchronous suspension>
+2026-12-30 21:34:22.276 Df Runner[21127:f800] (Flutter) flutter: #16     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+2026-12-30 21:34:22.276 Df Runner[21127:f800] (Flutter) flutter: <asynchronous suspension>
+2026-12-30 21:34:22.276 Df Runner[21127:f800] (Flutter) flutter:
+2026-12-30 21:34:22.276 Df Runner[21127:f800] (Flutter) flutter: The test description was:
+2026-12-30 21:34:22.276 Df Runner[21127:f800] (Flutter) flutter:   site ile uygulama aynı hesapta
+2026-12-30 21:34:22.276 Df Runner[21127:f800] (Flutter) flutter: ════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-30 21:34:22.277 Df Runner[21127:f800] (Flutter) flutter: 00:00 +0: site ile uygulama aynı hesapta [E]
+2026-12-30 21:34:22.278 Df Runner[21127:f800] (Flutter) flutter:   Test failed. See exception logs above.
+  The test description was: site ile uygulama aynı hesapta
+2026-12-30 21:34:22.279 Df Runner[21127:f800] (Flutter) flutter:
+2026-12-30 21:34:22.285 Df Runner[21127:f800] (Flutter) flutter: 00:00 +0 -1: (tearDownAll)
+2026-12-30 21:34:22.292 Df Runner[21127:f800] (Flutter) flutter: 00:00 +1 -1: Some tests failed.
+Child process terminated with signal 15: Terminated

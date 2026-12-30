@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-30 21:41:01.679 I/flutter ( 6055): 03:26 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+21:41:08 qemu_pid=4322 durum=S rss_kB=7138604 thread=110 adb=device host_bos_MB=2130 swap_kullanilan_MB=536 yuk=3.43 disk_bos_MB=74833
+--- kayıp kanıtı (tani-kayip-820-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-30 21:41:05.966 I/ContentMaintenance( 5451): Internal cache bytes used: 0; limit: 100000000; download size: 0
+12-30 21:41:05.986 I/Icing   ( 5451): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-30 21:41:05.994 I/RealtimeCacheCleanup( 5451): Beginning Realtime garbage collection.
+12-30 21:41:05.999 I/RealtimeCacheCleanup( 5451): Finished Realtime garbage collection.
+12-30 21:41:06.020 I/Icing   ( 5451): Indexing com.google.android.gms-apps from com.google.android.gms
+12-30 21:41:06.032 I/Icing   ( 5451): Indexing done com.google.android.gms-apps
+12-30 21:41:06.034 D/TileServices(  908): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+12-30 21:41:06.054 W/SQLiteLog( 5451): (28) double-quoted string literal: "com.akeakademi.ake_akademi"
+12-30 21:41:06.096 I/ActivityTaskManager(  545): Destroy timeout of remove-task, attempt to kill Task{badd318 #8 type=standard I=com.akeakademi.ake_akademi/.MainActivity}
+12-30 21:41:06.138 D/StatusBarIconController(  908): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 21:41:06.139 W/adbd    (  443): timeout expired while flushing socket, closing
+12-30 21:41:06.216 D/EGL_emulation( 1183): app_time_stats: avg=299.05ms min=154.25ms max=506.62ms count=5
+12-30 21:41:06.244 D/SearchTargetUtil( 1183):  query= size=15
+12-30 21:41:06.244 D/SearchTargetUtil( 1183): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 21:41:06.244 D/SearchTargetUtil( 1183): layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/png;base64,iVBORw
+12-30 21:41:06.244 D/SearchTargetUtil( 1183): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 21:41:06.244 D/SearchTargetUtil( 1183): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 21:41:06.244 D/SearchTargetUtil( 1183): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 21:41:06.244 D/SearchTargetUtil( 1183): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 21:41:06.244 D/SearchTargetUtil( 1183): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 21:41:06.244 D/SearchTargetUtil( 1183): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 21:41:06.244 D/SearchTargetUtil( 1183): layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,/9j/4
+12-30 21:41:06.244 D/SearchTargetUtil( 1183): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 21:41:06.245 D/SearchTargetUtil( 1183): layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,/9j/4
+12-30 21:41:06.245 D/SearchTargetUtil( 1183): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 21:41:06.245 D/SearchTargetUtil( 1183): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 21:41:06.245 D/SearchTargetUtil( 1183): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 21:41:06.245 D/SearchTargetUtil( 1183): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-30 21:41:07.130 D/StatusBarIconController(  908): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 21:41:08.021 D/EGL_emulation( 1183): app_time_stats: avg=353.73ms min=10.51ms max=1002.53ms count=5

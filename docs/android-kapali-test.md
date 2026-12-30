@@ -13,7 +13,7 @@ Durum: AAB'yi CI üretir ve doğrular. **Yükleme anahtarı olmadan üretilen do
    - Windows PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("upload-keystore.jks")) | Set-Clipboard`
 6. GitHub → depo → Settings → Secrets and variables → Actions → **New repository secret** ile dört sır ekle:
    `ANDROID_UPLOAD_KEYSTORE_BASE64` (panodaki değer), `ANDROID_UPLOAD_STORE_PASSWORD` (parola), `ANDROID_UPLOAD_KEY_ALIAS` (`upload`), `ANDROID_UPLOAD_KEY_PASSWORD` (aynı parola; PKCS12'de anahtar ve mağaza parolası aynıdır).
-7. PR #44'ün iş akışını yeniden çalıştır. Artefakt adı `ake-akademi-android-release-aab-imzali` olmalı ve `aab-kaydi.txt` içinde `play_e_yuklenebilir: evet` yazmalı.
+7. `docs/imza-adimlari.md` içindeki "Sonra" adımını izle. Ekin adı `ake-akademi-play-yuklenebilir` olmalı ve `kayit.txt` içinde `play_e_yuklenebilir: evet` yazmalı.
 
 ## 2) Play Console'da ilk adım
 Henüz yoksa **Uygulama oluştur** (ad: AKE Akademi, dil: Türkçe, tür: Uygulama). Ardından Test → Kapalı test → sürüm oluştur adımında yukarıdaki imzalı AAB'yi yükleyip **Play Uygulama İmzalama**'ya katıl. Uygulamanın paket kimliği ilk yüklemeyle sabitlenir: `com.akeakademi.ake_akademi`. Bu doküman yükleme yapmaz; yüklemeyi sen yaparsın.

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../durum/uygulama.dart';
+import '../odeme/magaza_koprusu.dart' show gizlilikAc;
 import 'esik.dart';
 import 'marka.dart';
 import 'ortak.dart';
@@ -118,6 +119,7 @@ class _AcilisEkraniState extends State<AcilisEkrani> {
         AkeDugme('Ücretsiz başla', key: const ValueKey('giris-baslat'), basinca: () => setState(() => _giris = true)),
         const SizedBox(height: 14),
         Text('Hesabın yoksa e-postanla açılır.', textAlign: TextAlign.center, style: TextStyle(color: t.murekkep2, fontSize: 14, height: 1.45)),
+        const AkeDugme('Gizlilik politikası', key: ValueKey('giris-gizlilik'), tur: DugmeTuru.metin, basinca: gizlilikAc),
       ] else if (!_kodGitti) ...[
         Semantics(header: true, child: const BolumBasligi('E-postanla giriş yap')),
         const SizedBox(height: 4),

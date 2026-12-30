@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 
 import '../durum/uygulama.dart';
+import '../odeme/magaza_koprusu.dart' show gizlilikAc;
 import '../veri/api.dart';
 import '../veri/hesap_verisi.dart';
 import '../veri/modeller.dart';
@@ -274,11 +275,12 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
                     const SizedBox(height: 14),
                     AkeDugme('Çıkış yap', tur: DugmeTuru.cizgili, basinca: () => _cikisSor(context)),
                     const SizedBox(height: 10),
+                    const AkeDugme('Gizlilik politikası', key: ValueKey('ayar-gizlilik'), tur: DugmeTuru.metin, basinca: gizlilikAc),
                     AkeDugme('Hesabımı sil', key: const ValueKey('hesap-sil'), tur: DugmeTuru.metin, basinca: () => _silSor(context)),
                   ]),
                 ),
                 const SizedBox(height: 18),
-                Center(child: Text('Test sürümü, yapı $kYapiNo, sunucu ${Yapilandirma.apiKisa()}', textAlign: TextAlign.center, style: TextStyle(color: t.murekkep3, fontSize: 14))),
+                Center(child: Text(Yapilandirma.magazaPaketi ? 'Sürüm ${Yapilandirma.surum}' : 'Test sürümü, yapı $kYapiNo, sunucu ${Yapilandirma.apiKisa()}', textAlign: TextAlign.center, style: TextStyle(color: t.murekkep3, fontSize: 14))),
               ],
             );
           },

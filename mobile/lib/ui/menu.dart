@@ -8,6 +8,7 @@ import 'gelisim.dart';
 import 'kartlar.dart';
 import 'konu.dart';
 import 'ortak.dart';
+import '../yapilandirma.dart';
 import 'paket.dart';
 import 'plan.dart';
 import 'premium.dart';
@@ -182,7 +183,7 @@ class _Liste extends StatelessWidget {
           satir('rota', Icons.route_rounded, '7 günlük rota', 'Zayıf konularından kişisel çalışma rotası', MenuSayfasi.rota),
           satir('analiz', Icons.analytics_outlined, 'Ayrıntılı analiz', 'Deneme, yanlış ve zayıf konu analizi', MenuSayfasi.analiz),
         ],
-        satir('konu', Icons.menu_book_rounded, 'Konu anlatımı', '1 dakikalık özetler ve tam konu anlatımı', null),
+        if (!Yapilandirma.magazaPaketi) satir('konu', Icons.menu_book_rounded, 'Konu anlatımı', '1 dakikalık özetler ve tam konu anlatımı', null),
         satir('paket', Icons.workspace_premium_rounded, 'Paketler', 'Aylık ya da yıllık abonelik', MenuSayfasi.paket),
         satir('ayarlar', Icons.tune_rounded, 'Ayarlar', 'Profil, hedef, görünüm, paket, hesabı sil', MenuSayfasi.ayarlar),
         const SizedBox(height: 14),

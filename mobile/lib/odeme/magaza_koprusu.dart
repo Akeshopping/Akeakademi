@@ -13,6 +13,14 @@ Uri abonelikAdresi(String platform) => platform == 'apple'
     ? Uri.parse('https://apps.apple.com/account/subscriptions')
     : Uri.parse('https://play.google.com/store/account/subscriptions?package=$androidPaketKimligi');
 
+/// Herkese açık gizlilik sayfası. Mağazalar bağlantının uygulamanın içinde de bulunmasını ister.
+final gizlilikAdresi = Uri.parse('https://akeakademi.com/gizlilik/');
+Future<void> gizlilikAc() async {
+  try {
+    await launchUrl(gizlilikAdresi, mode: LaunchMode.externalApplication);
+  } catch (_) {/* tarayıcı yoksa sessizce kalır; adres mağaza sayfasında da yazar */}
+}
+
 /// Mağazadan okunan ürün: ad ve FİYAT mağazanın kendi metnidir (uygulama fiyat yazmaz, yerel para birimi ve vergi mağazadan gelir).
 class MagazaUrunu {
   final String id;

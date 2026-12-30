@@ -291,6 +291,13 @@ void main() {
       m.menuyeGit(MenuSayfasi.ayarlar);
       await t.pumpAndSettle();
       expect(find.byKey(const ValueKey('ayar-kod'), skipOffstage: false), findsNothing);
+      await t.scrollUntilVisible(find.byKey(const ValueKey('ayar-gizlilik')), 300, scrollable: find.byType(Scrollable).hitTestable().first);
+      await t.scrollUntilVisible(find.text('Sürüm ${Yapilandirma.surum}'), 200, scrollable: find.byType(Scrollable).hitTestable().first);
+      expect(find.textContaining('Test sürümü', skipOffstage: false), findsNothing);
+      m.menuyeGit(null);
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('menu-konu'), skipOffstage: false), findsNothing);
+      expect(find.byKey(const ValueKey('menu-plan')), findsOneWidget);
     });
     testWidgets('paket yokken AI çağrılmaz; yanlış kod hata verir; doğru kodla sohbet açılır ve gerçek /api/ai çağrısı gider', (t) async {
       final s = SahteSunucu();

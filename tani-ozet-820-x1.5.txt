@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-30 20:01:46.155 I/flutter ( 6356): 03:34 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+20:01:52 qemu_pid=4030 durum=S rss_kB=6994768 thread=100 adb=device host_bos_MB=2877 swap_kullanilan_MB=647 yuk=4.15 disk_bos_MB=70966
+--- kayıp kanıtı (tani-kayip-820-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-30 20:01:50.951 D/BoundBrokerSvc( 5469): Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-30 20:01:50.958 D/BoundBrokerSvc( 5469): onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-30 20:01:50.971 I/Icing   ( 5469): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30
+12-30 20:01:51.007 I/Icing   ( 5469): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-30 20:01:51.020 D/EGL_emulation( 1192): app_time_stats: avg=259.26ms min=7.18ms max=877.23ms count=5
+12-30 20:01:51.036 I/ProximityAuth( 5377): [RecentAppsMediator] Package removed: (user=UserHandle{0}) com.akeakademi.ake_akademi
+12-30 20:01:51.048 I/Fitness ( 5377): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_REMOVED [CONTEXT service_id=17 ]
+12-30 20:01:51.053 I/BlockstoreStorage( 5469): Clearing all the Blockstore Data for package com.akeakademi.ake_akademi [CONTEXT service_id=258 ]
+12-30 20:01:51.053 I/BlockstoreStorage( 5469): Clearing all the Blockstore Data for 1 packages [CONTEXT service_id=258 ]
+12-30 20:01:51.071 I/s.nexuslauncher( 1192): Background concurrent copying GC freed 55191(2722KB) AllocSpace objects, 14(728KB) LOS objects, 49% free, 7212KB/14MB, paused 61us,14us total 118.054ms
+12-30 20:01:51.114 D/ModelWriter( 1192): removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.akeakademi.ake_akademi] removed
+12-30 20:01:51.184 I/Icing   ( 5469): doRemovePackageData com.akeakademi.ake_akademi
+12-30 20:01:51.238 I/Icing   ( 5469): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
+12-30 20:01:51.259 D/ConnectivityService(  549): NetReassign [no changes] [c 0] [a 1] [i 21]
+12-30 20:01:51.285 W/DriveInitializer( 5469): Awaiting to be initialized
+12-30 20:01:51.307 I/Icing   ( 5469): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-30 20:01:51.311 I/Icing   ( 5469): Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-30 20:01:51.317 D/TileServices(  910): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+12-30 20:01:51.322 I/Icing   ( 5469): Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-30 20:01:51.338 I/Icing   ( 5469): Indexing com.google.android.gms-apps from com.google.android.gms
+12-30 20:01:51.344 I/Icing   ( 5469): Indexing done com.google.android.gms-apps
+12-30 20:01:51.371 I/ContentMaintenance( 5469): Internal cache bytes used: 0; limit: 100000000; download size: 0
+12-30 20:01:51.382 I/PinnedContentDownloader( 5469): Finished downloading pinned content.
+12-30 20:01:51.398 I/RealtimeCacheCleanup( 5469): Beginning Realtime garbage collection.
+12-30 20:01:51.400 I/RealtimeCacheCleanup( 5469): Finished Realtime garbage collection.
+12-30 20:01:51.499 W/SQLiteLog( 5469): (28) double-quoted string literal: "com.akeakademi.ake_akademi"
+12-30 20:01:51.507 W/adbd    (  444): timeout expired while flushing socket, closing
+12-30 20:01:51.742 I/AidlLazyServiceRegistrar( 6679): Process has 0 (of 1 available) client(s) in use after notification artd has clients: 0
+12-30 20:01:51.742 I/AidlLazyServiceRegistrar( 6679): Trying to shut down the service. No clients in use for any service in process.
+12-30 20:01:51.749 I/AidlLazyServiceRegistrar( 6679): Unregistered all clients and exiting

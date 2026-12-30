@@ -244,7 +244,8 @@ void main() {
   group('ana sayfa', () {
     testWidgets('programda "Yanlış tekrarı" vakti gelen sayıyla görünür ve o soruları açar', (t) async {
       final s = _sunucu({'q1': _k('q1', dk: '2020-01-01'), 'q2': _k('q2', dk: '2099-01-01')});
-      await ac(t, s, yukseklik: 1800);
+      // Sabit gün: konu önerisi ayın gününe göre değişir; 5'in katı günlerde bu havuzdan konu gelir ve kural gereği tekrardan önce açılır.
+      await ac(t, s, yukseklik: 1800, saat: _saat);
       expect(find.text('1 sorunun tekrar zamanı geldi'), findsWidgets);
       expect(find.text('Yanlış tekrarı'), findsOneWidget); // sıradaki adım: eylemi kapı kartında
       await gorunurDokun(t, find.byKey(const ValueKey('rota-odagi-eylem')));

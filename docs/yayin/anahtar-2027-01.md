@@ -18,7 +18,7 @@ Tabanı #143'tür (`e6906253`); onun yönetici, ödeme ve AI korumalarını içe
 
 ## D1 (yalnız ayrı onayla)
 
-`akeakademi-db`. Önce #143'ün geçişi (`migrations/guvenlik-2027-01`), sonra bu geçiş. Başlangıç iki durumdan biridir; canlı veritabanı okunmadığı için hangisi olduğu bilinmiyor, `1-on-kontrol.sql` söyler.
+`akeakademi-db`. Önce #143'ün geçişi (`migrations/guvenlik-2027-01`), sonra bu geçiş. Canlı veritabanının yapısı 30 Aralık 2026'da salt okunur denetlendi: başlangıç **C**'dir (aşağıda). `1b-sutunlar.sql` gerekmez. Geçişten hemen önce `1-on-kontrol.sql` yine çalıştırılır.
 
 | # | İşlem | Durma koşulu |
 |---|---|---|
@@ -35,6 +35,10 @@ Tabanı #143'tür (`e6906253`); onun yönetici, ödeme ve AI korumalarını içe
 
 Cloudflare Pages › önceki yayın › Rollback. Veritabanına dokunulmaz: bugünkü sürüm eklenen satırları okumaz, aynı 166 soruyu ve kendi sayfasındaki soruları gösterir. Cevaplar yeniden açık hâle gelir.
 
+**Bu düğmenin süresi var.** Cloudflare 30 günden eski yayınları siler; son 100 yayın ve o an etkin olan hariç. Bugünkü canlı yayın 8 Aralık 2026 tarihli ve sonrasında 100'den çok önizleme yayınlandı. Yeni sürüm etkin olunca eski yayın 7 Ocak 2027'den sonra silinebilir. O tarihten sonra geri dönüş: birleştirme commit'ini geri alan PR (`git revert`), zorunlu kontroller, birleştirme. Bu yolun PR'ı yayın günü hazır tutulur.
+
+D1 için geri dönüş noktası Time Travel'dır (Cloudflare'in kendi yedeği, hesap dışına çıkmaz; ücretsiz planda 7, ücretli planda 30 gün). Geçiş yalnız ekleme yaptığı için geri sarmak gerekmez; geri sarmak arada gelen öğrenci kaydını da siler, bu yüzden son çaredir.
+
 ## Kalan yayın riski
 
 Bu değişiklik cevapların bundan sonra gönderilmesini durdurur; daha önce yayımlanmış cevapları geri almaz. Depo geçmişi, eski yayınlar ve üçüncü taraf kopyaları erişilebilir kalabilir. Deponun görünürlüğü ve eski yayınların silinmesi sahibin kararıdır. Kalıcı çözüm, zamanla daha önce yayımlanmamış sorulara geçmektir; o zamana kadar bu havuzla yarışma ya da sıralama yapılmaz (canlı deneme ve arkadaş ligi kapalı gelir).
@@ -43,9 +47,21 @@ Bu değişiklik cevapların bundan sonra gönderilmesini durdurur; daha önce ya
 
 - `tests/yayin/cevap-gizli.mjs`: gerçek sayfa, gerçek sunucu kodu, yerel D1.
 - `tests/yayin/baglanti.mjs`: internet kesilmesi, yavaş hesap sunucusu, yanıtın yolda kaybolması; gerçek alan adı gibi bir adreste.
-- `tests/yayin/anahtar-d1-prova.mjs`: yerel Cloudflare D1 ve gerçek `wrangler`, sentetik öğrenci kayıtları, iki başlangıç. Sonuç `docs/yayin/anahtar-2027-01-prova.json` (17/17).
+- `tests/yayin/anahtar-d1-prova.mjs`: yerel Cloudflare D1 ve gerçek `wrangler`, sentetik öğrenci kayıtları, üç başlangıç. C, canlıdan okunan yapıyla kurulur (`tests/yayin/canli-sema.sql`: yalnız tablo tanımı, satır yok). Sonuç `docs/yayin/anahtar-2027-01-prova.json` (26/26).
 
 | Canlıdaki başlangıç | #143 geçişi | Bu geçiş |
 |---|---|---|
 | A · Soru API'si hiç açılmamış | 5 tablo, 2 dizin (`canli_acilis` yoksa 6 tablo) | `soru` tablosuna 8 boş sütun, 5 tablo, 5 dizin, 1.327 soru satırı |
 | B · Daha önce açılmış | Aynı | 1 tablo (`web_bitis`), 1.327 soru satırı |
+| **C · Canlıdaki gerçek durum:** sütunlar ve soru fabrikası var, soru oturumu tabloları yok | 4 tablo, 1 dizin | 5 tablo, 4 dizin, 1.327 soru satırı; 166 eski sorudan 89'unun boş alanları kendi kaydından dolar |
+
+## Birleştirme
+
+1. PR'ın hedefi `main` yapılır (bugün #143'ün dalı; #143'ün bütün commit'leri bu dalda).
+2. `main-koruma` kuralı açık ama zorunlu test içermiyor. "Require status checks to pass" açılır: `node-testleri`, `tarayici-regresyonlari` (kaynak GitHub Actions), "Require branches to be up to date".
+3. Kural doğrusal geçmiş istediği için "Squash and merge". `main` bu dalın atası olduğundan birleşik commit'in dosya ağacı, sınanan son commit'in ağacıyla aynıdır.
+
+## Öğrencinin göreceği iki sınır
+
+- 392 konunun 81'inde soru yok. Bu konular konu listelerinde görünmez. Öğrencinin eski kaydından açılırsa "Bu seçimde soru bulunamadı" iletisi çıkar, test başlamaz.
+- Cevabı görmek ve denemeyi bitirmek için internet gerekir. Bağlantı kesilirse seçimler cihazda kalır, hak ikinci kez düşmez.

@@ -1,5 +1,5 @@
 {
- "tarih": "2026-12-29T18:56:50.464Z",
+ "tarih": "2026-12-30T10:59:53.781Z",
  "eklenen": {
   "hic": {
    "guvenlik143": [
@@ -36,6 +36,27 @@
     "table yonetici_onay"
    ],
    "anahtar": [
+    "table web_bitis"
+   ],
+   "soruSutunu": 0
+  },
+  "canli": {
+   "guvenlik143": [
+    "index guvenlik_olay_zaman",
+    "table ai_sayac",
+    "table guvenlik_olay",
+    "table yonetici_2fa",
+    "table yonetici_onay"
+   ],
+   "anahtar": [
+    "index soru_oturum_kid",
+    "index soru_sec_rk",
+    "index soru_sec_s_rk",
+    "index soru_sec_st_rk",
+    "table ilerleme_olay",
+    "table soru_oturum",
+    "table soru_oturum_soru",
+    "table soru_rapor",
     "table web_bitis"
    ],
    "soruSutunu": 0
@@ -104,6 +125,51 @@
   },
   {
    "ad": "yeni sürüm: 1.493 soru cevapsız listelenir; cevap yalnız yanıttan sonra gelir ve kaynakla aynıdır; eski yarım test cevabıyla sürer",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "yeni sürüm şemaya yalnız Net Kurtarma'nın kendi tablolarını ekleyebilir, başka hiçbir şey eklemez",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "geri dönüş: bugünkü canlı sürüm aynı veritabanıyla çalışır, yalnız 166 eski soruyu listeler, yeni cevap durur",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "geri dönüş: #143 aynı veritabanıyla çalışır, yalnız 166 eski soruyu listeler, yeni cevap durur",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "yedek boş veritabanına geri yüklenir: geçişten önceki hâliyle birebir aynı; geçişler yeniden uygulanır",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "C · canlıda okunan şema: sütunlar ve soru fabrikası var, soru oturumu tabloları yok: yedek sağlam, ön kontroller DUR demez",
+   "ok": true,
+   "not": "sütunlar hazır"
+  },
+  {
+   "ad": "#143 geçişi: var olan bütün satırlar aynı",
+   "ok": true,
+   "not": "index guvenlik_olay_zaman, table ai_sayac, table guvenlik_olay, table yonetici_2fa, table yonetici_onay"
+  },
+  {
+   "ad": "cevap gizleme geçişi ve 1.327 soru: öğrenci, üyelik ve oturum satırları aynı; 166 eski sorunun kendi alanları aynı",
+   "ok": true,
+   "not": "index soru_oturum_kid, index soru_sec_rk, index soru_sec_s_rk, index soru_sec_st_rk, table ilerleme_olay, table soru_oturum, table soru_oturum_soru, table soru_rapor, table web_bitis"
+  },
+  {
+   "ad": "yinelenince hiçbir şey değişmez",
+   "ok": true,
+   "not": ""
+  },
+  {
+   "ad": "yeni sürüm: 1.493 soru cevapsız listelenir; cevap yalnız yanıttan sonra gelir ve kaynakla aynıdır",
    "ok": true,
    "not": ""
   },

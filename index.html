@@ -8004,8 +8004,8 @@ function isiHaritasi() {
 function gunlukProgram() {
   const bugun = dayKey(), goal = gunlukHedef(), day = S.daily[bugun] || { q: 0, c: 0 };
   let G = null; try { G = JSON.parse(LS.get("ake.gp") || "null"); } catch (e) { G = null; }
-  /* h: seçimin dayandığı hesap kaydı. Yeni cihazda sayfa kayıttan önce çizilir; o anki geçici seçim, kayıt gelince öğrencinin alanı ve çalışmasıyla bir kez yenilenir */
-  const h = cloud.state === "cloud" ? hesapKimlik() : null;
+  /* h: seçimin dayandığı hesap kaydı. Yeni cihazda sayfa kayıttan ve soru listesinden önce çizilir; o anki geçici seçim, ikisi gelince öğrencinin alanı ve çalışmasıyla bir kez yenilenir */
+  const h = cloud.state === "cloud" && EK_GELDI ? hesapKimlik() : null;
   if (!G || G.d !== bugun || (h && G.h !== h)) {
     const w = weakTopics(2).map(x => ({ s: x.s, t: x.t })), ds = alanDersleri(), di = new Date().getDate();
     for (let i = 0; w.length < 2 && i < ds.length * 2; i++) {
@@ -8694,7 +8694,7 @@ Object.assign(OZ_CHG, { yonPaket(el) { YON.dpaket = el.value; }, yonEposta(el) {
 
 /* ===== Onaylı ek sorular: sunucudan al (web) ===== */
 const ekGecerli = q => q && typeof q.id === "string" && SUBJ[q.s] && typeof q.t === "string" && typeof q.q === "string" && Array.isArray(q.o) && q.o.length === 5;   /* sayfaya gelen havuz sorularında cevap ve çözüm YOKTUR; anahtar sunucudan gelir */
-var KAPALI_BOLUM = ["canli", "lig"];
+var KAPALI_BOLUM = ["canli", "lig"], EK_GELDI = false;   /* EK_GELDI: soru listesi isteği bitti (gelmediyse sayfadaki havuzla sürer) */
 async function ekSorularYukle() {
   if (IN_CLAUDE || HESAP.yok) return;
   try {
@@ -8703,8 +8703,8 @@ async function ekSorularYukle() {
     if (Array.isArray(j.izinli)) { izinUygula(j.izinli); LS.set("ake.izinli", JSON.stringify(j.izinli)); }
     const l = (j.sorular || []).filter(ekGecerli).slice(-5000).map(q => { delete q.a; delete q.x; try { q.t = KONU_ESLE(q.s, q.t); } catch (e) { } return q; });
     const once = EKQ.length, notOnce = bolumNotu(); EKQ = l; LS.set("ake.ek", JSON.stringify(l)); if (Array.isArray(j.kapali)) KAPALI_BOLUM = j.kapali;
-    if (l.length !== once || BANK.length !== onB || bolumNotu() !== notOnce) arkaCiz();
-  } catch (e) { }
+    EK_GELDI = true; if (l.length !== once || BANK.length !== onB || bolumNotu() !== notOnce) arkaCiz();
+  } catch (e) { } finally { EK_GELDI = true; }
 }
 
 /* Soru dosyaları (/sorular/*.json) cevap taşıdığı için web'den sunulmaz; bütün sorular /api/sorular ile cevapsız gelir. */

@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-30 20:51:32.110 I/flutter ( 6269): 03:22 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+20:51:36 qemu_pid=3997 durum=S rss_kB=7216276 thread=102 adb=device host_bos_MB=2610 swap_kullanilan_MB=523 yuk=3.98 disk_bos_MB=70935
+--- kayıp kanıtı (tani-kayip-1180-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-30 20:51:35.665 I/AiAiEcho( 1789): AppFetcherImplV2 onPackageRemoved com.akeakademi.ake_akademi.
+12-30 20:51:35.670 D/ConnectivityService(  546): NetReassign [no changes] [c 0] [a 0] [i 1]
+12-30 20:51:35.678 D/ModelWriter( 1188): removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.akeakademi.ake_akademi] removed
+12-30 20:51:35.685 W/SQLiteLog( 5361): (28) double-quoted string literal: "com.akeakademi.ake_akademi"
+12-30 20:51:35.690 I/AiAiEcho( 1789): [pnb-agg] Reload pnb aggregation on events deleted
+12-30 20:51:35.690 I/AiAiEcho( 1789): [pnb-agg] pnb aggregation disabled.
+12-30 20:51:35.692 W/DriveInitializer( 5361): Awaiting to be initialized
+12-30 20:51:35.694 I/AiAiEcho( 1789): EchoSearch: WidgetFetcherImpl is initialized with [28] widgets [reason=package removed for userId: 0]
+12-30 20:51:35.706 I/system_server(  546): Background concurrent copying GC freed 558375(24MB) AllocSpace objects, 73(1840KB) LOS objects, 42% free, 32MB/56MB, paused 615us,121us total 482.005ms
+12-30 20:51:35.716 W/JavaBinder(  546): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipien
+12-30 20:51:35.716 I/BpBinder(  546): onLastStrongRef automatically unlinking death recipients: 
+12-30 20:51:35.727 W/JavaBinder(  546): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipien
+12-30 20:51:35.727 I/BpBinder(  546): onLastStrongRef automatically unlinking death recipients: 
+12-30 20:51:35.730 W/JavaBinder(  546): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipien
+12-30 20:51:35.730 I/BpBinder(  546): onLastStrongRef automatically unlinking death recipients: 
+12-30 20:51:35.731 I/Icing   ( 5361): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-30 20:51:35.731 I/Icing   ( 5361): Indexing com.google.android.gms-apps from com.google.android.gms
+12-30 20:51:35.750 I/Icing   ( 5361): Indexing done com.google.android.gms-apps
+12-30 20:51:35.766 I/Icing   ( 5361): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30
+12-30 20:51:35.782 I/PinnedContentDownloader( 5361): Finished downloading pinned content.
+12-30 20:51:35.782 I/ContentMaintenance( 5361): Internal cache bytes used: 0; limit: 100000000; download size: 0
+12-30 20:51:35.788 I/Icing   ( 5361): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-30 20:51:35.795 I/RealtimeCacheCleanup( 5361): Beginning Realtime garbage collection.
+12-30 20:51:35.795 I/RealtimeCacheCleanup( 5361): Finished Realtime garbage collection.
+12-30 20:51:35.877 D/TileServices(  907): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+12-30 20:51:35.895 I/GsaVoiceInteractionSrv( 1798): O received Intent { act=android.intent.action.PACKAGE_REMOVED dat=package: flg=0x4000010 (has extras) }
+12-30 20:51:36.238 D/EGL_emulation( 1188): app_time_stats: avg=64.98ms min=5.79ms max=325.84ms count=20
+12-30 20:51:36.505 D/ActivityManager(  546): freezing 3019 com.google.android.gms.unstable
+12-30 20:51:36.505 W/adbd    (  435): timeout expired while flushing socket, closing
+12-30 20:51:36.512 D/ActivityManager(  546): freezing 6384 com.google.android.gms.ui

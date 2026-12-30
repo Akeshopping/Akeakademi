@@ -1,9 +1,11 @@
 // Yalnız açılış ölçümü (gerçek cihaz, önceden derlenmiş kod): AKE_KIP=profile LISTE=acilis_olcum_test tool/cihaz_android_derle.sh
 // Her açılış ürünün 0,7 sn sınırıyla oynar. İlk ölçüm uygulamanın ilk karesidir (soğuk). Sonuç satırları: AKE_OLCUM|
 import 'dart:async';
+import 'dart:ui' as ui;
 
 import 'package:ake_akademi/durum/uygulama.dart';
 import 'package:ake_akademi/ui/acilis_sahneleri.dart';
+import 'package:ake_akademi/ui/esik.dart';
 import 'package:ake_akademi/ui/kok.dart';
 import 'package:ake_akademi/veri/api.dart';
 import 'package:ake_akademi/veri/ilerleme.dart';
@@ -16,6 +18,59 @@ import '../test/sahte_magaza.dart';
 import '../test/sahte_sunucu.dart';
 import 'acilis_olcer.dart';
 
+/// Hazırlığın payları, ekranda hiçbir şey çizilmezken: her görsel tek başına ve uygulamadaki gibi dördü birden; ayrıca aynı boyda hazır pikselin yalnız
+/// ekran kartına yüklenmesi. Böylece dosyanın açılması ile yükleme birbirinden ayrılır. Ders Yörüngesi'nin saydamsız kareleri karşılaştırma içindir.
+Future<void> _parcalar(void Function(String) yaz) async {
+  Future<ui.Image> oku(String y) async {
+    final c = await ui.instantiateImageCodecFromBuffer(await ui.ImmutableBuffer.fromAsset(y));
+    try {
+      return (await c.getNextFrame()).image;
+    } finally {
+      c.dispose();
+    }
+  }
+
+  Future<double> ms(Future<void> Function() f) async {
+    final w = Stopwatch()..start();
+    await f();
+    return w.elapsedMicroseconds / 1000;
+  }
+
+  for (var tekrar = 1; tekrar <= 2; tekrar++) {
+    for (final y in [avluGorseli('avlu', koyu: false), avluGorseli('duvar', koyu: false)]) {
+      final u = await ms(() async => (await oku(y)).dispose());
+      yaz('PARCA|$tekrar|$y tek=${u.toStringAsFixed(1)}');
+    }
+    for (final ad in ['kapi', 'saat']) {
+      final yol = [for (var i = 0; i < 24; i++) avluGorseli(ad, koyu: false, no: i)];
+      late ui.Image ilk;
+      final tek = await ms(() async {
+        for (final y in yol.take(8)) {
+          ilk = await oku(y);
+          if (y != yol[7]) ilk.dispose();
+        }
+      });
+      final dortlu = await ms(() async {
+        for (var i = 8; i < 24; i += 4) {
+          for (final g in await Future.wait([for (final y in yol.sublist(i, i + 4)) oku(y)])) {
+            g.dispose();
+          }
+        }
+      });
+      final en = ilk.width, boy = ilk.height, piksel = (await ilk.toByteData())!.buffer.asUint8List();
+      ilk.dispose();
+      final yukle = await ms(() async {
+        for (var i = 0; i < 8; i++) {
+          final c = Completer<ui.Image>();
+          ui.decodeImageFromPixels(piksel, en, boy, ui.PixelFormat.rgba8888, c.complete);
+          (await c.future).dispose();
+        }
+      });
+      yaz('PARCA|$tekrar|$ad ${en}x$boy tek_kare=${(tek / 8).toStringAsFixed(1)} dortlu_kare_basina=${(dortlu / 16).toStringAsFixed(1)} yalniz_yukleme=${(yukle / 8).toStringAsFixed(1)}');
+    }
+  }
+}
+
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized().framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
   testWidgets('açılış ölçümü', (t) async {
@@ -25,7 +80,8 @@ void main() {
     await Future<void>.delayed(const Duration(seconds: 4)); // cihaz sürücüsü sistem animasyonlarını açar (Test Lab telefonlarında kapalı gelir)
     final olcer = AcilisOlcer();
     var n = 0;
-    for (final tur in ['sayfa', 'esik', 'esik', 'esik', 'yogunlas', 'yogunlas', 'yogunlas', 'iz', 'iz', 'sayfa', 'sayfa', 'sayfa']) {
+    // Yalnız Eşik Kapısı: öbür açılışlar aynı tablette sınırların içinde kaldı (Lenovo Tab P12, 7bf7d1a7, matrix-3dosl4apvi1h3).
+    for (final tur in List.filled(8, 'esik')) {
       await t.pumpWidget(Directionality(textDirection: TextDirection.ltr, child: ColoredBox(color: const Color(0xFF000000), child: Center(child: Text('${++n}\n$tur', textAlign: TextAlign.center, style: const TextStyle(fontSize: 24, color: Color(0xFFFFFFFF)))))));
       await Future<void>.delayed(const Duration(milliseconds: 1500));
       AcilisSahnesi.sonOlcum = null;
@@ -40,7 +96,9 @@ void main() {
       final o = AcilisSahnesi.sonOlcum;
       yaz('$n|${n == 1 ? 'soğuk' : 'sıcak'}|${o == null ? '$tur oynamadı (sistem animasyonları kapalı olabilir)' : '${await olcer.bitir(o)} | ${o.toJson()}'}');
     }
-    yaz('BITTI');
     await t.pumpWidget(const SizedBox());
+    await Future<void>.delayed(const Duration(seconds: 1));
+    await _parcalar(yaz);
+    yaz('BITTI');
   }, timeout: const Timeout(Duration(minutes: 5)));
 }

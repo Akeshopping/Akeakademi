@@ -8703,8 +8703,8 @@ async function ekSorularYukle() {
     if (Array.isArray(j.izinli)) { izinUygula(j.izinli); LS.set("ake.izinli", JSON.stringify(j.izinli)); }
     const l = (j.sorular || []).filter(ekGecerli).slice(-5000).map(q => { delete q.a; delete q.x; try { q.t = KONU_ESLE(q.s, q.t); } catch (e) { } return q; });
     const once = EKQ.length, notOnce = bolumNotu(); EKQ = l; LS.set("ake.ek", JSON.stringify(l)); if (Array.isArray(j.kapali)) KAPALI_BOLUM = j.kapali;
-    EK_GELDI = true; if (l.length !== once || BANK.length !== onB || bolumNotu() !== notOnce) arkaCiz();
-  } catch (e) { } finally { EK_GELDI = true; }
+    const ilk = !EK_GELDI; EK_GELDI = true; if (ilk || l.length !== once || BANK.length !== onB || bolumNotu() !== notOnce) arkaCiz();
+  } catch (e) { } finally { if (!EK_GELDI) { EK_GELDI = true; arkaCiz(); } }
 }
 
 /* Soru dosyaları (/sorular/*.json) cevap taşıdığı için web'den sunulmaz; bütün sorular /api/sorular ile cevapsız gelir. */

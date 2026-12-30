@@ -1,0 +1,37 @@
+getpwuid_r did not find a match for uid 501
+Filtering the log data using "process == "Runner" AND (composedMessage CONTAINS "AKE_UCTAN" OR composedMessage CONTAINS "flutter:")"
+Timestamp               Ty Process[PID:TID]
+2026-12-30 06:08:52.656 Df Runner[18797:e34f] (Flutter) flutter: AKE_UCTAN|giriş tamam
+2026-12-30 06:08:54.747 Df Runner[18797:e34f] (Flutter) flutter: AKE_UCTAN|profil=true plan=true defter=true
+2026-12-30 06:09:17.648 Df Runner[18797:e34f] (Flutter) flutter: AKE_UCTAN|plan ve defter değişti
+2026-12-30 06:09:26.016 Df Runner[18797:e34f] (Flutter) flutter: AKE_UCTAN|soru 1: biyoloji-7 · Doğru cevap: C) Krossing-over
+2026-12-30 06:09:33.282 Df Runner[18797:e34f] (Flutter) flutter: AKE_UCTAN|soru 2: biyoloji-11 · Doğru cevap: B) Trombosit (kan pulcuğu)
+2026-12-30 06:09:48.368 Df Runner[18797:e34f] (Flutter) flutter: AKE_UCTAN|soru 3: biyoloji-7-24 · Doğru cevap: D) 6
+2026-12-30 06:10:35.970 Df Runner[18797:e34f] (Flutter) flutter: AKE_UCTAN|aynı anda düzenleme ve kesik bağlantı tamam
+2026-12-30 06:11:13.501 Df Runner[18797:e34f] (Flutter) flutter: AKE_UCTAN|kartlar çalışıldı
+2026-12-30 06:11:22.755 Df Runner[18797:e34f] (Flutter) flutter: AKE_UCTAN|gelişim, rozet ve kart karşılaştırması gönderildi
+2026-12-30 06:11:25.247 Df Runner[18797:e34f] (Flutter) flutter: AKE_UCTAN|uygulama yeniden açıldı, oturum ve veri duruyor
+2026-12-30 06:12:48.079 Df Runner[18797:e34f] (Flutter) flutter: AKE_UCTAN|TAMAM
+2026-12-30 06:12:48.149 Df Runner[18797:e34f] (Flutter) flutter: ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+2026-12-30 06:12:48.149 Df Runner[18797:e34f] (Flutter) flutter: The following assertion was thrown running a test:
+2026-12-30 06:12:48.149 Df Runner[18797:e34f] (Flutter) flutter: A SemanticsHandle was active at the end of the test.
+2026-12-30 06:12:48.149 Df Runner[18797:e34f] (Flutter) flutter: All SemanticsHandle instances must be disposed by calling dispose() on the SemanticsHandle.
+2026-12-30 06:12:48.149 Df Runner[18797:e34f] (Flutter) flutter:
+2026-12-30 06:12:48.149 Df Runner[18797:e34f] (Flutter) flutter: When the exception was thrown, this was the stack:
+2026-12-30 06:12:48.149 Df Runner[18797:e34f] (Flutter) flutter: #0      WidgetTester._verifySemanticsHandlesWereDisposed (package:flutter_test/src/widget_tester.dart:1075:7)
+2026-12-30 06:12:48.149 Df Runner[18797:e34f] (Flutter) flutter: #1      WidgetTester._endOfTestVerifications (package:flutter_test/src/widget_tester.dart:1064:5)
+2026-12-30 06:12:48.150 Df Runner[18797:e34f] (Flutter) flutter: #2      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1984:22)
+2026-12-30 06:12:48.150 Df Runner[18797:e34f] (Flutter) flutter: <asynchronous suspension>
+2026-12-30 06:12:48.150 Df Runner[18797:e34f] (Flutter) flutter: #3      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+2026-12-30 06:12:48.150 Df Runner[18797:e34f] (Flutter) flutter: <asynchronous suspension>
+2026-12-30 06:12:48.150 Df Runner[18797:e34f] (Flutter) flutter:
+2026-12-30 06:12:48.150 Df Runner[18797:e34f] (Flutter) flutter: The test description was:
+2026-12-30 06:12:48.150 Df Runner[18797:e34f] (Flutter) flutter:   site ile uygulama aynı hesapta
+2026-12-30 06:12:48.150 Df Runner[18797:e34f] (Flutter) flutter: ════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-30 06:12:48.154 Df Runner[18797:e34f] (Flutter) flutter: 04:23 +0: site ile uygulama aynı hesapta [E]
+2026-12-30 06:12:48.155 Df Runner[18797:e34f] (Flutter) flutter:   Test failed. See exception logs above.
+  The test description was: site ile uygulama aynı hesapta
+2026-12-30 06:12:48.155 Df Runner[18797:e34f] (Flutter) flutter:
+2026-12-30 06:12:48.162 Df Runner[18797:e34f] (Flutter) flutter: 04:23 +0 -1: (tearDownAll)
+2026-12-30 06:12:48.166 Df Runner[18797:e34f] (Flutter) flutter: 04:23 +1 -1: Some tests failed.
+Child process terminated with signal 15: Terminated

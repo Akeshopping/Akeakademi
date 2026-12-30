@@ -1,0 +1,48 @@
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): flutter_tts, share_plus
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Running Gradle task 'assembleDebug'...                             20.9s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...          569ms
+I/flutter ( 6810): The Dart VM service is listening on http://127.0.0.1:39803/1l2ftakNJaU=/
+D/FlutterRenderer( 6810): Width is zero. 0,0
+D/FlutterRenderer( 6810): Width is zero. 0,0
+D/FlutterJNI( 6810): Sending viewport metrics to the engine.
+I/Choreographer( 6810): Skipped 86 frames!  The application may be doing too much work on its main thread.
+D/FlutterJNI( 6810): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:40425/axk3MywZaN0=/
+VMServiceFlutterDriver: Isolate found with number: 6281555542501915
+VMServiceFlutterDriver: Isolate 6281555542501915 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 6810): 00:00 +0: seçici görünür: kalan hak 12
+VMServiceFlutterDriver: Connected to Flutter application.
+D/CompatibilityChangeReporter( 6810): Compat change id reported: 236825255; UID 10194; state: ENABLED
+D/ProfileInstaller( 6810): Installing profile for com.akeakademi.ake_akademi
+I/emi.ake_akademi( 6810): Background concurrent copying GC freed 202308(9958KB) AllocSpace objects, 3(60KB) LOS objects, 49% free, 2874KB/5748KB, paused 70us,10us total 460.738ms
+I/Choreographer( 6810): Skipped 33 frames!  The application may be doing too much work on its main thread.
+D/FlutterJNI( 6810): Sending viewport metrics to the engine.
+W/WindowOnBackDispatcher( 6810): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 6810): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+D/EGL_emulation( 6810): app_time_stats: avg=421.95ms min=348.68ms max=590.14ms count=4
+I/flutter ( 6810): YAPI_NO=yerel
+D/EGL_emulation( 6810): app_time_stats: avg=2685.34ms min=2231.70ms max=3138.99ms count=2
+D/EGL_emulation( 6810): app_time_stats: avg=286.96ms min=41.28ms max=466.32ms count=4
+D/EGL_emulation( 6810): app_time_stats: avg=73.93ms min=8.45ms max=427.78ms count=15
+D/EGL_emulation( 6810): app_time_stats: avg=833.37ms min=318.58ms max=1348.17ms count=2
+I/flutter ( 6810): 00:08 +1: seçici görünür, hak 0: başlatma pasif ve sebep yazılı
+I/flutter ( 6810): YAPI_NO=yerel
+D/EGL_emulation( 6810): app_time_stats: avg=127.43ms min=43.09ms max=172.30ms count=10
+D/EGL_emulation( 6810): app_time_stats: avg=436.99ms min=105.64ms max=1256.56ms count=4
+D/EGL_emulation( 6810): app_time_stats: avg=56.10ms min=9.06ms max=174.92ms count=19
+D/EGL_emulation( 6810): app_time_stats: avg=762.93ms min=283.80ms max=1242.06ms count=2
+I/flutter ( 6810): 00:11 +2: (tearDownAll)
+I/flutter ( 6810): 00:11 +3: All tests passed!
+All tests passed.

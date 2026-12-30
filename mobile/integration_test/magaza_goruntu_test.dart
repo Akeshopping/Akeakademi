@@ -20,7 +20,9 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized().framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
   testWidgets('mağaza ekranları', (t) async {
     Yapilandirma.magazaPaketi = true;
-    final s = ornekSunucu()..paketli = false;
+    final s = ornekSunucu()
+      ..paketli = false
+      ..kalanDeneme = 1; // ücretsiz hesabın gerçek hakkı
     final api = AkeApi(taban: 'https://test.ake', istemci: s.istemci, depo: BellekDeposu(SahteSunucu.anahtar));
     final m = UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali'}))..magaza = SahteMagaza();
     await m.baslat();
@@ -50,6 +52,11 @@ void main() {
     await t.tap(find.text('3').first);
     await otur(600);
     await t.tap(find.text('Cevapla'));
+    await otur();
+    for (final e in find.byType(Scrollable).hitTestable().evaluate()) {
+      final p = ((e as StatefulElement).state as ScrollableState).position;
+      if (p.axis == Axis.vertical) p.jumpTo(0); // soru metni de görünsün
+    }
     await cek('2-soru');
     gezgin().popUntil((r) => r.isFirst);
     for (final (sayfa, ad) in [(MenuSayfasi.yanlis, '3-yanlis-defteri'), (MenuSayfasi.plan, '4-plan'), (MenuSayfasi.gelisim, '5-gelisim')]) {

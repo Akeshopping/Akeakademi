@@ -3,19 +3,19 @@
 # Uygulama her ekranda AKE_MAGAZA|ekran|<ad> yazar; görüntü o sırada sistemin kendi aracıyla alınır (gerçek ekran ölçüsü, üst çubuk dahil).
 set -uo pipefail; cd "$(dirname "$0")/.."; P=kanit-cihaz/magaza; mkdir -p "$P"; KOD=0; ADET=7
 # $1: günlük, $2: klasör, $3..: "<dosya> hedefine görüntü al" komutu
-topla() { local L=$1 K=$2; shift 2; local son="" ad n=0 b=$SECONDS; mkdir -p "$K"
+topla() { local L=$1 K=$2; shift 2; local son="" ad n b=$SECONDS; mkdir -p "$K"
   while [ $((SECONDS - b)) -lt 420 ] && ! grep -q "AKE_MAGAZA|BITTI" "$L"; do
     ad=$(grep -aoE 'AKE_MAGAZA\|ekran\|[0-9a-z-]+' "$L" | tail -1 | cut -d'|' -f3)
-    if [ -n "$ad" ] && [ "$ad" != "$son" ]; then son=$ad; sleep 3; "$@" "$K/$ad.png" && n=$((n + 1)); fi; sleep 0.5
+    if [ -n "$ad" ] && [ "$ad" != "$son" ]; then son=$ad; sleep 3; "$@" "$K/$ad.png"; fi; sleep 0.5
   done
-  echo "$K: $n/$ADET görüntü"; [ "$n" = $ADET ] || { KOD=1; grep -aE "AKE_|EXCEPTION|Expected|Actual" "$L" | tail -20; }; }
+  n=$(ls "$K"/*.png 2>/dev/null | wc -l | tr -d " "); echo "$K: $n/$ADET görüntü"; [ "$n" = $ADET ] || { KOD=1; grep -aE "AKE_|EXCEPTION|Expected|Actual" "$L" | tail -20; }; }
 al_android() { adb exec-out screencap -p > "$1"; }
 al_ios() { xcrun simctl io "$U" screenshot --type=png "$1" >/dev/null 2>&1; }
 if [ "$1" = android ]; then
   adb shell settings put global hide_error_dialogs 1; adb shell settings put secure immersive_mode_confirmations confirmed; adb install -r -g "$2" >/dev/null || exit 1
   adb shell settings put global sysui_demo_allowed 1
-  # Play kuralı: uzun kenar kısa kenarın iki katını geçemez
-  for O in "telefon 1080x1920 420" "tablet-7 1200x1920 320" "tablet-10 1600x2560 320"; do set -- $O
+  # Play kuralı: uzun kenar kısa kenarın iki katını geçemez. Telefon sonda: yeni açılan emülatör ilk dakikalarda uygulamayı yeniden kuruyor (koşu 52811193142)
+  for O in "tablet-7 1200x1920 320" "tablet-10 1600x2560 320" "telefon 1080x1920 420"; do set -- $O
     adb shell am force-stop com.akeakademi.ake_akademi; adb shell wm size "$2"; adb shell wm density "$3"; sleep 20
     for d in "clock -e hhmm 0941" "network -e wifi show -e level 4 -e mobile hide" "battery -e level 100 -e plugged false" "notifications -e visible false"; do adb shell am broadcast -a com.android.systemui.demo -e command $d >/dev/null; done
     L=$P/android-$1.txt; adb logcat -c; adb logcat -v time flutter:I '*:S' > "$L" & LP=$!

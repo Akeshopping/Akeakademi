@@ -47,7 +47,7 @@ jobs:
         run: |
           mkdir -p paket; cp build/app/outputs/bundle/release/app-release.aab "paket/${{ steps.anahtar.outputs.ad }}.aab"
           ./tool/aab_dogrula.sh "paket/${{ steps.anahtar.outputs.ad }}.aab" com.akeakademi.ake_akademi https://akeakademi.com ${{ github.run_number }} ${{ steps.anahtar.outputs.imzali }} paket/kayit.txt
-          python3 tool/paket_sir_tara.py "paket/${{ steps.anahtar.outputs.ad }}.aab" --surum | tee -a paket/kayit.txt
+          set -o pipefail; python3 tool/paket_sir_tara.py "paket/${{ steps.anahtar.outputs.ad }}.aab" --surum | tee -a paket/kayit.txt
       - name: Anahtar dosyalarını sil
         if: always()
         run: rm -f android/key.properties "$RUNNER_TEMP/yukleme.jks"
@@ -73,7 +73,7 @@ jobs:
         working-directory: mobile
         run: |
           mkdir -p paket; bash tool/arsiv_dogrula.sh build/ios/archive/Runner.xcarchive paket/kayit.txt
-          python3 tool/paket_sir_tara.py build/ios/archive/Runner.xcarchive --surum | tee -a paket/kayit.txt
+          set -o pipefail; python3 tool/paket_sir_tara.py build/ios/archive/Runner.xcarchive --surum | tee -a paket/kayit.txt
           ditto -c -k --keepParent build/ios/archive/Runner.xcarchive paket/IMZASIZ-ake-akademi.xcarchive.zip
       - uses: actions/upload-artifact@v4
         with: { name: IMZASIZ-ake-akademi-ios-arsivi, path: mobile/paket, retention-days: 90 }

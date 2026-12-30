@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-30 20:03:45.271 I/flutter ( 6490): 03:45 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+20:03:54 qemu_pid=4252 durum=S rss_kB=7103420 thread=100 adb=device host_bos_MB=3145 swap_kullanilan_MB=684 yuk=3.81 disk_bos_MB=71041
+--- kayıp kanıtı (tani-kayip-820-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-30 20:03:54.171 V/GraphicsEnvironment( 6880): Currently set values for:
+12-30 20:03:54.171 V/GraphicsEnvironment( 6880):   angle_gl_driver_selection_pkgs=[]
+12-30 20:03:54.171 V/GraphicsEnvironment( 6880):   angle_gl_driver_selection_values=[]
+12-30 20:03:54.171 V/GraphicsEnvironment( 6880): ANGLE GameManagerService for com.google.android.gsf: false
+12-30 20:03:54.171 V/GraphicsEnvironment( 6880): com.google.android.gsf is not listed in per-application setting
+12-30 20:03:54.172 V/GraphicsEnvironment( 6880): Neither updatable production driver nor prerelease driver is supported.
+12-30 20:03:54.174 W/oid.documentsui( 6791): Long monitor contention with owner pool-2-thread-3 (6849) at void com.android.documentsui.roots.ProvidersCache$MultiProviderUpdateTask.handleDocumentsProvi
+12-30 20:03:54.243 I/Icing   ( 5547): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30
+12-30 20:03:54.244 I/ActivityManager(  546): Killing 4231:com.google.android.projection.gearhead:shared/u0a123 (adj 935): empty #17
+12-30 20:03:54.245 I/Icing   ( 5547): Indexing done com.google.android.gms-apps
+12-30 20:03:54.257 W/DriveInitializer( 5547): Awaiting to be initialized
+12-30 20:03:54.259 W/oid.documentsui( 6791): Long monitor contention with owner pool-2-thread-3 (6849) at void com.android.documentsui.roots.ProvidersCache$MultiProviderUpdateTask.handleDocumentsProvi
+12-30 20:03:54.259 I/libprocessgroup(  546): Successfully killed process cgroup uid 10123 pid 4231 in 12ms
+12-30 20:03:54.270 I/Zygote  (  357): Process 4231 exited due to signal 9 (Killed)
+12-30 20:03:54.272 D/DisplayManagerService(  546): Drop pending events for gone uid 10123
+12-30 20:03:54.293 I/carui   ( 6880): CarUi plugin is disabled
+12-30 20:03:54.293 I/Icing   ( 5547): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-30 20:03:54.305 I/ActivityManager(  546): Flag disabled. Ignoring finishAttachApplication from uid: 10128. pid: 6880
+12-30 20:03:54.329 W/SystemServiceRegistry( 5490): No service published for: persistent_data_block
+12-30 20:03:54.374 I/A       ( 1893): GMSCore Auth returned 0 accounts.
+12-30 20:03:54.374 I/A       ( 1893): GoogleOwnersProvider returned 0 accounts.
+12-30 20:03:54.428 I/ContentMaintenance( 5547): Internal cache bytes used: 0; limit: 100000000; download size: 0
+12-30 20:03:54.438 I/RealtimeCacheCleanup( 5547): Beginning Realtime garbage collection.
+12-30 20:03:54.440 I/PinnedContentDownloader( 5547): Finished downloading pinned content.
+12-30 20:03:54.442 I/RealtimeCacheCleanup( 5547): Finished Realtime garbage collection.
+12-30 20:03:54.517 D/CompatibilityChangeReporter(  546): Compat change id reported: 172251878; UID 10121; state: ENABLED
+12-30 20:03:54.519 D/TileServices(  914): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+12-30 20:03:54.566 I/ActivityManager(  546): Killing 5184:com.google.android.googlequicksearchbox/u0a131 (adj 935): empty #17
+12-30 20:03:54.572 I/libprocessgroup(  546): Successfully killed process cgroup uid 10131 pid 5184 in 0ms
+12-30 20:03:54.584 I/Zygote  (  357): Process 5184 exited due to signal 9 (Killed)

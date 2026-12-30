@@ -58,20 +58,22 @@ Future<ui.Image> _varliktanOku(String yol) async {
 /// saydamsız saat karesi 11 ms (gerçek Lenovo Tab P12, 7ea3276e, matrix-1i0h2cxyn6jsu).
 const _saydamBoy = {'kapi': 798, 'duvar': 876};
 
-/// İki yarıyı tek saydam görüntüde birleştirir (ekran kartında, tek çizim). [cift] bırakılır.
+/// İki yarıyı tek saydam görüntüde birleştirir (ekran kartında). [cift] bırakılır.
+/// Renk süzgeci ile maskeleme kipi AYRI çizimlerdedir: Android'in çizim motoru (Impeller) ikisi tek resim çiziminde verilince kipi uygulamıyor, maskeyi siyah
+/// olarak üstüne basıyordu (gerçek Lenovo Tab P12, 2a2406e9, matrix-37twm7pl2p76b). Widget testi başka motorla çizdiği için bunu görmez; cihaz listesi (D1) ve
+/// ölçüm paketi sonucu cihazda piksel piksel karşılaştırır.
 @visibleForTesting
 ui.Image saydamBirlestir(ui.Image cift, int boy) {
   final en = cift.width.toDouble(), b = boy.toDouble(), yari = cift.height / 2, hedef = Rect.fromLTWH(0, 0, en, b), kayit = ui.PictureRecorder();
   Canvas(kayit)
+    ..saveLayer(hedef, Paint())
     ..drawImageRect(cift, hedef, hedef, Paint())
-    ..drawImageRect(
-        cift,
-        Rect.fromLTWH(0, yari, en, b),
-        hedef,
-        Paint()
-          ..blendMode = BlendMode.dstIn
-          // Grinin değeri saydamlık olur; sıkıştırmanın uçlardaki 1-2 birimlik sapması tam 0'a ve tam 255'e çekilir.
-          ..colorFilter = const ColorFilter.matrix(<double>[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1.02, 0, 0, 0, -2.5]));
+    ..saveLayer(hedef, Paint()..blendMode = BlendMode.dstIn)
+    // Grinin değeri saydamlık olur; sıkıştırmanın uçlardaki 1-2 birimlik sapması tam 0'a ve tam 255'e çekilir.
+    ..drawImageRect(cift, Rect.fromLTWH(0, yari, en, b), hedef,
+        Paint()..colorFilter = const ColorFilter.matrix(<double>[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1.02, 0, 0, 0, -2.5]))
+    ..restore()
+    ..restore();
   final resim = kayit.endRecording();
   try {
     return resim.toImageSync(cift.width, boy);

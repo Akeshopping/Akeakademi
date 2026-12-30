@@ -794,6 +794,14 @@ void main() {
       expect(o.cizilenKare, greaterThan(0), reason: 'kareler hazır olmadı');
       expect(o.enCokBellekteKare, lessThanOrEqualTo(5));
     }
+    // Açılışın birleştirdiği duvar ve kapı, bu cihazın çizim motorunda site dosyasıyla aynı çıkmalı (Lenovo'da duvar siyah çizilmişti: 2a2406e9).
+    final farklar = <String>[];
+    for (final (ad, koyu, no) in [('duvar', false, null), ('duvar', true, null), ('kapi', false, 0), ('kapi', false, 12), ('kapi', false, 23), ('kapi', true, 12)]) {
+      final f = await saydamFarki(ad, koyu: koyu, no: no);
+      farklar.add('$ad-${koyu ? 'koyu' : 'acik'}${no == null ? '' : '-$no'}=${f.toStringAsFixed(2)}');
+      if (f >= 2) throw TestFailure('açılıştaki görüntü site dosyasından farklı çiziliyor: ${farklar.join(' ')}');
+    }
+    _yaz('AKE_ORTAM|D1 görüntü farkı (255 üzerinden) ${farklar.join(' ')}');
   });
 
   _madde('D2', 'Eşik Kapısı süresi ve akıcılığı: 24 karenin en az 20\'si çizilir, ilk kare 0,7 sn içinde gelir, toplam en çok 3,5 sn', (t) async {

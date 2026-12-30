@@ -81,6 +81,27 @@ ui.Image saydamBirlestir(ui.Image cift, int boy) {
   }
 }
 
+/// Cihaz denetimi: açılışın birleştirdiği görüntü ile site dosyasının ortalama farkı (255 üzerinden, dört kanal). Ekrandaki motorla ölçülür.
+@visibleForTesting
+Future<double> saydamFarki(String ad, {required bool koyu, int? no}) async {
+  final asil = await _varliktanOku(avluGorseli(ad, koyu: koyu, no: no)), yeni = saydamBirlestir(await _varliktanOku(avluGorseli('cift/$ad', koyu: koyu, no: no)), _saydamBoy[ad]!);
+  try {
+    if (asil.width != yeni.width || asil.height != yeni.height) return 255;
+    final a = (await asil.toByteData())!, b = (await yeni.toByteData())!;
+    var f = 0, n = 0;
+    for (var i = 0; i + 3 < a.lengthInBytes; i += 4 * 13) {
+      for (var j = 0; j < 4; j++) {
+        f += (a.getUint8(i + j) - b.getUint8(i + j)).abs();
+        n++;
+      }
+    }
+    return f / n;
+  } finally {
+    asil.dispose();
+    yeni.dispose();
+  }
+}
+
 double _s(double a, double b, double t) => ((t - a) / (b - a)).clamp(0.0, 1.0).toDouble();
 double _yum(double t) => t * t * (3 - 2 * t);
 double _gc(double t) => t < .5 ? 4 * t * t * t : 1 - math.pow(-2 * t + 2, 3) / 2;

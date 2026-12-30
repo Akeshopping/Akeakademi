@@ -105,6 +105,12 @@ void main() {
     await t.pumpWidget(const SizedBox());
     await Future<void>.delayed(const Duration(seconds: 1));
     await _parcalar(yaz);
+    // Süre tek başına yetmez: birleştirilen görüntü bu cihazın çizim motorunda da site dosyasıyla aynı olmalı.
+    for (final (ad, koyu, no) in [('duvar', false, null), ('duvar', true, null), ('kapi', false, 0), ('kapi', false, 12), ('kapi', false, 23), ('kapi', true, 12)]) {
+      final f = await saydamFarki(ad, koyu: koyu, no: no); // ignore: invalid_use_of_visible_for_testing_member
+      yaz('GORUNTU|$ad ${koyu ? 'koyu' : 'acik'} ${no ?? ''} fark=${f.toStringAsFixed(2)}');
+      expect(f, lessThan(2), reason: '$ad: açılıştaki görüntü site dosyasından farklı çiziliyor');
+    }
     yaz('BITTI');
   }, timeout: const Timeout(Duration(minutes: 5)));
 }

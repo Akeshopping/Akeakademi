@@ -11,6 +11,6 @@ d "uygulama simgesi" "$(o CFBundleIcons:CFBundlePrimaryIcon:CFBundleIconName)" A
 [ -f "$A/PrivacyInfo.xcprivacy" ] && sat "  [GEÇTİ] gizlilik bildirimi pakette" || { sat "  [KALDI] gizlilik bildirimi yok"; HATA=1; }
 d "mimari" "$(lipo -archs "$A/Runner")" arm64
 codesign -dv "$A" >/dev/null 2>&1 && sat "  imza: VAR" || sat "  imza: YOK (App Store Connect'e yüklenemez; Apple Developer üyeliği ve dağıtım imzası gerekir)"
-strings -n 8 "$A/Frameworks/App.framework/App" | grep -oE 'https://[A-Za-z0-9.-]+\.(pages\.dev|com)' | sort | uniq -c | tee -a "$K"
-strings -n 8 "$A/Frameworks/App.framework/App" | grep -q 'https://akeakademi.com' && sat "  [GEÇTİ] canlı site adresi gömülü" || { sat "  [KALDI] canlı site adresi yok"; HATA=1; }
+ADR=$(strings -n 8 "$A/Frameworks/App.framework/App" 2>/dev/null | grep -oE 'https://[A-Za-z0-9.-]+\.(pages\.dev|com)' | sort | uniq -c); echo "$ADR" | tee -a "$K"   # grep -q boruyu erken kapatıp yanlış KALDI yazdırıyordu (koşu 52816300170)
+case "$ADR" in *https://akeakademi.com*) sat "  [GEÇTİ] canlı site adresi gömülü";; *) sat "  [KALDI] canlı site adresi yok"; HATA=1;; esac
 exit $HATA

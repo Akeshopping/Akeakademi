@@ -1,5 +1,7 @@
 // Mağaza ekran görüntüleri: gerçek uygulama ekranları, örnek öğrenci (uydurma veri), ücretsiz hesap, satış kapalı. Emülatör ve SİMÜLATÖRDE çalışır.
 // Her ekranda bir satır yazar (AKE_MAGAZA|ekran|<ad>) ve bekler; görüntüyü dışarıdan tool/magaza_goruntu.sh alır.
+import 'dart:io' show Platform;
+
 import 'package:ake_akademi/durum/uygulama.dart';
 import 'package:ake_akademi/ui/kok.dart';
 import 'package:ake_akademi/ui/odak_odasi.dart';
@@ -23,6 +25,14 @@ void main() {
     final s = ornekSunucu()
       ..paketli = false
       ..kalanDeneme = 1; // ücretsiz hesabın gerçek hakkı
+    // Örnek havuz 22 sorudur; tam deneme kurulabilsin diye sayılar büyütülür (gerçek havuzda beş sınavın tamı kurulur).
+    for (final d in (s.ozetOzel!['dersler'] as Map).values.cast<Map>()) {
+      d['toplam'] = (d['toplam'] as int) * 40;
+      for (final k in (d['konular'] as Map).values.cast<Map>()) {
+        k['toplam'] = (k['toplam'] as int) * 40;
+        k['zorluk'] = {'2': k['toplam']};
+      }
+    }
     final api = AkeApi(taban: 'https://test.ake', istemci: s.istemci, depo: BellekDeposu(SahteSunucu.anahtar));
     final m = UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali'}))..magaza = SahteMagaza();
     await m.baslat();
@@ -38,7 +48,7 @@ void main() {
       await otur();
       expect(t.takeException(), isNull, reason: ad);
       print('AKE_MAGAZA|ekran|$ad'); // ignore: avoid_print
-      await otur(9000);
+      await otur(Platform.isIOS ? 22000 : 9000); // simülatörün görüntü aracı bazen 10 saniyeyi aşıyor
     }
 
     await t.pumpWidget(AkeUygulamasi(model: m));
@@ -69,5 +79,5 @@ void main() {
     await cek('7-odak');
     print('AKE_MAGAZA|BITTI'); // ignore: avoid_print
     await otur(1500);
-  }, timeout: const Timeout(Duration(minutes: 8)));
+  }, timeout: const Timeout(Duration(minutes: 12)));
 }

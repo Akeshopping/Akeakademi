@@ -1,0 +1,600 @@
+--------- beginning of main
+12-30 03:10:13.746 I/adbd    (  557): Remote process closed the socket (on MSG_PEEK)
+12-30 03:10:13.748 I/libprocessgroup(  677): Removed cgroup /sys/fs/cgroup/apps/uid_10218/pid_8101
+12-30 03:10:13.789 D/InetDiagMessage(  677): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-30 03:10:13.789 D/InetDiagMessage(  677): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-30 03:10:13.789 D/InetDiagMessage(  677): Destroyed live tcp sockets for uids={10211} in 1ms
+--------- beginning of system
+12-30 03:10:13.848 W/ActivityTaskManager(  677): callingPackage for (uid=2000, pid=8226) has no WPC
+12-30 03:10:13.852 V/GrammaticalInflectionUtils(  677): AttributionSource: AttributionSource { uid = 10218, packageName = null, attributionTag = null, token = android.os.Binder@f23d035, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-30 03:10:13.852 W/OptProp (  677): Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_OVERRIDE
+12-30 03:10:13.852 W/OptProp (  677): Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_FULLSCREEN_OVERRIDE
+12-30 03:10:13.852 W/OptProp (  677): Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES
+12-30 03:10:13.852 W/OptProp (  677): Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_MIN_ASPECT_RATIO_OVERRIDE
+12-30 03:10:13.855 W/OptProp (  677): Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_ORIENTATION_OVERRIDE
+12-30 03:10:13.855 I/BpBinder(  548): onLastStrongRef automatically unlinking death recipients: 
+12-30 03:10:13.857 D/CompatChangeReporter(  677): Compat change id reported: 377864165; UID 10218; state: ENABLED
+12-30 03:10:13.857 I/ActivityTaskManager(  677): START u0 {flg=0x10000000 xflg=0x5 cmp=com.akeakademi.ake_akademi/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-30 03:10:13.857 V/WindowManagerShell( 1103): Transition requested (#42): android.os.BinderProxy@4fa4810 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 effectiveUid=10218 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.akeakademi.ake_akademi/.MainActivity } baseActivity=ComponentInfo{com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity} topActivity=ComponentInfo{com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity} origActivity=null realActivity=ComponentInfo{com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity} numActivities=1 lastActiveTime=1405576 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@ce5bf09} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 85 - 0, 0) topActivityInfo=ActivityInfo{7fd450e com.akeakademi.ake_akademi.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(185, 461 - 536, 1181) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 720, 1600) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 42 }
+12-30 03:10:13.858 W/SplitSelectStateCtor( 3122): Missing session instanceIds
+12-30 03:10:13.858 D/StatsLog( 3122): LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-30 03:10:13.858 I/AppsFilter(  677): interaction: PackageSetting{9f5d4d3 com.android.microdroid.empty_payload/10214} -> PackageSetting{3d3142f com.akeakademi.ake_akademi/10218} BLOCKED
+12-30 03:10:13.860 V/GrammaticalInflectionUtils(  677): AttributionSource: AttributionSource { uid = 10218, packageName = null, attributionTag = null, token = android.os.Binder@f23d035, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-30 03:10:13.860 D/ShellSplitScreen( 1103): logExit: no-op, mLoggerSessionId is null
+12-30 03:10:13.861 D/WindowManagerShell( 1103): setLauncherKeepClearAreaHeight: visible=false, height=351
+12-30 03:10:13.863 D/SplashScreenView( 1103): Build android.window.SplashScreenView{8b4db2f V.E...... ......ID 0,0-0,0}
+12-30 03:10:13.863 D/SplashScreenView( 1103): Icon: view: android.widget.ImageView{523d53c V.ED..... ......I. 0,0-0,0 #1020542 android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@3a242c5 size: 336
+12-30 03:10:13.863 D/SplashScreenView( 1103): Branding: view: android.view.View{5cca41a G.ED..... ......I. 0,0-0,0 #1020541 android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-30 03:10:13.865 W/IPCThreadState(  619): Sending oneway calls to frozen process.
+12-30 03:10:13.866 I/AppWidgetServiceImpl(  677): Received broadcast: android.intent.action.PACKAGE_UNSTOPPED on user 0
+12-30 03:10:13.866 I/AppWidgetServiceImpl(  677): Updating package stopped masked state for uid 10218 package com.akeakademi.ake_akademi isStopped false
+12-30 03:10:13.868 D/BackgroundInstallControlService(  677): Package event received: 0
+12-30 03:10:13.869 I/BpBinder(  548): onLastStrongRef automatically unlinking death recipients: 
+12-30 03:10:13.881 D/Zygote  (  476): Forked child process 8229
+12-30 03:10:13.881 I/ActivityManager(  677): Start proc 8229:com.akeakademi.ake_akademi/u0a218 for next-top-activity {com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity}
+12-30 03:10:13.881 I/ActivityManager(  677): ProcessObserver broadcast disabled
+12-30 03:10:13.905 I/emi.ake_akademi( 8229): Late-enabling -Xcheck:jni
+12-30 03:10:13.920 D/InetDiagMessage(  677): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-30 03:10:13.921 D/InetDiagMessage(  677): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-30 03:10:13.921 D/InetDiagMessage(  677): Destroyed live tcp sockets for uids={10161} in 0ms
+12-30 03:10:13.921 D/InetDiagMessage(  677): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-30 03:10:13.921 D/InetDiagMessage(  677): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-30 03:10:13.921 D/InetDiagMessage(  677): Destroyed live tcp sockets for uids={20161} in 1ms
+12-30 03:10:13.957 I/emi.ake_akademi( 8229): Using CollectorTypeCMC GC.
+12-30 03:10:13.967 W/emi.ake_akademi( 8229): Unexpected CPU variant for x86: x86_64.
+12-30 03:10:13.967 W/emi.ake_akademi( 8229): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-30 03:10:14.028 I/adbd    (  557): jdwp connection from 8229
+12-30 03:10:14.222 W/Looper  ( 1103): Slow dispatch took 251ms wmshell.main app=com.android.systemui main=false group=TOP_APP h=android.os.Handler c=com.android.wm.shell.common.ShellExecutor$$ExternalSyntheticLambda1@fc088c3 m=0
+12-30 03:10:14.224 W/Looper  ( 1103): Slow delivery took 161ms wmshell.main app=com.android.systemui main=false group=TOP_APP h=android.os.Handler c=com.android.wm.shell.pip.phone.PipController$$ExternalSyntheticLambda3@877d540 m=0
+12-30 03:10:14.246 V/WindowManager(  677): Sent Transition (#42) createdAt=12-30 03:10:13.853 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 effectiveUid=10218 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.akeakademi.ake_akademi/.MainActivity } baseActivity=ComponentInfo{com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity} topActivity=ComponentInfo{com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity} origActivity=null realActivity=ComponentInfo{com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity} numActivities=1 lastActiveTime=1405576 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{437671f Task{c8c3d10 #11 type=standard I=com.akeakademi.ake_akademi/.MainActivity}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 85 - 0, 0) topActivityInfo=ActivityInfo{dfc8a6c com.akeakademi.ake_akademi.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(185, 461 - 536, 1181) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 720, 1600) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 42 }
+12-30 03:10:14.246 V/WindowManager(  677):     startWCT=WindowContainerTransaction { changes= {} hops= [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-30 03:10:14.247 V/WindowManager(  677):     info={id=42 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-30 03:10:14.247 V/WindowManager(  677):         {WCT{RemoteToken{437671f Task{c8c3d10 #11 type=standard I=com.akeakademi.ake_akademi/.MainActivity}}} m=OPEN f=NONE leash=Surface(name=Task=11)/@0x3410d79 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},
+12-30 03:10:14.247 V/WindowManager(  677):         {WCT{RemoteToken{cc48cce Task{a402b1f #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x78c45e3 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},
+12-30 03:10:14.247 V/WindowManager(  677):         {m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{55d3350 showWhenLocked=false})/@0xc6ec69c sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0}
+12-30 03:10:14.247 V/WindowManager(  677):     ]}
+12-30 03:10:14.250 V/WindowManagerShell( 1103): onTransitionReady(transaction=2907692861046)
+12-30 03:10:14.251 W/Looper  ( 1103): Drained
+12-30 03:10:14.251 V/WindowManagerShell( 1103): onTransitionReady (#42) android.os.BinderProxy@4fa4810: {id=42 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-30 03:10:14.251 V/WindowManagerShell( 1103):         {m=OPEN f=NONE leash=Surface(name=Task=11)/@0x8a5056c sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},
+12-30 03:10:14.251 V/WindowManagerShell( 1103):         {m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x3726735 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},
+12-30 03:10:14.251 V/WindowManagerShell( 1103):         {m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{55d3350 showWhenLocked=false})/@0xb2647ca sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0}
+12-30 03:10:14.251 V/WindowManagerShell( 1103):     ]}
+12-30 03:10:14.251 V/WindowManagerShell( 1103): Playing animation for (#42) android.os.BinderProxy@4fa4810@0
+12-30 03:10:14.251 V/ShellRecents( 1103): RecentsTransitionHandler.startAnimation: no controller found
+12-30 03:10:14.251 V/WindowManagerShell( 1103): Transition doesn't have explicit remote, search filters for match for {id=42 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=NONE leash=Surface(name=Task=11)/@0x8a5056c sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},{m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x3726735 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},{m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{55d3350 showWhenLocked=false})/@0xb2647ca sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0}]}
+12-30 03:10:14.251 V/WindowManagerShell( 1103):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null taskFragmentToken=android.os.BinderProxy@b4a6454 windowingMode=undefined}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@6367ffd, appThread = android.app.IApplicationThread$Stub$Proxy@ae1c4f2, debugName = overlayBackTransition }}
+12-30 03:10:14.252 V/WindowManagerShell( 1103):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@14ec743, appThread = android.app.IApplicationThread$Stub$Proxy@1371c0, debugName = LauncherToDream }}
+12-30 03:10:14.253 V/WindowManagerShell( 1103):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@f701ef9, appThread = android.app.IApplicationThread$Stub$Proxy@9c33e3e, debugName = QuickstepLaunchHome }}
+12-30 03:10:14.253 V/WindowManagerShell( 1103):  Delegate animation for (#42) to null
+12-30 03:10:14.253 V/WindowManagerShell( 1103): start default transition animation, info = {id=42 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=NONE leash=Surface(name=Task=11)/@0x8a5056c sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},{m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x3726735 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},{m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{55d3350 showWhenLocked=false})/@0xb2647ca sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0}]}
+12-30 03:10:14.253 V/WindowManagerShell( 1103): loadAnimation: anim=android.view.animation.AnimationSet@36f41b1 animAttr=0x13 type=OPEN isEntrance=false
+12-30 03:10:14.253 V/WindowManagerShell( 1103): loadAnimation: anim=android.view.animation.AnimationSet@c491696 animAttr=0x12 type=OPEN isEntrance=true
+12-30 03:10:14.255 V/WindowManagerShell( 1103):  animated by com.android.wm.shell.transition.DefaultTransitionHandler@9720fb8
+12-30 03:10:14.285 D/nativeloader( 8229): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-30 03:10:14.566 V/WindowManagerShell( 1103): Transition animation finished (aborted=false), notifying core (#42) android.os.BinderProxy@4fa4810@0
+12-30 03:10:14.569 V/WindowManagerShell( 1103): Track 0 became idle
+12-30 03:10:14.569 V/WindowManagerShell( 1103): All active transition animations finished
+12-30 03:10:14.612 V/WindowManager(  677): Finish Transition (#42): created at 12-30 03:10:13.853 collect-started=0.046ms request-sent=3.963ms started=7.938ms ready=391.641ms sent=392.873ms commit=28.281ms finished=715.763ms
+12-30 03:10:14.965 D/BackgroundInstallControlService(  677): Package event received: 0
+12-30 03:10:14.977 D/VRI[NexusLauncherActivity]( 3122): visibilityChanged oldVisibility=true newVisibility=false
+12-30 03:10:14.978 D/NexusLauncherModelDelegate( 3122): notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=7}
+12-30 03:10:14.994 I/netd    (  473): tetherGetStats() -> {[]} <0.42ms>
+12-30 03:10:15.179 D/ApplicationLoaders( 8229): Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-30 03:10:15.179 D/ApplicationLoaders( 8229): Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-30 03:10:15.677 D/nativeloader( 8229): Configuring clns-9 for other apk /data/app/~~aTBYkR-gS0fkRs80covcuw==/com.akeakademi.ake_akademi-QVZDhYiIqEzNuSyG8MEd2w==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~aTBYkR-gS0fkRs80covcuw==/com.akeakademi.ake_akademi-QVZDhYiIqEzNuSyG8MEd2w==/lib/x86_64:/data/app/~~aTBYkR-gS0fkRs80covcuw==/com.akeakademi.ake_akademi-QVZDhYiIqEzNuSyG8MEd2w==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.akeakademi.ake_akademi
+12-30 03:10:15.681 I/emi.ake_akademi( 8229): AssetManager2(0x7c6495e51b38) locale list changing from [] to [en-US]
+12-30 03:10:15.687 V/GraphicsEnvironment( 8229): Currently set values for:
+12-30 03:10:15.687 V/GraphicsEnvironment( 8229):   angle_gl_driver_selection_pkgs=[]
+12-30 03:10:15.687 V/GraphicsEnvironment( 8229):   angle_gl_driver_selection_values=[]
+12-30 03:10:15.687 V/GraphicsEnvironment( 8229): com.akeakademi.ake_akademi is not listed in per-application setting
+12-30 03:10:15.687 V/GraphicsEnvironment( 8229): ANGLE allowlist from config: com.dreamgames.royalmatch com.dts.freefiremax com.dxx.firenow com.gramgames.mergedragons com.ludo.king com.mojang.minecraftpe com.my.defense com.nintendo.zaka com.os.airforce com.playrix.fishdomdd.gplay io.teslatech.callbreak jp.konami.prospia net.peakgames.toonblast
+12-30 03:10:15.687 V/GraphicsEnvironment( 8229): com.akeakademi.ake_akademi is not listed in ANGLE allowlist or settings, returning default
+12-30 03:10:15.687 V/GraphicsEnvironment( 8229): Neither updatable production driver nor prerelease driver is supported.
+12-30 03:10:15.703 W/OptProp (  677): Cannot read opt property android.window.PROPERTY_COMPAT_ENABLE_FAKE_FOCUS
+12-30 03:10:15.704 D/BackgroundInstallControlService(  677): Package event received: 0
+12-30 03:10:15.704 D/BackgroundInstallControlService(  677): Package event received: 0
+12-30 03:10:15.708 I/DisplayManager( 8229): Choreographer implicitly registered for the refresh rate.
+12-30 03:10:15.710 I/emi.ake_akademi( 8229): AssetManager2(0x7c6495e511d8) locale list changing from [] to [en-US]
+12-30 03:10:15.719 E/ashmem  ( 8229): Pinning is deprecated since Android Q. Please use trim or other methods.
+12-30 03:10:15.731 I/ResourceExtractor( 8229): Found extracted resources res_timestamp-1-1798600186549
+12-30 03:10:15.731 D/FlutterJNI( 8229): Beginning load of flutter...
+12-30 03:10:15.744 I/EGL_emulation( 8229): Opening libGLESv1_CM_emulation.so
+12-30 03:10:15.744 I/EGL_emulation( 8229): Opening libGLESv2_emulation.so
+12-30 03:10:15.763 D/nativeloader( 8229): Load /data/app/~~aTBYkR-gS0fkRs80covcuw==/com.akeakademi.ake_akademi-QVZDhYiIqEzNuSyG8MEd2w==/base.apk!/lib/x86_64/libflutter.so using class loader ns clns-9 (caller=/data/app/~~aTBYkR-gS0fkRs80covcuw==/com.akeakademi.ake_akademi-QVZDhYiIqEzNuSyG8MEd2w==/base.apk): ok
+12-30 03:10:15.765 D/FlutterJNI( 8229): flutter (null) was loaded normally!
+12-30 03:10:15.767 D/FileUtils(  677): Rounded bytes from 2067267584 to 4000000000
+12-30 03:10:15.772 W/HWUI    ( 8229): Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-30 03:10:15.773 W/HWUI    ( 8229): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-30 03:10:15.773 W/IntentUtils( 8229): Intent verification failed: The intent Intent { flg=0x10000000 xflg=0x5 cmp=com.akeakademi.ake_akademi/.MainActivity } (with extras: []) sent to com.akeakademi.ake_akademi/.MainActivity was not sent by this app. This intent will be IGNORED in release builds to prevent security vulnerabilities. If this launch was internal, see https://docs.flutter.dev/release/breaking-changes/stricter-android-entrypoint-intent-verification for migration options.
+12-30 03:10:15.775 D/skia    ( 8229): [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+12-30 03:10:15.782 I/emi.ake_akademi( 8229): AssetManager2(0x7c6495e54d38) locale list changing from [] to [en-US]
+12-30 03:10:15.792 W/emi.ake_akademi( 8229): type=1400 audit(0.0:77): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=92348 scontext=u:r:untrusted_app:s0:c218,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.akeakademi.ake_akademi
+12-30 03:10:15.815 D/DesktopModeFlags( 8229): Toggle override initialized to: OVERRIDE_UNSET
+12-30 03:10:15.827 I/flutter ( 8229): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+12-30 03:10:15.944 I/flutter ( 8229): The Dart VM service is listening on http://127.0.0.1:35815/HhqG-NAX9pw=/
+12-30 03:10:16.084 I/emi.ake_akademi( 8229): AssetManager2(0x7c6495e57f38) locale list changing from [] to [en-US]
+12-30 03:10:16.085 I/TextToSpeech( 8229): Sucessfully bound to com.google.android.tts
+12-30 03:10:16.085 D/TextToSpeechManagerPerUserService(  677): Trying to start connection to TTS engine: com.google.android.tts
+12-30 03:10:16.085 D/BackgroundInstallControlService(  677): Package event received: 0
+12-30 03:10:16.086 D/BackgroundInstallControlService(  677): Package event received: 0
+12-30 03:10:16.087 I/GoogleTtsServicePeer( 2570): Creating Google TTS service, version googletts.google-speech-apk_20241125.02_p2.702443970
+12-30 03:10:16.087 I/ExoPlayerImpl( 2570): Init da421d6 [AndroidXMedia3/1.5.0] [emu64xa, sdk_gphone64_x86_64, Google, 36]
+12-30 03:10:16.089 I/ExoPlayerImpl( 2570): Init 2b5cc57 [AndroidXMedia3/1.5.0] [emu64xa, sdk_gphone64_x86_64, Google, 36]
+12-30 03:10:16.093 D/nativeloader( 8229): Load /data/app/~~aTBYkR-gS0fkRs80covcuw==/com.akeakademi.ake_akademi-QVZDhYiIqEzNuSyG8MEd2w==/base.apk!/lib/x86_64/libdartjni.so using class loader ns clns-9 (caller=/data/app/~~aTBYkR-gS0fkRs80covcuw==/com.akeakademi.ake_akademi-QVZDhYiIqEzNuSyG8MEd2w==/base.apk!classes5.dex): ok
+12-30 03:10:16.101 I/netd    (  473): tetherGetStats() -> {[]} <0.33ms>
+12-30 03:10:16.105 I/PipelineReaderImpl( 2570): Initializing en-us-x-iog-lstm-embedded from disk
+12-30 03:10:16.106 D/WifiClientModeImpl[408798:wlan0](  677): updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=5 freq=2447 RxLinkSpeed=2
+12-30 03:10:16.106 D/WifiDataStall(  677): tx tput in kbps: 11000
+12-30 03:10:16.106 D/WifiDataStall(  677): rx tput in kbps: 11000
+12-30 03:10:16.106 V/WifiConfigManager(  677): Updating scan detail cache freq=2447 BSSID=00:13:10:85:fe:01 RSSI=-50 for "AndroidWifi"NONE
+12-30 03:10:16.106 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:16.106 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:16.106 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:16.106 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:16.106 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:16.106 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:16.106 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:16.106 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:16.106 D/WifiScoreCard(  677): BSSID update SIGNAL_POLL ID: 1456428401 SSID: "AndroidWifi", BSSID: 00:13:10:85:fe:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 5Mbps, Tx Link speed: 5Mbps, Max Supported Tx Link speed: 11Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 11Mbps, Frequency: 2447MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-30 03:10:16.106 D/WifiScoreCard(  677): txRate: 1 txSpeed: 5
+12-30 03:10:16.106 D/WifiScoreCard(  677): network update SIGNAL_POLL "AndroidWifi" ID: 1458084948 RSSI -50 txSpeed -1
+12-30 03:10:16.106 D/WifiClientModeImpl[408798:wlan0](  677):  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 00:13:10:85:fe:01 rssi=-50 f=2447 sc=60 link=5 tx=0.0, 0.0, 0.0 rx=0.0 bcn=0 [on:0 tx:0 rx:0 period:3004] from screen [on:0 period:998994] score=60
+12-30 03:10:16.118 I/emi.ake_akademi( 8229): hiddenapi: Accessing hidden method Landroid/view/accessibility/AccessibilityNodeInfo;->getSourceNodeId()J (runtime_flags=0, domain=platform, api=unsupported,test-api) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app) using reflection: allowed
+12-30 03:10:16.118 I/emi.ake_akademi( 8229): hiddenapi: Accessing hidden method Landroid/view/accessibility/AccessibilityRecord;->getSourceNodeId()J (runtime_flags=0, domain=platform, api=unsupported) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app) using reflection: allowed
+12-30 03:10:16.119 I/emi.ake_akademi( 8229): hiddenapi: Accessing hidden field Landroid/view/accessibility/AccessibilityNodeInfo;->mChildNodeIds:Landroid/util/LongArray; (runtime_flags=0, domain=platform, api=unsupported) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app) using reflection: allowed
+12-30 03:10:16.119 I/emi.ake_akademi( 8229): hiddenapi: Accessing hidden method Landroid/util/LongArray;->get(I)J (runtime_flags=0, domain=platform, api=unsupported) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app) using reflection: allowed
+12-30 03:10:16.121 D/AccessibilityBridge( 8229): Setting not found: accessibility_display_inversion_enabled, using default: 0
+12-30 03:10:16.158 D/FlutterRenderer( 8229): Width is zero. 0,0
+12-30 03:10:16.163 D/CompatChangeReporter( 8229): Compat change id reported: 377864165; UID 10218; state: ENABLED
+12-30 03:10:16.176 W/HWUI    ( 8229): Unknown dataspace 0
+--------- beginning of kernel
+12-30 03:10:16.339 I/servicemanager(    0): Caller(pid=8229,uid=10218,sid=u:r:untrusted_app:s0:c218,c256,c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-30 03:10:16.344 I/servicemanager(    0): Caller(pid=8229,uid=10218,sid=u:r:untrusted_app:s0:c218,c256,c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-30 03:10:16.348 I/servicemanager(    0): Caller(pid=8229,uid=10218,sid=u:r:untrusted_app:s0:c218,c256,c512,c768) Found mapper/ranchu in device VINTF manifest.
+12-30 03:10:16.665 E/tflite  ( 2570): third_party/tensorflow/lite/core/subgraph.cc:1062 tensor.data.raw != nullptr was not true.
+12-30 03:10:16.796 I/ComposerWrapperImpl( 2570): Done initializing en-us-x-iog-lstm-embedded
+12-30 03:10:16.800 D/TextToSpeechManagerPerUserService(  677): Connected successfully to TTS engine: com.google.android.tts
+12-30 03:10:16.800 I/TextToSpeech( 8229): Connected to TTS engine
+12-30 03:10:16.817 I/GoogleTTSServiceImpl( 2570): currentLocale = en-US
+12-30 03:10:16.837 I/GoogleTTSServiceImpl( 2570): For default lang en-us is name en-US-language (en-us-x-iog-server)
+12-30 03:10:16.838 I/TextToSpeech( 8229): Setting up the connection to TTS engine...
+12-30 03:10:17.072 I/flutter ( 8229): AKE_GERI|1|sekme=0|sayfa=yok
+12-30 03:10:17.073 I/flutter ( 8229): AKE_GERI|2|sekme=0|sayfa=yok
+12-30 03:10:17.075 I/flutter ( 8229): AKE_GERI|3|sekme=0|sayfa=yok
+12-30 03:10:17.450 I/Choreographer( 8229): Skipped 75 frames!  The application may be doing too much work on its main thread.
+12-30 03:10:17.452 D/CoreBackPreview(  677): Window{5aaa593 u0 com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@746b2e8, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-30 03:10:17.457 I/WindowExtensionsImpl( 8229): Initializing Window Extensions, vendor API level=9, activity embedding enabled=true
+12-30 03:10:17.471 D/FlutterRenderer( 8229): Width is zero. 0,0
+12-30 03:10:17.479 D/FlutterJNI( 8229): Sending viewport metrics to the engine.
+12-30 03:10:17.494 I/emi.ake_akademi( 8229): Compiler allocated 5042KB to compile void android.view.ViewRootImpl.performTraversals()
+12-30 03:10:17.515 D/SatelliteController( 1268): iisInCarrierRoamingNbIotNtn: satellite is disabled
+12-30 03:10:17.864 E/TaskPersister(  677): File error accessing recents directory (directory doesn't exist?).
+12-30 03:10:18.017 I/GoogleTTSServiceImpl( 2570): currentLocale = en-US
+12-30 03:10:18.018 I/GoogleTTSServiceImpl( 2570): currentLocale = en-US
+12-30 03:10:18.019 I/GoogleTTSServiceImpl( 2570): For default lang en-us is name en-US-language (en-us-x-iog-server)
+12-30 03:10:18.140 I/GoogleTTSServiceImpl( 2570): currentLocale = en-US
+12-30 03:10:18.147 I/GoogleTTSServiceImpl( 2570): currentLocale = en-US
+12-30 03:10:18.150 I/GoogleTTSServiceImpl( 2570): currentLocale = en-US
+12-30 03:10:18.152 I/GoogleTTSServiceImpl( 2570): For default lang en-us is name en-US-language (en-us-x-iog-server)
+12-30 03:10:18.154 I/GoogleTTSServiceImpl( 2570): currentLocale = en-US
+12-30 03:10:18.274 I/Choreographer( 8229): Skipped 47 frames!  The application may be doing too much work on its main thread.
+12-30 03:10:18.277 D/FlutterJNI( 8229): Sending viewport metrics to the engine.
+12-30 03:10:18.419 I/ActivityTaskManager(  677): Displayed com.akeakademi.ake_akademi/.MainActivity for user 0: +4s569ms
+12-30 03:10:18.419 I/ActivityTaskManager(  677): Fully drawn com.akeakademi.ake_akademi/.MainActivity: +4s569ms
+12-30 03:10:18.444 D/WindowLayoutComponentImpl( 8229): Register WindowLayoutInfoListener on Context=com.akeakademi.ake_akademi.MainActivity@2ea0edb, of which baseContext=android.app.ContextImpl@8e3acaf
+12-30 03:10:18.499 D/FlutterJNI( 8229): Sending viewport metrics to the engine.
+12-30 03:10:18.501 D/FlutterJNI( 8229): Sending viewport metrics to the engine.
+12-30 03:10:18.524 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.524 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.525 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.525 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.525 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.525 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.525 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.525 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.525 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.525 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.525 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.525 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.525 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.525 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.525 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.525 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.525 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.525 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.525 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.525 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.525 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.526 D/BaseDepthController( 3122): setSurface:
+12-30 03:10:18.526 D/BaseDepthController( 3122): 	mWaitingOnSurfaceValidity: false
+12-30 03:10:18.526 D/BaseDepthController( 3122): 	mBaseSurface: null
+12-30 03:10:18.526 D/BaseDepthController( 3122): mSurface is null and mCurrentBlur is: 0
+12-30 03:10:18.528 D/StateManager( 3122): goToState - fromState: Normal, toState: Normal, partial trace:
+12-30 03:10:18.528 D/StateManager( 3122): 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 43e00d9cd0eb17b3d9dd30fc1741b1c71445c4c0f7c8c9b81300265c86c5b873:4)
+12-30 03:10:18.528 D/StateManager( 3122): 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 43e00d9cd0eb17b3d9dd30fc1741b1c71445c4c0f7c8c9b81300265c86c5b873:1)
+12-30 03:10:18.528 D/StateManager( 3122): 	at com.android.launcher3.statemanager.StatefulActivity.onStop(go/retraceme 43e00d9cd0eb17b3d9dd30fc1741b1c71445c4c0f7c8c9b81300265c86c5b873:34)
+12-30 03:10:18.529 D/StatsLog( 3122): LAUNCHER_ONSTOP
+12-30 03:10:18.529 D/StatsLog( 3122): LAUNCHER_GOOGLE_SEARCH_RESTORE_LIST_SIZE_AFTER_ACTIVITY_RESTART
+12-30 03:10:18.596 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.596 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.596 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.596 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.596 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.596 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.596 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.596 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.596 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.596 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.596 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.596 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.596 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.596 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:18.598 I/AppWidgetServiceImpl(  677): setAppWidgetHidden() 0
+12-30 03:10:18.598 I/ImeTracker(  677): com.akeakademi.ake_akademi:2fbfddbb: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-30 03:10:18.599 W/ProcessStats(  677): Tracking association SourceState{286aab5 system/1000 BFgs #8221} whose proc state 4 is better than process ProcessState{1c82430 com.google.android.ext.services/10194 pkg=com.google.android.ext.services} proc state 15 (5 skipped)
+12-30 03:10:18.621 I/netd    (  473): tetherGetStats() -> {[]} <0.31ms>
+12-30 03:10:18.625 W/system_server(  677): Long monitor contention with owner android.display (707) at void com.android.server.am.ActivityManagerService.trimApplications(boolean, int)(ActivityManagerService.java:15819) waiters=0 in void com.android.server.am.BroadcastQueueImpl.handleProcessFreezableChanged(com.android.server.am.ProcessRecord) for 101ms
+12-30 03:10:18.626 D/BackgroundInstallControlService(  677): Package event received: 0
+12-30 03:10:18.640 I/HWUI    ( 8229): Davey! duration=923ms; Flags=1, FrameTimelineVsyncId=312266, IntendedVsync=1409205670804, Vsync=1409989004106, InputEventId=0, HandleInputStart=1409994469773, AnimationStart=1409994471025, PerformTraversalsStart=1409994471537, DrawStart=1410005272602, FrameDeadline=1409222337470, FrameStartTime=1409994192306, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=1410005782933, SyncStart=1410008800744, IssueDrawCommandsStart=1410008968917, SwapBuffers=1410111995238, FrameCompleted=1410132431440, DequeueBufferDuration=12201135, QueueBufferDuration=573348, GpuCompleted=1410132258407, SwapBuffersCompleted=1410132431440, DisplayPresentTime=0, CommandSubmissionCompleted=1410111995238, 
+12-30 03:10:18.835 I/init    (    0): Sending signal 9 to service 'idmap2d' (pid 8215) process group...
+12-30 03:10:18.681 I/GoogleInputMethodService( 1718): GoogleInputMethodService.onFinishInput():2043 
+12-30 03:10:18.681 I/ImeTracker(  677): system_server:4d523bc0: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false
+12-30 03:10:18.681 I/Module  ( 1718): DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 0, locked = false
+12-30 03:10:18.682 I/GoogleInputMethodService( 1718): GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.akeakademi.ake_akademi, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-30 03:10:18.684 I/ImeTracker(  677): system_server:4d523bc0: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-30 03:10:18.685 I/Module  ( 1718): DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 1, locked = false
+12-30 03:10:18.694 W/PackageConfigPersister(  677): App-specific configuration not found for packageName: com.akeakademi.ake_akademi and userId: 0
+12-30 03:10:18.733 W/OverlayManager(  677): service 'idmap' died
+12-30 03:10:18.891 I/libprocessgroup(    0): Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_8215
+12-30 03:10:18.903 I/init    (    0): Control message: Processed ctl.stop for 'idmap2d' from pid: 677 (system_server)
+12-30 03:10:18.910 I/init    (    0): Service 'idmap2d' (pid 8215) received signal 9
+12-30 03:10:18.913 I/init    (    0): Sending signal 9 to service 'idmap2d' (pid 8215) process group...
+12-30 03:10:18.916 E/libprocessgroup(    0): Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_8215/cgroup.kill: No such file or directory
+12-30 03:10:18.931 E/libprocessgroup(    0): Failed to open /sys/fs/cgroup/system/uid_1000/pid_8215/cgroup.procs: No such file or directory
+12-30 03:10:18.776 W/Looper  (  677): Slow dispatch took 106ms android.fg app=system_server main=false group=FOREGROUND h=android.os.Handler c=com.android.server.om.IdmapDaemon$Connection$$ExternalSyntheticLambda0@12b36d7 m=0
+12-30 03:10:18.837 D/InsetsController( 8229): hide(ime(), fromIme=false)
+12-30 03:10:18.840 I/ImeTracker( 8229): com.akeakademi.ake_akademi:2fbfddbb: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-30 03:10:19.022 I/logd    (    0): logdr: UID=2000 GID=2000 PID=8271 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-30 03:10:19.119 D/WifiClientModeImpl[408798:wlan0](  677): updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=5 freq=2447 RxLinkSpeed=2
+12-30 03:10:19.119 D/WifiDataStall(  677): tx tput in kbps: 11000
+12-30 03:10:19.119 D/WifiDataStall(  677): rx tput in kbps: 11000
+12-30 03:10:19.119 V/WifiConfigManager(  677): Updating scan detail cache freq=2447 BSSID=00:13:10:85:fe:01 RSSI=-50 for "AndroidWifi"NONE
+12-30 03:10:19.119 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:19.119 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:19.119 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:19.119 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:19.120 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:19.120 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:19.120 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:19.120 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:19.120 D/WifiScoreCard(  677): BSSID update SIGNAL_POLL ID: 1456428401 SSID: "AndroidWifi", BSSID: 00:13:10:85:fe:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 5Mbps, Tx Link speed: 5Mbps, Max Supported Tx Link speed: 11Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 11Mbps, Frequency: 2447MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-30 03:10:19.120 D/WifiScoreCard(  677): txRate: 1 txSpeed: 5
+12-30 03:10:19.120 D/WifiScoreCard(  677): network update SIGNAL_POLL "AndroidWifi" ID: 1458084948 RSSI -50 txSpeed -1
+12-30 03:10:19.120 D/WifiClientModeImpl[408798:wlan0](  677):  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 00:13:10:85:fe:01 rssi=-50 f=2447 sc=60 link=5 tx=0.0, 0.0, 0.0 rx=0.0 bcn=0 [on:0 tx:0 rx:0 period:3014] from screen [on:0 period:1002008] score=60
+12-30 03:10:19.304 I/Choreographer( 1103): Skipped 46 frames!  The application may be doing too much work on its main thread.
+12-30 03:10:19.542 D/ActivityManager(  677): freezing 5417 com.google.android.apps.photos
+12-30 03:10:19.547 D/InetDiagMessage(  677): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-30 03:10:19.547 D/InetDiagMessage(  677): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-30 03:10:19.547 D/InetDiagMessage(  677): Destroyed live tcp sockets for uids={10161} in 1ms
+12-30 03:10:19.548 I/HWUI    ( 1103): Davey! duration=824ms; Flags=0, FrameTimelineVsyncId=312616, IntendedVsync=1410155670766, Vsync=1410189004098, InputEventId=0, HandleInputStart=1410201260037, AnimationStart=1410201260308, PerformTraversalsStart=1410201379530, DrawStart=1410201406009, FrameDeadline=1410539004084, FrameStartTime=1410201258073, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=1410201496668, SyncStart=1410244713291, IssueDrawCommandsStart=1410244850577, SwapBuffers=1410521460634, FrameCompleted=1411023320267, DequeueBufferDuration=286303756, QueueBufferDuration=141885, GpuCompleted=1411021363400, SwapBuffersCompleted=1411023320267, DisplayPresentTime=136763139145404, CommandSubmissionCompleted=1410521460634, 
+12-30 03:10:19.576 W/IPCThreadState(  619): Sending oneway calls to frozen process.
+12-30 03:10:20.560 I/flutter ( 8229): AKE_GERI|4|sekme=4|sayfa=plan
+12-30 03:10:20.632 D/CoreBackPreview(  677): Window{5aaa593 u0 com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@91029cf, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-30 03:10:21.384 D/ProfileInstaller( 8229): Installing profile for com.akeakademi.ake_akademi
+12-30 03:10:21.795 I/logd    (    0): logdr: UID=2000 GID=2000 PID=8277 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-30 03:10:22.124 D/WifiClientModeImpl[408798:wlan0](  677): updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=5 freq=2447 RxLinkSpeed=2
+12-30 03:10:22.124 D/WifiDataStall(  677): tx tput in kbps: 11000
+12-30 03:10:22.124 D/WifiDataStall(  677): rx tput in kbps: 11000
+12-30 03:10:22.124 V/WifiConfigManager(  677): Updating scan detail cache freq=2447 BSSID=00:13:10:85:fe:01 RSSI=-50 for "AndroidWifi"NONE
+12-30 03:10:22.124 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:22.124 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:22.124 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:22.124 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:22.124 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:22.124 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:22.124 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:22.124 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:22.125 D/WifiScoreCard(  677): BSSID update SIGNAL_POLL ID: 1456428401 SSID: "AndroidWifi", BSSID: 00:13:10:85:fe:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 5Mbps, Tx Link speed: 5Mbps, Max Supported Tx Link speed: 11Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 11Mbps, Frequency: 2447MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-30 03:10:22.125 D/WifiScoreCard(  677): txRate: 1 txSpeed: 5
+12-30 03:10:22.125 D/WifiScoreCard(  677): network update SIGNAL_POLL "AndroidWifi" ID: 1458084948 RSSI -50 txSpeed -1
+12-30 03:10:22.125 D/WifiClientModeImpl[408798:wlan0](  677):  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 00:13:10:85:fe:01 rssi=-50 f=2447 sc=60 link=5 tx=0.0, 0.0, 0.0 rx=0.0 bcn=0 [on:0 tx:0 rx:0 period:3005] from screen [on:0 period:1005013] score=60
+12-30 03:10:22.561 I/flutter ( 8229): AKE_GERI|hazir
+12-30 03:10:23.832 I/logd    (    0): logdr: UID=2000 GID=2000 PID=8280 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-30 03:10:23.750 W/screencap( 8285): Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-30 03:10:23.750 W/BpBinder( 8285): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 03:10:23.750 W/ProcessState( 8285): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 03:10:23.752 E/HwcComposer(  548): getLuts failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+12-30 03:10:23.752 E/HWComposer(  548): getLuts: getLuts failed for display 4619827259835644672: UNSUPPORTED (8)
+12-30 03:10:23.940 I/servicemanager(    0): Caller(pid=8285,uid=2000,sid=u:r:shell:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-30 03:10:23.944 I/servicemanager(    0): Caller(pid=8285,uid=2000,sid=u:r:shell:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-30 03:10:23.946 I/servicemanager(    0): Caller(pid=8285,uid=2000,sid=u:r:shell:s0) Found mapper/ranchu in device VINTF manifest.
+12-30 03:10:24.062 I/logd    (    0): logdr: UID=2000 GID=2000 PID=8287 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-30 03:10:24.004 D/CoreBackPreview(  677): startBackNavigation currentTask=Task{c8c3d10 #11 type=standard I=com.akeakademi.ake_akademi/.MainActivity}, topRunningActivity=ActivityRecord{208235987 u0 com.akeakademi.ake_akademi/.MainActivity t11}, callbackInfo=OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@91029cf, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}, currentFocus=Window{5aaa593 u0 com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity}
+12-30 03:10:24.005 D/ShellBackPreview( 1103): Received backNavigationInfo:BackNavigationInfo{mType=TYPE_CALLBACK (4), mOnBackNavigationDone=android.os.RemoteCallback@fdf9d0f, mOnBackInvokedCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@caaa19c, mPrepareRemoteAnimation=false, mAnimationCallback=true, mCustomizeAnimationInfo=null}
+12-30 03:10:25.008 I/logd    (    0): logdr: UID=2000 GID=2000 PID=8298 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-30 03:10:25.061 I/HWUI    ( 1103): Davey! duration=887ms; Flags=0, FrameTimelineVsyncId=313093, IntendedVsync=1415789003874, Vsync=1415789003874, InputEventId=0, HandleInputStart=1415791278861, AnimationStart=1415791279863, PerformTraversalsStart=1415791485726, DrawStart=1415791545868, FrameDeadline=1415939003868, FrameStartTime=1415791273641, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=1415791634453, SyncStart=1415892591866, IssueDrawCommandsStart=1415892622032, SwapBuffers=1416550217094, FrameCompleted=1416777752184, DequeueBufferDuration=2654, QueueBufferDuration=140161, GpuCompleted=1416777752184, SwapBuffersCompleted=1416550954871, DisplayPresentTime=0, CommandSubmissionCompleted=1416550217094, 
+12-30 03:10:25.062 D/ShellBackPreview( 1103): Finishing gesture with event action: 1
+12-30 03:10:25.062 D/ShellBackPreview( 1103): onGestureFinished() mTriggerBack == true
+12-30 03:10:25.062 D/ShellBackPreview( 1103): Trigger back without dispatching to animator.
+12-30 03:10:25.062 I/Choreographer( 1103): Skipped 52 frames!  The application may be doing too much work on its main thread.
+12-30 03:10:25.062 D/ShellBackPreview( 1103): BackAnimationController: finishBackNavigation()
+12-30 03:10:25.062 D/CoreBackPreview(  677): onBackNavigationDone backType=4, triggerBack=true
+12-30 03:10:25.076 I/flutter ( 8229): AKE_GERI|5|sekme=4|sayfa=yok
+12-30 03:10:25.132 D/WifiClientModeImpl[408798:wlan0](  677): updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=5 freq=2447 RxLinkSpeed=2
+12-30 03:10:25.133 D/WifiDataStall(  677): tx tput in kbps: 11000
+12-30 03:10:25.133 D/WifiDataStall(  677): rx tput in kbps: 11000
+12-30 03:10:25.133 V/WifiConfigManager(  677): Updating scan detail cache freq=2447 BSSID=00:13:10:85:fe:01 RSSI=-50 for "AndroidWifi"NONE
+12-30 03:10:25.133 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:25.133 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:25.133 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:25.133 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:25.133 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:25.133 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:25.133 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:25.133 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:25.139 D/WifiScoreCard(  677): BSSID update SIGNAL_POLL ID: 1456428401 SSID: "AndroidWifi", BSSID: 00:13:10:85:fe:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 5Mbps, Tx Link speed: 5Mbps, Max Supported Tx Link speed: 11Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 11Mbps, Frequency: 2447MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-30 03:10:25.139 D/WifiScoreCard(  677): txRate: 1 txSpeed: 5
+12-30 03:10:25.139 D/WifiScoreCard(  677): network update SIGNAL_POLL "AndroidWifi" ID: 1458084948 RSSI -50 txSpeed -1
+12-30 03:10:25.139 D/WifiClientModeImpl[408798:wlan0](  677):  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 00:13:10:85:fe:01 rssi=-50 f=2447 sc=60 link=5 tx=0.0, 0.0, 0.0 rx=0.0 bcn=0 [on:0 tx:0 rx:0 period:3014] from screen [on:0 period:1008027] score=60
+12-30 03:10:25.512 I/HWUI    ( 1103): Davey! duration=1309ms; Flags=0, FrameTimelineVsyncId=313108, IntendedVsync=1415905670536, Vsync=1416772337168, InputEventId=0, HandleInputStart=1416783198110, AnimationStart=1416783199442, PerformTraversalsStart=1416783276586, DrawStart=1416783304447, FrameDeadline=1417005670492, FrameStartTime=1416782068010, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=1416783529106, SyncStart=1416783563981, IssueDrawCommandsStart=1416783576674, SwapBuffers=1417206591716, FrameCompleted=1417214834265, DequeueBufferDuration=2725, QueueBufferDuration=249244, GpuCompleted=1417214834265, SwapBuffersCompleted=1417207438673, DisplayPresentTime=0, CommandSubmissionCompleted=1417206591716, 
+12-30 03:10:25.700 D/ActivityManager(  677): freezing 8011 com.android.keychain
+12-30 03:10:25.703 D/ActivityManager(  677): freezing 3407 com.android.dynsystem:dynsystem
+12-30 03:10:25.703 D/ActivityManager(  677): freezing 3373 com.android.dynsystem
+12-30 03:10:26.224 I/HWUI    ( 1103): Davey! duration=905ms; Flags=0, FrameTimelineVsyncId=313169, IntendedVsync=1416822337166, Vsync=1417205670484, InputEventId=0, HandleInputStart=1417208678861, AnimationStart=1417208680524, PerformTraversalsStart=1417208797431, DrawStart=1417208829021, FrameDeadline=1417289003814, FrameStartTime=1417208197947, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=1417208918798, SyncStart=1417232210600, IssueDrawCommandsStart=1417232230216, SwapBuffers=1417481395314, FrameCompleted=1417751539020, DequeueBufferDuration=2906, QueueBufferDuration=1682934, GpuCompleted=1417751539020, SwapBuffersCompleted=1417720915718, DisplayPresentTime=0, CommandSubmissionCompleted=1417481395314, 
+12-30 03:10:26.424 I/logd    (    0): logdr: UID=2000 GID=2000 PID=8301 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-30 03:10:26.508 W/dumpsys ( 8304): Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: activity
+12-30 03:10:27.512 D/SatelliteController( 1268): iisInCarrierRoamingNbIotNtn: satellite is disabled
+12-30 03:10:27.715 W/screencap( 8309): Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-30 03:10:27.716 W/BpBinder( 8309): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 03:10:27.716 W/ProcessState( 8309): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 03:10:27.718 E/HwcComposer(  548): getLuts failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+12-30 03:10:27.718 E/HWComposer(  548): getLuts: getLuts failed for display 4619827259835644672: UNSUPPORTED (8)
+12-30 03:10:27.905 I/servicemanager(    0): Caller(pid=8309,uid=2000,sid=u:r:shell:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-30 03:10:27.908 I/servicemanager(    0): Caller(pid=8309,uid=2000,sid=u:r:shell:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-30 03:10:27.911 I/servicemanager(    0): Caller(pid=8309,uid=2000,sid=u:r:shell:s0) Found mapper/ranchu in device VINTF manifest.
+12-30 03:10:28.027 I/logd    (    0): logdr: UID=2000 GID=2000 PID=8311 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-30 03:10:27.896 D/CoreBackPreview(  677): startBackNavigation currentTask=Task{c8c3d10 #11 type=standard I=com.akeakademi.ake_akademi/.MainActivity}, topRunningActivity=ActivityRecord{208235987 u0 com.akeakademi.ake_akademi/.MainActivity t11}, callbackInfo=OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@91029cf, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}, currentFocus=Window{5aaa593 u0 com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity}
+12-30 03:10:27.896 D/ShellBackPreview( 1103): Received backNavigationInfo:BackNavigationInfo{mType=TYPE_CALLBACK (4), mOnBackNavigationDone=android.os.RemoteCallback@6e2f921, mOnBackInvokedCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7125146, mPrepareRemoteAnimation=false, mAnimationCallback=true, mCustomizeAnimationInfo=null}
+12-30 03:10:28.145 D/WifiClientModeImpl[408798:wlan0](  677): updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=5 freq=2447 RxLinkSpeed=2
+12-30 03:10:28.145 D/WifiDataStall(  677): tx tput in kbps: 11000
+12-30 03:10:28.145 D/WifiDataStall(  677): rx tput in kbps: 11000
+12-30 03:10:28.145 V/WifiConfigManager(  677): Updating scan detail cache freq=2447 BSSID=00:13:10:85:fe:01 RSSI=-50 for "AndroidWifi"NONE
+12-30 03:10:28.145 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:28.145 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:28.145 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:28.145 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:28.146 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:28.146 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:28.146 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:28.146 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:28.146 D/WifiScoreCard(  677): BSSID update SIGNAL_POLL ID: 1456428401 SSID: "AndroidWifi", BSSID: 00:13:10:85:fe:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 5Mbps, Tx Link speed: 5Mbps, Max Supported Tx Link speed: 11Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 11Mbps, Frequency: 2447MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-30 03:10:28.146 D/WifiScoreCard(  677): txRate: 1 txSpeed: 5
+12-30 03:10:28.146 D/WifiScoreCard(  677): network update SIGNAL_POLL "AndroidWifi" ID: 1458084948 RSSI -50 txSpeed -1
+12-30 03:10:28.146 D/WifiClientModeImpl[408798:wlan0](  677):  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 00:13:10:85:fe:01 rssi=-50 f=2447 sc=60 link=5 tx=0.0, 0.0, 0.0 rx=0.0 bcn=0 [on:0 tx:0 rx:0 period:3007] from screen [on:0 period:1011034] score=60
+12-30 03:10:28.481 I/logd    (    0): logdr: UID=2000 GID=2000 PID=8321 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-30 03:10:28.434 D/ShellBackPreview( 1103): Finishing gesture with event action: 1
+12-30 03:10:28.434 D/ShellBackPreview( 1103): onGestureFinished() mTriggerBack == true
+12-30 03:10:28.434 D/ShellBackPreview( 1103): Trigger back without dispatching to animator.
+12-30 03:10:28.434 D/ShellBackPreview( 1103): BackAnimationController: finishBackNavigation()
+12-30 03:10:28.435 D/CoreBackPreview(  677): onBackNavigationDone backType=4, triggerBack=true
+12-30 03:10:28.436 I/flutter ( 8229): AKE_GERI|6|sekme=0|sayfa=yok
+12-30 03:10:28.576 W/WindowOnBackDispatcher( 8229): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@5e808bc
+12-30 03:10:28.582 D/CoreBackPreview(  677): Window{5aaa593 u0 com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6d666ea, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-30 03:10:29.075 I/HWUI    ( 1103): Davey! duration=716ms; Flags=0, FrameTimelineVsyncId=313687, IntendedVsync=1419839003712, Vsync=1420139003700, InputEventId=0, HandleInputStart=1420155061527, AnimationStart=1420155062790, PerformTraversalsStart=1420155938078, DrawStart=1420155965619, FrameDeadline=1420189003698, FrameStartTime=1420154654970, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=1420156076234, SyncStart=1420339113417, IssueDrawCommandsStart=1420339133254, SwapBuffers=1420549788534, FrameCompleted=1420738959027, DequeueBufferDuration=2775, QueueBufferDuration=221934, GpuCompleted=1420738959027, SwapBuffersCompleted=1420551375309, DisplayPresentTime=0, CommandSubmissionCompleted=1420549788534, 
+12-30 03:10:29.946 I/logd    (    0): logdr: UID=2000 GID=2000 PID=8325 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-30 03:10:30.192 W/dumpsys ( 8328): Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: activity
+12-30 03:10:31.149 D/WifiClientModeImpl[408798:wlan0](  677): updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=5 freq=2447 RxLinkSpeed=2
+12-30 03:10:31.150 D/WifiDataStall(  677): tx tput in kbps: 11000
+12-30 03:10:31.150 D/WifiDataStall(  677): rx tput in kbps: 11000
+12-30 03:10:31.150 V/WifiConfigManager(  677): Updating scan detail cache freq=2447 BSSID=00:13:10:85:fe:01 RSSI=-50 for "AndroidWifi"NONE
+12-30 03:10:31.150 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:31.150 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:31.150 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:31.150 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:31.150 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:31.150 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:31.150 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:31.150 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:31.150 D/WifiScoreCard(  677): BSSID update SIGNAL_POLL ID: 1456428401 SSID: "AndroidWifi", BSSID: 00:13:10:85:fe:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 5Mbps, Tx Link speed: 5Mbps, Max Supported Tx Link speed: 11Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 11Mbps, Frequency: 2447MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-30 03:10:31.150 D/WifiScoreCard(  677): txRate: 1 txSpeed: 5
+12-30 03:10:31.150 D/WifiScoreCard(  677): network update SIGNAL_POLL "AndroidWifi" ID: 1458084948 RSSI -50 txSpeed -1
+12-30 03:10:31.150 D/WifiClientModeImpl[408798:wlan0](  677):  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 00:13:10:85:fe:01 rssi=-50 f=2447 sc=60 link=5 tx=0.0, 0.0, 0.0 rx=0.0 bcn=0 [on:0 tx:0 rx:0 period:3004] from screen [on:0 period:1014038] score=60
+12-30 03:10:31.265 W/screencap( 8333): Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-30 03:10:31.265 W/BpBinder( 8333): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 03:10:31.265 W/ProcessState( 8333): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 03:10:31.267 E/HwcComposer(  548): getLuts failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+12-30 03:10:31.267 E/HWComposer(  548): getLuts: getLuts failed for display 4619827259835644672: UNSUPPORTED (8)
+12-30 03:10:31.452 I/servicemanager(    0): Caller(pid=8333,uid=2000,sid=u:r:shell:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-30 03:10:31.456 I/servicemanager(    0): Caller(pid=8333,uid=2000,sid=u:r:shell:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-30 03:10:31.458 I/servicemanager(    0): Caller(pid=8333,uid=2000,sid=u:r:shell:s0) Found mapper/ranchu in device VINTF manifest.
+12-30 03:10:31.645 I/logd    (    0): logdr: UID=2000 GID=2000 PID=8335 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-30 03:10:31.512 D/CoreBackPreview(  677): startBackNavigation currentTask=Task{c8c3d10 #11 type=standard I=com.akeakademi.ake_akademi/.MainActivity}, topRunningActivity=ActivityRecord{208235987 u0 com.akeakademi.ake_akademi/.MainActivity t11}, callbackInfo=OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6d666ea, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}, currentFocus=Window{5aaa593 u0 com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity}
+12-30 03:10:31.515 D/CoreBackPreview(  677): Previous Destination is Activity:ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} Task:Task=1 removedContainer:Task{c8c3d10 #11 type=standard I=com.akeakademi.ake_akademi/.MainActivity}, backType=TYPE_RETURN_TO_HOME
+12-30 03:10:31.515 D/CoreBackPreview(  677): Setting Activity.mLauncherTaskBehind to true. Activity=ActivityRecord{176201097 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+12-30 03:10:31.516 I/BpBinder(  548): onLastStrongRef automatically unlinking death recipients: 
+12-30 03:10:31.518 D/ShellBackPreview( 1103): Received backNavigationInfo:BackNavigationInfo{mType=TYPE_RETURN_TO_HOME (1), mOnBackNavigationDone=android.os.RemoteCallback@7e0ab59, mOnBackInvokedCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@eb4431e, mPrepareRemoteAnimation=true, mAnimationCallback=false, mCustomizeAnimationInfo=null}
+12-30 03:10:31.518 V/WindowManagerShell( 1103): Transition requested (#43): android.os.BinderProxy@667e7ff TransitionRequestInfo { type = PREDICTIVE_BACK, triggerTask = null, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 43 }
+12-30 03:10:31.518 V/WindowManagerShell( 1103): Transition (#43): request handled by BackAnimationController$BackTransitionHandler
+12-30 03:10:31.519 I/InputDispatcher(  677): Channel [Gesture Monitor] edge-swipe is stealing input gesture for device -1 from [5aaa593 com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity, [Gesture Monitor] swipe-up]
+12-30 03:10:31.519 D/ViewRootImpl( 3122): Skipping stats log for color mode
+12-30 03:10:31.520 I/AppWidgetServiceImpl(  677): startListening() 0
+12-30 03:10:31.521 D/NexusLauncherModelDelegate( 3122): notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=6}
+12-30 03:10:31.525 D/BaseDepthController( 3122): setSurface:
+12-30 03:10:31.525 D/BaseDepthController( 3122): 	mWaitingOnSurfaceValidity: false
+12-30 03:10:31.525 D/BaseDepthController( 3122): 	mBaseSurface: Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity)/@0xe63dec3
+12-30 03:10:31.539 I/netd    (  473): tetherGetStats() -> {[]} <0.49ms>
+12-30 03:10:31.553 I/BpBinder(  548): onLastStrongRef automatically unlinking death recipients: 
+12-30 03:10:31.920 V/WindowManagerShell( 1103): onTransitionReady(transaction=2907692861096)
+12-30 03:10:31.920 V/WindowManagerShell( 1103): onTransitionReady (#43) android.os.BinderProxy@667e7ff: {id=43 t=PREDICTIVE_BACK f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-30 03:10:31.920 V/WindowManagerShell( 1103):         {m=CHANGE f=FLAG_BACK_GESTURE_ANIMATED leash=Surface(name=Task=11)/@0x45d732a sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},
+12-30 03:10:31.920 V/WindowManagerShell( 1103):         {m=TO_FRONT f=SHOW_WALLPAPER|IS_OCCLUDED|FLAG_BACK_GESTURE_ANIMATED leash=Surface(name=Task=1)/@0x15d051b sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},
+12-30 03:10:31.920 V/WindowManagerShell( 1103):         {m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{55d3350 showWhenLocked=false})/@0xa0b96b8 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0}
+12-30 03:10:31.920 V/WindowManagerShell( 1103):     ]}
+12-30 03:10:31.921 V/WindowManagerShell( 1103): Playing animation for (#43) android.os.BinderProxy@667e7ff@0
+12-30 03:10:31.921 V/WindowManagerShell( 1103):  try firstHandler com.android.wm.shell.back.BackAnimationController$BackTransitionHandler@bb797f6
+12-30 03:10:31.921 V/ShellRecents( 1103): No matching remote found to takeover (#43)
+12-30 03:10:31.921 D/ShellBackPreview( 1103): BackAnimationController: startAnimation()
+12-30 03:10:31.921 V/WindowManager(  677): Sent Transition (#43) createdAt=12-30 03:10:31.515 via request=TransitionRequestInfo { type = PREDICTIVE_BACK, triggerTask = null, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 43 }
+12-30 03:10:31.921 V/WindowManager(  677):     startWCT=WindowContainerTransaction { changes= {} hops= [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-30 03:10:31.922 V/WindowManager(  677):     info={id=43 t=PREDICTIVE_BACK f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-30 03:10:31.922 V/WindowManager(  677):         {WCT{RemoteToken{437671f Task{c8c3d10 #11 type=standard I=com.akeakademi.ake_akademi/.MainActivity}}} m=CHANGE f=FLAG_BACK_GESTURE_ANIMATED leash=Surface(name=Task=11)/@0x3410d79 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},
+12-30 03:10:31.922 V/WindowManager(  677):         {WCT{RemoteToken{cc48cce Task{a402b1f #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|IS_OCCLUDED|FLAG_BACK_GESTURE_ANIMATED leash=Surface(name=Task=1)/@0x78c45e3 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},
+12-30 03:10:31.922 V/WindowManager(  677):         {m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{55d3350 showWhenLocked=false})/@0xc6ec69c sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0}
+12-30 03:10:31.922 V/WindowManager(  677):     ]}
+12-30 03:10:31.924 V/WindowManagerShell( 1103):  animated by firstHandler
+12-30 03:10:32.093 I/Choreographer( 1103): Skipped 32 frames!  The application may be doing too much work on its main thread.
+12-30 03:10:32.092 I/RanchuHwc(  511): logCompositionFallbackIfChanged: layer 142 CompositionType fallback from 2 to 1
+12-30 03:10:32.093 I/RanchuHwc(  511): logCompositionFallbackIfChanged: layer 141 CompositionType fallback from 3 to 1
+12-30 03:10:32.093 I/RanchuHwc(  511): logCompositionFallbackIfChanged: layer 143 CompositionType fallback from 2 to 1
+12-30 03:10:32.094 D/ShellBackPreview( 1103): Finishing gesture with event action: 1
+12-30 03:10:32.094 D/ShellBackPreview( 1103): onGestureFinished() mTriggerBack == true
+12-30 03:10:32.095 D/ShellBackPreview( 1103): BackAnimationController: startPostCommitAnimation()
+12-30 03:10:32.098 D/StateManager( 3122): createAtomicAnimation - fromState: Background, toState: Normal, partial trace:
+12-30 03:10:32.098 D/StateManager( 3122): 	at com.android.quickstep.util.ScalingWorkspaceRevealAnim.<init>(go/retraceme 43e00d9cd0eb17b3d9dd30fc1741b1c71445c4c0f7c8c9b81300265c86c5b873:39)
+12-30 03:10:32.098 D/StateManager( 3122): 	at com.android.launcher3.QuickstepTransitionManager.createWallpaperOpenAnimations(go/retraceme 43e00d9cd0eb17b3d9dd30fc1741b1c71445c4c0f7c8c9b81300265c86c5b873:168)
+12-30 03:10:32.098 D/StateManager( 3122): 	at com.android.quickstep.LauncherBackAnimationController.startTransition(go/retraceme 43e00d9cd0eb17b3d9dd30fc1741b1c71445c4c0f7c8c9b81300265c86c5b873:110)
+12-30 03:10:32.109 V/WindowManagerShell( 1103): Transition requested (#44): android.os.BinderProxy@68940cd TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=11 effectiveUid=10218 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.akeakademi.ake_akademi/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity} numActivities=0 lastActiveTime=1407422 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@5bd3d82} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=Rect(185, 461 - 536, 1181) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=undefined}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 44 }
+12-30 03:10:32.109 V/WindowManagerShell( 1103): Transition (#44): request handled by BackAnimationController$BackTransitionHandler
+12-30 03:10:32.110 D/CoreBackPreview(  677): Setting Activity.mLauncherTaskBehind to false. Activity=ActivityRecord{176201097 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+12-30 03:10:32.118 E/ActivityTaskManager(  677): Trying to pause when nothing is resumed
+12-30 03:10:32.131 D/CoreBackPreview(  677): onTransactionReady, opening: [Task{a402b1f #1 type=home}], closing: [Task{c8c3d10 #11 type=standard I=com.akeakademi.ake_akademi/.MainActivity}], animating: AnimationTargets{ openTarget= {Task{a402b1f #1 type=home}} closeTarget= Task{c8c3d10 #11 type=standard I=com.akeakademi.ake_akademi/.MainActivity} mSwitchType= 1 mComposed= true mWaitTransition= false}, match: true
+12-30 03:10:32.134 V/WindowManagerShell( 1103): onTransitionReady(transaction=2907692861106)
+12-30 03:10:32.135 V/WindowManagerShell( 1103): onTransitionReady (#44) android.os.BinderProxy@68940cd: {id=44 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-30 03:10:32.135 V/WindowManagerShell( 1103):         {m=TO_FRONT f=SHOW_WALLPAPER|FLAG_BACK_GESTURE_ANIMATED|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xedcfc93 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},
+12-30 03:10:32.135 V/WindowManagerShell( 1103):         {m=CLOSE f=FLAG_BACK_GESTURE_ANIMATED leash=Surface(name=Task=11)/@0x5be84d0 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1}
+12-30 03:10:32.135 V/WindowManagerShell( 1103):     ]}
+12-30 03:10:32.136 V/WindowManagerShell( 1103): Transition (#44) android.os.BinderProxy@68940cd@0 ready while (#43) android.os.BinderProxy@667e7ff@0 is still animating. Notify the animating transition in case they can be merged
+12-30 03:10:32.141 D/ShellBackPreview( 1103): Back animation transition, merge pending transitions result={id=44 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=TO_FRONT f=SHOW_WALLPAPER|FLAG_BACK_GESTURE_ANIMATED|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xedcfc93 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},{m=CLOSE f=FLAG_BACK_GESTURE_ANIMATED leash=Surface(name=Task=11)/@0x5be84d0 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1}]}
+12-30 03:10:32.141 V/WindowManagerShell( 1103): Transition was merged: (#44) android.os.BinderProxy@68940cd@0 into (#43) android.os.BinderProxy@667e7ff@0
+12-30 03:10:32.272 I/BpBinder(  548): onLastStrongRef automatically unlinking death recipients: 
+12-30 03:10:32.272 W/HWUI    ( 3122): Image decoding logging dropped!
+12-30 03:10:32.273 I/RanchuHwc(  511): logCompositionFallbackIfChanged: layer 144 CompositionType fallback from 2 to 1
+12-30 03:10:32.502 D/WindowManagerShell( 1103): setLauncherKeepClearAreaHeight: visible=true, height=351
+12-30 03:10:32.729 D/StatsLog( 3122): LAUNCHER_ONRESUME
+12-30 03:10:32.734 D/QuickstepModelDelegate( 3122): notifyAppTargetEvent action=1 launchLocation=workspace/0/[-1,-1]/[1,1]
+12-30 03:10:32.743 I/AiAiEcho( 1827): Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-30 03:10:32.743 I/AiAiEcho( 1827): EchoTargets: 
+12-30 03:10:32.743 I/AiAiEcho( 1827): Filtered by AiAi flag check: 
+12-30 03:10:32.743 I/AiAiEcho( 1827): [CONTEXT ratelimit_period="10 SECONDS" ]
+12-30 03:10:32.743 I/AiAiEcho( 1827): #remoteViewsTwiddler: feature disabled.
+12-30 03:10:32.744 I/AiAiEcho( 1827): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-30 03:10:32.776 I/Choreographer(  677): Skipped 38 frames!  The application may be doing too much work on its main thread.
+12-30 03:10:32.777 V/WindowManager(  677): Sent Transition (#44) createdAt=12-30 03:10:32.108 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=11 effectiveUid=10218 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.akeakademi.ake_akademi/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity} numActivities=0 lastActiveTime=1407422 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{437671f Task{c8c3d10 #11 type=standard I=com.akeakademi.ake_akademi/.MainActivity}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=Rect(185, 461 - 536, 1181) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=undefined}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 44 }
+12-30 03:10:32.777 V/WindowManager(  677):     startWCT=WindowContainerTransaction { changes= {} hops= [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-30 03:10:32.777 V/WindowManager(  677):     info={id=44 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-30 03:10:32.777 V/WindowManager(  677):         {WCT{RemoteToken{cc48cce Task{a402b1f #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|FLAG_BACK_GESTURE_ANIMATED|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x78c45e3 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1},
+12-30 03:10:32.777 V/WindowManager(  677):         {WCT{RemoteToken{437671f Task{c8c3d10 #11 type=standard I=com.akeakademi.ake_akademi/.MainActivity}}} m=CLOSE f=FLAG_BACK_GESTURE_ANIMATED leash=Surface(name=Task=11)/@0x3410d79 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) epz=Point(720, 1600) d=0 taskParent=-1}
+12-30 03:10:32.777 V/WindowManager(  677):     ]}
+12-30 03:10:32.778 W/system_server(  677): Long monitor contention with owner android.anim (708) at void com.android.server.wm.AbsAppSnapshotController.lambda$recordSnapshotInner$0(com.android.server.wm.WindowContainer, java.util.function.Consumer, android.window.TaskSnapshot)(AbsAppSnapshotController.java:208) waiters=4 in void com.android.server.wm.BLASTSyncEngine$SyncGroup$1CommitCallback.onCommitted(android.view.SurfaceControl$Transaction) for 505ms
+12-30 03:10:32.782 D/BackgroundInstallControlService(  677): Package event received: 0
+12-30 03:10:32.945 W/system_server(  677): Long monitor contention with owner binder:677_9 (1171) at void com.android.server.wm.BLASTSyncEngine$SyncGroup$1CommitCallback.onCommitted(android.view.SurfaceControl$Transaction)(BLASTSyncEngine.java:253) waiters=4 in void com.android.server.wm.ActivityTaskSupervisor$ActivityTaskSupervisorHandler.handleMessage(android.os.Message) for 167ms
+12-30 03:10:32.946 I/HWUI    ( 1103): Davey! duration=1161ms; Flags=0, FrameTimelineVsyncId=314088, IntendedVsync=1423272336908, Vsync=1423805670220, InputEventId=0, HandleInputStart=1423813424158, AnimationStart=1423813812100, PerformTraversalsStart=1423813906496, DrawStart=1423813931042, FrameDeadline=1423839003552, FrameStartTime=1423812794245, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=1423813983400, SyncStart=1423827560404, IssueDrawCommandsStart=1423830084685, SwapBuffers=1424217796012, FrameCompleted=1424447397393, DequeueBufferDuration=2455, QueueBufferDuration=102250, GpuCompleted=1424447397393, SwapBuffersCompleted=1424220652464, DisplayPresentTime=0, CommandSubmissionCompleted=1424217796012, 
+12-30 03:10:32.949 D/BackgroundInstallControlService(  677): Package event received: 0
+12-30 03:10:32.949 D/BackgroundInstallControlService(  677): Package event received: 0
+12-30 03:10:32.960 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.960 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.960 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.960 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.961 W/IPCThreadState(  677): Sending oneway calls to frozen process.
+12-30 03:10:32.969 W/ProcessStats(  677): Tracking association SourceState{286aab5 system/1000 BFgs #8227} whose proc state 4 is better than process ProcessState{1c82430 com.google.android.ext.services/10194 pkg=com.google.android.ext.services} proc state 15 (1 skipped)
+12-30 03:10:32.990 I/netd    (  473): tetherGetStats() -> {[]} <0.38ms>
+12-30 03:10:33.152 D/SsBaseTemplateCard( 3122): No text view can be set up
+12-30 03:10:33.152 D/SsBaseTemplateCard( 3122): Passed-in item info is null
+12-30 03:10:33.152 D/SsBaseTemplateCard( 3122): Passed-in item info is null
+12-30 03:10:33.152 D/SsBaseTemplateCard( 3122): Passed-in item info is null
+12-30 03:10:33.152 I/SsBaseTemplateCard( 3122): Secondary card pane is null
+12-30 03:10:33.159 D/ScalingWorkspaceRevealAnim( 3122): alpha of workspace at the end of animation: 1.0
+12-30 03:10:33.287 I/Choreographer( 1103): Skipped 47 frames!  The application may be doing too much work on its main thread.
+12-30 03:10:33.294 D/ShellBackPreview( 1103): BackAnimationController: onBackAnimationFinished()
+12-30 03:10:33.350 D/ShellBackPreview( 1103): BackAnimationController: finishBackNavigation()
+12-30 03:10:33.350 D/CoreBackPreview(  677): onBackNavigationDone backType=1, triggerBack=true
+12-30 03:10:33.350 D/ShellBackPreview( 1103): resetTouchTracker -> no queued gesture
+12-30 03:10:33.351 V/WindowManagerShell( 1103): Transition animation finished (aborted=false), notifying core (#43) android.os.BinderProxy@667e7ff@0
+12-30 03:10:33.356 V/WindowManager(  677): Finish Transition (#43): created at 12-30 03:10:31.515 collect-started=0.039ms request-sent=0.788ms started=3.944ms ready=5.954ms sent=404.593ms commit=173.836ms finished=1840.548ms
+12-30 03:10:33.356 V/WindowManager(  677): Finish Transition (#44): created at 12-30 03:10:32.108 collect-started=0.017ms request-sent=0.065ms started=22.468ms ready=22.457ms sent=24.743ms commit=139.409ms finished=1247.453ms
+12-30 03:10:33.357 D/VRI[MainActivity]( 8229): visibilityChanged oldVisibility=true newVisibility=false
+12-30 03:10:33.359 V/WindowManagerShell( 1103): Track 0 became idle
+12-30 03:10:33.359 V/WindowManagerShell( 1103): All active transition animations finished
+12-30 03:10:33.359 W/Looper  ( 1103): Slow dispatch took 65ms wmshell.main app=com.android.systemui main=false group=FOREGROUND h=android.os.Handler c=com.android.wm.shell.back.BackAnimationRunner$$ExternalSyntheticLambda0@a50fada m=0
+12-30 03:10:33.360 W/FrameTracker( 1103): Missed App frame:UNKNOWN: 3, 314051, 409353160, CUJ=J<PREDICTIVE_BACK_HOME>
+12-30 03:10:33.360 W/FrameTracker( 1103): Missed SF frame:UNKNOWN: 3, 314051, 409353160, CUJ=J<PREDICTIVE_BACK_HOME>
+12-30 03:10:33.709 I/HWUI    ( 1103): Davey! duration=759ms; Flags=0, FrameTimelineVsyncId=314247, IntendedVsync=1423839003552, Vsync=1424205670204, InputEventId=0, HandleInputStart=1424222263686, AnimationStart=1424222264747, PerformTraversalsStart=1424225335386, DrawStart=1424225354332, FrameDeadline=1423855670218, FrameStartTime=1424221339459, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=1424225518287, SyncStart=1424669778823, IssueDrawCommandsStart=1424669823386, SwapBuffers=1424874688471, FrameCompleted=1425043153010, DequeueBufferDuration=2194, QueueBufferDuration=107652, GpuCompleted=1425043153010, SwapBuffersCompleted=1424879382463, DisplayPresentTime=0, CommandSubmissionCompleted=1424874688471, 
+12-30 03:10:33.709 I/HWUI    ( 1103): Davey! duration=1090ms; Flags=0, FrameTimelineVsyncId=314247, IntendedVsync=1423839003552, Vsync=1424205670204, InputEventId=0, HandleInputStart=1424222263686, AnimationStart=1424222264747, PerformTraversalsStart=1424225335386, DrawStart=1424676574266, FrameDeadline=1424689003518, FrameStartTime=1424221339459, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=1424676621775, SyncStart=1425005298105, IssueDrawCommandsStart=1425005323152, SwapBuffers=1425074921668, FrameCompleted=1425258178299, DequeueBufferDuration=2695, QueueBufferDuration=161632, GpuCompleted=1425258178299, SwapBuffersCompleted=1425255747324, DisplayPresentTime=0, CommandSubmissionCompleted=1425074921668, 
+12-30 03:10:33.709 I/BpBinder(  548): onLastStrongRef automatically unlinking death recipients: 
+12-30 03:10:33.722 I/ImeTracker(  677): com.google.android.apps.nexuslauncher:b88fcf09: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-30 03:10:33.727 I/GoogleInputMethodService( 1718): GoogleInputMethodService.onFinishInput():2043 
+12-30 03:10:33.728 I/ImeTracker(  677): system_server:523590c0: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false
+12-30 03:10:33.729 I/ImeTracker(  677): system_server:523590c0: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-30 03:10:33.731 I/Module  ( 1718): DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 0, locked = false
+12-30 03:10:33.731 I/GoogleInputMethodService( 1718): GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.google.android.apps.nexuslauncher, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-30 03:10:33.732 I/Module  ( 1718): DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 1, locked = false
+12-30 03:10:33.732 W/PackageConfigPersister(  677): App-specific configuration not found for packageName: com.google.android.apps.nexuslauncher and userId: 0
+12-30 03:10:33.864 I/HWUI    ( 1103): Davey! duration=986ms; Flags=0, FrameTimelineVsyncId=314298, IntendedVsync=1424222336870, Vsync=1425005670172, InputEventId=0, HandleInputStart=1425007679708, AnimationStart=1425007680890, PerformTraversalsStart=1425010026880, DrawStart=1425010055613, FrameDeadline=1425072336836, FrameStartTime=1425007255422, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=1425010397129, SyncStart=1425257422864, IssueDrawCommandsStart=1425257516549, SwapBuffers=1425269490547, FrameCompleted=1425455886663, DequeueBufferDuration=518516, QueueBufferDuration=122609, GpuCompleted=1425455886663, SwapBuffersCompleted=1425429201260, DisplayPresentTime=0, CommandSubmissionCompleted=1425269490547, 
+12-30 03:10:34.009 D/InsetsController( 3122): hide(ime(), fromIme=false)
+12-30 03:10:34.010 I/ImeTracker( 3122): com.google.android.apps.nexuslauncher:b88fcf09: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-30 03:10:34.157 D/WifiClientModeImpl[408798:wlan0](  677): updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=5 freq=2447 RxLinkSpeed=2
+12-30 03:10:34.157 D/WifiDataStall(  677): tx tput in kbps: 11000
+12-30 03:10:34.157 D/WifiDataStall(  677): rx tput in kbps: 11000
+12-30 03:10:34.157 V/WifiConfigManager(  677): Updating scan detail cache freq=2447 BSSID=00:13:10:85:fe:01 RSSI=-50 for "AndroidWifi"NONE
+12-30 03:10:34.157 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:34.157 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:34.157 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:34.157 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:34.158 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:34.158 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:34.158 D/WifiThroughputPredictor(  677):  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-30 03:10:34.158 D/WifiThroughputPredictor(  677):  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 11
+12-30 03:10:34.158 D/WifiScoreCard(  677): BSSID update SIGNAL_POLL ID: 1456428401 SSID: "AndroidWifi", BSSID: 00:13:10:85:fe:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 5Mbps, Tx Link speed: 5Mbps, Max Supported Tx Link speed: 11Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 11Mbps, Frequency: 2447MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-30 03:10:34.158 D/WifiScoreCard(  677): txRate: 1 txSpeed: 5
+12-30 03:10:34.158 D/WifiScoreCard(  677): network update SIGNAL_POLL "AndroidWifi" ID: 1458084948 RSSI -50 txSpeed -1
+12-30 03:10:34.158 D/WifiClientModeImpl[408798:wlan0](  677):  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 00:13:10:85:fe:01 rssi=-50 f=2447 sc=60 link=5 tx=0.0, 0.0, 0.0 rx=0.0 bcn=0 [on:0 tx:0 rx:0 period:3008] from screen [on:0 period:1017046] score=60
+12-30 03:10:34.348 W/InteractionJankMonitor( 1103): CUJ cancelled due to timeout, CUJ=BACK_PANEL_ARROW
+12-30 03:10:34.349 I/Choreographer( 1103): Skipped 47 frames!  The application may be doing too much work on its main thread.
+12-30 03:10:34.692 I/HWUI    ( 1103): Davey! duration=1040ms; Flags=0, FrameTimelineVsyncId=314421, IntendedVsync=1425022336838, Vsync=1425255670162, InputEventId=0, HandleInputStart=1425260180851, AnimationStart=1425260181442, PerformTraversalsStart=1425260273544, DrawStart=1425260297589, FrameDeadline=1425489003486, FrameStartTime=1425259250719, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=1425260368390, SyncStart=1425429421160, IssueDrawCommandsStart=1425429467556, SwapBuffers=1426065363129, FrameCompleted=1426231560561, DequeueBufferDuration=2864, QueueBufferDuration=249475, GpuCompleted=1426231560561, SwapBuffersCompleted=1426067768679, DisplayPresentTime=0, CommandSubmissionCompleted=1426065363129, 
+12-30 03:10:34.836 I/Choreographer( 3122): Skipped 36 frames!  The application may be doing too much work on its main thread.
+12-30 03:10:34.904 W/dumpsys ( 8346): Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: activity
+12-30 03:10:34.973 W/dumpsys ( 8349): Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: activity
+12-30 03:10:35.001 W/WindowOnBackDispatcher( 8229): sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda0@a489b56
+12-30 03:10:35.002 D/CoreBackPreview(  677): Window{5aaa593 u0 com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity}: Setting back callback null
+12-30 03:10:35.005 D/TextToSpeechManagerPerUserService(  677): Unbinding TTS engine: com.google.android.tts. Reason: client disconnection request
+12-30 03:10:35.008 W/TextToSpeechManagerPerUserService(  677): Disconnected from TTS engine
+12-30 03:10:35.009 W/ServiceConnector.Impl(  677): mayInterruptIfRunning not supported - ignoring
+12-30 03:10:35.012 I/TextToSpeech( 8229): Disconnected from TTS engine

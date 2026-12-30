@@ -1,0 +1,24 @@
+03:59:58.895 xcodebuild[36517:359875] Sim iPad (A16): Unregistering for sim device notification with token 3
+03:59:58.922 xcodebuild[36517:359875] Calling -[SimDevice getenv:error:] for TESTMANAGERD_SIM_SOCK
+03:59:58.927 xcodebuild[36517:359875] Sim iPad (A16) has testmanagerd socket at /private/var/tmp/com.apple.launchd.tNaqO3Avda/com.apple.testmanagerd.unix-domain.socket
+03:59:58.927 xcodebuild[36517:359875] Validating test connection socket path (/private/var/tmp/com.apple.launchd.tNaqO3Avda/com.apple.testmanagerd.unix-domain.socket)
+03:59:58.927 xcodebuild[36517:359875] Constructing transport for test connection socket
+03:59:58.927 xcodebuild[36517:359875] Connected socket 33 to testmanagerd for Sim iPad (A16)
+03:59:58.977 xcodebuild[36517:359875] Initiating control session with IDE capabilities: <XCTCapabilities: 0xcb310c100>: {
+}
+03:59:58.989 xcodebuild[36517:359875] Got reply to control session initiation request (result:error): <XCTCapabilities: 0xcb310c120>: {
+    "authorize test session capability" = 1;
+    "automation mode" = 1;
+    "daemon container sandbox extension" = 1;
+    "initiate daemon control session capability" = 4;
+    "initiate test runner session capability" = 2;
+    "record UI interaction capability" = 2;
+    "recording events as source code" = 1;
+    "report crashes capability" = 1;
+    "request log archive capability" = 1;
+    "supports delayed attachment transfers" = 1;
+}: (null)
+03:59:59.140 xcodebuild[36517:358058] Requesting crash report collection for process names: DTServiceHub, AkeSafari, AkeBos, testmanagerd, assertiond, runningboardd, backboardd, SpringBoard, AkeSafari-Runner, FrontBoard, xctest, debugserver
+03:59:59.191 xcodebuild[36517:359875] Got reply to crash report collection request (error: (null))
+04:00:06.178 xcodebuild[36517:359875] Requesting authorization for pid 37342
+04:00:06.182 xcodebuild[36517:359873] Got reply to authorization request for pid 37342 (result:error): 1: (null)

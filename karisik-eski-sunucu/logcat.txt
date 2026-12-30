@@ -1,0 +1,727 @@
+--------- beginning of main
+12-30 05:08:56.407 W/system_server(  551): Long monitor contention with owner binder:551_E (1549) at int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, long, java.lang.String, boolean, int, java.lang.String, android.app.IApplicationThread, java.lang.String, int)(ActivityManagerService.java:13404) waiters=0 in boolean com.android.server.am.BroadcastQueueModernImpl.lambda$new$0(android.os.Message) for 309ms
+12-30 05:08:56.850 I/OpenGLRenderer( 1200): Davey! duration=1168ms; Flags=0, FrameTimelineVsyncId=135006, IntendedVsync=1263310553983, Vsync=1263310553983, InputEventId=0, HandleInputStart=1263310898230, AnimationStart=1263310898891, PerformTraversalsStart=1263311036326, DrawStart=1263311995755, FrameDeadline=1263327220649, FrameInterval=1263310892201, FrameStartTime=16666666, SyncQueued=1263317784010, SyncStart=1263317841235, IssueDrawCommandsStart=1263322717821, SwapBuffers=1264433181722, FrameCompleted=1264479140836, DequeueBufferDuration=48833, QueueBufferDuration=15033855, GpuCompleted=1264479140836, SwapBuffersCompleted=1264458413622, DisplayPresentTime=0, CommandSubmissionCompleted=1264433181722, 
+12-30 05:08:56.915 I/Choreographer( 1200): Skipped 32 frames!  The application may be doing too much work on its main thread.
+--------- beginning of system
+12-30 05:08:56.980 D/CompatibilityChangeReporter(  551): Compat change id reported: 161252188; UID 10194; state: DISABLED
+--------- beginning of kernel
+12-30 05:08:57.160 I/logd    (    0): logdr: UID=0 GID=0 PID=8038 b tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-30 05:08:57.026 I/OpenGLRenderer( 1200): Davey! duration=1166ms; Flags=0, FrameTimelineVsyncId=135027, IntendedVsync=1263443887311, Vsync=1264460553937, InputEventId=0, HandleInputStart=1264461761160, AnimationStart=1264461761701, PerformTraversalsStart=1264463620600, DrawStart=1264463926977, FrameDeadline=1264977220583, FrameInterval=1264460634992, FrameStartTime=16666666, SyncQueued=1264465104251, SyncStart=1264959231120, IssueDrawCommandsStart=1264960133945, SwapBuffers=1264962045543, FrameCompleted=1265104535383, DequeueBufferDuration=21782105, QueueBufferDuration=158546, GpuCompleted=1265104535383, SwapBuffersCompleted=1264984523796, DisplayPresentTime=0, CommandSubmissionCompleted=1264962045543, 
+12-30 05:08:57.051 W/d.process.media( 7529): Suspending all threads took: 5.031ms
+12-30 05:08:57.192 W/Looper  (  551): Slow dispatch took 100ms main h=android.app.PropertyInvalidatedCache$AutoCorker$1 c=null m=0
+12-30 05:08:57.208 W/system_server(  551): Long monitor contention with owner main (551) at void android.app.PropertyInvalidatedCache$AutoCorker.handleMessage(android.os.Message)(PropertyInvalidatedCache.java:1319) waiters=0 in void android.app.PropertyInvalidatedCache$AutoCorker.autoCork() for 109ms
+12-30 05:08:57.587 W/Looper  (  551): Slow dispatch took 329ms main h=android.app.PropertyInvalidatedCache$AutoCorker$1 c=null m=0
+12-30 05:08:57.589 I/OpenGLRenderer( 1200): Davey! duration=1194ms; Flags=0, FrameTimelineVsyncId=135043, IntendedVsync=1264477220603, Vsync=1265010553915, InputEventId=0, HandleInputStart=1265016107170, AnimationStart=1265016107921, PerformTraversalsStart=1265035150975, DrawStart=1265036453786, FrameDeadline=1265127220577, FrameInterval=1265013946971, FrameStartTime=16666666, SyncQueued=1265039051367, SyncStart=1265039114877, IssueDrawCommandsStart=1265103076329, SwapBuffers=1265103938794, FrameCompleted=1265672239988, DequeueBufferDuration=20520141, QueueBufferDuration=126609, GpuCompleted=1265672239988, SwapBuffersCompleted=1265125141201, DisplayPresentTime=0, CommandSubmissionCompleted=1265103938794, 
+12-30 05:08:57.611 I/Fitness ( 5827): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-30 05:08:57.629 W/ProcessStats(  551): Tracking association SourceState{70d6719 com.google.android.googlequicksearchbox:search/10132 BTop #14507} whose proc state 2 is better than process ProcessState{d91ae04 com.google.android.googlequicksearchbox:interactor/10132 pkg=com.google.android.googlequicksearchbox} proc state 4 (255 skipped)
+12-30 05:08:57.640 I/system_server(  551): Background concurrent copying GC freed 357718(15MB) AllocSpace objects, 21(428KB) LOS objects, 45% free, 29MB/53MB, paused 617us,639us total 2.939s
+12-30 05:08:57.703 D/ConnectivityService(  551): releasing NetworkRequest [ REQUEST id=174, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ] (release request)
+12-30 05:08:57.856 I/servicemanager(    0): Notifying artd they don't (previously: do) have clients when we now have no record of a client
+12-30 05:08:57.706 I/ConnectivityService(  551): Update capabilities for net 101 : -FOREGROUND
+12-30 05:08:57.707 E/RoleControllerServiceImpl( 7480): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-30 05:08:57.709 I/Role    ( 7480): com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.telecom.CallStreamingService', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_CALL_STREAMING_SERVICE', mQueryFlags=0, mMetaData=[]}
+12-30 05:08:57.709 E/RoleControllerServiceImpl( 7480): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-30 05:08:57.709 W/Role    ( 7480): Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-30 05:08:57.710 I/AidlLazyServiceRegistrar( 7960): Process has 0 (of 1 available) client(s) in use after notification artd has clients: 0
+12-30 05:08:57.710 I/AidlLazyServiceRegistrar( 7960): Trying to shut down the service. No clients in use for any service in process.
+12-30 05:08:57.869 I/servicemanager(    0): Unregistering artd
+12-30 05:08:57.871 I/BpBinder(    0): onLastStrongRef automatically unlinking death recipients:
+12-30 05:08:57.715 I/AidlLazyServiceRegistrar( 7960): Unregistered all clients and exiting
+12-30 05:08:57.734 I/netd    (  362): networkSetPermissionForNetwork(101, 1) <24.36ms>
+12-30 05:08:57.895 I/init    (    0): Service 'artd' (pid 7960) exited with status 0 oneshot service took 10.177000 seconds in background
+12-30 05:08:57.897 I/init    (    0): Sending signal 9 to service 'artd' (pid 7960) process group...
+12-30 05:08:57.900 I/libprocessgroup(    0): Successfully killed process cgroup uid 1082 pid 7960 in 1ms
+12-30 05:08:57.974 D/StatusBarIconController( 3559): ignoring old pipeline callback because the new wifi icon is enabled
+12-30 05:08:57.986 I/Auth    ( 5908): [SupervisedAccountIntentOperation] onHandleIntent(): android.intent.action.PACKAGE_ADDED
+12-30 05:08:57.993 I/ssioncontroller( 7480): Background young concurrent copying GC freed 70911(4130KB) AllocSpace objects, 7(140KB) LOS objects, 48% free, 3781KB/7375KB, paused 169us,10us total 260.368ms
+12-30 05:08:58.000 D/BoundBrokerSvc( 5908): onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-30 05:08:58.002 D/BoundBrokerSvc( 5908): Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-30 05:08:58.004 I/BlockstoreStorage( 5908): Clearing Blockstore Data for package com.akeakademi.ake_akademi [CONTEXT service_id=258 ]
+12-30 05:08:58.007 I/BlockstoreStorage( 5908): Keyless data not found or its IsLastInstallationData = false. [CONTEXT service_id=258 ]
+12-30 05:08:58.017 D/BoundBrokerSvc( 5908): onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-30 05:08:58.018 D/CompatibilityChangeReporter(  551): Compat change id reported: 265464455; UID 10194; state: DISABLED
+12-30 05:08:58.018 D/CompatibilityChangeReporter(  551): Compat change id reported: 265452344; UID 10194; state: DISABLED
+12-30 05:08:58.018 D/CompatibilityChangeReporter(  551): Compat change id reported: 266124927; UID 10194; state: DISABLED
+12-30 05:08:58.019 D/CompatibilityChangeReporter(  551): Compat change id reported: 265451093; UID 10194; state: DISABLED
+12-30 05:08:58.019 D/CompatibilityChangeReporter(  551): Compat change id reported: 265456536; UID 10194; state: DISABLED
+12-30 05:08:58.019 D/CompatibilityChangeReporter(  551): Compat change id reported: 255940284; UID 10194; state: DISABLED
+12-30 05:08:58.019 D/CompatibilityChangeReporter(  551): Compat change id reported: 236283604; UID 10194; state: DISABLED
+12-30 05:08:58.020 D/CompatibilityChangeReporter(  551): Compat change id reported: 263959004; UID 10194; state: DISABLED
+12-30 05:08:58.020 D/CompatibilityChangeReporter(  551): Compat change id reported: 264304459; UID 10194; state: DISABLED
+12-30 05:08:58.021 D/CompatibilityChangeReporter(  551): Compat change id reported: 264301586; UID 10194; state: DISABLED
+12-30 05:08:58.021 D/CompatibilityChangeReporter(  551): Compat change id reported: 254631730; UID 10194; state: DISABLED
+12-30 05:08:58.021 D/CompatibilityChangeReporter(  551): Compat change id reported: 273509367; UID 10194; state: DISABLED
+12-30 05:08:58.022 D/CompatibilityChangeReporter(  551): Compat change id reported: 263259275; UID 10194; state: DISABLED
+12-30 05:08:58.022 D/CompatibilityChangeReporter(  551): Compat change id reported: 174042980; UID 10194; state: DISABLED
+12-30 05:08:58.023 D/CompatibilityChangeReporter(  551): Compat change id reported: 174042936; UID 10194; state: DISABLED
+12-30 05:08:58.023 D/CompatibilityChangeReporter(  551): Compat change id reported: 181136395; UID 10194; state: DISABLED
+12-30 05:08:58.025 I/Dck     ( 5908): doesDeviceHaveSupportedWirelessCapabilities: wccSysProp:0, wccMendel:3, deviceWccOverride:false [CONTEXT service_id=289 ]
+12-30 05:08:58.025 I/Dck     ( 5908): isDckModuleEligible: isAtLeastR:true, hasWccSupport:false, downloadAllowed:false [CONTEXT service_id=289 ]
+12-30 05:08:58.026 W/Dck     ( 5908): Dck module not eligible for asynchronous downloading [CONTEXT service_id=289 ]
+12-30 05:08:58.035 D/CompatibilityChangeReporter(  551): Compat change id reported: 194480991; UID 10194; state: ENABLED
+12-30 05:08:58.039 W/GCM     ( 5827): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package: flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-30 05:08:58.048 W/GCM     ( 5827): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package: flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-30 05:08:58.054 I/ProximityAuth( 5827): [RecentAppsMediator] Package added: (user=UserHandle{0}) com.akeakademi.ake_akademi
+12-30 05:08:58.061 W/ChimeraUtils( 5827): Module com.google.android.gms.nearby_en missing resource null(0)
+12-30 05:08:58.063 I/Fitness ( 5827): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x5000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-30 05:08:58.072 W/ChimeraUtils( 5827): Module com.google.android.gms.nearby_en missing resource null(0)
+12-30 05:08:58.091 D/CompatibilityChangeReporter(  551): Compat change id reported: 184838306; UID 10194; state: DISABLED
+12-30 05:08:58.093 D/CompatibilityChangeReporter(  551): Compat change id reported: 185004937; UID 10194; state: DISABLED
+12-30 05:08:58.187 D/CompatibilityChangeReporter(  551): Compat change id reported: 197654537; UID 10194; state: ENABLED
+12-30 05:08:58.194 D/CompatibilityChangeReporter(  551): Compat change id reported: 205907456; UID 10194; state: ENABLED
+12-30 05:08:58.598 W/Looper  ( 3559): Slow delivery took 234ms wmshell.main h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda8@67a2834 m=0
+12-30 05:08:58.604 W/Looper  (  551): Slow delivery took 403ms main h=android.app.PropertyInvalidatedCache$AutoCorker$1 c=null m=0
+12-30 05:08:58.608 W/gle.android.gms( 5908): Long monitor contention with owner lowpool[2] (6039) at android.content.res.Resources android.app.ResourcesManager.createResources(android.content.res.ResourcesKey, java.lang.ClassLoader, android.app.ResourcesManager$ApkAssetsSupplier)(ResourcesManager.java:1040) waiters=0 in android.content.res.Resources android.app.ResourcesManager.createResources(android.content.res.ResourcesKey, java.lang.ClassLoader, android.app.ResourcesManager$ApkAssetsSupplier) for 581ms
+12-30 05:08:58.633 W/system_server(  551): Long monitor contention with owner binder:551_3 (627) at com.android.server.pm.Computer com.android.server.pm.PackageManagerService.snapshotComputer(boolean)(PackageManagerService.java:1195) waiters=1 in com.android.server.pm.Computer com.android.server.pm.PackageManagerService.snapshotComputer(boolean) for 253ms
+12-30 05:08:58.636 W/system_server(  551): Long monitor contention with owner binder:551_3 (627) at com.android.server.pm.Computer com.android.server.pm.PackageManagerService.snapshotComputer(boolean)(PackageManagerService.java:1195) waiters=2 in com.android.server.pm.Computer com.android.server.pm.PackageManagerService.snapshotComputer(boolean) for 255ms
+12-30 05:08:58.789 I/logd    (    0): start watching /data/system/packages.list ...
+12-30 05:08:58.792 I/logd    (    0): ReadPackageList, total packages: 200
+12-30 05:08:58.637 W/system_server(  551): Long monitor contention with owner binder:551_3 (627) at com.android.server.pm.Computer com.android.server.pm.PackageManagerService.snapshotComputer(boolean)(PackageManagerService.java:1195) waiters=3 in com.android.server.pm.Computer com.android.server.pm.PackageManagerService.snapshotComputer(boolean) for 257ms
+12-30 05:08:58.639 V/WindowManagerShell( 3559): Transition requested: android.os.BinderProxy@67b265d TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.akeakademi.ake_akademi/.MainActivity } baseActivity=ComponentInfo{com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity} topActivity=ComponentInfo{com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity} origActivity=null realActivity=ComponentInfo{com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity} numActivities=1 lastActiveTime=1266345 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@10ddbd2} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 85 - 0, 0) topActivityInfo=ActivityInfo{24cc4a3 com.akeakademi.ake_akademi.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-30 05:08:58.639 W/Looper  (  551): Drained
+12-30 05:08:58.640 W/system_server(  551): Long monitor contention with owner binder:551_16 (1973) at android.content.ComponentName com.android.server.am.ActivityManagerService.startService(android.app.IApplicationThread, android.content.Intent, java.lang.String, boolean, java.lang.String, java.lang.String, int, boolean, int, java.lang.String, java.lang.String)(ActivityManagerService.java:13195) waiters=0 in boolean com.android.server.am.ActivityManagerService.stopServiceToken(android.content.ComponentName, android.os.IBinder, int) for 446ms
+12-30 05:08:58.641 W/system_server(  551): Long monitor contention with owner binder:551_16 (1973) at android.content.ComponentName com.android.server.am.ActivityManagerService.startService(android.app.IApplicationThread, android.content.Intent, java.lang.String, boolean, java.lang.String, java.lang.String, int, boolean, int, java.lang.String, java.lang.String)(ActivityManagerService.java:13195) waiters=1 in boolean com.android.server.am.BroadcastQueueModernImpl.lambda$new$0(android.os.Message) for 344ms
+12-30 05:08:58.642 W/system_server(  551): Long monitor contention with owner binder:551_16 (1973) at android.content.ComponentName com.android.server.am.ActivityManagerService.startService(android.app.IApplicationThread, android.content.Intent, java.lang.String, boolean, java.lang.String, java.lang.String, int, boolean, int, java.lang.String, java.lang.String)(ActivityManagerService.java:13195) waiters=2 in int com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(android.app.IApplicationThread, java.lang.String, android.content.Intent, java.lang.String, android.content.IIntentReceiver, int, java.lang.String, android.os.Bundle, java.lang.String[], java.lang.String[], java.lang.String[], int, android.os.Bundle, boolean, boolean, int) for 345ms
+12-30 05:08:58.645 W/gle.android.gms( 5908): Long monitor contention with owner lowpool[8] (7048) at void asac.d()(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2) waiters=0 in void asac.g(asae, long) for 573ms
+12-30 05:08:58.667 I/Fitness ( 5827): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-30 05:08:58.709 I/ActivityTaskManager(  551): START u0 {flg=0x10000000 cmp=com.akeakademi.ake_akademi/.MainActivity} with LAUNCH_SINGLE_TOP from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-30 05:08:58.710 W/system_server(  551): Long monitor contention with owner binder:551_3 (627) at void java.lang.Object.wait(long, int)(Object.java:-2) waiters=0 in void com.android.server.wm.WindowAnimator.lambda$new$1(long) for 647ms
+12-30 05:08:58.714 W/system_server(  551): Long monitor contention with owner binder:551_3 (627) at void java.lang.Object.wait(long, int)(Object.java:-2) waiters=1 in void com.android.server.wm.RootWindowContainer$RankTaskLayersRunnable.run() for 648ms
+12-30 05:08:58.723 D/CompatibilityChangeReporter(  551): Compat change id reported: 135634846; UID 10194; state: DISABLED
+12-30 05:08:58.724 W/ActivityTaskManager(  551): Activity top resumed state loss timeout for ActivityRecord{ae2b0a6 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+12-30 05:08:58.735 W/Looper  ( 3559): Drained
+12-30 05:08:58.735 W/Looper  ( 3559): Slow dispatch took 99ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda1@7ab93a0 m=0
+12-30 05:08:58.736 W/Looper  ( 3559): Slow delivery took 86ms wmshell.main h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda3@8c8cb59 m=0
+12-30 05:08:58.737 W/Looper  ( 3559): Drained
+12-30 05:08:58.747 W/ActivityTaskManager(  551): Activity pause timeout for ActivityRecord{ae2b0a6 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+12-30 05:08:58.757 D/CompatibilityChangeReporter(  551): Compat change id reported: 143937733; UID 10194; state: ENABLED
+12-30 05:08:58.889 W/Looper  (  551): Slow dispatch took 103ms main h=android.os.Handler c=<recycled PooledLambda@cab8bca> m=0
+12-30 05:08:58.911 D/CompatibilityChangeReporter(  551): Compat change id reported: 265195908; UID 10194; state: ENABLED
+12-30 05:08:58.915 I/BpBinder(  427): onLastStrongRef automatically unlinking death recipients: 
+12-30 05:08:58.946 D/SplashScreenView( 3559): Build android.window.SplashScreenView{8f760cd V.E...... ......ID 0,0-0,0}
+12-30 05:08:58.946 D/SplashScreenView( 3559): Icon: view: android.widget.ImageView{c60dd82 V.ED..... ......I. 0,0-0,0 #10204f0 android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@d481c93 size: 336
+12-30 05:08:58.946 D/SplashScreenView( 3559): Branding: view: android.view.View{d1b24d0 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-30 05:08:58.957 W/gle.android.gms( 5908): Long monitor contention with owner highpool[2] (6016) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:600) waiters=0 in android.os.Message android.os.MessageQueue.next() for 198ms
+12-30 05:08:59.014 W/Looper  ( 3559): Slow dispatch took 33ms wmshell.main h=android.os.Handler c=com.android.wm.shell.common.ShellExecutor$$ExternalSyntheticLambda1@3cdeeef m=0
+12-30 05:08:59.014 W/Looper  ( 3559): Slow delivery took 33ms wmshell.main h=android.os.Handler c=com.android.wm.shell.common.ExecutorUtils$$ExternalSyntheticLambda0@955bdfc m=0
+12-30 05:08:59.029 D/CoreBackPreview(  551): Window{f80c8c7 u0 Splash Screen com.akeakademi.ake_akademi}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6119643, mPriority=0, mIsAnimationCallback=false}
+12-30 05:08:59.069 D/Zygote  (  363): Forked child process 8066
+12-30 05:08:59.078 W/ActivityManager(  551): Slow operation: 359ms so far, now at startProcess: returned from zygote!
+12-30 05:08:59.078 W/ActivityManager(  551): Slow operation: 360ms so far, now at startProcess: done updating battery stats
+12-30 05:08:59.078 W/ActivityManager(  551): Slow operation: 360ms so far, now at startProcess: building log message
+12-30 05:08:59.078 I/ActivityManager(  551): Start proc 8066:com.akeakademi.ake_akademi/u0a194 for next-top-activity {com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity}
+12-30 05:08:59.078 W/ActivityManager(  551): Slow operation: 360ms so far, now at startProcess: starting to update pids map
+12-30 05:08:59.079 W/ActivityManager(  551): Slow operation: 360ms so far, now at startProcess: done updating pids map
+12-30 05:08:59.111 W/ChimeraUtils( 5827): Module com.google.android.gms.nearby_en missing resource null(0)
+12-30 05:08:59.112 W/ChimeraUtils( 5827): Module com.google.android.gms.nearby_en missing resource null(0)
+12-30 05:08:59.134 W/Looper  ( 3559): Drained
+12-30 05:08:59.150 I/emi.ake_akademi( 8066): Late-enabling -Xcheck:jni
+12-30 05:08:59.249 D/EGL_emulation( 1200): app_time_stats: avg=711.82ms min=4.04ms max=2222.87ms count=4
+12-30 05:08:59.263 E/OpenGLRenderer( 3559): Unable to match the desired swap behavior.
+12-30 05:08:59.269 W/ActivityTaskManager(  551): takeTaskSnapshot: taskId=13 not found or not visible
+12-30 05:08:59.360 I/emi.ake_akademi( 8066): Using CollectorTypeCC GC.
+12-30 05:08:59.382 W/emi.ake_akademi( 8066): Unexpected CPU variant for x86: x86_64.
+12-30 05:08:59.382 W/emi.ake_akademi( 8066): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 05:08:59.391 W/ChimeraUtils( 5827): Module com.google.android.gms.nearby_en missing resource null(0)
+12-30 05:08:59.418 W/ChimeraUtils( 5827): Module com.google.android.gms.nearby_en missing resource null(0)
+12-30 05:08:59.510 I/adbd    ( 1797): jdwp connection from 8066
+12-30 05:08:59.541 I/Choreographer( 3559): Skipped 30 frames!  The application may be doing too much work on its main thread.
+12-30 05:08:59.576 V/WindowManager(  551): Sent Transition #18 createdAt=12-30 02:08:58.037 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.akeakademi.ake_akademi/.MainActivity } baseActivity=ComponentInfo{com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity} topActivity=ComponentInfo{com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity} origActivity=null realActivity=ComponentInfo{com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity} numActivities=1 lastActiveTime=1266345 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{8339fec Task{5795454 #13 type=standard I=com.akeakademi.ake_akademi/.MainActivity}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 85 - 0, 0) topActivityInfo=ActivityInfo{53d2fb5 com.akeakademi.ake_akademi.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-30 05:08:59.576 V/WindowManager(  551):     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-30 05:08:59.576 V/WindowManager(  551):     info={id=18 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{8339fec Task{5795454 #13 type=standard I=com.akeakademi.ake_akademi/.MainActivity}}} m=OPEN f=NONE leash=Surface(name=Task=13)/@0xb63f994 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{WCT{RemoteToken{7a3cc7 Task{97bb4b2 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xc98fbcd sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0}]}
+12-30 05:08:59.606 V/WindowManagerShell( 3559): onTransitionReady android.os.BinderProxy@67b265d: {id=18 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@aef173d} m=OPEN f=NONE leash=Surface(name=Task=13)/@0x2a58aa6 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@70fab32} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x31ecce7 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0}]}
+12-30 05:08:59.608 V/WindowManagerShell( 3559): Playing animation for (#18)android.os.BinderProxy@67b265d@0
+12-30 05:08:59.616 V/WindowManagerShell( 3559):  try handler com.android.wm.shell.transition.DefaultMixedHandler@4c410ff
+12-30 05:08:59.616 V/WindowManagerShell( 3559):  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@8e31ecc
+12-30 05:08:59.617 V/WindowManagerShell( 3559):  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@9de7515
+12-30 05:08:59.617 V/WindowManagerShell( 3559):  try handler com.android.wm.shell.recents.RecentsTransitionHandler@ea2702a
+12-30 05:08:59.617 V/ShellRecents( 3559): RecentsTransitionHandler.startAnimation: no controller found
+12-30 05:08:59.617 V/WindowManagerShell( 3559):  try handler com.android.wm.shell.pip.PipTransition@3d2be1b
+12-30 05:08:59.618 V/WindowManagerShell( 3559):  try handler com.android.wm.shell.splitscreen.StageCoordinator@a895bb8
+12-30 05:08:59.619 V/WindowManagerShell( 3559):  try handler com.android.wm.shell.transition.RemoteTransitionHandler@ebe4d91
+12-30 05:08:59.620 V/WindowManagerShell( 3559): Transition doesn't have explicit remote, search filters for match for {id=18 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@aef173d} m=OPEN f=NONE leash=Surface(name=Task=13)/@0x2a58aa6 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@70fab32} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x31ecce7 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0}]}
+12-30 05:08:59.623 V/WindowManagerShell( 3559):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@520248e, appThread = android.app.IApplicationThread$Stub$Proxy@da704af, debugName = LauncherToDream }}
+12-30 05:08:59.624 V/WindowManagerShell( 3559):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@1e480bc, appThread = android.app.IApplicationThread$Stub$Proxy@aec4845, debugName = QuickstepLaunchHome }}
+12-30 05:08:59.624 V/WindowManagerShell( 3559):  Delegate animation for #18 to null
+12-30 05:08:59.624 V/WindowManagerShell( 3559):  try handler com.android.wm.shell.transition.DefaultTransitionHandler@1cf64f6
+12-30 05:08:59.624 V/WindowManagerShell( 3559): start default transition animation, info = {id=18 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@aef173d} m=OPEN f=NONE leash=Surface(name=Task=13)/@0x2a58aa6 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@70fab32} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x31ecce7 sb=Rect(0, 0 - 720, 1600) eb=Rect(0, 0 - 720, 1600) d=0}]}
+12-30 05:08:59.628 V/WindowManagerShell( 3559): loadAnimation: anim=android.view.animation.AnimationSet@fe96200 animAttr=0x13 type=OPEN isEntrance=false
+12-30 05:08:59.641 V/WindowManagerShell( 3559): loadAnimation: anim=android.view.animation.AnimationSet@3024cfb animAttr=0x12 type=OPEN isEntrance=true
+12-30 05:08:59.643 W/gle.android.gms( 5908): Couldn't lock the profile file /data/misc/profiles/cur/0/com.google.android.gms/primary.prof: Failed to lock file '/data/misc/profiles/cur/0/com.google.android.gms/primary.prof': Try again
+12-30 05:08:59.643 W/gle.android.gms( 5908): Could not forcefully load profile /data/misc/profiles/cur/0/com.google.android.gms/primary.prof
+12-30 05:08:59.646 V/WindowManagerShell( 3559):  animated by com.android.wm.shell.transition.DefaultTransitionHandler@1cf64f6
+12-30 05:08:59.648 W/Looper  ( 3559): Slow dispatch took 42ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@ebbe956 m=0
+12-30 05:08:59.778 W/Looper  ( 3559): Slow dispatch took 48ms wmshell.anim h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@28a4983 m=0
+12-30 05:08:59.807 D/CompatibilityChangeReporter( 8066): Compat change id reported: 171979766; UID 10194; state: ENABLED
+12-30 05:08:59.811 D/CompatibilityChangeReporter( 8066): Compat change id reported: 242716250; UID 10194; state: ENABLED
+12-30 05:08:59.831 D/CompatibilityChangeReporter(  551): Compat change id reported: 161252188; UID 10194; state: DISABLED
+12-30 05:08:59.866 D/CompatibilityChangeReporter(  551): Compat change id reported: 170503758; UID 10194; state: ENABLED
+12-30 05:08:59.874 W/Looper  ( 3559): Slow delivery took 78ms wmshell.anim h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@28a4983 m=0
+12-30 05:08:59.878 I/Icing   ( 5908): Indexing com.google.android.gms-apps from com.google.android.gms
+12-30 05:08:59.882 D/EGL_emulation( 3559): app_time_stats: avg=7683.71ms min=7683.71ms max=7683.71ms count=1
+12-30 05:08:59.882 W/Looper  ( 3559): Drained
+12-30 05:08:59.891 I/Icing   ( 5908): Indexing done com.google.android.gms-apps
+12-30 05:08:59.891 I/Icing   ( 5908): Indexing com.google.android.gms-apps from com.google.android.gms
+12-30 05:08:59.892 I/Icing   ( 5908): Indexing done com.google.android.gms-apps
+12-30 05:08:59.898 D/ApplicationLoaders( 8066): Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-30 05:08:59.898 D/ApplicationLoaders( 8066): Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-30 05:08:59.954 V/WindowManagerShell( 3559): Transition animation finished (aborted=false), notifying core (#18)android.os.BinderProxy@67b265d@0
+12-30 05:08:59.988 V/WindowManager(  551): Finish Transition #18: created at 12-30 02:08:58.037 collect-started=0.322ms request-sent=597.022ms started=696.843ms ready=1509.657ms sent=1530.094ms finished=1944.414ms
+12-30 05:09:00.004 V/WindowManagerShell( 3559): Track 0 became idle
+12-30 05:09:00.004 V/WindowManagerShell( 3559): All active transition animations finished
+12-30 05:09:00.004 W/Looper  ( 3559): Slow dispatch took 51ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@3949ad m=0
+12-30 05:09:00.065 W/ziparchive( 8066): Unable to open '/data/app/~~YxllPvCZWkCg7EobotGEJg==/com.akeakademi.ake_akademi-1kqDaUICvNSqKC43qUrA_Q==/base.dm': No such file or directory
+12-30 05:09:00.065 W/ziparchive( 8066): Unable to open '/data/app/~~YxllPvCZWkCg7EobotGEJg==/com.akeakademi.ake_akademi-1kqDaUICvNSqKC43qUrA_Q==/base.dm': No such file or directory
+12-30 05:09:00.430 D/ActivityManager(  551): freezing 2743 com.google.android.tts
+12-30 05:09:01.222 D/EGL_emulation( 3559): app_time_stats: avg=9786.06ms min=9786.06ms max=9786.06ms count=1
+12-30 05:09:01.242 D/StatusBarIconController( 3559): ignoring old pipeline callback because the new wifi icon is enabled
+12-30 05:09:01.262 I/AiAiEcho( 1784): Predicting[0]: 
+12-30 05:09:01.263 I/AiAiEcho( 1784): EchoTargets: 
+12-30 05:09:01.263 I/AiAiEcho( 1784): Filtered by AiAi flag check: 
+12-30 05:09:01.264 I/AiAiEcho( 1784): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-30 05:09:01.353 I/AiAiEcho( 1784): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 05:09:01.372 E/TaskPersister(  551): File error accessing recents directory (directory doesn't exist?).
+12-30 05:09:01.406 W/PageIndicator( 3559): Total number of pages invalid: 0. Assuming 1 page.
+12-30 05:09:01.474 D/StatusBarIconController( 3559): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 05:09:01.486 W/FileUtils(  551): Failed to chmod(AtomicFile[/data/system_de/0/system/game-manager-service.xml]): android.system.ErrnoException: chmod failed: ENOENT (No such file or directory)
+12-30 05:09:01.769 D/nativeloader( 8066): Configuring clns-6 for other apk /data/app/~~YxllPvCZWkCg7EobotGEJg==/com.akeakademi.ake_akademi-1kqDaUICvNSqKC43qUrA_Q==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~YxllPvCZWkCg7EobotGEJg==/com.akeakademi.ake_akademi-1kqDaUICvNSqKC43qUrA_Q==/lib/x86_64:/data/app/~~YxllPvCZWkCg7EobotGEJg==/com.akeakademi.ake_akademi-1kqDaUICvNSqKC43qUrA_Q==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.akeakademi.ake_akademi
+12-30 05:09:01.809 V/GraphicsEnvironment( 8066): Currently set values for:
+12-30 05:09:01.809 V/GraphicsEnvironment( 8066):   angle_gl_driver_selection_pkgs=[]
+12-30 05:09:01.809 V/GraphicsEnvironment( 8066):   angle_gl_driver_selection_values=[]
+12-30 05:09:01.809 V/GraphicsEnvironment( 8066): ANGLE GameManagerService for com.akeakademi.ake_akademi: false
+12-30 05:09:01.810 V/GraphicsEnvironment( 8066): com.akeakademi.ake_akademi is not listed in per-application setting
+12-30 05:09:01.810 V/GraphicsEnvironment( 8066): Neither updatable production driver nor prerelease driver is supported.
+12-30 05:09:01.908 I/ActivityManager(  551): Flag disabled. Ignoring finishAttachApplication from uid: 10194. pid: 8066
+12-30 05:09:02.004 D/libEGL  ( 8066): loaded /vendor/lib64/egl/libEGL_emulation.so
+12-30 05:09:02.010 D/libEGL  ( 8066): loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-30 05:09:02.028 D/FlutterJNI( 8066): Beginning load of flutter...
+12-30 05:09:02.030 D/libEGL  ( 8066): loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-30 05:09:02.045 I/ResourceExtractor( 8066): Resource version mismatch res_timestamp-1-1798596534333
+12-30 05:09:02.112 D/FlutterJNI( 8066): flutter (null) was loaded normally!
+12-30 05:09:02.133 D/skia    ( 8066): [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+12-30 05:09:02.267 D/EGL_emulation( 3559): app_time_stats: avg=58.04ms min=3.25ms max=122.85ms count=15
+12-30 05:09:02.447 D/ActivityManager(  551): freezing 7257 com.android.chrome
+12-30 05:09:02.470 D/ActivityManager(  551): freezing 7491 com.google.android.documentsui
+12-30 05:09:02.478 D/ActivityManager(  551): freezing 7529 android.process.media
+12-30 05:09:03.380 I/ResourceExtractor( 8066): Extracted baseline resource assets/flutter_assets/kernel_blob.bin
+12-30 05:09:03.383 I/ResourceExtractor( 8066): Extracted baseline resource assets/flutter_assets/vm_snapshot_data
+12-30 05:09:03.507 I/ResourceExtractor( 8066): Extracted baseline resource assets/flutter_assets/isolate_snapshot_data
+12-30 05:09:03.521 D/CompatibilityChangeReporter(  551): Compat change id reported: 259743961; UID 10194; state: ENABLED
+12-30 05:09:03.522 W/IntentUtils( 8066): Intent verification failed: The intent Intent { flg=0x10000000 cmp=com.akeakademi.ake_akademi/.MainActivity } (with extras: []) sent to com.akeakademi.ake_akademi/.MainActivity was not sent by this app. This intent will be IGNORED in release builds to prevent security vulnerabilities. If this launch was internal, see https://docs.flutter.dev/release/breaking-changes/stricter-android-entrypoint-intent-verification for migration options.
+12-30 05:09:03.543 W/emi.ake_akademi( 8066): type=1400 audit(0.0:54): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=95611 scontext=u:r:untrusted_app:s0:c194,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.akeakademi.ake_akademi
+12-30 05:09:03.650 I/flutter ( 8066): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+12-30 05:09:03.746 I/flutter ( 8066): The Dart VM service is listening on http://127.0.0.1:36607/AQpUjYvpks0=/
+12-30 05:09:04.263 D/StatusBarIconController( 3559): ignoring old pipeline callback because the new wifi icon is enabled
+12-30 05:09:04.307 I/TextToSpeech( 8066): Sucessfully bound to com.google.android.tts
+12-30 05:09:04.312 D/TextToSpeechManagerPerUserService(  551): Trying to start connection to TTS engine: com.google.android.tts
+12-30 05:09:04.348 D/ActivityManager(  551): sync unfroze 2743 com.google.android.tts for 6
+12-30 05:09:04.411 W/emi.ake_akademi( 8066): Accessing hidden method Landroid/view/accessibility/AccessibilityNodeInfo;->getSourceNodeId()J (unsupported,test-api, reflection, allowed)
+12-30 05:09:04.411 W/emi.ake_akademi( 8066): Accessing hidden method Landroid/view/accessibility/AccessibilityRecord;->getSourceNodeId()J (unsupported, reflection, allowed)
+12-30 05:09:04.412 W/emi.ake_akademi( 8066): Accessing hidden field Landroid/view/accessibility/AccessibilityNodeInfo;->mChildNodeIds:Landroid/util/LongArray; (unsupported, reflection, allowed)
+12-30 05:09:04.412 W/emi.ake_akademi( 8066): Accessing hidden method Landroid/util/LongArray;->get(I)J (unsupported, reflection, allowed)
+12-30 05:09:04.417 I/GoogleTtsServicePeer( 2743): Creating Google TTS service, version googletts.google-speech-apk_20230123.02_p3.506463867
+12-30 05:09:04.418 D/AccessibilityBridge( 8066): Setting not found: accessibility_display_inversion_enabled, using default: 0
+12-30 05:09:04.438 D/FlutterRenderer( 8066): Width is zero. 0,0
+12-30 05:09:04.443 D/TextToSpeechManagerPerUserService(  551): Connected successfully to TTS engine: com.google.android.tts
+12-30 05:09:04.445 I/TextToSpeech( 8066): Connected to TTS engine
+12-30 05:09:04.451 W/RankedDispatcher( 2743): The requested voice is not available for this app identifier
+12-30 05:09:04.452 I/GoogleTTSServiceImpl( 2743): currentLocale = en-US
+12-30 05:09:04.452 W/RankedDispatcher( 2743): The requested voice is not available for this app identifier
+12-30 05:09:04.453 I/GoogleTTSServiceImpl( 2743): For default lang en-us is name en-US-language (en-us-x-iog-server)
+12-30 05:09:04.453 I/TextToSpeech( 8066): Setting up the connection to TTS engine...
+12-30 05:09:04.466 D/CompatibilityChangeReporter( 8066): Compat change id reported: 237531167; UID 10194; state: DISABLED
+12-30 05:09:04.468 W/OpenGLRenderer( 8066): Unknown dataspace 0
+12-30 05:09:04.705 I/flutter ( 8066): 00:00 +0: karışık test: site ve uygulama gerçek sunucu koduyla
+12-30 05:09:05.003 I/flutter ( 8066): AKE_UCTAN|kip: eski-sunucu
+12-30 05:09:05.030 I/Choreographer( 8066): Skipped 187 frames!  The application may be doing too much work on its main thread.
+12-30 05:09:05.088 D/FlutterRenderer( 8066): Width is zero. 0,0
+12-30 05:09:05.115 D/CoreBackPreview(  551): Window{5041975 u0 com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5310cf3, mPriority=0, mIsAnimationCallback=false}
+12-30 05:09:05.126 W/ServiceManagerCppClient(  427): Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10194 pid=0
+12-30 05:09:05.126 D/PermissionCache(  427): checking android.permission.ROTATE_SURFACE_FLINGER for uid=10194 => denied (1590 us)
+12-30 05:09:05.127 W/ServiceManagerCppClient(  427): Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10194 pid=8066
+12-30 05:09:05.127 D/PermissionCache(  427): checking android.permission.ROTATE_SURFACE_FLINGER for uid=10194 => denied (1022 us)
+12-30 05:09:05.129 W/ServiceManagerCppClient(  427): Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10194 pid=8066
+12-30 05:09:05.129 D/PermissionCache(  427): checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10194 => denied (1843 us)
+12-30 05:09:05.132 W/ServiceManagerCppClient(  427): Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10194 pid=8066
+12-30 05:09:05.132 D/PermissionCache(  427): checking android.permission.ACCESS_SURFACE_FLINGER for uid=10194 => denied (3720 us)
+12-30 05:09:05.133 W/ServiceManagerCppClient(  427): Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10194 pid=0
+12-30 05:09:05.133 D/PermissionCache(  427): checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10194 => denied (6068 us)
+12-30 05:09:05.135 D/FlutterJNI( 8066): Sending viewport metrics to the engine.
+12-30 05:09:05.347 I/servicemanager(    0): Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 05:09:05.206 I/hwservicemanager(  160): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 05:09:05.223 I/Gralloc4( 8066): mapper 4.x is not supported
+12-30 05:09:05.253 W/OpenGLRenderer( 8066): Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-30 05:09:05.253 W/OpenGLRenderer( 8066): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-30 05:09:05.407 I/keystore2(  183): system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-30 05:09:05.635 W/healthd (    0): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-30 05:09:05.702 E/OpenGLRenderer( 8066): Unable to match the desired swap behavior.
+12-30 05:09:06.066 W/RankedDispatcher( 2743): The requested voice is not available for this app identifier
+12-30 05:09:06.097 I/GoogleTTSServiceImpl( 2743): currentLocale = en-US
+12-30 05:09:06.101 W/RankedDispatcher( 2743): The requested voice is not available for this app identifier
+12-30 05:09:06.102 I/GoogleTTSServiceImpl( 2743): currentLocale = en-US
+12-30 05:09:06.103 W/RankedDispatcher( 2743): The requested voice is not available for this app identifier
+12-30 05:09:06.103 I/GoogleTTSServiceImpl( 2743): For default lang en-us is name en-US-language (en-us-x-iog-server)
+12-30 05:09:06.597 W/RankedDispatcher( 2743): The requested voice is not available for this app identifier
+12-30 05:09:06.599 I/GoogleTTSServiceImpl( 2743): currentLocale = en-US
+12-30 05:09:06.601 W/RankedDispatcher( 2743): The requested voice is not available for this app identifier
+12-30 05:09:06.601 I/GoogleTTSServiceImpl( 2743): currentLocale = en-US
+12-30 05:09:06.602 W/RankedDispatcher( 2743): The requested voice is not available for this app identifier
+12-30 05:09:06.602 I/GoogleTTSServiceImpl( 2743): currentLocale = en-US
+12-30 05:09:06.602 W/RankedDispatcher( 2743): The requested voice is not available for this app identifier
+12-30 05:09:06.602 I/GoogleTTSServiceImpl( 2743): For default lang en-us is name en-US-language (en-us-x-iog-server)
+12-30 05:09:06.604 W/RankedDispatcher( 2743): The requested voice is not available for this app identifier
+12-30 05:09:06.604 I/GoogleTTSServiceImpl( 2743): currentLocale = en-US
+12-30 05:09:06.607 I/PipelineReaderImpl( 2743): Initializing en-us-x-hol-lstm-embedded from disk
+12-30 05:09:06.684 D/BtGatt.ScanManager( 1121): uid 10128 isForeground true scanMode -1
+12-30 05:09:06.686 D/BtGatt.ScanManager( 1121): uid 10128 isForeground true scanMode -1
+12-30 05:09:06.747 I/gle.android.tts( 2743): Background young concurrent copying GC freed 64664(5391KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 3771KB/7447KB, paused 48.629ms,189us total 118.289ms
+12-30 05:09:07.075 I/Choreographer( 8066): Skipped 118 frames!  The application may be doing too much work on its main thread.
+12-30 05:09:07.154 W/ServiceManagerCppClient(  551): Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10194 pid=0
+12-30 05:09:07.155 D/PermissionCache(  551): checking android.permission.ROTATE_SURFACE_FLINGER for uid=10194 => denied (1161 us)
+12-30 05:09:07.155 W/ServiceManagerCppClient(  551): Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10194 pid=0
+12-30 05:09:07.155 D/PermissionCache(  551): checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10194 => denied (130 us)
+12-30 05:09:07.155 W/ServiceManagerCppClient(  551): Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10194 pid=0
+12-30 05:09:07.155 D/PermissionCache(  551): checking android.permission.ACCESS_SURFACE_FLINGER for uid=10194 => denied (14 us)
+12-30 05:09:07.169 I/OpenGLRenderer( 8066): Davey! duration=2052ms; Flags=1, FrameTimelineVsyncId=135739, IntendedVsync=1273193886921, Vsync=1275160553509, InputEventId=0, HandleInputStart=1275177120377, AnimationStart=1275177123873, PerformTraversalsStart=1275177137523, DrawStart=1275200012501, FrameDeadline=1273210553587, FrameInterval=1275173601223, FrameStartTime=16666666, SyncQueued=1275210979632, SyncStart=1275214778272, IssueDrawCommandsStart=1275221775493, SwapBuffers=1275238033122, FrameCompleted=1275250524504, DequeueBufferDuration=10153729, QueueBufferDuration=780102, GpuCompleted=1275250440469, SwapBuffersCompleted=1275250524504, DisplayPresentTime=0, CommandSubmissionCompleted=1275238033122, 
+12-30 05:09:07.205 W/ziparchive(  551): Unable to open '/data/app/~~YxllPvCZWkCg7EobotGEJg==/com.akeakademi.ake_akademi-1kqDaUICvNSqKC43qUrA_Q==/base.dm': No such file or directory
+12-30 05:09:07.256 I/ActivityTaskManager(  551): Displayed com.akeakademi.ake_akademi/.MainActivity for user 0: +9s172ms
+12-30 05:09:07.257 I/ActivityTaskManager(  551): Fully drawn com.akeakademi.ake_akademi/.MainActivity: +9s172ms
+12-30 05:09:07.257 W/ziparchive(  551): Unable to open '/data/app/~~YxllPvCZWkCg7EobotGEJg==/com.akeakademi.ake_akademi-1kqDaUICvNSqKC43qUrA_Q==/base.dm': No such file or directory
+12-30 05:09:07.533 D/CompatibilityChangeReporter(  551): Compat change id reported: 214016041; UID 10194; state: ENABLED
+12-30 05:09:07.537 I/ImeTracker(  551): com.akeakademi.ake_akademi:966ff668: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-30 05:09:07.537 I/ImeTracker(  551): com.akeakademi.ake_akademi:966ff668: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-30 05:09:07.589 D/FlutterJNI( 8066): Sending viewport metrics to the engine.
+12-30 05:09:07.669 I/GoogleInputMethodService( 1613): GoogleInputMethodService.onFinishInput():3227 
+12-30 05:09:07.695 I/GoogleInputMethodService( 1613): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-30 05:09:07.697 I/GoogleInputMethodService( 1613): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.akeakademi.ake_akademi fieldId=0 fieldName=null extras=null}, false)
+12-30 05:09:07.699 I/GoogleInputMethodService( 1613): GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-30 05:09:07.704 I/GoogleInputMethodService( 1613): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-30 05:09:07.713 W/ProcessStats(  551): Tracking association SourceState{98bbfae com.google.android.apps.nexuslauncher/10169 BFgs #14600} whose proc state 4 is better than process ProcessState{b990313 com.google.android.googlequicksearchbox:search/10132 pkg=com.google.android.googlequicksearchbox} proc state 6 (159 skipped)
+12-30 05:09:07.769 I/ImeTracker( 1200): com.google.android.apps.nexuslauncher:49430151: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-30 05:09:07.813 I/ImeTracker( 1200): com.google.android.apps.nexuslauncher:49430151: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-30 05:09:07.831 D/OneSearchSuggestProvider( 1200): Shut down the binder channel
+12-30 05:09:07.884 I/IPCThreadState( 1200): oneway function results for code 2 on binder at 0x7452067f2a40 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-30 05:09:08.030 D/EGL_emulation( 3559): app_time_stats: avg=2010.95ms min=20.48ms max=7795.40ms count=4
+12-30 05:09:08.033 I/Choreographer( 3559): Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-30 05:09:08.215 I/PBSessionCacheImpl( 2059): Deleted sessionId[9057376361699130] from persistence.
+12-30 05:09:08.366 D/EGL_emulation( 8066): app_time_stats: avg=450.86ms min=95.70ms max=848.55ms count=5
+12-30 05:09:08.706 I/A       ( 2059): Using proto config with mendel
+12-30 05:09:08.718 I/A       ( 2059): Using proto config with mendel
+12-30 05:09:08.718 W/SearchServiceCore( 2059): Abort, client detached.
+12-30 05:09:08.724 I/Choreographer( 3559): Skipped 59 frames!  The application may be doing too much work on its main thread.
+12-30 05:09:08.746 I/MicroDetectionState( 2059): Should stop hotword detection immediately - true
+12-30 05:09:08.746 I/A       ( 2059): Using proto config with mendel
+12-30 05:09:08.750 I/A       ( 2059): Using proto config with mendel
+12-30 05:09:08.981 W/Looper  (  551): Slow delivery took 206ms android.fg h=android.os.Handler c=com.android.server.power.hint.HintManagerService$MyUidObserver$$ExternalSyntheticLambda0@a3718e3 m=0
+12-30 05:09:09.003 D/BoundBrokerSvc( 5827): onUnbind: Intent { act=com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-30 05:09:09.099 D/EGL_emulation( 3559): app_time_stats: avg=1068.26ms min=1068.26ms max=1068.26ms count=1
+12-30 05:09:09.277 W/Looper  (  551): Drained
+12-30 05:09:09.352 W/WindowOnBackDispatcher( 3559): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@64cdc85
+12-30 05:09:09.377 W/InputManager-JNI(  551): Input channel object 'f80c8c7 Splash Screen com.akeakademi.ake_akademi (client)' was disposed without first being removed with the input manager!
+12-30 05:09:09.384 D/CoreBackPreview(  551): Window{f80c8c7 u0 Splash Screen com.akeakademi.ake_akademi EXITING}: Setting back callback null
+12-30 05:09:09.401 I/OpenGLRenderer( 3559): Davey! duration=1208ms; Flags=0, FrameTimelineVsyncId=135994, IntendedVsync=1275827220149, Vsync=1276810553443, InputEventId=0, HandleInputStart=1276874629095, AnimationStart=1276874630096, PerformTraversalsStart=1276874630227, DrawStart=1276874746730, FrameDeadline=1277243886759, FrameInterval=1276823428326, FrameStartTime=16666666, SyncQueued=1276875437449, SyncStart=1277203316279, IssueDrawCommandsStart=1277228057743, SwapBuffers=1277350790435, FrameCompleted=1277363741857, DequeueBufferDuration=3505, QueueBufferDuration=516359, GpuCompleted=1277363741857, SwapBuffersCompleted=1277351880529, DisplayPresentTime=0, CommandSubmissionCompleted=1277350790435, 
+12-30 05:09:09.541 D/EGL_emulation( 8066): app_time_stats: avg=256.80ms min=140.07ms max=477.15ms count=4
+12-30 05:09:09.572 D/EGL_emulation( 3559): app_time_stats: avg=1453.96ms min=8.89ms max=7002.65ms count=5
+12-30 05:09:10.521 D/StatusBarIconController( 3559): ignoring old pipeline callback because the new wifi icon is enabled
+12-30 05:09:10.623 E/tflite  ( 2743): third_party/tensorflow/lite/core/subgraph.cc:903 tensor.data.raw != nullptr was not true.
+12-30 05:09:10.640 D/EGL_emulation( 8066): app_time_stats: avg=92.90ms min=10.47ms max=230.60ms count=7
+12-30 05:09:10.646 D/ProfileInstaller( 8066): Installing profile for com.akeakademi.ake_akademi
+12-30 05:09:10.656 D/EGL_emulation( 3559): app_time_stats: avg=125.43ms min=6.60ms max=338.13ms count=7
+12-30 05:09:10.843 I/emi.ake_akademi( 8066): Background concurrent copying GC freed 201843(9908KB) AllocSpace objects, 3(60KB) LOS objects, 49% free, 2748KB/5497KB, paused 4.450ms,12us total 302.410ms
+12-30 05:09:11.055 D/StatusBarIconController( 3559): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 05:09:11.688 D/EGL_emulation( 8066): app_time_stats: avg=101.08ms min=7.89ms max=199.29ms count=9
+12-30 05:09:11.914 I/ControllerWrapperImpl( 2743): Done initializing en-us-x-hol-lstm-embedded
+12-30 05:09:12.704 D/EGL_emulation( 8066): app_time_stats: avg=70.07ms min=1.73ms max=120.30ms count=10
+12-30 05:09:13.685 D/StatusBarIconController( 3559): ignoring old pipeline callback because the new wifi icon is enabled
+12-30 05:09:13.717 D/EGL_emulation( 8066): app_time_stats: avg=164.83ms min=24.87ms max=504.27ms count=4
+12-30 05:09:14.870 D/EGL_emulation( 8066): app_time_stats: avg=441.19ms min=246.22ms max=636.16ms count=2
+12-30 05:09:14.967 D/CompatibilityChangeReporter(  551): Compat change id reported: 197654537; UID 10194; state: ENABLED
+12-30 05:09:15.306 D/FlutterJNI( 8066): Sending viewport metrics to the engine.
+12-30 05:09:15.602 D/EGL_emulation( 3559): app_time_stats: avg=3251.01ms min=154.02ms max=6348.00ms count=2
+12-30 05:09:16.175 W/gle.android.gms( 5908): Suspending all threads took: 13.961ms
+12-30 05:09:16.278 D/EGL_emulation( 8066): app_time_stats: avg=143.02ms min=34.40ms max=231.37ms count=6
+12-30 05:09:16.291 I/Choreographer( 3559): Skipped 32 frames!  The application may be doing too much work on its main thread.
+12-30 05:09:16.310 D/EGL_emulation( 3559): app_time_stats: avg=1119.09ms min=92.98ms max=5076.45ms count=5
+12-30 05:09:16.743 I/OpenGLRenderer( 3559): Davey! duration=961ms; Flags=0, FrameTimelineVsyncId=138184, IntendedVsync=1283843886495, Vsync=1284377219807, InputEventId=0, HandleInputStart=1284390867528, AnimationStart=1284390868299, PerformTraversalsStart=1284391418669, DrawStart=1284391650585, FrameDeadline=1284443886471, FrameInterval=1284390554802, FrameStartTime=16666666, SyncQueued=1284391685276, SyncStart=1284409464087, IssueDrawCommandsStart=1284410090901, SwapBuffers=1284411514772, FrameCompleted=1284822761440, DequeueBufferDuration=148752060, QueueBufferDuration=1456360, GpuCompleted=1284822761440, SwapBuffersCompleted=1284819723273, DisplayPresentTime=0, CommandSubmissionCompleted=1284411514772, 
+12-30 05:09:17.336 D/EGL_emulation( 3559): app_time_stats: avg=89.93ms min=2.34ms max=260.52ms count=8
+12-30 05:09:17.448 D/EGL_emulation( 8066): app_time_stats: avg=191.53ms min=76.92ms max=352.51ms count=6
+12-30 05:09:18.566 D/EGL_emulation( 8066): app_time_stats: avg=179.36ms min=101.30ms max=376.08ms count=6
+12-30 05:09:19.298 I/ImeTracker( 8066): com.akeakademi.ake_akademi:5e0d76b7: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-30 05:09:19.386 D/InputMethodManager( 8066): showSoftInput() view=io.flutter.embedding.android.FlutterView{2592e13 VFE...... .F....ID 0,0-720,1558 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-30 05:09:19.460 I/GoogleInputMethodService( 1613): GoogleInputMethodService.onFinishInput():3227 
+12-30 05:09:19.518 I/GoogleInputMethodService( 1613): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-30 05:09:19.520 I/GoogleInputMethodService( 1613): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8021(EmailAddress) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.akeakademi.ake_akademi fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, false)
+12-30 05:09:19.520 I/GoogleInputMethodService( 1613): GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-30 05:09:19.520 I/GoogleInputMethodService( 1613): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-30 05:09:19.539 I/GoogleInputMethodService( 1613): GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8021(EmailAddress) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.akeakademi.ake_akademi fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}]}, false)
+12-30 05:09:19.539 I/AppsFilter(  551): interaction: PackageSetting{df15b09 com.akeakademi.ake_akademi/10194} -> PackageSetting{b76b10e com.google.android.inputmethod.latin/10147} BLOCKED
+12-30 05:09:19.540 W/FillRequestEventLogger(  551): Couldn't find packageName: com.google.android.inputmethod.latin
+12-30 05:09:19.540 I/GoogleInputMethodService( 1613): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-30 05:09:19.548 W/ModuleManager( 1613): ModuleManager.loadModule():450 Module erj is not available
+12-30 05:09:19.549 I/DeviceModeUtil( 1613): DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-30 05:09:19.590 D/AutofillInlineSuggestionsRequestSession(  551): onCreateInlineSuggestionsRequestLocked called: 1073741824:-261513419@1090559632
+12-30 05:09:19.592 D/EGL_emulation( 8066): app_time_stats: avg=255.66ms min=145.45ms max=408.97ms count=4
+12-30 05:09:19.604 I/ImeTracker( 8066): com.akeakademi.ake_akademi:7e3b0ae6: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-30 05:09:19.605 D/InputMethodManager( 8066): showSoftInput() view=io.flutter.embedding.android.FlutterView{2592e13 VFE...... .F....ID 0,0-720,1558 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-30 05:09:19.679 W/InputConnectionWrapper( 1613): InputConnectionWrapper.recordDuration():1451 IPC IC_GET_SURROUNDING_TEXT took 128 ms
+12-30 05:09:19.682 I/InputContextChangeTracker( 1613): InputContextChangeTracker.fixLyingSelectionRangeFromSurroundingText():1497 fixLyingSelectionRangeFromSurroundingText(): [-1, -1]([-1, -1]) -> [0, 0]([0, 0])
+12-30 05:09:19.692 I/KeyboardViewUtil( 1613): KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+12-30 05:09:19.715 I/AndroidIME( 1613): AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8021(EmailAddress) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.akeakademi.ake_akademi fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], IncognitoMode = false, DeviceLocked = false
+12-30 05:09:19.728 I/Delight5Facilitator( 1613): Delight5Facilitator.initializeForIme():777 initializeForIme() : Locale = [en_US], layout = qwerty
+12-30 05:09:19.740 D/EGL_emulation( 8066): app_time_stats: avg=6244.81ms min=4247.06ms max=8242.57ms count=2
+12-30 05:09:19.752 I/VoiceInputManagerWrapper( 1613): VoiceInputManagerWrapper.cancelShutdown():55 cancelShutdown()
+12-30 05:09:19.756 I/VoiceInputManagerWrapper( 1613): VoiceInputManagerWrapper.syncLanguagePacks():67 syncLanguagePacks()
+12-30 05:09:19.803 I/SpeechFactory( 1613): SpeechRecognitionFactory.maybeScheduleAutoPackDownloadForFallback():205 maybeScheduleAutoPackDownloadForFallback()
+12-30 05:09:19.804 I/LatinIme( 1613): LatinIme.updateEnableInlineSuggestionsOnDecoderSideFlags():1003 inline flag updated to:false
+12-30 05:09:19.827 D/StatusBarIconController( 3559): ignoring old pipeline callback because the new wifi icon is enabled
+12-30 05:09:19.848 I/KeyboardWrapper( 1613): KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+12-30 05:09:19.852 I/FallbackOnDeviceRecognitionProvider( 1613): FallbackOnDeviceRecognitionProvider.maybeScheduleAutoPackDownload():195 maybeScheduleAutoPackDownload() for language tag en-US
+12-30 05:09:19.867 I/AssistStructure( 8066): Flattened final assist data: 432 bytes, containing 1 windows, 3 views
+12-30 05:09:19.868 D/AutofillSession(  551): createPendingIntent for request 24
+12-30 05:09:19.872 D/ContentCapturePerUserService(  551): Notified activity assist data for activity: Token{48234f2 ActivityRecord{2997742 u0 com.akeakademi.ake_akademi/.MainActivity t13}} without a session Id
+12-30 05:09:20.887 D/StatusBarIconController( 3559): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 05:09:21.358 D/EGL_emulation( 8066): app_time_stats: avg=851.39ms min=35.26ms max=1667.53ms count=2
+12-30 05:09:21.366 I/KeyboardViewUtil( 1613): KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 236 height for app when screen height:1516, header height:77 and isFullscreenMode:false, so the max keyboard body height is:1203
+12-30 05:09:21.377 I/DeviceModeUtil( 1613): DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-30 05:09:21.378 I/GoogleInputMethodService( 1613): GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_OPTIONAL
+12-30 05:09:21.378 I/GoogleInputMethodService( 1613): GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-30 05:09:21.378 I/GoogleInputMethodService( 1613): GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = BODY, shownType = SHOW_MANDATORY
+12-30 05:09:21.379 I/GoogleInputMethodService( 1613): GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-30 05:09:21.379 I/GoogleInputMethodService( 1613): GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = FLOATING_CANDIDATES, shownType = HIDE
+12-30 05:09:21.379 I/GoogleInputMethodService( 1613): GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+12-30 05:09:21.385 I/KeyboardViewUtil( 1613): KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 236 height for app when screen height:1516, header height:77 and isFullscreenMode:false, so the max keyboard body height is:1203
+12-30 05:09:21.389 I/DeviceModeUtil( 1613): DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-30 05:09:21.421 I/DeviceModeUtil( 1613): DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-30 05:09:21.421 I/KeyboardModeManager( 1613): KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=true
+12-30 05:09:21.422 I/NormalModeController( 1613): NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-30 05:09:21.422 I/NormalModeController( 1613): NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-30 05:09:21.429 I/KeyboardModeManager( 1613): KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=phone_device_size=default_enable_adaptive_text_editing=true_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-30 05:09:21.509 I/CurrentMicStatusHolder( 1613): CurrentMicStatusHolder.onStartInputView():79 Current Mic status = {MicIconHidden-EmailInputType,}
+12-30 05:09:21.510 I/VoiceImeExtension( 1613): VoiceImeExtension.shouldStartVoiceInputAutomatically():383 No private IME option set to start voice input.
+12-30 05:09:21.579 I/Choreographer( 1613): Skipped 122 frames!  The application may be doing too much work on its main thread.
+12-30 05:09:21.646 W/ProcessStats(  551): Tracking association SourceState{69ac32b com.google.android.inputmethod.latin/10147 BFgs #14628} whose proc state 4 is better than process ProcessState{6eed368 com.google.android.gms/10128 pkg=com.google.android.gms} proc state 14 (2 skipped)
+12-30 05:09:21.694 D/CoreBackPreview(  551): Window{5041975 u0 com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c51528, mPriority=0, mIsAnimationCallback=false}
+12-30 05:09:21.820 E/OpenGLRenderer( 1613): Unable to match the desired swap behavior.
+12-30 05:09:22.367 D/EGL_emulation( 8066): app_time_stats: avg=62.55ms min=7.04ms max=117.32ms count=9
+12-30 05:09:22.665 D/AutofillInlineSuggestionsRequestSession(  551): onInlineSuggestionsSessionInvalidated() called.
+12-30 05:09:22.675 D/InsetsController( 8066): show(ime(), fromIme=true)
+12-30 05:09:22.691 I/OpenGLRenderer( 1613): Davey! duration=3062ms; Flags=1, FrameTimelineVsyncId=138520, IntendedVsync=1287643891890, Vsync=1289677225020, InputEventId=0, HandleInputStart=1289691326555, AnimationStart=1289691327867, PerformTraversalsStart=1289691327987, DrawStart=1289927583343, FrameDeadline=1287660558556, FrameInterval=1289678064059, FrameStartTime=16666665, SyncQueued=1290049598606, SyncStart=1290059609311, IssueDrawCommandsStart=1290075721097, SwapBuffers=1290677383235, FrameCompleted=1290716620708, DequeueBufferDuration=35822145, QueueBufferDuration=2198386, GpuCompleted=1290716620708, SwapBuffersCompleted=1290716577975, DisplayPresentTime=7307985574138546689, CommandSubmissionCompleted=1290677383235, 
+12-30 05:09:22.772 W/Looper  ( 3559): Slow dispatch took 51ms wmshell.main h=android.os.Handler c=com.android.wm.shell.pip.PinnedStackListenerForwarder$PinnedTaskListenerImpl$$ExternalSyntheticLambda0@7bcb843 m=0
+12-30 05:09:22.775 W/Looper  ( 3559): Slow delivery took 53ms wmshell.main h=android.os.Handler c=com.android.wm.shell.pip.PinnedStackListenerForwarder$PinnedTaskListenerImpl$$ExternalSyntheticLambda2@2510ec0 m=0
+12-30 05:09:22.784 D/AutofillInlineSuggestionsRequestSession(  551): onInlineSuggestionsRequest() received: InlineSuggestionsRequest { maxSuggestionCount = 9, inlinePresentationSpecs = [InlinePresentationSpec { minSize = 74x77, maxSize = 420x77, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 74x77, maxSize = 420x77, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 74x77, maxSize = 420x77, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 74x77, maxSize = 420x77, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 74x77, maxSize = 420x77, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 74x77, maxSize = 420x77, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 74x77, maxSize = 420x77, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 74x77, maxSize = 420x77, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 74x77, maxSize = 420x77, style = Bundle[mParcelledData.dataSize=2816] }], hostPackageName = com.google.android.inputmethod.latin, supportedLocales = [en_US], extras = Bundle[EMPTY_PARCEL], hostInputToken = android.os.BinderProxy@e013c9b, hostDisplayId = 0, inlineTooltipPresentationSpec = null }
+12-30 05:09:22.789 W/TooltipLifecycleManager( 1613): TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+12-30 05:09:22.803 I/NormalModeController( 1613): NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-30 05:09:22.808 D/FlutterJNI( 8066): Sending viewport metrics to the engine.
+12-30 05:09:22.821 I/Delight5Decoder( 1613): Delight5DecoderWrapper.setKeyboardLayout():457 setKeyboardLayout()
+12-30 05:09:22.832 D/InsetsController( 8066): show(ime(), fromIme=true)
+12-30 05:09:22.833 I/ImeTracker( 8066): com.akeakademi.ake_akademi:7e3b0ae6: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-30 05:09:22.837 D/FlutterJNI( 8066): Sending viewport metrics to the engine.
+12-30 05:09:22.872 I/Choreographer( 1613): Skipped 68 frames!  The application may be doing too much work on its main thread.
+12-30 05:09:22.919 W/Looper  ( 3559): Drained
+12-30 05:09:22.919 D/EGL_emulation( 8066): app_time_stats: avg=3178.23ms min=3178.23ms max=3178.23ms count=1
+12-30 05:09:22.922 D/FlutterJNI( 8066): Sending viewport metrics to the engine.
+12-30 05:09:23.076 W/AutofillChimeraService( 5827): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+12-30 05:09:23.407 I/OpenGLRenderer( 1613): Davey! duration=1449ms; Flags=0, FrameTimelineVsyncId=138689, IntendedVsync=1289827225136, Vsync=1290960558424, InputEventId=0, HandleInputStart=1290979698363, AnimationStart=1290979699415, PerformTraversalsStart=1290979699535, DrawStart=1290983926283, FrameDeadline=1290743891581, FrameInterval=1290971161383, FrameStartTime=16666666, SyncQueued=1290986073422, SyncStart=1290998511586, IssueDrawCommandsStart=1290998855408, SwapBuffers=1291010333430, FrameCompleted=1291289083027, DequeueBufferDuration=227208201, QueueBufferDuration=342851, GpuCompleted=1291278099196, SwapBuffersCompleted=1291289083027, DisplayPresentTime=7506767704421067108, CommandSubmissionCompleted=1291010333430, 
+12-30 05:09:23.477 W/FillRequestEventLogger(  551): Shouldn't be logging AutofillFillRequestReported again for same event
+12-30 05:09:23.478 W/FillResponseEventLogger(  551): Shouldn't be logging AutofillFillRequestReported again for same event
+12-30 05:09:23.478 D/AutofillSession(  551): clearPendingIntentLocked
+12-30 05:09:23.484 D/AutofillUI(  551): destroySaveUiUiThread(): already destroyed
+12-30 05:09:23.484 D/AutofillInlineSuggestionsRequestSession(  551): onInlineSuggestionsResponseLocked called for:1073741824:-261513419@1090559632
+12-30 05:09:23.484 D/AutofillInlineSuggestionsRequestSession(  551): maybeNotifyFillUiEventLoked(): hasSuggestionToShow=false, mPreviousHasNonPinSuggestionShow=false
+12-30 05:09:23.484 D/AutofillInlineSuggestionsRequestSession(  551): Send inline response: 0
+12-30 05:09:23.494 V/InlineSuggestionRenderService( 1648): handleDestroySuggestionViews called for 0:1090559632
+12-30 05:09:23.505 D/EGL_emulation( 8066): app_time_stats: avg=124.66ms min=68.34ms max=169.89ms count=4
+12-30 05:09:23.552 I/Choreographer( 8066): Skipped 37 frames!  The application may be doing too much work on its main thread.
+12-30 05:09:23.556 I/ImeTracker( 8066): com.akeakademi.ake_akademi:5e0d76b7: onShown
+12-30 05:09:23.557 D/FlutterJNI( 8066): Sending viewport metrics to the engine.
+12-30 05:09:23.558 D/FlutterJNI( 8066): Sending viewport metrics to the engine.
+12-30 05:09:23.819 D/ActivityManager(  551): freezing 7480 com.google.android.permissioncontroller
+12-30 05:09:24.186 D/BoundBrokerSvc( 5908): onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-30 05:09:24.187 D/BoundBrokerSvc( 5908): Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-30 05:09:24.199 D/BoundBrokerSvc( 5908): onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-30 05:09:24.214 D/BoundBrokerSvc( 5908): onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-30 05:09:24.214 D/BoundBrokerSvc( 5908): Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-30 05:09:24.217 D/BoundBrokerSvc( 5908): onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-30 05:09:24.249 I/ImeTracker( 8066): com.akeakademi.ake_akademi:7d25c117: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-30 05:09:24.250 D/InputMethodManager( 8066): showSoftInput() view=io.flutter.embedding.android.FlutterView{2592e13 VFE...... .F...... 0,0-720,1558 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-30 05:09:24.273 D/InsetsController( 8066): show(ime(), fromIme=true)
+12-30 05:09:24.274 I/ImeTracker( 8066): com.akeakademi.ake_akademi:7d25c117: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-30 05:09:24.520 D/EGL_emulation( 8066): app_time_stats: avg=335.36ms min=134.05ms max=685.16ms count=3
+12-30 05:09:25.580 D/EGL_emulation( 8066): app_time_stats: avg=109.11ms min=18.99ms max=201.40ms count=8
+12-30 05:09:25.688 I/ImeTracker( 8066): com.akeakademi.ake_akademi:c61bfb9a: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-30 05:09:25.689 D/InputMethodManager( 8066): showSoftInput() view=io.flutter.embedding.android.FlutterView{2592e13 VFE...... .F...... 0,0-720,1558 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-30 05:09:25.775 D/InsetsController( 8066): show(ime(), fromIme=true)
+12-30 05:09:25.775 I/ImeTracker( 8066): com.akeakademi.ake_akademi:c61bfb9a: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-30 05:09:26.625 D/EGL_emulation( 8066): app_time_stats: avg=99.42ms min=9.59ms max=226.31ms count=8
+12-30 05:09:27.281 I/ImeTracker( 8066): com.akeakademi.ake_akademi:53cb20f3: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-30 05:09:27.306 I/GoogleInputMethodService( 1613): GoogleInputMethodService.onFinishInputView():2241 
+12-30 05:09:27.343 W/TooltipLifecycleManager( 1613): TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+12-30 05:09:27.352 I/InputBundle( 1613): InputBundle.consumeEvent():923 Skip consuming an event as keyboard status is 0
+12-30 05:09:27.378 I/KeyboardWrapper( 1613): KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+12-30 05:09:27.379 I/VoiceInputManagerWrapper( 1613): VoiceInputManagerWrapper.shutdown():77 shutdown()
+12-30 05:09:27.387 W/ModuleManager( 1613): ModuleManager.loadModule():450 Module jjj is not available
+12-30 05:09:27.387 I/AndroidIME( 1613): AbstractIme.onDeactivate():207 LatinIme.onDeactivate()
+12-30 05:09:27.396 I/NebulaeTrainingCacheMetricsProcessor( 1613): NebulaeTrainingCacheMetricsProcessor.processEndSession():447 No input action collection in this session, skip logging.
+12-30 05:09:27.485 W/WindowOnBackDispatcher( 8066): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@49165704 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@ad96205
+12-30 05:09:27.510 D/EGL_emulation( 1613): app_time_stats: avg=2331.77ms min=343.83ms max=4319.71ms count=2
+12-30 05:09:27.522 D/CoreBackPreview(  551): Window{5041975 u0 com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@93e3a5, mPriority=0, mIsAnimationCallback=false}
+12-30 05:09:27.568 D/FlutterJNI( 8066): Sending viewport metrics to the engine.
+12-30 05:09:27.619 D/FlutterJNI( 8066): Sending viewport metrics to the engine.
+12-30 05:09:27.670 D/EGL_emulation( 8066): app_time_stats: avg=1020.71ms min=78.28ms max=3589.75ms count=4
+12-30 05:09:27.675 D/EGL_emulation( 8066): app_time_stats: avg=160.14ms min=16.53ms max=292.06ms count=6
+12-30 05:09:27.795 W/Looper  ( 3559): Slow delivery took 90ms wmshell.main h=android.os.Handler c=com.android.wm.shell.pip.phone.PipController$$ExternalSyntheticLambda1@aba390e m=0
+12-30 05:09:28.023 W/Looper  ( 3559): Drained
+12-30 05:09:28.044 I/ImeTracker( 8066): com.akeakademi.ake_akademi:6811e227: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-30 05:09:28.050 I/ImeTracker(  551): com.akeakademi.ake_akademi:6811e227: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-30 05:09:28.051 I/ImeTracker( 8066): com.akeakademi.ake_akademi:53cb20f3: onHidden
+12-30 05:09:28.052 D/FlutterJNI( 8066): Sending viewport metrics to the engine.
+12-30 05:09:28.061 D/FlutterJNI( 8066): Sending viewport metrics to the engine.
+12-30 05:09:28.081 I/GoogleInputMethodService( 1613): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.akeakademi.ake_akademi fieldId=0 fieldName=null extras=null}, true)
+12-30 05:09:28.082 I/GoogleInputMethodService( 1613): GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-30 05:09:28.094 I/GoogleInputMethodService( 1613): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-30 05:09:28.094 W/SessionManager( 1613): SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-30 05:09:28.368 I/OpenGLRenderer( 8066): Davey! duration=720ms; Flags=0, FrameTimelineVsyncId=139668, IntendedVsync=1295727219353, Vsync=1296110552671, InputEventId=0, HandleInputStart=1296139458695, AnimationStart=1296139461870, PerformTraversalsStart=1296178693550, DrawStart=1296179045805, FrameDeadline=1296243885999, FrameInterval=1296122006702, FrameStartTime=16666666, SyncQueued=1296179414895, SyncStart=1296179587252, IssueDrawCommandsStart=1296179907789, SwapBuffers=1296208815251, FrameCompleted=1296447962435, DequeueBufferDuration=2006885, QueueBufferDuration=3605983, GpuCompleted=1296447962435, SwapBuffersCompleted=1296228300530, DisplayPresentTime=72904454231491268, CommandSubmissionCompleted=1296208815251, 
+12-30 05:09:28.717 D/EGL_emulation( 8066): app_time_stats: avg=253.45ms min=136.24ms max=379.50ms count=4
+12-30 05:09:29.210 I/WorkerManager( 2059): dispose()
+12-30 05:09:29.214 W/A       ( 2059): Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-30 05:09:29.917 D/EGL_emulation( 8066): app_time_stats: avg=171.35ms min=129.18ms max=284.98ms count=7
+12-30 05:09:30.183 I/GoogleInputMethodService( 1613): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x2(Number) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.akeakademi.ake_akademi fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+12-30 05:09:30.189 I/GoogleInputMethodService( 1613): GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-30 05:09:30.189 I/GoogleInputMethodService( 1613): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-30 05:09:30.190 W/SessionManager( 1613): SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-30 05:09:30.199 I/HardKeyTracker( 1613): HardKeyTracker.unregisterKeySequence():88 Unregister key sequence hox{callback=bxi@10ddbd2, lastModifier=0, keyCodes=[57, 57], actions=[1, 0]}
+12-30 05:09:30.201 I/HardKeyTracker( 1613): HardKeyTracker.unregisterKeySequence():88 Unregister key sequence hox{callback=bxi@10ddbd2, lastModifier=0, keyCodes=[58, 58], actions=[1, 0]}
+12-30 05:09:30.239 I/ImeTracker( 8066): com.akeakademi.ake_akademi:8707d739: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-30 05:09:30.243 D/InputMethodManager( 8066): showSoftInput() view=io.flutter.embedding.android.FlutterView{2592e13 VFE...... .F...... 0,0-720,1558 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-30 05:09:30.275 I/GoogleInputMethodService( 1613): GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x2(Number) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.akeakademi.ake_akademi fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}]}, false)
+12-30 05:09:30.277 I/GoogleInputMethodService( 1613): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-30 05:09:30.278 W/ModuleManager( 1613): ModuleManager.loadModule():450 Module erj is not available
+12-30 05:09:30.288 I/DeviceModeUtil( 1613): DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-30 05:09:30.299 I/AppsFilter(  551): interaction: PackageSetting{df15b09 com.akeakademi.ake_akademi/10194} -> PackageSetting{b76b10e com.google.android.inputmethod.latin/10147} BLOCKED
+12-30 05:09:30.300 W/FillRequestEventLogger(  551): Couldn't find packageName: com.google.android.inputmethod.latin
+12-30 05:09:30.716 D/AutofillInlineSuggestionsRequestSession(  551): onCreateInlineSuggestionsRequestLocked called: 1073741824:-601068418@1051535150
+12-30 05:09:30.967 E/InputConnectionWrapper( 1613): InputConnectionWrapper.waitForInputConnectionFutureInternal():1530 Failed to get the input connection call's result.
+12-30 05:09:30.967 E/InputConnectionWrapper( 1613): java.util.concurrent.TimeoutException: Waited 500 milliseconds (plus 164 milliseconds, 91642 nanoseconds delay) for muo@e90890d[status=PENDING, info=[task=[running=[RUNNING ON ICWrapper-1], huw@a5a80c2]]]
+12-30 05:09:30.967 E/InputConnectionWrapper( 1613): 	at mrp.get(PG:46)
+12-30 05:09:30.967 E/InputConnectionWrapper( 1613): 	at hvf.h(PG:1)
+12-30 05:09:30.967 E/InputConnectionWrapper( 1613): 	at hvf.w(PG:5)
+12-30 05:09:30.967 E/InputConnectionWrapper( 1613): 	at pgk.n(PG:6)
+12-30 05:09:30.967 E/InputConnectionWrapper( 1613): 	at hvo.z(PG:1)
+12-30 05:09:30.967 E/InputConnectionWrapper( 1613): 	at hvo.m(PG:1)
+12-30 05:09:30.967 E/InputConnectionWrapper( 1613): 	at hvf.r(PG:2)
+12-30 05:09:30.967 E/InputConnectionWrapper( 1613): 	at btv.q(PG:113)
+12-30 05:09:30.967 E/InputConnectionWrapper( 1613): 	at dfg.onStartInputView(PG:30)
+12-30 05:09:30.967 E/InputConnectionWrapper( 1613): 	at android.inputmethodservice.InputMethodService.startViews(InputMethodService.java:2965)
+12-30 05:09:30.967 E/InputConnectionWrapper( 1613): 	at android.inputmethodservice.InputMethodService.showWindow(InputMethodService.java:2873)
+12-30 05:09:30.967 E/InputConnectionWrapper( 1613): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.showSoftInput(InputMethodService.java:973)
+12-30 05:09:30.967 E/InputConnectionWrapper( 1613): 	at dff.showSoftInput(PG:2)
+12-30 05:09:30.967 E/InputConnectionWrapper( 1613): 	at android.inputmethodservice.InputMethodService$InputMethodImpl.showSoftInputWithToken(InputMethodService.java:940)
+12-30 05:09:30.967 E/InputConnectionWrapper( 1613): 	at android.inputmethodservice.IInputMethodWrapper.executeMessage(IInputMethodWrapper.java:228)
+12-30 05:09:30.967 E/InputConnectionWrapper( 1613): 	at com.android.internal.os.HandlerCaller$MyHandler.handleMessage(HandlerCaller.java:44)
+12-30 05:09:30.967 E/InputConnectionWrapper( 1613): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-30 05:09:30.967 E/InputConnectionWrapper( 1613): 	at android.os.Looper.loopOnce(Looper.java:205)
+12-30 05:09:30.967 E/InputConnectionWrapper( 1613): 	at android.os.Looper.loop(Looper.java:294)
+12-30 05:09:30.967 E/InputConnectionWrapper( 1613): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-30 05:09:30.967 E/InputConnectionWrapper( 1613): 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 05:09:30.967 E/InputConnectionWrapper( 1613): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-30 05:09:30.967 E/InputConnectionWrapper( 1613): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-30 05:09:30.968 W/InputConnectionWrapper( 1613): InputConnectionWrapper.recordDuration():1451 IPC IC_GET_SURROUNDING_TEXT took 686 ms
+12-30 05:09:30.971 D/SharedPreferencesImpl( 1613): Time required to fsync /data/user_de/0/com.google.android.inputmethod.latin/shared_prefs/com.google.android.inputmethod.latin_preferences.xml: [<1: 0, <2: 2, <4: 4, <8: 5, <16: 12, <32: 14, <64: 8, <128: 7, <256: 3, <512: 2, <1024: 2, <2048: 0, <4096: 0, <8192: 0, <16384: 0, >=16384: 0]
+12-30 05:09:30.981 D/ActivityManager(  551): freezing 7464 com.android.keychain
+12-30 05:09:30.995 D/ActivityManager(  551): freezing 7390 com.google.process.gapps
+12-30 05:09:31.021 D/ActivityManager(  551): freezing 7322 com.android.settings
+12-30 05:09:31.049 I/KeyboardViewUtil( 1613): KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+12-30 05:09:31.053 D/StatusBarIconController( 3559): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 05:09:31.054 I/ImeTracker( 8066): com.akeakademi.ake_akademi:d620d224: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-30 05:09:31.055 D/InputMethodManager( 8066): showSoftInput() view=io.flutter.embedding.android.FlutterView{2592e13 VFE...... .F...... 0,0-720,1558 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-30 05:09:31.068 D/EGL_emulation( 8066): app_time_stats: avg=181.82ms min=22.37ms max=415.34ms count=6
+12-30 05:09:31.075 I/KeyboardViewUtil( 1613): KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 236 height for app when screen height:1516, header height:77 and isFullscreenMode:false, so the max keyboard body height is:1203
+12-30 05:09:31.080 W/Keyboard( 1613): Keyboard.getKeyboardViewHelper():619 null helper is returned: keyboardDef=iia{className=.latin.keyboard.LatinNumberKeyboard, id=#0x7f0b063e, initialStates=0, keyboardViewDefs=[iit{direction=LOCALE, id=#0x7f0b0132, isScalable=false, layoutId=#0x7f0e0403, type=HEADER, touchable=true}, iit{direction=null, id=#0x7f0b0132, isScalable=true, layoutId=#0x7f0e044c, type=BODY, touchable=true}], keyTextSizeRatio=1.0, persistentStates=0, persistentStatesPrefKey=null, popupBubbleLayoutId=#0x7f0e04dd, recentKeyLayoutId=0, recentKeyPopupLayoutId=0, recentKeyType=null, rememberRecentKey=NONE, sessionStates=0}, type=FLOATING_CANDIDATES, helpersCreated=[hzo@94e2c81, hzo@49e7126, null], 
+12-30 05:09:31.081 I/GoogleInputMethodService( 1613): GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = HIDE
+12-30 05:09:31.081 I/GoogleInputMethodService( 1613): GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+12-30 05:09:31.081 I/GoogleInputMethodService( 1613): GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = BODY, shownType = SHOW_MANDATORY
+12-30 05:09:31.081 I/GoogleInputMethodService( 1613): GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-30 05:09:31.081 W/Keyboard( 1613): Keyboard.getKeyboardViewHelper():619 null helper is returned: keyboardDef=iia{className=.latin.keyboard.LatinNumberKeyboard, id=#0x7f0b063e, initialStates=0, keyboardViewDefs=[iit{direction=LOCALE, id=#0x7f0b0132, isScalable=false, layoutId=#0x7f0e0403, type=HEADER, touchable=true}, iit{direction=null, id=#0x7f0b0132, isScalable=true, layoutId=#0x7f0e044c, type=BODY, touchable=true}], keyTextSizeRatio=1.0, persistentStates=0, persistentStatesPrefKey=null, popupBubbleLayoutId=#0x7f0e04dd, recentKeyLayoutId=0, recentKeyPopupLayoutId=0, recentKeyType=null, rememberRecentKey=NONE, sessionStates=0}, type=FLOATING_CANDIDATES, helpersCreated=[hzo@94e2c81, hzo@49e7126, null], 
+12-30 05:09:31.082 I/GoogleInputMethodService( 1613): GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = FLOATING_CANDIDATES, shownType = HIDE
+12-30 05:09:31.082 I/GoogleInputMethodService( 1613): GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+12-30 05:09:31.084 I/DeviceModeUtil( 1613): DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-30 05:09:31.090 I/AssistStructure( 8066): Flattened final assist data: 428 bytes, containing 1 windows, 3 views
+12-30 05:09:31.091 D/AutofillSession(  551): createPendingIntent for request 25
+12-30 05:09:31.092 D/ContentCapturePerUserService(  551): Notified activity assist data for activity: Token{48234f2 ActivityRecord{2997742 u0 com.akeakademi.ake_akademi/.MainActivity t13}} without a session Id
+12-30 05:09:31.097 I/DeviceModeUtil( 1613): DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-30 05:09:31.097 I/KeyboardModeManager( 1613): KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=true
+12-30 05:09:31.097 I/NormalModeController( 1613): NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-30 05:09:31.098 I/NormalModeController( 1613): NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-30 05:09:31.104 I/KeyboardModeManager( 1613): KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=phone_device_size=default_enable_adaptive_text_editing=true_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-30 05:09:31.115 I/CurrentMicStatusHolder( 1613): CurrentMicStatusHolder.onStartInputView():79 Current Mic status = {MicIconHidden-SettingOff,MicIconHidden-PasswordOrNumberOrDateInputType,}
+12-30 05:09:31.117 I/VoiceImeExtension( 1613): VoiceImeExtension.shouldStartVoiceInputAutomatically():383 No private IME option set to start voice input.
+12-30 05:09:31.119 I/Choreographer( 1613): Skipped 49 frames!  The application may be doing too much work on its main thread.
+12-30 05:09:31.152 D/CoreBackPreview(  551): Window{5041975 u0 com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b55e7d2, mPriority=0, mIsAnimationCallback=false}
+12-30 05:09:31.216 E/OpenGLRenderer( 1613): Unable to match the desired swap behavior.
+12-30 05:09:31.294 D/BoundBrokerSvc( 5908): onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-30 05:09:31.294 D/BoundBrokerSvc( 5908): Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-30 05:09:31.313 D/BoundBrokerSvc( 5908): onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-30 05:09:31.616 D/AutofillInlineSuggestionsRequestSession(  551): onInlineSuggestionsSessionInvalidated() called.
+12-30 05:09:31.630 D/AutofillInlineSuggestionsRequestSession(  551): onInlineSuggestionsRequest() received: InlineSuggestionsRequest { maxSuggestionCount = 9, inlinePresentationSpecs = [InlinePresentationSpec { minSize = 74x77, maxSize = 420x77, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 74x77, maxSize = 420x77, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 74x77, maxSize = 420x77, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 74x77, maxSize = 420x77, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 74x77, maxSize = 420x77, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 74x77, maxSize = 420x77, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 74x77, maxSize = 420x77, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 74x77, maxSize = 420x77, style = Bundle[mParcelledData.dataSize=2816] }, InlinePresentationSpec { minSize = 74x77, maxSize = 420x77, style = Bundle[mParcelledData.dataSize=2816] }], hostPackageName = com.google.android.inputmethod.latin, supportedLocales = [en_US], extras = Bundle[EMPTY_PARCEL], hostInputToken = android.os.BinderProxy@e013c9b, hostDisplayId = 0, inlineTooltipPresentationSpec = null }
+12-30 05:09:31.646 D/InsetsController( 8066): show(ime(), fromIme=true)
+12-30 05:09:31.709 W/ProcessStats(  551): Tracking association SourceState{8ceb8d1 com.google.android.gms.persistent/10128 BFgs #14662} whose proc state 4 is better than process ProcessState{6eed368 com.google.android.gms/10128 pkg=com.google.android.gms} proc state 14 (60 skipped)
+12-30 05:09:31.735 W/Looper  (  551): Slow dispatch took 101ms main h=android.os.Handler c=com.android.internal.infra.ServiceConnector$Impl$$ExternalSyntheticLambda2@4cb8891 m=0
+12-30 05:09:31.785 D/InsetsController( 8066): show(ime(), fromIme=true)
+12-30 05:09:31.791 I/ImeTracker( 8066): com.akeakademi.ake_akademi:d620d224: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-30 05:09:31.839 D/FlutterJNI( 8066): Sending viewport metrics to the engine.
+12-30 05:09:31.850 D/BoundBrokerSvc( 5908): onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-30 05:09:31.850 D/BoundBrokerSvc( 5908): Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-30 05:09:31.862 D/BoundBrokerSvc( 5908): onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-30 05:09:31.868 D/EGL_emulation( 8066): app_time_stats: avg=1398.71ms min=79.85ms max=3738.77ms count=3
+12-30 05:09:31.887 D/FlutterJNI( 8066): Sending viewport metrics to the engine.
+12-30 05:09:31.937 W/AutofillChimeraService( 5827): Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+12-30 05:09:31.962 D/StatusBarIconController( 3559): ignoring old pipeline callback because the new wifi icon is enabled
+12-30 05:09:31.975 W/FillRequestEventLogger(  551): Shouldn't be logging AutofillFillRequestReported again for same event
+12-30 05:09:31.976 W/FillResponseEventLogger(  551): Shouldn't be logging AutofillFillRequestReported again for same event
+12-30 05:09:31.976 D/AutofillSession(  551): clearPendingIntentLocked
+12-30 05:09:31.976 D/AutofillInlineSuggestionsRequestSession(  551): onInlineSuggestionsResponseLocked called for:1073741824:-601068418@1051535150
+12-30 05:09:31.976 D/AutofillInlineSuggestionsRequestSession(  551): maybeNotifyFillUiEventLoked(): hasSuggestionToShow=false, mPreviousHasNonPinSuggestionShow=false
+12-30 05:09:31.977 D/AutofillInlineSuggestionsRequestSession(  551): Send inline response: 0
+12-30 05:09:31.981 V/InlineSuggestionRenderService( 1648): handleDestroySuggestionViews called for 0:1051535150
+12-30 05:09:31.990 D/AutofillUI(  551): destroySaveUiUiThread(): already destroyed
+12-30 05:09:32.149 I/OpenGLRenderer( 1613): Davey! duration=863ms; Flags=0, FrameTimelineVsyncId=139919, IntendedVsync=1299277219211, Vsync=1299743885859, InputEventId=0, HandleInputStart=1299795380147, AnimationStart=1299795380748, PerformTraversalsStart=1299795380868, DrawStart=1299797078197, FrameDeadline=1299293885877, FrameInterval=1299744638492, FrameStartTime=16666666, SyncQueued=1299801414268, SyncStart=1299898359186, IssueDrawCommandsStart=1299899930237, SwapBuffers=1300128192187, FrameCompleted=1300237383382, DequeueBufferDuration=107247439, QueueBufferDuration=276442, GpuCompleted=1300235500085, SwapBuffersCompleted=1300237383382, DisplayPresentTime=8392569455258464865, CommandSubmissionCompleted=1300128192187, 
+12-30 05:09:32.303 I/ImeTracker( 8066): com.akeakademi.ake_akademi:8707d739: onShown
+12-30 05:09:32.305 D/FlutterJNI( 8066): Sending viewport metrics to the engine.
+12-30 05:09:32.309 D/EGL_emulation( 8066): app_time_stats: avg=132.23ms min=23.38ms max=281.20ms count=7
+12-30 05:09:32.335 D/FlutterJNI( 8066): Sending viewport metrics to the engine.
+12-30 05:09:32.443 W/.apps.wellbeing( 7446): Suspending all threads took: 14.025ms
+12-30 05:09:33.427 I/ImeTracker( 8066): com.akeakademi.ake_akademi:dca60e13: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-30 05:09:33.429 D/InputMethodManager( 8066): showSoftInput() view=io.flutter.embedding.android.FlutterView{2592e13 VFE...... .F...... 0,0-720,1558 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-30 05:09:33.455 D/InsetsController( 8066): show(ime(), fromIme=true)
+12-30 05:09:33.455 I/ImeTracker( 8066): com.akeakademi.ake_akademi:dca60e13: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-30 05:09:33.558 D/EGL_emulation( 8066): app_time_stats: avg=119.11ms min=2.51ms max=292.07ms count=9
+12-30 05:09:33.633 D/ActivityManager(  551): sync unfroze 2984 com.google.android.dialer for 6
+12-30 05:09:33.808 E/FrameTracker( 8066): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+12-30 05:09:33.917 W/TimedProcessReaper( 2984): Memory state is: 230
+12-30 05:09:34.418 I/DialerTimeKeeperDbRefreshingWorker( 2984): com.android.dialer.timekeeper.impl.worker.TimeKeeperDbRefreshingWorker.startWork:64 enter
+12-30 05:09:34.428 I/WM-WorkerWrapper( 2984): Worker result SUCCESS for Work [ id=db3d7cef-20bc-4247-92aa-7b218bf611af, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.timekeeper.impl.worker.TimeKeeperDbRefreshingWorker } ]
+12-30 05:09:34.530 I/ImeTracker( 8066): com.akeakademi.ake_akademi:8f45361e: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-30 05:09:34.535 D/InputMethodManager( 8066): showSoftInput() view=io.flutter.embedding.android.FlutterView{2592e13 VFE...... .F...... 0,0-720,1558 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-30 05:09:34.557 D/InsetsController( 8066): show(ime(), fromIme=true)
+12-30 05:09:34.558 I/ImeTracker( 8066): com.akeakademi.ake_akademi:8f45361e: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-30 05:09:34.666 D/EGL_emulation( 8066): app_time_stats: avg=95.70ms min=19.36ms max=124.65ms count=9
+12-30 05:09:35.688 D/EGL_emulation( 8066): app_time_stats: avg=338.41ms min=121.77ms max=762.10ms count=3
+12-30 05:09:36.741 D/EGL_emulation( 8066): app_time_stats: avg=85.87ms min=11.79ms max=125.87ms count=10
+12-30 05:09:36.829 I/ImeTracker( 8066): com.akeakademi.ake_akademi:f3934e03: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-30 05:09:36.869 I/GoogleInputMethodService( 1613): GoogleInputMethodService.onFinishInputView():2241 
+12-30 05:09:36.877 W/TooltipLifecycleManager( 1613): TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+12-30 05:09:36.904 W/WindowOnBackDispatcher( 8066): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@49165704 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@d04f2b2
+12-30 05:09:36.976 D/CoreBackPreview(  551): Window{5041975 u0 com.akeakademi.ake_akademi/com.akeakademi.ake_akademi.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b201885, mPriority=0, mIsAnimationCallback=false}
+12-30 05:09:37.147 D/ActivityManager(  551): freezing 7446 com.google.android.apps.wellbeing
+12-30 05:09:37.212 D/FlutterJNI( 8066): Sending viewport metrics to the engine.
+12-30 05:09:37.269 D/FlutterJNI( 8066): Sending viewport metrics to the engine.
+12-30 05:09:37.312 D/EGL_emulation( 8066): app_time_stats: avg=1813.82ms min=183.46ms max=4973.59ms count=3
+12-30 05:09:37.433 W/Looper  ( 3559): Slow delivery took 49ms wmshell.main h=android.os.Handler c=com.android.wm.shell.pip.phone.PipController$$ExternalSyntheticLambda1@aba390e m=0
+12-30 05:09:37.445 D/FlutterJNI( 8066): Sending viewport metrics to the engine.
+12-30 05:09:37.466 W/Looper  ( 3559): Drained
+12-30 05:09:37.735 I/ImeTracker( 8066): com.akeakademi.ake_akademi:e8bc227: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-30 05:09:37.737 I/ImeTracker(  551): com.akeakademi.ake_akademi:e8bc227: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-30 05:09:37.738 I/ImeTracker( 8066): com.akeakademi.ake_akademi:f3934e03: onHidden
+12-30 05:09:37.740 D/FlutterJNI( 8066): Sending viewport metrics to the engine.
+12-30 05:09:37.741 D/FlutterJNI( 8066): Sending viewport metrics to the engine.
+12-30 05:09:37.753 D/FlutterJNI( 8066): Sending viewport metrics to the engine.
+12-30 05:09:37.757 I/GoogleInputMethodService( 1613): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.akeakademi.ake_akademi fieldId=0 fieldName=null extras=null}, true)
+12-30 05:09:37.757 I/GoogleInputMethodService( 1613): GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-30 05:09:37.763 I/GoogleInputMethodService( 1613): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-30 05:09:37.767 W/SessionManager( 1613): SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-30 05:09:37.774 I/HardKeyTracker( 1613): HardKeyTracker.registerKeySequence():62 Register key sequence hox{callback=eac@6533b27, lastModifier=0, keyCodes=[57, 57], actions=[1, 0]}
+12-30 05:09:37.774 I/HardKeyTracker( 1613): HardKeyTracker.registerKeySequence():62 Register key sequence hox{callback=eac@1589e72, lastModifier=0, keyCodes=[58, 58], actions=[1, 0]}
+12-30 05:09:37.820 D/EGL_emulation( 8066): app_time_stats: avg=168.89ms min=87.59ms max=264.68ms count=5
+12-30 05:09:38.249 W/Looper  (  551): Slow delivery took 206ms main h=android.os.Handler c=com.android.server.inputmethod.ImeTrackerService$$ExternalSyntheticLambda1@8ceb801 m=0
+12-30 05:09:38.270 D/StatusBarIconController( 3559): ignoring old pipeline callback because the new wifi icon is enabled
+12-30 05:09:38.621 E/FrameTracker( 8066): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+12-30 05:09:38.950 D/EGL_emulation( 8066): app_time_stats: avg=162.01ms min=25.22ms max=266.83ms count=5
+12-30 05:09:40.199 D/EGL_emulation( 8066): app_time_stats: avg=208.02ms min=127.49ms max=409.74ms count=6
+12-30 05:09:40.240 W/Looper  (  551): Drained
+12-30 05:09:40.306 D/EGL_emulation( 8066): app_time_stats: avg=683.11ms min=8.79ms max=2465.98ms count=4
+12-30 05:09:40.790 D/StatusBarIconController( 3559): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 05:09:41.236 D/EGL_emulation( 8066): app_time_stats: avg=113.50ms min=29.19ms max=282.31ms count=8
+12-30 05:09:41.337 D/StatusBarIconController( 3559): ignoring old pipeline callback because the new wifi icon is enabled
+12-30 05:09:41.390 I/flutter ( 8066): AKE_UCTAN|geçti: DIL: günün iki konusu sitede ve uygulamada aynı
+12-30 05:09:42.379 D/EGL_emulation( 8066): app_time_stats: avg=125.39ms min=13.23ms max=212.08ms count=9
+12-30 05:09:42.845 E/FrameTracker( 8066): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+12-30 05:09:43.501 D/EGL_emulation( 8066): app_time_stats: avg=127.13ms min=23.06ms max=438.21ms count=8
+12-30 05:09:44.498 D/ActivityManager(  551): freezing 2984 com.google.android.dialer
+12-30 05:09:44.594 D/EGL_emulation( 8066): app_time_stats: avg=136.58ms min=125.46ms max=158.23ms count=8
+12-30 05:09:45.949 D/EGL_emulation( 8066): app_time_stats: avg=217.71ms min=3.08ms max=357.44ms count=5
+12-30 05:09:46.532 W/WindowOnBackDispatcher( 8066): OnBackInvokedCallback is not enabled for the application.
+12-30 05:09:46.532 W/WindowOnBackDispatcher( 8066): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-30 05:09:46.928 D/EGL_emulation( 8066): app_time_stats: avg=6621.04ms min=6621.04ms max=6621.04ms count=1
+12-30 05:09:46.984 W/ProcessStats(  551): Tracking association SourceState{8ceb8d1 com.google.android.gms.persistent/10128 BFgs #14685} whose proc state 4 is better than process ProcessState{6eed368 com.google.android.gms/10128 pkg=com.google.android.gms} proc state 14 (39 skipped)
+12-30 05:09:47.119 D/EGL_emulation( 8066): app_time_stats: avg=166.93ms min=132.07ms max=232.24ms count=7
+12-30 05:09:47.409 I/VoiceInputManagerWrapper( 1613): VoiceInputManagerWrapper.shutdownVoiceInternal():95 shutdownVoiceInternal()
+12-30 05:09:48.315 E/FrameTracker( 8066): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+12-30 05:09:48.333 D/EGL_emulation( 8066): app_time_stats: avg=96.86ms min=8.54ms max=235.97ms count=11
+12-30 05:09:49.535 D/EGL_emulation( 8066): app_time_stats: avg=171.67ms min=130.18ms max=404.61ms count=7
+12-30 05:09:50.379 D/StatusBarIconController( 3559): ignoring old pipeline callback because the new wifi icon is enabled
+12-30 05:09:50.659 D/EGL_emulation( 8066): app_time_stats: avg=280.79ms min=145.06ms max=515.68ms count=4
+12-30 05:09:50.744 D/StatusBarIconController( 3559): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 05:09:51.814 D/EGL_emulation( 8066): app_time_stats: avg=165.01ms min=126.85ms max=248.73ms count=7
+12-30 05:09:52.875 D/EGL_emulation( 8066): app_time_stats: avg=150.10ms min=9.75ms max=427.19ms count=7
+12-30 05:09:53.421 D/StatusBarIconController( 3559): ignoring old pipeline callback because the new wifi icon is enabled
+12-30 05:09:54.306 W/BpBinder( 8126): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 05:09:54.306 W/ProcessState( 8126): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 05:09:54.577 I/servicemanager(    0): Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 05:09:54.438 I/hwservicemanager(  160): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 05:09:54.439 I/Gralloc4( 8126): mapper 4.x is not supported
+12-30 05:09:54.742 I/flutter ( 8066): AKE_UCTAN|geçti: yeni uygulama + eski sunucu: karışık test AÇILMIYOR, hata ekranı çıkıyor; hak ve oturum değişmiyor
+12-30 05:09:54.934 D/EGL_emulation( 8066): app_time_stats: avg=303.44ms min=83.76ms max=1185.29ms count=6
+12-30 05:09:55.962 D/EGL_emulation( 8066): app_time_stats: avg=9034.52ms min=9034.52ms max=9034.52ms count=1
+12-30 05:09:56.037 D/EGL_emulation( 8066): app_time_stats: avg=119.89ms min=34.69ms max=189.19ms count=8
+12-30 05:09:57.257 D/ActivityManager(  551): freezing 5908 com.google.android.gms
+12-30 05:09:57.404 D/EGL_emulation( 8066): app_time_stats: avg=147.26ms min=23.94ms max=377.13ms count=5
+12-30 05:09:58.068 W/WindowOnBackDispatcher( 8066): OnBackInvokedCallback is not enabled for the application.
+12-30 05:09:58.068 W/WindowOnBackDispatcher( 8066): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-30 05:09:58.202 D/EGL_emulation( 8066): app_time_stats: avg=2239.72ms min=2239.72ms max=2239.72ms count=1
+12-30 05:09:58.478 D/EGL_emulation( 8066): app_time_stats: avg=199.51ms min=53.96ms max=633.36ms count=5
+12-30 05:09:59.424 D/EGL_emulation( 8066): app_time_stats: avg=1221.43ms min=1221.43ms max=1221.43ms count=1
+12-30 05:09:59.595 D/EGL_emulation( 8066): app_time_stats: avg=104.60ms min=9.48ms max=194.71ms count=10
+12-30 05:10:00.755 D/EGL_emulation( 3559): app_time_stats: avg=14951.93ms min=101.63ms max=44561.68ms count=3
+12-30 05:10:00.771 I/AiAiEcho( 1784): Predicting[0]: 
+12-30 05:10:00.772 I/AiAiEcho( 1784): EchoTargets: 
+12-30 05:10:00.772 I/AiAiEcho( 1784): Filtered by AiAi flag check: 
+12-30 05:10:00.773 I/AiAiEcho( 1784): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-30 05:10:00.779 I/AiAiEcho( 1784): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 05:10:00.782 W/PageIndicator( 3559): Total number of pages invalid: 0. Assuming 1 page.
+12-30 05:10:00.965 D/StatusBarIconController( 3559): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 05:10:01.022 D/EGL_emulation( 8066): app_time_stats: avg=475.84ms min=290.19ms max=653.34ms count=3
+12-30 05:10:01.317 I/flutter ( 8066): AKE_UCTAN|geçti: ders seçerek başlayan olağan test açılıyor; gösterilen 5 hak, düşen 5
+12-30 05:10:02.119 D/EGL_emulation( 8066): app_time_stats: avg=125.29ms min=65.36ms max=200.09ms count=8
+12-30 05:10:03.238 D/EGL_emulation( 8066): app_time_stats: avg=152.71ms min=89.99ms max=235.79ms count=7
+12-30 05:10:03.248 W/BpBinder( 8132): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 05:10:03.250 W/ProcessState( 8132): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 05:10:03.252 I/flutter ( 8066): AKE_UCTAN|TAMAM
+12-30 05:10:03.491 I/servicemanager(    0): Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 05:10:03.348 I/hwservicemanager(  160): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 05:10:03.349 I/Gralloc4( 8132): mapper 4.x is not supported
+12-30 05:10:03.509 I/flutter ( 8066): 00:58 +1: (tearDownAll)
+12-30 05:10:03.548 I/flutter ( 8066): 00:58 +2: All tests passed!
+12-30 05:10:04.293 D/EGL_emulation( 8066): app_time_stats: avg=93.25ms min=6.06ms max=325.97ms count=10
+12-30 05:10:05.430 W/healthd (    0): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-30 05:10:05.322 D/EGL_emulation( 8066): app_time_stats: avg=199.21ms min=11.75ms max=669.93ms count=5
+12-30 05:10:06.358 D/EGL_emulation( 8066): app_time_stats: avg=67.00ms min=6.47ms max=147.17ms count=13
+12-30 05:10:07.521 D/EGL_emulation( 8066): app_time_stats: avg=80.18ms min=6.18ms max=219.51ms count=13
+12-30 05:10:08.220 D/WifiNl80211Manager(  551): Scan result ready event
+12-30 05:10:08.220 D/WifiNative(  551): Scan result ready event
+12-30 05:10:08.583 D/EGL_emulation( 8066): app_time_stats: avg=80.61ms min=10.75ms max=267.27ms count=9
+12-30 05:10:08.626 D/StatusBarIconController( 3559): ignoring old pipeline callback because the new wifi icon is enabled
+12-30 05:10:09.729 D/EGL_emulation( 8066): app_time_stats: avg=67.79ms min=3.98ms max=148.83ms count=13
+12-30 05:10:10.768 D/StatusBarIconController( 3559): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 05:10:10.769 D/EGL_emulation( 8066): app_time_stats: avg=55.44ms min=7.42ms max=78.07ms count=12
+12-30 05:10:11.716 W/Looper  (  551): Slow delivery took 242ms main h=android.os.Handler c=com.android.internal.os.BinderCallsStats$1@ccd57c m=0
+12-30 05:10:11.750 W/Looper  (  551): Drained
+12-30 05:10:11.806 D/EGL_emulation( 8066): app_time_stats: avg=89.49ms min=5.47ms max=315.73ms count=9
+12-30 05:10:12.916 D/EGL_emulation( 8066): app_time_stats: avg=176.11ms min=8.36ms max=451.37ms count=6
+12-30 05:10:13.501 W/BpBinder( 8136): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 05:10:13.503 W/ProcessState( 8136): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 05:10:13.904 I/servicemanager(    0): Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 05:10:13.767 I/hwservicemanager(  160): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 05:10:13.768 I/Gralloc4( 8136): mapper 4.x is not supported
+12-30 05:10:13.905 D/ControlsListingControllerImpl( 3559): Subscribing callback, service count: 0
+12-30 05:10:13.990 D/EGL_emulation( 8066): app_time_stats: avg=89.80ms min=10.05ms max=184.55ms count=11
+12-30 05:10:14.004 D/ControlsListingControllerImpl( 3559): Unsubscribing callback

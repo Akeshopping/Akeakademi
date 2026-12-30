@@ -1,0 +1,38 @@
+getpwuid_r did not find a match for uid 501
+Filtering the log data using "process == "Runner" AND (composedMessage CONTAINS "AKE_UCTAN" OR composedMessage CONTAINS "flutter:")"
+Timestamp               Ty Process[PID:TID]
+2026-12-30 05:24:10.830 Df Runner[74965:33fce] (Flutter) flutter: The Dart VM service is listening on http://127.0.0.1:52200/QYuAuNMlIko=/
+2026-12-30 05:24:12.923 Df Runner[74965:33f8b] (Flutter) flutter: 00:00 +0: karışık test: site ve uygulama gerçek sunucu koduyla
+2026-12-30 05:24:16.782 Df Runner[74965:33f8b] (Flutter) flutter: AKE_UCTAN|kip: gecis-1
+2026-12-30 05:25:09.173 Df Runner[74965:33f8b] (Flutter) flutter: AKE_UCTAN|geçti: DIL: günün iki konusu sitede ve uygulamada aynı
+2026-12-30 05:25:20.284 Df Runner[74965:33f8b] (Flutter) flutter: AKE_UCTAN|geçti: ESKİ sürüm: paketli hesapta yarım test, 5 soruda 2 cevap
+2026-12-30 05:25:43.023 Df Runner[74965:33f8b] (Flutter) flutter: AKE_UCTAN|geçti: DIL: günün iki konusu sitede ve uygulamada aynı
+2026-12-30 05:25:54.501 Df Runner[74965:33f8b] (Flutter) flutter: AKE_UCTAN|geçti: ESKİ sürüm: ücretsiz hesapta yarım test, 5 soruda 2 cevap, kalan hak 15
+2026-12-30 05:25:59.527 Df Runner[74965:33f8b] (Flutter) flutter: AKE_UCTAN|geçti: sunucu aynı veritabanıyla güncellendi
+2026-12-30 05:26:02.494 Df Runner[74965:33f8b] (Flutter) flutter: AKE_UCTAN|geçti: güncelleme yarım testi ve hakkı değiştirmedi
+2026-12-30 05:26:19.937 Df Runner[74965:33f8b] (Flutter) flutter: AKE_UCTAN|geçti: ESKİ uygulama + YENİ sunucu: yarım test cevaplarıyla sürdü, üçüncü cevap yazıldı, hak düşmedi (15)
+2026-12-30 05:26:21.735 Df Runner[74965:33f8b] (Flutter) flutter: AKE_UCTAN|geçti: eski uygulama kapanıp açılınca oturum açık, yarım test listede
+2026-12-30 05:26:21.766 Df Runner[74965:33f8b] (Flutter) flutter: AKE_UCTAN|TAMAM
+2026-12-30 05:26:21.858 Df Runner[74965:33f8b] (Flutter) flutter: ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+2026-12-30 05:26:21.858 Df Runner[74965:33f8b] (Flutter) flutter: The following assertion was thrown running a test:
+2026-12-30 05:26:21.859 Df Runner[74965:33f8b] (Flutter) flutter: A SemanticsHandle was active at the end of the test.
+2026-12-30 05:26:21.859 Df Runner[74965:33f8b] (Flutter) flutter: All SemanticsHandle instances must be disposed by calling dispose() on the SemanticsHandle.
+2026-12-30 05:26:21.859 Df Runner[74965:33f8b] (Flutter) flutter:
+2026-12-30 05:26:21.859 Df Runner[74965:33f8b] (Flutter) flutter: When the exception was thrown, this was the stack:
+2026-12-30 05:26:21.859 Df Runner[74965:33f8b] (Flutter) flutter: #0      WidgetTester._verifySemanticsHandlesWereDisposed (package:flutter_test/src/widget_tester.dart:1075:7)
+2026-12-30 05:26:21.859 Df Runner[74965:33f8b] (Flutter) flutter: #1      WidgetTester._endOfTestVerifications (package:flutter_test/src/widget_tester.dart:1064:5)
+2026-12-30 05:26:21.859 Df Runner[74965:33f8b] (Flutter) flutter: #2      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1984:22)
+2026-12-30 05:26:21.859 Df Runner[74965:33f8b] (Flutter) flutter: <asynchronous suspension>
+2026-12-30 05:26:21.859 Df Runner[74965:33f8b] (Flutter) flutter: #3      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+2026-12-30 05:26:21.859 Df Runner[74965:33f8b] (Flutter) flutter: <asynchronous suspension>
+2026-12-30 05:26:21.859 Df Runner[74965:33f8b] (Flutter) flutter:
+2026-12-30 05:26:21.859 Df Runner[74965:33f8b] (Flutter) flutter: The test description was:
+2026-12-30 05:26:21.859 Df Runner[74965:33f8b] (Flutter) flutter:   karışık test: site ve uygulama gerçek sunucu koduyla
+2026-12-30 05:26:21.859 Df Runner[74965:33f8b] (Flutter) flutter: ════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-30 05:26:21.864 Df Runner[74965:33f8b] (Flutter) flutter: 02:08 +0: karışık test: site ve uygulama gerçek sunucu koduyla [E]
+2026-12-30 05:26:21.864 Df Runner[74965:33f8b] (Flutter) flutter:   Test failed. See exception logs above.
+  The test description was: karışık test: site ve uygulama gerçek sunucu koduyla
+2026-12-30 05:26:21.864 Df Runner[74965:33f8b] (Flutter) flutter:
+2026-12-30 05:26:21.872 Df Runner[74965:33f8b] (Flutter) flutter: 02:08 +0 -1: (tearDownAll)
+2026-12-30 05:26:21.877 Df Runner[74965:33f8b] (Flutter) flutter: 02:08 +1 -1: Some tests failed.
+Child process terminated with signal 15: Terminated

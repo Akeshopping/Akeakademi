@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-30 20:00:52.586 I/flutter ( 6197): 03:19 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+20:00:57 qemu_pid=4185 durum=S rss_kB=7081028 thread=102 adb=device host_bos_MB=2504 swap_kullanilan_MB=664 yuk=2.83 disk_bos_MB=74564
+--- kayıp kanıtı (tani-kayip-1180-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-30 20:00:56.086 D/BoundBrokerSvc( 5498): onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-30 20:00:56.086 D/BoundBrokerSvc( 5498): Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-30 20:00:56.087 D/BoundBrokerSvc( 5498): onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-30 20:00:56.088 I/Icing   ( 5498): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-30 20:00:56.101 D/ActivityManager(  548): sync unfroze 1875 com.google.process.gservices for 7
+12-30 20:00:56.106 I/BlockstoreStorage( 5498): Clearing all the Blockstore Data for package com.akeakademi.ake_akademi [CONTEXT service_id=258 ]
+12-30 20:00:56.106 I/BlockstoreStorage( 5498): Clearing all the Blockstore Data for 1 packages [CONTEXT service_id=258 ]
+12-30 20:00:56.121 I/system_server(  548): Background concurrent copying GC freed 364175(17MB) AllocSpace objects, 60(1592KB) LOS objects, 47% free, 27MB/51MB, paused 540us,44us total 404.803ms
+12-30 20:00:56.122 W/JavaBinder(  548): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipien
+12-30 20:00:56.122 I/BpBinder(  548): onLastStrongRef automatically unlinking death recipients: 
+12-30 20:00:56.124 W/JavaBinder(  548): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipien
+12-30 20:00:56.124 I/BpBinder(  548): onLastStrongRef automatically unlinking death recipients: 
+12-30 20:00:56.237 I/Icing   ( 5498): doRemovePackageData com.akeakademi.ake_akademi
+12-30 20:00:56.242 I/FA-SVC  ( 5498): App measurement initialized, version: 231818
+12-30 20:00:56.275 I/DropBoxManagerService(  548): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-30 20:00:56.278 D/ConnectivityService(  548): NetReassign [no changes] [c 0] [a 2] [i 0]
+12-30 20:00:56.294 I/GsaVoiceInteractionSrv( 1731): O received Intent { act=android.intent.action.PACKAGE_REMOVED dat=package: flg=0x4000010 (has extras) }
+12-30 20:00:56.301 W/DriveInitializer( 5498): Awaiting to be initialized
+12-30 20:00:56.356 I/Icing   ( 5498): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
+12-30 20:00:56.407 I/Icing   ( 5498): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-30 20:00:56.408 I/Icing   ( 5498): Indexing com.google.android.gms-apps from com.google.android.gms
+12-30 20:00:56.411 I/Icing   ( 5498): Indexing done com.google.android.gms-apps
+12-30 20:00:56.443 D/TileServices(  920): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+12-30 20:00:56.449 W/SQLiteLog( 5498): (28) double-quoted string literal: "com.akeakademi.ake_akademi"
+12-30 20:00:56.477 I/PinnedContentDownloader( 5498): Finished downloading pinned content.
+12-30 20:00:56.498 I/ContentMaintenance( 5498): Internal cache bytes used: 0; limit: 100000000; download size: 0
+12-30 20:00:56.502 I/RealtimeCacheCleanup( 5498): Beginning Realtime garbage collection.
+12-30 20:00:56.503 I/RealtimeCacheCleanup( 5498): Finished Realtime garbage collection.
+12-30 20:00:56.677 D/EGL_emulation( 1192): app_time_stats: avg=113.91ms min=13.13ms max=453.04ms count=12
+12-30 20:00:57.681 W/adbd    (  439): timeout expired while flushing socket, closing

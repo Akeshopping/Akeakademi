@@ -1,0 +1,518 @@
+{"duration_ms":"171204","share_with_app_devs":0,"roots_installed":0,"bug_type":"202","os_version":"iPhone OS 26.3.1 (23D8133)","slice_uuid":"04A72ACE-9116-331D-9AC9-DE15D821389C","is_first_party":0,"incident_id":"2C2B0A35-2372-4189-B55C-807F4B2F10DD","timestamp":"2026-12-31 13:27:26.00 -0800","app_name":"signpost_reporter","name":"signpost_reporter"}
+Date/Time:        2026-12-31 13:24:30.665 -0800
+End time:         2026-12-31 13:27:21.870 -0800
+OS Version:       iPhone OS 26.3.1 (Build 23D8133)
+Architecture:     arm64e
+Report Version:   67
+Incident Identifier: 2C2B0A35-2372-4189-B55C-807F4B2F10DD
+
+Data Source:      Microstackshots
+Shared Cache:     351B3EDB-266A-3D5C-B5D1-8B98F06BE0FC slid base address 0x190004000, slide 0x10004000
+
+Command:          signpost_reporter
+Path:             /usr/libexec/signpost_reporter
+Resource Coalition: "com.apple.signpost.signpost_reporter"(960)
+On Behalf Of:     4 samples UNKNOWN [32] (4 samples originated by UNKNOWN [32])
+Architecture:     arm64e
+Parent:           UNKNOWN [1]
+PID:              764
+
+Event:            cpu usage
+Action taken:     none
+CPU:              90 seconds cpu time over 171 seconds (53% cpu average), exceeding limit of 50% cpu over 180 seconds
+CPU limit:        90s
+Limit duration:   180s
+CPU used:         90s
+CPU duration:     171s
+Duration:         171.20s
+Duration Sampled: 137.35s (event starts 13.00s before samples, event ends 20.85s after samples)
+Steps:            16 (10 gigacycles/step)
+
+Hardware model:   iPhone14,6
+Active cpus:      6
+Memory size:      3.79 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 11.56% (663.69 MB / 5742.06 MB)
+
+Time Since Boot:  2410s
+Time Awake Since Boot: 2410s
+Time Since Wake:  n/a (machine hasn't slept)
+
+Total CPU Time:   46.840s
+Advisory levels:  Battery -> 3, User -> 3, ThermalPressure -> 0, Combined -> 3
+Free disk space:  25.95 GB/59.51 GB, low space threshold 150 MB
+Vnodes Available: 62.91% (12583/20000, 10000 allocated, 10000 soft limit)
+Models:           none
+
+Preferred User Language: en, en-US
+Keyboards:        en_US QWERTY
+OS Cryptex File Extents: 1
+
+Heaviest stack for the target process:
+  4  ??? (libsystem_pthread.dylib + 2240) [0x1efc9c8c0]
+  4  ??? (libsystem_pthread.dylib + 5048) [0x1efc9d3b8]
+  4  ??? (libdispatch.dylib + 85220) [0x1cbe63ce4]
+  4  ??? (libdispatch.dylib + 87020) [0x1cbe643ec]
+  4  ??? (libdispatch.dylib + 44868) [0x1cbe59f44]
+  4  ??? (libdispatch.dylib + 42088) [0x1cbe59468]
+  4  ??? (libdispatch.dylib + 112636) [0x1cbe6a7fc]
+  4  ??? (libdispatch.dylib + 6876) [0x1cbe50adc]
+  4  ??? (LoggingSupport + 187892) [0x241b30df4]
+  4  ??? (LoggingSupport + 188540) [0x241b3107c]
+  4  ??? (LoggingSupport + 130820) [0x241b22f04]
+  4  ??? (LoggingSupport + 127856) [0x241b22370]
+  4  ??? (LoggingSupport + 138552) [0x241b24d38]
+  4  ??? (LoggingSupport + 128576) [0x241b22640]
+  4  ??? (LoggingSupport + 131304) [0x241b230e8]
+  4  ??? (LoggingSupport + 189040) [0x241b31270]
+  4  ??? (SignpostCollection + 23332) [0x27a69cb24]
+  2  ??? (SignpostCollection + 22056) [0x27a69c628]
+  2  ??? (SignpostSupport + 63164) [0x241e956bc]
+  2  ??? (SignpostSupport + 64000) [0x241e95a00]
+  2  ??? (SignpostSupport + 62576) [0x241e95470]
+  2  ??? (SignpostSupport + 62416) [0x241e953d0]
+  1  ??? (libobjc.A.dylib + 12288) [0x19009b000]
+
+
+Powerstats for:   signpost_reporter [764]
+UUID:             04A72ACE-9116-331D-9AC9-DE15D821389C
+Path:             /usr/libexec/signpost_reporter
+Resource Coalition: 4 samples "com.apple.signpost.signpost_reporter"(960)
+On Behalf Of:     4 samples UNKNOWN [32] (4 samples originated by UNKNOWN [32])
+Architecture:     arm64e
+Parent:           UNKNOWN [1]
+UID:              0
+Sudden Term:      Tracked (allows idle exit)
+Footprint:        6720 KB
+Pageins:          189 pages
+Start time:       2026-12-31 13:25:34.192 -0800
+End time:         2026-12-31 13:26:12.683 -0800
+Num samples:      4 (25%)
+Num threads:      1
+Primary state:    4 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Background, Requested Thread QoS Background, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 4 samples Active
+Power Source:     0 samples on Battery, 4 samples on AC
+  4  ??? (libsystem_pthread.dylib + 2240) [0x1efc9c8c0]
+    4  ??? (libsystem_pthread.dylib + 5048) [0x1efc9d3b8]
+      4  ??? (libdispatch.dylib + 85220) [0x1cbe63ce4]
+        4  ??? (libdispatch.dylib + 87020) [0x1cbe643ec]
+          4  ??? (libdispatch.dylib + 44868) [0x1cbe59f44]
+            4  ??? (libdispatch.dylib + 42088) [0x1cbe59468]
+              4  ??? (libdispatch.dylib + 112636) [0x1cbe6a7fc]
+                4  ??? (libdispatch.dylib + 6876) [0x1cbe50adc]
+                  4  ??? (LoggingSupport + 187892) [0x241b30df4]
+                    4  ??? (LoggingSupport + 188540) [0x241b3107c]
+                      4  ??? (LoggingSupport + 130820) [0x241b22f04]
+                        4  ??? (LoggingSupport + 127856) [0x241b22370]
+                          4  ??? (LoggingSupport + 138552) [0x241b24d38]
+                            4  ??? (LoggingSupport + 128576) [0x241b22640]
+                              4  ??? (LoggingSupport + 131304) [0x241b230e8]
+                                4  ??? (LoggingSupport + 189040) [0x241b31270]
+                                  4  ??? (SignpostCollection + 23332) [0x27a69cb24]
+                                    2  ??? (SignpostCollection + 22056) [0x27a69c628]
+                                      2  ??? (SignpostSupport + 63164) [0x241e956bc]
+                                        2  ??? (SignpostSupport + 64000) [0x241e95a00]
+                                          2  ??? (SignpostSupport + 62576) [0x241e95470]
+                                            2  ??? (SignpostSupport + 62416) [0x241e953d0]
+                                              1  ??? (libobjc.A.dylib + 12288) [0x19009b000]
+                                                1  <on behalf of UNKNOWN [32] (originated by UNKNOWN [32])>
+                                              1  ??? (signpost_reporter + 24136) [0x104e89e48]
+                                                1  ??? (SignpostSupport + 235352) [0x241ebf758]
+                                                  1  ??? (SignpostSupport + 235080) [0x241ebf648]
+                                                    1  ??? (SignpostSupport + 214076) [0x241eba43c]
+                                                      1  ??? (SignpostSupport + 210320) [0x241eb9590]
+                                                        1  ??? (SignpostSupport + 209256) [0x241eb9168]
+                                                          1  ??? (SignpostSupport + 177752) [0x241eb1658]
+                                                            1  ??? (SignpostSupport + 162664) [0x241eadb68]
+                                                              1  ??? (SignpostSupport + 164380) [0x241eae21c]
+                                                                1  ??? (CoreFoundation + 57728) [0x193135180]
+                                                                  1  <on behalf of UNKNOWN [32] (originated by UNKNOWN [32])>
+                                    2  ??? (SignpostCollection + 22036) [0x27a69c614]
+                                      1  ??? (SignpostCollection + 19880) [0x27a69bda8]
+                                        1  ??? (libobjc.A.dylib + 9548) [0x19009a54c]
+                                          1  <on behalf of UNKNOWN [32] (originated by UNKNOWN [32])>
+                                      1  ??? (SignpostCollection + 19504) [0x27a69bc30]
+                                        1  ??? (LoggingSupport + 7276) [0x241b04c6c]
+                                          1  ??? (LoggingSupport + 11240) [0x241b05be8]
+                                            1  ??? (LoggingSupport + 204068) [0x241b34d24]
+                                              1  ??? (liblog_signpost.description.dylib + 1960) [0x2ad1cc7a8]
+                                                1  ??? (liblog_signpost.description.dylib + 2236) [0x2ad1cc8bc]
+                                                  1  ??? (libobjc.A.dylib + 47444) [0x1900a3954]
+                                                    1  <on behalf of UNKNOWN [32] (originated by UNKNOWN [32])>
+
+  Binary Images:
+           0x104e84000 -                ???  signpost_reporter                 <04A72ACE-9116-331D-9AC9-DE15D821389C>  /usr/libexec/signpost_reporter
+           0x190098000 -        0x1900e9b5f  libobjc.A.dylib                   <4358DAF9-7758-3542-A1E1-9F185534A911>  /usr/lib/libobjc.A.dylib
+           0x193127000 -        0x1936ad73f  CoreFoundation                    <2F32D384-4637-3018-843E-4FC875B865C4>  /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+           0x1cbe4f000 -        0x1cbe9521f  libdispatch.dylib                 <904D48A3-D99E-3962-BFA9-C3DFB66BBA83>  /usr/lib/system/libdispatch.dylib
+           0x1efc9c000 -        0x1efca845f  libsystem_pthread.dylib           <4F94107B-94D2-3E88-8542-F5403C581B50>  /usr/lib/system/libsystem_pthread.dylib
+           0x241b03000 -        0x241b88e9f  LoggingSupport                    <D975D4DD-CB61-373E-B2B5-2F07C6FC607C>  /System/Library/PrivateFrameworks/LoggingSupport.framework/LoggingSupport
+           0x241e86000 -        0x241f0a43f  SignpostSupport                   <BD0AD5C5-5818-38D6-A0BF-391E3912F830>  /System/Library/PrivateFrameworks/SignpostSupport.framework/SignpostSupport
+           0x27a697000 -        0x27a6a40ff  SignpostCollection                <FCCA4471-5A87-3B27-BBF0-AE017B607C43>  /System/Library/PrivateFrameworks/SignpostCollection.framework/SignpostCollection
+           0x2ad1cc000 -        0x2ad1ccb5f  liblog_signpost.description.dylib <23C5DEF4-FAFA-3C4A-B50D-9588781A5F41>  /usr/lib/log/liblog_signpost.description.dylib
+
+
+Powerstats for:   diagnosticd
+UUID:             62123ACF-9B52-3AC1-8480-B618168417E4
+Path:             /usr/libexec/diagnosticd
+Resource Coalition: 3 samples "com.apple.diagnosticd"(949)
+Architecture:     arm64e
+Start time:       2026-12-31 13:25:39.194 -0800
+End time:         2026-12-31 13:26:43.193 -0800
+Num samples:      3 (19%)
+Primary state:    3 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Default, Requested Thread QoS Default, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 3 samples Active
+Power Source:     0 samples on Battery, 3 samples on AC
+  3  ??? (libsystem_pthread.dylib + 2240) [0x1efc9c8c0]
+    3  ??? (libsystem_pthread.dylib + 5048) [0x1efc9d3b8]
+      3  ??? (libdispatch.dylib + 85220) [0x1cbe63ce4]
+        3  ??? (libdispatch.dylib + 87020) [0x1cbe643ec]
+          3  ??? (libdispatch.dylib + 44868) [0x1cbe59f44]
+            3  ??? (libdispatch.dylib + 42088) [0x1cbe59468]
+              3  ??? (libdispatch.dylib + 112636) [0x1cbe6a7fc]
+                3  ??? (libdispatch.dylib + 6876) [0x1cbe50adc]
+                  2  ??? (diagnosticd + 31944) [0x102e57cc8]
+                    1  ??? (diagnosticd + 18112) [0x102e546c0]
+                      1  ??? (libsystem_c.dylib + 51968) [0x19ea5db00]
+                        1  ??? (libsystem_c.dylib + 51868) [0x19ea5da9c]
+                          1  ??? (libsystem_c.dylib + 15872) [0x19ea54e00]
+                            1  ??? (libsystem_c.dylib + 18400) [0x19ea557e0]
+                              1  ??? (libsystem_c.dylib + 43180) [0x19ea5b8ac]
+                                1  ??? (libsystem_c.dylib + 44088) [0x19ea5bc38]
+                                  1  ??? (diagnosticd + 16836) [0x102e541c4]
+                                    1  ??? (liblockdown.dylib + 4176) [0x2ac857050]
+                                      1  ??? (Security + 205244) [0x1989301bc]
+                                        1  ??? (Security + 206488) [0x198930698]
+                                          1  ??? (libsystem_kernel.dylib + 20516) [0x2408ef024]
+                    1  ??? (diagnosticd + 17056) [0x102e542a0]
+                      1  ??? (LoggingSupport + 263460) [0x241b43524]
+                        1  ??? (libxpc.dylib + 103468) [0x1a751442c]
+                          1  ??? (libxpc.dylib + 109656) [0x1a7515c58]
+                            1  ??? (libxpc.dylib + 109168) [0x1a7515a70]
+                              1  ??? (libxpc.dylib + 87236) [0x1a75104c4]
+                                1  ??? (libxpc.dylib + 87940) [0x1a7510784]
+                                  1  ??? (libdispatch.dylib + 247140) [0x1cbe8b564]
+                                    1  ??? (libdispatch.dylib + 10532) [0x1cbe51924]
+                  1  ??? (diagnosticd + 32160) [0x102e57da0]
+                    1  ??? (libxpc.dylib + 206924) [0x1a752d84c]
+                      1  ??? (libxpc.dylib + 7700) [0x1a74fce14]
+                        1  ??? (libxpc.dylib + 7240) [0x1a74fcc48]
+                          1  ??? (libdispatch.dylib + 13208) [0x1cbe52398]
+                            1  ??? (libdispatch.dylib + 163136) [0x1cbe76d40]
+                              1  ??? (libdispatch.dylib + 13248) [0x1cbe523c0]
+                                1  ??? (libdispatch.dylib + 163256) [0x1cbe76db8]
+                                  1  ??? (libdispatch.dylib + 160836) [0x1cbe76444]
+                                    1  ??? (libsystem_kernel.dylib + 2948) [0x2408eab84]
+
+  Binary Images:
+           0x102e50000 -                ???  diagnosticd             <62123ACF-9B52-3AC1-8480-B618168417E4>  /usr/libexec/diagnosticd
+           0x1988fe000 -        0x198ae617f  Security                <1BF94A50-C9C2-38B8-B0CE-EF932B04F2F8>  /System/Library/Frameworks/Security.framework/Security
+           0x19ea51000 -        0x19ead15af  libsystem_c.dylib       <61A33AA9-D668-3B35-A859-B6925C4047B9>  /usr/lib/system/libsystem_c.dylib
+           0x1a74fb000 -        0x1a754d07f  libxpc.dylib            <26E3F9D7-75BB-3384-A2BF-2628F1DBB2BC>  /usr/lib/system/libxpc.dylib
+           0x1cbe4f000 -        0x1cbe9521f  libdispatch.dylib       <904D48A3-D99E-3962-BFA9-C3DFB66BBA83>  /usr/lib/system/libdispatch.dylib
+           0x1efc9c000 -        0x1efca845f  libsystem_pthread.dylib <4F94107B-94D2-3E88-8542-F5403C581B50>  /usr/lib/system/libsystem_pthread.dylib
+           0x2408ea000 -        0x240924d2b  libsystem_kernel.dylib  <8D830129-2CBE-32A9-B61E-CE493EECB399>  /usr/lib/system/libsystem_kernel.dylib
+           0x241b03000 -        0x241b88e9f  LoggingSupport          <D975D4DD-CB61-373E-B2B5-2F07C6FC607C>  /System/Library/PrivateFrameworks/LoggingSupport.framework/LoggingSupport
+           0x2ac856000 -        0x2ac85f69f  liblockdown.dylib       <25B5B97A-F610-3717-AB52-BC53F640378E>  /usr/lib/liblockdown.dylib
+
+
+Powerstats for:   backboardd
+UUID:             A78BECE7-CA70-376C-B72E-0D0C1714D00C
+Path:             /usr/libexec/backboardd
+Resource Coalition: 2 samples "com.apple.backboardd"(83)
+Architecture:     arm64e
+Start time:       2026-12-31 13:24:43.663 -0800
+End time:         2026-12-31 13:26:12.951 -0800
+Num samples:      2 (12%)
+Primary state:    2 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Unspecified, Requested Thread QoS Unspecified, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 2 samples Active
+Power Source:     0 samples on Battery, 2 samples on AC
+  1  ??? (libsystem_pthread.dylib + 2252) [0x1efc9c8cc]
+    1  ??? (libsystem_pthread.dylib + 17484) [0x1efca044c]
+      1  ??? (QuartzCore + 3218372) [0x193dfdbc4]
+        1  ??? (QuartzCore + 3155832) [0x193dee778]
+          1  ??? (CoreFoundation + 632776) [0x1931c17c8]
+            1  ??? (CoreFoundation + 117356) [0x193143a6c]
+              1  ??? (CoreFoundation + 121884) [0x193144c1c]
+                1  ??? (CoreFoundation + 286680) [0x19316cfd8]
+                  1  ??? (CoreFoundation + 286896) [0x19316d0b0]
+                    1  ??? (CoreFoundation + 91340) [0x19313d4cc]
+                      1  ??? (QuartzCore + 481392) [0x193b61870]
+                        1  ??? (QuartzCore + 490572) [0x193b63c4c]
+                          1  ??? (QuartzCore + 509016) [0x193b68458]
+                            1  ??? (QuartzCore + 555348) [0x193b73954]
+                              1  ??? (QuartzCore + 3391428) [0x193e27fc4]
+  1  ??? (libsystem_pthread.dylib + 2232) [0x1efc9c8b8]
+
+  Binary Images:
+           0x10058c000 -                ???  backboardd              <A78BECE7-CA70-376C-B72E-0D0C1714D00C>  /usr/libexec/backboardd
+           0x193127000 -        0x1936ad73f  CoreFoundation          <2F32D384-4637-3018-843E-4FC875B865C4>  /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+           0x193aec000 -        0x193ee983f  QuartzCore              <141CB76D-89CA-3572-862A-CE1782667CFC>  /System/Library/Frameworks/QuartzCore.framework/QuartzCore
+           0x1efc9c000 -        0x1efca845f  libsystem_pthread.dylib <4F94107B-94D2-3E88-8542-F5403C581B50>  /usr/lib/system/libsystem_pthread.dylib
+
+
+Powerstats for:   Runner (ake_akademi)
+UUID:             6E34F9EF-1BF2-3122-AA93-F633C16DB030
+Path:             /private/var/containers/Bundle/Application/AE45EF93-B47F-479C-8BCF-7F85FEF7B7AA/Runner.app/Runner
+Identifier:       com.akeakademi.akeAkademi
+Version:          0.1.0 (1)
+Is First Party:   No
+Beta Identifier:  121C84A0-A41C-40CF-B8C9-41ADAE2BDAFB
+Resource Coalition: 2 samples "com.akeakademi.akeAkademi"(1001)
+Architecture:     arm64
+Start time:       2026-12-31 13:24:54.777 -0800
+End time:         2026-12-31 13:27:01.016 -0800
+Num samples:      2 (12%)
+Primary state:    2 samples Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Unspecified, Requested Thread QoS Unspecified, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 2 samples Active
+Power Source:     0 samples on Battery, 2 samples on AC
+  2  ??? (libsystem_pthread.dylib + 2252) [0x1efc9c8cc]
+    2  ??? (libsystem_pthread.dylib + 17484) [0x1efca044c]
+      2  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 688784) [0x101dfc290]
+        2  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 689696) [0x101dfc620]
+          2  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 692244) [0x101dfd014]
+            2  ??? (CoreFoundation + 117356) [0x193143a6c]
+              2  ??? (CoreFoundation + 121532) [0x193144abc]
+                2  ??? (CoreFoundation + 316468) [0x193174434]
+                  2  ??? (CoreFoundation + 317632) [0x1931748c0]
+                    2  ??? (CoreFoundation + 318464) [0x193174c00]
+                      2  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 692008) [0x101dfcf28]
+                        2  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 673788) [0x101df87fc]
+                          2  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 1213304) [0x101e7c378]
+                            2  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 1113132) [0x101e63c2c]
+                              2  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 1115080) [0x101e643c8]
+                                2  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 1108236) [0x101e6290c]
+                                  2  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 680832) [0x101dfa380]
+                                    2  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 1111272) [0x101e634e8]
+                                      2  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 1110256) [0x101e630f0]
+                                        2  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 500668) [0x101dce3bc]
+                                          2  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 251016) [0x101d91488]
+                                            1  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 4788484) [0x1021e5104]
+                                              1  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 5575332) [0x1022a52a4]
+                                                1  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 4874128) [0x1021f9f90]
+                                                  1  ??? (<9C58D89A-A0FD-36A1-B31C-A939E9F1EFEF> + 8888) [0x100c1e2b8]
+                                                    1  ??? (libobjc.A.dylib + 35792) [0x1900a0bd0]
+                                                      1  ??? (libobjc.A.dylib + 109752) [0x1900b2cb8]
+                                                        1  ??? (libobjc.A.dylib + 42620) [0x1900a267c]
+                                                          1  ??? (libobjc.A.dylib + 39068) [0x1900a189c]
+                                            1  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 4788436) [0x1021e50d4]
+                                              1  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 5577148) [0x1022a59bc]
+                                                1  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 3621768) [0x1020c8388]
+                                                  1  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 1339096) [0x101e9aed8]
+                                                    1  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 1338164) [0x101e9ab34]
+                                                      1  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 3598672) [0x1020c2950]
+                                                        1  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 1339096) [0x101e9aed8]
+                                                          1  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 3603268) [0x1020c3b44]
+                                                            1  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 3545708) [0x1020b5a6c]
+                                                              1  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 4038820) [0x10212e0a4]
+                                                                1  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 2830128) [0x102006f30]
+                                                                  1  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 2838528) [0x102009000]
+                                                                    1  ??? (<4C4C4412-5555-3144-A1A7-E1CCB162607E> + 2847048) [0x10200b148]
+
+  Binary Images:
+           0x1008a8000 -                ???  com.akeakademi.akeAkademi 0.1.0 (1) <6E34F9EF-1BF2-3122-AA93-F633C16DB030>  /private/var/containers/Bundle/Application/AE45EF93-B47F-479C-8BCF-7F85FEF7B7AA/Runner.app/Runner
+           0x100c1c000 -                ???  ???                                 <9C58D89A-A0FD-36A1-B31C-A939E9F1EFEF>
+           0x101d54000 -                ???  ???                                 <4C4C4412-5555-3144-A1A7-E1CCB162607E>
+           0x190098000 -        0x1900e9b5f  libobjc.A.dylib                     <4358DAF9-7758-3542-A1E1-9F185534A911>  /usr/lib/libobjc.A.dylib
+           0x193127000 -        0x1936ad73f  CoreFoundation                      <2F32D384-4637-3018-843E-4FC875B865C4>  /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+           0x1efc9c000 -        0x1efca845f  libsystem_pthread.dylib             <4F94107B-94D2-3E88-8542-F5403C581B50>  /usr/lib/system/libsystem_pthread.dylib
+
+
+Powerstats for:   cameracaptured
+UUID:             F87FF053-A6E5-3C44-9614-74FC69148E12
+Path:             /usr/libexec/cameracaptured
+Resource Coalition: 1 sample "com.apple.cameracaptured"(79)
+Architecture:     arm64e
+Start time:       2026-12-31 13:26:21.116 -0800
+End time:         2026-12-31 13:26:21.116 -0800
+Num samples:      1 (6%)
+Primary state:    1 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Background, Requested Thread QoS Background, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 1 samples Active
+Power Source:     0 samples on Battery, 1 samples on AC
+  1  ??? (libsystem_pthread.dylib + 2240) [0x1efc9c8c0]
+    1  ??? (libsystem_pthread.dylib + 5048) [0x1efc9d3b8]
+      1  ??? (libdispatch.dylib + 85220) [0x1cbe63ce4]
+        1  ??? (libdispatch.dylib + 87020) [0x1cbe643ec]
+          1  ??? (libdispatch.dylib + 44920) [0x1cbe59f78]
+            1  ??? (libdispatch.dylib + 41680) [0x1cbe592d0]
+              1  ??? (libdispatch.dylib + 98828) [0x1cbe6720c]
+                1  ??? (libdispatch.dylib + 103736) [0x1cbe68538]
+                  1  ??? (libdispatch.dylib + 26212) [0x1cbe55664]
+                    1  ??? (libdispatch.dylib + 112636) [0x1cbe6a7fc]
+                      1  ??? (libsystem_kernel.dylib + 25584) [0x2408f03f0]
+
+  Binary Images:
+           0x10247c000 -                ???  cameracaptured          <F87FF053-A6E5-3C44-9614-74FC69148E12>  /usr/libexec/cameracaptured
+           0x1cbe4f000 -        0x1cbe9521f  libdispatch.dylib       <904D48A3-D99E-3962-BFA9-C3DFB66BBA83>  /usr/lib/system/libdispatch.dylib
+           0x1efc9c000 -        0x1efca845f  libsystem_pthread.dylib <4F94107B-94D2-3E88-8542-F5403C581B50>  /usr/lib/system/libsystem_pthread.dylib
+           0x2408ea000 -        0x240924d2b  libsystem_kernel.dylib  <8D830129-2CBE-32A9-B61E-CE493EECB399>  /usr/lib/system/libsystem_kernel.dylib
+
+
+Powerstats for:   kernel_task
+UUID:             E178C635-97A0-38AC-B350-9A2AB735BA2A
+Version:          Darwin Kernel Version 25.3.0: Wed Feb  4 23:01:01 PST 2026; root:xnu-12377.82.2~13/RELEASE_ARM64_T8110
+Resource Coalition: 1 sample 1
+Architecture:     arm64
+Start time:       2026-12-31 13:24:58.947 -0800
+End time:         2026-12-31 13:24:58.947 -0800
+Num samples:      1 (6%)
+Primary state:    1 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Unspecified, Requested Thread QoS Unspecified, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 1 samples Active
+Power Source:     0 samples on Battery, 1 samples on AC
+ *1  ??? (<E178C635-97A0-38AC-B350-9A2AB735BA2A> + 7596212) [0xfffffff00870a8b4]
+   *1  ??? (<E178C635-97A0-38AC-B350-9A2AB735BA2A> + 7593856) [0xfffffff008709f80]
+     *1  ??? (<E178C635-97A0-38AC-B350-9A2AB735BA2A> + 7635012) [0xfffffff008714044]
+       *1  ??? (AppleT8110CLPC + 279200) [0xfffffff009969d30]
+         *1  ??? (AppleT8110CLPC + 258852) [0xfffffff009964db4]
+           *1  ??? (AppleT8110CLPC + 261120) [0xfffffff009965690]
+             *1  ??? (AppleT8110CLPC + 288716) [0xfffffff00996c25c]
+               *1  ??? (AppleT8110CLPC + 296996) [0xfffffff00996e2b4]
+
+  Binary Images:
+   *0xfffffff007fcc000 - 0xfffffff00880bfff  ??? (25.3.0)                        <E178C635-97A0-38AC-B350-9A2AB735BA2A>__TEXT_EXEC
+   *0xfffffff009925a90 - 0xfffffff0099806e3  com.apple.driver.AppleT8110CLPC (1) <87B942FE-E7CB-305D-8942-EDBA5200BA27>__TEXT_EXEC  /System/Library/Extensions/AppleT8110CLPC.kext/AppleT8110CLPC
+
+
+Powerstats for:   locationd
+UUID:             B8CF7AF8-86A1-3B36-B09C-A580BBEE9473
+Path:             /usr/libexec/locationd
+Resource Coalition: 1 sample "com.apple.locationd"(95)
+Architecture:     arm64e
+Start time:       2026-12-31 13:24:58.749 -0800
+End time:         2026-12-31 13:24:58.749 -0800
+Num samples:      1 (6%)
+Primary state:    1 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Default, Requested Thread QoS Default, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 1 samples Active
+Power Source:     0 samples on Battery, 1 samples on AC
+  1  ??? (libsystem_pthread.dylib + 2240) [0x1efc9c8c0]
+    1  ??? (libsystem_pthread.dylib + 5048) [0x1efc9d3b8]
+      1  ??? (libdispatch.dylib + 85220) [0x1cbe63ce4]
+        1  ??? (libdispatch.dylib + 87020) [0x1cbe643ec]
+          1  ??? (libdispatch.dylib + 44868) [0x1cbe59f44]
+            1  ??? (libdispatch.dylib + 41680) [0x1cbe592d0]
+              1  ??? (libdispatch.dylib + 44920) [0x1cbe59f78]
+                1  ??? (libdispatch.dylib + 42088) [0x1cbe59468]
+                  1  ??? (libdispatch.dylib + 112636) [0x1cbe6a7fc]
+                    1  ??? (libdispatch.dylib + 6876) [0x1cbe50adc]
+                      1  ??? (LocationSupport + 65940) [0x1f0365194]
+                        1  ??? (CoreFoundation + 1381160) [0x193278328]
+                          1  ??? (CoreFoundation + 283984) [0x19316c550]
+                            1  ??? (CoreFoundation + 284356) [0x19316c6c4]
+                              1  ??? (locationd + 678800) [0x104179b90]
+                                1  ??? (locationd + 685400) [0x10417b558]
+                                  1  ??? (locationd + 20560380) [0x10546f9fc]
+                                    1  ??? (locationd + 16585832) [0x1050a5468]
+                                      1  ??? (locationd + 10796344) [0x104b1fd38]
+                                        1  ??? (locationd + 9458772) [0x1049d9454]
+                                          1  ??? (locationd + 16112612) [0x105031be4]
+                                            1  ??? (locationd + 7059220) [0x10478f714]
+                                              1  ??? (locationd + 679600) [0x104179eb0]
+                                                1  ??? (locationd + 5615516) [0x10462ef9c]
+                                                  1  ??? (locationd + 5700068) [0x1046439e4]
+                                                    1  ??? (locationd + 5257264) [0x1045d7830]
+                                                      1  ??? (locationd + 5256424) [0x1045d74e8]
+                                                        1  ??? (Foundation + 457364) [0x1907d0a94]
+                                                          1  ??? (Foundation + 457956) [0x1907d0ce4]
+                                                            1  ??? (Foundation + 268096) [0x1907a2740]
+                                                              1  ??? (Foundation + 461316) [0x1907d1a04]
+                                                                1  ??? (Foundation + 461292) [0x1907d19ec]
+                                                                  1  ??? (Foundation + 461264) [0x1907d19d0]
+                                                                    1  ??? (Foundation + 474760) [0x1907d4e88]
+                                                                      1  ??? (Foundation + 462640) [0x1907d1f30]
+                                                                        1  ??? (Foundation + 463660) [0x1907d232c]
+                                                                          1  ??? (libsystem_kernel.dylib + 21664) [0x2408ef4a0]
+
+  Binary Images:
+           0x1040d4000 -                ???  locationd               <B8CF7AF8-86A1-3B36-B09C-A580BBEE9473>  /usr/libexec/locationd
+           0x190761000 -        0x1915a7c9f  Foundation              <42C593BB-89FB-3EC4-8220-C746811E7A43>  /System/Library/Frameworks/Foundation.framework/Foundation
+           0x193127000 -        0x1936ad73f  CoreFoundation          <2F32D384-4637-3018-843E-4FC875B865C4>  /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+           0x1cbe4f000 -        0x1cbe9521f  libdispatch.dylib       <904D48A3-D99E-3962-BFA9-C3DFB66BBA83>  /usr/lib/system/libdispatch.dylib
+           0x1efc9c000 -        0x1efca845f  libsystem_pthread.dylib <4F94107B-94D2-3E88-8542-F5403C581B50>  /usr/lib/system/libsystem_pthread.dylib
+           0x1f0355000 -        0x1f038b55f  LocationSupport         <A9814D4D-662A-3543-9214-AB6E09411B36>  /System/Library/PrivateFrameworks/LocationSupport.framework/LocationSupport
+           0x2408ea000 -        0x240924d2b  libsystem_kernel.dylib  <8D830129-2CBE-32A9-B61E-CE493EECB399>  /usr/lib/system/libsystem_kernel.dylib
+
+
+Powerstats for:   lockdownd
+UUID:             CC56A968-DC42-3AEF-A91E-10056C3A119E
+Path:             /usr/libexec/lockdownd
+Resource Coalition: 1 sample "com.apple.mobile.lockdown"(117)
+Architecture:     arm64e
+Start time:       2026-12-31 13:26:58.941 -0800
+End time:         2026-12-31 13:26:58.941 -0800
+Num samples:      1 (6%)
+Primary state:    1 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Default, Requested Thread QoS Default, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 1 samples Active
+Power Source:     0 samples on Battery, 1 samples on AC
+  1  ??? (libsystem_pthread.dylib + 2240) [0x1efc9c8c0]
+    1  ??? (libsystem_pthread.dylib + 5048) [0x1efc9d3b8]
+      1  ??? (libdispatch.dylib + 85220) [0x1cbe63ce4]
+        1  ??? (libdispatch.dylib + 87020) [0x1cbe643ec]
+          1  ??? (libdispatch.dylib + 44920) [0x1cbe59f78]
+            1  ??? (libdispatch.dylib + 41680) [0x1cbe592d0]
+              1  ??? (libdispatch.dylib + 98828) [0x1cbe6720c]
+                1  ??? (libdispatch.dylib + 103736) [0x1cbe68538]
+                  1  ??? (libdispatch.dylib + 26212) [0x1cbe55664]
+                    1  ??? (libdispatch.dylib + 112636) [0x1cbe6a7fc]
+                      1  ??? (lockdownd + 154428) [0x1041ddb3c]
+                        1  ??? (lockdownd + 127244) [0x1041d710c]
+                          1  ??? (lockdownd + 127796) [0x1041d7334]
+                            1  ??? (lockdownd + 106896) [0x1041d2190]
+                              1  ??? (CoreFoundation + 293228) [0x19316e96c]
+                                1  ??? (CoreFoundation + 74468) [0x1931392e4]
+                                  1  ??? (dyld + 4096) [0x19011b000]
+
+  Binary Images:
+           0x1041b8000 -                ???  lockdownd               <CC56A968-DC42-3AEF-A91E-10056C3A119E>  /usr/libexec/lockdownd
+           0x19011a000 -        0x1901b934b  dyld                    <8ACDB580-8AB7-38C0-A586-E667ADB1C11C>  /usr/lib/dyld
+           0x193127000 -        0x1936ad73f  CoreFoundation          <2F32D384-4637-3018-843E-4FC875B865C4>  /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+           0x1cbe4f000 -        0x1cbe9521f  libdispatch.dylib       <904D48A3-D99E-3962-BFA9-C3DFB66BBA83>  /usr/lib/system/libdispatch.dylib
+           0x1efc9c000 -        0x1efca845f  libsystem_pthread.dylib <4F94107B-94D2-3E88-8542-F5403C581B50>  /usr/lib/system/libsystem_pthread.dylib
+
+
+Powerstats for:   securityd
+UUID:             D4E820FA-3F63-3948-9916-14CDF5983BB9
+Path:             /usr/libexec/securityd
+Resource Coalition: 1 sample "com.apple.securityd"(175)
+On Behalf Of:     1 sample lockdownd [88] (1 sample originated by lockdownd [88])
+Architecture:     arm64e
+Start time:       2026-12-31 13:26:54.899 -0800
+End time:         2026-12-31 13:26:54.899 -0800
+Num samples:      1 (6%)
+Primary state:    1 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Default, Requested Thread QoS Default, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 1 samples Active
+Power Source:     0 samples on Battery, 1 samples on AC
+  1  ??? (libsystem_pthread.dylib + 2240) [0x1efc9c8c0]
+    1  ??? (libsystem_pthread.dylib + 5048) [0x1efc9d3b8]
+      1  ??? (libdispatch.dylib + 85220) [0x1cbe63ce4]
+        1  ??? (libdispatch.dylib + 87020) [0x1cbe643ec]
+          1  ??? (libdispatch.dylib + 126508) [0x1cbe6de2c]
+            1  ??? (libdispatch.dylib + 41680) [0x1cbe592d0]
+              1  ??? (libdispatch.dylib + 123076) [0x1cbe6d0c4]
+                1  ??? (libdispatch.dylib + 112708) [0x1cbe6a844]
+                  1  ??? (libxpc.dylib + 84328) [0x1a750f968]
+                    1  ??? (libxpc.dylib + 76948) [0x1a750dc94]
+                      1  ??? (securityd + 15628) [0x10470fd0c]
+                        1  ??? (securityd + 33344) [0x104714240]
+                          1  ??? (securityd + 35808) [0x104714be0]
+                            1  ??? (securityd + 43192) [0x1047168b8]
+                              1  ??? (securityd + 42680) [0x1047166b8]
+                                1  ??? (securityd + 43448) [0x1047169b8]
+                                  1  ??? (securityd + 44488) [0x104716dc8]
+                                    1  ??? (securityd + 54180) [0x1047193a4]
+                                      1  ??? (securityd + 64804) [0x10471bd24]
+                                        1  ??? (securityd + 61264) [0x10471af50]
+                                          1  ??? (securityd + 64132) [0x10471ba84]
+                                            1  ??? (securityd + 48924) [0x104717f1c]
+                                              1  ??? (securityd + 1453828) [0x10486ef04]
+                                                1  ??? (libsystem_malloc.dylib + 14172) [0x19e66b75c]
+                                                  1  ??? (libsystem_kernel.dylib + 24616) [0x2408f0028]
+                                                    1  <on behalf of lockdownd [88] (originated by lockdownd [88])>
+
+  Binary Images:
+           0x10470c000 -                ???  securityd               <D4E820FA-3F63-3948-9916-14CDF5983BB9>  /usr/libexec/securityd
+           0x19e668000 -        0x19e6abd2f  libsystem_malloc.dylib  <A643AD3A-F242-3041-BE40-A951A67176D4>  /usr/lib/system/libsystem_malloc.dylib
+           0x1a74fb000 -        0x1a754d07f  libxpc.dylib            <26E3F9D7-75BB-3384-A2BF-2628F1DBB2BC>  /usr/lib/system/libxpc.dylib
+           0x1cbe4f000 -        0x1cbe9521f  libdispatch.dylib       <904D48A3-D99E-3962-BFA9-C3DFB66BBA83>  /usr/lib/system/libdispatch.dylib
+           0x1efc9c000 -        0x1efca845f  libsystem_pthread.dylib <4F94107B-94D2-3E88-8542-F5403C581B50>  /usr/lib/system/libsystem_pthread.dylib
+           0x2408ea000 -        0x240924d2b  libsystem_kernel.dylib  <8D830129-2CBE-32A9-B61E-CE493EECB399>  /usr/lib/system/libsystem_kernel.dylib

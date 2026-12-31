@@ -10613,7 +10613,7 @@ function akeAlternatifAcilis(tur, zorla) {
   const tus = e => { if (e.key === "Escape") kapat(); };
   ov.querySelector(".ake-alt-atla").addEventListener("click", kapat);
   document.addEventListener("keydown", tus);
-  const zaman = setTimeout(kapat, zorla ? 3400 : Math.max(1200, Math.min(3400, ACILIS_SINIR - 500 - performance.now())));
+  const zaman = setTimeout(kapat, zorla ? 3400 : Math.max(1200, Math.min(3400, ACILIS_SINIR - 1000 - performance.now())));
   return true;
 }
 function atl3dAcilis(zorla) {
@@ -10627,7 +10627,7 @@ function atl3dAcilis(zorla) {
   } catch (e) { return false; }
   try { LS.set("ake.intro3d", "1"); } catch (e) { }
   const ov = document.createElement("div"); ov.className = "atl-intro3d"; ov.id = "atlIntro"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "AKE Akademi açılışı");
-  const fr = document.createElement("iframe"); fr.src = "/acilis/sinema/?sinema=1" + (zorla ? "" : "&son=" + Math.round(performance.timeOrigin + ACILIS_SINIR - 600)); fr.title = "AKE Akademi açılış animasyonu"; fr.setAttribute("aria-hidden", "true"); fr.tabIndex = -1;
+  const fr = document.createElement("iframe"); fr.src = "/acilis/sinema/?sinema=1" + (zorla ? "" : "&son=" + Math.round(performance.timeOrigin + ACILIS_SINIR - 1000)); fr.title = "AKE Akademi açılış animasyonu"; fr.setAttribute("aria-hidden", "true"); fr.tabIndex = -1;
   ov.appendChild(fr); document.body.appendChild(ov);
   let bitti = false, hazir = false;
   const kapat = () => { if (bitti) return; bitti = true; clearTimeout(zt); window.removeEventListener("message", mh); document.removeEventListener("keydown", kd); ov.classList.add("out"); setTimeout(() => ov.remove(), 600); };
@@ -10635,7 +10635,7 @@ function atl3dAcilis(zorla) {
   const kd = e => { if (e.key === "Escape") kapat(); };
   window.addEventListener("message", mh); document.addEventListener("keydown", kd);
   /* çerçeve yüklendikten sonra 6 sn içinde hazır olmazsa sessizce kapat; en geç ACILIS_SINIR (önizlemede 30 sn) */
-  const zt = setTimeout(kapat, zorla ? 30000 : ACILIS_SINIR - 600 - performance.now()); fr.addEventListener("load", () => setTimeout(() => { if (!hazir) kapat(); }, 6000));
+  const zt = setTimeout(kapat, zorla ? 30000 : ACILIS_SINIR - 1000 - performance.now()); fr.addEventListener("load", () => setTimeout(() => { if (!hazir) kapat(); }, 6000));
   fr.addEventListener("error", kapat);
   return true;
 }

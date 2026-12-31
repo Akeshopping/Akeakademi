@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-31 22:28:01.995 I/flutter ( 6242): 03:19 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+22:28:08 qemu_pid=4194 durum=S rss_kB=6974712 thread=99 adb=device host_bos_MB=2574 swap_kullanilan_MB=594 yuk=2.45 disk_bos_MB=74540
+--- kayıp kanıtı (tani-kayip-820-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-31 22:28:06.514 I/Fitness ( 5584): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_REMOVED [CONTEXT service_id=17 ]
+12-31 22:28:06.524 D/PersistedStoragePackageUninstalledReceiver(  918): Received android.intent.action.PACKAGE_FULLY_REMOVED for com.akeakademi.ake_akademi for u0
+12-31 22:28:06.530 I/FA-SVC  ( 5689): App measurement initialized, version: 231818
+12-31 22:28:06.535 I/Icing   ( 5689): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
+12-31 22:28:06.540 I/Icing   ( 5689): doRemovePackageData com.akeakademi.ake_akademi
+12-31 22:28:06.544 D/ConnectivityService(  551): NetReassign [no changes] [c 0] [a 1] [i 1]
+12-31 22:28:06.558 D/Launcher.Model( 1191): package removed received com.akeakademi.ake_akademi
+12-31 22:28:06.559 D/PackageUpdatedTask( 1191): Removing app iconcom.akeakademi.ake_akademi
+12-31 22:28:06.559 I/AiAiEcho( 1752): AppFetcherImplV2 onPackageRemoved com.akeakademi.ake_akademi.
+12-31 22:28:06.563 W/DriveInitializer( 5689): Awaiting to be initialized
+12-31 22:28:06.569 I/AiAiEcho( 1752): EchoSearch: WidgetFetcherImpl is initialized with [28] widgets [reason=package removed for userId: 0]
+12-31 22:28:06.581 D/ModelWriter( 1191): removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.akeakademi.ake_akademi] removed
+12-31 22:28:06.588 I/AiAiEcho( 1752): [pnb-agg] Reload pnb aggregation on events deleted
+12-31 22:28:06.588 I/AiAiEcho( 1752): [pnb-agg] pnb aggregation disabled.
+12-31 22:28:06.595 I/Icing   ( 5689): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-31 22:28:06.608 D/EGL_emulation( 1191): app_time_stats: avg=428.15ms min=163.88ms max=733.85ms count=3
+12-31 22:28:06.632 I/system_server(  551): Background concurrent copying GC freed 505645(21MB) AllocSpace objects, 61(1536KB) LOS objects, 44% free, 29MB/53MB, paused 90us,47us total 806.009ms
+12-31 22:28:06.665 W/JavaBinder(  551): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipien
+12-31 22:28:06.665 I/BpBinder(  551): onLastStrongRef automatically unlinking death recipients: 
+12-31 22:28:06.669 I/Icing   ( 5689): Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-31 22:28:06.676 D/TileServices(  915): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+12-31 22:28:06.720 I/Icing   ( 5689): Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-31 22:28:06.734 W/SQLiteLog( 5689): (28) double-quoted string literal: "com.akeakademi.ake_akademi"
+12-31 22:28:06.736 I/Icing   ( 5689): Indexing com.google.android.gms-apps from com.google.android.gms
+12-31 22:28:06.766 I/Icing   ( 5689): Indexing done com.google.android.gms-apps
+12-31 22:28:06.801 I/PinnedContentDownloader( 5689): Finished downloading pinned content.
+12-31 22:28:06.811 I/ContentMaintenance( 5689): Internal cache bytes used: 0; limit: 100000000; download size: 0
+12-31 22:28:06.837 I/RealtimeCacheCleanup( 5689): Beginning Realtime garbage collection.
+12-31 22:28:06.837 I/RealtimeCacheCleanup( 5689): Finished Realtime garbage collection.
+12-31 22:28:07.841 W/adbd    (  441): timeout expired while flushing socket, closing

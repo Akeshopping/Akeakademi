@@ -9,7 +9,7 @@ import '../veri/modeller.dart';
 import 'deneme.dart';
 import 'soru.dart';
 
-/// Sitedeki karışık testin soru sayısı (index.html `mixParts` toplamı). Ücretsiz hesapta sunucu kalan hakla kısaltır.
+/// Sitedeki karışık testin soru sayısı (index.html `mixParts` toplamı). Ücretsiz hesapta test günün kalan payıdır (veri/gun_adimi.dart, çoğunlukla 10); hak daha azsa sunucu kısaltır.
 const int kKarisikAdet = 20;
 
 /// Bitmemiş oturumu aynı cevaplarla açan ekran ("Kaldığın yerden devam et"). Yeni hak düşmez.
@@ -35,7 +35,8 @@ Future<void> karisikTestBaslat(BuildContext context, UygulamaModeli model) async
       // Liste okunamadı: yarım test silinmediği için yenisini açmak onu bozmaz; bağlantı yoksa hatayı soru ekranı söyler.
     }
     if (!context.mounted || model.kullanici?.id != hesap) return;
-    Widget ekran = SoruEkrani(model: model, adet: kKarisikAdet, karisik: karisikAlan(model.sonVeri?.alan ?? ''));
+    final veri = model.sonVeri;
+    Widget ekran = SoruEkrani(model: model, adet: veri == null ? kKarisikAdet : model.gunAdimlari(model.gununKonulari(veri, DateTime.now())).karma, karisik: karisikAlan(model.sonVeri?.alan ?? ''));
     if (yarim != null) {
       final a = yarim, secim = await showDialog<_Secim>(context: context, builder: (c) => _YarimTest(a));
       if (secim == null || !context.mounted || model.kullanici?.id != hesap) return;

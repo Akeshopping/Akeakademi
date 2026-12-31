@@ -4,6 +4,7 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 
+import '../veri/gun_adimi.dart';
 import '../veri/api.dart';
 import '../veri/devam_kaydi.dart';
 import '../veri/gunun_konulari.dart';
@@ -257,6 +258,10 @@ class UygulamaModeli extends ChangeNotifier {
   Ozet? havuz;
   Future<void>? _havuzIsi;
   bool konudaSoruYok(String ders, String konu) => havuz != null && havuz!.konular.isNotEmpty && (havuz!.konular[ders]?[konu] ?? 0) == 0;
+  /// Konudaki soru sayısı; soru listesi okunmadıysa null.
+  int? konuStogu(String ders, String konu) => havuz == null || havuz!.konular.isEmpty ? null : (havuz!.konular[ders]?[konu] ?? 0);
+  /// Bugünün konu ve karışık test payı (site `bugunkuAdim`). Stok bilinmiyorsa konu payı tam sayılır.
+  ({int konu, int karma}) gunAdimlari(List<(String, String)> konular) => gunAdimi(hesapDurumu?.paketli != true, [for (final (d, k) in konular) konuStogu(d, k) ?? 5]);
   Future<void> havuzuOku() => havuz != null ? Future.value() : (_havuzIsi ??= _havuzOku());
   /// Karışık testte düşecek hak gösterilmeden önce sayılar tazelenir; okunamazsa eldeki sayılar kalır.
   Future<void> havuzuYenile() => _havuzIsi ??= _havuzOku();

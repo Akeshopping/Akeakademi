@@ -176,32 +176,32 @@ class ProgramMaddesi {
   final String? gorevKimligi;
   /// Haftalık madde (mini deneme): listede görünür ama günün tamamlanmasını beklemez (web `gunlukProgram` ile aynı kural).
   final bool haftalik;
-  /// Günlük soru hedefi: sayısı zaten kapı kartında büyük yazılır, listede ayrıca satır olmaz.
+  /// Günlük soru hedefi: sayısı zaten kapı kartında büyük yazılır. Paketli hesapta listede satır olmaz; ücretsiz hesapta "Karışık test" satırıdır ve ilk andan seçilebilir.
   final bool hedef;
   const ProgramMaddesi({required this.baslik, required this.alt, required this.bitti, required this.eylem, this.calistir, this.ders, this.sorusuz = false, this.gorevKimligi, this.haftalik = false, this.hedef = false});
 }
 
 List<ProgramMaddesi> programMaddeleri(HesapVerisi v, DateTime simdi, {required UygulamaModeli model, required BuildContext context}) {
-  final bugun = v.bugun(simdi), hedef = model.gunlukHedef(v);
-  final cikti = <ProgramMaddesi>[];
+  final bugun = v.bugun(simdi), hedef = model.gunlukHedef(v), konular = model.gununKonulari(v, simdi), adim = model.gunAdimlari(konular);
+  final cikti = <ProgramMaddesi>[], ucretsiz = model.hesapDurumu?.paketli != true;
   cikti.add(ProgramMaddesi(
-    baslik: '$hedef soru çöz',
-    alt: 'Bugün ${bugun.soru}/$hedef',
+    baslik: ucretsiz ? 'Karışık test' : '$hedef soru çöz',
+    alt: ucretsiz ? '${adim.karma} soru, günün toplamı ${bugun.soru}/$hedef' : 'Bugün ${bugun.soru}/$hedef',
     bitti: bugun.soru >= hedef,
     eylem: 'Çöz',
     hedef: true,
     calistir: () => unawaited(karisikTestBaslat(context, model)),
   ));
-  for (final (ders, konu) in model.gununKonulari(v, simdi)) {
-    final n = bugun.konuSayisi['$ders|$konu'] ?? 0;
+  for (final (ders, konu) in konular) {
+    final n = bugun.konuSayisi['$ders|$konu'] ?? 0, h = math.min(adim.konu, math.max(1, model.konuStogu(ders, konu) ?? adim.konu));
     cikti.add(ProgramMaddesi(
       baslik: '${Katalog.dersAdi(ders)}: $konu',
-      alt: '10 soru, bugün ${n > 10 ? 10 : n}/10',
-      bitti: n >= 10,
+      alt: '$h soru, bugün ${math.min(n, h)}/$h',
+      bitti: n >= h,
       eylem: 'Çöz',
       ders: ders,
       sorusuz: model.konudaSoruYok(ders, konu),
-      calistir: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: model, ders: ders, konu: konu))),
+      calistir: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: model, ders: ders, konu: konu, adet: adim.konu))),
     ));
   }
   final tekrar = v.tekrarBekleyen(simdi);
@@ -298,8 +298,10 @@ class _Program extends StatelessWidget {
     final simdi = DateTime.now();
     final maddeler = programMaddeleri(veri, simdi, model: model, context: context);
     final sira = siradakiAdim(maddeler);
-    final liste = maddeler.where((m) => !m.hedef).toList();
-    final gunluk = liste.where((m) => !m.haftalik).toList();
+    final gunluk = maddeler.where((m) => !m.hedef && !m.haftalik).toList();
+    // Ücretsiz hesapta karışık test, konu adımlarının hemen altında ilk andan açılabilir; paketli hesapta satır olmaz.
+    final karma = model.hesapDurumu?.paketli == true ? const <ProgramMaddesi>[] : maddeler.where((m) => m.hedef);
+    final liste = [...maddeler.where((m) => m.ders != null), ...karma, ...maddeler.where((m) => m.ders == null && !m.hedef)];
     final gorevler = veri.plan.where((g) => g.gun == simdi.weekday - 1).toList();
     return KartKutu(
       key: const ValueKey('bugunun-programi'),

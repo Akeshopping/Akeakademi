@@ -32,7 +32,8 @@ jobs:
         run: |
           set +x -euo pipefail; umask 077; [ -n "$ASC_KEY_ID" ] && [ -n "$ASC_ISSUER_ID" ] && [ -n "$ASC_KEY_P8_BASE64" ] || { echo "HATA: App Store Connect sırları eksik"; exit 1; }
           D="$HOME/.appstoreconnect/private_keys"; mkdir -p "$D"; printf '%s' "$ASC_KEY_P8_BASE64" | base64 -D > "$D/AuthKey_$ASC_KEY_ID.p8"
-          for i in --validate-app --upload-app; do xcrun altool "$i" -f paket/ake-akademi-app-store.ipa -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"; done
+          F=paket/ake-akademi-app-store.ipa; xcrun altool --validate-app "$F" --api-key "$ASC_KEY_ID" --api-issuer "$ASC_ISSUER_ID"
+          xcrun altool --upload-app -f "$F" --api-key "$ASC_KEY_ID" --api-issuer "$ASC_ISSUER_ID"
       - name: Anahtarı sil
         if: always()
         run: rm -rf "$HOME/.appstoreconnect"

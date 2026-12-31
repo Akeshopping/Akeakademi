@@ -23,7 +23,7 @@ void main() {
   testWidgets('ab', (t) async {
     void yaz(String s) => debugPrintSynchronously('AKE_AB|$s');
     AcilisSahnesi.hazirlikSiniri = const Duration(seconds: 15);
-    final ilk = Platform.environment['AB_ILK'] == 'sayfa' ? ['sayfa', 'esik'] : ['esik', 'sayfa'];
+    final ilk = const String.fromEnvironment('AB_ILK') == 'sayfa' ? ['sayfa', 'esik'] : ['esik', 'sayfa'];
     var n = 0;
     for (final tur in [...ilk, ...ilk, ...ilk]) {
       n++;

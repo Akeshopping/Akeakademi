@@ -14,4 +14,4 @@ jobs:
         with: { ref: 616fd2f4400a5369425c12adcf5628244394aa1f, path: yeni, persist-credentials: false }
       - uses: subosito/flutter-action@v2
         with: { channel: stable, cache: true }
-      - run: bash kos.sh
+      - run: bash kos_ipad.sh

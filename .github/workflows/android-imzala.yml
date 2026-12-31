@@ -1,7 +1,7 @@
-name: Android paketini Play için imzala
+name: Android imzalı paketini doğrula
 
-# Yalnız `android-imzala` etiketiyle çalışır. Doğrulanmış imzasız AAB'yi (PAKET_KOSU) yeniden derlemeden imzalar; Play'e YÜKLEMEZ.
-# Sırlar yoksa aynı yolu geçici bir deneme anahtarıyla dener ve çıkan dosyayı atar. Sır değerleri günlüğe yazılmaz.
+# Yalnız `android-imzala` etiketiyle çalışır. Paketi "Mağaza paketleri" koşusu gerçek yükleme anahtarıyla imzalar; bu iş o paketi (PAKET_KOSU) yeniden doğrular ve
+# sertifikanın parmak izini günlüğe yazar. İmzalamaz, sır okumaz, Play'e YÜKLEMEZ.
 on:
   pull_request:
     types: [labeled]
@@ -11,14 +11,15 @@ permissions:
   actions: read   # başka koşunun paketini indirmek için
 
 env:
-  PAKET_KOSU: '52842594205'
-  PAKET_COMMIT: 735f8631
-  SURUM_KODU: '8'
-  AAB_SHA256: 'f8476b53aad9c3c08053c8f381951f8b1809f4c518195b9336b3c4eea3346fda'
+  PAKET_KOSU: '53042064419'
+  PAKET_COMMIT: 4e3f65fe
+  SURUM_KODU: '20'
+  AAB_SHA256: '3aa24005274a6ac46d5bd4c7657ced90754c2daac468da8829ff0c62954773a1'
+  SERTIFIKA: '3F:69:B7:B4:18:6F:02:21:F7:25:46:2C:1C:F6:DB:3D:E6:EA:52:24:03:31:F6:26:52:FE:3B:DB:46:57:76:73'
 
 jobs:
-  imzala:
-    name: İmzala ve doğrula (yükleme yok)
+  dogrula:
+    name: Doğrula (yükleme yok)
     if: github.event.label.name == 'android-imzala'
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -27,45 +28,12 @@ jobs:
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: '17' }
       - uses: actions/download-artifact@v5
-        with: { name: IMZASIZ-ake-akademi-play-e-yuklenemez, path: indirilen, run-id: "${{ env.PAKET_KOSU }}", github-token: "${{ github.token }}" }
-      - name: İmzala
-        id: imza
-        env:
-          KS_B64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
-          KS_SIFRE: ${{ secrets.ANDROID_UPLOAD_STORE_PASSWORD }}
-          KS_TAKMA: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
-          KS_ANAHTAR_SIFRE: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
+        with: { name: ake-akademi-play-yuklenebilir, path: indirilen, run-id: "${{ env.PAKET_KOSU }}", github-token: "${{ github.token }}" }
+      - name: Kimlik, sürüm, izin, adres, imza, sertifika ve sır taraması
         run: |
-          set +x -euo pipefail; umask 077; D="$RUNNER_TEMP/yukleme.jks"; mkdir -p paket
-          G=indirilen/IMZASIZ-ake-akademi-play-e-yuklenemez.aab; echo "$AAB_SHA256  $G" | sha256sum -c -
-          E=""; for a in KS_B64 KS_SIFRE KS_TAKMA KS_ANAHTAR_SIFRE; do [ -n "${!a}" ] || E="$E $a"; done
-          if [ -z "$E" ]; then printf '%s' "$KS_B64" | base64 -d > "$D"; echo "tur=gercek" >> "$GITHUB_OUTPUT"; C=paket/ake-akademi-play-yuklenebilir.aab
-          elif [ "$(wc -w <<<"$E")" -lt 4 ]; then echo "HATA: bazı sırlar eksik:$E"; exit 1
-          else
-            echo "Sır yok: DENEME anahtarıyla deneniyor, dosya atılacak." | tee -a "$GITHUB_STEP_SUMMARY"; echo "tur=deneme" >> "$GITHUB_OUTPUT"; C=paket/DENEME.aab
-            export KS_SIFRE=$(openssl rand -hex 16) KS_TAKMA=upload; export KS_ANAHTAR_SIFRE=$KS_SIFRE
-            keytool -genkeypair -keystore "$D" -storetype PKCS12 -alias upload -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=DENEME YUKLENMEZ" -storepass:env KS_SIFRE -keypass:env KS_ANAHTAR_SIFRE 2>/dev/null
-          fi
-          jarsigner -keystore "$D" -storepass:env KS_SIFRE -keypass:env KS_ANAHTAR_SIFRE -sigalg SHA256withRSA -digestalg SHA-256 -signedjar "$C" "$G" "$KS_TAKMA" | grep -E "jar signed"
-          echo "cikti=$C" >> "$GITHUB_OUTPUT"
-      - name: Anahtarı sil
-        if: always()
-        run: rm -f "$RUNNER_TEMP/yukleme.jks"
-      - name: İçerik değişmemiş mi (imza dosyaları dışında her dosya aynı)
-        run: |
-          python3 - indirilen/*.aab "${{ steps.imza.outputs.cikti }}" <<'PY'
-          import re, sys, zipfile
-          oku = lambda f: {i.filename: (i.CRC, i.file_size) for i in zipfile.ZipFile(f).infolist() if not re.match(r'META-INF/([^/]+\.(SF|RSA|DSA|EC)|MANIFEST\.MF)$', i.filename)}
-          a, b = map(oku, sys.argv[1:]); assert len(a) > 100 and a == b, 'HATA: imzalı paketin içeriği farklı'
-          print(f'[GEÇTİ] {len(a)} dosya birebir aynı')
-          PY
-      - name: Doğrula (kimlik, sürüm, izin, adres, imza) ve sır taraması
-        run: |
-          set -o pipefail; A="${{ steps.imza.outputs.cikti }}"
-          GITHUB_SHA="$PAKET_COMMIT" GITHUB_RUN_ID="$PAKET_KOSU" mobile/tool/aab_dogrula.sh "$A" com.akeakademi.ake_akademi https://akeakademi.com "$SURUM_KODU" evet paket/kayit.txt
-          python3 mobile/tool/paket_sir_tara.py "$A" --surum | tee -a paket/kayit.txt
-          keytool -printcert -jarfile "$A" 2>/dev/null | grep -E 'Owner:|Valid from|SHA256:|Signature algorithm|Public Key' | sed 's/^[[:space:]]*/sertifika · /' | tee -a paket/kayit.txt "$GITHUB_STEP_SUMMARY"
-          [ "${{ steps.imza.outputs.tur }}" = gercek ] || { rm -f "$A"; echo "DENEME tamam: imzalama yolu çalışıyor; dosya atıldı, Play'e yüklenebilir paket YOK." | tee -a "$GITHUB_STEP_SUMMARY"; }
-      - uses: actions/upload-artifact@v4
-        if: steps.imza.outputs.tur == 'gercek'
-        with: { name: ake-akademi-play-yuklenebilir, path: paket, retention-days: 90 }
+          set -o pipefail; A=indirilen/ake-akademi-play-yuklenebilir.aab; echo "$AAB_SHA256  $A" | sha256sum -c -
+          GITHUB_SHA="$PAKET_COMMIT" GITHUB_RUN_ID="$PAKET_KOSU" mobile/tool/aab_dogrula.sh "$A" com.akeakademi.ake_akademi https://akeakademi.com "$SURUM_KODU" evet kayit.txt
+          python3 mobile/tool/paket_sir_tara.py "$A" --surum | tee -a kayit.txt
+          keytool -printcert -jarfile "$A" 2>/dev/null | grep -E 'Owner:|Valid from|SHA256:|Signature algorithm|Public Key' | sed 's/^[[:space:]]*/sertifika · /' | tee sertifika.txt "$GITHUB_STEP_SUMMARY"
+          grep -q "$SERTIFIKA" sertifika.txt || { echo "HATA: sertifika ilk imzalı paketle aynı değil"; exit 1; }
+          echo "[GEÇTİ] sertifika, sürüm kodu 8 olan ilk imzalı paketle aynı"

@@ -1,0 +1,28 @@
+### fiziksel-tablet-olcum (açılış ölçümü; önceden derlenmiş paket)
+- 1|soğuk|esik-acik bitis=tamam hazir_ms=344 oynatma_ms=2620 toplam_ms=2964 hazir_goruntu=21/24 ilerletme=135 derleme=profile ekran_hz=60 cizilen=135 cizim_fps=52.6 aralik_ort_ms=18.3 aralik_p95_ms=24.1 en_uzun_ms=41.7 hazirlama_ort_ms=1.7 hazirlama_p95_ms=3.2 cizim_ort_ms=18.0 cizim_p95_ms=22.2 butce_ms=16.7 butceyi_asan=99 takilma_33ms=1 | {sahne: esik-acik, bitis: tamam, hazir_ms: 344, goruntu_ms: 341, toplam_ms: 2964, cizilen_kare: 21, ekran_karesi: 135, cozme_ort_ms: 103.9, cozme_en_cok_ms: 445.5, bellekte_en_cok_kare: 5, kare_bellek_mb: 12.5, rss_artis_mb: 189.0}
+- 2|sıcak|esik-acik bitis=tamam hazir_ms=143 oynatma_ms=2600 toplam_ms=2743 hazir_goruntu=21/24 ilerletme=135 derleme=profile ekran_hz=60 cizilen=135 cizim_fps=51.7 aralik_ort_ms=18.9 aralik_p95_ms=24.7 en_uzun_ms=32.1 hazirlama_ort_ms=1.7 hazirlama_p95_ms=6.6 cizim_ort_ms=18.5 cizim_p95_ms=24.6 butce_ms=16.7 butceyi_asan=110 takilma_33ms=0 | {sahne: esik-acik, bitis: tamam, hazir_ms: 143, goruntu_ms: 143, toplam_ms: 2743, cizilen_kare: 21, ekran_karesi: 135, cozme_ort_ms: 45.4, cozme_en_cok_ms: 155.0, bellekte_en_cok_kare: 5, kare_bellek_mb: 12.5, rss_artis_mb: 120.3}
+- 3|sıcak|esik-acik bitis=tamam hazir_ms=174 oynatma_ms=2619 toplam_ms=2793 hazir_goruntu=22/24 ilerletme=138 derleme=profile ekran_hz=60 cizilen=138 cizim_fps=52.9 aralik_ort_ms=18.5 aralik_p95_ms=23.6 en_uzun_ms=27.6 hazirlama_ort_ms=1.7 hazirlama_p95_ms=5.0 cizim_ort_ms=18.2 cizim_p95_ms=22.0 butce_ms=16.7 butceyi_asan=101 takilma_33ms=0 | {sahne: esik-acik, bitis: tamam, hazir_ms: 174, goruntu_ms: 174, toplam_ms: 2793, cizilen_kare: 22, ekran_karesi: 138, cozme_ort_ms: 39.9, cozme_en_cok_ms: 145.3, bellekte_en_cok_kare: 5, kare_bellek_mb: 12.5, rss_artis_mb: 113.4}
+- 4|sıcak|esik-acik bitis=tamam hazir_ms=129 oynatma_ms=2599 toplam_ms=2728 hazir_goruntu=19/24 ilerletme=139 derleme=profile ekran_hz=60 cizilen=139 cizim_fps=53.2 aralik_ort_ms=18.7 aralik_p95_ms=24.0 en_uzun_ms=26.5 hazirlama_ort_ms=1.7 hazirlama_p95_ms=5.4 cizim_ort_ms=18.0 cizim_p95_ms=22.0 butce_ms=16.7 butceyi_asan=99 takilma_33ms=0 | {sahne: esik-acik, bitis: tamam, hazir_ms: 129, goruntu_ms: 129, toplam_ms: 2728, cizilen_kare: 19, ekran_karesi: 139, cozme_ort_ms: 34.8, cozme_en_cok_ms: 106.9, bellekte_en_cok_kare: 5, kare_bellek_mb: 12.5, rss_artis_mb: 116.6}
+- 5|sıcak|esik-acik bitis=tamam hazir_ms=109 oynatma_ms=2602 toplam_ms=2711 hazir_goruntu=20/24 ilerletme=138 derleme=profile ekran_hz=60 cizilen=138 cizim_fps=53.2 aralik_ort_ms=18.6 aralik_p95_ms=23.2 en_uzun_ms=28.0 hazirlama_ort_ms=1.7 hazirlama_p95_ms=5.8 cizim_ort_ms=18.3 cizim_p95_ms=21.7 butce_ms=16.7 butceyi_asan=92 takilma_33ms=0 | {sahne: esik-acik, bitis: tamam, hazir_ms: 109, goruntu_ms: 109, toplam_ms: 2711, cizilen_kare: 20, ekran_karesi: 138, cozme_ort_ms: 40.5, cozme_en_cok_ms: 116.5, bellekte_en_cok_kare: 5, kare_bellek_mb: 12.5, rss_artis_mb: 113.3}
+- 6|sıcak|esik-acik bitis=tamam hazir_ms=132 oynatma_ms=2595 toplam_ms=2727 hazir_goruntu=20/24 ilerletme=138 derleme=profile ekran_hz=60 cizilen=138 cizim_fps=53.2 aralik_ort_ms=18.8 aralik_p95_ms=22.9 en_uzun_ms=24.6 hazirlama_ort_ms=1.8 hazirlama_p95_ms=5.6 cizim_ort_ms=18.4 cizim_p95_ms=21.7 butce_ms=16.7 butceyi_asan=105 takilma_33ms=0 | {sahne: esik-acik, bitis: tamam, hazir_ms: 132, goruntu_ms: 132, toplam_ms: 2727, cizilen_kare: 20, ekran_karesi: 138, cozme_ort_ms: 41.7, cozme_en_cok_ms: 152.4, bellekte_en_cok_kare: 5, kare_bellek_mb: 12.5, rss_artis_mb: 100.3}
+- 7|sıcak|esik-acik bitis=tamam hazir_ms=114 oynatma_ms=2597 toplam_ms=2711 hazir_goruntu=21/24 ilerletme=138 derleme=profile ekran_hz=60 cizilen=138 cizim_fps=52.8 aralik_ort_ms=18.6 aralik_p95_ms=24.0 en_uzun_ms=26.0 hazirlama_ort_ms=1.8 hazirlama_p95_ms=5.9 cizim_ort_ms=18.2 cizim_p95_ms=21.7 butce_ms=16.7 butceyi_asan=97 takilma_33ms=0 | {sahne: esik-acik, bitis: tamam, hazir_ms: 114, goruntu_ms: 114, toplam_ms: 2711, cizilen_kare: 21, ekran_karesi: 138, cozme_ort_ms: 43.3, cozme_en_cok_ms: 167.4, bellekte_en_cok_kare: 5, kare_bellek_mb: 12.5, rss_artis_mb: 112.7}
+- 8|sıcak|esik-acik bitis=tamam hazir_ms=146 oynatma_ms=2596 toplam_ms=2742 hazir_goruntu=22/24 ilerletme=139 derleme=profile ekran_hz=60 cizilen=139 cizim_fps=53.1 aralik_ort_ms=18.2 aralik_p95_ms=23.1 en_uzun_ms=26.2 hazirlama_ort_ms=1.6 hazirlama_p95_ms=6.2 cizim_ort_ms=17.9 cizim_p95_ms=21.8 butce_ms=16.7 butceyi_asan=106 takilma_33ms=0 | {sahne: esik-acik, bitis: tamam, hazir_ms: 146, goruntu_ms: 146, toplam_ms: 2742, cizilen_kare: 22, ekran_karesi: 139, cozme_ort_ms: 36.4, cozme_en_cok_ms: 132.1, bellekte_en_cok_kare: 5, kare_bellek_mb: 12.5, rss_artis_mb: 136.6}
+- PARCA|1|assets/avlu/avlu-acik.webp tek=54.0
+- PARCA|1|assets/avlu/duvar-acik.webp tek=351.9
+- PARCA|1|assets/avlu/cift/duvar-acik.webp tek=44.2
+- PARCA|1|kapi 820x798 tek_kare=112.9 dortlu_kare_basina=64.6 yalniz_yukleme=11.4
+- PARCA|1|cift/kapi 820x1600 tek_kare=14.1 dortlu_kare_basina=10.0 yalniz_yukleme=17.5
+- PARCA|1|saat 1300x812 tek_kare=10.0 dortlu_kare_basina=6.1 yalniz_yukleme=11.5
+- PARCA|2|assets/avlu/avlu-acik.webp tek=26.8
+- PARCA|2|assets/avlu/duvar-acik.webp tek=337.9
+- PARCA|2|assets/avlu/cift/duvar-acik.webp tek=37.3
+- PARCA|2|kapi 820x798 tek_kare=106.0 dortlu_kare_basina=61.4 yalniz_yukleme=12.2
+- PARCA|2|cift/kapi 820x1600 tek_kare=14.4 dortlu_kare_basina=10.6 yalniz_yukleme=17.9
+- PARCA|2|saat 1300x812 tek_kare=10.2 dortlu_kare_basina=7.0 yalniz_yukleme=13.0
+- GORUNTU|duvar acik  fark=0.13
+- GORUNTU|duvar koyu  fark=0.07
+- GORUNTU|kapi acik 0 fark=0.80
+- GORUNTU|kapi acik 12 fark=0.72
+- GORUNTU|kapi acik 23 fark=0.62
+- GORUNTU|kapi koyu 12 fark=0.53
+- BITTI

@@ -4,7 +4,7 @@ Anahtar, parola ve kimlik bilgisi sohbete, koda ya da PR'a yazılmaz; yalnız Gi
 
 ## Android: ücret gerekmez, Play hesabından önce yapılabilir
 
-1. `mobile/tool/android-anahtar.mjs` dosyasını bilgisayara indir ve PowerShell'de çalıştır: `node android-anahtar.mjs`. Java gerekmez; Node.js 20 ya da yenisi yeter.
+1. `docs/imza/android-anahtar.mjs` dosyasını bilgisayara indir ve PowerShell'de çalıştır: `node android-anahtar.mjs`. Java gerekmez; Node.js 20 ya da yenisi yeter.
 2. Araç anahtarı ve parolayı bilgisayarda üretir (`AKE-Android-Anahtari` klasörü), GitHub sayfasını açar ve dört kaydın adını, sonra değerini sırayla panoya koyar. Değerleri ekrana yazmaz.
 3. Klasörü iki ayrı güvenli yere yedekle.
 

@@ -3,7 +3,7 @@
 Durum: AAB'yi CI üretir ve doğrular. **Yükleme anahtarı olmadan üretilen dosya İMZASIZDIR ve Play'e yüklenemez.** Anahtar, parola ve keystore repoya/sohbete/loga yazılmaz.
 
 ## 1) Yükleme anahtarı
-`docs/imza-adimlari.md`, "Android" bölümü. Araç: `mobile/tool/android-anahtar.mjs`. Anahtar kaybolursa Play'de yükleme anahtarı sıfırlaması için destek gerekir.
+`docs/imza-adimlari.md`, "Android" bölümü. Araç: `docs/imza/android-anahtar.mjs`. Anahtar kaybolursa Play'de yükleme anahtarı sıfırlaması için destek gerekir.
 
 ## 2) Play Console'da ilk adım
 Henüz yoksa **Uygulama oluştur** (ad: AKE Akademi, dil: Türkçe, tür: Uygulama). Ardından Test → Kapalı test → sürüm oluştur adımında yukarıdaki imzalı AAB'yi yükleyip **Play Uygulama İmzalama**'ya katıl. Uygulamanın paket kimliği ilk yüklemeyle sabitlenir: `com.akeakademi.ake_akademi`. Bu doküman yükleme yapmaz; yüklemeyi sen yaparsın.

@@ -1,0 +1,70 @@
+name: Android paketini Play için imzala
+
+# Yalnız `android-imzala` etiketiyle çalışır. Doğrulanmış imzasız AAB'yi (PAKET_KOSU) yeniden derlemeden imzalar; Play'e YÜKLEMEZ.
+# Sırlar yoksa aynı yolu geçici bir deneme anahtarıyla dener ve çıkan dosyayı atar. Sır değerleri günlüğe yazılmaz.
+on:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+  actions: read   # başka koşunun paketini indirmek için
+
+env:
+  PAKET_KOSU: '52842594205'
+  PAKET_COMMIT: 735f8631
+  SURUM_KODU: '8'
+  AAB_SHA256: 'f8476b53aad9c3c08053c8f381951f8b1809f4c518195b9336b3c4eea3346fda'
+
+jobs:
+  imzala:
+    name: İmzala ve doğrula (yükleme yok)
+    if: github.event.label.name == 'android-imzala'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17' }
+      - uses: actions/download-artifact@v5
+        with: { name: IMZASIZ-ake-akademi-play-e-yuklenemez, path: indirilen, run-id: "${{ env.PAKET_KOSU }}", github-token: "${{ github.token }}" }
+      - name: İmzala
+        id: imza
+        env:
+          KS_B64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
+          KS_SIFRE: ${{ secrets.ANDROID_UPLOAD_STORE_PASSWORD }}
+          KS_TAKMA: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
+          KS_ANAHTAR_SIFRE: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
+        run: |
+          set +x -euo pipefail; umask 077; D="$RUNNER_TEMP/yukleme.jks"; mkdir -p paket
+          G=indirilen/IMZASIZ-ake-akademi-play-e-yuklenemez.aab; echo "$AAB_SHA256  $G" | sha256sum -c -
+          E=""; for a in KS_B64 KS_SIFRE KS_TAKMA KS_ANAHTAR_SIFRE; do [ -n "${!a}" ] || E="$E $a"; done
+          if [ -z "$E" ]; then printf '%s' "$KS_B64" | base64 -d > "$D"; echo "tur=gercek" >> "$GITHUB_OUTPUT"; C=paket/ake-akademi-play-yuklenebilir.aab
+          elif [ "$(wc -w <<<"$E")" -lt 4 ]; then echo "HATA: bazı sırlar eksik:$E"; exit 1
+          else
+            echo "Sır yok: DENEME anahtarıyla deneniyor, dosya atılacak." | tee -a "$GITHUB_STEP_SUMMARY"; echo "tur=deneme" >> "$GITHUB_OUTPUT"; C=paket/DENEME.aab
+            export KS_SIFRE=$(openssl rand -hex 16) KS_TAKMA=upload; export KS_ANAHTAR_SIFRE=$KS_SIFRE
+            keytool -genkeypair -keystore "$D" -storetype PKCS12 -alias upload -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=DENEME YUKLENMEZ" -storepass:env KS_SIFRE -keypass:env KS_ANAHTAR_SIFRE 2>/dev/null
+          fi
+          jarsigner -keystore "$D" -storepass:env KS_SIFRE -keypass:env KS_ANAHTAR_SIFRE -sigalg SHA256withRSA -digestalg SHA-256 -signedjar "$C" "$G" "$KS_TAKMA" | grep -E "jar signed"
+          echo "cikti=$C" >> "$GITHUB_OUTPUT"
+      - name: Anahtarı sil
+        if: always()
+        run: rm -f "$RUNNER_TEMP/yukleme.jks"
+      - name: İçerik değişmemiş mi (imza dosyaları dışında her dosya aynı)
+        run: |
+          python3 - indirilen/*.aab "${{ steps.imza.outputs.cikti }}" <<'PY'
+          import re, sys, zipfile
+          oku = lambda f: {i.filename: (i.CRC, i.file_size) for i in zipfile.ZipFile(f).infolist() if not re.match(r'META-INF/([^/]+\.(SF|RSA|DSA|EC)|MANIFEST\.MF)$', i.filename)}
+          a, b = map(oku, sys.argv[1:]); assert len(a) > 100 and a == b, 'HATA: imzalı paketin içeriği farklı'
+          print(f'[GEÇTİ] {len(a)} dosya birebir aynı')
+          PY
+      - name: Doğrula (kimlik, sürüm, izin, adres, imza) ve sır taraması
+        run: |
+          set -o pipefail; A="${{ steps.imza.outputs.cikti }}"
+          GITHUB_SHA="$PAKET_COMMIT" GITHUB_RUN_ID="$PAKET_KOSU" mobile/tool/aab_dogrula.sh "$A" com.akeakademi.ake_akademi https://akeakademi.com "$SURUM_KODU" evet paket/kayit.txt
+          python3 mobile/tool/paket_sir_tara.py "$A" --surum | tee -a paket/kayit.txt
+          [ "${{ steps.imza.outputs.tur }}" = gercek ] || { rm -f "$A"; echo "DENEME tamam: imzalama yolu çalışıyor; dosya atıldı, Play'e yüklenebilir paket YOK." | tee -a "$GITHUB_STEP_SUMMARY"; }
+      - uses: actions/upload-artifact@v4
+        if: steps.imza.outputs.tur == 'gercek'
+        with: { name: ake-akademi-play-yuklenebilir, path: paket, retention-days: 90 }

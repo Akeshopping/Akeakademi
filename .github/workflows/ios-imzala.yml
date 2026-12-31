@@ -1,7 +1,7 @@
 name: iOS arşivini App Store için imzala
 
 # Yalnız `ios-imzala` etiketiyle çalışır. Daha önce doğrulanmış imzasız arşivi (ARSIV_KOSU) imzalar ve .ipa üretir; App Store Connect'e YÜKLEMEZ.
-# Dört sır eksikse Mac kullanılmaz, hangilerinin eksik olduğu yazılır. Sır değerleri günlüğe yazılmaz.
+# Dört sır eksikse yalnız kuru deneme koşar: arşiv dışa aktarmaya verilir ve hesap olmadığı için durması beklenir. Sır değerleri günlüğe yazılmaz.
 on:
   pull_request:
     types: [labeled]
@@ -31,6 +31,34 @@ jobs:
           set +x; E=""
           for a in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8_BASE64; do [ -n "${!a}" ] || E="$E $a"; done
           if [ -n "$E" ]; then echo "hazir=hayir" >> "$GITHUB_OUTPUT"; echo "İMZALANMADI. Eksik sır:$E" | tee -a "$GITHUB_STEP_SUMMARY"; else echo "hazir=evet" >> "$GITHUB_OUTPUT"; echo "Dört sır da var."; fi
+
+  kuru:
+    name: Kuru deneme (sır yokken; imza yok, yükleme yok)
+    needs: denetle
+    if: needs.denetle.outputs.hazir == 'hayir'
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v5
+        with: { name: IMZASIZ-ake-akademi-ios-arsivi, path: indirilen, run-id: "${{ env.ARSIV_KOSU }}", github-token: "${{ github.token }}" }
+      - name: Arşiv dışa aktarmaya uygun mu
+        run: |
+          set -uo pipefail; xcodebuild -version
+          ditto -x -k indirilen/IMZASIZ-ake-akademi.xcarchive.zip arsiv; A=$(find arsiv -maxdepth 2 -name '*.xcarchive' | head -1)
+          /usr/libexec/PlistBuddy -c 'Print :ApplicationProperties' "$A/Info.plist" || { echo "HATA: arşiv uygulama arşivi değil"; exit 1; }
+          P=$(ls -d "$A"/Products/Applications/*.app); echo "uygulama: $(basename "$P")"; find "$P" -name '*.framework' -maxdepth 2 | wc -l; ls "$A/dSYMs" | head
+          plutil -p "$P/Info.plist" | grep -E 'CFBundleIdentifier|CFBundleVersion|ShortVersion|MinimumOS|NonExempt|DTXcode|DTSDKName|UsageDescription'
+          ls "$P/PrivacyInfo.xcprivacy"
+          python3 - <<'PY'
+          import plistlib
+          plistlib.dump({'method': 'app-store-connect', 'destination': 'export', 'teamID': 'AAAAAAAAAA', 'signingStyle': 'automatic', 'manageAppVersionAndBuildNumber': False, 'uploadSymbols': True}, open('secenek.plist', 'wb'))
+          PY
+          xcodebuild -exportArchive -archivePath "$A" -exportPath cikti -exportOptionsPlist secenek.plist > cikti.txt 2>&1; K=$?; tail -30 cikti.txt
+          [ "$K" != 0 ] || { echo "HATA: hesapsız dışa aktarma beklenmedik biçimde geçti"; exit 1; }
+          grep -qE 'No Accounts|No profiles for|No signing certificate' cikti.txt || { echo "HATA: durma nedeni hesap ya da profil değil"; exit 1; }
+          echo "Kuru deneme tamam: arşiv kabul edildi, yalnız Apple hesabı eksik." | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Yükleme aracı seçenekleri
+        run: xcrun altool --help 2>&1 | grep -iE 'upload-app|validate-app|api-?key|api-?issuer|p8' | head -20
 
   imzala:
     name: İmzala ve .ipa üret (yükleme yok)

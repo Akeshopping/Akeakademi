@@ -4,22 +4,18 @@ Anahtar, parola ve kimlik bilgisi sohbete, koda ya da PR'a yazılmaz; yalnız Gi
 
 ## Android: ücret gerekmez, Play hesabından önce yapılabilir
 
-1. Bilgisayara JDK 17 kur (adoptium.net).
-2. PowerShell'de, depo dışındaki bir klasörde:
-   `keytool -genkeypair -v -keystore upload-keystore.jks -storetype PKCS12 -alias upload -keyalg RSA -keysize 2048 -validity 10000`
-   Parolada yalnız harf ve rakam kullan.
-3. Dosyayı ve parolayı iki ayrı güvenli yere yedekle.
-4. `[Convert]::ToBase64String([IO.File]::ReadAllBytes("$PWD\upload-keystore.jks")) | Set-Clipboard`
-5. Dört Secret ekle:
+1. `mobile/tool/android-anahtar.mjs` dosyasını bilgisayara indir ve PowerShell'de çalıştır: `node android-anahtar.mjs`. Java gerekmez; Node.js 20 ya da yenisi yeter.
+2. Araç anahtarı ve parolayı bilgisayarda üretir (`AKE-Android-Anahtari` klasörü), GitHub sayfasını açar ve dört kaydın adını, sonra değerini sırayla panoya koyar. Değerleri ekrana yazmaz.
+3. Klasörü iki ayrı güvenli yere yedekle.
 
 | Ad | Değer |
 |---|---|
-| `ANDROID_UPLOAD_KEYSTORE_BASE64` | Panodaki metin |
+| `ANDROID_UPLOAD_KEYSTORE_BASE64` | Anahtar dosyası |
 | `ANDROID_UPLOAD_STORE_PASSWORD` | Parola |
 | `ANDROID_UPLOAD_KEY_ALIAS` | `upload` |
 | `ANDROID_UPLOAD_KEY_PASSWORD` | Aynı parola |
 
-Sonra koşu 52842594205'in Android işi yeniden çalıştırılır: aynı commit (`735f8631`), aynı sürüm, bu kez imzalı. Ekin adı `ake-akademi-play-yuklenebilir`, kayıtta `play_e_yuklenebilir: evet` olur.
+Sonra bu PR'a `android-imzala` etiketi eklenir. Koşu 52842594205'in doğrulanmış AAB'si (`735f8631`, sürüm kodu 8) yeniden derlenmeden imzalanır; imza dışındaki her dosyanın aynı kaldığı, kimlik, izin, adres ve sır taraması denetlenir. Ekin adı `ake-akademi-play-yuklenebilir`. Sır yokken aynı yol geçici deneme anahtarıyla koşar ve dosya atılır. İlk AAB, Play Console ekranından elle yüklenir.
 
 ## iOS: Apple Developer üyeliği gerekir
 
@@ -34,8 +30,21 @@ Sonra koşu 52842594205'in Android işi yeniden çalıştırılır: aynı commit
 | `APPLE_TEAM_ID` | Üyelik sayfasındaki Team ID |
 | `ASC_KEY_ID` | Anahtarın Key ID'si |
 | `ASC_ISSUER_ID` | Aynı ekrandaki Issuer ID |
-| `ASC_KEY_P8_BASE64` | `.p8` dosyasının Base64 hâli (Android 4. adımdaki komut, dosya adını değiştir) |
+| `ASC_KEY_P8_BASE64` | `.p8` dosyasının Base64 hâli (PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("$PWD\AuthKey_XXXX.p8")) \| Set-Clipboard`) |
 
-Sonra bu PR'a `ios-imzala` etiketi eklenir. Doğrulanmış arşiv imzalanır, `.ipa` üretilir, yüklenmez. Bu adım üyelik olmadan denenemedi; bugün yalnız "eksik sır" yolu çalıştırıldı.
+Sonra bu PR'a `ios-imzala` etiketi eklenir. Doğrulanmış arşiv imzalanır, `.ipa` üretilir, yüklenmez. Sır yokken kuru deneme koşar: arşiv Xcode'a verilir, yalnız Apple hesabı eksik olduğu için durması beklenir. Gerçek imzalama üyelik olmadan denenemez.
 
-İmza bitince Admin anahtarını App Store Connect'ten iptal et ya da güvenle sakla.
+Yükleme ayrı onaydır: `testflight-yukle` etiketi imzalı `.ipa` dosyasını Apple'a denetletir ve TestFlight'a gönderir. İnceleme başlatmaz, testçi eklemez, satış açmaz.
+
+## TestFlight ekranına girilecekler
+
+| Alan | Değer |
+|---|---|
+| Beta açıklaması | Soru çözme, deneme, yanlış defteri, plan ve gelişim ekranlarının ilk test sürümü. İnternet bağlantısı gerekir. |
+| Denenecekler | Giriş yap, bir konudan 10 soru çöz, testi yarıda bırakıp geri dön, mini deneme bitir, aynı hesapla siteyi aç ve ilerlemeyi karşılaştır. |
+| Geri bildirim adresi | info@akeakademi.com |
+| Şifreleme sorusu | Yalnız işletim sisteminin HTTPS'i; paket bunu zaten bildiriyor |
+
+İç testçi (App Store Connect kullanıcısı) için Apple incelemesi gerekmez; dışarıdan testçi için ilk derleme beta incelemesine girer. İnceleme notu ve öteki metinler: `docs/magaza-basvuru-bilgileri.md`.
+
+İş bitince Admin anahtarını App Store Connect'ten iptal et ya da güvenle sakla.

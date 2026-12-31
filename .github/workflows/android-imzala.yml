@@ -64,6 +64,7 @@ jobs:
           set -o pipefail; A="${{ steps.imza.outputs.cikti }}"
           GITHUB_SHA="$PAKET_COMMIT" GITHUB_RUN_ID="$PAKET_KOSU" mobile/tool/aab_dogrula.sh "$A" com.akeakademi.ake_akademi https://akeakademi.com "$SURUM_KODU" evet paket/kayit.txt
           python3 mobile/tool/paket_sir_tara.py "$A" --surum | tee -a paket/kayit.txt
+          keytool -printcert -jarfile "$A" 2>/dev/null | grep -E 'Owner:|Valid from|SHA256:|Signature algorithm|Public Key' | sed 's/^[[:space:]]*/sertifika · /' | tee -a paket/kayit.txt "$GITHUB_STEP_SUMMARY"
           [ "${{ steps.imza.outputs.tur }}" = gercek ] || { rm -f "$A"; echo "DENEME tamam: imzalama yolu çalışıyor; dosya atıldı, Play'e yüklenebilir paket YOK." | tee -a "$GITHUB_STEP_SUMMARY"; }
       - uses: actions/upload-artifact@v4
         if: steps.imza.outputs.tur == 'gercek'

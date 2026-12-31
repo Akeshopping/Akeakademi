@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-31 22:27:57.898 I/flutter ( 6330): 03:20 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+22:28:07 qemu_pid=4018 durum=S rss_kB=6900460 thread=106 adb=device host_bos_MB=3122 swap_kullanilan_MB=2208 yuk=2.30 disk_bos_MB=70661
+--- kayıp kanıtı (tani-kayip-1180-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-31 22:28:05.283 W/WindowManager(  548): android.os.DeadObjectException
+12-31 22:28:05.283 W/WindowManager(  548): 	at android.os.BinderProxy.transactNative(Native Method)
+12-31 22:28:05.283 W/WindowManager(  548): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-31 22:28:05.283 W/WindowManager(  548): 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:546)
+12-31 22:28:05.283 W/WindowManager(  548): 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3271)
+12-31 22:28:05.283 W/WindowManager(  548): 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1221)
+12-31 22:28:05.283 W/WindowManager(  548): 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:409)
+12-31 22:28:05.283 W/WindowManager(  548): 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:6946)
+12-31 22:28:05.283 W/WindowManager(  548): 	at com.android.server.wm.ActivityRecord.postApplyAnimation(ActivityRecord.java:5637)
+12-31 22:28:05.283 W/WindowManager(  548): 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5580)
+12-31 22:28:05.283 W/WindowManager(  548): 	at com.android.server.wm.Transition.finishTransition(Transition.java:1151)
+12-31 22:28:05.283 W/WindowManager(  548): 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:868)
+12-31 22:28:05.283 W/WindowManager(  548): 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:396)
+12-31 22:28:05.283 W/WindowManager(  548): 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:286)
+12-31 22:28:05.283 W/WindowManager(  548): 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:181)
+12-31 22:28:05.283 W/WindowManager(  548): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-31 22:28:05.283 W/WindowManager(  548): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-31 22:28:05.283 I/Process (  548): Sending signal. PID: 6330 SIG: 9
+12-31 22:28:05.285 W/ActivityManager(  548): setHasOverlayUi called on unknown pid: 6330
+12-31 22:28:05.288 V/WindowManagerShell(  907): Track 0 became idle
+12-31 22:28:05.288 V/WindowManagerShell(  907): All active transition animations finished
+12-31 22:28:05.300 E/BpTransactionCompletedListener(  425): Failed to transact (-32)
+12-31 22:28:05.300 E/BpTransactionCompletedListener(  425): Failed to transact (-32)
+12-31 22:28:05.361 D/CompatibilityChangeReporter(  548): Compat change id reported: 172251878; UID 10120; state: ENABLED
+12-31 22:28:05.364 D/TileServices(  907): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+12-31 22:28:05.496 I/ActivityTaskManager(  548): Destroy timeout of remove-task, attempt to kill Task{30e3586 #8 type=standard I=com.akeakademi.ake_akademi/.MainActivity}
+12-31 22:28:05.497 W/adbd    (  435): timeout expired while flushing socket, closing
+12-31 22:28:06.646 I/AidlLazyServiceRegistrar( 6634): Process has 0 (of 1 available) client(s) in use after notification artd has clients: 0
+12-31 22:28:06.646 I/AidlLazyServiceRegistrar( 6634): Trying to shut down the service. No clients in use for any service in process.
+12-31 22:28:06.648 I/AidlLazyServiceRegistrar( 6634): Unregistered all clients and exiting

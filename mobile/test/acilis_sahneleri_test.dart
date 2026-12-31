@@ -13,6 +13,7 @@ import 'package:ake_akademi/ui/tema.dart';
 import 'package:ake_akademi/veri/api.dart';
 import 'package:ake_akademi/veri/ilerleme.dart';
 import 'package:ake_akademi/veri/oturum_deposu.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -73,6 +74,33 @@ void main() {
     expect(AcilisSahnesi.sonOlcum!.gecHazirMs, greaterThan(700));
     await t.pumpWidget(const SizedBox());
   });
+
+  // Birleştirme Android tabletin yavaşlığı için; iPhone'da kareleri yavaşlatıyordu (24 görüntünün 4-11'i). İki yol da aynı kapıyı oynatır.
+  for (final (platform, on) in [(TargetPlatform.iOS, ''), (TargetPlatform.android, 'cift/')]) {
+    testWidgets('Eşik Kapısı ${platform.name}: kapı ve duvar ${on.isEmpty ? 'saydam dosyadan' : 'çift dosyadan'} okunur', (t) async {
+      debugDefaultTargetPlatformOverride = platform;
+      try {
+        final okunan = <String>{};
+        var bitti = 0;
+        await t.pumpWidget(_tek('esik', () => bitti++, oku: (y) {
+          okunan.add(y.split('/avlu/').last);
+          return _dosyadan(y);
+        }));
+        await _hazir(t, 'esik');
+        for (var i = 0; i < 200 && bitti == 0; i++) {
+          await _ilerlet(t, 100);
+        }
+        expect((bitti, AcilisSahnesi.sonOlcum!.bitis, t.takeException()), (1, 'tamam', null));
+final kapi = okunan.where((y) => y.contains('kapi-')).toList();
+        expect(okunan, containsAll(<String>['avlu-acik.webp', '${on}duvar-acik.webp', '${on}kapi-acik-00.webp', '${on}kapi-acik-23.webp']));
+        expect(okunan.length, kapi.length + 2, reason: 'duvar tek dosyadan okunur');
+        expect(kapi.every((y) => y.startsWith('${on}kapi-acik-')), isTrue, reason: '$kapi');
+        await t.pumpWidget(const SizedBox());
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+    });
+  }
 
   test('kayıtlı seçim geçerlidir; bozuk kayıt kısa açılışa döner', () async {
     expect((await _model({'acilis_tur': 'bozuk'})).acilisTur, 'ake');

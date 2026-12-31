@@ -9,9 +9,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/checkout@v5
-        with: { ref: 7bf7d1a747e3399632adf0a157a501b4f8e9a729, path: eski, persist-credentials: false }
+        with: { ref: 5c2ea6ea498c555d51f911a6c069427a80d07c1f, path: eski, persist-credentials: false }
       - uses: actions/checkout@v5
-        with: { ref: 5c2ea6ea498c555d51f911a6c069427a80d07c1f, path: yeni, persist-credentials: false }
+        with: { ref: 616fd2f4400a5369425c12adcf5628244394aa1f, path: yeni, persist-credentials: false }
       - uses: subosito/flutter-action@v2
         with: { channel: stable, cache: true }
       - run: bash kos.sh

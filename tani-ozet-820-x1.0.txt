@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-31 22:12:48.916 I/flutter ( 6514): 03:38 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+22:12:55 qemu_pid=4018 durum=S rss_kB=7047404 thread=102 adb=device host_bos_MB=2564 swap_kullanilan_MB=887 yuk=4.42 disk_bos_MB=70662
+--- kayıp kanıtı (tani-kayip-820-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-31 22:12:55.243 I/libprocessgroup(  547): Successfully killed process cgroup uid 10139 pid 4257 in 0ms
+12-31 22:12:55.264 I/MediaSessionStack(  547): removeSession | record: com.google.android.apps.youtube.music/YouTube playerlib (userId=0)
+12-31 22:12:55.265 D/ConnectivityService(  547): releasing NetworkRequest [ REQUEST id=56, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: 
+12-31 22:12:55.265 D/ConnectivityService(  547): releasing NetworkRequest [ REQUEST id=58, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: 
+12-31 22:12:55.265 D/ConnectivityService(  547): releasing NetworkRequest [ REQUEST id=67, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: 
+12-31 22:12:55.265 D/DisplayManagerService(  547): Drop pending events for gone uid 10156
+12-31 22:12:55.266 V/MediaPlayerList( 1118): onActiveSessionsChanged: number of controllers: 1
+12-31 22:12:55.267 D/MediaPlayerList( 1118): onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-31 22:12:55.268 I/Zygote  (  360): Process 1887 exited due to signal 9 (Killed)
+12-31 22:12:55.269 I/MediaPlayerList( 1118): sendMediaUpdate: Creating a one item queue for a player with no queue
+12-31 22:12:55.269 D/MediaPlayerList( 1118): sendMediaUpdate state=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=40786, actions=2409991, custom actions=[Action:mNam
+12-31 22:12:55.271 W/MediaControlGattService( 1118): Feature PLAYER_NAME(BIT 1) support: true
+12-31 22:12:55.271 W/MediaControlGattService( 1118): Feature PLAYER_NAME(BIT 1) support: true
+12-31 22:12:55.271 W/MediaControlGattService( 1118): Feature MEDIA_STATE(BIT 17) support: true
+12-31 22:12:55.271 V/MediaPlayerList( 1118): onActiveSessionsChanged: number of controllers: 1
+12-31 22:12:55.272 D/MediaPlayerList( 1118): onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-31 22:12:55.274 I/Zygote  (  360): Process 4257 exited due to signal 9 (Killed)
+12-31 22:12:55.274 D/DisplayManagerService(  547): Drop pending events for gone uid 10139
+12-31 22:12:55.275 I/MediaPlayerList( 1118): sendMediaUpdate: Creating a one item queue for a player with no queue
+12-31 22:12:55.275 D/MediaPlayerList( 1118): sendMediaUpdate state=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=40786, actions=2409991, custom actions=[Action:mNam
+12-31 22:12:55.275 D/AvrcpTargetJni( 1118): sendMediaUpdateNative
+12-31 22:12:55.275 I/bt_stack( 1118): [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=0 :  queue=0
+12-31 22:12:55.294 D/SearchTargetUtil( 1191):  query= size=0
+12-31 22:12:55.294 D/CompatibilityChangeReporter(  547): Compat change id reported: 172251878; UID 10120; state: ENABLED
+12-31 22:12:55.295 D/TileServices(  917): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+12-31 22:12:55.299 I/libprocessgroup(  547): Successfully killed process cgroup uid 10156 pid 1887 in 0ms
+12-31 22:12:55.315 I/ActivityManager(  547): Killing 4914:com.google.android.googlequicksearchbox/u0a132 (adj 945): empty #17
+12-31 22:12:55.321 I/libprocessgroup(  547): Successfully killed process cgroup uid 10132 pid 4914 in 5ms
+12-31 22:12:55.328 I/Zygote  (  360): Process 4914 exited due to signal 9 (Killed)
+12-31 22:12:55.797 I/PhenotypeProcessReaper( 1676): Memory state is: 200

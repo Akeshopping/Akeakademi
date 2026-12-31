@@ -8001,6 +8001,11 @@ function isiHaritasi() {
 }
 
 /* ===== 3 · Her sabah yenilenen günlük program ===== */
+/* Ücretsiz günün 20 sorusu: iki konudan 5'er, karışık testten 10. Konuda 5'ten az soru varsa eksiği karışık test tamamlar; toplam hep 20'dir. Paketli hesapta konu adımı 10,
+   karışık test 20 sorudur. Hakkı yine sunucu sayar. Uygulama: gun_adimi.dart (ortak örnekler: tests/ortak/gun-adimi.json) */
+const gunAdimi = (ucretsiz, stoklar) => ucretsiz ? { konu: 5, karma: 20 - stoklar.slice(0, 2).reduce((a, n) => a + Math.min(5, n), 0) } : { konu: 10, karma: 20 };
+const konuStok = (s, t) => gensOf(s, t).length ? 10 : poolOf(s, { topic: t }).length;
+const bugunkuAdim = () => { let w = []; try { const G = JSON.parse(LS.get("ake.gp") || "null"); if (G && G.d === dayKey()) w = G.w; } catch (e) { } return gunAdimi(ucretsizMi(), w.filter(x => SUBJ[x.s]).map(x => konuStok(x.s, x.t))); };
 function gunlukProgram() {
   const bugun = dayKey(), goal = gunlukHedef(), day = S.daily[bugun] || { q: 0, c: 0 };
   let G = null; try { G = JSON.parse(LS.get("ake.gp") || "null"); } catch (e) { G = null; }
@@ -8016,18 +8021,18 @@ function gunlukProgram() {
     G = { d: bugun, h, w, m0: tekrarBekleyen().length, k0: dueCount(), den: Date.now() - son > 6 * 86400000 };
     LS.set("ake.gp", JSON.stringify(G));
   }
-  const tp = day.tp || {}, out = [];
-  out.push({ id: "hedef", t: `${goal} soru çöz`, s: `Bugün ${day.q}/${goal}`, done: day.q >= goal, a: "quick", k: "mix", l: "Karışık test" });
+  const tp = day.tp || {}, out = [], ad = bugunkuAdim();
+  out.push({ id: "hedef", t: `${goal} soru çöz`, s: `Bugün ${day.q}/${goal}${ucretsizMi() && day.q < goal ? `, karışık test ${ad.karma} soru` : ""}`, done: day.q >= goal, a: "quick", k: "mix", l: "Karışık test" });
   if (G.m0 || tekrarBekleyen().length) { const n = tekrarBekleyen().length; out.push({ t: "Yanlış tekrarı", s: n ? `${n} sorunun tekrar zamanı geldi` : "Bugünkü tekrarlar bitti", done: !n, a: "mistDue", l: "Başla" }); }
   if (G.k0 || dueCount()) { const n = dueCount(); out.push({ t: "Kart tekrarı", s: n ? `${n} kart bekliyor` : "Bugünkü kartlar bitti", done: !n, a: "go", h: "kartlar", l: "Aç" }); }
-  G.w.forEach(x => { if (!SUBJ[x.s]) return; const n = tp[x.s + "|" + x.t] || 0, stok = gensOf(x.s, x.t).length ? 10 : poolOf(x.s, { topic: x.t }).length, h = Math.min(10, stok); if (!h && soruSayisi()) return; const hd = h || 10; out.push({ t: `${SUBJ[x.s].n}: ${x.t}`, s: `${hd} soru, bugün ${Math.min(n, hd)}/${hd}`, done: n >= hd, a: "topicStart", ds: x.s, dt: x.t, l: "Çöz" }); });
+  G.w.forEach(x => { if (!SUBJ[x.s]) return; const n = tp[x.s + "|" + x.t] || 0, stok = konuStok(x.s, x.t), h = Math.min(ad.konu, stok); if (!h && soruSayisi()) return; const hd = h || ad.konu; out.push({ t: `${SUBJ[x.s].n}: ${x.t}`, s: `${hd} soru, bugün ${Math.min(n, hd)}/${hd}`, done: n >= hd, a: "topicStart", ds: x.s, dt: x.t, dn: ad.konu, l: "Çöz" }); });
   if (G.den) { const ok = S.exams.some(e => dayKey(new Date(e.date)) === bugun); out.push({ t: `Mini ${EXAMS[defaultExam()].n} denemesi`, s: "Haftalık durum kontrolü, süreli", done: ok, a: "quick", k: "mini", l: "Başla" }); }
   return out;
 }
 const DG = { turkce: "tr", edebiyat: "tr", mat: "mat", geo: "mat", amat: "mat", fizik: "fen", kimya: "fen", biyoloji: "fen", afizik: "fen", akimya: "fen", abiyoloji: "fen", tarih: "sos", cografya: "sos", felsefe: "sos", din: "sos", tarih2: "sos", cografya2: "sos", psikoloji: "sos", sosyoloji: "sos", mantik: "sos", ingilizce: "dil" };
 function dg(s) { return DG[s] || ""; }
 function gtaskHTML(x, nx) {
-  const at = x.a === "topicStart" ? ` data-s="${x.ds}" data-t="${esc(x.dt)}"` : x.a === "go" ? ` data-h="${x.h}"` : x.k ? ` data-k="${x.k}"` : "";
+  const at = x.a === "topicStart" ? ` data-s="${x.ds}" data-t="${esc(x.dt)}" data-n="${x.dn}"` : x.a === "go" ? ` data-h="${x.h}"` : x.k ? ` data-k="${x.k}"` : "";
   return `<div class="gtask${x.done ? " done" : ""}${nx ? " next" : ""}"${x.ds ? ` data-g="${dg(x.ds)}"` : ""}><span class="ck" aria-hidden="true"></span><div class="grow">${nx ? `<span class="gt-now">Sıradaki</span>` : ""}<div class="t">${esc(x.t)}</div><div class="s">${esc(x.s)}</div></div>${x.done ? `<span class="small muted">Tamam</span>` : `<button class="btn sm${nx ? " pri" : ""}" data-a="${x.a}"${at}>${x.l}</button>`}</div>`;
 }
 
@@ -11070,11 +11075,11 @@ const ACT = {
   modalClose() { UI.modal = null; render(); },
   go(d) { go(d.h); },
   quick(d) {
-    if (d.k === "mix") { const b = buildSet(mixParts(), { unsolvedFirst: true }); startRun({ kind: "practice", title: "Karma test", mode: "study", qs: shuffle(b.qs) }); }
+    if (d.k === "mix") { const b = buildSet(mixParts(), { unsolvedFirst: true }); startRun({ kind: "practice", title: "Karma test", mode: "study", qs: shuffle(b.qs).slice(0, bugunkuAdim().karma) }); }
     else if (d.k === "mini") { UI.exam.type = defaultExam(); UI.exam.size = "quarter"; UI.exam.mode = "exam"; UI.exam.dur = ""; startExamFromUI(); }
     else if (d.k === "weak") { const w = weakTopics(1)[0]; if (w) ACT.topicStart({ s: w.s, t: w.t }); else ACT.quick({ k: "mix" }); }
   },
-  topicStart(d) { const o = stOpt(); const b = buildSet([[d.s, o.n]], { topic: d.t, unsolvedFirst: true, diff: o.d || undefined }); stBaslat(b, `${SUBJ[d.s].n} · ${d.t}`, o); },
+  topicStart(d) { const o = +d.n ? { ...stOpt(), n: +d.n } : stOpt(); const b = buildSet([[d.s, o.n]], { topic: d.t, unsolvedFirst: true, diff: o.d || undefined }); stBaslat(b, `${SUBJ[d.s].n} · ${d.t}`, o); },
   exType(d) { UI.exam.type = d.k; render(); },
   exSize(d) { UI.exam.size = d.k; render(); },
   exMode(d) { UI.exam.mode = d.k; render(); },

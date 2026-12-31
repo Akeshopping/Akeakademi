@@ -105,14 +105,40 @@ void main() {
     await t.tap(_dugme);
     await t.pumpAndSettle();
     expect(_k('hak-bildirimi'), findsOneWidget);
-    expect(find.text('Başla · 12 soru hakkı'), findsOneWidget, reason: '20 soruluk test, kalan 12 hakka kısalır');
+    expect(find.text('Başla · 12 soru hakkı'), findsOneWidget, reason: 'karışık pay 18, kalan 12 hakka kısalır');
     expect((s.oturumIstekleri.length, s.kalanSoruHak), (0, 12));
     await t.tap(find.text('Başla · 12 soru hakkı'));
     await t.pumpAndSettle();
     expect(find.text('Soru 1 / 12'), findsOneWidget);
     expect((s.oturumIstekleri.length, s.kalanSoruHak), (1, 0));
     final g = jsonDecode(s.sonOturumGovdesi!) as Map;
-    expect((g['mod'], g['adet'], g['karisik'], g['ders']), ('practice', 20, 'SAY', null));
+    expect((g['mod'], g['adet'], g['karisik'], g['ders']), ('practice', 18, 'SAY', null), reason: 'günün 20 sorusu: konularda birer soru var, kalan 18 karışık testten');
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('ücretsiz günün başı (5 + 5 + 10): karışık test konu çözülmeden listeden seçilir ve 10 sorudur', (t) async {
+    final s = _gunSonu(hak: 20);
+    final gun = ((s.veriAlanlari!['stats'] as Map)['daily'] as Map).values.single as Map;
+    gun['q'] = 0;
+    for (final k in [...(gun['tp'] as Map).keys]) {
+      (gun['tp'] as Map)[k] = 0;
+    }
+    for (final d in (s.ozetOzel!['dersler'] as Map).values) {
+      for (final k in ((d as Map)['konular'] as Map).values) {
+        (k as Map)['toplam'] = 6;
+      }
+      d['toplam'] = (d['konular'] as Map).length * 6;
+    }
+    await _ac(t, s);
+    expect(find.text('5 soru, bugün 0/5'), findsNWidgets(2));
+    expect(find.text('10 soru, günün toplamı 0/20'), findsOneWidget);
+    final satir = find.ancestor(of: find.text('10 soru, günün toplamı 0/20'), matching: find.byType(Row)).first;
+    await t.tap(find.descendant(of: satir, matching: find.text('Çöz')));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Başla · 10 soru hakkı'));
+    await t.pumpAndSettle();
+    final g = jsonDecode(s.sonOturumGovdesi!) as Map;
+    expect((g['adet'], g['karisik'], s.kalanSoruHak), (10, 'SAY', 10));
     await t.pumpWidget(const SizedBox());
   });
 

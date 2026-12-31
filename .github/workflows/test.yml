@@ -14,6 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: git fetch -q --depth=1 origin f390054bb3906aedc6faeb73b0e662fa2bfa3d0c   # soruların cevaplı kaynağı yalnız geçmişte: testler karşılaştırma için okur
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node --import ./tests/yardim/ag-kapali.mjs --test tests/*.test.mjs tests/panel/*.test.mjs
@@ -31,6 +32,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - run: git fetch -q --depth=1 origin f390054bb3906aedc6faeb73b0e662fa2bfa3d0c   # soruların cevaplı kaynağı yalnız geçmişte: testler karşılaştırma için okur
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install --no-save --no-package-lock playwright@1.63.0

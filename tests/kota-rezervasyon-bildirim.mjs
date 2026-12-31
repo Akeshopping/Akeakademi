@@ -55,6 +55,31 @@ const dene = (p, n, mod = "study") => p.evaluate(async ([n, mod]) => {
 { const s = await sayfa(false); await dene(s.p, 15); await s.p.evaluate(() => ACT.kotaOnayla()); await s.p.waitForTimeout(400);
   const r = await dene(s.p, 10); t("2 kalan 5 iken 10 soruluk test: bildirim 5 soru diyor", /5 soru/.test(r.govde) && /Bugün kalan hakkın: 5/.test(r.govde), r.govde); await s.c.close(); }
 
+/* 4) yarım test, yeni test GERÇEKTEN başlayana kadar silinmez: hak penceresinde vazgeçmek ya da hakkın bitmiş olması eski testi yok etmez */
+{ const s = await sayfa(false), bekle = () => s.p.waitForTimeout(400), yarim = () => s.p.evaluate(() => { const K = Object.keys(localStorage).map(k => localStorage.getItem(k)).some(v => /"R-0"/.test(v || "")); return { baslik: RUN && RUN.title, cevap: RUN ? RUN.ans.filter(a => a != null).length : 0, kayitli: K }; });
+  const yeni = n => s.p.evaluate(n => { const qs = BANK.filter(x => !x.p && x.o && x.o.length >= 4).slice(30, 30 + n); startRun({ kind: "practice", title: "Yeni test", mode: "study", qs }); }, n);
+  await dene(s.p, 15); await s.p.evaluate(() => ACT.kotaOnayla()); await bekle(); await s.p.evaluate(() => { pickAnswer(RUN.qs[0].a); ACT.runSaveExit(); });
+  await yeni(5); await s.p.evaluate(() => ACT.runReplace()); await bekle(); await s.p.evaluate(() => ACT.modalClose()); let y = await yarim();
+  t("4a 'Yenisini başlat' sonrası hak penceresinde vazgeçince yarım test duruyor", y.baslik === "Test" && y.cevap === 1 && y.kayitli, JSON.stringify(y));
+  await s.p.evaluate(() => { ACT.resume(); ACT.runSaveExit(); }); await yeni(5); await s.p.evaluate(() => { if (UI.pendingRun) ACT.runReplace(); }); await bekle(); await s.p.evaluate(() => { if (UI.kotaBekleyen) ACT.kotaOnayla(); }); await bekle(); y = await yarim();
+  t("4b yeni test başlayınca eskisinin yerini alır", y.baslik === "Yeni test" && s.kota.length === 2, JSON.stringify([y, s.kota.length]));
+  await s.p.evaluate(() => { pickAnswer(RUN.qs[0].a); ACT.runSaveExit(); }); await yeni(5); await s.p.evaluate(() => ACT.runReplace()); await bekle(); y = await yarim(); const m = await s.p.evaluate(() => UI.modal && UI.modal.title + " " + UI.modal.body + JSON.stringify(UI.modal.btns || UI.modal.b || UI.modal));
+  t("4c günlük hak bitmişken yeni test istenirse yarım test duruyor", y.baslik === "Yeni test" && y.cevap === 1, JSON.stringify(y));
+  t("4d hak bitti penceresi yarım teste dönüş yolu verir", /resume/.test(m || "") && /yarım/i.test(m || ""), String(m).slice(0, 300)); await s.c.close(); }
+
+/* 4e) bildirim balonu, açık pencerenin düğmelerini örtmez */
+{ const s = await sayfa(false); await s.p.setViewportSize({ width: 390, height: 844 }); await dene(s.p, 10); await s.p.evaluate(() => ACT.kotaOnayla()); await s.p.waitForTimeout(400); await s.p.evaluate(() => { ACT.runSaveExit(); startRun({ kind: "practice", title: "Yeni test", mode: "study", qs: BANK.slice(30, 35) }); toast("Yeni rozet: İlk adım"); }); await s.p.waitForTimeout(300);
+  const o = await s.p.evaluate(() => { const T = document.querySelector(".toast").getBoundingClientRect(), D = [...document.querySelectorAll(".modal .acts .btn")].map(e => e.getBoundingClientRect()); return D.length && D.every(r => r.bottom <= T.top || r.top >= T.bottom || r.right <= T.left || r.left >= T.right); });
+  t("4e bildirim balonu pencerenin düğmelerini örtmüyor", o === true); await s.c.close(); }
+
+/* 5) Paketler: Premium üyenin "Hesabımda yönet" düğmesi açık ve koyu temada okunur (WCAG AA 4,5) */
+{ const s = await sayfa(true); for (const tema of ["light", "dark"]) { await s.p.evaluate(t => { document.documentElement.dataset.theme = t; location.hash = "premium"; }, tema); await s.p.waitForTimeout(500);
+  const o = await s.p.evaluate(() => { const e = [...document.querySelectorAll(".uy-ozet a.btn")].find(x => /Hesabımda yönet/.test(x.textContent)), c = getComputedStyle(e), P = v => (v.match(/[\d.]+/g) || []).map(Number), L = ([r, g, b]) => { const f = v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); }, a = L(P(c.color)), z = L(P(c.backgroundColor)); return { oran: (Math.max(a, z) + .05) / (Math.min(a, z) + .05), saydam: P(c.backgroundColor)[3] === 0, yazi: c.color, zemin: c.backgroundColor }; });
+  t(`5 ${tema}: düğme yazısı okunuyor`, !o.saydam && o.oran >= 4.5, JSON.stringify(o)); } await s.c.close(); }
+
+/* 6) Deneme notu: soru kalıpları kapalıyken "yeni soru üretilir" demez */
+{ const s = await sayfa(false); await s.p.evaluate(() => { location.hash = "deneme"; }); await s.p.waitForTimeout(500); const r = await s.p.evaluate(() => ({ acik: GEN_ACIK, metin: document.querySelector("main").innerText })); t("6 deneme notu gerçek davranışı anlatır", r.acik === /yeni soru üretilir/.test(r.metin), String(r.acik)); await s.c.close(); }
+
 /* 3) deneme: aylık 1 hak */
 { const s = await sayfa(false); const r = await dene(s.p, 5, "exam"); t("3 deneme bildirimi: 1 deneme hakkı, onaydan önce kota yok", /1 deneme hakkı/.test(r.govde) && s.kota.length === 0 && r.run === 0, JSON.stringify({ r, kota: s.kota })); await s.c.close(); }
 

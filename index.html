@@ -697,6 +697,7 @@ select.in{appearance:none;-webkit-appearance:none;padding-right:36px;cursor:poin
 .giris-kart{overflow:hidden}.giris-kart h1{font-size:24px;margin:0}
 .giris-marka{display:flex;align-items:center;gap:14px;margin:-18px -18px 6px;padding:16px 18px;color:#F8F5F0;background:radial-gradient(120% 160% at 70% 0,#4A3A44 0,#28232C 75%)}
 .giris-marka>div:last-child{display:flex;flex-direction:column;gap:2px}.giris-marka small{font-size:12px;font-weight:700;letter-spacing:.2em;color:#F9A99D}.giris-marka b{font-size:22px;line-height:1.1;letter-spacing:-.2px}.giris-logo .logo-tile{width:52px;height:52px}
+p.bolum-notu{color:var(--ink);font-weight:600}.giris-fayda .bolum-notu{margin:6px 0 0}
 .giris-fayda{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
 .giris-fayda li{display:flex;flex-direction:column;gap:2px;padding-left:16px;border-left:3px solid var(--form)}
 .giris-fayda b{font-size:15px}.giris-fayda span{font-size:13.5px;color:var(--ink2);line-height:1.5}
@@ -1103,7 +1104,7 @@ html.fx-lite .top .btn,html.fx-lite .vitrin .btn{-webkit-backdrop-filter:none;ba
 .glass-d .btn:not(.pri):not(.acc):not(.ghost):not(:disabled){background:rgba(248,245,240,.10);border-color:rgba(var(--coral-light-rgb),.5);color:var(--porcelain-fixed);box-shadow:inset 0 1px 0 rgba(250,214,208,.22)}
 .glass-d .btn:not(.pri):not(.acc):not(.ghost):not(:disabled):hover{background:rgba(248,245,240,.17)}
 /* Koyu üyelik kartındaki açık yazılı düğme: genel .btn kuralının !important beyaz zemini yazıyı görünmez yapıyordu */
-html[data-cam] .glass-d .btn:not(.pri):not(.acc):not(.ghost):not(:disabled){background:rgba(248,245,240,.10)!important}
+html[data-cam] .glass-d .btn:not(.pri):not(.acc):not(.ghost):not(:disabled){background:var(--ink-lift)!important}
 </style>
 <style>
 /* okunabilirlik: cam yüzeyin metin tarafı daha koyu (aurora ışığı metnin altına parlak düşmesin) */
@@ -1506,6 +1507,7 @@ html .vitrin,html .sc3-hero{background:linear-gradient(135deg,var(--ink-fixed) 0
 /* ---- 23. soru çözme bildirimi: alt çubuğun parçası, hiçbir şıkkın/açıklamanın üstüne binmez ---- */
 /* genel bildirim, soru çözmede kullanılmaz: aynı mesaj .run-toast satırında akışta gösterilir */
 html:has(.run .run-toast) .toast{display:none}
+html:has(.modal-bg) .toast{bottom:auto;top:calc(72px + env(safe-area-inset-top,0px))}   /* bildirim, pencerenin düğmelerini örtmesin */
 .run-toast{display:flex;align-items:center;gap:8px;min-height:40px;margin:2px 0 8px;padding:8px 14px;border-radius:var(--r-sm,10px);background:var(--ink-fixed);color:var(--on-dark);border:1px solid rgba(248,245,240,.12);border-left:3px solid var(--coral-light);font-size:14px;line-height:1.3;animation:ritimToast .24s var(--ease) both}
 @keyframes ritimToast{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.run-toast{animation:none}}
@@ -1677,6 +1679,8 @@ html[data-saydam="belirgin"]{--cam-a:50%;--cam-blur:18px}
 
 /* ---- 29. ikincil düğmeler: eski sıcak gri degrade yerine palete bağlı düz yüzey (tüm paletlerde aynı dil) ---- */
 html:root .btn:not(.pri):not(.acc):not(.ghost):not(:disabled):not(._1):not(._2):not(._3):not(._4){background:var(--card);background-image:none}
+/* Koyu üyelik kartındaki düğme: üstteki genel kural zemini beyaza çeviriyor, yazı da açık olduğundan okunmuyordu */
+html:root .glass-d .btn:not(.pri):not(.acc):not(.ghost):not(:disabled):not(._1):not(._2):not(._3):not(._4){background:var(--ink-lift);color:var(--porcelain-fixed)}
 html:root .btn:not(.pri):not(.acc):not(.ghost):not(:disabled):not(._1):not(._2):not(._3):not(._4):hover{background:var(--sunk)}
 
 /* ===== AKE Rotası tasarım sistemi (web ↔ Flutter ortak roller; adlar docs/tasarim-sistemi.md ve mobile/lib/ui/ake_tasarim.dart ile aynı) ===== */
@@ -6133,47 +6137,13 @@ function wqEkle(q, chosen, ctx) {
   wqYaz(wqOku().concat([g]).slice(-WQ_MAKS)); wqPlanla();
 }
 function wqPlanla(ms) { clearTimeout(wqT); wqT = setTimeout(() => { wqGonder().catch(() => { }); }, ms == null ? 1200 : ms); }
-function wqTemizle(h) { if (h) { wqYaz(wqOku().filter(x => x.h !== h)); wqYazA(WQ_ESKI, wqOkuA(WQ_ESKI).filter(x => x.h !== h)); wcYaz(wcOku().filter(x => x.h !== h)); } }
+function wqTemizle(h) { if (h) { askidaSil(); wqYaz(wqOku().filter(x => x.h !== h)); wqYazA(WQ_ESKI, wqOkuA(WQ_ESKI).filter(x => x.h !== h)); wcYaz(wcOku().filter(x => x.h !== h)); } }
 const wcAyar = { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" } };
 async function wcKayitAc(e) {   /* tembel kayıt (Premium / hak ayrılmadan başlayan test). Dönüş: ok | ag | bekle | red | kapali */
   let r; try { r = await fetch("/api/soru/web-calisma", Object.assign({ body: JSON.stringify({ calisma: e.c, mod: e.m, sorular: e.ids, basla: e.b, surum: e.m === "exam" ? 2 : undefined }) }, wcAyar)); } catch (x) { return "ag"; }
   if (r.status === 404) { let j = null; try { j = await r.json(); } catch (x) { } return j && j.error === "yok" ? "kapali" : "red"; }
   if (r.ok) { wcYaz(wcOku().map(x => x.h === e.h && x.c === e.c ? { h: x.h, c: x.c, m: x.m, ok: true } : x)); return "ok"; }
   return r.status === 400 || r.status === 402 || r.status === 403 || r.status === 409 ? "red" : "bekle";   /* 401, 429, 5xx: sonra yeniden */
-}
-/* ---------- Sunucudan cevap anahtarı ----------
-   Sayfa paketinde ve /api/sorular çıktısında soruların doğru cevabı ve çözümü YOKTUR (q.a === undefined). Anahtar yalnız kendi çalışma kaydımız için sunucudan gelir:
-   pratikte öğrenci soruyu cevapladıktan sonra (web-cevap yanıtı), denemede yalnız bitişte (web-bitir yanıtı). Anahtar yalnız bellekte tutulur, kalıcı depoya yeni yazılmaz
-   (sonuç ve yanlış defteri öğrencinin açtığı sorular için snap() ile saklar). Üretilmiş (gen) sorular ve canlı deneme sorularının cevabı kendi kodunda/dosyasında kalır. */
-const anahtarGerekli = q => !!q && !q.gen && !q.canli && q.a === undefined;
-function anahtarUygula(qs, liste) {
-  const m = new Map((Array.isArray(liste) ? liste : []).filter(k => k && typeof k.soru === "string" && Number.isInteger(k.a) && k.a >= 0 && k.a <= 4).map(k => [k.soru, k]));
-  qs.forEach(q => { const k = m.get(q.id); if (k && q.a === undefined) { q.a = k.a; q.x = typeof k.x === "string" ? k.x : ""; } });
-}
-const ANH_MESAJ = { ag: "Çözümü göstermek için internet bağlantısı gerekli. Cevabın duruyor, bağlantı gelince tekrar dene.", giris: "Çözümü görmek için hesabına giriş yapmalısın.", red: "Bu soru için çözüm şu an açılamadı. Birazdan tekrar dene.", kapali: "Çözüm servisi şu an kapalı." };
-function anahtarHata(d) { try { toast(ANH_MESAJ[d] || ANH_MESAJ.red); } catch (e) { } }
-async function anahtarIste(calisma, yol, govde) {   /* dönüş: { d: "ok"|"ag"|"giris"|"red"|"kapali", j } */
-  let r; try { r = await fetch(yol, Object.assign({ body: JSON.stringify(Object.assign({ calisma }, govde)) }, wcAyar)); } catch (x) { return { d: "ag" }; }
-  let j = null; try { j = await r.json(); } catch (x) { }
-  if (r.status === 404 && j && j.error === "yok") return { d: "kapali" };
-  if (r.status === 401) return { d: "giris" };
-  if (!r.ok) return { d: r.status === 429 || r.status >= 500 ? "ag" : "red", j };
-  return { d: "ok", j };
-}
-async function sunucuAnahtar(ctx, qs, secimler, bitir) {   /* ctx: çalışma kimliği; qs/secimler aynı sırada; bitir=true deneme bitişi (web-bitir) */
-  const h = hesapKimlik(); if (!h || HESAP.yok) return "giris";
-  if (wqKapali) return "kapali";
-  const e = wcBul(h, ctx); if (!e) return "red";
-  if (!e.ok) { const d = await wcKayitAc(e); if (d === "ag" || d === "bekle") return "ag"; if (d === "kapali") { wqKapali = true; return "kapali"; } if (d !== "ok") return "red"; }
-  const cevaplar = []; qs.forEach((q, i) => { if (Number.isInteger(secimler[i])) cevaplar.push({ soru: q.id, secim: secimler[i], ts: Date.now() }); });
-  if (cevaplar.length) {
-    for (let k = 0; k < cevaplar.length; k += WQ_PARTI) {
-      const { d, j } = await anahtarIste(ctx, "/api/soru/web-cevap", { cevaplar: cevaplar.slice(k, k + WQ_PARTI) });
-      if (d !== "ok") return d; if (!bitir) anahtarUygula(qs, j && j.anahtarlar);
-    }
-  }
-  if (bitir) { const { d, j } = await anahtarIste(ctx, "/api/soru/web-bitir", {}); if (d !== "ok") return d; anahtarUygula(qs, j && j.anahtarlar); }
-  return "ok";
 }
 async function wqGonder() {
   if (wqUcusta || wqKapali) return; const h = hesapKimlik();
@@ -6204,6 +6174,41 @@ async function wqGonder() {
       const izinsiz = new Set((j && j.izinsizSoru) || []); if (izinsiz.size) wqArsivle(parti.filter(x => izinsiz.has(x.s)), "izinsiz");
     }
   } finally { wqUcusta = false; }
+}
+/* ---------- Sunucudan cevap anahtarı ----------
+   Sayfa paketinde ve /api/sorular çıktısında soruların doğru cevabı ve çözümü YOKTUR (q.a === undefined). Anahtar yalnız kendi çalışma kaydımız için sunucudan gelir:
+   pratikte öğrenci soruyu cevapladıktan sonra (web-cevap yanıtı), denemede yalnız bitişte (web-bitir yanıtı). Sonuç ve yanlış defteri öğrencinin açtığı soruyu
+   çözümüyle saklar. İlk cevap sunucuda kalır: yanıt yolda kaybolup öğrenci başka şık seçerse sunucudaki seçim (q.sk) geçerlidir. */
+const anahtarGerekli = q => !!q && !q.gen && !q.canli && q.a === undefined;
+function anahtarUygula(qs, liste) {
+  const m = new Map((Array.isArray(liste) ? liste : []).filter(k => k && typeof k.soru === "string" && Number.isInteger(k.a) && k.a >= 0 && k.a <= 4).map(k => [k.soru, k]));
+  qs.forEach(q => { const k = m.get(q.id); if (k && q.a === undefined) { q.a = k.a; q.x = typeof k.x === "string" ? k.x : ""; q.sk = Number.isInteger(k.secim) ? k.secim : null; } });
+}
+const ANH_MESAJ = { ag: "Cevabı değerlendirmek için internet bağlantısı gerekli. Bağlantı gelince şıkkı yeniden seç.", giris: "Çözümü görmek için hesabına giriş yapmalısın.", red: "Bu soru için çözüm şu an açılamadı. Birazdan tekrar dene.", kapali: "Çözüm servisi şu an kapalı." };
+function anahtarHata(d) { try { toast(ANH_MESAJ[d] || ANH_MESAJ.red); } catch (e) { } }
+async function anahtarIste(calisma, yol, govde) {   /* dönüş: { d: "ok"|"ag"|"giris"|"red"|"kapali", j } */
+  let r; try { r = await fetch(yol, Object.assign({ body: JSON.stringify(Object.assign({ calisma }, govde)) }, wcAyar)); } catch (x) { return { d: "ag" }; }
+  let j = null; try { j = await r.json(); } catch (x) { }
+  if (r.status === 404 && j && j.error === "yok") return { d: "kapali" };
+  if (r.status === 401) return { d: "giris" };
+  if (!r.ok) return { d: r.status === 429 || r.status >= 500 ? "ag" : "red", j };
+  return { d: "ok", j };
+}
+async function sunucuAnahtar(ctx, qs, secimler, bitir) {   /* ctx: çalışma kimliği; qs/secimler aynı sırada; bitir=true deneme bitişi (web-bitir) */
+  const h = hesapKimlik(); if (!h || HESAP.yok) return "giris";
+  if (wqKapali) return "kapali";
+  const e = wcBul(h, ctx); if (!e) return "red";
+  if (!e.ok) { const d = await wcKayitAc(e); if (d === "ag" || d === "bekle") return "ag"; if (d === "kapali") { wqKapali = true; return "kapali"; } if (d !== "ok") return "red"; }
+  const cevaplar = []; qs.forEach((q, i) => { if (Number.isInteger(secimler[i])) cevaplar.push({ soru: q.id, secim: secimler[i], ts: Date.now() }); });
+  if (cevaplar.length) {
+    for (let k = 0; k < cevaplar.length; k += WQ_PARTI) {
+      const { d, j } = await anahtarIste(ctx, "/api/soru/web-cevap", { cevaplar: cevaplar.slice(k, k + WQ_PARTI) });
+      if (bitir && j && j.error === "deneme_bitti") break;   /* bitiş sunucuya ulaşmış, yanıtı kaybolmuş: cevaplar kilitli, sonucu yeniden iste */
+      if (d !== "ok") return d; if (!bitir) anahtarUygula(qs, j && j.anahtarlar);
+    }
+  }
+  if (bitir) { const { d, j } = await anahtarIste(ctx, "/api/soru/web-bitir", {}); if (d !== "ok") return d; anahtarUygula(qs, j && j.anahtarlar); }
+  return "ok";
 }
 window.addEventListener("online", () => wqPlanla(300));
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") wqPlanla(300); });
@@ -6732,7 +6737,7 @@ function reviewItem(q, i) {
   return `<details class="rv"><summary><span class="qno">${i + 1}</span><span class="pill ${res === "d" ? "ok" : res === "y" ? "bad" : ""}">${res === "d" ? "Doğru" : res === "y" ? "Yanlış" : "Boş"}</span><span class="grow">${esc(q.q)}</span></summary>
   <div class="rvb">${q.p ? `<div class="passage">${fq(q.p)}</div>` : ""}${q.fig ? figSVG(q.fig) : ""}<div class="qtext">${fq(q.q)}</div>
   <div class="opts">${q.o.map((o, j) => `<div class="opt ${j === q.a ? "right" : j === your ? "wrong" : ""}"><span class="bub">${LET[j]}</span><span class="ot">${fq(o)}</span></div>`).join("")}</div>
-  <p class="small"><b>Çözüm:</b> ${fq(q.x)}</p><p class="xs faint">${esc(SUBJ[q.s] ? SUBJ[q.s].n : "")} · ${esc(q.t)}</p></div></details>`;
+  ${q.a === undefined ? `<p class="small muted">Bu soruyu çözmedin. Doğru cevap ve çözüm, soruyu cevaplayınca açılır.</p>` : `<p class="small"><b>Çözüm:</b> ${fq(q.x)}</p>`}<p class="xs faint">${esc(SUBJ[q.s] ? SUBJ[q.s].n : "")} · ${esc(q.t)}</p></div></details>`;
 }
 
 /* ===== AKE Net Kurtarma (site) =====
@@ -6892,7 +6897,7 @@ function vMistakes() {
     const [tc, tl] = tekrarEtiket(m);
     return `<div class="li mli"><div class="grow"><div class="t">${esc(m.q.q.length > 120 ? m.q.q.slice(0, 120) + "…" : m.q.q)}</div>
       <div class="s">${esc(SUBJ[m.q.s] ? SUBJ[m.q.s].n : "")} · ${esc(m.q.t)} · ${m.n} kez yanlış${soruSayisi() && !m.q.gen && !havuzdaMi(id) ? " · onaylı havuzda değil, kaydın duruyor" : ""}</div>
-      <div class="s">Doğru cevap: <b>${esc(plainQ(String(m.q.o[m.q.a])).slice(0, 80))}</b>${m.last >= 0 && m.q.o[m.last] != null ? ` · senin cevabın: ${esc(plainQ(String(m.q.o[m.last])).slice(0, 60))}` : " · boş bıraktın"}</div>
+      <div class="s">${m.q.a == null ? "Doğru cevap yeniden çözünce açılır" : `Doğru cevap: <b>${esc(plainQ(String(m.q.o[m.q.a])).slice(0, 80))}</b>`}${m.last >= 0 && m.q.o[m.last] != null ? ` · senin cevabın: ${esc(plainQ(String(m.q.o[m.last])).slice(0, 60))}` : " · boş bıraktın"}</div>
       ${M.tab === "open" ? `<div class="row" style="gap:6px;margin-top:6px"><span class="pill ${tc}">${tl}</span>${m.ok ? `<span class="pill ok">${Math.min(m.ok, TEKRAR_HEDEF)}/${TEKRAR_HEDEF} tekrar</span>` : ""}</div>` : ""}</div>
       <div class="li-act"><button class="btn sm" data-a="mistOne" data-id="${esc(id)}">Çöz</button><button class="btn sm ghost" data-a="benzerMist" data-id="${esc(id)}">Benzerini çöz</button>${M.tab === "done" ? "" : `<button class="btn sm ghost" data-a="mistLearn" data-id="${esc(id)}" title="Öğrendim olarak işaretle">Öğrendim</button>`}</div></div>`;
   };
@@ -7153,7 +7158,20 @@ function startRun(cfg) {
 }
 /* Ücretsiz pakette hak, test BAŞLARKEN soru sayısı kadar ayrılır (yarım bırakılan geri verilmez; mobil/sunucu oturumuyla aynı kural). Bu kasıtlı rezervasyon
    öğrenciye başlamadan açıkça gösterilir; hak ancak "Başla" ile düşer. Hesap/kota bilgisi yoksa (yükleniyor, oturumsuz, hata) eski akış çalışır: giriş/hata penceresi. */
+/* Hak ayırma isteğinin yanıtı yolda kaybolursa sunucu hakkı düşmüş olabilir. Test aynı çalışma kimliğiyle saklanır; yeniden denenince sunucu ikinci kez düşmez (web-calisma aynı kimlikte tekrardır). */
+const ASKIDA = "ake.askida";
+const askidaSil = () => LS.del(ASKIDA);
+const askidaOku = () => { try { const a = JSON.parse(LS.get(ASKIDA) || "null"); return a && a.h === hesapKimlik() && Date.now() - a.z < 86400000 && a.cfg && a.cfg.cid && Array.isArray(a.cfg.qs) && a.cfg.qs.length ? a.cfg : null; } catch (e) { return null; } };
+function askidaSor(cfg) {
+  LS.set(ASKIDA, JSON.stringify({ h: hesapKimlik(), z: Date.now(), cfg: Object.assign({}, cfg, { qs: cfg.qs.map(snap) }) })); UI.kotaBekleyen = cfg; UI.toast = null;
+  openModal("Test başlatılamadı", `<p>Bağlantı koptu. "${esc(cfg.title)}" için hakkın ayrılmış olabilir. Tekrar denersen ikinci kez düşmez.</p>`, [{ l: "Vazgeç", a: "modalClose" }, { l: "Tekrar dene", a: "kotaOnayla", k: "pri" }]);
+}
 function kotaBildirimIste(cfg) {
+  const onceki = askidaOku();
+  if (onceki && onceki.cid !== cfg.cid) {
+    UI.kotaYeni = cfg; UI.kotaBekleyen = onceki;
+    openModal("Önceki testin bekliyor", `<p>"${esc(onceki.title)}" başlarken bağlantı kopmuştu ve hakkın ayrılmış olabilir. O testi açarsan ikinci kez düşmez.</p>`, [{ l: "Yeni test başlat", a: "askidaGec" }, { l: "Önceki testi aç", a: "kotaOnayla", k: "pri" }]); return;
+  }
   const u = HESAP.user && HESAP.hazir && !HESAP.hata && HESAP.ucr && !HESAP.ucr.sinirsiz ? HESAP.ucr : null;
   if (!u) { kotaIste(cfg); return; }
   const exam = cfg.mode === "exam", kalanHak = exam ? u.kalanDeneme : u.kalanSoru;
@@ -7169,7 +7187,7 @@ function kotaBildirimIste(cfg) {
 /* Ücretsiz pakette soru/deneme başlatmadan önce hak ayrılır. Giriş yalnızca bu işlemde istenir; gezmek, okumak serbesttir. */
 const KOTA_GIT = `<a class="btn pri" href="#premium" data-a="modalClose">Paketlere bak</a>`;
 function kotaLimitModal(exam) {
-  openModal(exam ? "Bu ayki ücretsiz denemen bitti" : "Bugünkü ücretsiz sorun bitti", `<p>${exam ? "Ücretsiz pakette ayda 1 deneme çözebilirsin." : "Ücretsiz pakette günde 20 soru çözebilirsin. Yarın yenilenir."} Günlük soru ve aylık deneme sınırı olmayan paketlere bakabilirsin.</p><div class="row">${KOTA_GIT}</div>`, [{ l: "Tamam", a: "modalClose" }]);
+  openModal(exam ? "Bu ayki ücretsiz denemen bitti" : "Bugünkü ücretsiz sorun bitti", `<p>${exam ? "Ücretsiz pakette ayda 1 deneme çözebilirsin." : "Ücretsiz pakette günde 20 soru çözebilirsin. Yarın yenilenir."} Günlük soru ve aylık deneme sınırı olmayan paketlere bakabilirsin.</p>${RUN ? `<p><b>Yarım testin duruyor:</b> ${esc(RUN.title)}. Devam etmek hak düşürmez.</p>` : ""}<div class="row">${KOTA_GIT}</div>`, RUN ? [{ l: "Tamam", a: "modalClose" }, { l: "Yarım teste dön", a: "resume", k: "pri" }] : [{ l: "Tamam", a: "modalClose" }]);
 }
 function kotaGirisModal() {
   openModal("Devam etmek için ücretsiz giriş yap", `<p>Ücretsiz hakların hesabına bağlıdır; böylece hakların her cihazda aynı kalır ve ilerlemen kaybolmaz. Giriş ücretsiz, e-posta ya da Google ile bir dakikada olur.</p><div class="row"><a class="btn pri" href="#hesap" data-a="modalClose">Giriş yap</a></div>`, [{ l: "Vazgeç", a: "modalClose" }]);
@@ -7187,7 +7205,7 @@ async function kotaAl(tur, adet, cal) {   /* cal: {c, m, ids} — web çalışma
     return -1;
   }
   if (!HESAP.user) { kotaGirisModal(); return -1; }
-  if (UI.kotaBusy) return -1; UI.kotaBusy = true;
+  if (UI.kotaBusy) return -1; UI.kotaBusy = true; UI.kotaBelirsiz = false;
   try {
     let r, j, h = hesapKimlik();
     if (cal && !wqKapali) {
@@ -7198,16 +7216,17 @@ async function kotaAl(tur, adet, cal) {   /* cal: {c, m, ids} — web çalışma
     if (!r) ({ r, j } = await hesapIstek("kota", { method: "POST", body: JSON.stringify({ tur, adet }) }));
     if (r.status === 401) { HESAP.user = null; HESAP.ucr = null; kotaGirisModal(); return -1; }
     if (r.status === 402) { HESAP.ucr = j; return 0; }
+    if (r.status >= 500) UI.kotaBelirsiz = true;
     if (!r.ok) { toast(r.status === 429 ? "Bugün çok fazla test başlattın. Yarın tekrar dene." : "Bağlantı kurulamadı. Birazdan tekrar dene."); return -1; }
     HESAP.ucr = j.sinirsiz ? { sinirsiz: true } : j; return j.verildi;
-  } catch (e) { toast("Bağlantı kurulamadı. Birazdan tekrar dene."); return -1; }
+  } catch (e) { UI.kotaBelirsiz = true; toast("Bağlantı kurulamadı. Birazdan tekrar dene."); return -1; }
   finally { UI.kotaBusy = false; }
 }
 async function kotaIste(cfg) {
   const exam = cfg.mode === "exam", cid = cfg.cid || uid();
   const v = await kotaAl(exam ? "deneme" : "soru", exam ? 1 : cfg.qs.length, { c: cid, m: exam ? "exam" : "practice", ids: cfg.qs.map(q => String(q.id).slice(0, 100)) });
-  if (v < 0) { render(); return; }
-  if (v === 0) { kotaLimitModal(exam); return; }
+  if (v < 0) { if (UI.kotaBelirsiz) { UI.kotaBelirsiz = false; askidaSor(Object.assign({}, cfg, { cid })); return; } render(); return; }
+  askidaSil(); if (v === 0) { kotaLimitModal(exam); return; }
   cfg = Object.assign({}, cfg, { cid });
   if (!exam && cfg.qs.length > v) { cfg = Object.assign({}, cfg, { qs: cfg.qs.slice(0, v) }); toast("Ücretsiz pakette bugün " + v + " soru hakkın kaldı."); }   /* sunucudaki izinli liste de ilk v soru */
   baslatRun(cfg);
@@ -7270,17 +7289,17 @@ function paraIdea(q) {
     <button class="btn sm" style="align-self:flex-start" data-a="paraEval"${UI.ai[k] && UI.ai[k].busy ? " disabled" : ""}>AKE değerlendirsin</button>${aiBox(k)}</div>`;
 }
 
-function pickAnswer(o) {
+let ANH_BEKLE = false;
+async function pickAnswer(o) {
   const R = RUN, i = R.cur, q = R.qs[i];
   if (R.mode === "exam") { R.ans[i] = R.ans[i] === o ? null : o; saveRun(); render(); return; }
   if (R.rev[i]) return;
   /* Çalışma modu (mobil uygulamayla aynı kural): dokunuş yalnız SEÇER; cevap "Cevapla" ile kaydedilir ve açıklama o zaman açılır. Deneme modu seçimi değiştirilebilir bırakır, açıklama bitişte. */
   R.ans[i] = o; saveRun(); render();
 }
-let ANH_BEKLE = false;
 async function commitAnswer() {
   const R = RUN; if (!R || ANH_BEKLE) return;
-  const i = R.cur, q = R.qs[i], o = R.ans[i];
+  const i = R.cur, q = R.qs[i]; let o = R.ans[i];
   if (R.mode === "exam" || R.rev[i] || o == null) return;
   let sunucuda = false;
   if (anahtarGerekli(q)) {   /* doğru cevap ve çözüm yalnız sunucudan, cevap kaydedildikten sonra gelir */
@@ -7290,6 +7309,7 @@ async function commitAnswer() {
     if (RUN !== R) { render(); return; }
     if (d !== "ok" || !Number.isInteger(q.a)) { anahtarHata(d === "ok" ? "red" : d); render(); return; }
     if (R.rev[i]) { render(); return; }
+    if (Number.isInteger(q.sk)) o = R.ans[i] = q.sk; delete q.sk;   /* sunucuda kilitlenen cevap geçerlidir */
     sunucuda = true;
   }
   R.rev[i] = true;
@@ -7324,7 +7344,7 @@ async function finishRun(auto) {
       try { toast(d === "ag" || d === "giris" ? "Denemeyi değerlendirmek için internet bağlantısı ve giriş gerekli. Cevapların cihazında duruyor, bağlanınca tekrar bitir." : "Deneme şu an değerlendirilemedi. Cevapların duruyor, birazdan tekrar dene."); } catch (e) { }
       return;
     }
-    R.sunucuBitti = true;
+    gerek.forEach(i => { const q = R.qs[i]; if (q.sk !== undefined) { R.ans[i] = q.sk; delete q.sk; } }); R.sunucuBitti = true;   /* sunucuda kilitlenen cevap geçerlidir */
   }
   finishRunSon(auto);
 }
@@ -8735,7 +8755,7 @@ function vHesap() {
   if (H.hata) return `<div class="view"><div class="vhead"><h1>Hesabım</h1></div>${hesapHataKart()}</div>`;
   if (!H.user) return `<div class="view"><div class="giris-sayfa">
     <div class="card stack giris-kart"><div class="giris-marka"><div class="giris-logo">${logoTile ? logoTile("lg-giris", "") : ""}</div><div><small>YKS 2027</small><b>AKE Akademi</b></div></div><h1>AKE Akademi'ye hoş geldin</h1><p class="muted" style="margin:0">Ücretsiz hesapla ilerlemen her cihazda seninle olur.</p>${girisFormu()}</div>
-    <ul class="giris-fayda"><li><b>Her cihazda seninle</b><span>Telefonu değiştirsen de çözdüğün sorular, yanlış defterin ve netlerin kaybolmaz.</span></li><li><b>Arkadaş ligi ve canlı denemeler</b><span>Her pazar Türkiye genelinde sıralamaya gir, rozet kazan.</span></li><li><b>Hesapsız da kullanabilirsin</b><span>Ama verilerin yalnızca bu cihazda kalır; tarayıcı verisi silinirse gider.</span></li></ul></div></div>`;
+    <ul class="giris-fayda"><li><b>Her cihazda seninle</b><span>Telefonu değiştirsen de çözdüğün sorular, yanlış defterin ve netlerin kaybolmaz.</span></li><li><b>Arkadaş ligi ve canlı denemeler</b><span>Her pazar Türkiye genelinde sıralamaya gir, rozet kazan.</span>${bolumNotuHTML()}</li><li><b>Hesapsız da kullanabilirsin</b><span>Ama verilerin yalnızca bu cihazda kalır; tarayıcı verisi silinirse gider.</span></li></ul></div></div>`;
   const [, st] = saveLabel();
   return `<div class="view"><div class="vhead"><h1>Hesabım</h1></div>
     <div class="card stack"><h2>${esc(H.user.ad || "Hesap bilgilerin")}</h2><p><b>E-posta:</b> ${esc(H.user.eposta)}</p><p class="small muted"><b>Kayıt:</b> ${esc(st)}. Çalışma verilerin hesabında saklanır ve giriş yaptığın her cihazda eşitlenir.</p>
@@ -9040,6 +9060,7 @@ Object.assign(OZ_CHG, { yonPaket(el) { YON.dpaket = el.value; }, yonEposta(el) {
 
 /* ===== Onaylı ek sorular: sunucudan al (web) ===== */
 const ekGecerli = q => q && typeof q.id === "string" && SUBJ[q.s] && typeof q.t === "string" && typeof q.q === "string" && Array.isArray(q.o) && q.o.length === 5;   /* sayfaya gelen havuz sorularında cevap ve çözüm YOKTUR; anahtar sunucudan gelir */
+var KAPALI_BOLUM = ["canli", "lig"];
 async function ekSorularYukle() {
   if (IN_CLAUDE || HESAP.yok) return;
   try {
@@ -9047,8 +9068,8 @@ async function ekSorularYukle() {
     const j = await r.json(), onB = BANK.length;
     if (Array.isArray(j.izinli)) { IZINLI = izinUygula(j.izinli); LS.set("ake.izinli", JSON.stringify([...IZINLI])); }   /* liste gelmediyse (eski sunucu/hata) son bilinen liste korunur; hiç yoksa gömülü soru gösterilmez */
     const l = (j.sorular || []).filter(q => ekGecerli(q) && IZINLI.has(q.id)).slice(-5000).map(q => { delete q.a; delete q.x; try { q.t = KONU_ESLE(q.s, q.t); } catch (e) { } return q; });
-    const once = EKQ.length; EKQ = l; LS.set("ake.ek", JSON.stringify(l));
-    if (l.length !== once || BANK.length !== onB) arkaCiz();
+    const once = EKQ.length, notOnce = bolumNotu(); EKQ = l; LS.set("ake.ek", JSON.stringify(l)); if (Array.isArray(j.kapali)) KAPALI_BOLUM = j.kapali;
+    if (l.length !== once || BANK.length !== onB || bolumNotu() !== notOnce) arkaCiz();
   } catch (e) { }
 }
 
@@ -9136,7 +9157,7 @@ Object.assign(OZ_CHG, { async onayDosya(el) {
   ONAY.busy = ""; const er = ONAY.err; await onayYukle(); if (er) { ONAY.err = er; render(); }
 } });
 /* ===== Sosyal: arkadaş ligi, canlı deneme, sınıf (öğretmen paneli), odak odası (akeakademi.com, hesapla) ===== */
-const SOS = { ben: null, lig: null, sinif: null, canli: null, sinifAc: {}, sinifDetay: {}, sonuc: {}, t: {}, busy: "", err: {}, oda: null, odaT: 0, odaBusy: 0 };
+const SOS = { kapali: {}, ben: null, lig: null, sinif: null, canli: null, sinifAc: {}, sinifDetay: {}, sonuc: {}, t: {}, busy: "", err: {}, oda: null, odaT: 0, odaBusy: 0 };
 const sosAktif = () => !IN_CLAUDE && typeof HESAP !== "undefined" && !!HESAP.user && !HESAP.yok && !HESAP.kilit;
 const fmtN = n => Number(n || 0).toLocaleString("tr-TR");
 const hashParam = k => { try { return new URLSearchParams((location.hash.split("?")[1]) || "").get(k) || ""; } catch (e) { return ""; } };
@@ -9154,6 +9175,7 @@ async function sosYukle(k, zorla) {
   try {
     if (k === "lig" || k === "ben") await xpGonder();
     const { r, j } = await sosIstek(k);
+    SOS.kapali[k] = r.status === 503 && j.error === "bakim";
     if (r.ok) { SOS[k] = j; SOS.err[k] = ""; }
     else { SOS.err[k] = r.status === 401 ? "" : (j.message || "Şu an yüklenemedi. Biraz sonra tekrar dene."); if (r.status === 401 && k !== "canli") HESAP.user = null; }
   } catch (e) { SOS.err[k] = "Bağlantı kurulamadı."; }
@@ -9285,6 +9307,7 @@ function vLig() {
   const kod = kodTemizle(hashParam("kod"));
   if (!sosAktif()) { if (kod) LS.set("ake.davet", "lig:" + kod); return `<div class="view">${head}${sosGirisKart("Arkadaş ligi")}</div>`; }
   sosTaze("ben"); sosTaze("lig");
+  if (SOS.kapali.lig) return `<div class="view"><div class="vhead"><h1>Arkadaş ligi</h1></div><section class="card stack" id="ligKapali" role="status"><h2>Arkadaş ligi şu an kapalı</h2><p>Puanın ve liglerin duruyor. Soru çözmeye devam edebilirsin.</p><div class="row"><a class="btn pri" href="#studyo">Soru çöz</a></div></section></div>`;
   const B = SOS.ben, L = SOS.lig, kalan = B ? B.haftaBitis - Date.now() : 0;
   return `<div class="view">${head}
     ${B ? `<div class="card xp-kart"><div class="xp-big"><b class="num">${fmtN(B.xp)}</b><span>bu haftaki puanın</span></div><div class="stack" style="gap:4px"><span class="small muted">Haftanın bitmesine ${kalanYazi(kalan)}</span><span class="xs faint">Günde en fazla 2.500 puan kazanılır.</span></div></div>` : ""}
@@ -9338,6 +9361,7 @@ function canliSatir(d) {
     pill = `<span class="pill ok">Şu an açık</span>`;
     btn = d.benim ? `<button class="btn sm" data-a="canliSonucAc" data-id="${esc(d.id)}">Gönderildi</button>` : !sosAktif() ? `<a class="btn sm pri" href="#hesap">Katılmak için giriş yap</a>` : `<button class="btn sm pri" data-a="canliKatil" data-id="${esc(d.id)}"${busy ? " disabled" : ""}>${busy ? "Açılıyor…" : "Katıl"}</button>`;
   } else { pill = `<span class="pill">${d.sonucZamani && now < d.sonucZamani ? "Sonuçlanıyor" : "Bitti"} · ${fmtN(d.katilan)} kişi</span>`; btn = `<button class="btn sm" data-a="canliSonucAc" data-id="${esc(d.id)}">${d.benim ? "Sıralamam" : "Sıralama"}</button>`; }
+  if (d.onayBekler && dur !== "bitti" && !d.benim) { pill = `<span class="pill">Ertelendi</span>`; btn = `<span class="small muted">Yeni tarih duyurulacak</span>`; }
   return `<div class="li mli"><div class="grow"><div class="t">${esc(d.baslik)}</div><div class="s">${esc(EXAMS[d.tur] ? EXAMS[d.tur].n : d.tur || "Deneme")} · ${d.adet} soru · ${d.sure} dk · ${saatYazi(d.baslangic)}${dur === "acik" ? ` · bitişe ${kalanYazi(d.bitis - now)}` : ""}${d.benim ? (d.benim.net != null ? ` · netin ${nfx(d.benim.net)}` : " · cevapların kaydedildi") : ""}</div></div><div class="li-act">${pill}${btn}</div></div>`;
 }
 async function canliKatil(id) {
@@ -9668,7 +9692,7 @@ function rozetCtx() {
 function rozetVer(ids) {
   if (!S.badges) S.badges = {}; const yeni = ROZET.filter(r => ids.includes(r.id) && !S.badges[r.id]);
   if (!yeni.length) return; yeni.forEach(r => { S.badges[r.id] = Date.now(); }); touch("stats"); try { KROM.pop(); } catch (e) { }
-  toast(yeni.length > 2 ? `${yeni.length} yeni rozet kazandın! Gelişimim sayfasında.` : "Yeni rozet: " + yeni.map(r => r.n).join(", "));
+  const goster = () => UI.toast ? setTimeout(goster, 1000) : toast(yeni.length > 2 ? `${yeni.length} yeni rozet kazandın! Gelişimim sayfasında.` : "Yeni rozet: " + yeni.map(r => r.n).join(", ")); goster();   /* bağlantı uyarısının üstüne yazmaz */
 }
 function rozetKontrol() { const c = rozetCtx(); rozetVer(ROZET.filter(r => !r.ozel && r.ok(c)).map(r => r.id)); }
 function rozetSonuc(R) { /* canlı sonuç açılınca: podyum ve Türkiye ilk 10 */
@@ -10143,7 +10167,7 @@ var SSS = [
 var GB = { durum: "", mesaj: "" };
 function vSSS() {
   return `<div class="view"><div class="vhead"><span class="eyebrow">Yardım</span><h1>Sık sorulan sorular</h1><p>Aklındakini burada bulamazsan aşağıdaki formdan bize yaz.</p></div>
-  <div class="card stack" style="gap:0;padding:6px 18px">${SSS.map((s, i) => `<details class="sss"${i === 0 ? " open" : ""}><summary>${esc(s[0])}</summary><p>${s[1]}</p></details>`).join("")}</div>
+  <div class="card stack" style="gap:0;padding:6px 18px">${SSS.map((s, i) => `<details class="sss"${i === 0 ? " open" : ""}><summary>${esc(s[0])}</summary><p>${s[1]}</p>${/^Canlı deneme|canlı denemelere/.test(s[0] + s[1]) ? bolumNotuHTML() : ""}</details>`).join("")}</div>
   <form class="card stack" data-s="geriBildirim" id="gbForm"><h2>Bize yaz</h2>
     <p class="muted small">Öneri, hata, soru hatası ya da paketlerle ilgili her şeyi yazabilirsin. E-posta bırakırsan sana dönebiliriz.</p>
     <label class="small" for="gbTur">Konu</label>
@@ -10413,8 +10437,8 @@ function vKoc() {
       ${a ? `<div class="card stack"><div class="card-h" style="margin:0"><h2>Durumun</h2>${kocDurumPill(a.durum)}</div>
         <div class="tiles">${tile(a.acc != null ? "%" + a.acc : "-", "genel doğruluk")}${tile(a.rec != null ? "%" + Math.round(a.rec * 100) : "-", "son sorularda")}${tile(a.open, "öğrenilmemiş yanlış")}</div>
         <div class="stack">${a.byD.map((b, i) => `<div><div class="small" style="display:flex;justify-content:space-between"><span>${DIFF[i + 1]}</span><span class="muted">${b.n ? "%" + b.acc + " · " + b.n + " soru" : "henüz çözmedin"}</span></div><div class="bar"><i style="width:${b.acc || 0}%"></i></div></div>`).join("")}</div>
-        <p class="small muted" style="margin:0">Önerilen başlangıç seviyesi: <b>${["", "Temel (kolay ağırlıklı)", "Orta", "İleri (zor ağırlıklı)"][a.seviye]}</b>. Testin buna göre hazırlanır.</p></div>` : `<div class="card"><p style="margin:0">Bu konuda henüz yeterli verin yok. Önce örnekleri incele, sonra testi çöz.</p></div>`}
-      <div class="stack"><h2 style="margin:0">Çözümlü örnekler</h2>${(KOC.ex || []).map(kocOrnekKart).join("") || `<div class="empty">Bu konu için örnek bulunamadı.</div>`}<div class="row"><button class="btn sm" data-a="kocYeniOrnek">Başka örnekler getir</button></div></div>
+        <p class="small muted" style="margin:0">Önerilen başlangıç seviyesi: <b>${["", "Temel (kolay ağırlıklı)", "Orta", "İleri (zor ağırlıklı)"][a.seviye]}</b>. Testin buna göre hazırlanır.</p></div>` : `<div class="card"><p style="margin:0">Bu konuda henüz yeterli verin yok. Testi çöz; her sorudan sonra çözümü gör.</p></div>`}
+      <div class="stack"><h2 style="margin:0">Çözümlü örnekler</h2>${(KOC.ex || []).map(kocOrnekKart).join("") || `<div class="empty">Çözümler soruyu cevapladıktan sonra açılır. Aşağıdaki testte her sorudan sonra adım adım çözümü görürsün.</div>`}${(KOC.ex || []).length ? `<div class="row"><button class="btn sm" data-a="kocYeniOrnek">Başka örnekler getir</button></div>` : ""}</div>
       ${ms.length ? `<div class="stack"><h2 style="margin:0">Senin yanlışların</h2>${ms.map(m => `<div class="card stack"><div class="qtext">${fq(m.q.q)}</div><p class="small" style="margin:0">${m.last != null && m.last >= 0 ? `Senin cevabın <b>${LET[m.last]}</b>, doğru cevap <b>${LET[m.q.a]}</b>.` : `Doğru cevap <b>${LET[m.q.a]}</b>: ${fq(m.q.o[m.q.a])}`}</p><div class="expl"><p>${fq(m.q.x)}</p></div></div>`).join("")}</div>` : ""}
       <div class="card stack"><h2 style="margin:0">Hazırsan test zamanı</h2><p class="small muted" style="margin:0">10 soru: seviyene uygun yeni sorular ve varsa öğrenmediğin yanlışlarından 2 tanesi.</p><div class="row"><button class="btn pri" data-a="kocTest" data-s="${s}" data-t="${esc(t)}">Testi başlat</button></div></div></div>`;
   }
@@ -10590,7 +10614,7 @@ const ATL_CSS = `
 .tn-o button b{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--ink3);display:grid;place-items:center;font:500 12px/1 var(--f-mono)}
 .tn-o button:hover:not(:disabled){border-color:var(--form)}
 .tn-o button.ok{background:var(--ok-soft);border-color:var(--ok)}.tn-o button.ok b{background:var(--ok);color:var(--on-ink);border-color:var(--ok)}
-.tn-o button.bad{background:var(--bad-soft);border-color:var(--bad)}.tn-o button.bad b{background:var(--bad);color:#fff;border-color:var(--bad)}
+.tn-o button.sec{border-color:var(--form);background:var(--line2)}.tn-o button.bad{background:var(--bad-soft);border-color:var(--bad)}.tn-o button.bad b{background:var(--bad);color:#fff;border-color:var(--bad)}
 .tn-o button:disabled{cursor:default}
 .tn-fb{margin-top:14px;font-size:14.5px;line-height:1.6;color:var(--ink2)}
 .tn-fb b{color:var(--ink)}
@@ -10744,10 +10768,10 @@ function vTanitim() {
   const kart = q ? `<div class="atl-card atl-q atl-rv" role="group" aria-label="Günün sorusu">
       <div class="lab"><span>Günün sorusu · ${esc(SUBJ[q.s].n)}</span><span>${esc(q.t || "")}</span></div>
       <div class="qt">${esc(q.q)}</div>
-      <div class="tn-o">${q.o.map((o, i) => `<button type="button" data-a="tnCevap" data-k="${i}" ${g != null ? "disabled" : ""} class="${g != null ? (i === q.a ? "ok" : i === g ? "bad" : "") : ""}"><b>${harf[i]}</b><span>${esc(o)}</span></button>`).join("")}</div>
-      ${g != null ? `<div class="tn-fb" aria-live="polite"><b>${g === q.a ? "Doğru." : "Doğru cevap " + harf[q.a] + "."}</b> ${esc(q.x || "")}<br><a class="atl-link" href="#studyo" data-a="atlDers" data-k="${q.s}">Bu dersten 10 soru çöz ${ATL_IC.ok}</a></div>` : `<div class="tn-fb">Bir şık seç; doğru cevap ve çözüm hemen açılır.</div>`}
+      <div class="tn-o">${q.o.map((o, i) => `<button type="button" data-a="tnCevap" data-k="${i}" ${g != null ? "disabled" : ""} class="${i === g ? "sec" : ""}" aria-pressed="${i === g}"><b>${harf[i]}</b><span>${esc(o)}</span></button>`).join("")}</div>
+      ${g != null ? `<div class="tn-fb" aria-live="polite">Seçimin <b>${harf[g]}</b>. Doğru cevabı ve çözümü görmek için ücretsiz hesabınla soru çözmeye başla.<br><a class="atl-link" href="#studyo" data-a="atlDers" data-k="${q.s}">Bu dersten soru çöz ${ATL_IC.ok}</a></div>` : `<div class="tn-fb">Bir şık seç.</div>`}
     </div>` : `<div class="atl-card"><p class="muted">Günün sorusu şu an yüklenemedi.</p></div>`;
-  const coz = [["Sınav kitapçığı düzeni", "Öncüllü, “söylenemez” ve paragraf soruları ÖSYM biçiminde."], ["Süre ve cevap kâğıdı", "Set boyunca süre işler; işaretlediklerini cevap kâğıdından takip edersin."], ["Adım adım çözüm", "Cevabı değil yöntemi gösterir; benzer soruda tekrar kullanırsın."], ["Benzer soru", "Yanlış yaptığın sorunun sayıları değişmiş bir benzerini hemen çözebilirsin."]];
+  const coz = [["Sınav kitapçığı düzeni", "Öncüllü, “söylenemez” ve paragraf soruları ÖSYM biçiminde."], ["Süre ve cevap kâğıdı", "Set boyunca süre işler; işaretlediklerini cevap kâğıdından takip edersin."], ["Adım adım çözüm", "Cevabı değil yöntemi gösterir; benzer soruda tekrar kullanırsın."], ["Benzer soru", "Yanlış yaptığın sorudan sonra aynı konudan bir soru daha çözebilirsin."]];
   const s3 = sec("coz", "Soru çözüm deneyimi", "Önce dene. Sonra yöntemi gör.", "", `<div class="atl-2">${kart}<div class="atl-card atl-rv"><ul class="atl-list">${coz.map(c => `<li><b>${c[0]}</b><p>${c[1]}</p></li>`).join("")}</ul><a class="atl-link" href="#studyo">Konu seçip başla ${ATL_IC.ok}</a></div></div>`);
 
   /* 4 · gelişim takibi: veri varsa gerçek, yoksa dürüst boş durum */
@@ -10774,17 +10798,17 @@ function vTanitim() {
 
   /* 6 · ürün özellikleri (hepsi çalışan sayfalara gider) */
   const fe = [["canli", "canli", "Canlı Türkiye denemesi", tamDenemeVar() ? "Her pazar 20:00'de herkes aynı denemeyi çözer, sıralaman çıkar." : "Yeterli onaylı soru olunca yeniden başlayacak."], ["osym", "osym", "ÖSYM tarzı sorular", "Öncüllü ve “söylenemez” kalıpları, kitapçık düzeninde."], ["paragraf", "para", "Paragraf", "Uzun metinli sorular için ayrı çalışma alanı."], ["yanlislar", "yanlis", "Yanlış defteri", "Yanlışların kendiliğinden toplanır, tekrar edilir."], ["kartlar", "kart", "Tekrar kartları", "Aralıklı tekrar: doğru günde, doğru kart."], ["plan", "plan", "Çalışma planı", "Hedefine ve kalan güne göre haftalık plan."], ["lig", "lig", "Arkadaş ligi", "Arkadaşlarınla haftalık soru yarışı."], ["banka", "ara", "Soru ara", "Konu ya da kelimeyle bankada soru bul."]];
-  const s6 = sec("ozellik", "Ürün özellikleri", "Dağınık değil. Tek yerde.", "", `<div class="atl-fe atl-rv">${fe.map(f => `<a href="#${f[0]}">${ATL_IC[f[1]]}<b>${f[2]}</b><span>${f[3]}</span></a>`).join("")}</div>`);
+  const s6 = sec("ozellik", "Ürün özellikleri", "Dağınık değil. Tek yerde.", bolumNotu(), `<div class="atl-fe atl-rv">${fe.map(f => `<a href="#${f[0]}">${ATL_IC[f[1]]}<b>${f[2]}</b><span>${f[3]}</span></a>`).join("")}</div>`);
 
   /* 7 · paketler (fiyatlar yönetim panelindeki gerçek ayarlardan) */
   const P = planlar();
-  const s7 = sec("paket", "Abonelik seçenekleri", "Ücretsiz başla. İhtiyacın olursa yükselt.", "Yıllık ödemede bir ay bedava. Ödemeden sonra gelen kodu hesabına bağlayınca paketin açılır.", `<div class="atl-pl">${P.map(p => `<div class="atl-card atl-rv${p.k === "orta" ? " hi" : ""}"><div class="pt"><h3>${p.n}</h3><span class="atl-tag${p.k === "ucretsiz" ? " f" : " g"}">${esc(p.tag)}</span></div>
+  const s7 = sec("paket", "Abonelik seçenekleri", "Ücretsiz başla. İhtiyacın olursa yükselt.", "Yıllık ödemede bir ay bedava. Ödemeden sonra gelen kodu hesabına bağlayınca paketin açılır." + (bolumNotu() ? " " + bolumNotu() + "." : ""), `<div class="atl-pl">${P.map(p => `<div class="atl-card atl-rv${p.k === "orta" ? " hi" : ""}"><div class="pt"><h3>${p.n}</h3><span class="atl-tag${p.k === "ucretsiz" ? " f" : " g"}">${esc(p.tag)}</span></div>
     ${p.k === "ucretsiz" ? `<div class="fi">0 <small>TL</small></div><div class="yi">Ücretsiz girişle</div>` : `<div class="fi">${tl(p.ay)} <small>TL / ay</small></div><div class="yi">ya da yıllık ${tl(p.yil)} TL</div>`}
     <ul>${p.feats.slice(0, 5).map(f => `<li>${f}</li>`).join("")}</ul>
     ${p.k === "ucretsiz" ? `<a class="atl-b" href="#hesap">Ücretsiz hesap aç</a>` : `<a class="atl-b${p.k === "orta" ? " p" : ""}" href="#premium">${p.n} paketini incele</a>`}</div>`).join("")}</div>`);
 
   /* 8 · sss */
-  const s8 = sec("sss", "Sık sorulan sorular", "Aklındaki sorular.", "", `<div class="atl-faq atl-rv">${SSS.slice(0, 6).map(s => `<details><summary>${esc(s[0])}</summary><p>${s[1]}</p></details>`).join("")}</div><a class="atl-link" href="#sss">Tüm soruları gör ${ATL_IC.ok}</a>`);
+  const s8 = sec("sss", "Sık sorulan sorular", "Aklındaki sorular.", "", `<div class="atl-faq atl-rv">${SSS.slice(0, 6).map(s => `<details><summary>${esc(s[0])}</summary><p>${s[1]}</p>${/^Canlı deneme|canlı denemelere/.test(s[0] + s[1]) ? bolumNotuHTML() : ""}</details>`).join("")}</div><a class="atl-link" href="#sss">Tüm soruları gör ${ATL_IC.ok}</a>`);
 
   return `<div class="atl" id="atl">
   <header class="atl-top"><div class="atl-w">
@@ -11127,6 +11151,9 @@ const tl = v => { const n = Number(String(v || "").replace(/[^\d]/g, "")); retur
 const satisAcik = () => AYAR.satis === "acik";
 /* Öğretmen ve veliyle paylaşım (Sınıfım, veli raporu): KVKK kararı gelene kadar kapalı gelir (ayar.js › sinif). Sunucu ayrıca kendisi reddeder (lib/salter.js). Kayıtlar silinmez. */
 function sinifAcik() { return IN_CLAUDE || AYAR.sinif === "acik"; }
+/* Geçici olarak kapalı bölümlerin notu. Karar sunucunundur (/api/sorular › kapali); cevap gelene kadar ya da gelmezse not görünür kalır. */
+const bolumNotu = () => { const c = KAPALI_BOLUM.includes("canli"), l = KAPALI_BOLUM.includes("lig"); return IN_CLAUDE || !(c || l) ? "" : (c && l ? "Canlı deneme ve arkadaş ligi" : c ? "Canlı deneme" : "Arkadaş ligi") + " geçici olarak kapalı"; };
+const bolumNotuHTML = () => { const n = bolumNotu(); return n ? `<p class="note bolum-notu">${n}</p>` : ""; };
 const okLink = u => /^https:\/\/\S+$/i.test(String(u || ""));
 function planlar() {
   return [
@@ -11182,6 +11209,7 @@ function vPremium() {
     </div>` : P.some(acik) ? "" : !satisAcik() ? `<div class="card sunk stack" id="satisKapali" role="status"><h2>Yeni paket satışı şu an kapalı</h2><p class="muted">Var olan üyeliğin etkilenmez, süresi aynen devam eder. Erişim kodun varsa Hesabım sayfasından girebilirsin.</p><div class="row"><a class="btn" href="#hesap">Erişim kodum var</a>${AYAR.eposta ? `<a class="btn ghost" href="mailto:${esc(AYAR.eposta)}?subject=${encodeURIComponent("AKE Akademi paketleri haber ver")}">Bana haber ver</a>` : ""}</div></div>` : `<div class="card sunk stack"><h2>Ücretli paketler çok yakında açılıyor</h2><p class="muted">Ödeme sistemi hazırlanıyor. Açıldığında Atılım ve Premium paketleri buradan satın alabileceksin; ücretsiz bölümler her zaman ücretsiz kalacak.${AYAR.eposta ? " İlk haber alanlardan olmak istersen bize yaz." : ""}</p>${AYAR.eposta ? `<a class="btn" style="align-self:flex-start" href="mailto:${esc(AYAR.eposta)}?subject=${encodeURIComponent("AKE Akademi paketleri haber ver")}">Bana haber ver</a>` : ""}</div>`;
   return `<div class="view wide">
     <div class="vhead"><span class="eyebrow">AKE Akademi paketleri</span><h1>Ücretsiz başla, AI öğretmenle hızlan</h1><p>Soru bankası, canlı denemeler, arkadaş ligi ve takip araçları herkese ücretsiz. Atılım ve Premium paketler bunların üstüne seni tanıyan bir AI öğretmen ekler.</p>${soruSayisi() && !tamDenemeVar() ? `<p class="note" id="denemeNot">Onaylı soru sayısı şu an tam deneme kurmaya yetmiyor. Konu ve bölüm testleri açık.</p>` : ""}</div>
+    ${bolumNotuHTML()}
     ${(!IN_CLAUDE && typeof HESAP !== "undefined") ? uyelikOzet() : ""}
     <div class="segs" role="group" aria-label="Ödeme dönemi"><button type="button" class="${Y ? "" : "on"}" data-a="premDonem" data-k="ay" aria-pressed="${!Y}">Aylık</button><button type="button" class="${Y ? "on" : ""}" data-a="premDonem" data-k="yil" aria-pressed="${Y}">Yıllık${(() => { const a = Number(String(AYAR.fiyatOrta).replace(/[^\d]/g, "")), y = Number(String(AYAR.yillikOrta).replace(/[^\d]/g, "")), f = a && y ? 12 - y / a : 0; return f >= 0.95 && Math.abs(f - Math.round(f)) < 0.05 ? " · " + Math.round(f) + " ay bedava" : ""; })()}</button></div>
     <div class="grid3 plans">${P.map(kart).join("")}</div>
@@ -11482,7 +11510,8 @@ const ACT = {
   havuzNotKapat() { LS.set("ake.havuzNot", HAVUZ_NOT); render(); },
   openResult(d) { UI.resultId = d.id; UI.lastResult = null; go("sonuc"); },
   resume() { UI.modal = null; UI.inRun = true; render(); window.scrollTo(0, 0); startTick(); },
-  runReplace() { const c = UI.pendingRun; UI.pendingRun = null; RUN = null; saveRun(); if (c) startRun(Object.assign(c, { force: true })); },
+  /* Yarım test burada SİLİNMEZ: hak penceresinde vazgeçilirse ya da hak bitmişse öğrencinin elinde kalır. Yenisi gerçekten başlayınca baslatRun yerine geçer. */
+  runReplace() { const c = UI.pendingRun; UI.pendingRun = null; if (c) startRun(Object.assign(c, { force: true })); },
   discardAsk() { openModal("Oturum silinsin mi?", `<p>"${esc(RUN.title)}" oturumundaki cevapların silinecek.</p>`, [{ l: "Vazgeç", a: "modalClose" }, { l: "Sil", a: "discard", k: "pri" }]); },
   discard() { RUN = null; saveRun(); UI.modal = null; UI.inRun = false; render(); },
   pick(d) { pickAnswer(+d.o); },
@@ -11497,6 +11526,7 @@ const ACT = {
     openModal("Oturumdan çıkılsın mı?", `<p>${RUN.mode === "exam" && RUN.dur ? "Kaydedip çıkarsan süre işlemeye devam eder. " : ""}Kaldığın yerden Çalışma alanım ya da Deneme merkezi'nden devam edebilirsin.</p>`,
       [{ l: "Vazgeç", a: "modalClose" }, { l: "Bitir ve değerlendir", a: "finishGo" }, { l: "Kaydet ve çık", a: "runSaveExit", k: "pri" }]);
   },
+  askidaGec() { askidaSil(); UI.modal = null; const c = UI.kotaYeni; UI.kotaYeni = null; if (c) kotaBildirimIste(c); else render(); },
   kotaOnayla() { const c = UI.kotaBekleyen; UI.kotaBekleyen = null; UI.modal = null; if (c) kotaIste(c); else render(); },
   runSaveExit() { UI.modal = null; UI.inRun = false; saveRun(); render(); window.scrollTo(0, 0); },
   finishAsk() {

@@ -5,6 +5,7 @@ import { json, fail, sema, soruSema } from "../../lib/ortak.js";
 import { ortakYanit } from "../../lib/onbellek.js";
 import { UYGUN } from "../../lib/soru-onay-sema.js";
 import { numaraliBozukMu } from "../../lib/soru-gorunur.js";
+import { ILK_KAPALI, kapaliOlanlar } from "../../lib/salter.js";
 
 export function cevapsiz(id, s, t, d, k) {
   if (!k || typeof k.q !== "string" || !Array.isArray(k.o) || k.o.length !== 5) return null;
@@ -35,5 +36,6 @@ async function havuz(env) {
     sorular.push(q); izinli.push(r.id); son = Math.max(son, r.karar || 0);
     if (sorular.length >= 5000) break;
   }
-  return json(200, { sorular, izinli, s: son }, { "cache-control": "public, max-age=300" });
+  const kap = await kapaliOlanlar(env);   // site "geçici olarak kapalı" notunu sunucunun gerçek kararına göre gösterir
+  return json(200, { sorular, izinli, s: son, kapali: ILK_KAPALI.filter(x => kap.has(x)) }, { "cache-control": "public, max-age=300" });
 }

@@ -84,7 +84,7 @@ test("mobil uygulama, okuma ve ödeme bildirimleri etkilenmez", async () => {
 });
 test("her bölüm ayrı kapanır; kapanan bölüm anlaşılır 503 verir, öbürleri çalışır", async () => {
   hizSil(); const s = (ad, kapali) => yon("salter", { cookie: T.y.cookie, govde: { ad, kapali } });
-  assert.equal((await s("ai", true)).s, 200); let r = await iste("/api/ai"); assert.equal(r.status, 503); assert.equal((await r.json()).error, "bakim"); assert.equal((await iste("/api/sosyal/lig", { m: "GET" })).status, 200);
+  assert.equal((await s("ai", true)).s, 200); let r = await iste("/api/ai"); assert.equal(r.status, 503); assert.equal((await r.json()).error, "bakim"); assert.equal((await iste("/api/sosyal/lig", { m: "GET", env: { ...T.env, AKE_ACIK: "lig" } })).status, 200);
   assert.equal((await s("ai", false)).s, 200); assert.equal((await iste("/api/ai")).status, 200);
   await s("canli", true); assert.equal((await iste("/api/sosyal/canli/c1/sorular", { m: "GET" })).status, 503); assert.equal((await iste("/api/sosyal/canli/c1/gonder")).status, 200, "başlayan öğrencinin cevabı kabul edilir"); assert.equal((await iste("/api/sosyal/canli/c1/sonuc", { m: "GET" })).status, 200); await s("canli", false);
   { const r = await s("sinif", false); assert.deepEqual([r.s, r.j.error], [409, "karar_bekliyor"], "KVKK kararını bekleyen bölüm düğmeyle açılmaz"); assert.equal((await iste("/api/sosyal/sinif", { m: "GET" })).status, 503); }
@@ -130,7 +130,7 @@ test("yöneticinin hesabı silinince ikinci adım ve kimliği de silinir", async
 });
 test("ilk sürüm: sınıf kapalı gelir, öğrenci ayrılabilir; AKE_ACIK ile açılır", async () => {
   hizSil(); for (const y of ["/api/sosyal/sinif", "/api/sosyal/sinif/kur", "/api/sosyal/sinif/katil", "/api/sosyal/sinif/s1", "/api/sosyal/ozet"]) for (const m of ["GET", "POST"]) assert.equal((await iste(y, { m })).status, 503, y);
-  assert.equal((await iste("/api/sosyal/sinif/ayril")).status, 200, "ayrılmak serbest"); assert.equal((await iste("/api/sosyal/lig", { m: "GET" })).status, 200);
+  assert.equal((await iste("/api/sosyal/sinif/ayril")).status, 200, "ayrılmak serbest"); assert.equal((await iste("/api/sosyal/lig", { m: "GET", env: { ...T.env, AKE_ACIK: "lig" } })).status, 200);
   assert.equal((await iste("/api/sosyal/sinif", { m: "GET", env: { ...T.env, AKE_ACIK: "sinif" } })).status, 200);
 });
 test("ilk sürüm: güvenlik kaydına kimlik, IP özeti ve sipariş numarası yazılmaz; AKE_OLAY_KIMLIK=1 ile yazılır", async () => {

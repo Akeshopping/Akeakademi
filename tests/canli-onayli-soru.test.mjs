@@ -9,7 +9,7 @@ import { kur, tohumla } from "./yardim/soru-v2.mjs";
 const sosyal = await import(pathToFileURL(resolve("functions/api/sosyal/[[yol]].js")).href);
 let ipNo = 0, tek;
 const ortam = () => (tek = tek || (async () => {
-  const T = await kur({ ekEnv: { AKE_YONETICI: "yonetici@ornek.test" } }); await T.hazirla();
+  const T = await kur({ ekEnv: { AKE_YONETICI: "yonetici@ornek.test", AKE_ACIK: "canli" } }); await T.hazirla();
   tohumla(T.DB, 12); tohumla(T.DB, 5, { onek: "b", durum: "banka" }); tohumla(T.DB, 3, { onek: "r", durum: "red" }); tohumla(T.DB, 3, { onek: "k", kopya: 3 });
   const sos = async (yol, { m = "POST", govde, u } = {}) => {
     const r = await sosyal.onRequest({ request: new Request("https://akeakademi.com/api/sosyal/" + yol, { method: m, headers: { "content-type": "application/json", "cf-connecting-ip": "198.51.100." + (++ipNo % 250), ...(u ? { cookie: u.cookie } : {}) }, body: m === "GET" ? undefined : JSON.stringify(govde || {}) }), env: T.env, params: { yol: yol.split("/") } });

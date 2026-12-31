@@ -96,7 +96,7 @@ async function isle({ request, env, params }, iz) {
   if (ad === "salter" && m === "POST") {
     let b = {}; try { b = (await request.json()) || {}; } catch (e) { }
     if (typeof b.kapali !== "boolean" || !Object.hasOwn(SALTERLER, String(b.ad))) return fail(400, "gecersiz");
-    if (!b.kapali && ilkKapali(env, b.ad)) return fail(409, "karar_bekliyor", "Bu bölüm KVKK kararını bekliyor; buradan açılmaz.");
+    if (!b.kapali && ilkKapali(env, b.ad)) return fail(409, "karar_bekliyor", "Bu bölüm karar bekliyor (güvenlik ya da KVKK); buradan açılmaz.");
     await salterYaz(env, b.ad, b.kapali); await olayYaz(env, { tur: "salter", onem: "kritik", kid: u.id, request, ayrinti: SALTERLER[b.ad][0] + (b.kapali ? " kapatıldı" : " açıldı") });
     return json(200, { ok: true });
   }

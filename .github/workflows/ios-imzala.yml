@@ -53,7 +53,7 @@ jobs:
           import plistlib
           plistlib.dump({'method': 'app-store-connect', 'destination': 'export', 'teamID': 'AAAAAAAAAA', 'signingStyle': 'automatic', 'manageAppVersionAndBuildNumber': False, 'uploadSymbols': True}, open('secenek.plist', 'wb'))
           PY
-          xcodebuild -exportArchive -archivePath "$A" -exportPath cikti -exportOptionsPlist secenek.plist > cikti.txt 2>&1; K=$?; tail -30 cikti.txt
+          xcodebuild -exportArchive -archivePath "$A" -exportPath cikti -exportOptionsPlist secenek.plist > cikti.txt 2>&1 && K=0 || K=$?; tail -30 cikti.txt
           [ "$K" != 0 ] || { echo "HATA: hesapsız dışa aktarma beklenmedik biçimde geçti"; exit 1; }
           grep -qE 'No Accounts|No profiles for|No signing certificate' cikti.txt || { echo "HATA: durma nedeni hesap ya da profil değil"; exit 1; }
           echo "Kuru deneme tamam: arşiv kabul edildi, yalnız Apple hesabı eksik." | tee -a "$GITHUB_STEP_SUMMARY"

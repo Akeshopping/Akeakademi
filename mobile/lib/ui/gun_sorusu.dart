@@ -1,25 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../durum/uygulama.dart';
+import '../veri/gunun_konulari.dart';
 import '../veri/hesap_verisi.dart';
-import '../veri/katalog.dart';
 import '../veri/modeller.dart';
 import 'ortak.dart';
 import 'soru.dart';
 import 'tema.dart';
-
-/// Alanın dersleri (site `alanDersleri`): TYT dersleri + alanın AYT/YDT dersleri; sıra sabit, yineleme yok.
-List<String> alanDersleri(String alan) {
-  final kod = alan == 'DIL' ? 'YDT' : alan;
-  final r = <String>[];
-  for (final s in Katalog.sinavlar) {
-    if (s.anahtar != 'TYT' && s.anahtar != kod) continue;
-    for (final d in s.dersler) {
-      if (!r.contains(d)) r.add(d);
-    }
-  }
-  return r;
-}
 
 /// Günün dersi: aynı gün ve aynı hesapta hep aynı ders; yalnız stokta sorusu olan dersler arasından. Hiç yoksa null.
 String? gununDersi({required String alan, required String hesap, required String gun, required Ozet ozet}) {
@@ -101,10 +88,10 @@ class _GunSorusuKartiState extends State<GunSorusuKarti> {
     final t = context.ake;
     return KartKutu(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Günün sorusu', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
+        const BolumBasligi('Günün sorusu'),
         const SizedBox(height: 4),
         Text(
-          _bitti ? 'Bugünkü sorunu çözdün. Yarın başka bir dersten yeni soru gelir.' : 'Her gün alanındaki derslerden birinden tek soru. Bir soru hakkı kullanır.',
+          _bitti ? 'Bugünkünü çözdün. Yenisi yarın.' : 'Alanından tek soru. Bir soru hakkı kullanır.',
           key: const ValueKey('gun-sorusu-metin'),
           style: TextStyle(color: t.murekkep2, height: 1.4),
         ),

@@ -136,7 +136,23 @@ Denetim: `tests/tasarim-kurallari.test.mjs` (stil bloğu, `!important`, sabit re
 
 Hareket kuralı (iki platform): Azaltılmışta kayan, dönen ve süren hareket yok, yalnız solma ve renk geçişi kalır; kapı doğrudan yerindedir, Odak ışığı sabittir, açılış oynamaz. Kapalıda hiçbir geçiş yok. Bu seçim Şeffaflık ve sıklık seçimini değiştirmez. Cihazın kendi hareket azaltma ayarı her zaman geçerlidir.
 
-Eşik kapısı: bugünkü soru / günlük hedef. Flutter 21 kare (%5 adım) kullanır (`assets/esik/`). İlerleme okunmadıysa (yükleniyor, hata) kapı çizilmez; hedef dolmadan tam açık görünmez. Yazı ≥1,3× veya yüksek karşıtlıkta düz karta döner.
+Eşik kapısı: bugünkü soru / günlük hedef. Flutter site ile aynı 24 kareyi kullanır (`mobile/assets/avlu/`, `icons/avlu` ile birebir aynı dosyalar); adım %5'tir. İlerleme okunmadıysa (yükleniyor, hata) kapı çizilmez; hedef dolmadan tam açık görünmez. Yazı ≥1,3× veya yüksek karşıtlıkta düz karta döner.
 
 ### Uygulamada hâlâ olmayanlar (ayrı onay gerekir)
 Google ile giriş ve misafir gezinme; ilk tanışma soruları; günün sorusu ve koç; ÖSYM tarzı ayrı bölüm; sesli okuma; bölümlü tam deneme ve canlı deneme; yanlış defteri ve bilgi kartları; AI ile haftalık plan; rozetler, net tahmini, ısı haritası ve veli raporu; arkadaş ligi ve sınıf; bildirim ayarları; uygulama içinden yazı boyutu (telefon ayarı kullanılır); dört açılış sahnesinden seçim (tek sahne var); yedek alma ve geri yükleme.
+
+## Avlu (Eşik 2.2) · Flutter
+Web kuralları `tasarim-2.2/README.md` içindedir. Uygulama karşılığı:
+
+| Konu | Yer |
+|---|---|
+| Renk | `mobile/lib/ui/avlu_renk.dart`; `tasarim-2.2/renk.py` üretir (`python3 tasarim-2.2/sistem/ortak.py`), elle düzenlenmez. Kayıtlı anahtarlar `mercan`, `lavanta`, `zumrut`, `bakir` aynı kalır |
+| Yazı | AkeArayuz = Source Sans 3 (400, 600, 700), AkeMetin = Source Serif 4 (400, 600). Web'deki dosyalardan üretilen sabit TTF; ağdan yazı yüklenmez |
+| İşaret | `lib/ui/marka.dart`, Taş ve Işık. Yalnız uygulama içinde; başlatıcı ve mağaza ikonu ayrı onay bekler |
+| Görseller | `mobile/assets/avlu/`, web dosyalarıyla birebir aynı (test denetler), paletten bağımsız |
+| Kutu | Bölümler kutu değil üstte ince çizgidir. Kutu yalnız ayrı bir nesnedir: seçilebilen kart, kapı sahnesi, iletişim penceresi |
+| Köşe | 4 / 6 / 10 |
+| Açılışlar | `acilis_sahneleri.dart`: site koreografisi, uygulamada en çok 2,6 sn. Görüntüler 0,7 sn içinde hazır değilse oynamaz; ana iş parçacığı meşgul olup sınırı geçirdiyse de başlamaz. Ekrana dokunmak bitirir, alttaki düğmeye basmaz; hızlı ikinci dokunuş da 0,3 sn alınmaz. Sayfa Akışı'nın sayfaları hazır görüntüdür (`assets/kitap`, kaynağı `test/gorsel/kitapcik_uret_test.dart`) |
+| Sıradaki adım | Web `siradakiCalisma` ile aynı sıra: sorusu olan konu, tekrar ve kart, günlük hedef. Ortak liste `tasarim-2.2/onizleme/sira-akisi.json`; web `sira-web.mjs`, uygulama `avlu_sira_test.dart` ve cihaz listesi E7 |
+| Açılış ölçümü | `integration_test/acilis_olcer.dart`: hazırlık, oynatma ve çizim ayrı yazılır. Çizim hızı motorun kare kaydından (`FrameTiming`) gelir; `cizilenKare` yalnız kaç hazır görüntünün gösterildiğidir |
+| Yardım metni | Tekrarlanan açıklama yerine `KisaBilgi` (dokununca açılır) |

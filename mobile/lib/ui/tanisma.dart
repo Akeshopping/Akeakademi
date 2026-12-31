@@ -52,7 +52,7 @@ class _TanismaState extends State<Tanisma> {
       await ProfilDeposu(widget.model.api).kaydet(p);
       if (!mounted) return;
       widget.model.profilKaydedildi(p);
-      ScaffoldMessenger.maybeOf(context)?.showSnackBar(const SnackBar(content: Text('Hazırsın! Bugünün programı aşağıda.')));
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(const SnackBar(content: Text('Hazırsın.')));
       widget.bitti();
     } catch (e) {
       if (!mounted) return;
@@ -66,7 +66,7 @@ class _TanismaState extends State<Tanisma> {
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
-    final ikincil = TextStyle(color: t.murekkep2, fontSize: 13, height: 1.4);
+    final ikincil = TextStyle(color: t.murekkep2, fontSize: 14, height: 1.4);
     final soru = TextStyle(color: t.murekkep, fontWeight: FontWeight.w700);
     Widget cipler(List<Widget> l) => Wrap(spacing: 8, runSpacing: 8, children: l);
     final govde = switch (_adim) {
@@ -93,14 +93,14 @@ class _TanismaState extends State<Tanisma> {
             SecimCipi('Bilmiyorum', key: const ValueKey('tanisma-puan-0'), secili: _puan == 0, basinca: () => setState(() => _puan = 0)),
           ]),
           const SizedBox(height: 10),
-          Text('Sonra Ayarlar\'dan değiştirebilirsin. Sitedeki hedef yol haritan da bu puanı kullanır.', style: ikincil),
+          Text('Ayarlar\'dan değiştirebilirsin.', style: ikincil),
         ],
       _ => <Widget>[
           Text('Günde kaç soru çözmek istersin?', style: soru),
           const SizedBox(height: 8),
           cipler([for (final g in {20, 40, 60, 100, _gunluk}.toList()..sort()) SecimCipi('$g soru', key: ValueKey('tanisma-gunluk-$g'), secili: _gunluk == g, basinca: () => setState(() => _gunluk = g))]),
           const SizedBox(height: 10),
-          Text('Alışkanlık oluşturmak için küçük başla; hedefi istediğin zaman değiştirebilirsin.', style: ikincil),
+          Text('Küçük başlayabilirsin; sonra değiştirirsin.', style: ikincil),
         ],
     };
     return KartKutu(
@@ -108,8 +108,8 @@ class _TanismaState extends State<Tanisma> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         // Büyük yazıda "Adım 1/3" alt satıra iner; başlık kelime ortasından bölünmez.
         SizedBox(width: double.infinity, child: Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, runSpacing: 2, children: [
-          Semantics(header: true, liveRegion: true, child: Text(const ['Seni tanıyalım', 'Hedefin ne?', 'Günlük hedefin'][_adim - 1], style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700))),
-          Text('Adım $_adim/3', key: const ValueKey('tanisma-adim'), style: TextStyle(color: t.murekkep2, fontSize: 13)),
+          Semantics(header: true, liveRegion: true, child: Text(const ['Seni tanıyalım', 'Hedefin ne?', 'Günlük hedefin'][_adim - 1], style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, letterSpacing: -0.2))),
+          Text('Adım $_adim/3', key: const ValueKey('tanisma-adim'), style: TextStyle(color: t.murekkep2, fontSize: 14)),
         ])),
         const SizedBox(height: 14),
         ...govde,

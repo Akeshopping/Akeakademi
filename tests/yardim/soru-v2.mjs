@@ -10,8 +10,8 @@ import { soruKanonikSema } from "../../lib/soru-kanonik.js";
 
 const tick = () => new Promise(r => setImmediate(r));
 
-export function d1() {
-  const db = new DatabaseSync(":memory:");
+export function d1(yol = ":memory:") {   // yol: sürüm geçişi provası aynı test veritabanını iki sunucu sürümüyle açar
+  const db = new DatabaseSync(yol);
   const sayac = { prepare: 0, batch: 0, geriAlma: 0, sql: [] };   // sql: hazırlanan tüm SQL metinleri (şema/ALTER çağrısı yokluğu testleri için)
   const hook = { konum: null, hedef: null, hep: false, once: null, araSql: null };   // once: bir sonraki hedef batch'ten ÖNCE (işlem dışı) çalışır; araSql: [i, sql] — işlem İÇİNDE i. ifadeden önce   // konum: bu sıradaki ifadeden ÖNCE hata ver; ifade sayısına eşitse tüm ifadelerden sonra, commit'ten önce
   const mk = (sql, a = []) => ({

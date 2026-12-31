@@ -208,18 +208,14 @@ class _AiSekmesiState extends State<AiSekmesi> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),
       children: [
-        const Text('AI öğretmen', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15)),
+        const SayfaBasligi('AI öğretmen'),
         const SizedBox(height: 14),
         KartKutu(
           key: const ValueKey('ai-kapi'),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(children: [
-              Container(width: 44, height: 44, decoration: BoxDecoration(color: t.mercanYumusak, borderRadius: BorderRadius.circular(12)), child: Icon(Icons.auto_awesome_rounded, color: t.mercan)),
-              const SizedBox(width: 12),
-              const Expanded(child: Text('Paketli hesaplara açık', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700))),
-            ]),
-            const SizedBox(height: 10),
-            Text('AI öğretmenle konu çalışabilir ve sorularını sorabilirsin. Aylık mesaj hakkı pakete göre değişir; Paketler ekranında güncel hakkı görürsün.', style: TextStyle(color: t.murekkep2, height: 1.45)),
+            const BolumBasligi('Paketli hesaplara açık'),
+            const SizedBox(height: 6),
+            Text('Konu çalış, sorularını sor. Aylık mesaj hakkı pakete göre değişir.', style: TextStyle(color: t.murekkep2, height: 1.45)),
             const SizedBox(height: 14),
             AkeDugme('Paketleri gör', key: const ValueKey('ai-paketler'), basinca: () => widget.model.menuyeGit(MenuSayfasi.paket)),
             const SizedBox(height: 18),
@@ -255,7 +251,7 @@ class _AiSekmesiState extends State<AiSekmesi> {
     final sagYan = math.max(yan, MediaQuery.paddingOf(context).right + 8);
     final yazma = KeyedSubtree(key: const ValueKey('ai-yazma-cubugu'), child: Container(
       key: _yazmaAlani,
-      decoration: BoxDecoration(color: t.kart, border: Border(top: BorderSide(color: t.cizgi))),
+      decoration: BoxDecoration(color: t.kagit, border: Border(top: BorderSide(color: t.cizgi))),
       padding: kisa ? const EdgeInsets.symmetric(vertical: 8) : EdgeInsets.fromLTRB(yan, 8, sagYan, 8),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
@@ -276,15 +272,10 @@ class _AiSekmesiState extends State<AiSekmesi> {
           label: 'Gönder',
           child: AkeDokun(
             basinca: _bekliyor ? null : () => _gonder(),
-            child: Container(key: const ValueKey('ai-gonder'), width: 52, height: 52, decoration: BoxDecoration(color: _bekliyor ? t.girinti : t.mercan, borderRadius: BorderRadius.circular(14)), child: Icon(Icons.arrow_upward_rounded, color: _bekliyor ? t.murekkep3 : t.mercanUstu)),
+            child: Container(key: const ValueKey('ai-gonder'), width: 52, height: 52, decoration: BoxDecoration(color: _bekliyor ? t.girinti : t.dolgu, borderRadius: BorderRadius.circular(AkeKose.md)), child: Icon(Icons.arrow_upward_rounded, color: _bekliyor ? t.murekkep3 : t.dolguUst)),
           ),
         )),
         ]),
-        if (d.aiMesajLimit > 0)
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: Align(alignment: Alignment.centerLeft, child: Text('Bu ay ${kalan < 0 ? 0 : kalan} mesaj hakkın kaldı. Soru sorduğunda kullanılır.', key: const ValueKey('ai-kota-notu'), style: TextStyle(color: t.murekkep3, fontSize: 12.5))),
-          ),
       ]),
     ));
     return Column(children: [
@@ -294,8 +285,8 @@ class _AiSekmesiState extends State<AiSekmesi> {
           padding: EdgeInsets.fromLTRB(yan, 14, sagYan, 12),
           children: [
             BaslikSatiri(
-              baslik: const BolunmezMetin('AI öğretmen', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15)),
-              yan: d.aiMesajLimit > 0 ? Hap('${kalan < 0 ? 0 : kalan} mesaj hakkı', key: const ValueKey('ai-hak')) : const SizedBox.shrink(),
+              baslik: const SayfaBasligi('AI öğretmen'),
+              yan: d.aiMesajLimit > 0 ? Hap('Bu ay ${kalan < 0 ? 0 : kalan} mesaj hakkı', key: const ValueKey('ai-hak')) : const SizedBox.shrink(),
             ),
             if (_mesajlar.isNotEmpty && !_bekliyor)
               Align(alignment: Alignment.centerRight, child: AkeDugme('Sohbeti temizle', key: const ValueKey('ai-temizle'), tur: DugmeTuru.metin, kompakt: true, genis: false, basinca: () {
@@ -304,11 +295,10 @@ class _AiSekmesiState extends State<AiSekmesi> {
               })),
             const SizedBox(height: 12),
             if (_mesajlar.isEmpty) ...[
-              Text('Takıldığın soruyu yaz; konu anlatımı, çözüm adımları ve çalışma önerisi iste. ${veri == null ? '' : 'Öğretmen alanını ve zayıf konularını bilir; adın ve e-postan gönderilmez. '}Cevaplar yapay zekâ ile üretilir; önemli yerleri kendin de kontrol et.', key: const ValueKey('ai-aciklama'), style: TextStyle(color: t.murekkep2, height: 1.45)),
-              const SizedBox(height: 12),
-              Text('Şunlardan biriyle başlayabilirsin:', key: const ValueKey('ai-oneri-baslik'), style: TextStyle(color: t.murekkep2, fontSize: 13, fontWeight: FontWeight.w600)),
-              const SizedBox(height: 8),
-              Wrap(spacing: 8, runSpacing: 8, children: [
+              Text('${veri == null ? '' : 'Alanını ve zayıf konularını bilir; adın ve e-postan gönderilmez. '}Cevapları yapay zekâ üretir; önemli yerleri kendin de kontrol et.', key: const ValueKey('ai-aciklama'), style: TextStyle(color: t.murekkep2, height: 1.45)),
+              const SizedBox(height: 18),
+              Text('Örnek sorular', key: const ValueKey('ai-oneri-baslik'), style: TextStyle(color: t.murekkep2, fontSize: 15, fontWeight: FontWeight.w600)),
+              Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 for (final o in oneriler)
                   Semantics(
                     button: true,
@@ -316,7 +306,7 @@ class _AiSekmesiState extends State<AiSekmesi> {
                     child: ExcludeSemantics(
                       child: AkeDokun(
                         basinca: () => _girdi.text = o,
-                        child: Container(padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14), decoration: BoxDecoration(color: t.kart, borderRadius: BorderRadius.circular(12), border: Border.all(color: t.cizgi)), child: Text(o, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5))),
+                        child: Container(constraints: const BoxConstraints(minHeight: 48), alignment: Alignment.centerLeft, padding: const EdgeInsets.symmetric(vertical: 12), decoration: BoxDecoration(border: Border(bottom: BorderSide(color: t.cizgi2))), child: Text(o, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16))),
                       ),
                     ),
                   ),
@@ -326,21 +316,20 @@ class _AiSekmesiState extends State<AiSekmesi> {
               Align(
                 alignment: m.ben ? Alignment.centerRight : Alignment.centerLeft,
                 child: Container(
-                  margin: const EdgeInsets.only(bottom: 10, left: 28, right: 0),
-                  constraints: const BoxConstraints(maxWidth: 520),
-                  padding: const EdgeInsets.all(14),
+                  margin: EdgeInsets.only(bottom: 14, left: m.ben ? 28 : 0),
+                  constraints: BoxConstraints(maxWidth: m.ben ? 520 : 680),
+                  padding: m.ben || m.hata ? const EdgeInsets.all(14) : EdgeInsets.zero,
                   decoration: BoxDecoration(
-                    color: m.hata ? t.uyariZemin : (m.ben ? t.girinti : t.kart),
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: m.hata ? t.uyari : t.cizgi),
+                    color: m.hata ? t.uyariZemin : (m.ben ? t.girinti : null),
+                    borderRadius: BorderRadius.circular(AkeKose.md),
                   ),
-                  child: SelectableText(m.metin, style: TextStyle(height: 1.5, color: m.hata ? t.uyari : t.murekkep)),
+                  child: SelectableText(m.metin, style: m.ben || m.hata ? TextStyle(height: 1.5, color: m.hata ? t.uyari : t.murekkep) : AkeYazi.cozum.copyWith(color: t.murekkep, height: 1.6)),
                 ),
               ),
               if (!m.ben && !m.hata && widget.model.ses != null) Padding(padding: const EdgeInsets.only(bottom: 10), child: Align(alignment: Alignment.centerLeft, child: SesDugmesi(model: widget.model, anahtar: 'ai-$i', metin: () => sesMetni(m.metin)))),
             ],
             if (_bekliyor)
-              Padding(padding: const EdgeInsets.only(bottom: 10), child: Row(children: [SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: t.mercan)), const SizedBox(width: 10), Text('Öğretmen yazıyor…', style: TextStyle(color: t.murekkep2))])),
+              Padding(padding: const EdgeInsets.only(bottom: 10), child: Row(children: [SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: t.murekkep)), const SizedBox(width: 10), Text('Öğretmen yazıyor…', style: TextStyle(color: t.murekkep2))])),
             if (kisa) ...[const SizedBox(height: 12), yazma],
           ],
         ),

@@ -12,8 +12,8 @@ for kod, durum, ad, ek in re.findall(r'AKE_MADDE\|(\w+)\|(\w+)\|([^|\n]*)\|(.*)'
     tur[kod] = tur.get(kod, 0) + 1
     if son.get(kod, ('',))[0] != 'KALDI': son[kod] = (durum, ad, ek)
 # Test çerçevesi (XCTest / JUnit) bir maddeyi düşürdüyse, madde kendi satırında geçmiş görünse bile KALDI sayılır
-for m in re.findall(r"RunnerTests test([A-D]\d+[AB]?)\w*\]' failed", metin):
-    k = next((x for x, _ in beklenen if x.lower() == m.lower()), None) or next((x for x, _ in beklenen if x.lower() == re.match(r'[A-D]\d+', m)[0].lower()), None)
+for m in re.findall(r"RunnerTests test([A-E]\d+[AB]?)\w*\]' failed", metin):
+    k = next((x for x, _ in beklenen if x.lower() == m.lower()), None) or next((x for x, _ in beklenen if x.lower() == re.match(r'[A-E]\d+', m)[0].lower()), None)
     if k and son.get(k, ('KOSMADI',))[0] == 'GECTI': son[k] = ('KALDI', '', 'test çerçevesi hatası; ayrıntı xcresult.json')
 s = [f'### {d.name}', *(f'- {o}' for o in ortam), f"- çalışma: {os.environ.get('GITHUB_SERVER_URL','')}/{os.environ.get('GITHUB_REPOSITORY','')}/actions/runs/{os.environ.get('GITHUB_RUN_ID','yerel')}", '', '| Kod | Madde | Sonuç | Ayrıntı |', '|---|---|---|---|']
 kalan = 0

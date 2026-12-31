@@ -101,7 +101,7 @@ void main() {
     await _ekran(t, await _model(_Sunucu()));
     expect(find.text('TYT'), findsOneWidget);
     expect(find.textContaining('henüz hazır değil'), findsOneWidget);
-    expect(find.textContaining('taslak 3 · onaylı 0 · yayında 0'), findsOneWidget);
+    expect(find.textContaining('387 konu, 0 yayında'), findsOneWidget);
   });
 
   testWidgets('akış: özet → tam → kontrol (sunucuda puanlanır) → bitir; kilit görünür, satın alma kapalıyken "Paketleri gör" YOK', (t) async {

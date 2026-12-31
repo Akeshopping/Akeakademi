@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:ake_akademi/durum/uygulama.dart';
 import 'package:ake_akademi/ui/ai.dart';
 import 'package:ake_akademi/ui/deneme.dart';
+import 'package:ake_akademi/ui/soru.dart';
 import 'package:ake_akademi/ui/tema.dart';
 import 'package:ake_akademi/ui/kok.dart';
 import 'package:ake_akademi/ui/odak.dart';
@@ -135,7 +136,7 @@ void main() {
       await t.pumpAndSettle();
       expect(s.sonModu, 'practice');
       expect(s.sonOturumGovdesi, contains('"ara":"asal sayı"'));
-      expect(find.textContaining('araması'), findsWidgets);
+      expect(find.byType(SoruEkrani), findsOneWidget);
     });
 
     testWidgets('Paragraf sekmesi: Türkçe/Paragraf konusuyla oturum açar', (t) async {
@@ -178,7 +179,7 @@ void main() {
       await bekle(t, 8);
       expect(find.byKey(const ValueKey('deneme-net')), findsOneWidget);
       expect(find.text('0,75'), findsOneWidget, reason: '1 doğru, 1 yanlış → 1 − 1/4');
-      expect(find.textContaining('1 doğru · 1 yanlış · 0 boş'), findsOneWidget);
+      expect(find.textContaining('1 doğru, 1 yanlış, 0 boş'), findsOneWidget);
       expect(find.textContaining('Doğru cevap'), findsWidgets, reason: 'bitişte anahtar gelir');
       expect(s.ilerlemeCagrilari.where((c) => c.$1 == 'u1').length, 1, reason: 'bitince deneme sonucu hesabın ilerlemesine işlenmek üzere sunucuya bildirildi (sayaç göndermeden)');
       expect(s.istekler.where((r) => r.url.path == '/api/soru/ilerleme').every((r) => !r.body.contains('"dogru"') && !r.body.contains('"net"')), isTrue, reason: 'istemci sayaç/net göndermez');
@@ -551,6 +552,7 @@ void main() {
       final simdi = DateTime.now();
       final gun = '${simdi.year}-${simdi.month.toString().padLeft(2, '0')}-${simdi.day.toString().padLeft(2, '0')}';
       final s = SahteSunucu()
+        ..paketli = true // günlük hedef 40: ücretsiz hesapta en çok 20 gösterilir
         ..veriAlanlari = {
           'profile': {'_u': 1, 'profile': {'name': 'Test', 'alan': 'SAY', 'gunluk': 40}},
           'stats': {
@@ -568,19 +570,22 @@ void main() {
             },
           },
         };
+      final okuyucu = t.ensureSemantics();
       await ac(t, s, yukseklik: 2200);
-      expect(find.text('Bugünün programı'), findsOneWidget);
-      expect(find.text('40 soru çöz'), findsOneWidget);
-      expect(find.text('Bugün 14/40'), findsOneWidget);
+      expect(find.text('Sıradaki adım'), findsOneWidget);
+      expect(find.text('26 soru kaldı'), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('Bugün 14 soru, hedef 40')), findsOneWidget);
+      okuyucu.dispose();
       expect(find.text('Matematik: Problemler'), findsOneWidget);
       expect(find.text('10 soru, bugün 4/10'), findsOneWidget);
       expect(find.text('Türkçe: Paragraf'), findsOneWidget);
       expect(find.text('Mini deneme'), findsOneWidget, reason: 'hiç deneme yok → haftalık mini deneme önerilir');
-      expect(find.text('SIRADAKİ'), findsOneWidget, reason: 'tek odak kartı; program listesi sıradakini tekrar etmez');
+      expect(find.byKey(const ValueKey('rota-odagi-sirada')), findsOneWidget, reason: 'tek odak kartı');
+      expect(find.text('Sırada'), findsOneWidget, reason: 'sıradaki adımın düğmesi listede değil, odak kartındadır');
       expect(find.byKey(const ValueKey('rota-odagi')), findsOneWidget);
       expect(find.text('Hareket konu tekrarı'), findsOneWidget);
       expect(find.text('Başka günün görevi'), findsNothing, reason: 'yalnız bugünün görevleri');
-      expect(find.text('Tekrar çözmeye değer'), findsOneWidget, reason: 'mevcut tekrar kartı korunur');
+      expect(find.text('Tekrar et'), findsOneWidget, reason: 'mevcut tekrar kartı korunur');
       await gorunurDokun(t, find.byKey(const ValueKey('ana-gorev-b1')));
       final yaz = s.veriYazmalari.last;
       expect(yaz['_alan'], 'plan');

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../durum/uygulama.dart';
 import '../veri/rozet.dart';
+import 'ortak.dart';
 import 'tema.dart';
 
 /// Rozetler (site "Rozetler ve seri" kartının rozet bölümü). Kazanılanı sunucu söyler; okunamazsa hesapta kayıtlı olanlar gösterilir.
@@ -33,9 +34,9 @@ class _RozetKartiState extends State<RozetKarti> {
     return KartKutu(
       key: const ValueKey('gelisim-rozet'),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Rozetler', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+        const BolumBasligi('Rozetler'),
         const SizedBox(height: 4),
-        Text('${kRozetler.where((r) => k.contains(r.id)).length}/${kRozetler.length} rozet', key: const ValueKey('rozet-sayi'), style: TextStyle(color: t.murekkep2, fontSize: 13)),
+        Text('${kRozetler.where((r) => k.contains(r.id)).length}/${kRozetler.length} rozet', key: const ValueKey('rozet-sayi'), style: TextStyle(color: t.murekkep2, fontSize: 14)),
         const SizedBox(height: 12),
         LayoutBuilder(builder: (context, c) {
           const ara = 8.0;
@@ -56,20 +57,19 @@ class _RozetKartiState extends State<RozetKarti> {
           child: Container(
             key: ValueKey('rozet-${r.id}'),
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
-            decoration: BoxDecoration(color: var_ ? t.girinti : null, borderRadius: BorderRadius.circular(8), border: var_ ? null : Border.all(color: t.cizgi)),
-            child: Column(children: [
+                        child: Column(children: [
               Container(
                 width: 44,
                 height: 44,
                 alignment: Alignment.center,
                 padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(shape: BoxShape.circle, color: var_ ? AkeTok.murekkepSabit : t.girinti),
-                child: FittedBox(fit: BoxFit.scaleDown, child: Text(r.simge, textScaler: TextScaler.noScaling, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: var_ ? AkeTok.porselen : t.murekkep2))),
+                decoration: BoxDecoration(shape: BoxShape.circle, color: var_ ? t.murekkep : null, border: Border.all(color: var_ ? t.murekkep : t.cizgiGuclu, width: 1.5)),
+                child: FittedBox(fit: BoxFit.scaleDown, child: Text(r.simge, textScaler: TextScaler.noScaling, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: var_ ? t.kagit : t.murekkep2))),
               ),
               const SizedBox(height: 6),
-              Text(r.ad, textAlign: TextAlign.center, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, height: 1.25)),
+              Text(r.ad, textAlign: TextAlign.center, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, height: 1.25)),
               const SizedBox(height: 2),
-              Text(var_ ? 'Kazanıldı' : r.metin, textAlign: TextAlign.center, style: TextStyle(fontSize: 12, height: 1.3, color: t.murekkep2)),
+              Text(var_ ? 'Kazanıldı' : r.metin, textAlign: TextAlign.center, style: TextStyle(fontSize: 14, height: 1.3, color: t.murekkep2)),
             ]),
           ),
         ),

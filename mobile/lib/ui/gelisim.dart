@@ -78,7 +78,7 @@ class _GelisimSekmesiState extends State<GelisimSekmesi> {
           }
           final v = s.data!;
           final simdi = widget.model.saat();
-          final o = GelisimOzeti.hesapla(v, simdi);
+          final o = GelisimOzeti.hesapla(v, simdi, hedef: widget.model.gunlukHedef(v));
           if (o.seviye == GelisimSeviyesi.bos) return _Bos(model: widget.model);
           final liste = v.konular.where((k) => k.cozulen > 0).toList()..sort((a, b) => b.cozulen.compareTo(a.cozulen));
           return SayfaListesi(
@@ -86,12 +86,12 @@ class _GelisimSekmesiState extends State<GelisimSekmesi> {
             dengeli: true,
             yatayUstAdet: 6, // yatay menteşede: başlık + sayı kutuları + tek eylem kartı üst yarıda (ust listesinin tamamı)
             ust: [
-              const Text('Gelişimim', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15)),
-              const SizedBox(height: 14),
+              const SayfaBasligi('Gelişim'),
+              const SizedBox(height: 18),
               // Büyük yazıda (≥1,5×) tek eylem sayı kutularından ÖNCE gelir: ilk bakışta "şimdi ne yapmalıyım" görünür.
               if (MediaQuery.textScalerOf(context).scale(10) >= 15) ...[
                 _OneriKarti(model: widget.model, ozet: o),
-                const SizedBox(height: 14),
+                const SizedBox(height: 28),
               ],
               EsitKutular(children: [
                 _Sayi(deger: '${o.toplamSoru}', ad: 'çözülen soru', key: const ValueKey('gelisim-sayi-soru')),
@@ -99,44 +99,44 @@ class _GelisimSekmesiState extends State<GelisimSekmesi> {
                 _Sayi(deger: o.oran == null ? '–' : '%${o.oran}', ad: 'doğru oranı', key: const ValueKey('gelisim-sayi-oran')),
                 _Sayi(deger: '${o.bugunSoru}', ad: 'bugün', key: const ValueKey('gelisim-sayi-bugun')),
               ]),
-              const SizedBox(height: 14),
+              const SizedBox(height: 28),
               if (MediaQuery.textScalerOf(context).scale(10) < 15) ...[
                 _OneriKarti(model: widget.model, ozet: o),
-                const SizedBox(height: 14),
+                const SizedBox(height: 28),
               ],
             ],
             sol: [
-              if (HaftalikHata.hesapla(v, simdi) case final h?) ...[HataAnaliziKarti(key: const ValueKey('hata-analizi'), model: widget.model, hafta: h), const SizedBox(height: 14)],
+              if (HaftalikHata.hesapla(v, simdi) case final h?) ...[HataAnaliziKarti(key: const ValueKey('hata-analizi'), model: widget.model, hafta: h), const SizedBox(height: 28)],
               _Donem(ozet: o),
-              const SizedBox(height: 14),
+              const SizedBox(height: 28),
               _SonGunler(gunler: v.sonGunler(simdi, 7)),
-              const SizedBox(height: 14),
+              const SizedBox(height: 28),
               SeriKarti(veri: v, simdi: simdi),
-              const SizedBox(height: 14),
+              const SizedBox(height: 28),
               if (v.denemeler.isNotEmpty) ...[
                 NetGrafikKarti(denemeler: v.denemeler),
-                const SizedBox(height: 14),
+                const SizedBox(height: 28),
                 NetTahminKarti(veri: v, simdi: simdi),
-                const SizedBox(height: 14),
+                const SizedBox(height: 28),
                 DenemeGecmisiKarti(denemeler: v.denemeler, yil: HesapVerisi.sinavYili(v.sinavTarihi)),
-                const SizedBox(height: 14),
+                const SizedBox(height: 28),
               ],
             ],
             sag: [
               if (liste.isEmpty)
-                const KartKutu(key: ValueKey('gelisim-konu-yok'), child: Text('Konu başarısı, ilk sorunu çözdüğünde burada görünür.'))
+                const KartKutu(key: ValueKey('gelisim-konu-yok'), child: Text('Konu başarısı ilk sorunla başlar.'))
               else
                 KartKutu(
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 6),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    const Text('Konu başarısı', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+                    const BolumBasligi('Konu başarısı'),
                     const SizedBox(height: 10),
                     for (final k in liste) _KonuSatiri(konu: k),
                   ]),
                 ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 28),
               IsiHaritasiKarti(model: widget.model, veri: v),
-              const SizedBox(height: 14),
+              const SizedBox(height: 28),
               RozetKarti(model: widget.model, kazanilan: v.rozetler),
             ],
           );
@@ -166,7 +166,7 @@ class GelisimOzeti {
 
   bool get donemKarsilastirilabilir => son7Soru >= 10 && onceki7Soru >= 10;
 
-  static GelisimOzeti hesapla(HesapVerisi v, DateTime simdi) {
+  static GelisimOzeti hesapla(HesapVerisi v, DateTime simdi, {required int hedef}) {
     final toplam = v.toplamSoru;
     final g14 = v.sonGunler(simdi, 14);
     final onceki = g14.take(7).toList(), son = g14.skip(7).toList();
@@ -189,7 +189,7 @@ class GelisimOzeti {
       toplamSoru: toplam,
       oran: toplam == 0 ? null : (v.toplamDogru * 100 / toplam).round(),
       bugunSoru: v.bugun(simdi).soru,
-      hedef: v.gunlukHedef,
+      hedef: hedef,
       denemeSayisi: v.denemeler.length,
       zayif: zayifListe.isEmpty ? null : zayifListe.first,
       son7Soru: topla(son, (g) => g.soru),
@@ -217,14 +217,10 @@ class _Bos extends StatelessWidget {
         KartKutu(
           key: const ValueKey('gelisim-bos'),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Icon(Icons.insights_outlined, color: t.murekkep2, size: 32),
-            const SizedBox(height: 10),
-            const Text('Henüz ilerleme yok', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+            const BolumBasligi('Henüz ilerleme yok'),
             const SizedBox(height: 6),
-            Text('İlk sorunla başlar: doğru oranın, güçlü ve zayıf konuların burada kendiliğinden görünür. Grafikler ilk verinle birlikte açılır.', style: TextStyle(color: t.murekkep2, height: 1.4)),
-            const SizedBox(height: 12),
-            Text('1. 10 soru çöz → doğru oranı ve konu dağılımı oluşur.\n2. İlk denemeni çöz → net geçmişin başlar.', style: TextStyle(color: t.murekkep2, height: 1.5)),
-            const SizedBox(height: 14),
+            Text('Doğru oranın ve konuların ilk sorudan sonra burada görünür.', style: TextStyle(color: t.murekkep2, height: 1.4)),
+            const SizedBox(height: 16),
             AkeDugme('İlk soruyu çöz', key: const ValueKey('gelisim-ilk-soru'), genis: false, basinca: () => model.sekmeGit(1)),
           ]),
         ),
@@ -250,38 +246,35 @@ class _OneriKarti extends StatelessWidget {
     VoidCallback? calistir;
     if (o.zayif != null && o.toplamSoru >= _kisiselEsik) {
       final z = o.zayif!;
-      baslik = '${Katalog.dersAdi(z.ders)}: ${z.konu} · 10 soru çöz';
-      neden = 'Dayanak: ${z.konu} konusunda kaydettiğin ${z.cozulen} sorunun %${z.yuzde}\'i doğru; en düşük konun bu.';
+      baslik = 'Tekrar et: ${z.konu}';
+      neden = '${Katalog.dersAdi(z.ders)}, ${z.cozulen} soruda %${z.yuzde} doğru, en düşük konun';
       dugme = 'Çöz';
       calistir = () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: model, ders: z.ders, konu: z.konu)));
     } else if (o.bugunSoru < o.hedef) {
       baslik = 'Bugünkü hedefe ${o.hedef - o.bugunSoru} soru kaldı';
-      neden = o.toplamSoru < _kisiselEsik ? 'Dayanak: günlük hedefin ${o.hedef}, bugün ${o.bugunSoru} soru çözdün. Henüz az kayıt var; konu önerisi daha çok soruyla çıkar.' : 'Dayanak: günlük hedefin ${o.hedef}, bugün ${o.bugunSoru} soru çözdün.';
+      neden = o.toplamSoru < _kisiselEsik ? 'Konu önerisi $_kisiselEsik sorudan sonra çıkar.' : 'Bugün ${o.bugunSoru} / ${o.hedef}';
       dugme = 'Soru çöz';
       calistir = () => model.sekmeGit(1);
     } else if (o.denemeSayisi == 0) {
       baslik = 'İlk denemeni çöz';
-      neden = 'Dayanak: kayıtlı denemen yok; net geçmişin ilk denemeyle başlar.';
+      neden = 'Net geçmişin ilk denemeyle başlar.';
       dugme = 'Deneme çöz';
       calistir = () => model.sekmeGit(2);
     } else {
       baslik = 'Bugünkü hedefin tamam';
-      neden = 'Dayanak: bugünkü hedefini tamamladın. Yeni öneri, yeni soru çözdükçe çıkar.';
+      neden = 'Yeni öneri soru çözdükçe çıkar.';
     }
     return KartKutu(
       key: const ValueKey('gelisim-oneri'),
-      kenar: t.mercan,
+      padding: const EdgeInsets.only(top: 18),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('ŞİMDİ NE YAPMALIYIM?', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: .8, color: t.murekkep2)),
-        const SizedBox(height: 6),
-        Text(baslik, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, height: 1.25)),
-        // Eylem önce, dayanak hemen altında: dar/büyük yazıda düğme ilk ekranda kalır, öneri nedenini yine açıklar.
+        BolumBasligi(baslik),
+        const SizedBox(height: 4),
+        Text(neden, key: const ValueKey('gelisim-oneri-neden'), style: TextStyle(color: t.murekkep2, height: 1.35)),
         if (dugme != null) ...[
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           AkeDugme(dugme, key: const ValueKey('gelisim-oneri-dugme'), genis: false, basinca: calistir),
         ],
-        const SizedBox(height: 8),
-        Text(neden, style: TextStyle(color: t.murekkep2, height: 1.35)),
       ]),
     );
   }
@@ -299,21 +292,21 @@ class _Donem extends StatelessWidget {
     String yuzde(int d, int s) => s == 0 ? '–' : '%${(d * 100 / s).round()}';
     final satirlar = <String>[
       if (o.donemKarsilastirilabilir)
-        'Son 7 gün: ${o.son7Soru} soru, ${yuzde(o.son7Dogru, o.son7Soru)} doğru · Önceki 7 gün: ${o.onceki7Soru} soru, ${yuzde(o.onceki7Dogru, o.onceki7Soru)} doğru.'
+        'Son 7 gün: ${o.son7Soru} soru, ${yuzde(o.son7Dogru, o.son7Soru)} doğru. Önceki 7 gün: ${o.onceki7Soru} soru, ${yuzde(o.onceki7Dogru, o.onceki7Soru)} doğru.'
       else
-        'Dönem karşılaştırması için son 7 günde ve önceki 7 günde en az 10\'ar soru gerekir. Şimdi: son 7 gün ${o.son7Soru}, önceki 7 gün ${o.onceki7Soru} soru.',
+        'Karşılaştırma için iki haftada da en az 10 soru gerekir. Şimdi ${o.son7Soru} ve ${o.onceki7Soru}.',
       if (o.sonDeneme != null && o.oncekiDeneme != null)
-        'Son net ${_net(o.sonDeneme!.net)} · bir önceki ${_net(o.oncekiDeneme!.net)} (${sinavGrubu(o.sonDeneme!).ad}).'
+        'Son net ${_net(o.sonDeneme!.net)}, bir önceki ${_net(o.oncekiDeneme!.net)} (${sinavGrubu(o.sonDeneme!).ad}).'
       else
-        'Net karşılaştırması için aynı türden ve uzunluktan en az 2 deneme gerekir (${o.denemeSayisi} deneme var).',
-      o.son7OdakDk > 0 ? 'Odak odasında son 7 günde ${o.son7OdakDk} dk çalıştın.' : 'Odak odası süresi: son 7 günde kayıt yok.',
+        'Net karşılaştırması için aynı türden 2 deneme gerekir.',
+      if (o.son7OdakDk > 0) 'Odak odasında son 7 günde ${o.son7OdakDk} dk çalıştın.',
     ];
     return KartKutu(
       key: const ValueKey('gelisim-donem'),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const BolunmezMetin('Dönem karşılaştırması', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+        const BolumBasligi('Önceki haftaya göre'),
         const SizedBox(height: 8),
-        for (final l in satirlar) Padding(padding: const EdgeInsets.only(bottom: 6), child: Text(l, style: TextStyle(color: t.murekkep, height: 1.4))),
+        for (final l in satirlar) Padding(padding: const EdgeInsets.only(bottom: 6), child: Text(l, style: TextStyle(color: t.murekkep2, height: 1.4))),
       ]),
     );
   }
@@ -329,15 +322,11 @@ class _Sayi extends StatelessWidget {
     return Semantics(
       label: '$deger $ad',
       child: ExcludeSemantics(
-        child: KartKutu(
-          padding: const EdgeInsets.fromLTRB(12, 14, 12, 12),
-          yaricap: 14,
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(deger, style: rakamStili(t.murekkep, 26))),
-            const SizedBox(height: 4),
-            BolunmezMetin(ad, style: TextStyle(color: t.murekkep2, fontSize: 12)),
-          ]),
-        ),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(deger, style: rakamStili(t.murekkep, 34))),
+          const SizedBox(height: 4),
+          BolunmezMetin(ad, style: TextStyle(color: t.murekkep2, fontSize: 15)),
+        ]),
       ),
     );
   }
@@ -361,30 +350,27 @@ class _SonGunler extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            const Expanded(child: Text('Son 7 gün', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700))),
-            Text('$toplam soru', style: TextStyle(color: t.murekkep2, fontSize: 13)),
+            const Expanded(child: BolumBasligi('Son 7 gün')),
+            Text('$toplam soru', style: TextStyle(color: t.murekkep2, fontSize: 15)),
           ]),
-          const SizedBox(height: 8),
-          // Grafiğin yazılı karşılığı (ekran okuyucu ve grafiği görmeyenler için): günlük değerler.
-          Text(gunMetni, key: const ValueKey('gelisim-son-gunler-metin'), style: TextStyle(color: t.murekkep2, fontSize: 12.5, height: 1.4)),
           const SizedBox(height: 10),
           SizedBox(
-            height: 120,
+            height: 128,
             child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
               for (final g in gunler)
                 Expanded(
                   child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
-                    Text(g.soru == 0 ? '' : '${g.soru}', textScaler: TextScaler.noScaling, style: rakamStili(t.murekkep2, 11, agirlik: FontWeight.w500)),
+                    Text(g.soru == 0 ? '' : '${g.soru}', maxLines: 1, textScaler: TextScaler.noScaling, style: rakamStili(t.murekkep, 13, agirlik: FontWeight.w600)),
                     const SizedBox(height: 3),
                     AnimatedContainer(
                       duration: gecisSuresi(context, const Duration(milliseconds: 360)),
                       curve: Curves.easeOutCubic,
                       width: 20,
-                      height: g.soru == 0 ? 4 : (8 + 72 * g.soru / enCok),
-                      decoration: BoxDecoration(color: g.soru == 0 ? t.cizgi : t.mercanDeko, borderRadius: BorderRadius.circular(6)),
+                      height: g.soru == 0 ? 1 : (4 + 72 * g.soru / enCok),
+                      color: g == gunler.last ? t.murekkep : (g.soru == 0 ? t.cizgiGuclu : t.murekkep.withValues(alpha: 0.26)),
                     ),
                     const SizedBox(height: 6),
-                    Text(_kisa[DateTime.parse(g.gun).weekday - 1], textScaler: TextScaler.noScaling, style: TextStyle(color: t.murekkep3, fontSize: 11)),
+                    Text(_kisa[DateTime.parse(g.gun).weekday - 1], maxLines: 1, softWrap: false, textScaler: TextScaler.noScaling, style: TextStyle(color: g == gunler.last ? t.murekkep : t.murekkep2, fontSize: 14, fontWeight: g == gunler.last ? FontWeight.w700 : FontWeight.w400)),
                   ]),
                 ),
             ]),
@@ -410,15 +396,14 @@ class _KonuSatiri extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 12),
           decoration: BoxDecoration(border: Border(top: BorderSide(color: t.cizgi))),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Container(width: 4, height: 54, margin: const EdgeInsets.only(right: 12), decoration: BoxDecoration(color: r.metin, borderRadius: BorderRadius.circular(2))),
+            Padding(padding: const EdgeInsets.only(top: 6, right: 10), child: DersKaresi(r.metin)),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(konu.konu.isEmpty ? ders : konu.konu, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5, height: 1.25)),
-                Text(ders, style: TextStyle(color: t.murekkep2, fontSize: 12.5)),
+                Text(konu.konu.isEmpty ? ders : konu.konu, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16, height: 1.25)),
                 const SizedBox(height: 8),
-                ClipRRect(borderRadius: BorderRadius.circular(4), child: LinearProgressIndicator(value: konu.yuzde / 100, minHeight: 6, color: t.dogru, backgroundColor: t.girinti)),
+                LinearProgressIndicator(value: konu.yuzde / 100, minHeight: 3, color: t.mercanDeko, backgroundColor: t.cizgi),
                 const SizedBox(height: 6),
-                Text('${konu.dogru} doğru · ${konu.yanlis} yanlış${konu.bos > 0 ? ' · ${konu.bos} boş' : ''} · %${konu.yuzde}', style: TextStyle(color: t.murekkep2, fontSize: 13)),
+                Text('${konu.konu.isEmpty ? '' : '$ders, '}${konu.dogru} doğru, ${konu.yanlis} yanlış${konu.bos > 0 ? ', ${konu.bos} boş' : ''}, %${konu.yuzde}', style: TextStyle(color: t.murekkep2, fontSize: 14)),
               ]),
             ),
           ]),
@@ -445,8 +430,8 @@ class DenemeGecmisiKarti extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 10),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         BaslikSatiri(
-          baslik: const BolunmezMetin('Geçmiş denemeler', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-          yan: Text('${denemeler.length} deneme', style: TextStyle(color: t.murekkep2, fontSize: 13)),
+          baslik: const BolumBasligi('Geçmiş denemeler'),
+          yan: Text('${denemeler.length} deneme', style: TextStyle(color: t.murekkep2, fontSize: 15)),
         ),
         const SizedBox(height: 8),
         for (final d in son)
@@ -455,8 +440,8 @@ class DenemeGecmisiKarti extends StatelessWidget {
             child: Row(children: [
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(d.baslik, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
-                  Text('${d.dogru} doğru · ${d.yanlis} yanlış · ${d.bos} boş', style: TextStyle(color: t.murekkep2, fontSize: 12.5)),
+                  Text(d.baslik, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
+                  Text('${d.dogru} doğru, ${d.yanlis} yanlış, ${d.bos} boş', style: TextStyle(color: t.murekkep2, fontSize: 14)),
                 ]),
               ),
               const SizedBox(width: 10),
@@ -470,7 +455,7 @@ class DenemeGecmisiKarti extends StatelessWidget {
                     alignment: Alignment.centerRight,
                     child: Row(mainAxisSize: MainAxisSize.min, children: [
                       Text(_net(d.net), key: ValueKey('deneme-net-${d.id}'), style: rakamStili(t.murekkep, 22)),
-                      Text(' net', style: TextStyle(color: t.murekkep3, fontSize: 12)),
+                      Text(' net', style: TextStyle(color: t.murekkep2, fontSize: 14)),
                     ]),
                   ),
                 ),

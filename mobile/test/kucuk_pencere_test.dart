@@ -54,7 +54,7 @@ void main() {
       await t.tap(find.text('b'));
       await bekle(t, 2);
       await _tara(t, en, 'soru', kotu);
-      expect(find.text('Seçimin: B'), findsOneWidget, reason: 'pencere kısalıp uzayınca seçim durmalı');
+      expect(find.byKey(const ValueKey('secili-B')), findsOneWidget, reason: 'pencere kısalıp uzayınca seçim durmalı');
       Navigator.of(t.element(find.byType(Scaffold).first)).push(MaterialPageRoute<void>(builder: (_) => DenemeEkrani(model: m, plan: const DenemePlani(adet: 2, sureDk: 20))));
       await bekle(t);
       await _tara(t, en, 'deneme', kotu);

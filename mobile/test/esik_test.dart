@@ -87,27 +87,33 @@ void main() {
       expect([0.0, -1.0, double.nan, 0.01, 0.25, 0.5, 0.6, 0.99, 1.0, 1.4].map(kapiKaresi), [0, 0, 0, 5, 25, 50, 60, 95, 100, 100]);
     });
 
-    test('her tema, palet ve kare için görsel var; Odak Odası sahneleri tam', () {
-      for (final tema in ['acik', 'koyu']) {
-        for (final p in akePaletleri) {
-          for (var k = 0; k <= 100; k += 5) {
-            final f = kapiGorseli(koyu: tema == 'koyu', palet: p.kod, kare: k);
-            expect(File(f).existsSync(), isTrue, reason: f);
-          }
-          for (final yon in ['dikey', 'yatay']) {
-            for (final i in [0, 1]) {
-              final f = 'assets/odak/odak-$yon-$tema-$i${p.kod == 'mercan' ? '' : '-${p.kod}'}.webp';
-              expect(File(f).existsSync(), isTrue, reason: f);
-            }
+    test('her tema ve kare için görsel var; Odak Odası sahneleri tam; bütün görseller site ile birebir aynı dosya', () {
+      final beklenen = <String>{};
+      for (final koyu in [false, true]) {
+        for (var k = 0; k <= 100; k += 5) {
+          beklenen.add(kapiGorseli(koyu: koyu, kare: k));
+        }
+        for (final yatay in [false, true]) {
+          for (final i in [0, 1]) {
+            beklenen.add(odakGorseli(yatay: yatay, koyu: koyu, isik: i));
           }
         }
+      }
+      expect(beklenen.length, greaterThanOrEqualTo(2 * 20 + 8), reason: 'yirmi bir ilerleme adımının kareleri ayrıdır');
+      for (final f in beklenen) {
+        expect(File(f).existsSync(), isTrue, reason: f);
+      }
+      for (final f in Directory('assets/avlu').listSync().whereType<File>()) {
+        final web = File('../icons/avlu/${f.uri.pathSegments.last}');
+        expect(web.existsSync() && web.lengthSync() == f.lengthSync(), isTrue, reason: '${f.path} site dosyasıyla aynı olmalı');
+        expect(web.readAsBytesSync(), f.readAsBytesSync(), reason: f.path);
       }
     });
 
     for (final (soru, kare) in [(0, 0), (5, 25), (12, 60), (20, 100), (31, 100)]) {
       testWidgets('ana sayfa: $soru/20 soru → kapı %$kare', (t) async {
         await _ac(t, _hesap(soru: soru));
-        expect(_kapi(t), 'assets/esik/kapi-acik-$kare.webp');
+        expect(_kapi(t), kapiGorseli(koyu: false, kare: kare));
         expect(t.takeException(), isNull);
       });
     }
@@ -118,9 +124,9 @@ void main() {
       expect(find.byType(KapiSahnesi), findsNothing);
     });
 
-    testWidgets('palet ve koyu tema kapıya da uygulanır; yüksek kontrast ve büyük yazıda düz kart', (t) async {
+    testWidgets('koyu tema kapıya da uygulanır; yüksek kontrast ve büyük yazıda düz kart', (t) async {
       final m = await _ac(t, _hesap(soru: 12), ayar: {'palet': 'zumrut', 'tema': 'koyu'});
-      expect(_kapi(t), 'assets/esik/kapi-koyu-60-zumrut.webp');
+      expect(_kapi(t), kapiGorseli(koyu: true, kare: 60));
       await m.kontrastDegistir('yuksek');
       await t.pumpAndSettle();
       expect(find.byType(KapiSahnesi), findsNothing);
@@ -131,15 +137,15 @@ void main() {
     });
 
     testWidgets('kapı Normal harekette açılır; Azaltılmışta doğrudan yerindedir', (t) async {
-      Widget sar(String hareket) => MaterialApp(key: UniqueKey(), theme: akeTema(koyu: false), home: HareketAlani(hareket: hareket, sistemAz: false, child: const Center(child: SizedBox(width: 340, height: 170, child: KapiSahnesi(oran: 1, palet: 'mercan')))));
+      Widget sar(String hareket) => MaterialApp(key: UniqueKey(), theme: akeTema(koyu: false), home: HareketAlani(hareket: hareket, sistemAz: false, child: const Center(child: SizedBox(width: 340, height: 170, child: KapiSahnesi(oran: 1)))));
       KapiSahnesi.sonKare = 0;
       await t.pumpWidget(sar('normal'));
-      expect(_kapi(t), contains('-0.webp'));
+      expect(_kapi(t), contains('-00.webp'));
       await t.pump(const Duration(milliseconds: 1200));
-      expect(_kapi(t), contains('-100.webp'));
+      expect(_kapi(t), contains('-23.webp'));
       KapiSahnesi.sonKare = 0;
       await t.pumpWidget(sar('azalt'));
-      expect(_kapi(t), contains('-100.webp'));
+      expect(_kapi(t), contains('-23.webp'));
     });
   });
 
@@ -157,7 +163,7 @@ void main() {
       final m = await _ac(t, _hesap(soru: 12, denemeler: [e('a', 'TYT', 30, 17.5, 21), e('b', 'TYT', 30, 22.25, 9), e('c', 'TYT', 120, 71, 3)]), h: 3200);
       m.menuyeGit(MenuSayfasi.gelisim);
       await t.pumpAndSettle();
-      expect(find.textContaining('Mini TYT · 30 soru üzerinden, son 2 deneme. +4,75 net.'), findsOneWidget);
+      expect(find.textContaining('Mini TYT, 30 soru. Son 2 denemede +4,75 net.'), findsOneWidget);
       await _dokun(t, 'net-grup-TYT|tam');
       expect(find.textContaining('TYT: 1 deneme, 71 net.'), findsOneWidget);
       expect(find.byKey(const ValueKey('net-ozet')), findsNothing);

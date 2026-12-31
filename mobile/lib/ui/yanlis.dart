@@ -124,18 +124,12 @@ class _YanlisSekmesiState extends State<YanlisSekmesi> {
       child: SayfaListesi(
         physics: const AlwaysScrollableScrollPhysics(),
         sol: [
-          const Text('Yanlış defterim', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15)),
-          const SizedBox(height: 6),
-          Text('Yanlış ya da boş bıraktığın sorular 1, 3 ve 7 gün sonra yeniden karşına çıkar. Üç tekrarda da doğru çözersen öğrenilmiş sayılır.', style: TextStyle(color: t.murekkep2, height: 1.4)),
-          const SizedBox(height: 14),
-          Wrap(spacing: 8, runSpacing: 8, children: [
-            SecimCipi('Tekrar edilecek (${acik.length})', key: const ValueKey('defter-acik'), secili: !_ogrenilenler, basinca: () => setState(() => _ogrenilenler = false)),
-            SecimCipi('Öğrenilenler (${bitti.length})', key: const ValueKey('defter-ogrenilen'), secili: _ogrenilenler, basinca: () => setState(() => _ogrenilenler = true)),
-          ]),
+          const SayfaBasligi('Yanlış defteri'),
+          const KisaBilgi(baslik: 'Nasıl çalışır?', metin: 'Yanlış ya da boş bıraktığın sorular 1, 3 ve 7 gün sonra yeniden gelir. Üç tekrarda da doğru çözersen öğrenilmiş sayılır.'),
+          const SizedBox(height: 10),
+          Bolmeli<bool>(secenekler: [(false, 'Tekrar et (${acik.length})'), (true, 'Öğrenildi (${bitti.length})')], secili: _ogrenilenler, secince: (v) => setState(() => _ogrenilenler = v), anahtar: (v) => v ? 'defter-ogrenilen' : 'defter-acik'),
           if (dersler.length > 1) ...[
-            const SizedBox(height: 10),
-            Text('Ders', style: TextStyle(color: t.murekkep2, fontSize: 13, fontWeight: FontWeight.w600)),
-            const SizedBox(height: 6),
+            const SizedBox(height: 12),
             Wrap(spacing: 8, runSpacing: 8, children: [
               SecimCipi('Tümü', key: const ValueKey('defter-ders-tumu'), secili: ders == null, basinca: () => setState(() => _ders = null)),
               for (final d in dersler) SecimCipi(Katalog.dersAdi(d), key: ValueKey('defter-ders-$d'), secili: ders == d, basinca: () => setState(() => _ders = d)),
@@ -143,20 +137,20 @@ class _YanlisSekmesiState extends State<YanlisSekmesi> {
           ],
           if (_islemHatasi != null) ...[
             const SizedBox(height: 12),
-            Semantics(liveRegion: true, child: KartKutu(key: const ValueKey('defter-islem-hatasi'), renk: t.uyariZemin, kenar: t.uyari, child: Text(_islemHatasi!, style: TextStyle(color: t.uyari)))),
+            Semantics(liveRegion: true, child: KartKutu(key: const ValueKey('defter-islem-hatasi'), renk: t.uyariZemin, child: Text(_islemHatasi!, style: TextStyle(color: t.uyari)))),
           ],
-          const SizedBox(height: 14),
+          const SizedBox(height: 20),
           if (liste.isEmpty)
             KartKutu(
               key: const ValueKey('defter-bos'),
-              child: Text(_ogrenilenler ? 'Henüz öğrenildi olarak işaretlenen soru yok.' : 'Tekrar bekleyen soru yok. Soru ya da deneme çözdükçe yanlışların burada toplanır.', style: TextStyle(color: t.murekkep2, height: 1.4)),
+              child: Text(_ogrenilenler ? 'Henüz öğrenilen soru yok.' : 'Tekrar bekleyen soru yok.', style: TextStyle(color: t.murekkep2, height: 1.4)),
             )
           else ...[
             if (!_ogrenilenler && cozulebilir.isNotEmpty) ...[
               if (vakti.isNotEmpty)
-                AkeDugme('Bugünkü ${vakti.length > kTekrarEnCok ? kTekrarEnCok : vakti.length} tekrarı çöz', key: const ValueKey('defter-bugun'), simge: Icons.replay_rounded, basinca: () => _coz(vakti))
+                AkeDugme('Bugünün ${vakti.length > kTekrarEnCok ? kTekrarEnCok : vakti.length} sorusunu çöz', key: const ValueKey('defter-bugun'), basinca: () => _coz(vakti))
               else
-                Text('Bugün tekrar edilecek yanlış yok. Sıradaki tekrar: ${sonraki.first.tekrarEtiketi(simdi).toLowerCase()}.', key: const ValueKey('defter-sonraki'), style: TextStyle(color: t.murekkep2, height: 1.4)),
+                Text('Bugün tekrar yok. Sıradaki: ${sonraki.first.tekrarEtiketi(simdi).toLowerCase()}.', key: const ValueKey('defter-sonraki'), style: TextStyle(color: t.murekkep2, height: 1.4)),
               if (sonraki.isNotEmpty) ...[
                 const SizedBox(height: 10),
                 AkeDugme('${cozulebilir.length > kTekrarEnCok ? kTekrarEnCok : cozulebilir.length} soruyu şimdi çöz', key: const ValueKey('defter-hepsi'), tur: DugmeTuru.cizgili, basinca: () => _coz([...vakti, ...sonraki])),
@@ -173,7 +167,7 @@ class _YanlisSekmesiState extends State<YanlisSekmesi> {
               benzer: y.uretilmis || y.konu.isEmpty ? null : () => _benzer(y),
               ogrendim: () => _ogrendim(y, !y.ogrenildi),
             ),
-            if (liste.length > 80) Text('İlk 80 soru gösteriliyor.', style: TextStyle(color: t.murekkep3, fontSize: 13)),
+            if (liste.length > 80) Text('İlk 80 soru gösteriliyor.', style: TextStyle(color: t.murekkep3, fontSize: 14)),
           ],
         ],
       ),
@@ -199,38 +193,39 @@ class _Kart extends StatelessWidget {
     final t = context.ake;
     final y = kayit;
     final bugun = y.vakti(simdi);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: SolSeritKutu(
-        key: ValueKey('defter-${y.id}'),
-        serit: dersRengi(context, y.ders).metin,
-        padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('${Katalog.dersAdi(y.ders)}${y.konu.isEmpty ? '' : ' · ${y.konu}'} · ${y.kac} kez yanlış', style: TextStyle(color: t.murekkep2, fontSize: 13)),
-          const SizedBox(height: 6),
-          MatMetin(y.metin, maxLines: acik ? null : 3, overflow: acik ? null : TextOverflow.ellipsis, stil: const TextStyle(fontWeight: FontWeight.w600, height: 1.4)),
-          const SizedBox(height: 8),
-          if (!y.ogrenildi) Wrap(spacing: 8, runSpacing: 6, children: [
-            Hap(y.tekrarEtiketi(simdi), zemin: bugun ? t.uyariZemin : t.girinti, yazi: bugun ? t.uyari : t.murekkep2),
-            if (y.tekrarDogru > 0) Hap('${y.tekrarDogru}/$kTekrarHedef tekrar', zemin: t.dogruZemin, yazi: t.dogru),
+    return Container(
+      key: ValueKey('defter-${y.id}'),
+      width: double.infinity,
+      padding: const EdgeInsets.only(top: 16, bottom: 8),
+      decoration: BoxDecoration(border: Border(top: BorderSide(color: t.cizgi))),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          MatMetin(y.metin, maxLines: acik ? null : 3, overflow: acik ? null : TextOverflow.ellipsis, stil: const TextStyle(fontWeight: FontWeight.w600, fontSize: 17, height: 1.4)),
+          const SizedBox(height: 4),
+          Row(children: [
+            DersKaresi(dersRengi(context, y.ders).metin),
+            const SizedBox(width: 8),
+            Expanded(child: Text('${Katalog.dersAdi(y.ders)}${y.konu.isEmpty ? '' : ', ${y.konu}'}, ${y.kac} kez yanlış', style: TextStyle(color: t.murekkep2, fontSize: 14))),
           ]),
+          if (!y.ogrenildi) Padding(padding: const EdgeInsets.only(top: 6), child: Wrap(spacing: 14, runSpacing: 4, children: [
+            Hap(y.tekrarEtiketi(simdi), yazi: bugun ? t.uyari : t.murekkep2),
+            if (y.tekrarDogru > 0) Hap('${y.tekrarDogru}/$kTekrarHedef tekrar', yazi: t.dogru),
+          ])),
           if (acik) ...[
             const SizedBox(height: 10),
-            if (y.paragraf != null) ...[Text(y.paragraf!, style: TextStyle(color: t.murekkep, height: 1.5)), const SizedBox(height: 10)],
+            if (y.paragraf != null) ...[Text(y.paragraf!, style: AkeYazi.parca.copyWith(color: t.murekkep, fontSize: 17)), const SizedBox(height: 10)],
             MatMetin('Doğru cevap: ${_sik(y.dogruSecenek)}', stil: TextStyle(color: t.dogru, fontWeight: FontWeight.w600, height: 1.4)),
             const SizedBox(height: 4),
             MatMetin(y.sonSecim >= 0 && y.sonSecim < y.secenekler.length ? 'Senin cevabın: ${_sik(y.sonSecim)}' : 'Boş bıraktın', stil: TextStyle(color: y.sonSecim >= 0 ? t.yanlis : t.murekkep2, fontWeight: FontWeight.w600, height: 1.4)),
-            if (y.aciklama.isNotEmpty) ...[const SizedBox(height: 8), MatMetin(y.aciklama, stil: TextStyle(color: t.murekkep, height: 1.5))],
+            if (y.aciklama.isNotEmpty) ...[const SizedBox(height: 8), MatMetin(y.aciklama, stil: AkeYazi.cozum.copyWith(color: t.murekkep))],
           ],
-          const SizedBox(height: 10),
-          Wrap(spacing: 8, runSpacing: 8, children: [
+          const SizedBox(height: 8),
+          Wrap(spacing: 8, runSpacing: 4, children: [
             if (coz != null) AkeDugme('Çöz', key: ValueKey('defter-coz-${y.id}'), kompakt: true, genis: false, tur: DugmeTuru.cizgili, basinca: coz),
-            if (benzer != null) AkeDugme('Benzerini çöz', key: ValueKey('defter-benzer-${y.id}'), kompakt: true, genis: false, tur: DugmeTuru.cizgili, basinca: benzer),
+            if (benzer != null) AkeDugme('Benzerini çöz', key: ValueKey('defter-benzer-${y.id}'), kompakt: true, genis: false, tur: DugmeTuru.metin, basinca: benzer),
             AkeDugme(acik ? 'Çözümü gizle' : 'Çözümü göster', key: ValueKey('defter-cozum-${y.id}'), kompakt: true, genis: false, tur: DugmeTuru.metin, basinca: cozumAc),
             AkeDugme(y.ogrenildi ? 'Yeniden tekrara al' : 'Öğrendim', key: ValueKey('defter-ogrendim-${y.id}'), kompakt: true, genis: false, tur: DugmeTuru.metin, basinca: mesgul ? null : ogrendim),
           ]),
         ]),
-      ),
     );
   }
 }

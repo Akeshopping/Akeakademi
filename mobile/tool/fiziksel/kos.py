@@ -17,6 +17,29 @@ ISLER = [dict(ad='telefon', grup='telefon', **APK), dict(ad='iphone-2', grup='ip
          dict(ad='iphone', grup='iphone', **IOS), dict(ad='iphone-2-safari', grup='iphone-2', **SAF),
          dict(ad='ipad', grup='ipad', **IOS), dict(ad='ipad-safari', grup='ipad', **SAF)]   # iPad: sağlayıcının kataloğunda yoksa CIHAZ_YOK yazılır; iPhone sonucu iPad yerine geçmez
 
+# Yalnız adıyla istenince koşar: açılış ölçümü, önceden derlenmiş (profile) paketle. Ayrı paket klasörü, ayrı koşu adı.
+OLCUM = [dict(ad=a + '-olcum', grup=a, tur='android', paket='cihaz-apk-olcum/app-debug.apk', test='cihaz-apk-olcum/app-debug-androidTest.apk', olcum=True) for a in ('telefon', 'tablet')]
+
+
+# Yalnız adıyla istenince koşar: listenin TAMAMI yayın hızına yakın (profile) paketle. Süre ve akıcılık burada gerçek değerine yakındır; taşma yerleşimden ölçülür (integration_test/tasma.dart).
+YAYIN = [dict(ad=a + '-yayin', grup=a, tur='android', paket='cihaz-apk-yayin/app-debug.apk', test='cihaz-apk-yayin/app-debug-androidTest.apk') for a in ('telefon', 'tablet')]
+
+
+def is_sec(istenen, isler=ISLER):
+    """AKE_ISLER: virgülle ayrılmış iş adları, yazılan sırayla. Boşsa hepsi. Bilinmeyen ad kota harcamadan durdurur."""
+    adlar = [x.strip() for x in (istenen or '').split(',') if x.strip()]
+    hepsi = [*isler, *OLCUM, *YAYIN]; yok = [a for a in adlar if a not in {i['ad'] for i in hepsi}]
+    if yok: raise Durdu('bilinmeyen iş: ' + ', '.join(yok))
+    return [next(i for i in hepsi if i['ad'] == a) for a in adlar] or isler
+
+
+def video_kucult(d):
+    """Koşunun ekran kaydı kanıt dalına sığacak boya iner (kare sayısı korunur). Olmazsa asıl dosya kalır."""
+    for v in [x for x in d.rglob('*.mp4') if not x.name.startswith('kayit-')]:
+        y = d / f'kayit-{v.stem}.mp4'
+        r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(v), '-an', '-vf', 'scale=-2:1100', '-c:v', 'libx264', '-crf', '30', '-preset', 'veryfast', '-fps_mode', 'passthrough', str(y)], capture_output=True)
+        if r.returncode == 0 and y.stat().st_size: v.unlink()
+
 
 def ayar_oku(yol='cihaz_paketi/fiziksel.json'):
     a = json.loads(pathlib.Path(yol).read_text(encoding='utf-8')); s = a.get('saglayici')
@@ -31,7 +54,7 @@ def kanit_denetle(d, k):
     return e
 
 
-def calisti(d): return any(x in f.read_text(encoding='utf-8', errors='replace') for f in d.glob('*.txt') if f.name != 'cihaz.txt' for x in ('AKE_MADDE|', 'AKE_SAFARI|'))
+def calisti(d): return any(x in f.read_text(encoding='utf-8', errors='replace') for f in d.glob('*.txt') if f.name != 'cihaz.txt' for x in ('AKE_MADDE|', 'AKE_SAFARI|', 'AKE_OLCUM|'))
 
 
 def goruntu_cikar(d):
@@ -46,6 +69,9 @@ def ozetle(is_, d):
     if is_.get('safari'):
         m = ''.join(f.read_text(encoding='utf-8', errors='replace') for f in d.glob('*.txt')); s = sorted({x.split('AKE_SAFARI|', 1)[1].strip() for x in m.splitlines() if 'AKE_SAFARI|' in x})
         (d / 'ozet.md').write_text('\n'.join(['### ' + d.name, *('- ' + x for x in s)]) + '\n', encoding='utf-8'); return 0 if any('kaldi=0' in x for x in s) else 1
+    if is_.get('olcum'):
+        s = list(dict.fromkeys(x.split('AKE_OLCUM|', 1)[1].strip() for f in d.glob('*.txt') for x in f.read_text(encoding='utf-8', errors='replace').splitlines() if 'AKE_OLCUM|' in x))
+        (d / 'ozet.md').write_text('\n'.join(['### ' + d.name + ' (açılış ölçümü; önceden derlenmiş paket)', *('- ' + x for x in s)]) + '\n', encoding='utf-8'); return 0 if 'BITTI' in s else 1
     return subprocess.run([sys.executable, 'tool/cihaz_ozet.py', str(d)]).returncode
 
 
@@ -72,7 +98,7 @@ def yurut(sg, defter, isler=ISLER, kok=pathlib.Path('kanit-cihaz'), commit='', o
             sg.maliyet_denetimi(); yer = defter.ayir({'is': is_['ad'], 'commit': commit, 'cihaz': c, 'kosu': os.environ.get('GITHUB_RUN_ID', 'yerel'), 'deneme': os.environ.get('GITHUB_RUN_ATTEMPT', '1')}, sg.son24_kosu)
         except Durdu as e: dur = e; satir.append({**r, 'sonuc': 'KOTA' if isinstance(e, KotaDoldu) else 'DURDU', 'neden': str(e)}); continue
         d = kok / f'fiziksel-{is_["ad"]}'; d.mkdir(parents=True, exist_ok=True); bas = dt.datetime.now(dt.timezone.utc)
-        k = sg.kos(is_, c, d); goruntu(d)
+        k = sg.kos(is_, c, d); goruntu(d); video_kucult(d)
         k = {**r, 'cihaz': c['ad'], 'model': c['model'], 'isletim_sistemi': ('iOS ' if is_['tur'] == 'ios' else 'Android API ') + c['surum'], 'kota_yeri': yer, 'baslangic': bas.isoformat(timespec='seconds'), 'bitis': dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'), **k}
         (d / 'cihaz.txt').write_text(f"AKE_ORTAM|FIZIKSEL ({sg.ad}) {c['ad']} [{c['model']}] {k['isletim_sistemi']}\nAKE_ORTAM|commit {commit} · matris {k['matris']} · {k['adres'] or ''}\n", encoding='utf-8')
         if ozetle(is_, d): k['sonuc'] = 'KALDI'
@@ -124,7 +150,7 @@ def main(k):
             m = '## Kurtarılan koşu kaydı (YENİ TEST KOŞMADI, kota harcanmadı)\n' + '\n'.join('- ' + x for x in sg.kurtar(os.environ['AKE_KOVA'], ad, d)) + '\n'; print(m); (d / 'cihaz.txt').write_text(f'AKE_ORTAM|kurtarılan koşu {ad}\n', encoding='utf-8'); ozetle({}, d); print((d / 'ozet.md').read_text(encoding='utf-8') if (d / 'ozet.md').exists() else 'özet yok')
             if oz: open(oz, 'a', encoding='utf-8').write(m)
             return 0
-        satir = yurut(sg, Defter(os.environ['GITHUB_REPOSITORY'], sg.ad, commit), commit=commit)
+        satir = yurut(sg, Defter(os.environ['GITHUB_REPOSITORY'], sg.ad, commit), commit=commit, isler=is_sec(os.environ.get('AKE_ISLER')))
     except Durdu as e:
         if k != 'kos': print('DURDU:', e); return 1
         satir = [dict(tur='FIZIKSEL', saglayici='-', commit=commit, sonuc='DURDU', neden=str(e), **{'is': i['ad']}) for i in ISLER]

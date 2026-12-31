@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../veri/hesap_verisi.dart';
 import '../veri/net_gruplari.dart';
+import 'ortak.dart';
 import 'tema.dart';
 
 String netYaz(double n) => n.toStringAsFixed(2).replaceAll('.', ',').replaceFirst(RegExp(r',?0+$'), '');
@@ -33,40 +34,19 @@ class _NetGrafikKartiState extends State<NetGrafikKarti> {
     final g = gruplar.firstWhere((x) => x.kod == _kod, orElse: () => gruplar.firstWhere((x) => x.denemeler.length >= 2, orElse: () => gruplar.first));
     final l = g.denemeler.length > 10 ? g.denemeler.sublist(g.denemeler.length - 10) : g.denemeler;
     final fark = l.last.net - l.first.net;
-    Widget secenek(NetGrubu x) {
-      final on = x.kod == g.kod;
-      return Semantics(
-        button: true,
-        selected: on,
-        label: x.ad,
-        child: ExcludeSemantics(
-          child: AkeDokun(
-            basinca: () => setState(() => _kod = x.kod),
-            child: Container(
-              key: ValueKey('net-grup-${x.kod}'),
-              constraints: const BoxConstraints(minHeight: 44),
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              decoration: BoxDecoration(color: on ? t.murekkep : t.kart, borderRadius: BorderRadius.circular(10), border: Border.all(color: on ? t.murekkep : t.cizgiGuclu)),
-              child: Text(x.ad, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: on ? t.kart : t.murekkep)),
-            ),
-          ),
-        ),
-      );
-    }
-
     return KartKutu(
       key: const ValueKey('net-grafik'),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Deneme netleri', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+        const BolumBasligi('Netler'),
         if (gruplar.length > 1) ...[
           const SizedBox(height: 10),
-          Wrap(spacing: 6, runSpacing: 6, children: [for (final x in gruplar) secenek(x)]),
+          Bolmeli<String>(secenekler: [for (final x in gruplar) (x.kod, x.ad)], secili: g.kod, secince: (k) => setState(() => _kod = k), anahtar: (k) => 'net-grup-$k'),
         ],
         const SizedBox(height: 10),
         if (l.length < 2)
-          Text('${g.ad}: 1 deneme, ${netYaz(l.single.net)} net. Çizgi için aynı türden ve uzunluktan en az 2 deneme gerekir.', key: const ValueKey('net-tek'), style: TextStyle(color: t.murekkep2, height: 1.4))
+          Text('${g.ad}: 1 deneme, ${netYaz(l.single.net)} net. Çizgi için aynı türden 2 deneme gerekir.', key: const ValueKey('net-tek'), style: TextStyle(color: t.murekkep2, height: 1.4))
         else ...[
-          Text('${g.ad} · ${g.soru} soru üzerinden, son ${l.length} deneme. ${fark >= 0 ? '+' : ''}${netYaz(fark)} net.', key: const ValueKey('net-ozet'), style: TextStyle(color: t.murekkep2, height: 1.4)),
+          Text('${g.ad}, ${g.soru} soru. Son ${l.length} denemede ${fark >= 0 ? '+' : ''}${netYaz(fark)} net.', key: const ValueKey('net-ozet'), style: TextStyle(color: t.murekkep2, height: 1.4)),
           const SizedBox(height: 10),
           Semantics(
             label: '${g.ad} denemelerinin net grafiği: ${l.map((e) => '${_tarih(e)} ${netYaz(e.net)}').join(', ')}',
@@ -74,7 +54,7 @@ class _NetGrafikKartiState extends State<NetGrafikKarti> {
               child: SizedBox(
                 height: 132,
                 width: double.infinity,
-                child: CustomPaint(painter: _NetCizgi([for (final e in l) (e.net, _tarih(e))], cizgi: t.mercanDeko, izgara: t.cizgi, yazi: t.murekkep, soluk: t.murekkep2)),
+                child: CustomPaint(painter: _NetCizgi([for (final e in l) (e.net, _tarih(e))], cizgi: t.murekkep, izgara: t.cizgi, yazi: t.murekkep, soluk: t.murekkep2)),
               ),
             ),
           ),

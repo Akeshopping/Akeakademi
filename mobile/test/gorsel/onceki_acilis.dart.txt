@@ -1,0 +1,51 @@
+// Avlu öncesi açılışların kareleri (72121ddc ağacında çalışır; .github/workflows/avlu-mobil.yml). Widget render'ı, cihaz kanıtı değildir.
+import 'dart:io';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:ake_akademi/ui/acilis_sahneleri.dart';
+import 'package:ake_akademi/ui/esik_kapisi.dart';
+import 'package:ake_akademi/ui/tema.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../ozellik_test.dart' show ekran;
+import 'font_yukle.dart';
+
+void main() {
+  for (final tur in ['esik', 'yogunlas']) {
+    testWidgets(tur, (t) async {
+      await fontlariYukle();
+      ekran(t, 390, yukseklik: 844);
+      final k = GlobalKey();
+      var bitti = false;
+      await t.pumpWidget(MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: akeTema(koyu: false),
+        home: RepaintBoundary(
+          key: k,
+          child: Builder(builder: (c) => ColoredBox(color: c.ake.kagit, child: tur == 'esik' ? EsikKapisi(palet: 'mercan', bitti: () => bitti = true, oku: (y) async => ByteData.sublistView(File(y).readAsBytesSync())) : AcilisSahnesi(tur: tur, bitti: () => bitti = true))),
+        ),
+      ));
+      for (var i = 0; tur == 'esik' && i < 40 && t.state<EsikKapisiState>(find.byType(EsikKapisi)).gorunenKare < 0; i++) {
+        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+        await t.pump();
+      }
+      for (var i = 0; i < 70 && !bitti; i++) {
+        for (var a = 0; a < 3; a++) {
+          await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 25)));
+          await t.pump(Duration(milliseconds: i == 0 ? 0 : (a == 2 ? 34 : 33)));
+        }
+        await t.runAsync(() async {
+          final png = await (await t.renderObject<RenderRepaintBoundary>(find.byKey(k)).toImage(pixelRatio: .62)).toByteData(format: ui.ImageByteFormat.png);
+          File('${Platform.environment['GORSEL_DIZIN']}/$tur/${'$i'.padLeft(2, '0')}.png')
+            ..createSync(recursive: true)
+            ..writeAsBytesSync(png!.buffer.asUint8List());
+        });
+      }
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(minutes: 1));
+    });
+  }
+}

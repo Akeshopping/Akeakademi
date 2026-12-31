@@ -8,8 +8,8 @@ export const ESKI_SURUM = "f390054bb3906aedc6faeb73b0e662fa2bfa3d0c";   // canl�
 const git = (...a) => execFileSync("git", a, { cwd: KOK, maxBuffer: 1 << 26, stdio: ["ignore", "pipe", "ignore"] });
 /* Uygulamadaki soru testi şıkları ekrandaki metinden tanır: biyolojide yalnız düz metinli sorular sunulur, işaretli olanlar bu bellek içi havuzda beklemededir. */
 export const duzMu = q => !q.p && !/[\^_{}\\<>*₀-₉⁰-⁹]/.test(q.o.join("") + q.q) && q.o.every(x => x.length < 50) && new Set(q.o).size === 5;
-export async function baslat({ port = 0 } = {}) {
-  const DB = d1(), env = { DB, AKE_GIZLI: "uctan-uca", RESEND_API_KEY: "yapay", AKE_SORU_V2: "1" }, kodlar = {}, gercekFetch = globalThis.fetch;
+export async function baslat({ port = 0, vt } = {}) {   // vt: test veritabanı dosyası (yalnız sürüm geçişi provası); dosya doluysa olduğu gibi kullanılır
+  const DB = d1(vt), dolu = !!DB.db.prepare("SELECT 1 FROM sqlite_master WHERE name = 'soru'").get(), env = { DB, AKE_GIZLI: "uctan-uca", RESEND_API_KEY: "yapay", AKE_SORU_V2: "1" }, kodlar = {}, gercekFetch = globalThis.fetch;
   globalThis.fetch = async (a, o = {}) => {
     const u = String(a && a.url || a); if (u !== "https://api.resend.com/emails") throw new Error("uçtan uca testte dış ağ kapalı: " + u);
     const m = JSON.parse(o.body); if (!m.to.every(x => x.endsWith("@ornek.com"))) throw new Error("yapay olmayan e-posta: gönderilmez"); kodlar[m.to[0]] = /\b(\d{8})\b/.exec(m.text)[1]; return new Response("{}", { status: 200 }); };
@@ -18,10 +18,10 @@ export async function baslat({ port = 0 } = {}) {
   const { onRequest: koruma } = await import(pathToFileURL(path.join(KOK, "functions/_middleware.js")).href);
   const calis = async (istek, u) => { const k = mod[u.pathname] ? u.pathname : Object.keys(mod).filter(x => x.endsWith("/*")).find(x => u.pathname.startsWith(x.slice(0, -1))); if (!k) return new Response("yok", { status: 404 });
     return mod[k].onRequest({ request: istek, env, params: { yol: k.endsWith("/*") ? u.pathname.slice(k.length - 1).split("/") : [] }, waitUntil(p) { Promise.resolve(p).catch(() => { }); }, next: async () => new Response("yok", { status: 404 }) }); };
-  await calis(new Request("http://127.0.0.1/api/hesap/ben"), new URL("http://127.0.0.1/api/hesap/ben")); await soruSema(env); await soruKanonikSema(DB); for (const q of SEMA_SQL) DB.db.exec(q); konuSemaKur(DB); for (const f of fs.readdirSync(path.join(KOK, "migrations")).filter(f => f.endsWith(".sql")).sort()) try { DB.db.exec(fs.readFileSync(path.join(KOK, "migrations", f), "utf8")); } catch (e) { if (!/duplicate column|already exists/.test(e.message)) throw e; }
+  if (!dolu) { await calis(new Request("http://127.0.0.1/api/hesap/ben"), new URL("http://127.0.0.1/api/hesap/ben")); await soruSema(env); await soruKanonikSema(DB); for (const q of SEMA_SQL) DB.db.exec(q); konuSemaKur(DB); for (const f of fs.readdirSync(path.join(KOK, "migrations")).filter(f => f.endsWith(".sql")).sort()) try { DB.db.exec(fs.readFileSync(path.join(KOK, "migrations", f), "utf8")); } catch (e) { if (!/duplicate column|already exists/.test(e.message)) throw e; } }
   /* Sayfaya gömülü soruların aynısı, yalnız BU bellek içi veritabanında "onaylı" sayılır (gerçek havuzun yayın durumuna dokunmaz) */
   const BANKA = bankaCikar(), ins = DB.db.prepare("INSERT INTO soru (id, s, t, d, json, durum, tarih, karar, kaynak, rk, h, govde, a, x) VALUES (?, ?, ?, ?, NULL, ?, 0, 0, 'gomulu', ?, ?, ?, ?, ?)");
-  DB.db.exec("BEGIN"); BANKA.forEach((q, i) => ins.run(q.id, q.s, q.t, q.d, q.s === "biyoloji" && !duzMu(q) ? "banka" : "onayli", (i * 2654435761) % 2147483647, "h-" + q.id, JSON.stringify({ ...(q.p ? { p: q.p } : {}), q: q.q, o: q.o }), q.a, q.x)); DB.db.exec("COMMIT");
+  if (!dolu) { DB.db.exec("BEGIN"); BANKA.forEach((q, i) => ins.run(q.id, q.s, q.t, q.d, q.s === "biyoloji" && !duzMu(q) ? "banka" : "onayli", (i * 2654435761) % 2147483647, "h-" + q.id, JSON.stringify({ ...(q.p ? { p: q.p } : {}), q: q.q, o: q.o }), q.a, q.x)); DB.db.exec("COMMIT"); }
   let ESKI = null; const eskiSayfa = () => { if (!ESKI) try { ESKI = git("show", ESKI_SURUM + ":index.html"); } catch (e) { git("fetch", "--depth=1", "--no-tags", "origin", ESKI_SURUM); ESKI = git("show", ESKI_SURUM + ":index.html"); } return ESKI; };
   const asama = new Set(), kesinti = [], kapali = new Set(), gunluk = []; const kimlik = q => (/^Dart/i.test(q.headers["user-agent"] || "") ? "mobil" : "web");
   const kisi = e => DB.db.prepare("SELECT id FROM kullanici WHERE eposta = ?").get(e), belge = e => { const k = kisi(e), o = {}; if (k) for (const r of DB.db.prepare("SELECT alan, json, u FROM veri WHERE kid = ?").all(k.id)) o[r.alan] = { ...JSON.parse(r.json), __u: r.u }; return o; };

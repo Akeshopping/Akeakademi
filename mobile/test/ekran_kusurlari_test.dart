@@ -116,7 +116,7 @@ void main() {
 
   testWidgets('Ana sayfa: mobilde bulunan Tekrar kartları "henüz yok" listesinde görünmez; gerçekten olmayanlar durur', (t) async {
     await ac(t, SahteSunucu());
-    final liste = find.text('Sitede var, mobilde henüz yok');
+    final liste = find.text('Yalnız akeakademi.com\'da');
     await t.scrollUntilVisible(liste, 300, scrollable: find.byType(Scrollable).hitTestable().first, maxScrolls: 60);
     final kart = find.ancestor(of: liste, matching: find.byType(KartKutu)).first;
     expect(find.descendant(of: kart, matching: find.textContaining('kart', findRichText: true)), findsNothing);

@@ -105,7 +105,9 @@ Test Lab 30 Eylül 2027'de kapanıyor; o tarihten sonra betik koşu başlatmaz. 
 
 `tests/uctan-uca/sunucu.mjs` sitenin kendisini ve gerçek sunucu kodunu (`functions/`) bellekteki boş bir veritabanıyla çalıştırır. Yapay olan iki şey: veritabanı bellektedir, giriş e-postası gönderilmez (kodu test okur). `tests/uctan-uca/web.mjs` siteyi, `mobile/integration_test/uctan_uca_test.dart` uygulamayı aynı yapay hesapta çalıştırır; ikisi aşamalarda buluşur. Dış ağ kapalıdır, `@ornek.com` dışındaki adres reddedilir, uygulama testi yalnız yerel adreste açılır.
 
-Yerelde yalnız site yarısı: `node --import ./tests/yardim/izinli-onyukle.mjs tests/uctan-uca/web.mjs` (uygulama adımları `YAPILMADI` yazılır). İkisi birlikte: `.github/workflows/uctan-uca.yml` (etiket: `cihaz-testi` ya da `uctan-uca`), Android emülatörü.
+Yerelde yalnız site yarısı: `node --import ./tests/yardim/izinli-onyukle.mjs tests/uctan-uca/web.mjs` (uygulama adımları `YAPILMADI` yazılır). İkisi birlikte: `.github/workflows/uctan-uca.yml` (etiket: `cihaz-testi` ya da `uctan-uca`), Android emülatörü ve iPhone simülatörü.
+
+Karışık test ayrı bir senaryodur (`tests/uctan-uca/karisik.mjs`, `mobile/integration_test/karisik_uctan_uca_test.dart`): beş alanda ders dağılımı, az stok, hak, yarım test ve çift dokunuş, sonuçlar veritabanından okunur. `surum-uyumu` etiketi önceki uygulamayı bu sunucuyla, bu uygulamayı önceki sunucuyla da koşturur (`mobile/tool/uctan_uca_sira.sh`). Aynı etiket yayın sırasını da prova eder: tek test veritabanında eski uygulama + eski sunucu, sonra yeni sunucu, sonra üstüne kurulan yeni uygulama.
 
 ## Test sayfası neden Production'da açılmaz
 

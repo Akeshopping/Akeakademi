@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../durum/uygulama.dart';
 import '../veri/hesap_verisi.dart';
 import '../veri/katalog.dart';
+import 'ortak.dart';
 import 'tema.dart';
 
 /// "Bu haftanın hata analizi" (site `hataKarti` ile aynı hesap): son 7 günün soru ve doğruluğu, bu hafta en çok yanlış yapılan üç konu.
@@ -59,30 +60,26 @@ class HataAnaliziKarti extends StatelessWidget {
     final enCok = hafta.konular.isEmpty ? 1 : hafta.konular.first.$3;
     return KartKutu(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Bu haftanın hata analizi', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-        const SizedBox(height: 2),
-        Text('Son 7 gün', style: TextStyle(color: t.murekkep3, fontSize: 12.5)),
-        const SizedBox(height: 10),
-        Text(hafta.ozet, key: const ValueKey('hata-ozet'), style: const TextStyle(height: 1.45)),
+        const BolumBasligi('Bu haftanın yanlışları'),
+        const SizedBox(height: 6),
+        Text(hafta.ozet, key: const ValueKey('hata-ozet'), style: TextStyle(color: t.murekkep2, height: 1.45)),
         if (hafta.konular.isEmpty)
-          Padding(padding: const EdgeInsets.only(top: 8), child: Text('Bu hafta defterine giren yanlış yok. Böyle devam.', style: TextStyle(color: t.murekkep2, fontSize: 13.5, height: 1.4)))
+          Padding(padding: const EdgeInsets.only(top: 8), child: Text('Bu hafta defterine giren yanlış yok.', style: TextStyle(color: t.murekkep2, fontSize: 15, height: 1.4)))
         else ...[
-          const SizedBox(height: 12),
-          Text('En çok yanlış yaptığın konular', style: TextStyle(color: t.murekkep2, fontSize: 13, fontWeight: FontWeight.w600)),
           for (final (ders, konu, n) in hafta.konular)
             Padding(
-              padding: const EdgeInsets.only(top: 10),
+              padding: const EdgeInsets.only(top: 14),
               child: MergeSemantics(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Expanded(child: Text(konu.isEmpty ? Katalog.dersAdi(ders) : konu, style: const TextStyle(fontWeight: FontWeight.w700, height: 1.25))),
+                    Expanded(child: Text(konu.isEmpty ? Katalog.dersAdi(ders) : konu, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16, height: 1.25))),
                     const SizedBox(width: 10),
-                    Text('$n yanlış', style: TextStyle(fontWeight: FontWeight.w700, color: t.yanlis)),
+                    Text('$n yanlış', style: TextStyle(color: t.murekkep2, fontSize: 15)),
                   ]),
                   const SizedBox(height: 6),
-                  ExcludeSemantics(child: ClipRRect(borderRadius: BorderRadius.circular(4), child: LinearProgressIndicator(value: n / enCok, minHeight: 6, color: dersRengi(context, ders).metin, backgroundColor: t.girinti))),
+                  ExcludeSemantics(child: LinearProgressIndicator(value: n / enCok, minHeight: 3, color: t.mercanDeko, backgroundColor: t.cizgi)),
                   const SizedBox(height: 4),
-                  Text(Katalog.dersAdi(ders), style: TextStyle(color: t.murekkep2, fontSize: 12.5)),
+                  Row(children: [DersKaresi(dersRengi(context, ders).metin), const SizedBox(width: 7), Expanded(child: Text(Katalog.dersAdi(ders), style: TextStyle(color: t.murekkep2, fontSize: 14)))]),
                 ]),
               ),
             ),

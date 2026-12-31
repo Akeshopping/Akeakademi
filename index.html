@@ -536,7 +536,7 @@ main.adm-main{padding-block:18px calc(48px + env(safe-area-inset-bottom,0px))}
 /* ---- dar ekran güvenliği: giriş düğmesi ve sayaç logo yazısının üstüne binmesin ---- */
 .brand{flex:0 1 auto;overflow:hidden}.top-in>.giris-btn,.top-in>.tema-btn,.top-in>.chip-cd{flex-shrink:0}
 @media (max-width:350px){.brand .wm span{display:none}}
-@media (max-width:360px){.top-in .brand .wm,.top-in .tema-btn{display:none}}
+@media (max-width:360px){.top-in:has(.giris-btn) .tema-btn{display:none}}   /* logo her genişlikte görünür; misafirde giriş düğmesine yer açmak için tema düğmesi gizlenir (Ayarlar'da var) */
 .hak-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .veri-uyari{display:flex;gap:12px;align-items:flex-start}
 
@@ -1287,7 +1287,7 @@ html[data-kontrast="yuksek"] .kapi{display:none}html[data-kontrast="yuksek"] .ro
 .rota-e{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto;padding-top:8px}.rota-e .btn svg{width:16px;height:16px}
 .rota-not{margin:0;font-size:12px;color:var(--ink2);max-width:52cqw}
 .ana{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-@media (max-width:599px){.hedef-alt{-webkit-line-clamp:1}.hedef-alt .genis{display:none}}
+@media (max-width:599px){.hedef-alt .genis{display:none}}
 @container (max-width:300px){.kapi{left:calc(100cqw - var(--b) + 44px)}}
 @media (max-width:899px){.rota-not{display:none}.ana>.hafta-kart{order:1}.ana>.zayif-kart,.ana>.net-kart,.ana>.more,.ana>.veri-uyari,.ana>.paket-satir{order:2}}
 .fark{font-size:15px}.fark.ok{color:var(--ok-ink)}.fark.bad{color:var(--bad)}
@@ -8684,18 +8684,20 @@ function isiHaritasi() {
 }
 
 /* ===== 3 · Her sabah yenilenen günlük program ===== */
+/* Günün konuları bir kez seçilir ve gün boyu değişmez. Soru havuzu ya da hesabın verisi henüz gelmediyse seçim SAKLANMAZ: yeni cihazda ilk çizim boştur; saklansaydı öğrenci bütün gün önerisiz kalırdı. */
+const programHazir = () => allQ().length > 0 && (IN_CLAUDE || HESAP.yok || (HESAP.hazir && (!HESAP.user || cloud.state === "cloud" || (esitleN > 0 && Object.keys(S.topic).length > 0))));
 function gunlukProgram() {
-  const bugun = dayKey(), goal = gunlukHedef(), day = S.daily[bugun] || { q: 0, c: 0 };
+  const bugun = dayKey(), goal = gunlukHedef(), day = S.daily[bugun] || { q: 0, c: 0 }, sahip = LS.get("ake.sahip") || "";
   let G = null; try { G = JSON.parse(LS.get("ake.gp") || "null"); } catch (e) { G = null; }
-  if (!G || G.d !== bugun) {
+  if (!G || G.d !== bugun || (G.h !== undefined && G.h !== sahip)) {   /* h: verinin sahibi; aynı tarayıcıda başka hesap açılırsa öncekinin konuları gösterilmez */
     const w = weakTopics(2).map(x => ({ s: x.s, t: x.t })), ds = alanDersleri(), di = new Date().getDate();
     for (let i = 0; w.length < 2 && i < ds.length * 2; i++) {
       const s = ds[(di + i * 5) % ds.length], all = topicsOf(s), yeni = all.filter(t => !S.topic[s + "|" + t.t]), t = (yeni.length ? yeni : all)[(di + i) % Math.max(1, (yeni.length ? yeni : all).length)];
       if (t && !w.some(x => x.s === s && x.t === t.t)) w.push({ s, t: t.t });
     }
     const son = S.exams.length ? S.exams[S.exams.length - 1].date : 0;
-    G = { d: bugun, w, m0: tekrarBekleyen().length, k0: dueCount(), den: Date.now() - son > 6 * 86400000 };
-    LS.set("ake.gp", JSON.stringify(G));
+    G = { d: bugun, h: sahip, w, m0: tekrarBekleyen().length, k0: dueCount(), den: Date.now() - son > 6 * 86400000 };
+    if (programHazir()) LS.set("ake.gp", JSON.stringify(G));
   }
   const tp = day.tp || {}, out = [];
   out.push({ id: "hedef", t: `${goal} soru çöz`, s: `Bugün ${day.q}/${goal}`, done: day.q >= goal, a: "quick", k: "mix", l: "Karışık test" });

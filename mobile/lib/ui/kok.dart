@@ -1,10 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../durum/uygulama.dart';
 import 'acilis.dart';
 import 'acilis_sahneleri.dart';
 import 'ake_tasarim.dart';
-import 'esik_kapisi.dart';
 import 'giris.dart';
 import 'ortak.dart';
 import 'kabuk.dart';
@@ -26,11 +27,14 @@ class _AkeUygulamasiState extends State<AkeUygulamasi> {
   void initState() {
     super.initState();
     model.addListener(_faziIzle);
+    model.addListener(_gecisiIzle);
   }
 
   @override
   void dispose() {
     model.removeListener(_faziIzle);
+    model.removeListener(_gecisiIzle);
+    _kalkanSuresi?.cancel();
     super.dispose();
   }
 
@@ -39,13 +43,24 @@ class _AkeUygulamasiState extends State<AkeUygulamasi> {
     if (model.faz != Faz.ana) _gezgin.currentState?.popUntil((r) => r.isFirst);
   }
 
+  /// Açılışı dokunarak geçen öğrencinin hızlı ikinci dokunuşu alttaki düğmeye (çoğu telefonda "Deneme" sekmesi) düşmesin: kısa süre dokunuş alınmaz.
+  /// Kendiliğinden biten açılışta kalkan yoktur.
+  static const _kalkan = Duration(milliseconds: 300);
+  Timer? _kalkanSuresi;
+  bool _dokunuldu = false; // yalnız açılış ekrandayken yazılır
+  void _gecisiIzle() {
+    if (model.acilisOynat || !_dokunuldu) return;
+    _dokunuldu = false;
+    _kalkanSuresi?.cancel();
+    _kalkanSuresi = Timer(_kalkan, () => setState(() => _kalkanSuresi = null));
+  }
+
   ThemeData _tema(bool koyu, bool kontrast) => akeTema(koyu: koyu, palet: model.palet, ozel: model.ozelRenk, kontrast: kontrast, hareket: model.hareket);
 
   Widget _acilis() => !model.acilisTurBelli
-      ? const ColoredBox(color: AkeTok.murekkepSabit) // kayıtlı seçim okunana kadar (birkaç kare): yanlış animasyon başlayıp değişmesin
+      ? Builder(builder: (c) => ColoredBox(color: c.ake.kagit)) // kayıtlı seçim okunana kadar (birkaç kare): yanlış animasyon başlayıp değişmesin
       : switch (model.acilisTur) {
           'ake' => AcilisKatmani(bitti: model.acilisBitti),
-          'esik' => EsikKapisi(key: const ValueKey('acilis-esik'), palet: model.ozelRenk == null ? model.palet : 'ozel', bitti: model.acilisBitti),
           _ => AcilisSahnesi(key: ValueKey('acilis-${model.acilisTur}'), tur: model.acilisTur, bitti: model.acilisBitti),
         };
 
@@ -74,7 +89,8 @@ class _AkeUygulamasiState extends State<AkeUygulamasi> {
               data: mq.copyWith(highContrast: model.kontrast == null ? mq.highContrast : model.kontrast == 'yuksek', disableAnimations: mq.disableAnimations || model.hareket == 'kapali', textScaler: yaziOlcegi(mq.textScaler, model.yazi)),
               child: CamAlani(cam: model.cam, child: _EnAzBoy(boy: mq.size.height, pay: mq.padding.vertical, child: Stack(children: [
                 Positioned.fill(child: child ?? const SizedBox.shrink()),
-                if (model.acilisOynat) Positioned.fill(child: _acilis()),
+                if (model.acilisOynat) Positioned.fill(child: Listener(onPointerDown: (_) => _dokunuldu = true, child: _acilis())),
+                if (!model.acilisOynat && _kalkanSuresi != null) const Positioned.fill(child: AbsorbPointer(key: ValueKey('gecis-kalkani'), child: SizedBox.expand())),
               ]))),
             ),
           );
@@ -88,7 +104,7 @@ class _AkeUygulamasiState extends State<AkeUygulamasi> {
                 body: DurumKutusu(
                   simge: Icons.wifi_off,
                   baslik: 'Bağlantı yok',
-                  aciklama: 'AKE sunucusuna ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene. Hesabın ve ilerlemen güvende.',
+                  aciklama: 'İnternetini kontrol edip tekrar dene. İlerlemen güvende.',
                   dugme: 'Tekrar dene',
                   basinca: model.baslat,
                 ),

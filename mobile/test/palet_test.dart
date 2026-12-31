@@ -33,7 +33,13 @@ void main() {
           expect(akeKontrast(t.mercanUstu, t.mercan), greaterThanOrEqualTo(4.5), reason: 'düğme yazısı');
           expect(akeKontrast(t.murekkep, t.kagit), greaterThanOrEqualTo(7), reason: 'ana metin');
           expect(akeKontrast(t.murekkep, t.kart), greaterThanOrEqualTo(7));
-          expect(akeKontrast(t.mercanAcik, t.ustCubuk), greaterThanOrEqualTo(4.5), reason: 'üst çubukta vurgu');
+          expect(akeKontrast(t.mercan, t.ustCubuk), greaterThanOrEqualTo(4.5), reason: 'üst çubukta vurgu');
+          for (final z in [t.dogruZemin, t.yanlisZemin, t.uyariZemin]) {
+            expect(akeKontrast(t.murekkep, z), greaterThanOrEqualTo(7), reason: 'durum zemininde metin');
+          }
+          expect(akeKontrast(t.dogru, t.kagit), greaterThanOrEqualTo(4.5));
+          expect(akeKontrast(t.yanlis, t.kagit), greaterThanOrEqualTo(4.5));
+          expect(akeKontrast(t.uyari, t.kagit), greaterThanOrEqualTo(4.5));
         });
       }
     }
@@ -44,13 +50,16 @@ void main() {
         for (final p in akePaletleri) {
           for (final ozel in <Color?>[null, const Color(0xFF1D6FA5), const Color(0xFFFF0000)]) {
             final t = akeJetonu(koyu: koyu, palet: p.kod, ozel: ozel);
-            expect([t.dogru, t.dogruZemin, t.yanlis, t.yanlisZemin, t.uyari, t.uyariZemin], [taban.dogru, taban.dogruZemin, taban.yanlis, taban.yanlisZemin, taban.uyari, taban.uyariZemin]);
+            expect([t.dogru, t.yanlis, t.uyari], [taban.dogru, taban.yanlis, taban.uyari]);
+            // Zeminler sayfa rengine karıştırılır (site ile aynı değer); özel renk onları da değiştirmez.
+            final p0 = akeJetonu(koyu: koyu, palet: p.kod);
+            expect([t.dogruZemin, t.yanlisZemin, t.uyariZemin], [p0.dogruZemin, p0.yanlisZemin, p0.uyariZemin]);
           }
         }
       }
     });
 
-    test('varsayılan (Mercan, özel renk yok) eski görünümle aynı vurgu renklerini verir', () {
+    test('varsayılan palet Baskı Kırmızısı\'dır', () {
       for (final koyu in [false, true]) {
         final yeni = akeJetonu(koyu: koyu), eski = koyu ? AkeTok.koyuTema : AkeTok.acik;
         expect(yeni.mercan, eski.mercan);
@@ -69,7 +78,7 @@ void main() {
             expect(akeKontrast(t.mercan, t.kagit), greaterThanOrEqualTo(4.5), reason: '$ad vurgu/sayfa');
             expect(akeKontrast(t.mercan, t.kart), greaterThanOrEqualTo(4.5), reason: '$ad vurgu/kart');
             expect(akeKontrast(t.mercanUstu, t.mercan), greaterThanOrEqualTo(4.5), reason: '$ad düğme yazısı');
-            expect(akeKontrast(t.mercanAcik, t.ustCubuk), greaterThanOrEqualTo(4.5), reason: '$ad üst çubuk');
+            expect(akeKontrast(t.mercan, t.ustCubuk), greaterThanOrEqualTo(4.5), reason: '$ad üst çubuk');
           }
         }
       }
@@ -158,6 +167,9 @@ void main() {
       await t.pumpAndSettle();
       m.menuyeGit(MenuSayfasi.ayarlar);
       await t.pumpAndSettle();
+      await t.ensureVisible(find.byKey(const ValueKey('ozel-ac')));
+      await t.tap(find.byKey(const ValueKey('ozel-ac')));
+      await t.pumpAndSettle();
       await t.ensureVisible(find.byKey(const ValueKey('ozel-Deniz mavisi')));
       await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('ozel-Deniz mavisi')));
@@ -186,8 +198,8 @@ void main() {
       await t.pumpAndSettle();
       m.menuyeGit(MenuSayfasi.ayarlar);
       await t.pumpAndSettle();
-      expect(find.bySemanticsLabel(RegExp(r'Renk paleti: Mercan.*Seçili')), findsOneWidget);
-      expect(find.bySemanticsLabel(RegExp(r'Renk paleti: Zümrüt(?!.*Seçili)')), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp(r'Renk paleti: Baskı Kırmızısı.*Seçili')), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp(r'Renk paleti: Sedir Yeşili(?!.*Seçili)')), findsOneWidget);
       tutamak.dispose();
     });
   });

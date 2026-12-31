@@ -27,7 +27,7 @@ void main() {
     gidenler.clear();
     cizilenler.clear();
     DenemePaylasimi.gonder = (p, ad, k) async => gidenler.add((p.length, ad, k));
-    DenemePaylasimi.ciz = (k, {String yil = '', Color vurgu = Colors.red}) async {
+    DenemePaylasimi.ciz = (k, {String yil = '', Color? vurgu}) async {
       cizilenler.add((k, yil));
       return _png;
     };
@@ -83,7 +83,7 @@ void main() {
       final (k, yil) = cizilenler.single;
       expect([k.baslik, k.net, k.dogru, k.yanlis, k.bos, yil], ['TYT denemesi · mini', 18, 20, 8, 2, '2028'], reason: 'en son deneme ve hesabın sınav yılı');
       expect(k.baslik.contains('Gizli Ad'), isFalse);
-      expect(find.textContaining('Adın, e-postan ve çözdüğün sorular görünmez'), findsOneWidget);
+      expect(find.textContaining('yalnız sınav adı ve sonucun var; adın görünmez'), findsOneWidget);
       expect(gidenler, isEmpty);
       await t.tap(find.text('Paylaş'));
       await t.pumpAndSettle();
@@ -105,7 +105,7 @@ void main() {
       expect(find.textContaining('açılamadı'), findsOneWidget);
       await t.tap(_f('paylas-kapat'));
       await t.pumpAndSettle();
-      DenemePaylasimi.ciz = (k, {String yil = '', Color vurgu = Colors.red}) async {
+      DenemePaylasimi.ciz = (k, {String yil = '', Color? vurgu}) async {
         await Future<void>.delayed(const Duration(milliseconds: 10));
         throw Exception('çizilemedi');
       };

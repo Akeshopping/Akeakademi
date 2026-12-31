@@ -24,7 +24,7 @@ Map<String, dynamic> _stats({Map<int, List<int>> gun = const {}, Map<String, Lis
 Future<SahteSunucu> _ac(WidgetTester t, {Map<String, dynamic>? stats, List<Map<String, dynamic>> denemeler = const [], bool hata = false, double w = 390, double h = 900, double olcek = 1}) async {
   t.platformDispatcher.textScaleFactorTestValue = olcek;
   addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
-  final s = SahteSunucu();
+  final s = SahteSunucu()..paketli = true; // günlük hedef 40: ücretsiz hesapta en çok 20 gösterilir
   if (hata) {
     s.veriHata = true;
   } else {
@@ -71,10 +71,10 @@ void main() {
       expect(find.byKey(const ValueKey('gelisim-bos')), findsNothing);
       expect(find.text('6'), findsWidgets);
       expect(find.text('%67'), findsOneWidget);
-      expect(find.textContaining('en az 10\'ar soru gerekir'), findsOneWidget);
+      expect(find.textContaining('en az 10 soru gerekir'), findsOneWidget);
       expect(find.textContaining('Son 7 gün:'), findsNothing, reason: 'veri yetersizken karşılaştırma cümlesi kurulmaz');
-      expect(find.textContaining('en az 2 deneme gerekir'), findsOneWidget);
-      expect(find.textContaining('son 7 günde kayıt yok'), findsOneWidget, reason: 'odak verisi yok: 0 dk gösterilmez');
+      expect(find.textContaining('aynı türden 2 deneme gerekir'), findsOneWidget);
+      expect(find.textContaining('Odak odasında'), findsNothing, reason: 'odak verisi yok: 0 dk gösterilmez');
       expect(find.textContaining('▲'), findsNothing);
       expect(find.textContaining('▼'), findsNothing);
       expect(t.takeException(), isNull);
@@ -94,7 +94,7 @@ void main() {
           denemeler: [_dn('a', 'TYT denemesi', 9, 28), _dn('b', 'TYT denemesi', 2, 33.5)]);
       expect(find.textContaining('Son 7 gün: 47 soru'), findsOneWidget);
       expect(find.textContaining('Önceki 7 gün: 36 soru'), findsOneWidget);
-      expect(find.textContaining('Son net 33,5 · bir önceki 28'), findsOneWidget);
+      expect(find.textContaining('Son net 33,5, bir önceki 28'), findsOneWidget);
       expect(find.textContaining('Odak odasında son 7 günde 50 dk'), findsOneWidget);
       expect(t.takeException(), isNull);
     });
@@ -104,10 +104,10 @@ void main() {
     testWidgets('zayıf konu (≥5 soru, <%70) varsa o konu; kartta ölçülmüş etki/onay iddiası yok', (t) async {
       await _ac(t, stats: _stats(gun: {0: [50, 30]}, konu: {'mat|Türev': [30, 5], 'fizik|Hareket': [6, 24]}));
       expect(find.byKey(const ValueKey('gelisim-oneri')), findsOneWidget);
-      expect(find.textContaining('Hareket · 10 soru çöz'), findsOneWidget);
+      expect(find.textContaining('Tekrar et: Hareket'), findsOneWidget);
       expect(find.textContaining('%20'), findsWidgets);
       expect(find.byKey(const ValueKey('gelisim-oneri-dugme')), findsOneWidget);
-      expect(find.textContaining('Dayanak: Hareket konusunda kaydettiğin 30 sorunun %20'), findsOneWidget);
+      expect(find.textContaining('Fizik, 30 soruda %20 doğru, en düşük konun'), findsOneWidget);
       // Kural sınırı ("ölçülmüş etki/eğitmen onayı değildir") arayüzde YAZILMAZ; docs/tasarim-sistemi.md ve test raporunda tutulur.
       expect(find.textContaining('eğitmen onayı'), findsNothing);
       expect(find.textContaining('Ölçülmüş'), findsNothing);
@@ -115,9 +115,9 @@ void main() {
 
     testWidgets('yeterli kayıt yok (<30 soru): kişisel konu çıkarımı yapılmaz; genel başlangıç + dayanak', (t) async {
       await _ac(t, stats: _stats(gun: {0: [6, 4]}, konu: {'mat|Türev': [4, 2]}));
-      expect(find.textContaining('Türev · 10 soru çöz'), findsNothing);
+      expect(find.textContaining('Tekrar et: Türev'), findsNothing);
       expect(find.text('Bugünkü hedefe 34 soru kaldı'), findsOneWidget);
-      expect(find.textContaining('Henüz az kayıt var'), findsOneWidget);
+      expect(find.textContaining('Konu önerisi 30 sorudan sonra çıkar'), findsOneWidget);
     });
 
     testWidgets('zayıf konu yok, günlük hedefin altındaysa: kalan soru sayısı', (t) async {
@@ -139,9 +139,11 @@ void main() {
     testWidgets('grafiğin yazılı karşılığı görünür ve ekran okuyucu etiketi günlük değerleri söyler', (t) async {
       final h = t.ensureSemantics();
       await _ac(t, stats: _stats(gun: {0: [20, 14], 1: [15, 9]}, konu: {'mat|Türev': [23, 6]}));
-      await t.dragUntilVisible(find.byKey(const ValueKey('gelisim-son-gunler-metin')), find.byType(Scrollable).first, const Offset(0, -300), maxIteration: 200);
-      expect(find.byKey(const ValueKey('gelisim-son-gunler-metin')), findsOneWidget);
-      expect(find.textContaining('Cuma 20'), findsWidgets);
+      final grafik = find.byKey(const ValueKey('gelisim-son-gunler'));
+      await t.dragUntilVisible(grafik, find.byType(Scrollable).first, const Offset(0, -300), maxIteration: 200);
+      for (final yazi in ['35 soru', '15', '20', 'Per', 'Cum']) {
+        expect(find.descendant(of: grafik, matching: find.text(yazi)), findsOneWidget, reason: 'sayı ve gün sütunun üstünde yazılı: $yazi');
+      }
       expect(find.bySemanticsLabel(RegExp('^Son 7 günde 35 soru çözüldü: .*Perşembe 15.*Cuma 20')), findsOneWidget);
       h.dispose();
     });

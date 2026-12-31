@@ -81,9 +81,9 @@ Future<void> pencereYuruyusu(WidgetTester t, {required Future<void> Function(Str
   // 1) Şık seçiliyken döndür; cevaplanınca böl.
   await git(SoruEkrani(model: m, adet: 2));
   await dokun(find.text('Anlam, okurun katkısıyla tamamlanan bir süreçtir.'));
-  expect(find.textContaining('Seçimin: C'), findsOneWidget);
+  expect(find.byKey(const ValueKey('secili-C')), findsOneWidget);
   await degistir('soru-secili', 'yatay');
-  expect(find.textContaining('Seçimin: C'), findsOneWidget, reason: 'döndürünce seçim kaybolmaz');
+  expect(find.byKey(const ValueKey('secili-C')), findsOneWidget, reason: 'döndürünce seçim kaybolmaz');
   expect(s.cevapSayisi, 0, reason: 'döndürmek cevabı göndermez');
   await t.tap(find.text('Cevapla'));
   await bekle(12);

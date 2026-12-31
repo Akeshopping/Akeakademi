@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
@@ -30,7 +32,7 @@ const _sekmeler = [
   _Sekme('Menü', Icons.menu_rounded, Icons.menu_rounded),
 ];
 
-/// Giriş yapılmış uygulama kabuğu: koyu mürekkep üst çubuk (K amblemi + kalan gün), sayfa alanı, koyu alt gezinme (site mobil menüsü).
+/// Giriş yapılmış uygulama kabuğu: sayfayla aynı yüzeyde üst çubuk (işaret, hesap, tema, YKS sayacı), sayfa alanı, altta (telefon) ya da solda (tablet) gezinme.
 class AnaEkran extends StatefulWidget {
   final UygulamaModeli model;
   const AnaEkran({super.key, required this.model});
@@ -99,7 +101,7 @@ class _AnaEkranState extends State<AnaEkran> {
         if (!didPop) m.geriGit();
       },
       child: AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light.copyWith(statusBarColor: t.ustCubuk, systemNavigationBarColor: t.ustCubuk, systemNavigationBarIconBrightness: Brightness.light),
+      value: sistemCubugu(t, alt: yan ? t.kagit : t.kart),
       child: Scaffold(
         backgroundColor: t.kagit,
         body: Column(children: [
@@ -140,71 +142,69 @@ class _UstCubuk extends StatelessWidget {
     final t = context.ake;
     final ad = model.gorunenAd;
     final bas = basHarf(ad.isNotEmpty ? ad : (model.kullanici?.eposta ?? ''));
+    final genis = MediaQuery.sizeOf(context).width >= kTabletEsik;
+    final koyu = Theme.of(context).brightness == Brightness.dark;
     return Container(
       color: t.ustCubuk,
       padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top),
-      child: Container(
-        height: 58,
-        padding: EdgeInsets.only(left: 14 + MediaQuery.paddingOf(context).left, right: 14 + MediaQuery.paddingOf(context).right),
-        decoration: BoxDecoration(border: Border(bottom: BorderSide(color: Colors.white.withValues(alpha: 0.08)))),
-        child: Row(children: [
-          const AmblemKutu(boyut: 32),
-          const SizedBox(width: 10),
-          Expanded(child: Align(alignment: Alignment.centerLeft, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: AkeYaziMarka(renk: t.ustMetin, akademiGoster: false)))),
-          MergeSemantics(child: Semantics(
-            button: true,
-            label: 'Temayı değiştir',
-            child: AkeDokun(
-              basinca: () => model.temaDegistir(Theme.of(context).brightness == Brightness.dark ? ThemeMode.light : ThemeMode.dark),
-              child: SizedBox(
-                key: const ValueKey('tema-dugmesi'),
-                width: 48,
-                height: 48,
-                child: Icon(Theme.of(context).brightness == Brightness.dark ? Icons.light_mode_outlined : Icons.dark_mode_outlined, color: t.ustMetin, size: 22),
-              ),
-            ),
-          )),
-          MergeSemantics(child: Semantics(
-            button: true,
-            label: 'Hesabım ve ayarlar',
-            child: AkeDokun(
-              basinca: () => model.menuyeGit(MenuSayfasi.ayarlar),
-              child: SizedBox(
-                key: const ValueKey('hesap-dugmesi'),
-                width: 48,
-                height: 48,
-                child: Center(
-                  child: Container(
-                    width: 32,
-                    height: 32,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(color: AkeTok.acik.mercanAcik, shape: BoxShape.circle),
-                    child: Text(bas, textScaler: TextScaler.noScaling, style: const TextStyle(color: AkeTok.murekkepSabit, fontWeight: FontWeight.w700, fontSize: 14)),
+      child: SizedBox(
+        height: 60,
+        child: Padding(
+          padding: EdgeInsets.only(left: (genis ? 24 : 16) + MediaQuery.paddingOf(context).left, right: (genis ? 24 : 16) + MediaQuery.paddingOf(context).right),
+          child: Row(children: [
+            Expanded(child: Align(alignment: Alignment.centerLeft, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: AkeYaziMarka(akademiGoster: genis)))),
+            MergeSemantics(child: Semantics(
+              button: true,
+              label: 'Hesabım ve ayarlar',
+              child: AkeDokun(
+                basinca: () => model.menuyeGit(MenuSayfasi.ayarlar),
+                child: SizedBox(
+                  key: const ValueKey('hesap-dugmesi'),
+                  width: 48,
+                  height: 48,
+                  child: Center(
+                    child: Container(
+                      width: 30,
+                      height: 30,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(color: t.girinti, shape: BoxShape.circle),
+                      child: Text(bas, textScaler: TextScaler.noScaling, style: TextStyle(color: t.murekkep, fontWeight: FontWeight.w700, fontSize: 13)),
+                    ),
                   ),
                 ),
               ),
-            ),
-          )),
-          if (kalanGun != null)
-            Semantics(
-              label: 'YKS $yil sınavına $kalanGun gün kaldı',
-              child: ExcludeSemantics(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(999), color: Colors.white.withValues(alpha: 0.06), border: Border.all(color: Colors.white.withValues(alpha: 0.16))),
-                  // Yalnız sayı belirsizdi: görünür etiketle "YKS'ye N gün" okunur (ekran okuyucu etiketi aynı anlamı söyler).
-                  child: Text.rich(
-                    TextSpan(children: [
-                      TextSpan(text: '$kalanGun', style: rakamStili(context.ake.mercanAcik, 15, agirlik: FontWeight.w700)),
-                      const TextSpan(text: ' gün', style: TextStyle(fontSize: 12, color: AkeTok.uzerindeKoyu2, fontWeight: FontWeight.w600)),
-                    ]),
-                    maxLines: 1,
-                    textScaler: TextScaler.noScaling, // üst çubuk rozeti büyük yazıda başlığı taşırmasın; tam anlam ekran okuyucu etiketinde
-                  ),
+            )),
+            MergeSemantics(child: Semantics(
+              button: true,
+              label: 'Temayı değiştir',
+              child: AkeDokun(
+                basinca: () => model.temaDegistir(koyu ? ThemeMode.light : ThemeMode.dark),
+                child: SizedBox(
+                  key: const ValueKey('tema-dugmesi'),
+                  width: 48,
+                  height: 48,
+                  child: Icon(koyu ? Icons.light_mode_outlined : Icons.dark_mode_outlined, color: t.murekkep, size: 21),
                 ),
               ),
-            ),
-        ]),
+            )),
+            if (kalanGun != null) ...[
+              const SizedBox(width: 6),
+              // Sayaç: rozet değil, iki satır etiket ve sayı. Üst çubuk yüksekliği sabit olduğundan büyük yazıda ölçeklenmez; tam anlam ekran okuyucu etiketinde.
+              Semantics(
+                label: 'YKS $yil sınavına $kalanGun gün kaldı',
+                child: ExcludeSemantics(
+                  child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: math.max(60, MediaQuery.sizeOf(context).width - 2 * (genis ? 24 : 16) - 96 - 6 - 64)), // işarete en az 64 dp kalır
+                  child: FittedBox(fit: BoxFit.scaleDown, child: Row(key: const ValueKey('yks-sayaci'), mainAxisSize: MainAxisSize.min, children: [
+                    Text('YKS\u2019ye\nkalan gün', textAlign: TextAlign.right, textScaler: TextScaler.noScaling, style: TextStyle(fontSize: 12, height: 1.16, color: t.murekkep2)),
+                    const SizedBox(width: 7),
+                    Text('$kalanGun', textScaler: TextScaler.noScaling, style: rakamStili(t.murekkep, genis ? 30 : 26, agirlik: FontWeight.w700)),
+                  ]))),
+                ),
+              ),
+            ],
+          ]),
+        ),
       ),
     );
   }
@@ -220,10 +220,9 @@ class _AltGezinme extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.ake;
     final y = camYuzeyiHesapla(context, cam);
-    final pasif = y.cam ? AkeTok.uzerindeKoyu2 : AkeTok.uzerindeKoyu3; // camda pasif etiket daha açık (en kötü arka planda ≥ 4.5:1)
     final kutu = Container(
       key: ValueKey('alt-gezinme-${y.cam ? 'berrak' : (y.alfa < 1 ? 'dengeli' : 'opak')}'),
-      decoration: BoxDecoration(color: t.ustCubuk.withValues(alpha: y.alfa), border: Border(top: BorderSide(color: Colors.white.withValues(alpha: y.cam ? 0.22 : 0.08)))),
+      decoration: BoxDecoration(color: t.kart.withValues(alpha: y.alfa), border: Border(top: BorderSide(color: t.cizgi))),
       padding: EdgeInsets.fromLTRB(6 + MediaQuery.paddingOf(context).left, 6, 6 + MediaQuery.paddingOf(context).right, 6 + MediaQuery.paddingOf(context).bottom),
       child: Row(children: [
         for (var i = 0; i < _sekmeler.length; i++)
@@ -239,13 +238,11 @@ class _AltGezinme extends StatelessWidget {
                   child: SizedBox(
                     height: 58,
                     child: Column(mainAxisAlignment: MainAxisAlignment.start, children: [
-                      // Sitedeki gibi: etkin sekmede üstte mercan çizgi, simge mercan; pasifte ince çizgili gri simge.
-                      AnimatedContainer(duration: gecisSuresi(context, const Duration(milliseconds: 200)), curve: Curves.easeOut, width: i == secili ? 32 : 0, height: 2.5, decoration: BoxDecoration(color: context.ake.mercanAcik, borderRadius: BorderRadius.circular(2))),
-                      const SizedBox(height: 7),
-                      Icon(_sekmeler[i].simge, size: 22, color: i == secili ? context.ake.mercanAcik : pasif),
-                      const SizedBox(height: 3),
+                      const SizedBox(height: 8),
+                      Icon(_sekmeler[i].simge, size: 23, color: i == secili ? t.mercan : t.murekkep2),
+                      const SizedBox(height: 4),
                       // Dar telefonda (320 dp) seçili kalın yazı sığmıyordu: "Ana say…" yerine yazı sığacak kadar küçülür.
-                      FittedBox(fit: BoxFit.scaleDown, child: Text(_sekmeler[i].ad, maxLines: 1, textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.2), style: TextStyle(fontSize: 11, fontWeight: i == secili ? FontWeight.w700 : FontWeight.w600, color: i == secili ? AkeTok.porselen : pasif))),
+                      FittedBox(fit: BoxFit.scaleDown, child: Text(_sekmeler[i].ad, maxLines: 1, textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.2), style: TextStyle(fontSize: 12.5, fontWeight: i == secili ? FontWeight.w700 : FontWeight.w400, color: i == secili ? t.murekkep : t.murekkep2))),
                     ]),
                   ),
                 ),
@@ -259,8 +256,7 @@ class _AltGezinme extends StatelessWidget {
 }
 
 
-/// Tablet yan gezinmesi: yatayda etiketli (200 dp), dikeyde dar simge+etiket (88 dp). Arka plan YARI SAYDAM + bulanıklık
-/// (yalnız gezinmede; soru metninin arkasında değil). Anahtarlar alt gezinmeyle aynıdır ('sekme-i').
+/// Tablet yan gezinmesi: yatayda etiketli (200 dp), dikeyde dar simge+etiket (88 dp). Yüzey sayfayla aynıdır; seçili satır girintilidir. Anahtarlar alt gezinmeyle aynıdır ('sekme-i').
 class _YanGezinme extends StatelessWidget {
   final int secili;
   final ValueChanged<int> secince;
@@ -275,11 +271,10 @@ class _YanGezinme extends StatelessWidget {
     // Ayarlar → Şeffaflık (Opak/Dengeli/Berrak); yüksek karşıtlık ve hareket azaltmada zorla opak (camYuzeyiHesapla).
     final y = camYuzeyiHesapla(context, cam, yan: true);
     final saydam = y.cam;
-    final pasif = y.cam ? AkeTok.uzerindeKoyu2 : AkeTok.uzerindeKoyu3;
     final kutu = Container(
           key: const ValueKey('yan-gezinme'),
           width: w + MediaQuery.paddingOf(context).left,
-          decoration: BoxDecoration(color: t.ustCubuk.withValues(alpha: y.alfa), border: Border(right: BorderSide(color: Colors.white.withValues(alpha: saydam ? 0.22 : 0.08)))),
+          decoration: BoxDecoration(color: t.kagit.withValues(alpha: y.alfa)),
           padding: EdgeInsets.fromLTRB(8 + MediaQuery.paddingOf(context).left, 0, 8, MediaQuery.paddingOf(context).bottom),
           // Klavye açıkken (yatay tablet) kalan yükseklik 5 sekmeye yetmeyebilir: yan menü KENDİ kaydırıcısıyla kaydırılır (taşma yok;
           // normal durumda kaydırma görünmez). primary:false → sayfanın PrimaryScrollController'ını paylaşmaz (iki kaydırıcı karışmaz).
@@ -303,17 +298,17 @@ class _YanGezinme extends StatelessWidget {
                       child: Container(
                         constraints: BoxConstraints(minHeight: satir),
                         padding: EdgeInsets.symmetric(horizontal: genis ? 14 : 4, vertical: sik ? 2 : 8),
-                        decoration: BoxDecoration(color: i == secili ? t.mercanAcik.withValues(alpha: 0.16) : Colors.transparent, borderRadius: BorderRadius.circular(14)),
+                        decoration: BoxDecoration(color: i == secili ? t.girinti : Colors.transparent, borderRadius: BorderRadius.circular(AkeKose.md)),
                         child: genis
                             ? Row(children: [
-                                Icon(_sekmeler[i].simge, size: 24, color: i == secili ? t.mercanAcik : pasif),
+                                Icon(_sekmeler[i].simge, size: 23, color: i == secili ? t.mercan : t.murekkep2),
                                 const SizedBox(width: 14),
-                                Expanded(child: Text(_sekmeler[i].ad, maxLines: 1, overflow: TextOverflow.ellipsis, textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3), style: TextStyle(fontSize: 15, fontWeight: i == secili ? FontWeight.w700 : FontWeight.w600, color: i == secili ? AkeTok.porselen : AkeTok.uzerindeKoyu2))),
+                                Expanded(child: Text(_sekmeler[i].ad, maxLines: 1, overflow: TextOverflow.ellipsis, textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3), style: TextStyle(fontSize: 16, fontWeight: i == secili ? FontWeight.w700 : FontWeight.w400, color: i == secili ? t.murekkep : t.murekkep2))),
                               ])
                             : Column(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
-                                Icon(_sekmeler[i].simge, size: 24, color: i == secili ? t.mercanAcik : pasif),
+                                Icon(_sekmeler[i].simge, size: 23, color: i == secili ? t.mercan : t.murekkep2),
                                 SizedBox(height: sik ? 2 : 4),
-                                Text(_sekmeler[i].ad, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.15), style: TextStyle(fontSize: 11, fontWeight: i == secili ? FontWeight.w700 : FontWeight.w600, color: i == secili ? AkeTok.porselen : pasif)),
+                                Text(_sekmeler[i].ad, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.15), style: TextStyle(fontSize: 12.5, fontWeight: i == secili ? FontWeight.w700 : FontWeight.w400, color: i == secili ? t.murekkep : t.murekkep2)),
                               ]),
                       ),
                     ),

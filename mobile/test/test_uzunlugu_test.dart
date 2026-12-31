@@ -105,12 +105,12 @@ void main() {
     expect(ozet.stok('mat', konu: 'Yok'), 0);
   });
 
-  testWidgets('konu ekranı: satır "Bu konuda N soru var" der (test uzunluğu değil); 3 · 5 · 10 seçimi görünür', (t) async {
+  testWidgets('konu ekranı: satır konunun soru sayısını yazar (test uzunluğu değil); 3 · 5 · 10 seçimi görünür', (t) async {
     await _buyukEkran(t);
     final s = SahteSunucu()..ozetOzel = _ozet({'Sayılar': {1: 10, 2: 10, 3: 10}, 'Az': {1: 1, 2: 1, 3: 1}});
     await _konuListesi(t, _model(s));
-    expect(find.text('Bu konuda 30 soru var'), findsOneWidget);
-    expect(find.text('Bu konuda 3 soru var'), findsOneWidget);
+    expect(find.text('30 soru'), findsOneWidget);
+    expect(find.descendant(of: find.byType(SolSeritKutu), matching: find.text('3 soru')), findsOneWidget);
     for (final a in [3, 5, 10]) {
       expect(find.byKey(ValueKey('adet-$a')), findsOneWidget);
     }
@@ -133,7 +133,7 @@ void main() {
     await t.tap(find.text('Az'));
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('hak-bildirimi')), findsOneWidget);
-    expect(find.textContaining('Bu test 3 soru hakkı ayırır (seçtiğin 5 soruydu, bu seçimde yalnız 3 soru var)'), findsOneWidget);
+    expect(find.textContaining('Bu test 3 soru hakkı ayırır (bu seçimde 3 soru var)'), findsOneWidget);
     expect(find.textContaining('Bugün kalan hakkın: 12; testten sonra 9 hakkın kalır'), findsOneWidget);
     expect(find.text('Başla · 3 soru hakkı'), findsOneWidget);
     expect(_oturumGovdeleri(s), isEmpty);
@@ -157,7 +157,7 @@ void main() {
     await t.tap(find.text('Az'));
     await t.pumpAndSettle();
     expect(find.textContaining('Bu test 3 soru hakkı ayırır. Bugün kalan hakkın: 12; testten sonra 9 hakkın kalır'), findsOneWidget);
-    expect(find.textContaining('seçtiğin'), findsNothing);
+    expect(find.textContaining('bu seçimde'), findsNothing);
   });
 
   testWidgets('derste toplam 4 soru var: 5 ve 10 kapalıdır, seçtirmez; "Karışık" düğmesi gerçek sayıyı yazar', (t) async {

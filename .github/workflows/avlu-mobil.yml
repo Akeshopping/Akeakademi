@@ -1,0 +1,153 @@
+name: Avlu mobil · hızlı denetim (çözümleme, test, ekran görüntüsü)
+
+# Yalnız bu tasarım dalında çalışır. Emülatör, simülatör ve gerçek cihaz işleri burada YOKTUR; onlar mobil.yml'dedir (tam-ci etiketi).
+on:
+  push:
+    branches: ['tasarim/avlu-mobil']
+    paths: ['mobile/**', 'tasarim-2.2/**', '.github/workflows/avlu-mobil.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  denetim:
+    concurrency: { group: avlu-mobil, cancel-in-progress: true }
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write   # yalnız kanit/avlu-mobil dalına ekran görüntüsü eklenir (üzerine yazma yok)
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: ./kur.sh > /dev/null
+      - name: Çözümleme
+        run: flutter analyze --no-fatal-infos
+      - name: Testler
+        id: test
+        if: always()
+        run: |
+          kod=0; flutter test --reporter failures-only --file-reporter json:/tmp/sonuc.json > /tmp/test.log 2>&1 || kod=$?
+          python3 - <<'P'
+          import json
+          ad, hata, n = {}, {}, {'success': 0, 'failure': 0, 'error': 0, 'atlandi': 0}
+          for l in open('/tmp/sonuc.json', encoding='utf-8'):
+              e = json.loads(l)
+              if e['type'] == 'testStart': ad[e['test']['id']] = (e['test']['name'], e['test'].get('root_url') or e['test'].get('url') or '')
+              elif e['type'] == 'print' and 'EXCEPTION CAUGHT' in e['message']:
+                  sat = [x.strip() for x in e['message'].split('\n')]
+                  iz = [x.split('mobile/')[-1] for x in sat if 'mobile/test/' in x or 'mobile/lib/' in x or 'package:ake_akademi' in x][:3]
+                  oz = ' '.join(x for x in sat[1:26] if x and x[0] not in '#<(═' and 'When the exception' not in x and 'running a test' not in x and 'caught by the test' not in x and 'home/runner' not in x and 'test description' not in x)[:300]
+                  hata.setdefault(e['testID'], []).append(' > '.join(iz) + ' @@ ' + oz)
+              elif e['type'] == 'error' and 'Test failed. See exception' not in e['error']: hata.setdefault(e['testID'], []).append(e['error'])
+              elif e['type'] == 'testDone' and not e['hidden']: n['atlandi' if e['skipped'] else e['result']] += 1
+          print('OZET', n)
+          for i, h in hata.items(): print('DUSTU |', ad[i][1].split('/')[-1], '|', ad[i][0], '|', ' // '.join(' '.join(x.split())[:520] for x in h[:2]))
+          P
+          exit $kod
+      - name: Ekran görüntüleri
+        if: always()
+        env:
+          GORSEL_DIZIN: ${{ github.workspace }}/gorsel-cikti
+        run: flutter test test/gorsel/avlu_ekranlar_test.dart test/gorsel/acilis_sahneleri_gorsel_test.dart test/avlu_ust_serit_test.dart test/gorsel/kitapcik_uret_test.dart --reporter expanded
+      - name: Önceki açılışların kareleri (yan yana karşılaştırma için; yalnız commit iletisinde [onceki] varsa)
+        if: always() && contains(github.event.head_commit.message, '[onceki]')
+        env:
+          GORSEL_DIZIN: ${{ github.workspace }}/onceki-cikti
+        run: |
+          git worktree add -q /tmp/onceki 72121ddc86b7d6204115eecf3c9be393d10e96d5
+          cp test/gorsel/onceki_acilis.dart.txt /tmp/onceki/mobile/test/gorsel/onceki_acilis_test.dart
+          cd /tmp/onceki/mobile && flutter pub get > /dev/null && flutter test test/gorsel/onceki_acilis_test.dart
+      - name: Görüntüleri kanıt dalına ekle
+        if: always()
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          test -d gorsel-cikti || exit 0
+          adres="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone -q --depth 1 --branch kanit/avlu-mobil "$adres" /tmp/kanit 2>/dev/null || { git init -q -b kanit/avlu-mobil /tmp/kanit; }
+          cd /tmp/kanit
+          rm -rf ekranlar && cp -r "$GITHUB_WORKSPACE/gorsel-cikti" ekranlar
+          if [ -d "$GITHUB_WORKSPACE/onceki-cikti" ]; then rm -rf onceki && cp -r "$GITHUB_WORKSPACE/onceki-cikti" onceki; fi
+          echo "Flutter widget görüntüleri, commit ${GITHUB_SHA::8}. Emülatör ya da cihaz kanıtı DEĞİLDİR." > OKU.md
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Avlu mobil ekran görüntüleri ${GITHUB_SHA::8} (widget, cihaz değil) [skip ci]" && git push -q "$adres" HEAD:refs/heads/kanit/avlu-mobil
+
+  acilis-ios:
+    name: Açılış kanıtı · iPhone SİMÜLATÖRÜ (gerçek cihaz DEĞİL; yalnız commit iletisinde [acilis-ios] varsa)
+    if: contains(github.event.head_commit.message, '[acilis-ios]')
+    concurrency: { group: avlu-acilis-ios, cancel-in-progress: false }
+    runs-on: macos-latest
+    timeout-minutes: 45
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: flutter config --no-enable-swift-package-manager; ./kur.sh > /dev/null
+      - run: bash tool/acilis_kanit_ios.sh
+        env: { AKE_COMMIT: "${{ github.sha }}" }
+
+  olcum-paketi:
+    name: Açılış ölçüm paketi · emülatörde çalıştığı denenir (ölçüm sayılmaz; yalnız commit iletisinde [olcum] varsa)
+    if: contains(github.event.head_commit.message, '[olcum]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: cd mobile && ./kur.sh > /dev/null && AKE_KIP=profile LISTE=acilis_olcum_test CIKTI=cihaz-apk-olcum MIMARI=android-x64 tool/cihaz_android_derle.sh
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          emulator-build: 13823996
+          ram-size: 6144M
+          disable-animations: false
+          emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4
+          script: bash mobile/tool/olcum_emulator.sh
+
+  yayin-listesi:
+    name: Cihaz listesi, yayın hızına yakın paketle · emülatörde denenir (süre sayılmaz; yalnız commit iletisinde [yayin] varsa)
+    if: contains(github.event.head_commit.message, '[yayin]')
+    concurrency: { group: avlu-yayin, cancel-in-progress: true }
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: cd mobile && ./kur.sh > /dev/null && AKE_COMMIT=${{ github.sha }} AKE_KIP=profile CIKTI=cihaz-apk-yayin MIMARI=android-x64 tool/cihaz_android_derle.sh
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        env: { CIKTI: cihaz-apk-yayin, SURE: 2400 }
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          emulator-build: 13823996
+          ram-size: 6144M
+          disable-animations: false
+          emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -cores 4
+          script: bash mobile/tool/cihaz_android.sh yayin-emulator

@@ -11,6 +11,7 @@ import '../veri/api.dart';
 import '../veri/hak_hesabi.dart';
 import '../veri/ilerleme.dart';
 import '../veri/katalog.dart';
+import '../veri/karisik.dart';
 import '../veri/modeller.dart';
 import '../veri/ses_metni.dart';
 import 'ake_tasarim.dart';
@@ -19,6 +20,7 @@ import 'soru_bildir.dart';
 import 'mat_metin.dart';
 import 'ortak.dart';
 import 'ses.dart';
+import 'sik.dart';
 import 'tema.dart';
 
 enum _Evre { yukleniyor, hata, bos, soru, onay }
@@ -48,9 +50,11 @@ class SoruEkrani extends StatefulWidget {
   final List<String>? tekrar;
   /// "Benzerini çöz": ders ve konudan, bu sorular dışında.
   final List<String>? haric;
+  /// Karışık test: öğrencinin alanı (SAY, EA, SOZ, DIL; TYT = seçilmemiş). Dersleri sunucu dağıtır.
+  final String? karisik;
   /// Üretimde HEP açık. Yalnız eski testlerin (hak bildirimi olmadan açılan akışlar) kapatması için: yeni bildirim testi açık bırakır.
   static bool hakBildirimiAcik = true;
-  const SoruEkrani({super.key, required this.model, this.ders, this.konu, this.adet = 10, this.zorluk, this.ara, this.donusEtiketi, this.donusBildir, this.yeni = false, this.devam, this.stok, this.tekrar, this.haric});
+  const SoruEkrani({super.key, required this.model, this.ders, this.konu, this.adet = 10, this.zorluk, this.ara, this.donusEtiketi, this.donusBildir, this.yeni = false, this.devam, this.stok, this.tekrar, this.haric, this.karisik});
   @override
   State<SoruEkrani> createState() => _SoruEkraniState();
 }
@@ -79,6 +83,9 @@ class _SoruEkraniState extends State<SoruEkrani> {
 
   AkeApi get _api => widget.model.api;
 
+  /// Seçimin stoku; karışık testte havuz özetinden hesaplanır.
+  int? get _stok => widget.karisik == null ? widget.stok : karisikStok(widget.karisik!, widget.model.havuz);
+
   @override
   void initState() {
     super.initState();
@@ -95,11 +102,13 @@ class _SoruEkraniState extends State<SoruEkrani> {
     }
     if (SoruEkrani.hakBildirimiAcik) {
       HesapDurumu? d;
+      final havuz = widget.karisik == null ? null : widget.model.havuzuYenile().timeout(const Duration(seconds: 5), onTimeout: () {}); // düşecek hak güncel sayıyla gösterilir
       try {
         d = await _api.hesapDurumu(beklenenHesap: widget.model.kullanici?.id);
       } catch (_) {
         d = widget.model.hesapDurumu;
       }
+      await havuz;
       if (!mounted) return;
       if (d != null && d.ucretsizVar && !d.paketli && (d.kalanSoru ?? 0) >= 1) {
         setState(() {
@@ -120,14 +129,25 @@ class _SoruEkraniState extends State<SoruEkrani> {
     super.dispose();
   }
 
+  bool _aciliyor = false; // "Başla"ya hızlı çift dokunuş ikinci istek göndermez
   Future<void> _baslat() async {
+    if (_aciliyor || _oturum != null) return; // açılış sürüyor ya da oturum geldi, düğme henüz ekrandan kalkmadı
+    _aciliyor = true;
+    try {
+      await _oturumAc();
+    } finally {
+      _aciliyor = false;
+    }
+  }
+
+  Future<void> _oturumAc() async {
     setState(() {
       _evre = _Evre.yukleniyor;
       _hata = null;
     });
     if (widget.devam != null) return _devamEt();
     try {
-      final o = await _api.oturumOlustur(istek: _istekKimligi, adet: widget.adet, ders: widget.ders, konu: widget.konu, zorluk: widget.zorluk, ara: widget.ara, yeni: widget.yeni, tekrar: widget.tekrar, haric: widget.haric);
+      final o = await _api.oturumOlustur(istek: _istekKimligi, adet: widget.adet, ders: widget.ders, konu: widget.konu, zorluk: widget.zorluk, ara: widget.ara, yeni: widget.yeni, tekrar: widget.tekrar, haric: widget.haric, karisik: widget.karisik);
       if (!mounted) return;
       setState(() {
         _oturum = o;
@@ -227,7 +247,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
     try {
       final s = await _api.bitir(o.oturum);
       if (!mounted) return;
-      await Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => SonucEkrani(model: widget.model, sonuc: s, oturum: o.oturum, yeni: widget.yeni, ders: widget.ders, konu: widget.konu, zorluk: widget.zorluk, ara: widget.ara, adet: widget.adet, stok: widget.stok, donusEtiketi: widget.donusEtiketi, donusBildir: widget.donusBildir, tekrar: widget.tekrar != null, haric: widget.haric)));
+      await Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => SonucEkrani(model: widget.model, sonuc: s, oturum: o.oturum, yeni: widget.yeni, ders: widget.ders, konu: widget.konu, zorluk: widget.zorluk, ara: widget.ara, adet: widget.adet, stok: _stok, donusEtiketi: widget.donusEtiketi, donusBildir: widget.donusBildir, tekrar: widget.tekrar != null, haric: widget.haric, karisik: widget.karisik)));
     } catch (e) {
       if (mounted) {
         setState(() => _cevapHatasi = e);
@@ -265,33 +285,35 @@ class _SoruEkraniState extends State<SoruEkrani> {
     final t = context.ake;
     return CamAlani(cam: widget.model.cam, child: AkeSayfa(
       kendiKenari: true,
-      baslik: baslik,
+      baslik: gosterIlerleme ? 'Soru ${_sira + 1} / ${o.sorular.length}' : baslik, // ders ve konu sorunun üstünde yazar; sıra yalnız burada
       sinirsiz: true, // gövde kendi sütun kararını verir (geniş pencerede iki panel)
       altKatman: true, // Berrak: "Cevapla" çubuğu içeriğin üstüne biner
-      sag: gosterIlerleme ? Padding(padding: const EdgeInsets.only(right: 8), child: Hap('${_sira + 1}/${o.sorular.length}', zemin: Colors.white.withValues(alpha: 0.1), yazi: AkeTok.porselen)) : null,
+      sag: gosterIlerleme && widget.model.ses != null
+          ? SesDugmesi(model: widget.model, anahtar: 'soru-${o.sorular[_sira].id}', metin: () => soruSesi(o.sorular[_sira]), dil: o.sorular[_sira].ders == 'ingilizce' ? 'en' : 'tr')
+          : null,
       altCubuk: gosterIlerleme
           ? PreferredSize(
-              preferredSize: const Size.fromHeight(4),
+              preferredSize: const Size.fromHeight(3),
               child: TweenAnimationBuilder<double>(
                 tween: Tween(begin: 0, end: (_sira + (_sonuc != null ? 1 : 0)) / o.sorular.length),
                 duration: gecisSuresi(context, const Duration(milliseconds: 320)),
                 curve: Curves.easeOutCubic,
-                builder: (context, v, _) => LinearProgressIndicator(value: v, minHeight: 4, color: t.mercanDeko, backgroundColor: t.ustCubuk),
+                builder: (context, v, _) => LinearProgressIndicator(value: v, minHeight: 3, color: t.murekkep, backgroundColor: t.cizgi),
               ),
             )
           : null,
       govde: _govde(),
-      alt: gosterIlerleme ? _altEylem(o) : null,
+      alt: gosterIlerleme && !yatayTelefon(context) ? _altEylem(o) : null, // yatay telefonda düğme sorunun altındadır
     ));
   }
 
   Widget _hakBildirimi() {
-    final h = hakHesabi(istenen: widget.adet, kalan: _hak?.kalanSoru ?? 0, stok: widget.stok);
+    final h = hakHesabi(istenen: widget.adet, kalan: _hak?.kalanSoru ?? 0, stok: _stok);
     final n = h.ayrilacak;
     final kisaltma = switch (h.neden) {
       HakKisaltma.yok => '',
-      HakKisaltma.stok => ' (seçtiğin ${h.istenen} soruydu, bu seçimde yalnız ${widget.stok} soru var)',
-      HakKisaltma.hak => ' (seçtiğin ${h.istenen} soruydu, kalan hakkına göre kısaltılır)',
+      HakKisaltma.stok => ' (bu seçimde $_stok soru var)',
+      HakKisaltma.hak => ' (kalan hakkına göre kısaldı)',
     };
     return KeyedSubtree(
       key: const ValueKey('hak-bildirimi'),
@@ -299,7 +321,7 @@ class _SoruEkraniState extends State<SoruEkrani> {
         simge: Icons.timer_outlined,
         baslik: 'Bu test günlük hakkından düşer',
         aciklama: 'Bu test $n soru hakkı ayırır$kisaltma. Bugün kalan hakkın: ${h.kalan}; testten sonra ${h.sonrakiKalan} hakkın kalır. '
-            'Hak, test açılırken düşer; çözmeden bıraktığın sorular geri verilmez. Yarıda bırakırsan Ana sayfadaki "Kaldığın yerden devam et" ile yeni hak düşmeden sürdürebilirsin.',
+            'Hak test açılırken düşer, boş bıraktığın sorular geri verilmez. Yarıda kalırsa Ana sayfadan yeni hak harcamadan sürdürürsün.',
         dugme: 'Başla · $n soru hakkı',
         basinca: () => unawaited(_baslat()),
         ikinciDugme: 'Vazgeç',
@@ -394,41 +416,29 @@ class _SoruEkraniState extends State<SoruEkrani> {
     final soru = o.sorular[_sira];
     final cevaplandi = _sonuc != null;
     final r = dersRengi(context, soru.ders);
-    // Soru bölümü: ders/sıra/zorluk, konu, (okuma parçası), soru metni.
-    final baslikSatiri = Wrap(spacing: 8, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
-      Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-        decoration: BoxDecoration(color: r.zemin, borderRadius: BorderRadius.circular(999)),
-        child: Text(Katalog.dersAdi(soru.ders), style: TextStyle(color: r.metin, fontWeight: FontWeight.w700, fontSize: 12.5)),
-      ),
-      Text('Soru ${_sira + 1} / ${o.sorular.length}', style: TextStyle(color: t.murekkep2, fontWeight: FontWeight.w600, fontSize: 13)),
-      _ZorlukNoktalari(zorluk: soru.zorluk),
-    ]);
+    // Soru bölümü: ders, konu ve zorluk tek satırda; (okuma parçası), soru metni.
     final soruBolumu = <Widget>[
-      if (widget.model.ses == null) baslikSatiri else Row(children: [Expanded(child: baslikSatiri), const SizedBox(width: 8), SesDugmesi(model: widget.model, anahtar: 'soru-${soru.id}', metin: () => soruSesi(soru), dil: soru.ders == 'ingilizce' ? 'en' : 'tr')]),
-      const SizedBox(height: 6),
-      Text(soru.konu, style: TextStyle(color: t.murekkep3, fontSize: 13)),
+      Text.rich(
+        TextSpan(children: [
+          WidgetSpan(alignment: PlaceholderAlignment.middle, child: Padding(padding: const EdgeInsets.only(right: 8), child: DersKaresi(r.metin))),
+          TextSpan(text: Katalog.dersAdi(soru.ders)),
+          TextSpan(text: ', ${soru.konu}, ${const ['kolay', 'orta', 'zor'][soru.zorluk.clamp(1, 3).toInt() - 1]}'),
+        ]),
+        key: const ValueKey('soru-kunye'),
+        style: TextStyle(color: t.murekkep2, fontSize: 14, height: 1.35),
+      ),
       const SizedBox(height: 14),
       if (soru.paragraf != null) ...[
-        SolSeritKutu(
-          serit: t.mercanDeko,
-          seritGenisligi: 3,
-          renk: t.girinti,
-          kenar: Colors.transparent,
-          yaricap: 14,
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('OKUMA PARÇASI', style: TextStyle(color: t.mercan, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.1)),
-            const SizedBox(height: 8),
-            Text(soru.paragraf!, style: TextStyle(fontFamily: AkeYazi.serif, fontFamilyFallback: const ['AkeSans'], fontSize: 16.5, height: 1.65, color: t.murekkep)),
-          ]),
-        ),
-        const SizedBox(height: 16),
+        Semantics(container: true, label: 'Okuma parçası', child: Text(soru.paragraf!, style: AkeYazi.parca.copyWith(color: t.murekkep))),
+        const SizedBox(height: 18),
+        Divider(height: 1, thickness: 1, color: t.cizgi),
+        const SizedBox(height: 18),
       ],
-      MatMetin(soru.metin, stil: const TextStyle(fontSize: 17.5, height: 1.5, fontWeight: FontWeight.w600)),
+      MatMetin(soru.metin, stil: AkeYazi.soru),
     ];
     // Cevap bölümü: şıklar, cevap sonrası geri bildirim + bildir, gönderim hatası.
     final cevapBolumu = <Widget>[
+      Divider(height: 1, thickness: 1, color: t.cizgi),
       for (final i in soru.sira) ...[ // i: özgün şık numarası; harf ekrandaki yerdir
         _SecenekSatiri(
           harf: soru.harf(i),
@@ -436,16 +446,15 @@ class _SoruEkraniState extends State<SoruEkrani> {
           secili: _secili == i,
           durum: _secenekDurumu(i),
           aktif: !cevaplandi && !_gonderiliyor,
-          soluk: cevaplandi && _secenekDurumu(i) == _SecenekDurumu.normal,
+          soluk: cevaplandi && _secenekDurumu(i) == SikDurumu.normal,
           basinca: () {
             HapticFeedback.selectionClick();
             setState(() => _secili = i);
           },
         ),
-        const SizedBox(height: 10),
       ],
       if (cevaplandi) ...[
-        const SizedBox(height: 6),
+        const SizedBox(height: 18),
         KeyedSubtree(key: _geriBildirimAnahtari, child: _GeriBildirim(sonuc: _sonuc!, secilen: _secili ?? -1, soru: soru)),
         SoruBildirButonu(key: ValueKey('bildir-${o.sorular[_sira].id}'), model: widget.model, soruId: o.sorular[_sira].id),
       ],
@@ -477,6 +486,19 @@ class _SoruEkraniState extends State<SoruEkrani> {
             ]),
           );
         }
+      }
+      if (yatayTelefon(context)) {
+        final padL = math.max(16.0, mq.padding.left + 8), padR = math.max(16.0, mq.padding.right + 8), alt = mq.padding.bottom;
+        return Row(key: const ValueKey('soru-iki-panel'), crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Expanded(child: SingleChildScrollView(key: const ValueKey('soru-sol-panel'), controller: _kaydirmaSol, padding: EdgeInsets.fromLTRB(padL, 12, 16, 12), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: soruBolumu))),
+              Padding(key: const ValueKey('soru-alt-eylem'), padding: EdgeInsets.fromLTRB(padL, 0, 16, 8 + alt), child: _eylem(o)),
+            ]),
+          ),
+          VerticalDivider(width: 1, thickness: 1, color: t.cizgi),
+          Expanded(child: SingleChildScrollView(key: const ValueKey('soru-sag-panel'), controller: _kaydirma, padding: EdgeInsets.fromLTRB(16, 0, padR, 12 + alt), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: cevapBolumu.skip(1).toList()))),
+        ]);
       }
       final p = _paneller(context, k.maxWidth);
       if (p != null) {
@@ -514,18 +536,9 @@ class _SoruEkraniState extends State<SoruEkrani> {
     final t = context.ake;
     final mq = MediaQuery.of(context);
     final y = camYuzeyiHesapla(context, widget.model.cam);
-    final cevaplandi = _sonuc != null;
-    final son = _sira + 1 == o.sorular.length;
-    // Düğme pasifken nedeni söylenir (yalnız gri bir düğme "neden basamıyorum?" sorusunu açık bırakıyordu).
-    final ipucu = cevaplandi ? null : (_secili == null ? 'Cevaplamak için bir şık seç' : 'Seçimin: ${o.sorular[_sira].harf(_secili!)}');
     final panel = _paneller(context, mq.size.width);
     final padL = math.max(16.0, mq.padding.left + 8), padR = math.max(16.0, mq.padding.right + 8);
-    final icerik = Column(mainAxisSize: MainAxisSize.min, children: [
-      if (ipucu != null) Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(ipucu, key: const ValueKey('soru-ipucu'), textAlign: TextAlign.center, style: TextStyle(color: t.murekkep2, fontSize: 13))),
-      cevaplandi
-          ? AkeDugme(_gonderiliyor ? 'Bekle…' : (son ? 'Bitir' : 'Sonraki soru'), basinca: _gonderiliyor ? null : _ileri, simge: son ? Icons.flag_rounded : Icons.arrow_forward_rounded)
-          : AkeDugme(_gonderiliyor ? 'Gönderiliyor…' : 'Cevapla', basinca: (_secili == null || _gonderiliyor) ? null : _cevapla),
-    ]);
+    final Widget icerik = _eylem(o);
     final Widget konum = panel != null
         ? Padding(padding: EdgeInsets.only(left: panel.sagBas, right: math.max(padR, mq.size.width - panel.sagBas - panel.sagEn)), child: icerik)
         // Çubuk tam genişlikte kalır; düğme ve ipucu soru/şık sütunuyla (≤ 720 dp) aynı hizada durur.
@@ -533,39 +546,32 @@ class _SoruEkraniState extends State<SoruEkrani> {
     final kutu = Container(
       key: ValueKey(y.cam ? 'soru-alt-eylem-berrak' : 'soru-alt-eylem'),
       padding: EdgeInsets.fromLTRB(0, 12, 0, 12 + mq.padding.bottom),
-      decoration: BoxDecoration(color: t.kart.withValues(alpha: y.cam ? y.alfa : 1.0), border: Border(top: BorderSide(color: y.cam ? t.murekkep.withValues(alpha: 0.28) : t.cizgi))),
+      decoration: BoxDecoration(color: t.kart.withValues(alpha: y.cam ? y.alfa : 1.0), border: Border(top: BorderSide(color: t.cizgi))),
       child: konum,
     );
     return y.cam ? ClipRect(child: BackdropFilter(filter: ImageFilter.blur(sigmaX: y.bulaniklik, sigmaY: y.bulaniklik), child: kutu)) : kutu;
   }
 
-  _SecenekDurumu _secenekDurumu(int i) {
-    final s = _sonuc;
-    if (s == null) return _SecenekDurumu.normal;
-    if (i == s.dogruSecenek) return _SecenekDurumu.dogru;
-    if (i == _secili && !s.dogru) return _SecenekDurumu.yanlis;
-    return _SecenekDurumu.normal;
-  }
-}
-
-enum _SecenekDurumu { normal, dogru, yanlis }
-
-class _ZorlukNoktalari extends StatelessWidget {
-  final int zorluk;
-  const _ZorlukNoktalari({required this.zorluk});
-  @override
-  Widget build(BuildContext context) {
+  /// "Cevapla", sonra "Sonraki soru" / "Bitir"; pasifken üstünde nedeni.
+  Widget _eylem(OturumYaniti o) {
     final t = context.ake;
-    final z = zorluk.clamp(1, 3).toInt();
-    return Semantics(
-      label: 'Zorluk $z / 3',
-      child: ExcludeSemantics(
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          for (var i = 1; i <= 3; i++)
-            Container(width: 7, height: 7, margin: const EdgeInsets.only(right: 3), decoration: BoxDecoration(shape: BoxShape.circle, color: i <= z ? t.murekkep2 : t.cizgi)),
-        ]),
-      ),
-    );
+    final cevaplandi = _sonuc != null;
+    final son = _sira + 1 == o.sorular.length;
+    // Düğme pasifken nedeni söylenir (yalnız gri bir düğme "neden basamıyorum?" sorusunu açık bırakıyordu).
+    final ipucu = cevaplandi || _secili != null ? null : 'Cevaplamak için bir şık seç';
+    final dugme = cevaplandi
+        ? AkeDugme(_gonderiliyor ? 'Bekle…' : (son ? 'Bitir' : 'Sonraki soru'), basinca: _gonderiliyor ? null : _ileri, simge: son ? Icons.flag_rounded : Icons.arrow_forward_rounded)
+        : AkeDugme(_gonderiliyor ? 'Gönderiliyor…' : 'Cevapla', basinca: (_secili == null || _gonderiliyor) ? null : _cevapla);
+    Widget not(TextAlign hiza) => Text(ipucu!, key: const ValueKey('soru-ipucu'), textAlign: hiza, style: TextStyle(color: t.murekkep2, fontSize: 14));
+    return Column(mainAxisSize: MainAxisSize.min, children: [if (ipucu != null) Padding(padding: const EdgeInsets.only(bottom: 8), child: not(TextAlign.center)), dugme]);
+  }
+
+  SikDurumu _secenekDurumu(int i) {
+    final s = _sonuc;
+    if (s == null) return SikDurumu.normal;
+    if (i == s.dogruSecenek) return SikDurumu.dogru;
+    if (i == _secili && !s.dogru) return SikDurumu.yanlis;
+    return SikDurumu.normal;
   }
 }
 
@@ -573,7 +579,7 @@ class _SecenekSatiri extends StatelessWidget {
   final String harf;
   final String metin;
   final bool secili;
-  final _SecenekDurumu durum;
+  final SikDurumu durum;
   final bool aktif;
   final bool soluk;
   final VoidCallback basinca;
@@ -581,26 +587,7 @@ class _SecenekSatiri extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.ake;
-    Color zemin = t.kart, kenar = t.cizgiGuclu, rozetZemin = t.girinti, rozetYazi = t.murekkep2;
-    if (durum == _SecenekDurumu.dogru) {
-      zemin = t.dogruZemin;
-      kenar = t.dogru;
-      rozetZemin = t.dogru;
-      rozetYazi = t.koyu ? AkeTok.murekkepSabit : Colors.white;
-    } else if (durum == _SecenekDurumu.yanlis) {
-      zemin = t.yanlisZemin;
-      kenar = t.yanlis;
-      rozetZemin = t.yanlis;
-      rozetYazi = t.koyu ? AkeTok.murekkepSabit : Colors.white;
-    } else if (secili) {
-      zemin = t.mercanYumusak;
-      kenar = t.mercan;
-      rozetZemin = t.mercan;
-      rozetYazi = t.mercanUstu;
-    }
-    final vurgulu = secili || durum != _SecenekDurumu.normal;
-    final etiket = durum == _SecenekDurumu.dogru ? ', doğru cevap' : (durum == _SecenekDurumu.yanlis ? ', yanlış seçim' : (secili ? ', seçili' : ''));
+    final etiket = durum == SikDurumu.dogru ? ', doğru cevap' : (durum == SikDurumu.yanlis ? ', yanlış seçim' : (secili ? ', seçili' : ''));
     return Semantics(
       selected: secili,
       label: '$harf şıkkı: ${matOkunus(metin)}$etiket',
@@ -610,29 +597,7 @@ class _SecenekSatiri extends StatelessWidget {
           child: AnimatedOpacity(
             opacity: soluk ? 0.78 : 1, // 0.62 iken koyu temada harf kontrastı 4,8:1 (silik); 0.78 ile 6,8:1
             duration: gecisSuresi(context, const Duration(milliseconds: 200), solma: true),
-            child: AnimatedContainer(
-              duration: gecisSuresi(context, const Duration(milliseconds: 180)),
-              curve: Curves.easeOut,
-              constraints: const BoxConstraints(minHeight: 56),
-              padding: EdgeInsets.symmetric(horizontal: vurgulu ? 11 : 12, vertical: 10),
-              decoration: BoxDecoration(color: zemin, borderRadius: BorderRadius.circular(14), border: Border.all(color: kenar, width: vurgulu ? 2 : 1)),
-              child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-                AnimatedContainer(
-                  duration: gecisSuresi(context, const Duration(milliseconds: 180)),
-                  width: 32,
-                  height: 32,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(color: rozetZemin, shape: BoxShape.circle),
-                  child: durum == _SecenekDurumu.dogru
-                      ? Icon(Icons.check_rounded, size: 19, color: rozetYazi)
-                      : durum == _SecenekDurumu.yanlis
-                          ? Icon(Icons.close_rounded, size: 19, color: rozetYazi)
-                          : Text(harf, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: rozetYazi)),
-                ),
-                const SizedBox(width: 12),
-                Expanded(child: MatMetin(metin, stil: const TextStyle(fontSize: 16, height: 1.4))),
-              ]),
-            ),
+            child: SikCizimi(harf: harf, metin: metin, secili: secili, durum: durum, alcak: yatayTelefon(context)),
           ),
         ),
       ),
@@ -658,44 +623,23 @@ class _GeriBildirim extends StatelessWidget {
     final t = context.ake;
     final d = sonuc.dogru;
     final renk = d ? t.dogru : t.yanlis;
-    final harf = (sonuc.dogruSecenek >= 0 && sonuc.dogruSecenek < 5) ? soru.harf(sonuc.dogruSecenek) : '?';
     // Yalnız GERÇEK alanlar ayrı satır olur: doğru şık (a), senin şıkkın (seçim), çözüm (x). Veride olmayan bölüm (Neden?, Diğer şıklar) uydurulmaz.
     return Semantics(
       liveRegion: true,
-      child: Container(
-        width: double.infinity,
-        decoration: BoxDecoration(color: t.kart, borderRadius: BorderRadius.circular(16), border: Border.all(color: renk)),
-        clipBehavior: Clip.antiAlias,
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          // Renkli şerit yalnız sonucu söyler; uzun metin renkli zeminde DEĞİL, okunaklı kart yüzeyinde.
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-            color: d ? t.dogruZemin : t.yanlisZemin,
-            child: Row(children: [
-              Icon(d ? Icons.check_circle_rounded : Icons.cancel_rounded, color: renk),
-              const SizedBox(width: 8),
-              Expanded(child: Text(d ? 'Doğru!' : 'Yanlış — doğru cevap $harf', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 18, color: renk))),
-            ]),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('Doğru cevap: ${_sikSatiri(sonuc.dogruSecenek)}', key: const ValueKey('geri-dogru'), style: TextStyle(color: t.dogru, fontWeight: FontWeight.w700, height: 1.4)),
-              if (!d && secilen >= 0) ...[
-                const SizedBox(height: 4),
-                Text('Senin cevabın: ${_sikSatiri(secilen)}', key: const ValueKey('geri-senin'), style: TextStyle(color: t.yanlis, fontWeight: FontWeight.w600, height: 1.4)),
-              ],
-              if (sonuc.aciklama != null) ...[
-                const SizedBox(height: 14),
-                Text('AÇIKLAMA', style: TextStyle(color: t.murekkep3, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.1)),
-                const SizedBox(height: 6),
-                MatMetin(sonuc.aciklama!, stil: const TextStyle(height: 1.6, fontSize: 15.5)),
-              ],
-            ]),
-          ),
-        ]),
-      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(d ? 'Doğru!' : 'Yanlış', key: const ValueKey('geri-baslik'), style: TextStyle(fontWeight: FontWeight.w700, fontSize: 19, letterSpacing: -0.2, color: renk)),
+        const SizedBox(height: 4),
+        Text('Doğru cevap: ${_sikSatiri(sonuc.dogruSecenek)}', key: const ValueKey('geri-dogru'), style: TextStyle(color: t.murekkep, fontWeight: FontWeight.w600, height: 1.4)),
+        if (!d && secilen >= 0) ...[
+          const SizedBox(height: 2),
+          Text('Senin cevabın: ${_sikSatiri(secilen)}', key: const ValueKey('geri-senin'), style: TextStyle(color: t.murekkep2, height: 1.4)),
+        ],
+        if (sonuc.aciklama != null) ...[
+          const SizedBox(height: 14),
+          MatMetin(sonuc.aciklama!, key: const ValueKey('geri-cozum'), stil: AkeYazi.cozum),
+        ],
+        const SizedBox(height: 10),
+      ]),
     );
   }
 }
@@ -718,48 +662,37 @@ class SonucEkrani extends StatelessWidget {
   /// Yanlış defteri tekrarı: aynı liste hemen yeniden açılmaz (sıradaki tekrar günü sunucuda belirlenir), "Yeni N soru" gösterilmez.
   final bool tekrar;
   final List<String>? haric;
-  const SonucEkrani({super.key, required this.model, required this.sonuc, this.oturum, this.yeni = false, this.ders, this.konu, this.zorluk, this.ara, this.adet = 10, this.stok, this.donusEtiketi, this.donusBildir, this.tekrar = false, this.haric});
+  final String? karisik;
+  const SonucEkrani({super.key, required this.model, required this.sonuc, this.oturum, this.yeni = false, this.ders, this.konu, this.zorluk, this.ara, this.adet = 10, this.stok, this.donusEtiketi, this.donusBildir, this.tekrar = false, this.haric, this.karisik});
 
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
     final toplam = sonuc.dogru + sonuc.yanlis;
-    final oran = toplam == 0 ? 0.0 : sonuc.dogru / toplam;
-    final halka = 132 * (MediaQuery.textScalerOf(context).scale(14) / 14).clamp(1.0, 2.0).toDouble(); // büyük yazıda halka içindeki sayı taşmasın
     final sayfa = AkeSayfa(
       baslik: 'Sonuç',
       geriGoster: false,
       govde: ListView(padding: const EdgeInsets.fromLTRB(16, 18, 16, 24), children: [
-        KartKutu(
-          padding: const EdgeInsets.all(22),
-          child: Column(children: [
-            SizedBox(
-              width: halka,
-              height: halka,
-              child: Stack(alignment: Alignment.center, children: [
-                SizedBox(width: halka, height: halka, child: CircularProgressIndicator(value: oran, strokeWidth: 9, strokeCap: StrokeCap.round, color: oran >= 0.5 ? t.dogru : t.mercan, backgroundColor: t.girinti)),
-                Column(mainAxisSize: MainAxisSize.min, children: [
-                  Text('${sonuc.dogru} / $toplam', style: rakamStili(t.murekkep, 30)),
-                  Text('doğru', style: TextStyle(color: t.murekkep2, fontSize: 13)),
-                ]),
-              ]),
-            ),
-            const SizedBox(height: 16),
-            Text('${sonuc.yanlis} yanlış · ${sonuc.bos} boş', style: TextStyle(color: t.murekkep2)),
-          ]),
-        ),
+        Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
+          Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: Text('${sonuc.dogru} / $toplam', style: rakamStili(t.murekkep, 52)))),
+          const SizedBox(width: 10),
+          Text('doğru', style: TextStyle(color: t.murekkep2, fontSize: 18)),
+        ]),
+        const SizedBox(height: 12),
+        LinearProgressIndicator(value: toplam == 0 ? 0 : sonuc.dogru / toplam, minHeight: 4, color: t.dogru, backgroundColor: t.cizgi),
+        const SizedBox(height: 10),
+        Text('${sonuc.yanlis} yanlış, ${sonuc.bos} boş', style: TextStyle(color: t.murekkep2)),
         const SizedBox(height: 14),
         ListenableBuilder(
           listenable: model.senkron,
           builder: (context, _) {
             final s = model.senkron;
             if (s.durum == SenkronDurumu.kaydediliyor) {
-              return KartKutu(child: Row(children: [SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: t.mercan)), const SizedBox(width: 12), const Expanded(child: Text('İlerlemen hesabına kaydediliyor…'))]));
+              return KartKutu(padding: const EdgeInsets.only(top: 14), child: Row(children: [SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: t.murekkep)), const SizedBox(width: 12), const Expanded(child: Text('İlerlemen hesabına kaydediliyor…'))]));
             }
             if (s.durum == SenkronDurumu.bekliyor) {
               return KartKutu(
                 renk: t.uyariZemin,
-                kenar: t.uyari,
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('İlerlemen henüz hesabına yazılamadı (${s.bekleyenSayisi} kayıt bekliyor).', style: TextStyle(color: t.uyari, fontWeight: FontWeight.w600)),
                   const SizedBox(height: 4),
@@ -770,9 +703,8 @@ class SonucEkrani extends StatelessWidget {
               );
             }
             return KartKutu(
-              renk: t.dogruZemin,
-              kenar: t.dogru,
-              child: Row(children: [Icon(Icons.cloud_done_rounded, color: t.dogru), const SizedBox(width: 12), const Expanded(child: Text('İlerlemen hesabına kaydedildi.', style: TextStyle(fontWeight: FontWeight.w600)))]),
+              padding: const EdgeInsets.only(top: 14),
+              child: Row(children: [Icon(Icons.check_rounded, size: 20, color: t.dogru), const SizedBox(width: 10), Expanded(child: Text('İlerlemen hesabına kaydedildi.', style: TextStyle(color: t.murekkep2)))]),
             );
           },
         ),
@@ -782,7 +714,7 @@ class SonucEkrani extends StatelessWidget {
           AkeDugme(donusEtiketi!, key: const ValueKey('sonuc-don'), simge: Icons.arrow_back_rounded, basinca: () => Navigator.of(context).pop()),
           const SizedBox(height: 12),
         ],
-        if (!tekrar) AkeDugme('Yeni ${stoklaSinirla(adet, stok)} soru', tur: donusEtiketi != null ? DugmeTuru.cizgili : DugmeTuru.dolu, basinca: () => Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: model, ders: ders, konu: konu, zorluk: zorluk, ara: ara, adet: adet, stok: stok, donusEtiketi: donusEtiketi, donusBildir: donusBildir, haric: haric))), simge: Icons.refresh_rounded),
+        if (!tekrar) AkeDugme('Yeni ${stoklaSinirla(adet, stok)} soru', tur: donusEtiketi != null ? DugmeTuru.cizgili : DugmeTuru.dolu, basinca: () => Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: model, ders: ders, konu: konu, zorluk: zorluk, ara: ara, adet: adet, stok: stok, donusEtiketi: donusEtiketi, donusBildir: donusBildir, haric: haric, karisik: karisik))), simge: Icons.refresh_rounded),
         if (!tekrar) const SizedBox(height: 12),
         AkeDugme('Gelişimimi gör', tur: DugmeTuru.cizgili, basinca: () {
           Navigator.of(context).popUntil((r) => r.isFirst);

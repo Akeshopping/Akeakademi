@@ -45,6 +45,9 @@ Future<UygulamaModeli> _ac(WidgetTester t, SahteSunucu s, BellekAyar ayar, {doub
   return m;
 }
 
+/// Önerilecek konu yok: kart günlük hedefe düşer. Konu önerisi: oneri_test.dart.
+const _bosHavuz = {'toplam': 0, 'dersler': <String, dynamic>{}};
+
 Map<String, dynamic> _alanlar({required int cozulen, bool gorevBitti = false, bool denemeBugun = false}) {
   final simdi = DateTime.now();
   return {
@@ -180,7 +183,7 @@ void main() {
       m.menuyeGit(MenuSayfasi.ayarlar);
       await t.pumpAndSettle();
       await t.scrollUntilVisible(find.byKey(const ValueKey('cam-aciklama')), 300, scrollable: find.byType(Scrollable).first);
-      expect(find.textContaining('okunur, opak'), findsOneWidget);
+      expect(find.textContaining('yüzeyler opak gösteriliyor'), findsOneWidget);
       expect(m.cam, 'berrak', reason: 'kullanıcı seçimi silinmez; yalnız gösterim opaklaşır');
     });
 
@@ -202,22 +205,23 @@ void main() {
 
   group('Ana sayfa · odak kartı durumları (sahte sunucu verisi)', () {
     testWidgets('sıradaki adım: tek odak kartı, program listesi aynı görevi tekrar etmez, eylem çalışır', (t) async {
-      final s = SahteSunucu()..veriAlanlari = _alanlar(cozulen: 5);
+      final s = SahteSunucu()..ozetOzel = _bosHavuz..veriAlanlari = _alanlar(cozulen: 5);
       final m = await _ac(t, s, BellekAyar({'acilis': 'kapali'}), h: 1600);
       expect(find.byKey(const ValueKey('rota-odagi')), findsOneWidget);
-      expect(find.text('SIRADAKİ'), findsOneWidget);
-      expect(find.text('20 soru çöz'), findsOneWidget, reason: 'odak kartında bir kez; program listesinde yok');
+      expect(find.byKey(const ValueKey('rota-odagi-sirada')), findsOneWidget);
+      expect(find.text('15 soru kaldı'), findsOneWidget, reason: 'odak kartında bir kez; program listesinde yok');
       await t.tap(find.byKey(const ValueKey('rota-odagi-eylem')));
       await t.pumpAndSettle();
-      expect(m.sekme, 1, reason: 'eylem Soru çöz sekmesini açar');
+      expect(find.byType(SoruEkrani), findsOneWidget, reason: 'öneri kalmadıysa eylem karışık testi doğrudan açar (site kuralı; ayrıntı karisik_test_test.dart)');
+      expect(m.sekme, 0);
     });
 
     testWidgets('gün tamam: günlük hedef bitince haftalık mini deneme beklemeden "adımlar tamam" der; mini deneme ayrı satırda kalır', (t) async {
-      final s = SahteSunucu()..veriAlanlari = _alanlar(cozulen: 20, gorevBitti: true);
+      final s = SahteSunucu()..ozetOzel = _bosHavuz..veriAlanlari = _alanlar(cozulen: 20, gorevBitti: true);
       final m = await _ac(t, s, BellekAyar({'acilis': 'kapali'}), h: 1600);
-      expect(find.text('Bugünkü adımlar tamam'), findsOneWidget, reason: 'haftalık madde günü tamamlanmamış göstermez');
-      expect(find.textContaining('Haftalık mini deneme de hazır'), findsOneWidget);
-      expect(find.text('1/1 tamam'), findsOneWidget, reason: 'sayaç yalnız günlük maddeleri sayar');
+      expect(find.text('Hedef tamam'), findsOneWidget, reason: 'haftalık madde günü tamamlanmamış göstermez');
+      expect(find.textContaining('Haftalık mini deneme hazır'), findsOneWidget);
+      expect(find.byKey(const ValueKey('program-sayaci')), findsNothing, reason: 'sayaç yalnız günlük adımları sayar; bugün başka günlük adım yok');
       expect(find.text('Mini deneme'), findsOneWidget, reason: 'haftalık madde listede ayrı satır olarak durur');
       await t.tap(find.byKey(const ValueKey('rota-odagi-eylem')));
       await t.pumpAndSettle();
@@ -225,20 +229,20 @@ void main() {
     });
 
     testWidgets('gün tamam: bugün mini deneme de yapıldıysa satır "Tamam" görünür ve sayaç değişmez', (t) async {
-      final s = SahteSunucu()..veriAlanlari = _alanlar(cozulen: 20, gorevBitti: true, denemeBugun: true);
+      final s = SahteSunucu()..ozetOzel = _bosHavuz..veriAlanlari = _alanlar(cozulen: 20, gorevBitti: true, denemeBugun: true);
       await _ac(t, s, BellekAyar({'acilis': 'kapali'}), h: 1600);
-      expect(find.text('Bugünkü adımlar tamam'), findsOneWidget);
-      expect(find.textContaining('Haftalık mini deneme de hazır'), findsNothing);
-      expect(find.text('1/1 tamam'), findsOneWidget);
+      expect(find.text('Hedef tamam'), findsOneWidget);
+      expect(find.textContaining('Haftalık mini deneme hazır'), findsNothing);
+      expect(find.byKey(const ValueKey('program-sayaci')), findsNothing);
       expect(find.text('Mini deneme'), findsOneWidget);
       expect(find.text('Tamam'), findsWidgets);
     });
 
-    testWidgets('hiç çalışma verisi yok (hesap okundu): ilk adım "SIRADAKİ" kalır, "Henüz çalışma verin yok" der, hata gibi görünmez', (t) async {
-      final s = SahteSunucu()..veriAlanlari = _alanlar(cozulen: 0);
+    testWidgets('hiç çalışma verisi yok (hesap okundu): ilk adım söylenir ve düğmesi vardır, hata gibi görünmez', (t) async {
+      final s = SahteSunucu()..ozetOzel = _bosHavuz..veriAlanlari = _alanlar(cozulen: 0);
       final m = await _ac(t, s, BellekAyar({'acilis': 'kapali'}), h: 1600);
-      expect(find.text('SIRADAKİ'), findsOneWidget);
-      expect(find.textContaining('Henüz çalışma verin yok'), findsOneWidget);
+      expect(find.text('Bir konu seçip başla'), findsOneWidget);
+      expect(find.text('İlk soruyu çöz'), findsOneWidget);
       expect(find.text('Çalışma verin yüklenemedi'), findsNothing);
       expect(find.text('Tekrar dene'), findsNothing);
       await t.tap(find.byKey(const ValueKey('rota-odagi-eylem')));
@@ -251,7 +255,8 @@ void main() {
       final m = await _ac(t, s, BellekAyar({'acilis': 'kapali'}), h: 1600);
       expect(find.text('Çalışma verin yüklenemedi'), findsOneWidget);
       expect(find.text('Çalışmaya başla'), findsNothing, reason: 'hata, "henüz veri yok" gibi gösterilmez');
-      expect(find.textContaining('Henüz çalışma verin yok'), findsNothing);
+      expect(find.text('Bir konu seçip başla'), findsNothing);
+      expect(find.byKey(const ValueKey('hedef-sayisi')), findsNothing, reason: 'okunamayan ilerleme 0 gibi gösterilmez');
       expect(find.text('Hesap verin getirilemedi'), findsNothing, reason: 'eski metin ve ikinci hata kartı yok');
       // Yeniden dene: sunucu düzelince program gelir.
       s.veriHata = false;
@@ -259,7 +264,7 @@ void main() {
       await gorunurDokun(t, find.byKey(const ValueKey('rota-odagi-eylem')));
       await t.pumpAndSettle();
       expect(find.text('Çalışma verin yüklenemedi'), findsNothing);
-      expect(find.text('SIRADAKİ'), findsOneWidget);
+      expect(find.text('15 soru kaldı'), findsOneWidget);
       // İkinci eylem (yeniden hata): Soru çöz'e gider.
       expect(m.sekme, 0);
     });
@@ -292,7 +297,7 @@ void main() {
           final r = t.getRect(find.byKey(ValueKey(k)));
           expect(r.right, lessThanOrEqualTo(540), reason: '$k sol bölmede kalır');
         }
-        expect(t.getRect(find.text('Tekrar çözmeye değer')).left, greaterThanOrEqualTo(560), reason: 'sağ bölme izin sağında başlar');
+        expect(t.getRect(find.byKey(const ValueKey('hafta-karti'))).left, greaterThanOrEqualTo(560), reason: 'sağ bölme izin sağında başlar');
         expect(t.takeException(), isNull);
       });
     }
@@ -323,7 +328,7 @@ void main() {
       final s = SahteSunucu()..veriAlanlari = _alanlar(cozulen: 5);
       await _ac(t, s, BellekAyar({'acilis': 'kapali'}), h: 1600);
       expect(find.bySemanticsLabel('Ana sayfa'), findsWidgets);
-      expect(find.bySemanticsLabel(RegExp(r'20 soru çöz')), findsWidgets);
+      expect(find.bySemanticsLabel(RegExp(r'Bugün \d+ soru, hedef 20')), findsWidgets);
       final dugme = t.getSemantics(find.byKey(const ValueKey('rota-odagi-eylem')));
       expect(dugme.label, isNotEmpty);
       tutamak.dispose();
@@ -388,12 +393,12 @@ void main() {
       expect(_renk(t, c).a, 1.0);
     });
 
-    testWidgets('pasif düğmenin nedeni söylenir; seçince "Seçimin", cevaplayınca ipucu kalkar ve Sonraki/Bitir çıkar (davranış aynı)', (t) async {
+    testWidgets('pasif düğmenin nedeni söylenir; seçince harf işaretlenir ve açıklama kalkar, cevaplayınca ipucu kalkar ve Sonraki/Bitir çıkar (davranış aynı)', (t) async {
       await _soruAc(t, w: 390, h: 844, sec: false);
       expect(find.text('Cevaplamak için bir şık seç'), findsOneWidget);
       await t.tap(find.text('c'));
       await t.pump();
-      expect(find.textContaining('Seçimin:'), findsOneWidget);
+      expect(find.byKey(const ValueKey('secili-C')), findsOneWidget);
       expect(find.text('Cevaplamak için bir şık seç'), findsNothing);
       await t.tap(find.text('Cevapla'));
       await t.pumpAndSettle();

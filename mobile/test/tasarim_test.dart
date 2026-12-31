@@ -32,33 +32,26 @@ Future<void> sekme(WidgetTester t, int i) async {
 }
 
 void main() {
-  group('K amblemi (marka)', () {
-    test('şekil sitedeki path ile aynı kutuda: (6,6)–(58,60); evenodd ile K deliği boş', () {
+  group('Taş ve Işık işareti (önizleme)', () {
+    test('kemerli A 82×100 kutuda; içi boş kapı; KE yanında', () {
       final p = AkeAmblemYolu.olustur();
       final k = p.getBounds();
-      expect(k.left, closeTo(6, 0.01));
-      expect(k.top, closeTo(6, 0.01));
-      expect(k.right, closeTo(58, 0.01));
-      expect(k.bottom, closeTo(60, 0.01));
-      expect(p.fillType, PathFillType.evenOdd);
-      expect(p.contains(const Offset(50, 12)), isTrue, reason: 'K\'nin üstündeki dolu bölge');
-      expect(p.contains(const Offset(28, 50)), isFalse, reason: 'K gövdesi oyuk (evenodd)');
-      expect(p.contains(const Offset(10, 10)), isFalse, reason: 'sol üst köşe yuvarlak: dışarıda');
-      expect(p.contains(const Offset(8, 58)), isTrue, reason: 'sol alt köşe dik');
+      expect(k.left, closeTo(0, 0.5));
+      expect(k.top, closeTo(0, 0.5));
+      expect(k.right, closeTo(82, 0.5));
+      expect(k.bottom, closeTo(100, 0.5));
+      expect(p.contains(const Offset(41, 92)), isFalse, reason: 'kemerin içi boş: ışık oradan girer');
+      expect(p.contains(const Offset(2, 2)), isFalse, reason: 'üst köşe yuvarlak kemer');
+      final h = AkeAmblemYolu.harfler().getBounds();
+      expect(h.left, greaterThan(82), reason: 'KE kemerin sağında');
+      expect(h.right, closeTo(AkeAmblemYolu.tamGenislik, 1));
     });
 
-    test('gradyan renkleri gen_icons.py ile aynı', () {
-      expect(AkeAmblemRenk.koyuZemin.baslangic, const Color(0xFFF27D6D));
-      expect(AkeAmblemRenk.koyuZemin.bitis, const Color(0xFFFAD6D0));
-      expect(AkeAmblemRenk.acikZemin.baslangic, const Color(0xFFD94F43));
-      expect(AkeAmblemRenk.acikZemin.bitis, const Color(0xFFF27D6D));
-    });
-
-    testWidgets('amblem 52:54 oranında çizilir', (t) async {
+    testWidgets('işaret 82:100 oranında çizilir', (t) async {
       await t.pumpWidget(const Directionality(textDirection: TextDirection.ltr, child: Center(child: AkeAmblem(genislik: 104))));
       final boyut = t.getSize(find.byType(AkeAmblem));
       expect(boyut.width, 104);
-      expect(boyut.height, closeTo(108, 0.01));
+      expect(boyut.height, closeTo(104 * 100 / 82, 0.01));
     });
   });
 
@@ -92,7 +85,7 @@ void main() {
         await m.baslat();
         await t.pumpWidget(AkeUygulamasi(model: m));
         await t.pumpAndSettle();
-        expect(find.text('Bugünün programı'), findsOneWidget);
+        expect(find.text('Sıradaki adım'), findsOneWidget);
         for (var i = 0; i < 5; i++) {
           await sekme(t, i);
           expect(t.takeException(), isNull, reason: 'sekme $i');
@@ -186,10 +179,10 @@ void main() {
       expect(m.acilisOynat, isTrue);
       await t.pumpWidget(AkeUygulamasi(model: m));
       await t.pump();
-      expect(find.text('Geç'), findsOneWidget);
+      expect(find.text('Animasyonu geç'), findsOneWidget);
       expect(find.byType(AcilisKatmani), findsOneWidget);
       await t.pump(const Duration(milliseconds: 1100));
-      expect(find.text('Geç'), findsOneWidget, reason: 'ortasında hâlâ oynuyor');
+      expect(find.text('Animasyonu geç'), findsOneWidget, reason: 'ortasında hâlâ oynuyor');
       await t.pump(const Duration(milliseconds: 1200));
       await t.pump(const Duration(milliseconds: 300));
       await t.pump();
@@ -207,15 +200,16 @@ void main() {
 
     testWidgets('"Geç" hemen bitirir ve giriş ekranı kullanılabilir kalır (ve açılış görüldü sayılır)', (t) async {
       ekran(t, 320, yukseklik: 640);
-      final s = SahteSunucu(), m = model(s, ayar: const <String, String>{'acilis_tur': 'ake'}); // yeni kullanıcının varsayılanı artık Eşik Kapısı: esik_kapisi_test.dart
+      final s = SahteSunucu(), m = model(s, ayar: const <String, String>{'acilis_tur': 'ake'}); // yeni kullanıcının varsayılanı artık Eşik Kapısı: acilis_sahneleri_test.dart
       await m.baslat();
       await t.pumpWidget(AkeUygulamasi(model: m));
       await t.pump();
-      await t.tap(find.text('Geç'));
+      await t.tap(find.text('Animasyonu geç'));
       await t.pump();
       await t.pump(const Duration(milliseconds: 10));
       expect(find.byType(AcilisKatmani), findsNothing);
       expect(m.acilisOynat, isFalse);
+      await t.pump(const Duration(milliseconds: 310)); // geçişten sonraki 0,3 sn dokunuş alınmaz: hızlı ikinci dokunuş alttaki düğmeye düşmesin
       await t.tap(find.text('Ücretsiz başla'));
       await t.pumpAndSettle();
       expect(find.byType(TextField), findsOneWidget);
@@ -233,7 +227,7 @@ void main() {
       await t.pumpWidget(AkeUygulamasi(model: m));
       await t.pump();
       await t.pump();
-      expect(find.text('Geç'), findsNothing);
+      expect(find.text('Animasyonu geç'), findsNothing);
       expect(m.acilisOynat, isFalse);
       expect(find.text('Ücretsiz başla'), findsOneWidget);
     });

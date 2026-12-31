@@ -40,6 +40,10 @@ class _MentesedenAsagiDurumu extends State<MentesedenAsagi> {
   }
 }
 
+/// Durum ve gezinme çubuğu: sayfayla aynı yüzey, simgeler temaya göre koyu ya da açık.
+SystemUiOverlayStyle sistemCubugu(AkeTok t, {required Color alt}) => (t.koyu ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark)
+    .copyWith(statusBarColor: t.ustCubuk, systemNavigationBarColor: alt, systemNavigationBarIconBrightness: t.koyu ? Brightness.light : Brightness.dark);
+
 /// Avatar harfi (Türkçe büyük harf: i → İ, ı → I).
 String basHarf(String ad) {
   final s = ad.trim();
@@ -58,9 +62,9 @@ class Yukleniyor extends StatelessWidget {
     return MentesedenAsagi(child: Center(
       // Bölünmüş ekranın kısa penceresinde sığmazsa kaydırılır, taşmaz
       child: SingleChildScrollView(primary: false, child: Column(mainAxisSize: MainAxisSize.min, children: [
-        const AmblemKutu(boyut: 44),
+        const AkeAmblem(genislik: 30),
         const SizedBox(height: 18),
-        SizedBox(width: 120, child: LinearProgressIndicator(minHeight: 3, borderRadius: BorderRadius.circular(3), color: t.mercan, backgroundColor: t.cizgi)),
+        SizedBox(width: 120, child: LinearProgressIndicator(minHeight: 3, color: t.mercanDeko, backgroundColor: t.cizgi)),
         const SizedBox(height: 14),
         Text(metin, style: TextStyle(color: t.murekkep2)),
       ])),
@@ -95,13 +99,8 @@ class DurumKutusu extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 420),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Container(
-              width: 64,
-              height: 64,
-              decoration: BoxDecoration(color: t.mercanYumusak, borderRadius: BorderRadius.circular(20)),
-              child: Icon(simge, size: 30, color: t.mercan),
-            ),
-            const SizedBox(height: 18),
+            Icon(simge, size: 32, color: t.murekkep2),
+            const SizedBox(height: 14),
             Text(baslik, textAlign: TextAlign.center, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
             Text(aciklama, textAlign: TextAlign.center, style: TextStyle(color: t.murekkep2, height: 1.45)),
@@ -192,7 +191,7 @@ String kodDogrulaHataMetni(Object e) {
 /// Geniş ekranda gövdenin en çok genişliği (dp): ~70-80 karakterlik okunabilir satır.
 const double _okumaGenisligi = kOkumaSutunu;
 
-/// Alt sayfa iskeleti: koyu mürekkep üst çubuk (geri + başlık + isteğe bağlı sağ alan), gövde, isteğe bağlı alt eylem alanı.
+/// Alt sayfa iskeleti: üst çubuk (geri + başlık + isteğe bağlı sağ alan), gövde, isteğe bağlı alt eylem alanı.
 class AkeSayfa extends StatelessWidget {
   final String baslik;
   final Widget govde;
@@ -214,7 +213,7 @@ class AkeSayfa extends StatelessWidget {
     final mq = MediaQuery.paddingOf(context); // yatayda sağ/sol pay: çubuk zemini kenara kadar uzar, düğme ve yazılar sistem çubuğunun altında kalmaz (dikeyde 0)
     final kat = alt != null && altKatman && camYuzeyiHesapla(context, CamAlani.of(context)).cam;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light.copyWith(statusBarColor: t.ustCubuk, systemNavigationBarColor: alt != null ? t.kart : t.kagit, systemNavigationBarIconBrightness: t.koyu ? Brightness.light : Brightness.dark),
+      value: sistemCubugu(t, alt: alt != null ? t.kart : t.kagit),
       child: Scaffold(
         backgroundColor: t.kagit,
         body: Column(children: [
@@ -224,7 +223,7 @@ class AkeSayfa extends StatelessWidget {
             child: Container(
               constraints: const BoxConstraints(minHeight: 58), // büyük yazıda uzun konu adı 2 satıra yayılır (tam hâli görünür); normalde 58 dp
               padding: EdgeInsets.only(left: mq.left + (geriGoster ? 4 : 16), right: mq.right + 8),
-              decoration: BoxDecoration(border: Border(bottom: BorderSide(color: Colors.white.withValues(alpha: 0.08)))),
+              decoration: BoxDecoration(border: Border(bottom: BorderSide(color: t.cizgi))),
               child: Row(children: [
                 if (geriGoster)
                   MergeSemantics(child: Semantics(
@@ -232,10 +231,10 @@ class AkeSayfa extends StatelessWidget {
                     label: 'Geri',
                     child: AkeDokun(
                       basinca: () => Navigator.of(context).maybePop(),
-                      child: const SizedBox(width: 48, height: 48, child: Icon(Icons.arrow_back_rounded, color: AkeTok.porselen)),
+                      child: SizedBox(width: 48, height: 48, child: Icon(Icons.arrow_back_rounded, color: t.murekkep)),
                     ),
                   )),
-                Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 6), child: Text(baslik, maxLines: MediaQuery.textScalerOf(context).scale(1.0) >= 1.5 ? 2 : 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: AkeTok.porselen, fontSize: 17, fontWeight: FontWeight.w700)))),
+                Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 6), child: Text(baslik, maxLines: MediaQuery.textScalerOf(context).scale(1.0) >= 1.5 ? 2 : 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: t.murekkep, fontSize: 18, fontWeight: FontWeight.w700)))),
                 if (sag != null) sag!,
               ]),
             ),
@@ -266,7 +265,7 @@ class AkeSayfa extends StatelessWidget {
 const double kTabletEsik = 600; // bu genişlikten itibaren yan gezinme (bölünmüş pencerede dar kalırsa telefon düzeni)
 const double kOkumaSutunu = 720; // tek sütunda içerik en çok bu kadar; soru metni ve şıklar her zaman bu sütunda
 const double kGenisIcerik = 1120; // iki sütunlu sayfaların toplam üst sınırı
-const double _kSutunAra = 16;
+const double _kSutunAra = 32;
 
 /// Bir kartın okunabilir kalması için gereken en az sütun genişliği (yazı büyüdükçe artar).
 double enAzSutunGenisligi(BuildContext context) {
@@ -600,6 +599,95 @@ class BolunmezMetin extends StatelessWidget {
       return Text(metin, style: style, textAlign: textAlign, maxLines: maxLines, overflow: overflow, textScaler: kucuk);
     });
   }
+}
+
+/// Kare onay kutusu (web `.ck`): bitince mürekkep dolgulu. Yalnız görünümdür; dokunma alanı satırdır.
+class OnayKaresi extends StatelessWidget {
+  final bool dolu;
+  final bool belirgin;
+  const OnayKaresi({super.key, required this.dolu, this.belirgin = false});
+  @override
+  Widget build(BuildContext context) {
+    final t = context.ake;
+    return Container(
+      width: 22,
+      height: 22,
+      decoration: BoxDecoration(color: dolu ? t.murekkep : null, borderRadius: BorderRadius.circular(AkeKose.sm), border: Border.all(color: dolu || belirgin ? t.murekkep : t.cizgiGuclu, width: 1.5)),
+      child: dolu ? Icon(Icons.check_rounded, size: 17, color: t.kagit) : null,
+    );
+  }
+}
+
+/// Yuvarlak baş harf (web `.top .av`).
+class BasHarfi extends StatelessWidget {
+  final String harf;
+  const BasHarfi(this.harf, {super.key});
+  @override
+  Widget build(BuildContext context) {
+    final t = context.ake;
+    return Container(width: 48, height: 48, alignment: Alignment.center, decoration: BoxDecoration(color: t.girinti, shape: BoxShape.circle), child: Text(harf, textScaler: TextScaler.noScaling, style: TextStyle(color: t.murekkep, fontWeight: FontWeight.w700, fontSize: 19)));
+  }
+}
+
+/// Bölüm başlığı (web `.card h2`).
+class BolumBasligi extends StatelessWidget {
+  final String metin;
+  const BolumBasligi(this.metin, {super.key});
+  @override
+  Widget build(BuildContext context) => Semantics(header: true, child: BolunmezMetin(metin, style: TextStyle(color: context.ake.murekkep, fontSize: 18, fontWeight: FontWeight.w700, letterSpacing: -0.2, height: 1.25)));
+}
+
+/// Altı çizgili sekmeler (web `.subtabs`): seçili sekme mürekkep ve altında 2 dp çizgi. Sığmazsa yana kaydırılır. Hedef 48 dp.
+/// Soru çöz'de yalnız sunucu desteği olan sekmeler vardır: Konular, Soru ara, Paragraf.
+class AltCizgiliSekmeler extends StatelessWidget {
+  final List<String> adlar;
+  final int secili;
+  final ValueChanged<int> degisti;
+  final String anahtar;
+  const AltCizgiliSekmeler({super.key, required this.adlar, required this.secili, required this.degisti, required this.anahtar});
+  @override
+  Widget build(BuildContext context) {
+    final t = context.ake;
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(border: Border(bottom: BorderSide(color: t.cizgi))),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        primary: false,
+        child: Row(children: [
+          for (final (i, ad) in adlar.indexed)
+            Padding(
+              padding: EdgeInsets.only(right: i == adlar.length - 1 ? 0 : 24),
+              child: Semantics(
+                button: true,
+                selected: i == secili,
+                label: ad,
+                child: ExcludeSemantics(
+                  child: AkeDokun(
+                    basinca: () => degisti(i),
+                    child: Container(
+                      key: ValueKey('$anahtar$i'),
+                      constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(border: Border(bottom: BorderSide(color: i == secili ? t.murekkep : Colors.transparent, width: 2))),
+                      child: Text(ad, maxLines: 1, style: TextStyle(fontSize: 16, fontWeight: i == secili ? FontWeight.w700 : FontWeight.w400, color: i == secili ? t.murekkep : t.murekkep2)),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ]),
+      ),
+    );
+  }
+}
+
+/// Sayfa başlığı (web `.vhead h1`).
+class SayfaBasligi extends StatelessWidget {
+  final String metin;
+  const SayfaBasligi(this.metin, {super.key});
+  @override
+  Widget build(BuildContext context) => Semantics(header: true, child: BolunmezMetin(metin, style: TextStyle(color: context.ake.murekkep, fontSize: 29, fontWeight: FontWeight.w700, letterSpacing: -0.75, height: 1.1)));
 }
 
 /// Kart başlığı: başlık solda, sayı/etiket sağ uçta. İkisi yan yana sığmıyorsa etiket alt satıra iner; başlık yarım genişliğe sıkışmaz.

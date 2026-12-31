@@ -2,6 +2,7 @@
 import 'dart:convert';
 
 import 'package:ake_akademi/ui/gun_sorusu.dart';
+import 'package:ake_akademi/veri/gunun_konulari.dart';
 import 'package:ake_akademi/veri/katalog.dart';
 import 'package:ake_akademi/veri/modeller.dart';
 import 'package:flutter/material.dart';
@@ -51,7 +52,7 @@ void main() {
       await gorunurDokun(t, find.text('Cevapla'));
       await gorunurDokun(t, find.text('Bitir'));
       await gorunurDokun(t, find.text('Ana sayfaya dön'));
-      expect(find.textContaining('Bugünkü sorunu çözdün'), findsOneWidget);
+      expect(find.textContaining('Bugünkünü çözdün'), findsOneWidget);
       expect(s.istekler.where((r) => r.url.path == '/api/hesap/veri').length, greaterThan(veriOnce), reason: 'Ana sayfa kendini yeniledi');
       expect(await m.ayar.oku('gunsoru_u1'), isNotNull);
     });

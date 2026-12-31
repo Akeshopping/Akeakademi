@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../durum/ses.dart';
 import '../durum/uygulama.dart';
+import 'ortak.dart';
 import 'tema.dart';
 
 const String sesYokMetni = 'Telefonunda çevrimdışı ses bulunamadı. Telefonun metin okuma ayarlarından Türkçe sesi indirince çalışır.';
@@ -46,8 +47,8 @@ class SesDugmesi extends StatelessWidget {
                 width: 48,
                 height: 48,
                 alignment: Alignment.center,
-                decoration: BoxDecoration(color: okuyor ? t.mercanYumusak : null, borderRadius: BorderRadius.circular(10), border: Border.all(color: okuyor ? t.mercan : t.cizgiGuclu)),
-                child: Icon(okuyor ? Icons.stop_rounded : Icons.volume_up_rounded, size: 22, color: okuyor ? t.mercan : t.murekkep2),
+                decoration: BoxDecoration(color: okuyor ? t.girinti : null, borderRadius: BorderRadius.circular(AkeKose.md)),
+                child: Icon(okuyor ? Icons.stop_rounded : Icons.volume_up_rounded, size: 22, color: okuyor ? t.mercan : t.murekkep),
               ),
             ),
           ),
@@ -84,14 +85,14 @@ class _SesAyariState extends State<SesAyari> {
     return KartKutu(
       key: const ValueKey('ayar-ses'),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Sesli okuma', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+        const BolumBasligi('Sesli okuma'),
         const SizedBox(height: 6),
-        Text(_var == false ? sesYokMetni : 'Sorudaki hoparlör düğmesi soruyu ve şıkları, AI öğretmendeki düğme cevabı okur. Telefonunun kendi sesi kullanılır; metin internete gönderilmez.', key: ValueKey(_var == false ? 'ses-yok' : 'ses-aciklama'), style: TextStyle(color: t.murekkep2, height: 1.4)),
+        Text(_var == false ? sesYokMetni : 'Telefonunun kendi sesiyle okunur; metin internete gönderilmez.', key: ValueKey(_var == false ? 'ses-yok' : 'ses-aciklama'), style: TextStyle(color: t.murekkep2, height: 1.4)),
         if (_var == true) ...[
           const SizedBox(height: 12),
           ListenableBuilder(
             listenable: widget.ses,
-            builder: (context, _) => AkeDugme(widget.ses.okunan == 'dene' ? 'Durdur' : 'Dene', key: const ValueKey('ses-dene'), kompakt: true, genis: false, tur: DugmeTuru.cizgili, simge: Icons.volume_up_rounded, basinca: () => widget.ses.oku('dene', 'Merhaba, soruları sana böyle okuyacağım.')),
+            builder: (context, _) => AkeDugme(widget.ses.okunan == 'dene' ? 'Durdur' : 'Dene', key: const ValueKey('ses-dene'), kompakt: true, genis: false, tur: DugmeTuru.cizgili, basinca: () => widget.ses.oku('dene', 'Merhaba, soruları sana böyle okuyacağım.')),
           ),
         ],
       ]),

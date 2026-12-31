@@ -5,14 +5,13 @@ import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/material.dart';
 
 import '../durum/uygulama.dart';
-import '../veri/deneme_plani.dart';
 import '../veri/hesap_verisi.dart';
 import '../veri/modeller.dart';
 import '../veri/katalog.dart';
 import '../veri/yanlis_defteri.dart';
-import 'deneme.dart' show DenemeEkrani, denemeSuresiDk;
 import 'esik.dart';
 import 'gun_sorusu.dart';
+import 'karisik_test.dart';
 import 'ortak.dart';
 import 'plan.dart';
 import 'soru.dart';
@@ -60,8 +59,12 @@ class _AnaSayfaState extends State<AnaSayfa> {
   }
 
   Future<HesapVerisi> _yukle() async {
-    final v = await widget.model.hesapVerisi();
+    final m = widget.model;
+    // Program, soru havuzunu ve paketi de okur. Hesap verisiyle birlikte istenir; geç kalırlarsa ana sayfa beklemez, gelince kendiliğinden yenilenir.
+    final yan = Future.wait<void>([m.havuzuOku(), if (m.hesapDurumu == null) m.planiTazele(), m.gununKonulariniOku()]);
+    final v = await m.hesapVerisi();
     widget.veriGeldi(v);
+    await yan.timeout(const Duration(milliseconds: 1500), onTimeout: () => const <void>[]);
     _tanisma = v.tanismaTamam || !AnaSayfa.tanismaAcik ? null : (_tanisma ?? v); // yazılan taslak, sayfa yenilenince kaybolmaz
     return v;
   }
@@ -119,10 +122,10 @@ class _AnaSayfaState extends State<AnaSayfa> {
             ust: [
               DevamKarti(key: ValueKey('devam-${widget.model.kullanici?.id}'), model: widget.model),
               ListenableBuilder(listenable: widget.model, builder: (_, __) => _RotaOdagi(model: widget.model, veri: v, durum: durum, hata: s.error, tekrar: _yenile)),
-              if (_tanisma != null) Padding(padding: const EdgeInsets.only(top: 14), child: Tanisma(key: const ValueKey('tanisma'), model: widget.model, veri: _tanisma!, bitti: _tanismaBitti)),
+              if (_tanisma != null) Padding(padding: const EdgeInsets.only(top: 28), child: Tanisma(key: const ValueKey('tanisma'), model: widget.model, veri: _tanisma!, bitti: _tanismaBitti)),
             ],
             sol: sol,
-            sag: [...sag, const SizedBox(height: 14), const _MobildeYok()],
+            sag: [...sag, const SizedBox(height: 28), const _MobildeYok()],
           );
         },
       ),
@@ -133,33 +136,33 @@ class _AnaSayfaState extends State<AnaSayfa> {
     final t = context.ake;
     final zayif = zayifKonular(v.konular);
     return (<Widget>[
-      const SizedBox(height: 14),
-      _Program(model: widget.model, veri: v, gorevIsaretle: _gorevIsaretle, mesgul: _gorevMesgul),
-      const SizedBox(height: 14),
+      const SizedBox(height: 28),
+      ListenableBuilder(listenable: widget.model, builder: (_, __) => _Program(model: widget.model, veri: v, gorevIsaretle: _gorevIsaretle, mesgul: _gorevMesgul)),
+      const SizedBox(height: 28),
       GunSorusuKarti(key: const ValueKey('gun-sorusu'), model: widget.model, veri: v),
       ], <Widget>[
-      const SizedBox(height: 14),
+      const SizedBox(height: 28),
+      ListenableBuilder(listenable: widget.model, builder: (_, __) => HaftaKarti(veri: v, hedef: widget.model.gunlukHedef(v))),
+      const SizedBox(height: 28),
       KartKutu(
-        padding: const EdgeInsets.fromLTRB(18, 18, 18, 8),
+        padding: const EdgeInsets.only(top: 18),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text('Tekrar çözmeye değer', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
-          const SizedBox(height: 4),
-          Text('En az 5 soru çözdüğün ve doğru oranın %70\'in altında kalan konular.', style: TextStyle(color: t.murekkep2, fontSize: 13, height: 1.4)),
-          const SizedBox(height: 6),
+          const BolumBasligi('Tekrar et'),
           if (zayif.isEmpty)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 14),
-              child: Text(v.konular.any((k) => k.konu.isNotEmpty && k.cozulen >= kZayifEnAzSoru) ? 'Şu an %70\'in altında konun yok.' : 'Henüz yeterli çözümün yok. Bir konudan en az 5 soru çözünce burada değerlendirilir.', style: TextStyle(color: t.murekkep3, height: 1.4)),
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(v.konular.any((k) => k.konu.isNotEmpty && k.cozulen >= kZayifEnAzSoru) ? 'Zayıf görünen konun yok.' : 'Soru çözdükçe burada görünür.', style: TextStyle(color: t.murekkep2, height: 1.4)),
             )
           else
-            for (final k in zayif.take(3)) _KonuSatiri(konu: k, model: widget.model),
+            for (final (i, k) in zayif.take(3).indexed) _KonuSatiri(konu: k, model: widget.model, ilk: i == 0),
+          const KisaBilgi(baslik: 'Neye göre?', metin: 'En az 5 soru çözdüğün ve doğru oranın %70\'in altında kalan konular.'),
         ]),
       ),
     ]);
   }
 }
 
-/// Sitedeki "Bugünün programı": günlük hedef, zayıf konular (10 soru), plandaki bugünkü görevler ve haftalık mini deneme.
+/// Web ana sayfasındaki günlük adımlar: günlük hedef, günün iki konusu (zayıf ya da önerilen, 10 soru), plandaki bugünkü görevler ve haftalık mini deneme.
 /// Hepsi hesaptaki gerçek veriden hesaplanır; "Sıradaki" ilk bitmemiş maddedir.
 class ProgramMaddesi {
   final String baslik;
@@ -168,32 +171,37 @@ class ProgramMaddesi {
   final String eylem; // Çöz / Başla
   final VoidCallback? calistir;
   final String? ders;
+  /// Bu konuda çözülecek soru yok (havuz özeti okunduysa bilinir): satır listede kalır ama "sırada" olmaz (web `siradakiCalisma`).
+  final bool sorusuz;
   final String? gorevKimligi;
   /// Haftalık madde (mini deneme): listede görünür ama günün tamamlanmasını beklemez (web `gunlukProgram` ile aynı kural).
   final bool haftalik;
-  const ProgramMaddesi({required this.baslik, required this.alt, required this.bitti, required this.eylem, this.calistir, this.ders, this.gorevKimligi, this.haftalik = false});
+  /// Günlük soru hedefi: sayısı zaten kapı kartında büyük yazılır, listede ayrıca satır olmaz.
+  final bool hedef;
+  const ProgramMaddesi({required this.baslik, required this.alt, required this.bitti, required this.eylem, this.calistir, this.ders, this.sorusuz = false, this.gorevKimligi, this.haftalik = false, this.hedef = false});
 }
 
 List<ProgramMaddesi> programMaddeleri(HesapVerisi v, DateTime simdi, {required UygulamaModeli model, required BuildContext context}) {
-  final bugun = v.bugun(simdi);
+  final bugun = v.bugun(simdi), hedef = model.gunlukHedef(v);
   final cikti = <ProgramMaddesi>[];
   cikti.add(ProgramMaddesi(
-    baslik: '${v.gunlukHedef} soru çöz',
-    alt: 'Bugün ${bugun.soru}/${v.gunlukHedef}',
-    bitti: bugun.soru >= v.gunlukHedef,
+    baslik: '$hedef soru çöz',
+    alt: 'Bugün ${bugun.soru}/$hedef',
+    bitti: bugun.soru >= hedef,
     eylem: 'Çöz',
-    calistir: () => model.sekmeGit(1),
+    hedef: true,
+    calistir: () => unawaited(karisikTestBaslat(context, model)),
   ));
-  final zayif = zayifKonular(v.konular);
-  for (final k in zayif.take(2)) {
-    final n = bugun.konuSayisi['${k.ders}|${k.konu}'] ?? 0;
+  for (final (ders, konu) in model.gununKonulari(v, simdi)) {
+    final n = bugun.konuSayisi['$ders|$konu'] ?? 0;
     cikti.add(ProgramMaddesi(
-      baslik: '${Katalog.dersAdi(k.ders)}: ${k.konu}',
+      baslik: '${Katalog.dersAdi(ders)}: $konu',
       alt: '10 soru, bugün ${n > 10 ? 10 : n}/10',
       bitti: n >= 10,
       eylem: 'Çöz',
-      ders: k.ders,
-      calistir: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: model, ders: k.ders, konu: k.konu))),
+      ders: ders,
+      sorusuz: model.konudaSoruYok(ders, konu),
+      calistir: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: model, ders: ders, konu: konu))),
     ));
   }
   final tekrar = v.tekrarBekleyen(simdi);
@@ -222,6 +230,61 @@ List<ProgramMaddesi> programMaddeleri(HesapVerisi v, DateTime simdi, {required U
   return cikti;
 }
 
+/// Kapı kartındaki ana düğmenin götüreceği adım (web `siradakiCalisma`): önce sorusu olan konu, sonra tekrar ve kart, en son günlük hedef.
+/// Haftalık deneme buraya girmez. Hepsi bittiyse null.
+ProgramMaddesi? siradakiAdim(List<ProgramMaddesi> l) {
+  final acik = l.where((m) => !m.bitti && !m.haftalik);
+  return acik.where((m) => m.ders != null && !m.sorusuz).firstOrNull ?? acik.where((m) => m.ders == null && !m.hedef).firstOrNull ?? acik.where((m) => m.hedef).firstOrNull;
+}
+
+/// Pazartesi'den bugüne çözülen soru; sütun boyu günlük hedefe göredir (web `haftaKart`).
+class HaftaKarti extends StatelessWidget {
+  final HesapVerisi veri;
+  final int hedef;
+  const HaftaKarti({super.key, required this.veri, required this.hedef});
+  static const _gunler = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+  @override
+  Widget build(BuildContext context) {
+    final t = context.ake, simdi = DateTime.now(), bugun = simdi.weekday - 1;
+    int? soru(int i) => i > bugun ? null : veri.gunluk[HesapVerisi.gunAnahtari(DateTime(simdi.year, simdi.month, simdi.day - bugun + i))]?.soru ?? 0;
+    return KartKutu(
+      key: const ValueKey('hafta-karti'),
+      padding: const EdgeInsets.only(top: 18),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        BaslikSatiri(baslik: const BolumBasligi('Bu hafta'), yan: Text('Hedef $hedef', style: TextStyle(color: t.murekkep2, fontSize: 15))),
+        const SizedBox(height: 10),
+        Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+          for (var i = 0; i < 7; i++)
+            Expanded(
+              child: Semantics(
+                label: '${const ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'][i]}${soru(i) == null ? '' : ': ${soru(i)} soru'}',
+                child: ExcludeSemantics(
+                  child: Column(children: [
+                    Text((soru(i) ?? 0) > 0 ? '${soru(i)}' : '', maxLines: 1, textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3), style: rakamStili(t.murekkep, 13)),
+                    const SizedBox(height: 4),
+                    Container(
+                      height: 72,
+                      margin: const EdgeInsets.symmetric(horizontal: 6),
+                      alignment: Alignment.bottomCenter,
+                      decoration: BoxDecoration(border: Border(bottom: BorderSide(color: t.cizgiGuclu))),
+                      child: FractionallySizedBox(
+                        widthFactor: 0.64,
+                        heightFactor: (soru(i) ?? 0) == 0 ? 0 : (soru(i)! / math.max(1, hedef)).clamp(0.06, 1.0).toDouble(),
+                        child: ColoredBox(color: i == bugun ? t.murekkep : t.murekkep.withValues(alpha: 0.26)),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(_gunler[i], maxLines: 1, textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3), style: TextStyle(fontSize: 13, color: i == bugun ? t.murekkep : t.murekkep2, fontWeight: i == bugun ? FontWeight.w700 : FontWeight.w400)),
+                  ]),
+                ),
+              ),
+            ),
+        ]),
+      ]),
+    );
+  }
+}
+
 class _Program extends StatelessWidget {
   final UygulamaModeli model;
   final HesapVerisi veri;
@@ -233,40 +296,25 @@ class _Program extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.ake;
     final simdi = DateTime.now();
-    final bugun = veri.bugun(simdi);
     final maddeler = programMaddeleri(veri, simdi, model: model, context: context);
-    final gunNo = simdi.weekday - 1;
-    final gorevler = veri.plan.where((g) => g.gun == gunNo).toList();
-    final gunluk = maddeler.where((m) => !m.haftalik).toList();
-    final tamam = gunluk.where((m) => m.bitti).length;
-    final sira = maddeler.indexWhere((m) => !m.bitti && !m.haftalik);
-    final oran = (bugun.soru / veri.gunlukHedef).clamp(0.0, 1.0).toDouble();
-    final yuzde = bugun.soru == 0 ? 0 : (bugun.dogru * 100 / bugun.soru).round();
+    final sira = siradakiAdim(maddeler);
+    final liste = maddeler.where((m) => !m.hedef).toList();
+    final gunluk = liste.where((m) => !m.haftalik).toList();
+    final gorevler = veri.plan.where((g) => g.gun == simdi.weekday - 1).toList();
     return KartKutu(
       key: const ValueKey('bugunun-programi'),
-      padding: const EdgeInsets.fromLTRB(18, 18, 18, 10),
+      padding: const EdgeInsets.only(top: 18),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         BaslikSatiri(
-          baslik: const BolunmezMetin('Bugünün programı', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
-          yan: Text('$tamam/${gunluk.length} tamam', style: TextStyle(color: t.murekkep2, fontSize: 13)),
+          baslik: const BolumBasligi('Sıradaki adım'),
+          yan: gunluk.isEmpty ? const SizedBox.shrink() : Text('${gunluk.where((m) => m.bitti).length}/${gunluk.length}', key: const ValueKey('program-sayaci'), style: rakamStili(t.murekkep2, 15, agirlik: FontWeight.w400)),
         ),
-        const SizedBox(height: 12),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(6),
-          child: LinearProgressIndicator(value: oran, minHeight: 8, color: t.mercan, backgroundColor: t.girinti),
-        ),
-        const SizedBox(height: 10),
-        Text(
-          bugun.soru == 0 ? 'Bugün henüz soru çözmedin. İlk soru seni bekliyor.' : 'Bugün ${bugun.soru} soru çözdün · %$yuzde doğru',
-          style: TextStyle(color: t.murekkep2, fontSize: 13, height: 1.4),
-        ),
-        const SizedBox(height: 6),
-        // Sıradaki adım yukarıdaki odak kartında; burada yalnız kalan adımlar ve günün durumu (aynı iş iki kez büyük kart olmaz).
-        for (var i = 0; i < maddeler.length; i++) if (i != sira) _ProgramSatiri(madde: maddeler[i], siradaki: false),
+        const SizedBox(height: 4),
+        for (final (i, m) in liste.indexed) _ProgramSatiri(madde: m, siradaki: identical(m, sira), son: i == liste.length - 1),
+        if (liste.isEmpty && gorevler.isEmpty) Padding(padding: const EdgeInsets.only(top: 4), child: Text('Soru çözdükçe tekrar adımların burada görünür.', style: TextStyle(color: t.murekkep2, height: 1.4))),
         if (gorevler.isNotEmpty) ...[
-          const SizedBox(height: 10),
-          Text('Planındaki görevler', key: const ValueKey('plan-gorevleri'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
-          const SizedBox(height: 2),
+          const SizedBox(height: 14),
+          Text('Plan', key: const ValueKey('plan-gorevleri'), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: t.murekkep2)),
           for (final g in gorevler) _PlanSatiri(g: g, isaretle: gorevIsaretle, mesgul: mesgul, model: model),
         ],
       ]),
@@ -277,31 +325,32 @@ class _Program extends StatelessWidget {
 class _ProgramSatiri extends StatelessWidget {
   final ProgramMaddesi madde;
   final bool siradaki;
-  const _ProgramSatiri({required this.madde, required this.siradaki});
+  final bool son;
+  const _ProgramSatiri({required this.madde, required this.siradaki, required this.son});
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
-    final r = madde.ders == null ? null : dersRengi(context, madde.ders!);
+    // Dar ekranda büyük yazı: durum ya da düğme metnin altına iner, konu adı kesilmez.
+    final alta = MediaQuery.textScalerOf(context).scale(1.0) >= 1.5 && MediaQuery.sizeOf(context).width < kTabletEsik;
+    final Widget yan = madde.bitti || siradaki
+        ? Text(madde.bitti ? 'Tamam' : 'Sırada', style: TextStyle(color: t.murekkep2, fontSize: 15))
+        : AkeDugme(madde.eylem, kompakt: true, genis: false, tur: DugmeTuru.cizgili, basinca: madde.calistir);
     return Container(
       constraints: const BoxConstraints(minHeight: 60),
       padding: const EdgeInsets.symmetric(vertical: 8),
-      decoration: BoxDecoration(border: Border(top: BorderSide(color: t.cizgi))),
+      decoration: son ? null : BoxDecoration(border: Border(bottom: BorderSide(color: t.cizgi2))),
       child: Row(children: [
-        if (r != null) Container(width: 4, height: 38, margin: const EdgeInsets.only(right: 10), decoration: BoxDecoration(color: r.metin, borderRadius: BorderRadius.circular(2))),
-        Icon(madde.bitti ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded, size: 22, color: madde.bitti ? t.dogru : t.cizgiGuclu),
-        const SizedBox(width: 10),
+        OnayKaresi(dolu: madde.bitti, belirgin: siradaki),
+        const SizedBox(width: 14),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            if (siradaki) Text('SIRADAKİ', style: TextStyle(color: t.mercan, fontSize: 10.5, fontWeight: FontWeight.w800, letterSpacing: 0.6)),
-            Text(madde.baslik, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.w700, height: 1.25, decoration: madde.bitti ? TextDecoration.lineThrough : null, color: madde.bitti ? t.murekkep3 : t.murekkep)),
-            Text(madde.alt, style: TextStyle(color: t.murekkep2, fontSize: 12.5)),
+            Text(madde.baslik, maxLines: alta ? null : 2, overflow: alta ? null : TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16, height: 1.25, color: madde.bitti ? t.murekkep2 : t.murekkep)),
+            const SizedBox(height: 1),
+            Text(madde.alt, style: TextStyle(color: t.murekkep2, fontSize: 14, height: 1.3)),
+            if (alta) Padding(padding: const EdgeInsets.only(top: 6), child: yan),
           ]),
         ),
-        const SizedBox(width: 8),
-        if (madde.bitti)
-          Text('Tamam', style: TextStyle(color: t.murekkep3, fontSize: 13))
-        else
-          AkeDugme(madde.eylem, kompakt: true, genis: false, tur: siradaki ? DugmeTuru.dolu : DugmeTuru.cizgili, basinca: madde.calistir),
+        if (!alta) ...[const SizedBox(width: 8), yan],
       ]),
     );
   }
@@ -317,48 +366,46 @@ class _PlanSatiri extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.ake;
     final dersli = g.ders.isNotEmpty && !g.bitti;
-    return Container(
-      constraints: const BoxConstraints(minHeight: 56),
-      decoration: BoxDecoration(border: Border(top: BorderSide(color: t.cizgi))),
-      child: Row(children: [
-        Expanded(
-          child: Semantics(
-            button: true,
-            checked: g.bitti,
-            label: '${g.metin}, ${g.bitti ? 'tamamlandı' : 'tamamlanmadı'}. Değiştirmek için dokun.',
-            child: ExcludeSemantics(
-              child: AkeDokun(
-                basinca: mesgul ? null : () => isaretle(g.id, !g.bitti),
-                child: Container(
-                  key: ValueKey('ana-gorev-${g.id}'),
-                  constraints: const BoxConstraints(minHeight: 56),
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Row(children: [
-                    Icon(g.bitti ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded, size: 22, color: g.bitti ? t.dogru : t.cizgiGuclu),
-                    const SizedBox(width: 10),
-                    Flexible(
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(g.metin, style: TextStyle(fontWeight: FontWeight.w600, height: 1.3, decoration: g.bitti ? TextDecoration.lineThrough : null, color: g.bitti ? t.murekkep3 : t.murekkep)),
-                        if (g.ders.isNotEmpty || g.dakika > 0)
-                          Text([if (g.ders.isNotEmpty) Katalog.dersAdi(g.ders), if (g.dakika > 0) '${g.dakika} dk'].join(' · '), style: TextStyle(color: t.murekkep2, fontSize: 12.5)),
-                      ]),
-                    ),
-                  ]),
-                ),
+    return Row(children: [
+      Expanded(
+        child: Semantics(
+          button: true,
+          checked: g.bitti,
+          label: '${g.metin}, ${g.bitti ? 'tamamlandı' : 'tamamlanmadı'}. Değiştirmek için dokun.',
+          child: ExcludeSemantics(
+            child: AkeDokun(
+              basinca: mesgul ? null : () => isaretle(g.id, !g.bitti),
+              child: Container(
+                key: ValueKey('ana-gorev-${g.id}'),
+                constraints: const BoxConstraints(minHeight: 54),
+                padding: const EdgeInsets.symmetric(vertical: 7),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Padding(padding: const EdgeInsets.only(top: 1), child: OnayKaresi(dolu: g.bitti)),
+                  const SizedBox(width: 14),
+                  Flexible(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(g.metin, style: TextStyle(fontSize: 16, height: 1.3, color: g.bitti ? t.murekkep2 : t.murekkep)),
+                      if (g.ders.isNotEmpty || g.dakika > 0)
+                        Text.rich(TextSpan(children: [
+                          if (g.ders.isNotEmpty) WidgetSpan(alignment: PlaceholderAlignment.middle, child: Padding(padding: const EdgeInsets.only(right: 6), child: DersKaresi(dersRengi(context, g.ders).metin))),
+                          TextSpan(text: [if (g.ders.isNotEmpty) Katalog.dersAdi(g.ders), if (g.dakika > 0) '${g.dakika} dk'].join(', ')),
+                        ]), style: TextStyle(color: t.murekkep2, fontSize: 14)),
+                    ]),
+                  ),
+                ]),
               ),
             ),
           ),
         ),
-        if (dersli)
-          AkeDugme('Çöz', key: ValueKey('ana-gorev-coz-${g.id}'), kompakt: true, genis: false, tur: DugmeTuru.cizgili, basinca: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: model, ders: g.ders)))),
-      ]),
-    );
+      ),
+      if (dersli)
+        AkeDugme('Çöz', key: ValueKey('ana-gorev-coz-${g.id}'), kompakt: true, genis: false, tur: DugmeTuru.metin, basinca: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: model, ders: g.ders)))),
+    ]);
   }
 }
 
-/// "Bugünün tek sıradaki adımı": gerçek programdan hesaplanır (Merhaba kartı ve süs çizgisi yok).
-/// Durumlar: ilk/sıradaki adım, hepsi tamam, veri yok (yükleniyor/hata → yalnız "Soru çöz").
-/// Kaldığın yerden devam, bu kartın üstündeki [DevamKarti]'dır; ikisi aynı anda büyük eylem sunmaz.
+/// Kapı kartı: bugünkü soru sayısı, kalan ve tek ana eylem. Durumlar: sıradaki adım, ilk soru, hepsi tamam, okunuyor, okunamadı.
+/// Kaldığın yerden devam, bu kartın üstündeki [DevamKarti]'dır.
 enum _OdakDurumu { yukleniyor, hata, bos, veri }
 
 class _RotaOdagi extends StatelessWidget {
@@ -373,125 +420,117 @@ class _RotaOdagi extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.ake;
     final simdi = DateTime.now();
-    final tarih = model.sinavTarihi ?? veri?.sinavTarihi;
-    final kalan = tarih == null ? null : HesapVerisi.kalanGunTarih(tarih, simdi);
-    final kompakt = MediaQuery.textScalerOf(context).scale(1.0) >= 1.5;
-    final maddeler = veri == null ? <ProgramMaddesi>[] : programMaddeleri(veri!, simdi, model: model, context: context);
-    final sira = maddeler.indexWhere((m) => !m.bitti && !m.haftalik);
-    String baslik, alt, eylem;
+    final g = veri, hedef = g == null ? 0 : model.gunlukHedef(g);
+    // İlerleme okunmadıysa (yükleniyor/hata) sayı ve kapı çizilmez: "0" ya da "kapalı" gibi yanlış bir ilerleme gösterilmez.
+    final bilinen = g != null && hedef > 0 && (durum == _OdakDurumu.veri || durum == _OdakDurumu.bos);
+    final soru = bilinen ? g.bugun(simdi).soru : 0, kalan = bilinen ? math.max(0, hedef - soru) : 0;
+    String baslik = kalan > 0 ? '$kalan soru kaldı' : 'Hedef tamam', alt, eylem;
     VoidCallback? calistir;
-    String ust = 'SIRADAKİ';
     String? ikinci;
     VoidCallback? ikinciEylem;
-    final gunluk = maddeler.where((m) => !m.haftalik).toList();
-    final hMini = maddeler.where((m) => m.haftalik && !m.bitti).toList();
     if (durum == _OdakDurumu.yukleniyor) {
       // Yüklenirken "başla" ya da "tamam" gibi bir sonuç söylenmez.
       baslik = 'Programın hazırlanıyor';
-      alt = 'Bugünkü adımların hesabından okunuyor.';
+      alt = '';
       eylem = '';
-      ust = 'BUGÜN';
     } else if (durum == _OdakDurumu.hata) {
       // Yüklenemedi ≠ henüz veri yok: başarılı boş durum gösterilmez, yeniden dene sunulur; soru çözme bundan etkilenmez.
       baslik = 'Çalışma verin yüklenemedi';
-      alt = '${hataMetni(hata ?? 'bilinmiyor')} Programın bu yüzden gösterilemiyor; soru çözmeye yine de başlayabilirsin.';
+      alt = '${hataMetni(hata ?? 'bilinmiyor')} Soru çözmeye yine de başlayabilirsin.';
       eylem = 'Tekrar dene';
       calistir = tekrar;
       ikinci = 'Yine de soru çöz';
       ikinciEylem = () => model.sekmeGit(1);
-      ust = 'BUGÜN';
-    } else if (veri == null || gunluk.isEmpty) {
-      baslik = 'Çalışmaya başla';
-      alt = 'Bir ders ve konu seçip soru çöz.';
-      eylem = 'Soru çöz';
-      calistir = () => model.sekmeGit(1);
-      ust = 'BUGÜN';
-    } else if (sira < 0) {
-      baslik = 'Bugünkü adımlar tamam';
-      alt = '${gunluk.length}/${gunluk.length} adım bitti.${hMini.isNotEmpty ? ' Haftalık mini deneme de hazır; istersen aşağıdan başla.' : ' Dilersen birkaç soru daha çözebilirsin.'}';
-      eylem = 'Soru çöz';
-      calistir = () => model.sekmeGit(1);
-      ust = 'BUGÜN';
-    } else if (durum == _OdakDurumu.bos) {
-      // Hesap başarıyla okundu ama henüz hiç çalışma kaydı yok: ilk adım gerçek ilk adımdır, hata gibi görünmez.
-      final m = maddeler[sira];
-      baslik = m.baslik;
-      alt = 'Henüz çalışma verin yok. Bir konu seçip başladığında ilerlemen burada görünür.';
-      eylem = m.eylem;
-      calistir = m.calistir;
     } else {
-      final m = maddeler[sira];
-      baslik = m.baslik;
-      alt = m.alt;
-      eylem = m.eylem;
-      calistir = m.calistir;
+      final maddeler = g == null ? <ProgramMaddesi>[] : programMaddeleri(g, simdi, model: model, context: context);
+      final sira = siradakiAdim(maddeler);
+      if (sira == null) {
+        alt = maddeler.any((m) => m.haftalik && !m.bitti) ? 'Haftalık mini deneme hazır' : 'Bugünkü adımlar bitti';
+        eylem = 'Soru çöz';
+        calistir = () => model.sekmeGit(1);
+      } else {
+        final ilk = soru == 0 && !maddeler.any((m) => m.bitti);
+        final konuSec = sira.hedef && durum == _OdakDurumu.bos; // hiç veri ve önerilecek konu yok: konu listesine gidilir
+        alt = sira.hedef ? (konuSec ? 'Bir konu seçip başla' : 'Sırada karışık test') : 'Sırada ${sira.ders != null ? sira.baslik.replaceFirst(': ', ', ') : sira.baslik.replaceFirst('Y', 'y').replaceFirst('K', 'k')}';
+        eylem = ilk ? 'İlk soruyu çöz' : 'Devam et';
+        calistir = konuSec ? () => model.sekmeGit(1) : (sira.hedef && model.karisikAciliyor ? null : sira.calistir);
+      }
     }
-    final g = veri;
-    // İlerleme okunmadıysa (yükleniyor/hata) oran bilinmez: kapı çizilmez, "kapalı" gibi yanlış bir ilerleme gösterilmez.
-    final bilinen = durum == _OdakDurumu.veri || durum == _OdakDurumu.bos;
-    final double? oran = g == null || !bilinen || g.gunlukHedef <= 0 ? null : g.bugun(simdi).soru / g.gunlukHedef;
-    return LayoutBuilder(builder: (context, k) => EsikKart(
-      key: const ValueKey('rota-odagi'),
-      oran: oran,
-      palet: model.palet,
-      altAlta: k.maxWidth < 480 && alt.length > 48,
-      padding: EdgeInsets.all(kompakt ? 14 : 18),
-      icerik: (context, sahnede) {
-        // Sahnenin üzerinde ikincil metin ve etiket daha koyu/açık tona geçer (duvar ve zemin tonlarında ≥4,5:1).
-        final ikincil = sahnede ? Color.lerp(t.murekkep2, t.murekkep, 0.6)! : t.murekkep2;
-        Widget dar(Widget w) => sahnede ? ConstrainedBox(constraints: BoxConstraints(maxWidth: k.maxWidth * 0.58 - 18), child: w) : w;
-        return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(ust, style: TextStyle(color: sahnede ? t.murekkep : t.mercan, fontSize: 10.5, fontWeight: FontWeight.w800, letterSpacing: 0.6)),
-        const SizedBox(height: 4),
-        dar(Text(baslik, maxLines: 3, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, height: 1.15))),
-        const SizedBox(height: 6),
-        dar(Text(alt, style: TextStyle(color: ikincil, fontSize: 14, height: 1.4))),
-        if (kalan != null) ...[
-          const SizedBox(height: 4),
-          dar(Text('YKS ${HesapVerisi.sinavYili(tarih!)} için $kalan gün', style: TextStyle(color: sahnede ? ikincil : t.murekkep3, fontSize: 12.5))),
-        ],
-        if (eylem.isNotEmpty) ...[
-          const SizedBox(height: 14),
-          Wrap(spacing: 10, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
-            AkeDugme(eylem, key: const ValueKey('rota-odagi-eylem'), basinca: calistir, genis: false),
-            if (ikinci != null) AkeDugme(ikinci, key: const ValueKey('rota-odagi-ikinci'), basinca: ikinciEylem, genis: false, tur: DugmeTuru.cizgili),
-          ]),
-        ],
-      ]);
-      },
-    ));
+    return LayoutBuilder(builder: (context, k) {
+      final boy = MediaQuery.sizeOf(context).height, genis = k.maxWidth >= 560 && boy > 480, olcek = MediaQuery.textScalerOf(context).scale(16) / 16, buyuk = olcek >= 1.3;
+      return EsikKart(
+        key: const ValueKey('rota-odagi'),
+        oran: bilinen ? soru / hedef : null,
+        enAzBoy: genis ? 300 : 212,
+        padding: genis ? const EdgeInsets.fromLTRB(32, 28, 32, 28) : EdgeInsets.all(buyuk ? 14 : 18),
+        icerik: (context, sahnede) {
+          // Sahnenin üzerinde ikincil metin daha koyu/açık tona geçer (duvar ve zemin tonlarında ≥4,5:1).
+          final ikincil = sahnede ? Color.lerp(t.murekkep2, t.murekkep, 0.6)! : t.murekkep2;
+          Widget dar(Widget w) => sahnede ? ConstrainedBox(constraints: BoxConstraints(maxWidth: math.min(400, k.maxWidth * 0.48)), child: w) : w;
+          return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            if (bilinen)
+              Semantics(
+                label: 'Bugün $soru soru, hedef $hedef',
+                child: ExcludeSemantics(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text.rich(TextSpan(children: [
+                      TextSpan(text: '$soru', style: rakamStili(t.murekkep, genis ? 72 : 46)),
+                      TextSpan(text: ' / $hedef', style: TextStyle(color: ikincil, fontSize: genis ? 24 : (18 * olcek).clamp(18.0, 28.0).toDouble())),
+                    ]), key: const ValueKey('hedef-sayisi'), textScaler: genis ? null : TextScaler.noScaling), // sayı zaten 46 dp; büyük yazıda ana düğme ilk ekranda kalsın
+                  ),
+                ),
+              ),
+            if (bilinen) SizedBox(height: genis ? 14 : (buyuk ? 0 : 6)),
+            dar(Text(baslik, style: TextStyle(color: t.murekkep, fontSize: genis ? 26 : 19, fontWeight: FontWeight.w700, height: 1.2, letterSpacing: -0.3))),
+            if (alt.isNotEmpty) ...[const SizedBox(height: 4), dar(Text(alt, key: const ValueKey('rota-odagi-sirada'), style: TextStyle(color: ikincil, fontSize: genis ? 17 : 15, height: 1.35)))],
+            if (eylem.isNotEmpty) ...[
+              SizedBox(height: genis ? 40 : (buyuk ? 10 : 18)),
+              Wrap(spacing: 10, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                AkeDugme(eylem, key: const ValueKey('rota-odagi-eylem'), basinca: calistir, genis: false, simge: bilinen ? Icons.play_arrow_outlined : null),
+                if (ikinci != null) AkeDugme(ikinci, key: const ValueKey('rota-odagi-ikinci'), basinca: ikinciEylem, genis: false, tur: DugmeTuru.cizgili),
+              ]),
+            ],
+          ]);
+        },
+      );
+    });
   }
 }
 
 class _KonuSatiri extends StatelessWidget {
   final KonuBasarisi konu;
   final UygulamaModeli model;
-  const _KonuSatiri({required this.konu, required this.model});
+  final bool ilk;
+  const _KonuSatiri({required this.konu, required this.model, this.ilk = false});
 
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
-    final r = dersRengi(context, konu.ders);
     return AkeDokun(
       basinca: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: model, ders: konu.ders, konu: konu.konu.isEmpty ? null : konu.konu))),
       child: Container(
-        constraints: const BoxConstraints(minHeight: 56),
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        decoration: BoxDecoration(border: Border(top: BorderSide(color: t.cizgi))),
+        constraints: const BoxConstraints(minHeight: 64),
+        padding: const EdgeInsets.symmetric(vertical: 11),
+        decoration: ilk ? null : BoxDecoration(border: Border(top: BorderSide(color: t.cizgi2))),
         child: Row(children: [
-          Container(width: 4, height: 36, decoration: BoxDecoration(color: r.metin, borderRadius: BorderRadius.circular(2))),
-          const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(konu.konu.isEmpty ? Katalog.dersAdi(konu.ders) : konu.konu, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, height: 1.25)),
-              const SizedBox(height: 2),
-              Text('${Katalog.dersAdi(konu.ders)} · ${konu.cozulen} soru', style: TextStyle(color: t.murekkep2, fontSize: 12.5)),
+              Row(children: [
+                DersKaresi(dersRengi(context, konu.ders).metin),
+                const SizedBox(width: 9),
+                Expanded(child: Text(konu.konu.isEmpty ? Katalog.dersAdi(konu.ders) : konu.konu, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16, height: 1.25))),
+                const SizedBox(width: 8),
+                Text('%${konu.yuzde}', style: rakamStili(t.murekkep, 16, agirlik: FontWeight.w600)),
+              ]),
+              const SizedBox(height: 7),
+              LinearProgressIndicator(value: (konu.yuzde / 100).clamp(0.03, 1.0).toDouble(), minHeight: 3, color: t.mercanDeko, backgroundColor: t.cizgi),
+              const SizedBox(height: 6),
+              Text('${Katalog.dersAdi(konu.ders)}, ${konu.dogru}/${konu.cozulen} doğru', style: TextStyle(color: t.murekkep2, fontSize: 14)),
             ]),
           ),
           const SizedBox(width: 10),
-          Text('%${konu.yuzde}', style: rakamStili(konu.yuzde < 50 ? t.yanlis : t.uyari, 17)),
-          const SizedBox(width: 6),
-          Icon(Icons.chevron_right_rounded, color: t.murekkep3),
+          Icon(Icons.chevron_right_rounded, color: t.murekkep3, semanticLabel: 'Çöz'),
         ]),
       ),
     );
@@ -503,26 +542,12 @@ class _MobildeYok extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
-    Widget satir(IconData ic, String ad, String acik) => Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Container(width: 36, height: 36, decoration: BoxDecoration(color: t.girinti, borderRadius: BorderRadius.circular(10)), child: Icon(ic, size: 20, color: t.murekkep3)),
-            const SizedBox(width: 12),
-            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(ad, style: const TextStyle(fontWeight: FontWeight.w700)),
-              Text(acik, style: TextStyle(color: t.murekkep2, fontSize: 13, height: 1.35)),
-            ])),
-          ]),
-        );
+    Widget satir(String ad) => Padding(padding: const EdgeInsets.only(top: 6), child: Text(ad, style: TextStyle(color: t.murekkep2, fontSize: 15)));
     return KartKutu(
-      renk: t.kagit,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Expanded(child: Text('Sitede var, mobilde henüz yok', style: TextStyle(fontWeight: FontWeight.w700, color: t.murekkep))),
-        ]),
-        const SizedBox(height: 4),
-        satir(Icons.timer_outlined, 'Canlı deneme', 'Herkesin aynı saatte çözdüğü canlı denemeler şimdilik akeakademi.com üzerinden çözülüyor.'),
-        satir(Icons.groups_outlined, 'Arkadaş ligi ve Sınıfım', 'Sosyal bölümler mobilde henüz yok; sitede çalışıyor.'),
+        const BolumBasligi('Yalnız akeakademi.com\'da'),
+        satir('Canlı deneme'),
+        satir('Arkadaş ligi ve Sınıfım'),
       ]),
     );
   }
@@ -533,8 +558,8 @@ class _Iskelet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.ake;
-    Widget kutu(double h) => Container(height: h, margin: const EdgeInsets.only(bottom: 14), decoration: BoxDecoration(color: t.girinti, borderRadius: BorderRadius.circular(16)));
-    return Column(children: [kutu(120), kutu(160)]);
+    Widget kutu(double h) => Container(height: h, margin: const EdgeInsets.only(bottom: 14), decoration: BoxDecoration(color: t.girinti, borderRadius: BorderRadius.circular(AkeKose.md)));
+    return Column(children: [const SizedBox(height: 28), kutu(120), kutu(160)]);
   }
 }
 
@@ -556,7 +581,14 @@ class _DevamKartiState extends State<DevamKarti> {
   @override
   void initState() {
     super.initState();
+    widget.model.acikOturumlarDegisti.addListener(_yukle);
     unawaited(_yukle());
+  }
+
+  @override
+  void dispose() {
+    widget.model.acikOturumlarDegisti.removeListener(_yukle);
+    super.dispose();
   }
 
   Future<void> _yukle() async {
@@ -574,12 +606,7 @@ class _DevamKartiState extends State<DevamKarti> {
     if (_mesgul) return;
     setState(() => _mesgul = true);
     try {
-      final rota = MaterialPageRoute<void>(
-        builder: (_) => a.sinav
-            ? DenemeEkrani(model: widget.model, plan: DenemePlani(adet: a.adet, sureDk: denemeSuresiDk(a.adet)), devam: a.oturum)
-            : SoruEkrani(model: widget.model, adet: a.adet, devam: a.oturum),
-      );
-      await Navigator.of(context).push(rota);
+      await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => oturumuSurdur(widget.model, a)));
     } finally {
       if (mounted) setState(() => _mesgul = false);
     }
@@ -593,19 +620,20 @@ class _DevamKartiState extends State<DevamKarti> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: KartKutu(
+        renk: t.girinti,
         padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text('Kaldığın yerden devam et', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+          const BolumBasligi('Kaldığın yerden devam et'),
           const SizedBox(height: 8),
           for (final a in _liste)
             Padding(
               padding: const EdgeInsets.only(top: 6),
               child: Row(children: [
                 Expanded(
-                  child: Text('${a.sinav ? 'Deneme' : 'Soru çözme'} · ${a.cevaplanan}/${a.adet} cevaplandı', style: TextStyle(color: t.murekkep2, fontSize: 14, height: 1.35)),
+                  child: Text('${a.sinav ? 'Deneme' : 'Soru çözme'}, ${a.cevaplanan}/${a.adet} cevap', style: TextStyle(color: t.murekkep2, fontSize: 14, height: 1.35)),
                 ),
                 const SizedBox(width: 10),
-                AkeDugme('Devam et', key: ValueKey('devam-et-${a.oturum}'), kompakt: true, genis: false, basinca: _mesgul ? null : () => unawaited(_ac(a))),
+                AkeDugme('Sürdür', key: ValueKey('devam-et-${a.oturum}'), kompakt: true, genis: false, tur: DugmeTuru.cizgili, basinca: _mesgul ? null : () => unawaited(_ac(a))),
               ]),
             ),
         ]),

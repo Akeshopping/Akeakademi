@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 
 import '../durum/uygulama.dart';
 import '../veri/gelisim_kurallari.dart';
+import '../veri/gunun_konulari.dart';
 import '../veri/hesap_verisi.dart';
 import '../veri/katalog.dart';
 import '../veri/modeller.dart';
 import '../veri/net_gruplari.dart';
 import 'net_grafik.dart';
+import 'ortak.dart';
 import 'soru.dart';
 import 'tema.dart';
-
-const _baslik = TextStyle(fontSize: 18, fontWeight: FontWeight.w700);
 
 /// Çalışma serisi (site "Rozetler ve seri" kartının seri bölümü).
 class SeriKarti extends StatelessWidget {
@@ -25,13 +25,13 @@ class SeriKarti extends StatelessWidget {
     return KartKutu(
       key: const ValueKey('gelisim-seri'),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Çalışma serisi', style: _baslik),
+        const BolumBasligi('Çalışma serisi'),
         const SizedBox(height: 8),
-        Text.rich(key: const ValueKey('seri-gun'), TextSpan(children: [TextSpan(text: '${s.gun} gün', style: rakamStili(t.murekkep, 26)), TextSpan(text: ' seri', style: TextStyle(color: t.murekkep2, fontSize: 15))])),
+        Text.rich(key: const ValueKey('seri-gun'), TextSpan(children: [TextSpan(text: '${s.gun} gün', style: rakamStili(t.murekkep, 34)), TextSpan(text: ' seri', style: TextStyle(color: t.murekkep2, fontSize: 16))])),
         const SizedBox(height: 12),
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [for (final g in seriHaftasi(veri.gunluk, s, simdi)) Expanded(child: _gun(t, g))]),
         const SizedBox(height: 12),
-        Text('Haftada bir gün atlasan seri bozulmaz. Bu haftanın koruması ${s.korumaHazir ? 'hazır' : 'kullanıldı'}.', style: TextStyle(color: t.murekkep2, height: 1.4)),
+        Text('Haftada bir gün atlayabilirsin. Bu haftaki hak ${s.korumaHazir ? 'hazır' : 'kullanıldı'}.', style: TextStyle(color: t.murekkep2, height: 1.4)),
       ]),
     );
   }
@@ -56,11 +56,11 @@ class SeriKarti extends StatelessWidget {
             width: 32,
             height: 32,
             alignment: Alignment.center,
-            decoration: BoxDecoration(shape: BoxShape.circle, color: hal == GunHali.tam ? t.mercan : t.girinti, border: cerceve ? Border.all(color: t.mercan, width: 2) : null),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(AkeKose.sm), color: hal == GunHali.tam ? t.murekkep : t.girinti, border: cerceve ? Border.all(color: t.murekkep, width: 1.5) : null),
             child: hal == GunHali.tam
-                ? Icon(Icons.check_rounded, size: 18, color: t.mercanUstu)
+                ? Icon(Icons.check_rounded, size: 18, color: t.kagit)
                 : hal == GunHali.korunan
-                    ? Container(width: 6, height: 6, decoration: BoxDecoration(shape: BoxShape.circle, color: t.murekkep2))
+                    ? Container(width: 6, height: 6, decoration: BoxDecoration(color: t.murekkep2))
                     : null,
           ),
           const SizedBox(height: 6),
@@ -84,10 +84,10 @@ class NetTahminKarti extends StatelessWidget {
     return KartKutu(
       key: const ValueKey('gelisim-tahmin'),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Net tahmini', style: _baslik),
+        const BolumBasligi('Net tahmini'),
         const SizedBox(height: 8),
         if (l.isEmpty)
-          Text('Aynı türden en az 2 deneme çözdüğünde, gidişatına göre netin burada tahmin edilir.', key: const ValueKey('tahmin-yok'), style: not)
+          Text('Aynı türden 2 deneme çözünce açılır.', key: const ValueKey('tahmin-yok'), style: not)
         else ...[
           for (final x in l)
             Padding(
@@ -98,15 +98,15 @@ class NetTahminKarti extends StatelessWidget {
                   const SizedBox(width: 14),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text('${kSinavTurleri[x.tur]!.$1}: bugünkü seviyen, ${x.tam} soruluk tam sınava oranlandı', style: const TextStyle(height: 1.35)),
+                      Text('${kSinavTurleri[x.tur]!.$1}: bugünkü seviyen, ${x.tam} soru üzerinden', style: const TextStyle(height: 1.35)),
                       const SizedBox(height: 3),
-                      Text(x.yeter ? '${x.adet} deneme, eğilim haftada ${x.hafta >= 0 ? '+' : ''}${netYaz(x.hafta)} net; bu gidişle sınav günü ~${x.tahmin.round()}' : '${x.adet} deneme. Sınav günü tahmini için aynı türden en az 4 deneme ve 3 haftalık kayıt gerekir.', style: not),
+                      Text(x.yeter ? '${x.adet} deneme, eğilim haftada ${x.hafta >= 0 ? '+' : ''}${netYaz(x.hafta)} net; bu gidişle sınav günü ~${x.tahmin.round()}' : '${x.adet} deneme. Sınav günü tahmini için 4 deneme ve 3 hafta gerekir.', style: not),
                     ]),
                   ),
                 ]),
               ),
             ),
-          Text('Mini denemelerin tam sınava çevrilerek hesaplanır. Kesin sonuç değildir.', key: const ValueKey('tahmin-not'), style: not),
+          Text('Kesin sonuç değildir.', key: const ValueKey('tahmin-not'), style: not),
         ],
       ]),
     );
@@ -157,10 +157,10 @@ class _IsiHaritasiKartiState extends State<IsiHaritasiKarti> {
   }
 
   Color _renk(AkeTok t, int b) => switch (b) {
-        1 => Color.lerp(t.kart, t.yanlis, .28)!,
-        2 => Color.lerp(t.kart, t.yanlis, .58)!,
-        3 => Color.lerp(t.kart, t.uyari, .62)!,
-        4 => Color.lerp(t.kart, t.dogru, .58)!,
+        1 => Color.lerp(t.kagit, t.yanlis, .28)!,
+        2 => Color.lerp(t.kagit, t.yanlis, .58)!,
+        3 => Color.lerp(t.kagit, t.uyari, .62)!,
+        4 => Color.lerp(t.kagit, t.dogru, .58)!,
         5 => t.dogru,
         _ => t.girinti,
       };
@@ -176,14 +176,14 @@ class _IsiHaritasiKartiState extends State<IsiHaritasiKarti> {
       }
     }
     final cozum = {for (final k in widget.veri.konular) if (k.ders == ders && k.konu.isNotEmpty) k.konu: k};
-    final konular = {...?_ozet?.konular[ders]?.keys, ...cozum.keys}.toList()..sort(_trSira);
+    final konular = {...?_ozet?.konular[ders]?.keys, ...cozum.keys}.toList()..sort(turkceSira);
     final secili = konular.contains(_konu) ? _konu : null;
     String bilgi(String k) => cozum[k] == null || cozum[k]!.cozulen == 0 ? 'henüz çözülmedi' : '%${cozum[k]!.yuzde}, ${cozum[k]!.cozulen} soru';
     int basamak(String k) => isiBasamagi((cozum[k]?.cozulen ?? 0) == 0 ? null : cozum[k]!.yuzde);
     return KartKutu(
       key: const ValueKey('gelisim-isi'),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Konu ısı haritası', style: _baslik),
+        const BolumBasligi('Konu ısı haritası'),
         const SizedBox(height: 10),
         DropdownButtonFormField<String>(
           key: const ValueKey('isi-ders'),
@@ -230,7 +230,7 @@ class _IsiHaritasiKartiState extends State<IsiHaritasiKarti> {
                       height: 48,
                       alignment: Alignment.center,
                       padding: const EdgeInsets.all(4),
-                      decoration: BoxDecoration(color: _renk(t, basamak(k)), borderRadius: BorderRadius.circular(6), border: Border.all(color: k == secili ? t.murekkep : kenar, width: k == secili ? 2 : 1)),
+                      decoration: BoxDecoration(color: _renk(t, basamak(k)), borderRadius: BorderRadius.circular(AkeKose.sm), border: Border.all(color: k == secili ? t.murekkep : kenar, width: k == secili ? 2 : 1)),
                       child: basamak(k) == 0 ? null : FittedBox(fit: BoxFit.scaleDown, child: Text('%${cozum[k]!.yuzde}', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: uzerineYazi(_renk(t, basamak(k)))))),
                     ),
                   ),
@@ -243,7 +243,7 @@ class _IsiHaritasiKartiState extends State<IsiHaritasiKarti> {
           child: Wrap(spacing: 14, runSpacing: 6, children: [
             for (var i = 0; i < 6; i++)
               Row(mainAxisSize: MainAxisSize.min, children: [
-                Container(width: 14, height: 14, decoration: BoxDecoration(color: _renk(t, i), borderRadius: BorderRadius.circular(3), border: Border.all(color: kenar))),
+                Container(width: 14, height: 14, decoration: BoxDecoration(color: _renk(t, i), border: Border.all(color: kenar))),
                 const SizedBox(width: 6),
                 Flexible(child: Text(kIsiAdlari[i], style: TextStyle(color: t.murekkep2, fontSize: 13))),
               ]),
@@ -251,9 +251,9 @@ class _IsiHaritasiKartiState extends State<IsiHaritasiKarti> {
         ),
         const SizedBox(height: 12),
         if (secili == null)
-          Text('Her kare bir konu. Adını görmek ve soru çözmek için bir kareye dokun.', style: not)
+          Text('Her kare bir konu. Adını görmek için dokun.', style: not)
         else ...[
-          Semantics(liveRegion: true, child: Text('$secili · ${bilgi(secili)}', key: const ValueKey('isi-secili'), style: const TextStyle(fontWeight: FontWeight.w700, height: 1.35))),
+          Semantics(liveRegion: true, child: Text('$secili: ${bilgi(secili)}', key: const ValueKey('isi-secili'), style: const TextStyle(fontWeight: FontWeight.w700, height: 1.35))),
           const SizedBox(height: 8),
           AkeDugme('Bu konudan çöz', key: const ValueKey('isi-coz'), kompakt: true, genis: false, basinca: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SoruEkrani(model: widget.model, ders: ders, konu: secili)))),
         ],
@@ -270,21 +270,4 @@ Color uzerineYazi(Color zemin) {
   }
 
   return const [AkeTok.murekkepSabit, Color(0xFFFFFFFF), Color(0xFF000000)].firstWhere((r) => oran(r) >= 4.5);
-}
-
-/// Türkçe alfabe sırası (site `localeCompare(…, "tr")`).
-int _trSira(String a, String b) {
-  const alfabe = 'aâbcçdefgğhıiîjklmnoöpqrsştuûüvwxyz';
-  String kucuk(String s) => s.replaceAll('I', 'ı').replaceAll('İ', 'i').toLowerCase();
-  final x = kucuk(a), y = kucuk(b);
-  int sira(String c) {
-    final i = alfabe.indexOf(c);
-    return i < 0 ? c.codeUnitAt(0) - 1000 : i;
-  }
-
-  for (var i = 0; i < x.length && i < y.length; i++) {
-    final f = sira(x[i]) - sira(y[i]);
-    if (f != 0) return f;
-  }
-  return x.length - y.length;
 }

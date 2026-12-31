@@ -181,9 +181,13 @@ jobs:
         run: |
           set +e
           mkdir -p kanit-yan
-          git show dd38582bfc43ab736ea8b24a01c32cc14f46bbea:mobile/lib/ui/kabuk.dart > lib/ui/kabuk.dart
-          git diff --stat -- lib/ui/kabuk.dart | tee kanit-yan/eski-kabuk-fark.txt
-          flutter test test/tablet_yatay_klavye_test.dart --name "TASMA-TARAMASI" --reporter expanded > kanit-yan/eski.log 2>&1
+          # Eski kabuk.dart yalnız kendi döneminin parçalarıyla derlenir (Avlu işareti ve renk jetonları değiştirdi). Bu yüzden eski kod, onu derleyen
+          # son sürümde (72121ddc) çalışır; test dosyası iki tarafta da AYNIDIR ve bu burada denetlenir.
+          git worktree add -q /tmp/eski-agac 72121ddc86b7d6204115eecf3c9be393d10e96d5
+          cmp test/tablet_yatay_klavye_test.dart /tmp/eski-agac/mobile/test/tablet_yatay_klavye_test.dart || { echo "HATA: test dosyası iki tarafta aynı değil"; exit 1; }
+          git show dd38582bfc43ab736ea8b24a01c32cc14f46bbea:mobile/lib/ui/kabuk.dart > /tmp/eski-agac/mobile/lib/ui/kabuk.dart
+          git -C /tmp/eski-agac diff --stat -- mobile/lib/ui/kabuk.dart | tee kanit-yan/eski-kabuk-fark.txt
+          (cd /tmp/eski-agac/mobile && flutter pub get > /dev/null && flutter test test/tablet_yatay_klavye_test.dart --name "TASMA-TARAMASI" --reporter expanded) > kanit-yan/eski.log 2>&1
           KOD=$?
           echo "ESKI_KOD_FLUTTER_CIKIS=$KOD" | tee kanit-yan/ozet.txt
           if [ "$KOD" = "0" ]; then echo "ESKI_SONUC=TASMA_URETILEMEDI (test eski kodda geçti)" | tee -a kanit-yan/ozet.txt

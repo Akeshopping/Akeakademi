@@ -80,8 +80,8 @@ class _YaziOlcegi extends TextScaler {
 
 const List<String> kCamDegerleri = ['opak', 'dengeli', 'berrak'];
 
-/// [cam]: 'opak' | 'dengeli' | 'berrak'. Koyu gezinme yüzeyinde en kötü arka plan (beyaz) üzerinde bile pasif etiket ≥ 4.5:1
-/// kalacak değerler (bkz. docs/tasarim-sistemi.md): Berrak %84 örtü, Dengeli %96.
+/// [cam]: 'opak' | 'dengeli' | 'berrak'. Gezinme yüzeyinde en kötü arka plan (açık temada mürekkep, koyu temada beyaz) üzerinde bile pasif
+/// etiket ≥ 4.5:1 kalacak değerler (test/avlu_test.dart ölçer): Berrak %84 örtü + bulanıklık, Dengeli %96.
 CamYuzeyi camYuzeyiHesapla(BuildContext context, String cam, {bool yan = false}) {
   // Yalnız CİHAZIN hareket azaltma ayarı opak yapar; uygulamadaki Hareket seçimi şeffaflık tercihini değiştirmez (site ile aynı).
   final zorunlu = MediaQuery.highContrastOf(context) || (HareketAlani.maybeOf(context)?.sistemAz ?? MediaQuery.disableAnimationsOf(context));
@@ -201,4 +201,11 @@ class _AltKatmanKabiState extends State<AltKatmanKabi> {
       Positioned(left: 0, right: 0, bottom: 0, child: KeyedSubtree(key: _anahtar, child: widget.cubuk)),
     ]);
   }
+}
+
+/// Yatay tutulan telefon: yükseklik az, genişlik çok. Soru ekranları burada iki sütundur: solda soru ve düğme, sağda bütün yükseklikte şıklar
+/// (site de yatayda iki sütundur). Büyük yazıda sütunlar dar kalacağı için tek sütun sürer.
+bool yatayTelefon(BuildContext context) {
+  final mq = MediaQuery.of(context);
+  return mq.size.height < 480 && mq.size.width >= 600 && mq.textScaler.scale(1) < 1.3 && dikeyKatlama(context) == null && yatayKatlama(context) == null;
 }

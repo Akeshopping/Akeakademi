@@ -1446,6 +1446,17 @@ html .vitrin,html .sc3-hero{background:linear-gradient(135deg,var(--ink-fixed) 0
   html:has(.run){scroll-padding-bottom:96px}
 }
 
+/* ---- 21b. dar ekran ve büyük yazı: test adı sürenin altında kalmaz, uzun düğme yazısı kesilmez, alt çubuk tek satırdır (şıklara yer kalır) ---- */
+.btn.wide{white-space:normal;line-height:1.25;padding-block:9px;text-align:center}
+@media (max-width:480px){
+  :root[data-fs] .runbar{gap:6px 8px;padding-block:6px}
+  :root[data-fs] .runbar .timer{margin-left:auto}
+  :root[data-fs] .runbar .ttl{order:9;flex:1 0 100%;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .run:not(:has([data-a="clearAns"],.qnav [data-a="flag"]))>.rmain>.qnav{flex-wrap:nowrap}
+  .run:not(:has([data-a="clearAns"],.qnav [data-a="flag"]))>.rmain>.qnav .row{flex:1;min-width:0}
+  .run:not(:has([data-a="clearAns"],.qnav [data-a="flag"]))>.rmain>.qnav .row .btn.pri{flex:1;min-width:0;white-space:normal;line-height:1.2;padding:6px 12px}
+}
+
 /* ---- 22. tanıtım üst çubuğu her iki temada koyu: Giriş yap düğmesi açık yazı ---- */
 .atl-top .atl-b.giris{background:rgba(248,245,240,.10);border-color:rgba(248,245,240,.32);color:var(--porcelain-fixed)}
 .atl-top .atl-b.giris:hover{background:rgba(248,245,240,.18)}

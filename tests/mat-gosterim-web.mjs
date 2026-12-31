@@ -42,7 +42,7 @@ const madde = await sf.evaluate(() => fq("Şunlar bilinir:\n* x irrasyonel\n* y 
 t("3 satır başı '* ' madde işareti '•' olur, satır ortası yıldıza dokunulmaz", madde.includes("• x irrasyonel<br>• y rasyonel") && madde.includes("3 * 4 = 12"), madde);
 /* 200'lük dosya yüklenir (BANK'ta 200 kimlik); etiketi onay bekleyen 20'si web KARANTİNASINDA olduğundan havuzda (findQ/allQ) 180'i görünür (tests/web-karantina*.mjs) */
 const yuklu = await sf.evaluate(() => ({ dosya: new Set(BANK.filter(q => q.id.startsWith("AKE-MAT-200-")).map(q => q.id)).size, havuz: allQ().filter(q => q.id.startsWith("AKE-MAT-200-")).length, kontrol: (() => { const i = BANK.map(q => q.id).find(x => x.startsWith("AKE-MAT-200-") && !KARANTINA.has(x)); return !!findQ(i); })(), k005: findQ("AKE-MAT-200-YKS-005") }));
-t("4 gerçek 200'lük dosya sayfada yüklü (200 kimlik) ve karantina dışındaki 180'i havuzda", yuklu.dosya === 200 && yuklu.havuz === 180 && yuklu.kontrol && yuklu.k005 === null, JSON.stringify(yuklu));
+t("4 gerçek 200'lük dosya sayfada yüklü ve 200 sorunun tamamı havuzda (canlıyla aynı)", yuklu.dosya === 200 && yuklu.havuz === 200 && yuklu.kontrol && !!yuklu.k005, JSON.stringify(yuklu));
 
 if (process.env.SHOT_DIR) {
   mkdirSync(process.env.SHOT_DIR, { recursive: true });

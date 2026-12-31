@@ -3,6 +3,7 @@
 //   GET  /api/hata                   (yönetici) son hatalar
 //   POST /api/hata/temizle           (yönetici) listeyi sıfırlar
 import { json, fail, sema, oturum, yoneticiMi, sha256 } from "../../lib/ortak.js";
+import { onayDurumu } from "../../lib/iki-adim.js";
 import { hizSinir, ipHiz, bekleBaslik } from "../../lib/hiz.js";
 
 const kirp = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u001f]/g, " ").slice(0, n);
@@ -32,6 +33,7 @@ export async function onRequest({ request, env }) {
 
   const u = await oturum(request, env);
   if (!yoneticiMi(env, u)) return fail(403, "yetki");
+  if (!(await onayDurumu(env, request, u.id)).gecti) return fail(403, "iki_adim", "Doğrulama kodunu gir.");
   if (request.method === "POST" && temizle) { await env.DB.prepare("DELETE FROM hata").run(); return json(200, { ok: true }); }
   if (request.method === "GET") {
     const { results } = await env.DB.prepare("SELECT mesaj, kaynak, sayfa, cihaz, sayi, ilk, son FROM hata ORDER BY son DESC LIMIT 60").all();

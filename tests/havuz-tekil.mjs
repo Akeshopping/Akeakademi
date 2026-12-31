@@ -3,6 +3,7 @@
 // Gerçek Chromium + gerçek index.html + SENTETİK arka uç. Çalıştırma: CHROME_YOLU=/usr/bin/google-chrome node tests/havuz-tekil.mjs
 // INDEX_YOLU ile başka bir index.html (ör. eski sürüm) verilebilir: eski sürümde bu test KIRMIZI olmalıdır.
 import { createRequire } from "module"; import http from "node:http"; import { readFileSync } from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+import { gomuluKimlik } from "./yardimci/web-sahte.mjs";
 const require = createRequire(process.cwd() + "/"); const pw = require("playwright");
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), INDEX = readFileSync(process.env.INDEX_YOLU || KOK + "/index.html");
 let gecen = 0, kalan = 0; const t = (ad, ok, ek = "") => { ok ? gecen++ : kalan++; console.log(ok ? "GEÇTİ " : "KALDI ", ad, ok ? "" : ek); };
@@ -11,7 +12,7 @@ const srv = http.createServer((q, r) => { q.resume(); q.on("end", () => {
   const p = q.url.split("?")[0], J = (k, o) => { r.writeHead(k, { "content-type": "application/json" }); r.end(JSON.stringify(o)); };
   if (p === "/") { r.writeHead(200, { "content-type": "text/html; charset=utf-8" }); return r.end(INDEX); }
   if (p === "/api/hesap/ben") return J(401, { error: "giris", ayar: { google: false, eposta: true } });
-  if (p === "/api/sorular") return J(200, { sorular: SUNUCU_SORULAR });
+  if (p === "/api/sorular") return J(200, { sorular: SUNUCU_SORULAR, izinli: gomuluKimlik().concat(SUNUCU_SORULAR.map(q => q.id)) });
   if (p.startsWith("/api/")) return J(200, {});
   r.writeHead(404); r.end(); }); }).listen(0);
 const PORT = srv.address().port;
@@ -30,8 +31,8 @@ t("1 temel: sayaç = tekil çözülebilir soru sayısı", base.n === base.tekil 
 await s0.close();
 /* 1) sunucu: BANK[0] ile AYNI içerik (yinelenen), BANK[1] ile aynı kimlik FARKLI cevap/çözüm (çatışma), 1 yepyeni soru */
 const ayni = JSON.parse(JSON.stringify(base.ornek));
-const catisan = JSON.parse(JSON.stringify(base.ornek2)); catisan.a = (catisan.a + 1) % 5; catisan.x = String(catisan.x) + " (sunucu sürümü farklı)";
-const yeni = { id: "sunucu-yeni-1", s: base.ornek.s, t: base.ornek.t, d: 2, q: "Sentetik tekil soru: 2 + 3 kaçtır?", o: ["1", "2", "3", "4", "5"], a: 4, x: "2 + 3 = 5" };
+const catisan = JSON.parse(JSON.stringify(base.ornek2)); catisan.q = String(catisan.q) + " (sunucu sürümü farklı)";   /* cevap/çözüm artık sayfaya gelmez; çatışma metin/şık farkıyla sınanır */
+const yeni = { id: "sunucu-yeni-1", s: base.ornek.s, t: base.ornek.t, d: 2, q: "Sentetik tekil soru: 2 + 3 kaçtır?", o: ["1", "2", "3", "4", "5"] };
 const s1 = await sayfa([ayni, catisan, yeni]);
 const r1 = await s1.evaluate(() => {
   const ids = allQ().map(q => q.id), say = id => ids.filter(x => x === id).length;

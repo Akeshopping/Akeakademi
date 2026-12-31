@@ -5,6 +5,7 @@
    Bir paketin "Bu paketi seç" düğmesi; ad soyad, e-posta ve o paketin ödeme linki dolunca açılır.
    Ödeme linkleri Shopier ürün linkleridir. Fiyat değiştirirsen Shopier'deki ürün fiyatını da aynı yap. */
 window.AKE_AYAR = {
+  satis: "kapali",    // Web'de yeni paket satışı: "acik" ya da "kapali". Kapalıyken var olan üyelikler, erişim kodları ve gelen siparişler çalışmaya devam eder.
   adSoyad: "Ali Kaan Eren",   // Ad soyad ya da şirket unvanı (satıcı / veri sorumlusu)
   adres: "Güneşler Yeni Mahalle 5203. Sokak No:4 Kat:1 Adapazarı/Sakarya",   // Açık adres
   eposta: "info@akeakademi.com",   // İletişim e-postası

@@ -21,6 +21,8 @@
 //   GET/POST oda {id}                odak odasında şu an kaç kişi var
 
 import { json, fail, sema, oturum, yoneticiMi, bugunIso } from "../../../lib/ortak.js";
+import { onayDurumu } from "../../../lib/iki-adim.js";
+import { kapaliOlanlar } from "../../../lib/salter.js";
 import { ipHiz, hizSinir, bekleBaslik } from "../../../lib/hiz.js";
 import { sosyalSema, haftaAnahtar, haftaBitis, davetKodu, kodTemiz, yeniId, net, takmaTemiz, takmaAl } from "../../../lib/sosyal.js";
 
@@ -104,11 +106,12 @@ export async function onRequest({ request, env, params }) {
       (s.results || []).forEach(r => say[r.canli] = r.n);
       if (u) { const b = await env.DB.prepare(`SELECT canli, d, y, b, net FROM canli_sonuc WHERE kid = ? AND canli IN (${q})`).bind(u.id, ...ids).all(); const sz = {}; l.forEach(c => sz[c.id] = sonucOf(c)); (b.results || []).forEach(r => benim[r.canli] = now >= sz[r.canli] ? { kaydedildi: true, d: r.d, y: r.y, b: r.b, net: r.net } : { kaydedildi: true }); }
     }
-    return json(200, { simdi: now, denemeler: l.map(c => ({ id: c.id, baslik: c.baslik, tur: c.tur, baslangic: c.baslangic, bitis: bitisOf(c), sure: c.sure, adet: c.adet, durum: durumOf(c, now), sonucZamani: sonucOf(c), katilan: say[c.id] || 0, benim: benim[c.id] || null })) }, { "cache-control": "no-store" });
+    const ertelendi = (await kapaliOlanlar(env)).has("canli");   // kapalıyken gelecek ve süren deneme listede "Ertelendi" görünür
+    return json(200, { simdi: now, denemeler: l.map(c => ({ ...(ertelendi && now < c.baslangic + c.sure * 60000 ? { onayBekler: true } : {}), id: c.id, baslik: c.baslik, tur: c.tur, baslangic: c.baslangic, bitis: bitisOf(c), sure: c.sure, adet: c.adet, durum: durumOf(c, now), sonucZamani: sonucOf(c), katilan: say[c.id] || 0, benim: benim[c.id] || null })) }, { "cache-control": "no-store" });
   }
 
   if (!u) return fail(401, "giris", "Bu özellik için giriş yap.");
-  const yon = yoneticiMi(env, u);
+  const yon = yoneticiMi(env, u) && (await onayDurumu(env, request, u.id)).gecti;   // yönetici yetkisi ikinci adım ister; geçmediyse sıradan öğrenci gibi davranılır
   /* Suistimale açık yazma işlemleri (kullanıcı başına, D1'de atomik): genel yazma bütçesi saatte 240; lig/sınıf kurma ve takma ad değiştirme saatte 10.
      Kur→ayrıl→kur döngüsüyle tablo şişirme ve takma ad değiştirme spamı bu sınırlarla kesilir; normal kullanımın çok üstündedir. */
   if (m === "POST" && YAZMA_YOLLARI.has(ad)) {

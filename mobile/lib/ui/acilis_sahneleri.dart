@@ -58,6 +58,11 @@ Future<ui.Image> _varliktanOku(String yol) async {
 /// saydamsız saat karesi 11 ms (gerçek Lenovo Tab P12, 7ea3276e, matrix-1i0h2cxyn6jsu).
 const _saydamBoy = {'kapi': 798, 'duvar': 876};
 
+/// iPhone ve iPad saydam dosyayı doğrudan okur: orada birleştirme asıl yükten pahalı (aynı Mac'te iPhone 17 simülatörü, ilk açılış: kare hazırlığı 102 ms yerine
+/// 445 ms, 24 görüntünün 23'ü yerine 4-11'i; koşu 52786335578).
+@visibleForTesting
+bool get ciftDosya => defaultTargetPlatform != TargetPlatform.iOS;
+
 /// İki yarıyı tek saydam görüntüde birleştirir (ekran kartında). [cift] bırakılır.
 /// Renk süzgeci ile maskeleme kipi AYRI çizimlerdedir: Android'in çizim motoru (Impeller) ikisi tek resim çiziminde verilince kipi uygulamıyor, maskeyi siyah
 /// olarak üstüne basıyordu (gerçek Lenovo Tab P12, 2a2406e9, matrix-37twm7pl2p76b). Widget testi başka motorla çizdiği için bunu görmez; cihaz listesi (D1) ve
@@ -273,7 +278,8 @@ class AcilisSahnesiState extends State<AcilisSahnesi> with SingleTickerProviderS
   Future<void> _hazirla(AkeTok t) async {
     final oku = widget.oku ?? AcilisSahnesi.testOku ?? _varliktanOku, koyu = t.koyu;
     String ad(String a, [int? no]) => avluGorseli(a, koyu: koyu, no: no);
-    Future<ui.Image> saydam(String y) async => saydamBirlestir(await oku(y), _saydamBoy[y.contains('/kapi-') ? 'kapi' : 'duvar']!);
+    final cift = ciftDosya, on = cift ? 'cift/' : '';
+    Future<ui.Image> saydam(String y) async => cift ? saydamBirlestir(await oku(y), _saydamBoy[y.contains('/kapi-') ? 'kapi' : 'duvar']!) : oku(y);
     try {
       final sabitYol = switch (widget.tur) {
         'esik' => [ad('avlu')],
@@ -283,7 +289,7 @@ class AcilisSahnesiState extends State<AcilisSahnesi> with SingleTickerProviderS
       };
       final kareAdi = switch (widget.tur) { 'esik' => 'kapi', 'yogunlas' => 'saat', _ => null };
       final kapi = kareAdi == 'kapi';
-      if (kareAdi != null) _akis = _KareAkisi([for (var i = 0; i < kKapiKareSayisi; i++) ad(kapi ? 'cift/$kareAdi' : kareAdi, i)], kapi ? saydam : oku, _o);
+      if (kareAdi != null) _akis = _KareAkisi([for (var i = 0; i < kKapiKareSayisi; i++) ad(kapi ? '$on$kareAdi' : kareAdi, i)], kapi ? saydam : oku, _o);
       Future<T> olc<T>(Future<T> f) => f.whenComplete(() => _o.goruntuMs = _saat.elapsedMilliseconds);
       Future<Kitapcik> kitapcik() async {
         final bas = _saat.elapsedMilliseconds, k = await Kitapcik.hazirla(t, oku);
@@ -293,7 +299,7 @@ class AcilisSahnesiState extends State<AcilisSahnesi> with SingleTickerProviderS
         return k;
       }
 
-      final hazir = await Future.wait<Object?>([for (final y in sabitYol) olc(oku(y)), if (kapi) olc(saydam(ad('cift/duvar'))), if (_akis != null) olc(_akis!.baslat()), if (widget.tur == 'sayfa') kitapcik()]);
+      final hazir = await Future.wait<Object?>([for (final y in sabitYol) olc(oku(y)), if (kapi) olc(saydam(ad('${on}duvar'))), if (_akis != null) olc(_akis!.baslat()), if (widget.tur == 'sayfa') kitapcik()]);
       final gorseller = hazir.whereType<ui.Image>().toList(), kitap = hazir.whereType<Kitapcik>().firstOrNull;
       if (_bitirildi || !mounted) {
         _o.gecHazirMs = _saat.elapsedMilliseconds;

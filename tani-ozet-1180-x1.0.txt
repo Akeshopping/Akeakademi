@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-31 22:11:41.314 I/flutter ( 6349): 03:35 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+22:11:53 qemu_pid=4228 durum=S rss_kB=7075572 thread=104 adb=device host_bos_MB=3404 swap_kullanilan_MB=2153 yuk=4.39 disk_bos_MB=70732
+--- kayıp kanıtı (tani-kayip-1180-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-31 22:11:50.781 W/JavaBinder(  546): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipien
+12-31 22:11:50.781 I/BpBinder(  546): onLastStrongRef automatically unlinking death recipients: 
+12-31 22:11:50.783 W/JavaBinder(  546): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipien
+12-31 22:11:50.783 I/BpBinder(  546): onLastStrongRef automatically unlinking death recipients: 
+12-31 22:11:50.788 I/PinnedContentDownloader( 5526): Finished downloading pinned content.
+12-31 22:11:50.807 I/ContentMaintenance( 5526): Internal cache bytes used: 0; limit: 100000000; download size: 0
+12-31 22:11:50.814 I/RealtimeCacheCleanup( 5526): Beginning Realtime garbage collection.
+12-31 22:11:50.815 I/RealtimeCacheCleanup( 5526): Finished Realtime garbage collection.
+12-31 22:11:50.949 D/CompatibilityChangeReporter(  546): Compat change id reported: 172251878; UID 10122; state: ENABLED
+12-31 22:11:50.950 D/TileServices(  914): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+12-31 22:11:51.173 D/EGL_emulation( 1198): app_time_stats: avg=89.16ms min=13.19ms max=567.43ms count=13
+12-31 22:11:51.176 I/Choreographer( 1198): Skipped 33 frames!  The application may be doing too much work on its main thread.
+12-31 22:11:51.178 W/adbd    (  435): timeout expired while flushing socket, closing
+12-31 22:11:51.197 D/SearchTargetUtil( 1198):  query= size=15
+12-31 22:11:51.201 D/SearchTargetUtil( 1198): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-31 22:11:51.201 D/SearchTargetUtil( 1198): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-31 22:11:51.202 D/SearchTargetUtil( 1198): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-31 22:11:51.202 D/SearchTargetUtil( 1198): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-31 22:11:51.202 D/SearchTargetUtil( 1198): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-31 22:11:51.202 D/SearchTargetUtil( 1198): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-31 22:11:51.202 D/SearchTargetUtil( 1198): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-31 22:11:51.202 D/SearchTargetUtil( 1198): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-31 22:11:51.202 D/SearchTargetUtil( 1198): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-31 22:11:51.202 D/SearchTargetUtil( 1198): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-31 22:11:51.202 D/SearchTargetUtil( 1198): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-31 22:11:51.202 D/SearchTargetUtil( 1198): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-31 22:11:51.202 D/SearchTargetUtil( 1198): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-31 22:11:51.202 D/SearchTargetUtil( 1198): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-31 22:11:51.202 D/SearchTargetUtil( 1198): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+12-31 22:11:52.874 D/StatusBarIconController(  914): ignoring old pipeline callback because the new wifi icon is enabled

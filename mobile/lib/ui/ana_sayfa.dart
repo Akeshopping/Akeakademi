@@ -183,7 +183,7 @@ class ProgramMaddesi {
 
 List<ProgramMaddesi> programMaddeleri(HesapVerisi v, DateTime simdi, {required UygulamaModeli model, required BuildContext context}) {
   final bugun = v.bugun(simdi), hedef = model.gunlukHedef(v), konular = model.gununKonulari(v, simdi), adim = model.gunAdimlari(konular);
-  final cikti = <ProgramMaddesi>[], ucretsiz = model.hesapDurumu?.paketli != true;
+  final ucretsiz = model.hesapDurumu?.paketli != true, cikti = <ProgramMaddesi>[];
   cikti.add(ProgramMaddesi(
     baslik: ucretsiz ? 'Karışık test' : '$hedef soru çöz',
     alt: ucretsiz ? '${adim.karma} soru, günün toplamı ${bugun.soru}/$hedef' : 'Bugün ${bugun.soru}/$hedef',
@@ -193,7 +193,7 @@ List<ProgramMaddesi> programMaddeleri(HesapVerisi v, DateTime simdi, {required U
     calistir: () => unawaited(karisikTestBaslat(context, model)),
   ));
   for (final (ders, konu) in konular) {
-    final n = bugun.konuSayisi['$ders|$konu'] ?? 0, h = math.min(adim.konu, math.max(1, model.konuStogu(ders, konu) ?? adim.konu));
+    final n = bugun.konuSayisi['$ders|$konu'] ?? 0, h = ucretsiz ? math.min(adim.konu, math.max(1, model.konuStogu(ders, konu) ?? adim.konu)) : adim.konu;
     cikti.add(ProgramMaddesi(
       baslik: '${Katalog.dersAdi(ders)}: $konu',
       alt: '$h soru, bugün ${math.min(n, h)}/$h',

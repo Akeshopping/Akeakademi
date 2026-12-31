@@ -72,7 +72,7 @@ void main() {
     await t.pumpAndSettle();
     final e = t.widget<SoruEkrani>(find.byType(SoruEkrani));
     expect('${e.ders}|${e.konu}', konu);
-    expect(e.adet, 10);
+    expect(e.adet, h['paket'] == true ? 10 : 5, reason: 'ücretsiz günde konu payı 5 soru');
     await t.pumpWidget(const SizedBox());
   });
 

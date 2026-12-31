@@ -118,9 +118,15 @@ void main() {
 
   testWidgets('ücretsiz günün başı (5 + 5 + 10): karışık test konu çözülmeden listeden seçilir ve 10 sorudur', (t) async {
     final s = _gunSonu(hak: 20);
-    ((s.veriAlanlari!['stats'] as Map)['daily'] as Map).updateAll((_, v) => {...v as Map, 'q': 0, 'tp': {for (final k in (v['tp'] as Map).keys) k: 0}});
+    final gun = ((s.veriAlanlari!['stats'] as Map)['daily'] as Map).values.single as Map;
+    gun['q'] = 0;
+    for (final k in [...(gun['tp'] as Map).keys]) {
+      (gun['tp'] as Map)[k] = 0;
+    }
     for (final d in (s.ozetOzel!['dersler'] as Map).values) {
-      ((d as Map)['konular'] as Map).updateAll((_, k) => {...k as Map, 'toplam': 6});
+      for (final k in ((d as Map)['konular'] as Map).values) {
+        (k as Map)['toplam'] = 6;
+      }
       d['toplam'] = (d['konular'] as Map).length * 6;
     }
     await _ac(t, s);

@@ -10590,7 +10590,9 @@ const ATLAS = (function () {
 
 /* ---------- sinematik açılış: ışık → parçacıklar → bağlantılar → logo → içerik ---------- */
 /* 3B açılış: /acilis/sinema/ sayfasını tam ekran çerçevede oynatır. Çerçeve açılmazsa veya WebGL yoksa eski 2B açılış çalışır. */
-function akeAlternatifAcilis(tur) {
+/* Kendiliğinden oynayan açılış, sayfa istendikten en geç 5 sn sonra kapanmış olur. Kalan süre sahneye verilir, sahne ona göre kısalır; Ayarlar'daki önizleme tam boydur */
+const ACILIS_SINIR = 5000;
+function akeAlternatifAcilis(tur, zorla) {
   if (document.getElementById("atlIntro") || !["iz", "yogunlas", "sayfa"].includes(tur)) return false;
   window.__atl3d = 1;
   const logo = LOGO_V[5]("akeAlt" + tur);
@@ -10611,37 +10613,41 @@ function akeAlternatifAcilis(tur) {
   const tus = e => { if (e.key === "Escape") kapat(); };
   ov.querySelector(".ake-alt-atla").addEventListener("click", kapat);
   document.addEventListener("keydown", tus);
-  const zaman = setTimeout(kapat, 3400);
+  const zaman = setTimeout(kapat, zorla ? 3400 : Math.max(1200, Math.min(3400, ACILIS_SINIR - 500 - performance.now())));
   return true;
 }
-function atl3dAcilis() {
+function atl3dAcilis(zorla) {
   window.__atl3d = 1; /* sayfa her yenilendiğinde bir kez oynar; uygulama içi gezintide tekrarlanmaz */
   try {
-    const c = document.createElement("canvas"); if (!(c.getContext("webgl2") || c.getContext("webgl"))) return false;
+    const yer = ACILIS_SINIR - performance.now(); if (!zorla && yer < 2600) return false;   /* sayfa geç geldiyse açılış beklemeyi uzatmaz */
+    const c = document.createElement("canvas"), g = c.getContext("webgl2") || c.getContext("webgl"); if (!g) return false;
+    /* ekran kartı yoksa tarayıcı sahneyi işlemciyle çizer, sayfa uzun süre takılır: kendiliğinden açılmaz */
+    if (!zorla) { const e = g.getExtension("WEBGL_debug_renderer_info"); if (/swiftshader|llvmpipe|software|basic render/i.test(String(g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER)))) return false; }
     if (!window.postMessage || !("onmessage" in window)) return false;
   } catch (e) { return false; }
   try { LS.set("ake.intro3d", "1"); } catch (e) { }
   const ov = document.createElement("div"); ov.className = "atl-intro3d"; ov.id = "atlIntro"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "AKE Akademi açılışı");
-  const fr = document.createElement("iframe"); fr.src = "/acilis/sinema/?sinema=1"; fr.title = "AKE Akademi açılış animasyonu"; fr.setAttribute("aria-hidden", "true"); fr.tabIndex = -1;
+  const fr = document.createElement("iframe"); fr.src = "/acilis/sinema/?sinema=1" + (zorla ? "" : "&son=" + Math.round(performance.timeOrigin + ACILIS_SINIR - 600)); fr.title = "AKE Akademi açılış animasyonu"; fr.setAttribute("aria-hidden", "true"); fr.tabIndex = -1;
   ov.appendChild(fr); document.body.appendChild(ov);
   let bitti = false, hazir = false;
   const kapat = () => { if (bitti) return; bitti = true; clearTimeout(zt); window.removeEventListener("message", mh); document.removeEventListener("keydown", kd); ov.classList.add("out"); setTimeout(() => ov.remove(), 600); };
   const mh = e => { if (e.origin !== location.origin || !e.data) return; if (e.data.ake === "acilis-hazir") hazir = true; if (e.data.ake === "acilis-bitti") kapat(); };
   const kd = e => { if (e.key === "Escape") kapat(); };
   window.addEventListener("message", mh); document.addEventListener("keydown", kd);
-  /* çerçeve yüklendikten sonra 6 sn içinde hazır olmazsa sessizce kapat; en geç 30 sn */
-  const zt = setTimeout(kapat, 30000); fr.addEventListener("load", () => setTimeout(() => { if (!hazir) kapat(); }, 6000));
+  /* çerçeve yüklendikten sonra 6 sn içinde hazır olmazsa sessizce kapat; en geç ACILIS_SINIR (önizlemede 30 sn) */
+  const zt = setTimeout(kapat, zorla ? 30000 : ACILIS_SINIR - 600 - performance.now()); fr.addEventListener("load", () => setTimeout(() => { if (!hazir) kapat(); }, 6000));
   fr.addEventListener("error", kapat);
   return true;
 }
 function atlIntro(zorla) {
   if (document.getElementById("atlIntro")) return;
-  if (!atlHareketAz() && (zorla || !window.__atl3d) && ERISIM.acilis !== "esik" && akeAlternatifAcilis(ERISIM.acilis)) return;
+  if (!atlHareketAz() && (zorla || !window.__atl3d) && ERISIM.acilis !== "esik" && akeAlternatifAcilis(ERISIM.acilis, zorla)) return;
   let goru3d = false, gorduyse = false; try { goru3d = !!LS.get("ake.intro3d"); gorduyse = !!LS.get("ake.intro"); } catch (e) { }
-  if (!atlHareketAz() && (zorla || !window.__atl3d) && atl3dAcilis()) return;
+  if (!atlHareketAz() && (zorla || !window.__atl3d) && atl3dAcilis(zorla)) return;
   if (!zorla && atlHareketAz()) return;
   try { LS.set("ake.intro", "1"); } catch (e) { }
   const mob = atlMobil(), T = mob ? 2.3 : 2.9, N = mob ? 46 : 90;
+  if (!zorla && ACILIS_SINIR - performance.now() < T * 1000 + 500) return;
   const ov = document.createElement("div"); ov.className = "atl-intro"; ov.id = "atlIntro";
   ov.innerHTML = `<canvas aria-hidden="true"></canvas><div class="lg" aria-hidden="true"><b>AKE AKADEMİ</b><small>YKS 2027</small></div><button type="button" class="atl-skip">Animasyonu geç</button>`;
   document.body.appendChild(ov);

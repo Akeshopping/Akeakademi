@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 12-31 22:12:16.394 I/flutter ( 6590): 03:38 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+22:12:27 qemu_pid=4243 durum=S rss_kB=7035272 thread=102 adb=device host_bos_MB=3328 swap_kullanilan_MB=1129 yuk=3.87 disk_bos_MB=70722
+--- kayıp kanıtı (tani-kayip-820-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+12-31 22:12:26.584 W/GLSUser ( 5432): 	at otz.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-31 22:12:26.584 W/GLSUser ( 5432): 	at otu.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-31 22:12:26.584 W/GLSUser ( 5432): 	at otx.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-31 22:12:26.584 W/GLSUser ( 5432): 	at lzq.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-31 22:12:26.584 W/GLSUser ( 5432): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-31 22:12:26.584 W/GLSUser ( 5432): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-31 22:12:26.584 W/GLSUser ( 5432): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-31 22:12:26.584 W/GLSUser ( 5432): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-31 22:12:26.584 W/GLSUser ( 5432): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-31 22:12:26.584 W/GLSUser ( 5432): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-31 22:12:26.584 W/GLSUser ( 5432): 	at java.lang.Thread.run(Thread.java:1012)
+12-31 22:12:26.584 W/GLSUser ( 5432): Caused by: avvw: Parse Proto Exception.
+12-31 22:12:26.584 W/GLSUser ( 5432): 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-31 22:12:26.584 W/GLSUser ( 5432): 	at avxk.onSucceeded(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-31 22:12:26.584 W/GLSUser ( 5432): 	at jf.onSucceeded(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):0)
+12-31 22:12:26.584 W/GLSUser ( 5432): 	at ie.run(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):4)
+12-31 22:12:26.584 W/GLSUser ( 5432): 	... 6 more
+12-31 22:12:26.584 W/GLSUser ( 5432): Caused by: dzfz: Protocol message contained an invalid tag (zero).
+12-31 22:12:26.584 W/GLSUser ( 5432): 	at dzdb.k(:com.google.android.gms@231818047@23.18.18 (190800-535401451):13)
+12-31 22:12:26.584 W/GLSUser ( 5432): 	at dzha.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):47)
+12-31 22:12:26.584 W/GLSUser ( 5432): 	at dzha.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):45)
+12-31 22:12:26.584 W/GLSUser ( 5432): 	at dzfd.A(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-31 22:12:26.584 W/GLSUser ( 5432): 	at dzex.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-31 22:12:26.584 W/GLSUser ( 5432): 	at dzcx.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-31 22:12:26.584 W/GLSUser ( 5432): 	at dzcx.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-31 22:12:26.584 W/GLSUser ( 5432): 	at dzcx.n(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-31 22:12:26.584 W/GLSUser ( 5432): 	at avwn.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-31 22:12:26.584 W/GLSUser ( 5432): 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-31 22:12:26.584 W/GLSUser ( 5432): 	... 9 more
+12-31 22:12:26.588 I/NetworkScheduler.Stats( 5432): Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService finished executing. cause:4 result: 3 elapsed_millis: 310 

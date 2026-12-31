@@ -4,8 +4,8 @@ permissions: { contents: read }
 jobs:
   ab:
     name: Eski ve yeni commit sırayla ölçülür (yalnız süre yazar, geçti/kaldı kararı vermez)
-    runs-on: macos-15-intel
-    timeout-minutes: 90
+    runs-on: macos-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
       - uses: actions/checkout@v5

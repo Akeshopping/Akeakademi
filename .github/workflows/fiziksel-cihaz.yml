@@ -13,8 +13,8 @@ permissions:
   contents: read
 env:
   # `fiziksel-avlu`: Avlu mobil tasarımının (PR #144) sabitlenmiş commit'i. Bu dalın kendi adayından ayrıdır: paketler, koşu defteri ve kanıt dalı o commit'in adıyla tutulur.
-  AKE_COMMIT: ${{ github.event.label.name == 'fiziksel-avlu' && '5c2ea6ea498c555d51f911a6c069427a80d07c1f' || github.event.pull_request.head.sha || github.sha }}
-  AKE_ISLER: ${{ github.event.label.name == 'fiziksel-avlu' && 'tablet-olcum' || '' }}
+  AKE_COMMIT: ${{ github.event.label.name == 'fiziksel-avlu' && '616fd2f4400a5369425c12adcf5628244394aa1f' || github.event.pull_request.head.sha || github.sha }}
+  AKE_ISLER: ${{ github.event.label.name == 'fiziksel-avlu' && 'iphone' || '' }}
 
 jobs:
   prova:
@@ -65,7 +65,7 @@ jobs:
 
   ios-paket:
     name: iPhone ve iPad paketi (fiziksel koşu için)
-    if: github.event_name == 'workflow_dispatch' || (contains(fromJSON('["fiziksel-test","fiziksel-prova"]'), github.event.label.name) && github.event.pull_request.head.repo.full_name == github.repository)
+    if: github.event_name == 'workflow_dispatch' || (contains(fromJSON('["fiziksel-test","fiziksel-prova","fiziksel-avlu"]'), github.event.label.name) && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: macos-latest
     timeout-minutes: 60
     defaults: { run: { working-directory: mobile } }

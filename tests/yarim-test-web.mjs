@@ -1,0 +1,46 @@
+// Yarım test korunur: yenileme, eski sürümden geçiş, başka test açma, ikinci sekme, dolu depolama. Sayaç yalnız sunucuya kaydedilen cevapla ilerler.
+// Gerçek Chromium + gerçek index.html + SENTETİK hesap ve sahte sunucu; canlı siteye bağlanmaz.
+import { sayfaAc, sonuc, t } from "./yardimci/sayfa.mjs";
+const J = (g, s = 200) => ({ status: s, contentType: "application/json", body: JSON.stringify(g) });
+let ag = true, gec = 0, son; const gelen = [];
+const ac = async (o = {}) => { const s = await sayfaAc({ w: 390, h: 844, kim: "premium", dokun: true, ...o }); son = s; const kisi = { kullanici: { id: "k1", eposta: "test@ornek.com", ad: "Test" }, paket: { plan: "premium", bitis: "2099-01-01", kod: "T" }, ucretsiz: { sinirsiz: true }, ayar: { google: false, eposta: true } };
+  await s.c.route("**/api/**", r => r.fulfill(/hesap\/ben$/.test(r.request().url()) ? J(kisi) : /hesap\/veri/.test(r.request().url()) ? J({}) : J({}, 404)));   /* ikinci sekme */
+  await s.p.route("**/api/soru/web-*", async r => { if (!ag) return r.abort(); if (gec) await new Promise(o => setTimeout(o, gec)); const y = r.request().url(), g = r.request().postDataJSON(); if (/web-calisma/.test(y)) return r.fulfill(J({ ok: true })); gelen.push(...(g.cevaplar || [])); return r.fulfill(J({ ok: true, anahtarlar: (g.cevaplar || []).map(c => ({ soru: c.soru, a: 0, x: "Sentetik çözüm.", secim: c.secim })) })); }); return s; };
+const basla = (p, ad, anahtarli) => p.evaluate(([ad, k]) => { const q = [1, 2, 3, 4].map(i => ({ id: ad + i, s: "tarih", t: "Antlaşmalar", d: 1, q: "Sentetik soru " + i + "?", o: ["a", "b", "c", "d", "e"], ...(k ? { a: 0, x: "Çözüm." } : {}) })); startRun({ kind: "practice", title: ad, mode: "study", qs: q }); }, [ad, !!anahtarli]);
+const sec = (p, k = 1) => p.locator('.run [data-a="pick"]').nth(k).click(), sayac = p => p.evaluate(() => cevapSay(RUN).n), cevapla = async p => { await p.locator('[data-a="answer"]').click(); await p.waitForFunction(() => RUN.rev[RUN.cur] || !UI.anahtarBekle); };
+const cik = p => p.evaluate(() => { UI.inRun = false; saveRun(); render(); }), depo = p => p.evaluate(() => { const r = JSON.parse(localStorage.getItem("ake.run") || "null"); return r && [r.title, r.ans, r.rev.map(Boolean), r.cur]; });
+const yenile = async p => { await p.reload(); await p.waitForFunction(() => typeof HESAP !== "undefined" && HESAP.hazir && !!HESAP.user); await p.waitForTimeout(300); };
+
+{ const s = await ac(), p = s.p; await basla(p, "Birinci");
+  /* sayaç */
+  await p.evaluate(() => { UI.sheetOpen = true; render(); }); const yazi = () => p.locator(".sheet-h .small").innerText();
+  await sec(p); t("şık seçmek sayacı ilerletmez", await sayac(p) === 0 && /^0 \/ 4 cevaplandı$/.test(await yazi()), await yazi());
+  t("seçilen şık cevap kâğıdında boş sayılır, seçim duyurulur", /boş, seçili şık B/.test(await p.locator(".srow").first().getAttribute("aria-label")));
+  ag = false; await cevapla(p); await p.waitForTimeout(200); t("bağlantı yokken Cevapla sayacı ilerletmez, seçim durur", await sayac(p) === 0 && await p.evaluate(() => RUN.ans[0] === 1 && !RUN.rev[0]), await yazi());
+  ag = true; gec = 400; await p.locator('[data-a="answer"]').click(); await p.waitForTimeout(120); t("sunucu yanıtı beklenirken sayaç ilerlemez", await sayac(p) === 0); gec = 0; await p.waitForFunction(() => RUN.rev[0]); await p.waitForTimeout(150); t("sunucu kaydedince sayaç 1 olur", await sayac(p) === 1 && /^1 \/ 4 cevaplandı$/.test(await yazi()), await yazi());
+  /* yenileme */
+  await p.locator('[data-a="next"]').click(); await sec(p, 2); await yenile(p); let d = await depo(p); t("yenileme: test, cevap, yer ve seçim korunur", d && d[0] === "Birinci" && d[1][0] === 1 && d[2][0] && d[3] === 1 && d[1][1] === 2, d);
+  t("ana sayfa kaydedilen cevabı yazar (seçili şık sayılmaz)", /Yarım kalan test, 1\/4\s*cevap/.test(await p.locator(".hedef-alt").innerText()), await p.locator(".hedef-alt").innerText());
+  /* başka test açma */
+  await basla(p, "İkinci"); t("başka test: yarım test sorulur, silinmez", /Yarım kalan oturum/.test(await p.locator(".modal").innerText()) && (await depo(p))[0] === "Birinci"); await p.locator('.modal [data-a="modalClose"]').last().click(); t("vazgeçince yarım test durur", (await depo(p))[0] === "Birinci" && await sayac(p) === 1);
+  await basla(p, "İkinci"); await p.locator('.modal [data-a="resume"]').click(); t("eskisine devam edince aynı soruya döner", await p.evaluate(() => UI.inRun && RUN.title === "Birinci" && RUN.cur === 1)); await cik(p);
+  /* ikinci sekme */
+  const q = await s.c.newPage(); await q.goto(s.URL0 + "#bugun"); await q.waitForFunction(() => typeof HESAP !== "undefined" && HESAP.hazir && !!HESAP.user); await p.evaluate(() => { RUN = null; saveRun(); render(); }); await q.waitForTimeout(250);
+  t("testi bir sekmede silince öteki sekme de bırakır", await q.evaluate(() => RUN === null)); await basla(p, "Üçüncü"); await sec(p); await cevapla(p); await q.waitForTimeout(250);
+  t("bir sekmede başlayan test öteki sekmede yarım test olarak görünür", await q.evaluate(() => RUN && RUN.title) === "Üçüncü"); await basla(q, "Dördüncü"); t("öteki sekmede yeni test, yarım testi sormadan ezmez", (await depo(q))[0] === "Üçüncü" && /Yarım kalan oturum/.test(await q.locator(".modal").innerText())); await q.locator('.modal [data-a="modalClose"]').last().click();
+  await q.evaluate(() => { RUN = null; RUN_KAYIT = null; saveRun(); }); t("testi bilmeyen sekme onu silmez", (await depo(p))[0] === "Üçüncü");
+  await q.evaluate(() => { RUN = { ...depoRun(), id: "eski", title: "Bayat", start: 1 }; RUN_KAYIT = "eski"; saveRun(); }); t("bayat sekme yeni testi ezmez", (await depo(p))[0] === "Üçüncü"); await q.close();
+  /* kuyruktan giden cevap (çözümü cihazda olan soru) */
+  await p.evaluate(() => { RUN = null; saveRun(); UI.inRun = false; }); ag = false; await basla(p, "Tekrar", true); await p.evaluate(() => { UI.sheetOpen = true; render(); }); await sec(p); await cevapla(p); t("kuyrukta bekleyen cevap sayılmaz, bekliyor diye yazar", await sayac(p) === 0 && /1 gönderiliyor/.test(await yazi()), await yazi());
+  ag = true; await p.evaluate(() => wqGonder()); await p.waitForTimeout(250); t("kuyruk gidince sayaç ilerler", await sayac(p) === 1 && /^1 \/ 4 cevaplandı$/.test(await yazi()), await yazi());
+  /* deneme: cevaplar bitişte gider */
+  await p.evaluate(() => { RUN = null; saveRun(); UI.inRun = false; baslatRun({ kind: "exam", type: "TYT", title: "Deneme", mode: "exam", qs: [1, 2, 3].map(i => ({ id: "dn" + i, s: "tarih", t: "Antlaşmalar", d: 1, q: "S" + i, o: ["a", "b", "c", "d", "e"] })) }); UI.sheetOpen = true; render(); }); await sec(p); t("denemede seçim 'işaretlendi' diye yazılır, cevaplandı denmez", /^1 \/ 3 işaretlendi$/.test(await yazi()), await yazi());
+  /* dolu depolama */
+  await p.evaluate(() => { const as = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === "ake.run") throw new DOMException("dolu", "QuotaExceededError"); return as.call(this, k, v); }; UI.toast = null; runUyarildi = false; saveRun(); }); t("depolama doluysa öğrenci uyarılır", /yer kalmadı/.test(await p.evaluate(() => UI.toast || "")), await p.evaluate(() => UI.toast)); t("sayfa hatası yok", !s.hata.length, s.hata); await s.c.close(); }
+/* eski sürümün bıraktığı kayıt (65a1d5ad biçimi: karışık şık sırası, sürüm işareti yok) */
+{ const eski = { id: "e1", kind: "practice", type: null, title: "Tarih · Antlaşmalar", mode: "study", qs: [1, 2, 3, 4].map(i => ({ id: "esk" + i, s: "tarih", t: "Antlaşmalar", d: 1, q: "Eski soru " + i, o: ["a", "b", "c", "d", "e"], ...(i === 1 ? { a: 2, x: "Çözüm" } : {}) })), perm: [[2, 0, 1, 4, 3], [1, 0, 2, 3, 4], [0, 1, 2, 3, 4], [4, 3, 2, 1, 0]], ans: [1, null, null, null], rev: [true], flag: [], times: [11], start: Date.now() - 4e7, dur: 0, cur: 0, qStart: Date.now() - 4e7, secs: [{ n: "Tarih", from: 0, to: 4 }], canli: null };
+  for (const bozuk of [false, true]) { const s = await ac({ ls: { "ake.run": JSON.stringify(eski), "ake.sahip": "k1", ...(bozuk ? { "ake.acilis.goruldu": "" } : {}) } }), p = s.p, d = await depo(p); t("eski sürümün yarım testi açılır" + (bozuk ? " (yeni açılış oynarken)" : ""), d && d[0] === eski.title && d[1][0] === 1 && d[2][0], d); await yenile(p); t("ve ikinci yenilemede de durur", (await depo(p))[0] === eski.title && await sayac(p) === 1); t("sayfa hatası yok", !s.hata.length, s.hata); await s.c.close(); } }
+/* tanıtım: girişli ve girişsiz */
+for (const [kim, bek] of [["premium", "Ana sayfaya dön"], ["misafir", "Ücretsiz hesap aç"]]) { const s = await ac({ kim, yol: "#tanitim" }), p = s.p; await p.waitForTimeout(500); const o = await p.evaluate(() => { const x = s => document.querySelector(s), l = e => Math.round(e.getBoundingClientRect().left); return { dugme: [...document.querySelectorAll(".atl-end .atl-b")].map(e => e.textContent), ust: x(".atl-top .giris").textContent, yer: [".atl-end h2", ".atl-end .atl-lead", ".atl-end .atl-b"].map(s => l(x(s))) }; });
+  t(`tanıtım, ${kim}: son bölüm düğmesi "${bek}"`, o.dugme[0] === bek && (kim !== "premium" || o.dugme.length === 1), o); t(`tanıtım, ${kim}: üst düğme`, o.ust === (kim === "premium" ? "Ana sayfaya dön" : "Giriş yap"), o.ust); t(`tanıtım, ${kim}: başlık, metin ve düğme aynı hizada`, new Set(o.yer).size === 1, o.yer); await s.c.close(); }
+await son.kapat(); sonuc();

@@ -282,7 +282,6 @@ class _SoruEkraniState extends State<SoruEkrani> {
     final baslik = widget.ara != null ? '“${widget.ara}” araması' : (widget.konu ?? (widget.ders == null ? 'Karışık sorular' : Katalog.dersAdi(widget.ders!)));
     final o = _oturum;
     final gosterIlerleme = _evre == _Evre.soru && o != null;
-    final t = context.ake;
     return CamAlani(cam: widget.model.cam, child: AkeSayfa(
       kendiKenari: true,
       baslik: gosterIlerleme ? 'Soru ${_sira + 1} / ${o.sorular.length}' : baslik, // ders ve konu sorunun üstünde yazar; sıra yalnız burada
@@ -293,12 +292,12 @@ class _SoruEkraniState extends State<SoruEkrani> {
           : null,
       altCubuk: gosterIlerleme
           ? PreferredSize(
-              preferredSize: const Size.fromHeight(3),
+              preferredSize: const Size.fromHeight(5),
               child: TweenAnimationBuilder<double>(
                 tween: Tween(begin: 0, end: (_sira + (_sonuc != null ? 1 : 0)) / o.sorular.length),
                 duration: gecisSuresi(context, const Duration(milliseconds: 320)),
                 curve: Curves.easeOutCubic,
-                builder: (context, v, _) => LinearProgressIndicator(value: v, minHeight: 3, color: t.murekkep, backgroundColor: t.cizgi),
+                builder: (context, v, _) => IlerlemeCubugu(v, boy: 5),
               ),
             )
           : null,

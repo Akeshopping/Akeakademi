@@ -401,7 +401,7 @@ class _KonuSatiri extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(konu.konu.isEmpty ? ders : konu.konu, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16, height: 1.25)),
                 const SizedBox(height: 8),
-                LinearProgressIndicator(value: konu.yuzde / 100, minHeight: 3, color: t.mercanDeko, backgroundColor: t.cizgi),
+                IlerlemeCubugu(konu.yuzde / 100),
                 const SizedBox(height: 6),
                 Text('${konu.konu.isEmpty ? '' : '$ders, '}${konu.dogru} doğru, ${konu.yanlis} yanlış${konu.bos > 0 ? ', ${konu.bos} boş' : ''}, %${konu.yuzde}', style: TextStyle(color: t.murekkep2, fontSize: 14)),
               ]),

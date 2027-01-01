@@ -682,7 +682,7 @@ class _PaletSeciciDurum extends State<_PaletSecici> {
                   decoration: BoxDecoration(borderRadius: BorderRadius.circular(AkeKose.md)),
                   foregroundDecoration: BoxDecoration(borderRadius: BorderRadius.circular(AkeKose.md), border: Border.all(color: t.cizgiGuclu)),
                   child: Row(children: [
-                    for (final (oran, renk) in [(2, (t.koyu ? p.koyu : p.acik).zemin), (1, (t.koyu ? p.koyu : p.acik).murekkep), (1, (t.koyu ? p.koyu : p.acik).dolgu)]) Expanded(flex: oran, child: ColoredBox(color: renk, child: const SizedBox.expand())),
+                    for (final (oran, renk) in [(20, (t.koyu ? p.koyu : p.acik).dolgu), (6, (t.koyu ? p.koyu : p.acik).zemin), (4, (t.koyu ? p.koyu : p.acik).murekkep)]) Expanded(flex: oran, child: ColoredBox(color: renk, child: const SizedBox.expand())),
                   ]),
                 ),
               ),

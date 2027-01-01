@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 01-01 21:22:20.758 I/flutter ( 6291): 03:15 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+21:22:25 qemu_pid=4017 durum=S rss_kB=7254424 thread=102 adb=device host_bos_MB=2615 swap_kullanilan_MB=385 yuk=3.12 disk_bos_MB=70646
+--- kayıp kanıtı (tani-kayip-1180-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+01-01 21:22:24.313 I/netd    (  356): bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.20ms>
+01-01 21:22:24.320 D/SafetySourceDataValidator(  544): No cert check requested for package com.google.android.permissioncontroller
+01-01 21:22:24.323 D/ActivityManager(  544): sync unfroze 5108 com.google.android.settings.intelligence for 3
+01-01 21:22:24.329 I/BlockstoreStorage( 5418): Clearing all the Blockstore Data for package com.akeakademi.ake_akademi [CONTEXT service_id=258 ]
+01-01 21:22:24.329 I/BlockstoreStorage( 5418): Clearing all the Blockstore Data for 1 packages [CONTEXT service_id=258 ]
+01-01 21:22:24.355 I/Fitness ( 5357): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_REMOVED [CONTEXT service_id=17 ]
+01-01 21:22:24.355 I/ProximityAuth( 5357): [RecentAppsMediator] Package removed: (user=UserHandle{0}) com.akeakademi.ake_akademi
+01-01 21:22:24.374 I/AiAiEcho( 1730): [pnb-agg] Reload pnb aggregation on events deleted
+01-01 21:22:24.375 I/AiAiEcho( 1730): [pnb-agg] pnb aggregation disabled.
+01-01 21:22:24.438 D/PersistedStoragePackageUninstalledReceiver(  906): Received android.intent.action.PACKAGE_FULLY_REMOVED for com.akeakademi.ake_akademi for u0
+01-01 21:22:24.439 I/Icing   ( 5418): doRemovePackageData com.akeakademi.ake_akademi
+01-01 21:22:24.444 I/Icing   ( 5418): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
+01-01 21:22:24.486 D/ConnectivityService(  544): NetReassign [no changes] [c 0] [a 0] [i 1]
+01-01 21:22:24.494 W/DriveInitializer( 5418): Awaiting to be initialized
+01-01 21:22:24.501 D/EGL_emulation( 1181): app_time_stats: avg=104.87ms min=14.07ms max=417.04ms count=10
+01-01 21:22:24.509 I/Icing   ( 5418): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+01-01 21:22:24.550 I/Icing   ( 5418): Indexing com.google.android.gms-apps from com.google.android.gms
+01-01 21:22:24.552 D/TileServices(  903): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+01-01 21:22:24.556 I/Icing   ( 5418): Indexing done com.google.android.gms-apps
+01-01 21:22:24.610 I/GsaVoiceInteractionSrv( 1747): O received Intent { act=android.intent.action.PACKAGE_REMOVED dat=package: flg=0x4000010 (has extras) }
+01-01 21:22:24.659 I/PinnedContentDownloader( 5418): Finished downloading pinned content.
+01-01 21:22:24.667 I/ContentMaintenance( 5418): Internal cache bytes used: 0; limit: 100000000; download size: 0
+01-01 21:22:24.676 W/SQLiteLog( 5418): (28) double-quoted string literal: "com.akeakademi.ake_akademi"
+01-01 21:22:24.678 I/RealtimeCacheCleanup( 5418): Beginning Realtime garbage collection.
+01-01 21:22:24.678 I/RealtimeCacheCleanup( 5418): Finished Realtime garbage collection.
+01-01 21:22:24.686 D/WifiNl80211Manager(  544): Scan result ready event
+01-01 21:22:24.686 D/WifiNative(  544): Scan result ready event
+01-01 21:22:24.795 I/AidlLazyServiceRegistrar( 6644): Process has 0 (of 1 available) client(s) in use after notification artd has clients: 0
+01-01 21:22:24.795 I/AidlLazyServiceRegistrar( 6644): Trying to shut down the service. No clients in use for any service in process.
+01-01 21:22:24.799 I/AidlLazyServiceRegistrar( 6644): Unregistered all clients and exiting

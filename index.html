@@ -5978,9 +5978,27 @@ function matOn(s) {
   return o;
 }
 /*matOn:bitir*/
-function fq(s) {
-  return esc(matOn(s)).replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>").replace(/_\{([^}]*)\}/g, "<sub>$1</sub>")
+const fq = s => matBicim(matOn(s));
+function matBicim(m) {   /* m: matOn'dan geçmiş metin (ikinci kez matOn'dan geçirilmez: iç içe kökte ham parantez kalırdı) */
+  return esc(m).replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>").replace(/_\{([^}]*)\}/g, "<sub>$1</sub>")
     .replace(/√\{([^}]*)\}/g, '√<span class="ov">$1</span>').replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|\n)\* /g, "$1• ").replace(/\n/g, "<br>");
+}
+/* Liste özeti (Soru ara, Yanlış defteri): soru ekranıyla aynı gösterim (fq). En çok n görünen karakter; yalnız kelime arasında kesilir.
+   İşleçle bağlanan ya da parantezi açık kalan parçalar tek birimdir: "x = (a + 2√{3})/(b - √{3})" ya bütün görünür ya hiç görünmez. */
+function ozetQ(s, n) {
+  const gor = k => k.replace(/[\^_]\{([^}]*)\}/g, "$1").replace(/√\{([^}]*)\}/g, "√$1").length, denge = k => (k.match(/[({[]/g) || []).length - (k.match(/[)}\]]/g) || []).length;
+  const ISLEC = "=<>≤≥≠≈≡+\\-−–·×÷*/:∈∉⊂⊆∪∩→⇒⇔⇄∧∨±^|", bas = new RegExp("^[" + ISLEC + "]+(?=$|[\\s\\d(√A-Za-z])"), son = new RegExp("(^|[\\d\\w)}\\]|])[" + ISLEC.replace(":", "").replace("|", "") + "]+$|^[" + ISLEC + "]+$");
+  const birim = [];
+  matOn(s).replace(/\*\*([^*]+)\*\*/g, "$1").trim().split(/\n+/).forEach(satir => {   /* satır sonu her zaman kesilebilir yerdir */
+    let ilk = true;
+    satir.replace(/^\* /, "• ").split(/\s+/).filter(Boolean).forEach(k => {
+      const o = ilk ? null : birim[birim.length - 1]; ilk = false;
+      if (o != null && o !== "•" && (bas.test(k) || son.test(o.split(" ").pop()) || denge(o) > 0 && o.length < n)) birim[birim.length - 1] = o + " " + k; else birim.push(k);
+    });
+  });
+  let c = "", i = 0;
+  for (; i < birim.length; i++) { const y = c ? c + " " + birim[i] : birim[i]; if (c && gor(y) > n) break; c = y; }
+  return matBicim(i < birim.length ? c.replace(/[\s,;:•(]+$/, "") + "…" : c);
 }
 function md(s) { // yapay zekâ yanıtları için sade biçimlendirme
   const lines = esc(s).split("\n"); let out = "", list = null;
@@ -7224,7 +7242,7 @@ function bankList() {
   const list = bankFiltered(), shown = list.slice(0, UI.bank.lim);
   if (!list.length) return `<div class="empty">Bu filtrelerle soru bulunamadı.</div>`;
   return `<div class="list">${shown.map(q => { const a = S.ans[q.id], st = !a ? "" : a[4] === 1 ? `<span class="pill ok">Doğru</span>` : `<span class="pill bad">Yanlış</span>`;
-    return `<div class="li"><div class="grow"><div class="t">${esc(q.q.length > 140 ? q.q.slice(0, 140) + "…" : q.q)}</div><div class="s">${esc(SUBJ[q.s].n)} · ${esc(q.t)} · ${DIFF[q.d]}${q.src === "ai" ? " · AI, çift kontrollü" : ""}</div></div>${st}<button class="btn sm" data-a="bankOne" data-id="${q.id}">Çöz</button></div>`; }).join("")}</div>
+    return `<div class="li"><div class="grow"><div class="t">${ozetQ(q.q, 140)}</div><div class="s">${esc(SUBJ[q.s].n)} · ${esc(q.t)} · ${DIFF[q.d]}${q.src === "ai" ? " · AI, çift kontrollü" : ""}</div></div>${st}<button class="btn sm" data-a="bankOne" data-id="${q.id}">Çöz</button></div>`; }).join("")}</div>
     ${list.length > shown.length ? `<button class="btn ghost wide" data-a="bankMore">${list.length - shown.length} soru daha göster</button>` : ""}`;
 }
 function vBank() {
@@ -7323,9 +7341,9 @@ function vMistakes() {
   const dueN = M.tab === "open" ? list.filter(([, m]) => tekrarVakti(m)).length : 0, sonraki = sonrakiTekrar();
   const item = ([id, m]) => {
     const [tc, tl] = tekrarEtiket(m);
-    return `<div class="li mli"><div class="grow"><div class="t">${esc(m.q.q.length > 120 ? m.q.q.slice(0, 120) + "…" : m.q.q)}</div>
+    return `<div class="li mli"><div class="grow"><div class="t">${ozetQ(m.q.q, 120)}</div>
       <div class="s">${esc(SUBJ[m.q.s] ? SUBJ[m.q.s].n : "")} · ${esc(m.q.t)} · ${m.n} kez yanlış</div>
-      <div class="s">${m.q.a == null ? "Doğru cevap yeniden çözünce açılır" : `Doğru cevap: <b>${esc(plainQ(String(m.q.o[m.q.a])).slice(0, 80))}</b>`}${m.last >= 0 && m.q.o[m.last] != null ? ` · senin cevabın: ${esc(plainQ(String(m.q.o[m.last])).slice(0, 60))}` : " · boş bıraktın"}</div>
+      <div class="s">${m.q.a == null ? "Doğru cevap yeniden çözünce açılır" : `Doğru cevap: <b>${ozetQ(m.q.o[m.q.a], 80)}</b>`}${m.last >= 0 && m.q.o[m.last] != null ? ` · senin cevabın: ${ozetQ(m.q.o[m.last], 60)}` : " · boş bıraktın"}</div>
       ${M.tab === "open" ? `<div class="row" style="gap:6px;margin-top:6px"><span class="pill ${tc}">${tl}</span>${m.ok ? `<span class="pill ok">${Math.min(m.ok, TEKRAR_HEDEF)}/${TEKRAR_HEDEF} tekrar</span>` : ""}</div>` : ""}</div>
       <div class="li-act"><button class="btn sm" data-a="mistOne" data-id="${esc(id)}">Çöz</button><button class="btn sm ghost" data-a="benzerMist" data-id="${esc(id)}">Benzerini çöz</button>${M.tab === "done" ? "" : `<button class="btn sm ghost" data-a="mistLearn" data-id="${esc(id)}" title="Öğrendim olarak işaretle">Öğrendim</button>`}</div></div>`;
   };

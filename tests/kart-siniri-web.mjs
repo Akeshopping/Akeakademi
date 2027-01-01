@@ -1,0 +1,20 @@
+// Simge, ok, yazı ve seçili işareti kendi kartının dışına taşmaz; Denemeler tablosu yana kaymaz. 320 / 375 / 390 piksel, normal ve "Çok büyük" yazı.
+// KART_TAM=1: dört palet ve iki tema ile tam liste (48 görünüm). Gerçek Chromium; gerçek cihaz DEĞİL.
+import { sayfaAc, sonuc, t } from "./yardimci/sayfa.mjs"; import { kartSiniri } from "./yardimci/kart-siniri.mjs";
+const TAM = process.env.KART_TAM === "1", gr = []; let son;
+for (const w of [320, 375, 390]) for (const tema of TAM ? ["light", "dark"] : ["light"]) for (const pal of TAM ? ["mercan", "zumrut", "lavanta", "bakir"] : ["mercan"]) for (const yazi of ["n", "xl"]) if (TAM || w !== 375) gr.push({ w, tema, pal, yazi });
+const ROTA = ["bugun", "ayarlar", "deneme", "studyo", "yanlislar", "plan", "gelisim", "hesap", "premium", "ogretmen", "sss", "tanitim", "test", "yarim"];
+const bak = async g => { const s = son = await sayfaAc({ w: g.w, h: 800, kim: "premium", dokun: true, ls: { "ake.tema": g.tema, "ake.pal": g.pal, "ake.yazi": g.yazi } }), p = s.p, bulgu = [], ad = `${g.w} px, ${g.tema}, ${g.pal}, yazı ${g.yazi}`;
+  const olc = async r => { for (const b of await kartSiniri(p)) bulgu.push({ r, ...b }); const tas = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (tas > 0) bulgu.push({ r, tur: "sayfa taşması", sag: tas }); };
+  await p.evaluate(() => { S.exams = [0, 1, 2, 3, 4].map(i => ({ id: "x" + i, kind: "exam", type: "TYT", title: "TYT denemesi " + (i + 1), date: Date.now() - (30 - i * 7) * 864e5, secs: 5000, dur: 9900, mode: "exam", sections: [{ n: "Türkçe", d: 20, y: 5, b: 15, net: 18.75 }], d: 60 + i, y: 20, b: 40, net: 55 + i, qs: [] })); S.daily[dayKey()] = { q: 7, c: 4 }; UI.acik = { more: true }; render(); });
+  for (const r of ROTA) {
+    if (r === "test") { await p.evaluate(() => { location.hash = "#bugun"; }); await p.waitForTimeout(200); await p.evaluate(() => { baslatRun({ kind: "practice", title: "Geometri: Çokgenler ve özel dörtgenler", mode: "study", qs: BANK.filter(x => x.a !== undefined).slice(0, 4) }); RUN.ans[0] = 1; UI.sheetOpen = true; render(); }); }
+    else if (r === "yarim") await p.evaluate(() => { UI.inRun = false; saveRun(); render(); });
+    else { await p.evaluate(r => { location.hash = "#" + r; }, r); await p.waitForTimeout(200); await p.evaluate(() => document.querySelectorAll("details").forEach(d => { d.open = true; })); }
+    await p.waitForTimeout(200);
+    if (r === "deneme") { for (const tip of await p.evaluate(() => Object.keys(EXAMS))) for (const boy of ["full", "custom"]) { await p.evaluate(([a, b]) => { UI.exam.type = a; UI.exam.size = b; render(); }, [tip, boy]); await olc(`deneme ${tip} ${boy}`); const g2 = await p.evaluate(() => { const k = document.querySelector(".tbl-wrap").getBoundingClientRect(); return [...document.querySelectorAll(".dn-tbl td.n")].every(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right <= k.right + .75; }); }); if (!g2) bulgu.push({ r: "deneme " + tip, tur: "Soru sütunu görünmüyor" }); } } else await olc(r);
+    if (r === "ayarlar") { const o = await p.evaluate(() => { const e = document.querySelector(".pal-kart.on"), y = [...document.querySelectorAll(".pal-kart")].find(x => x !== e), b = getComputedStyle; return { secili: b(e).borderTopColor !== b(y).borderTopColor && b(e).boxShadow !== "none" }; }); if (!o.secili) bulgu.push({ r, tur: "seçili palet ayırt edilmiyor" });
+      await p.locator(".pal-kart").nth(1).focus(); await p.keyboard.press("Tab"); const f = await p.evaluate(() => { const e = document.activeElement, s = getComputedStyle(e); return { pal: e.classList.contains("pal-kart"), ok: s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 2 && parseFloat(s.outlineOffset) >= 0 }; }); if (!f.pal || !f.ok) bulgu.push({ r, tur: "klavye odağı görünmüyor", f }); }
+  }
+  if (s.hata.length) bulgu.push({ tur: "sayfa hatası", h: s.hata[0] }); t(ad, !bulgu.length, bulgu.slice(0, 4)); await s.c.close(); };
+await bak(gr.shift()); const is = TAM ? 4 : 2; await Promise.all(Array.from({ length: is }, async () => { while (gr.length) await bak(gr.shift()); })); await son.kapat(); sonuc();

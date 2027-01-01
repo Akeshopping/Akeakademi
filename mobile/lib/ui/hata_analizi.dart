@@ -77,7 +77,7 @@ class HataAnaliziKarti extends StatelessWidget {
                     Text('$n yanlış', style: TextStyle(color: t.murekkep2, fontSize: 15)),
                   ]),
                   const SizedBox(height: 6),
-                  ExcludeSemantics(child: LinearProgressIndicator(value: n / enCok, minHeight: 3, color: t.mercanDeko, backgroundColor: t.cizgi)),
+                  ExcludeSemantics(child: IlerlemeCubugu(n / enCok)),
                   const SizedBox(height: 4),
                   Row(children: [DersKaresi(dersRengi(context, ders).metin), const SizedBox(width: 7), Expanded(child: Text(Katalog.dersAdi(ders), style: TextStyle(color: t.murekkep2, fontSize: 14)))]),
                 ]),

@@ -18,6 +18,8 @@ class AkeTok extends ThemeExtension<AkeTok> {
   final Color mercan, mercanUstu, mercanYumusak, mercanDeko;
   /// Ana düğme ve seçim yüzeyi ile üstündeki yazı (Safran'da vurgudan farklıdır).
   final Color dolgu, dolguUst;
+  /// Seçili menü satırının hafif renkli zemini (web: --secili) ve ilerleme çubuğunun kenarı (yalnız açık Safran'da dolgudan koyudur).
+  final Color secili, ilerlemeKenar;
   /// Vurgunun her zaman koyu olan yüzeylerdeki (açılış sahnesi, paylaşım görseli) karşılığı.
   final Color koyudaVurgu;
   final Color dogru, dogruZemin, yanlis, yanlisZemin, uyari, uyariZemin;
@@ -43,6 +45,8 @@ class AkeTok extends ThemeExtension<AkeTok> {
     required this.mercanDeko,
     required this.dolgu,
     required this.dolguUst,
+    required this.secili,
+    required this.ilerlemeKenar,
     required this.koyudaVurgu,
     required this.dogru,
     required this.dogruZemin,
@@ -72,7 +76,7 @@ class AkeTok extends ThemeExtension<AkeTok> {
   AkeTok _kopya({Color? murekkep2, Color? murekkep3, Color? cizgi, Color? cizgi2, Color? cizgiGuclu}) => AkeTok(
         koyu: koyu, kagit: kagit, kart: kart, girinti: girinti, yukselen: yukselen, murekkep: murekkep,
         murekkep2: murekkep2 ?? this.murekkep2, murekkep3: murekkep3 ?? this.murekkep3, cizgi: cizgi ?? this.cizgi, cizgi2: cizgi2 ?? this.cizgi2, cizgiGuclu: cizgiGuclu ?? this.cizgiGuclu,
-        mercan: mercan, mercanUstu: mercanUstu, mercanYumusak: mercanYumusak, mercanDeko: mercanDeko, dolgu: dolgu, dolguUst: dolguUst, koyudaVurgu: koyudaVurgu,
+        mercan: mercan, mercanUstu: mercanUstu, mercanYumusak: mercanYumusak, mercanDeko: mercanDeko, dolgu: dolgu, dolguUst: dolguUst, secili: secili, ilerlemeKenar: ilerlemeKenar, koyudaVurgu: koyudaVurgu,
         dogru: dogru, dogruZemin: dogruZemin, yanlis: yanlis, yanlisZemin: yanlisZemin, uyari: uyari, uyariZemin: uyariZemin,
         dersTr: dersTr, dersMat: dersMat, dersFen: dersFen, dersSos: dersSos, dersDil: dersDil,
         ustCubuk: ustCubuk,

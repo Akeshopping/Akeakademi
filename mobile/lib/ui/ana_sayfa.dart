@@ -270,7 +270,7 @@ class HaftaKarti extends StatelessWidget {
                       child: FractionallySizedBox(
                         widthFactor: 0.64,
                         heightFactor: (soru(i) ?? 0) == 0 ? 0 : (soru(i)! / math.max(1, hedef)).clamp(0.06, 1.0).toDouble(),
-                        child: ColoredBox(color: i == bugun ? t.murekkep : t.murekkep.withValues(alpha: 0.26)),
+                        child: DecoratedBox(decoration: BoxDecoration(color: i == bugun ? t.mercanDeko : t.murekkep.withValues(alpha: 0.26), border: i == bugun && t.ilerlemeKenar != t.mercanDeko ? Border.all(color: t.ilerlemeKenar) : null)),
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -524,7 +524,7 @@ class _KonuSatiri extends StatelessWidget {
                 Text('%${konu.yuzde}', style: rakamStili(t.murekkep, 16, agirlik: FontWeight.w600)),
               ]),
               const SizedBox(height: 7),
-              LinearProgressIndicator(value: (konu.yuzde / 100).clamp(0.03, 1.0).toDouble(), minHeight: 3, color: t.mercanDeko, backgroundColor: t.cizgi),
+              IlerlemeCubugu((konu.yuzde / 100).clamp(0.03, 1.0).toDouble()),
               const SizedBox(height: 6),
               Text('${Katalog.dersAdi(konu.ders)}, ${konu.dogru}/${konu.cozulen} doğru', style: TextStyle(color: t.murekkep2, fontSize: 14)),
             ]),

@@ -235,8 +235,10 @@ class _AltGezinme extends StatelessWidget {
               child: ExcludeSemantics(
                 child: AkeDokun(
                   basinca: () => secince(i),
-                  child: SizedBox(
+                  child: Container(
                     height: 58,
+                    margin: const EdgeInsets.symmetric(horizontal: 3),
+                    decoration: BoxDecoration(color: i == secili ? t.secili : Colors.transparent, borderRadius: BorderRadius.circular(AkeKose.md)),
                     child: Column(mainAxisAlignment: MainAxisAlignment.start, children: [
                       const SizedBox(height: 8),
                       Icon(_sekmeler[i].simge, size: 23, color: i == secili ? t.mercan : t.murekkep2),
@@ -298,7 +300,7 @@ class _YanGezinme extends StatelessWidget {
                       child: Container(
                         constraints: BoxConstraints(minHeight: satir),
                         padding: EdgeInsets.symmetric(horizontal: genis ? 14 : 4, vertical: sik ? 2 : 8),
-                        decoration: BoxDecoration(color: i == secili ? t.girinti : Colors.transparent, borderRadius: BorderRadius.circular(AkeKose.md)),
+                        decoration: BoxDecoration(color: i == secili ? t.secili : Colors.transparent, borderRadius: BorderRadius.circular(AkeKose.md)),
                         child: genis
                             ? Row(children: [
                                 Icon(_sekmeler[i].simge, size: 23, color: i == secili ? t.mercan : t.murekkep2),

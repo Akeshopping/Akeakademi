@@ -1756,6 +1756,7 @@ details.more>summary::after{right:4px}
 .more-b{padding:0}
 .satir{border-bottom:1px solid var(--line2)}
 .satir svg{color:var(--ink2)}
+.satir>summary::after,a.satir::after{margin-right:4px}
 .paket-satir{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0}
 html .vitrin,html .sc3-hero{border:0;color:var(--ink);box-shadow:none;border-radius:0;padding:0}
 html:root:root:root .vitrin,html:root:root:root .sc3-hero{background:none}
@@ -1998,7 +1999,8 @@ html:not([data-saydam="off"]) .plan-glass .card{background:none;border:0;border-
 :root:root:root .atl-fe svg{color:var(--ink2)}
 .atl-end{border-top:1px solid var(--line)}
 :root:root:root .atl-end{background:none;text-align:left}
-:root:root:root .atl-end h2{font-weight:680}
+:root:root:root .atl-end h2{font-weight:680;margin:0;max-width:none}
+:root:root:root .atl-end .atl-cta{justify-content:flex-start}
 :root:root:root .atl-pl .atl-card.hi{border-color:var(--ink);box-shadow:none;background:none}
 @media (max-width:999px){.atl-core{height:min(86vw,560px)}
 .atl-metin{padding:24px 20px 0}
@@ -2026,15 +2028,15 @@ html:not([data-saydam="off"]) .plan-glass .card{background:none;border:0;border-
 .av-ac.hazir .av-ac-sahne{opacity:1}
 .av-ac-atla{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));min-height:44px;padding:0 16px;border:0;border-radius:6px;background:var(--card);color:var(--ink);font:600 14px/1 var(--f-disp);cursor:pointer}
 .pal-kart{text-align:left}
-:root:root:root .pal-kart{background:none;border:0;border-radius:0;padding:0;box-shadow:none;overflow:visible}
+:root:root:root .pal-kart{background:none;border:1px solid var(--line);border-radius:8px;padding:7px 7px 10px;box-shadow:none;overflow:hidden}
+:root:root:root .pal-kart.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .pal-orn{display:grid;grid-template-columns:2fr 1fr 1fr;height:72px;border:1px solid var(--line-strong);border-radius:6px;overflow:hidden;background:var(--p)}
 .pal-orn i:nth-child(1){background:var(--p)}
 .pal-orn i:nth-child(2){background:var(--m)}
 .pal-orn i:nth-child(3){background:var(--v)}
-.pal-kart.on .pal-orn{outline:2px solid var(--ink);outline-offset:3px}
 :root:root:root .pal-kart strong{margin:10px 0 0;padding:0}
 :root:root:root .pal-kart small{padding:0}
-:root:root:root .pal-grid{gap:18px}
+:root:root:root .pal-grid{gap:12px}
 .odak-sahne img{object-position:62% 72%}
 .pomo .odak-sahne img{object-position:78% 70%}
 .odak-oda .clock{font-weight:680;letter-spacing:-.045em}
@@ -2075,6 +2077,12 @@ html:root:root:root[data-cam="berrak"]:not(.fx-lite):root .btn:not(.pri):not(.ac
 .pomo{border-radius:6px}
 :root:root:root .pomo{padding:18px}
 :root:root:root .pomo .btn:not(.pri){background:color-mix(in srgb,var(--card) 88%,transparent)}
+:root:root:root .rota-e .btn:not(.pri){background:var(--card);color:var(--ink);border:1px solid var(--line-strong)}
+@media (max-width:599px){:root:root:root .hedef-alt{max-width:46cqw;-webkit-line-clamp:4}}
+.bol-dar{display:none}
+.dn-tbl small.bol-dar{color:var(--ink2);font-size:12px;font-weight:650}
+@media (max-width:400px){.dn-tbl .bol{display:none}
+.dn-tbl .bol-dar{display:block}}
 /* avlu:son */
 </style>
 <script>
@@ -6562,7 +6570,7 @@ async function wqGonder() {
       if (r.status === 410) { cikar(hepsi); wqArsivle(hepsi, "sure-doldu"); continue; }         /* cevap süresi doldu */
       if (r.status === 400 || r.status === 409) { cikar(parti); wqArsivle(parti, "gecersiz"); continue; }   /* geçersiz parti: tekrar denemeye değmez ama SİLİNMEZ */
       if (!r.ok) break;   /* 401 (giriş yok), 403, 429, 5xx: cevaplar kuyrukta kalır */
-      cikar(parti);
+      cikar(parti); if (RUN && RUN.id === c) setTimeout(arkaCiz, 0);   /* sayaç kaydedilen cevapla ilerler */
       const izinsiz = new Set((j && j.izinsizSoru) || []); if (izinsiz.size) wqArsivle(parti.filter(x => izinsiz.has(x.s)), "izinsiz");
     }
   } finally { wqUcusta = false; }
@@ -6968,7 +6976,7 @@ function openMistakes() { return hataEntries().filter(([, m]) => !m.learned && (
 function resumeBanner() {
   if (!RUN || UI.inRun) return "";
   const left = RUN.dur ? Math.max(0, RUN.start + RUN.dur * 1000 - Date.now()) : 0;
-  return `<div class="banner"><div class="grow"><b>Yarım kalan oturum:</b> ${esc(RUN.title)} · ${RUN.ans.filter(a => a != null).length}/${RUN.qs.length} cevap${RUN.dur ? ` · kalan süre ${fmtDur(left / 1000)}` : ""}</div><button class="btn sm pri" data-a="resume">Devam et</button><button class="btn sm ghost" data-a="discardAsk">Sil</button></div>`;
+  return `<div class="banner"><div class="grow"><b>Yarım kalan oturum:</b> ${esc(RUN.title)} · ${cevapSay(RUN).n}/${RUN.qs.length} ${cevapSay(RUN).soz}${RUN.dur ? ` · kalan süre ${fmtDur(left / 1000)}` : ""}</div><button class="btn sm pri" data-a="resume">Devam et</button><button class="btn sm ghost" data-a="discardAsk">Sil</button></div>`;
 }
 function aiBox(key, idle) {
   const st = UI.ai[key];
@@ -7045,8 +7053,8 @@ function rotaOdak(prog, today, goal) {
   const kart = (durum, baslik, alt, eylem) => `<section class="rota-odak" data-durum="${durum}" aria-label="Bugünün hedefi">${kapiSahne(Math.min(1, q / Math.max(1, goal)))}<div class="hedef-ic"><p class="hedef-say"><b>${q}</b> / ${goal}</p><h1>${baslik}</h1><p class="hedef-alt">${alt}</p><div class="rota-e">${eylem}</div></div></section>`;
   const hedefB = kalan ? `${kalan} soru kaldı` : "Hedef tamam", oyna = icon("oynat");
   if (RUN && !UI.inRun) {
-    const n = RUN.ans.filter(a => a != null).length, sure = RUN.dur ? Math.max(0, RUN.start + RUN.dur * 1000 - Date.now()) : 0;
-    return kart("devam", hedefB, `Yarım kalan test, ${n}/${RUN.qs.length} cevap<span class="genis">: ${esc(RUN.title)}</span>${RUN.dur ? `, kalan süre ${fmtDur(sure / 1000)}` : ""}`, `<button class="btn pri" data-a="resume">${oyna}Devam et</button><button class="btn sm" data-a="discardAsk">Oturumu sil</button>`);
+    const say = cevapSay(RUN), sure = RUN.dur ? Math.max(0, RUN.start + RUN.dur * 1000 - Date.now()) : 0;
+    return kart("devam", hedefB, `Yarım kalan test, ${say.n}/${RUN.qs.length}&nbsp;${say.soz}<span class="genis">: ${esc(RUN.title)}</span>${RUN.dur ? `, kalan süre ${fmtDur(sure / 1000)}` : ""}`, `<button class="btn pri" data-a="resume">${oyna}Devam et</button><button class="btn sm" data-a="discardAsk">Oturumu sil</button>`);
   }
   const sira = siradakiCalisma(gunluk), misafir = !CLAUDE_PANELI && HESAP.hazir && !HESAP.user && ucretsizMi();
   if (sira) {
@@ -7113,10 +7121,10 @@ function vExam() {
     <div><h3 style="margin-bottom:8px">Oturum</h3><div class="seg" role="group" aria-label="Sınav türü">${Object.entries(EXAMS).map(([k, v]) => `<button data-a="exType" data-k="${k}" class="${k === type ? "on" : ""}">${v.n}</button>`).join("")}</div>
       <p class="small muted" style="margin-top:8px">${esc(ex.long)} · resmî oturum ${full} soru, ${ex.min} dakika</p></div>
     <div><h3 style="margin-bottom:8px">Uzunluk</h3><div class="seg" role="group" aria-label="Deneme uzunluğu">${[["full", "Tam"], ["half", "Yarım"], ["quarter", "Mini (¼)"], ["custom", "Kendi dağılımım"]].map(([k, l]) => `<button data-a="exSize" data-k="${k}" class="${E.size === k ? "on" : ""}">${l}</button>`).join("")}</div></div>
-    <div class="tbl-wrap"><table class="sectbl"><thead><tr><th>Bölüm</th><th>Ders</th><th class="hv">Havuz</th><th style="text-align:right">Soru</th></tr></thead><tbody>
+    <div class="tbl-wrap"><table class="sectbl dn-tbl"><thead><tr><th class="bol">Bölüm</th><th>Ders</th><th class="hv">Havuz</th><th style="text-align:right">Soru</th></tr></thead><tbody>
       ${rows.map(r => { const sh = r.sec !== lastSec; lastSec = r.sec; const pool = poolOf(r.s).length, gn = gensOf(r.s).length;
-        return `<tr><td>${sh ? `<b>${esc(r.sec)}</b>` : ""}</td><td>${esc(SUBJ[r.s].n)}</td><td class="small muted hv">${pool} özgün${gn ? ` · ${gn} kalıp` : ""}</td><td class="n">${E.size === "custom" ? `<span class="step"><button data-a="exStep" data-k="${r.key}" data-v="-1" aria-label="Azalt">−</button><b>${r.n}</b><button data-a="exStep" data-k="${r.key}" data-v="1" aria-label="Artır">+</button></span>` : r.n}</td></tr>`; }).join("")}
-      <tr><td colspan="2"><b>Toplam</b></td><td class="hv"></td><td class="n"><b>${total}</b></td></tr></tbody></table></div>
+        return `<tr><td class="bol">${sh ? `<b>${esc(r.sec)}</b>` : ""}</td><td>${sh && r.sec !== SUBJ[r.s].n ? `<small class="bol-dar">${esc(r.sec)}</small>` : ""}${esc(SUBJ[r.s].n)}</td><td class="small muted hv">${pool} özgün${gn ? ` · ${gn} kalıp` : ""}</td><td class="n">${E.size === "custom" ? `<span class="step"><button data-a="exStep" data-k="${r.key}" data-v="-1" aria-label="Azalt">−</button><b>${r.n}</b><button data-a="exStep" data-k="${r.key}" data-v="1" aria-label="Artır">+</button></span>` : r.n}</td></tr>`; }).join("")}
+      <tr><td class="bol"><b>Toplam</b></td><td><b class="bol-dar">Toplam</b></td><td class="hv"></td><td class="n"><b>${total}</b></td></tr></tbody></table></div>
     <div class="fields">
       <div><h3 style="margin-bottom:8px">Çalışma biçimi</h3><div class="seg">${[["exam", "Sınav modu"], ["study", "Çözümlü çalışma"]].map(([k, l]) => `<button data-a="exMode" data-k="${k}" class="${E.mode === k ? "on" : ""}">${l}</button>`).join("")}</div></div>
       <label class="f">Süre (dakika)<input class="in" type="number" min="0" max="300" data-c="exDur" placeholder="${auto}" value="${esc(E.dur)}"><span class="xs faint">Boş bırakırsan ${auto} dk. Süresiz çalışmak için 0 yaz.</span></label>
@@ -7566,14 +7574,32 @@ function vTutor() {
    sk: yeni kuralla başlamış çalışma; sırası olduğu gibi korunur. */
 const runHarfDuzelt = r => { if (r && r.mode !== "exam" && !r.sk && Array.isArray(r.perm)) r.perm = r.perm.map(() => [0, 1, 2, 3, 4]); return r; };
 let RUN = (() => { try { const r = LS.get("ake.run"); return r ? runHarfDuzelt(JSON.parse(r)) : null; } catch (e) { return null; } })();
-function saveRun() { if (RUN) LS.set("ake.run", JSON.stringify(RUN)); else LS.del("ake.run"); }
+/* Yarım test cihazda TEK yerde durur (ake.run), ama site birden çok sekmede açık olabilir. Her sekme kendi belleğindeki testi yazar; bu yüzden:
+   - bu sekmenin bilmediği (başka sekmede başlamış) bir test silinmez ve daha eski bir testle ezilmez,
+   - yeni test başlamadan önce depodaki test okunur, varsa öğrenciye sorulur (runTazele). */
+let RUN_KAYIT = RUN ? RUN.id : null, runUyarildi = false;
+const depoRun = () => { try { const r = JSON.parse(LS.get("ake.run") || "null"); return r && Array.isArray(r.qs) && Array.isArray(r.ans) ? r : null; } catch (e) { return null; } };
+function saveRun() {
+  const d = depoRun(), baska = d && d.id !== RUN_KAYIT && (!RUN || d.id !== RUN.id);
+  if (!RUN) { if (!baska) LS.del("ake.run"); RUN_KAYIT = null; return; }
+  if (baska && (d.start || 0) > (RUN.start || 0)) return;
+  RUN_KAYIT = RUN.id;
+  if (!LS.set("ake.run", JSON.stringify(RUN)) && !runUyarildi) { runUyarildi = true; try { toast("Bu cihazda yer kalmadı. Sayfayı kapatırsan yarım testin kaybolabilir."); } catch (e) { } }
+}
+function runTazele() {   /* başka sekmede başlayan, ilerleyen ya da biten testi bu sekmeye alır; açık test ekranına dokunmaz */
+  if (UI.inRun || IN_CLAUDE) return false; const k = hesapKimlik(); if (k && LS.get("ake.sahip") !== k) return false;
+  const d = depoRun(); if (!d && !RUN || d && RUN && JSON.stringify(d) === JSON.stringify(RUN)) return false;
+  RUN = d ? runHarfDuzelt(d) : null; RUN_KAYIT = RUN ? RUN.id : null; return true;
+}
+window.addEventListener("storage", e => { if (e.key === "ake.run" && runTazele()) arkaCiz(); });
 const isNumOpts = q => q.o.every(o => /^[−\-]?\d/.test(String(o).trim()));
 const plainQ = s => String(s || "").replace(/\^\{([^}]*)\}/g, "^$1").replace(/_\{([^}]*)\}/g, "_$1").replace(/√\{([^}]*)\}/g, "√($1)");
 
 function startRun(cfg) {
   if (!cfg.qs || !cfg.qs.length) { toast("Bu seçimle çözülecek soru bulunamadı."); return; }
-  if (RUN && !cfg.force) {
-    UI.pendingRun = cfg;
+  runTazele();
+  if (RUN && cfg.force !== true && cfg.force !== RUN.id) {   /* force: öğrencinin "Yenisini başlat" dediği testin kimliği; araya başka sekmenin testi girdiyse yeniden sorulur */
+    UI.pendingRun = cfg; UI.onayRun = RUN.id;
     openModal("Yarım kalan oturum var", `<p>"${esc(RUN.title)}" oturumun henüz bitmedi. Yeni oturum başlarsa o oturumdaki cevaplar silinir.</p>`,
       [{ l: "Vazgeç", a: "modalClose" }, { l: "Eskisine devam et", a: "resume" }, { l: "Yenisini başlat", a: "runReplace", k: "pri" }]);
     return;
@@ -7668,10 +7694,18 @@ function baslatRun(cfg) {
   UI.inRun = true; UI.modal = null; UI.sheetOpen = null; saveRun(); render(); window.scrollTo(0, 0); startTick();
 }
 
+/* Sayaç: çalışma testinde yalnız sunucuya kaydedilen cevaplar sayılır; şık seçmek cevap sayılmaz. Deneme cevapları sunucuya topluca bitişte gider, o yüzden "işaretli" denir.
+   bekle: çözümü cihazda olan soruların (yanlış tekrarı gibi) gönderim kuyruğundaki cevapları; red: sunucunun kaydetmediği cevaplar. */
+function cevapSay(R) {
+  if (R.mode === "exam") return { n: R.ans.filter(a => a != null).length, bekle: 0, red: 0, soz: "işaretli", uzun: "işaretlendi" };
+  const kuyruk = l => new Set(l.filter(x => x.c === R.id).map(x => x.s)), b = kuyruk(wqOku()), e = kuyruk(wqOkuA(WQ_ESKI)), o = { n: 0, bekle: 0, red: 0, soz: "cevap", uzun: "cevaplandı" };
+  R.qs.forEach((q, i) => { if (!R.rev[i]) return; if (b.has(q.id)) o.bekle++; else if (q.src !== "ai" && e.has(q.id)) o.red++; else o.n++; });
+  return o;
+}
 function vRun() {
   const R = RUN, i = R.cur, q = R.qs[i], perm = R.perm[i], sel = R.ans[i], rev = R.mode === "study" && R.rev[i];
   const sec = R.secs.find(s => i >= s.from && i < s.to) || R.secs[0], subj = SUBJ[q.s] ? SUBJ[q.s].n : "";
-  const answered = R.ans.filter(a => a != null).length;
+  const say = cevapSay(R);
   const opts = perm.map((oi, pos) => {
     let cls = "";
     if (rev) { if (oi === q.a) cls = "right"; else if (oi === sel) cls = "wrong"; } else if (sel === oi) cls = "sel";
@@ -7696,7 +7730,7 @@ function vRun() {
       ${q.p ? `<div class="passage">${fq(q.p)}</div>` : ""}${q.fig ? figSVG(q.fig) : ""}<div class="qtext">${fq(q.q)}</div></div>
     <div class="opts" role="group" aria-label="Seçenekler">${opts}</div>${expl}
   </div>
-  <div class="sheet${open ? " acik" : ""}"><div class="sheet-h"><button class="btn sm ghost" data-a="sheetToggle" aria-expanded="${open}">Cevap kâğıdı ${open ? "▴" : "▾"}</button><span class="small muted">${answered} / ${R.qs.length} cevaplandı</span></div>
+  <div class="sheet${open ? " acik" : ""}"><div class="sheet-h"><button class="btn sm ghost" data-a="sheetToggle" aria-expanded="${open}">Cevap kâğıdı ${open ? "▴" : "▾"}</button><span class="small muted">${say.n} / ${R.qs.length} ${say.uzun}${say.bekle ? `, ${say.bekle} gönderiliyor` : ""}${say.red ? `, ${say.red} kaydedilemedi` : ""}</span></div>
     ${open ? `<div class="sheet-grid">${R.secs.map(s => `${R.secs.length > 1 ? `<div class="sec-lbl">${esc(s.n)}</div>` : ""}${R.qs.slice(s.from, s.to).map((qq, k) => sheetRow(s.from + k)).join("")}`).join("")}</div>` : ""}</div>
   <div class="qnav"><button class="btn geri" data-a="prev"${i ? "" : " disabled"} aria-label="Önceki soru" title="Önceki">${icon("back")}</button>
     ${R.mode === "exam" ? `<button class="btn ek" data-a="flag" aria-pressed="${!!R.flag[i]}" aria-label="${R.flag[i] ? "İşareti kaldır" : "Sonra bak"}" title="${R.flag[i] ? "İşareti kaldır" : "Sonra bak"}">${icon("flag")}<span class="soz">${R.flag[i] ? "İşaretli" : "Sonra bak"}</span></button>` : ""}${R.mode === "exam" && sel != null ? `<button class="btn ek" data-a="clearAns" aria-label="Cevabı sil" title="Cevabı sil">${icon("kapat")}<span class="soz">Cevabı sil</span></button>` : ""}
@@ -7705,8 +7739,8 @@ function vRun() {
 }
 function sheetRow(j) {
   const R = RUN, q = R.qs[j], a = R.ans[j], pos = a == null ? -1 : R.perm[j].indexOf(a), rv = R.mode === "study" && R.rev[j];
-  const ok = rv ? a === q.a : null;
-  return `<button class="srow${j === R.cur ? " cur" : ""}${pos < 0 ? "" : ok == null ? " f" : ok ? " ok" : " no"}" data-a="jump" data-i="${j}"${j === R.cur ? ' aria-current="true"' : ""} aria-label="Soru ${j + 1}, ${pos < 0 ? "boş" : `cevap ${LET[pos]}${ok == null ? "" : ok ? ", doğru" : ", yanlış"}`}${R.flag[j] ? ", sonra bakılacak" : ""}"><span>${j + 1}</span>${pos < 0 ? "" : `<small>${LET[pos]}</small>`}${R.flag[j] ? `<i class="fl"></i>` : ""}</button>`;
+  const ok = rv ? a === q.a : null, secili = pos >= 0 && !rv && R.mode === "study";   /* seçildi ama "Cevapla" denmedi: boş sayılır */
+  return `<button class="srow${j === R.cur ? " cur" : ""}${pos < 0 || secili ? "" : ok == null ? " f" : ok ? " ok" : " no"}" data-a="jump" data-i="${j}"${j === R.cur ? ' aria-current="true"' : ""} aria-label="Soru ${j + 1}, ${pos < 0 ? "boş" : secili ? `boş, seçili şık ${LET[pos]}` : `cevap ${LET[pos]}${ok == null ? "" : ok ? ", doğru" : ", yanlış"}`}${R.flag[j] ? ", sonra bakılacak" : ""}"><span>${j + 1}</span>${pos < 0 ? "" : `<small>${LET[pos]}</small>`}${R.flag[j] ? `<i class="fl"></i>` : ""}</button>`;
 }
 function paraIdea(q) {
   const k = "pe:" + q.id;
@@ -7918,7 +7952,7 @@ const fmtMin = m => { m = Math.round(nn(m)); if (!m) return "0 dk"; const h = Ma
 const LIVE = { room: null, sent: "", t: null, peers: [], pend: [], seenW: {}, seenBusy: {}, seenNext: {} };
 function presState() {
   const inRun = !!(RUN && UI.inRun);
-  return { pg: adminMode() ? "" : inRun ? "run" : route(), act: RUN ? RUN.kind : "", ti: RUN ? String(RUN.title || "").slice(0, 60) : "", n: RUN ? RUN.ans.filter(a => a != null).length : 0, of: RUN ? RUN.qs.length : 0, dev: devStr(DEV), fo: typeof POMO !== "undefined" && POMO.run && POMO.mode === "odak" ? 1 : 0 };
+  return { pg: adminMode() ? "" : inRun ? "run" : route(), act: RUN ? RUN.kind : "", ti: RUN ? String(RUN.title || "").slice(0, 60) : "", n: RUN ? cevapSay(RUN).n : 0, of: RUN ? RUN.qs.length : 0, dev: devStr(DEV), fo: typeof POMO !== "undefined" && POMO.run && POMO.mode === "odak" ? 1 : 0 };
 }
 function presSoon() {
   if (!LIVE.room) return;
@@ -11150,6 +11184,7 @@ const ATL_TEMA = { auto: ["oto", "Tema: sistemle aynı"], light: ["gun", "Tema: 
 
 function vTanitim() {
   const V = atlVeri(), q = tnSoru(), g = UI.tn.sec, harf = "ABCDE", gun = daysLeft(), T = totals();
+  const girisli = HESAP.hazir && !!HESAP.user, don = s => `<a class="atl-b${s}" href="#bugun">Ana sayfaya dön</a>`;
   const tema = ATL_TEMA[ERISIM.tema] || ATL_TEMA.light, hareketOff = ERISIM.hareket !== "on";
   const sec = (id, eb, h, lead, body, cls) => `<section class="atl-sec${cls ? " " + cls : ""}" id="atl-${id}" aria-labelledby="atl-${id}-h"><div class="atl-w"><div class="atl-hd atl-rv"><div class="atl-eb">${eb}</div><h2 class="atl-h2" id="atl-${id}-h">${h}</h2>${lead ? `<p class="atl-lead">${lead}</p>` : ""}</div>${body}</div></section>`;
 
@@ -11204,7 +11239,7 @@ function vTanitim() {
   const s7 = sec("paket", "Abonelik seçenekleri", "Paketler", "Yıllık ödemede bir ay bedava. Ödemeden sonra gelen kodu hesabına bağlayınca paketin açılır." + (bolumNotu() ? " " + bolumNotu() + "." : ""), `<div class="atl-pl">${P.map(p => `<div class="atl-card atl-rv${p.k === "orta" ? " hi" : ""}"><div class="pt"><h3>${p.n}</h3><span class="atl-tag${p.k === "ucretsiz" ? " f" : " g"}">${esc(p.tag)}</span></div>
     ${p.k === "ucretsiz" ? `<div class="fi">0 <small>TL</small></div><div class="yi">Ücretsiz girişle</div>` : `<div class="fi">${tl(p.ay)} <small>TL / ay</small></div><div class="yi">ya da yıllık ${tl(p.yil)} TL</div>`}
     <ul>${p.feats.slice(0, 5).map(f => `<li>${f}</li>`).join("")}</ul>
-    ${p.k === "ucretsiz" ? `<a class="atl-b" href="#hesap">Ücretsiz hesap aç</a>` : `<a class="atl-b${p.k === "orta" ? " p" : ""}" href="#premium">${p.n} paketini incele</a>`}</div>`).join("")}</div>`);
+    ${p.k === "ucretsiz" ? (girisli ? don("") : `<a class="atl-b" href="#hesap">Ücretsiz hesap aç</a>`) : `<a class="atl-b${p.k === "orta" ? " p" : ""}" href="#premium">${p.n} paketini incele</a>`}</div>`).join("")}</div>`);
 
   /* 8 · sss */
   const s8 = sec("sss", "Sık sorulan sorular", "Sık sorulanlar", "", `<div class="atl-faq atl-rv">${SSS.slice(0, 6).map(s => `<details><summary>${esc(s[0])}</summary><p>${s[1]}</p>${/^Canlı deneme|canlı denemelere/.test(s[0] + s[1]) ? bolumNotuHTML() : ""}</details>`).join("")}</div><a class="atl-link" href="#sss">Tüm soruları gör ${ATL_IC.ok}</a>`);
@@ -11213,19 +11248,19 @@ function vTanitim() {
   <header class="atl-top"><div class="atl-w">
     <a class="brand" href="#tanitim" aria-label="AKE Akademi tanıtım">${marka("atl")}</a>
     <nav class="atl-nav" aria-label="Sayfa bölümleri"><button type="button" data-a="atlKes" data-k="nasil">Platform</button><button type="button" data-a="atlKes" data-k="ai">Yapay zekâ</button><button type="button" data-a="atlKes" data-k="alan">Sınavlar</button><button type="button" data-a="atlKes" data-k="paket">Paketler</button><button type="button" data-a="atlKes" data-k="sss">SSS</button></nav>
-    <div class="atl-act"><button type="button" class="atl-ic" data-a="atlTema" aria-label="${tema[1]} (değiştirmek için dokun)" title="${tema[1]}">${ATL_IC[tema[0]]}</button><a class="atl-b giris" href="#hesap">Giriş yap</a></div>
+    <div class="atl-act"><button type="button" class="atl-ic" data-a="atlTema" aria-label="${tema[1]} (değiştirmek için dokun)" title="${tema[1]}">${ATL_IC[tema[0]]}</button>${girisli ? don(" giris") : `<a class="atl-b giris" href="#hesap">Giriş yap</a>`}</div>
   </div></header>
   <main id="main">
   <section class="atl-hero" aria-labelledby="atl-h">
     <div class="atl-core" id="atlCore"><picture><source media="(max-width:999px)" srcset="${avluGorsel(`tanitim-dikey-${koyuMu() ? "koyu" : "acik"}`)}"><img src="${avluGorsel(`tanitim-${koyuMu() ? "koyu" : "acik"}`)}" alt="" fetchpriority="high"></picture></div>
     <div class="atl-metin"><h1 id="atl-h">Çöz, yanlışına dön, <span>netini gör.</span></h1>
       <p class="atl-lead">YKS için çözümlü sorular, yanlış defteri ve çalışma planı.</p>
-      <div class="atl-cta"><a class="atl-b p lg" href="#hesap">Ücretsiz hesap aç</a><button type="button" class="atl-b lg" data-a="atlKes" data-k="coz">Örnek soruyu çöz</button></div></div>
+      <div class="atl-cta">${girisli ? don(" p lg") : `<a class="atl-b p lg" href="#hesap">Ücretsiz hesap aç</a>`}<button type="button" class="atl-b lg" data-a="atlKes" data-k="coz">Örnek soruyu çöz</button></div></div>
     <div class="atl-harita"><div class="atl-tip" id="atlTip" role="status"><b>Her kare bir konu</b><span>Bir kareye gel ya da dokun.</span></div>
       <div class="atl-izgara"><div class="atl-leg" role="group" aria-label="Ders seç">${V.reg.map(r => `<button type="button" data-a="atlDers" data-k="${r.s[0]}" data-reg="${r.k}" style="--c:${r.c}"><i></i>${r.n}<small>${r.konular.length} konu</small></button>`).join("")}</div><canvas id="atlCv" role="img" aria-label="Konu haritası: ${V.reg.length} ders bölgesinde ${V.konu} konu. Bir kareye gelince konu adı ve soru sayısı görünür."></canvas></div></div>
   </section>
   ${s1}${s2}${s3}${s4}${s5}${s6}${s7}${s8}
-  <section class="atl-end" aria-labelledby="atl-son"><div class="atl-w atl-rv"><div class="atl-eb">Bugün</div><h2 id="atl-son">İlk soruyu çöz</h2><p class="atl-lead" style="margin:14px auto 0">Giriş ücretsiz. İlerlemen telefon, tablet ve bilgisayarda aynı kalır.</p><div class="atl-cta"><a class="atl-b p lg" href="#hesap">Ücretsiz hesap aç</a><a class="atl-b lg" href="#bugun">Uygulamayı keşfet</a></div></div></section>
+  <section class="atl-end" aria-labelledby="atl-son"><div class="atl-w atl-rv"><div class="atl-eb">Bugün</div><h2 id="atl-son">${girisli ? "Kaldığın yerden devam et" : "İlk soruyu çöz"}</h2><p class="atl-lead">${girisli ? "" : "Giriş ücretsiz. "}İlerlemen telefon, tablet ve bilgisayarda aynı kalır.</p><div class="atl-cta">${girisli ? don(" p lg") : `<a class="atl-b p lg" href="#hesap">Ücretsiz hesap aç</a><a class="atl-b lg" href="#bugun">Uygulamayı keşfet</a>`}</div></div></section>
   </main>
   <footer class="atl-ft"><div class="atl-w">
     <nav aria-label="Alt bağlantılar"><a href="#hakkimizda">Hakkımızda</a><a href="#sss">SSS</a><a href="/matematik-yks-sorulari/">YKS matematik soruları</a><a href="#premium">Paketler</a><a href="#yasal">Yasal metinler</a><a href="#bugun">Uygulamaya geç</a></nav>
@@ -11824,7 +11859,7 @@ const ACT = {
   openResult(d) { UI.resultId = d.id; UI.lastResult = null; go("sonuc"); },
   resume() { UI.modal = null; UI.inRun = true; render(); window.scrollTo(0, 0); startTick(); },
   /* Yarım test burada SİLİNMEZ: hak penceresinde vazgeçilirse ya da hak bitmişse öğrencinin elinde kalır. Yenisi gerçekten başlayınca baslatRun yerine geçer. */
-  runReplace() { const c = UI.pendingRun; UI.pendingRun = null; if (c) startRun(Object.assign(c, { force: true })); },
+  runReplace() { const c = UI.pendingRun; UI.pendingRun = null; if (c) startRun(Object.assign(c, { force: UI.onayRun })); },
   discardAsk() { openModal("Oturum silinsin mi?", `<p>"${esc(RUN.title)}" oturumundaki cevapların silinecek.</p>`, [{ l: "Vazgeç", a: "modalClose" }, { l: "Sil", a: "discard", k: "pri" }]); },
   discard() { RUN = null; saveRun(); UI.modal = null; UI.inRun = false; render(); },
   pick(d) { pickAnswer(+d.o); },

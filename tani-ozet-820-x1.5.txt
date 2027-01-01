@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 01-01 21:57:21.992 I/flutter ( 6357): 03:15 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+21:57:27 qemu_pid=4021 durum=S rss_kB=7465704 thread=103 adb=device host_bos_MB=2720 swap_kullanilan_MB=2 yuk=3.31 disk_bos_MB=70657
+--- kayıp kanıtı (tani-kayip-820-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+01-01 21:57:26.662 D/ModelWriter( 1185): removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.akeakademi.ake_akademi] removed
+01-01 21:57:26.669 D/ConnectivityService(  551): NetReassign [no changes] [c 0] [a 13] [i 0]
+01-01 21:57:26.705 W/SQLiteLog( 5523): (28) double-quoted string literal: "com.akeakademi.ake_akademi"
+01-01 21:57:26.707 I/Icing   ( 5523): Indexing com.google.android.gms-apps from com.google.android.gms
+01-01 21:57:26.711 I/Icing   ( 5523): Indexing done com.google.android.gms-apps
+01-01 21:57:26.748 D/TileServices(  915): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+01-01 21:57:26.752 D/SearchTargetUtil( 1185):  query= size=15
+01-01 21:57:26.753 D/SearchTargetUtil( 1185): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-01 21:57:26.753 D/SearchTargetUtil( 1185): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-01 21:57:26.753 D/SearchTargetUtil( 1185): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-01 21:57:26.754 D/SearchTargetUtil( 1185): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-01 21:57:26.754 D/SearchTargetUtil( 1185): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-01 21:57:26.754 D/SearchTargetUtil( 1185): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-01 21:57:26.754 D/SearchTargetUtil( 1185): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-01 21:57:26.754 D/SearchTargetUtil( 1185): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-01 21:57:26.754 D/SearchTargetUtil( 1185): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-01 21:57:26.754 D/SearchTargetUtil( 1185): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-01 21:57:26.754 D/SearchTargetUtil( 1185): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-01 21:57:26.754 D/SearchTargetUtil( 1185): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-01 21:57:26.754 D/SearchTargetUtil( 1185): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-01 21:57:26.755 D/SearchTargetUtil( 1185): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-01 21:57:26.755 D/SearchTargetUtil( 1185): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-01 21:57:26.760 W/DriveInitializer( 5523): Awaiting to be initialized
+01-01 21:57:26.778 I/s.nexuslauncher( 1185): Background concurrent copying GC freed 120428(4808KB) AllocSpace objects, 9(240KB) LOS objects, 49% free, 7697KB/15MB, paused 21us,19us total 131.663ms
+01-01 21:57:26.879 I/PinnedContentDownloader( 5523): Finished downloading pinned content.
+01-01 21:57:26.882 I/ContentMaintenance( 5523): Internal cache bytes used: 0; limit: 100000000; download size: 0
+01-01 21:57:26.909 I/RealtimeCacheCleanup( 5523): Beginning Realtime garbage collection.
+01-01 21:57:26.910 I/RealtimeCacheCleanup( 5523): Finished Realtime garbage collection.
+01-01 21:57:27.200 D/StatusBarIconController(  915): ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 21:57:27.201 W/adbd    (  439): timeout expired while flushing socket, closing

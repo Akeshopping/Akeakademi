@@ -20,4 +20,25 @@ test("açık kalmış testte ya da yanlış tekrarında duran soru cevaplanabili
   const g = kisi, govde = { calisma: "calisma-bekleyen-001", mod: "practice", sorular: [BEKLEYEN_SORU[0]] };
   assert.equal((await T.api("web-calisma", { cookie: g.cookie, govde })).s, 200); const r = await T.api("web-cevap", { cookie: g.cookie, govde: { calisma: govde.calisma, cevaplar: [{ soru: BEKLEYEN_SORU[0], secim: 1 }] } }); assert.equal(r.s, 200); assert.equal(r.j.anahtarlar[0].soru, BEKLEYEN_SORU[0]);
 });
+test("karışık test: daha önce çözülmüş olsa bile 11 soru yeni teste gelmez", async () => {
+  const g = await T.giris("bekleyen-karisik@ornek.com"); T.premiumYap(g.kid); const hepsi = D.prepare("SELECT id FROM soru WHERE s = 'mat'").all().map(r => r.id).sort((a, b) => bekliyorMu(b) - bekliyorMu(a)); assert.equal(hepsi.length, 35);
+  const ac = () => T.api("oturum", { cookie: g.cookie, govde: { istek: T.yeniIstek(), mod: "practice", adet: 20, karisik: "SAY" } });
+  const yeni = await ac(); assert.equal(yeni.s, 200, yeni.t); assert.ok(yeni.j.sorular.length > 0 && !yeni.j.sorular.some(q => bekliyorMu(q.id)), "yeni sorular");
+  /* matematik havuzunun tamamı çözülür, bekleyen 11 soru en eski tarihli: "en uzun süredir görmediği" sırası onları öne alırdı */
+  const c = "calisma-karisik-001"; assert.equal((await T.api("web-calisma", { cookie: g.cookie, govde: { calisma: c, mod: "practice", sorular: hepsi } })).s, 200);
+  assert.equal((await T.api("web-cevap", { cookie: g.cookie, govde: { calisma: c, cevaplar: hepsi.map(soru => ({ soru, secim: 1 })) } })).s, 200);
+  hepsi.forEach((id, i) => D.prepare("UPDATE soru_oturum_soru SET cevap_zamani = ? WHERE soru_id = ? AND oturum IN (SELECT id FROM soru_oturum WHERE kid = ?)").run(1000 + i, id, g.kid));
+  for (let i = 0; i < 4; i++) { const r = await ac(); if (r.s !== 200) { assert.equal(r.s, 429, r.t); D.prepare("UPDATE soru_oturum SET durum = 'bitti' WHERE kid = ?").run(g.kid); continue; } assert.ok(r.j.sorular.length > 0 && !r.j.sorular.some(q => bekliyorMu(q.id)), "tekrar gelenler"); D.prepare("UPDATE soru_oturum SET durum = 'bitti' WHERE kid = ?").run(g.kid); }
+});
+test("yanlış defteri: bekleyen soru yeniden açılır, cevaplanır ve çözümü gelir", async () => {
+  const g = await T.giris("bekleyen-defter@ornek.com"); T.premiumYap(g.kid); const s = BEKLEYEN_SORU[3], r0 = D.prepare("SELECT a, x, govde FROM soru WHERE id = ?").get(s), q = JSON.parse(r0.govde);
+  D.prepare("INSERT INTO veri (kid, alan, json, u) VALUES (?, 'mistakes', ?, 1)").run(g.kid, JSON.stringify({ mistakes: { [s]: { q: { id: s, s: "mat", t: KONU, d: 3, q: q.q, o: q.o, a: r0.a, x: r0.x }, n: 1, ts: 1, ok: 0, learned: false, last: 1, dk: "2026-01-01" } } }));
+  const o = await T.api("oturum", { cookie: g.cookie, govde: { istek: T.yeniIstek(), mod: "practice", adet: 5, tekrar: [s] } }); assert.equal(o.s, 200, o.t); assert.deepEqual(o.j.sorular.map(x => x.id), [s]);
+  const c = await T.api("cevap", { cookie: g.cookie, govde: { oturum: o.j.oturum, soru: s, secim: r0.a } }); assert.equal(c.s, 200, c.t); assert.ok(JSON.stringify(c.j).includes(JSON.stringify(r0.x).slice(1, 12)));
+});
+test("özet: bildirilmiş bekleyen soru toplamdan ikinci kez düşülmez", async () => {
+  const g = await T.giris("bekleyen-rapor@ornek.com"), normal = D.prepare("SELECT id FROM soru WHERE t = 'Sayılar' LIMIT 1").get().id, sutun = D.prepare("PRAGMA table_info(soru_rapor)").all();
+  for (const id of [BEKLEYEN_SORU[5], normal]) { const v = sutun.map(k => k.name === "kid" ? g.kid : k.name === "soru_id" ? id : /INT/.test(k.type) ? 1 : "x"); D.prepare(`INSERT INTO soru_rapor (${sutun.map(k => k.name).join(",")}) VALUES (${sutun.map(() => "?").join(",")})`).run(...v.map((x, i) => sutun[i].pk && sutun[i].name === "id" ? null : x)); }
+  const o = await T.api("ozet", { m: "GET", cookie: g.cookie }); assert.equal(o.j.bildirilen.mat, 1); assert.equal(o.j.dersler.mat.toplam, 24);
+});
 test("soru kayıtlarına yazılmaz", () => assert.equal(kayit(), once));

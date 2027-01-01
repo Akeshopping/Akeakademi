@@ -25,6 +25,7 @@
 //   POST magaza/geri-yukle {islemler:[{platform, kimlik}]}  geri yükleme: her biri ayrı doğrulanır
 //   POST sil                          hesabı ve verilerini siler
 
+import { ESKI_BIRLES, eskiBirles, sifirlamaAni, farkliMi, izle, kayitliMi, bosKayitli, surumGecmisi } from "../../../lib/eski-sekme.js";
 import { ipHiz, bekleBaslik, kodDenemeSinir } from "../../../lib/hiz.js";
 import { kapaliOlanlar, bakimYaniti } from "../../../lib/salter.js";
 import { json, fail, sha256, rastgele, esitMi, sema, oturum, bearerToken, oturumAc, cerez, cerezYaz, kullaniciBulVeyaAc, yoneticiMi, aktifPaket, kodBagla, kullanimAl, limitler, epostaGonder, epostaSablon, bekleyenKodlariBagla } from "../../../lib/ortak.js";
@@ -58,6 +59,13 @@ async function govde(request) { try { return await request.json(); } catch (e) {
 async function ipSinir(env, request, anahtar, adet, ms) { const h = await ipHiz(env, request, "h:" + anahtar, adet, ms); return h.izin ? null : fail(429, "cok_istek", "", bekleBaslik(h)); }
 const yeniKapali = async (env, alan, deger) => (await kapaliOlanlar(env)).has("kayit") && !(await env.DB.prepare(`SELECT 1 FROM kullanici WHERE ${alan === "google" ? "google" : "eposta"} = ?`).bind(deger).first());
 const s256 = async v => btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v))))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+/* MAĞAZA İNCELEME HESABI: Google ve Apple inceleyicisi e-postaya gelen kodu göremez. Üç ayar birlikte verilirse yalnız BU adrese üretilen kod sabittir ve e-posta gönderilmez.
+   Kapalı gelir. Kod yine 10 dakika geçerli, tek kullanımlık ve 5 denemeliktir; IP sınırları aynıdır. Yönetici adresi olamaz; bitiş tarihi en çok 60 gün ilerisi olabilir. */
+const INCELEME_EN_COK_MS = 60 * 86400000;
+export function incelemeKodu(env, eposta, simdi) {
+  const e = String(env.AKE_INCELEME_EPOSTA || "").trim().toLowerCase(), kod = String(env.AKE_INCELEME_KOD || ""), bitis = Date.parse(String(env.AKE_INCELEME_BITIS || ""));
+  return e && e === eposta && /^\d{8}$/.test(kod) && !/^(\d)\1+$/.test(kod) && bitis > simdi && bitis - simdi <= INCELEME_EN_COK_MS && !yoneticiMi(env, { eposta }) ? kod : null;
+}
 const kullaniciJson = (env, u) => ({ id: u.id, eposta: u.eposta || "", ad: u.ad || "", yonetici: yoneticiMi(env, u) });
 
 export async function onRequest({ request, env, params }) {
@@ -71,7 +79,7 @@ export async function onRequest({ request, env, params }) {
     const b = await govde(request), eposta = String(b.eposta || "").trim().toLowerCase();
     if (!EPOSTA_RE.test(eposta)) return fail(400, "eposta_gecersiz");
     { const red = await ipSinir(env, request, "kod", IP_KOD, 3600000); if (red) return red; }
-    const now = Date.now(), kod = girisKodu(), hash = await sha256(eposta + ":" + kod + ":" + (env.AKE_GIZLI || "ake"));
+    const now = Date.now(), sabit = incelemeKodu(env, eposta, now), kod = sabit || girisKodu(), hash = await sha256(eposta + ":" + kod + ":" + (env.AKE_GIZLI || "ake"));
     /* Bekleme süresi ve saatlik sınır TEK atomik komutta uygulanır (önce oku, sonra yaz yarışı yok): eşzamanlı istekler bekleme süresini
        atlayıp her seferinde deneme sayacını sıfırlayamaz. Şartlar sağlanmazsa satıra dokunulmaz ve etkilenen satır 0 olur. */
     const talep = await env.DB.prepare(`INSERT INTO giris (eposta, hash, bitis, deneme, son_gonderim, pencere, sayac) VALUES (?, ?, ?, 0, ?, ?, 1)
@@ -85,6 +93,7 @@ export async function onRequest({ request, env, params }) {
       const g = await env.DB.prepare("SELECT son_gonderim FROM giris WHERE eposta = ?").bind(eposta).first();
       return now - ((g && g.son_gonderim) || 0) < BEKLEME_MS ? fail(429, "bekle", "Yeni kod için 1 dakika bekle.") : fail(429, "cok_istek", "Bir saat içinde en fazla 5 kod istenebilir.");
     }
+    if (sabit) return json(200, { ok: true });
     const r = await epostaGonder(env, {
       zamanAsimiMs: Number(env.AKE_EPOSTA_ZAMAN_ASIMI_MS) || 8000, /* istemci 20 sn bekler; sunucu ondan önce yanıt verir */
       to: eposta, subject: `AKE Akademi giriş kodun: ${kod}`,
@@ -201,7 +210,12 @@ export async function onRequest({ request, env, params }) {
        Yeni sürüm sunucuda atanır (>= b+1) ve belgenin _u alanına yazılır. "_b" yoksa eski (son-yazan-kazanır, _u karşılaştırmalı) davranış sürer. */
     if (o && typeof o === "object" && Object.prototype.hasOwnProperty.call(o, "_b")) {
       const b = o._b; if (!Number.isSafeInteger(b) || b < 0) return fail(400, "_b");
-      const yeni = Math.max(Date.now(), b + 1); delete o._b; o._u = yeni;
+      const simdiB = Date.now(), yeni = b > simdiB + 600000 ? simdiB : Math.max(simdiB, b + 1); delete o._b; delete o._ug; if (b === 0) { delete o._sf; delete o._gd; delete o._sl; }   /* ileri tarihli (bozuk) sürüm yayılmaz: sınırın üstündeki b yerine sunucu saati */ o._u = yeni;
+      if (ESKI_BIRLES.includes(alan) && b > 0) {   /* sıfırlama anı korunur: sonradan yazan eski sekme silinen kayıtları geri getiremez. _sf, _gd ve _sl yalnız sunucunundur. */
+        const e = await env.DB.prepare("SELECT json FROM veri WHERE kid = ? AND alan = ? AND u = ?").bind(u.id, alan, b).first(); let d = null; if (e) try { d = JSON.parse(e.json); } catch (x) { }
+        const sf = sifirlamaAni(alan, d, o, simdiB); if (sf) o._sf = sf; else delete o._sf;
+        if (kayitliMi(alan)) { o = izle(alan, d, o); if (d) o._ug = surumGecmisi(d, yeni); }   /* silinen kayıtlar ve önceki değerler: bayat kopyayı tanımak için */
+      }
       const ham2 = JSON.stringify(o); if (ham2.length > 262144) return fail(413, "buyuk");
       const yaz = b === 0
         ? await env.DB.prepare("INSERT INTO veri (kid, alan, json, u) VALUES (?, ?, ?, ?) ON CONFLICT (kid, alan) DO NOTHING").bind(u.id, alan, ham2, yeni).run()
@@ -209,10 +223,38 @@ export async function onRequest({ request, env, params }) {
       if (!degisti(yaz)) { const var_ = await env.DB.prepare("SELECT u FROM veri WHERE kid = ? AND alan = ?").bind(u.id, alan).first(); return json(409, { error: "eski", u: var_ ? var_.u : 0 }); }
       return json(200, { ok: true, u: yeni });
     }
-    const yeniU = Number(o && o._u) || Date.now();
+    /* AÇIK KALMIŞ ESKİ SEKME ("_b" göndermez): belge ezilmez, birleştirilir (lib/eski-sekme.js). Birleşim gönderilenden farklıysa yazma BAŞARILI
+       olduğu hâlde 409 döner: eski sürüm 409'da hesabı yeniden okur ve birleşmiş belgeyi alır. Boş yanlış defteri ya da boş deneme listesi sıfırlamadır.
+       Öbür alanlarda boş belge yalnız profil de az önce sıfırlandıysa sıfırlama sayılır; yoksa hesaptaki kayıtlar korunur. */
+    if (ESKI_BIRLES.includes(alan) && o && typeof o === "object" && !Array.isArray(o)) {
+      const ani = Date.now();
+      for (let k = 0; k < 8; k++) {
+        const cur = await env.DB.prepare("SELECT json, u FROM veri WHERE kid = ? AND alan = ?").bind(u.id, alan).first();
+        let d = null; if (cur) { try { d = JSON.parse(cur.json); } catch (e) { break; } }   /* bozuk kayıt: eski kural (üstüne yazılabilir) */
+        const sf = sifirlamaAni(alan, d, o, ani); let sifir = sf === ani && d;
+        if (d && !sifir && alan !== "profile" && kayitliMi(alan) && bosKayitli(alan, o)) {
+          const p = await env.DB.prepare("SELECT json FROM veri WHERE kid = ? AND alan = 'profile'").bind(u.id).first(); let ps = 0; try { ps = Number(JSON.parse(p.json)._sf) || 0; } catch (e) { }
+          sifir = ps > 0 && ani - ps < 300000 && cur.u <= ps;   /* sıfırlamadan sonra başka cihazda eklenen kayıt silinmez */
+        }
+        if (sifir && cur.u > (Number(o._u) || 0) && cur.u <= ani + 600000) return json(409, { error: "eski", u: cur.u });   /* eski sıfırlama yeni kaydı silmez */
+        /* Sürüm, sekmenin (en çok 10 dk ileri olabilen) saatinden de büyük tutulur ki sekme birleşmiş belgeyi alsın. Saati daha da ileriyse 409 dönülmez: alamayacağı için sonsuz döngüye girerdi. */
+        const istemci = Number(o._u) || 0, yeni = Math.max(cur && cur.u <= ani + 600000 ? Math.max(ani, cur.u + 1) : ani, istemci <= ani + 600000 ? istemci + 1 : 0);
+        let son; if (sifir) { son = { ...o }; delete son._gd; delete son._sl; if (sf) son._sf = sf; } else son = eskiBirles(alan, d, o, ani);
+        if (kayitliMi(alan)) { son = izle(alan, d, son); if (d) son._ug = surumGecmisi(d, istemci, yeni); else delete son._ug; }
+        son._u = yeni; const h = JSON.stringify(son); if (h.length > 262144) return fail(413, "buyuk");
+        const yaz = cur ? await env.DB.prepare("UPDATE veri SET json = ?, u = ? WHERE kid = ? AND alan = ? AND u = ?").bind(h, yeni, u.id, alan, cur.u).run()
+          : await env.DB.prepare("INSERT INTO veri (kid, alan, json, u) VALUES (?, ?, ?, ?) ON CONFLICT (kid, alan) DO NOTHING").bind(u.id, alan, h, yeni).run();
+        if (degisti(yaz)) return farkliMi(alan, o, son) && istemci < yeni ? json(409, { error: "eski", birlesti: true, u: yeni }) : json(200, { ok: true });
+        if (k === 7) return json(503, { error: "mesgul" });
+      }
+    }
+    /* İSTEMCİ SAATİ SINIRI: yanlış saatli (ya da kurcalanmış) cihaz _u'yu çok ileri yazarsa, sonraki tüm yazmalar "daha yeni kayıt var" diye 409 alıp hesap verisi kilitlenirdi.
+       Sürüm en çok sunucu saatinin 10 dakika ilerisine çekilir; geçmiş zaman damgaları olduğu gibi kalır (çevrimdışı yazılmış kayıtlar eski kalır). */
+    const yeniU = Math.min(Number(o && o._u) || Date.now(), Date.now() + 600000);
     /* Daha yeni kayıt varsa üzerine yazma (iki cihaz aynı anda). Karşılaştırma ve yazma TEK atomik komuttur (önce oku, sonra yaz yarışı yok):
        eşzamanlı iki yazmadan eskisi, sıralama ne olursa olsun yenisinin üstüne yazamaz. Etkilenen satır 0 ise daha yeni kayıt vardır → 409. */
-    const yaz = await env.DB.prepare("INSERT INTO veri (kid, alan, json, u) VALUES (?, ?, ?, ?) ON CONFLICT (kid, alan) DO UPDATE SET json = excluded.json, u = excluded.u WHERE veri.u <= excluded.u").bind(u.id, alan, ham1, yeniU).run();
+    /* KURTARMA: kayıtlı sürüm sınırın ÜSTÜNDEYSE (eski sürümün ya da yanlış saatin bıraktığı bozuk kayıt) yazma kabul edilir; yoksa hesap kalıcı 409'da kalırdı. */
+    const yaz = await env.DB.prepare("INSERT INTO veri (kid, alan, json, u) VALUES (?, ?, ?, ?) ON CONFLICT (kid, alan) DO UPDATE SET json = excluded.json, u = excluded.u WHERE veri.u <= excluded.u OR veri.u > ?").bind(u.id, alan, ham1, yeniU, Date.now() + 600000).run();
     if (!degisti(yaz)) { const var_ = await env.DB.prepare("SELECT u FROM veri WHERE kid = ? AND alan = ?").bind(u.id, alan).first(); return json(409, { error: "eski", u: var_ ? var_.u : 0 }); }
     return json(200, { ok: true });
   }

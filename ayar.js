@@ -25,5 +25,6 @@ window.AKE_AYAR = {
   linkPremiumYil: "https://www.shopier.com/AKESHOPPING/52547986",
   yapayZeka: "",      // AI sağlayıcısı (boşsa "Anthropic (Claude)" yazar)
   barindirma: "Cloudflare",
-  guncelleme: "5 Kasım 2026"  // Yasal metinlerin son güncelleme tarihi
+  guncelleme: "5 Kasım 2026",  // Ön bilgilendirme, mesafeli satış ve iade metinlerinin son güncelleme tarihi
+  guncellemeKisisel: "1 Ocak 2027"  // KVKK, çerez ve kullanım koşulları ile /gizlilik/ ve /hesap-silme/ sayfalarının tarihi (YAYIN GÜNÜ; node fabrika/yasal-tarih.mjs "2 Ocak 2027" hepsini birlikte yazar)
 };

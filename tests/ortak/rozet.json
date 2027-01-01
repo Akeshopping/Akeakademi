@@ -1,0 +1,144 @@
+{
+ "aciklama": "Rozet listesi (site ROZET ile aynı) ve kazanma örnekleri; bugün 2026-12-25, Türkiye saati. Site ve sunucu (lib/rozet.js) aynı sonucu verir; uygulama yalnız listeyi gösterir.",
+ "simdi": "2026-12-25T14:00:00+03:00",
+ "liste": [
+  {
+   "id": "ilk",
+   "ad": "İlk adım",
+   "simge": "1",
+   "metin": "İlk sorunu çöz",
+   "ozel": false
+  },
+  {
+   "id": "q100",
+   "ad": "Yüzlük",
+   "simge": "100",
+   "metin": "100 soru çöz",
+   "ozel": false
+  },
+  {
+   "id": "q500",
+   "ad": "Beş yüz",
+   "simge": "500",
+   "metin": "500 soru çöz",
+   "ozel": false
+  },
+  {
+   "id": "q1000",
+   "ad": "Bin soru",
+   "simge": "1K",
+   "metin": "1.000 soru çöz",
+   "ozel": false
+  },
+  {
+   "id": "q5000",
+   "ad": "Soru makinesi",
+   "simge": "5K",
+   "metin": "5.000 soru çöz",
+   "ozel": false
+  },
+  {
+   "id": "s3",
+   "ad": "Isınma",
+   "simge": "3g",
+   "metin": "3 gün üst üste çalış",
+   "ozel": false
+  },
+  {
+   "id": "s7",
+   "ad": "Haftalık seri",
+   "simge": "7g",
+   "metin": "7 gün üst üste çalış",
+   "ozel": false
+  },
+  {
+   "id": "s14",
+   "ad": "İki hafta",
+   "simge": "14g",
+   "metin": "14 gün üst üste çalış",
+   "ozel": false
+  },
+  {
+   "id": "s30",
+   "ad": "Demir irade",
+   "simge": "30g",
+   "metin": "30 gün üst üste çalış",
+   "ozel": false
+  },
+  {
+   "id": "dn1",
+   "ad": "İlk deneme",
+   "simge": "D1",
+   "metin": "İlk denemeni çöz",
+   "ozel": false
+  },
+  {
+   "id": "dn5",
+   "ad": "Deneme avcısı",
+   "simge": "D5",
+   "metin": "5 deneme çöz",
+   "ozel": false
+  },
+  {
+   "id": "cl1",
+   "ad": "İlk canlı deneme",
+   "simge": "CL",
+   "metin": "Bir canlı denemeye katıl",
+   "ozel": false
+  },
+  {
+   "id": "dk",
+   "ad": "Odak ustası",
+   "simge": "10s",
+   "metin": "Toplam 10 saat odaklı çalış",
+   "ozel": false
+  },
+  {
+   "id": "kes",
+   "ad": "Keskin nişancı",
+   "simge": "%80",
+   "metin": "En az 200 soruda %80 doğruluk",
+   "ozel": false
+  },
+  {
+   "id": "yn",
+   "ad": "Hata avcısı",
+   "simge": "20",
+   "metin": "20 yanlışını öğrenildi say",
+   "ozel": false
+  },
+  {
+   "id": "pdm",
+   "ad": "Podyum",
+   "simge": "3.",
+   "metin": "Bir canlı denemede ilk 3'e gir",
+   "ozel": true
+  },
+  {
+   "id": "tr10",
+   "ad": "Türkiye ilk 10",
+   "simge": "10",
+   "metin": "Pazar Türkiye Denemesi'nde ilk 10'a gir",
+   "ozel": true
+  }
+ ],
+ "ornek": [
+  {"ad":"hiç çalışma yok","daily":{},"b":[]},
+  {"ad":"ilk soru","daily":{"2026-12-25":{"q":1,"c":0}},"b":["ilk"]},
+  {"ad":"99 soru","daily":{"2026-12-25":{"q":99,"c":99}},"b":["ilk"]},
+  {"ad":"100 soru","daily":{"2026-12-25":{"q":100,"c":10}},"b":["ilk","q100"]},
+  {"ad":"200 soruda yüzde 79,5 yuvarlanınca 80","daily":{"2026-12-25":{"q":200,"c":159}},"b":["ilk","q100","kes"]},
+  {"ad":"200 soruda yüzde 79","daily":{"2026-12-25":{"q":200,"c":158}},"b":["ilk","q100"]},
+  {"ad":"199 soruda yüzde 100","daily":{"2026-12-25":{"q":199,"c":199}},"b":["ilk","q100"]},
+  {"ad":"üç gün üst üste, eskiden","daily":{"2026-11-10":{"q":2,"c":1},"2026-11-09":{"q":2,"c":1},"2026-11-08":{"q":2,"c":1}},"b":["ilk","s3"]},
+  {"ad":"yedi gün, bugün henüz çözülmedi","daily":{"2026-12-24":{"q":2,"c":1},"2026-12-23":{"q":2,"c":1},"2026-12-22":{"q":2,"c":1},"2026-12-21":{"q":2,"c":1},"2026-12-20":{"q":2,"c":1},"2026-12-19":{"q":2,"c":1},"2026-12-18":{"q":2,"c":1}},"b":["ilk","s3","s7"]},
+  {"ad":"korunan boş günle üç günlük bugünkü seri","daily":{"2026-12-25":{"q":1,"c":0},"2026-12-24":{"q":1,"c":0},"2026-12-22":{"q":1,"c":0}},"b":["ilk","s3"]},
+  {"ad":"eski dizide boş gün korunmaz","daily":{"2026-11-13":{"q":1,"c":0},"2026-11-12":{"q":1,"c":0},"2026-11-10":{"q":1,"c":0}},"b":["ilk"]},
+  {"ad":"on saat odak, soru yok","daily":{"2026-12-25":{"q":0,"c":0,"fm":25},"2026-12-24":{"q":0,"c":0,"fm":25},"2026-12-23":{"q":0,"c":0,"fm":25},"2026-12-22":{"q":0,"c":0,"fm":25},"2026-12-21":{"q":0,"c":0,"fm":25},"2026-12-20":{"q":0,"c":0,"fm":25},"2026-12-19":{"q":0,"c":0,"fm":25},"2026-12-18":{"q":0,"c":0,"fm":25},"2026-12-17":{"q":0,"c":0,"fm":25},"2026-12-16":{"q":0,"c":0,"fm":25},"2026-12-15":{"q":0,"c":0,"fm":25},"2026-12-14":{"q":0,"c":0,"fm":25},"2026-12-13":{"q":0,"c":0,"fm":25},"2026-12-12":{"q":0,"c":0,"fm":25},"2026-12-11":{"q":0,"c":0,"fm":25},"2026-12-10":{"q":0,"c":0,"fm":25},"2026-12-09":{"q":0,"c":0,"fm":25},"2026-12-08":{"q":0,"c":0,"fm":25},"2026-12-07":{"q":0,"c":0,"fm":25},"2026-12-06":{"q":0,"c":0,"fm":25},"2026-12-05":{"q":0,"c":0,"fm":25},"2026-12-04":{"q":0,"c":0,"fm":25},"2026-12-03":{"q":0,"c":0,"fm":25},"2026-12-02":{"q":0,"c":0,"fm":25}},"b":["dk"]},
+  {"ad":"ilk deneme; çalışma testi deneme sayılmaz","daily":{},"exams":[{"id":"a","kind":"exam"},{"id":"b","kind":"practice"}],"b":["dn1"]},
+  {"ad":"beş deneme ve bir canlı deneme","daily":{},"exams":[{"id":"a","kind":"exam"},{"id":"b","kind":"exam"},{"id":"c","kind":"exam"},{"id":"d","kind":"exam"},{"id":"canli:9","kind":"exam"}],"b":["dn1","dn5","cl1"]},
+  {"ad":"yirmi yanlış öğrenildi","daily":{},"ogrenilen":20,"b":["yn"]},
+  {"ad":"on dokuz yanlış öğrenildi","daily":{},"ogrenilen":19,"b":[]},
+  {"ad":"5.000 soru ve 30 gün","daily":{"2026-12-25":{"q":170,"c":100},"2026-12-24":{"q":170,"c":100},"2026-12-23":{"q":170,"c":100},"2026-12-22":{"q":170,"c":100},"2026-12-21":{"q":170,"c":100},"2026-12-20":{"q":170,"c":100},"2026-12-19":{"q":170,"c":100},"2026-12-18":{"q":170,"c":100},"2026-12-17":{"q":170,"c":100},"2026-12-16":{"q":170,"c":100},"2026-12-15":{"q":170,"c":100},"2026-12-14":{"q":170,"c":100},"2026-12-13":{"q":170,"c":100},"2026-12-12":{"q":170,"c":100},"2026-12-11":{"q":170,"c":100},"2026-12-10":{"q":170,"c":100},"2026-12-09":{"q":170,"c":100},"2026-12-08":{"q":170,"c":100},"2026-12-07":{"q":170,"c":100},"2026-12-06":{"q":170,"c":100},"2026-12-05":{"q":170,"c":100},"2026-12-04":{"q":170,"c":100},"2026-12-03":{"q":170,"c":100},"2026-12-02":{"q":170,"c":100},"2026-12-01":{"q":170,"c":100},"2026-11-30":{"q":170,"c":100},"2026-11-29":{"q":170,"c":100},"2026-11-28":{"q":170,"c":100},"2026-11-27":{"q":170,"c":100},"2026-11-26":{"q":170,"c":100}},"b":["ilk","q100","q500","q1000","q5000","s3","s7","s14","s30"]}
+ ]
+}

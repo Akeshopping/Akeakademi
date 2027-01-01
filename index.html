@@ -8297,7 +8297,8 @@ const AYAR_F = [
   ["linkOrtaYil", "Ödeme linki · Atılım yıllık", "https://…", false],
   ["linkPremiumAy", "Ödeme linki · Premium aylık", "https://…", false],
   ["linkPremiumYil", "Ödeme linki · Premium yıllık", "https://…", false],
-  ["guncelleme", "Yasal metinlerin güncelleme tarihi", "Örn. 3 Kasım 2026", false]
+  ["guncelleme", "Satış metinlerinin güncelleme tarihi", "Örn. 3 Kasım 2026", false],
+  ["guncellemeKisisel", "KVKK, çerez ve koşulların güncelleme tarihi", "Örn. 1 Ocak 2027", false]
 ];
 function applyAyar(d) {
   if (!SITE.base) SITE.base = Object.assign({}, AYAR);
@@ -8758,8 +8759,8 @@ function isiHaritasi() {
 }
 
 /* ===== 3 · Her sabah yenilenen günlük program ===== */
-/* Günün konuları bir kez seçilir ve gün boyu değişmez. Soru havuzu ya da hesabın verisi henüz gelmediyse seçim SAKLANMAZ: yeni cihazda ilk çizim boştur; saklansaydı öğrenci bütün gün önerisiz kalırdı. */
-const programHazir = () => allQ().length > 0 && (IN_CLAUDE || HESAP.yok || (HESAP.hazir && (!HESAP.user || cloud.state === "cloud" || (esitleN > 0 && Object.keys(S.topic).length > 0))));
+/* Günün konuları bir kez seçilir ve gün boyu değişmez. Soru listesi (EK_GELDI) ya da hesabın verisi henüz gelmediyse seçim SAKLANMAZ: yeni cihazda ilk çizim boştur; saklansaydı öğrenci bütün gün önerisiz kalırdı. */
+const programHazir = () => allQ().length > 0 && (IN_CLAUDE || HESAP.yok || (EK_GELDI && HESAP.hazir && (!HESAP.user || cloud.state === "cloud" || (esitleN > 0 && Object.keys(S.topic).length > 0))));
 function gunlukProgram() {
   const bugun = dayKey(), goal = gunlukHedef(), day = S.daily[bugun] || { q: 0, c: 0 }, sahip = LS.get("ake.sahip") || "";
   let G = null; try { G = JSON.parse(LS.get("ake.gp") || "null"); } catch (e) { G = null; }
@@ -9605,7 +9606,7 @@ Object.assign(OZ_CHG, { yonPaket(el) { YON.dpaket = el.value; }, yonEposta(el) {
 
 /* ===== Onaylı ek sorular: sunucudan al (web) ===== */
 const ekGecerli = q => q && typeof q.id === "string" && SUBJ[q.s] && typeof q.t === "string" && typeof q.q === "string" && Array.isArray(q.o) && q.o.length === 5;   /* sayfaya gelen havuz sorularında cevap ve çözüm YOKTUR; anahtar sunucudan gelir */
-var KAPALI_BOLUM = ["canli", "lig"];
+var KAPALI_BOLUM = ["canli", "lig"], EK_GELDI = false;   /* EK_GELDI: soru listesi isteği bitti (gelmediyse sayfadaki havuzla sürer) */
 async function ekSorularYukle() {
   if (IN_CLAUDE || HESAP.yok) return;
   try {
@@ -9614,8 +9615,8 @@ async function ekSorularYukle() {
     if (Array.isArray(j.izinli)) { izinUygula(j.izinli); LS.set("ake.izinli", JSON.stringify(j.izinli)); }
     const l = (j.sorular || []).filter(ekGecerli).slice(-5000).map(q => { delete q.a; delete q.x; try { q.t = KONU_ESLE(q.s, q.t); } catch (e) { } return q; });
     const once = EKQ.length, notOnce = bolumNotu(); EKQ = l; for (const k in DERS_BILGI) delete DERS_BILGI[k]; LS.set("ake.ek", JSON.stringify(l)); if (Array.isArray(j.kapali)) KAPALI_BOLUM = j.kapali;
-    if (l.length !== once || BANK.length !== onB || bolumNotu() !== notOnce) arkaCiz();
-  } catch (e) { }
+    const ilk = !EK_GELDI; EK_GELDI = true; if (ilk || l.length !== once || BANK.length !== onB || bolumNotu() !== notOnce) arkaCiz();
+  } catch (e) { } finally { if (!EK_GELDI) { EK_GELDI = true; arkaCiz(); } }
 }
 
 /* Soru dosyaları (/sorular/*.json) cevap taşıdığı için web'den sunulmaz; bütün sorular /api/sorular ile cevapsız gelir. */
@@ -11474,7 +11475,7 @@ Object.assign(OZ_ACT, {
 });
 /* ---------- site ayarları, Premium ve yasal metinler ---------- */
 const IN_CLAUDE = CLAUDE_PANELI;
-const AYAR = Object.assign({ adSoyad: "", adres: "", eposta: "", telefon: "", odemeAracisi: "", yapayZeka: "", guncelleme: "",
+const AYAR = Object.assign({ adSoyad: "", adres: "", eposta: "", telefon: "", odemeAracisi: "", yapayZeka: "", guncelleme: "", guncellemeKisisel: "",
   fiyatOrta: "199", yillikOrta: "2189", fiyatPremium: "399", yillikPremium: "4389", aiOrta: "200", aiPremium: "500", cozumOrta: "20", cozumPremium: "60",
   linkOrtaAy: "", linkOrtaYil: "", linkPremiumAy: "", linkPremiumYil: "" }, window.AKE_AYAR || {});
 Object.keys(AYAR).forEach(k => { if (AYAR[k] == null) AYAR[k] = ""; else AYAR[k] = String(AYAR[k]); });
@@ -11576,25 +11577,84 @@ function vPremium() {
 
 /* Yasal metinler */
 const LEGAL = {
-  "kvkk": { t: "KVKK Aydınlatma Metni", d: "Kişisel verilerinin nasıl işlendiği ve hakların", h: () => `
-    <p><b>Veri sorumlusu:</b> ${ay("adSoyad", "AD SOYAD")} ("AKE Akademi"), Adres: ${ay("adres", "ADRES")}, E-posta: ${ay("eposta", "E-POSTA")}</p>
+  "kvkk": { t: "KVKK Aydınlatma Metni", d: "Kişisel verilerinin nasıl işlendiği ve hakların", g: "guncellemeKisisel", h: () => `
+    <p><b>Veri sorumlusu:</b> ${ay("adSoyad", "AD SOYAD")} ("AKE Akademi"), <b>Adres:</b> ${ay("adres", "ADRES")}, <b>E-posta:</b> ${ay("eposta", "E-POSTA")}</p>
     <p>6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca, AKE Akademi internet sitesi ve uygulaması ("Site") kullanıcılarının kişisel verilerinin nasıl işlendiğini aşağıda açıklıyoruz.</p>
-    ${IN_CLAUDE ? "" : `<p class="note">Site'yi hesap açmadan yalnızca gezebilirsin; soru ve deneme çözmek için giriş gerekir. Giriş yapmadan tarayıcında oluşan geçici veriler yalnızca kendi tarayıcında kalır. Giriş yaparsan e-posta adresin (Google ile girersen Google hesabındaki adın ve hesap kimliğin), bu çalışma verilerin, aylık AI kullanım sayıların, günlük soru ve aylık deneme hak sayaçların (ücretsiz hakların hesabına bağlı olduğu için) ve hesabına bağlanan paket kodun, hesabını her cihazda kullanabilmen için sunucumuzda (${ay("barindirma", "BARINDIRMA")}) saklanır. Giriş kodları e-posta gönderim hizmeti (Resend) aracılığıyla gönderilir. Hesabını Hesabım sayfasından istediğin zaman silebilirsin; silindiğinde hesabındaki çalışma verilerin kalıcı olarak silinir. AI öğretmeni kullandığında yazdığın mesajlar ve eklediğin fotoğraf, cevap üretilmesi için sunucumuz üzerinden yapay zekâ sağlayıcısına (${ay("yapayZeka", "YAPAY ZEKÂ")}) iletilir; bu yazışmalar sunucumuzda saklanmaz. Sesle soru sorma özelliğini kullanırsan konuşman, cihazının ya da tarayıcının ses tanıma hizmeti (ör. Apple, Google) tarafından yazıya çevrilir; ses kaydı AKE Akademi'ye gönderilmez. Arkadaş ligine katılırsan seçtiğin görünen ad ve haftalık puanın o ligin üyelerine; canlı denemeye katılırsan görünen adın, netin ve sıralaman diğer katılımcılara görünür. Bir sınıfa katılırsan o sınıfın öğretmeni çalışma özetini (son 7 gündeki soru sayısı, doğru oranı, zayıf konular, deneme netleri, son çalışma günü) görür; sınıftan ayrıldığında bu özet silinir. Odak odasındaki kişi sayısı için yalnızca rastgele bir cihaz numarası kullanılır. Veli raporu yalnızca senin seçtiğin kişiye, senin paylaşmanla iletilir. Ücretli paket aldığında ödeme ve iletişim bilgilerin ${ay("odemeAracisi", "ÖDEME ARACISI")} üzerinden alınır ve yalnızca erişim kodunun teslimi ve yasal yükümlülükler için kullanılır.</p>`}
     ${!IN_CLAUDE ? "" : `<p class="note">Şu an Site'de ücretli üyelik yoktur. Site'yi Claude hesabınla açtığında ve hesabına kayıt iznin olduğunda ilerlemen, yalnızca sana açık ayrı bir alanda saklanır. Bu durumda çalışma özetin (Site'de yazdığın ad, alanın ve hedefin, çözdüğün soru sayısı ve başarı oranın, deneme sonuçların, giriş zamanların, gezdiğin bölümler, cihaz ve tarayıcı türün) ile Claude hesabındaki adın Site yöneticisinin panelinde görünür. Yanlış defterin, tekrar kartların, çalışma planın ve AI öğretmenle yazışmaların yöneticiye gönderilmez. Kayıt iznin yoksa ilerlemen yalnızca kendi tarayıcında saklanır; Site'yi açık tuttuğun sürece hangi bölümde olduğun ve cihaz türün yöneticiye anlık görünebilir. Aşağıda sayılan üyelik ve ödeme verileri bu özellikler açıldığında işlenecektir.</p>`}
+    ${IN_CLAUDE ? "" : `<p>Bölümleri hesap açmadan gezebilirsin; soru ve deneme çözmek için giriş gerekir. Giriş yapmadan oluşan veriler yalnız kendi tarayıcında kalır.</p>`}
     <h2>İşlenen kişisel veriler</h2>
-    <ul><li><b>Kimlik:</b> ad, soyad</li><li><b>İletişim:</b> e-posta adresi, varsa telefon numarası</li><li><b>Müşteri işlem:</b> abonelik planı, ödeme tarihi ve tutarı, fatura bilgileri. Kart bilgilerin bizde tutulmaz, doğrudan ödeme kuruluşu tarafından işlenir.</li><li><b>Kullanım:</b> çalışılan dersler, deneme sonuçları, ilerleme kayıtları, AI öğretmene yazdığın sorular ve aldığın cevaplar</li><li><b>İşlem güvenliği:</b> IP adresi, giriş kayıtları, cihaz ve tarayıcı bilgisi</li></ul>
+    <ul>
+      <li><b>Hesap:</b> e-posta adresin. Google ile girersen Google'ın verdiği adın ve Google hesap kimliğin de kaydedilir; Google parolan bize gelmez, profil fotoğrafın kaydedilmez. AKE Akademi'de parolan yoktur: e-postana gelen ve 10 dakika geçerli olan kodla girersin.</li>
+      <li><b>Çalışma verisi:</b> yazdığın ad, alanın, hedefin, çözdüğün sorular ve cevapların, denemelerin, yanlış defterin, kartların, çalışma planın, bildirdiğin sorular ve AI'a hazırlattığın sorular.</li>
+      <li><b>Kullanım sayaçları:</b> günlük soru, aylık deneme ve aylık AI mesajı sayıların.</li>
+      <li><b>Topluluk bölümleri (kullanırsan):</b> görünen adın, haftalık puanın, lig ve sınıf üyeliğin, canlı deneme cevapların ve sonucun, sınıf öğretmenine gösterilen çalışma özetin.</li>
+      <li><b>Sipariş (web'den satın aldıysan):</b> ödeme kuruluşunun bize ilettiği ad, soyad, e-posta, sipariş numarası, paket, tutar, tarih ve ödeme durumu; ayrıca hesabına bağlanan erişim kodu. Kart bilgin bize ulaşmaz. Telefon ve adres 1 Ocak 2027'den beri kaydedilmez; daha eski sipariş kayıtlarında bulunabilir.</li>
+      <li><b>Bildirim (izin verdiysen):</b> tarayıcının bildirim adresi ve anahtarları, seçtiğin saatler.</li>
+      <li><b>Geri bildirim (gönderirsen):</b> mesajın ve istersen yazdığın ad ile e-posta. Bunlar iletişim e-postamıza gelir.</li>
+      <li><b>İşlem güvenliği:</b> oturum kaydın; deneme sınırlarını uygulamak için IP adresinin özeti (IP adresinin kendisi veritabanımıza yazılmaz). Hata kayıtlarında hata metni, sayfa ve cihaz ya da tarayıcı türü bulunur, hesabınla eşleştirilmez. IP adresin, isteğini karşılayan barındırma sağlayıcısı tarafından da işlenir.</li>
+    </ul>
+    <h2>AI öğretmene giden veriler</h2>
+    <p>AI özelliklerini kullandığında aşağıdakiler sunucumuz üzerinden yapay zekâ sağlayıcısına (${ay("yapayZeka", "YAPAY ZEKÂ")}) iletilir:</p>
+    <ul>
+      <li>Yazdığın mesaj, aynı sohbetteki en çok 20 son mesaj ve (web'de) eklediğin fotoğraf.</li>
+      <li>Alanın, yazdıysan hedefin, günlük soru hedefin, sınava kalan gün ve en düşük başarılı konuların.</li>
+      <li>Çözüm açıklaması istersen soru ve verdiğin cevap; deneme yorumu istersen doğru, yanlış, boş ve net sayıların, süren ve zorlandığın konular.</li>
+    </ul>
+    <p>Adın, e-postan ve hesap kimliğin bu isteğe eklenmez. Mesajına ya da fotoğrafına kendin yazarsan iletilir; bu yüzden AI öğretmene kişisel bilgi yazma. Sohbetin sunucumuzda saklanmaz; son 30 mesaj yalnız bu cihazın tarayıcısında durur. AI'a hazırlattığın sorular ve çalışma planı hesabına kaydedilir. Sağlayıcının yayımladığı kurala göre gönderilen ve üretilen metin, kural ihlali incelemesi ya da yasal zorunluluk gibi istisnalar dışında 30 gün içinde silinir.</p>
+    <p>Sesle yazarsan konuşmanı cihazının ya da tarayıcının ses tanıma hizmeti (ör. Apple, Google) yazıya çevirir; ses kaydı AKE Akademi'ye gelmez.</p>
     <h2>İşleme amaçları</h2>
-    <ul><li>Üyelik hesabını oluşturmak ve yönetmek</li><li>Abonelik hizmetini sunmak, ödemeyi almak ve faturalandırmak</li><li>Ders, deneme ve yapay zekâ özelliklerini çalıştırmak, ilerlemeni göstermek</li><li>Destek taleplerine cevap vermek</li><li>Hizmet güvenliğini sağlamak, kötüye kullanımı ve hesap paylaşımını önlemek</li><li>Yasal yükümlülükleri yerine getirmek</li><li>Açık rıza vermen hâlinde kampanya ve duyuru göndermek</li></ul>
+    <ul>
+      <li>Hesabını açmak, girişini doğrulamak ve ilerlemeni cihazların arasında eşitlemek</li>
+      <li>Ders, deneme, topluluk ve yapay zekâ özelliklerini çalıştırmak</li>
+      <li>Satın aldığın paketi hesabına tanımlamak, ödeme ve iade kayıtlarını tutmak</li>
+      <li>İzin verdiysen hatırlatma bildirimi göndermek</li>
+      <li>Destek taleplerine cevap vermek</li>
+      <li>Güvenliği sağlamak, kötüye kullanımı önlemek ve hataları gidermek</li>
+      <li>Yasal yükümlülükleri yerine getirmek</li>
+    </ul>
     <h2>Hukuki sebepler</h2>
-    <ul><li>Sözleşmenin kurulması ve ifası (KVKK m.5/2-c)</li><li>Hukuki yükümlülüğün yerine getirilmesi (m.5/2-ç)</li><li>Bir hakkın tesisi, kullanılması veya korunması (m.5/2-e)</li><li>Temel hak ve özgürlüklerine zarar vermemek kaydıyla meşru menfaat (m.5/2-f)</li><li>Pazarlama iletileri için açık rıza (m.5/1)</li></ul>
+    <ul>
+      <li>Sözleşmenin kurulması ve ifası (KVKK m.5/2-c)</li>
+      <li>Hukuki yükümlülüğün yerine getirilmesi (m.5/2-ç)</li>
+      <li>Bir hakkın tesisi, kullanılması veya korunması (m.5/2-e)</li>
+      <li>Temel hak ve özgürlüklerine zarar vermemek kaydıyla meşru menfaat (m.5/2-f)</li>
+      <li>Bildirimler için açık rıza (m.5/1)</li>
+    </ul>
     <h2>Toplama yöntemi</h2>
-    <p>Site üzerindeki üyelik ve ödeme formları, ders ve deneme kullanımın, tarayıcı deposu ve sunucu kayıtları aracılığıyla elektronik ortamda otomatik yollarla.</p>
+    <p>Giriş ve geri bildirim formları, Google ile giriş, ders ve deneme kullanımın, ödeme kuruluşunun sipariş bildirimi, tarayıcı deposu ve sunucu kayıtları aracılığıyla, elektronik ortamda.</p>
     <h2>Kimlere aktarılır</h2>
-    <ul><li>Ödeme kuruluşu (${ay("odemeAracisi", "ÖDEME ARACISI")}): ödemenin alınması için</li><li>Barındırma ve veritabanı hizmet sağlayıcısı (${ay("barindirma", "BARINDIRMA")}): Site'nin çalışması ve verilerin saklanması için</li><li>Yapay zekâ hizmet sağlayıcısı (${ay("yapayZeka", "YAPAY ZEKÂ SAĞLAYICISI")}): AI öğretmenin çalışması için, yalnızca gönderdiğin soru metni</li><li>Mali müşavir: muhasebe ve vergi yükümlülükleri için</li><li>Yetkili kamu kurum ve kuruluşları: kanunen talep edilmesi hâlinde</li></ul>
+    <ul>
+      <li><b>${ay("barindirma", "BARINDIRMA")}:</b> sitenin çalışması ve veritabanı</li>
+      <li><b>Resend:</b> giriş kodu, erişim kodu ve geri bildirim e-postalarının gönderimi</li>
+      <li><b>Google:</b> yalnız Google ile girersen</li>
+      <li><b>${ay("yapayZeka", "YAPAY ZEKÂ SAĞLAYICISI")}:</b> yalnız AI özelliklerini kullanırsan, yukarıda yazılan veriler</li>
+      <li><b>${ay("odemeAracisi", "ÖDEME ARACISI")}:</b> web'deki ödemeler.${satisAcik() ? "" : " Yeni paket satışı şu an kapalıdır; eski siparişlerin kayıtları ve iadeleri için kullanılır."} App Store ve Google Play üzerinden satış şu an kapalıdır.</li>
+      <li><b>Tarayıcının bildirim hizmeti (ör. Apple, Google, Mozilla):</b> bildirim izni verdiysen</li>
+      <li><b>Diğer kullanıcılar:</b> lige katılırsan görünen adın ve haftalık puanın lig üyelerine, canlı denemeye katılırsan görünen adın, netin ve sıralaman katılımcılara, sınıfa katılırsan çalışma özetin o sınıfın öğretmenine görünür. Veli raporunu yalnız sen paylaşırsın.</li>
+      <li><b>Mali müşavir ve yetkili kamu kurumları:</b> muhasebe yükümlülüğü için ve kanunen istenirse</li>
+    </ul>
+    <p>Site yöneticisi, yönetim panelinde sipariş kayıtlarını ve etkin üyeliklerin adını, e-postasını, paketini ve bitiş tarihini görür.</p>
     <h2>Yurt dışına aktarım</h2>
-    <p>Barındırma, veritabanı ve yapay zekâ hizmet sağlayıcılarının sunucuları yurt dışında bulunabilir. Bu aktarımlar KVKK m.9'a uygun olarak, öncelikle Kişisel Verileri Koruma Kurulu'nun ilan ettiği standart sözleşmeler gibi uygun güvencelerle yapılır.</p>
+    <p>Barındırma, e-posta, yapay zekâ ve Google ile giriş hizmetlerinin sunucuları yurt dışındadır ya da yurt dışında olabilir. Bu hizmetleri kullandığında ilgili verilerin yurt dışına aktarılır. Yurt dışına aktarım KVKK m.9 kapsamındadır.</p>
     <h2>Saklama süresi</h2>
-    <p>Verilerin üyeliğin süresince ve sonrasında ilgili mevzuatın öngördüğü süreler kadar saklanır. Süre bitince silinir, yok edilir veya anonim hâle getirilir.</p>
+    <ul>
+      <li><b>Hesap ve çalışma verisi:</b> hesabın açık olduğu sürece.</li>
+      <li><b>Oturum:</b> 60 gün ya da çıkış yapana kadar.</li>
+      <li><b>Giriş kodu isteği:</b> kod 10 dakika geçerlidir; kod istediğin e-posta adresi hesabını silene kadar kayıtta kalır. Kod isteyip hesap açmadıysan silinmesini e-postayla isteyebilirsin.</li>
+      <li><b>Sipariş kayıtları:</b> ilgili mevzuatın öngördüğü süre kadar.</li>
+      <li><b>Güvenlik olayları:</b> yaklaşık 180 gün; hesap ve IP bilgisi içermez.</li>
+      <li><b>Geri bildirim e-postaları:</b> talebin sonuçlanana ve yasal süreler dolana kadar e-posta kutumuzda.</li>
+    </ul>
+    <h2>Hesabını silersen</h2>
+    <p>Hesabın, oturumların, çalışma verin, kullanım sayaçların, topluluk kayıtların ve bildirim kaydın hemen silinir. Şunlar kalır:</p>
+    <ul>
+      <li><b>Sipariş kaydı:</b> web'den satın aldıysan ad, soyad, e-posta, paket, tutar, tarih ve ödeme durumu. Erişim kodun kullanılmış olarak kalır ama hesabınla bağı kaldırılır.</li>
+      <li><b>Ücretsiz hak kaydı:</b> e-postandan türetilen takma kimlikle, günlük hak için o günün, deneme hakkı için o ayın sonuna kadar. Düz e-postan bu kayıtta yer almaz.</li>
+      <li><b>Yedekler:</b> veritabanı sağlayıcısının otomatik yedeklerinde en çok 30 gün.</li>
+      <li><b>E-posta kutumuz:</b> bize yazdığın mesajlar. Silinmesini isteyebilirsin.</li>
+      <li><b>Cihazın:</b> bu tarayıcıdaki kopya. Tarayıcı verilerini temizleyerek silebilirsin.</li>
+    </ul>
+    <p>Adım adım anlatım: <a href="/hesap-silme/">hesap silme sayfası</a>.</p>
     <h2>Hakların (KVKK m.11)</h2>
     <ul><li>Kişisel verilerinin işlenip işlenmediğini öğrenme</li><li>İşlenmişse buna ilişkin bilgi talep etme</li><li>İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme</li><li>Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme</li><li>Eksik veya yanlış işlenmişse düzeltilmesini isteme</li><li>Silinmesini veya yok edilmesini isteme</li><li>Düzeltme ve silme işlemlerinin aktarılan kişilere bildirilmesini isteme</li><li>Otomatik sistemlerle analiz sonucu aleyhine bir sonuç çıkmasına itiraz etme</li><li>Kanuna aykırı işleme nedeniyle zarara uğrarsan zararın giderilmesini talep etme</li></ul>
     <h2>Başvuru</h2>
@@ -11602,29 +11662,38 @@ const LEGAL = {
     <h2>18 yaş altı kullanıcılar</h2>
     <p>18 yaşından küçük kullanıcılar Site'ye veli veya vasilerinin bilgisi ve onayıyla üye olur.</p>` },
 
-  "cerez": { t: "Gizlilik ve Çerez Politikası", d: "Tarayıcı deposu, çerezler ve üçüncü taraf hizmetler", h: () => `
+  "cerez": { t: "Gizlilik ve Çerez Politikası", d: "Çerezler, tarayıcı deposu ve üçüncü taraf hizmetler", g: "guncellemeKisisel", h: () => `
+    <h2>Çerezler</h2>
+    <p>Site reklam veya takip çerezi kullanmaz, ziyaretçi analizi yapmaz. Yalnız giriş için gereken iki çerez vardır:</p>
     <ul>
-      <li>Site reklam veya takip çerezi kullanmaz.</li>
-      <li>Profilin, çözdüğün sorular, denemelerin ve planın tarayıcının yerel deposunda (localStorage) tutulur. Site'yi Claude hesabınla ve kayıt izniyle açtıysan aynı bilgiler hesabındaki sana ayrılmış alana da kaydedilir; çalışma özetinin yöneticiye nasıl göründüğü <a href="#kvkk">KVKK Aydınlatma Metni</a>'nde anlatılır. Tarayıcı verilerini silersen bu cihazdaki kopya da silinir; bu yüzden <a href="#ayarlar">Hedefler ve ayarlar</a> bölümünden düzenli yedek almanı öneririz.</li>
+      <li><b>ake_s:</b> oturumunu açık tutar. 60 gün ya da çıkış yapana kadar durur.</li>
+      <li><b>ake_g:</b> yalnız Google ile girişi başlatırsan oluşur, girişin sana ait olduğunu doğrular. Giriş bitince silinir, en çok 10 dakika durur.</li>
+    </ul>
+    <p>Analiz veya reklam çerezi eklenirse yalnızca onayınla çalışır ve bu metin güncellenir.</p>
+    <h2>Tarayıcı deposu</h2>
+    <p>Site hızlı açılsın ve bağlantı kesilince seçimlerin kaybolmasın diye ilerlemenin bir kopyası, yarım testin, AI öğretmenle son 30 mesajın, tema, yazı boyutu ve açılış tercihlerin bu cihazın tarayıcı deposunda tutulur. Hesabın varsa çalışma verilerin hesabına da kaydedilir. Tarayıcı verilerini silersen yalnız bu cihazdaki kopya silinir. Hesap açmadan oluşan veriler ise yalnız burada durur ve geri gelmez; <a href="#ayarlar">Ayarlar</a> bölümünden yedek alabilirsin.</p>
+    <h2>Yazı tipleri ve dış hizmetler</h2>
+    <ul>
+      <li>Yazı tipleri, görseller ve kodlar sitenin kendi adresinden yüklenir. Sayfa açılırken Google Fonts'a ya da başka bir siteye istek gitmez.</li>
+      <li>"Google ile giriş"e basarsan Google'ın giriş sayfasına yönlendirilirsin; orada Google'ın kendi koşulları geçerlidir.</li>
+      <li>Ödeme, WhatsApp'ta paylaşma ve ÖSYM bağlantıları yalnız sen dokununca açılır.</li>
       <li>Site ${ay("barindirma", "BARINDIRMA")} üzerinde çalışır. Güvenlik ve hizmetin çalışması için IP adresi gibi teknik kayıtlar bu sağlayıcı tarafından işlenebilir.</li>
-      <li>Yazı tipleri Google Fonts üzerinden yüklenir; bu sırada IP adresin Google'a iletilebilir.</li>
-      <li>Üyelik sistemi açıldığında oturumunu açık tutmak için zorunlu çerezler kullanılacaktır. Analiz veya reklam çerezi eklenirse yalnızca onayınla çalışır ve bu metin güncellenir.</li>
-      <li>Kişisel verilerinin işlenmesine ilişkin ayrıntılar <a href="#kvkk">KVKK Aydınlatma Metni</a>'nde yer alır.</li>
-    </ul>` },
+    </ul>
+    <p>Hangi verinin neden işlendiği, kimlere aktarıldığı ve ne kadar saklandığı <a href="#kvkk">KVKK Aydınlatma Metni</a>'nde, kısa özet <a href="/gizlilik/">gizlilik sayfasında</a>, hesabını silme adımları <a href="/hesap-silme/">hesap silme sayfasındadır</a>.</p>` },
 
-  "kosullar": { t: "Kullanım Koşulları", d: "Site'yi ve üyeliği kullanma kuralları", h: () => `
+  "kosullar": { t: "Kullanım Koşulları", d: "Site'yi ve üyeliği kullanma kuralları", g: "guncellemeKisisel", h: () => `
     <ol>
       <li><b>Taraflar:</b> Bu koşullar ${ay("adSoyad", "AD SOYAD")} ("AKE Akademi") ile Site'yi kullanan kişi ("Kullanıcı") arasındadır. Site'yi kullanarak bu koşulları kabul etmiş olursun.</li>
-      <li><b>Hizmet:</b> AKE Akademi, YKS'ye hazırlanan öğrencilere soru bankası, deneme sınavları, çalışma planı, ilerleme takibi ve yapay zekâ destekli çalışma araçları sunar. Ücretsiz bölümler herkese açıktır; Premium bölümler ücretli abonelikle kullanılır.</li>
-      <li><b>Verilerin:</b> Üyelik sistemi açılana kadar çalışma verilerin yalnızca kendi cihazında tutulur. Tarayıcı verilerini silersen ilerlemen kaybolabilir; düzenli yedek almanı öneririz.</li>
-      <li><b>Hesap:</b> Üyelik oluştururken doğru bilgi vermek ve şifreni korumak senin sorumluluğundadır. Hesap kişiseldir; başkalarıyla paylaşılamaz ve devredilemez. Hesap paylaşımı tespit edilirse hesap askıya alınabilir.</li>
+      <li><b>Hizmet:</b> AKE Akademi, YKS'ye hazırlanan öğrencilere soru bankası, deneme sınavları, çalışma planı, ilerleme takibi ve yapay zekâ destekli çalışma araçları sunar. Bölümleri hesap açmadan gezebilirsin; soru ve deneme çözmek için ücretsiz hesap gerekir. Atılım ve Premium paketleri belirli bir süre için satın alınır ve kendiliğinden yenilenmez.${satisAcik() ? "" : " Yeni paket satışı şu an kapalıdır; var olan üyelikler süresi bitene kadar sürer."}</li>
+      <li><b>Verilerin:</b> Giriş yaptığında çalışma verilerin hesabına kaydedilir ve cihazların arasında eşitlenir. Giriş yapmadan oluşan veriler yalnız bu cihazın tarayıcısında durur; tarayıcı verilerini silersen kaybolur. Ayrıntılar <a href="#kvkk">KVKK Aydınlatma Metni</a>'ndedir.</li>
+      <li><b>Hesap:</b> Hesaba e-postana gelen tek kullanımlık kodla ya da Google ile girilir; AKE Akademi'de şifre yoktur. Doğru bilgi vermek, e-posta hesabını korumak ve giriş kodunu kimseyle paylaşmamak senin sorumluluğundadır. Hesap kişiseldir; başkalarıyla paylaşılamaz ve devredilemez. Hesap paylaşımı tespit edilirse hesap askıya alınabilir.</li>
       <li><b>18 yaş altı:</b> 18 yaşından küçükler veli veya vasilerinin onayıyla üye olabilir. Ücretli abonelik ödemeleri veli veya vasi tarafından ya da onların onayıyla yapılmalıdır.</li>
       <li><b>Yapay zekâ:</b> AI öğretmenin cevapları yapay zekâ tarafından otomatik üretilir ve hata içerebilir. Önemli bilgileri ders kitabı ve resmî kaynaklardan kontrol et. AI kullanımı Atılım paketinde ayda ${ayN("aiOrta", "LİMİT")}, Premium pakette ayda ${ayN("aiPremium", "LİMİT")} mesajla sınırlıdır. Gelişmiş modelle soru çözümü bu mesaj hakkının içindedir (Atılım ayda ${ayN("cozumOrta", "LİMİT")}, Premium ayda ${ayN("cozumPremium", "LİMİT")} soru); bu hak bitince sorular standart modelle çözülmeye devam eder. Haklar her takvim ayının başında yenilenir.</li>
       <li><b>İçerik hakları:</b> Site'deki sorular, açıklamalar, metinler, görseller ve tasarım AKE Akademi'ye aittir. İzinsiz kopyalanamaz, çoğaltılamaz, satılamaz veya başka platformlarda paylaşılamaz.</li>
       <li><b>Yasak kullanım:</b> Site'nin güvenliğini bozmaya çalışmak, otomatik araçlarla içerik toplamak, AI özelliklerini kötüye kullanmak veya hukuka aykırı içerik paylaşmak yasaktır. Bu durumlarda üyelik sona erdirilebilir.</li>
       <li><b>Başarı garantisi yoktur:</b> AKE Akademi çalışmana destek olur, ancak sınav sonucu ve puan konusunda garanti vermez.</li>
       <li><b>Hizmette değişiklik:</b> İçerik ve özellikler geliştirilebilir veya değiştirilebilir. Ücretli aboneliğin temel kapsamını daraltan değişiklikler önceden bildirilir.</li>
-      <li><b>Üyeliğin sona ermesi:</b> Hesabını istediğin zaman hesap ayarlarından veya ${ay("eposta", "E-POSTA")} adresine yazarak kapatabilirsin.</li>
+      <li><b>Üyeliğin sona ermesi:</b> Hesabını istediğin zaman <a href="#hesap">Hesabım</a> bölümünden veya ${ay("eposta", "E-POSTA")} adresine yazarak silebilirsin. Silme geri alınamaz; paketinin kalan süresi de sona erer ve erişim kodun yeniden kullanılamaz. Adımlar: <a href="/hesap-silme/">hesap silme sayfası</a>.</li>
       <li><b>Değişiklikler ve hukuk:</b> Bu koşullar güncellenebilir; önemli değişiklikler Site üzerinden duyurulur. Türkiye Cumhuriyeti hukuku uygulanır.</li>
     </ol>` },
 
@@ -11679,14 +11748,14 @@ const LEGAL = {
 const LEGAL_ORDER = ["kvkk", "cerez", "kosullar", "on-bilgi", "mesafeli", "iade"];
 function vLegalIndex() {
   return `<div class="view">
-    <div class="vhead"><span class="eyebrow">Şeffaflık</span><h1>Yasal metinler</h1><p>AKE Akademi'yi kullanırken hakların ve kurallar. Son güncelleme: ${ay("guncelleme", "TARİH")}</p></div>
+    <div class="vhead"><span class="eyebrow">Şeffaflık</span><h1>Yasal metinler</h1><p>AKE Akademi'yi kullanırken hakların ve kurallar.</p></div>
     <div class="card"><div class="list">${LEGAL_ORDER.map(k => `<a class="li legal-li" href="#${k}"><span class="grow"><span class="t">${LEGAL[k].t}</span><br><span class="s">${LEGAL[k].d}</span></span><span aria-hidden="true" class="faint">›</span></a>`).join("")}</div></div>
   </div>`;
 }
 function vLegal(k) {
   const L = LEGAL[k];
   return `<div class="view">
-    <div class="vhead"><a class="btn ghost sm" style="align-self:flex-start;margin-left:-10px" href="#yasal">${icon("back")} Yasal metinler</a><h1>${L.t}</h1><p class="small">Son güncelleme: ${ay("guncelleme", "TARİH")}</p></div>
+    <div class="vhead"><a class="btn ghost sm" style="align-self:flex-start;margin-left:-10px" href="#yasal">${icon("back")} Yasal metinler</a><h1>${L.t}</h1><p class="small">Son güncelleme: ${ay(L.g || "guncelleme", "TARİH")}</p></div>
     <article class="card legal">${L.h()}</article>
   </div>`;
 }

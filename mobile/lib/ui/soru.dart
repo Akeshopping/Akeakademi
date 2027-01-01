@@ -282,7 +282,6 @@ class _SoruEkraniState extends State<SoruEkrani> {
     final baslik = widget.ara != null ? '“${widget.ara}” araması' : (widget.konu ?? (widget.ders == null ? 'Karışık sorular' : Katalog.dersAdi(widget.ders!)));
     final o = _oturum;
     final gosterIlerleme = _evre == _Evre.soru && o != null;
-    final t = context.ake;
     return CamAlani(cam: widget.model.cam, child: AkeSayfa(
       kendiKenari: true,
       baslik: gosterIlerleme ? 'Soru ${_sira + 1} / ${o.sorular.length}' : baslik, // ders ve konu sorunun üstünde yazar; sıra yalnız burada

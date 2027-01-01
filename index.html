@@ -11373,7 +11373,7 @@ function atl3dAcilis(zorla) {
   const fr = document.createElement("iframe"); fr.src = "/acilis/sinema/?sinema=1" + (zorla ? "" : "&son=" + Math.round(performance.timeOrigin + ACILIS_SINIR - KLASIK_PAY)); fr.title = "AKE Akademi açılış animasyonu"; fr.setAttribute("aria-hidden", "true"); fr.tabIndex = -1;
   ov.appendChild(fr); document.body.appendChild(ov);
   let bitti = false, hazir = false;
-  const kapat = () => { if (bitti) return; bitti = true; clearTimeout(zt); window.removeEventListener("message", mh); document.removeEventListener("keydown", kd); ov.classList.add("out"); setTimeout(() => ov.remove(), 600); };
+  const kapat = () => { if (bitti) return; bitti = true; clearTimeout(zt); window.removeEventListener("message", mh); document.removeEventListener("keydown", kd); ov.classList.add("out"); setTimeout(() => ov.remove(), !zorla && performance.now() > 3500 ? 120 : 600); };   /* geç kalan kapanış solmayı beklemez */
   const mh = e => { if (e.origin !== location.origin || !e.data) return; if (e.data.ake === "acilis-hazir") hazir = true; if (e.data.ake === "acilis-bitti") kapat(); };
   const kd = e => { if (e.key === "Escape") kapat(); };
   window.addEventListener("message", mh); document.addEventListener("keydown", kd);

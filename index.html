@@ -11286,7 +11286,7 @@ const ATLAS = (function () {
    Görseller 1,8 sn içinde hazır değilse açılış sessizce atlanır; sayfa hiçbir durumda bekletilmez. Önceki 3B kapı "klasik" seçeneğiyle durur. */
 const LOGO_CIZIM = LOGO_NO === 6 ? { w: 82, h: 100, d: "M0 100V59.03A63 63 0 0 1 41 0A63 63 0 0 1 82 59.03V100ZM38.5 29L43.5 29L50.6 57L31.4 57ZM28.36 69L53.64 69L61.5 100L20.5 100Z" } : { w: 52, h: 54, d: "M0 54V26A26 26 0 0 1 26 0H52V54z M19 22v28h6V39.5l14.5 14.5H48L30 35.5 48 16.5v-.1h-8.3L25 32V22z" };
 /* Kendiliğinden oynayan açılış, sayfa istendikten en geç 5 sn sonra kapanmış olur. Sığmayacaksa hiç başlamaz; Ayarlar'daki önizleme tam boydur */
-const ACILIS_SINIR = 5000, AVLU_SURE = 3100, AVLU_KAPANIS = 420;
+const ACILIS_SINIR = 5000, AVLU_SURE = 3100, AVLU_KAPANIS = 420, KLASIK_PAY = 1500;   /* KLASIK_PAY: 3B çizim ana iş parçacığını geciktirse de kapanış 5 sn'ye sığar */
 function avluAcilis(tur, zorla) {
   if (document.getElementById("atlIntro") || !["esik", "iz", "yogunlas", "sayfa"].includes(tur)) return false;
   const yer = zorla ? 1e9 : ACILIS_SINIR - performance.now() - AVLU_KAPANIS - 80;   /* sahne ve kapanış için kalan süre */
@@ -11315,7 +11315,7 @@ function atl3dAcilis(zorla) {
   } catch (e) { return false; }
   try { LS.set("ake.intro3d", "1"); } catch (e) { }
   const ov = document.createElement("div"); ov.className = "atl-intro3d"; ov.id = "atlIntro"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "AKE Akademi açılışı");
-  const fr = document.createElement("iframe"); fr.src = "/acilis/sinema/?sinema=1" + (zorla ? "" : "&son=" + Math.round(performance.timeOrigin + ACILIS_SINIR - 1000)); fr.title = "AKE Akademi açılış animasyonu"; fr.setAttribute("aria-hidden", "true"); fr.tabIndex = -1;
+  const fr = document.createElement("iframe"); fr.src = "/acilis/sinema/?sinema=1" + (zorla ? "" : "&son=" + Math.round(performance.timeOrigin + ACILIS_SINIR - KLASIK_PAY)); fr.title = "AKE Akademi açılış animasyonu"; fr.setAttribute("aria-hidden", "true"); fr.tabIndex = -1;
   ov.appendChild(fr); document.body.appendChild(ov);
   let bitti = false, hazir = false;
   const kapat = () => { if (bitti) return; bitti = true; clearTimeout(zt); window.removeEventListener("message", mh); document.removeEventListener("keydown", kd); ov.classList.add("out"); setTimeout(() => ov.remove(), 600); };
@@ -11323,7 +11323,7 @@ function atl3dAcilis(zorla) {
   const kd = e => { if (e.key === "Escape") kapat(); };
   window.addEventListener("message", mh); document.addEventListener("keydown", kd);
   /* Açılış ilk eylemi geciktirmez: çerçeve yüklendikten sonra 3 sn içinde hazır olmazsa sessizce kapat; en geç ACILIS_SINIR (önizlemede 9 sn) */
-  const zt = setTimeout(kapat, zorla ? 9000 : ACILIS_SINIR - 1000 - performance.now()); fr.addEventListener("load", () => setTimeout(() => { if (!hazir) kapat(); }, 3000));
+  const zt = setTimeout(kapat, zorla ? 9000 : ACILIS_SINIR - KLASIK_PAY - performance.now()); fr.addEventListener("load", () => setTimeout(() => { if (!hazir) kapat(); }, 3000));
   fr.addEventListener("error", kapat);
   return true;
 }

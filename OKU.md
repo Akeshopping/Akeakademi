@@ -1,1 +1,1 @@
-Flutter widget görüntüleri, commit 15e889bf. Emülatör ya da cihaz kanıtı DEĞİLDİR.
+Flutter widget görüntüleri, commit 88440262. Emülatör ya da cihaz kanıtı DEĞİLDİR.

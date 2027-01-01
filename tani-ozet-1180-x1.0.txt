@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 01-01 21:57:16.497 I/flutter ( 6202): 03:17 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+21:57:22 qemu_pid=4283 durum=S rss_kB=7060604 thread=99 adb=device host_bos_MB=2907 swap_kullanilan_MB=653 yuk=3.11 disk_bos_MB=74678
+--- kayıp kanıtı (tani-kayip-1180-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+01-01 21:57:20.071 I/Fitness ( 5195): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_REMOVED [CONTEXT service_id=17 ]
+01-01 21:57:20.086 D/SafetySourceDataValidator(  550): No cert check requested for package com.google.android.permissioncontroller
+01-01 21:57:20.108 E/RoleControllerServiceImpl(  915): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUP
+01-01 21:57:20.117 D/PersistedStoragePackageUninstalledReceiver(  915): Received android.intent.action.PACKAGE_FULLY_REMOVED for com.akeakademi.ake_akademi for u0
+01-01 21:57:20.124 D/ConnectivityService(  550): NetReassign [no changes] [c 0] [a 3] [i 1]
+01-01 21:57:20.124 I/Icing   ( 5269): doRemovePackageData com.akeakademi.ake_akademi
+01-01 21:57:20.129 I/Role    (  915): com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='andro
+01-01 21:57:20.129 E/RoleControllerServiceImpl(  915): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+01-01 21:57:20.136 W/Role    (  915): Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+01-01 21:57:20.168 I/FA-SVC  ( 5269): App measurement initialized, version: 231818
+01-01 21:57:20.176 W/DriveInitializer( 5269): Awaiting to be initialized
+01-01 21:57:20.204 D/SearchTargetUtil( 1192):  query= size=0
+01-01 21:57:20.245 I/Icing   ( 5269): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
+01-01 21:57:20.254 I/Icing   ( 5269): Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+01-01 21:57:20.279 D/TileServices(  914): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+01-01 21:57:20.294 I/Icing   ( 5269): Indexing done com.google.android.gms-internal.3p:MobileApplication
+01-01 21:57:20.333 I/GsaVoiceInteractionSrv( 1797): O received Intent { act=android.intent.action.PACKAGE_REMOVED dat=package: flg=0x4000010 (has extras) }
+01-01 21:57:20.345 I/gle.android.gms( 5269): Background concurrent copying GC freed 183663(8297KB) AllocSpace objects, 58(2496KB) LOS objects, 49% free, 12MB/25MB, paused 461us,42us total 214.481ms
+01-01 21:57:20.384 I/ContentMaintenance( 5269): Internal cache bytes used: 0; limit: 100000000; download size: 0
+01-01 21:57:20.389 I/PinnedContentDownloader( 5269): Finished downloading pinned content.
+01-01 21:57:20.400 W/SQLiteLog( 5269): (28) double-quoted string literal: "com.akeakademi.ake_akademi"
+01-01 21:57:20.415 I/RealtimeCacheCleanup( 5269): Beginning Realtime garbage collection.
+01-01 21:57:20.416 I/RealtimeCacheCleanup( 5269): Finished Realtime garbage collection.
+01-01 21:57:20.434 I/Icing   ( 5269): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+01-01 21:57:20.436 I/Icing   ( 5269): Indexing com.google.android.gms-apps from com.google.android.gms
+01-01 21:57:20.438 I/Icing   ( 5269): Indexing done com.google.android.gms-apps
+01-01 21:57:20.507 D/EGL_emulation( 1192): app_time_stats: avg=72.82ms min=11.03ms max=370.20ms count=16
+01-01 21:57:20.643 D/WifiNl80211Manager(  550): Scan result ready event
+01-01 21:57:20.643 D/WifiNative(  550): Scan result ready event
+01-01 21:57:21.645 W/adbd    (  440): timeout expired while flushing socket, closing

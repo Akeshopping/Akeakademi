@@ -1,6 +1,6 @@
 # Mağaza görselleri · 1.0.0
 
-Uygulama commit'i `e282722c`, koşu 52825476835. iPhone 17 Pro Max ve iPad Pro 13 **simülatörü**, Android 14 **emülatörü**. Öğrenci ve veriler uydurmadır.
+Uygulama commit'i `cc9715b7` (1.0.0, sürüm kodu 27). Android: koşu 53207744283. iPhone ve iPad: koşu 53210832931; her görüntünün doğru ekran açıkken çekildiği saatle denetlendi. iPhone 17 Pro Max ve iPad Pro 13 **simülatörü**, Android 14 **emülatörü**. Öğrenci ve veriler uydurmadır.
 
 | Klasör | Ölçü |
 |---|---|

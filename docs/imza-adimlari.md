@@ -15,7 +15,7 @@ Anahtar, parola ve kimlik bilgisi sohbete, koda ya da PR'a yazılmaz; yalnız Gi
 | `ANDROID_UPLOAD_KEY_ALIAS` | `upload` |
 | `ANDROID_UPLOAD_KEY_PASSWORD` | Aynı parola |
 
-Sonra bu PR'a `android-imzala` etiketi eklenir. Koşu 52842594205'in doğrulanmış AAB'si (`735f8631`, sürüm kodu 8) yeniden derlenmeden imzalanır; imza dışındaki her dosyanın aynı kaldığı, kimlik, izin, adres ve sır taraması denetlenir. Ekin adı `ake-akademi-play-yuklenebilir`. Sır yokken aynı yol geçici deneme anahtarıyla koşar ve dosya atılır. İlk AAB, Play Console ekranından elle yüklenir.
+Kayıtlar girildikten sonra "Mağaza paketleri" koşusu AAB'yi kendisi imzalar. Güncel paket: koşu 53207744283, `cc9715b7`, 1.0.0, sürüm kodu 27. Bu PR'daki `android-imzala` etiketi o paketi yeniden doğrular (kimlik, sürüm, izin, adres, sır taraması) ve sertifikanın parmak izini ilk imzalı paketinkiyle karşılaştırır. İmzalamaz, yüklemez. İlk AAB, Play Console ekranından elle yüklenir; bu ayrı onaydır.
 
 ## iOS: Apple Developer üyeliği gerekir
 

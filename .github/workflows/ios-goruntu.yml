@@ -1,0 +1,64 @@
+name: iOS mağaza görüntüleri (paketler yeniden derlenmez)
+
+# Yalnız `ios-goruntu` etiketiyle çalışır. ADAY commit'inin ekran görüntüsü uygulamasını kurar, iPhone 6,9 ve iPad 13 inç SİMÜLATÖRÜNDE yedişer ekranı çeker. Yükleme yapmaz.
+# Neden: koşu 53207744283'te görüntü aracı geç kaldı; iPad'de iki ekran eksik kaldı, iPhone'da iki dosyaya bir SONRAKİ ekran yazıldı (dosya sayısı tam olduğu için iş bunu görmedi).
+# Bu yüzden ekranlar daha uzun bekler ve görüntü, ancak o ekran hâlâ açıkken bittiyse saklanır; geç kalan silinir ve yeni turda alınır.
+on:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: write   # yalnız kanit/cihaz-* dalı
+
+env:
+  ADAY: cc9715b7cceb3ecc8dcd623d5c344fdf307d0b6d
+
+jobs:
+  cek:
+    name: ${{ matrix.ad }}, 7 ekran (SİMÜLATÖR)
+    if: github.event.label.name == 'ios-goruntu'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { ad: iphone-6.9, sil: 'ipad-13|iPad Pro 13-inch' }
+          - { ad: ipad-13, sil: 'iphone-6.9|iPhone .* Pro Max' }
+    runs-on: macos-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: "${{ env.ADAY }}" }
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc   # v2.24.0
+        with: { channel: stable, cache: true }
+      - name: Bekleme süresi ve zaman denetimi (yalnız görüntü betiği; uygulama kodu aynı)
+        working-directory: mobile
+        env: { SIL: "${{ matrix.sil }}" }
+        run: |
+          python3 - <<'PY'
+          import os
+          p = 'integration_test/magaza_goruntu_test.dart'; s = open(p).read(); assert s.count('22000') == 1; open(p, 'w').write(s.replace('22000', '60000'))
+          s = open('tool/magaza_goruntu.sh').read(); b = '"%s"' % os.environ['SIL']; assert s.count(b) == 1; s = s.replace(b, '')
+          a = '"$@" "$K/$ad.png"; fi'; assert s.count(a) == 1
+          s = s.replace(a, '"$@" "$K/$ad.png"; python3 tool/zaman.py "$L" "$ad" || rm -f "$K/$ad.png"; fi'); open('tool/ios.sh', 'w').write(s)
+          open('tool/zaman.py', 'w').write('''import datetime, re, sys
+          gunluk, ad = sys.argv[1:]
+          t = [m[1] for m in re.finditer(r'^(\\S+ \\S+) .*AKE_MAGAZA\\|ekran\\|' + re.escape(ad) + r'\\s*$', open(gunluk, errors='replace').read(), re.M)]
+          gecen = (datetime.datetime.now() - datetime.datetime.strptime(t[-1], '%Y-%m-%d %H:%M:%S.%f')).total_seconds()
+          print(f'{ad}: ekran açıldıktan {gecen:.1f} sn sonra çekildi', 'GEÇERLİ' if 0 < gecen < 58 else 'GEÇ KALDI, atıldı'); sys.exit(not 0 < gecen < 58)
+          '''.replace('\n          ', '\n'))
+          PY
+          cat tool/zaman.py
+      - run: cd mobile && ./kur.sh && flutter build ios --debug --simulator --target integration_test/magaza_goruntu_test.dart
+      - name: Yedi ekran (eksik kalan olursa yeni tur)
+        working-directory: mobile
+        run: |
+          K=kanit-cihaz/magaza/${{ matrix.ad }}; B="$RUNNER_TEMP/biriken"; mkdir -p "$B"
+          for i in 1 2 3 4; do
+            rm -rf "$K"; bash tool/ios.sh ios || true; cp -n "$K"/*.png "$B"/ 2>/dev/null || true
+            n=$(ls "$B"/*.png 2>/dev/null | wc -l | tr -d ' '); echo "tur $i: toplam $n/7"; if [ "$n" = 7 ]; then break; fi
+          done
+          rm -rf "$K"; mkdir -p "$K"; cp "$B"/*.png "$K"/; [ "$(ls "$K"/*.png | wc -l | tr -d ' ')" = 7 ]
+      - name: Görüntü dalı (main'e ve Production'a yazmaz)
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}", AD: "magaza-goruntu-${{ matrix.ad }}", AKE_COMMIT: "${{ env.ADAY }}" }
+        run: bash mobile/tool/cihaz_kanit.sh

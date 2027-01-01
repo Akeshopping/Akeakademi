@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 01-01 21:22:32.511 I/flutter ( 6346): 03:22 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+21:22:38 qemu_pid=4010 durum=S rss_kB=7282708 thread=104 adb=device host_bos_MB=2612 swap_kullanilan_MB=492 yuk=3.48 disk_bos_MB=70656
+--- kayıp kanıtı (tani-kayip-820-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+01-01 21:22:36.568 I/A       ( 1985): Using proto config with mendel
+01-01 21:22:36.569 I/A       ( 1985): Using proto config with mendel
+01-01 21:22:36.576 D/TileServices(  910): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+01-01 21:22:36.577 I/Icing   ( 5389): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
+01-01 21:22:36.580 I/MicroDetectionState( 1985): Should stop hotword detection immediately - true
+01-01 21:22:36.608 I/ChimeraConfigurator( 5389): Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:26401040551008
+01-01 21:22:36.609 D/BoundBrokerSvc( 5389): onBind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerSer
+01-01 21:22:36.609 D/BoundBrokerSvc( 5389): Loading bound service for intent: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/
+01-01 21:22:36.623 I/GmsDebugLogger( 5389): [73] 1801
+01-01 21:22:36.624 W/ZappDownloader( 5389): No successful module downloads for requested features [vision.ocr].
+01-01 21:22:36.625 I/GmsDebugLogger( 5389): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+01-01 21:22:36.628 W/ChimeraConfigService( 5389): Retry attempt was throttled. [CONTEXT service_id=264 ]
+01-01 21:22:36.628 I/GmsDebugLogger( 5389): [83] 1 [vision.ocr]
+01-01 21:22:36.628 W/Vision  ( 5389): Request for optional module download of ocr failed. Request again.
+01-01 21:22:36.628 W/Vision  ( 5389): Would have logged:
+01-01 21:22:36.628 W/Vision  ( 5389): # dsae@37884fe7
+01-01 21:22:36.628 I/Vision  ( 5389): Schedule retrying download ocr at 511044 with backoff 80 seconds
+01-01 21:22:36.639 I/Icing   ( 5389): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30
+01-01 21:22:36.665 W/DriveInitializer( 5389): Awaiting to be initialized
+01-01 21:22:36.666 D/ConnectivityService(  543): NetReassign [no changes] [c 1] [a 0] [i 0]
+01-01 21:22:36.738 I/Icing   ( 5389): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+01-01 21:22:36.782 I/Icing   ( 5389): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+01-01 21:22:36.783 I/Icing   ( 5389): Indexing com.google.android.gms-apps from com.google.android.gms
+01-01 21:22:36.784 I/Icing   ( 5389): Indexing done com.google.android.gms-apps
+01-01 21:22:36.855 W/SQLiteLog( 5389): (28) double-quoted string literal: "com.akeakademi.ake_akademi"
+01-01 21:22:36.862 I/PinnedContentDownloader( 5389): Finished downloading pinned content.
+01-01 21:22:36.877 I/ContentMaintenance( 5389): Internal cache bytes used: 0; limit: 100000000; download size: 0
+01-01 21:22:36.881 I/RealtimeCacheCleanup( 5389): Beginning Realtime garbage collection.
+01-01 21:22:36.881 I/RealtimeCacheCleanup( 5389): Finished Realtime garbage collection.
+01-01 21:22:37.089 D/EGL_emulation( 1198): app_time_stats: avg=109.67ms min=10.18ms max=338.10ms count=14

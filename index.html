@@ -8686,8 +8686,8 @@ function isiHaritasi() {
 }
 
 /* ===== 3 · Her sabah yenilenen günlük program ===== */
-/* Günün konuları bir kez seçilir ve gün boyu değişmez. Soru havuzu ya da hesabın verisi henüz gelmediyse seçim SAKLANMAZ: yeni cihazda ilk çizim boştur; saklansaydı öğrenci bütün gün önerisiz kalırdı. */
-const programHazir = () => allQ().length > 0 && (IN_CLAUDE || HESAP.yok || (HESAP.hazir && (!HESAP.user || cloud.state === "cloud" || (esitleN > 0 && Object.keys(S.topic).length > 0))));
+/* Günün konuları bir kez seçilir ve gün boyu değişmez. Soru listesi (EK_GELDI) ya da hesabın verisi henüz gelmediyse seçim SAKLANMAZ: yeni cihazda ilk çizim boştur; saklansaydı öğrenci bütün gün önerisiz kalırdı. */
+const programHazir = () => allQ().length > 0 && (IN_CLAUDE || HESAP.yok || (EK_GELDI && HESAP.hazir && (!HESAP.user || cloud.state === "cloud" || (esitleN > 0 && Object.keys(S.topic).length > 0))));
 function gunlukProgram() {
   const bugun = dayKey(), goal = gunlukHedef(), day = S.daily[bugun] || { q: 0, c: 0 }, sahip = LS.get("ake.sahip") || "";
   let G = null; try { G = JSON.parse(LS.get("ake.gp") || "null"); } catch (e) { G = null; }
@@ -9533,7 +9533,7 @@ Object.assign(OZ_CHG, { yonPaket(el) { YON.dpaket = el.value; }, yonEposta(el) {
 
 /* ===== Onaylı ek sorular: sunucudan al (web) ===== */
 const ekGecerli = q => q && typeof q.id === "string" && SUBJ[q.s] && typeof q.t === "string" && typeof q.q === "string" && Array.isArray(q.o) && q.o.length === 5;   /* sayfaya gelen havuz sorularında cevap ve çözüm YOKTUR; anahtar sunucudan gelir */
-var KAPALI_BOLUM = ["canli", "lig"];
+var KAPALI_BOLUM = ["canli", "lig"], EK_GELDI = false;   /* EK_GELDI: soru listesi isteği bitti (gelmediyse sayfadaki havuzla sürer) */
 async function ekSorularYukle() {
   if (IN_CLAUDE || HESAP.yok) return;
   try {
@@ -9542,8 +9542,8 @@ async function ekSorularYukle() {
     if (Array.isArray(j.izinli)) { izinUygula(j.izinli); LS.set("ake.izinli", JSON.stringify(j.izinli)); }
     const l = (j.sorular || []).filter(ekGecerli).slice(-5000).map(q => { delete q.a; delete q.x; try { q.t = KONU_ESLE(q.s, q.t); } catch (e) { } return q; });
     const once = EKQ.length, notOnce = bolumNotu(); EKQ = l; for (const k in DERS_BILGI) delete DERS_BILGI[k]; LS.set("ake.ek", JSON.stringify(l)); if (Array.isArray(j.kapali)) KAPALI_BOLUM = j.kapali;
-    if (l.length !== once || BANK.length !== onB || bolumNotu() !== notOnce) arkaCiz();
-  } catch (e) { }
+    const ilk = !EK_GELDI; EK_GELDI = true; if (ilk || l.length !== once || BANK.length !== onB || bolumNotu() !== notOnce) arkaCiz();
+  } catch (e) { } finally { if (!EK_GELDI) { EK_GELDI = true; arkaCiz(); } }
 }
 
 /* Soru dosyaları (/sorular/*.json) cevap taşıdığı için web'den sunulmaz; bütün sorular /api/sorular ile cevapsız gelir. */

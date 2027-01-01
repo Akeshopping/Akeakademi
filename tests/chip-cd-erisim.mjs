@@ -13,10 +13,10 @@ for (const w of [320, 390, 820]) {
   await c.route(/https:\/\/(fonts\.|static\.cloudflare).*/, r => r.fulfill({ status: 200, body: "", contentType: "text/css" }));
   const p = await c.newPage(); await p.addInitScript(() => { localStorage.setItem("ake.intro", "1"); localStorage.setItem("ake.intro3d", "1"); });
   await p.goto(`http://127.0.0.1:${srv.address().port}/#bugun`); await p.waitForTimeout(1500);
-  const d = await p.evaluate(() => { const e = document.querySelector(".chip-cd"), r = e.getBoundingClientRect(); const gor = [...e.children].filter(x => getComputedStyle(x).display !== "none").map(x => x.textContent.trim()).join(" ");
+  const d = await p.evaluate(() => { const e = document.querySelector(".chip-cd"), r = e.getBoundingClientRect(); const gor = e.innerText.trim();
     return { ad: e.getAttribute("aria-label") || "", rol: e.getAttribute("role") || "", gorunen: gor, sag: Math.round(r.right), tasma: document.documentElement.scrollWidth - innerWidth }; });
   t(`${w}px: rozetin erişilebilir adı yıl + kalan gün söyler`, /YKS 2027.*\d+ gün kaldı/.test(d.ad) && d.rol === "img", JSON.stringify(d));
-  t(`${w}px: görünen metin sayıyı birimiyle verir ("194 gün")`, /^\d+ gün/.test(d.gorunen), d.gorunen);
+  t(`${w}px: görünen metin sayıyı birimiyle verir ("YKS’ye kalan gün 174")`, /^YKS’ye kalan gün \d+$/.test(d.gorunen.replace(/\s+/g, " ")), d.gorunen);
   t(`${w}px: yatay taşma yok, rozet ekran içinde`, d.tasma <= 0 && d.sag <= w, JSON.stringify(d));
   await c.close();
 }

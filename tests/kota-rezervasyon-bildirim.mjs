@@ -46,7 +46,7 @@ const dene = (p, n, mod = "study") => p.evaluate(async ([n, mod]) => {
   await dene(s.p, 10); await s.p.evaluate(() => ACT.kotaOnayla()); await s.p.waitForTimeout(500);
   t("1e onayla: tek kota çağrısı (10 soru) ve test başladı", s.kota.length === 1 && s.kota[0].adet === 10 && (await s.p.evaluate(() => RUN && RUN.qs.length)) === 10, JSON.stringify(s.kota));
   /* bir soru çöz, kaydet ve çık, sayfayı yenile, devam et: ikinci hak düşmez */
-  await s.p.evaluate(() => { pickAnswer(RUN.qs[0].a); ACT.runSaveExit(); }); await s.p.reload({ waitUntil: "load" });
+  await s.p.evaluate(() => { pickAnswer(RUN.qs[0].a); ACT.answer(); ACT.runSaveExit(); }); await s.p.reload({ waitUntil: "load" });
   await s.p.waitForFunction(() => HESAP.hazir, null, { timeout: 8000 }); await s.p.evaluate(() => ACT.resume()); await s.p.waitForTimeout(400);
   t("1f 'Kaydet ve çık' sonrası devam: yeni hak düşmedi, ilerleme duruyor", s.kota.length === 1 && (await s.p.evaluate(() => RUN && RUN.ans.filter(a => a != null).length)) === 1, JSON.stringify(s.kota));
   await s.c.close(); }
@@ -74,8 +74,8 @@ const dene = (p, n, mod = "study") => p.evaluate(async ([n, mod]) => {
 
 /* 5) Paketler: Premium üyenin "Hesabımda yönet" düğmesi açık ve koyu temada okunur (WCAG AA 4,5) */
 { const s = await sayfa(true); for (const tema of ["light", "dark"]) { await s.p.evaluate(t => { document.documentElement.dataset.theme = t; location.hash = "premium"; }, tema); await s.p.waitForTimeout(500);
-  const o = await s.p.evaluate(() => { const e = [...document.querySelectorAll(".uy-ozet a.btn")].find(x => /Hesabımda yönet/.test(x.textContent)), c = getComputedStyle(e), P = v => (v.match(/[\d.]+/g) || []).map(Number), L = ([r, g, b]) => { const f = v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); }, a = L(P(c.color)), z = L(P(c.backgroundColor)); return { oran: (Math.max(a, z) + .05) / (Math.min(a, z) + .05), saydam: P(c.backgroundColor)[3] === 0, yazi: c.color, zemin: c.backgroundColor }; });
-  t(`5 ${tema}: düğme yazısı okunuyor`, !o.saydam && o.oran >= 4.5, JSON.stringify(o)); } await s.c.close(); }
+  const o = await s.p.evaluate(() => { const e = [...document.querySelectorAll(".uy-ozet a.btn")].find(x => /Hesabımda yönet/.test(x.textContent)), c = getComputedStyle(e), P = v => (v.match(/[\d.]+/g) || []).map(Number), L = ([r, g, b]) => { const f = v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); }, a = L(P(c.color)), ZE = (() => { for (let x = e; x; x = x.parentElement) { const k = getComputedStyle(x); if (k.backgroundImage !== "none") return "resim"; const q = P(k.backgroundColor); if (q[3] === undefined || q[3] === 1) return k.backgroundColor; if (q[3] > 0) return "yarı saydam"; } return "yok"; })(), z = /^rgb/.test(ZE) ? L(P(ZE)) : NaN; return { oran: (Math.max(a, z) + .05) / (Math.min(a, z) + .05), yazi: c.color, zemin: ZE }; });
+  t(`5 ${tema}: düğme yazısı okunuyor`, o.oran >= 4.5   /* saydam düğmede ilk dolu üst zemin ölçülür */, JSON.stringify(o)); } await s.c.close(); }
 
 /* 6) Deneme notu: soru kalıpları kapalıyken "yeni soru üretilir" demez */
 { const s = await sayfa(false); await s.p.evaluate(() => { location.hash = "deneme"; }); await s.p.waitForTimeout(500); const r = await s.p.evaluate(() => ({ acik: GEN_ACIK, metin: document.querySelector("main").innerText })); t("6 deneme notu gerçek davranışı anlatır", r.acik === /yeni soru üretilir/.test(r.metin), String(r.acik)); await s.c.close(); }

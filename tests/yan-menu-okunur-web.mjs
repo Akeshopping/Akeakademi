@@ -1,0 +1,10 @@
+// Yan menü (≥900 px): bölüm adları, üyelik kutusu ve alt bağlantılar dört palette, iki temada okunur (≥4,5:1). Eski stil katmanı Avlu'nun üstüne binerse burada kalır.
+import { sayfaAc, sonuc, t } from "./yardimci/sayfa.mjs";
+const olc = p => p.evaluate(() => { const c = document.createElement("canvas").getContext("2d", { willReadFrequently: true }), px = r => { c.clearRect(0, 0, 1, 1); c.fillStyle = r; c.fillRect(0, 0, 1, 1); const d = c.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+  const L = a => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(a[0]) + .7152 * f(a[1]) + .0722 * f(a[2]); };
+  const zemin = e => { const k = []; for (let x = e; x; x = x.parentElement) { const g = px(getComputedStyle(x).backgroundColor); if (g[3]) k.push(g); if (g[3] === 1) break; } let z = [255, 255, 255]; for (const g of k.reverse()) z = z.map((v, i) => v * (1 - g[3]) + g[i] * g[3]); return z; };
+  let en = [99, ""]; for (const e of document.querySelectorAll(".side a,.side b,.side span,.side em")) { if (!e.textContent.trim() || !e.getClientRects().length || ![...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())) continue; const z = zemin(e), y = px(getComputedStyle(e).color), a = L(y), b = L(z), o = (Math.max(a, b) + .05) / (Math.min(a, b) + .05); if (o < en[0]) en = [o, e.textContent.trim().slice(0, 30)]; } return en; });
+for (const kim of ["ucretsiz", "premium"]) { const { p, hata } = await sayfaAc({ kim }); t(`${kim}: üyelik kutusu yan menüde`, await p.locator(".side .side-pro").count() === 1);
+  for (const pal of ["mercan", "zumrut", "lavanta", "bakir"]) for (const tema of ["light", "dark"]) { await p.evaluate(([a, b]) => { erisimSet("pal", a); erisimSet("tema", b); }, [pal, tema]); await p.waitForTimeout(350); const [o, ad] = await olc(p); t(`${kim} ${pal} ${tema}: en düşük ${o.toFixed(1)}`, o >= 4.5 && o < 99, ad); }
+  t(`${kim}: sayfa hatası yok`, !hata.length, hata); }
+sonuc();

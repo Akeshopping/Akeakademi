@@ -4,6 +4,7 @@
 import { json, fail, sema, soruSema } from "../../lib/ortak.js";
 import { ortakYanit } from "../../lib/onbellek.js";
 import { numaraliBozukMu } from "../../lib/soru-gorunur.js";
+import { bekliyorMu } from "../../lib/bekleyen-soru.js";
 import { ILK_KAPALI, kapaliOlanlar } from "../../lib/salter.js";
 
 export function cevapsiz(id, s, t, d, k) {
@@ -31,6 +32,7 @@ async function havuz(env) {
      izinli: gömülü olanlar dahil bütün kimlikler; sayfa, sunucunun tanımadığı gömülü soruyu göstermez. */
   const sorular = [], izinli = []; let son = 0;
   for (const r of satirlar) {
+    if (bekliyorMu(r.id)) continue;   // eğitmen kararı bekleyen soru yeni teste girmez
     if (r.govde && (r.kopya_of || r.a == null || r.x == null)) continue;
     if (r.kaynak === "gomulu") { izinli.push(r.id); continue; }
     let k; try { k = JSON.parse(r.govde || r.json); } catch (e) { continue; }   // json içindeki a/x cevapsiz() ile ATILIR

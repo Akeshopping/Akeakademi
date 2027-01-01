@@ -47,6 +47,8 @@ export function baslat({ kavram, sure = 2.6, kur, fov = 35, yolculuk = false }) 
   if (yolculuk) D.classList.add("yolculuk");
   /* ?sinema: ana sitede tam ekran iframe olarak oynar; her seferinde oynar, bitince üst sayfaya haber verir */
   const sinema = /[?&]sinema/.test(location.search);
+  /* &son=…: sahne ve marka finali bu ana sığar (duvar saati). Süre üçte bir finale, kalanı sahneye ayrılır; yavaş aygıtta sahne uzamaz, kare atlar */
+  const son5 = sinema ? +(/[?&]son=(\d+)/.exec(location.search) || [])[1] || 0 : 0, finalMs = son5 ? 1500 : 3000;
   const haber = m => { if (!sinema) return; try { parent.postMessage({ ake: m }, location.origin); } catch (e) { } };
   const cv = $("#sahne"), ust = $(".ust"), atla = $(".atla"), gyazi = $(".gecis-yazi"), kutu = $(".acilis .metin-kutu");
   let renderer;
@@ -74,25 +76,29 @@ export function baslat({ kavram, sure = 2.6, kur, fov = 35, yolculuk = false }) 
   const hedefFare = { x: 0, y: 0 };
   addEventListener("pointermove", e => { if (e.pointerType === "mouse") { hedefFare.x = e.clientX / innerWidth * 2 - 1; hedefFare.y = e.clientY / innerHeight * 2 - 1; } }, { passive: true });
 
-  let son = 0, dongu = 0, gorunur = true, kayit = false;
+  let son = 0, dongu = 0, gorunur = true, kayit = false, agir = 0, kapandi = false;
   /* açılış */
   let acilisBasi = 0, acilisT = 0, oynuyor = false;
   const anahtar = "ake.acilis." + kavram;
   /* marka finali: Eşik K belirir, kenarında şampanya ışığı dolaşır, sonra gerçek siteye geçilir (yalnızca ?sinema) */
   function markaFinali(bitir) {
-    const m = document.createElement("div"); m.className = "marka-final"; m.setAttribute("aria-hidden", "true");
+    const m = document.createElement("div"); m.className = "marka-final" + (son5 ? " kisa" : ""); m.setAttribute("aria-hidden", "true");
     const d = "M6 60V32A26 26 0 0 1 32 6H58V60z M25 28v28h6V45.5l14.5 14.5H54L36 41.5 54 22.5v-.1h-8.3L31 38V28z";
     m.innerHTML = `<div class="mf-in"><svg class="mf-logo" viewBox="0 0 64 64"><defs><linearGradient id="mfg" gradientUnits="userSpaceOnUse" x1="-40" y1="0" x2="0" y2="40"><stop offset="0" stop-color="${(window.AKE_ACILIS||{}).isik||"#f27d6d"}"/><stop offset=".5" stop-color="${(window.AKE_ACILIS||{}).pale||"#fad6d0"}"/><stop offset="1" stop-color="${(window.AKE_ACILIS||{}).isik||"#f27d6d"}"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="110 0" dur="1.9s" begin="0.5s" fill="freeze"/></linearGradient></defs><path fill-rule="evenodd" fill="url(#mfg)" d="${d}"/><path class="mf-edge" fill="none" stroke="${(window.AKE_ACILIS||{}).pale||"#fad6d0"}" stroke-width=".9" stroke-linejoin="round" pathLength="100" d="${d}"/></svg><b class="mf-wm">AKE <span>Akademi</span></b></div>`;
-    document.body.appendChild(m); void m.offsetWidth; m.classList.add("on");
-    setTimeout(bitir, 3000);
+    document.body.appendChild(m); void m.offsetWidth; m.classList.add("on"); if (son5) setTimeout(() => { gorunur = false; }, 260);   /* logo sahneyi örttü: arkada çizim sürmez */
+    setTimeout(bitir, son5 ? Math.max(0, Math.min(finalMs, son5 - Date.now())) : finalMs);
   }
   function acilisBitir(kaydet, hizli) {
+    if (son5 && hizli) { oynuyor = false; gorunur = false; kapandi = true; haber("acilis-bitti"); return; }   /* süresi dolan açılış bir kare daha çizmez: yavaş aygıtta o kare sayfayı yarım saniye tutar */
     oynuyor = false; D.classList.remove("oynuyor", "kilit"); setTimeout(() => kutu && kutu.classList.add("serbest"), 1000); durum.g = 1; if (kaydet !== false && !sinema) depo(anahtar, "goruldu");
     if (sinema && !azHareket && !hizli) markaFinali(() => haber("acilis-bitti")); else haber("acilis-bitti");
     if (yolculuk && !azHareket && !sinema) { calismayaGit(); const c = $("#calisma"); if (c) { c.classList.add("gir"); setTimeout(() => c.classList.remove("gir"), 1200); } }
     ciz();
   }
-  function acilisOyna() { if (azHareket) { acilisBitir(false); return; } durum.g = 0; acilisBasi = 0; acilisT = 0; oynuyor = true; D.classList.add("oynuyor"); if (yolculuk) D.classList.add("kilit"); scrollTo({ top: 0, behavior: "instant" }); calistir(); }
+  function acilisOyna() { if (azHareket) { acilisBitir(false); return; }
+    /* Sahne hazırlanırken süre bittiyse (bitişe 1,3 saniyeden az kaldıysa) hiç oynamaz: ilk kare en pahalı olandır */
+    if (son5 && son5 - Date.now() < 1300) { acilisBitir(undefined, true); return; }
+    durum.g = 0; acilisBasi = 0; acilisT = 0; oynuyor = true; D.classList.add("oynuyor"); if (yolculuk) D.classList.add("kilit"); scrollTo({ top: 0, behavior: "instant" }); calistir(); }
   atla.addEventListener("click", () => acilisBitir(undefined, true));
   addEventListener("keydown", e => { if (e.key === "Escape" && oynuyor) acilisBitir(undefined, true); });
   const tekrar = $("#tekrar"); if (tekrar) tekrar.addEventListener("click", acilisOyna);
@@ -103,6 +109,7 @@ export function baslat({ kavram, sure = 2.6, kur, fov = 35, yolculuk = false }) 
 
   /* çizim */
   function ciz() {
+    if (kapandi) return;
     durum.s = azHareket ? 0 : kaydirma(); durum.oyn = oynuyor;
     durum.J = !yolculuk ? 0 : azHareket ? .1 : oynuyor ? durum.g : sinema ? 1 : durum.s;
     sahne.guncelle(durum);
@@ -125,9 +132,11 @@ export function baslat({ kavram, sure = 2.6, kur, fov = 35, yolculuk = false }) 
     cv.style.visibility = s >= 1 ? "hidden" : "visible";
   }
   function adim(z) {
-    dongu = 0; if (kayit) return;
+    dongu = 0; if (kayit || kapandi) return;
+    /* Aygıt sahneyi çizemiyorsa (art arda iki kare 0,3 sn'yi ya da tek kare 1 sn'yi aşarsa) açılış beklemeden kapanır, ana sayfa görünür */
+    if (son5 && oynuyor && son) { agir = z - son > 300 ? agir + (z - son > 1000 ? 2 : 1) : 0; if (agir > 1) { acilisBitir(undefined, true); return; } }
     const dt = son ? Math.min(.05, (z - son) / 1000) : .016; son = z; durum.dt = dt; durum.t += dt;
-    if (oynuyor) { acilisT += Math.min(dt, .066); durum.g = clamp(acilisT / sure); if (durum.g > .72) D.classList.remove("oynuyor"); if (durum.g >= 1) acilisBitir(); }
+    if (oynuyor) { if (son5) { if (!acilisBasi) { acilisBasi = z; sure = Math.min(sure, Math.max(.3, (son5 - Date.now() - finalMs) / 1000)); } acilisT = (z - acilisBasi) / 1000; } else acilisT += Math.min(dt, .066); durum.g = clamp(acilisT / sure); if (durum.g > .72) D.classList.remove("oynuyor"); if (durum.g >= 1) acilisBitir(); }
     const k = 1 - Math.exp(-dt * 3); durum.fx += (hedefFare.x - durum.fx) * k; durum.fy += (hedefFare.y - durum.fy) * k;
     if (mobil) { durum.fx = Math.sin(durum.t * .25) * .25; durum.fy = Math.cos(durum.t * .2) * .12; }
     ciz();

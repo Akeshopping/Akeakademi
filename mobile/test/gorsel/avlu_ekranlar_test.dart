@@ -36,6 +36,8 @@ final _yapilar = <(String, double, double, double, bool, String, bool)>[
   ('320x2-acik', 320, 640, 2, false, 'mercan', false),
   ('844x390-acik', 844, 390, 1, false, 'mercan', false),
   ('bolunmus-507-acik', 507, 820, 1, false, 'mercan', false),
+  for (final p in ['lavanta', 'zumrut', 'bakir']) ('320x2-$p', 320, 640, 2, false, p, true),
+  for (final p in ['mercan', 'lavanta', 'zumrut', 'bakir']) ...[('820x1.5-$p-koyu', 820, 1180, 1.5, true, p, true), ('1180x2-$p-acik', 1180, 820, 2, false, p, true), ('320x2-$p-koyu', 320, 640, 2, true, p, true)],
   for (final p in ['lavanta', 'zumrut', 'bakir'])
     for (final koyu in [false, true]) ('390-$p-koyu$koyu', 390, 844, 1, koyu, p, true),
 ];

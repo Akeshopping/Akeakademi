@@ -1,4 +1,4 @@
-// Web adayının eşitleme kodu canlıdakiyle (f390054b) aynıdır: site bu testlerde "eski sekme" gibi yazar, uygulama koşullu yazar. Sunucu ikisini birleştirir.
+// Canlı site (Avlu, 1 Ocak 2027) ve uygulama koşullu yazar. 1 Ocak öncesinden açık kalmış sekmeler (f390054b eşitleme kodu) belgenin tamamını yazar; sunucu ikisini birleştirir.
 // Yeni sürüm yayınlandıktan sonra açık kalmış ESKİ sekme (canlıdaki f390054b'nin gerçek eşitleme kodu) + güncel site (index.html'deki gerçek blok) + mobil uygulama
 // (gerçek /api/soru oturumu; yanlışı sunucu yazar) + kopan bağlantı + tekrar gönderme. Hesap sunucusu gerçektir (node:sqlite). Hepsi aynı hesapta, aynı sorularda.
 import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs"; import vm from "node:vm";
@@ -231,7 +231,7 @@ test("aynı milisaniye: başka cihazın yanlışıyla aynı anda yapılan eski s
   assert.equal(kayitBirles({ ...r, e: undefined }, c).n, 2, "kimliksiz eski kayıtta aynı zaman aynı yanlıştır");
 });
 
-test("web adayının eşitleme kodu donmuş kopyayla aynı: yukarıdaki 'eski sekme' sonuçları yayınlanacak site için de geçerli", () => {
-  const satir = new Set(html.split("\n")), fark = ESKI.split("\n").slice(2).filter(l => l.trim() && !satir.has(l));
-  assert.deepEqual(fark.map(l => l.trim()), ["render(); wqPlanla(600);   /* bekleyen web cevapları (çevrimdışıyken biriken) hesap doğrulanınca gider */"], "aday yalnız bu satırda farklı");
+test("sitenin eşitleme kodu donmuş koşullu istemciyle birebir aynı: 'güncel site' sonuçları yayınlanacak site için geçerli; f390054b artık yalnız eski sekmedir", () => {
+  const satir = new Set(html.split("\n")), fark = YENI.split("\n").slice(1).filter(l => l.trim() && !satir.has(l) && !html.includes(l)); assert.deepEqual(fark, []);
+  assert.ok(ESKI.split("\n").slice(2).some(l => l.trim() && !satir.has(l)), "eski sekme kodu yeni siteden farklıdır");
 });

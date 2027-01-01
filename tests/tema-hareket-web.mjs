@@ -1,0 +1,24 @@
+// Tema (Açık, Koyu, Sistemle aynı) ve hareket (Normal, Azaltılmış, Kapalı): eski kayıtlar korunur, mükerrer kayıt yok.
+import { sayfaAc, sonuc, t } from "./yardimci/sayfa.mjs";
+const durum = p => p.evaluate(() => { const g = getComputedStyle(document.querySelector(".btn")), k = document.querySelector(".kapi"); return { tema: document.documentElement.dataset.theme, ls: localStorage.getItem("ake.tema"), hareket: document.documentElement.dataset.motion || "yok", lsH: localStorage.getItem("ake.hareket"), gecis: g.transitionProperty + "|" + g.transitionDuration, kapi: k ? getComputedStyle(k).transitionProperty : "-", az: atlHareketAz(), cam: document.documentElement.dataset.cam }; });
+const o = await sayfaAc({ yol: "#bugun", hareket: "no-preference" }), { p, hata } = o;
+let d; await p.emulateMedia({ colorScheme: "dark" }); d = await durum(p);
+t("hiç seçim yok, sistem koyu: görünüm eskisi gibi açık, kayıt yazılmaz", d.tema === "light" && d.ls === null, d);
+await p.evaluate(() => { location.hash = "#ayarlar"; }); await p.waitForTimeout(250);
+t("üç tema ve üç hareket seçeneği, tek kart", (await p.locator('[data-a="erisim"][data-k="tema"]').allInnerTexts()).join() === "Açık,Koyu,Sistemle aynı" && (await p.locator('[data-a="erisim"][data-k="hareket"]').allInnerTexts()).join() === "Normal,Azaltılmış,Kapalı");
+await p.locator('[data-k="tema"][data-v="auto"]').click(); d = await durum(p); t("Sistemle aynı: koyu sistem → koyu", d.tema === "dark" && d.ls === "auto", d);
+await p.emulateMedia({ colorScheme: "light" }); await p.waitForTimeout(150); d = await durum(p); t("sistem açığa dönünce sayfa yenilenmeden açık olur", d.tema === "light" && d.ls === "auto", d);
+await p.emulateMedia({ colorScheme: "dark" }); await p.reload({ waitUntil: "domcontentloaded" }); t("yenilemede ilk boyamadan önce doğru tema", await p.evaluate(() => document.documentElement.dataset.theme) === "dark"); await p.waitForTimeout(900);
+await p.locator('[data-k="tema"][data-v="light"]').click(); d = await durum(p); t("Açık seçilince sistem koyu olsa da açık", d.tema === "light" && d.ls === "light", d);
+t("Normal: hareket özniteliği yok", d.hareket === "yok" && !d.az, d);
+await p.locator('[data-k="cam"][data-v="berrak"]').click();
+await p.locator('[data-k="hareket"][data-v="az"]').click(); d = await durum(p);
+t("Azaltılmış: yalnız renk ve opaklık geçişi; kayan hareket yok; şeffaflık seçimi korunur", d.hareket === "az" && d.lsH === "az" && d.az && !/transform|all/.test(d.gecis) && /opacity/.test(d.gecis) && d.cam === "berrak", d);
+t("Azaltılmışta açılış notu yazılı, sıklık seçimi durur", /açılış şu an oynatılmaz/.test(await p.locator("#main").innerText()));
+await p.evaluate(() => { location.hash = "#bugun"; }); await p.waitForTimeout(250); d = await durum(p); t("Azaltılmışta kapı dönmeden yerini alır", !/--k|all/.test(d.kapi), d);
+await p.evaluate(() => { location.hash = "#ayarlar"; }); await p.waitForTimeout(250); await p.locator('[data-k="hareket"][data-v="off"]').click(); d = await durum(p); t("Kapalı: geçiş yok", d.hareket === "off" && /none|0s/.test(d.gecis), d);
+await p.reload(); await p.waitForTimeout(900); d = await durum(p); t("seçim yenilemede korunur", d.hareket === "off", d);
+await p.locator('[data-k="hareket"][data-v="on"]').click(); d = await durum(p); t("Normal'e dönüş", d.hareket === "yok" && d.lsH === "on", d);
+await p.evaluate(() => { localStorage.setItem("ake.hareket", "bozuk"); localStorage.setItem("ake.tema", "bozuk"); }); await p.reload(); await p.waitForTimeout(900); d = await durum(p); t("bozuk kayıt: açık tema, normal hareket", d.tema === "light" && d.hareket === "yok", d);
+t("yalnız mevcut anahtarlar kullanılır", (await p.evaluate(() => Object.keys(localStorage).filter(k => /tema|hareket|motion|theme/i.test(k)).sort().join())) === "ake.hareket,ake.tema");
+t("sayfa hatası yok", !hata.length, hata); await o.kapat(); sonuc();

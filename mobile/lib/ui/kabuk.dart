@@ -237,7 +237,8 @@ class _AltGezinme extends StatelessWidget {
                   basinca: () => secince(i),
                   child: Container(
                     height: 58,
-                    margin: const EdgeInsets.symmetric(horizontal: 3),
+                    margin: const EdgeInsets.symmetric(horizontal: 1),
+                    padding: const EdgeInsets.symmetric(horizontal: 4), // en büyük yazıda etiket renkli zeminin kenarına değmez
                     decoration: BoxDecoration(color: i == secili ? t.secili : Colors.transparent, borderRadius: BorderRadius.circular(AkeKose.md)),
                     child: Column(mainAxisAlignment: MainAxisAlignment.start, children: [
                       const SizedBox(height: 8),

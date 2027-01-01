@@ -5998,7 +5998,7 @@ function ozetQ(s, n) {
   });
   let c = "", i = 0;
   for (; i < birim.length; i++) { const y = c ? c + " " + birim[i] : birim[i]; if (c && gor(y) > n) break; c = y; }
-  return matBicim(i < birim.length ? c.replace(/[\s,;:•(]+$/, "") + "…" : c);
+  return matBicim(i < birim.length ? c.replace(/(\s+[IVX]+\.)?[\s,;:•(]*$/, "").replace(/[\s,;:]+$/, "") + "…" : c);
 }
 function md(s) { // yapay zekâ yanıtları için sade biçimlendirme
   const lines = esc(s).split("\n"); let out = "", list = null;

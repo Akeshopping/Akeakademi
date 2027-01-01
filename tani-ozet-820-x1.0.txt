@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 01-01 21:57:38.530 I/flutter ( 6178): 03:19 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+21:57:46 qemu_pid=4191 durum=S rss_kB=6976464 thread=97 adb=device host_bos_MB=3136 swap_kullanilan_MB=2689 yuk=2.68 disk_bos_MB=74590
+--- kayıp kanıtı (tani-kayip-820-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+01-01 21:57:44.795 D/SearchTargetUtil( 1259): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-01 21:57:44.795 D/SearchTargetUtil( 1259): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-01 21:57:44.795 D/SearchTargetUtil( 1259): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-01 21:57:44.795 D/SearchTargetUtil( 1259): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-01 21:57:44.795 D/SearchTargetUtil( 1259): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-01 21:57:44.797 D/StylusManager(  990): Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+01-01 21:57:44.798 D/StylusManager(  990): Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+01-01 21:57:44.799 I/Fitness ( 5493): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_REMOVED [CONTEXT service_id=17 ]
+01-01 21:57:44.814 D/EGL_emulation( 1259): app_time_stats: avg=391.64ms min=120.92ms max=889.18ms count=3
+01-01 21:57:44.894 I/FA-SVC  ( 5623): App measurement initialized, version: 231818
+01-01 21:57:44.939 I/Icing   ( 5623): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
+01-01 21:57:45.015 I/Icing   ( 5623): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+01-01 21:57:45.015 I/Icing   ( 5623): doRemovePackageData com.akeakademi.ake_akademi
+01-01 21:57:45.017 I/ogle.android.as( 1860): Background young concurrent copying GC freed 112420(4658KB) AllocSpace objects, 0(0B) LOS objects, 35% free, 8825KB/13MB, paused 106.910ms,14us total 355.5
+01-01 21:57:45.019 W/SQLiteLog( 5623): (28) double-quoted string literal: "com.akeakademi.ake_akademi"
+01-01 21:57:45.023 D/ConnectivityService(  549): NetReassign [no changes] [c 0] [a 0] [i 1]
+01-01 21:57:45.063 W/DriveInitializer( 5623): Awaiting to be initialized
+01-01 21:57:45.071 I/Icing   ( 5623): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+01-01 21:57:45.114 I/system_server(  549): Background concurrent copying GC freed 388515(17MB) AllocSpace objects, 47(1344KB) LOS objects, 46% free, 27MB/51MB, paused 3.945ms,61us total 978.093ms
+01-01 21:57:45.118 W/JavaBinder(  549): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipien
+01-01 21:57:45.118 I/BpBinder(  549): onLastStrongRef automatically unlinking death recipients: 
+01-01 21:57:45.169 I/Icing   ( 5623): Indexing com.google.android.gms-apps from com.google.android.gms
+01-01 21:57:45.188 I/Icing   ( 5623): Indexing done com.google.android.gms-apps
+01-01 21:57:45.196 I/s.nexuslauncher( 1259): Background concurrent copying GC freed 118670(5485KB) AllocSpace objects, 11(284KB) LOS objects, 49% free, 7619KB/14MB, paused 26us,10us total 266.613ms
+01-01 21:57:45.201 W/adbd    (  443): timeout expired while flushing socket, closing
+01-01 21:57:45.271 I/ContentMaintenance( 5623): Internal cache bytes used: 0; limit: 100000000; download size: 0
+01-01 21:57:45.272 I/PinnedContentDownloader( 5623): Finished downloading pinned content.
+01-01 21:57:45.305 I/RealtimeCacheCleanup( 5623): Beginning Realtime garbage collection.
+01-01 21:57:45.306 I/RealtimeCacheCleanup( 5623): Finished Realtime garbage collection.
+01-01 21:57:45.308 D/TileServices(  990): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)

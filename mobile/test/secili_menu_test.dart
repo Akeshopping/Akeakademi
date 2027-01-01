@@ -3,7 +3,6 @@
 import 'package:ake_akademi/durum/uygulama.dart';
 import 'package:ake_akademi/ui/kok.dart';
 import 'package:ake_akademi/ui/palet.dart';
-import 'package:ake_akademi/ui/tema.dart';
 import 'package:ake_akademi/veri/api.dart';
 import 'package:ake_akademi/veri/ilerleme.dart';
 import 'package:ake_akademi/veri/oturum_deposu.dart';

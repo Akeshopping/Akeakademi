@@ -66,6 +66,8 @@ html[data-cam="opak"] .top,html.fx-lite .top{background:var(--paper)}
 .tabbar a,.tabbar button{color:var(--ink2)}.tabbar .on{color:var(--ink);font-weight:680}.tabbar .on svg{color:var(--coral-ink)}
 .tabbar .on::before,.tabbar .on::after{background:none!important;content:none!important}
 .tabbar a,.tabbar button{margin:4px 3px;padding:4px 2px;border-radius:8px}.tabbar .on{background:var(--secili)}
+/* Klavye ve ekran okuyucuyla gezerken odaklanan satır sabit alt menünün altında kalmaz */
+@media (max-width:899px){html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 .menu-sheet{background:var(--card)!important}.menu-sheet .nav a{color:var(--ink)}.menu-sheet .nav a.on{background:var(--secili);color:var(--ink);font-weight:680}
 .menu-sheet h4{color:var(--ink3);font-weight:500}
 

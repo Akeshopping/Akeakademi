@@ -72,6 +72,23 @@ class Yukleniyor extends StatelessWidget {
   }
 }
 
+/// İlerleme çubuğu (web `.bar`): ana düğme rengi; açık Safran'da dolgu kâğıttan yeterince ayrılmadığı için koyu kenar çizgisi alır.
+class IlerlemeCubugu extends StatelessWidget {
+  final double oran, boy;
+  const IlerlemeCubugu(this.oran, {super.key, this.boy = 6});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.ake, o = oran.clamp(0.0, 1.0).toDouble();
+    final cubuk = LinearProgressIndicator(value: o, minHeight: boy, color: t.mercanDeko, backgroundColor: t.cizgi);
+    if (t.ilerlemeKenar == t.mercanDeko || o == 0) return cubuk;
+    return Stack(children: [
+      cubuk,
+      Positioned.fill(child: FractionallySizedBox(widthFactor: o, alignment: Alignment.centerLeft, child: DecoratedBox(decoration: BoxDecoration(border: Border.all(color: t.ilerlemeKenar))))),
+    ]);
+  }
+}
+
 class DurumKutusu extends StatelessWidget {
   final IconData simge;
   final String baslik;

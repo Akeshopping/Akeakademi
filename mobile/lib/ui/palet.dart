@@ -68,13 +68,15 @@ AkeTok akeJetonu({required bool koyu, String palet = 'mercan', Color? ozel}) {
   const beyaz = Color(0xFFFFFFFF);
   Color yumusak(Color c, double a) => Color.lerp(r.zemin, c, a)!;
 
-  var vurgu = r.vurgu, vurguUst = koyu ? r.zemin : beyaz, dolgu = r.dolgu, dolguUst = r.dolguUst, ilerleme = r.ilerleme, koyudaVurgu = p.koyu.vurgu;
+  var vurgu = r.vurgu, vurguUst = koyu ? r.zemin : beyaz, dolgu = r.dolgu, dolguUst = r.dolguUst, ilerleme = r.ilerleme, ilerlemeKenar = r.ilerlemeKenar, secili = r.secili, koyudaVurgu = p.koyu.vurgu;
   if (ozel != null) {
     final zeminler = [r.zemin, r.kart, r.girinti];
     vurgu = akeGuvenliRenk(ozel, zeminler, 4.5, ac: koyu);
     ilerleme = koyu ? vurgu : akeGuvenliRenk(ozel, zeminler, 3, ac: false);
     vurguUst = akeKontrast(vurgu, beyaz) >= akeKontrast(vurgu, p.koyu.zemin) ? beyaz : p.koyu.zemin;
     dolgu = vurgu;
+    ilerlemeKenar = ilerleme;
+    secili = yumusak(vurgu, koyu ? 0.17 : 0.12);
     dolguUst = vurguUst;
     koyudaVurgu = akeGuvenliRenk(ozel, [p.koyu.zemin, p.koyu.kart, p.koyu.yukselen], 4.5, ac: true);
   }
@@ -96,6 +98,8 @@ AkeTok akeJetonu({required bool koyu, String palet = 'mercan', Color? ozel}) {
     mercanDeko: ilerleme,
     dolgu: dolgu,
     dolguUst: dolguUst,
+    secili: secili,
+    ilerlemeKenar: ilerlemeKenar,
     koyudaVurgu: koyudaVurgu,
     dogru: r.dogru,
     dogruZemin: yumusak(r.dogru, koyu ? 0.16 : 0.11),

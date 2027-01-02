@@ -1,0 +1,949 @@
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): flutter_tts, share_plus
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Running Gradle task 'assembleDebug'...                            113.2s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...          394ms
+I/flutter ( 5779): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+D/FlutterRenderer( 5779): Width is zero. 0,0
+D/FlutterRenderer( 5779): Width is zero. 0,0
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+I/Choreographer( 5779): Skipped 46 frames!  The application may be doing too much work on its main thread.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:46399/ShTFQyrr9M0=/
+VMServiceFlutterDriver: Isolate found with number: 1772920229070095
+VMServiceFlutterDriver: Isolate 1772920229070095 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 5779): 00:00 +0: ekran yürüyüşü: giriş → ana → Soru çöz → soru → Gelişim → Plan → Ayarlar (açık ve koyu)
+VMServiceFlutterDriver: Connected to Flutter application.
+D/CompatibilityChangeReporter( 5779): Compat change id reported: 236825255; UID 10192; state: ENABLED
+I/flutter ( 5779): CIHAZ_MANTIKSAL_GENISLIK=320.0 yukseklik=656.0 dpr=2.0
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/ProfileInstaller( 5779): Installing profile for com.akeakademi.ake_akademi
+D/EGL_emulation( 5779): app_time_stats: avg=306.67ms min=99.13ms max=670.79ms count=4
+D/EGL_emulation( 5779): app_time_stats: avg=1251.36ms min=1244.82ms max=1257.89ms count=2
+D/EGL_emulation( 5779): app_time_stats: avg=484.15ms min=326.80ms max=641.50ms count=2
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:b6bd6fbe: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5779): showSoftInput() view=io.flutter.embedding.android.FlutterView{2565bc7 VFE...... .F....ID 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:111185db: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5779): showSoftInput() view=io.flutter.embedding.android.FlutterView{2565bc7 VFE...... .F....ID 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/AssistStructure( 5779): Flattened final assist data: 432 bytes, containing 1 windows, 3 views
+D/EGL_emulation( 5779): app_time_stats: avg=969.93ms min=967.19ms max=972.68ms count=2
+D/EGL_emulation( 5779): app_time_stats: avg=186.11ms min=40.53ms max=625.21ms count=6
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:75262829: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5779): showSoftInput() view=io.flutter.embedding.android.FlutterView{2565bc7 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+D/InsetsController( 5779): show(ime(), fromIme=true)
+D/InsetsController( 5779): show(ime(), fromIme=true)
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:75262829: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:111185db: onShown
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=170.57ms min=43.13ms max=573.09ms count=6
+D/EGL_emulation( 5779): app_time_stats: avg=334.86ms min=216.37ms max=487.44ms count=4
+I/flutter ( 5779): DOKUNMA_DURUMU_Giriş kodu gönder (bu koşudan ölçüldü): hedefUst=259.0 hedefAlt=311.0 dokunulabilir=true kaydirici pixels=78.0 max=78.0 gorunenYukseklik=397.0 boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=259.0 dp guvenliAlan(ust/alt/sol/sag)=24.0/0.0/0.0/0.0 dp
+D/EGL_emulation( 5779): app_time_stats: avg=230.14ms min=144.92ms max=385.89ms count=5
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:b9f1fa9a: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5779): showSoftInput() view=io.flutter.embedding.android.FlutterView{2565bc7 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:c73f63a5: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5779): showSoftInput() view=io.flutter.embedding.android.FlutterView{2565bc7 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/AssistStructure( 5779): Flattened final assist data: 428 bytes, containing 1 windows, 3 views
+D/InsetsController( 5779): show(ime(), fromIme=true)
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:b9f1fa9a: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/InsetsController( 5779): show(ime(), fromIme=true)
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:c73f63a5: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:6425e72: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5779): showSoftInput() view=io.flutter.embedding.android.FlutterView{2565bc7 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+D/InsetsController( 5779): show(ime(), fromIme=true)
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:6425e72: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/EGL_emulation( 5779): app_time_stats: avg=132.89ms min=14.48ms max=232.00ms count=9
+I/flutter ( 5779): DOKUNMA_DURUMU_Giriş yap (bu koşudan ölçüldü): hedefUst=297.0 hedefAlt=349.0 dokunulabilir=true kaydirici pixels=59.0 max=59.0 gorunenYukseklik=435.0 boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=221.0 dp guvenliAlan(ust/alt/sol/sag)=24.0/0.0/0.0/0.0 dp
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:a5651d9f: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+D/EGL_emulation( 5779): app_time_stats: avg=3678.78ms min=3678.78ms max=3678.78ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=167.14ms min=66.00ms max=220.08ms count=6
+W/WindowOnBackDispatcher( 5779): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@37580760 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@c936e54
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:49fefcd8: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:a5651d9f: onHidden
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=133.89ms min=80.63ms max=219.75ms count=9
+I/flutter ( 5779): DOKUNMA_DURUMU_sekme-0 (bu koşudan ölçüldü): hedefUst=592.0 hedefAlt=650.0 dokunulabilir=true kaydirici yok boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=0.0 dp guvenliAlan(ust/alt/sol/sag)=24.0/0.0/0.0/0.0 dp
+D/EGL_emulation( 5779): app_time_stats: avg=218.20ms min=212.23ms max=227.92ms count=5
+D/EGL_emulation( 5779): app_time_stats: avg=294.69ms min=7.43ms max=2813.41ms count=11
+D/EGL_emulation( 5779): app_time_stats: avg=148.47ms min=10.94ms max=616.12ms count=8
+D/EGL_emulation( 5779): app_time_stats: avg=217.42ms min=215.17ms max=221.90ms count=5
+I/flutter ( 5779): DOKUNMA_DURUMU_sekme-1 (bu koşudan ölçüldü): hedefUst=592.0 hedefAlt=650.0 dokunulabilir=true kaydirici yok boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=0.0 dp guvenliAlan(ust/alt/sol/sag)=24.0/0.0/0.0/0.0 dp
+W/WindowOnBackDispatcher( 5779): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 5779): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 5779): app_time_stats: avg=171.62ms min=47.68ms max=617.74ms count=8
+D/EGL_emulation( 5779): app_time_stats: avg=2816.33ms min=2816.33ms max=2816.33ms count=1
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:57bb47e3: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5779): showSoftInput() view=io.flutter.embedding.android.FlutterView{2565bc7 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:3ac98223: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5779): showSoftInput() view=io.flutter.embedding.android.FlutterView{2565bc7 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/AssistStructure( 5779): Flattened final assist data: 492 bytes, containing 1 windows, 3 views
+E/FrameTracker( 5779): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+D/EGL_emulation( 5779): app_time_stats: avg=144.33ms min=34.85ms max=352.88ms count=7
+D/InsetsController( 5779): show(ime(), fromIme=true)
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=334.98ms min=30.14ms max=925.85ms count=3
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:3ac98223: onShown
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=253.74ms min=116.86ms max=614.78ms count=6
+I/flutter ( 5779): OLCU_41-soru-ara-acik (bu koşudan ölçüldü): boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=259.0 dp guvenliAlan(ust/alt/sol/sag)=24.0/0.0/0.0/0.0 dp
+D/EGL_emulation( 5779): app_time_stats: avg=252.22ms min=27.37ms max=1174.06ms count=6
+D/EGL_emulation( 5779): app_time_stats: avg=213.45ms min=117.55ms max=298.34ms count=5
+D/EGL_emulation( 5779): app_time_stats: avg=157.14ms min=8.09ms max=317.18ms count=7
+E/FrameTracker( 5779): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+D/EGL_emulation( 5779): app_time_stats: avg=216.40ms min=212.87ms max=218.77ms count=5
+I/flutter ( 5779): DOKUNMA_DURUMU_soru-sekme-0 (bu koşudan ölçüldü): hedefUst=84.0 hedefAlt=132.0 dokunulabilir=true kaydirici pixels=0.0 max=0.0 gorunenYukseklik=288.0 boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=259.0 dp guvenliAlan(ust/alt/sol/sag)=24.0/0.0/0.0/0.0 dp
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:ce2a8dd9: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+W/WindowOnBackDispatcher( 5779): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@37580760 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@b7cab8b
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=3421.91ms min=3421.91ms max=3421.91ms count=1
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:5ccfd3ec: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:ce2a8dd9: onHidden
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=148.24ms min=33.02ms max=281.22ms count=7
+D/EGL_emulation( 5779): app_time_stats: avg=136.89ms min=6.41ms max=616.45ms count=8
+D/EGL_emulation( 5779): app_time_stats: avg=259.29ms min=19.02ms max=1439.86ms count=7
+D/EGL_emulation( 5779): app_time_stats: avg=127.05ms min=111.15ms max=206.54ms count=8
+D/EGL_emulation( 5779): app_time_stats: avg=1118.60ms min=1118.60ms max=1118.60ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=137.67ms min=13.86ms max=619.76ms count=8
+D/EGL_emulation( 5779): app_time_stats: avg=1113.81ms min=1113.81ms max=1113.81ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=139.74ms min=13.82ms max=616.44ms count=10
+D/EGL_emulation( 5779): app_time_stats: avg=703.14ms min=251.12ms max=1155.16ms count=2
+E/FrameTracker( 5779): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+D/EGL_emulation( 5779): app_time_stats: avg=153.78ms min=11.01ms max=612.41ms count=9
+D/EGL_emulation( 5779): app_time_stats: avg=1377.42ms min=1377.42ms max=1377.42ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=137.58ms min=21.12ms max=616.72ms count=11
+D/EGL_emulation( 5779): app_time_stats: avg=1516.34ms min=1516.34ms max=1516.34ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=142.46ms min=12.42ms max=616.89ms count=9
+D/EGL_emulation( 5779): app_time_stats: avg=1283.05ms min=1283.05ms max=1283.05ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=72.98ms min=7.95ms max=200.81ms count=14
+E/FrameTracker( 5779): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+D/EGL_emulation( 5779): app_time_stats: avg=1869.07ms min=1869.07ms max=1869.07ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=232.88ms min=115.16ms max=614.77ms count=5
+D/EGL_emulation( 5779): app_time_stats: avg=134.94ms min=27.40ms max=617.24ms count=8
+D/EGL_emulation( 5779): app_time_stats: avg=698.96ms min=289.55ms max=1108.38ms count=2
+W/WindowOnBackDispatcher( 5779): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 5779): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 5779): app_time_stats: avg=118.02ms min=36.47ms max=198.53ms count=9
+D/EGL_emulation( 5779): app_time_stats: avg=196.29ms min=95.11ms max=219.25ms count=6
+I/flutter ( 5779): DOKUNMA_DURUMU_sekme-2 (bu koşudan ölçüldü): hedefUst=592.0 hedefAlt=650.0 dokunulabilir=true kaydirici yok boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=0.0 dp guvenliAlan(ust/alt/sol/sag)=24.0/0.0/0.0/0.0 dp
+W/WindowOnBackDispatcher( 5779): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 5779): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 5779): app_time_stats: avg=96.44ms min=5.46ms max=221.01ms count=11
+D/EGL_emulation( 5779): app_time_stats: avg=291.43ms min=116.95ms max=616.47ms count=4
+D/EGL_emulation( 5779): app_time_stats: avg=2233.05ms min=806.69ms max=3659.40ms count=2
+D/EGL_emulation( 5779): app_time_stats: avg=109.92ms min=16.66ms max=215.60ms count=10
+D/EGL_emulation( 5779): app_time_stats: avg=216.65ms min=208.92ms max=224.67ms count=5
+D/EGL_emulation( 5779): app_time_stats: avg=137.47ms min=12.19ms max=226.58ms count=8
+D/EGL_emulation( 5779): app_time_stats: avg=218.38ms min=204.49ms max=228.77ms count=5
+D/EGL_emulation( 5779): app_time_stats: avg=216.42ms min=209.59ms max=224.60ms count=5
+D/EGL_emulation( 5779): app_time_stats: avg=136.05ms min=4.40ms max=229.72ms count=8
+D/EGL_emulation( 5779): app_time_stats: avg=214.09ms min=203.02ms max=224.12ms count=5
+D/EGL_emulation( 5779): app_time_stats: avg=3750.79ms min=252.88ms max=7248.70ms count=2
+D/EGL_emulation( 5779): app_time_stats: avg=104.67ms min=7.94ms max=299.80ms count=10
+D/EGL_emulation( 5779): app_time_stats: avg=125.61ms min=10.06ms max=224.86ms count=8
+D/EGL_emulation( 5779): app_time_stats: avg=136.35ms min=16.43ms max=216.77ms count=8
+D/EGL_emulation( 5779): app_time_stats: avg=214.60ms min=205.62ms max=217.25ms count=5
+D/EGL_emulation( 5779): app_time_stats: avg=4214.92ms min=4214.92ms max=4214.92ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=149.84ms min=70.67ms max=219.62ms count=7
+I/flutter ( 5779): DOKUNMA_DURUMU_sekme-3 (bu koşudan ölçüldü): hedefUst=592.0 hedefAlt=650.0 dokunulabilir=true kaydirici yok boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=0.0 dp guvenliAlan(ust/alt/sol/sag)=24.0/0.0/0.0/0.0 dp
+D/EGL_emulation( 5779): app_time_stats: avg=115.04ms min=22.04ms max=219.92ms count=9
+D/EGL_emulation( 5779): app_time_stats: avg=1466.71ms min=162.35ms max=2771.07ms count=2
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:f8e1cb3: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5779): showSoftInput() view=io.flutter.embedding.android.FlutterView{2565bc7 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:8a5bf41c: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5779): showSoftInput() view=io.flutter.embedding.android.FlutterView{2565bc7 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/AssistStructure( 5779): Flattened final assist data: 396 bytes, containing 1 windows, 3 views
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:9e8efd79: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+D/InsetsController( 5779): show(ime(), fromIme=true)
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=225.24ms min=114.47ms max=617.29ms count=5
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+W/WindowOnBackDispatcher( 5779): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@37580760 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@d0f1169
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:8a5bf41c: onCancelled at PHASE_CLIENT_ANIMATION_CANCEL
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:36f16f59: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:9e8efd79: onHidden
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=106.82ms min=10.66ms max=278.10ms count=10
+D/EGL_emulation( 5779): app_time_stats: avg=167.34ms min=14.30ms max=1224.52ms count=12
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:e6cc439d: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5779): showSoftInput() view=io.flutter.embedding.android.FlutterView{2565bc7 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:ac786804: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5779): showSoftInput() view=io.flutter.embedding.android.FlutterView{2565bc7 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+D/InsetsController( 5779): show(ime(), fromIme=true)
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=163.26ms min=27.23ms max=617.98ms count=7
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:ac786804: onShown
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=241.43ms min=115.79ms max=617.27ms count=5
+D/EGL_emulation( 5779): app_time_stats: avg=167.20ms min=22.25ms max=1042.07ms count=10
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:68940ba1: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+W/WindowOnBackDispatcher( 5779): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@37580760 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@ce9e44d
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:2bdab7c9: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:68940ba1: onHidden
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=191.63ms min=116.47ms max=286.24ms count=6
+I/flutter ( 5779): DOKUNMA_DURUMU_sekme-4 (bu koşudan ölçüldü): hedefUst=592.0 hedefAlt=650.0 dokunulabilir=true kaydirici yok boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=0.0 dp guvenliAlan(ust/alt/sol/sag)=24.0/0.0/0.0/0.0 dp
+D/EGL_emulation( 5779): app_time_stats: avg=127.60ms min=19.85ms max=218.50ms count=8
+D/EGL_emulation( 5779): app_time_stats: avg=119.81ms min=109.95ms max=140.07ms count=9
+D/EGL_emulation( 5779): app_time_stats: avg=435.37ms min=24.84ms max=3473.16ms count=9
+D/EGL_emulation( 5779): app_time_stats: avg=205.17ms min=55.60ms max=616.53ms count=5
+D/EGL_emulation( 5779): app_time_stats: avg=175.97ms min=15.74ms max=604.14ms count=6
+D/EGL_emulation( 5779): app_time_stats: avg=1349.67ms min=1349.67ms max=1349.67ms count=1
+I/flutter ( 5779): 
+I/flutter ( 5779): Warning: A call to tap() with finder "Found 1 widget with key [<'menu-geri'>]: [
+I/flutter ( 5779):   Container-[<'menu-geri'>](Alignment.centerLeft, padding: EdgeInsets(12.0, 0.0, 12.0, 0.0), constraints: BoxConstraints(0.0<=w<=Infinity, 48.0<=h<=Infinity)),
+I/flutter ( 5779): ]" derived an Offset (Offset(160.0, 108.0)) that would not hit test on the specified widget.
+I/flutter ( 5779): Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+I/flutter ( 5779): The finder corresponds to this RenderBox: RenderConstrainedBox#290ce relayoutBoundary=up16
+I/flutter ( 5779): The hit test result at that offset is: HitTestResult(RenderDecoratedBox#2d51e@Offset(160.0, 24.0), RenderAnimatedOpacity#678e3@Offset(160.0, 24.0), RenderPointerListener#4a48b@Offset(160.0, 24.0), RenderSemanticsGestureHandler#412df@Offset(160.0, 24.0), RenderSemanticsAnnotations#49cba@Offset(160.0, 24.0), RenderSemanticsAnnotations#e6045@Offset(160.0, 24.0), RenderMouseRegion#0338b@Offset(160.0, 24.0), RenderSemanticsAnnotations#b4a96@Offset(160.0, 24.0), RenderMergeSemantics#5eeec@Offset(160.0, 24.0), RenderFlex#2c005@Offset(160.0, 24.0), RenderPadding#0846c@Offset(160.0, 24.0), RenderIndexedStack#7406e@Offset(160.0, 24.0), RenderPadding#b0b63@Offset(160.0, 24.0), RenderFlex#0e5a5@Offset(160.0, 108.0), RenderCustomMultiChildLayoutBox#ed07b@Offset(160.0, 108.0), _RenderInkFeatures#a76b7@Offset(160.0, 108.0), RenderPhysicalModel#dc4e5@Offset(160.0, 108.0), RenderAnnotatedRegion<SystemUiOverlayStyle>#60032@Offset(160.0, 108.0), RenderSemanticsAnnotations#2879b@Offset(160.0, 108.0), RenderRepaintBoundary#f13ae
+I/flutter ( 5779): #0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+I/flutter ( 5779): #1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+I/flutter ( 5779): #2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+I/flutter ( 5779): #3      main.<anonymous closure>.yuru (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/ekranlar_test.dart:409:15)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #4      main.<anonymous closure> (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/ekranlar_test.dart:466:5)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): To silence this warning, pass "warnIfMissed: false" to "tap()".
+I/flutter ( 5779): To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+I/flutter ( 5779): 
+D/EGL_emulation( 5779): app_time_stats: avg=79.95ms min=2.96ms max=143.55ms count=14
+E/FrameTracker( 5779): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+D/EGL_emulation( 5779): app_time_stats: avg=1966.51ms min=1966.51ms max=1966.51ms count=1
+I/flutter ( 5779): 
+I/flutter ( 5779): Warning: A call to tap() with finder "Found 1 widget with key [<'menu-geri'>]: [
+I/flutter ( 5779):   Container-[<'menu-geri'>](Alignment.centerLeft, padding: EdgeInsets(12.0, 0.0, 12.0, 0.0), constraints: BoxConstraints(0.0<=w<=Infinity, 48.0<=h<=Infinity)),
+I/flutter ( 5779): ]" derived an Offset (Offset(160.0, 108.0)) that would not hit test on the specified widget.
+I/flutter ( 5779): Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+I/flutter ( 5779): The finder corresponds to this RenderBox: RenderConstrainedBox#2c45a relayoutBoundary=up16
+I/flutter ( 5779): The hit test result at that offset is: HitTestResult(RenderDecoratedBox#55ca4@Offset(160.0, 24.0), RenderAnimatedOpacity#39b4f@Offset(160.0, 24.0), RenderPointerListener#0530d@Offset(160.0, 24.0), RenderSemanticsGestureHandler#74dc8@Offset(160.0, 24.0), RenderSemanticsAnnotations#dfb62@Offset(160.0, 24.0), RenderSemanticsAnnotations#33903@Offset(160.0, 24.0), RenderMouseRegion#9a602@Offset(160.0, 24.0), RenderSemanticsAnnotations#0853c@Offset(160.0, 24.0), RenderMergeSemantics#7b003@Offset(160.0, 24.0), RenderFlex#5f1ed@Offset(160.0, 24.0), RenderPadding#0846c@Offset(160.0, 24.0), RenderIndexedStack#7406e@Offset(160.0, 24.0), RenderPadding#b0b63@Offset(160.0, 24.0), RenderFlex#0e5a5@Offset(160.0, 108.0), RenderCustomMultiChildLayoutBox#ed07b@Offset(160.0, 108.0), _RenderInkFeatures#a76b7@Offset(160.0, 108.0), RenderPhysicalModel#dc4e5@Offset(160.0, 108.0), RenderAnnotatedRegion<SystemUiOverlayStyle>#60032@Offset(160.0, 108.0), RenderSemanticsAnnotations#2879b@Offset(160.0, 108.0), RenderRepaintBoundary#f13ae
+I/flutter ( 5779): #0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+I/flutter ( 5779): #1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+I/flutter ( 5779): #2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+I/flutter ( 5779): #3      main.<anonymous closure>.yuru (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/ekranlar_test.dart:417:15)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #4      main.<anonymous closure> (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/ekranlar_test.dart:466:5)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): To silence this warning, pass "warnIfMissed: false" to "tap()".
+I/flutter ( 5779): To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+I/flutter ( 5779): 
+D/EGL_emulation( 5779): app_time_stats: avg=218.30ms min=114.46ms max=616.47ms count=5
+D/EGL_emulation( 5779): app_time_stats: avg=78.88ms min=17.61ms max=141.71ms count=14
+E/FrameTracker( 5779): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+D/EGL_emulation( 5779): app_time_stats: avg=1966.66ms min=1966.66ms max=1966.66ms count=1
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:72823221: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5779): showSoftInput() view=io.flutter.embedding.android.FlutterView{2565bc7 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:13becc07: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5779): showSoftInput() view=io.flutter.embedding.android.FlutterView{2565bc7 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+D/EGL_emulation( 5779): app_time_stats: avg=177.77ms min=20.44ms max=617.66ms count=6
+D/InsetsController( 5779): show(ime(), fromIme=true)
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:13becc07: onShown
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:f6299639: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5779): showSoftInput() view=io.flutter.embedding.android.FlutterView{2565bc7 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+D/InsetsController( 5779): show(ime(), fromIme=true)
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:f6299639: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/EGL_emulation( 5779): app_time_stats: avg=146.07ms min=20.44ms max=270.97ms count=7
+E/FrameTracker( 5779): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+D/EGL_emulation( 5779): app_time_stats: avg=183.88ms min=9.94ms max=1269.45ms count=11
+D/EGL_emulation( 5779): app_time_stats: avg=343.68ms min=117.14ms max=614.86ms count=3
+I/flutter ( 5779): DOKUNMA_DURUMU_gorev-kaydet (bu koşudan ölçüldü): hedefUst=329.0 hedefAlt=381.0 dokunulabilir=true kaydirici pixels=373.0 max=373.0 gorunenYukseklik=333.0 boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=259.0 dp guvenliAlan(ust/alt/sol/sag)=24.0/0.0/0.0/0.0 dp
+D/EGL_emulation( 5779): app_time_stats: avg=216.84ms min=213.16ms max=220.45ms count=5
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:725a9fbf: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+W/WindowOnBackDispatcher( 5779): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@37580760 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@83bb82e
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=1505.08ms min=1505.08ms max=1505.08ms count=1
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:4e6cb4a3: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:725a9fbf: onHidden
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=176.19ms min=27.48ms max=616.47ms count=8
+D/EGL_emulation( 5779): app_time_stats: avg=172.97ms min=14.29ms max=1057.83ms count=8
+D/EGL_emulation( 5779): app_time_stats: avg=83.38ms min=11.58ms max=220.65ms count=13
+I/flutter ( 5779): DOKUNMA_DURUMU_odak-tam (bu koşudan ölçüldü): hedefUst=132.0 hedefAlt=180.0 dokunulabilir=true kaydirici pixels=988.0 max=1017.0 gorunenYukseklik=453.0 boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=0.0 dp guvenliAlan(ust/alt/sol/sag)=24.0/0.0/0.0/0.0 dp
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=1930.13ms min=1930.13ms max=1930.13ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=173.25ms min=36.43ms max=297.55ms count=6
+D/EGL_emulation( 5779): app_time_stats: avg=264.89ms min=44.43ms max=637.68ms count=5
+I/flutter ( 5779): 
+I/flutter ( 5779): Warning: A call to tap() with finder "Found 1 widget with key [<'menu-geri'>]: [
+I/flutter ( 5779):   Container-[<'menu-geri'>](Alignment.centerLeft, padding: EdgeInsets(12.0, 0.0, 12.0, 0.0), constraints: BoxConstraints(0.0<=w<=Infinity, 48.0<=h<=Infinity)),
+I/flutter ( 5779): ]" derived an Offset (Offset(160.0, 108.0)) that would not hit test on the specified widget.
+I/flutter ( 5779): Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+I/flutter ( 5779): The finder corresponds to this RenderBox: RenderConstrainedBox#81b30 relayoutBoundary=up16
+I/flutter ( 5779): The hit test result at that offset is: HitTestResult(RenderDecoratedBox#75ec3@Offset(160.0, 24.0), RenderAnimatedOpacity#dfa88@Offset(160.0, 24.0), RenderPointerListener#a09c8@Offset(160.0, 24.0), RenderSemanticsGestureHandler#085a8@Offset(160.0, 24.0), RenderSemanticsAnnotations#8d39d@Offset(160.0, 24.0), RenderSemanticsAnnotations#43f7d@Offset(160.0, 24.0), RenderMouseRegion#25360@Offset(160.0, 24.0), RenderSemanticsAnnotations#10208@Offset(160.0, 24.0), RenderMergeSemantics#559af@Offset(160.0, 24.0), RenderFlex#7d4ec@Offset(160.0, 24.0), RenderPadding#0846c@Offset(160.0, 24.0), RenderIndexedStack#7406e@Offset(160.0, 24.0), RenderPadding#b0b63@Offset(160.0, 24.0), RenderFlex#0e5a5@Offset(160.0, 108.0), RenderCustomMultiChildLayoutBox#ed07b@Offset(160.0, 108.0), _RenderInkFeatures#a76b7@Offset(160.0, 108.0), RenderPhysicalModel#dc4e5@Offset(160.0, 108.0), RenderAnnotatedRegion<SystemUiOverlayStyle>#60032@Offset(160.0, 108.0), RenderSemanticsAnnotations#2879b@Offset(160.0, 108.0), RenderRepaintBoundary#f13ae
+I/flutter ( 5779): #0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+I/flutter ( 5779): #1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+I/flutter ( 5779): #2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+I/flutter ( 5779): #3      main.<anonymous closure>.yuru (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/ekranlar_test.dart:442:15)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #4      main.<anonymous closure> (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/ekranlar_test.dart:466:5)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): To silence this warning, pass "warnIfMissed: false" to "tap()".
+I/flutter ( 5779): To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+I/flutter ( 5779): 
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=900.08ms min=821.65ms max=978.51ms count=2
+D/EGL_emulation( 5779): app_time_stats: avg=126.90ms min=23.74ms max=264.93ms count=9
+D/EGL_emulation( 5779): app_time_stats: avg=211.43ms min=14.28ms max=458.32ms count=6
+E/FrameTracker( 5779): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+D/EGL_emulation( 5779): app_time_stats: avg=2885.99ms min=2885.99ms max=2885.99ms count=1
+I/flutter ( 5779): KAYDIRICI_ENVANTERI_hesap-sil (bu koşudan ölçüldü): #0 eksen=vertical yanMenude=false pixels=0.0 max=2147.0 gorunen=453.0 | #1 eksen=horizontal yanMenude=false pixels=0.0 max=0.0 gorunen=248.0 | #2 eksen=horizontal yanMenude=false pixels=0.0 max=0.0 gorunen=248.0
+D/EGL_emulation( 5779): app_time_stats: avg=168.36ms min=20.03ms max=616.49ms count=6
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:8dca4554: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5779): showSoftInput() view=io.flutter.embedding.android.FlutterView{2565bc7 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:e2116bae: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5779): showSoftInput() view=io.flutter.embedding.android.FlutterView{2565bc7 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+D/InsetsController( 5779): show(ime(), fromIme=true)
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=1052.21ms min=1052.21ms max=1052.21ms count=1
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=32.02ms min=5.91ms max=207.25ms count=34
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:e2116bae: onShown
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=240.70ms min=104.25ms max=616.13ms count=5
+E/FrameTracker( 5779): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+D/EGL_emulation( 5779): app_time_stats: avg=141.83ms min=12.26ms max=1084.77ms count=10
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:b4573134: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+W/WindowOnBackDispatcher( 5779): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@37580760 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@600490b
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+W/FrameTracker( 5779): Missed SF frame:UNKNOWN: 66, 27952, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5779): Missed App frame:UNKNOWN: 74, 27974, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5779): Missed SF frame:UNKNOWN: 74, 27974, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5779): Missed App frame:UNKNOWN: 88, 27982, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5779): Missed SF frame:UNKNOWN: 88, 27982, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5779): Missed SF frame:UNKNOWN: 66, 28012, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5779): Missed App frame:UNKNOWN: 74, 28019, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5779): Missed SF frame:UNKNOWN: 74, 28019, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5779): Missed App frame:UNKNOWN: 74, 28034, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5779): Missed SF frame:UNKNOWN: 74, 28034, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5779): Missed App frame:UNKNOWN: 74, 28042, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5779): Missed SF frame:UNKNOWN: 74, 28042, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5779): Missed App frame:UNKNOWN: 74, 28064, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+W/FrameTracker( 5779): Missed SF frame:UNKNOWN: 74, 28064, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+V/PerfettoTrigger( 5779): Not triggering com.android.telemetry.interaction-jank-monitor-69 - not enough time since last trigger
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:6ccc3c85: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:b4573134: onHidden
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+I/flutter ( 5779): 
+I/flutter ( 5779): Warning: A call to tap() with finder "Found 1 widget with key [<'menu-geri'>]: [
+I/flutter ( 5779):   Container-[<'menu-geri'>](Alignment.centerLeft, padding: EdgeInsets(12.0, 0.0, 12.0, 0.0), constraints: BoxConstraints(0.0<=w<=Infinity, 48.0<=h<=Infinity)),
+I/flutter ( 5779): ]" derived an Offset (Offset(160.0, 108.0)) that would not hit test on the specified widget.
+I/flutter ( 5779): Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+I/flutter ( 5779): The finder corresponds to this RenderBox: RenderConstrainedBox#0a380 relayoutBoundary=up16
+I/flutter ( 5779): The hit test result at that offset is: HitTestResult(RenderDecoratedBox#4a6d2@Offset(160.0, 24.0), RenderAnimatedOpacity#5b17c@Offset(160.0, 24.0), RenderPointerListener#e17d7@Offset(160.0, 24.0), RenderSemanticsGestureHandler#4e614@Offset(160.0, 24.0), RenderSemanticsAnnotations#877d6@Offset(160.0, 24.0), RenderSemanticsAnnotations#820cf@Offset(160.0, 24.0), RenderMouseRegion#3c441@Offset(160.0, 24.0), RenderSemanticsAnnotations#f8b97@Offset(160.0, 24.0), RenderMergeSemantics#db772@Offset(160.0, 24.0), RenderFlex#bcf35@Offset(160.0, 24.0), RenderPadding#0846c@Offset(160.0, 24.0), RenderIndexedStack#7406e@Offset(160.0, 24.0), RenderPadding#b0b63@Offset(160.0, 24.0), RenderFlex#0e5a5@Offset(160.0, 108.0), RenderCustomMultiChildLayoutBox#ed07b@Offset(160.0, 108.0), _RenderInkFeatures#a76b7@Offset(160.0, 108.0), RenderPhysicalModel#dc4e5@Offset(160.0, 108.0), RenderAnnotatedRegion<SystemUiOverlayStyle>#60032@Offset(160.0, 108.0), RenderSemanticsAnnotations#2879b@Offset(160.0, 108.0), RenderRepaintBoundary#f13ae
+I/flutter ( 5779): #0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+I/flutter ( 5779): #1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+I/flutter ( 5779): #2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+I/flutter ( 5779): #3      main.<anonymous closure>.yuru (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/ekranlar_test.dart:462:15)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #4      main.<anonymous closure> (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/ekranlar_test.dart:466:5)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): To silence this warning, pass "warnIfMissed: false" to "tap()".
+I/flutter ( 5779): To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+I/flutter ( 5779): 
+D/EGL_emulation( 5779): app_time_stats: avg=84.60ms min=29.67ms max=199.66ms count=13
+D/EGL_emulation( 5779): app_time_stats: avg=46.08ms min=14.49ms max=126.79ms count=22
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=316.82ms min=16.38ms max=1969.58ms count=8
+D/EGL_emulation( 5779): app_time_stats: avg=114.65ms min=16.44ms max=274.12ms count=9
+D/EGL_emulation( 5779): app_time_stats: avg=205.55ms min=113.57ms max=260.41ms count=5
+I/flutter ( 5779): DOKUNMA_DURUMU_sekme-0 (bu koşudan ölçüldü): hedefUst=592.0 hedefAlt=650.0 dokunulabilir=true kaydirici yok boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=0.0 dp guvenliAlan(ust/alt/sol/sag)=24.0/0.0/0.0/0.0 dp
+D/EGL_emulation( 5779): app_time_stats: avg=147.98ms min=25.53ms max=617.19ms count=10
+D/EGL_emulation( 5779): app_time_stats: avg=3127.24ms min=3127.24ms max=3127.24ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=200.68ms min=116.58ms max=233.24ms count=5
+I/flutter ( 5779): DOKUNMA_DURUMU_sekme-1 (bu koşudan ölçüldü): hedefUst=592.0 hedefAlt=650.0 dokunulabilir=true kaydirici yok boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=0.0 dp guvenliAlan(ust/alt/sol/sag)=24.0/0.0/0.0/0.0 dp
+D/EGL_emulation( 5779): app_time_stats: avg=117.46ms min=32.61ms max=220.05ms count=9
+D/EGL_emulation( 5779): app_time_stats: avg=2798.13ms min=2798.13ms max=2798.13ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=149.95ms min=12.61ms max=619.01ms count=7
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:4b4b8a8d: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5779): showSoftInput() view=io.flutter.embedding.android.FlutterView{2565bc7 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:8748a6ed: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5779): showSoftInput() view=io.flutter.embedding.android.FlutterView{2565bc7 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+D/InsetsController( 5779): show(ime(), fromIme=true)
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:8748a6ed: onShown
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=183.93ms min=25.76ms max=255.47ms count=6
+E/FrameTracker( 5779): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+I/flutter ( 5779): OLCU_41-soru-ara-koyu (bu koşudan ölçüldü): boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=259.0 dp guvenliAlan(ust/alt/sol/sag)=24.0/0.0/0.0/0.0 dp
+D/EGL_emulation( 5779): app_time_stats: avg=225.75ms min=22.99ms max=1309.32ms count=10
+D/EGL_emulation( 5779): app_time_stats: avg=297.57ms min=114.00ms max=677.41ms count=4
+D/EGL_emulation( 5779): app_time_stats: avg=222.23ms min=215.95ms max=244.65ms count=5
+D/EGL_emulation( 5779): app_time_stats: avg=111.86ms min=14.90ms max=218.30ms count=10
+D/EGL_emulation( 5779): app_time_stats: avg=216.42ms min=209.73ms max=223.03ms count=5
+I/flutter ( 5779): DOKUNMA_DURUMU_soru-sekme-0 (bu koşudan ölçüldü): hedefUst=84.0 hedefAlt=132.0 dokunulabilir=true kaydirici pixels=0.0 max=0.0 gorunenYukseklik=288.0 boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=259.0 dp guvenliAlan(ust/alt/sol/sag)=24.0/0.0/0.0/0.0 dp
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:4ea401bb: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+W/WindowOnBackDispatcher( 5779): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@37580760 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@cc43e12
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=3483.88ms min=3483.88ms max=3483.88ms count=1
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:c287e9e: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:4ea401bb: onHidden
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=113.69ms min=27.87ms max=245.82ms count=9
+D/EGL_emulation( 5779): app_time_stats: avg=273.98ms min=24.70ms max=1555.61ms count=7
+D/EGL_emulation( 5779): app_time_stats: avg=149.33ms min=16.67ms max=580.44ms count=8
+D/EGL_emulation( 5779): app_time_stats: avg=1118.25ms min=1118.25ms max=1118.25ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=87.93ms min=21.51ms max=119.64ms count=12
+D/EGL_emulation( 5779): app_time_stats: avg=1096.19ms min=1096.19ms max=1096.19ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=227.89ms min=110.99ms max=616.40ms count=5
+E/FrameTracker( 5779): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+D/EGL_emulation( 5779): app_time_stats: avg=139.58ms min=12.02ms max=616.98ms count=8
+D/EGL_emulation( 5779): app_time_stats: avg=707.96ms min=239.57ms max=1176.36ms count=2
+D/EGL_emulation( 5779): app_time_stats: avg=142.58ms min=11.17ms max=617.08ms count=9
+D/EGL_emulation( 5779): app_time_stats: avg=1283.56ms min=1283.56ms max=1283.56ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=137.86ms min=14.18ms max=616.58ms count=11
+D/EGL_emulation( 5779): app_time_stats: avg=1516.32ms min=1516.32ms max=1516.32ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=143.03ms min=9.14ms max=621.49ms count=9
+D/EGL_emulation( 5779): app_time_stats: avg=1283.68ms min=1283.68ms max=1283.68ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=72.55ms min=8.97ms max=199.38ms count=14
+E/FrameTracker( 5779): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+D/EGL_emulation( 5779): app_time_stats: avg=1865.41ms min=1865.41ms max=1865.41ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=232.91ms min=115.78ms max=615.37ms count=5
+D/EGL_emulation( 5779): app_time_stats: avg=134.94ms min=18.53ms max=616.82ms count=8
+D/EGL_emulation( 5779): app_time_stats: avg=700.49ms min=264.51ms max=1136.47ms count=2
+D/EGL_emulation( 5779): app_time_stats: avg=120.81ms min=55.08ms max=217.40ms count=10
+I/flutter ( 5779): DOKUNMA_DURUMU_sekme-2 (bu koşudan ölçüldü): hedefUst=592.0 hedefAlt=650.0 dokunulabilir=true kaydirici yok boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=0.0 dp guvenliAlan(ust/alt/sol/sag)=24.0/0.0/0.0/0.0 dp
+D/EGL_emulation( 5779): app_time_stats: avg=217.06ms min=213.50ms max=218.84ms count=5
+D/EGL_emulation( 5779): app_time_stats: avg=96.06ms min=10.28ms max=217.93ms count=11
+D/EGL_emulation( 5779): app_time_stats: avg=266.89ms min=113.78ms max=618.14ms count=4
+D/EGL_emulation( 5779): app_time_stats: avg=2149.74ms min=750.10ms max=3549.38ms count=2
+D/EGL_emulation( 5779): app_time_stats: avg=119.84ms min=25.04ms max=218.34ms count=10
+D/EGL_emulation( 5779): app_time_stats: avg=217.68ms min=207.52ms max=225.41ms count=5
+D/EGL_emulation( 5779): app_time_stats: avg=135.45ms min=13.01ms max=222.39ms count=8
+D/EGL_emulation( 5779): app_time_stats: avg=215.42ms min=206.89ms max=224.80ms count=5
+D/EGL_emulation( 5779): app_time_stats: avg=216.58ms min=210.57ms max=222.50ms count=5
+D/EGL_emulation( 5779): app_time_stats: avg=135.40ms min=15.04ms max=222.12ms count=8
+D/EGL_emulation( 5779): app_time_stats: avg=3741.82ms min=264.15ms max=7219.50ms count=2
+D/EGL_emulation( 5779): app_time_stats: avg=233.44ms min=210.50ms max=300.49ms count=5
+D/EGL_emulation( 5779): app_time_stats: avg=99.83ms min=9.37ms max=225.60ms count=11
+D/EGL_emulation( 5779): app_time_stats: avg=135.85ms min=15.52ms max=222.28ms count=8
+D/EGL_emulation( 5779): app_time_stats: avg=134.93ms min=21.10ms max=216.79ms count=8
+D/EGL_emulation( 5779): app_time_stats: avg=4216.35ms min=4216.35ms max=4216.35ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=149.96ms min=48.80ms max=218.45ms count=7
+D/EGL_emulation( 5779): app_time_stats: avg=216.48ms min=216.01ms max=216.84ms count=5
+I/flutter ( 5779): DOKUNMA_DURUMU_sekme-3 (bu koşudan ölçüldü): hedefUst=592.0 hedefAlt=650.0 dokunulabilir=true kaydirici yok boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=0.0 dp guvenliAlan(ust/alt/sol/sag)=24.0/0.0/0.0/0.0 dp
+D/EGL_emulation( 5779): app_time_stats: avg=144.53ms min=18.53ms max=616.39ms count=9
+D/EGL_emulation( 5779): app_time_stats: avg=1449.76ms min=145.25ms max=2754.26ms count=2
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:1e5fa1df: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5779): showSoftInput() view=io.flutter.embedding.android.FlutterView{2565bc7 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:56197c6d: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5779): showSoftInput() view=io.flutter.embedding.android.FlutterView{2565bc7 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+D/InsetsController( 5779): show(ime(), fromIme=true)
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/InsetsController( 5779): show(ime(), fromIme=true)
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:56197c6d: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:1e5fa1df: onShown
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=119.83ms min=18.79ms max=218.01ms count=9
+D/EGL_emulation( 5779): app_time_stats: avg=188.08ms min=22.72ms max=1235.29ms count=10
+D/EGL_emulation( 5779): app_time_stats: avg=337.41ms min=103.73ms max=651.78ms count=3
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:eb74aa10: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+W/WindowOnBackDispatcher( 5779): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@37580760 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@260e65f
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:45078dc0: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:eb74aa10: onHidden
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=107.81ms min=15.62ms max=367.90ms count=9
+D/EGL_emulation( 5779): app_time_stats: avg=250.45ms min=50.89ms max=429.50ms count=5
+I/flutter ( 5779): DOKUNMA_DURUMU_sekme-4 (bu koşudan ölçüldü): hedefUst=592.0 hedefAlt=650.0 dokunulabilir=true kaydirici yok boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=0.0 dp guvenliAlan(ust/alt/sol/sag)=24.0/0.0/0.0/0.0 dp
+D/EGL_emulation( 5779): app_time_stats: avg=218.62ms min=172.97ms max=279.28ms count=5
+I/flutter ( 5779): 
+I/flutter ( 5779): Warning: A call to tap() with finder "Found 1 widget with key [<'menu-geri'>]: [
+I/flutter ( 5779):   Container-[<'menu-geri'>](Alignment.centerLeft, padding: EdgeInsets(12.0, 0.0, 12.0, 0.0), constraints: BoxConstraints(0.0<=w<=Infinity, 48.0<=h<=Infinity)),
+I/flutter ( 5779): ]" derived an Offset (Offset(160.0, 108.0)) that would not hit test on the specified widget.
+I/flutter ( 5779): Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+I/flutter ( 5779): The finder corresponds to this RenderBox: RenderConstrainedBox#9794a relayoutBoundary=up16
+I/flutter ( 5779): The hit test result at that offset is: HitTestResult(RenderDecoratedBox#e58fa@Offset(160.0, 24.0), RenderAnimatedOpacity#4aeca@Offset(160.0, 24.0), RenderPointerListener#5df87@Offset(160.0, 24.0), RenderSemanticsGestureHandler#12131@Offset(160.0, 24.0), RenderSemanticsAnnotations#c4bb3@Offset(160.0, 24.0), RenderSemanticsAnnotations#4babc@Offset(160.0, 24.0), RenderMouseRegion#24a3c@Offset(160.0, 24.0), RenderSemanticsAnnotations#facef@Offset(160.0, 24.0), RenderMergeSemantics#0cf1a@Offset(160.0, 24.0), RenderFlex#f83f8@Offset(160.0, 24.0), RenderPadding#6aeab@Offset(160.0, 24.0), RenderIndexedStack#89343@Offset(160.0, 24.0), RenderPadding#3576d@Offset(160.0, 24.0), RenderFlex#f950b@Offset(160.0, 108.0), RenderCustomMultiChildLayoutBox#18cab@Offset(160.0, 108.0), _RenderInkFeatures#784cc@Offset(160.0, 108.0), RenderPhysicalModel#4214b@Offset(160.0, 108.0), RenderAnnotatedRegion<SystemUiOverlayStyle>#a905c@Offset(160.0, 108.0), RenderSemanticsAnnotations#a1310@Offset(160.0, 108.0), RenderRepaintBoundary#2fea7
+I/flutter ( 5779): #0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+I/flutter ( 5779): #1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+I/flutter ( 5779): #2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+I/flutter ( 5779): #3      main.<anonymous closure>.yuru (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/ekranlar_test.dart:403:17)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #4      main.<anonymous closure> (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/ekranlar_test.dart:477:5)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): To silence this warning, pass "warnIfMissed: false" to "tap()".
+I/flutter ( 5779): To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+I/flutter ( 5779): 
+D/EGL_emulation( 5779): app_time_stats: avg=77.03ms min=19.56ms max=140.11ms count=14
+D/EGL_emulation( 5779): app_time_stats: avg=3227.89ms min=3227.89ms max=3227.89ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=154.64ms min=19.87ms max=616.54ms count=7
+D/EGL_emulation( 5779): app_time_stats: avg=1199.29ms min=1199.29ms max=1199.29ms count=1
+I/flutter ( 5779): 
+I/flutter ( 5779): Warning: A call to tap() with finder "Found 1 widget with key [<'menu-geri'>]: [
+I/flutter ( 5779):   Container-[<'menu-geri'>](Alignment.centerLeft, padding: EdgeInsets(12.0, 0.0, 12.0, 0.0), constraints: BoxConstraints(0.0<=w<=Infinity, 48.0<=h<=Infinity)),
+I/flutter ( 5779): ]" derived an Offset (Offset(160.0, 108.0)) that would not hit test on the specified widget.
+I/flutter ( 5779): Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+I/flutter ( 5779): The finder corresponds to this RenderBox: RenderConstrainedBox#900ca relayoutBoundary=up16
+I/flutter ( 5779): The hit test result at that offset is: HitTestResult(RenderDecoratedBox#5a5a3@Offset(160.0, 24.0), RenderAnimatedOpacity#2370d@Offset(160.0, 24.0), RenderPointerListener#4127c@Offset(160.0, 24.0), RenderSemanticsGestureHandler#6e6ec@Offset(160.0, 24.0), RenderSemanticsAnnotations#8871c@Offset(160.0, 24.0), RenderSemanticsAnnotations#e975a@Offset(160.0, 24.0), RenderMouseRegion#a110f@Offset(160.0, 24.0), RenderSemanticsAnnotations#eb073@Offset(160.0, 24.0), RenderMergeSemantics#f5534@Offset(160.0, 24.0), RenderFlex#13ef8@Offset(160.0, 24.0), RenderPadding#6aeab@Offset(160.0, 24.0), RenderIndexedStack#89343@Offset(160.0, 24.0), RenderPadding#3576d@Offset(160.0, 24.0), RenderFlex#f950b@Offset(160.0, 108.0), RenderCustomMultiChildLayoutBox#18cab@Offset(160.0, 108.0), _RenderInkFeatures#784cc@Offset(160.0, 108.0), RenderPhysicalModel#4214b@Offset(160.0, 108.0), RenderAnnotatedRegion<SystemUiOverlayStyle>#a905c@Offset(160.0, 108.0), RenderSemanticsAnnotations#a1310@Offset(160.0, 108.0), RenderRepaintBoundary#2fea7
+I/flutter ( 5779): #0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+I/flutter ( 5779): #1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+I/flutter ( 5779): #2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+I/flutter ( 5779): #3      main.<anonymous closure>.yuru (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/ekranlar_test.dart:409:15)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #4      main.<anonymous closure> (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/ekranlar_test.dart:477:5)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): To silence this warning, pass "warnIfMissed: false" to "tap()".
+I/flutter ( 5779): To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+I/flutter ( 5779): 
+D/EGL_emulation( 5779): app_time_stats: avg=168.53ms min=18.35ms max=606.88ms count=6
+D/EGL_emulation( 5779): app_time_stats: avg=86.65ms min=27.12ms max=134.69ms count=12
+D/EGL_emulation( 5779): app_time_stats: avg=1933.41ms min=1933.41ms max=1933.41ms count=1
+I/flutter ( 5779): 
+I/flutter ( 5779): Warning: A call to tap() with finder "Found 1 widget with key [<'menu-geri'>]: [
+I/flutter ( 5779):   Container-[<'menu-geri'>](Alignment.centerLeft, padding: EdgeInsets(12.0, 0.0, 12.0, 0.0), constraints: BoxConstraints(0.0<=w<=Infinity, 48.0<=h<=Infinity)),
+I/flutter ( 5779): ]" derived an Offset (Offset(160.0, 108.0)) that would not hit test on the specified widget.
+I/flutter ( 5779): Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+I/flutter ( 5779): The finder corresponds to this RenderBox: RenderConstrainedBox#78d27 relayoutBoundary=up16
+I/flutter ( 5779): The hit test result at that offset is: HitTestResult(RenderDecoratedBox#1aed1@Offset(160.0, 24.0), RenderAnimatedOpacity#d2e92@Offset(160.0, 24.0), RenderPointerListener#e8e9b@Offset(160.0, 24.0), RenderSemanticsGestureHandler#fdadb@Offset(160.0, 24.0), RenderSemanticsAnnotations#70b38@Offset(160.0, 24.0), RenderSemanticsAnnotations#b3d67@Offset(160.0, 24.0), RenderMouseRegion#a2363@Offset(160.0, 24.0), RenderSemanticsAnnotations#ffebb@Offset(160.0, 24.0), RenderMergeSemantics#dcf20@Offset(160.0, 24.0), RenderFlex#92a93@Offset(160.0, 24.0), RenderPadding#6aeab@Offset(160.0, 24.0), RenderIndexedStack#89343@Offset(160.0, 24.0), RenderPadding#3576d@Offset(160.0, 24.0), RenderFlex#f950b@Offset(160.0, 108.0), RenderCustomMultiChildLayoutBox#18cab@Offset(160.0, 108.0), _RenderInkFeatures#784cc@Offset(160.0, 108.0), RenderPhysicalModel#4214b@Offset(160.0, 108.0), RenderAnnotatedRegion<SystemUiOverlayStyle>#a905c@Offset(160.0, 108.0), RenderSemanticsAnnotations#a1310@Offset(160.0, 108.0), RenderRepaintBoundary#2fea7
+I/flutter ( 5779): #0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+I/flutter ( 5779): #1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+I/flutter ( 5779): #2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+I/flutter ( 5779): #3      main.<anonymous closure>.yuru (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/ekranlar_test.dart:417:15)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #4      main.<anonymous closure> (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/ekranlar_test.dart:477:5)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): To silence this warning, pass "warnIfMissed: false" to "tap()".
+I/flutter ( 5779): To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+I/flutter ( 5779): 
+D/EGL_emulation( 5779): app_time_stats: avg=154.31ms min=20.06ms max=616.39ms count=7
+E/FrameTracker( 5779): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+D/EGL_emulation( 5779): app_time_stats: avg=133.56ms min=24.10ms max=617.63ms count=11
+D/EGL_emulation( 5779): app_time_stats: avg=1934.42ms min=1934.42ms max=1934.42ms count=1
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:e9ccb9b8: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5779): showSoftInput() view=io.flutter.embedding.android.FlutterView{2565bc7 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:f39ced09: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5779): showSoftInput() view=io.flutter.embedding.android.FlutterView{2565bc7 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+D/InsetsController( 5779): show(ime(), fromIme=true)
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:f39ced09: onShown
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=148.35ms min=15.04ms max=382.73ms count=7
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:219f3da0: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5779): showSoftInput() view=io.flutter.embedding.android.FlutterView{2565bc7 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+D/InsetsController( 5779): show(ime(), fromIme=true)
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:219f3da0: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+E/FrameTracker( 5779): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+D/EGL_emulation( 5779): app_time_stats: avg=276.55ms min=23.63ms max=677.06ms count=5
+D/EGL_emulation( 5779): app_time_stats: avg=335.76ms min=24.15ms max=1627.91ms count=7
+D/EGL_emulation( 5779): app_time_stats: avg=202.18ms min=56.23ms max=291.65ms count=6
+I/flutter ( 5779): DOKUNMA_DURUMU_gorev-kaydet (bu koşudan ölçüldü): hedefUst=329.0 hedefAlt=381.0 dokunulabilir=true kaydirici pixels=373.0 max=373.0 gorunenYukseklik=333.0 boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=259.0 dp guvenliAlan(ust/alt/sol/sag)=24.0/0.0/0.0/0.0 dp
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:b0394782: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+W/WindowOnBackDispatcher( 5779): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@37580760 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@2dd4816
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=1517.48ms min=1517.48ms max=1517.48ms count=1
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:fef0cc03: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:b0394782: onHidden
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=152.77ms min=27.54ms max=257.98ms count=7
+D/EGL_emulation( 5779): app_time_stats: avg=132.18ms min=12.44ms max=905.12ms count=11
+D/EGL_emulation( 5779): app_time_stats: avg=264.42ms min=140.93ms max=516.52ms count=4
+D/EGL_emulation( 5779): app_time_stats: avg=103.57ms min=18.78ms max=218.42ms count=10
+I/flutter ( 5779): DOKUNMA_DURUMU_odak-tam (bu koşudan ölçüldü): hedefUst=132.0 hedefAlt=180.0 dokunulabilir=true kaydirici pixels=1048.0 max=1077.0 gorunenYukseklik=453.0 boyut=320.0x656.0 dp dpr=2.0 yaziOlcegi=1.0 klavye(viewInsets.bottom)=0.0 dp guvenliAlan(ust/alt/sol/sag)=24.0/0.0/0.0/0.0 dp
+D/EGL_emulation( 5779): app_time_stats: avg=1768.86ms min=1768.86ms max=1768.86ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=154.07ms min=20.00ms max=615.92ms count=10
+D/EGL_emulation( 5779): app_time_stats: avg=1153.20ms min=1153.20ms max=1153.20ms count=1
+I/flutter ( 5779): 
+I/flutter ( 5779): Warning: A call to tap() with finder "Found 1 widget with key [<'menu-geri'>]: [
+I/flutter ( 5779):   Container-[<'menu-geri'>](Alignment.centerLeft, padding: EdgeInsets(12.0, 0.0, 12.0, 0.0), constraints: BoxConstraints(0.0<=w<=Infinity, 48.0<=h<=Infinity)),
+I/flutter ( 5779): ]" derived an Offset (Offset(160.0, 108.0)) that would not hit test on the specified widget.
+I/flutter ( 5779): Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+I/flutter ( 5779): The finder corresponds to this RenderBox: RenderConstrainedBox#ad34b relayoutBoundary=up16
+I/flutter ( 5779): The hit test result at that offset is: HitTestResult(RenderDecoratedBox#f6d82@Offset(160.0, 24.0), RenderAnimatedOpacity#d5b4a@Offset(160.0, 24.0), RenderPointerListener#689e8@Offset(160.0, 24.0), RenderSemanticsGestureHandler#31b39@Offset(160.0, 24.0), RenderSemanticsAnnotations#b8cb8@Offset(160.0, 24.0), RenderSemanticsAnnotations#1f0d9@Offset(160.0, 24.0), RenderMouseRegion#a330f@Offset(160.0, 24.0), RenderSemanticsAnnotations#a1b96@Offset(160.0, 24.0), RenderMergeSemantics#c8053@Offset(160.0, 24.0), RenderFlex#98df5@Offset(160.0, 24.0), RenderPadding#6aeab@Offset(160.0, 24.0), RenderIndexedStack#89343@Offset(160.0, 24.0), RenderPadding#3576d@Offset(160.0, 24.0), RenderFlex#f950b@Offset(160.0, 108.0), RenderCustomMultiChildLayoutBox#18cab@Offset(160.0, 108.0), _RenderInkFeatures#784cc@Offset(160.0, 108.0), RenderPhysicalModel#4214b@Offset(160.0, 108.0), RenderAnnotatedRegion<SystemUiOverlayStyle>#a905c@Offset(160.0, 108.0), RenderSemanticsAnnotations#a1310@Offset(160.0, 108.0), RenderRepaintBoundary#2fea7
+I/flutter ( 5779): #0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+I/flutter ( 5779): #1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+I/flutter ( 5779): #2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+I/flutter ( 5779): #3      main.<anonymous closure>.yuru (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/ekranlar_test.dart:442:15)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #4      main.<anonymous closure> (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/ekranlar_test.dart:477:5)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): To silence this warning, pass "warnIfMissed: false" to "tap()".
+I/flutter ( 5779): To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+I/flutter ( 5779): 
+D/EGL_emulation( 5779): app_time_stats: avg=78.92ms min=16.37ms max=210.83ms count=13
+D/EGL_emulation( 5779): app_time_stats: avg=99.76ms min=13.47ms max=609.39ms count=14
+D/EGL_emulation( 5779): app_time_stats: avg=1216.25ms min=562.37ms max=1870.14ms count=2
+I/flutter ( 5779): KAYDIRICI_ENVANTERI_hesap-sil (bu koşudan ölçüldü): #0 eksen=vertical yanMenude=false pixels=0.0 max=2147.0 gorunen=453.0 | #1 eksen=horizontal yanMenude=false pixels=0.0 max=0.0 gorunen=248.0 | #2 eksen=horizontal yanMenude=false pixels=0.0 max=0.0 gorunen=248.0
+E/FrameTracker( 5779): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+D/EGL_emulation( 5779): app_time_stats: avg=27.55ms min=6.24ms max=119.27ms count=37
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:284ce295: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5779): showSoftInput() view=io.flutter.embedding.android.FlutterView{2565bc7 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:18526eb3: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+D/InputMethodManager( 5779): showSoftInput() view=io.flutter.embedding.android.FlutterView{2565bc7 VFE...... .F...... 0,0-640,1312 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+D/InsetsController( 5779): show(ime(), fromIme=true)
+D/InsetsController( 5779): show(ime(), fromIme=true)
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:18526eb3: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=1143.80ms min=1143.80ms max=1143.80ms count=1
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:284ce295: onShown
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=270.69ms min=20.79ms max=694.80ms count=4
+D/EGL_emulation( 5779): app_time_stats: avg=105.02ms min=24.59ms max=601.72ms count=10
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:87db4522: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+W/WindowOnBackDispatcher( 5779): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@37580760 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@2d3918e
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+I/flutter ( 5779): 
+I/flutter ( 5779): Warning: A call to tap() with finder "Found 1 widget with key [<'menu-geri'>]: [
+I/flutter ( 5779):   Container-[<'menu-geri'>](Alignment.centerLeft, padding: EdgeInsets(12.0, 0.0, 12.0, 0.0), constraints: BoxConstraints(0.0<=w<=Infinity, 48.0<=h<=Infinity)),
+I/flutter ( 5779): ]" derived an Offset (Offset(160.0, 108.0)) that would not hit test on the specified widget.
+I/flutter ( 5779): Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+I/flutter ( 5779): The finder corresponds to this RenderBox: RenderConstrainedBox#ca167 relayoutBoundary=up16
+I/flutter ( 5779): The hit test result at that offset is: HitTestResult(RenderDecoratedBox#56585@Offset(160.0, 24.0), RenderAnimatedOpacity#033be@Offset(160.0, 24.0), RenderPointerListener#5ae77@Offset(160.0, 24.0), RenderSemanticsGestureHandler#b0c70@Offset(160.0, 24.0), RenderSemanticsAnnotations#2427c@Offset(160.0, 24.0), RenderSemanticsAnnotations#111d2@Offset(160.0, 24.0), RenderMouseRegion#bdf4f@Offset(160.0, 24.0), RenderSemanticsAnnotations#1051e@Offset(160.0, 24.0), RenderMergeSemantics#ed1aa@Offset(160.0, 24.0), RenderFlex#137ae@Offset(160.0, 24.0), RenderPadding#6aeab@Offset(160.0, 24.0), RenderIndexedStack#89343@Offset(160.0, 24.0), RenderPadding#3576d@Offset(160.0, 24.0), RenderFlex#f950b@Offset(160.0, 108.0), RenderCustomMultiChildLayoutBox#18cab@Offset(160.0, 108.0), _RenderInkFeatures#784cc@Offset(160.0, 108.0), RenderPhysicalModel#4214b@Offset(160.0, 108.0), RenderAnnotatedRegion<SystemUiOverlayStyle>#a905c@Offset(160.0, 108.0), RenderSemanticsAnnotations#a1310@Offset(160.0, 108.0), RenderRepaintBoundary#2fea7
+I/flutter ( 5779): #0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+I/flutter ( 5779): #1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+I/flutter ( 5779): #2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+I/flutter ( 5779): #3      main.<anonymous closure>.yuru (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/ekranlar_test.dart:462:15)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #4      main.<anonymous closure> (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/ekranlar_test.dart:477:5)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): To silence this warning, pass "warnIfMissed: false" to "tap()".
+I/flutter ( 5779): To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+I/flutter ( 5779): 
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=158.51ms min=16.44ms max=394.06ms count=7
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:392d27dc: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+I/ImeTracker( 5779): com.akeakademi.ake_akademi:87db4522: onHidden
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=382.75ms min=296.71ms max=541.99ms count=3
+D/EGL_emulation( 5779): app_time_stats: avg=268.16ms min=102.13ms max=521.00ms count=4
+E/FrameTracker( 5779): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+I/flutter ( 5779): 02:33 +1: Premium yürüyüşü: Menü → 7 günlük rota → konuya git → soru çöz → rotaya dön → ayrıntılı analiz; 6 durum, açık ve koyu (sahte servis)
+D/EGL_emulation( 5779): app_time_stats: avg=1106.48ms min=1106.48ms max=1106.48ms count=1
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=177.00ms min=37.75ms max=304.57ms count=6
+D/EGL_emulation( 5779): app_time_stats: avg=93.61ms min=36.54ms max=221.44ms count=11
+D/EGL_emulation( 5779): app_time_stats: avg=152.14ms min=28.10ms max=619.14ms count=7
+D/EGL_emulation( 5779): app_time_stats: avg=1148.78ms min=118.76ms max=3205.02ms count=3
+D/EGL_emulation( 5779): app_time_stats: avg=86.48ms min=13.70ms max=145.85ms count=13
+D/EGL_emulation( 5779): app_time_stats: avg=128.17ms min=10.42ms max=616.56ms count=12
+D/EGL_emulation( 5779): app_time_stats: avg=2666.93ms min=2666.93ms max=2666.93ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=78.45ms min=4.68ms max=147.30ms count=13
+E/FrameTracker( 5779): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.akeakademi.ake_akademi>
+D/EGL_emulation( 5779): app_time_stats: avg=72.43ms min=15.49ms max=118.28ms count=14
+D/EGL_emulation( 5779): app_time_stats: avg=2765.59ms min=2765.59ms max=2765.59ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=166.79ms min=12.23ms max=615.12ms count=6
+E/FrameTracker( 5779): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.akeakademi.ake_akademi>
+D/EGL_emulation( 5779): app_time_stats: avg=202.76ms min=58.65ms max=616.82ms count=5
+D/EGL_emulation( 5779): app_time_stats: avg=1284.20ms min=1284.20ms max=1284.20ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=72.85ms min=2.60ms max=200.84ms count=14
+D/EGL_emulation( 5779): app_time_stats: avg=59.95ms min=7.72ms max=116.69ms count=17
+D/EGL_emulation( 5779): app_time_stats: avg=2449.69ms min=2449.69ms max=2449.69ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=121.33ms min=26.47ms max=617.66ms count=13
+D/EGL_emulation( 5779): app_time_stats: avg=1165.75ms min=1165.75ms max=1165.75ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=137.78ms min=17.25ms max=616.63ms count=11
+D/EGL_emulation( 5779): app_time_stats: avg=758.66ms min=662.12ms max=855.21ms count=2
+D/EGL_emulation( 5779): app_time_stats: avg=60.64ms min=7.27ms max=616.88ms count=25
+D/EGL_emulation( 5779): app_time_stats: avg=1517.44ms min=1517.44ms max=1517.44ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=146.12ms min=13.18ms max=616.33ms count=8
+D/EGL_emulation( 5779): app_time_stats: avg=1165.46ms min=1165.46ms max=1165.46ms count=1
+I/flutter ( 5779): 
+I/flutter ( 5779): Warning: A call to tap() with finder "Found 1 widget with key [<'menu-geri'>]: [
+I/flutter ( 5779):   Container-[<'menu-geri'>](Alignment.centerLeft, padding: EdgeInsets(12.0, 0.0, 12.0, 0.0), constraints: BoxConstraints(0.0<=w<=Infinity, 48.0<=h<=Infinity)),
+I/flutter ( 5779): ]" derived an Offset (Offset(160.0, 108.0)) that would not hit test on the specified widget.
+I/flutter ( 5779): Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+I/flutter ( 5779): The finder corresponds to this RenderBox: RenderConstrainedBox#21db6 relayoutBoundary=up16
+I/flutter ( 5779): The hit test result at that offset is: HitTestResult(RenderDecoratedBox#d87aa@Offset(160.0, 24.0), RenderAnimatedOpacity#8551c@Offset(160.0, 24.0), RenderPointerListener#4280a@Offset(160.0, 24.0), RenderSemanticsGestureHandler#116a0@Offset(160.0, 24.0), RenderSemanticsAnnotations#781b9@Offset(160.0, 24.0), RenderSemanticsAnnotations#c6a37@Offset(160.0, 24.0), RenderMouseRegion#a5ac9@Offset(160.0, 24.0), RenderSemanticsAnnotations#b0a37@Offset(160.0, 24.0), RenderMergeSemantics#ad512@Offset(160.0, 24.0), RenderFlex#c454e@Offset(160.0, 24.0), RenderPadding#48dbf@Offset(160.0, 24.0), RenderIndexedStack#17d2b@Offset(160.0, 24.0), RenderPadding#31eba@Offset(160.0, 24.0), RenderFlex#a0910@Offset(160.0, 108.0), RenderCustomMultiChildLayoutBox#27dc0@Offset(160.0, 108.0), _RenderInkFeatures#99c9f@Offset(160.0, 108.0), RenderPhysicalModel#72afd@Offset(160.0, 108.0), RenderAnnotatedRegion<SystemUiOverlayStyle>#23cd5@Offset(160.0, 108.0), RenderSemanticsAnnotations#a0de0@Offset(160.0, 108.0), RenderRepaintBoundary#dbe0c
+I/flutter ( 5779): #0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+I/flutter ( 5779): #1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+I/flutter ( 5779): #2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+I/flutter ( 5779): #3      main.<anonymous closure> (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/ekranlar_test.dart:592:15)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #6      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): To silence this warning, pass "warnIfMissed: false" to "tap()".
+I/flutter ( 5779): To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+I/flutter ( 5779): 
+D/EGL_emulation( 5779): app_time_stats: avg=72.41ms min=13.86ms max=116.35ms count=14
+D/EGL_emulation( 5779): app_time_stats: avg=139.53ms min=19.65ms max=617.03ms count=8
+D/EGL_emulation( 5779): app_time_stats: avg=2133.02ms min=2133.02ms max=2133.02ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=99.93ms min=12.44ms max=615.34ms count=13
+D/EGL_emulation( 5779): app_time_stats: avg=1299.59ms min=1299.59ms max=1299.59ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=82.84ms min=13.82ms max=145.67ms count=13
+D/EGL_emulation( 5779): app_time_stats: avg=131.08ms min=23.52ms max=616.50ms count=12
+D/EGL_emulation( 5779): app_time_stats: avg=2649.04ms min=2649.04ms max=2649.04ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=137.01ms min=12.82ms max=614.57ms count=9
+D/EGL_emulation( 5779): app_time_stats: avg=1233.60ms min=1233.60ms max=1233.60ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=83.20ms min=12.45ms max=129.73ms count=13
+D/EGL_emulation( 5779): app_time_stats: avg=129.22ms min=13.06ms max=616.89ms count=12
+D/EGL_emulation( 5779): app_time_stats: avg=2632.80ms min=2632.80ms max=2632.80ms count=1
+D/FlutterJNI( 5779): Sending viewport metrics to the engine.
+D/EGL_emulation( 5779): app_time_stats: avg=100.02ms min=11.60ms max=273.33ms count=10
+D/EGL_emulation( 5779): app_time_stats: avg=113.03ms min=27.45ms max=183.63ms count=9
+D/EGL_emulation( 5779): app_time_stats: avg=159.54ms min=16.72ms max=617.01ms count=7
+D/EGL_emulation( 5779): app_time_stats: avg=1508.49ms min=252.17ms max=2764.81ms count=2
+D/EGL_emulation( 5779): app_time_stats: avg=83.33ms min=10.50ms max=146.78ms count=13
+D/EGL_emulation( 5779): app_time_stats: avg=133.08ms min=13.35ms max=616.78ms count=9
+D/EGL_emulation( 5779): app_time_stats: avg=2400.27ms min=2400.27ms max=2400.27ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=67.26ms min=5.09ms max=131.53ms count=16
+D/EGL_emulation( 5779): app_time_stats: avg=133.99ms min=7.79ms max=615.92ms count=11
+D/EGL_emulation( 5779): app_time_stats: avg=2548.84ms min=2548.84ms max=2548.84ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=142.50ms min=13.40ms max=616.44ms count=9
+D/EGL_emulation( 5779): app_time_stats: avg=1283.95ms min=1283.95ms max=1283.95ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=71.84ms min=9.60ms max=186.11ms count=14
+D/EGL_emulation( 5779): app_time_stats: avg=59.42ms min=10.82ms max=117.43ms count=17
+D/EGL_emulation( 5779): app_time_stats: avg=2437.92ms min=2437.92ms max=2437.92ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=121.20ms min=19.50ms max=616.67ms count=13
+D/EGL_emulation( 5779): app_time_stats: avg=1160.68ms min=1160.68ms max=1160.68ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=137.93ms min=15.70ms max=617.02ms count=11
+D/EGL_emulation( 5779): app_time_stats: avg=759.35ms min=663.09ms max=855.60ms count=2
+D/EGL_emulation( 5779): app_time_stats: avg=62.46ms min=6.47ms max=616.15ms count=24
+D/EGL_emulation( 5779): app_time_stats: avg=1498.51ms min=1498.51ms max=1498.51ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=144.02ms min=16.00ms max=614.18ms count=8
+D/EGL_emulation( 5779): app_time_stats: avg=1149.85ms min=1149.85ms max=1149.85ms count=1
+I/flutter ( 5779): 
+I/flutter ( 5779): Warning: A call to tap() with finder "Found 1 widget with key [<'menu-geri'>]: [
+I/flutter ( 5779):   Container-[<'menu-geri'>](Alignment.centerLeft, padding: EdgeInsets(12.0, 0.0, 12.0, 0.0), constraints: BoxConstraints(0.0<=w<=Infinity, 48.0<=h<=Infinity)),
+I/flutter ( 5779): ]" derived an Offset (Offset(160.0, 108.0)) that would not hit test on the specified widget.
+I/flutter ( 5779): Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+I/flutter ( 5779): The finder corresponds to this RenderBox: RenderConstrainedBox#80bcb relayoutBoundary=up16
+I/flutter ( 5779): The hit test result at that offset is: HitTestResult(RenderDecoratedBox#5a810@Offset(160.0, 24.0), RenderAnimatedOpacity#edacc@Offset(160.0, 24.0), RenderPointerListener#1a5dd@Offset(160.0, 24.0), RenderSemanticsGestureHandler#13d88@Offset(160.0, 24.0), RenderSemanticsAnnotations#221d3@Offset(160.0, 24.0), RenderSemanticsAnnotations#b2efb@Offset(160.0, 24.0), RenderMouseRegion#4388b@Offset(160.0, 24.0), RenderSemanticsAnnotations#a40e1@Offset(160.0, 24.0), RenderMergeSemantics#71b11@Offset(160.0, 24.0), RenderFlex#55071@Offset(160.0, 24.0), RenderPadding#65210@Offset(160.0, 24.0), RenderIndexedStack#8f55f@Offset(160.0, 24.0), RenderPadding#6a9ae@Offset(160.0, 24.0), RenderFlex#54556@Offset(160.0, 108.0), RenderCustomMultiChildLayoutBox#af3dc@Offset(160.0, 108.0), _RenderInkFeatures#80add@Offset(160.0, 108.0), RenderPhysicalModel#cec6d@Offset(160.0, 108.0), RenderAnnotatedRegion<SystemUiOverlayStyle>#44614@Offset(160.0, 108.0), RenderSemanticsAnnotations#ebf39@Offset(160.0, 108.0), RenderRepaintBoundary#f2227
+I/flutter ( 5779): #0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+I/flutter ( 5779): #1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+I/flutter ( 5779): #2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+I/flutter ( 5779): #3      main.<anonymous closure> (file:///home/runner/work/Akeakademi/Akeakademi/mobile/integration_test/ekranlar_test.dart:592:15)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): #6      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+I/flutter ( 5779): <asynchronous suspension>
+I/flutter ( 5779): To silence this warning, pass "warnIfMissed: false" to "tap()".
+I/flutter ( 5779): To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+I/flutter ( 5779): 
+D/EGL_emulation( 5779): app_time_stats: avg=73.69ms min=13.43ms max=131.80ms count=14
+D/EGL_emulation( 5779): app_time_stats: avg=135.29ms min=14.11ms max=617.41ms count=8
+D/EGL_emulation( 5779): app_time_stats: avg=2117.43ms min=2117.43ms max=2117.43ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=99.93ms min=11.92ms max=615.94ms count=13
+D/EGL_emulation( 5779): app_time_stats: avg=1299.30ms min=1299.30ms max=1299.30ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=82.04ms min=15.51ms max=152.41ms count=13
+D/EGL_emulation( 5779): app_time_stats: avg=131.60ms min=4.42ms max=616.83ms count=10
+D/EGL_emulation( 5779): app_time_stats: avg=2382.92ms min=2382.92ms max=2382.92ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=137.01ms min=13.78ms max=617.10ms count=9
+D/EGL_emulation( 5779): app_time_stats: avg=1233.42ms min=1233.42ms max=1233.42ms count=1
+D/EGL_emulation( 5779): app_time_stats: avg=81.54ms min=15.88ms max=122.74ms count=13
+D/EGL_emulation( 5779): app_time_stats: avg=129.28ms min=13.12ms max=616.54ms count=11
+D/EGL_emulation( 5779): app_time_stats: avg=2484.42ms min=2484.42ms max=2484.42ms count=1
+I/flutter ( 5779): 03:28 +2: (tearDownAll)
+I/flutter ( 5779): 03:28 +3: All tests passed!
+I/Choreographer( 5779): Skipped 42 frames!  The application may be doing too much work on its main thread.
+I/OpenGLRenderer( 5779): Davey! duration=716ms; Flags=0, FrameTimelineVsyncId=60858, IntendedVsync=362464715707, Vsync=363164715679, InputEventId=0, HandleInputStart=363170016540, AnimationStart=363170018783, PerformTraversalsStart=363170019624, DrawStart=363170654942, FrameDeadline=362481382373, FrameInterval=363169802010, FrameStartTime=16666666, SyncQueued=363170860058, SyncStart=363170880438, IssueDrawCommandsStart=363171159524, SwapBuffers=363171623216, FrameCompleted=363181504931, DequeueBufferDuration=2784, QueueBufferDuration=129123, GpuCompleted=363181504931, SwapBuffersCompleted=363173188760, DisplayPresentTime=0, CommandSubmissionCompleted=363171623216, 
+All tests passed.

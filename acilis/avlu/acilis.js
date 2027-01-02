@@ -24,7 +24,7 @@
   function esik(o) {
     var t = o.koyu ? "koyu" : "acik", W0 = o.W || window.innerWidth, H0 = o.H || window.innerHeight, dar = darMi(W0, H0);
     /* ışık kaynağı: gündüz güneşin yönü, gece avludaki lambanın yeri. yum_: gölge kenarının yumuşaklığı (radyan) */
-    var I = o.koyu ? { x: 1.1, y: 4.3, yum: .05 } : { yx: -.24, yy: -1, yum: .016 };
+    var I = o.koyu ? { x: 1.1, y: 4.3, yum: .03 } : { yx: -.24, yy: -1, yum: .016 };
     return { sure: 3100, yukle: esikAd(t, W0, H0).map(res), kur: function (R) {
       var duvar = R[0], avlu = R[1], zemin = R[2], kanat = R[3], dx = dar ? 1 : 0, DX0 = dx ? -DAR : SOL, DX1 = dx ? DAR : SAG, AX = dx ? 1 : 1.8, TAS = o.koyu ? "#8a5a33" : "#b5a187";
       /* kemer içi: arka kenar (y = KO), göz başlangıç yerindeyken duvar düzlemindeki izi; önK: ön kenar */
@@ -50,8 +50,10 @@
         var ucL = [-(KPEN - KW * c), KY + KW * sn], ucR = [KPEN - KW * c, KY + KW * sn], yon = function (u) { var q = I.yy ? [I.yx, I.yy] : [u[0] - I.x, u[1] - I.y], b = Math.hypot(q[0], q[1]); return [q[0] / b, q[1] / b]; };
         var yere = function (u, sapma) { var q = yon(u), ca = Math.cos(sapma), sa = Math.sin(sapma), vx = q[0] * ca - q[1] * sa, vy = q[0] * sa + q[1] * ca, k = (-3.1 - u[1]) / vy, P = function (X, Y) { var f = UZ / (UZ + Y); return [kx0(X * f), ky0(HZ - HZ * f)]; }; return [P(u[0], u[1]), P(u[0] + vx * k, u[1] + vy * k)]; };
         x.save(); x.beginPath(); x.rect(0, ky0(0), W, H * 9); [[-.762, .17], [.762, .17], [.832, -.02], [-.832, -.02]].forEach(function (p, i) { x[i ? "lineTo" : "moveTo"](kx0(p[0]), ky0(p[1])); }); x.clip();   /* yalnız döşeme ve eşik: söveye taşmaz */
-        if (ac > .002) for (var n = o.koyu ? 18 : 10, i = 1; i <= n; i++) { var e = I.yum * (1 - 2 * (i - .5) / n), A = yere(ucL, -e), B = yere(ucR, e); if (A[1][0] >= B[1][0]) continue;
-          x.save(); x.beginPath(); x.moveTo(A[0][0], A[0][1]); x.lineTo(A[1][0], A[1][1]); x.lineTo(B[1][0], B[1][1]); x.lineTo(B[0][0], B[0][1]); x.closePath(); x.clip(); x.globalAlpha = 1 / (n - i + 1); koy(zemin, -3.2, 1.5, -.77, .17, F0); x.restore(); }
+        var leke = function (e) { var A = yere(ucL, -e), B = yere(ucR, e); return A[1][0] < B[1][0] ? [A[0], A[1], B[1], B[0]] : null; }, cokgen = function (p) { p.forEach(function (q, i) { x[i ? "lineTo" : "moveTo"](q[0], q[1]); }); x.closePath(); };
+        /* ışığın tam düştüğü iç bölüm bir kez çizilir; yarı gölge katları yalnız kenar şeritlerini boyar */
+        if (ac > .002) for (var n = o.koyu ? 18 : 10, icl = leke(-1.4 * I.yum), i = 1; i <= n; i++) { var l = leke(I.yum * (1 - 2 * (i - .5) / n)); if (!l) continue;
+          x.save(); x.beginPath(); cokgen(l); if (i < n && icl) cokgen(icl); x.clip("evenodd"); x.globalAlpha = 1 / (n - i + 1); koy(zemin, -3.2, 1.5, -.77, .17, F0); x.restore(); }
         x.restore();
         /* 3 · kemerin içi: avlu. Yürürken kemerin iç yüzü gerçek derinliğiyle kalınlaşır. */
         var ark = UZ / (UZ + KO - yol) / F0, altK = function (v) { return ky0(v); };

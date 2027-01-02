@@ -15,8 +15,8 @@ def kes(i, x0, x1, X0, X1, pm):   # metre penceresi → istenen çözünürlük 
 for e, t in (("gun", "acik"), ("gece", "koyu")):
     ac = lambda ad: Image.open(f"{A}/{e}/{ad}.png").convert("RGB")
     if os.path.exists(f"{A}/{e}/duvar.png"):
-        tas = (118, 108, 94) if e == "gun" else (64, 36, 20); d = kose(ac("duvar"), tas, -8.1, 3.3, 2.93); yaz(kes(d, -1, 1, -8.1, 3.3, 420), f"esik-duvar-dar-{t}", 80); yaz(kes(d, -8.1, 3.3, -8.1, 3.3, 250), f"esik-duvar-genis-{t}", 82)
-        v = ac("avlu"); yaz(kes(v, -.9, .9, -1.8, 1.8, 440), f"esik-avlu-dar-{t}", 78, .6); yaz(kes(v, -1.8, 1.8, -1.8, 1.8, 400), f"esik-avlu-genis-{t}", 78, .6)
+        tas = (118, 108, 94) if e == "gun" else (64, 36, 20); d = kose(ac("duvar"), tas, -8.1, 3.3, 2.93); yaz(kes(d, -1.1, 1.1, -8.1, 3.3, 420), f"esik-duvar-dar-{t}", 80); yaz(kes(d, -8.1, 3.3, -8.1, 3.3, 250), f"esik-duvar-genis-{t}", 82)
+        v = ac("avlu"); yaz(kes(v, -1, 1, -1.8, 1.8, 440), f"esik-avlu-dar-{t}", 78, .6); yaz(kes(v, -1.8, 1.8, -1.8, 1.8, 400), f"esik-avlu-genis-{t}", 78, .6)
         yaz(kes(kose(ac("zemin"), tas, -3.2, 1.5, .17), -3.2, 1.5, -3.2, 1.5, 300), f"esik-zemin-{t}", 78)
         k = [ac(f"kanat-{h}-{y}") for h in ("k", "a") for y in ("sol", "sag")]; w, h = k[0].size; w2, h2 = round(.83 * 400), round(2.56 * 400); S = Image.new("RGB", (4 * w2, h2)); [S.paste(i.resize((w2, h2), Image.LANCZOS), (n * w2, 0)) for n, i in enumerate(k)]; yaz(S, f"esik-kanat-{t}", 80, .6)
     for s in ("isik", "golge"):

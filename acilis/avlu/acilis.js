@@ -15,7 +15,7 @@
 
   /* ---------- 1 · Eşik Kapısı: duvar sabit dururken kanatlar gerçek perspektifle döner, ışık eşikten içeri yayılır; kapı açılınca avluya yürünür ----------
      Görüntüler yalnız yüzeylerdir (tasarim-2.2/kapi/esik3.py). Kanadın dönüşü, kemerin kenarı ve yerdeki ışığın sınırı her karede ölçüyle hesaplanır; ölçüler metre, göz duvardan 5,4 m uzakta ve 1,45 m yüksekte. */
-  var UZ = 5.4, HZ = 1.45, Z0 = 1.08, YUK = 3.7, SOL = -8.1, SAG = 3.3, DAR = 1, KA = .8, KZ = 1.56, KD_ = .13, KO = .25, PAY = .03, KW = .8275, KY = .254, KPEN = .83, KBOY = 2.56, AVLU_Y = 7.4;
+  var UZ = 5.4, HZ = 1.45, Z0 = 1.08, YUK = 3.7, SOL = -8.1, SAG = 3.3, DAR = 1.1, KA = .8, KZ = 1.56, KD_ = .13, KO = .25, PAY = .03, KW = .8275, KY = .254, KPEN = .83, KBOY = 2.56, AVLU_Y = 7.4;
   /* telefon kadrajında duvarın ve avlunun yalnız görünen dar parçası indirilir */
   var darMi = function (W, H) { return W < 2 * DAR * Math.max(W / (SAG - SOL), H / YUK); };
   var esikAd = function (t, W, H) { var g = darMi(W, H) ? "dar" : "genis"; return ["esik-duvar-" + g + "-" + t, "esik-avlu-" + g + "-" + t, "esik-zemin-" + t, "esik-kanat-" + t]; };
@@ -26,7 +26,7 @@
     /* ışık kaynağı: gündüz güneşin yönü, gece avludaki lambanın yeri. yum_: gölge kenarının yumuşaklığı (radyan) */
     var I = o.koyu ? { x: 1.1, y: 4.3, yum: .05 } : { yx: -.24, yy: -1, yum: .016 };
     return { sure: 3100, yukle: esikAd(t, W0, H0).map(res), kur: function (R) {
-      var duvar = R[0], avlu = R[1], zemin = R[2], kanat = R[3], dx = dar ? 1 : 0, DX0 = dx ? -DAR : SOL, DX1 = dx ? DAR : SAG, AX = dx ? .9 : 1.8, TAS = o.koyu ? "#8a5a33" : "#b5a187";
+      var duvar = R[0], avlu = R[1], zemin = R[2], kanat = R[3], dx = dar ? 1 : 0, DX0 = dx ? -DAR : SOL, DX1 = dx ? DAR : SAG, AX = dx ? 1 : 1.8, TAS = o.koyu ? "#8a5a33" : "#b5a187";
       /* kemer içi: arka kenar (y = KO), göz başlangıç yerindeyken duvar düzlemindeki izi; önK: ön kenar */
       var arka = UZ / (UZ + KO), ES = HZ - 1.422 * UZ / 5.91;
       var kemerYolu = function (x, kx, ky, kat, alt) {   /* kx, ky: metre → ekran; kat: göze göre büyüme */

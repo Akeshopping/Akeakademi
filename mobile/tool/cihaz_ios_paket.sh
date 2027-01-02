@@ -8,6 +8,7 @@ cd "$(dirname "$0")/.."; mkdir -p cihaz-ios; KOK=$PWD/cihaz-ios
 XC=$(ls -d /Applications/Xcode_"${AKE_XCODE:-26.2}"*.app 2>/dev/null | sort -V | tail -1); [ -n "$XC" ] || { echo "Xcode ${AKE_XCODE:-26.2} bu makinede yok:"; ls -d /Applications/Xcode*; exit 1; }
 export DEVELOPER_DIR="$XC/Contents/Developer"; xcodebuild -version
 TANIM=(--dart-define=AKE_COMMIT="${AKE_COMMIT:-yerel}" --dart-define=AKE_AG_ADRESI="${AKE_AG_ADRESI:?}")
+[ -z "${AKE_HESAP_ANAHTARI:-}" ] || TANIM+=(--dart-define=AKE_HESAP_ANAHTARI="$AKE_HESAP_ANAHTARI")   # yapay hesap (F1); günlükte maskelenir
 IMZA=(CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=YES AD_HOC_CODE_SIGNING_ALLOWED=YES)
 : > "$KOK/imza.txt"; xcodebuild -version | awk '/^Xcode/{print $2}' > "$KOK/xcode.txt"
 imza_denetle() {

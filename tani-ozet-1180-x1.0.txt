@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 01-02 13:47:28.592 I/flutter ( 6859): 03:36 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+13:47:35 qemu_pid=4924 durum=S rss_kB=7532000 thread=103 adb=device host_bos_MB=3167 swap_kullanilan_MB=107 yuk=4.89 disk_bos_MB=70772
+--- kayıp kanıtı (tani-kayip-1180-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+01-02 13:47:34.126 D/MediaPlayerList( 1115): sendMediaUpdate state=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=42058, actions=2409991, custom actions=[Action:mNam
+01-02 13:47:34.126 D/AvrcpTargetJni( 1115): sendMediaUpdateNative
+01-02 13:47:34.126 I/bt_stack( 1115): [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=0 :  queue=0
+01-02 13:47:34.131 V/GraphicsEnvironment( 7251): Currently set values for:
+01-02 13:47:34.131 V/GraphicsEnvironment( 7251):   angle_gl_driver_selection_pkgs=[]
+01-02 13:47:34.131 V/GraphicsEnvironment( 7251):   angle_gl_driver_selection_values=[]
+01-02 13:47:34.138 W/ziparchive( 7119): Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000005/GoogleCertificates.dm': No such file or directory
+01-02 13:47:34.138 W/ziparchive( 7119): Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000005/GoogleCertificates.dm': No such file or directory
+01-02 13:47:34.140 D/DocumentsApplication( 7186): OverlayManager.setEnabled() result: true
+01-02 13:47:34.141 I/ActivityManager(  544): Killing 2030:com.google.process.gapps/u0a128 (adj 975): empty #17
+01-02 13:47:34.147 I/libprocessgroup(  544): Successfully killed process cgroup uid 10140 pid 4162 in 0ms
+01-02 13:47:34.151 V/GraphicsEnvironment( 7251): ANGLE GameManagerService for com.android.externalstorage: false
+01-02 13:47:34.151 V/GraphicsEnvironment( 7251): com.android.externalstorage is not listed in per-application setting
+01-02 13:47:34.151 V/GraphicsEnvironment( 7251): Neither updatable production driver nor prerelease driver is supported.
+01-02 13:47:34.154 I/FontLog ( 5693): Pulling font file for id = 7, cache size = 7 [CONTEXT service_id=132 ]
+01-02 13:47:34.162 D/DisplayManagerService(  544): Drop pending events for gone uid 10140
+01-02 13:47:34.163 I/Zygote  (  358): Process 4162 exited due to signal 9 (Killed)
+01-02 13:47:34.164 I/libprocessgroup(  544): Successfully killed process cgroup uid 10128 pid 2030 in 0ms
+01-02 13:47:34.166 I/Zygote  (  358): Process 2030 exited due to signal 9 (Killed)
+01-02 13:47:34.168 D/ExternalStorage( 7251): After updating volumes, found 1 active roots
+01-02 13:47:34.170 I/ActivityManager(  544): Flag disabled. Ignoring finishAttachApplication from uid: 10084. pid: 7251
+01-02 13:47:34.181 D/StatusBarIconController(  911): ignoring old pipeline callback because the new wifi icon is enabled
+01-02 13:47:34.338 D/CompatibilityChangeReporter(  544): Compat change id reported: 172251878; UID 10119; state: ENABLED
+01-02 13:47:34.339 D/TileServices(  911): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+01-02 13:47:34.362 I/ActivityManager(  544): Killing 2324:com.google.android.contacts/u0a155 (adj 935): empty #17
+01-02 13:47:34.368 I/libprocessgroup(  544): Successfully killed process cgroup uid 10155 pid 2324 in 0ms
+01-02 13:47:34.377 I/Zygote  (  358): Process 2324 exited due to signal 9 (Killed)
+01-02 13:47:34.377 D/DisplayManagerService(  544): Drop pending events for gone uid 10155
+01-02 13:47:35.019 D/EGL_emulation( 1188): app_time_stats: avg=108.52ms min=5.69ms max=509.95ms count=10
+01-02 13:47:35.020 W/adbd    (  434): timeout expired while flushing socket, closing

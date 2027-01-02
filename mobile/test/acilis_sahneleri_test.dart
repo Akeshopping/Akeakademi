@@ -75,32 +75,139 @@ void main() {
     await t.pumpWidget(const SizedBox());
   });
 
-  // Birleştirme Android tabletin yavaşlığı için; iPhone'da kareleri yavaşlatıyordu (24 görüntünün 4-11'i). İki yol da aynı kapıyı oynatır.
-  for (final (platform, on) in [(TargetPlatform.iOS, ''), (TargetPlatform.android, 'cift/')]) {
-    testWidgets('Eşik Kapısı ${platform.name}: kapı ve duvar ${on.isEmpty ? 'saydam dosyadan' : 'çift dosyadan'} okunur', (t) async {
-      debugDefaultTargetPlatformOverride = platform;
-      try {
-        final okunan = <String>{};
-        var bitti = 0;
-        await t.pumpWidget(_tek('esik', () => bitti++, oku: (y) {
-          okunan.add(y.split('/avlu/').last);
-          return _dosyadan(y);
-        }));
-        await _hazir(t, 'esik');
-        for (var i = 0; i < 200 && bitti == 0; i++) {
-          await _ilerlet(t, 100);
+  testWidgets('Eşik Kapısı dört yüzeyden oynar: her dosya bir kez okunur, telefonda dar, geniş ekranda geniş parça', (t) async {
+    for (final (w, h, g) in [(390.0, 844.0, 'dar'), (375.0, 667.0, 'dar'), (1280.0, 800.0, 'genis'), (800.0, 1280.0, 'genis')]) {
+      ekran(t, w, yukseklik: h);
+      final okunan = <String>[];
+      var bitti = 0;
+      await t.pumpWidget(KeyedSubtree(
+          key: UniqueKey(),
+          child: _tek('esik', () => bitti++, oku: (y) {
+            okunan.add(y.split('/avlu/').last);
+            return _dosyadan(y);
+          })));
+      await _hazir(t, 'esik');
+      await _ilerlet(t, 2800);
+      expect((bitti, AcilisSahnesi.sonOlcum!.bitis, t.takeException()), (1, 'tamam', null));
+      expect(okunan..sort(), ['esik-avlu-$g-acik.webp', 'esik-duvar-$g-acik.webp', 'esik-kanat-acik.webp', 'esik-zemin-acik.webp'], reason: '$w×$h');
+      await t.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('duvar, kapı açılırken kıpırdamaz; kanatlar ve yerdeki ışık hareket eder', (t) async {
+    await t.runAsync(() async {
+      for (final koyu in [false, true]) {
+        const s = Size(390, 844);
+        final g = [for (final y in acilisGorselleri('esik', koyu: koyu, ekran: s)) await _dosyadan(y)];
+        final sahne = KapiSahne(g[0], g[1], g[2], g[3], koyu: koyu);
+        Future<ByteData> an(double ms) async {
+          final r = ui.PictureRecorder();
+          sahne.ciz(Canvas(r), s, ms);
+          final i = await r.endRecording().toImage(390, 844);
+          return (await i.toByteData())!;
         }
-        expect((bitti, AcilisSahnesi.sonOlcum!.bitis, t.takeException()), (1, 'tamam', null));
-final kapi = okunan.where((y) => y.contains('kapi-')).toList();
-        expect(okunan, containsAll(<String>['avlu-acik.webp', '${on}duvar-acik.webp', '${on}kapi-acik-00.webp', '${on}kapi-acik-23.webp']));
-        expect(okunan.length, kapi.length + 2, reason: 'duvar tek dosyadan okunur');
-        expect(kapi.every((y) => y.startsWith('${on}kapi-acik-')), isTrue, reason: '$kapi');
-        await t.pumpWidget(const SizedBox());
-      } finally {
-        debugDefaultTargetPlatformOverride = null;
+
+        // Aydınlanma bitince (1050 ms) kapı hâlâ döner: duvarın her noktası aynı kalmalı. Sol üst köşe ve kemerin üstü; kapının kendisi değişir.
+        final a = await an(1180), b = await an(1590), k = await an(0), o = await an(640);
+        int fark(ByteData p, ByteData q, Rect r) {
+          var n = 0;
+          for (var y = r.top.toInt(); y < r.bottom; y += 3) {
+            for (var x = r.left.toInt(); x < r.right; x += 3) {
+              final j = (y * 390 + x) * 4;
+              if ((p.getUint8(j) - q.getUint8(j)).abs() + (p.getUint8(j + 1) - q.getUint8(j + 1)).abs() + (p.getUint8(j + 2) - q.getUint8(j + 2)).abs() > 12) n++;
+            }
+          }
+          return n;
+        }
+
+        expect(fark(a, b, const Rect.fromLTWH(0, 0, 390, 95)), 0, reason: 'koyu=$koyu: duvar ve kemer taşı yerinde');
+        expect(fark(k, o, const Rect.fromLTWH(60, 150, 270, 480)), greaterThan(400), reason: 'koyu=$koyu: kanatlar döner');
+        expect(fark(k, o, const Rect.fromLTWH(0, 690, 390, 150)), greaterThan(150), reason: 'koyu=$koyu: ışık yere yayılır');
       }
     });
-  }
+  });
+
+  testWidgets('Eşik Kapısı uygulamada sitedekiyle aynı görünür (aynı anların site görüntüsüyle karşılaştırma)', (t) async {
+    await t.runAsync(() async {
+      for (final koyu in [false, true]) {
+        const s = Size(390, 844);
+        final g = [for (final y in acilisGorselleri('esik', koyu: koyu, ekran: s)) await _dosyadan(y)];
+        final sahne = KapiSahne(g[0], g[1], g[2], g[3], koyu: koyu);
+        for (final ms in const [0, 640, 1000, 1900]) {
+          final r = ui.PictureRecorder();
+          sahne.ciz(Canvas(r), s, ms.toDouble());
+          final a = (await (await r.endRecording().toImage(390, 844)).toByteData())!;
+          final site = await _dosyadan('test/veri/esik/${koyu ? 'koyu' : 'acik'}-${'$ms'.padLeft(4, '0')}.webp'), b = (await site.toByteData())!;
+          expect((site.width, site.height), (390, 844));
+          var top = 0, buyuk = 0, n = 0;
+          for (var i = 0; i < a.lengthInBytes; i += 4 * 7) {
+            final f = ((a.getUint8(i) - b.getUint8(i)).abs() + (a.getUint8(i + 1) - b.getUint8(i + 1)).abs() + (a.getUint8(i + 2) - b.getUint8(i + 2)).abs()) ~/ 3;
+            top += f;
+            if (f > 40) buyuk++;
+            n++;
+          }
+          final ozet = 'koyu=$koyu $ms ms: ortalama fark ${(top / n).toStringAsFixed(2)}, belirgin farklı nokta %${(100 * buyuk / n).toStringAsFixed(2)}';
+          printOnFailure(ozet);
+          expect(top / n, lessThan(5), reason: ozet);
+          expect(buyuk / n, lessThan(.03), reason: ozet);
+        }
+      }
+    });
+  });
+
+  testWidgets('sahne yetişmezse ilk gösterim tamamlanmış sayılmaz; sıradaki açılışta yeniden denenir ve oynayınca kaydedilir', (t) async {
+    ekran(t, 390, yukseklik: 844);
+    addTearDown(() => AcilisSahnesi.testOku = null);
+    AcilisSahnesi.hazirlikSiniri = AcilisSahnesi.urunSiniri;
+    final kayit = {'acilis_tur': 'esik'};
+    for (final (oku, neden) in <(GoruntuOku, String)>[((_) => Completer<ui.Image>().future, 'hazir_degil'), ((_) => Future<ui.Image>.error('bozuk'), 'okunamadi')]) {
+      AcilisSahnesi.testOku = oku;
+      final m = await _model(kayit);
+      await t.pumpWidget(AkeUygulamasi(key: UniqueKey(), model: m));
+      await t.pump(const Duration(milliseconds: 1));
+      await t.pump(const Duration(milliseconds: 701));
+      await t.pump();
+      expect((m.acilisOynat, AcilisSahnesi.sonOlcum!.bitis, await m.ayar.oku('acilis_goruldu'), await m.ayar.oku('acilis_gun')), (false, neden, null, null));
+      expect(find.byType(SnackBar), findsNothing, reason: 'kendiliğinden oynayan açılış sessizce atlanır');
+      await t.pumpAndSettle();
+      kayit['acilis_deneme'] = (await m.ayar.oku('acilis_deneme'))!;
+    }
+    expect(kayit['acilis_deneme'], '2');
+    AcilisSahnesi.testOku = _dosyadan;
+    AcilisSahnesi.hazirlikSiniri = const Duration(minutes: 1);
+    final m = await _model(kayit);
+    expect(m.acilisOynat, isTrue, reason: 'yeniden denenir');
+    await t.pumpWidget(AkeUygulamasi(key: UniqueKey(), model: m));
+    await t.pump();
+    await _hazir(t, 'esik');
+    await _ilerlet(t, 2800);
+    expect((m.acilisOynat, await m.ayar.oku('acilis_goruldu'), await m.ayar.oku('acilis_deneme')), (false, '1', '0'));
+    await t.pumpAndSettle();
+  });
+
+  testWidgets('üç kez yetişemeyen sahne uygulamayı çeyrek saniyeden uzun bekletmez; «Açılışı izle» beş saniye bekler ve olmazsa söyler', (t) async {
+    ekran(t, 390, yukseklik: 844);
+    addTearDown(() => AcilisSahnesi.testOku = null);
+    AcilisSahnesi.testOku = (_) => Completer<ui.Image>().future;
+    AcilisSahnesi.hazirlikSiniri = AcilisSahnesi.urunSiniri;
+    final m = await _model({'acilis_tur': 'iz', 'acilis_deneme': '3'});
+    await t.pumpWidget(AkeUygulamasi(model: m));
+    await t.pump(const Duration(milliseconds: 1));
+    await t.pump(const Duration(milliseconds: 251));
+    await t.pump();
+    expect(m.acilisOynat, isFalse);
+    await t.pumpAndSettle();
+    m.acilisOnizle();
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 4900));
+    expect(m.acilisOynat, isTrue, reason: 'öğrenci istedi: beklenir');
+    await t.pump(const Duration(milliseconds: 200));
+    await t.pump();
+    expect(m.acilisOynat, isFalse);
+    expect(find.text('Animasyon hazırlanamadı. Biraz sonra yeniden dene.'), findsOneWidget);
+    expect((await m.ayar.oku('acilis_goruldu'), await m.ayar.oku('acilis_deneme')), (null, '4'), reason: 'izleme isteği sayaca yazılmaz');
+    await t.pumpAndSettle();
+  });
 
   test('kayıtlı seçim geçerlidir; bozuk kayıt kısa açılışa döner', () async {
     expect((await _model({'acilis_tur': 'bozuk'})).acilisTur, 'ake');
@@ -163,7 +270,7 @@ final kapi = okunan.where((y) => y.contains('kapi-')).toList();
     });
   }
 
-  testWidgets('kareler sırayla akar; bellekte en çok 5 kare durur; dört palet ve iki tema aynı görüntü kümesini kullanır', (t) async {
+  testWidgets('hareket her karede yeniden çizilir; dört palet ve iki tema aynı görüntü kümesini kullanır, bellek sınırlıdır', (t) async {
     ekran(t, 390, yukseklik: 844);
     for (final (tur, koyu, palet) in [('esik', false, 'mercan'), ('esik', true, 'zumrut'), ('yogunlas', false, 'bakir'), ('yogunlas', true, 'lavanta')]) {
       var bitti = 0;
@@ -176,12 +283,12 @@ final kapi = okunan.where((y) => y.contains('kapi-')).toList();
         }),
       ));
       await _hazir(t, tur);
-      await _ilerlet(t, 2700, adim: 16); // telefonun 60 Hz'i. 33 ms'lik adımda bütün kareler hazır olsa bile hızlı bölümde en çok 19'u ekrana düşer
+      await _ilerlet(t, 2700, adim: 16); // telefonun 60 Hz'i
       expect(bitti, 1, reason: tur);
       final o = AcilisSahnesi.sonOlcum!;
       expect((o.sahne, o.bitis), ('$tur-${koyu ? 'koyu' : 'acik'}', 'tamam'));
-      expect(o.cizilenKare, greaterThanOrEqualTo(20), reason: '24 karenin çoğu görünür: ${o.toJson()}');
-      expect(o.enCokBellekteKare, lessThanOrEqualTo(5));
+      expect(o.cizilenKare, greaterThanOrEqualTo(130), reason: 'her 16 ms yeni bir an çizilir: ${o.toJson()}');
+      expect(o.goruntuBayt, lessThan(24 << 20), reason: 'açılmış görüntüler 24 MB altında: ${o.toJson()}');
       expect(yollar.where((y) => !y.contains(koyu ? '-koyu' : '-acik')), isEmpty);
       for (final p in akePaletleri) {
         expect(yollar.where((y) => y.contains(p.kod)), isEmpty, reason: 'görüntüler paletten bağımsızdır');
@@ -275,6 +382,7 @@ final kapi = okunan.where((y) => y.contains('kapi-')).toList();
     expect(await m.ayar.oku('acilis_tur'), 'yogunlas');
     expect(find.byType(AcilisSahnesi), findsNothing, reason: 'seçim anında oynatmaz');
     await t.ensureVisible(find.byKey(const ValueKey('acilis-onizle')));
+    expect(find.text('Açılışı izle'), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('acilis-onizle')));
     await t.pump();
     await _hazir(t, 'yogunlas');

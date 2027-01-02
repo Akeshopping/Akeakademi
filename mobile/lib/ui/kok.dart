@@ -57,11 +57,20 @@ class _AkeUygulamasiState extends State<AkeUygulamasi> {
 
   ThemeData _tema(bool koyu, bool kontrast) => akeTema(koyu: koyu, palet: model.palet, ozel: model.ozelRenk, kontrast: kontrast, hareket: model.hareket);
 
+  /// Kendiliğinden oynayan açılış atlanınca sessizce uygulama açılır; öğrenci «Açılışı izle» dediyse nedeni yazılır.
+  void _acilisAtlandi() {
+    final izleniyordu = model.acilisIzleniyor;
+    model.acilisAtlandi();
+    final c = _gezgin.currentContext;
+    if (izleniyordu && c != null) ScaffoldMessenger.of(c).showSnackBar(const SnackBar(content: Text('Animasyon hazırlanamadı. Biraz sonra yeniden dene.')));
+  }
+
   Widget _acilis() => !model.acilisTurBelli
       ? Builder(builder: (c) => ColoredBox(color: c.ake.kagit)) // kayıtlı seçim okunana kadar (birkaç kare): yanlış animasyon başlayıp değişmesin
       : switch (model.acilisTur) {
           'ake' => AcilisKatmani(bitti: model.acilisBitti),
-          _ => AcilisSahnesi(key: ValueKey('acilis-${model.acilisTur}'), tur: model.acilisTur, bitti: model.acilisBitti),
+          _ => AcilisSahnesi(key: ValueKey('acilis-${model.acilisTur}'), tur: model.acilisTur, bitti: model.acilisBitti, atlandi: _acilisAtlandi,
+              sinir: model.acilisIzleniyor ? const Duration(seconds: 5) : (model.acilisDeneme >= 3 ? const Duration(milliseconds: 250) : null)),
         };
 
   @override

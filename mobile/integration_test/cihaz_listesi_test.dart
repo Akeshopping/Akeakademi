@@ -45,6 +45,8 @@ import '../test/sahte_sunucu.dart';
 const _commit = String.fromEnvironment('AKE_COMMIT', defaultValue: 'yerel');
 const _surucuVar = bool.fromEnvironment('AKE_SURUCU');
 const _agAdresi = String.fromEnvironment('AKE_AG_ADRESI'); // yalnız https://*.akeakademi-test.pages.dev
+const _hesapAnahtari = String.fromEnvironment('AKE_HESAP_ANAHTARI'); // F1: yalnız o koşu için üretilen yapay hesabın oturumu; koşudan sonra silinir. Hiçbir yere yazılmaz
+final _agAdresiUygun = RegExp(r'^https://[a-z0-9-]+\.akeakademi-test\.pages\.dev$').hasMatch(_agAdresi);
 
 bool _icinde(RenderObject o, RenderObject ata) {
   for (RenderObject? x = o; x != null; x = x.parent) {
@@ -357,6 +359,29 @@ void main() {
   }
 
   // Listenin ilk maddesi: yazı tipleri ve çizim yolu henüz ısınmamıştır, öğrencinin uygulamayı ilk açtığı ana en yakın ölçüm budur.
+  /// Android emülatörü görüntüleri yazılımla çözer ve 0,7 sn'ye yetişemeyebilir. O zaman sahne orada görülmemiştir: madde GEÇTİ değil YAPILMADI yazılır.
+  /// iPhone simülatöründe ve gerçek cihazda böyle bir ayrıcalık yoktur.
+  Future<void> yavasEmulator(AcilisOlcumu o) async {
+    if (o.bitis == 'hazir_degil' && Platform.isAndroid && await sanalMi()) throw _Yapilmadi('emülatör 0,7 sn içinde hazırlayamadı, sahne görülmedi: ${o.toJson()}');
+  }
+
+  _madde('E0', 'İlk açılış: uygulamayı ilk kez açan öğrencide Eşik Kapısı oynar; hazırlık süresi ve görünen kare yazılır; oynayınca görüldü sayılır', (t) async {
+    await _ondeBildir();
+    AcilisSahnesi.hazirlikSiniri = AcilisSahnesi.urunSiniri;
+    AcilisSahnesi.sonOlcum = null;
+    final ayar = BellekAyar({}), m = _model(_hesap(), ayar: ayar, depo: BellekDeposu()), olcer = AcilisOlcer();
+    await m.baslat();
+    expect((m.acilisTur, m.acilisOynat), ('esik', true));
+    olcer.basla();
+    await t.pumpWidget(AkeUygulamasi(model: m));
+    await bitsin(m);
+    final o = AcilisSahnesi.sonOlcum!;
+    _yaz('AKE_ORTAM|E0 ilk açılış ${o.bitis == 'tamam' ? 'oynadı' : 'oynamadı'} ${await olcer.bitir(o)} | ${o.toJson()}');
+    await yavasEmulator(o);
+    expect((o.bitis, o.hazirMs <= 700), ('tamam', true), reason: '${o.toJson()}');
+    expect(await ayar.oku('acilis_goruldu'), '1');
+  });
+
   _madde('E1', 'Sayfa Akışı: 0,7 sn içinde hazırsa oynar ve biter; hazır değilse oynamaz ve ana sayfa bekletilmez (ilk açılış ve beş tekrar)', (t) async {
     final sanal = await sanalMi();
     var oynadi = 0;
@@ -505,7 +530,7 @@ void main() {
   });
 
   _madde('A7', 'Uçak modu: gerçek ağ isteği hata verir, uygulama kapanmaz; bağlantı gelince aynı istek çalışır', (t) async {
-    if (!RegExp(r'^https://[a-z0-9-]+\.akeakademi-test\.pages\.dev$').hasMatch(_agAdresi)) throw _Yapilmadi('ağ adresi verilmedi');
+    if (!_agAdresiUygun) throw _Yapilmadi('ağ adresi verilmedi');
     Future<int> dene() async {
       final c = http.Client();
       try {
@@ -756,12 +781,6 @@ void main() {
 
   Future<bool> sanalCihaz() => sanalMi();
 
-  /// Android emülatörü görüntüleri yazılımla çözer ve 0,7 sn'ye yetişemeyebilir. O zaman sahne orada görülmemiştir: madde GEÇTİ değil YAPILMADI yazılır.
-  /// iPhone simülatöründe ve gerçek cihazda böyle bir ayrıcalık yoktur.
-  Future<void> yavasEmulator(AcilisOlcumu o) async {
-    if (o.bitis == 'hazir_degil' && Platform.isAndroid && await sanalCihaz()) throw _Yapilmadi('emülatör 0,7 sn içinde hazırlayamadı, sahne görülmedi: ${o.toJson()}');
-  }
-
   /// Açılışı gerçek zamanda oynatır; bitince ölçümü döndürür.
   Future<AcilisOlcumu> kapi(WidgetTester t, String palet, {String? goruntu}) async {
     await t.pumpWidget(const SizedBox());
@@ -786,25 +805,17 @@ void main() {
     return AcilisSahnesi.sonOlcum!;
   }
 
-  _madde('D1', 'Eşik Kapısı: dört palette oynar, uygulama açılır; bellekte en çok 5 kare durur', (t) async {
+  _madde('D1', 'Eşik Kapısı: dört palette oynar, uygulama açılır; açılmış görüntüler 48 MB altında', (t) async {
     for (final p in akePaletleri) {
       final o = await kapi(t, p.kod, goruntu: 'D1-${p.kod}');
       _yaz('AKE_ORTAM|D1 ${o.toJson()}');
       expect(o.bitis, 'tamam');
-      expect(o.cizilenKare, greaterThan(0), reason: 'kareler hazır olmadı');
-      expect(o.enCokBellekteKare, lessThanOrEqualTo(5));
+      expect(o.cizilenKare, greaterThan(0), reason: 'sahne çizilmedi');
+      expect(o.goruntuBayt, lessThan(48 << 20));
     }
-    // Açılışın birleştirdiği duvar ve kapı, bu cihazın çizim motorunda site dosyasıyla aynı çıkmalı (Lenovo'da duvar siyah çizilmişti: 2a2406e9).
-    final farklar = <String>[];
-    for (final (ad, koyu, no) in [('duvar', false, null), ('duvar', true, null), ('kapi', false, 0), ('kapi', false, 12), ('kapi', false, 23), ('kapi', true, 12)]) {
-      final f = await saydamFarki(ad, koyu: koyu, no: no);
-      farklar.add('$ad-${koyu ? 'koyu' : 'acik'}${no == null ? '' : '-$no'}=${f.toStringAsFixed(2)}');
-      if (f >= 2) throw TestFailure('açılıştaki görüntü site dosyasından farklı çiziliyor: ${farklar.join(' ')}');
-    }
-    _yaz('AKE_ORTAM|D1 görüntü farkı (255 üzerinden) ${farklar.join(' ')}');
   });
 
-  _madde('D2', 'Eşik Kapısı süresi ve akıcılığı: 24 karenin en az 20\'si çizilir, ilk kare 0,7 sn içinde gelir, toplam en çok 3,5 sn', (t) async {
+  _madde('D2', 'Eşik Kapısı süresi ve akıcılığı: sahnenin en az 60 ayrı ânı çizilir, ilk kare 0,7 sn içinde gelir, toplam en çok 3,5 sn', (t) async {
     final kare = <ui.FrameTiming>[];
     void topla(List<ui.FrameTiming> l) => kare.addAll(l);
     WidgetsBinding.instance.addTimingsCallback(topla);
@@ -821,7 +832,7 @@ void main() {
     if (await sanalCihaz()) throw _Yapilmadi('sanal cihazın ekran kartı yazılımdır, akıcılık ölçümü sayılmaz: $ozet');
     expect(o.hazirMs, lessThanOrEqualTo(700));
     expect(o.toplamMs, inInclusiveRange(2500, 3500));
-    expect(o.cizilenKare, greaterThanOrEqualTo(20));
+    expect(o.cizilenKare, greaterThanOrEqualTo(60)); // 2,6 sn'de saniyede 23 kare; ölçülen sayı özet satırındadır
   });
 
   _madde('D3', 'Öteki açılışlar (AKE, Işık İzi, Ders Yörüngesi, Sayfa Akışı) oynar ve kendiliğinden biter; hareket azaltmada hiçbiri oynamaz', (t) async {
@@ -1435,6 +1446,112 @@ void main() {
       }
     } finally {
       if (ilk == 'acildi') await _surucu('hareket|0', sn: 60);
+    }
+  });
+  // ---- Gerçek sunucu kodu (yalıtılmış #147 önizlemesi) ----
+
+  _madde('F1', 'Yapay hesap #147 önizlemesinde: oturum açık, plan görevi, soru cevabı, yarım teste dönüş ve yanlış defteri sunucuda; ikinci cihaz aynısını görür', (t) async {
+    if (!_agAdresiUygun || _hesapAnahtari.length < 40) throw _Yapilmadi('yapay hesap verilmedi');
+    final baglar = <http.Client>[];
+    Future<UygulamaModeli> cihaz(AyarDeposu ayar) async {
+      final c = http.Client();
+      baglar.add(c);
+      final api = AkeApi(taban: _agAdresi, istemci: c, depo: BellekDeposu(_hesapAnahtari), yenidenDenemeBekleme: const Duration(milliseconds: 400));
+      final m = UygulamaModeli(api, IlerlemeSenkron(api), ayar: ayar)..magaza = SahteMagaza();
+      await m.baslat();
+      return m;
+    }
+
+    Future<UygulamaModeli> ac(AyarDeposu ayar) async {
+      await t.pumpWidget(const SizedBox());
+      await _ondeBildir();
+      final m = await cihaz(ayar);
+      await t.pumpWidget(AkeUygulamasi(model: m));
+      await t.gelsin(_k('sekme-0'), sn: 40, ad: 'ana sayfa');
+      await t.otur(12);
+      return m;
+    }
+
+    try {
+      // Hesap, paket derlendikten sonra önizlemenin test veritabanında açılır: en çok 4 dakika beklenir.
+      final c = http.Client();
+      baglar.add(c);
+      var kod = 0;
+      for (var i = 0; i < 24 && kod != 200; i++) {
+        try {
+          kod = (await c.get(Uri.parse('$_agAdresi/api/hesap/ben'), headers: {'Authorization': 'Bearer $_hesapAnahtari'}).timeout(const Duration(seconds: 15))).statusCode;
+        } catch (_) {
+          kod = 0;
+        }
+        if (kod != 200) await Future<void>.delayed(const Duration(seconds: 10));
+      }
+      if (kod != 200) throw _Yapilmadi('önizlemede yapay hesap açılmadı (yanıt $kod)');
+
+      final ayar = BellekAyar({'acilis': 'kapali'});
+      var m = await ac(ayar);
+      expect(m.kullanici, isNotNull, reason: 'oturum gerçek sunucuda açık');
+
+      // 1 · plan
+      final gorev = 'Cihaz${DateTime.now().millisecondsSinceEpoch % 1000000}';
+      m.menuyeGit(MenuSayfasi.plan);
+      await t.otur(10);
+      await t.bas(_k('plan-ekle'));
+      await t.metin('gorev-metin', gorev);
+      await t.bas(_k('gorev-kaydet'));
+      await t.gelsin(find.text(gorev), sn: 30, ad: 'eklenen görev');
+      await resim('F1-plan');
+      await t.bas(_k('sekme-0'));
+
+      // 2 · ana düğmeden test; önceki cihazdan yarım test kaldıysa yenisi başlatılır
+      final dugme = _k('rota-odagi-eylem');
+      await t.bas(dugme);
+      for (var i = 0; i < 300 && find.textContaining('Soru 1 / ').evaluate().isEmpty; i++) {
+        if (_k('yarim-yeni').evaluate().isNotEmpty) await t.bas(_k('yarim-yeni'));
+        final basla = find.textContaining(RegExp(r'^Başla · \d+ soru hakkı$'));
+        if (basla.evaluate().isNotEmpty) await t.bas(basla);
+        await t.otur(1);
+      }
+      await t.gelsin(find.textContaining('Soru 1 / '), ad: 'ilk soru');
+      final adet = int.parse(t.widget<Text>(find.textContaining('Soru 1 / ').first).data!.split('/').last.trim());
+      // Yanlış defteri için bir yanlış gerekir: hep A seçilir, yanlış çıkınca durulur (en çok testin sondan bir önceki sorusuna kadar).
+      var cevaplanan = 0, yanlis = false;
+      while (!yanlis && cevaplanan < adet - 1) {
+        await t.bas(find.byType(SikCizimi).first, ad: 'A şıkkı');
+        await t.bas(find.text('Cevapla'));
+        await t.gelsin(_k('geri-dogru'), sn: 40, ad: 'cevap sonucu');
+        cevaplanan++;
+        yanlis = !t.widget<Text>(_k('geri-dogru')).data!.contains('Doğru cevap: A)');
+        if (!yanlis && cevaplanan < adet - 1) await t.bas(find.text('Sonraki soru'));
+      }
+      await resim('F1-cevap');
+      expect(yanlis, isTrue, reason: '$cevaplanan sorunun hepsinde A doğru çıktı; yanlış defteri sınanamadı');
+
+      // 3 · uygulama yarım testte kapanır, yeniden açılır ve ana sayfadaki «Sürdür» ile aynı yerden sürer (en yeni yarım test başta gelir)
+      m = await ac(ayar);
+      final surdur = find.byWidgetPredicate((w) => w.key is ValueKey && '${(w.key! as ValueKey).value}'.startsWith('devam-et-'));
+      await t.gelsin(surdur, sn: 30, ad: 'yarım test kartı');
+      await resim('F1-yarim');
+      await t.bas(surdur.first);
+      await t.gelsin(find.text('Soru ${cevaplanan + 1} / $adet'), sn: 30, ad: 'yarım testin sıradaki sorusu');
+
+      // 4 · ikinci cihaz: kendi boş ayarıyla açılır, her şeyi sunucudan okur
+      final ikinci = await cihaz(BellekAyar({'acilis': 'kapali'}));
+      var v = await ikinci.hesapVerisi();
+      for (var i = 0; i < 20 && v.defter.isEmpty; i++) {
+        await Future<void>.delayed(const Duration(seconds: 1));
+        v = await ikinci.hesapVerisi();
+      }
+      expect(v.plan.map((g) => g.metin), contains(gorev), reason: 'plan görevi ikinci cihazda');
+      expect(v.defter, isNotEmpty, reason: 'yanlış, ikinci cihazın defterinde');
+      _yaz('AKE_ORTAM|F1 testte $adet soru, cevaplanan $cevaplanan; ikinci cihazda plan ${v.plan.length}, yanlış defteri ${v.defter.length}');
+      m = await ac(BellekAyar({'acilis': 'kapali'}));
+      m.menuyeGit(MenuSayfasi.yanlis);
+      await t.gelsin(_k('defter-${v.defter.first.id}'), sn: 30, ad: 'ikinci cihazın ekranında yanlış');
+      await resim('F1-defter');
+    } finally {
+      for (final c in baglar) {
+        c.close();
+      }
     }
   });
 }

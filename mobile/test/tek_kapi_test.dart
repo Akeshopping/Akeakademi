@@ -4,7 +4,6 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:ake_akademi/ui/acilis_sahneleri.dart' show saydamBirlestir;
 import 'package:flutter_test/flutter_test.dart';
 
 Future<(ByteData, int, int)> _oku(String yol) async {
@@ -37,39 +36,20 @@ void main() {
     });
   }
 
-  // Açılış kapıyı ve duvarı saydamsız çift dosyadan okur (yavaş tablette saydam WebP on kat geç açılıyor); ekranda aynı görüntü çıkmalıdır.
-  for (final t in ['acik', 'koyu']) {
-    testWidgets('$t tema: açılışın birleştirilmiş görüntüsü site dosyasıyla aynıdır', (w) async {
-      await w.runAsync(() async {
-        for (final (ad, boy) in [for (var i = 0; i < 24; i++) ('kapi-$t-${'$i'.padLeft(2, '0')}', 798), ('duvar-$t', 876)]) {
-          final (asil, en, b) = await _oku('assets/avlu/$ad.webp');
-          expect(b, boy, reason: ad);
-          final k = await (await ui.instantiateImageCodec(File('assets/avlu/cift/$ad.webp').readAsBytesSync())).getNextFrame();
-          expect((k.image.width, k.image.height), (en, (boy + 15) ~/ 16 * 32), reason: ad);
-          final y = saydamBirlestir(k.image, boy), yeni = (await y.toByteData())!;
-          expect((y.width, y.height), (en, boy), reason: ad);
-          var renk = 0, saydamlik = 0, n = 0, enCok = 0;
-          for (var i = 0; i < en * boy * 4; i += 4 * 7) {
-            for (var j = 0; j < 4; j++) {
-              final f = (asil.getUint8(i + j) - yeni.getUint8(i + j)).abs();
-              if (j == 3) saydamlik += f; else renk += f; // ignore: curly_braces_in_flow_control_structures
-              if (f > enCok) enCok = f;
-            }
-            n++;
-          }
-          expect(renk / n / 3, lessThan(2), reason: '$ad: renk farkı (255 üzerinden ortalama)');
-          expect(saydamlik / n, lessThan(1.5), reason: '$ad: saydamlık farkı');
-          expect(enCok, lessThan(40), reason: '$ad: en büyük tek nokta farkı');
-          y.dispose();
-        }
-      });
-    });
-  }
-
   test('site ve uygulama aynı duvar, avlu ve kapı dosyalarını kullanır', () {
     for (final t in ['acik', 'koyu']) {
       for (final a in ['duvar-$t', 'avlu-$t', for (var i = 0; i < 24; i++) 'kapi-$t-${'$i'.padLeft(2, '0')}']) {
         expect(File('assets/avlu/$a.webp').readAsBytesSync(), File('../icons/avlu/$a.webp').readAsBytesSync(), reason: a);
+      }
+    }
+  });
+
+  test('açılışın yüzeyleri siteninkiyle aynıdır ve saydam değildir (yavaş tablette saydam WebP on kat geç açılıyordu)', () {
+    for (final t in ['acik', 'koyu']) {
+      for (final a in [for (final g in ['dar', 'genis']) ...['esik-duvar-$g', 'esik-avlu-$g'], 'esik-zemin', 'esik-kanat', 'saat-isik', 'saat-golge', 'siva-isik', 'siva-golge', 'masa']) {
+        final d = File('assets/avlu/$a-$t.webp').readAsBytesSync();
+        expect(d, File('../icons/avlu/$a-$t.webp').readAsBytesSync(), reason: '$a-$t');
+        expect(String.fromCharCodes(d.sublist(12, 16)), 'VP8 ', reason: '$a-$t: yalın, saydamsız WebP');
       }
     }
   });

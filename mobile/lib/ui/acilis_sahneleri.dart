@@ -388,7 +388,7 @@ class KapiSahne extends AvluSahne {
     }
 
     // 2 · yerdeki ışık: iki kanadın ucundan geçen ışınlar arasında kalan döşeme. Gündüz güneşin yönü, gece avludaki lambanın yeri; kenar ışığın büyüklüğü kadar yumuşar.
-    final yumusak = koyu ? .05 : .016, uy = _ky + _kw * sn;
+    final yumusak = koyu ? .03 : .016, uy = _ky + _kw * sn;
     Offset yer(double x, double y) {
       final f = _uz / (_uz + y);
       return Offset(kx(x * f), ky(_hz - _hz * f));
@@ -401,19 +401,29 @@ class KapiSahne extends AvluSahne {
     }
 
     if (ac > .002) {
-      const n = 10;
+      final n = koyu ? 14 : 8;
       final uc = _kpen - _kw * co;
       c.save();
       c.clipPath(Path()
         ..addRect(Rect.fromLTRB(0, ky(0), w, h * 9))
         ..addPolygon([Offset(kx(-.762), ky(.17)), Offset(kx(.762), ky(.17)), Offset(kx(.832), ky(-.02)), Offset(kx(-.832), ky(-.02))], true)); // yalnız döşeme ve eşik: söveye taşmaz
-      for (var i = 1; i <= n; i++) {
-        final e = yumusak * (1 - 2 * (i - .5) / n);
+      List<Offset>? leke(double e) {
         final (a0, a1) = isin(-uc, -e);
         final (b0, b1) = isin(uc, e);
-        if (a1.dx >= b1.dx) continue;
+        return a1.dx < b1.dx ? [a0, a1, b1, b0] : null;
+      }
+
+      // Işığın tam düştüğü iç bölüm bir kez çizilir; yarı gölge katları yalnız kenar şeritlerini boyar (yavaş tablette aynı döşeme on kez çizilmesin).
+      final ic = leke(-1.4 * yumusak);
+      for (var i = 1; i <= n; i++) {
+        final l = leke(yumusak * (1 - 2 * (i - .5) / n));
+        if (l == null) continue;
+        final yol = Path()
+          ..fillType = PathFillType.evenOdd
+          ..addPolygon(l, true);
+        if (i < n && ic != null) yol.addPolygon(ic, true);
         c.save();
-        c.clipPath(Path()..addPolygon([a0, a1, b1, b0], true));
+        c.clipPath(yol);
         koy(zemin, -3.2, 1.5, -.77, .17, f0, alfa: 1 / (n - i + 1));
         c.restore();
       }

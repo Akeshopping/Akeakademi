@@ -1500,8 +1500,7 @@ void main() {
       await t.bas(_k('gorev-kaydet'));
       await t.gelsin(find.text(gorev), sn: 30, ad: 'eklenen görev');
       await resim('F1-plan');
-      m.menuyeGit(null);
-      await t.otur(10);
+      await t.bas(_k('sekme-0'));
 
       // 2 · ana düğmeden test; önceki cihazdan yarım test kaldıysa yenisi başlatılır
       final dugme = _k('rota-odagi-eylem');
@@ -1527,12 +1526,12 @@ void main() {
       await resim('F1-cevap');
       expect(yanlis, isTrue, reason: '$cevaplanan sorunun hepsinde A doğru çıktı; yanlış defteri sınanamadı');
 
-      // 3 · uygulama yarım testte kapanır, yeniden açılır ve aynı yerden sürer
+      // 3 · uygulama yarım testte kapanır, yeniden açılır ve ana sayfadaki «Sürdür» ile aynı yerden sürer (en yeni yarım test başta gelir)
       m = await ac(ayar);
-      await t.bas(dugme);
-      await t.gelsin(_k('yarim-test'), sn: 30, ad: 'yarım test penceresi');
+      final surdur = find.byWidgetPredicate((w) => w.key is ValueKey && '${(w.key! as ValueKey).value}'.startsWith('devam-et-'));
+      await t.gelsin(surdur, sn: 30, ad: 'yarım test kartı');
       await resim('F1-yarim');
-      await t.bas(_k('yarim-eski'));
+      await t.bas(surdur.first);
       await t.gelsin(find.text('Soru ${cevaplanan + 1} / $adet'), sn: 30, ad: 'yarım testin sıradaki sorusu');
 
       // 4 · ikinci cihaz: kendi boş ayarıyla açılır, her şeyi sunucudan okur

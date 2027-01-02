@@ -49,7 +49,7 @@ export function baslat({ kavram, sure = 2.6, kur, fov = 35, yolculuk = false }) 
   const sinema = /[?&]sinema/.test(location.search);
   /* &son=…: sahne ve marka finali bu ana sığar (duvar saati). Süre üçte bir finale, kalanı sahneye ayrılır; yavaş aygıtta sahne uzamaz, kare atlar */
   const son5 = sinema ? +(/[?&]son=(\d+)/.exec(location.search) || [])[1] || 0 : 0, finalMs = son5 ? 1500 : 3000;
-  const haber = m => { if (!sinema) return; try { parent.postMessage({ ake: m }, location.origin); } catch (e) { } };
+  const haber = (m, oynamadi) => { if (!sinema) return; try { parent.postMessage(oynamadi ? { ake: m, oynamadi: true } : { ake: m }, location.origin); } catch (e) { } };
   const cv = $("#sahne"), ust = $(".ust"), atla = $(".atla"), gyazi = $(".gecis-yazi"), kutu = $(".acilis .metin-kutu");
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: !mobil, powerPreference: "high-performance" }); }
@@ -88,8 +88,8 @@ export function baslat({ kavram, sure = 2.6, kur, fov = 35, yolculuk = false }) 
     document.body.appendChild(m); void m.offsetWidth; m.classList.add("on"); if (son5) setTimeout(() => { gorunur = false; }, 260);   /* logo sahneyi örttü: arkada çizim sürmez */
     setTimeout(bitir, son5 ? Math.max(0, Math.min(finalMs, son5 - Date.now())) : finalMs);
   }
-  function acilisBitir(kaydet, hizli) {
-    if (son5 && hizli) { oynuyor = false; gorunur = false; kapandi = true; haber("acilis-bitti"); return; }   /* süresi dolan açılış bir kare daha çizmez: yavaş aygıtta o kare sayfayı yarım saniye tutar */
+  function acilisBitir(kaydet, hizli, oynamadi) {
+    if (son5 && hizli) { oynuyor = false; gorunur = false; kapandi = true; haber("acilis-bitti", oynamadi); return; }   /* süresi dolan açılış bir kare daha çizmez: yavaş aygıtta o kare sayfayı yarım saniye tutar */
     oynuyor = false; D.classList.remove("oynuyor", "kilit"); setTimeout(() => kutu && kutu.classList.add("serbest"), 1000); durum.g = 1; if (kaydet !== false && !sinema) depo(anahtar, "goruldu");
     if (sinema && !azHareket && !hizli) markaFinali(() => haber("acilis-bitti")); else haber("acilis-bitti");
     if (yolculuk && !azHareket && !sinema) { calismayaGit(); const c = $("#calisma"); if (c) { c.classList.add("gir"); setTimeout(() => c.classList.remove("gir"), 1200); } }
@@ -97,7 +97,7 @@ export function baslat({ kavram, sure = 2.6, kur, fov = 35, yolculuk = false }) 
   }
   function acilisOyna() { if (azHareket) { acilisBitir(false); return; }
     /* Sahne hazırlanırken süre bittiyse (bitişe 1,3 saniyeden az kaldıysa) hiç oynamaz: ilk kare en pahalı olandır */
-    if (son5 && son5 - Date.now() < 1300) { acilisBitir(undefined, true); return; }
+    if (son5 && son5 - Date.now() < 1300) { acilisBitir(undefined, true, true); return; }
     durum.g = 0; acilisBasi = 0; acilisT = 0; oynuyor = true; D.classList.add("oynuyor"); if (yolculuk) D.classList.add("kilit"); scrollTo({ top: 0, behavior: "instant" }); calistir(); }
   atla.addEventListener("click", () => acilisBitir(undefined, true));
   addEventListener("keydown", e => { if (e.key === "Escape" && oynuyor) acilisBitir(undefined, true); });

@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 01-02 13:38:55.001 I/flutter ( 6417): 03:41 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+13:39:03 qemu_pid=4239 durum=S rss_kB=7182772 thread=108 adb=device host_bos_MB=3108 swap_kullanilan_MB=389 yuk=4.08 disk_bos_MB=70751
+--- kayıp kanıtı (tani-kayip-1180-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+01-02 13:39:02.171 D/DocumentsApplication( 6820): OverlayManager.setEnabled() result: true
+01-02 13:39:02.172 I/ActivityManager(  544): Killing 2282:com.google.android.contacts/u0a154 (adj 925): empty #17
+01-02 13:39:02.173 I/ActivityManager(  544): Killing 1960:com.google.android.youtube/u0a138 (adj 935): empty #18
+01-02 13:39:02.180 I/libprocessgroup(  544): Successfully killed process cgroup uid 10154 pid 2282 in 5ms
+01-02 13:39:02.199 I/MediaSessionStack(  544): removeSession | record: com.google.android.youtube/YouTube playerlib (userId=0)
+01-02 13:39:02.199 D/ConnectivityService(  544): releasing NetworkRequest [ REQUEST id=39, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10138 RequestorUid: 10138 RequestorPkg: 
+01-02 13:39:02.200 D/ConnectivityService(  544): releasing NetworkRequest [ REQUEST id=44, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10138 RequestorUid: 10138 RequestorPkg: 
+01-02 13:39:02.200 D/ConnectivityService(  544): releasing NetworkRequest [ REQUEST id=47, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10138 RequestorUid: 10138 RequestorPkg: 
+01-02 13:39:02.200 D/ConnectivityService(  544): releasing NetworkRequest [ REQUEST id=49, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10138 RequestorUid: 10138 RequestorPkg: 
+01-02 13:39:02.200 V/MediaPlayerList( 1117): onActiveSessionsChanged: number of controllers: 1
+01-02 13:39:02.201 D/MediaPlayerList( 1117): onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+01-02 13:39:02.202 I/MediaPlayerList( 1117): sendMediaUpdate: Creating a one item queue for a player with no queue
+01-02 13:39:02.202 D/DisplayManagerService(  544): Drop pending events for gone uid 10138
+01-02 13:39:02.202 D/MediaPlayerList( 1117): sendMediaUpdate state=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=44176, actions=2409991, custom actions=[Action:mNam
+01-02 13:39:02.202 D/AvrcpTargetJni( 1117): sendMediaUpdateNative
+01-02 13:39:02.202 I/bt_stack( 1117): [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=0 :  queue=0
+01-02 13:39:02.206 V/MediaPlayerList( 1117): onActiveSessionsChanged: number of controllers: 1
+01-02 13:39:02.206 D/MediaPlayerList( 1117): onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+01-02 13:39:02.207 I/Zygote  (  358): Process 1960 exited due to signal 9 (Killed)
+01-02 13:39:02.213 D/DisplayManagerService(  544): Drop pending events for gone uid 10154
+01-02 13:39:02.217 I/Zygote  (  358): Process 2282 exited due to signal 9 (Killed)
+01-02 13:39:02.241 I/libprocessgroup(  544): Successfully killed process cgroup uid 10138 pid 1960 in 3ms
+01-02 13:39:02.303 D/CompatibilityChangeReporter(  544): Compat change id reported: 172251878; UID 10120; state: ENABLED
+01-02 13:39:02.304 D/TileServices(  913): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+01-02 13:39:02.358 I/ActivityManager(  544): Killing 4544:com.google.android.apps.messaging/u0a131 (adj 925): empty #17
+01-02 13:39:02.377 I/libprocessgroup(  544): Successfully killed process cgroup uid 10131 pid 4544 in 18ms
+01-02 13:39:02.383 D/ConnectivityService(  544): releasing NetworkRequest [ REQUEST id=120, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg:
+01-02 13:39:02.383 I/Zygote  (  358): Process 4544 exited due to signal 9 (Killed)
+01-02 13:39:03.018 D/EGL_emulation( 1191): app_time_stats: avg=133.09ms min=4.77ms max=532.99ms count=8
+01-02 13:39:03.020 W/adbd    (  434): timeout expired while flushing socket, closing

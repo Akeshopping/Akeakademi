@@ -1,0 +1,36 @@
+01-02 05:08:47.804 32138 32161 I TestRunner: started: D6 · Yazı boyutu "Çok büyük" seçilir, kaydedilir, ana ekranlar taşmaz(com.akeakademi.ake_akademi.CihazListesiTest)
+01-02 05:08:47.805  1405  1405 W ActivityManager: Scheduling restart of crashed service com.google.android.tts/com.google.android.apps.speech.tts.googletts.service.GoogleTtsService in 1076100ms for always
+01-02 05:08:47.806  1405  1405 W ActivityManager: Exception when starting service com.google.android.tts/com.google.android.apps.speech.tts.googletts.service.GoogleTtsService
+01-02 05:08:47.806  1405  1405 W ActivityManager: android.os.DeadObjectException
+01-02 05:08:47.806  1405  1405 W ActivityManager: 	at android.os.BinderProxy.transactNative(Native Method)
+01-02 05:08:47.806  1405  1405 W ActivityManager: 	at android.os.BinderProxy.transact(BinderProxy.java:596)
+01-02 05:08:47.806  1405  1405 W ActivityManager: 	at android.app.IApplicationThread$Stub$Proxy.scheduleCreateService(IApplicationThread.java:1441)
+01-02 05:08:47.806  1405  1405 W ActivityManager: 	at com.android.server.am.ActiveServices.realStartServiceLocked(ActiveServices.java:6243)
+01-02 05:08:47.806  1405  1405 W ActivityManager: 	at com.android.server.am.ActiveServices.bringUpServiceInnerLocked(ActiveServices.java:5962)
+01-02 05:08:47.806  1405  1405 W ActivityManager: 	at com.android.server.am.ActiveServices.bringUpServiceLocked(ActiveServices.java:5868)
+01-02 05:08:47.806  1405  1405 W ActivityManager: 	at com.android.server.am.ActiveServices.bindServiceLocked(ActiveServices.java:4394)
+01-02 05:08:47.806  1405  1405 W ActivityManager: 	at com.android.server.am.ActivityManagerService.bindServiceInstance(ActivityManagerService.java:15091)
+01-02 05:08:47.806  1405  1405 W ActivityManager: 	at com.android.server.am.ActivityManagerService.bindServiceInstance(ActivityManagerService.java:15051)
+01-02 05:08:47.806  1405  1405 W ActivityManager: 	at android.app.ContextImpl.bindServiceCommon(ContextImpl.java:2197)
+01-02 05:08:47.806  1405  1405 W ActivityManager: 	at android.app.ContextImpl.bindService(ContextImpl.java:2074)
+01-02 05:08:47.806  1405  1405 W ActivityManager: 	at com.android.internal.infra.ServiceConnector$Impl.bindService(ServiceConnector.java:343)
+01-02 05:08:47.806  1405  1405 W ActivityManager: 	at com.android.internal.infra.ServiceConnector$Impl.enqueueJobThread(ServiceConnector.java:462)
+01-02 05:08:47.806  1405  1405 W ActivityManager: 	at com.android.internal.infra.ServiceConnector$Impl.lambda$enqueue$1(ServiceConnector.java:445)
+01-02 05:08:47.806  1405  1405 W ActivityManager: 	at com.android.internal.infra.ServiceConnector$Impl.$r8$lambda$lLAZkr-jbvFVCtuzKDExBq3avbQ(Unknown Source:0)
+01-02 05:08:47.806  1405  1405 W ActivityManager: 	at com.android.internal.infra.ServiceConnector$Impl$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+01-02 05:08:47.806  1405  1405 W ActivityManager: 	at android.os.Handler.handleCallback(Handler.java:959)
+01-02 05:08:47.806  1405  1405 W ActivityManager: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+01-02 05:08:47.806  1405  1405 W ActivityManager: 	at android.os.Looper.loopOnce(Looper.java:233)
+01-02 05:08:47.806  1405  1405 W ActivityManager: 	at android.os.Looper.loop(Looper.java:318)
+01-02 05:08:47.806  1405  1405 W ActivityManager: 	at com.android.server.SystemServer.run(SystemServer.java:1043)
+01-02 05:08:47.806  1405  1405 W ActivityManager: 	at com.android.server.SystemServer.main(SystemServer.java:700)
+01-02 05:08:47.806  1405  1405 W ActivityManager: 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 05:08:47.806  1405  1405 W ActivityManager: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:605)
+01-02 05:08:47.806  1405  1405 W ActivityManager: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:940)
+01-02 05:08:47.807  1405  3288 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+01-02 05:08:47.808  1405  3288 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+01-02 05:08:47.808  1405  3288 D InetDiagMessage: Destroyed live tcp sockets for uids={10167} in 7ms
+01-02 05:08:47.808  1405  3288 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+01-02 05:08:47.809  1405  3288 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+01-02 05:08:47.809  1405  3288 D InetDiagMessage: Destroyed live tcp sockets for uids={20167} in 1ms
+01-02 05:08:47.810 32138 32161 I TestRunner: finished: D6 · Yazı boyutu "Çok büyük" seçilir, kaydedilir, ana ekranlar taşmaz(com.akeakademi.ake_akademi.CihazListesiTest)

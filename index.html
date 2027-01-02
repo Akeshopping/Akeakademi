@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="YKS 2027'ye hazırlanan öğrenciler için soru bankası, canlı TYT-AYT denemeleri, arkadaş ligi, kişisel AI öğretmen, yanlış defteri ve çalışma planı.">
 <script>try{var t=localStorage.getItem("ake.tema"),f=localStorage.getItem("ake.yazi"),d=document.documentElement;t=t==="dark"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";d.setAttribute("data-theme",t);if(f==="l"||f==="xl")d.setAttribute("data-fs",f);var p=localStorage.getItem("ake.pal");if(p==="zumrut"||p==="lavanta"||p==="bakir")d.setAttribute("data-pal",p);var sy=localStorage.getItem("ake.saydam"),sv=localStorage.getItem("ake.saydamSv");d.setAttribute("data-saydam",sy==="off"?"off":(sv==="belirgin"?"belirgin":"dengeli"));d.setAttribute("data-cam",sy==="off"?"opak":(sv==="belirgin"?"berrak":"dengeli"));var kn=localStorage.getItem("ake.kontrast");if(kn==="yuksek"||(kn===null&&window.matchMedia&&matchMedia("(prefers-contrast: more)").matches))d.setAttribute("data-kontrast","yuksek");var oc=JSON.parse(localStorage.getItem("ake.ozelcss")||"null");if(oc&&oc[t==="dark"?"d":"l"])d.style.cssText+=oc[t==="dark"?"d":"l"];}catch(e){}</script>
+<script>/* İlk açılış bu ziyarette oynayacaksa sahnesi sayfa inerken istenir; oynamayacaksa hiçbir dosyası inmez. Koşullar atlGoruldu/atlHareketAz, adlar acilis/avlu/acilis.js ile aynıdır (tests/acilis-ilk-web.mjs). */
+try{(function(){var g=function(k){return localStorage.getItem(k)},q=function(m){return window.matchMedia&&matchMedia(m).matches},k=g("ake.acilisSiklik"),a=g("ake.acilis")||"esik",n=new Date(),h=g("ake.hareket");
+if(h==="az"||h==="off"||q("(prefers-reduced-motion: reduce)")||k==="kapali"||/^#(odak|yonetim)/.test(location.hash))return;
+if(k==="her"?sessionStorage.getItem("ake.acilisOturum")==="1":k==="gun"?g("ake.acilisGun")===n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2):g("ake.acilis.goruldu")||g("ake.intro3d")||g("ake.intro"))return;
+var t=g("ake.tema"),c=t==="dark"||(t==="auto"&&q("(prefers-color-scheme: dark)"))?"koyu":"acik",d=innerWidth<2*Math.max(innerWidth/11.4,innerHeight/3.7)?"dar":"genis",L={esik:["esik-duvar-"+d,"esik-avlu-"+d,"esik-zemin","esik-kanat"],iz:["siva-golge","siva-isik"],yogunlas:["saat-isik","saat-golge"],sayfa:["masa"]}[a];if(!L)return;
+window.__akeAc={};var j=document.createElement("script");j.async=true;j.src="/acilis/avlu/acilis.js";window.__akeAcJs=j;document.head.appendChild(j);
+L.forEach(function(x){var i=new Image();i.decoding="async";i.src="/icons/avlu/"+x+"-"+c+".webp";window.__akeAc[x+"-"+c]=i})})()}catch(e){}</script>
 <meta name="theme-color" content="#F4F2EC">
 <link rel="manifest" href="/manifest.webmanifest?v=ritim1">
 <link rel="icon" href="/favicon.ico?v=ritim1" sizes="any">
@@ -8616,7 +8623,7 @@ function okumaKart() { return `<section class="card ayar"><h2>Okuma ve erişileb
 function hareketKart() { return `<section class="card ayar"><h2>Hareket ve açılış</h2>
     <div class="erisim-row"><div><b>Arayüz hareketleri</b><p class="small muted">Azaltılmışta kayan ve dönen hareketler durur, yumuşak renk geçişleri kalır. Kapalıda hiçbir geçiş olmaz.</p></div>${segSec("hareket", ERISIM.hareket, [["on", "Normal"], ["az", "Azaltılmış"], ["off", "Kapalı"]])}</div>
     <div class="erisim-blok"><b>Açılış animasyonu</b><div class="ake-acilis-secim" role="group" aria-label="Açılış animasyonu seçimi">${[["esik", "Eşik Kapısı", "Avluya açılır"], ["iz", "Işık İzi", "Duvara vuran ışık"], ["yogunlas", "Ders Yörüngesi", "Güneş saati"], ["sayfa", "Sayfa Akışı", "Kitapçık döner"], ["klasik", "Önceki kapı", "3B, daha ağır"]].map(([k, ad, aciklama]) => `<button type="button" class="ake-acilis-kart${ERISIM.acilis === k ? " on" : ""}" data-a="erisim" data-k="acilis" data-v="${k}" aria-pressed="${ERISIM.acilis === k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ACILIS_IK[k]}</svg><span><strong>${ad}</strong><small>${aciklama}</small></span></button>`).join("")}</div>
-      <div><button type="button" class="btn" data-a="acilisOnizle">${icon("oynat")}Önizle</button></div></div>
+      <div><button type="button" class="btn" data-a="acilisOnizle">${icon("oynat")}Açılışı izle</button></div></div>
     <div class="erisim-blok"><b id="siklik-ad">Ne zaman oynasın?</b><div class="sec-liste" role="group" aria-labelledby="siklik-ad">${[["ilk", "Yalnızca ilk ziyaret"], ["gun", "Her gün ilk giriş"], ["her", "Her giriş"], ["kapali", "Animasyonu kapat"]].map(([k, ad]) => `<button type="button" data-a="erisim" data-k="siklik" data-v="${k}" aria-pressed="${acilisSiklik() === k}"><i aria-hidden="true"></i><span>${ad}${k === "ilk" ? ` <small>varsayılan</small>` : ""}</span></button>`).join("")}</div>${atlHareketAz() ? `<p class="small muted">Hareket azaltıldığı ya da kapatıldığı için açılış şu an oynatılmaz; seçimin saklanır.</p>` : ""}</div></section>`; }
 function sesKart() {
   const ses = !!window.speechSynthesis;
@@ -11359,59 +11366,66 @@ const ATLAS = (function () {
 /* Eşik 2.2 açılışları: /acilis/avlu/acilis.js tek tuvalde oynatır (Eşik Kapısı, Işık İzi, Ders Yörüngesi, Sayfa Akışı).
    Görseller 1,8 sn içinde hazır değilse açılış sessizce atlanır; sayfa hiçbir durumda bekletilmez. Önceki 3B kapı "klasik" seçeneğiyle durur. */
 const LOGO_CIZIM = LOGO_NO === 6 ? { w: 82, h: 100, d: "M0 100V59.03A63 63 0 0 1 41 0A63 63 0 0 1 82 59.03V100ZM38.5 29L43.5 29L50.6 57L31.4 57ZM28.36 69L53.64 69L61.5 100L20.5 100Z" } : { w: 52, h: 54, d: "M0 54V26A26 26 0 0 1 26 0H52V54z M19 22v28h6V39.5l14.5 14.5H48L30 35.5 48 16.5v-.1h-8.3L25 32V22z" };
-/* Kendiliğinden oynayan açılış, sayfa istendikten en geç 5 sn sonra kapanmış olur. Sığmayacaksa hiç başlamaz; Ayarlar'daki önizleme tam boydur */
-const ACILIS_SINIR = 5000, AVLU_SURE = 3100, AVLU_KAPANIS = 420, KLASIK_PAY = 2200;   /* KLASIK_PAY: 3B çizim ana iş parçacığını geciktirse de kapanış 5 sn'ye sığar */
+/* Kendiliğinden oynayan açılış, sayfa istendikten (arka planda açılan sekmede: görünür olduktan) en geç 5 sn sonra kapanmış olur. Sahne geç hazırlanırsa kalan
+   süreye sığacak kadar hızlanır (en çok yüzde 30); o da yetmezse oynamaz ve ana sayfa açılır. Ayarlar'daki «Açılışı izle» tam boydur. */
+const ACILIS_SINIR = 5000, AVLU_SURE = { esik: 3100, iz: 2700, yogunlas: 2900, sayfa: 3000 }, AVLU_ENAZ = .7, AVLU_KAPANIS = 420, KLASIK_PAY = 2200;   /* KLASIK_PAY: 3B çizim ana iş parçacığını geciktirse de kapanış 5 sn'ye sığar */
+const acilisGecen = () => performance.now() - (window.__acilisBas || 0);
 function avluAcilis(tur, zorla) {
-  if (document.getElementById("atlIntro") || !["esik", "iz", "yogunlas", "sayfa"].includes(tur)) return false;
-  const yer = zorla ? 1e9 : ACILIS_SINIR - performance.now() - AVLU_KAPANIS - 80;   /* sahne ve kapanış için kalan süre */
-  if (yer < AVLU_SURE + 250) { window.__atl3d = 1; return true; }   /* sayfa geç geldi: ana sayfa beklemeden görünür, açılış bir sonraki ziyarete kalmaz */
-  window.__atl3d = 1; try { LS.set("ake.intro3d", "1"); } catch (e) { }
+  if (document.getElementById("atlIntro") || !AVLU_SURE[tur]) return false;
+  const son = ACILIS_SINIR - AVLU_KAPANIS - 80, enAz = AVLU_SURE[tur] * AVLU_ENAZ, kalan = () => zorla ? Infinity : son - acilisGecen();   /* kalan: sahnenin bitmesi gereken âna kadar */
+  window.__atl3d = 1; window.__acilisOlcum = null;
+  let deneme = +LS.get("ake.acilisDeneme") || 0;   /* art arda yüklenemeyen açılış sayısı */
+  const olmadi = () => { if (!zorla) LS.set("ake.acilisDeneme", String(deneme + 1)); };
+  if (kalan() < enAz) { olmadi(); return true; }   /* sayfa geç geldi: ana sayfa beklemeden görünür. Oynamayan açılış "görüldü" sayılmaz, sıradaki ziyarette denenir */
   const ov = document.createElement("div"); ov.id = "atlIntro"; ov.className = "av-ac"; ov.setAttribute("role", "status"); ov.setAttribute("aria-label", "AKE Akademi açılış animasyonu");
   ov.innerHTML = `<div class="av-ac-sahne"></div><button type="button" class="av-ac-atla">Animasyonu geç</button>`; document.body.appendChild(ov);
-  let bitti = false, oyun = null, hazir = false;
-  const kapat = () => { if (bitti) return; bitti = true; clearTimeout(z1); clearTimeout(z2); document.removeEventListener("keydown", tus); ov.classList.add("out"); setTimeout(() => { if (oyun) oyun.durdur(); ov.remove(); }, 420); };
-  const tus = e => { if (e.key === "Escape") kapat(); };
-  ov.querySelector(".av-ac-atla").addEventListener("click", kapat); document.addEventListener("keydown", tus);
-  const z1 = setTimeout(() => { if (!hazir) kapat(); }, Math.min(1800, yer - AVLU_SURE)), z2 = setTimeout(kapat, Math.min(6500, yer));
+  let bitti = false, oyun = null, hazir = false, oynadi = false, z2 = 0;
+  const goruldu = () => { oynadi = true; atlGorulduYaz(); LS.set("ake.intro3d", "1"); LS.del("ake.acilisDeneme"); };   /* sahne ekranda ilerledi ya da öğrenci geçti */
+  /* neden: tamam · gec (öğrenci geçti) · yuk (sahne gelmedi) · sure */
+  const kapat = neden => { if (bitti) return; bitti = true; clearTimeout(z1); clearTimeout(z2); document.removeEventListener("keydown", tus);
+    if (neden === "gec") goruldu(); else if (!oynadi) olmadi();
+    ov.classList.add("out"); setTimeout(() => { if (oyun) oyun.durdur(); ov.remove(); }, AVLU_KAPANIS); if (neden === "yuk" && zorla) toast("Animasyon yüklenemedi. Bağlantını kontrol edip yeniden dene."); };
+  const tus = e => { if (e.key === "Escape") kapat("gec"); };
+  ov.querySelector(".av-ac-atla").addEventListener("click", () => kapat("gec")); document.addEventListener("keydown", tus);
+  const z1 = setTimeout(() => { if (!hazir) kapat("yuk"); }, zorla ? 9000 : Math.min(deneme >= 3 ? 400 : 1800, kalan() - enAz));
   const st = getComputedStyle(document.documentElement), ren = a => st.getPropertyValue(a).trim();
-  const basla = () => { if (bitti) return; try { oyun = window.AvluAcilis.oynat(ov.firstChild, { tur, koyu: koyuMu(), zemin: ren("--paper"), murekkep: ren("--ink"), logo: LOGO_CIZIM, hazir: () => { hazir = true; ov.classList.add("hazir"); }, bitti: say => { window.__acilisOlcum = say; kapat(); } }); } catch (e) { kapat(); } };
-  if (window.AvluAcilis) basla(); else { const b = document.createElement("script"); b.src = "/acilis/avlu/acilis.js"; b.onload = basla; b.onerror = kapat; document.head.appendChild(b); }
+  const basla = () => { if (bitti) return; try { oyun = window.AvluAcilis.oynat(ov.firstChild, { tur, koyu: koyuMu(), zemin: ren("--paper"), murekkep: ren("--ink"), logo: LOGO_CIZIM,
+    hazir: () => { const k = kalan(); if (bitti || k < enAz) { kapat("yuk"); return 0; } hazir = true; clearTimeout(z1); z2 = setTimeout(() => kapat("sure"), Math.min(AVLU_SURE[tur] + 1500, k)); ov.classList.add("hazir"); return Math.min(1, k / AVLU_SURE[tur]); },
+    basladi: goruldu, bitti: say => { if (say.n) window.__acilisOlcum = say; kapat(say.n ? "tamam" : "yuk"); } }); } catch (e) { kapat("yuk"); } };
+  if (window.AvluAcilis) basla(); else { let b = window.__akeAcJs; window.__akeAcJs = null; if (!b) { b = document.createElement("script"); b.src = "/acilis/avlu/acilis.js"; document.head.appendChild(b); } b.addEventListener("load", basla); b.addEventListener("error", () => kapat("yuk")); }
   return true;
 }
 function atl3dAcilis(zorla) {
   window.__atl3d = 1; /* sayfa her yenilendiğinde bir kez oynar; uygulama içi gezintide tekrarlanmaz */
   try {
-    if (!zorla && ACILIS_SINIR - performance.now() < KLASIK_PAY + 1100) return false;   /* sayfa geç geldiyse açılış beklemeyi uzatmaz */
+    if (!zorla && ACILIS_SINIR - acilisGecen() < KLASIK_PAY + 1100) return false;   /* sayfa geç geldiyse açılış beklemeyi uzatmaz */
     const c = document.createElement("canvas"), g = c.getContext("webgl2") || c.getContext("webgl"); if (!g) return false;
     /* ekran kartı yoksa tarayıcı sahneyi işlemciyle çizer, sayfa uzun süre takılır: kendiliğinden açılmaz */
     if (!zorla) { const e = g.getExtension("WEBGL_debug_renderer_info"); if (/swiftshader|llvmpipe|software|basic render/i.test(String(g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER)))) return false; }
     if (!window.postMessage || !("onmessage" in window)) return false;
   } catch (e) { return false; }
-  try { LS.set("ake.intro3d", "1"); } catch (e) { }
   const ov = document.createElement("div"); ov.className = "atl-intro3d"; ov.id = "atlIntro"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "AKE Akademi açılışı");
-  const fr = document.createElement("iframe"); fr.src = "/acilis/sinema/?sinema=1" + (zorla ? "" : "&son=" + Math.round(performance.timeOrigin + ACILIS_SINIR - KLASIK_PAY)); fr.title = "AKE Akademi açılış animasyonu"; fr.setAttribute("aria-hidden", "true"); fr.tabIndex = -1;
+  const fr = document.createElement("iframe"); fr.src = "/acilis/sinema/?sinema=1" + (zorla ? "" : "&son=" + Math.round(performance.timeOrigin + (window.__acilisBas || 0) + ACILIS_SINIR - KLASIK_PAY)); fr.title = "AKE Akademi açılış animasyonu"; fr.setAttribute("aria-hidden", "true"); fr.tabIndex = -1;
   ov.appendChild(fr); document.body.appendChild(ov);
   let bitti = false, hazir = false;
-  const kapat = () => { if (bitti) return; bitti = true; clearTimeout(zt); window.removeEventListener("message", mh); document.removeEventListener("keydown", kd); ov.classList.add("out"); setTimeout(() => ov.remove(), !zorla && performance.now() > 3500 ? 120 : 600); };   /* geç kalan kapanış solmayı beklemez */
-  const mh = e => { if (e.origin !== location.origin || !e.data) return; if (e.data.ake === "acilis-hazir") hazir = true; if (e.data.ake === "acilis-bitti") kapat(); };
-  const kd = e => { if (e.key === "Escape") kapat(); };
+  const kapat = gordu => { if (bitti) return; bitti = true; if (gordu === true) { atlGorulduYaz(); LS.set("ake.intro3d", "1"); } clearTimeout(zt); window.removeEventListener("message", mh); document.removeEventListener("keydown", kd); ov.classList.add("out"); setTimeout(() => ov.remove(), !zorla && acilisGecen() > 3500 ? 120 : 600); };   /* geç kalan kapanış solmayı beklemez */
+  const mh = e => { if (e.origin !== location.origin || !e.data) return; if (e.data.ake === "acilis-hazir") hazir = true; if (e.data.ake === "acilis-bitti") kapat(!e.data.oynamadi); };
+  const kd = e => { if (e.key === "Escape") kapat(true); };
   window.addEventListener("message", mh); document.addEventListener("keydown", kd);
   /* Açılış ilk eylemi geciktirmez: çerçeve yüklendikten sonra 3 sn içinde hazır olmazsa sessizce kapat; en geç ACILIS_SINIR (önizlemede 9 sn) */
-  const zt = setTimeout(kapat, zorla ? 9000 : ACILIS_SINIR - KLASIK_PAY - performance.now()); fr.addEventListener("load", () => setTimeout(() => { if (!hazir) kapat(); }, 3000));
-  fr.addEventListener("error", kapat);
+  const zt = setTimeout(() => kapat(hazir), zorla ? 9000 : ACILIS_SINIR - KLASIK_PAY - acilisGecen()); fr.addEventListener("load", () => setTimeout(() => { if (!hazir) kapat(); }, 3000));
+  fr.addEventListener("error", () => kapat());
   return true;
 }
 function atlIntro(zorla) {
   if (document.getElementById("atlIntro")) return;
   if (!zorla && atlGoruldu()) return;
-  if (!atlHareketAz()) atlGorulduYaz();
   if (!atlHareketAz() && (zorla || !window.__atl3d) && avluAcilis(ERISIM.acilis, zorla)) return;
-  let goru3d = false, gorduyse = false; try { goru3d = !!LS.get("ake.intro3d"); gorduyse = !!LS.get("ake.intro"); } catch (e) { }
   if (!atlHareketAz() && (zorla || !window.__atl3d) && atl3dAcilis(zorla)) return;
   if (!zorla && atlHareketAz()) return;
-  try { LS.set("ake.intro", "1"); } catch (e) { }
   const mob = atlMobil(), T = mob ? 2.3 : 2.9, N = mob ? 46 : 90;
-  if (!zorla && ACILIS_SINIR - performance.now() < T * 1000 + 500) return;
+  if (!zorla && ACILIS_SINIR - acilisGecen() < T * 1000 + 500) return;
+  atlGorulduYaz(); LS.set("ake.intro", "1");   /* bu sahne dosya beklemez */
   const ov = document.createElement("div"); ov.className = "atl-intro"; ov.id = "atlIntro";
   ov.innerHTML = `<canvas aria-hidden="true"></canvas><div class="lg" aria-hidden="true"><b>AKE AKADEMİ</b><small>YKS 2027</small></div><button type="button" class="atl-skip">Animasyonu geç</button>`;
   document.body.appendChild(ov);
@@ -11448,7 +11462,7 @@ function atlIntro(zorla) {
   raf = requestAnimationFrame(step);
 }
 /* ana sayfa dahil her sayfada: sayfa her yenilendiğinde 3B açılışı oynat */
-/* Açılış politikası: varsayılan YALNIZ ilk ziyaret; kullanıcı Ayarlar'dan "her gün ilk giriş", "her giriş" (sekme oturumunda bir kez; yenilemede tekrar etmez) ya da "kapalı" seçebilir. Eski kayıtlar (ake.intro / ake.intro3d) da "görüldü" sayılır. "Önizle" (zorla) her zaman çalışır. */
+/* Açılış politikası: varsayılan YALNIZ ilk ziyaret; kullanıcı Ayarlar'dan "her gün ilk giriş", "her giriş" (sekme oturumunda bir kez; yenilemede tekrar etmez) ya da "kapalı" seçebilir. Eski kayıtlar (ake.intro / ake.intro3d) da "görüldü" sayılır. "Görüldü", açılış oynayınca ya da öğrenci geçince yazılır; sahne yüklenemeden atlanan açılış sayılmaz. "Açılışı izle" (zorla) her zaman çalışır. */
 const acilisSiklik = () => ["gun", "her", "kapali"].includes(ERISIM.siklik) ? ERISIM.siklik : "ilk";
 function atlGoruldu() {
   try {
@@ -11459,7 +11473,14 @@ function atlGoruldu() {
   } catch (e) { return acilisSiklik() !== "ilk"; }
 }
 function atlGorulduYaz() { try { LS.set("ake.acilis.goruldu", "1"); LS.set("ake.acilisGun", dayKey()); sessionStorage.setItem("ake.acilisOturum", "1"); } catch (e) { } }
-function atl3dIlk() { if (window.__atl3d || document.getElementById("atlIntro") || atlHareketAz() || atlGoruldu()) return; atlGorulduYaz(); if (avluAcilis(ERISIM.acilis)) return; atl3dAcilis(); }
+function atl3dIlk() {
+  if (window.__atl3d || document.getElementById("atlIntro") || atlHareketAz() || atlGoruldu()) return;
+  if (document.hidden) {   /* arka planda açılan sekme: açılış, öğrenci sekmeye geçince oynar */
+    if (!window.__acilisBek) { window.__acilisBek = 1; document.addEventListener("visibilitychange", function gor() { if (document.hidden) return; document.removeEventListener("visibilitychange", gor); window.__acilisBas = performance.now(); if (!["tanitim", "odak"].includes(route()) && !(RUN && UI.inRun)) atl3dIlk(); }); }
+    return;
+  }
+  if (!avluAcilis(ERISIM.acilis)) atl3dAcilis();
+}
 function atlKur() { if (route() !== "tanitim") return; ATLAS.mount(); atlIntro(false); }
 
 Object.assign(OZ_ACT, {
@@ -11470,7 +11491,7 @@ Object.assign(OZ_ACT, {
   atlTema() { const s = { auto: "light", light: "dark", dark: "auto" }; erisimSet("tema", s[ERISIM.tema] || "dark"); },
   atlHareket() { erisimSet("hareket", ERISIM.hareket === "on" ? "off" : "on"); },
   atlIntro() { atlIntro(true); },
-  acilisOnizle() { if (atlHareketAz()) { toast("Önizleme için arayüz hareketlerini Normal yap."); return; } atlIntro(true); }
+  acilisOnizle() { if (atlHareketAz()) { toast("Açılışı izlemek için arayüz hareketlerini Normal yap."); return; } atlIntro(true); }
 });
 /* ---------- site ayarları, Premium ve yasal metinler ---------- */
 const IN_CLAUDE = CLAUDE_PANELI;

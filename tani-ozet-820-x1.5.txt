@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 01-02 13:37:32.615 I/flutter ( 6184): 03:28 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+13:37:39 qemu_pid=4165 durum=S rss_kB=6934640 thread=101 adb=device host_bos_MB=2597 swap_kullanilan_MB=2536 yuk=3.79 disk_bos_MB=74521
+--- kayıp kanıtı (tani-kayip-820-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+01-02 13:37:37.862 I/Role    (  914): com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='andro
+01-02 13:37:37.862 E/RoleControllerServiceImpl(  914): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+01-02 13:37:37.863 W/Role    (  914): Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+01-02 13:37:37.896 D/EGL_emulation( 1193): app_time_stats: avg=90.00ms min=6.92ms max=340.42ms count=10
+01-02 13:37:37.924 I/Fitness ( 5429): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_REMOVED [CONTEXT service_id=17 ]
+01-02 13:37:37.932 D/PersistedStoragePackageUninstalledReceiver(  914): Received android.intent.action.PACKAGE_FULLY_REMOVED for com.akeakademi.ake_akademi for u0
+01-02 13:37:38.023 I/system_server(  547): Background concurrent copying GC freed 678794(27MB) AllocSpace objects, 69(1744KB) LOS objects, 44% free, 29MB/53MB, paused 77us,43us total 422.562ms
+01-02 13:37:38.041 I/FA-SVC  ( 5551): App measurement initialized, version: 231818
+01-02 13:37:38.083 W/JavaBinder(  547): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipien
+01-02 13:37:38.083 I/BpBinder(  547): onLastStrongRef automatically unlinking death recipients: 
+01-02 13:37:38.084 W/JavaBinder(  547): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipien
+01-02 13:37:38.084 I/BpBinder(  547): onLastStrongRef automatically unlinking death recipients: 
+01-02 13:37:38.101 I/Icing   ( 5551): doRemovePackageData com.akeakademi.ake_akademi
+01-02 13:37:38.102 I/Icing   ( 5551): Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+01-02 13:37:38.104 I/Icing   ( 5551): Indexing done com.google.android.gms-internal.3p:MobileApplication
+01-02 13:37:38.110 I/DropBoxManagerService(  547): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+01-02 13:37:38.111 D/ConnectivityService(  547): NetReassign [no changes] [c 0] [a 1] [i 1]
+01-02 13:37:38.136 I/GsaVoiceInteractionSrv( 1828): O received Intent { act=android.intent.action.PACKAGE_REMOVED dat=package: flg=0x4000010 (has extras) }
+01-02 13:37:38.154 W/DriveInitializer( 5551): Awaiting to be initialized
+01-02 13:37:38.158 W/SQLiteLog( 5551): (28) double-quoted string literal: "com.akeakademi.ake_akademi"
+01-02 13:37:38.172 I/Icing   ( 5551): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
+01-02 13:37:38.204 I/Icing   ( 5551): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+01-02 13:37:38.205 I/Icing   ( 5551): Indexing com.google.android.gms-apps from com.google.android.gms
+01-02 13:37:38.206 D/TileServices(  913): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+01-02 13:37:38.207 I/Icing   ( 5551): Indexing done com.google.android.gms-apps
+01-02 13:37:38.214 I/ContentMaintenance( 5551): Internal cache bytes used: 0; limit: 100000000; download size: 0
+01-02 13:37:38.217 I/PinnedContentDownloader( 5551): Finished downloading pinned content.
+01-02 13:37:38.237 I/RealtimeCacheCleanup( 5551): Beginning Realtime garbage collection.
+01-02 13:37:38.237 I/RealtimeCacheCleanup( 5551): Finished Realtime garbage collection.
+01-02 13:37:39.242 W/adbd    (  442): timeout expired while flushing socket, closing

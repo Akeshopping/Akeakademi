@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 01-02 12:06:51.854 I/flutter ( 6609): 03:25 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+12:07:00 qemu_pid=4238 durum=S rss_kB=7022648 thread=98 adb=device host_bos_MB=3252 swap_kullanilan_MB=820 yuk=4.27 disk_bos_MB=70672
+--- kayıp kanıtı (tani-kayip-820-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+01-02 12:06:59.425 I/RealtimeCacheCleanup( 5702): Finished Realtime garbage collection.
+01-02 12:06:59.427 I/Icing   ( 5702): Indexing done com.google.android.gms-internal.3p:MobileApplication
+01-02 12:06:59.503 D/CompatibilityChangeReporter(  543): Compat change id reported: 172251878; UID 10120; state: ENABLED
+01-02 12:06:59.503 W/adbd    (  433): timeout expired while flushing socket, closing
+01-02 12:06:59.504 D/TileServices(  911): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+01-02 12:06:59.765 I/Choreographer( 1194): Skipped 34 frames!  The application may be doing too much work on its main thread.
+01-02 12:06:59.785 D/SearchTargetUtil( 1194):  query= size=15
+01-02 12:06:59.785 D/SearchTargetUtil( 1194): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-02 12:06:59.785 D/SearchTargetUtil( 1194): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-02 12:06:59.785 D/SearchTargetUtil( 1194): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-02 12:06:59.785 D/SearchTargetUtil( 1194): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-02 12:06:59.785 D/SearchTargetUtil( 1194): layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,/9j/4
+01-02 12:06:59.785 D/SearchTargetUtil( 1194): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-02 12:06:59.785 D/SearchTargetUtil( 1194): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-02 12:06:59.785 D/SearchTargetUtil( 1194): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-02 12:06:59.786 D/SearchTargetUtil( 1194): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-02 12:06:59.786 D/SearchTargetUtil( 1194): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-02 12:06:59.786 D/SearchTargetUtil( 1194): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-02 12:06:59.786 D/SearchTargetUtil( 1194): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-02 12:06:59.786 D/SearchTargetUtil( 1194): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-02 12:06:59.786 D/SearchTargetUtil( 1194): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-02 12:06:59.786 D/SearchTargetUtil( 1194): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-02 12:07:00.002 I/AiAiEcho( 1776): Predicting[0]: 
+01-02 12:07:00.002 I/AiAiEcho( 1776): EchoTargets: 
+01-02 12:07:00.002 I/AiAiEcho( 1776): Filtered by AiAi flag check: 
+01-02 12:07:00.002 I/AiAiEcho( 1776): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+01-02 12:07:00.003 I/AiAiEcho( 1776): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+01-02 12:07:00.007 W/PageIndicator(  911): Total number of pages invalid: 0. Assuming 1 page.
+01-02 12:07:00.020 D/EGL_emulation(  911): app_time_stats: avg=11534.81ms min=11534.81ms max=11534.81ms count=1
+01-02 12:07:00.289 D/StatusBarIconController(  911): ignoring old pipeline callback because the new wifi icon is enabled

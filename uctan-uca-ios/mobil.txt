@@ -1,0 +1,39 @@
+getpwuid_r did not find a match for uid 501
+Filtering the log data using "process == "Runner" AND (composedMessage CONTAINS "AKE_UCTAN" OR composedMessage CONTAINS "flutter:")"
+Timestamp               Ty Process[PID:TID]
+2027-01-02 14:31:42.505 Df Runner[13163:b226] (Flutter) flutter: The Dart VM service is listening on http://127.0.0.1:51166/f9zCfdXj_8s=/
+2027-01-02 14:31:42.606 Df Runner[13163:b1df] (Flutter) flutter: 00:00 +0: site ile uygulama aynı hesapta
+2027-01-02 14:32:11.312 Df Runner[13163:b1df] (Flutter) flutter: AKE_UCTAN|giriş tamam
+2027-01-02 14:32:13.026 Df Runner[13163:b1df] (Flutter) flutter: AKE_UCTAN|profil=true plan=true defter=true
+2027-01-02 14:32:30.492 Df Runner[13163:b1df] (Flutter) flutter: AKE_UCTAN|plan ve defter değişti
+2027-01-02 14:32:36.943 Df Runner[13163:b1df] (Flutter) flutter: AKE_UCTAN|soru 1: biyoloji-6 · Doğru cevap: C) Ana hücreyle genetik olarak aynıdır.
+2027-01-02 14:32:44.209 Df Runner[13163:b1df] (Flutter) flutter: AKE_UCTAN|soru 2: biyoloji-18 · Doğru cevap: C) Terleme (transpirasyon)
+2027-01-02 14:32:59.209 Df Runner[13163:b1df] (Flutter) flutter: AKE_UCTAN|soru 3: biyoloji-19 · Doğru cevap: C) Tür
+2027-01-02 14:33:37.014 Df Runner[13163:b1df] (Flutter) flutter: AKE_UCTAN|aynı anda düzenleme ve kesik bağlantı tamam
+2027-01-02 14:34:12.745 Df Runner[13163:b1df] (Flutter) flutter: AKE_UCTAN|kartlar çalışıldı
+2027-01-02 14:34:25.118 Df Runner[13163:b1df] (Flutter) flutter: AKE_UCTAN|gelişim, rozet ve kart karşılaştırması gönderildi
+2027-01-02 14:34:27.509 Df Runner[13163:b1df] (Flutter) flutter: AKE_UCTAN|uygulama yeniden açıldı, oturum ve veri duruyor
+2027-01-02 14:35:48.279 Df Runner[13163:b1df] (Flutter) flutter: AKE_UCTAN|TAMAM
+2027-01-02 14:35:48.316 Df Runner[13163:b1df] (Flutter) flutter: ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+2027-01-02 14:35:48.316 Df Runner[13163:b1df] (Flutter) flutter: The following assertion was thrown running a test:
+2027-01-02 14:35:48.316 Df Runner[13163:b1df] (Flutter) flutter: A SemanticsHandle was active at the end of the test.
+2027-01-02 14:35:48.316 Df Runner[13163:b1df] (Flutter) flutter: All SemanticsHandle instances must be disposed by calling dispose() on the SemanticsHandle.
+2027-01-02 14:35:48.316 Df Runner[13163:b1df] (Flutter) flutter:
+2027-01-02 14:35:48.316 Df Runner[13163:b1df] (Flutter) flutter: When the exception was thrown, this was the stack:
+2027-01-02 14:35:48.317 Df Runner[13163:b1df] (Flutter) flutter: #0      WidgetTester._verifySemanticsHandlesWereDisposed (package:flutter_test/src/widget_tester.dart:1075:7)
+2027-01-02 14:35:48.317 Df Runner[13163:b1df] (Flutter) flutter: #1      WidgetTester._endOfTestVerifications (package:flutter_test/src/widget_tester.dart:1064:5)
+2027-01-02 14:35:48.317 Df Runner[13163:b1df] (Flutter) flutter: #2      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1984:22)
+2027-01-02 14:35:48.317 Df Runner[13163:b1df] (Flutter) flutter: <asynchronous suspension>
+2027-01-02 14:35:48.317 Df Runner[13163:b1df] (Flutter) flutter: #3      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+2027-01-02 14:35:48.317 Df Runner[13163:b1df] (Flutter) flutter: <asynchronous suspension>
+2027-01-02 14:35:48.317 Df Runner[13163:b1df] (Flutter) flutter:
+2027-01-02 14:35:48.317 Df Runner[13163:b1df] (Flutter) flutter: The test description was:
+2027-01-02 14:35:48.317 Df Runner[13163:b1df] (Flutter) flutter:   site ile uygulama aynı hesapta
+2027-01-02 14:35:48.317 Df Runner[13163:b1df] (Flutter) flutter: ════════════════════════════════════════════════════════════════════════════════════════════════════
+2027-01-02 14:35:48.318 Df Runner[13163:b1df] (Flutter) flutter: 04:05 +0: site ile uygulama aynı hesapta [E]
+2027-01-02 14:35:48.319 Df Runner[13163:b1df] (Flutter) flutter:   Test failed. See exception logs above.
+  The test description was: site ile uygulama aynı hesapta
+2027-01-02 14:35:48.319 Df Runner[13163:b1df] (Flutter) flutter:
+2027-01-02 14:35:48.321 Df Runner[13163:b1df] (Flutter) flutter: 04:05 +0 -1: (tearDownAll)
+2027-01-02 14:35:48.323 Df Runner[13163:b1df] (Flutter) flutter: 04:05 +1 -1: Some tests failed.
+Child process terminated with signal 15: Terminated

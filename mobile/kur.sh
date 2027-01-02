@@ -16,6 +16,9 @@ if m.exists():
     s = re.sub(r'android:label="[^"]*"', 'android:label="AKE Akademi"', s, count=1)
     if 'com.android.vending.BILLING' not in s:   # Google Play Billing (eklenti de ekler; açıkça yazmak denetimi kolaylaştırır)
         s = s.replace('<application', '<uses-permission android:name="com.android.vending.BILLING"/>\n    <application', 1)
+    if 'android.intent.action.TTS_SERVICE' not in s:   # Android 11+: telefonun ses motorunu görebilmek için (sesli okuma)
+        tts = '<intent>\n            <action android:name="android.intent.action.TTS_SERVICE"/>\n        </intent>'
+        s = s.replace('<queries>', '<queries>\n        ' + tts, 1) if '<queries>' in s else s.replace('<application', '<queries>\n        ' + tts + '\n    </queries>\n    <application', 1)
     if 'android:allowBackup' not in s:
         s = s.replace('<application', '<application android:allowBackup="false"', 1)
     m.write_text(s, encoding='utf-8')

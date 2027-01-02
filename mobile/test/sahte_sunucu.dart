@@ -36,6 +36,8 @@ class SahteSunucu {
   String _cozum(Object? id) => aciklamalar['$id'] ?? aciklama;
   /// Emülatör ekran kanıtı için: doluysa /api/hesap/veri bunu 'alanlar' olarak döndürür (profil/istatistik/plan test verisi).
   Map<String, dynamic>? veriAlanlari;
+  /// Tekrar kartları belgesi yalnız bunu açan testte yazılabilir.
+  bool kartYazilir = false;
   /// Doluysa /api/soru/ozet bunu döndürür (ders/konu listesi test verisi).
   Map<String, dynamic>? ozetOzel;
   int cevapSayisi = 0;
@@ -239,7 +241,7 @@ class SahteSunucu {
     }
     if (yol.startsWith('/api/hesap/veri/') && r.method == 'PUT') {
       final alan = yol.substring('/api/hesap/veri/'.length);
-      if (alan != 'plan' && alan != 'profile' && alan != 'mistakes') return _y(500, {'error': 'mobil_veri_yazmamali'}); // uygulama yalnız plan, profil ve yanlış defteri işaretini yazar; stats sunucuda hesaplanır
+      if (alan != 'plan' && alan != 'profile' && alan != 'mistakes' && !(kartYazilir && alan == 'cards')) return _y(500, {'error': 'mobil_veri_yazmamali'}); // uygulama yalnız plan, profil ve yanlış defteri işaretini yazar; stats sunucuda hesaplanır
       final g = jsonDecode(r.body) as Map<String, dynamic>;
       veriYazmalari.add({...g, '_alan': alan});
       if (g['_h'] != hesapId) return _y(409, {'error': 'hesap'});

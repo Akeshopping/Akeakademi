@@ -87,6 +87,7 @@ class _YanlisSekmesiState extends State<YanlisSekmesi> {
       key: const ValueKey('defter-ogrenildi'),
       duration: const Duration(seconds: 6),
       content: const Text('Öğrenilenlere taşındı'),
+      persist: false, // Flutter'ın yeni varsayılanı düğmeli bildirimi hiç kapatmıyor; açık kalınca soru ekranındaki Cevapla düğmesini örtüyordu
       action: SnackBarAction(label: 'Geri al', onPressed: () => _ogrendim(y, false)),
     ));
   }

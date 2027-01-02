@@ -4,10 +4,12 @@ import '../durum/uygulama.dart';
 import '../veri/hesap_verisi.dart';
 import '../veri/katalog.dart';
 import '../veri/net_gruplari.dart';
+import 'gelisim_kartlari.dart';
 import 'hata_analizi.dart';
 import 'net_grafik.dart';
 import 'ortak.dart';
 import 'paylasim.dart';
+import 'rozet.dart';
 import 'soru.dart';
 import 'ake_tasarim.dart';
 import 'tema.dart';
@@ -110,8 +112,12 @@ class _GelisimSekmesiState extends State<GelisimSekmesi> {
               const SizedBox(height: 14),
               _SonGunler(gunler: v.sonGunler(simdi, 7)),
               const SizedBox(height: 14),
+              SeriKarti(veri: v, simdi: simdi),
+              const SizedBox(height: 14),
               if (v.denemeler.isNotEmpty) ...[
                 NetGrafikKarti(denemeler: v.denemeler),
+                const SizedBox(height: 14),
+                NetTahminKarti(veri: v, simdi: simdi),
                 const SizedBox(height: 14),
                 DenemeGecmisiKarti(denemeler: v.denemeler, yil: HesapVerisi.sinavYili(v.sinavTarihi)),
                 const SizedBox(height: 14),
@@ -129,6 +135,10 @@ class _GelisimSekmesiState extends State<GelisimSekmesi> {
                     for (final k in liste) _KonuSatiri(konu: k),
                   ]),
                 ),
+              const SizedBox(height: 14),
+              IsiHaritasiKarti(model: widget.model, veri: v),
+              const SizedBox(height: 14),
+              RozetKarti(model: widget.model, kazanilan: v.rozetler),
             ],
           );
         },
@@ -395,7 +405,7 @@ class _KonuSatiri extends StatelessWidget {
     final r = dersRengi(context, konu.ders);
     final ders = Katalog.dersAdi(konu.ders);
     return Semantics(
-      label: '$ders, ${konu.konu}: ${konu.dogru} doğru, ${konu.yanlis} yanlış, yüzde ${konu.yuzde}',
+      label: '$ders, ${konu.konu}: ${konu.dogru} doğru, ${konu.yanlis} yanlış,${konu.bos > 0 ? ' ${konu.bos} boş,' : ''} yüzde ${konu.yuzde}',
       child: ExcludeSemantics(
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 12),
@@ -409,7 +419,7 @@ class _KonuSatiri extends StatelessWidget {
                 const SizedBox(height: 8),
                 ClipRRect(borderRadius: BorderRadius.circular(4), child: LinearProgressIndicator(value: konu.yuzde / 100, minHeight: 6, color: t.dogru, backgroundColor: t.girinti)),
                 const SizedBox(height: 6),
-                Text('${konu.dogru} doğru · ${konu.yanlis} yanlış · %${konu.yuzde}', style: TextStyle(color: t.murekkep2, fontSize: 13)),
+                Text('${konu.dogru} doğru · ${konu.yanlis} yanlış${konu.bos > 0 ? ' · ${konu.bos} boş' : ''} · %${konu.yuzde}', style: TextStyle(color: t.murekkep2, fontSize: 13)),
               ]),
             ),
           ]),

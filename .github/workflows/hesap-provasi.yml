@@ -1,0 +1,56 @@
+name: Yapay hesap provası (Android EMÜLATÖRÜ; gerçek cihaz DEĞİL)
+
+# `hesap-provasi` etiketi: cihaz listesinin F1 maddesi (yapay hesapla plan, soru, yarım test, yanlış defteri) fiziksel kota harcanmadan önce emülatörde denenir.
+# Yalıtılmış #147 önizlemesine bağlanır; Production'la ilgisi yoktur. Oturum anahtarı tek kullanımlıktır, yalnız özeti yazılır, koşudan sonra silinir.
+on:
+  pull_request:
+    types: [labeled]
+permissions:
+  contents: read
+env:
+  AKE_COMMIT: 0a5d39e5ca5765c3e11fb614d21b7bc7c524620f
+  AG: https://sunucu-mobil-2027-01.akeakademi-test.pages.dev
+jobs:
+  prova-hesap:
+    if: github.event.label.name == 'hesap-provasi' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions: { contents: write, statuses: write }   # contents: yalnız kanit/cihaz-* dalı
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: "${{ env.AKE_COMMIT }}" }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc   # v2.24.0
+        with: { channel: stable, cache: true }
+      - name: Tek kullanımlık oturum anahtarı, yalnız F1
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          A=$(openssl rand -hex 32); echo "::add-mask::$A"; echo "::add-mask::$(printf 'AKE_HESAP_ANAHTARI=%s' "$A" | base64 | tr -d '\n')"
+          echo "AKE_HESAP_ANAHTARI=$A" >> "$GITHUB_ENV"
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$AKE_COMMIT" -f state=success -f context="yapay-hesap/$GITHUB_JOB" -f description="$(printf %s "$A" | openssl dgst -sha256 -r | cut -d' ' -f1)" --silent
+          python3 - <<'P'
+          p='mobile/integration_test/cihaz_listesi_test.dart'; s=open(p).read()
+          b='void _madde(String kod, String ad, Future<void> Function(WidgetTester t) f) => '
+          assert s.count(b)==1
+          open(p,'w').write(s.replace(b,"void _madde(String kod, String ad, Future<void> Function(WidgetTester t) f) {\n  if (kod == 'F1') _tek(kod, ad, f);\n}\n\n"+b.replace('_madde','_tek')))
+          P
+      - run: cd mobile && ./kur.sh && AKE_AG_ADRESI="$AG" MIMARI=android-x64 tool/cihaz_android_derle.sh
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          (cd mobile/android && ./gradlew --stop >/dev/null 2>&1 || true)
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d   # v2.38.0
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          ram-size: 4096M
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: adb shell settings put global hide_error_dialogs 1; adb shell wm size 720x1600; adb shell wm density 280; SURE=1200 bash mobile/tool/cihaz_android.sh emulator-hesap
+      - name: Kanıt dalı (main'e ve Production'a yazmaz)
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}", AD: hesap-provasi }
+        run: bash mobile/tool/cihaz_kanit.sh

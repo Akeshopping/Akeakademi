@@ -5,7 +5,9 @@ import '../veri/api.dart';
 import '../veri/hesap_verisi.dart';
 import '../veri/katalog.dart';
 import '../veri/modeller.dart';
+import '../veri/ses_metni.dart';
 import 'ortak.dart';
+import 'ses.dart';
 import 'tema.dart';
 
 /// Öğretmen rolü: sunucu yalnız mesajları iletir (sistem istemi yok); rol, ilk kullanıcı mesajının başına eklenir ve ekranda gösterilmez.
@@ -61,6 +63,7 @@ class AiSekmesi extends StatefulWidget {
 class _AiSekmesiState extends State<AiSekmesi> {
   late Future<HesapDurumu> _durum;
   final List<_Mesaj> _mesajlar = [];
+  final _yazmaAlani = GlobalKey(); // pencere boyu değişip alan yer değiştirince yazılan metin durur
   final TextEditingController _girdi = TextEditingController();
   final TextEditingController _kod = TextEditingController();
   final ScrollController _kaydirma = ScrollController();
@@ -85,10 +88,12 @@ class _AiSekmesiState extends State<AiSekmesi> {
     _girdi.dispose();
     _kod.dispose();
     _kaydirma.dispose();
+    sesiSustur(widget.model);
     super.dispose();
   }
 
   void _sekmeDegisti() {
+    if (widget.model.sekme != 3 && (widget.model.ses?.okunan ?? '').startsWith('ai-')) sesiSustur(widget.model);
     final yeni = widget.model.sekme;
     if (yeni == _sonSekme) return;
     _sonSekme = yeni;
@@ -241,6 +246,42 @@ class _AiSekmesiState extends State<AiSekmesi> {
     final kalan = d.aiMesajLimit - d.aiMesaj;
     final veri = widget.model.sonVeri;
     final oneriler = aiOnerileri(veri, widget.model.saat());
+    // Bölünmüş ekranın kısa penceresinde (360 dp altı) yazma alanı alta sabitlenmez, sohbetin sonunda durur: sabit çubuklar pencereye sığmıyordu.
+    final kisa = MediaQuery.sizeOf(context).height < 360;
+    final yazma = Container(
+      key: _yazmaAlani,
+      decoration: BoxDecoration(color: t.kart, border: Border(top: BorderSide(color: t.cizgi))),
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+        Expanded(
+          child: TextField(
+            key: const ValueKey('ai-girdi'),
+            controller: _girdi,
+            minLines: 1,
+            maxLines: 5,
+            maxLength: 4000,
+            textInputAction: TextInputAction.newline,
+            decoration: const InputDecoration(hintText: 'Sorunu yaz…', border: OutlineInputBorder(), counterText: ''),
+          ),
+        ),
+        const SizedBox(width: 8),
+        MergeSemantics(child: Semantics(
+          button: true,
+          label: 'Gönder',
+          child: AkeDokun(
+            basinca: _bekliyor ? null : () => _gonder(),
+            child: Container(key: const ValueKey('ai-gonder'), width: 52, height: 52, decoration: BoxDecoration(color: _bekliyor ? t.girinti : t.mercan, borderRadius: BorderRadius.circular(14)), child: Icon(Icons.arrow_upward_rounded, color: _bekliyor ? t.murekkep3 : t.mercanUstu)),
+          ),
+        )),
+        ]),
+        if (d.aiMesajLimit > 0)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Align(alignment: Alignment.centerLeft, child: Text('Bu ay ${kalan < 0 ? 0 : kalan} mesaj hakkın kaldı. Soru sorduğunda kullanılır.', key: const ValueKey('ai-kota-notu'), style: TextStyle(color: t.murekkep3, fontSize: 12.5))),
+          ),
+      ]),
+    );
     return Column(children: [
       Expanded(
         child: ListView(
@@ -252,7 +293,10 @@ class _AiSekmesiState extends State<AiSekmesi> {
               if (d.aiMesajLimit > 0) ...[const SizedBox(width: 8), Flexible(child: Hap('${kalan < 0 ? 0 : kalan} mesaj hakkı'))],
             ]),
             if (_mesajlar.isNotEmpty && !_bekliyor)
-              Align(alignment: Alignment.centerRight, child: AkeDugme('Sohbeti temizle', key: const ValueKey('ai-temizle'), tur: DugmeTuru.metin, kompakt: true, genis: false, basinca: () => setState(_mesajlar.clear))),
+              Align(alignment: Alignment.centerRight, child: AkeDugme('Sohbeti temizle', key: const ValueKey('ai-temizle'), tur: DugmeTuru.metin, kompakt: true, genis: false, basinca: () {
+                sesiSustur(widget.model);
+                setState(_mesajlar.clear);
+              })),
             const SizedBox(height: 12),
             if (_mesajlar.isEmpty) ...[
               Text('Takıldığın soruyu yaz; konu anlatımı, çözüm adımları ve çalışma önerisi iste. ${veri == null ? '' : 'Öğretmen alanını ve zayıf konularını bilir; adın ve e-postan gönderilmez. '}Cevaplar yapay zekâ ile üretilir; önemli yerleri kendin de kontrol et.', style: TextStyle(color: t.murekkep2, height: 1.45)),
@@ -273,7 +317,7 @@ class _AiSekmesiState extends State<AiSekmesi> {
                   ),
               ]),
             ],
-            for (final m in _mesajlar)
+            for (final (i, m) in _mesajlar.indexed) ...[
               Align(
                 alignment: m.ben ? Alignment.centerRight : Alignment.centerLeft,
                 child: Container(
@@ -288,44 +332,15 @@ class _AiSekmesiState extends State<AiSekmesi> {
                   child: SelectableText(m.metin, style: TextStyle(height: 1.5, color: m.hata ? t.uyari : t.murekkep)),
                 ),
               ),
+              if (!m.ben && !m.hata && widget.model.ses != null) Padding(padding: const EdgeInsets.only(bottom: 10), child: Align(alignment: Alignment.centerLeft, child: SesDugmesi(model: widget.model, anahtar: 'ai-$i', metin: () => sesMetni(m.metin)))),
+            ],
             if (_bekliyor)
               Padding(padding: const EdgeInsets.only(bottom: 10), child: Row(children: [SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: t.mercan)), const SizedBox(width: 10), Text('Öğretmen yazıyor…', style: TextStyle(color: t.murekkep2))])),
+            if (kisa) ...[const SizedBox(height: 12), yazma],
           ],
         ),
       ),
-      Container(
-        decoration: BoxDecoration(color: t.kart, border: Border(top: BorderSide(color: t.cizgi))),
-        padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-          Expanded(
-            child: TextField(
-              key: const ValueKey('ai-girdi'),
-              controller: _girdi,
-              minLines: 1,
-              maxLines: 5,
-              maxLength: 4000,
-              textInputAction: TextInputAction.newline,
-              decoration: const InputDecoration(hintText: 'Sorunu yaz…', border: OutlineInputBorder(), counterText: ''),
-            ),
-          ),
-          const SizedBox(width: 8),
-          MergeSemantics(child: Semantics(
-            button: true,
-            label: 'Gönder',
-            child: AkeDokun(
-              basinca: _bekliyor ? null : () => _gonder(),
-              child: Container(key: const ValueKey('ai-gonder'), width: 52, height: 52, decoration: BoxDecoration(color: _bekliyor ? t.girinti : t.mercan, borderRadius: BorderRadius.circular(14)), child: Icon(Icons.arrow_upward_rounded, color: _bekliyor ? t.murekkep3 : t.mercanUstu)),
-            ),
-          )),
-          ]),
-          if (d.aiMesajLimit > 0)
-            Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Align(alignment: Alignment.centerLeft, child: Text('Bu ay ${kalan < 0 ? 0 : kalan} mesaj hakkın kaldı. Soru sorduğunda kullanılır.', key: const ValueKey('ai-kota-notu'), style: TextStyle(color: t.murekkep3, fontSize: 12.5))),
-            ),
-        ]),
-      ),
+      if (!kisa) yazma,
     ]);
   }
 }

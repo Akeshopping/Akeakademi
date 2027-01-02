@@ -1,0 +1,20 @@
+{
+  "aciklama": "Tekrar kartı kuralı. Site (index.html cardGrade, kartZamani) ve uygulama (mobile/lib/veri/kartlar.dart) aynı sonucu verir. Süreler ms; vade, simdi'ye göre farktır.",
+  "gun": 86400000,
+  "not": [
+    {"ad": "yeni kart bilindi: 1. kutu, 1 gün", "kutu": null, "biliyor": true, "yeniKutu": 1, "fark": 86400000},
+    {"ad": "1. kutu bilindi: 2 gün", "kutu": 1, "biliyor": true, "yeniKutu": 2, "fark": 172800000},
+    {"ad": "2. kutu bilindi: 4 gün", "kutu": 2, "biliyor": true, "yeniKutu": 3, "fark": 345600000},
+    {"ad": "3. kutu bilindi: 8 gün", "kutu": 3, "biliyor": true, "yeniKutu": 4, "fark": 691200000},
+    {"ad": "4. kutu bilindi: 16 gün", "kutu": 4, "biliyor": true, "yeniKutu": 5, "fark": 1382400000},
+    {"ad": "5. kutu bilindi: 5. kutuda kalır", "kutu": 5, "biliyor": true, "yeniKutu": 5, "fark": 1382400000},
+    {"ad": "yeni kart bilinmedi: 1. kutu, 10 dakika", "kutu": null, "biliyor": false, "yeniKutu": 1, "fark": 600000},
+    {"ad": "5. kutu bilinmedi: başa döner", "kutu": 5, "biliyor": false, "yeniKutu": 1, "fark": 600000}
+  ],
+  "zaman": [
+    {"ad": "bugün bilindi, 1. kutu", "kutu": 1, "fark": 86400000, "calisildi": 0},
+    {"ad": "az önce bilinmedi", "kutu": 1, "fark": 600000, "calisildi": 0},
+    {"ad": "4. kutu, 8 gün sonra", "kutu": 4, "fark": 691200000, "calisildi": 0},
+    {"ad": "2. kutu, vakti dün geldi", "kutu": 2, "fark": -86400000, "calisildi": -259200000}
+  ]
+}

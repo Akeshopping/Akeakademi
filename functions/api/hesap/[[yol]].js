@@ -24,6 +24,7 @@
 //   POST magaza/geri-yukle {islemler:[{platform, kimlik}]}  geri yükleme: her biri ayrı doğrulanır
 //   POST sil                          hesabı ve verilerini siler
 
+import { ESKI_BIRLES, eskiBirles, sifirlamaAni, farkliMi, izle, kayitliMi, bosKayitli, surumGecmisi } from "../../../lib/eski-sekme.js";
 import { ipHiz, bekleBaslik, kodDenemeSinir } from "../../../lib/hiz.js";
 import { json, fail, sha256, sema, oturum, bearerToken, oturumAc, cerez, cerezYaz, kullaniciBulVeyaAc, yoneticiMi, aktifPaket, kodBagla, kullanimAl, limitler, epostaGonder, epostaSablon, bekleyenKodlariBagla } from "../../../lib/ortak.js";
 import { sosyalSilIslemleri } from "../../../lib/sosyal.js";
@@ -188,13 +189,43 @@ export async function onRequest({ request, env, params }) {
        Yeni sürüm sunucuda atanır (>= b+1) ve belgenin _u alanına yazılır. "_b" yoksa eski (son-yazan-kazanır, _u karşılaştırmalı) davranış sürer. */
     if (o && typeof o === "object" && Object.prototype.hasOwnProperty.call(o, "_b")) {
       const b = o._b; if (!Number.isSafeInteger(b) || b < 0) return fail(400, "_b");
-      const simdiB = Date.now(), yeni = b > simdiB + 600000 ? simdiB : Math.max(simdiB, b + 1); delete o._b;   /* ileri tarihli (bozuk) sürüm yayılmaz: sınırın üstündeki b yerine sunucu saati */ o._u = yeni;
+      const simdiB = Date.now(), yeni = b > simdiB + 600000 ? simdiB : Math.max(simdiB, b + 1); delete o._b; delete o._ug; if (b === 0) { delete o._sf; delete o._gd; delete o._sl; }   /* ileri tarihli (bozuk) sürüm yayılmaz: sınırın üstündeki b yerine sunucu saati */ o._u = yeni;
+      if (ESKI_BIRLES.includes(alan) && b > 0) {   /* sıfırlama anı korunur: sonradan yazan eski sekme silinen kayıtları geri getiremez. _sf, _gd ve _sl yalnız sunucunundur. */
+        const e = await env.DB.prepare("SELECT json FROM veri WHERE kid = ? AND alan = ? AND u = ?").bind(u.id, alan, b).first(); let d = null; if (e) try { d = JSON.parse(e.json); } catch (x) { }
+        const sf = sifirlamaAni(alan, d, o, simdiB); if (sf) o._sf = sf; else delete o._sf;
+        if (kayitliMi(alan)) { o = izle(alan, d, o); if (d) o._ug = surumGecmisi(d, yeni); }   /* silinen kayıtlar ve önceki değerler: bayat kopyayı tanımak için */
+      }
       const ham2 = JSON.stringify(o); if (ham2.length > 262144) return fail(413, "buyuk");
       const yaz = b === 0
         ? await env.DB.prepare("INSERT INTO veri (kid, alan, json, u) VALUES (?, ?, ?, ?) ON CONFLICT (kid, alan) DO NOTHING").bind(u.id, alan, ham2, yeni).run()
         : await env.DB.prepare("UPDATE veri SET json = ?, u = ? WHERE kid = ? AND alan = ? AND u = ?").bind(ham2, yeni, u.id, alan, b).run();
       if (!degisti(yaz)) { const var_ = await env.DB.prepare("SELECT u FROM veri WHERE kid = ? AND alan = ?").bind(u.id, alan).first(); return json(409, { error: "eski", u: var_ ? var_.u : 0 }); }
       return json(200, { ok: true, u: yeni });
+    }
+    /* AÇIK KALMIŞ ESKİ SEKME ("_b" göndermez): belge ezilmez, birleştirilir (lib/eski-sekme.js). Birleşim gönderilenden farklıysa yazma BAŞARILI
+       olduğu hâlde 409 döner: eski sürüm 409'da hesabı yeniden okur ve birleşmiş belgeyi alır. Boş yanlış defteri ya da boş deneme listesi sıfırlamadır.
+       Öbür alanlarda boş belge yalnız profil de az önce sıfırlandıysa sıfırlama sayılır; yoksa hesaptaki kayıtlar korunur. */
+    if (ESKI_BIRLES.includes(alan) && o && typeof o === "object" && !Array.isArray(o)) {
+      const ani = Date.now();
+      for (let k = 0; k < 8; k++) {
+        const cur = await env.DB.prepare("SELECT json, u FROM veri WHERE kid = ? AND alan = ?").bind(u.id, alan).first();
+        let d = null; if (cur) { try { d = JSON.parse(cur.json); } catch (e) { break; } }   /* bozuk kayıt: eski kural (üstüne yazılabilir) */
+        const sf = sifirlamaAni(alan, d, o, ani); let sifir = sf === ani && d;
+        if (d && !sifir && alan !== "profile" && kayitliMi(alan) && bosKayitli(alan, o)) {
+          const p = await env.DB.prepare("SELECT json FROM veri WHERE kid = ? AND alan = 'profile'").bind(u.id).first(); let ps = 0; try { ps = Number(JSON.parse(p.json)._sf) || 0; } catch (e) { }
+          sifir = ps > 0 && ani - ps < 300000 && cur.u <= ps;   /* sıfırlamadan sonra başka cihazda eklenen kayıt silinmez */
+        }
+        if (sifir && cur.u > (Number(o._u) || 0) && cur.u <= ani + 600000) return json(409, { error: "eski", u: cur.u });   /* eski sıfırlama yeni kaydı silmez */
+        /* Sürüm, sekmenin (en çok 10 dk ileri olabilen) saatinden de büyük tutulur ki sekme birleşmiş belgeyi alsın. Saati daha da ileriyse 409 dönülmez: alamayacağı için sonsuz döngüye girerdi. */
+        const istemci = Number(o._u) || 0, yeni = Math.max(cur && cur.u <= ani + 600000 ? Math.max(ani, cur.u + 1) : ani, istemci <= ani + 600000 ? istemci + 1 : 0);
+        let son; if (sifir) { son = { ...o }; delete son._gd; delete son._sl; if (sf) son._sf = sf; } else son = eskiBirles(alan, d, o, ani);
+        if (kayitliMi(alan)) { son = izle(alan, d, son); if (d) son._ug = surumGecmisi(d, istemci, yeni); else delete son._ug; }
+        son._u = yeni; const h = JSON.stringify(son); if (h.length > 262144) return fail(413, "buyuk");
+        const yaz = cur ? await env.DB.prepare("UPDATE veri SET json = ?, u = ? WHERE kid = ? AND alan = ? AND u = ?").bind(h, yeni, u.id, alan, cur.u).run()
+          : await env.DB.prepare("INSERT INTO veri (kid, alan, json, u) VALUES (?, ?, ?, ?) ON CONFLICT (kid, alan) DO NOTHING").bind(u.id, alan, h, yeni).run();
+        if (degisti(yaz)) return farkliMi(alan, o, son) && istemci < yeni ? json(409, { error: "eski", birlesti: true, u: yeni }) : json(200, { ok: true });
+        if (k === 7) return json(503, { error: "mesgul" });
+      }
     }
     /* İSTEMCİ SAATİ SINIRI: yanlış saatli (ya da kurcalanmış) cihaz _u'yu çok ileri yazarsa, sonraki tüm yazmalar "daha yeni kayıt var" diye 409 alıp hesap verisi kilitlenirdi.
        Sürüm en çok sunucu saatinin 10 dakika ilerisine çekilir; geçmiş zaman damgaları olduğu gibi kalır (çevrimdışı yazılmış kayıtlar eski kalır). */

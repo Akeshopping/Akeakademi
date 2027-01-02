@@ -48,6 +48,36 @@ bool hareketAz(BuildContext context) => MediaQuery.disableAnimationsOf(context) 
 /// Geçiş süresi. Boyut/konum geçişleri Azaltılmış ve Kapalı'da sıfırdır; [solma] (yalnız opaklık) Azaltılmış'ta kalır.
 Duration gecisSuresi(BuildContext context, Duration d, {bool solma = false}) => (solma ? MediaQuery.disableAnimationsOf(context) : hareketAz(context)) ? Duration.zero : d;
 
+/// Ayarlar → Yazı boyutu: site ile aynı oranlar (Normal, Büyük %112, Çok büyük %125).
+const Map<String, double> kYaziCarpani = {'n': 1, 'l': 1.12, 'xl': 1.25};
+
+/// Uygulama içi seçim cihazın yazı ayarıyla çarpılır; sonuç en çok 2 kattır. Cihaz ayarı zaten 2 katın üstündeyse seçim onu küçültmez.
+TextScaler yaziOlcegi(TextScaler cihaz, String yazi) {
+  final c = kYaziCarpani[yazi] ?? 1;
+  return c == 1 ? cihaz : _YaziOlcegi(cihaz, c);
+}
+
+class _YaziOlcegi extends TextScaler {
+  final TextScaler cihaz;
+  final double carpan;
+  const _YaziOlcegi(this.cihaz, this.carpan);
+  @override
+  double scale(double fontSize) {
+    final d = cihaz.scale(fontSize), ust = fontSize * 2;
+    if (d >= ust) return d;
+    final y = d * carpan;
+    return y > ust ? ust : y;
+  }
+
+  @override
+  // ignore: deprecated_member_use
+  double get textScaleFactor => scale(14) / 14;
+  @override
+  bool operator ==(Object o) => o is _YaziOlcegi && o.cihaz == cihaz && o.carpan == carpan;
+  @override
+  int get hashCode => Object.hash(cihaz, carpan);
+}
+
 const List<String> kCamDegerleri = ['opak', 'dengeli', 'berrak'];
 
 /// [cam]: 'opak' | 'dengeli' | 'berrak'. Koyu gezinme yüzeyinde en kötü arka plan (beyaz) üzerinde bile pasif etiket ≥ 4.5:1

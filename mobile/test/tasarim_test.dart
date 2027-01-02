@@ -207,7 +207,7 @@ void main() {
 
     testWidgets('"Geç" hemen bitirir ve giriş ekranı kullanılabilir kalır (ve açılış görüldü sayılır)', (t) async {
       ekran(t, 320, yukseklik: 640);
-      final s = SahteSunucu(), m = model(s, ayar: const <String, String>{});
+      final s = SahteSunucu(), m = model(s, ayar: const <String, String>{'acilis_tur': 'ake'}); // yeni kullanıcının varsayılanı artık Eşik Kapısı: esik_kapisi_test.dart
       await m.baslat();
       await t.pumpWidget(AkeUygulamasi(model: m));
       await t.pump();

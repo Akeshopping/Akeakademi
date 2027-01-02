@@ -1,0 +1,404 @@
+{
+ "aciklama": "Seri, konu yüzdesi, ısı rengi, zayıf konu ve net tahmini için ortak örnekler. Site (tests/ortak-gelisim.test.mjs) ve uygulama (mobile/test/ortak_gelisim_test.dart) aynı dosyayla sınanır. simdi: yerel [yıl, ay, gün, saat]. gunluk: {gün: çözülen soru}. konu: [doğru, yanlış, boş]. tahmin.yeter: sınav günü tahmini gösterilecek kadar veri var mı (aynı türden en az 4 deneme ve ilk ile son arasında en az 21 gün).",
+ "seri": [
+  {
+   "ad": "hiç çalışma yok",
+   "simdi": [2026, 12, 25, 14],
+   "gunluk": {},
+   "n": 0,
+   "koprulu": [],
+   "hazir": true
+  },
+  {
+   "ad": "bugün çözülmedi, dün çözüldü: seri sürer",
+   "simdi": [2026, 12, 25, 9],
+   "gunluk": {
+    "2026-12-24": 5,
+    "2026-12-23": 1
+   },
+   "n": 2,
+   "koprulu": [],
+   "hazir": true
+  },
+  {
+   "ad": "bugün dahil üç gün",
+   "simdi": [2026, 12, 25, 23],
+   "gunluk": {
+    "2026-12-25": 1,
+    "2026-12-24": 5,
+    "2026-12-23": 1
+   },
+   "n": 3,
+   "koprulu": [],
+   "hazir": true
+  },
+  {
+   "ad": "aynı haftada bir boş gün korunur",
+   "simdi": [2026, 12, 25, 14],
+   "gunluk": {
+    "2026-12-25": 3,
+    "2026-12-24": 3,
+    "2026-12-22": 3,
+    "2026-12-21": 3
+   },
+   "n": 4,
+   "koprulu": ["2026-12-23"],
+   "hazir": false
+  },
+  {
+   "ad": "aynı haftada ikinci boş gün seriyi bitirir",
+   "simdi": [2026, 12, 25, 14],
+   "gunluk": {
+    "2026-12-25": 3,
+    "2026-12-23": 3,
+    "2026-12-21": 3
+   },
+   "n": 2,
+   "koprulu": ["2026-12-24"],
+   "hazir": false
+  },
+  {
+   "ad": "hafta Pazartesi yenilenir: iki ayrı haftada birer boş gün",
+   "simdi": [2026, 12, 25, 14],
+   "gunluk": {
+    "2026-12-25": 1,
+    "2026-12-23": 1,
+    "2026-12-22": 1,
+    "2026-12-21": 1,
+    "2026-12-20": 1,
+    "2026-12-18": 1
+   },
+   "n": 6,
+   "koprulu": ["2026-12-24", "2026-12-19"],
+   "hazir": false
+  },
+  {
+   "ad": "art arda iki boş gün korunmaz",
+   "simdi": [2026, 12, 25, 14],
+   "gunluk": {
+    "2026-12-25": 1,
+    "2026-12-22": 1
+   },
+   "n": 1,
+   "koprulu": [],
+   "hazir": true
+  },
+  {
+   "ad": "yalnız odak süresi olan gün soru günü değildir",
+   "simdi": [2026, 12, 25, 14],
+   "gunluk": {
+    "2026-12-25": 0,
+    "2026-12-24": 2
+   },
+   "n": 1,
+   "koprulu": [],
+   "hazir": true
+  },
+  {
+   "ad": "ay ve yıl sınırı",
+   "simdi": [2027, 1, 2, 10],
+   "gunluk": {
+    "2027-01-02": 1,
+    "2027-01-01": 1,
+    "2026-12-31": 1,
+    "2026-12-30": 1
+   },
+   "n": 4,
+   "koprulu": [],
+   "hazir": true
+  }
+ ],
+ "konu": [
+  {
+   "ad": "çözülmemiş",
+   "konu": [0, 0, 0],
+   "yuzde": null,
+   "isi": 0,
+   "zayif": false
+  },
+  {
+   "ad": "tam yüzde 40",
+   "konu": [2, 3, 0],
+   "yuzde": 40,
+   "isi": 2,
+   "zayif": true
+  },
+  {
+   "ad": "yüzde 39",
+   "konu": [39, 61, 0],
+   "yuzde": 39,
+   "isi": 1,
+   "zayif": true
+  },
+  {
+   "ad": "yüzde 55",
+   "konu": [11, 9, 0],
+   "yuzde": 55,
+   "isi": 3,
+   "zayif": true
+  },
+  {
+   "ad": "tam yüzde 70 zayıf değil",
+   "konu": [7, 3, 0],
+   "yuzde": 70,
+   "isi": 4,
+   "zayif": false
+  },
+  {
+   "ad": "yüzde 69,5 yuvarlanınca 70: zayıf değil",
+   "konu": [139, 61, 0],
+   "yuzde": 70,
+   "isi": 4,
+   "zayif": false
+  },
+  {
+   "ad": "yüzde 69",
+   "konu": [69, 31, 0],
+   "yuzde": 69,
+   "isi": 3,
+   "zayif": true
+  },
+  {
+   "ad": "tam yüzde 85",
+   "konu": [17, 3, 0],
+   "yuzde": 85,
+   "isi": 5,
+   "zayif": false
+  },
+  {
+   "ad": "dört soru az veridir",
+   "konu": [0, 4, 0],
+   "yuzde": 0,
+   "isi": 1,
+   "zayif": false
+  },
+  {
+   "ad": "boş bırakılan soru da sayılır",
+   "konu": [3, 1, 1],
+   "yuzde": 60,
+   "isi": 3,
+   "zayif": true
+  },
+  {
+   "ad": "yalnız boş bırakılan",
+   "konu": [0, 0, 6],
+   "yuzde": 0,
+   "isi": 1,
+   "zayif": true
+  }
+ ],
+ "tahmin": [
+  {
+   "ad": "tek deneme yetmez",
+   "simdiMs": 1798200000000,
+   "sinav": "2027-06-19",
+   "denemeler": [
+    ["TYT", 1798000000000, 60, 20, 40]
+   ],
+   "sonuc": []
+  },
+  {
+   "ad": "farklı türler birleşmez",
+   "simdiMs": 1798200000000,
+   "sinav": "2027-06-19",
+   "denemeler": [
+    ["TYT", 1797000000000, 60, 20, 40],
+    ["SAY", 1798000000000, 40, 20, 20]
+   ],
+   "sonuc": []
+  },
+  {
+   "ad": "sekizden az sorulu deneme sayılmaz",
+   "simdiMs": 1798200000000,
+   "sinav": "2027-06-19",
+   "denemeler": [
+    ["TYT", 1797000000000, 5, 1, 1],
+    ["TYT", 1798000000000, 60, 20, 40]
+   ],
+   "sonuc": []
+  },
+  {
+   "ad": "türü bilinmeyen deneme sayılmaz",
+   "simdiMs": 1798200000000,
+   "sinav": "2027-06-19",
+   "denemeler": [
+    ["", 1797000000000, 60, 20, 40],
+    ["", 1798000000000, 60, 20, 40]
+   ],
+   "sonuc": []
+  },
+  {
+   "ad": "yükselen TYT, mini denemeler tam sınava çevrilir",
+   "simdiMs": 1798200000000,
+   "sinav": "2027-06-19",
+   "denemeler": [
+    ["TYT", 1795400000000, 12, 8, 10],
+    ["TYT", 1796600000000, 15, 6, 9],
+    ["TYT", 1797800000000, 17, 6, 7]
+   ],
+   "sonuc": [
+    {
+     "tur": "TYT",
+     "adet": 3,
+     "tam": 120,
+     "simdi": 59.142857,
+     "tahmin": 113.390357,
+     "hafta": 3.6,
+     "yeter": false
+    }
+   ]
+  },
+  {
+   "ad": "düşen AYT, haftada en çok yüzde 3",
+   "simdiMs": 1798200000000,
+   "sinav": "2027-06-19",
+   "denemeler": [
+    ["SAY", 1796990400000, 60, 10, 10],
+    ["SAY", 1797595200000, 30, 30, 20]
+   ],
+   "sonuc": [
+    {
+     "tur": "SAY",
+     "adet": 2,
+     "tam": 80,
+     "simdi": 38.8,
+     "tahmin": 2.635,
+     "hafta": -2.4,
+     "yeter": false
+    }
+   ]
+  },
+  {
+   "ad": "bir saat arayla çözülen iki denemede eğilim hesaplanmaz",
+   "simdiMs": 1798200000000,
+   "sinav": "2027-06-19",
+   "denemeler": [
+    ["TYT", 1798100000000, 60, 20, 40],
+    ["TYT", 1798103600000, 80, 20, 20]
+   ],
+   "sonuc": [
+    {
+     "tur": "TYT",
+     "adet": 2,
+     "tam": 120,
+     "simdi": 65,
+     "tahmin": 65,
+     "hafta": 0,
+     "yeter": false
+    }
+   ]
+  },
+  {
+   "ad": "sınav geçtiyse tahmin bugünkü seviyedir",
+   "simdiMs": 1798200000000,
+   "sinav": "2026-06-20",
+   "denemeler": [
+    ["TYT", 1796990400000, 60, 20, 40],
+    ["TYT", 1797595200000, 70, 20, 30]
+   ],
+   "sonuc": [
+    {
+     "tur": "TYT",
+     "adet": 2,
+     "tam": 120,
+     "simdi": 61.8,
+     "tahmin": 61.8,
+     "hafta": 3.6,
+     "yeter": false
+    }
+   ]
+  },
+  {
+   "ad": "yalnız son sekiz deneme eğilime girer",
+   "simdiMs": 1798200000000,
+   "sinav": "2027-06-19",
+   "denemeler": [
+    ["TYT", 1790000000000, 5, 60, 55],
+    ["TYT", 1791000000000, 60, 20, 40],
+    ["TYT", 1792000000000, 61, 20, 39],
+    ["TYT", 1793000000000, 62, 20, 38],
+    ["TYT", 1794000000000, 63, 20, 37],
+    ["TYT", 1795000000000, 64, 20, 36],
+    ["TYT", 1796000000000, 65, 20, 35],
+    ["TYT", 1797000000000, 66, 20, 34],
+    ["TYT", 1798000000000, 67, 20, 33]
+   ],
+   "sonuc": [
+    {
+     "tur": "TYT",
+     "adet": 9,
+     "tam": 120,
+     "simdi": 62,
+     "tahmin": 71.11358,
+     "hafta": 0.6048,
+     "yeter": true
+    }
+   ]
+  },
+  {
+   "ad": "dört deneme ama yalnız on günde: sınav günü tahmini gösterilmez",
+   "simdiMs": 1798200000000,
+   "sinav": "2027-06-19",
+   "denemeler": [
+    ["TYT", 1797136000000, 60, 20, 40],
+    ["TYT", 1797395200000, 62, 20, 38],
+    ["TYT", 1797740800000, 64, 20, 36],
+    ["TYT", 1798000000000, 66, 20, 34]
+   ],
+   "sonuc": [
+    {
+     "tur": "TYT",
+     "adet": 4,
+     "tam": 120,
+     "simdi": 60.571429,
+     "tahmin": 114.818929,
+     "hafta": 3.6,
+     "yeter": false
+    }
+   ]
+  },
+  {
+   "ad": "altmış günde üç deneme: sınav günü tahmini gösterilmez",
+   "simdiMs": 1798200000000,
+   "sinav": "2027-06-19",
+   "denemeler": [
+    ["TYT", 1792816000000, 50, 20, 50],
+    ["TYT", 1795408000000, 55, 20, 45],
+    ["TYT", 1798000000000, 60, 20, 40]
+   ],
+   "sonuc": [
+    {
+     "tur": "TYT",
+     "adet": 3,
+     "tam": 120,
+     "simdi": 55,
+     "tahmin": 72.580208,
+     "hafta": 1.166667,
+     "yeter": false
+    }
+   ]
+  },
+  {
+   "ad": "dört deneme, tam üç hafta: sınav günü tahmini gösterilir",
+   "simdiMs": 1798200000000,
+   "sinav": "2027-06-19",
+   "denemeler": [
+    ["TYT", 1796185600000, 60, 20, 40],
+    ["TYT", 1796790400000, 62, 20, 38],
+    ["TYT", 1797395200000, 61, 20, 39],
+    ["TYT", 1798000000000, 64, 20, 36]
+   ],
+   "sonuc": [
+    {
+     "tur": "TYT",
+     "adet": 4,
+     "tam": 120,
+     "simdi": 58.4,
+     "tahmin": 74.975625,
+     "hafta": 1.1,
+     "yeter": true
+    }
+   ]
+  }
+ ]
+}

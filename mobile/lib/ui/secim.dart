@@ -434,9 +434,9 @@ class _KonuEkraniState extends State<KonuEkrani> {
   /// Konudaki toplam soru sayısı (test uzunluğu değil); ilerleme varsa yanına eklenir.
   String _altMetin(String konu, int n) {
     final p = _ilerleme['${widget.ders}|$konu'];
-    if (p == null || p.cozulen == 0) return 'Bu konuda $n soru var';
-    final yuzde = (p.dogru * 100 / p.cozulen).round();
-    return 'Bu konuda $n soru var · ${p.cozulen} çözüldü · %$yuzde doğru';
+    if (p == null || p.toplam == 0) return 'Bu konuda $n soru var';
+    final yuzde = (p.dogru * 100 / p.toplam).round(); // site `konuOzet` ile aynı: boşlar da sayılır
+    return 'Bu konuda $n soru var · ${p.toplam} çözüldü · %$yuzde doğru';
   }
 }
 

@@ -180,7 +180,7 @@ class _KonuEkraniState extends State<KonuEkrani> {
     final t = context.ake;
     return Scaffold(
       appBar: AppBar(title: Text(_konu == null ? 'Konu anlatımı' : _konu!.ozet.konu), leading: BackButton(onPressed: () { if (_konu != null) { setState(() => _konu = null); } else { Navigator.of(context).maybePop(); } })),
-      body: _govde(t),
+      body: SafeArea(top: false, bottom: false, child: _govde(t)),
     );
   }
 

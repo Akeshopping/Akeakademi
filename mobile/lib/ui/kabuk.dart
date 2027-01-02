@@ -108,9 +108,10 @@ class _AnaEkranState extends State<AnaEkran> {
           }(),
           Expanded(
             child: () {
-              final govde = IndexedStack(key: _govdeAnahtari, index: m.sekme, children: [
+              // Yatayda sağdaki sistem gezinme çubuğu / çentik içeriği örtmesin (dikeyde pay 0, görünüm aynı). Solda yan gezinme kendi payını alır.
+              final govde = SafeArea(top: false, bottom: false, left: !yan, child: IndexedStack(key: _govdeAnahtari, index: m.sekme, children: [
                 for (var i = 0; i < _sekmeler.length; i++) _acilan.contains(i) ? _sayfa(i) : const SizedBox.shrink(),
-              ]);
+              ]));
               if (camAlt) return AltKatmanKabi(icerik: govde, cubuk: _AltGezinme(secili: m.sekme, secince: m.sekmeGit, cam: m.cam));
               if (!yan) return govde;
               return Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -143,7 +144,7 @@ class _UstCubuk extends StatelessWidget {
       padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top),
       child: Container(
         height: 58,
-        padding: const EdgeInsets.symmetric(horizontal: 14),
+        padding: EdgeInsets.only(left: 14 + MediaQuery.paddingOf(context).left, right: 14 + MediaQuery.paddingOf(context).right),
         decoration: BoxDecoration(border: Border(bottom: BorderSide(color: Colors.white.withValues(alpha: 0.08)))),
         child: Row(children: [
           const AmblemKutu(boyut: 32),
@@ -222,7 +223,7 @@ class _AltGezinme extends StatelessWidget {
     final kutu = Container(
       key: ValueKey('alt-gezinme-${y.cam ? 'berrak' : (y.alfa < 1 ? 'dengeli' : 'opak')}'),
       decoration: BoxDecoration(color: t.ustCubuk.withValues(alpha: y.alfa), border: Border(top: BorderSide(color: Colors.white.withValues(alpha: y.cam ? 0.22 : 0.08)))),
-      padding: EdgeInsets.fromLTRB(6, 6, 6, 6 + MediaQuery.paddingOf(context).bottom),
+      padding: EdgeInsets.fromLTRB(6 + MediaQuery.paddingOf(context).left, 6, 6 + MediaQuery.paddingOf(context).right, 6 + MediaQuery.paddingOf(context).bottom),
       child: Row(children: [
         for (var i = 0; i < _sekmeler.length; i++)
           Expanded(

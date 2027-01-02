@@ -8,8 +8,10 @@ import '../veri/api.dart';
 import '../veri/hesap_verisi.dart';
 import '../veri/modeller.dart';
 import '../yapilandirma.dart';
+import 'acilis_sahneleri.dart';
 import 'ake_tasarim.dart';
 import 'ortak.dart';
+import 'ses.dart';
 import 'palet.dart';
 import 'test_ayari.dart';
 import 'tema.dart';
@@ -263,6 +265,7 @@ class _AyarlarSekmesiState extends State<AyarlarSekmesi> {
                 const SizedBox(height: 14),
                 _HareketVeErisim(model: model),
                 const SizedBox(height: 14),
+                if (model.ses != null) ...[SesAyari(ses: model.ses!), const SizedBox(height: 14)],
                 KartKutu(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     const Text('Hesap', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
@@ -473,6 +476,15 @@ class _HareketVeErisim extends StatelessWidget {
         const Text('Erişilebilirlik ve hareket', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
         const SizedBox(height: 12),
         _AyarSecimi(
+          baslik: 'Yazı boyutu',
+          aciklama: 'Telefonunun yazı ayarına eklenir. Yalnız bu cihazda geçerlidir.',
+          anahtar: 'yazi',
+          secili: model.yazi,
+          secenekler: const [('n', 'Normal'), ('l', 'Büyük'), ('xl', 'Çok büyük')],
+          sec: model.yaziDegistir,
+        ),
+        const SizedBox(height: 16),
+        _AyarSecimi(
           baslik: 'Kontrast',
           aciklama: 'Yüksek kontrastta yüzeyler düz, yazı ve kenarlar belirgin olur.',
           anahtar: 'kontrast',
@@ -489,6 +501,16 @@ class _HareketVeErisim extends StatelessWidget {
           secenekler: const [('normal', 'Normal'), ('azalt', 'Azaltılmış'), ('kapali', 'Kapalı')],
           sec: model.hareketDegistir,
         ),
+        const SizedBox(height: 16),
+        _AyarSecimi(
+          baslik: 'Açılış animasyonu',
+          anahtar: 'acilis-tur',
+          secili: model.acilisTur,
+          secenekler: kAcilisTurleri,
+          sec: model.acilisTurDegistir,
+        ),
+        const SizedBox(height: 10),
+        AkeDugme('Önizle', key: const ValueKey('acilis-onizle'), kompakt: true, genis: false, tur: DugmeTuru.cizgili, simge: Icons.play_arrow_rounded, basinca: hareketAz(context) ? null : model.acilisOnizle),
         const SizedBox(height: 16),
         _AyarSecimi(
           baslik: 'Açılış animasyonu ne zaman oynasın?',

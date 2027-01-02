@@ -74,3 +74,10 @@ Doğrulama: yerel SQLite kabuğunda (iç içe geçen istekler, her noktada hata 
 - `POST oturum` → `haric: ["id", …]` (1–30), `ders` ve `konu` ile: aynı konudan başka sorular. Kalmadıysa `banka_yok`.
 - Defterdeki "öğrendim" işareti `PUT /api/hesap/veri/mistakes` ile koşullu (`_b`, `_h`) yazılır.
 - Site yanlış defteri, deneme, profil ve plan belgelerini koşullu yazar ve çakışmada üç yönlü birleştirir (`index.html`, ALAN-SENKRON bloğu).
+
+## Rozetler
+
+- `POST rozet` `{tz}`: hesaptaki `stats`, `exams` ve `mistakes` belgelerinden kazanılan rozetleri hesaplar, `stats.badges` alanına ekler; dönen `{rozetler, yeni}`. Kural sitedekiyle aynıdır (`lib/rozet.js`, `tests/ortak/rozet.json`).
+- İstemci rozet adı gönderemez (`400 bilinmeyen_alan`). Rozet silinmez, ilk kazanma zamanı değişmez. "Podyum" ve "Türkiye ilk 10" burada verilmez.
+- Yazma okunan sürüm şartıyladır; `ilerleme` işleminden ayrıdır, hata olursa çalışma kaydı etkilenmez. Yeni tablo yoktur.
+- Testler: `tests/rozet.test.mjs` (gerçek sunucu kodu, node:sqlite).

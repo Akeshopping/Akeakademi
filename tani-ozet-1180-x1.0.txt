@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 1180-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 01-02 12:05:35.393 I/flutter ( 6275): 03:22 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+12:05:43 qemu_pid=4017 durum=S rss_kB=7082948 thread=103 adb=device host_bos_MB=3155 swap_kullanilan_MB=668 yuk=2.01 disk_bos_MB=70657
+--- kayıp kanıtı (tani-kayip-1180-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-1180-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+01-02 12:05:41.065 V/GraphicsEnvironment( 7106):   angle_gl_driver_selection_pkgs=[]
+01-02 12:05:41.065 V/GraphicsEnvironment( 7106):   angle_gl_driver_selection_values=[]
+01-02 12:05:41.067 V/GraphicsEnvironment( 7106): ANGLE GameManagerService for com.android.externalstorage: false
+01-02 12:05:41.067 V/GraphicsEnvironment( 7106): com.android.externalstorage is not listed in per-application setting
+01-02 12:05:41.067 V/GraphicsEnvironment( 7106): Neither updatable production driver nor prerelease driver is supported.
+01-02 12:05:41.071 W/JavaBinder(  552): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipien
+01-02 12:05:41.071 I/BpBinder(  552): onLastStrongRef automatically unlinking death recipients: 
+01-02 12:05:41.072 D/ExternalStorage( 7106): After updating volumes, found 1 active roots
+01-02 12:05:41.073 I/ActivityManager(  552): Flag disabled. Ignoring finishAttachApplication from uid: 10085. pid: 7106
+01-02 12:05:41.074 W/SQLiteLog( 5391): (28) double-quoted string literal: "com.akeakademi.ake_akademi"
+01-02 12:05:41.080 W/JavaBinder(  552): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipien
+01-02 12:05:41.080 I/BpBinder(  552): onLastStrongRef automatically unlinking death recipients: 
+01-02 12:05:41.081 W/oid.documentsui( 3292): Long monitor contention with owner pool-16-thread-1 (7100) at void com.android.documentsui.roots.ProvidersCache$MultiProviderUpdateTask.handleDocumentsProv
+01-02 12:05:41.081 W/oid.documentsui( 3292): Long monitor contention with owner pool-16-thread-1 (7100) at void com.android.documentsui.roots.ProvidersCache$MultiProviderUpdateTask.handleDocumentsProv
+01-02 12:05:41.109 I/DropBoxManagerService(  552): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+01-02 12:05:41.127 I/Icing   ( 5391): Indexing done com.google.android.gms-internal.3p:MobileApplication
+01-02 12:05:41.131 I/ContentMaintenance( 5391): Internal cache bytes used: 0; limit: 100000000; download size: 0
+01-02 12:05:41.137 I/PinnedContentDownloader( 5391): Finished downloading pinned content.
+01-02 12:05:41.151 I/RealtimeCacheCleanup( 5391): Beginning Realtime garbage collection.
+01-02 12:05:41.151 I/RealtimeCacheCleanup( 5391): Finished Realtime garbage collection.
+01-02 12:05:41.166 I/Icing   ( 5391): Indexing com.google.android.gms-apps from com.google.android.gms
+01-02 12:05:41.169 I/Icing   ( 5391): Indexing done com.google.android.gms-apps
+01-02 12:05:41.288 D/TileServices(  912): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+01-02 12:05:41.550 D/EGL_emulation( 1191): app_time_stats: avg=76.76ms min=6.08ms max=355.55ms count=17
+01-02 12:05:42.551 W/adbd    (  436): timeout expired while flushing socket, closing
+01-02 12:05:42.622 D/StatusBarIconController(  912): ignoring old pipeline callback because the new wifi icon is enabled
+01-02 12:05:43.068 I/AidlLazyServiceRegistrar( 7053): Process has 0 (of 1 available) client(s) in use after notification artd has clients: 0
+01-02 12:05:43.068 I/AidlLazyServiceRegistrar( 7053): Trying to shut down the service. No clients in use for any service in process.
+01-02 12:05:43.070 I/AidlLazyServiceRegistrar( 7053): Unregistered all clients and exiting
+01-02 12:05:43.239 D/OomAdjuster(  552): Not killing cached processes

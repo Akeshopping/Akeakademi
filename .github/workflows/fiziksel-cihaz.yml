@@ -13,8 +13,11 @@ permissions:
   contents: read
 env:
   # `fiziksel-avlu`: Avlu mobil tasarımının (PR #144) sabitlenmiş commit'i. Bu dalın kendi adayından ayrıdır: paketler, koşu defteri ve kanıt dalı o commit'in adıyla tutulur.
-  AKE_COMMIT: ${{ github.event.label.name == 'fiziksel-avlu' && '616fd2f4400a5369425c12adcf5628244394aa1f' || github.event.pull_request.head.sha || github.sha }}
-  AKE_ISLER: ${{ github.event.label.name == 'fiziksel-avlu' && 'iphone' || '' }}
+  AKE_COMMIT: ${{ github.event.label.name == 'fiziksel-avlu' && '52154092bb53fbef4cbcde0e181573b677fc9d4b' || github.event.pull_request.head.sha || github.sha }}
+  # Yapay hesap (F1) yalnız `fiziksel-avlu`da: her paket işi kendi oturum anahtarını üretir, anahtarın yalnız özeti commit durumuna yazılır. Özet, yalıtılmış önizlemenin test veritabanına
+  # eklenince oturum açılır, koşulardan sonra silinir. Production'la ilgisi yoktur.
+  HESAP_ONIZLEME: https://sunucu-mobil-2027-01.akeakademi-test.pages.dev
+  AKE_ISLER: ${{ github.event.label.name == 'fiziksel-avlu' && 'telefon,iphone,tablet' || '' }}
 
 jobs:
   prova:
@@ -42,6 +45,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || (contains(fromJSON('["fiziksel-test","fiziksel-prova","fiziksel-avlu"]'), github.event.label.name) && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    permissions: { contents: read, statuses: write }   # statuses: yalnız yapay hesabın anahtar özeti
     defaults: { run: { working-directory: mobile } }
     steps:
       - uses: actions/checkout@v5
@@ -52,8 +56,16 @@ jobs:
       - uses: subosito/flutter-action@v2
         with: { channel: stable, cache: true }
       - run: ./kur.sh
+      - name: Yapay hesabın tek kullanımlık oturum anahtarı
+        if: github.event.label.name == 'fiziksel-avlu'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          A=$(openssl rand -hex 32); echo "::add-mask::$A"; echo "::add-mask::$(printf 'AKE_HESAP_ANAHTARI=%s' "$A" | base64 | tr -d '\n')"
+          echo "AKE_HESAP_ANAHTARI=$A" >> "$GITHUB_ENV"; echo "AG=$HESAP_ONIZLEME" >> "$GITHUB_ENV"
+          OZET=$(printf %s "$A" | openssl dgst -sha256 -r | cut -d' ' -f1)
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$AKE_COMMIT" -f state=success -f context="yapay-hesap/$GITHUB_JOB" -f description="$OZET" --silent
       - env: { DAL: "${{ github.head_ref || github.ref_name }}" }
-        run: AKE_AG_ADRESI="https://$(echo "$DAL" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi-test.pages.dev" MIMARI=android-arm64 tool/cihaz_android_derle.sh
+        run: AKE_AG_ADRESI="${AG:-https://$(echo "$DAL" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi-test.pages.dev}" MIMARI=android-arm64 tool/cihaz_android_derle.sh
       - uses: actions/upload-artifact@v4
         with: { name: fiziksel-android, path: mobile/cihaz-apk, retention-days: 7 }
       - name: Eşik Kapısı ölçüm paketi (önceden derlenmiş; yalnız Avlu)
@@ -68,6 +80,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || (contains(fromJSON('["fiziksel-test","fiziksel-prova","fiziksel-avlu"]'), github.event.label.name) && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: macos-latest
     timeout-minutes: 60
+    permissions: { contents: read, statuses: write }   # statuses: yalnız yapay hesabın anahtar özeti
     defaults: { run: { working-directory: mobile } }
     steps:
       - uses: actions/checkout@v5
@@ -76,8 +89,16 @@ jobs:
       - uses: subosito/flutter-action@v2
         with: { channel: stable, cache: true }
       - run: flutter config --no-enable-swift-package-manager; ./kur.sh; python3 cihaz_paketi/hazirla.py ios
+      - name: Yapay hesabın tek kullanımlık oturum anahtarı
+        if: github.event.label.name == 'fiziksel-avlu'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          A=$(openssl rand -hex 32); echo "::add-mask::$A"; echo "::add-mask::$(printf 'AKE_HESAP_ANAHTARI=%s' "$A" | base64 | tr -d '\n')"
+          echo "AKE_HESAP_ANAHTARI=$A" >> "$GITHUB_ENV"; echo "AG=$HESAP_ONIZLEME" >> "$GITHUB_ENV"
+          OZET=$(printf %s "$A" | openssl dgst -sha256 -r | cut -d' ' -f1)
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$AKE_COMMIT" -f state=success -f context="yapay-hesap/$GITHUB_JOB" -f description="$OZET" --silent
       - env: { DAL: "${{ github.head_ref || github.ref_name }}" }
-        run: AKE_AG_ADRESI="https://$(echo "$DAL" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi-test.pages.dev" bash tool/cihaz_ios_paket.sh
+        run: AKE_AG_ADRESI="${AG:-https://$(echo "$DAL" | tr '/' '-' | cut -c1-28 | sed 's/-$//').akeakademi-test.pages.dev}" bash tool/cihaz_ios_paket.sh
       - uses: actions/upload-artifact@v4
         with: { name: fiziksel-ios, path: "mobile/cihaz-ios/*.*", retention-days: 7 }
 

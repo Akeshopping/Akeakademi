@@ -68,6 +68,10 @@ class UygulamaModeli extends ChangeNotifier {
 
   /// Her yeni uygulama çalıştırıldığında bir kez oynayan giriş animasyonu.
   bool acilisOynat = false;
+  /// «Açılışı izle» ile oynuyor: sahnenin hazırlanması daha uzun beklenir.
+  bool acilisIzleniyor = false;
+  /// Art arda yüklenemeden atlanan açılış sayısı. Üçten sonra uygulama açılışı beklemez; sahne hemen hazırsa yine oynar.
+  int acilisDeneme = 0;
   bool _acilisKararlastirildi = false;
 
   /// Alt gezinmedeki etkin sekme (0 Ana sayfa, 1 Soru çöz, 2 Deneme, 3 AI, 4 Menü). Ekranlar buradan sekme değiştirebilir.
@@ -220,6 +224,7 @@ class UygulamaModeli extends ChangeNotifier {
         acilisTur = _acilisTurleri.contains(at) ? at : 'ake';
       }
       odakIsik = (await ayar.oku('odak_isik')) != 'kapali';
+      acilisDeneme = int.tryParse(await ayar.oku('acilis_deneme') ?? '') ?? 0;
       acilisOynat = hareket == 'normal' &&
           switch (acilisSiklik) {
             'her' => true,
@@ -388,7 +393,7 @@ class UygulamaModeli extends ChangeNotifier {
 
   static const Set<String> _acilisTurleri = {'esik', 'iz', 'yogunlas', 'sayfa'};
 
-  /// Seçim anında oynatmaz; sıradaki uygun açılışta ya da "Önizle" ile oynar.
+  /// Seçim anında oynatmaz; sıradaki uygun açılışta ya da "Açılışı izle" ile oynar.
   Future<void> acilisTurDegistir(String deger) async {
     acilisTur = _acilisTurleri.contains(deger) ? deger : 'ake';
     notifyListeners();
@@ -397,10 +402,10 @@ class UygulamaModeli extends ChangeNotifier {
     } catch (_) {}
   }
 
-  /// Ayarlar → Önizle: seçili açılış bir kez oynar (sıklık seçimi değişmez).
+  /// Ayarlar → Açılışı izle: seçili açılış bir kez oynar (sıklık seçimi değişmez).
   void acilisOnizle() {
     if (acilisOynat || hareket != 'normal') return;
-    acilisOynat = true;
+    acilisOynat = acilisIzleniyor = true;
     notifyListeners();
   }
 
@@ -408,6 +413,7 @@ class UygulamaModeli extends ChangeNotifier {
     try {
       await ayar.yaz('acilis_goruldu', '1');
       await ayar.yaz('acilis_gun', HesapVerisi.gunAnahtari(saat()));
+      if (await ayar.oku('acilis_deneme') != null) await ayar.yaz('acilis_deneme', '0');
     } catch (_) {}
   }
 
@@ -423,8 +429,20 @@ class UygulamaModeli extends ChangeNotifier {
   /// Açılış animasyonu bitti ya da geçildi: bu süreçte tekrar oynatılmaz.
   void acilisBitti() {
     if (!acilisOynat) return;
-    acilisOynat = false;
+    acilisOynat = acilisIzleniyor = false;
+    acilisDeneme = 0;
     unawaited(_acilisGoruldu()); // görüldü; 'ilk' ve 'gun' sıklığında bir sonraki açılışta oynamaz
+    notifyListeners();
+  }
+
+  /// Sahne oynamadan kapandı (görüntüler vaktinde hazır olmadı): görüldü sayılmaz, uygulamanın sıradaki açılışında yeniden denenir.
+  void acilisAtlandi() {
+    if (!acilisOynat) return;
+    if (!acilisIzleniyor) {
+      acilisDeneme++;
+      unawaited(ayar.yaz('acilis_deneme', '$acilisDeneme').catchError((Object _) {}));
+    }
+    acilisOynat = acilisIzleniyor = false;
     notifyListeners();
   }
 

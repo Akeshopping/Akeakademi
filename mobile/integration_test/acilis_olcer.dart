@@ -21,7 +21,7 @@ class AcilisOlcer {
     WidgetsBinding.instance.removeTimingsCallback(_topla);
     final hz = WidgetsBinding.instance.platformDispatcher.views.first.display.refreshRate;
     final kip = kReleaseMode ? 'release' : (kProfileMode ? 'profile' : 'debug');
-    final bas = '${o.sahne} bitis=${o.bitis} hazir_ms=${o.hazirMs} oynatma_ms=${o.toplamMs - o.hazirMs} toplam_ms=${o.toplamMs} hazir_goruntu=${o.cizilenKare}/24 ilerletme=${o.ekranKaresi} derleme=$kip ekran_hz=${hz.round()}';
+    final bas = '${o.sahne} bitis=${o.bitis} hazir_ms=${o.hazirMs} oynatma_ms=${o.toplamMs - o.hazirMs} toplam_ms=${o.toplamMs} sahne_ani=${o.cizilenKare} ilerletme=${o.ekranKaresi} derleme=$kip ekran_hz=${hz.round()}';
     final k = [for (final f in _k) if (o.ilkKareNo != null && f.frameNumber >= o.ilkKareNo! && f.frameNumber <= o.sonKareNo!) f]..sort((a, b) => a.frameNumber.compareTo(b.frameNumber));
     if (k.length < 3) return '$bas cizim=ölçülemedi (kayıt ${k.length})';
     double us(ui.FrameTiming f) => f.timestampInMicroseconds(ui.FramePhase.rasterFinish).toDouble();

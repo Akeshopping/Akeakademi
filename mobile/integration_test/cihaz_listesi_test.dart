@@ -786,25 +786,17 @@ void main() {
     return AcilisSahnesi.sonOlcum!;
   }
 
-  _madde('D1', 'Eşik Kapısı: dört palette oynar, uygulama açılır; bellekte en çok 5 kare durur', (t) async {
+  _madde('D1', 'Eşik Kapısı: dört palette oynar, uygulama açılır; açılmış görüntüler 48 MB altında', (t) async {
     for (final p in akePaletleri) {
       final o = await kapi(t, p.kod, goruntu: 'D1-${p.kod}');
       _yaz('AKE_ORTAM|D1 ${o.toJson()}');
       expect(o.bitis, 'tamam');
-      expect(o.cizilenKare, greaterThan(0), reason: 'kareler hazır olmadı');
-      expect(o.enCokBellekteKare, lessThanOrEqualTo(5));
+      expect(o.cizilenKare, greaterThan(0), reason: 'sahne çizilmedi');
+      expect(o.goruntuBayt, lessThan(48 << 20));
     }
-    // Açılışın birleştirdiği duvar ve kapı, bu cihazın çizim motorunda site dosyasıyla aynı çıkmalı (Lenovo'da duvar siyah çizilmişti: 2a2406e9).
-    final farklar = <String>[];
-    for (final (ad, koyu, no) in [('duvar', false, null), ('duvar', true, null), ('kapi', false, 0), ('kapi', false, 12), ('kapi', false, 23), ('kapi', true, 12)]) {
-      final f = await saydamFarki(ad, koyu: koyu, no: no);
-      farklar.add('$ad-${koyu ? 'koyu' : 'acik'}${no == null ? '' : '-$no'}=${f.toStringAsFixed(2)}');
-      if (f >= 2) throw TestFailure('açılıştaki görüntü site dosyasından farklı çiziliyor: ${farklar.join(' ')}');
-    }
-    _yaz('AKE_ORTAM|D1 görüntü farkı (255 üzerinden) ${farklar.join(' ')}');
   });
 
-  _madde('D2', 'Eşik Kapısı süresi ve akıcılığı: 24 karenin en az 20\'si çizilir, ilk kare 0,7 sn içinde gelir, toplam en çok 3,5 sn', (t) async {
+  _madde('D2', 'Eşik Kapısı süresi ve akıcılığı: sahnenin en az 60 ayrı ânı çizilir, ilk kare 0,7 sn içinde gelir, toplam en çok 3,5 sn', (t) async {
     final kare = <ui.FrameTiming>[];
     void topla(List<ui.FrameTiming> l) => kare.addAll(l);
     WidgetsBinding.instance.addTimingsCallback(topla);
@@ -821,7 +813,7 @@ void main() {
     if (await sanalCihaz()) throw _Yapilmadi('sanal cihazın ekran kartı yazılımdır, akıcılık ölçümü sayılmaz: $ozet');
     expect(o.hazirMs, lessThanOrEqualTo(700));
     expect(o.toplamMs, inInclusiveRange(2500, 3500));
-    expect(o.cizilenKare, greaterThanOrEqualTo(20));
+    expect(o.cizilenKare, greaterThanOrEqualTo(60)); // 2,6 sn'de saniyede 23 kare; ölçülen sayı özet satırındadır
   });
 
   _madde('D3', 'Öteki açılışlar (AKE, Işık İzi, Ders Yörüngesi, Sayfa Akışı) oynar ve kendiliğinden biter; hareket azaltmada hiçbiri oynamaz', (t) async {

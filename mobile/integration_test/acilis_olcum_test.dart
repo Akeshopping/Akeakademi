@@ -5,7 +5,6 @@ import 'dart:ui' as ui;
 
 import 'package:ake_akademi/durum/uygulama.dart';
 import 'package:ake_akademi/ui/acilis_sahneleri.dart';
-import 'package:ake_akademi/ui/esik.dart';
 import 'package:ake_akademi/ui/kok.dart';
 import 'package:ake_akademi/veri/api.dart';
 import 'package:ake_akademi/veri/ilerleme.dart';
@@ -18,8 +17,7 @@ import '../test/sahte_magaza.dart';
 import '../test/sahte_sunucu.dart';
 import 'acilis_olcer.dart';
 
-/// Hazırlığın payları, ekranda hiçbir şey çizilmezken: her görsel tek başına ve uygulamadaki gibi dördü birden; ayrıca aynı boyda hazır pikselin yalnız
-/// ekran kartına yüklenmesi. Böylece dosyanın açılması ile yükleme birbirinden ayrılır. Ders Yörüngesi'nin saydamsız kareleri karşılaştırma içindir.
+/// Hazırlığın payları, ekranda hiçbir şey çizilmezken: açılışın her görüntüsü tek başına ve uygulamadaki gibi hepsi birden.
 Future<void> _parcalar(void Function(String) yaz) async {
   Future<ui.Image> oku(String y) async {
     final c = await ui.instantiateImageCodecFromBuffer(await ui.ImmutableBuffer.fromAsset(y));
@@ -36,37 +34,20 @@ Future<void> _parcalar(void Function(String) yaz) async {
     return w.elapsedMicroseconds / 1000;
   }
 
+  final ekran = WidgetsBinding.instance.platformDispatcher.views.first;
   for (var tekrar = 1; tekrar <= 2; tekrar++) {
-    for (final y in [avluGorseli('avlu', koyu: false), avluGorseli('duvar', koyu: false), avluGorseli('cift/duvar', koyu: false)]) {
-      final u = await ms(() async => (await oku(y)).dispose());
-      yaz('PARCA|$tekrar|$y tek=${u.toStringAsFixed(1)}');
-    }
-    for (final ad in ['kapi', 'cift/kapi', 'saat']) {
-      final yol = [for (var i = 0; i < 24; i++) avluGorseli(ad, koyu: false, no: i)];
-      late ui.Image ilk;
-      final tek = await ms(() async {
-        for (final y in yol.take(8)) {
-          ilk = await oku(y);
-          if (y != yol[7]) ilk.dispose();
+    for (final tur in kAcilisSureleri.keys) {
+      final yol = acilisGorselleri(tur, koyu: false, ekran: ekran.physicalSize / ekran.devicePixelRatio);
+      for (final y in yol) {
+        final u = await ms(() async => (await oku(y)).dispose());
+        yaz('PARCA|$tekrar|$y tek=${u.toStringAsFixed(1)}');
+      }
+      final hep = await ms(() async {
+        for (final g in await Future.wait([for (final y in yol) oku(y)])) {
+          g.dispose();
         }
       });
-      final dortlu = await ms(() async {
-        for (var i = 8; i < 24; i += 4) {
-          for (final g in await Future.wait([for (final y in yol.sublist(i, i + 4)) oku(y)])) {
-            g.dispose();
-          }
-        }
-      });
-      final en = ilk.width, boy = ilk.height, piksel = (await ilk.toByteData())!.buffer.asUint8List();
-      ilk.dispose();
-      final yukle = await ms(() async {
-        for (var i = 0; i < 8; i++) {
-          final c = Completer<ui.Image>();
-          ui.decodeImageFromPixels(piksel, en, boy, ui.PixelFormat.rgba8888, c.complete);
-          (await c.future).dispose();
-        }
-      });
-      yaz('PARCA|$tekrar|$ad ${en}x$boy tek_kare=${(tek / 8).toStringAsFixed(1)} dortlu_kare_basina=${(dortlu / 16).toStringAsFixed(1)} yalniz_yukleme=${(yukle / 8).toStringAsFixed(1)}');
+      yaz('PARCA|$tekrar|$tur hepsi_birden=${hep.toStringAsFixed(1)}');
     }
   }
 }
@@ -105,12 +86,6 @@ void main() {
     await t.pumpWidget(const SizedBox());
     await Future<void>.delayed(const Duration(seconds: 1));
     await _parcalar(yaz);
-    // Süre tek başına yetmez: birleştirilen görüntü bu cihazın çizim motorunda da site dosyasıyla aynı olmalı.
-    for (final (ad, koyu, no) in [('duvar', false, null), ('duvar', true, null), ('kapi', false, 0), ('kapi', false, 12), ('kapi', false, 23), ('kapi', true, 12)]) {
-      final f = await saydamFarki(ad, koyu: koyu, no: no); // ignore: invalid_use_of_visible_for_testing_member
-      yaz('GORUNTU|$ad ${koyu ? 'koyu' : 'acik'} ${no ?? ''} fark=${f.toStringAsFixed(2)}');
-      expect(f, lessThan(2), reason: '$ad: açılıştaki görüntü site dosyasından farklı çiziliyor');
-    }
     yaz('BITTI');
   }, timeout: const Timeout(Duration(minutes: 5)));
 }

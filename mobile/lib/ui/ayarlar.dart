@@ -506,7 +506,7 @@ class _HareketVeErisim extends StatelessWidget {
           sec: model.acilisTurDegistir,
         ),
         const SizedBox(height: 10),
-        AkeDugme('Önizle', key: const ValueKey('acilis-onizle'), kompakt: true, genis: false, tur: DugmeTuru.cizgili, basinca: hareketAz(context) ? null : model.acilisOnizle),
+        AkeDugme('Açılışı izle', key: const ValueKey('acilis-onizle'), kompakt: true, genis: false, tur: DugmeTuru.cizgili, basinca: hareketAz(context) ? null : model.acilisOnizle),
         const SizedBox(height: 16),
         _AyarSecimi(
           baslik: 'Ne zaman oynasın?',

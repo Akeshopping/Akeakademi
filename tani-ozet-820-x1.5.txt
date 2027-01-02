@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.5 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 01-02 12:05:32.837 I/flutter ( 6344): 03:22 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+12:05:38 qemu_pid=4498 durum=S rss_kB=7012844 thread=106 adb=device host_bos_MB=2153 swap_kullanilan_MB=634 yuk=3.20 disk_bos_MB=70616
+--- kayıp kanıtı (tani-kayip-820-x1.5.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.5.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+01-02 12:05:36.943 D/Launcher.Model( 1183): package removed received com.akeakademi.ake_akademi
+01-02 12:05:36.943 D/PackageUpdatedTask( 1183): Removing app iconcom.akeakademi.ake_akademi
+01-02 12:05:36.956 D/ModelWriter( 1183): removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.akeakademi.ake_akademi] removed
+01-02 12:05:36.992 I/AiAiEcho( 1761): [pnb-agg] Reload pnb aggregation on events deleted
+01-02 12:05:36.992 I/AiAiEcho( 1761): [pnb-agg] pnb aggregation disabled.
+01-02 12:05:36.996 I/Icing   ( 5544): doRemovePackageData com.akeakademi.ake_akademi
+01-02 12:05:37.056 I/AiAiEcho( 1761): EchoSearch: WidgetFetcherImpl is initialized with [28] widgets [reason=package removed for userId: 0]
+01-02 12:05:37.076 D/ConnectivityService(  551): NetReassign [no changes] [c 0] [a 0] [i 1]
+01-02 12:05:37.078 W/DriveInitializer( 5544): Awaiting to be initialized
+01-02 12:05:37.106 D/EGL_emulation( 1183): app_time_stats: avg=94.73ms min=11.00ms max=364.58ms count=11
+01-02 12:05:37.119 I/Icing   ( 5544): Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+01-02 12:05:37.122 I/system_server(  551): Background concurrent copying GC freed 647398(26MB) AllocSpace objects, 75(1888KB) LOS objects, 43% free, 31MB/55MB, paused 46us,62us total 558.675ms
+01-02 12:05:37.122 W/JavaBinder(  551): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipien
+01-02 12:05:37.122 I/BpBinder(  551): onLastStrongRef automatically unlinking death recipients: 
+01-02 12:05:37.122 W/JavaBinder(  551): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipien
+01-02 12:05:37.122 I/BpBinder(  551): onLastStrongRef automatically unlinking death recipients: 
+01-02 12:05:37.126 I/Icing   ( 5544): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
+01-02 12:05:37.147 I/ContentMaintenance( 5544): Internal cache bytes used: 0; limit: 100000000; download size: 0
+01-02 12:05:37.155 I/PinnedContentDownloader( 5544): Finished downloading pinned content.
+01-02 12:05:37.161 I/RealtimeCacheCleanup( 5544): Beginning Realtime garbage collection.
+01-02 12:05:37.161 I/RealtimeCacheCleanup( 5544): Finished Realtime garbage collection.
+01-02 12:05:37.169 I/Icing   ( 5544): Indexing done com.google.android.gms-internal.3p:MobileApplication
+01-02 12:05:37.222 I/GsaVoiceInteractionSrv( 1779): O received Intent { act=android.intent.action.PACKAGE_REMOVED dat=package: flg=0x4000010 (has extras) }
+01-02 12:05:37.228 W/SQLiteLog( 5544): (28) double-quoted string literal: "com.akeakademi.ake_akademi"
+01-02 12:05:37.244 I/Icing   ( 5544): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+01-02 12:05:37.246 I/Icing   ( 5544): Indexing com.google.android.gms-apps from com.google.android.gms
+01-02 12:05:37.251 I/Icing   ( 5544): Indexing done com.google.android.gms-apps
+01-02 12:05:37.255 D/TileServices(  913): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+01-02 12:05:37.732 D/StatusBarIconController(  913): ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-02 12:05:37.732 W/adbd    (  435): timeout expired while flushing socket, closing

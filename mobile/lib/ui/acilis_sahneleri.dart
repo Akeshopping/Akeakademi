@@ -342,7 +342,7 @@ class KapiSahne extends AvluSahne {
   static const _uz = 5.4, _hz = 1.45, _z0 = 1.08, _yuk = 3.7, _sol = -8.1, _sag = 3.3, _ka = .8, _kz = 1.56, _kd = .13, _ko = .25, _pay = .03, _kw = .8275, _ky = .254, _kpen = .83, _kboy = 2.56, _avluY = 7.4;
 
   static double _metre(Size s) => math.max(s.width / (_sag - _sol), s.height / _yuk);
-  static bool darMi(Size s) => s.width < 2 * _metre(s);
+  static bool darMi(Size s) => s.width < 2.2 * _metre(s);
 
   /// Sivri kemerin üst sınırı: orta eksenden [x] uzakta yükseklik; [ek] dışa kayma.
   static double _kem(double x, double ek) {
@@ -357,7 +357,7 @@ class KapiSahne extends AvluSahne {
   @override
   void ciz(Canvas c, Size s, double ms) {
     final w = s.width, h = s.height, tam = Offset.zero & s, m = _metre(s), dar = duvar.width < duvar.height;
-    final dx0 = dar ? -1.0 : _sol, dx1 = dar ? 1.0 : _sag, ax = avlu.width < avlu.height ? .9 : 1.8;
+    final dx0 = dar ? -1.1 : _sol, dx1 = dar ? 1.1 : _sag, ax = avlu.width < avlu.height ? 1.0 : 1.8;
     final cx0 = w < m * 5.6 ? 0.0 : math.max(_sol + w / 2 / m, math.min(-.45, _sag - w / 2 / m));
     final ac = _ivme(_s(200, 1640, ms)), a = (1.2 + 84 * ac) * math.pi / 180, co = math.cos(a), sn = math.sin(a);
     final yuru = _yum(_s(1600, 3060, ms)), yol = 4.5 * yuru, cx = cx0 * (1 - yuru), f0 = _uz / (_uz - yol), fa = (_uz + _avluY) / (_uz + _avluY - yol);

@@ -127,6 +127,34 @@ void main() {
     });
   });
 
+  testWidgets('Eşik Kapısı uygulamada sitedekiyle aynı görünür (aynı anların site görüntüsüyle karşılaştırma)', (t) async {
+    await t.runAsync(() async {
+      for (final koyu in [false, true]) {
+        const s = Size(390, 844);
+        final g = [for (final y in acilisGorselleri('esik', koyu: koyu, ekran: s)) await _dosyadan(y)];
+        final sahne = KapiSahne(g[0], g[1], g[2], g[3], koyu: koyu);
+        for (final ms in const [0, 640, 1000, 1900]) {
+          final r = ui.PictureRecorder();
+          sahne.ciz(Canvas(r), s, ms.toDouble());
+          final a = (await (await r.endRecording().toImage(390, 844)).toByteData())!;
+          final site = await _dosyadan('test/veri/esik/${koyu ? 'koyu' : 'acik'}-${'$ms'.padLeft(4, '0')}.webp'), b = (await site.toByteData())!;
+          expect((site.width, site.height), (390, 844));
+          var top = 0, buyuk = 0, n = 0;
+          for (var i = 0; i < a.lengthInBytes; i += 4 * 7) {
+            final f = ((a.getUint8(i) - b.getUint8(i)).abs() + (a.getUint8(i + 1) - b.getUint8(i + 1)).abs() + (a.getUint8(i + 2) - b.getUint8(i + 2)).abs()) ~/ 3;
+            top += f;
+            if (f > 40) buyuk++;
+            n++;
+          }
+          final ozet = 'koyu=$koyu $ms ms: ortalama fark ${(top / n).toStringAsFixed(2)}, belirgin farklı nokta %${(100 * buyuk / n).toStringAsFixed(2)}';
+          printOnFailure(ozet);
+          expect(top / n, lessThan(5), reason: ozet);
+          expect(buyuk / n, lessThan(.03), reason: ozet);
+        }
+      }
+    });
+  });
+
   testWidgets('sahne yetişmezse ilk gösterim tamamlanmış sayılmaz; sıradaki açılışta yeniden denenir ve oynayınca kaydedilir', (t) async {
     ekran(t, 390, yukseklik: 844);
     addTearDown(() => AcilisSahnesi.testOku = null);

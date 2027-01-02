@@ -1,7 +1,7 @@
 name: ake_akademi
 description: AKE Akademi YKS çalışma uygulaması (Android ve iOS, tek kod tabanı).
 publish_to: "none"
-version: 0.1.0+1
+version: 1.0.0+1
 
 environment:
   sdk: ">=3.4.0 <4.0.0"
@@ -13,6 +13,10 @@ dependencies:
   flutter_secure_storage: ^9.2.2
   # Google Play Billing (Android) ve StoreKit (iOS) satın alma; yalnız mağaza abonelikleri (web/Shopier ödeme bağlantısı yok)
   in_app_purchase: ^3.2.0
+  # Deneme sonucu kartını sistemin paylaşım penceresinde açmak için (BSD-3, ücretsiz; ağ isteği yapmaz)
+  share_plus: ^12.0.2   # 13+ win32 6 ister; güvenli depo (flutter_secure_storage 9) win32 5 kullanır
+  # Sesli okuma: telefonun kendi ses motoru (MIT, ücretsiz). Yalnız çevrimdışı ses seçilir (lib/durum/ses.dart)
+  flutter_tts: ^4.2.5
   url_launcher: ^6.3.0   # yalnız mağazanın abonelik yönetim sayfasını açmak için (sabit https adresleri)
 
 dev_dependencies:
@@ -24,30 +28,23 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  # Yazı tipleri sitedeki gömülü yazı tiplerinin (AKE Sans = Atkinson Hyperlegible Next, AKE Serif = Newsreader, AKE Rakam = Inter rakamları;
-  # üçü de SIL Open Font License) statik örnekleridir. Yaklaşık logo kullanılmaz: K amblemi lib/ui/marka.dart içinde gerçek path ile çizilir.
+  # Avlu sahnesi (kapı, güneş saati, sıva, masa, Odak Odası): web ile aynı dosyalar (icons/avlu); paletten bağımsızdır
+  assets:
+    - assets/avlu/
+    - assets/kitap/
+  # Yazı tipleri web ile aynı kaynaktan (tasarim-2.2/yazi, SIL Open Font License) üretilen sabit ağırlıklardır.
   fonts:
-    - family: AkeSans
+    - family: AkeArayuz   # Source Sans 3 (OFL) alt kümesi; web ile aynı kaynak: tasarim-2.2/yazi
       fonts:
-        - asset: assets/fontlar/AkeSans-400.ttf
+        - asset: assets/fontlar/AkeArayuz-400.ttf
           weight: 400
-        - asset: assets/fontlar/AkeSans-600.ttf
+        - asset: assets/fontlar/AkeArayuz-600.ttf
           weight: 600
-        - asset: assets/fontlar/AkeSans-700.ttf
+        - asset: assets/fontlar/AkeArayuz-700.ttf
           weight: 700
-    - family: AkeSerif
+    - family: AkeMetin   # Source Serif 4 (OFL) alt kümesi: soru, şık, çözüm ve AI yanıtı
       fonts:
-        - asset: assets/fontlar/AkeSerif-400.ttf
+        - asset: assets/fontlar/AkeMetin-400.ttf
           weight: 400
-        - asset: assets/fontlar/AkeSerif-600.ttf
+        - asset: assets/fontlar/AkeMetin-600.ttf
           weight: 600
-    - family: AkeRakam
-      fonts:
-        - asset: assets/fontlar/AkeRakam-400.ttf
-          weight: 400
-        - asset: assets/fontlar/AkeRakam-500.ttf
-          weight: 500
-        - asset: assets/fontlar/AkeRakam-600.ttf
-          weight: 600
-        - asset: assets/fontlar/AkeRakam-700.ttf
-          weight: 700

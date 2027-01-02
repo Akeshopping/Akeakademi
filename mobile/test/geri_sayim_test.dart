@@ -64,7 +64,7 @@ void main() {
       };
     await _ac(t, s);
     expect(find.bySemanticsLabel(RegExp(r'YKS 2028 sınavına \d+ gün kaldı')), findsOneWidget);
-    expect(find.textContaining(RegExp(r'^\d+ gün$')), findsWidgets, reason: 'rozet yalnız sayı değil, görünür "gün" etiketi taşır');
+    expect(find.descendant(of: find.byKey(const ValueKey('yks-sayaci')), matching: find.textContaining('kalan gün')), findsOneWidget, reason: 'sayaç yalnız sayı değil, görünür "kalan gün" etiketi taşır');
     sem.dispose();
   });
 }

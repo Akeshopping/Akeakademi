@@ -41,7 +41,7 @@ class _SoruBildirButonuState extends State<SoruBildirButonu> {
     }
     return Align(
       alignment: Alignment.centerLeft,
-      child: TextButton.icon(key: const ValueKey('bildir-ac'), onPressed: _ac, icon: const Icon(Icons.flag_outlined, size: 18), label: const Text('Soruyu bildir')),
+      child: TextButton.icon(key: const ValueKey('bildir-ac'), onPressed: _ac, style: TextButton.styleFrom(foregroundColor: t.murekkep2, padding: const EdgeInsets.symmetric(vertical: 12), minimumSize: const Size(48, 48)), icon: const Icon(Icons.flag_outlined, size: 18), label: const Text('Soruyu bildir')),
     );
   }
 }
@@ -85,12 +85,12 @@ class _BildirKagidiState extends State<_BildirKagidi> {
       child: SingleChildScrollView(
         padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + MediaQuery.viewInsetsOf(context).bottom),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Semantics(header: true, child: Text('Soruyu bildir', style: TextStyle(color: t.murekkep, fontWeight: FontWeight.w800, fontSize: 18))),
+          Semantics(header: true, child: Text('Soruyu bildir', style: TextStyle(color: t.murekkep, fontWeight: FontWeight.w700, fontSize: 18))),
           const SizedBox(height: 6),
-          Text('Neyin hatalı olduğunu seç. Bildirimini inceleyip kararı biz veririz; bu soru sana tekrar gösterilmez.', style: TextStyle(color: t.murekkep2, height: 1.4)),
+          Text('İnceleyip karar veririz. Bu soru sana tekrar gösterilmez.', style: TextStyle(color: t.murekkep2, height: 1.4)),
           const SizedBox(height: 10),
           Wrap(spacing: 8, runSpacing: 8, children: [
-            for (final (kod, et) in bildirNedenleri) ChoiceChip(key: ValueKey('bildir-neden-$kod'), label: Text(et), selected: _neden == kod, onSelected: _mesgul ? null : (_) => setState(() => _neden = kod)),
+            for (final (kod, et) in bildirNedenleri) SecimCipi(et, key: ValueKey('bildir-neden-$kod'), secili: _neden == kod, basinca: _mesgul ? null : () => setState(() => _neden = kod)),
           ]),
           const SizedBox(height: 12),
           TextField(key: const ValueKey('bildir-not'), controller: _not, maxLength: 300, maxLines: 3, decoration: const InputDecoration(labelText: 'Not (isteğe bağlı)', hintText: 'Doğru cevabın ne olması gerektiğini yazabilirsin')),

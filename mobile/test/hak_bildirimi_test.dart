@@ -52,7 +52,7 @@ void main() {
     expect(find.text('Bu test günlük hakkından düşer'), findsOneWidget);
     expect(find.textContaining('Bu test 10 soru hakkı ayırır'), findsOneWidget);
     expect(find.textContaining('Bugün kalan hakkın: 12'), findsOneWidget);
-    expect(find.textContaining('çözmeden bıraktığın sorular geri verilmez'), findsOneWidget);
+    expect(find.textContaining('boş bıraktığın sorular geri verilmez'), findsOneWidget);
     expect(_oturumIstegi(s), 0, reason: 'bildirim gösterilirken sunucuda oturum/hak ayrılmamış olmalı');
     expect(s.kotaKullanilan, 0);
 

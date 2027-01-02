@@ -146,16 +146,16 @@ class _RotaSayfasiState extends State<RotaSayfasi> {
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),
         children: [
-          const Text('7 günlük rotam', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15)),
+          const SayfaBasligi('7 günlük rotam'),
           const SizedBox(height: 6),
           Text('Çözdüğün soruların ve denemelerin sonucuna göre, zayıf konularından hesaplanır. Görevler çözümlerinden kendiliğinden tamamlanır.', style: TextStyle(color: t.murekkep2, height: 1.4)),
           const SizedBox(height: 14),
           if (_hata != null) ...[
-            KartKutu(renk: t.uyariZemin, kenar: t.uyari, child: Text('Güncellenemedi: ${hataMetni(_hata!)} Eski bilgiyi görüyorsun.', key: const ValueKey('rota-eski'), style: TextStyle(color: t.uyari, height: 1.4))),
+            KartKutu(renk: t.uyariZemin, child: Text('Güncellenemedi: ${hataMetni(_hata!)} Eski bilgiyi görüyorsun.', key: const ValueKey('rota-eski'), style: TextStyle(color: t.uyari, height: 1.4))),
             const SizedBox(height: 12),
           ],
           if (_uyari != null && (r == null || r.suresiDoldu)) ...[
-            KartKutu(renk: t.uyariZemin, kenar: t.uyari, child: Text(_uyari!, key: const ValueKey('rota-uyari'), style: TextStyle(color: t.uyari, height: 1.4))),
+            KartKutu(renk: t.uyariZemin, child: Text(_uyari!, key: const ValueKey('rota-uyari'), style: TextStyle(color: t.uyari, height: 1.4))),
             const SizedBox(height: 12),
           ],
           if (r == null) ..._rotasiz(t, y) else ..._rotali(t, r),
@@ -168,7 +168,7 @@ class _RotaSayfasiState extends State<RotaSayfasi> {
         KartKutu(
           key: const ValueKey('rota-yok'),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(y.yeterli ? 'Rotanı oluşturmaya hazırsın' : 'Rota için biraz daha çözüm gerek', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+            BolumBasligi(y.yeterli ? 'Rotanı oluşturmaya hazırsın' : 'Rota için biraz daha çözüm gerek'),
             const SizedBox(height: 6),
             Text(
               y.yeterli
@@ -182,9 +182,9 @@ class _RotaSayfasiState extends State<RotaSayfasi> {
             ],
             const SizedBox(height: 14),
             if (y.yeterli)
-              AkeDugme(_mesgul ? 'Hesaplanıyor…' : 'Rotamı oluştur', key: const ValueKey('rota-olustur'), simge: Icons.route_rounded, basinca: _mesgul ? null : _hesapla)
+              AkeDugme(_mesgul ? 'Hesaplanıyor…' : 'Rotamı oluştur', key: const ValueKey('rota-olustur'), basinca: _mesgul ? null : _hesapla)
             else
-              AkeDugme('Soru çöz', key: const ValueKey('rota-soru-coz'), simge: Icons.dns_outlined, basinca: () => m.sekmeGit(1)),
+              AkeDugme('Soru çöz', key: const ValueKey('rota-soru-coz'), basinca: () => m.sekmeGit(1)),
           ]),
         ),
       ];
@@ -199,16 +199,16 @@ class _RotaSayfasiState extends State<RotaSayfasi> {
       KartKutu(
         key: const ValueKey('rota-ozet'),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(r.suresiDoldu ? 'Rotanın 7 günü doldu' : 'Gün ${r.gunNo} / 7', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+          BolumBasligi(r.suresiDoldu ? 'Rotanın 7 günü doldu' : 'Gün ${r.gunNo} / 7'),
           const SizedBox(height: 4),
           Text('${r.tamam} / ${r.toplam} görev tamamlandı', key: const ValueKey('rota-sayac'), style: TextStyle(color: t.murekkep2)),
           if (r.onceki != null) ...[
             const SizedBox(height: 4),
-            Text('Önceki rotanda ${r.onceki!.tamam} / ${r.onceki!.toplam} görev tamamlanmıştı.', style: TextStyle(color: t.murekkep3, fontSize: 13)),
+            Text('Önceki rotanda ${r.onceki!.tamam} / ${r.onceki!.toplam} görev tamamlanmıştı.', style: TextStyle(color: t.murekkep3, fontSize: 14)),
           ],
           if (r.suresiDoldu) ...[
             const SizedBox(height: 12),
-            AkeDugme(_mesgul ? 'Hesaplanıyor…' : 'Yeni rota oluştur', key: const ValueKey('rota-yenile'), simge: Icons.refresh_rounded, basinca: _mesgul ? null : _hesapla),
+            AkeDugme(_mesgul ? 'Hesaplanıyor…' : 'Yeni rota oluştur', key: const ValueKey('rota-yenile'), basinca: _mesgul ? null : _hesapla),
           ],
         ]),
       ),
@@ -220,12 +220,12 @@ class _RotaSayfasiState extends State<RotaSayfasi> {
       if (!r.suresiDoldu) ...[
         const SizedBox(height: 24),
         if (_uyari != null) ...[
-          KartKutu(renk: t.uyariZemin, kenar: t.uyari, child: Text(_uyari!, key: const ValueKey('rota-uyari'), style: TextStyle(color: t.uyari, height: 1.4))),
+          KartKutu(renk: t.uyariZemin, child: Text(_uyari!, key: const ValueKey('rota-uyari'), style: TextStyle(color: t.uyari, height: 1.4))),
           const SizedBox(height: 12),
         ],
-        AkeDugme(_mesgul ? 'Hesaplanıyor…' : 'Rotayı yeniden hesapla', key: const ValueKey('rota-yenile'), tur: DugmeTuru.metin, simge: Icons.refresh_rounded, basinca: _mesgul ? null : () => _yenidenSor(r)),
+        AkeDugme(_mesgul ? 'Hesaplanıyor…' : 'Rotayı yeniden hesapla', key: const ValueKey('rota-yenile'), tur: DugmeTuru.metin, basinca: _mesgul ? null : () => _yenidenSor(r)),
         const SizedBox(height: 6),
-        Text('Güncel cevaplarına göre bugünden başlayan yeni bir rota kurar. Önce ne olacağını sorarız.', textAlign: TextAlign.center, style: TextStyle(color: t.murekkep3, fontSize: 12.5, height: 1.35)),
+        Text('Güncel cevaplarına göre bugünden başlayan yeni bir rota kurar. Önce ne olacağını sorarız.', textAlign: TextAlign.center, style: TextStyle(color: t.murekkep3, fontSize: 14, height: 1.35)),
       ],
     ];
   }
@@ -241,22 +241,22 @@ class _RotaSayfasiState extends State<RotaSayfasi> {
         return KartKutu(
           key: const ValueKey('rota-siradaki'),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Sıradaki adım', style: TextStyle(color: t.murekkep3, fontWeight: FontWeight.w700, fontSize: 13)),
+            Text('Sıradaki adım', style: TextStyle(color: t.murekkep3, fontWeight: FontWeight.w700, fontSize: 14)),
             const SizedBox(height: 4),
-            const Text('Bugünkü görev şimdilik açılamıyor', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, height: 1.2)),
+            const BolumBasligi('Bugünkü görev şimdilik açılamıyor'),
             const SizedBox(height: 4),
             Text('${_konuAdi(g.ders, g.konu)} konusunda bankada yeterli farklı soru yok; bu görev sayılmaz. Bugün için: Soru çöz sekmesinden başka bir konuda serbest çalışabilirsin. Sonraki günlerin görevleri günü gelince açılır.', style: TextStyle(color: t.murekkep2, height: 1.4)),
             const SizedBox(height: 12),
-            AkeDugme('Serbest soru çöz', key: const ValueKey('rota-siradaki-serbest'), simge: Icons.dns_outlined, basinca: () => m.sekmeGit(1)),
+            AkeDugme('Serbest soru çöz', key: const ValueKey('rota-siradaki-serbest'), basinca: () => m.sekmeGit(1)),
           ]),
         );
       }
       return KartKutu(
         key: const ValueKey('rota-siradaki'),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Sıradaki adım', style: TextStyle(color: t.murekkep3, fontWeight: FontWeight.w700, fontSize: 13)),
+          Text('Sıradaki adım', style: TextStyle(color: t.murekkep3, fontWeight: FontWeight.w700, fontSize: 14)),
           const SizedBox(height: 4),
-          Text(bugun.isEmpty ? 'Bugün için görev yok.' : 'Bugünkü görevlerin tamam.', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+          BolumBasligi(bugun.isEmpty ? 'Bugün için görev yok.' : 'Bugünkü görevlerin tamam.'),
           const SizedBox(height: 4),
           Text('Sıradaki görevlerin günü gelince açılır. İstersen Soru çöz sekmesinden serbest çalışabilirsin.', style: TextStyle(color: t.murekkep2, height: 1.4)),
         ]),
@@ -267,15 +267,15 @@ class _RotaSayfasiState extends State<RotaSayfasi> {
     final kalan = (g.adet - g.yapilan).clamp(1, 99).toInt();
     return KartKutu(
       key: const ValueKey('rota-siradaki'),
-      renk: t.mercanYumusak,
+      renk: t.girinti,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('Sıradaki adım', style: TextStyle(color: t.mercan, fontWeight: FontWeight.w700, fontSize: 13)),
+        Text('Sıradaki adım', style: TextStyle(color: t.mercan, fontWeight: FontWeight.w600, fontSize: 14)),
         const SizedBox(height: 4),
-        Text(deneme ? 'Mini deneme çöz' : _konuAdi(g.ders, g.konu), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, height: 1.2)),
+        BolumBasligi(deneme ? 'Mini deneme çöz' : _konuAdi(g.ders, g.konu)),
         const SizedBox(height: 4),
         Text(deneme ? 'Bugünün görevi: 1 deneme.' : (g.yapilan > 0 ? 'Bugün ${g.yapilan} / ${g.adet} farklı soru çözdün; $kalan soru kaldı.' : 'Bugün ${g.adet} farklı soru çözmen yeterli.'), style: TextStyle(color: t.murekkep2, height: 1.4)),
         const SizedBox(height: 12),
-        AkeDugme(deneme ? 'Denemeye git' : (g.yapilan > 0 ? 'Devam et' : 'Başla'), key: const ValueKey('rota-siradaki-basla'), simge: Icons.play_arrow_rounded, basinca: () => _baslat(g)),
+        AkeDugme(deneme ? 'Denemeye git' : (g.yapilan > 0 ? 'Devam et' : 'Başla'), key: const ValueKey('rota-siradaki-basla'), basinca: () => _baslat(g)),
       ]),
     );
   }
@@ -294,7 +294,7 @@ class _GunBasligi extends StatelessWidget {
     return Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
       Text('Gün $no', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
       Text(tarih, style: TextStyle(color: t.murekkep2)),
-      if (bugun) Hap('Bugün', zemin: t.mercanYumusak, yazi: t.mercan),
+      if (bugun) Hap('Bugün', yazi: t.mercan),
     ]);
   }
 }
@@ -312,31 +312,31 @@ class _GorevKarti extends StatelessWidget {
     final ilerleme = g.tur == 'deneme' ? (g.bitti ? 'Deneme çözüldü' : '1 deneme') : g.yeterliSoruYok ? 'Bu konuda yeterli soru yok' : '${g.yapilan} / ${g.adet} farklı soru';
     return KartKutu(
       key: ValueKey('rota-gorev-${g.id}'),
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.only(top: 14, bottom: 6),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(g.bitti ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded, color: g.bitti ? t.dogru : t.murekkep3, size: 22, semanticLabel: g.bitti ? 'Tamamlandı' : 'Tamamlanmadı'),
-          const SizedBox(width: 10),
-          Expanded(child: Text(baslik, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, height: 1.25))),
+          Semantics(label: g.bitti ? 'Tamamlandı' : 'Tamamlanmadı', child: OnayKaresi(dolu: g.bitti, belirgin: g.bugun)),
+          const SizedBox(width: 14),
+          Expanded(child: Text(baslik, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, height: 1.25))),
         ]),
         const SizedBox(height: 6),
-        Text(ilerleme, style: TextStyle(color: t.murekkep2, fontSize: 13.5)),
+        Text(ilerleme, style: TextStyle(color: t.murekkep2, fontSize: 14)),
         const SizedBox(height: 6),
-        Text('Neden: ${g.neden}', style: TextStyle(color: t.murekkep2, fontSize: 13.5, height: 1.4)),
+        Text('Neden: ${g.neden}', style: TextStyle(color: t.murekkep2, fontSize: 14, height: 1.4)),
         const SizedBox(height: 10),
         if (g.yeterliSoruYok) ...[
-          Hap('Yeterli soru yok', key: ValueKey('rota-yetersiz-${g.id}'), zemin: t.girinti, yazi: t.murekkep3),
+          Hap('Yeterli soru yok', key: ValueKey('rota-yetersiz-${g.id}'), yazi: t.murekkep3),
           const SizedBox(height: 6),
-          Text('Bankada bu konu için yeterli farklı soru yok; bu görev sayılmaz. Soru eklendikçe açılır, şimdilik diğer görevlerle devam et.', key: ValueKey('rota-yetersiz-aciklama-${g.id}'), style: TextStyle(color: t.murekkep3, fontSize: 12.5, height: 1.35)),
+          Text('Bankada bu konu için yeterli farklı soru yok; bu görev sayılmaz. Soru eklendikçe açılır, şimdilik diğer görevlerle devam et.', key: ValueKey('rota-yetersiz-aciklama-${g.id}'), style: TextStyle(color: t.murekkep3, fontSize: 14, height: 1.35)),
         ]
         else if (g.bitti)
-          Hap('Tamamlandı', zemin: t.dogruZemin, yazi: t.dogru)
+          Hap('Tamamlandı', yazi: t.dogru)
         else if (gecmis)
-          Hap('Bu gün geçti', zemin: t.girinti, yazi: t.murekkep3)
+          Hap('Bu gün geçti', yazi: t.murekkep3)
         else if (g.bugun)
           AkeDugme(g.tur == 'deneme' ? 'Denemeye git' : (g.yapilan > 0 ? 'Devam et' : 'Başla'), key: ValueKey('rota-basla-${g.id}'), kompakt: true, genis: false, basinca: basinca)
         else
-          Text('Günü gelince açılır.', style: TextStyle(color: t.murekkep3, fontSize: 13)),
+          Text('Günü gelince açılır.', style: TextStyle(color: t.murekkep3, fontSize: 14)),
       ]),
     );
   }
@@ -416,12 +416,12 @@ class _AnalizSayfasiState extends State<AnalizSayfasi> {
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),
         children: [
-          const Text('Ayrıntılı analiz', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15)),
+          const SayfaBasligi('Ayrıntılı analiz'),
           const SizedBox(height: 6),
           Text('Son ${a.pencereGun == 0 ? 60 : a.pencereGun} günde sunucuya kaydedilen cevaplarından hesaplanır. Temel sonuçların Gelişim ekranında kalır.', style: TextStyle(color: t.murekkep2, height: 1.4)),
           const SizedBox(height: 14),
           if (_hata != null) ...[
-            KartKutu(renk: t.uyariZemin, kenar: t.uyari, child: Text('Güncellenemedi: ${hataMetni(_hata!)} Eski bilgiyi görüyorsun.', key: const ValueKey('analiz-eski'), style: TextStyle(color: t.uyari, height: 1.4))),
+            KartKutu(renk: t.uyariZemin, child: Text('Güncellenemedi: ${hataMetni(_hata!)} Eski bilgiyi görüyorsun.', key: const ValueKey('analiz-eski'), style: TextStyle(color: t.uyari, height: 1.4))),
             const SizedBox(height: 12),
           ],
           if (a.cevap == 0 && a.denemeler.isEmpty)
@@ -455,15 +455,15 @@ class _AnalizSayfasiState extends State<AnalizSayfasi> {
 
   Widget _devam(AkeTok t, KonuAnalizi k) => KartKutu(
         key: const ValueKey('analiz-devam'),
-        renk: t.mercanYumusak,
+        renk: t.girinti,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Buradan devam et', style: TextStyle(color: t.mercan, fontWeight: FontWeight.w700, fontSize: 13)),
+          Text('Buradan devam et', style: TextStyle(color: t.mercan, fontWeight: FontWeight.w700, fontSize: 14)),
           const SizedBox(height: 4),
-          Text(_konuAdi(k.ders, k.konu), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, height: 1.2)),
+          BolumBasligi(_konuAdi(k.ders, k.konu)),
           const SizedBox(height: 6),
           Text(k.neden, style: TextStyle(color: t.murekkep2, height: 1.4)),
           const SizedBox(height: 12),
-          AkeDugme('Bu konudan soru çöz', key: const ValueKey('analiz-devam-coz'), simge: Icons.dns_outlined, basinca: () => _konuyaDon(k)),
+          AkeDugme('Bu konudan soru çöz', key: const ValueKey('analiz-devam-coz'), basinca: () => _konuyaDon(k)),
         ]),
       );
 
@@ -472,12 +472,12 @@ class _AnalizSayfasiState extends State<AnalizSayfasi> {
     return KartKutu(
       key: const ValueKey('analiz-zayif'),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Tekrar eden zayıf konular', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+        const BolumBasligi('Tekrar eden zayıf konular'),
         const SizedBox(height: 10),
         for (final k in liste) ...[
           Text(_konuAdi(k.ders, k.konu), style: const TextStyle(fontWeight: FontWeight.w700, height: 1.3)),
           const SizedBox(height: 2),
-          Text(k.neden, style: TextStyle(color: t.murekkep2, fontSize: 13.5, height: 1.4)),
+          Text(k.neden, style: TextStyle(color: t.murekkep2, fontSize: 14, height: 1.4)),
           const SizedBox(height: 8),
           AkeDugme('Bu konudan soru çöz', key: ValueKey('analiz-coz-${k.ders}-${k.konu}'), kompakt: true, genis: false, tur: DugmeTuru.cizgili, basinca: () => _konuyaDon(k)),
           const SizedBox(height: 14),
@@ -489,9 +489,9 @@ class _AnalizSayfasiState extends State<AnalizSayfasi> {
   Widget _dersler(AkeTok t, Analiz a) => KartKutu(
         key: const ValueKey('analiz-dersler'),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text('Ders bazında değişim', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+          const BolumBasligi('Ders bazında değişim'),
           const SizedBox(height: 4),
-          Text('Bu hafta ile önceki haftanın doğruluk yüzdesi.', style: TextStyle(color: t.murekkep3, fontSize: 12.5)),
+          Text('Bu hafta ile önceki haftanın doğruluk yüzdesi.', style: TextStyle(color: t.murekkep3, fontSize: 14)),
           const SizedBox(height: 10),
           for (final d in a.dersler)
             Padding(
@@ -506,7 +506,7 @@ class _AnalizSayfasiState extends State<AnalizSayfasi> {
                     style: TextStyle(color: d.degisim == null ? t.murekkep : (d.degisim! >= 0 ? t.dogru : t.yanlis), fontWeight: FontWeight.w700, fontSize: 14.5),
                   ),
                 ]),
-                if (d.degisim == null) Padding(padding: const EdgeInsets.only(top: 2), child: Text('Karşılaştırma için az veri', style: TextStyle(color: t.murekkep3, fontSize: 12, height: 1.25))),
+                if (d.degisim == null) Padding(padding: const EdgeInsets.only(top: 2), child: Text('Karşılaştırma için az veri', style: TextStyle(color: t.murekkep3, fontSize: 14, height: 1.25))),
               ]),
             ),
         ]),
@@ -515,7 +515,7 @@ class _AnalizSayfasiState extends State<AnalizSayfasi> {
   Widget _denemeler(AkeTok t, Analiz a) => KartKutu(
         key: const ValueKey('analiz-denemeler'),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text('Denemeler', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+          const BolumBasligi('Denemeler'),
           if (a.denemeDegisim != null) ...[
             const SizedBox(height: 4),
             Text('Son deneme önceki denemeye göre ${a.denemeDegisim!.fark >= 0 ? '+' : ''}${a.denemeDegisim!.fark.toStringAsFixed(2).replaceAll('.', ',')} net (${a.denemeDegisim!.oncekiNet.toStringAsFixed(2).replaceAll('.', ',')} → ${a.denemeDegisim!.sonNet.toStringAsFixed(2).replaceAll('.', ',')}).', key: const ValueKey('analiz-deneme-degisim'), style: TextStyle(color: t.murekkep2, height: 1.4)),
@@ -524,9 +524,9 @@ class _AnalizSayfasiState extends State<AnalizSayfasi> {
           for (final d in a.denemeler) ...[
             Text('${_tarihKisa(d.tarih)} · ${d.net.toStringAsFixed(2).replaceAll('.', ',')} net', style: const TextStyle(fontWeight: FontWeight.w700, height: 1.3)),
             const SizedBox(height: 2),
-            Text('${d.dogru} doğru · ${d.yanlis} yanlış · ${d.bos} boş', style: TextStyle(color: t.murekkep2, fontSize: 13.5)),
-            for (final x in d.dersler) Text('${Katalog.dersAdi(x.ders)}: ${x.dogru}D ${x.yanlis}Y ${x.bos}B · ${x.net.toStringAsFixed(2).replaceAll('.', ',')} net', style: TextStyle(color: t.murekkep3, fontSize: 13, height: 1.35)),
-            if (d.enZayifKonular.isNotEmpty) Text('En çok yanlış: ${d.enZayifKonular.map((e) => '${e.$2} (${e.$3})').join(', ')}', style: TextStyle(color: t.murekkep2, fontSize: 13, height: 1.4)),
+            Text('${d.dogru} doğru · ${d.yanlis} yanlış · ${d.bos} boş', style: TextStyle(color: t.murekkep2, fontSize: 14)),
+            for (final x in d.dersler) Text('${Katalog.dersAdi(x.ders)}: ${x.dogru}D ${x.yanlis}Y ${x.bos}B · ${x.net.toStringAsFixed(2).replaceAll('.', ',')} net', style: TextStyle(color: t.murekkep3, fontSize: 14, height: 1.35)),
+            if (d.enZayifKonular.isNotEmpty) Text('En çok yanlış: ${d.enZayifKonular.map((e) => '${e.$2} (${e.$3})').join(', ')}', style: TextStyle(color: t.murekkep2, fontSize: 14, height: 1.4)),
             const SizedBox(height: 12),
           ],
         ]),
@@ -542,9 +542,9 @@ class _Kutu extends StatelessWidget {
     return KartKutu(
       padding: const EdgeInsets.all(12),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(deger, style: rakamStili(t.murekkep, 22, agirlik: FontWeight.w700)),
+        Text(deger, style: rakamStili(t.murekkep, 30)),
         const SizedBox(height: 2),
-        Text(ad, style: TextStyle(color: t.murekkep2, fontSize: 12, height: 1.25)),
+        Text(ad, style: TextStyle(color: t.murekkep2, fontSize: 14, height: 1.25)),
       ]),
     );
   }

@@ -1,35 +1,33 @@
 import 'package:flutter/material.dart';
 
+import 'avlu_renk.dart';
 import 'tema.dart';
 
-/// Sitedeki renk paletleri (index.html · PALET) ve özel vurgu rengi.
-/// Palet yalnız marka/vurgu ve yüzey tonlarını değiştirir. Doğru / yanlış / uyarı renkleri
-/// (AkeTok.dogru, yanlis, uyari) HER paletle aynıdır; bu sayede durum renkleri kişisel renkle karışmaz.
-/// K amblemi ve markanın sabit mürekkep tonları da palete bağlı değildir.
+/// Dört palet (Eşik 2.2 · Avlu) ve isteğe bağlı özel vurgu rengi. Değerler `avlu_renk.dart`'tan okunur; web ile aynı kaynaktan üretilir.
+/// Kodlar eski sürümle aynıdır: öğrencinin kayıtlı seçimi olduğu gibi çalışır, yalnız görünen ad ve tonlar yenidir.
+/// Doğru / yanlış / uyarı renkleri HER paletle aynıdır; durum renkleri kişisel renkle karışmaz.
 @immutable
 class AkePalet {
-  final String kod, ad, aciklama;
-  final Color acikVurgu, koyuVurgu, acikZemin, koyuZemin, koyuKart, sabitYuzey, cizgiRengi;
-  const AkePalet(this.kod, this.ad, this.aciklama, {required this.acikVurgu, required this.koyuVurgu, required this.acikZemin, required this.koyuZemin, required this.koyuKart, required this.sabitYuzey, required this.cizgiRengi});
+  final String kod, aciklama;
+  const AkePalet(this.kod, this.aciklama);
+  String get ad => avluPaletleri[kod]!.$1;
+  AvluRenk get acik => avluPaletleri[kod]!.$2;
+  AvluRenk get koyu => avluPaletleri[kod]!.$3;
 }
 
 const List<AkePalet> akePaletleri = [
-  AkePalet('mercan', 'Mercan', 'Sıcak ve odaklı (varsayılan)', acikVurgu: Color(0xFFB73F36), koyuVurgu: Color(0xFFF27D6D), acikZemin: Color(0xFFF8F5F0), koyuZemin: Color(0xFF1E1A21), koyuKart: Color(0xFF28232C), sabitYuzey: Color(0xFF28232C), cizgiRengi: Color(0xFFD94F43)),
-  AkePalet('zumrut', 'Zümrüt', 'Sakin ve ferah', acikVurgu: Color(0xFF0F766E), koyuVurgu: Color(0xFF5CD6C0), acikZemin: Color(0xFFF6F3EA), koyuZemin: Color(0xFF111D1A), koyuKart: Color(0xFF1A2924), sabitYuzey: Color(0xFF1B2A26), cizgiRengi: Color(0xFF14907F)),
-  AkePalet('lavanta', 'Lavanta', 'Yumuşak ve gece odaklı', acikVurgu: Color(0xFF5B49B8), koyuVurgu: Color(0xFFB9ABFF), acikZemin: Color(0xFFF6F4FB), koyuZemin: Color(0xFF15122A), koyuKart: Color(0xFF1F1B3A), sabitYuzey: Color(0xFF1F1B3A), cizgiRengi: Color(0xFF7B68D6)),
-  AkePalet('bakir', 'Bakır', 'Sıcak ve ciddi', acikVurgu: Color(0xFF9C4B1F), koyuVurgu: Color(0xFFF0A573), acikZemin: Color(0xFFF7F4F0), koyuZemin: Color(0xFF1A1A1A), koyuKart: Color(0xFF242424), sabitYuzey: Color(0xFF242424), cizgiRengi: Color(0xFFC2642E)),
+  AkePalet('mercan', 'Baskı mürekkebi kırmızısı (varsayılan)'),
+  AkePalet('lavanta', 'İznik çinisi mavisi'),
+  AkePalet('zumrut', 'Sedir ağacı yeşili'),
+  AkePalet('bakir', 'Safran sarısı'),
 ];
 
-/// Sitedeki hazır özel renk önerileri (index.html · RENK_ONAY).
+/// Kendi rengini seçenler için öneriler (web: RENK_ONAY ile aynı liste).
 const List<(String, Color)> akeOzelOneriler = [
-  ('Mercan', Color(0xFFB73F36)),
-  ('Zümrüt', Color(0xFF0F766E)),
-  ('Lavanta', Color(0xFF5B49B8)),
-  ('Bakır', Color(0xFF9C4B1F)),
   ('Deniz mavisi', Color(0xFF1D6FA5)),
-  ('Amber', Color(0xFF8A5A00)),
   ('Gül', Color(0xFFA23B72)),
-  ('Orman', Color(0xFF3F6B3A)),
+  ('Arduvaz', Color(0xFF4A5560)),
+  ('Ceviz', Color(0xFF6B4E3D)),
 ];
 
 AkePalet akePaletiBul(String? kod) => akePaletleri.firstWhere((p) => p.kod == kod, orElse: () => akePaletleri.first);
@@ -64,59 +62,56 @@ Color akeGuvenliRenk(Color c, List<Color> zeminler, double min, {required bool a
   return r;
 }
 
-/// Seçilen palet (ve varsa özel vurgu) için tam renk jetonu. Durum renkleri tabandan aynen korunur.
+/// Seçilen palet (ve varsa özel vurgu) için tam renk jetonu. Yumuşak zeminler web'deki `color-mix` oranlarıyla hesaplanır.
 AkeTok akeJetonu({required bool koyu, String palet = 'mercan', Color? ozel}) {
-  final p = akePaletiBul(palet);
-  final taban = koyu ? AkeTok.koyuTema : AkeTok.acik;
-  const beyaz = Color(0xFFFFFFFF), siyah = Color(0xFF000000);
+  final p = akePaletiBul(palet), r = koyu ? p.koyu : p.acik;
+  const beyaz = Color(0xFFFFFFFF);
+  Color yumusak(Color c, double a) => Color.lerp(r.zemin, c, a)!;
 
-  final kagit = koyu ? p.koyuZemin : p.acikZemin;
-  final kart = koyu ? p.koyuKart : beyaz;
-  final girinti = koyu ? Color.lerp(p.koyuZemin, p.koyuKart, 0.5)! : Color.lerp(p.acikZemin, siyah, 0.04)!;
-  final yukselen = koyu ? Color.lerp(p.koyuKart, beyaz, 0.06)! : beyaz;
-  final cizgi = koyu ? Color.lerp(p.koyuKart, beyaz, 0.10)! : Color.lerp(p.acikZemin, siyah, 0.07)!;
-  final ustCubuk = koyu ? p.koyuZemin : p.sabitYuzey;
-
-  Color mercan, mercanUstu, mercanDeko, mercanAcik, mercanYumusak;
-  if (ozel == null) {
-    mercan = koyu ? p.koyuVurgu : p.acikVurgu;
-    mercanUstu = koyu ? p.koyuKart : beyaz;
-    mercanDeko = koyu ? p.koyuVurgu : p.cizgiRengi;
-    mercanAcik = p.koyuVurgu;
-  } else {
-    final zemin = koyu ? [kagit, kart] : [kagit, beyaz];
-    mercan = akeGuvenliRenk(ozel, zemin, 4.5, ac: koyu);
-    mercanDeko = koyu ? mercan : akeGuvenliRenk(ozel, zemin, 3, ac: false);
-    final acik = Color.lerp(ozel, beyaz, koyu ? 0 : 0.45)!;
-    mercanAcik = akeGuvenliRenk(acik, [koyu ? p.koyuZemin : p.sabitYuzey], 4.5, ac: true);
-    mercanUstu = akeKontrast(mercan, beyaz) >= akeKontrast(mercan, const Color(0xFF161616)) ? beyaz : const Color(0xFF161616);
+  var vurgu = r.vurgu, vurguUst = koyu ? r.zemin : beyaz, dolgu = r.dolgu, dolguUst = r.dolguUst, ilerleme = r.ilerleme, ilerlemeKenar = r.ilerlemeKenar, secili = r.secili, koyudaVurgu = p.koyu.vurgu;
+  if (ozel != null) {
+    final zeminler = [r.zemin, r.kart, r.girinti];
+    vurgu = akeGuvenliRenk(ozel, zeminler, 4.5, ac: koyu);
+    ilerleme = koyu ? vurgu : akeGuvenliRenk(ozel, zeminler, 3, ac: false);
+    vurguUst = akeKontrast(vurgu, beyaz) >= akeKontrast(vurgu, p.koyu.zemin) ? beyaz : p.koyu.zemin;
+    dolgu = vurgu;
+    ilerlemeKenar = ilerleme;
+    secili = yumusak(vurgu, koyu ? 0.17 : 0.12);
+    dolguUst = vurguUst;
+    koyudaVurgu = akeGuvenliRenk(ozel, [p.koyu.zemin, p.koyu.kart, p.koyu.yukselen], 4.5, ac: true);
   }
-  mercanYumusak = koyu ? mercan.withValues(alpha: 0.14) : Color.lerp(kagit, mercan, 0.12)!;
-
   return AkeTok(
     koyu: koyu,
-    kagit: kagit,
-    kart: kart,
-    girinti: girinti,
-    yukselen: yukselen,
-    murekkep: taban.murekkep,
-    murekkep2: taban.murekkep2,
-    murekkep3: taban.murekkep3,
-    cizgi: cizgi,
-    cizgiGuclu: taban.cizgiGuclu,
-    mercan: mercan,
-    mercanUstu: mercanUstu,
-    mercanYumusak: mercanYumusak,
-    mercanDeko: mercanDeko,
-    mercanAcik: mercanAcik,
-    dogru: taban.dogru,
-    dogruZemin: taban.dogruZemin,
-    yanlis: taban.yanlis,
-    yanlisZemin: taban.yanlisZemin,
-    uyari: taban.uyari,
-    uyariZemin: taban.uyariZemin,
-    ustCubuk: ustCubuk,
-    ustMetin: taban.ustMetin,
-    ustMetin2: taban.ustMetin2,
+    kagit: r.zemin,
+    kart: r.kart,
+    girinti: r.girinti,
+    yukselen: r.yukselen,
+    murekkep: r.murekkep,
+    murekkep2: r.murekkep2,
+    murekkep3: r.murekkep3,
+    cizgi: r.cizgi,
+    cizgi2: r.cizgi2,
+    cizgiGuclu: r.cizgiGuclu,
+    mercan: vurgu,
+    mercanUstu: vurguUst,
+    mercanYumusak: yumusak(vurgu, koyu ? 0.15 : 0.10),
+    mercanDeko: ilerleme,
+    dolgu: dolgu,
+    dolguUst: dolguUst,
+    secili: secili,
+    ilerlemeKenar: ilerlemeKenar,
+    koyudaVurgu: koyudaVurgu,
+    dogru: r.dogru,
+    dogruZemin: yumusak(r.dogru, koyu ? 0.16 : 0.11),
+    yanlis: r.yanlis,
+    yanlisZemin: yumusak(r.yanlis, koyu ? 0.16 : 0.11),
+    uyari: r.uyari,
+    uyariZemin: yumusak(r.uyari, koyu ? 0.16 : 0.11),
+    dersTr: r.dersTr,
+    dersMat: r.dersMat,
+    dersFen: r.dersFen,
+    dersSos: r.dersSos,
+    dersDil: r.dersDil,
+    ustCubuk: r.zemin,
   );
 }

@@ -47,6 +47,8 @@ class IlerlemeSenkron extends ChangeNotifier {
   String? _aktifHesap;
   SenkronDurumu durum = SenkronDurumu.bos;
   ApiHata? sonHata;
+  /// Bu çalıştırmada hesaba işlenen oturum sayısı: Ana sayfa değişince kendini yeniler.
+  int islenen = 0;
 
   IlerlemeSenkron(this.api, {int Function()? tzDk}) : _tzDk = tzDk ?? (() => DateTime.now().timeZoneOffset.inMinutes);
 
@@ -109,6 +111,7 @@ class IlerlemeSenkron extends ChangeNotifier {
       try {
         await api.ilerlemeIsle(oturum: b.oturum, tzDk: _tzDk(), beklenenHesap: b.hesapId);
         _bekleyen.remove(b);
+        islenen++;
         sonHata = null;
       } on ApiHata catch (h) {
         if (h.kod == 'hesap_degisti') {

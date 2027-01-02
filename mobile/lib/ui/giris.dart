@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../durum/uygulama.dart';
+import '../odeme/magaza_koprusu.dart' show gizlilikAc;
+import 'esik.dart';
 import 'marka.dart';
 import 'ortak.dart';
+import 'ake_tasarim.dart';
 import 'tema.dart';
 
 /// Açılış + ücretsiz giriş. Giriş e-postaya gelen 8 haneli kodla yapılır (mevcut AKE hesabı; şifre yok).
@@ -79,14 +82,14 @@ class _AcilisEkraniState extends State<AcilisEkrani> {
   Widget build(BuildContext context) {
     final t = context.ake;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent, systemNavigationBarColor: t.kagit, systemNavigationBarIconBrightness: t.koyu ? Brightness.light : Brightness.dark),
+      value: sistemCubugu(t, alt: t.kagit).copyWith(statusBarColor: Colors.transparent),
       child: Scaffold(
         backgroundColor: t.kagit,
         resizeToAvoidBottomInset: true,
         body: SingleChildScrollView(
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            _Kahraman(kucuk: _giris),
+            _Kahraman(key: const ValueKey('giris-kahraman'), kucuk: _giris, sikisik: MediaQuery.textScalerOf(context).scale(10) >= 15),
             Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 440),
@@ -109,21 +112,23 @@ class _AcilisEkraniState extends State<AcilisEkrani> {
           padding: const EdgeInsets.only(bottom: 16),
           child: KartKutu(
             renk: t.uyariZemin,
-            kenar: t.uyari,
-            child: Text('Oturumunun süresi doldu. İlerlemen hesabında duruyor; yeniden giriş yapman yeterli.', style: TextStyle(color: t.uyari, height: 1.4)),
+            child: Text('Oturumunun süresi doldu. İlerlemen hesabında duruyor.', style: TextStyle(color: t.uyari, height: 1.4)),
           ),
         ),
       if (!_giris) ...[
-        AkeDugme('Ücretsiz başla', basinca: () => setState(() => _giris = true), simge: Icons.arrow_forward_rounded),
+        AkeDugme('Ücretsiz başla', key: const ValueKey('giris-baslat'), basinca: () => setState(() => _giris = true)),
         const SizedBox(height: 14),
-        Text('Giriş ücretsizdir. Mevcut AKE hesabınla devam edersin; hesabın yoksa e-postanla otomatik açılır.', textAlign: TextAlign.center, style: TextStyle(color: t.murekkep2, fontSize: 13, height: 1.45)),
+        Text('Hesabın yoksa e-postanla açılır.', textAlign: TextAlign.center, style: TextStyle(color: t.murekkep2, fontSize: 14, height: 1.45)),
+        const AkeDugme('Gizlilik politikası', key: ValueKey('giris-gizlilik'), tur: DugmeTuru.metin, basinca: gizlilikAc),
       ] else if (!_kodGitti) ...[
-        const Text('E-postanla giriş yap', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+        Semantics(header: true, child: const BolumBasligi('E-postanla giriş yap')),
         const SizedBox(height: 4),
-        Text('Sana 8 haneli bir giriş kodu göndereceğiz. Şifre yok.', style: TextStyle(color: t.murekkep2, height: 1.4)),
+        Text('8 haneli bir kod göndeririz. Şifre yok.', style: TextStyle(color: t.murekkep2, height: 1.4)),
         const SizedBox(height: 16),
         TextField(
+          key: const ValueKey('giris-eposta'),
           controller: _eposta,
+          autofocus: true,
           keyboardType: TextInputType.emailAddress,
           autofillHints: const [AutofillHints.email],
           textInputAction: TextInputAction.done,
@@ -132,26 +137,35 @@ class _AcilisEkraniState extends State<AcilisEkrani> {
         ),
         if (_hata != null) _HataSatiri(_hata!),
         const SizedBox(height: 16),
-        AkeDugme(_mesgul ? 'Gönderiliyor…' : 'Giriş kodu gönder', basinca: _mesgul ? null : _kodIste),
+        AkeDugme(_mesgul ? 'Gönderiliyor…' : 'Giriş kodu gönder', key: const ValueKey('giris-kod-gonder'), basinca: _mesgul ? null : _kodIste),
+        if (!widget.oturumBitti) ...[
+          const SizedBox(height: 6),
+          AkeDugme('Geri', key: const ValueKey('giris-geri'), tur: DugmeTuru.metin, basinca: _mesgul ? null : () => setState(() {
+                _giris = false;
+                _hata = null;
+              })),
+        ],
       ] else ...[
-        const Text('Kodunu gir', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+        Semantics(header: true, child: const BolumBasligi('Kodunu gir')),
         const SizedBox(height: 4),
         Text('Kodu ${_eposta.text.trim()} adresine gönderdik. 10 dakika geçerli.', style: TextStyle(color: t.murekkep2, height: 1.4)),
         const SizedBox(height: 16),
         TextField(
+          key: const ValueKey('giris-kod'),
           controller: _kod,
+          autofocus: true,
           keyboardType: TextInputType.number,
           maxLength: 8,
           autofillHints: const [AutofillHints.oneTimeCode],
-          style: rakamStili(t.murekkep, 22, agirlik: FontWeight.w500).copyWith(letterSpacing: 4),
+          style: rakamStili(t.murekkep, 22, agirlik: FontWeight.w600).copyWith(letterSpacing: 4),
           decoration: const InputDecoration(labelText: '8 haneli kod', counterText: ''),
           onSubmitted: (_) => _dogrula(),
         ),
         if (_hata != null) _HataSatiri(_hata!),
         const SizedBox(height: 16),
-        AkeDugme(_mesgul ? 'Doğrulanıyor…' : 'Giriş yap', basinca: _mesgul ? null : _dogrula),
+        AkeDugme(_mesgul ? 'Doğrulanıyor…' : 'Giriş yap', key: const ValueKey('giris-dogrula'), basinca: _mesgul ? null : _dogrula),
         const SizedBox(height: 6),
-        AkeDugme('Başka e-posta / yeni kod', tur: DugmeTuru.metin, basinca: _mesgul
+        AkeDugme('E-postayı değiştir', key: const ValueKey('giris-baska-eposta'), tur: DugmeTuru.metin, basinca: _mesgul
             ? null
             : () => setState(() {
                   _kodGitti = false;
@@ -163,34 +177,37 @@ class _AcilisEkraniState extends State<AcilisEkrani> {
   }
 }
 
-/// Koyu mürekkep karşılama alanı: gerçek K amblemi (mercan gradyan), site adı ve YKS 2027 etiketi. Forma geçince küçülür.
+/// Karşılama: Avlu kapısı, solda düz duvarın üstünde işaret ve kısa tanım. Forma geçince alçalır.
+/// Büyük yazıda (≥1,5×) ve yüksek kontrastta sahne çizilmez; metinler küçültülmez, eylem ilk ekranda kalır.
 class _Kahraman extends StatelessWidget {
   final bool kucuk;
-  const _Kahraman({required this.kucuk});
+  final bool sikisik;
+  const _Kahraman({super.key, required this.kucuk, this.sikisik = false});
   @override
   Widget build(BuildContext context) {
-    final ust = MediaQuery.paddingOf(context).top;
+    final t = context.ake, ust = MediaQuery.paddingOf(context).top, boy = MediaQuery.sizeOf(context);
+    final sahne = !sikisik && !MediaQuery.highContrastOf(context);
+    final alcak = kucuk || boy.height < 560;
+    final metin = Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+      Semantics(header: true, child: AkeYaziMarka(boyut: alcak || sikisik ? 30 : 44, akademiGoster: false)),
+      SizedBox(height: alcak || sikisik ? 8 : 16),
+      Text('YKS 2027', style: TextStyle(color: t.murekkep, fontWeight: FontWeight.w600, fontSize: 17)),
+      if (!alcak && !sikisik) ...[
+        const SizedBox(height: 4),
+        Text('Soru bankası, denemeler ve kişisel çalışma planı.', style: TextStyle(color: Color.lerp(t.murekkep2, t.murekkep, 0.6), fontSize: 16, height: 1.35)),
+      ],
+    ]);
+    if (!sahne) return Padding(padding: EdgeInsets.fromLTRB(20, ust + 18, 20, 4), child: metin);
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 260),
+      duration: gecisSuresi(context, const Duration(milliseconds: 260)),
       curve: Curves.easeOutCubic,
-      padding: EdgeInsets.fromLTRB(24, ust + (kucuk ? 22 : 44), 24, kucuk ? 24 : 40),
-      decoration: const BoxDecoration(
-        borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
-        gradient: RadialGradient(center: Alignment(0.7, -1.0), radius: 1.4, colors: [Color(0xFF4A3A44), AkeTok.murekkepSabit], stops: [0, 0.75]),
-      ),
-      child: Column(children: [
-        Semantics(
-          label: 'AKE Akademi amblemi',
-          child: AnimatedContainer(duration: const Duration(milliseconds: 260), curve: Curves.easeOutCubic, width: kucuk ? 56 : 88, child: AkeAmblem(genislik: kucuk ? 56 : 88)),
+      height: ust + (alcak ? 156 : 300),
+      child: Stack(fit: StackFit.expand, children: [
+        KapiKatmanlari.duragan(context, 40),
+        Padding(
+          padding: EdgeInsets.fromLTRB(20, ust, 20, 12),
+          child: Align(alignment: Alignment.centerLeft, child: ConstrainedBox(constraints: BoxConstraints(maxWidth: boy.width * 0.5), child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: ConstrainedBox(constraints: BoxConstraints(maxWidth: (boy.width * 0.44).clamp(150.0, 320.0)), child: metin)))),
         ),
-        SizedBox(height: kucuk ? 12 : 20),
-        const Text('YKS 2027', style: TextStyle(color: Color(0xFFF27D6D), fontWeight: FontWeight.w700, fontSize: 12, letterSpacing: 3.2)),
-        const SizedBox(height: 8),
-        Text('AKE Akademi', textAlign: TextAlign.center, style: TextStyle(color: AkeTok.porselen, fontSize: kucuk ? 26 : 34, fontWeight: FontWeight.w700, height: 1.05, letterSpacing: -0.3)),
-        if (!kucuk) ...[
-          const SizedBox(height: 10),
-          const Text('Soru bankası, denemeler ve kişisel çalışma planı.', textAlign: TextAlign.center, style: TextStyle(color: AkeTok.uzerindeKoyu2, fontSize: 15, height: 1.4)),
-        ],
       ]),
     );
   }

@@ -105,8 +105,8 @@ void main() {
         _yaziOlcegi(t, o);
         await ac(t, _planli(), genislik: 390, yukseklik: 844);
         await t.pumpAndSettle();
-        // İlk eylem = "SIRADAKİ" program adımı (kendi düğmesiyle); plan görevi kaydırmayla erişilir ve ayrıca ölçülür.
-        final siradaki = find.text('SIRADAKİ');
+        // İlk eylem = kapı kartındaki sıradaki adım (kendi düğmesiyle); plan görevi kaydırmayla erişilir ve ayrıca ölçülür.
+        final siradaki = find.byKey(const ValueKey('rota-odagi-sirada'));
         expect(siradaki, findsOneWidget, reason: 'sıradaki adım Ana ekranda olmalı');
         final sr = t.getRect(siradaki);
         expect(sr.bottom, lessThanOrEqualTo(844 - 66.0), reason: 'sıradaki adım ilk ekranda olmalı (alt=${sr.bottom}, sınır ${844 - 66.0})');
@@ -171,17 +171,19 @@ void main() {
     });
   });
 
-  testWidgets('390×844 yazı ×2: uzun konu adı (Çözünürlük dengesi) üst çubukta kesilmeden, 2 satırda tam okunur', (t) async {
+  testWidgets('390×844 yazı ×2: uzun konu adı (Çözünürlük dengesi) soru künyesinde kesilmeden okunur', (t) async {
     _yaziOlcegi(t, 2.0);
     ekran(t, 390, yukseklik: 844);
     final s = SahteSunucu();
+    s.sorular[0].addAll({'s': 'akimya', 't': 'Çözünürlük dengesi'});
     final api = AkeApi(taban: 'https://test.ake', istemci: s.istemci, depo: BellekDeposu(SahteSunucu.anahtar));
     final m = UygulamaModeli(api, IlerlemeSenkron(api), ayar: BellekAyar({'acilis': 'kapali'}));
     await m.baslat();
     await t.pumpWidget(MaterialApp(theme: akeTema(koyu: true), home: SoruEkrani(model: m, ders: 'akimya', konu: 'Çözünürlük dengesi')));
     await t.pumpAndSettle();
-    expect(find.text('Çözünürlük dengesi'), findsWidgets);
-    _kesilmeYok(t, find.text('Çözünürlük dengesi'), 'üst çubuk konu adı');
+    final kunye = find.byKey(const ValueKey('soru-kunye'));
+    expect(find.descendant(of: kunye, matching: find.textContaining('Çözünürlük dengesi', findRichText: true)), findsWidgets);
+    _kesilmeYok(t, kunye, 'soru künyesi');
     await t.pumpWidget(const SizedBox());
   });
 }

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:ake_akademi/ui/ana_sayfa.dart';
 import 'package:ake_akademi/ui/soru.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -11,6 +12,7 @@ class SahteSunucu {
   /// Eski testler hak bildirimi OLMADAN açılan akışları sınar: burada kapatılır. Bildirimin kendi testi (hak_bildirimi_test.dart) açık bırakır.
   SahteSunucu() {
     SoruEkrani.hakBildirimiAcik = false;
+    AnaSayfa.tanismaAcik = false; // aynı kural: tanışma adımlarının kendi testi (tanisma_test.dart) açar
   }
   static const anahtar = 'a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4';
   final List<http.Request> istekler = [];
@@ -29,8 +31,13 @@ class SahteSunucu {
   bool limitDoldu = false;
   bool agYok = false;
   String aciklama = 'Açıklama metni'; // cevaptan sonra dönen açıklama (uzun açıklama testi için değiştirilebilir)
+  /// Soruya özel çözüm (gerçek sunucu gibi: çözüm sorunun KENDİ kaydından gelir). Burada olmayan soruda [aciklama] döner.
+  final Map<String, String> aciklamalar = {};
+  String _cozum(Object? id) => aciklamalar['$id'] ?? aciklama;
   /// Emülatör ekran kanıtı için: doluysa /api/hesap/veri bunu 'alanlar' olarak döndürür (profil/istatistik/plan test verisi).
   Map<String, dynamic>? veriAlanlari;
+  /// Tekrar kartları belgesi yalnız bunu açan testte yazılabilir.
+  bool kartYazilir = false;
   /// Doluysa /api/soru/ozet bunu döndürür (ders/konu listesi test verisi).
   Map<String, dynamic>? ozetOzel;
   int cevapSayisi = 0;
@@ -38,10 +45,17 @@ class SahteSunucu {
   final Map<String, Map<String, dynamic>> belgeler = {}; // alan -> belge (veriAlanlari yoksa)
   final Map<String, int> surumler = {};
   final List<Map<String, dynamic>> veriYazmalari = []; // gövde + '_alan' (hangi belge)
+  /// true: yanlış cevap ilerleme işlenirken hesabın yanlış defterine girer, vakti gelen doğru tekrar ilerler (sunucu kuralı: lib/yanlis-defteri.js). [bugun] sunucunun günüdür.
+  bool defterIsler = false;
+  String bugun = '2026-12-23';
   int veriCakismasi = 0; // ilk N koşullu yazma 409 'eski' dönsün (araya başka yazma girmiş gibi)
   // ---- paket / AI ----
   bool paketli = false;
   int kalanDeneme = 3;
+  /// true: ücretsiz hesapta pratik oturumu, sunucudaki gibi min(istenen, kalan, stok) hakkı oturum AÇILIRKEN bir kez düşer; hak yoksa 402 (lib/soru-api.js).
+  bool hakIsler = false;
+  final List<String> oturumIstekleri = []; // gelen her /soru/oturum isteğinin `istek` kimliği (yinelenenler dahil)
+  int kalanSoruHak = 12; // /api/hesap/ben ücretsiz kalan soru hakkı (0 = bugünkü hak bitti)
   bool aiKotaDoldu = false;
   final List<List<Map<String, dynamic>>> aiIstekleri = [];
   bool silindi = false;
@@ -88,6 +102,7 @@ class SahteSunucu {
   final Set<String> odakTurlari = {};
   int odakFm = 0;
   bool odakHata = false;
+  bool veriHata = false; // true: /api/hesap/veri GET 500 döner (Ana sayfa gerçek 'veri yok' durumu)
   String? sonModu;
   final Map<String, List<(String soru, int secim)>> sinavCevaplari = {};
   // ---- devam (GET /acik · POST /devam): sözleşme docs/soru-bankasi-api.md ----
@@ -108,6 +123,25 @@ class SahteSunucu {
 
   http.Response _y(int durum, Map<String, dynamic> govde, [Map<String, String>? ek]) =>
       http.Response(jsonEncode(govde), durum, headers: {'content-type': 'application/json; charset=utf-8', ...?ek});
+
+  void _deftereIsle(String soru, int secim) {
+    final kaynak = Map<String, dynamic>.from(veriAlanlari ?? belgeler);
+    final m = Map<String, dynamic>.from((kaynak['mistakes']?['mistakes'] as Map?) ?? const {});
+    final k = m[soru] == null ? null : Map<String, dynamic>.from(m[soru] as Map);
+    String gun(int n) => DateTime.parse('${bugun}T00:00:00Z').add(Duration(days: n)).toIso8601String().substring(0, 10);
+    if (secim == dogruSecenek[soru]) {
+      if (k == null || k['learned'] == true || '${k['dk']}'.compareTo(bugun) > 0) return;
+      k['ok'] = (k['ok'] as int) + 1;
+      k['ok'] == 3 ? k['learned'] = true : k['dk'] = gun(k['ok'] == 1 ? 3 : 7);
+      m[soru] = k;
+    } else {
+      final q = sorular.firstWhere((e) => e['id'] == soru);
+      m[soru] = {'q': {...q, 'a': dogruSecenek[soru], 'x': _cozum(soru)}, 'n': ((k?['n'] as int?) ?? 0) + 1, 'ts': sunucuSimdi, 'ok': 0, 'learned': false, 'last': secim, 'dk': gun(1)};
+    }
+    surumler['mistakes'] = _sur('mistakes') + 1;
+    belgeler['mistakes'] = {'mistakes': m};
+    veriAlanlari?['mistakes'] = belgeler['mistakes'];
+  }
 
   Future<http.Response> _isle(http.Request r) async {
     istekler.add(r);
@@ -132,7 +166,7 @@ class SahteSunucu {
         'paket': paketli || magazaPaketAcik ? {'plan': 'premium', 'bitis': '2027-06-30'} : null,
         'kullanim': {'mesaj': aiIstekleri.length, 'guclu': 0},
         'limit': paketli ? {'mesaj': 500, 'guclu': 60} : null,
-        'ucretsiz': paketli ? {'sinirsiz': true} : {'sinirsiz': false, 'kalanSoru': 12, 'kalanDeneme': kalanDeneme},
+        'ucretsiz': paketli ? {'sinirsiz': true} : {'sinirsiz': false, 'kalanSoru': kalanSoruHak, 'kalanDeneme': kalanDeneme},
       });
       if (benTut) {
         final c = Completer<void>();
@@ -203,13 +237,14 @@ class SahteSunucu {
     }
     if (yol == '/api/hesap/cikis') return _y(200, {'ok': true});
     if (yol == '/api/hesap/veri' && r.method == 'GET') {
+      if (veriHata) return _y(500, {'error': 'sunucu_hatasi'});
       if (veriAlanlari != null) return _y(200, {'alanlar': veriAlanlari, 'u': {for (final k in veriAlanlari!.keys) k: _sur(k)}, 'hesap': hesapId});
       final t = ilerlemeler[hesapId];
       return _y(200, {'alanlar': {if (t != null) 'stats': {'topic': t}, ...belgeler}, 'u': {...surumler}, 'hesap': hesapId});
     }
     if (yol.startsWith('/api/hesap/veri/') && r.method == 'PUT') {
       final alan = yol.substring('/api/hesap/veri/'.length);
-      if (alan != 'plan' && alan != 'profile') return _y(500, {'error': 'mobil_veri_yazmamali'}); // uygulama yalnız plan ve profil yazar; stats sunucuda hesaplanır
+      if (alan != 'plan' && alan != 'profile' && alan != 'mistakes' && !(kartYazilir && alan == 'cards')) return _y(500, {'error': 'mobil_veri_yazmamali'}); // uygulama yalnız plan, profil ve yanlış defteri işaretini yazar; stats sunucuda hesaplanır
       final g = jsonDecode(r.body) as Map<String, dynamic>;
       veriYazmalari.add({...g, '_alan': alan});
       if (g['_h'] != hesapId) return _y(409, {'error': 'hesap'});
@@ -330,7 +365,7 @@ class SahteSunucu {
           if (oturumSure[id] != null) 'sure': oturumSure[id],
           'cevaplar': [
             for (final (soru, secim) in liste)
-              sinav ? {'soru': soru, 'secim': secim} : {'soru': soru, 'secim': secim, 'dogru': secim == dogruSecenek[soru], 'a': dogruSecenek[soru], 'x': aciklama}
+              sinav ? {'soru': soru, 'secim': secim} : {'soru': soru, 'secim': secim, 'dogru': secim == dogruSecenek[soru], 'a': dogruSecenek[soru], 'x': _cozum(soru)}
           ],
         });
       }
@@ -343,11 +378,27 @@ class SahteSunucu {
       if (yol == '/api/soru/oturum') {
         sonOturumGovdesi = r.body;
         sonModu = '${b['mod']}';
+        // Yanlış defteri: yalnız bu hesabın defterindeki sorular yeniden açılır; `haric` o soruyu dışarıda bırakır (docs/soru-bankasi-api.md)
+        final tekrar = (b['tekrar'] as List?)?.cast<String>(), haric = (b['haric'] as List?)?.cast<String>() ?? const <String>[];
+        if (tekrar != null) {
+          if (b.keys.any((k) => !const {'istek', 'mod', 'adet', 'tekrar'}.contains(k))) return _y(400, {'error': 'tekrar'});
+          final m = ((veriAlanlari ?? belgeler)['mistakes']?['mistakes'] as Map?) ?? const {};
+          if (tekrar.any((id) => !m.containsKey(id))) return _y(400, {'error': 'tekrar'});
+        }
+        oturumIstekleri.add('${b['istek']}');
+        if (b['karisik'] != null && (b['mod'] != 'practice' || b.keys.any((k) => !const {'istek', 'mod', 'adet', 'karisik'}.contains(k)) || !const {'SAY', 'EA', 'SOZ', 'DIL', 'TYT'}.contains(b['karisik']))) return _y(400, {'error': 'karisik'});
+        var verilen = sorular.where((q) => (tekrar == null || tekrar.contains(q['id'])) && !haric.contains(q['id'])).toList();
+        if (verilen.isEmpty) return _y(503, {'error': 'banka_yok', 'message': 'Uygun soru yok.'});
         final anahtarIstek = '$hesapId|${b['istek']}';
         var oturum = istekOturum[anahtarIstek];
         if (oturum == null) {
           if (limitDoldu || (b['mod'] == 'exam' && !paketli && kalanDeneme < 1)) return _y(402, {'error': 'limit', 'message': 'Ücretsiz hakkın bitti.'});
           if (b['mod'] == 'exam' && !paketli) kalanDeneme--;
+          if (hakIsler && !paketli && b['mod'] == 'practice') {
+            if (kalanSoruHak < 1) return _y(402, {'error': 'limit', 'message': 'Ücretsiz hakkın bitti.'});
+            verilen = verilen.take([b['adet'] as int, kalanSoruHak].reduce((a, b) => a < b ? a : b)).toList();
+            kalanSoruHak -= verilen.length;
+          }
           kotaKullanilan++;
           oturum = 'o${kotaKullanilan.toString().padLeft(47, '0')}';
           istekOturum[anahtarIstek] = oturum;
@@ -360,7 +411,7 @@ class SahteSunucu {
           yanitKaybi--;
           throw http.ClientException('yanıt kayboldu');
         }
-        return _y(200, {'oturum': oturum, 'mod': '${b['mod']}', 'adet': sorular.length, 'sonaErme': 0, if (oturumSure[oturum] != null) 'sure': oturumSure[oturum], 'sorular': sorular, 'kota': {'tur': 'soru', 'limit': 30, 'kalan': 30 - kotaKullanilan}});
+        return _y(200, {'oturum': oturum, 'mod': '${b['mod']}', 'adet': verilen.length, 'sonaErme': 0, if (oturumSure[oturum] != null) 'sure': oturumSure[oturum], 'sorular': verilen, 'kota': {'tur': 'soru', 'limit': 30, 'kalan': 30 - kotaKullanilan}});
       }
       if (yol == '/api/soru/ilerleme') {
         if (ilerlemeHata500 > 0) {
@@ -376,6 +427,7 @@ class SahteSunucu {
             if (!islendi.add('$hesapId|$id|$soru')) continue;
             final t = ilerlemeler.putIfAbsent(hesapId, () => {}).putIfAbsent('mat|Sayılar', () => [0, 0, 0]);
             t[secim == dogruSecenek[soru] ? 0 : 1]++;
+            if (defterIsler) _deftereIsle(soru, secim);
           }
         }
         final bekleyen = oturumSahibi.entries.where((e) => e.value == hesapId && (cevaplar[e.key] ?? []).any((c) => !islendi.contains('$hesapId|${e.key}|${c.$1}'))).length;
@@ -392,7 +444,7 @@ class SahteSunucu {
         cevapSayisi++;
         final dogru = dogruSecenek[b['soru']]!;
         (cevaplar[b['oturum'] as String] ??= []).add((b['soru'] as String, b['secim'] as int));
-        return _y(200, {'dogru': b['secim'] == dogru, 'a': dogru, 'x': aciklama});
+        return _y(200, {'dogru': b['secim'] == dogru, 'a': dogru, 'x': _cozum(b['soru'])});
       }
       if (yol == '/api/soru/bitir') oturumDurumu['${b['oturum']}'] = 'bitti';
       if (yol == '/api/soru/bitir' && sonModu == 'exam') {
@@ -403,11 +455,11 @@ class SahteSunucu {
           final c = l.where((e) => e.$1 == q['id']).toList();
           final a = dogruSecenek[q['id']]!;
           if (c.isEmpty) {
-            satirlar.add({'id': q['id'], 'secim': null, 'a': a, 'x': aciklama, 'dogru': null});
+            satirlar.add({'id': q['id'], 'secim': null, 'a': a, 'x': _cozum(q['id']), 'dogru': null});
           } else {
             final ok = c.first.$2 == a;
             ok ? d++ : y++;
-            satirlar.add({'id': q['id'], 'secim': c.first.$2, 'a': a, 'x': aciklama, 'dogru': ok});
+            satirlar.add({'id': q['id'], 'secim': c.first.$2, 'a': a, 'x': _cozum(q['id']), 'dogru': ok});
           }
         }
         return _y(200, {'oturum': b['oturum'], 'mod': 'exam', 'dogru': d, 'yanlis': y, 'bos': sorular.length - d - y, 'sorular': satirlar});

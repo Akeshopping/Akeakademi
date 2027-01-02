@@ -1,3 +1,5 @@
+import 'sik_sira.dart';
+
 /// Sunucu yanıtlarının tipli karşılıkları. Cevap anahtarı yalnızca CEVAPLANDIKTAN sonra gelir; Soru modelinde doğru şık alanı yoktur.
 class Kullanici {
   final String id;
@@ -15,7 +17,11 @@ class Soru {
   final int zorluk;
   final String? paragraf;
   final String metin;
-  final List<String> secenekler;
+  final List<String> secenekler; // ÖZGÜN sıra: seçim, cevap ve puanlama hep bu numaralarla
+  /// Sunucunun `ks` işareti: şıkları karıştırılabilir. Yoksa (eski sunucu, belirsiz soru) sıra özgündür.
+  final bool karisir;
+  /// Ekrandaki sıra: sira[ekrandaki yer] = özgün şık numarası.
+  final List<int> sira;
   const Soru({
     required this.id,
     required this.ders,
@@ -24,7 +30,14 @@ class Soru {
     required this.paragraf,
     required this.metin,
     required this.secenekler,
+    this.karisir = false,
+    this.sira = kOzgunSira,
   });
+  /// Aynı soru, bu oturumun şık sırasıyla.
+  Soru oturumda(String oturum) =>
+      Soru(id: id, ders: ders, konu: konu, zorluk: zorluk, paragraf: paragraf, metin: metin, secenekler: secenekler, karisir: karisir, sira: sikSirasi(karisir && secenekler.length == 5, '$oturum|$id'));
+  /// Özgün şık numarasının ekranda gördüğü harf.
+  String harf(int ozgun) => const ['A', 'B', 'C', 'D', 'E'][sira.indexOf(ozgun)];
   factory Soru.fromJson(Map<String, dynamic> j) {
     final o = (j['o'] as List? ?? const []).map((e) => '$e').toList();
     if (o.length != 5 || j['q'] is! String) {
@@ -38,6 +51,7 @@ class Soru {
       paragraf: (j['p'] is String && (j['p'] as String).isNotEmpty) ? j['p'] as String : null,
       metin: j['q'] as String,
       secenekler: o,
+      karisir: j['ks'] == 1,
     );
   }
 }
@@ -64,7 +78,7 @@ class OturumYaniti {
     final sorular = <Soru>[];
     for (final s in (j['sorular'] as List? ?? const [])) {
       try {
-        sorular.add(Soru.fromJson(Map<String, dynamic>.from(s as Map)));
+        sorular.add(Soru.fromJson(Map<String, dynamic>.from(s as Map)).oturumda('${j['oturum']}'));
       } on FormatException {
         // bozuk soru atlanır
       }
@@ -273,20 +287,56 @@ class Ozet {
   final int toplam;
   /// ders anahtarı → (konu adı → soru sayısı)
   final Map<String, Map<String, int>> konular;
-  const Ozet({required this.toplam, required this.konular});
+  /// ders → konu → zorluk (1 kolay · 2 orta · 3 zor) → soru sayısı. Sunucu özeti zorluk kırılımı vermediyse boştur (stok bilinmez).
+  final Map<String, Map<String, Map<int, int>>> zorlukStoku;
+  /// ders → bu hesabın bildirdiği (artık kendisine gelmeyen) soru sayısı. Eski sunucu göndermez: boş kalır.
+  final Map<String, int> bildirilen;
+  const Ozet({required this.toplam, required this.konular, this.zorlukStoku = const {}, this.bildirilen = const {}});
   factory Ozet.fromJson(Map<String, dynamic> j) {
     final k = <String, Map<String, int>>{};
+    final z = <String, Map<String, Map<int, int>>>{};
     final dersler = j['dersler'] is Map ? Map<String, dynamic>.from(j['dersler'] as Map) : const <String, dynamic>{};
     dersler.forEach((ders, v) {
       final konular = (v is Map && v['konular'] is Map) ? Map<String, dynamic>.from(v['konular'] as Map) : const <String, dynamic>{};
       final m = <String, int>{};
+      final zm = <String, Map<int, int>>{};
       konular.forEach((konu, kv) {
         final n = (kv is Map && kv['toplam'] is num) ? (kv['toplam'] as num).toInt() : 0;
         if (n > 0) m[konu] = n;
+        if (n > 0 && kv is Map && kv['zorluk'] is Map) {
+          final d = <int, int>{};
+          Map<String, dynamic>.from(kv['zorluk'] as Map).forEach((zk, zv) {
+            final zi = int.tryParse(zk);
+            if (zi != null && zv is num) d[zi] = zv.toInt();
+          });
+          if (d.isNotEmpty) zm[konu] = d;
+        }
       });
       if (m.isNotEmpty) k[ders] = m;
+      if (zm.isNotEmpty) z[ders] = zm;
     });
-    return Ozet(toplam: (j['toplam'] as num?)?.toInt() ?? 0, konular: k);
+    return Ozet(toplam: (j['toplam'] as num?)?.toInt() ?? 0, konular: k, zorlukStoku: z, bildirilen: {if (j['bildirilen'] is Map) for (final e in (j['bildirilen'] as Map).entries) if (e.value is num) '${e.key}': (e.value as num).toInt()});
   }
   int dersToplami(String ders) => (konular[ders] ?? const <String, int>{}).values.fold(0, (a, b) => a + b);
+
+  /// Seçime (ders, isteğe bağlı konu, isteğe bağlı zorluk) uyan çözülebilir soru sayısı. Zorluk seçildiyse ve sunucu özeti
+  /// o kırılımı vermediyse null (bilinmez); seçimde hiç soru yoksa 0.
+  int? stok(String ders, {String? konu, int? zorluk}) {
+    final genel = konu == null ? dersToplami(ders) : (konular[ders]?[konu] ?? 0);
+    if (genel == 0) return 0;
+    if (zorluk == null) return genel;
+    final dz = zorlukStoku[ders];
+    if (dz == null) return null;
+    if (konu != null) {
+      final kz = dz[konu];
+      return kz == null ? null : (kz[zorluk] ?? 0);
+    }
+    var t = 0;
+    for (final ad in konular[ders]!.keys) {
+      final kz = dz[ad];
+      if (kz == null) return null;
+      t += kz[zorluk] ?? 0;
+    }
+    return t;
+  }
 }

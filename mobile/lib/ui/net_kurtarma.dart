@@ -83,13 +83,12 @@ class _NetKurtarmaKartiState extends State<NetKurtarmaKarti> {
   Widget build(BuildContext context) {
     final t = context.ake;
     if (_yukleniyor) {
-      return KartKutu(key: const ValueKey('nk-yukleniyor'), child: Row(children: [SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: t.mercan)), const SizedBox(width: 12), const Expanded(child: Text('Net Kurtarma hazırlanıyor…'))]));
+      return KartKutu(key: const ValueKey('nk-yukleniyor'), child: Row(children: [SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: t.murekkep)), const SizedBox(width: 12), const Expanded(child: Text('Net Kurtarma hazırlanıyor…'))]));
     }
     if (_hata != null) {
       return KartKutu(
         key: const ValueKey('nk-hata'),
         renk: t.uyariZemin,
-        kenar: t.uyari,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('Net Kurtarma şu an açılamadı.', style: TextStyle(color: t.uyari, fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
@@ -106,8 +105,8 @@ class _NetKurtarmaKartiState extends State<NetKurtarmaKarti> {
       key: const ValueKey('nk-kart'),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          Expanded(child: Semantics(header: true, child: Text('AKE Net Kurtarma', style: TextStyle(color: t.murekkep, fontWeight: FontWeight.w800, fontSize: 17)))),
-          Hap(ad, zemin: t.girinti, yazi: t.murekkep2),
+          Expanded(child: Semantics(header: true, child: Text('Net Kurtarma', style: TextStyle(color: t.murekkep, fontWeight: FontWeight.w700, fontSize: 18, letterSpacing: -0.2)))),
+          Hap(ad),
         ]),
         const SizedBox(height: 10),
         if (oneri == null)
@@ -120,12 +119,12 @@ class _NetKurtarmaKartiState extends State<NetKurtarmaKarti> {
         ],
         if (at == null) ...[
           const SizedBox(height: 10),
-          Text('Yanlış nedenini işaretleme, 15 dakikalık kısa adım ve tekrar sırası Atılım ve Premium paketlerindedir.', key: const ValueKey('nk-paket-notu'), style: TextStyle(color: t.murekkep3, fontSize: 13, height: 1.4)),
+          Text('Yanlış nedenini işaretleme, 15 dakikalık kısa adım ve tekrar sırası Atılım ve Premium paketlerindedir.', key: const ValueKey('nk-paket-notu'), style: TextStyle(color: t.murekkep2, fontSize: 14, height: 1.4)),
         ] else ..._atilim(t, oneri, at),
         if (pr != null) ..._premium(t, pr),
         if (_uyari != null) ...[const SizedBox(height: 10), Text(_uyari!, key: const ValueKey('nk-uyari'), style: TextStyle(color: t.uyari, fontWeight: FontWeight.w600))],
         const SizedBox(height: 10),
-        Text('Kural tabanlıdır; yeni soru üretilmez ve kesin bir net artışı vaat edilmez.', style: TextStyle(color: t.murekkep3, fontSize: 12, height: 1.4)),
+        Text('Kural tabanlıdır; net artışı vaat edilmez.', style: TextStyle(color: t.murekkep3, fontSize: 14, height: 1.4)),
       ]),
     );
   }
@@ -135,16 +134,11 @@ class _NetKurtarmaKartiState extends State<NetKurtarmaKarti> {
     final secenekler = _l(at['nedenSecenekleri']), secili = at['neden'] is Map ? '${_m(at['neden'])['kod']}' : null;
     if (oneri != null && (oneri['yanlis'] as num? ?? 0) > 0 && secenekler.isNotEmpty) {
       w.add(const SizedBox(height: 14));
-      w.add(Text('Bu yanlışlar neden oldu? (isteğe bağlı)', style: TextStyle(color: t.murekkep3, fontSize: 13)));
+      w.add(Text('Bu yanlışlar neden oldu? (isteğe bağlı)', style: TextStyle(color: t.murekkep2, fontSize: 14)));
       w.add(const SizedBox(height: 6));
       w.add(Wrap(spacing: 8, runSpacing: 8, children: [
         for (final s in secenekler)
-          ChoiceChip(
-            key: ValueKey('nk-neden-${s['kod']}'),
-            label: Text('${s['etiket']}'),
-            selected: secili == s['kod'],
-            onSelected: _mesgul ? null : (_) => _nedenSec(oneri, '${s['kod']}'),
-          ),
+          SecimCipi('${s['etiket']}', key: ValueKey('nk-neden-${s['kod']}'), secili: secili == s['kod'], basinca: _mesgul ? null : () => _nedenSec(oneri, '${s['kod']}')),
       ]));
     }
     final adim = at['adim'] is Map ? _m(at['adim']) : null;
@@ -165,7 +159,7 @@ class _NetKurtarmaKartiState extends State<NetKurtarmaKarti> {
       w.add(Container(
         key: const ValueKey('nk-gorev'),
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(color: t.girinti, borderRadius: BorderRadius.circular(12)),
+        decoration: BoxDecoration(color: t.girinti, borderRadius: BorderRadius.circular(AkeKose.md)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('Son adımın · ${g['konu']}', style: TextStyle(color: t.murekkep, fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),

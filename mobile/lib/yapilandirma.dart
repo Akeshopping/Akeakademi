@@ -11,7 +11,11 @@ import 'package:flutter/foundation.dart';
 class Yapilandirma {
   static const String _apiTanim = String.fromEnvironment('AKE_API');
   static const String _uretimOnayTanim = String.fromEnvironment('AKE_URETIM_ONAY');
-  static const String surum = '0.1.0';
+  static const String surum = '1.0.0';
+
+  /// Mağazaya gönderilecek paket (`--dart-define=AKE_MAGAZA_PAKETI=evet`). Google Play ve App Store, uygulama dışında satılan bir kodla ücretli içerik açılmasına izin vermez:
+  /// bu pakette erişim kodu alanı gösterilmez. Kodu olan öğrenci onu sitede bağlar; hesap ortak olduğu için paket uygulamada da açılır.
+  static bool magazaPaketi = const String.fromEnvironment('AKE_MAGAZA_PAKETI') == 'evet'; // değişebilir olması yalnız widget testi içindir
 
   /// Production alan adları (www dahil).
   static const List<String> uretimSunuculari = ['akeakademi.com', 'www.akeakademi.com'];

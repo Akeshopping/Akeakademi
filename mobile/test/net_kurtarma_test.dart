@@ -86,7 +86,7 @@ void main() {
     expect(find.textContaining('Bugün 15 dakikalık adım'), findsNothing);
     expect(find.textContaining('Öncelik sırası'), findsNothing);
     expect(s.nkIstekleri.single, contains('oturum=$_oturum'));
-    expect(find.textContaining('kesin bir net artışı vaat edilmez'), findsOneWidget);
+    expect(find.textContaining('net artışı vaat edilmez'), findsOneWidget);
   });
 
   testWidgets('Atılım: 4 neden seçeneği; seçim sunucuya doğru gövdeyle gider; adım yeni:true oturum açar', (t) async {

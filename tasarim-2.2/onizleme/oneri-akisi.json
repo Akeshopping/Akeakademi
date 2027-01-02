@@ -1,0 +1,454 @@
+{
+ "_": "Günün konu önerisi: zayıf konu yoksa ya da azsa site, alanın derslerinden konu önerir. Aynı hesap, aynı havuz → web (oneri-web.mjs) ve uygulama (test/oneri_test.dart, cihaz listesi E9) aynı sonucu verir. gunler: ayın gününe göre önerilen iki konu; SİTEDEN okunur (oneri-web.mjs --yaz). Bütün hesaplar uydurmadır.",
+ "havuz": {
+  "turkce": ["Cümlenin Ögeleri", "Fiilimsiler", "Dil Bilgisi", "Deyimler", "Ses Olayları", "Anlatım Bozuklukları", "Atasözleri", "Cümlede anlam", "Noktalama", "Cümle Türleri", "Sözcükte anlam", "Sözcük Türleri", "Yazım Kuralları", "Paragraf", "Söz Varlığı", "Tamlamalar", "Sözcükte Yapı"],
+  "tarih": ["Kurtuluş Savaşı", "Osmanlı modernleşmesi", "Cumhuriyet Dönemi", "Osmanlı Kuruluş ve Yükselme", "Anadolu Selçuklu Devleti", "Osmanlı Tarihi", "Antlaşmalar", "Osmanlı Duraklama ve Gerileme", "İlk Türk Devletleri", "Uygarlık ve Ticaret", "Atatürk İlkeleri ve İnkılapları", "Kronoloji", "Türk-İslam Devletleri", "Tarih bilimi", "Osmanlı Kültür ve Medeniyeti"],
+  "cografya": ["Harita Bilgisi", "Su kaynakları", "Türkiye'nin İklimi", "Nüfus", "Yerleşme", "Akarsular", "Göller", "Yükselti ve Sıcaklık", "Yerin Şekillenmesi", "Coğrafi konum", "İklim ve bitki örtüsü", "Göç", "Doğal Afetler", "Enerji kaynakları", "Dünya'nın Hareketleri", "Türkiye'nin Bölgeleri", "Türkiye'nin Yer Şekilleri", "Kıyı tipleri"],
+  "felsefe": ["Felsefenin Alanları", "Ahlak Felsefesi", "Varlık felsefesi", "Din felsefesi", "Etik", "Bilgi Felsefesi", "Bilim felsefesi", "Siyaset felsefesi", "Filozoflar", "İlk Çağ Felsefesi", "Sanat felsefesi", "Felsefeye Giriş", "Felsefi Akımlar", "İslam Felsefesi"],
+  "din": ["İnanç esasları", "Ahiret inancı", "Ayet ve hadis yorumu", "Ahlak ve Değerler", "Hz. Muhammed'in hayatı", "Peygamberlik", "İbadetler", "Vahiy ve Akıl", "Kur'an-ı Kerim", "Kader ve sorumluluk", "Temel Kavramlar", "İslam Düşüncesi"],
+  "mat": ["Sayısal mantık", "Fonksiyonlar", "Ortalama", "Problemler", "Kümeler", "Sayılar", "Veri analizi", "Bölenler", "Önermeler", "Üslü sayılar", "Mutlak değer", "Denklem sistemleri", "Yüzde Problemleri", "İş Problemleri", "Olasılık", "Bölme ve bölünebilme", "Oran-Orantı", "Hareket Problemleri", "Permütasyon ve Kombinasyon", "İkinci dereceden denklemler", "Köklü sayılar", "EBOB-EKOK"],
+  "geo": ["İkizkenar üçgen", "Dörtgenler", "Çokgenler", "Katı cisimler", "Analitik geometri", "Benzerlik", "Dik üçgen"],
+  "fizik": ["İş, Güç ve Enerji", "Kuvvet ve Hareket", "Madde ve özellikleri", "Optik", "Elektrik", "Basınç", "Dalgalar", "Fizik bilimine giriş", "Isı ve sıcaklık"],
+  "kimya": ["Asitler ve bazlar", "Fiziksel ve kimyasal değişim", "Periyodik sistem", "Kimyasal hesaplamalar", "Maddenin sınıflandırılması", "Mol Kavramı", "Kimya ve çevre", "Gazlar", "Kimyasal türler arası etkileşim", "Karışımlar", "Atomun Yapısı"],
+  "biyoloji": ["Ekoloji", "Hücresel Solunum", "Hücre", "Ekosistem", "Kalıtım", "Bitkiler", "Canlıların ortak özellikleri", "Hücre Bölünmeleri", "Canlıların sınıflandırılması", "Dolaşım sistemi", "Sindirim sistemi", "Enzimler", "Bağışıklık", "Fotosentez"],
+  "amat": ["Fonksiyonlar", "Eşitsizlikler", "Karmaşık sayılar", "Türev uygulamaları", "Türev", "Trigonometri", "Parabol", "Logaritma", "Limit", "İntegral", "Permütasyon ve Kombinasyon", "Diziler"],
+  "afizik": ["Modern fizik", "Dalga mekaniği", "Basit Harmonik Hareket", "Elektromanyetik indüksiyon", "Elektrik alan ve Coulomb kuvveti", "Elektrik", "Atışlar", "Dalgalar", "Atom fiziği", "Momentum"],
+  "akimya": ["Kimyasal tepkimelerde enerji", "Tepkime Hızı", "Asit-baz dengesi", "Kimyasal denge", "Çözünürlük dengesi", "Organik kimya", "Elektrokimya", "Atom ve periyodik sistem"],
+  "abiyoloji": ["Hücresel Solunum", "Sinir sistemi", "Boşaltım sistemi", "Kalıtım", "Endokrin sistem", "Bitki biyolojisi", "Evrim", "Protein sentezi", "Fotosentez"],
+  "edebiyat": ["Halk Edebiyatı", "Şiir yorumu", "İslamiyet öncesi ve geçiş dönemi", "Karahanlı dönemi", "Cumhuriyet Dönemi Halk Şiiri", "Cumhuriyet Dönemi", "Divan Edebiyatı", "Eser-Yazar", "Şairler", "Servet-i Fünun", "Eser Türleri", "Cumhuriyet Dönemi Şiiri", "Tanzimat Dönemi", "Şiir bilgisi", "Nazım Şekilleri", "Millî Edebiyat", "Edebî Akımlar", "Hece Ölçüsü", "İslamiyet Öncesi/Sonrası", "Tiyatro", "Söz Sanatları", "Cumhuriyet Dönemi Romanı"],
+  "tarih2": ["Küreselleşen dünya", "Kurtuluş Savaşı", "Osmanlı modernleşmesi", "Cumhuriyet Dönemi", "II. Dünya Savaşı", "Osmanlı Tarihi", "Soğuk Savaş", "Atatürk dönemi", "Atatürk dönemi dış politika", "Türk dış politikası", "Çok partili hayat", "Atatürk dönemi ekonomi"],
+  "cografya2": ["Türkiye'de tarım", "Ekonomik faaliyetler", "Nüfus", "Tarım", "Ekonomik Coğrafya", "Topraklar", "Dünya İklimleri", "Türkiye'de enerji", "Türkiye'de ulaşım", "Göç", "Doğal Afetler", "Türkiye'de madenler", "Biyoçeşitlilik", "Doğal Sistemler", "Sanayi", "Türkiye'nin Yer Şekilleri", "Çevre sorunları", "İklim"],
+  "psikoloji": ["Bellek", "Güdülenme ve Duygu", "Bilişsel Süreçler", "Gelişim", "Psikolojinin temelleri", "Savunma mekanizmaları", "Öğrenme", "Kişilik", "Psikolojinin Temel Süreçleri"],
+  "sosyoloji": ["Toplumsal Yapı", "Sosyal Gruplar", "Birey ve toplum", "Toplumsal Kurumlar", "Sosyolojik Düşünce", "Kültür", "Sosyolojiye Giriş", "Toplumsal Değişme"],
+  "mantik": ["Kıyas", "Önermeler", "Kavramlar", "Mantığın tarihi", "Mantık İlkeleri", "Akıl Yürütme", "Sembolik mantık", "Karşı olum"],
+  "ingilizce": ["Tenses", "Conditionals", "Conjunctions", "Comparatives", "Gerunds and infinitives", "Prepositions", "Dialogue completion", "Relative Clauses", "Passive Voice", "Reading", "Wish clauses", "Translation", "Modals", "Subject-verb agreement", "Vocabulary"]
+ },
+ "hesaplar": [
+  {
+   "ad": "boş hesap, ücretsiz",
+   "paket": false,
+   "alan": "SAY",
+   "gunluk": 40,
+   "hedef": 20,
+   "konular": {},
+   "adimlar": [
+    {
+     "biten": [],
+     "sirada": 0
+    },
+    {
+     "biten": [0],
+     "sirada": 1
+    },
+    {
+     "biten": [0, 1],
+     "sirada": "hedef"
+    },
+    {
+     "biten": [0, 1],
+     "hedefTamam": true,
+     "sirada": null
+    }
+   ],
+   "gunler": {
+    "1": ["tarih|Antlaşmalar", "geo|Çokgenler"],
+    "2": ["cografya|Doğal Afetler", "fizik|Fizik bilimine giriş"],
+    "3": ["felsefe|Din felsefesi", "kimya|Karışımlar"],
+    "4": ["din|İbadetler", "biyoloji|Ekoloji"],
+    "5": ["mat|Hareket Problemleri", "amat|Logaritma"],
+    "6": ["geo|Katı cisimler", "afizik|Elektromanyetik indüksiyon"],
+    "7": ["fizik|Madde ve özellikleri", "akimya|Asit-baz dengesi"],
+    "8": ["kimya|Maddenin sınıflandırılması", "abiyoloji|Bitki biyolojisi"],
+    "9": ["biyoloji|Hücre", "turkce|Ses Olayları"],
+    "10": ["amat|Türev", "tarih|Osmanlı Tarihi"],
+    "11": ["afizik|Atom fiziği", "cografya|Türkiye'nin Bölgeleri"],
+    "12": ["akimya|Kimyasal denge", "felsefe|Varlık felsefesi"],
+    "13": ["abiyoloji|Fotosentez", "din|Ayet ve hadis yorumu"],
+    "14": ["turkce|Sözcükte Yapı", "mat|Permütasyon ve Kombinasyon"],
+    "15": ["tarih|Anadolu Selçuklu Devleti", "geo|Çokgenler"],
+    "16": ["cografya|Yerleşme", "fizik|Optik"],
+    "17": ["felsefe|Din felsefesi", "kimya|Kimyasal türler arası etkileşim"],
+    "18": ["din|İslam Düşüncesi", "biyoloji|Ekoloji"],
+    "19": ["mat|Üslü sayılar", "amat|Permütasyon ve Kombinasyon"],
+    "20": ["geo|Katı cisimler", "afizik|Atom fiziği"],
+    "21": ["fizik|Fizik bilimine giriş", "akimya|Organik kimya"],
+    "22": ["kimya|Asitler ve bazlar", "abiyoloji|Hücresel Solunum"],
+    "23": ["biyoloji|Hücre", "turkce|Fiilimsiler"],
+    "24": ["amat|Diziler", "tarih|Osmanlı modernleşmesi"],
+    "25": ["afizik|Elektrik", "cografya|İklim ve bitki örtüsü"],
+    "26": ["akimya|Çözünürlük dengesi", "felsefe|Varlık felsefesi"],
+    "27": ["abiyoloji|Bitki biyolojisi", "din|İbadetler"],
+    "28": ["turkce|Söz Varlığı", "mat|İş Problemleri"],
+    "29": ["tarih|Uygarlık ve Ticaret", "geo|Çokgenler"],
+    "30": ["cografya|Türkiye'nin Bölgeleri", "fizik|Isı ve sıcaklık"],
+    "31": ["felsefe|Din felsefesi", "kimya|Periyodik sistem"]
+   }
+  },
+  {
+   "ad": "boş hesap, paketli, alan seçilmemiş",
+   "paket": true,
+   "alan": "",
+   "gunluk": 60,
+   "hedef": 60,
+   "konular": {},
+   "adimlar": [
+    {
+     "biten": [],
+     "sirada": 0
+    },
+    {
+     "biten": [0],
+     "sirada": 1
+    },
+    {
+     "biten": [0, 1],
+     "sirada": "hedef"
+    },
+    {
+     "biten": [0, 1],
+     "hedefTamam": true,
+     "sirada": null
+    }
+   ],
+   "gunler": {
+    "1": ["tarih|Antlaşmalar", "geo|Çokgenler"],
+    "2": ["cografya|Doğal Afetler", "fizik|Fizik bilimine giriş"],
+    "3": ["felsefe|Din felsefesi", "kimya|Karışımlar"],
+    "4": ["din|İbadetler", "biyoloji|Ekoloji"],
+    "5": ["mat|Hareket Problemleri", "turkce|Dil Bilgisi"],
+    "6": ["geo|Katı cisimler", "tarih|Osmanlı Duraklama ve Gerileme"],
+    "7": ["fizik|Madde ve özellikleri", "cografya|İklim ve bitki örtüsü"],
+    "8": ["kimya|Maddenin sınıflandırılması", "felsefe|İlk Çağ Felsefesi"],
+    "9": ["biyoloji|Hücre", "din|Temel Kavramlar"],
+    "10": ["turkce|Ses Olayları", "mat|Olasılık"],
+    "11": ["tarih|Osmanlı Tarihi", "geo|İkizkenar üçgen"],
+    "12": ["cografya|Türkiye'nin Bölgeleri", "fizik|Isı ve sıcaklık"],
+    "13": ["felsefe|Varlık felsefesi", "kimya|Gazlar"],
+    "14": ["din|Ayet ve hadis yorumu", "biyoloji|Bitkiler"],
+    "15": ["mat|Permütasyon ve Kombinasyon", "turkce|Yazım Kuralları"],
+    "16": ["geo|Çokgenler", "tarih|Atatürk İlkeleri ve İnkılapları"],
+    "17": ["fizik|Optik", "cografya|Akarsular"],
+    "18": ["kimya|Kimyasal türler arası etkileşim", "felsefe|Felsefenin Alanları"],
+    "19": ["biyoloji|Ekoloji", "din|Kur'an-ı Kerim"],
+    "20": ["turkce|Cümlede anlam", "mat|Yüzde Problemleri"],
+    "21": ["tarih|Kurtuluş Savaşı", "geo|Benzerlik"],
+    "22": ["cografya|Enerji kaynakları", "fizik|İş, Güç ve Enerji"],
+    "23": ["felsefe|İlk Çağ Felsefesi", "kimya|Fiziksel ve kimyasal değişim"],
+    "24": ["din|Ahiret inancı", "biyoloji|Hücresel Solunum"],
+    "25": ["mat|EBOB-EKOK", "turkce|Paragraf"],
+    "26": ["geo|İkizkenar üçgen", "tarih|Tarih bilimi"],
+    "27": ["fizik|Basınç", "cografya|Nüfus"],
+    "28": ["kimya|Kimyasal hesaplamalar", "felsefe|Bilgi Felsefesi"],
+    "29": ["biyoloji|Bitkiler", "din|İslam Düşüncesi"],
+    "30": ["turkce|Sözcükte anlam", "mat|Kümeler"],
+    "31": ["tarih|Antlaşmalar", "geo|Dörtgenler"]
+   }
+  },
+  {
+   "ad": "az veri: zayıf sayılan konu yok",
+   "paket": true,
+   "alan": "SAY",
+   "gunluk": 40,
+   "hedef": 40,
+   "konular": {
+    "mat|Problemler": [2, 1, 0],
+    "turkce|Paragraf": [3, 0, 0]
+   },
+   "adimlar": [
+    {
+     "biten": [],
+     "sirada": 0
+    },
+    {
+     "biten": [0],
+     "sirada": 1
+    },
+    {
+     "biten": [0, 1],
+     "sirada": "hedef"
+    },
+    {
+     "biten": [0, 1],
+     "hedefTamam": true,
+     "sirada": null
+    }
+   ],
+   "gunler": {
+    "1": ["tarih|Antlaşmalar", "geo|Çokgenler"],
+    "2": ["cografya|Doğal Afetler", "fizik|Fizik bilimine giriş"],
+    "3": ["felsefe|Din felsefesi", "kimya|Karışımlar"],
+    "4": ["din|İbadetler", "biyoloji|Ekoloji"],
+    "5": ["mat|Hareket Problemleri", "amat|Logaritma"],
+    "6": ["geo|Katı cisimler", "afizik|Elektromanyetik indüksiyon"],
+    "7": ["fizik|Madde ve özellikleri", "akimya|Asit-baz dengesi"],
+    "8": ["kimya|Maddenin sınıflandırılması", "abiyoloji|Bitki biyolojisi"],
+    "9": ["biyoloji|Hücre", "turkce|Söz Varlığı"],
+    "10": ["amat|Türev", "tarih|Osmanlı Tarihi"],
+    "11": ["afizik|Atom fiziği", "cografya|Türkiye'nin Bölgeleri"],
+    "12": ["akimya|Kimyasal denge", "felsefe|Varlık felsefesi"],
+    "13": ["abiyoloji|Fotosentez", "din|Ayet ve hadis yorumu"],
+    "14": ["turkce|Tamlamalar", "mat|Permütasyon ve Kombinasyon"],
+    "15": ["tarih|Anadolu Selçuklu Devleti", "geo|Çokgenler"],
+    "16": ["cografya|Yerleşme", "fizik|Optik"],
+    "17": ["felsefe|Din felsefesi", "kimya|Kimyasal türler arası etkileşim"],
+    "18": ["din|İslam Düşüncesi", "biyoloji|Ekoloji"],
+    "19": ["mat|Veri analizi", "amat|Permütasyon ve Kombinasyon"],
+    "20": ["geo|Katı cisimler", "afizik|Atom fiziği"],
+    "21": ["fizik|Fizik bilimine giriş", "akimya|Organik kimya"],
+    "22": ["kimya|Asitler ve bazlar", "abiyoloji|Hücresel Solunum"],
+    "23": ["biyoloji|Hücre", "turkce|Noktalama"],
+    "24": ["amat|Diziler", "tarih|Osmanlı modernleşmesi"],
+    "25": ["afizik|Elektrik", "cografya|İklim ve bitki örtüsü"],
+    "26": ["akimya|Çözünürlük dengesi", "felsefe|Varlık felsefesi"],
+    "27": ["abiyoloji|Bitki biyolojisi", "din|İbadetler"],
+    "28": ["turkce|Sözcükte anlam", "mat|Köklü sayılar"],
+    "29": ["tarih|Uygarlık ve Ticaret", "geo|Çokgenler"],
+    "30": ["cografya|Türkiye'nin Bölgeleri", "fizik|Isı ve sıcaklık"],
+    "31": ["felsefe|Din felsefesi", "kimya|Periyodik sistem"]
+   }
+  },
+  {
+   "ad": "bir zayıf konu",
+   "paket": true,
+   "alan": "EA",
+   "gunluk": 40,
+   "hedef": 40,
+   "konular": {
+    "kimya|Mol Kavramı": [2, 5, 0],
+    "tarih|Kurtuluş Savaşı": [4, 1, 0]
+   },
+   "adimlar": [
+    {
+     "biten": [],
+     "sirada": 0
+    },
+    {
+     "biten": [0],
+     "sirada": 1
+    },
+    {
+     "biten": [0, 1],
+     "sirada": "hedef"
+    },
+    {
+     "biten": [0, 1],
+     "hedefTamam": true,
+     "sirada": null
+    }
+   ],
+   "gunler": {
+    "1": ["kimya|Mol Kavramı", "tarih|Antlaşmalar"],
+    "2": ["kimya|Mol Kavramı", "cografya|Doğal Afetler"],
+    "3": ["kimya|Mol Kavramı", "felsefe|Din felsefesi"],
+    "4": ["kimya|Mol Kavramı", "din|İbadetler"],
+    "5": ["kimya|Mol Kavramı", "mat|Hareket Problemleri"],
+    "6": ["kimya|Mol Kavramı", "geo|Katı cisimler"],
+    "7": ["kimya|Mol Kavramı", "fizik|Madde ve özellikleri"],
+    "8": ["kimya|Mol Kavramı", "kimya|Maddenin sınıflandırılması"],
+    "9": ["kimya|Mol Kavramı", "biyoloji|Hücre"],
+    "10": ["kimya|Mol Kavramı", "amat|Türev"],
+    "11": ["kimya|Mol Kavramı", "edebiyat|İslamiyet Öncesi/Sonrası"],
+    "12": ["kimya|Mol Kavramı", "tarih2|Atatürk dönemi"],
+    "13": ["kimya|Mol Kavramı", "cografya2|Türkiye'de enerji"],
+    "14": ["kimya|Mol Kavramı", "turkce|Sözcükte Yapı"],
+    "15": ["kimya|Mol Kavramı", "tarih|Antlaşmalar"],
+    "16": ["kimya|Mol Kavramı", "cografya|Yerleşme"],
+    "17": ["kimya|Mol Kavramı", "felsefe|Din felsefesi"],
+    "18": ["kimya|Mol Kavramı", "din|İslam Düşüncesi"],
+    "19": ["kimya|Mol Kavramı", "mat|Üslü sayılar"],
+    "20": ["kimya|Mol Kavramı", "geo|Katı cisimler"],
+    "21": ["kimya|Mol Kavramı", "fizik|Fizik bilimine giriş"],
+    "22": ["kimya|Mol Kavramı", "kimya|Fiziksel ve kimyasal değişim"],
+    "23": ["kimya|Mol Kavramı", "biyoloji|Hücre"],
+    "24": ["kimya|Mol Kavramı", "amat|Diziler"],
+    "25": ["kimya|Mol Kavramı", "edebiyat|Cumhuriyet Dönemi Şiiri"],
+    "26": ["kimya|Mol Kavramı", "tarih2|Atatürk dönemi ekonomi"],
+    "27": ["kimya|Mol Kavramı", "cografya2|Nüfus"],
+    "28": ["kimya|Mol Kavramı", "turkce|Söz Varlığı"],
+    "29": ["kimya|Mol Kavramı", "tarih|Antlaşmalar"],
+    "30": ["kimya|Mol Kavramı", "cografya|Türkiye'nin Bölgeleri"],
+    "31": ["kimya|Mol Kavramı", "felsefe|Din felsefesi"]
+   }
+  },
+  {
+   "ad": "zayıf konunun sorusu yok",
+   "paket": true,
+   "alan": "SOZ",
+   "gunluk": 40,
+   "hedef": 40,
+   "konular": {
+    "geo|Çember ve Daire": [1, 6, 0]
+   },
+   "adimlar": [
+    {
+     "biten": [],
+     "sirada": 1
+    },
+    {
+     "biten": [1],
+     "sirada": "hedef"
+    },
+    {
+     "biten": [1],
+     "hedefTamam": true,
+     "sirada": null,
+     "not": "sorusu olmayan konu günü açık tutmaz"
+    }
+   ],
+   "gunler": {
+    "1": ["geo|Çember ve Daire", "tarih|Antlaşmalar"],
+    "2": ["geo|Çember ve Daire", "cografya|Doğal Afetler"],
+    "3": ["geo|Çember ve Daire", "felsefe|Din felsefesi"],
+    "4": ["geo|Çember ve Daire", "din|İbadetler"],
+    "5": ["geo|Çember ve Daire", "mat|Hareket Problemleri"],
+    "6": ["geo|Çember ve Daire", "geo|Katı cisimler"],
+    "7": ["geo|Çember ve Daire", "fizik|Madde ve özellikleri"],
+    "8": ["geo|Çember ve Daire", "kimya|Maddenin sınıflandırılması"],
+    "9": ["geo|Çember ve Daire", "biyoloji|Hücre"],
+    "10": ["geo|Çember ve Daire", "edebiyat|İslamiyet öncesi ve geçiş dönemi"],
+    "11": ["geo|Çember ve Daire", "tarih2|Türk dış politikası"],
+    "12": ["geo|Çember ve Daire", "cografya2|Topraklar"],
+    "13": ["geo|Çember ve Daire", "psikoloji|Kişilik"],
+    "14": ["geo|Çember ve Daire", "sosyoloji|Toplumsal Kurumlar"],
+    "15": ["geo|Çember ve Daire", "mantik|Sembolik mantık"],
+    "16": ["geo|Çember ve Daire", "turkce|Yazım Kuralları"],
+    "17": ["geo|Çember ve Daire", "tarih|Atatürk İlkeleri ve İnkılapları"],
+    "18": ["geo|Çember ve Daire", "cografya|Akarsular"],
+    "19": ["geo|Çember ve Daire", "felsefe|Felsefenin Alanları"],
+    "20": ["geo|Çember ve Daire", "din|Kur'an-ı Kerim"],
+    "21": ["geo|Çember ve Daire", "mat|Yüzde Problemleri"],
+    "22": ["geo|Çember ve Daire", "geo|Benzerlik"],
+    "23": ["geo|Çember ve Daire", "fizik|İş, Güç ve Enerji"],
+    "24": ["geo|Çember ve Daire", "kimya|Fiziksel ve kimyasal değişim"],
+    "25": ["geo|Çember ve Daire", "biyoloji|Hücresel Solunum"],
+    "26": ["geo|Çember ve Daire", "edebiyat|Divan Edebiyatı"],
+    "27": ["geo|Çember ve Daire", "tarih2|Cumhuriyet Dönemi"],
+    "28": ["geo|Çember ve Daire", "cografya2|Sanayi"],
+    "29": ["geo|Çember ve Daire", "psikoloji|Gelişim"],
+    "30": ["geo|Çember ve Daire", "sosyoloji|Toplumsal Kurumlar"],
+    "31": ["geo|Çember ve Daire", "mantik|Sembolik mantık"]
+   }
+  },
+  {
+   "ad": "dil öğrencisi",
+   "paket": false,
+   "alan": "DIL",
+   "gunluk": 20,
+   "hedef": 20,
+   "konular": {},
+   "adimlar": [
+    {
+     "biten": [],
+     "sirada": 0
+    },
+    {
+     "biten": [0],
+     "sirada": 1
+    },
+    {
+     "biten": [0, 1],
+     "sirada": "hedef"
+    },
+    {
+     "biten": [0, 1],
+     "hedefTamam": true,
+     "sirada": null
+    }
+   ],
+   "gunler": {
+    "1": ["tarih|Antlaşmalar", "geo|Çokgenler"],
+    "2": ["cografya|Doğal Afetler", "fizik|Fizik bilimine giriş"],
+    "3": ["felsefe|Din felsefesi", "kimya|Karışımlar"],
+    "4": ["din|İbadetler", "biyoloji|Ekoloji"],
+    "5": ["mat|Hareket Problemleri", "ingilizce|Passive Voice"],
+    "6": ["geo|Katı cisimler", "turkce|Fiilimsiler"],
+    "7": ["fizik|Madde ve özellikleri", "tarih|Osmanlı Kuruluş ve Yükselme"],
+    "8": ["kimya|Maddenin sınıflandırılması", "cografya|Kıyı tipleri"],
+    "9": ["biyoloji|Hücre", "felsefe|İslam Felsefesi"],
+    "10": ["ingilizce|Subject-verb agreement", "din|Vahiy ve Akıl"],
+    "11": ["turkce|Söz Varlığı", "mat|Oran-Orantı"],
+    "12": ["tarih|Tarih bilimi", "geo|Katı cisimler"],
+    "13": ["cografya|Türkiye'nin İklimi", "fizik|İş, Güç ve Enerji"],
+    "14": ["felsefe|Ahlak Felsefesi", "kimya|Karışımlar"],
+    "15": ["din|Hz. Muhammed'in hayatı", "biyoloji|Canlıların ortak özellikleri"],
+    "16": ["mat|Problemler", "ingilizce|Conjunctions"],
+    "17": ["geo|Dik üçgen", "turkce|Atasözleri"],
+    "18": ["fizik|Basınç", "tarih|İlk Türk Devletleri"],
+    "19": ["kimya|Maddenin sınıflandırılması", "cografya|Doğal Afetler"],
+    "20": ["biyoloji|Ekosistem", "felsefe|Felsefi Akımlar"],
+    "21": ["ingilizce|Passive Voice", "din|Temel Kavramlar"],
+    "22": ["turkce|Deyimler", "mat|Bölme ve bölünebilme"],
+    "23": ["tarih|Osmanlı Kuruluş ve Yükselme", "geo|Dik üçgen"],
+    "24": ["cografya|Göller", "fizik|Madde ve özellikleri"],
+    "25": ["felsefe|Sanat felsefesi", "kimya|Karışımlar"],
+    "26": ["din|Ayet ve hadis yorumu", "biyoloji|Sindirim sistemi"],
+    "27": ["mat|Hareket Problemleri", "ingilizce|Vocabulary"],
+    "28": ["geo|Analitik geometri", "turkce|Sözcük Türleri"],
+    "29": ["fizik|Elektrik", "tarih|Anadolu Selçuklu Devleti"],
+    "30": ["kimya|Maddenin sınıflandırılması", "cografya|Türkiye'nin İklimi"],
+    "31": ["biyoloji|Canlıların sınıflandırılması", "felsefe|Etik"]
+   }
+  },
+  {
+   "ad": "bütün konulara bakılmış",
+   "paket": true,
+   "alan": "SAY",
+   "gunluk": 40,
+   "hedef": 40,
+   "hepsi": [5, 0, 0],
+   "konular": {},
+   "adimlar": [
+    {
+     "biten": [],
+     "sirada": 0
+    },
+    {
+     "biten": [0],
+     "sirada": 1
+    },
+    {
+     "biten": [0, 1],
+     "sirada": "hedef"
+    },
+    {
+     "biten": [0, 1],
+     "hedefTamam": true,
+     "sirada": null
+    }
+   ],
+   "gunler": {
+    "1": ["tarih|Antlaşmalar", "geo|Çokgenler"],
+    "2": ["cografya|Doğal Afetler", "fizik|Fizik bilimine giriş"],
+    "3": ["felsefe|Din felsefesi", "kimya|Karışımlar"],
+    "4": ["din|İbadetler", "biyoloji|Ekoloji"],
+    "5": ["mat|Hareket Problemleri", "amat|Logaritma"],
+    "6": ["geo|Katı cisimler", "afizik|Elektromanyetik indüksiyon"],
+    "7": ["fizik|Madde ve özellikleri", "akimya|Asit-baz dengesi"],
+    "8": ["kimya|Maddenin sınıflandırılması", "abiyoloji|Bitki biyolojisi"],
+    "9": ["biyoloji|Hücre", "turkce|Ses Olayları"],
+    "10": ["amat|Türev", "tarih|Osmanlı Tarihi"],
+    "11": ["afizik|Atom fiziği", "cografya|Türkiye'nin Bölgeleri"],
+    "12": ["akimya|Kimyasal denge", "felsefe|Varlık felsefesi"],
+    "13": ["abiyoloji|Fotosentez", "din|Ayet ve hadis yorumu"],
+    "14": ["turkce|Sözcükte Yapı", "mat|Permütasyon ve Kombinasyon"],
+    "15": ["tarih|Anadolu Selçuklu Devleti", "geo|Çokgenler"],
+    "16": ["cografya|Yerleşme", "fizik|Optik"],
+    "17": ["felsefe|Din felsefesi", "kimya|Kimyasal türler arası etkileşim"],
+    "18": ["din|İslam Düşüncesi", "biyoloji|Ekoloji"],
+    "19": ["mat|Üslü sayılar", "amat|Permütasyon ve Kombinasyon"],
+    "20": ["geo|Katı cisimler", "afizik|Atom fiziği"],
+    "21": ["fizik|Fizik bilimine giriş", "akimya|Organik kimya"],
+    "22": ["kimya|Asitler ve bazlar", "abiyoloji|Hücresel Solunum"],
+    "23": ["biyoloji|Hücre", "turkce|Fiilimsiler"],
+    "24": ["amat|Diziler", "tarih|Osmanlı modernleşmesi"],
+    "25": ["afizik|Elektrik", "cografya|İklim ve bitki örtüsü"],
+    "26": ["akimya|Çözünürlük dengesi", "felsefe|Varlık felsefesi"],
+    "27": ["abiyoloji|Bitki biyolojisi", "din|İbadetler"],
+    "28": ["turkce|Söz Varlığı", "mat|İş Problemleri"],
+    "29": ["tarih|Uygarlık ve Ticaret", "geo|Çokgenler"],
+    "30": ["cografya|Türkiye'nin Bölgeleri", "fizik|Isı ve sıcaklık"],
+    "31": ["felsefe|Din felsefesi", "kimya|Periyodik sistem"]
+   }
+  }
+ ]
+}

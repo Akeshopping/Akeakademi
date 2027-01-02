@@ -408,7 +408,9 @@ class KapiSahne extends AvluSahne {
         ..addRect(Rect.fromLTRB(0, ky(0), w, h * 9))
         ..addPolygon([Offset(kx(-.762), ky(.17)), Offset(kx(.762), ky(.17)), Offset(kx(.832), ky(-.02)), Offset(kx(-.832), ky(-.02))], true)); // yalnız döşeme ve eşik: söveye taşmaz
       for (var i = 1; i <= n; i++) {
-        final e = yumusak * (1 - 2 * (i - .5) / n), (a0, a1) = isin(-uc, -e), (b0, b1) = isin(uc, e);
+        final e = yumusak * (1 - 2 * (i - .5) / n);
+        final (a0, a1) = isin(-uc, -e);
+        final (b0, b1) = isin(uc, e);
         if (a1.dx >= b1.dx) continue;
         c.save();
         c.clipPath(Path()..addPolygon([a0, a1, b1, b0], true));
@@ -477,7 +479,9 @@ class KapiSahne extends AvluSahne {
       if (ton > 0) AvluSahne.resim(c, kanat, hedef, kaynak: kaynak(2 + sut), alfa: ton);
       c.restore();
       const ku = _kw - .075;
-      final (g0, gf) = kol(ku - y * .022, 1.39, 0), (g1, _) = kol(ku - y * .022, .77, 0), ge = .03 * gf * math.max(.25, co);
+      final (g0, gf) = kol(ku - y * .022, 1.39, 0);
+      final (g1, _) = kol(ku - y * .022, .77, 0);
+      final ge = .03 * gf * math.max(.25, co);
       c.save();
       c.clipPath(kenar);
       c.drawRect(Rect.fromLTRB(g0.dx - ge / 2, g0.dy, g0.dx + ge / 2, g1.dy), Paint()..color = Color.fromRGBO(20, 10, 4, koyu ? .5 * ton : .34));
@@ -485,7 +489,8 @@ class KapiSahne extends AvluSahne {
       Color tunc(int a, int b) => Color.lerp(Color(0xFF000000 | a), Color(0xFF000000 | b), ton)!;
       final koyuTon = koyu ? tunc(0x0A0705, 0x5C3414) : tunc(0x3A2615, 0x4A3019), parlak = koyu ? tunc(0x18110C, 0xCE883E) : tunc(0x86623C, 0xA67846);
       for (final z in const [.87, 1.33]) {
-        final (p0, pf) = kol(ku, z, 0), (p1, _) = kol(ku, z, .052);
+        final (p0, pf) = kol(ku, z, 0);
+        final (p1, _) = kol(ku, z, .052);
         c.drawLine(
             p0,
             p1,
@@ -493,7 +498,9 @@ class KapiSahne extends AvluSahne {
               ..color = koyuTon
               ..strokeWidth = math.max(1, .016 * pf));
       }
-      final (c0, cf) = kol(ku, 1.41, .052), (c1, _) = kol(ku, .79, .052), kw = math.max(1.6, .025 * cf), cubuk = Rect.fromLTRB(c0.dx - kw / 2, c0.dy, c0.dx + kw / 2, c1.dy);
+      final (c0, cf) = kol(ku, 1.41, .052);
+      final (c1, _) = kol(ku, .79, .052);
+      final kw = math.max(1.6, .025 * cf), cubuk = Rect.fromLTRB(c0.dx - kw / 2, c0.dy, c0.dx + kw / 2, c1.dy);
       c.drawRRect(
           RRect.fromRectAndRadius(cubuk, Radius.circular(kw * .4)),
           Paint()..shader = ui.Gradient.linear(cubuk.centerLeft, cubuk.centerRight, [koyuTon, parlak, Color.lerp(koyuTon, const Color(0xFF000000), .3)!], [0, y < 0 ? .62 : .38, 1]));

@@ -1,0 +1,41 @@
+================ TABLET TANI ÖZETİ 820-x1.0 ================
+son test adımı (sürücü günlüğündeki son DOKUNMA/OLCU işareti): DOKUNMA_DURUMU_odak-tam 
+son I/flutter satırı (logcat): 01-02 13:37:24.412 I/flutter ( 6160): 03:27 +3: All tests passed!
+emülatör sarmalı: (çalışmadı)
+emülatör çıkış kodu: YAKALANAMADI (emülatör süreci kaydedilene dek bitmedi ya da sarmal devre dışı)
+ilk kayıp örneği: (örnekleyici kayıp görmedi)
+kayıptan önceki son sağlıklı örnek:
+13:37:31 qemu_pid=4168 durum=S rss_kB=7022832 thread=102 adb=device host_bos_MB=3339 swap_kullanilan_MB=1602 yuk=3.98 disk_bos_MB=74585
+--- kayıp kanıtı (tani-kayip-820-x1.0.txt) ---
+--- çöküş izi / grafik hata sayıları (tani-cokme-820-x1.0.txt) ---
+--- logcat (çökme belleği dahil) son 30 satır ---
+01-02 13:37:30.887 D/SearchTargetUtil( 1171): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-02 13:37:30.887 D/SearchTargetUtil( 1171): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-02 13:37:30.887 D/SearchTargetUtil( 1171): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-02 13:37:30.887 D/SearchTargetUtil( 1171): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-02 13:37:30.888 D/SearchTargetUtil( 1171): layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,/9j/4
+01-02 13:37:30.888 D/SearchTargetUtil( 1171): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-02 13:37:30.888 D/SearchTargetUtil( 1171): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-02 13:37:30.888 D/SearchTargetUtil( 1171): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-02 13:37:30.888 D/SearchTargetUtil( 1171): layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,/9j/4
+01-02 13:37:30.888 D/SearchTargetUtil( 1171): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-02 13:37:30.888 D/SearchTargetUtil( 1171): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=fa
+01-02 13:37:30.894 I/Icing   ( 5509): doRemovePackageData com.akeakademi.ake_akademi
+01-02 13:37:30.899 D/ModelWriter( 1171): removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.akeakademi.ake_akademi] removed
+01-02 13:37:30.900 I/FA-SVC  ( 5509): App measurement initialized, version: 231818
+01-02 13:37:30.937 D/ConnectivityService(  547): NetReassign [no changes] [c 0] [a 0] [i 1]
+01-02 13:37:30.965 I/Icing   ( 5509): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
+01-02 13:37:30.971 W/DriveInitializer( 5509): Awaiting to be initialized
+01-02 13:37:30.976 D/EGL_emulation( 1171): app_time_stats: avg=287.76ms min=53.08ms max=849.21ms count=4
+01-02 13:37:31.037 I/gle.android.gms( 5509): Background concurrent copying GC freed 176570(6935KB) AllocSpace objects, 61(2536KB) LOS objects, 49% free, 11MB/22MB, paused 30us,15us total 133.230ms
+01-02 13:37:31.207 D/TileServices(  908): Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}(0)
+01-02 13:37:31.245 I/Icing   ( 5509): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+01-02 13:37:31.246 I/Icing   ( 5509): Indexing com.google.android.gms-apps from com.google.android.gms
+01-02 13:37:31.277 D/StatusBarIconController(  908): ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-02 13:37:31.291 I/Icing   ( 5509): Indexing done com.google.android.gms-apps
+01-02 13:37:31.402 I/ContentMaintenance( 5509): Internal cache bytes used: 0; limit: 100000000; download size: 0
+01-02 13:37:31.403 W/adbd    (  444): timeout expired while flushing socket, closing
+01-02 13:37:31.406 I/PinnedContentDownloader( 5509): Finished downloading pinned content.
+01-02 13:37:31.417 I/RealtimeCacheCleanup( 5509): Beginning Realtime garbage collection.
+01-02 13:37:31.418 I/RealtimeCacheCleanup( 5509): Finished Realtime garbage collection.
+01-02 13:37:31.426 W/SQLiteLog( 5509): (28) double-quoted string literal: "com.akeakademi.ake_akademi"

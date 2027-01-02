@@ -1,0 +1,39 @@
+name: Android imzalı paketini doğrula
+
+# Yalnız `android-imzala` etiketiyle çalışır. Paketi "Mağaza paketleri" koşusu gerçek yükleme anahtarıyla imzalar; bu iş o paketi (PAKET_KOSU) yeniden doğrular ve
+# sertifikanın parmak izini günlüğe yazar. İmzalamaz, sır okumaz, Play'e YÜKLEMEZ.
+on:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+  actions: read   # başka koşunun paketini indirmek için
+
+env:
+  PAKET_KOSU: '53306992691'
+  PAKET_COMMIT: 0a5d39e5
+  SURUM_KODU: '41'
+  AAB_SHA256: 'be4f06f4da0646e75f64417b99748fc31ac299ef6e0e21cc579cee31c25432e6'
+  SERTIFIKA: '3F:69:B7:B4:18:6F:02:21:F7:25:46:2C:1C:F6:DB:3D:E6:EA:52:24:03:31:F6:26:52:FE:3B:DB:46:57:76:73'
+
+jobs:
+  dogrula:
+    name: Doğrula (yükleme yok)
+    if: github.event.label.name == 'android-imzala'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17' }
+      - uses: actions/download-artifact@v5
+        with: { name: ake-akademi-play-yuklenebilir, path: indirilen, run-id: "${{ env.PAKET_KOSU }}", github-token: "${{ github.token }}" }
+      - name: Kimlik, sürüm, izin, adres, imza, sertifika ve sır taraması
+        run: |
+          set -o pipefail; A=indirilen/ake-akademi-play-yuklenebilir.aab; echo "$AAB_SHA256  $A" | sha256sum -c -
+          GITHUB_SHA="$PAKET_COMMIT" GITHUB_RUN_ID="$PAKET_KOSU" mobile/tool/aab_dogrula.sh "$A" com.akeakademi.ake_akademi https://akeakademi.com "$SURUM_KODU" evet kayit.txt
+          python3 mobile/tool/paket_sir_tara.py "$A" --surum | tee -a kayit.txt
+          keytool -printcert -jarfile "$A" 2>/dev/null | grep -E 'Owner:|Valid from|SHA256:|Signature algorithm|Public Key' | sed 's/^[[:space:]]*/sertifika · /' | tee sertifika.txt "$GITHUB_STEP_SUMMARY"
+          grep -q "$SERTIFIKA" sertifika.txt || { echo "HATA: sertifika ilk imzalı paketle aynı değil"; exit 1; }
+          echo "[GEÇTİ] sertifika, sürüm kodu 8 olan ilk imzalı paketle aynı"

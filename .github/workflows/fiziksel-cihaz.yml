@@ -13,7 +13,7 @@ permissions:
   contents: read
 env:
   # `fiziksel-avlu`: Avlu mobil tasarımının (PR #144) sabitlenmiş commit'i. Bu dalın kendi adayından ayrıdır: paketler, koşu defteri ve kanıt dalı o commit'in adıyla tutulur.
-  AKE_COMMIT: ${{ github.event.label.name == 'fiziksel-avlu' && '52154092bb53fbef4cbcde0e181573b677fc9d4b' || github.event.pull_request.head.sha || github.sha }}
+  AKE_COMMIT: ${{ github.event.label.name == 'fiziksel-avlu' && '0a5d39e5ca5765c3e11fb614d21b7bc7c524620f' || github.event.pull_request.head.sha || github.sha }}
   # Yapay hesap (F1) yalnız `fiziksel-avlu`da: her paket işi kendi oturum anahtarını üretir, anahtarın yalnız özeti commit durumuna yazılır. Özet, yalıtılmış önizlemenin test veritabanına
   # eklenince oturum açılır, koşulardan sonra silinir. Production'la ilgisi yoktur.
   HESAP_ONIZLEME: https://sunucu-mobil-2027-01.akeakademi-test.pages.dev
